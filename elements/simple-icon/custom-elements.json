@@ -694,6 +694,34 @@
                 "name": "SimpleIconButtonBehaviors",
                 "module": "lib/simple-icon-button-lite.js"
               }
+            },
+            {
+              "kind": "field",
+              "name": "buttonHaspopup",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "attribute": "button-haspopup",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "buttonExpanded",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "attribute": "button-expanded",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
             }
           ],
           "events": [
@@ -914,6 +942,30 @@
               },
               "description": "tabindex forwarded to the internal native button; it only\nrenders when defined so roving-tabindex widgets can manage\ntheir tab stops through the real button (haxtheweb/issues#3107)",
               "fieldName": "buttonTabindex",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "name": "button-haspopup",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "fieldName": "buttonHaspopup",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "name": "button-expanded",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "fieldName": "buttonExpanded",
               "inheritedFrom": {
                 "name": "SimpleIconButtonBehaviors",
                 "module": "lib/simple-icon-button-lite.js"
@@ -1156,6 +1208,26 @@
               },
               "description": "tabindex forwarded to the internal native button; it only\nrenders when defined so roving-tabindex widgets can manage\ntheir tab stops through the real button (haxtheweb/issues#3107)",
               "attribute": "button-tabindex"
+            },
+            {
+              "kind": "field",
+              "name": "buttonHaspopup",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "attribute": "button-haspopup"
+            },
+            {
+              "kind": "field",
+              "name": "buttonExpanded",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "attribute": "button-expanded"
             }
           ],
           "attributes": [
@@ -1284,6 +1356,22 @@
               },
               "description": "tabindex forwarded to the internal native button; it only\nrenders when defined so roving-tabindex widgets can manage\ntheir tab stops through the real button (haxtheweb/issues#3107)",
               "fieldName": "buttonTabindex"
+            },
+            {
+              "name": "button-haspopup",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "fieldName": "buttonHaspopup"
+            },
+            {
+              "name": "button-expanded",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "fieldName": "buttonExpanded"
             }
           ],
           "parameters": [
@@ -1577,6 +1665,34 @@
                 "name": "SimpleIconButtonBehaviors",
                 "module": "lib/simple-icon-button-lite.js"
               }
+            },
+            {
+              "kind": "field",
+              "name": "buttonHaspopup",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "attribute": "button-haspopup",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "buttonExpanded",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "attribute": "button-expanded",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
             }
           ],
           "mixins": [
@@ -1777,6 +1893,30 @@
               },
               "description": "tabindex forwarded to the internal native button; it only\nrenders when defined so roving-tabindex widgets can manage\ntheir tab stops through the real button (haxtheweb/issues#3107)",
               "fieldName": "buttonTabindex",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "name": "button-haspopup",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "fieldName": "buttonHaspopup",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "name": "button-expanded",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "fieldName": "buttonExpanded",
               "inheritedFrom": {
                 "name": "SimpleIconButtonBehaviors",
                 "module": "lib/simple-icon-button-lite.js"
@@ -2127,6 +2267,34 @@
                 "name": "SimpleIconButtonBehaviors",
                 "module": "lib/simple-icon-button-lite.js"
               }
+            },
+            {
+              "kind": "field",
+              "name": "buttonHaspopup",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "attribute": "button-haspopup",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "buttonExpanded",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "attribute": "button-expanded",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
             }
           ],
           "attributes": [
@@ -2323,6 +2491,30 @@
               },
               "description": "tabindex forwarded to the internal native button; it only\nrenders when defined so roving-tabindex widgets can manage\ntheir tab stops through the real button (haxtheweb/issues#3107)",
               "fieldName": "buttonTabindex",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "name": "button-haspopup",
+              "type": {
+                "text": "string"
+              },
+              "description": "a menu or dialog this button opens: \"menu\", \"dialog\", ...\nforwarded to the internal native button as aria-haspopup",
+              "fieldName": "buttonHaspopup",
+              "inheritedFrom": {
+                "name": "SimpleIconButtonBehaviors",
+                "module": "lib/simple-icon-button-lite.js"
+              }
+            },
+            {
+              "name": "button-expanded",
+              "type": {
+                "text": "string"
+              },
+              "description": "whether what this button opens is open, forwarded to the internal\nnative button as aria-expanded (only when set)",
+              "fieldName": "buttonExpanded",
               "inheritedFrom": {
                 "name": "SimpleIconButtonBehaviors",
                 "module": "lib/simple-icon-button-lite.js"

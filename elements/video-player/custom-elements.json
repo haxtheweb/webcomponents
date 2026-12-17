@@ -1398,7 +1398,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, missingTitle: \"Missing Title\", closeLecturePlayer: \"Close Lecture Player\", openLecturePlayer: \"Open Lecture Player\", }"
+              "default": "{ ...this.t, missingTitle: \"Missing Title\", closeLecturePlayer: \"Close Lecture Player\", openLecturePlayer: \"Open Lecture Player\", smallVideoSize: \"Small video size\", normalVideoSize: \"Normal video size\", largeVideoSize: \"Large video size\", previousSlide: \"Previous slide\", nextSlide: \"Next slide\", }"
             },
             {
               "kind": "field",

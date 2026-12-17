@@ -47,6 +47,16 @@
             },
             {
               "kind": "method",
+              "name": "resolvePath",
+              "parameters": [
+                {
+                  "name": "path"
+                }
+              ],
+              "description": "Where a registry path is imported from. A path is relative to basePath\n(the CDN or local build); an absolute URL on this page's own origin is\nused as given, which is how a HAXcms plugin's elements arrive\n(haxcms-plugins spec/07 8.3). Security: an absolute URL on any other\norigin stays relative to basePath, so a registry entry cannot point\nthe page at another site's code."
+            },
+            {
+              "kind": "method",
               "name": "loadDefinition",
               "parameters": [
                 {

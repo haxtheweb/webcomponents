@@ -360,6 +360,7 @@
     "hax-refresh-tray-form",
     "haxcms-open-page-revisions",
     "haxcms-save-node-details",
+    "haxcms-save-page-as-template",
     "page-break-change",
     "page-break-registration"
   ],
@@ -582,7 +583,7 @@
       }
     ]
   },
-  "surfaceHash": "383c3ca3e050",
+  "surfaceHash": "8b9210b61f35",
   "walkthroughs": [],
   "videos": [],
   "motion": {

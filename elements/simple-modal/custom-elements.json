@@ -113,6 +113,16 @@
             },
             {
               "kind": "method",
+              "name": "_titlebarKeydown",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "A modal that still shows its Close button (Site Settings, System\nSettings) turned off web-dialog's Escape, so Escape on that button did\nnothing. In the modal's own title bar Escape does what Close does,\nthrough the same cancelable simple-modal-will-close. Content keeps its\nown Escape handling."
+            },
+            {
+              "kind": "method",
               "name": "close",
               "parameters": [
                 {

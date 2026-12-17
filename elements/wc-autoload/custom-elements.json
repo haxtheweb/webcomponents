@@ -7,8 +7,52 @@
       "path": "wc-autoload.js",
       "declarations": [
         {
+          "kind": "function",
+          "name": "siteRegistryURLs",
+          "parameters": [
+            {
+              "name": "doc",
+              "type": {
+                "text": "Document"
+              }
+            }
+          ],
+          "description": "The extra registries a page names with <meta name=\"hax-plugin-registry\">,\nas absolute URLs. Security: only URLs on the page's own origin are used,\nso markup cannot point the loader at another site's registry.",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "mergeSiteRegistry",
+          "parameters": [
+            {
+              "name": "builtIn",
+              "description": "tag -> path",
+              "type": {
+                "text": "Object"
+              }
+            },
+            {
+              "name": "extra",
+              "description": "tag -> absolute URL",
+              "type": {
+                "text": "Object"
+              }
+            }
+          ],
+          "description": "A site registry merged into the built-in one. Built-in tags win, and only\nentries pointing at this origin are taken: a site registry lists files the\nsite itself serves, never another origin's code or a build path.",
+          "return": {
+            "type": {
+              "text": "Object"
+            }
+          }
+        },
+        {
           "kind": "class",
-          "description": "`wc-registry`\n`optionally build the registry from the innerHTML of an element`",
+          "description": "",
           "name": "WcRegistry",
           "members": [
             {
@@ -26,7 +70,6 @@
           "superclass": {
             "name": "HTMLElement"
           },
-          "tagName": "wc-registry",
           "customElement": true
         },
         {
@@ -106,6 +149,22 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "siteRegistryURLs",
+          "declaration": {
+            "name": "siteRegistryURLs",
+            "module": "wc-autoload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "mergeSiteRegistry",
+          "declaration": {
+            "name": "mergeSiteRegistry",
+            "module": "wc-autoload.js"
+          }
+        },
         {
           "kind": "custom-element-definition",
           "declaration": {

@@ -304,6 +304,10 @@
             },
             {
               "kind": "field",
+              "name": "__boundFocusShow"
+            },
+            {
+              "kind": "field",
               "name": "__boundHide"
             },
             {

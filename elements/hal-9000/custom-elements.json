@@ -119,6 +119,11 @@
             },
             {
               "kind": "method",
+              "name": "ensureListening",
+              "description": "Start again when listening is wanted but the listener is not running:\nit waited for speech consent, the microphone prompt was answered after\nit stopped, or it gave up restarting. _syncListening only acts when\nwhat is wanted changes, so without this a second ask did nothing until\nthe page reloaded. Call it for a person's own ask (a mic button), not on\nevery change, so a blocked microphone is not asked again unprompted."
+            },
+            {
+              "kind": "method",
               "name": "speak",
               "parameters": [
                 {
@@ -707,6 +712,12 @@
                 }
               ],
               "description": "Start listening. Restarts on its own after each result until abort()."
+            },
+            {
+              "kind": "field",
+              "name": "wanted",
+              "description": "Listening is still asked for. False once start() has not been called,\nafter abort(), and when the listener stopped on its own (microphone\nblocked, speech unavailable, or it gave up restarting).",
+              "readonly": true
             },
             {
               "kind": "method",

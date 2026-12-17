@@ -141,11 +141,20 @@
     ]
   },
   "surfaceHash": "8a2782e2d76b",
-  "walkthroughs": [],
+  "walkthroughs": [
+    {
+      "id": "",
+      "title": "Overview",
+      "order": 0,
+      "src": "command-step.motion.json",
+      "file": "lib/command-step.motion.json",
+      "status": "awaiting"
+    }
+  ],
   "videos": [],
   "motion": {
-    "file": "",
-    "status": "none"
+    "file": "lib/command-step.motion.json",
+    "status": "awaiting"
   },
   "video": null,
   "source": {

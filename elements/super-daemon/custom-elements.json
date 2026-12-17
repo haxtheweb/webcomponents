@@ -338,6 +338,16 @@
             },
             {
               "kind": "method",
+              "name": "focusAwayFromMiniMode",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "The wand popover (the toolbar Merlin and the getting started welcome)\ncloses when keyboard focus moves to something outside it, as it does\non a click away. Left open it sat over the page and covered the\ncontrols Tab moved to (WCAG 2.2 SC 2.4.11 Focus Not Obscured). Inline\nMerlin (/ in a text block) keeps focus in its own field, so it is\nleft to its own handling."
+            },
+            {
+              "kind": "method",
               "name": "miniCancel"
             },
             {
@@ -462,6 +472,20 @@
                   "name": "e"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_flushProgram",
+              "parameters": [
+                {
+                  "name": "e",
+                  "description": "detail.pending is set when there was a wait",
+                  "type": {
+                    "text": "CustomEvent"
+                  }
+                }
+              ],
+              "description": "Enter was pressed while a program's results still wait on the typing\ndebounce: run the program now with the text as it is, and hand back\nthe promise so the field takes the first fresh result."
             },
             {
               "kind": "method",
@@ -2114,7 +2138,30 @@
                   "name": "options"
                 }
               ],
-              "description": "the row itself takes focus (it is the option). The details toggle is a\npointer shortcut only: keyboard and screen reader users get the details\nas the option's description instead."
+              "description": "the row itself takes focus (it is the option). Nothing inside it takes\nfocus: its details are the option's description, read with it, and\nshow under the row while it is active or hovered."
+            },
+            {
+              "kind": "method",
+              "name": "_describe",
+              "description": "The details are this row's light DOM children, in the same tree as the\nrow, so they describe the option directly (aria-describedby). They are\nslotted into a box that never renders: an option may not hold a\ncontrol, and details can hold links (a project's links, a media\nsource's terms). What shows under the row is a copy with every control\nturned into plain text; the modal's side pane keeps the working links."
+            },
+            {
+              "kind": "method",
+              "name": "_plainCopy",
+              "parameters": [
+                {
+                  "name": "node",
+                  "type": {
+                    "text": "Node"
+                  }
+                }
+              ],
+              "description": "A copy of a details node to show, with nothing in it that takes focus\nor runs: links, buttons and fields become spans with their text, ids\nand tab stops are dropped",
+              "return": {
+                "type": {
+                  "text": "Node"
+                }
+              }
             },
             {
               "kind": "method",
@@ -2127,7 +2174,7 @@
                   }
                 }
               ],
-              "description": "Option paths read as breadcrumbs: \"CMS/action/add/page\" becomes\n\"CMS › action › add › page\". Developer and slash prefixes drop.",
+              "description": "Option paths read as breadcrumbs in words: \"CMS/action/create/page/blank\"\nbecomes \"Site › Create › Page › Blank\", \"report-issue\" becomes\n\"Report issue\". The path is the option's internal address; the\nbreadcrumb is what a person reads. Developer and slash prefixes drop,\nas does \"action\" (every option is one).",
               "return": {
                 "type": {
                   "text": "string"
@@ -2144,30 +2191,12 @@
               ]
             },
             {
-              "kind": "method",
-              "name": "toggleDetailsClick",
-              "parameters": [
-                {
-                  "name": "e"
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "openChanged",
-              "parameters": [
-                {
-                  "name": "e"
-                }
-              ]
-            },
-            {
               "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
               },
-              "default": "{ moreDetails: \"More details\", details: \"Details\", opensInNewWindow: \"Opens in a new window\", }"
+              "default": "{ moreDetails: \"More details\", details: \"Details\", opensInNewWindow: \"Opens in a new window\", pathSite: \"Site\", pathEditor: \"Editor\", pathSettings: \"Settings\", pathYou: \"You\", pathGettingStarted: \"Getting started\", }"
             },
             {
               "kind": "field",
@@ -2267,7 +2296,8 @@
                 "text": "boolean"
               },
               "default": "false",
-              "attribute": "showDetails"
+              "attribute": "show-details",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -2439,7 +2469,7 @@
               "fieldName": "more"
             },
             {
-              "name": "showDetails",
+              "name": "show-details",
               "type": {
                 "text": "boolean"
               },
@@ -4340,6 +4370,12 @@
             },
             {
               "name": "value-changed",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "super-daemon-program-flush",
               "type": {
                 "text": "CustomEvent"
               }
