@@ -1245,14 +1245,17 @@ export const DDDGlobalStyles = css`
     letter-spacing: normal;
   }
   /* a site's own light / dark choice wins over the system's, all the way
-     out to the window (the system can be dark while the site is light) */
+     out to the window (the system can be dark while the site is light).
+     A theme whose reader picked a page colour (Text settings) draws in that
+     page's scheme instead, so its own title and menu stay readable on it
+     (haxtheweb/issues#3542 I2) */
   :root:has(> body.dark-mode),
-  body.dark-mode .haxcms-theme-element,
+  body.dark-mode .haxcms-theme-element:not([reading-page]),
   body.dark-mode {
     color-scheme: only dark;
   }
   :root:has(> body.light-mode),
-  body.light-mode .haxcms-theme-element,
+  body.light-mode .haxcms-theme-element:not([reading-page]),
   body.light-mode {
     color-scheme: only light;
   }
