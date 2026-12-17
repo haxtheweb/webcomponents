@@ -1692,9 +1692,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             const range = selection.getRangeAt(0);
             const selectedText = selection.toString().trim();
 
-            if (selectedText && range) {
+            // Security (JS-URL): the address is never a javascript:, data:
+            // or vbscript: link; such an address links nothing
+            const href = sanitizeURLValue(url, "");
+            if (selectedText && range && href) {
               const linkElement = globalThis.document.createElement("a");
-              linkElement.setAttribute("href", url);
+              linkElement.setAttribute("href", href);
               linkElement.setAttribute("target", "_blank");
               linkElement.setAttribute("rel", "noopener noreferrer");
               linkElement.textContent = selectedText;

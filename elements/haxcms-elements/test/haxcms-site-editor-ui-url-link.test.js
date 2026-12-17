@@ -1,7 +1,7 @@
 // Import from URL, "Insert as Simple Link": the link goes in inside a
 // paragraph, in place of the empty paragraph the cursor sat in, never as a
 // bare block-level <a> (haxtheweb/issues#3542 D15)
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 import { HAXCMSSiteEditorUI } from "../lib/core/haxcms-site-editor-ui.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 
@@ -65,5 +65,34 @@ describe("haxcms-site-editor-ui URL links", () => {
     HAXStore.activeHaxBody = body;
     expect(insert("javascript:alert(1)")).to.equal(null);
     expect(body.innerHTML).to.equal(`<p data-active=""></p>`);
+  });
+
+  it("never turns selected text into a javascript: link", async () => {
+    const host = globalThis.document.createElement("div");
+    host.innerHTML = `<p>select me</p>`;
+    globalThis.document.body.appendChild(host);
+    HAXStore.activeHaxBody = fakeBody(`<p data-active></p>`);
+    const range = globalThis.document.createRange();
+    range.selectNodeContents(host.querySelector("p"));
+    const selection = globalThis.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    let tried = false;
+    const ui = {
+      setProcessingVisual() {},
+      t: {},
+      _insertLinkParagraph() {
+        tried = true;
+        return null;
+      },
+    };
+    await HAXCMSSiteEditorUI.prototype.processUrlContentsBasedOnUserDesire.call(
+      ui,
+      { url: "javascript:alert(1)" },
+      "apply-to-selected-text",
+    );
+    await waitUntil(() => tried, "the link falls back to a plain insert");
+    expect(host.querySelector("a")).to.equal(null);
+    host.remove();
   });
 });
