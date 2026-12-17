@@ -314,6 +314,27 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.platformConfig);
         Promise.resolve().then(() => {
           HAXStore.platformConfig = _mobx_val_0;
+          // blocks are marked restricted when they register; a Blocks save
+          // now applies without a page reload (haxtheweb/issues#3542 E2),
+          // so mark them again against the saved list
+          const gizmos = Array.isArray(HAXStore.gizmoList)
+            ? HAXStore.gizmoList
+            : [];
+          gizmos.forEach((gizmo) => {
+            if (
+              !gizmo ||
+              !gizmo.tag ||
+              typeof HAXStore.platformAllows !== "function"
+            ) {
+              return;
+            }
+            gizmo.platformRestricted = !(
+              HAXStore.platformAllows(gizmo.tag) ||
+              (HAXStore.requiredPrimitives &&
+                HAXStore.requiredPrimitives.has(gizmo.tag)) ||
+              (gizmo.tag === "site-view" && HAXStore.platformAllows("views"))
+            );
+          });
         });
       }),
     );
