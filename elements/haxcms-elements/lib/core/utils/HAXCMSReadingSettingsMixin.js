@@ -27,8 +27,10 @@
  * (reading-aids.js). Both mark the page's text with CSS custom highlights,
  * never by changing it, and are off in edit mode.
  *
- * Dark is the site's dark mode (hax.darkMode), so the theme and the page
- * agree; light, paper and sepia keep it off. Left and right arrow keys turn
+ * The page colour is the reader's own: picking one never changes the site's
+ * or the editor's dark mode (hax.darkMode). With none picked the page follows
+ * that dark mode, and a page that matches it is the theme's own look
+ * (haxtheweb/issues#3542 I2). Left and right arrow keys turn
  * pages, the same as the theme's previous and next buttons, unless focus is
  * in something that uses them.
  */
@@ -303,8 +305,12 @@ export function dimLimits(page, texture, strength) {
 }
 const share = (v) => Math.min(Math.max(Number(v) || 0, 0), 1);
 
+// the page colour the site's own dark mode draws: the theme's own look
+const sitePage = () => (toJS(store.darkMode) ? "dark" : "light");
+
 /**
- * This reader's settings (page "dark" when the site is in dark mode)
+ * This reader's settings (with no page colour picked, "dark" when the site
+ * is in dark mode)
  * @returns {object} READING_DEFAULTS' shape
  */
 export function readingSettings() {
@@ -315,24 +321,25 @@ export function readingSettings() {
       s[k] = v;
     }
   });
-  if (!["light", "paper", "sepia"].includes(s.page)) {
-    s.page = "light";
-  }
-  if (toJS(store.darkMode)) {
-    s.page = "dark";
-  }
+  const page = readPreference("reading.page", null);
+  s.page = ["light", "paper", "sepia", "dark"].includes(page)
+    ? page
+    : sitePage();
   return s;
 }
 
 /**
  * The custom properties and attributes a set of settings puts on the theme
+ * @param {object} s readingSettings()
+ * @param {string} [site] the page the site's dark mode draws ("light" or
+ *   "dark"): that one alone is the theme's own look
  * @returns {{vars: object, attrs: object}}
  */
-export function readingStyle(s) {
+export function readingStyle(s, site = sitePage()) {
   // the page's own colours are needed when it isn't the theme's light or
-  // dark, or when dimming or texture are measured against them
-  const tuned =
-    s.page === "paper" || s.page === "sepia" || s.dim > 0 || s.texture;
+  // dark (as the site's dark mode draws it), or when dimming or texture are
+  // measured against them
+  const tuned = s.page !== site || s.dim > 0 || s.texture;
   const vars = {
     "--haxcms-reading-scale": s.size !== 1 ? String(SIZES[s.size] ?? 1) : "",
     "--haxcms-reading-font": FONTS[s.font] || "",
@@ -636,20 +643,16 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
     }
 
     /**
-     * Change one reading setting. page "dark" turns the site's dark mode on;
-     * the other pages turn it off.
+     * Change one reading setting. The page colour is the reader's alone: it
+     * never turns the site's (and the editor's) dark mode on or off, and one
+     * matching that dark mode is the theme's own look, so it is not kept.
      */
     setReadingSetting(key, value) {
       if (key === "page") {
-        if (value === "dark") {
-          store.darkMode = true;
-        } else {
-          store.darkMode = false;
-          writePreference(
-            "reading.page",
-            value === "light" ? undefined : value,
-          );
-        }
+        writePreference(
+          "reading.page",
+          value === sitePage() ? undefined : value,
+        );
       } else {
         writePreference(
           `reading.${key}`,

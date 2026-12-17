@@ -479,6 +479,14 @@ class BootstrapTheme extends HAXCMSThemeParts(
             --bootstrap-theme-dark-secondary-background-color
           );
         }
+        /* a reader's page colour is drawn on the card in a dark site too
+           (it no longer turns dark mode off: haxtheweb/issues#3542 I2) */
+        :host([reading-page]) .card.haxcms-reading-page {
+          background-color: var(--haxcms-reading-bg);
+        }
+        :host([reading-page]) .main-section.ddd-reading {
+          color: var(--ddd-reading-prose-color);
+        }
         :host([dark-mode]) .card h1 h2 h3 h4 h5 h6 p {
           color: #fff;
         }

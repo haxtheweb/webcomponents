@@ -640,6 +640,36 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
       clearTimeout(this.__dismissTimer);
       this.__dismissTimer = null;
     }
+    if (changedProperties.has("opened")) {
+      this._raise(this.opened);
+    }
+  }
+
+  /**
+   * The toast goes in the top layer while it shows, so it sits above
+   * popovers and dialogs (the reading panel, a toolbar menu) instead of
+   * faint behind them (haxtheweb/issues#3542 I2). Each new message comes to
+   * the top again. Where popovers aren't supported it stays as it was, the
+   * highest z-index on the page.
+   * @param {boolean} on
+   */
+  _raise(on) {
+    if (typeof this.showPopover !== "function" || !this.isConnected) {
+      return;
+    }
+    if (!this.hasAttribute("popover")) {
+      this.setAttribute("popover", "manual");
+    }
+    try {
+      if (this.matches(":popover-open")) {
+        this.hidePopover();
+      }
+      if (on) {
+        this.showPopover();
+      }
+    } catch {
+      // a toast that can't go on top still shows
+    }
   }
 
   _clearTimers() {

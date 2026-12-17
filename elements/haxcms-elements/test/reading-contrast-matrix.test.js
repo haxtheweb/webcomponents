@@ -54,15 +54,20 @@ const THEMES = [
 // the most a reader can push it: full dimming (held at AA by the mixin),
 // the strongest texture, and the type settings at their far ends
 const PUSHED = { dim: 1, texture: true, size: 3, font: "serif" };
+// site: the site's (and the editor's) dark mode, which a page colour never
+// changes (haxtheweb/issues#3542 I2)
 const CASES = [
   { name: "the theme's own light", page: "light" },
-  { name: "the theme's own dark", page: "dark" },
+  { name: "the theme's own dark", page: "dark", site: "dark" },
   { name: "light, pushed", page: "light", ...PUSHED },
   { name: "paper", page: "paper" },
   { name: "paper, pushed", page: "paper", ...PUSHED },
   { name: "sepia", page: "sepia" },
   { name: "sepia, pushed", page: "sepia", ...PUSHED },
+  { name: "dark page on a light site", page: "dark" },
   { name: "dark, pushed", page: "dark", ...PUSHED },
+  { name: "light page on a dark site", page: "light", site: "dark" },
+  { name: "sepia on a dark site", page: "sepia", site: "dark" },
 ];
 const KEYS = Object.keys(READING_DEFAULTS).map((k) => `reading.${k}`);
 const forget = () => KEYS.forEach((k) => clearPreference(k));
@@ -71,6 +76,7 @@ const nextFrame = () =>
 
 async function apply(el, c) {
   forget();
+  store.darkMode = c.site === "dark";
   el.setReadingSetting("page", c.page);
   ["dim", "texture", "size", "font"].forEach((k) => {
     if (c[k] !== undefined) {

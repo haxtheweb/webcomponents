@@ -147,6 +147,34 @@ describe("haxcms-toast", () => {
       expect(element.getAttribute("role")).to.equal("status");
     });
 
+    it("shows above an open popover, where it stays readable (#3542 I2)", async function () {
+      if (typeof element.showPopover !== "function") {
+        this.skip();
+      }
+      const panel = await fixture(
+        html`<div popover="auto" style="inset: 0; margin: 0;">Panel</div>`,
+      );
+      panel.showPopover();
+      show({ text: "Sunny day it is", duration: 5000 });
+      await element.updateComplete;
+      expect(element.matches(":popover-open")).to.equal(true);
+      // the toast keeps its own place, under the top bar on the right
+      const box = element.getBoundingClientRect();
+      expect(box.top).to.be.above(0);
+      expect(box.width).to.be.above(100);
+      const hit = document.elementFromPoint(
+        box.left + box.width / 2,
+        box.top + box.height / 2,
+      );
+      expect(hit).to.equal(element);
+      // the panel the person had open stays open
+      expect(panel.matches(":popover-open")).to.equal(true);
+      element.shadowRoot.querySelector(".close").click();
+      await element.updateComplete;
+      expect(element.matches(":popover-open")).to.equal(false);
+      panel.hidePopover();
+    });
+
     it("announces a problem as an alert, with the tone in words", async () => {
       show({ text: "Could not save", hat: "error", duration: 5000 });
       await element.updateComplete;

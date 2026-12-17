@@ -70,13 +70,61 @@ describe("HAXCMSReadingSettingsMixin", () => {
     expect(Object.values(attrs).filter(Boolean)).to.deep.equal([]);
   });
 
-  it("reads the shared settings, with Dark from the site's dark mode", () => {
-    writePreference("reading.page", "sepia");
+  it("reads the shared settings; with no page picked, the site's dark mode", () => {
     writePreference("reading.width", "wide");
-    expect(readingSettings().page).to.equal("sepia");
-    expect(readingSettings().width).to.equal("wide");
+    expect(readingSettings().page).to.equal("light");
     store.darkMode = true;
     expect(readingSettings().page).to.equal("dark");
+    // a page the reader picked stays theirs, whatever the dark mode
+    writePreference("reading.page", "sepia");
+    expect(readingSettings().page).to.equal("sepia");
+    expect(readingSettings().width).to.equal("wide");
+  });
+
+  it("clean-one's menu, the space below the page and My Learning take Sepia (#3542 I1)", async () => {
+    const el = await fixture(html`<clean-one></clean-one>`);
+    el.setReadingSetting("page", "sepia");
+    await el.updateComplete;
+    const bg = (node) => globalThis.getComputedStyle(node).backgroundColor;
+    const hex = (h) =>
+      `rgb(${rgb(h)
+        .map((v) => Math.round(v * 255))
+        .join(", ")})`;
+    const sepia = hex(READING_INK.sepia.page);
+    expect(bg(el)).to.equal(sepia);
+    expect(bg(el.shadowRoot.querySelector(".menu-outline"))).to.equal(sepia);
+    const pill = el.shadowRoot.querySelector("my-learning-button");
+    await pill.updateComplete;
+    expect(bg(pill.shadowRoot.querySelector("#button"))).to.equal(
+      hex(READING_INK.sepia.surfaces[0]),
+    );
+    // and back to the theme's own look
+    el.setReadingSetting("page", "light");
+    await el.updateComplete;
+    expect(bg(el.shadowRoot.querySelector(".menu-outline"))).to.not.equal(
+      sepia,
+    );
+  });
+
+  it("a page colour never changes the site's dark mode (#3542 I2)", async () => {
+    const el = await fixture(html`<clean-one></clean-one>`);
+    el.setReadingSetting("page", "dark");
+    expect(store.darkMode).to.equal(false);
+    expect(readPreference("reading.page")).to.equal("dark");
+    expect(el.getAttribute("reading-page")).to.equal("dark");
+    el.setReadingSetting("page", "sepia");
+    expect(store.darkMode).to.equal(false);
+    expect(el.getAttribute("reading-page")).to.equal("sepia");
+    // Light in a dark site is the reader's light page
+    store.darkMode = true;
+    el.setReadingSetting("page", "light");
+    expect(store.darkMode).to.equal(true);
+    expect(el.getAttribute("reading-page")).to.equal("light");
+    // and the one the site's dark mode draws is the theme's own look
+    el.setReadingSetting("page", "dark");
+    expect(store.darkMode).to.equal(true);
+    expect(readPreference("reading.page", null)).to.equal(null);
+    expect(el.hasAttribute("reading-page")).to.equal(false);
   });
 
   it("every page's text, muted text and links keep AA at full dimming", () => {
@@ -639,6 +687,27 @@ describe("HAXCMSReadingSettingsMixin", () => {
         "Nile at dawn",
         "After.",
       ]);
+    });
+
+    it("keeps words apart across a line break or a block (#3542 I3)", async () => {
+      const el = await fixture(
+        html`<div>
+          <p><strong>Topic of the Week:</strong><br />Is it <em>on</em>?</p>
+          <span
+            ><div>Week</div>
+            <div>Is here</div></span
+          >
+        </div>`,
+      );
+      const blocks = readAloudBlocks([el]);
+      expect(blocks.map((b) => b.text)).to.deep.equal([
+        "Topic of the Week: Is it on?",
+      ]);
+      const loose = readAloudBlocks([el.querySelector("span")]);
+      expect(loose.map((b) => b.text)).to.deep.equal(["Week. Is here"]);
+      // a word after the break still maps back to its own text
+      const at = blocks[0].text.indexOf("Is");
+      expect(blockRange(blocks[0], at, at + 2).toString()).to.equal("Is");
     });
 
     it("hears a player's end from inside its shadow, YouTube included", async () => {
