@@ -172,4 +172,37 @@ describe("keyboard flow: simple-modal dialog contract", () => {
       expect(composedContains(modal, deepActiveElement())).to.equal(true);
     }
   });
+
+  // a modal that still shows Close (Site Settings, System Settings): Escape
+  // on that button did nothing; it now does what Close does, and a
+  // simple-modal-will-close listener can still keep it open
+  it("a modal with a Close button closes on Escape from its title bar", async () => {
+    opener.addEventListener(
+      "click",
+      () => {
+        modal.modal = true;
+        modal.showClose = true;
+        modal.open();
+      },
+      { once: true },
+    );
+    await openWithKeyboard();
+    await modal.updateComplete;
+    const close = modal.shadowRoot.querySelector("#close");
+    expect(close).to.exist;
+    close.focus();
+    const keep = (e) => e.preventDefault();
+    globalThis.addEventListener("simple-modal-will-close", keep, {
+      once: true,
+    });
+    await press("Escape");
+    await settle(100);
+    expect(modal.opened, "a will-close veto keeps it open").to.equal(true);
+    close.focus();
+    await press("Escape");
+    await waitFor(() => !modal.opened);
+    expect(modal.opened).to.equal(false);
+    await waitFor(() => deepActiveElement() === opener, 2000);
+    expectFocusOn(expect, opener);
+  });
 });

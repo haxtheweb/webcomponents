@@ -516,7 +516,12 @@ class SimpleModal extends I18NMixin(LitElement) {
       @open="${this.open}"
       @close="${this.close}"
     >
-      <div id="titlebar" part="titlebar" class=${this.title ? "full" : "empty"}>
+      <div
+        id="titlebar"
+        part="titlebar"
+        class=${this.title ? "full" : "empty"}
+        @keydown="${this._titlebarKeydown}"
+      >
         <h3
           id="simple-modal-title"
           ?hidden="${!this.title}"
@@ -906,6 +911,25 @@ class SimpleModal extends I18NMixin(LitElement) {
     }
     // minor delay to help the above happen prior to opening
     this.opened = true;
+  }
+  /**
+   * A modal that still shows its Close button (Site Settings, System
+   * Settings) turned off web-dialog's Escape, so Escape on that button did
+   * nothing. In the modal's own title bar Escape does what Close does,
+   * through the same cancelable simple-modal-will-close. Content keeps its
+   * own Escape handling.
+   */
+  _titlebarKeydown(e) {
+    if (
+      e.key === "Escape" &&
+      !e.defaultPrevented &&
+      this.modal &&
+      this.showClose
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      this.close(e);
+    }
   }
   /**
    * Close the modal and do some clean up
