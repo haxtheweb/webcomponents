@@ -279,6 +279,24 @@ describe("saved templates", () => {
       expect(saved.content).to.not.include("page-break");
     });
 
+    // haxtheweb/issues#3542 D17: at the tray's width the label wrapped
+    it("keeps the Template name label on one line in a narrow tray", async () => {
+      HAXStore.registerTemplateProvider(fakeProvider(["user", "site"]));
+      el.style.display = "block";
+      el.style.width = "300px";
+      await el.openSaveTemplate("page");
+      await el.updateComplete;
+      const field = el.shadowRoot.querySelector("#templatename");
+      await field.updateComplete;
+      const label = field.shadowRoot.querySelector("label");
+      const lineHeight = parseFloat(getComputedStyle(label).lineHeight);
+      expect(label.getBoundingClientRect().height).to.be.below(
+        lineHeight * 1.5,
+      );
+      const input = field.shadowRoot.querySelector("input");
+      expect(input.getBoundingClientRect().width).to.be.above(100);
+    });
+
     it("offers Include the files it uses only where the backend keeps them, checked", async () => {
       HAXStore.registerTemplateProvider(fakeProvider(["site"]));
       await el.openSaveTemplate("page");
