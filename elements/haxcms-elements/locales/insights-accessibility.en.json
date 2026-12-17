@@ -105,5 +105,7 @@
   "descSet": "Set",
   "wcag22Title": "WCAG 2.2 AA checks",
   "wcagChecksHint": "Checks of the saved pages and site settings",
-  "wcag22Caption": "WCAG 2.2 AA success criteria"
+  "wcag22Caption": "WCAG 2.2 AA success criteria",
+  "fileMissing": "File missing",
+  "fileMissingReason": "The image file was not found at this address. Upload it in Files or fix the address on the page."
 }
