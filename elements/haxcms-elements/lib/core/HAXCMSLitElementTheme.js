@@ -8,7 +8,6 @@ import { ResponsiveUtilityBehaviors } from "@haxtheweb/responsive-utility/lib/re
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
-import { SimpleIconsetStore } from "@haxtheweb/simple-icon/lib/simple-iconset.js";
 import { editableTableDisplayStyles } from "@haxtheweb/editable-table/lib/editable-table-styles.js";
 import { copyToClipboard } from "@haxtheweb/utils/lib/clipboard.js";
 import { whenIdle } from "@haxtheweb/utils/lib/idle.js";
@@ -523,19 +522,12 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
   HAXCMSGlobalStyleSheetContent() {
     return [
       css`
-        .haxcms-copyable::after {
-          display: block;
-          content: "";
-          background-image: url("${unsafeCSS(
-            SimpleIconsetStore.getIcon("icons:link"),
-          )}");
-          background-repeat: no-repeat;
-          float: right;
-          height: 36px;
-          width: 36px;
-        }
-        body.dark-mode .haxcms-copyable::after {
-          filter: invert(1);
+        /* A heading is a click target: a click copies a link to it. The
+           pointer says so. Nothing is drawn or inserted on hover, so the
+           heading never rewraps or changes height under the pointer, and
+           the ::before / ::after that DDD treatments draw with stay theirs. */
+        .haxcms-copyable {
+          cursor: pointer;
         }
         /* A page drawing that is unreadable where it lands (hard-coded dark
            ink with no background of its own, on a dark page) is marked by
@@ -551,11 +543,6 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
           background-color: var(--ddd-theme-default-coalyGray, #262626);
           color: var(--ddd-theme-default-white, #ffffff);
           border-radius: var(--ddd-radius-xs, 4px);
-        }
-        @media (prefers-color-scheme: dark) {
-          .haxcms-copyable::after {
-            filter: invert(1);
-          }
         }
       `,
       editableTableDisplayStyles,
