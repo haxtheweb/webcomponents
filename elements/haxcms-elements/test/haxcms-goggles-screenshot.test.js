@@ -1,0 +1,44 @@
+import { fixture, expect, html } from "@open-wc/testing";
+import { setViewport } from "@web/test-runner-commands";
+import "@haxtheweb/d-d-d/d-d-d.js";
+import {
+  captureViewport,
+  realProperties,
+} from "../lib/core/ui/haxcms-goggles-screenshot.js";
+
+// the goggles' Flag screenshot copies only real style properties into its
+// clone, not DDD's thousand custom properties: the same picture for much
+// less work on the page's only thread (haxtheweb/issues#3542 D18)
+describe("haxcms-goggles screenshot", function () {
+  this.timeout(30000);
+
+  it("copies real properties, never custom ones", async () => {
+    await fixture(html`<d-d-d></d-d-d>`);
+    const computed = globalThis.getComputedStyle(
+      globalThis.document.documentElement,
+    );
+    const props = realProperties(computed);
+    expect(props.length).to.be.above(100);
+    expect(props.some((p) => p.startsWith("--"))).to.equal(false);
+    expect(props).to.include("color");
+    expect(props).to.include("background-color");
+    // the page does have custom properties: they are what is left out
+    expect(computed.length).to.be.above(props.length);
+  });
+
+  it("still draws the screen, colours and all", async () => {
+    await setViewport({ width: 800, height: 600 });
+    await fixture(
+      html`<div
+        style="position: fixed; inset: 0; background-color: rgb(0, 128, 0);"
+      >
+        <p style="color: rgb(255, 255, 255);">Flagged</p>
+      </div>`,
+    );
+    const canvas = await captureViewport({ exclude: [] });
+    expect(canvas.width).to.equal(800);
+    expect(canvas.height).to.equal(600);
+    const [r, g, b] = canvas.getContext("2d").getImageData(400, 500, 1, 1).data;
+    expect([r, g, b]).to.deep.equal([0, 128, 0]);
+  });
+});
