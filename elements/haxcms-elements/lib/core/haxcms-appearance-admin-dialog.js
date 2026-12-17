@@ -13,6 +13,7 @@ import {
   HaxUiAdminControls,
   HaxUiAdminIcons,
 } from "@haxtheweb/hax-body/lib/hax-ui-styles.js";
+import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { SimpleColorsSharedStylesGlobal } from "@haxtheweb/simple-colors-shared-styles/simple-colors-shared-styles.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -176,6 +177,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       ...HaxUiAdminTokens,
       ...HaxUiAdminPrimitives,
       ...HaxUiAdminControls,
+      ...HaxUiAdminSidePanelFields,
       css`
         :host {
           display: block;
@@ -307,15 +309,18 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           line-height: 1.35;
           color: var(--hax-ui-text-muted);
         }
-        /* one row per field: changed marker, then simple-fields with its
-           own label (left) and control (right) */
+        /* one row per field: changed marker, then simple-fields drawn like
+           the editor tray's Configure form (label left, control right);
+           haxtheweb/issues#3542 E4 */
         .fr {
           display: grid;
-          grid-template-columns: 8px minmax(0, 1fr);
+          grid-template-columns: 8px minmax(0, 720px);
           gap: var(--hax-ui-gap-md);
           align-items: start;
-          padding: var(--hax-ui-gap-lg) var(--hax-ui-gap-md);
-          border-bottom: 1px solid var(--hax-ui-line);
+          padding: var(--hax-ui-gap-sm, 4px) var(--hax-ui-gap-md);
+        }
+        .fr simple-fields.hax-ui-side-panel {
+          --hax-ui-field-label-width-compact: 240px;
         }
         .dot {
           display: block;
@@ -538,8 +543,12 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
             overflow: visible;
           }
           .fr {
+            grid-template-columns: 8px minmax(0, 1fr);
             padding-left: 0;
             padding-right: 0;
+          }
+          .fr simple-fields.hax-ui-side-panel {
+            --hax-ui-field-label-width-compact: var(--ddd-spacing-28, 112px);
           }
           .actions {
             padding-bottom: calc(
@@ -1750,6 +1759,8 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           : field.property === "manifest-metadata-theme-designSystem"
             ? this._renderDesignSystemField(field)
             : html`<simple-fields
+                class="hax-ui-side-panel"
+                .disableAutofocus="${true}"
                 data-group="${group.key}"
                 .fields="${this._fieldList(field)}"
                 .value="${this._fieldValue(field)}"

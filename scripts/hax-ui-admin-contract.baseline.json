@@ -109,18 +109,6 @@
       "input": 1
     }
   },
-  "elements/haxcms-elements/lib/core/haxcms-seo-admin-dialog.js": {
-    "raw-field": {
-      "input": 1,
-      "select": 1
-    }
-  },
-  "elements/haxcms-elements/lib/core/haxcms-site-details-dialog.js": {
-    "raw-field": {
-      "input": 1,
-      "select": 1
-    }
-  },
   "elements/haxcms-elements/lib/core/haxcms-site-settings-dashboard.js": {
     "content-type": {
       "--ddd-font-size-m": 1,
@@ -187,9 +175,6 @@
   "elements/haxcms-elements/lib/core/ui/haxcms-editor-settings-dialog-ui.js": {
     "content-type": {
       "--ddd-font-size-xs": 1
-    },
-    "raw-field": {
-      "select": 1
     }
   },
   "elements/haxcms-elements/lib/core/ui/haxcms-site-platform-ui.js": {

@@ -222,11 +222,30 @@ describe("haxcms-seo-admin-dialog state", () => {
     expect(el.shadowRoot.querySelector(".fr .dot")).to.equal(null);
     el._setValue("manifest-metadata-site-domain", "https://new.example");
     await el.updateComplete;
-    const dot = el.shadowRoot.querySelector(
-      'label[for="f-manifest-metadata-site-domain"] .dot',
-    );
+    const row = el.shadowRoot
+      .querySelector(
+        'simple-fields[data-field="manifest-metadata-site-domain"]',
+      )
+      .closest(".fr");
+    const dot = row.querySelector(".dot");
     expect(dot).to.not.equal(null);
-    expect(dot.getAttribute("aria-label")).to.equal("changed");
+    expect(dot.getAttribute("aria-label")).to.contain("changed");
+  });
+
+  it("draws its fields like the editor tray's Configure form", async () => {
+    // haxtheweb/issues#3542 E4
+    const el = await fixture(
+      html`<haxcms-seo-admin-dialog in-shell></haxcms-seo-admin-dialog>`,
+    );
+    el.refreshFromManifest(manifest());
+    await el.updateComplete;
+    const form = el.shadowRoot.querySelector(
+      'simple-fields[data-field="manifest-metadata-site-domain"]',
+    );
+    expect(form.classList.contains("hax-ui-side-panel")).to.equal(true);
+    expect(el.shadowRoot.querySelector("select, input[type=text]")).to.equal(
+      null,
+    );
   });
 
   it("stages typed input and switch taps", async () => {
@@ -235,19 +254,30 @@ describe("haxcms-seo-admin-dialog state", () => {
     );
     el.refreshFromManifest(manifest());
     await el.updateComplete;
-    const input = el.shadowRoot.querySelector(
-      "#f-manifest-metadata-site-domain",
+    const field = (key) =>
+      el.shadowRoot.querySelector(`simple-fields[data-field="${key}"]`);
+    await waitUntil(
+      () =>
+        field("manifest-metadata-site-domain").querySelector(
+          "simple-fields-field",
+        ),
+      "the domain field is drawn",
     );
-    input.value = "https://typed.example";
-    input.dispatchEvent(new Event("input"));
-    el.shadowRoot
-      .querySelector("#f-manifest-metadata-site-settings-private")
-      .click();
-    await el.updateComplete;
-    expect(el.values["manifest-metadata-site-domain"]).to.equal(
-      "https://typed.example",
+    const domain = field("manifest-metadata-site-domain").querySelector(
+      "simple-fields-field",
     );
-    expect(el.values["manifest-metadata-site-settings-private"]).to.equal(true);
+    domain.value = "https://typed.example";
+    const priv = field("manifest-metadata-site-settings-private").querySelector(
+      "simple-fields-field",
+    );
+    priv.value = true;
+    await waitUntil(
+      () =>
+        el.values["manifest-metadata-site-domain"] ===
+          "https://typed.example" &&
+        el.values["manifest-metadata-site-settings-private"] === true,
+      "typed and switched values are staged",
+    );
   });
 });
 
