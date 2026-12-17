@@ -76,6 +76,10 @@ import { applySvgContrast } from "@haxtheweb/utils/lib/svg-contrast.js";
 import "@haxtheweb/replace-tag/replace-tag.js";
 // toggle store darkmode
 function darkToggle(e) {
+  // a saved light / dark choice wins over the device
+  if (readPreference("hax.darkMode", null) !== null) {
+    return;
+  }
   if (e.matches) {
     // dark mode
     store.darkMode = true;
@@ -1545,7 +1549,19 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
         // preview's light / dark switch is for the preview only; never save it
-        if (!store.previewMode && !store.inPreviewFrame) {
+        // following the device is not a saved choice: write only a mode
+        // that differs from the device, or over a choice already saved
+        // (haxtheweb/issues#3542 C12)
+        const deviceDark = !!(
+          globalThis.matchMedia &&
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+        if (
+          !store.previewMode &&
+          !store.inPreviewFrame &&
+          (readPreference("hax.darkMode", null) !== null ||
+            _mobx_val_0 !== deviceDark)
+        ) {
           writePreference("hax.darkMode", _mobx_val_0);
         }
         applySiteColorScheme(_mobx_val_1);

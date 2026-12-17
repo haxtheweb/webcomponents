@@ -72,6 +72,10 @@ import { HaxUiDialogFrame } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 // toggle store darkmode
 function darkToggle(e) {
+  // a saved light / dark choice wins over the device
+  if (readPreference("hax.darkMode", null) !== null) {
+    return;
+  }
   if (e.matches) {
     // dark mode
     store.darkMode = true;
@@ -79,6 +83,14 @@ function darkToggle(e) {
     // light mode
     store.darkMode = false;
   }
+}
+
+/** the device asks for dark */
+function deviceIsDark() {
+  return !!(
+    globalThis.matchMedia &&
+    globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+  );
 }
 
 function soundToggle() {
@@ -1126,7 +1138,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       const _mobx_val_0 = toJS(store.darkMode);
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
-        writePreference("hax.darkMode", _mobx_val_0);
+        // following the device is not a saved choice: only a mode that
+        // differs from the device, or a choice already saved, is written,
+        // so Saved on this browser lists dark mode only once the person
+        // picked it (haxtheweb/issues#3542 C12)
+        if (
+          readPreference("hax.darkMode", null) !== null ||
+          _mobx_val_0 !== deviceIsDark()
+        ) {
+          writePreference("hax.darkMode", _mobx_val_0);
+        }
         requestAnimationFrame(() => {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");
@@ -2650,13 +2671,23 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
 
   _getSystemSettingsInvokedBy() {
     if (this.shadowRoot) {
+      // focus goes back to the user menu button, as My Settings does: the
+      // System Settings item sits in the menu, which is closed by then, so
+      // focus on it fell to the page body (haxtheweb/issues#3542 C8)
+      const toggle = this.shadowRoot.querySelector("#tbchar");
+      const button =
+        toggle && toggle.shadowRoot
+          ? toggle.shadowRoot.querySelector("button")
+          : null;
+      if (button) {
+        return button;
+      }
+      if (toggle) {
+        return toggle;
+      }
       const trigger = this.shadowRoot.querySelector("#systemsettingsbutton");
       if (trigger) {
         return trigger;
-      }
-      const fallback = this.shadowRoot.querySelector("#tbchar");
-      if (fallback) {
-        return fallback;
       }
     }
     return null;
