@@ -738,8 +738,13 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         li.add-row:hover .plus {
           display: grid;
         }
-        /* the level's corner line closes it; the dot and words wait for hover */
+        /* the dot, the words and the level's corner wait for hover (or a
+           drop highlight), so an idle level ends at its last page */
         li.add-row .leaf {
+          visibility: hidden;
+        }
+        li.add-row:not(:hover) .ln.top:not(.hl),
+        li.add-row:not(:hover) .ln.tick:not(.hl) {
           visibility: hidden;
         }
         li.add-row:hover .ln.top,
@@ -2147,12 +2152,17 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       entries.push({ kind: "add", depth: 0, parentId: null, anc: [] });
     }
     // which columns continue below each entry: a later entry sits at that
-    // depth before anything shallower closes the column
+    // depth before anything shallower closes the column. An add row shows
+    // nothing until it is hovered, so it carries no line on from the
+    // level's last page: that read as a stray line under the last child
+    // (haxtheweb/issues#3542 D10)
     const flag = [];
     for (let k = entries.length - 1; k >= 0; k--) {
       const D = entries[k].depth;
       entries[k].cont = flag.slice(0, D + 1);
-      flag[D] = true;
+      if (entries[k].kind !== "add") {
+        flag[D] = true;
+      }
       for (let d = D + 1; d < flag.length; d++) {
         flag[d] = false;
       }
@@ -2844,7 +2854,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
                 key-shortcuts="${shortcut ? shortcut.aria : nothing}"
                 ?disabled="${
                   (m.lockable !== false && locked) ||
-                  (m.value === "add-child" && this._atDeepestLevel(item.id))
+                  (m.value === "add-child" && this._atDeepestLevel(item.id)) ||
+                  (["up", "down", "in", "out"].includes(m.value) &&
+                    this._moveDoesNothing(index, m.value))
                 }"
                 icon="${pick(m.icon)}"
                 label="${this.t[pick(m.label)]}"
@@ -3768,6 +3780,42 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       level.forEach((childId) => seen.add(childId));
     }
     return height;
+  }
+
+  /**
+   * Whether moving the page at index (up, down, in, out) can change
+   * nothing where it is: first or last of its level, no page above it at
+   * its level to go inside, already at the top level. Reads only; it
+   * mirrors the checks itemOp makes, so the menu can disable an entry
+   * that would only say why it did nothing (haxtheweb/issues#3542 D10).
+   * Refusals with their own reason (too deep, into a page being deleted)
+   * stay enabled so pressing them still says why.
+   */
+  _moveDoesNothing(index, action) {
+    const items = this.items || [];
+    const item = items[index];
+    if (!item) return true;
+    const key = parentKey(item.parent);
+    switch (action) {
+      case "up":
+      case "down": {
+        const siblings = items
+          .filter((thing) => parentKey(thing.parent) === key)
+          .sort((a, b) => (a.order < b.order ? -1 : a.order > b.order ? 1 : 0));
+        const at = siblings.findIndex((thing) => thing.id === item.id);
+        return action === "up" ? at <= 0 : at === siblings.length - 1;
+      }
+      case "in": {
+        for (let i = index - 1; i >= 0; i--) {
+          if (items[i].id === item.parent) return true;
+          if (parentKey(items[i].parent) === key) return false;
+        }
+        return true;
+      }
+      case "out":
+        return key === null;
+    }
+    return false;
   }
 
   // whether a page sits at the last level the outline allows (no sub-pages)

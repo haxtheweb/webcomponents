@@ -131,16 +131,25 @@ describe("outline-designer page actions menu", () => {
     expect(element.liveRegionText).to.equal("Page Two moved out a level");
   });
 
-  it("says why a move from the menu is not possible", async () => {
-    await choose("p1", "up");
+  // a move that can do nothing is disabled in the menu
+  // (haxtheweb/issues#3542 D10); the same move from the keyboard still
+  // says why
+  it("disables a move from the menu that is not possible; the keyboard says why", async () => {
+    await element._menuReady(pageLi(element, "p1"));
+    expect(menuItem("p1", "up").hasAttribute("disabled")).to.equal(true);
+    expect(menuItem("p1", "out").hasAttribute("disabled")).to.equal(true);
+    await element._menuReady(pageLi(element, "c1"));
+    expect(menuItem("c1", "in").hasAttribute("disabled")).to.equal(true);
+    const index = (id) => element.items.findIndex((i) => i.id === id);
+    await element._moveByKeyboard(index("p1"), "up");
     expect(element.liveRegionText).to.equal(
       "Page One is already first in its group.",
     );
-    await choose("p1", "out");
+    await element._moveByKeyboard(index("p1"), "out");
     expect(element.liveRegionText).to.equal(
       "Page One is already at the top level.",
     );
-    await choose("c1", "in");
+    await element._moveByKeyboard(index("c1"), "in");
     expect(element.liveRegionText).to.equal(
       "There is no page above Child One at its level to put it inside.",
     );
@@ -214,10 +223,12 @@ describe("outline-designer page actions menu", () => {
     await choose("p2", "lock");
     expect(item(element, "p2").metadata.locked).to.equal(true);
     expect(menuItem("p2", "lock").getAttribute("label")).to.equal("Unlock");
-    // a lock keeps title and content, not place (haxtheweb/issues#3466)
-    ["up", "down", "in", "out"].forEach((value) => {
+    // a lock keeps title and content, not place (haxtheweb/issues#3466);
+    // Outdent is off only because p2 is already at the top level (#3542 D10)
+    ["up", "down", "in"].forEach((value) => {
       expect(menuItem("p2", value).hasAttribute("disabled")).to.equal(false);
     });
+    expect(menuItem("p2", "out").hasAttribute("disabled")).to.equal(true);
     [
       "edit-title",
       "add",
