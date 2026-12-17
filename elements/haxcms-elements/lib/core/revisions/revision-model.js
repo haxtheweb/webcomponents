@@ -166,7 +166,7 @@ export function readableSummary(summary) {
 
 /** a page id as backends put it in a commit subject: "(item-…)" or a UUID */
 const SUBJECT_ID =
-  /\s*\((item-[A-Za-z0-9_-]+|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\)/i;
+  / ?\((item-[A-Za-z0-9_-]+|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\)/i;
 
 /**
  * The page a commit subject names, as {id, title}: "Page deleted: The
@@ -192,9 +192,9 @@ export function summarySubject(summary) {
  * @returns {string}
  */
 export function displaySummary(summary) {
-  return readableSummary(summary)
+  return readableSummary(String(summary || "").replace(/\s+/g, " "))
     .replace(new RegExp(SUBJECT_ID.source, "gi"), "")
-    .replace(/\s+from\s+[0-9a-f]{7,40}(?=$|[\s:.,])/gi, "")
+    .replace(/ from [0-9a-f]{7,40}(?=$|[\s:.,])/gi, "")
     .replace(/^([A-Za-z][A-Za-z ]{1,40}):(?=\S)/, "$1: ")
     .replace(/\s+/g, " ")
     .trim();
