@@ -642,7 +642,12 @@ describe("hax-network-bar", () => {
       }
       expect(o.value.method).to.equal("goggles");
       expect(o.value.args[0]).to.be.oneOf(["flag", "translate"]);
+      // the path is read out as a breadcrumb: no jargon (#3542 D14)
+      expect(o.path).to.not.match(/a11y/i);
     });
+    expect(opts.map((o) => o.path)).to.include(
+      "Community/report-an-accessibility-issue",
+    );
   });
 
   it("gives Merlin the network's places and install commands, and lets the page add its own", async () => {

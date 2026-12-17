@@ -1652,7 +1652,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
               center
               role="dialog"
               part="dialog"
-              aria-label="${this.t.superDaemon}"
+              aria-label="${this.t.merlin}"
               aria-modal="true"
               ?open="${this.opened}"
               @open="${this.open}"

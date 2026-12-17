@@ -541,7 +541,7 @@ describe("page-break rendering", () => {
     const labels = Array.from(menu.querySelectorAll("simple-toolbar-button"))
       .filter((b) => b.hasAttribute("hidden"))
       .map((b) => b.getAttribute("label"));
-    expect(labels.includes("Edit Media")).to.equal(true);
+    expect(labels.includes("Edit media")).to.equal(true);
     expect(labels.includes("Page report")).to.equal(true);
     expect(labels.includes("Delete")).to.equal(true);
     expect(labels.includes("Edit page")).to.equal(false);
