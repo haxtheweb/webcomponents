@@ -8,6 +8,10 @@ import {
   TEXTURE_STRENGTH_MAX,
 } from "../lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { clearPreference } from "@haxtheweb/utils/lib/user-preferences.js";
+import { chromeContrastProblems } from "./reading-chrome-contrast.js";
+// menus load when they come into view: load them now
+import "@haxtheweb/replace-tag/replace-tag.js";
+import "../lib/ui-components/navigation/site-menu.js";
 import "@haxtheweb/clean-one/clean-one.js";
 import "@haxtheweb/learn-two-theme/learn-two-theme.js";
 import "@haxtheweb/bootstrap-theme/bootstrap-theme.js";
@@ -30,7 +34,10 @@ import "@haxtheweb/webawesome-theme/webawesome-theme.js";
  * Every theme that offers Text settings keeps AA text contrast, the Text
  * button included, for every page colour, at full dimming with the
  * strongest texture, with the site light or dark and the system light or
- * dark (the system can be dark while the site is light).
+ * dark (the system can be dark while the site is light), wide and on a
+ * phone. That covers what the theme draws itself as well as the page: its
+ * page title, menu, breadcrumb, previous / next, top bar and tray
+ * (haxtheweb/issues#3542 I2).
  */
 const THEMES = [
   "clean-one",
@@ -69,6 +76,31 @@ const CASES = [
   { name: "light page on a dark site", page: "light", site: "dark" },
   { name: "sepia on a dark site", page: "sepia", site: "dark" },
 ];
+// a site with a page inside a page, so the title, menu and breadcrumb draw
+const SITE = {
+  id: "reading-matrix",
+  title: "Reading Site",
+  metadata: {
+    site: { name: "reading-matrix", lang: "en" },
+    platform: {},
+    theme: { variables: {}, regions: {} },
+  },
+  items: [
+    ["p1", "Parent page", "parent", null, 0],
+    ["p2", "Child page", "parent/child", "p1", 0],
+    ["p3", "Another page", "another", null, 1],
+  ].map(([id, title, slug, parent, order]) => ({
+    id,
+    title,
+    slug,
+    location: `pages/${id}/index.html`,
+    order,
+    parent,
+    indent: parent ? 1 : 0,
+    metadata: { published: true },
+  })),
+};
+const WIDTHS = [1280, 390];
 const KEYS = Object.keys(READING_DEFAULTS).map((k) => `reading.${k}`);
 const forget = () => KEYS.forEach((k) => clearPreference(k));
 const nextFrame = () =>
@@ -139,15 +171,20 @@ async function contrastProblems(el) {
 describe("Text settings keep AA in every theme that offers them", function () {
   this.timeout(120000);
   const savedDark = store.darkMode;
+  const savedSite = { manifest: store.manifest, activeId: store.activeId };
   let stopScheme;
   before(async () => {
     await setViewport({ width: 1280, height: 800 });
+    store.manifest = SITE;
+    store.activeId = "p2";
     // what haxcms-site-builder does on a real page
     stopScheme = autorun(() => applySiteColorScheme(store.darkMode));
   });
   after(async () => {
     forget();
     store.darkMode = savedDark;
+    store.manifest = savedSite.manifest;
+    store.activeId = savedSite.activeId;
     stopScheme();
     globalThis.document.body.classList.remove("dark-mode", "light-mode");
     await emulateMedia({
@@ -174,17 +211,40 @@ describe("Text settings keep AA in every theme that offers them", function () {
         () => theme.shadowRoot?.querySelector(".reading-settings-btn"),
         `${tag} has no Text settings button`,
       );
+      await waitUntil(
+        () => !theme.shadowRoot.querySelector("replace-tag"),
+        `${tag}'s menu never loaded`,
+        { timeout: 5000 },
+      );
       const problems = [];
-      for (const os of ["dark", "light"]) {
-        // reduced motion: colours are read where they land, not mid-fade
-        await emulateMedia({ colorScheme: os, reducedMotion: "reduce" });
-        for (const c of CASES) {
-          await apply(theme, c);
-          (await contrastProblems(theme)).forEach((p) =>
-            problems.push(`[system ${os}, ${c.name}] ${p}`),
-          );
+      const seen = [];
+      for (const width of WIDTHS) {
+        await setViewport({ width, height: 800 });
+        // the menu shows, where the theme has one to open
+        if ("menuOpen" in theme) {
+          theme.menuOpen = true;
+          await theme.updateComplete;
+        }
+        for (const os of ["dark", "light"]) {
+          // reduced motion: colours are read where they land, not mid-fade
+          await emulateMedia({ colorScheme: os, reducedMotion: "reduce" });
+          for (const c of CASES) {
+            await apply(theme, c);
+            const at = `[${width}px, system ${os}, ${c.name}]`;
+            (await contrastProblems(theme)).forEach((p) =>
+              problems.push(`${at} ${p}`),
+            );
+            chromeContrastProblems(theme, seen).forEach((p) =>
+              problems.push(`${at} ${p}`),
+            );
+          }
         }
       }
+      await setViewport({ width: 1280, height: 800 });
+      // it looked at the theme's own title and menu
+      ["Child page", "Another page"].forEach((text) =>
+        expect(seen, `${tag} drew "${text}"`).to.include(text),
+      );
       forget();
       store.darkMode = false;
       expect(problems, problems.join("\n")).to.deep.equal([]);
