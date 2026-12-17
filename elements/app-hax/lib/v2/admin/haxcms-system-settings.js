@@ -520,6 +520,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    if (!this.__boundEscapeKeydown) {
+      this.__boundEscapeKeydown = this._onEscapeKeydown.bind(this);
+      this.addEventListener("keydown", this.__boundEscapeKeydown);
+    }
     // once: the modal moving the dialog into place connects it again, and
     // a panel the route already opened has asked for its data
     // (haxtheweb/issues#3542 H2)
@@ -4053,6 +4057,54 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     } else if (next) {
       this._openPanel(next);
     }
+  }
+
+  /**
+   * Escape closes System Settings as Site Settings does: through the
+   * unsaved-changes prompt, unless something inside used it first (a
+   * field, a search box, an open menu or popup, the leave prompt). The
+   * dialog is opened as a modal, which turns off the dialog's own Escape.
+   * @param {KeyboardEvent} e
+   */
+  _onEscapeKeydown(e) {
+    if (!e || e.key !== "Escape" || e.defaultPrevented || this._pendingPanel) {
+      return;
+    }
+    const path = e.composedPath ? e.composedPath() : [];
+    for (const el of path) {
+      if (el === this) {
+        break;
+      }
+      if (!el || el.nodeType !== 1) {
+        continue;
+      }
+      const type = (el.getAttribute("type") || "").toLowerCase();
+      if (
+        (el.tagName === "INPUT" && type === "search") ||
+        el.tagName === "SELECT" ||
+        el.tagName === "TEXTAREA" ||
+        el.isContentEditable ||
+        (el.getAttribute("aria-expanded") === "true" &&
+          el.hasAttribute("aria-haspopup") &&
+          el.getAttribute("aria-haspopup") !== "false") ||
+        ["combobox", "menu", "listbox", "dialog", "alertdialog"].includes(
+          el.getAttribute("role"),
+        )
+      ) {
+        return;
+      }
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    this.requestLeave(() => {
+      globalThis.dispatchEvent(
+        new CustomEvent("simple-modal-hide", {
+          bubbles: true,
+          cancelable: true,
+          detail: {},
+        }),
+      );
+    });
   }
 
   _onLeaveKeydown(e) {
