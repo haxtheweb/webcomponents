@@ -791,6 +791,27 @@ describe("insights-analyzer: metadata", () => {
     expect(r.metadata.kpis.readableWithoutJs).to.equal(true);
   });
 
+  // haxtheweb/issues#3546: a blank page as the home page was reported as
+  // "Lesson text needs JavaScript to read"
+  it("does not fail the no-JS check on a page that has no text", async () => {
+    const extras = await loadExtras("syllabus");
+    const pages = site.pages.map((p) =>
+      p.item.id === "syllabus" ? { item: p.item, html: "" } : p,
+    );
+    const r = analyzeSite(
+      pages,
+      site.manifest,
+      spec,
+      Object.assign({ extras }, RESULT_OPTIONS),
+    );
+    const check = r.metadata.checks.find((c) => c.code === "noJs");
+    expect(check.state).to.equal("notChecked");
+    expect(r.metadata.kpis.readableWithoutJs).to.equal(null);
+    expect(r.overview.findings.some((f) => f.code === "needsJs")).to.equal(
+      false,
+    );
+  });
+
   it("marks public-file checks not checked without loader extras", () => {
     const r = analyzeSite(site.pages, site.manifest, spec, RESULT_OPTIONS);
     const states = r.metadata.checks

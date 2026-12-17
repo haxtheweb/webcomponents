@@ -2619,8 +2619,19 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     // (haxtheweb/issues#3542 G2)
     const served = lettersOnly(decodeEntities(plain));
     const wanted = lettersOnly(sample);
-    readableWithoutJs = wanted !== "" && served.indexOf(wanted) !== -1;
-    if (readableWithoutJs) {
+    // a page with no text has nothing to look for: that is not known,
+    // which is different from the text being missing (an empty home page
+    // was reported as needing JavaScript, haxtheweb/issues#3546)
+    readableWithoutJs = wanted === "" ? null : served.indexOf(wanted) !== -1;
+    if (readableWithoutJs === null) {
+      K(
+        "noJs",
+        "notChecked",
+        "Readable without JavaScript",
+        "The page that was fetched has no text to look for.",
+        { url: noJs.url },
+      );
+    } else if (readableWithoutJs) {
       K(
         "noJs",
         "passes",
