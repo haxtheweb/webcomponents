@@ -13,6 +13,7 @@ import { toJS } from "mobx";
 // the context element's this.t (haxcms-site-editor-ui, haxcms namespace)
 const EDIT_ICON_T = {
   noActivePageFound: "No active page found",
+  noIconRemove: "No icon (remove the page icon)",
   noIconsFoundFor: 'No icons found for "{search}"',
   noIconsAvailable: "No icons available",
   showingIconsTypeToSearch: "Showing {shown} of {total} icons - type to search",
@@ -62,6 +63,46 @@ export const createEditIconProgram = (context) => {
       ? allIcons.filter((icon) => icon.toLowerCase().includes(searchTerm))
       : allIcons.slice(0, 50);
 
+    // "No icon" comes first, on a page that has an icon, when nothing is
+    // typed or the search starts one of removeWords; it saves setIcon with an empty icon, which both
+    // backends treat as removing the page's icon
+    const hasIcon =
+      activeItem.metadata &&
+      typeof activeItem.metadata.icon === "string" &&
+      activeItem.metadata.icon !== "";
+    const removeWords = ["no icon", "none", "remove", "clear"];
+    const term = searchTerm.trim();
+    if (
+      hasIcon &&
+      (!term || removeWords.some((word) => word.startsWith(term)))
+    ) {
+      results.push({
+        title: _t(context, "noIconRemove"),
+        icon: "icons:block",
+        tags: ["icon", "remove"],
+        value: {
+          target: globalThis,
+          method: "dispatchEvent",
+          args: [
+            new CustomEvent("haxcms-save-node-details", {
+              bubbles: true,
+              composed: true,
+              cancelable: true,
+              detail: {
+                id: activeItem.id,
+                idOrSlug: activeItem.id,
+                operation: "setIcon",
+                icon: "",
+              },
+            }),
+          ],
+        },
+        eventName: "super-daemon-element-method",
+        path: "CMS/edit/icon/none",
+      });
+    }
+    const removeCount = results.length;
+
     filteredIcons.forEach((icon) => {
       const friendlyName = icon
         .replace(/^.*:/, "")
@@ -94,8 +135,9 @@ export const createEditIconProgram = (context) => {
       });
     });
 
-    if (results.length === 0) {
+    if (results.length === removeCount && filteredIcons.length === 0) {
       return [
+        ...results,
         {
           title: searchTerm
             ? _t(context, "noIconsFoundFor").replace(
