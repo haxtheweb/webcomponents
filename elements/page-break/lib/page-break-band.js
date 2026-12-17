@@ -332,6 +332,11 @@ export const PageBreakBandStyles = css`
     }
   }
   .pd-legend {
+    /* the frame lets clicks through; its legend says "click to edit", so
+       it takes them, and like the band they select the page details
+       (haxtheweb/issues#3542 D6) */
+    pointer-events: auto;
+    cursor: pointer;
     position: absolute;
     left: var(--ddd-spacing-3);
     top: 0;
