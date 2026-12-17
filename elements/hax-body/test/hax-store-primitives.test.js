@@ -875,6 +875,20 @@ describe("hax-store primitives + registration wiring", () => {
       expect(content).to.not.contain('title="null"');
     });
 
+    // haxtheweb/issues#3546: a block that scrolled into view read as an
+    // edit, so Cancel asked to discard changes nobody made
+    it("leaves scrolled-into-view state out of the content and on the block", async () => {
+      const div = globalThis.document.createElement("div");
+      div.setAttribute("element-visible", "");
+      div.setAttribute("data-kept", "yes");
+      div.textContent = "x";
+      const content = await HAXStore.nodeToContent(div);
+      expect(content).to.not.contain("element-visible");
+      expect(content).to.contain('data-kept="yes"');
+      // the block on the page keeps it: only what is exported changes
+      expect(div.hasAttribute("element-visible")).to.equal(true);
+    });
+
     it("keeps a page-break title that is the text null", async () => {
       const pb = globalThis.document.createElement("page-break");
       pb.setAttribute("title", "null");

@@ -4475,6 +4475,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * allowed it falls back to the settings launcher, as before.
    */
   _siteHomeTap(e) {
+    // the click wins over a hover that has not opened the menu yet
+    clearTimeout(this.__menuHoverTimers.site);
     this.siteMenuOpen = false;
     this._openSiteHome(e);
   }
@@ -4511,6 +4513,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   _siteMenuItemTap(e) {
     const route =
       e && e.currentTarget ? e.currentTarget.getAttribute("data-route") : null;
+    clearTimeout(this.__menuHoverTimers.site);
     this.siteMenuOpen = false;
     if (route && this._adminRouteAllowed(route)) {
       this._siteAdminGuard(() => {
@@ -4587,16 +4590,25 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     }
     // a dialog is open: passing over the bar does not drop a menu over it
     // (a click still opens it; haxtheweb/issues#3542 E3)
-    const modal =
-      globalThis.SimpleModal && globalThis.SimpleModal.requestAvailability
-        ? globalThis.SimpleModal.requestAvailability()
-        : null;
-    if (this.adminDocked || (modal && modal.opened)) {
+    const dialogOpen = () => {
+      const modal =
+        globalThis.SimpleModal && globalThis.SimpleModal.requestAvailability
+          ? globalThis.SimpleModal.requestAvailability()
+          : null;
+      return !!(this.adminDocked || (modal && modal.opened));
+    };
+    if (dialogOpen()) {
       return;
     }
     const which = e.currentTarget.getAttribute("data-menu");
     clearTimeout(this.__menuHoverTimers[which]);
     this.__menuHoverTimers[which] = setTimeout(() => {
+      // a click that landed before this ran may have opened a dialog:
+      // the menu does not then open over it and take its clicks
+      // (haxtheweb/issues#3546)
+      if (dialogOpen()) {
+        return;
+      }
       if (which === "site") {
         this.siteMenuOpen = true;
         this.userMenuOpen = false;
@@ -11675,7 +11687,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       store.toast(this.t.templatesUnavailable, 3000, { hat: "error" });
       return;
     }
-    if (store.editMode === false) {
+    const entering = store.editMode === false;
+    if (entering) {
       store.editMode = true;
     }
     // edit mode brings the page into HAX and the tray; wait for both
@@ -11684,11 +11697,29 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       HAXStore.activeHaxBody &&
       HAXStore.haxTray &&
       HAXStore.haxTray.shadowRoot;
+    const frame = () =>
+      new Promise((resolve) => requestAnimationFrame(resolve));
     for (let tries = 0; tries < 120 && !ready(); tries++) {
-      await new Promise((resolve) => requestAnimationFrame(resolve));
+      await frame();
     }
     if (!ready()) {
       return;
+    }
+    // starting to edit ends with the page handing the tray to Configure
+    // (or Blocks, with nothing selected). Let that finish first, or it
+    // lands after the outline opens and hides the form behind the tab the
+    // tray was last on (haxtheweb/issues#3546)
+    if (entering) {
+      const state = HAXStore.activeHaxBody._contentState;
+      let started = false;
+      for (let tries = 0; state && tries < 240; tries++) {
+        if (state.getState("editModeTransitioning")) {
+          started = true;
+        } else if (started || tries > 30) {
+          break;
+        }
+        await frame();
+      }
     }
     const tray = HAXStore.haxTray;
     tray.collapsed = false;
