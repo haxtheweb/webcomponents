@@ -88,9 +88,52 @@ describe("app-hax-whats-new (haxtheweb/issues#3172)", () => {
     expect(el.index).to.equal(2);
     const done = footer(el).pop();
     expect(done.textContent).to.contain("Done");
+    // Done marks the release welcome read (haxtheweb/issues#3542 C7)
+    let read = 0;
+    const heard = () => read++;
+    globalThis.addEventListener("app-hax-whats-new-read", heard);
     done.click();
     await el.updateComplete;
+    globalThis.removeEventListener("app-hax-whats-new-read", heard);
     expect(el.open).to.equal(false);
+    expect(read).to.equal(1);
+  });
+
+  // the owner's call: closing What's New any way marks it read
+  // (haxtheweb/issues#3542 C7)
+  const readsWhenClosed = async (how, mode = "whatsNew") => {
+    const el = await dialog();
+    if (mode === "tips") {
+      await el.openTips();
+    } else {
+      await el.openWhatsNew("c");
+    }
+    await el.updateComplete;
+    let read = 0;
+    const heard = () => read++;
+    globalThis.addEventListener("app-hax-whats-new-read", heard);
+    if (how === "x") {
+      q(el, ".hax-ui-dialog-close").click();
+    } else {
+      // web-dialog fires close when Escape dismisses it
+      q(el, "web-dialog").dispatchEvent(new CustomEvent("close"));
+    }
+    await el.updateComplete;
+    globalThis.removeEventListener("app-hax-whats-new-read", heard);
+    expect(el.open).to.equal(false);
+    return read;
+  };
+
+  it("closing with X marks it read once", async () => {
+    expect(await readsWhenClosed("x")).to.equal(1);
+  });
+
+  it("closing with Escape marks it read once", async () => {
+    expect(await readsWhenClosed("escape")).to.equal(1);
+  });
+
+  it("closing tips does not mark What's New read", async () => {
+    expect(await readsWhenClosed("x", "tips")).to.equal(0);
   });
 
   it("keeps every step the same size, with or without a picture", async () => {

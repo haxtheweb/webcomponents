@@ -93,6 +93,19 @@ export const HaxcmsAdminPanelStyles = css`
     padding: var(--hax-ui-gap-lg) var(--hax-ui-gap-md);
     border-bottom: 1px solid var(--hax-ui-line);
   }
+  /* a field drawn like the editor tray's Configure form (simple-fields,
+     hax-ui-side-panel): the changed dot, then the field's own label, (i)
+     and control in one row; the field draws its own divider */
+  .fr.fs {
+    grid-template-columns: 8px minmax(0, 720px);
+    gap: var(--hax-ui-gap-md);
+    align-items: center;
+    padding: 0 var(--hax-ui-gap-md);
+    border-bottom: none;
+  }
+  .fr.fs simple-fields.hax-ui-side-panel {
+    --hax-ui-field-label-width-compact: 240px;
+  }
   .lab {
     display: flex;
     align-items: center;
@@ -121,6 +134,12 @@ export const HaxcmsAdminPanelStyles = css`
     .fr {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--hax-ui-gap-md);
+    }
+    .fr.fs {
+      grid-template-columns: 8px minmax(0, 1fr);
+    }
+    .fr.fs simple-fields.hax-ui-side-panel {
+      --hax-ui-field-label-width-compact: var(--ddd-spacing-28, 112px);
     }
   }
   @media (prefers-reduced-motion: reduce) {

@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { HaxcmsAdminPanelStyles } from "./admin/HaxcmsAdminPanelStyles.js";
+import { renderAdminSchemaField } from "./admin/haxcms-admin-schema-field.js";
 import { HaxcmsAdminFieldsMixin } from "./admin/HaxcmsAdminSectionMixin.js";
 import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -19,6 +20,7 @@ import {
   HaxUiAdminStyles,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import "./haxcms-language-picker.js";
@@ -163,6 +165,7 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     return [
       super.styles,
       ...HaxUiAdminStyles,
+      ...HaxUiAdminSidePanelFields,
       HaxcmsAdminPanelStyles,
       css`
         /* the row draws the visible label (label-hidden keeps it as the
@@ -189,6 +192,44 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
             40px
           );
           --hax-upload-field-info-height: var(--hax-ui-row-height);
+        }
+        /* favicon and language: the tray's row shape around their own
+           controls */
+        .fs-custom {
+          display: grid;
+          grid-template-columns: 240px minmax(0, 1fr);
+          gap: var(--hax-ui-gap-md);
+          align-items: center;
+          min-height: var(--hax-ui-row-height);
+          padding: calc((var(--hax-ui-gap-lg) + 1px) / 2) var(--hax-ui-gap-lg);
+          border-bottom: 1px solid var(--hax-ui-line);
+          font-family: var(--ddd-font-primary, sans-serif);
+        }
+        .fs-custom .fs-label {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          min-width: 0;
+        }
+        .fs-custom .lab {
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: 700;
+          line-height: 1.2;
+          color: var(--hax-ui-text);
+        }
+        .fs-custom .help {
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
+        }
+        @media (max-width: 767px) {
+          .fs-custom {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+        /* Normalize slugs sits under the Pathauto switch */
+        .fs-field .normalize {
+          margin: var(--hax-ui-gap-md) 0 var(--hax-ui-gap-md)
+            var(--hax-ui-gap-lg);
         }
         .swrow {
           display: flex;
@@ -813,80 +854,19 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     </div>`;
   }
 
-  _renderSelectOptions(field, value) {
-    const options = field.options || {};
-    const keys = Object.keys(options);
-    const current = String(value || "");
-    // keep a value the list does not know visible instead of showing the
-    // first option as if it were chosen
-    if (current !== "" && keys.indexOf(current) === -1) {
-      keys.unshift(current);
-    }
-    return keys.map(
-      (key) =>
-        html`<option value="${key}" ?selected="${current === key}">
-          ${
-            Object.prototype.hasOwnProperty.call(options, key)
-              ? options[key]
-              : key
-          }
-        </option>`,
-    );
-  }
-
   _renderField(field) {
     const key = field.property;
     const id = `f-${key}`;
     const value = this.values[key];
     switch (field.inputMethod) {
       case "select":
-        return html`<div class="fr">
-          ${this._renderLabel(field, id)}
-          <select
-            class="hax-ui-select"
-            id="${id}"
-            name="${key}"
-            aria-describedby="${id}-help"
-            @change="${(e) => this._setValue(key, e.target.value)}"
-          >
-            ${this._renderSelectOptions(field, value)}
-          </select>
-        </div>`;
       case "boolean":
-        return html`<div class="fr">
-          ${this._renderLabel(field, id)}
-          <div class="swrow">
-            <button
-              type="button"
-              class="hax-ui-switch"
-              id="${id}"
-              name="${key}"
-              role="switch"
-              aria-checked="${value ? "true" : "false"}"
-              aria-labelledby="${id}-label"
-              aria-describedby="${id}-help"
-              ?disabled="${!!field.locked}"
-              @click="${() => this._setValue(key, !value)}"
-            ></button>
-            <span aria-hidden="true">${value ? this.t.on : this.t.off}</span>
-            ${
-              key === "manifest-metadata-site-settings-pathauto"
-                ? html`<span class="spacer"></span
-                    ><button
-                      type="button"
-                      class="hax-ui-btn normalize"
-                      @click="${this._normalizeSlugsTap}"
-                    >
-                      ${this.t.normalizeSlugs}
-                    </button>`
-                : nothing
-            }
-          </div>
-        </div>`;
+        return this._renderSchemaRow(field, value);
       case "haxupload":
-        return html`<div class="fr">
-          ${this._renderLabel(field, id, false)}
-          <hax-upload-field
+        return this._renderCustomRow(
+          field,
+          id,
+          html`<hax-upload-field
             id="${id}"
             name="${key}"
             label="${field.title}"
@@ -903,12 +883,13 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
                   ? e.detail.value
                   : "",
               )}"
-          ></hax-upload-field>
-        </div>`;
+          ></hax-upload-field>`,
+        );
       case "haxcms-language-picker":
-        return html`<div class="fr">
-          ${this._renderLabel(field, id, false)}
-          <haxcms-language-picker
+        return this._renderCustomRow(
+          field,
+          id,
+          html`<haxcms-language-picker
             id="${id}"
             name="${key}"
             label="${field.title}"
@@ -922,22 +903,81 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
                   ? e.detail.value
                   : "",
               )}"
-          ></haxcms-language-picker>
-        </div>`;
+          ></haxcms-language-picker>`,
+        );
       default:
-        return html`<div class="fr">
-          ${this._renderLabel(field, id)}
-          <input
-            type="text"
-            class="hax-ui-input"
-            id="${id}"
-            name="${key}"
-            .value="${value || ""}"
-            aria-describedby="${id}-help"
-            @input="${(e) => this._setValue(key, e.target.value)}"
-          />
-        </div>`;
+        return this._renderSchemaRow(field, value);
     }
+  }
+
+  /**
+   * A field whose control simple-fields does not draw (favicon upload,
+   * language picker), laid out like the tray's Configure rows: bold label
+   * column, control on the right, the same divider
+   */
+  _renderCustomRow(field, id, control) {
+    const changed = this._isChanged(field.property);
+    return html`<div class="fr fs" ?data-changed="${changed}">
+      ${
+        changed
+          ? html`<span
+              class="dot"
+              role="img"
+              aria-label="${this.t.changed}: ${field.title}"
+            ></span>`
+          : html`<span></span>`
+      }
+      <div class="fs-custom">
+        <div class="fs-label">
+          <span class="lab" id="${id}-label">${field.title}</span>
+          <span class="help" id="${id}-help">${field.description}</span>
+        </div>
+        <div class="fs-control">${control}</div>
+      </div>
+    </div>`;
+  }
+
+  /**
+   * A field drawn like the editor tray's Configure form (simple-fields,
+   * hax-ui-side-panel): haxtheweb/issues#3542 E4. Pathauto keeps its
+   * Normalize slugs button after the switch.
+   */
+  _renderSchemaRow(field, value) {
+    const key = field.property;
+    const changed = this._isChanged(key);
+    return html`<div class="fr fs" ?data-changed="${changed}">
+      ${
+        changed
+          ? html`<span
+              class="dot"
+              role="img"
+              aria-label="${this.t.changed}: ${field.title}"
+            ></span>`
+          : html`<span></span>`
+      }
+      <div class="fs-field">
+        ${renderAdminSchemaField(
+          this,
+          Object.assign({}, field, {
+            disabled: !!field.locked || field.disabled,
+          }),
+          value,
+          (prop, next) => this._setValue(prop, next),
+          changed,
+        )}
+        ${
+          key === "manifest-metadata-site-settings-pathauto"
+            ? html`<button
+                type="button"
+                class="hax-ui-btn normalize"
+                @click="${this._normalizeSlugsTap}"
+              >
+                ${this.t.normalizeSlugs}
+              </button>`
+            : nothing
+        }
+      </div>
+    </div>`;
   }
 
   _groupChanged(group) {

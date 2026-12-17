@@ -207,6 +207,8 @@ export const PrintBranchMixin = function (SuperClass) {
       }
       this.__printBranchLoading = false;
     }
+    /** Print site: a stack of pages, so it isn't mistaken for Print page's
+     * printer beside it (haxtheweb/issues#3542 I9) */
     PrintSiteButton(position = "auto") {
       return html`
         ${
@@ -219,7 +221,9 @@ export const PrintBranchMixin = function (SuperClass) {
                   part="print-branch-btn"
                   class="btn"
                   icon="${
-                    this.__printBranchLoading ? `hax:loading` : `icons:print`
+                    this.__printBranchLoading
+                      ? `hax:loading`
+                      : `av:library-books`
                   }"
                   @click="${this.printWholeSite}"
                   icon-position="top"

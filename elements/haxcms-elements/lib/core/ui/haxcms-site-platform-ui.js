@@ -240,6 +240,7 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
       requiredTextNote:
         "Some text tags are required and always enabled (shown disabled).",
       download: "Download as a Kit",
+      cancel: "Cancel",
       save: "Save",
       generating: "Generating Kit…",
       generated: "Kit downloaded",
@@ -675,8 +676,17 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           max-width: 100%;
           height: auto;
         }
+        /* blended into the dialog's surface, so its white (or, inverted,
+           black) background disappears: never a black box on the dark
+           dialog (haxtheweb/issues#3542 E7) */
+        .toolbar-img {
+          mix-blend-mode: multiply;
+          border: var(--ddd-border-xs);
+          border-radius: var(--ddd-radius-sm);
+        }
         :host([dark]) .toolbar-img {
           filter: invert(1) hue-rotate(180deg);
+          mix-blend-mode: screen;
         }
 
         .audience label {
@@ -766,6 +776,11 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
 
         button.action.secondary {
           background-color: var(--ddd-theme-default-discoveryCoral);
+        }
+        /* Cancel: a plain outlined button in the dialog's own colors */
+        button.action.cancel {
+          background-color: transparent;
+          color: inherit;
         }
 
         button.action:focus,
@@ -1136,6 +1151,14 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           </div>
         </div>
         <div class="actions">
+          <button
+            type="button"
+            class="action cancel"
+            ?disabled="${this.busy}"
+            @click="${this._cancel}"
+          >
+            ${this.t.cancel}
+          </button>
           <button
             class="action"
             @click="${
@@ -1667,6 +1690,18 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
     }
 
     this.busy = false;
+  }
+
+  /** close the dialog without downloading or saving (haxtheweb/issues#3542 E7) */
+  _cancel() {
+    this.dispatchEvent(
+      new CustomEvent("simple-modal-hide", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: false,
+      }),
+    );
   }
 
   /** the standalone Save button (platform settings mode outside the shell) */

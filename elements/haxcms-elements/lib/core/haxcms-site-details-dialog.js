@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { HaxcmsAdminPanelStyles } from "./admin/HaxcmsAdminPanelStyles.js";
+import { renderAdminSchemaField } from "./admin/haxcms-admin-schema-field.js";
 import { HaxcmsAdminFieldsMixin } from "./admin/HaxcmsAdminSectionMixin.js";
 import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -13,6 +14,7 @@ import {
   HaxUiAdminStyles,
   HaxUiAdminIcons,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
+import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
@@ -104,6 +106,7 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     return [
       super.styles,
       ...HaxUiAdminStyles,
+      ...HaxUiAdminSidePanelFields,
       HaxcmsAdminPanelStyles,
       css`
         .msg {
@@ -401,93 +404,42 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     return true;
   }
 
-  _renderLabel(field, id) {
-    return html`<div>
-      <label class="lab" for="${id}" id="${id}-label"
-        >${
-          this._isChanged(field.property)
-            ? html`<span
-                class="dot"
-                role="img"
-                aria-label="${this.t.changed}"
-              ></span>`
-            : nothing
-        }${field.title}</label
-      ><span class="help" id="${id}-help">${field.description}</span>
-    </div>`;
-  }
-
+  /**
+   * One field, drawn like the editor tray's Configure form (simple-fields,
+   * hax-ui-side-panel): haxtheweb/issues#3542 E4
+   */
   _renderField(field) {
     const key = field.property;
-    const id = `f-${key}`;
     const value = this.values[key];
-    switch (field.inputMethod) {
-      case "select":
-        return html`<div class="fr">
-          ${this._renderLabel(field, id)}
-          <select
-            class="hax-ui-select"
-            id="${id}"
-            name="${key}"
-            aria-describedby="${id}-help"
-            @change="${(e) => this._setValue(key, e.target.value)}"
-          >
-            ${(field.itemsList || []).map(
-              (item) =>
-                html`<option
-                  value="${item.value}"
-                  ?selected="${String(value || "") === String(item.value)}"
-                >
-                  ${item.text}
-                </option>`,
-            )}
-          </select>
-        </div>`;
-      case "boolean":
-        return html`<div class="fr">
-          ${this._renderLabel(field, id)}
-          <div class="swrow">
-            <button
-              type="button"
-              class="hax-ui-switch"
-              id="${id}"
-              name="${key}"
-              role="switch"
-              aria-checked="${value ? "true" : "false"}"
-              aria-labelledby="${id}-label"
-              aria-describedby="${id}-help"
-              @click="${() => this._setValue(key, !value)}"
-            ></button>
-            <span aria-hidden="true">${value ? this.t.on : this.t.off}</span>
-          </div>
-        </div>`;
-      default: {
-        const invalid = field.required && String(value || "").trim() === "";
-        return html`<div class="fr">
-          ${this._renderLabel(field, id)}
-          <div>
-            <input
-              type="text"
-              class="hax-ui-input"
-              id="${id}"
-              name="${key}"
-              .value="${value || ""}"
-              ?required="${field.required}"
-              aria-invalid="${invalid ? "true" : "false"}"
-              aria-describedby="${id}-help${invalid ? ` ${id}-msg` : ""}"
-              @input="${(e) => this._setValue(key, e.target.value)}"
-            />
-            ${
-              invalid
-                ? html`<span class="msg" id="${id}-msg"
-                    >${this.t.titleRequired}</span
-                  >`
-                : nothing
-            }
-          </div>
-        </div>`;
+    const changed = this._isChanged(key);
+    const invalid = field.required && String(value || "").trim() === "";
+    return html`<div class="fr fs" ?data-changed="${changed}">
+      ${
+        changed
+          ? html`<span
+              class="dot"
+              role="img"
+              aria-label="${this.t.changed}: ${field.title}"
+            ></span>`
+          : html`<span></span>`
       }
-    }
+      <div>
+        ${renderAdminSchemaField(
+          this,
+          field,
+          value,
+          (prop, next) => this._setValue(prop, next),
+          changed,
+        )}
+        ${
+          invalid
+            ? html`<span class="msg" role="alert"
+                >${this.t.titleRequired}</span
+              >`
+            : nothing
+        }
+      </div>
+    </div>`;
   }
 
   render() {

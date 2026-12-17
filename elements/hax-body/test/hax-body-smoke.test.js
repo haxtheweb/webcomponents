@@ -125,4 +125,18 @@ describe("hax-body haxInsert sanitizing", () => {
     await new Promise((r) => setTimeout(r, 100));
     expect(globalThis.__haxInsertXSS).to.equal(undefined);
   });
+
+  it("never inserts a script block, whatever asks for one", async () => {
+    const el = await fixture(html`<hax-body></hax-body>`);
+    await el.updateComplete;
+    const node = el.haxInsert(
+      "script",
+      "globalThis.__haxInsertScriptRan = true;",
+      {},
+    );
+    expect(globalThis.__haxInsertScriptRan).to.equal(undefined);
+    expect(el.querySelector("script")).to.equal(null);
+    expect(node.tagName).to.equal("P");
+    delete globalThis.__haxInsertScriptRan;
+  });
 });

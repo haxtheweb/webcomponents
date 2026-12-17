@@ -414,6 +414,13 @@ describe("outline-designer accessibility", () => {
       expect(element.liveRegionText).to.equal(
         "Locked Page is locked. Unlock it to change it.",
       );
+      // and on screen, in the footer (haxtheweb/issues#3542 D9)
+      await element.updateComplete;
+      const status = element.shadowRoot.querySelector(".drag-status");
+      expect(status.classList.contains("live")).to.equal(true);
+      expect(status.textContent).to.contain(
+        "Locked Page is locked. Unlock it to change it.",
+      );
     });
 
     it("announces deletion, restore and selection", async () => {

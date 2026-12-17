@@ -24,5 +24,6 @@
   "jobSiteDownloadReady": "{name} is ready",
   "jobDownloadIt": "Download it",
   "jobSiteDownloadFailed": "The site download stopped",
-  "jobProgress": "{title}: progress"
+  "jobProgress": "{title}: progress",
+  "nothingShownHidden": "Nothing needs your attention ({count} hidden)"
 }

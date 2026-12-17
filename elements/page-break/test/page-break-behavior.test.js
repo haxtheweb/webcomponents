@@ -418,6 +418,16 @@ describe("page-break rendering", () => {
     ).to.equal("page-slug");
   });
 
+  it("never renders a script link URL as a link", async () => {
+    const el = await fixture(html`<page-break title="Link"></page-break>`);
+    // set as a property, as site.json data reaches it, not through content
+    el.linkUrl = "javascript:alert(1)";
+    await el.updateComplete;
+    const link = el.shadowRoot.querySelector("a.link-url");
+    expect(link).to.exist;
+    expect(link.getAttribute("href")).to.equal("");
+  });
+
   it("renders link details when linkUrl is set", async () => {
     const el = await fixture(html`
       <page-break
@@ -541,7 +551,7 @@ describe("page-break rendering", () => {
     const labels = Array.from(menu.querySelectorAll("simple-toolbar-button"))
       .filter((b) => b.hasAttribute("hidden"))
       .map((b) => b.getAttribute("label"));
-    expect(labels.includes("Edit Media")).to.equal(true);
+    expect(labels.includes("Edit media")).to.equal(true);
     expect(labels.includes("Page report")).to.equal(true);
     expect(labels.includes("Delete")).to.equal(true);
     expect(labels.includes("Edit page")).to.equal(false);

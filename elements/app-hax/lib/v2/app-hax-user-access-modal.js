@@ -257,6 +257,13 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
           gap: var(--hax-ui-gap-md);
           overflow-wrap: anywhere;
         }
+        /* every name the same size and weight, the owner's included
+           (haxtheweb/issues#3542 C13) */
+        .people li .person-name {
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: var(--ddd-font-weight-regular, 400);
+          line-height: 1.3;
+        }
 
         @media (max-width: 480px) {
           .person {
@@ -512,6 +519,14 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
     this._loadAccess();
   }
 
+  /**
+   * simple-modal asks its content where focus starts: the username field,
+   * not the dialog's close button (haxtheweb/issues#3542 C13)
+   */
+  focusInitial() {
+    this._focusField();
+  }
+
   _focusField() {
     this.updateComplete.then(() => {
       const field = this.shadowRoot.querySelector("#username");
@@ -618,7 +633,7 @@ class AppHaxUserAccessModal extends I18NMixin(DDD) {
         width="32"
         aria-hidden="true"
       ></rpg-character
-      ><span>${label}</span>`;
+      ><span class="person-name">${label}</span>`;
   }
 
   /**

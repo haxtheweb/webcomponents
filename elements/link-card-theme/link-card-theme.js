@@ -10,6 +10,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { urlHostMatches } from "@haxtheweb/haxcms-elements/lib/core/utils/urlHost.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { autorun, toJS } from "mobx";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -416,8 +417,10 @@ export class LinkCardTheme extends HAXCMSThemeParts(
       return "";
     }
     let href = "";
+    // Security (JS-URL): a link URL from site.json never becomes a
+    // javascript:, data: or vbscript: link
     if (item.metadata && item.metadata.linkUrl) {
-      href = `${item.metadata.linkUrl}`.trim();
+      href = sanitizeURLValue(`${item.metadata.linkUrl}`, "");
     }
     if (href === "" && item.slug) {
       href = `${item.slug}`.trim();

@@ -211,6 +211,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     });
     this.windowControllers = new AbortController();
     this.searchTerm = "";
+    this.searchTermDisplay = "";
     this.disabled = false;
     this.showSearch = false;
     this.items = [];
@@ -347,6 +348,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   static get properties() {
     return {
       searchTerm: { type: String },
+      /** the search as typed, case kept, for messages */
+      searchTermDisplay: { type: String },
       showSearch: { type: Boolean, reflect: true, attribute: "show-search" },
       showFilter: { type: Boolean, reflect: true, attribute: "show-filter" },
       disabled: { type: Boolean, reflect: true },
@@ -788,6 +791,19 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           color: var(--hax-ui-text);
           transition: background-color var(--hax-ui-duration)
             var(--hax-ui-easing);
+        }
+        .sort-menu-item {
+          gap: var(--hax-ui-gap);
+        }
+        .sort-check {
+          --simple-icon-width: var(--hax-ui-icon);
+          --simple-icon-height: var(--hax-ui-icon);
+          width: var(--hax-ui-icon);
+          flex-shrink: 0;
+          color: var(--hax-ui-accent-strong);
+        }
+        .sort-menu-item[aria-checked="true"] {
+          font-weight: var(--ddd-font-weight-bold, 700);
         }
         .sort-menu-item:hover {
           background: var(--hax-ui-hover);
@@ -1505,7 +1521,13 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                 class="sort-button"
                 @click=${(e) => {
                   e.stopPropagation();
-                  this.sortMenuOpen = !this.sortMenuOpen;
+                  this._toggleSortMenu(!this.sortMenuOpen);
+                }}
+                @keydown=${(e) => {
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    this._toggleSortMenu(true);
+                  }
                 }}
                 aria-label="${this.t.sortOptions}"
                 aria-expanded=${this.sortMenuOpen}
@@ -1525,42 +1547,37 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                         class="sort-menu"
                         role="menu"
                         aria-label="${this.t.sortOptions}"
+                        @keydown=${this._sortMenuKeydown}
                       >
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("newest")}
-                        >
-                          ${this.t.recentlyUpdated}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("az")}
-                        >
-                          ${this.t.titleAZ}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("za")}
-                        >
-                          ${this.t.titleZA}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("oldest")}
-                        >
-                          ${this.t.leastRecentlyUpdated}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("theme")}
-                        >
-                          ${this.t.themeName}
-                        </button>
+                        ${this._sortChoices().map(
+                          (choice) => html`
+                            <button
+                              role="menuitemradio"
+                              class="sort-menu-item"
+                              data-sort="${choice.value}"
+                              aria-checked="${
+                                this.sortOption === choice.value
+                                  ? "true"
+                                  : "false"
+                              }"
+                              tabindex="${
+                                this.sortOption === choice.value ? "0" : "-1"
+                              }"
+                              @click=${() => this.handleSortChange(choice.value)}
+                            >
+                              <simple-icon-lite
+                                class="sort-check"
+                                icon="${
+                                  this.sortOption === choice.value
+                                    ? "icons:check"
+                                    : ""
+                                }"
+                                aria-hidden="true"
+                              ></simple-icon-lite>
+                              ${choice.label}
+                            </button>
+                          `,
+                        )}
                       </div>
                     `
                   : ""
@@ -1631,6 +1648,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                 }
                 ?archived="${this.siteView === "archived"}"
                 .searchTerm=${this.searchTerm}
+                .displayTerm=${this.searchTermDisplay || ""}
                 .sortOption=${this.sortOption}
                 ?dark="${this.dark}"
               >
@@ -1812,7 +1830,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                             this.searchTerm
                               ? this.t.noKitsMatchSearch.replace(
                                   "{term}",
-                                  () => this.searchTerm,
+                                  () =>
+                                    this.searchTermDisplay || this.searchTerm,
                                 )
                               : this.t.noTemplatesMatchFilters
                           }
@@ -1820,7 +1839,14 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                         <button
                           type="button"
                           class="hax-ui-btn"
-                          @click="${() => this.resetFilters()}"
+                          @click="${() => {
+                            this.resetFilters();
+                            // the button goes away with the message: put
+                            // focus back in the search box (#3542 C4)
+                            const field =
+                              this.shadowRoot.querySelector("#searchField");
+                            if (field) field.focus();
+                          }}"
                         >
                           ${
                             this.searchTerm
@@ -2495,6 +2521,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   }
 
   handleSearch(event) {
+    // matching ignores case; messages show the term as it was typed
+    // (haxtheweb/issues#3542 C4)
+    this.searchTermDisplay = event.target.value;
     const searchTerm = event.target.value.toLowerCase();
     this.searchTerm = searchTerm;
     // keep store in sync for other consumers like app-hax-search-results UI
@@ -2511,8 +2540,86 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           ? value.target.value
           : "newest";
     this.sortOption = sortValue;
+    const wasOpen = this.sortMenuOpen;
     this.sortMenuOpen = false;
     this.requestUpdate();
+    if (wasOpen) this._focusSortButton();
+  }
+
+  /** the sort choices, in menu order */
+  _sortChoices() {
+    return [
+      { value: "newest", label: this.t.recentlyUpdated },
+      { value: "az", label: this.t.titleAZ },
+      { value: "za", label: this.t.titleZA },
+      { value: "oldest", label: this.t.leastRecentlyUpdated },
+      { value: "theme", label: this.t.themeName },
+    ];
+  }
+
+  /**
+   * Open or close the sort menu. Opening puts focus on the active choice,
+   * the way a menu of radio items works (haxtheweb/issues#3542 C2).
+   */
+  async _toggleSortMenu(open) {
+    this.sortMenuOpen = open;
+    if (!open) return;
+    await this.updateComplete;
+    const items = this._sortMenuItems();
+    const active =
+      items.find((i) => i.getAttribute("aria-checked") === "true") || items[0];
+    if (active) active.focus();
+  }
+
+  _sortMenuItems() {
+    return this.shadowRoot
+      ? [...this.shadowRoot.querySelectorAll("#sort-menu .sort-menu-item")]
+      : [];
+  }
+
+  _focusSortButton() {
+    this.updateComplete.then(() => {
+      const button = this.shadowRoot?.querySelector(".sort-button");
+      if (button) button.focus();
+    });
+  }
+
+  /** arrow keys move between choices; Escape closes and returns to the button */
+  _sortMenuKeydown(e) {
+    const items = this._sortMenuItems();
+    if (!items.length) return;
+    const current = items.indexOf(this.shadowRoot.activeElement);
+    let next = -1;
+    switch (e.key) {
+      case "ArrowDown":
+        next = (current + 1) % items.length;
+        break;
+      case "ArrowUp":
+        next = (current - 1 + items.length) % items.length;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = items.length - 1;
+        break;
+      case "Escape":
+        e.preventDefault();
+        e.stopPropagation();
+        this.sortMenuOpen = false;
+        this._focusSortButton();
+        return;
+      case "Tab":
+        this.sortMenuOpen = false;
+        return;
+      default:
+        return;
+    }
+    e.preventDefault();
+    items.forEach((item, i) =>
+      item.setAttribute("tabindex", i === next ? "0" : "-1"),
+    );
+    items[next].focus();
   }
 
   toggleFilter(event) {
@@ -2624,6 +2731,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
   resetFilters() {
     this.searchTerm = "";
+    this.searchTermDisplay = "";
     store.searchTerm = "";
     this.activeFilters = [];
     // Show all options (templates, themes, and imports) and all sites
@@ -3079,7 +3187,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         : [];
       this.returningSites = [...siteItems];
       this.filters = Array.from(this.allFilters).sort(); // Set AFTER all items
-      this.filteredSites = [...siteItems];
+      // keep what is typed in the search box applied: after an archive or
+      // restore the list must still match the box (haxtheweb/issues#3542 C5)
+      this.applyFilters();
       // No sites is not an error: the results list shows its own empty state.
       // errorMessage is what the Kits area shows when no Kits load.
 

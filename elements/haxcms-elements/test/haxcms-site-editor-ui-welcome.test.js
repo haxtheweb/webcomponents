@@ -58,6 +58,21 @@ describe("haxcms-site-editor-ui welcome", () => {
     UserScaffoldInstance.deleteMemory(first, "long");
   });
 
+  // haxtheweb/issues#3542 D7: the record was once kept per site
+  it("honors the old per-site record of having seen it", () => {
+    const old = element._welcomeSeenKey() + ":some-site";
+    expect(element._welcomeShouldAutoOpen()).to.equal(true);
+    UserScaffoldInstance.writeMemory(old, true, "long");
+    try {
+      expect(element._welcomeShouldAutoOpen()).to.equal(false);
+      // another person's old record does not count
+      store.userData = { userName: "someone-else" };
+      expect(element._welcomeShouldAutoOpen()).to.equal(true);
+    } finally {
+      UserScaffoldInstance.deleteMemory(old, "long");
+    }
+  });
+
   it("never opens on its own after Don't show this welcome again", () => {
     UserScaffoldInstance.writeMemory("hasSeenHaxWelcome", true, "long");
     expect(element._welcomeShouldAutoOpen()).to.equal(false);
@@ -118,6 +133,51 @@ describe("haxcms-site-editor-ui welcome", () => {
       );
       run();
       expect(SuperDaemonInstance.opened).to.equal(false);
+    });
+
+    // haxtheweb/issues#3542 D7: it opened over Site Settings or a report
+    it("waits for an open dialog or admin view to close", async () => {
+      // run a scheduled step, catching the step it schedules next
+      const step = (fn) => {
+        const next = [];
+        const realTimeout = globalThis.setTimeout;
+        globalThis.setTimeout = (f) => {
+          next.push(f);
+          return 0;
+        };
+        try {
+          fn();
+        } finally {
+          globalThis.setTimeout = realTimeout;
+        }
+        return next[0];
+      };
+      const savedAdmin = store.adminMode;
+      try {
+        store.adminMode = true;
+        let run = step(schedule());
+        expect(SuperDaemonInstance.opened, "not over the admin view").to.equal(
+          false,
+        );
+        expect(run, "tries again later").to.be.a("function");
+        // using the open view is not starting work on the page
+        globalThis.document.body.dispatchEvent(
+          new PointerEvent("pointerdown", { bubbles: true }),
+        );
+        run = step(run);
+        expect(run, "still waiting").to.be.a("function");
+        store.adminMode = false;
+        // closed: it gives the author a moment, then opens
+        run = step(run);
+        expect(SuperDaemonInstance.opened).to.equal(false);
+        step(run);
+        expect(
+          UserScaffoldInstance.readMemory(element._welcomeSeenKey()),
+          "opened once the view closed",
+        ).to.equal(true);
+      } finally {
+        store.adminMode = savedAdmin;
+      }
     });
 
     it("opens for an author who has not started yet", async () => {

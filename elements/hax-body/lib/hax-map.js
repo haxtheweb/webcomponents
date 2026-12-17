@@ -121,6 +121,13 @@ class HaxMap extends I18NMixin(SimpleColors) {
         .template-form simple-fields-field[hidden] {
           display: none;
         }
+        /* a one-line field puts its label beside the input; in the tray's
+           width "Template name" wrapped onto two lines
+           (haxtheweb/issues#3542 D17) */
+        .template-form simple-fields-field::part(label) {
+          flex: 0 0 auto;
+          white-space: nowrap;
+        }
         .template-replace-note {
           margin: 0;
           color: var(--hax-ui-text-muted);

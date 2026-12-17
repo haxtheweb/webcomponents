@@ -166,6 +166,9 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       historyFailedOne: "History for 1 page could not be read.",
       viewRevisions: "View revisions",
       viewRevisionsOf: "View revisions of {title}",
+      // haxtheweb/issues#3542 D14: one name for revisions everywhere
+      pageHistory: "Page history",
+      pageHistoryOf: "Page history: {title}",
       morePages: "+{n} more",
       remindersTitle: "Reminders",
       remindersText: "Reminders for pages not touched in {days} days.",
@@ -891,7 +894,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
                                   ><button
                                     type="button"
                                     class="sbtn view-revisions"
-                                    aria-label="${this.t.viewRevisionsOf.replace(
+                                    aria-label="${this.t.pageHistoryOf.replace(
                                       "{title}",
                                       () => first.title,
                                     )}"
@@ -901,7 +904,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
                                         ev.currentTarget,
                                       )}"
                                   >
-                                    ${this.t.viewRevisions}
+                                    ${this.t.pageHistory}
                                   </button></span
                                 >`
                               : nothing

@@ -387,7 +387,7 @@ class HaxPalettePicker extends I18NMixin(DDD) {
       currentlyActivePalette: "Currently active palette",
       selectedPaletteToApply: "Selected palette to apply",
       activePaletteLabel: "Active palette",
-      colorNumber: "Colour {number}",
+      colorNumber: "Color {number}",
       paletteNumber: "Palette {number}",
     };
     this.registerLocalization({

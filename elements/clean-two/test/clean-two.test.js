@@ -7,6 +7,8 @@ window.process = window.process || {
 import { fixture, expect, html } from "@open-wc/testing";
 import { setViewport } from "@web/test-runner-commands";
 
+import { render } from "lit";
+import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import "../clean-two.js";
 
 // Basic functionality and accessibility tests
@@ -123,6 +125,44 @@ describe("clean-two property validation", () => {
     );
     expect(el.nextPage).to.equal("Next Page Title");
     expect(typeof el.nextPage).to.equal("string");
+  });
+
+  it("leaves out Last updated when the page has no date (#3542 I8)", async () => {
+    const el = await fixture(html` <clean-two></clean-two> `);
+    el.pageTimestamp = undefined;
+    await el.updateComplete;
+    const left = el.shadowRoot.querySelector(".footer-left");
+    expect(left.textContent.trim()).to.equal("");
+    expect(left.querySelector("simple-datetime")).to.equal(null);
+    el.pageTimestamp = 1700000000;
+    await el.updateComplete;
+    expect(left.textContent).to.contain("Last updated");
+    expect(left.querySelector("simple-datetime")).to.exist;
+  });
+
+  it("draws Print site and Print page with different icons (#3542 I9)", async () => {
+    const el = await fixture(html` <clean-two></clean-two> `);
+    const icon = (tpl) => {
+      const host = document.createElement("div");
+      render(tpl, host);
+      return host
+        .querySelector("simple-icon-button-lite")
+        ?.getAttribute("icon");
+    };
+    const had = MicroFrontendRegistry.has("@system/siteToHtml");
+    if (!had) {
+      MicroFrontendRegistry.add({
+        endpoint: "/system/siteToHtml",
+        name: "@system/siteToHtml",
+        title: "Site to HTML",
+        description: "test",
+      });
+    }
+    const site = icon(el.PrintSiteButton());
+    const page = icon(el.PrintBranchButton());
+    expect(site).to.be.a("string");
+    expect(page).to.be.a("string");
+    expect(site).to.not.equal(page);
   });
 
   it("accepts valid pageTimestamp number", async () => {
@@ -538,7 +578,8 @@ describe("clean-two error handling", function () {
 
     expect(el.pageTimestamp).to.be.undefined;
 
+    // no date: no empty "Last updated" line (#3542 I8)
     const dateTime = el.shadowRoot.querySelector("simple-datetime");
-    expect(dateTime).to.exist;
+    expect(dateTime).to.equal(null);
   });
 });

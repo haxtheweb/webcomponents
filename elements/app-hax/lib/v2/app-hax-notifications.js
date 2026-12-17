@@ -23,6 +23,8 @@ export const NOTIFICATIONS_PREFERENCE = "notifications";
 export const NOTIFICATIONS_CHANGED_EVENT = "app-hax-notifications-changed";
 /** fired on globalThis to have the bell ask the backend again (a job moved) */
 export const NOTIFICATIONS_REFRESH_EVENT = "app-hax-notifications-refresh";
+/** fired on globalThis when What's New is read to the end (Done) */
+export const WHATS_NEW_READ_EVENT = "app-hax-whats-new-read";
 /** a snooze lasts a week */
 export const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 

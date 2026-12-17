@@ -55,6 +55,8 @@
   "actions": "Actions",
   "viewRevisions": "View revisions",
   "viewPageRevisions": "View page revisions",
+  "pageHistory": "Page history",
+  "pageHistoryOf": "Page history: {title}",
   "contentPagination": "Content pagination",
   "replaceSummary": "Updated {pageCount} {pageUnit} with {replacementCount} {replacementUnit}.",
   "pageUnit": "page",

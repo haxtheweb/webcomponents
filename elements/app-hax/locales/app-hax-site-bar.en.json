@@ -53,5 +53,8 @@
   "archiveSiteMessage": "{title} leaves your active sites. You can restore it or download it from Archived at any time.",
   "archiveSiteConfirm": "Archive site",
   "siteCopied": "Copied {title}",
-  "siteArchived": "Archived {title}"
+  "siteArchived": "Archived {title}",
+  "restoreSiteTitle": "Restore {title}?",
+  "restoreSiteMessage": "{title} goes back to your active sites.",
+  "restoreSiteConfirm": "Restore site"
 }

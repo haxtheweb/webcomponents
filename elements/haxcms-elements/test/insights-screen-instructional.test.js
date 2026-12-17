@@ -169,6 +169,8 @@ describe("insights-instructional screen", () => {
     expect(text(e)).to.not.include(
       "Every week has at least one practice page.",
     );
+    // the key number's note too (haxtheweb/issues#3542 G4)
+    expect(text(e)).to.not.include("every week has practice");
   });
 
   it("is accessible", async () => {

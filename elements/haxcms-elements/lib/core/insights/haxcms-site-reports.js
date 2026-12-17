@@ -73,6 +73,29 @@ const DENSITIES = ["compact", "default", "roomy"];
 const scanCache = { key: "", results: null, at: 0, promise: null };
 
 /**
+ * What a scan's results depend on in the outline: pages, where they sit,
+ * their addresses and whether they are published. A kept scan of an
+ * outline that has since changed is stale (missing pages, moved links) and
+ * is scanned again rather than shown (haxtheweb/issues#3542 G3).
+ * @param {Object} manifest
+ * @returns {string}
+ */
+export function outlineSignature(manifest) {
+  const items = manifest && Array.isArray(manifest.items) ? manifest.items : [];
+  return items
+    .map((item) =>
+      [
+        item.id,
+        item.parent || "",
+        item.order,
+        item.slug,
+        item.metadata && item.metadata.published === false ? 0 : 1,
+      ].join(":"),
+    )
+    .join("|");
+}
+
+/**
  * `haxcms-site-reports`
  * The Reports section of the one admin dialog (haxcms-site-admin): runs the
  * Insights analyzer in the browser over the site's pages and shows one of
@@ -126,6 +149,12 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         "Scanned {pages} pages in your browser {when} · results are not saved",
       scannedOne:
         "Scanned 1 page in your browser {when} · results are not saved",
+      scannedKept:
+        "Scanned {pages} pages in your browser {when}. This report is not kept; your site card keeps its page check.",
+      scannedOneKept:
+        "Scanned 1 page in your browser {when}. This report is not kept; your site card keeps its page check.",
+      pageCheckTotals:
+        "Page check of these pages, which your site card counts: {fix} to fix, {check} to review",
       justNow: "just now",
       minutesAgo: "{n} min ago",
       scanFailed: "The scan did not finish.",
@@ -196,9 +225,9 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
   }
 
   _cacheKey() {
-    return this._scope === "branch"
-      ? `branch:${this.selectedReportId}`
-      : "site";
+    const where =
+      this._scope === "branch" ? `branch:${this.selectedReportId}` : "site";
+    return `${where}|${outlineSignature(toJS(store.manifest))}`;
   }
 
   _isOwnScreen() {
@@ -400,9 +429,19 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         this._results.totals && this._results.totals.pages
           ? this._results.totals.pages
           : 0;
-      return (pages === 1 ? this.t.scannedOne : this.t.scanned)
+      // the scan sends each page's page check to the site card, so "not
+      // saved" was not true of everything (haxtheweb/issues#3542 G1)
+      const line = (pages === 1 ? this.t.scannedOneKept : this.t.scannedKept)
         .replace("{pages}", () => pages)
         .replace("{when}", () => when);
+      const check = this._results.pageCheck;
+      // the card counts every page check finding; the sections count
+      // issues their own way, so the card's numbers are named here
+      return check && check.scope === "site"
+        ? `${line} ${this.t.pageCheckTotals
+            .replace("{fix}", () => check.fix)
+            .replace("{check}", () => check.check)}.`
+        : line;
     }
     return "";
   }

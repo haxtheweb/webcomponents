@@ -80,6 +80,8 @@
   "historyFailedOne": "History for 1 page could not be read.",
   "viewRevisions": "View revisions",
   "viewRevisionsOf": "View revisions of {title}",
+  "pageHistory": "Page history",
+  "pageHistoryOf": "Page history: {title}",
   "morePages": "+{n} more",
   "remindersTitle": "Reminders",
   "remindersText": "Reminders for pages not touched in {days} days.",

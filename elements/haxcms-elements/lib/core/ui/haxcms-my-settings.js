@@ -24,9 +24,10 @@ export const MY_SETTINGS_VIEWS = ["character", "privacy", "saved"];
  * third-party services (privacy-choices); Saved on this browser lists every
  * setting HAX remembers here, each with Clear, and Clear all
  * (haxcms-browser-settings). Each view loads the first time it is shown.
- * Every change ends the same way: Save, Withdraw all and Clear all (the
- * last two after a danger confirm) close the dialog and confirm it in a
- * toast; Cancel just closes.
+ * Save and Clear all (after a danger confirm) close the dialog and confirm
+ * it in a toast; Withdraw all (after a danger confirm) says so in a toast
+ * and stays open, so the list shows every service asking again; Cancel
+ * just closes.
  * Opens from the user menu and Merlin, on the dashboard and in the editor
  * (openMySettings).
  *
@@ -246,8 +247,10 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
    * A change is made: close the dialog (when this is one) and say what
    * happened in a toast, the same for every view
    * @param {string} [message] nothing for Cancel
+   * @param {object} [options] keepOpen: say it, but leave My Settings open
+   *   (Withdraw all: the list shows the result; haxtheweb/issues#3542 I5)
    */
-  _done(message) {
+  _done(message, options = {}) {
     if (message) {
       globalThis.dispatchEvent(
         new CustomEvent("haxcms-toast-show", {
@@ -258,7 +261,7 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
         }),
       );
     }
-    if (this.inDialog) {
+    if (this.inDialog && !options.keepOpen) {
       this.dispatchEvent(
         new CustomEvent("simple-modal-hide", {
           bubbles: true,
@@ -431,7 +434,8 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       return html`<privacy-choices
         ?in-dialog="${this.inDialog}"
         .confirmWithdraw="${() => this._confirmWithdraw()}"
-        @privacy-choices-withdrawn="${() => this._done(this.t.privacyWithdrawn)}"
+        @privacy-choices-withdrawn="${() =>
+          this._done(this.t.privacyWithdrawn, { keepOpen: true })}"
       ></privacy-choices>`;
     }
     return html`<haxcms-browser-settings

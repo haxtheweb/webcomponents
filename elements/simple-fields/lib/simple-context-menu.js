@@ -651,9 +651,11 @@ class SimpleContextMenu extends DDD {
     }
 
     if (this.positionStrategy === "anchor" && anchorElement) {
-      // below the trigger when it fits, above when that fits; otherwise on
-      // the roomier side, capped to that room so it scrolls instead of
-      // running over the trigger or out of its area
+      // below the trigger when it fits, above when that fits; then, when
+      // the area is tall enough for the whole menu, as near the trigger as
+      // it can be inside it (over the trigger), so it is not clipped to
+      // scroll (haxtheweb/issues#3542 D10); otherwise on the roomier
+      // side, capped to that room so it scrolls instead of leaving its area
       const rect = anchorElement.getBoundingClientRect();
       const area = this._verticalBounds(anchorElement, viewportHeight);
       const height = dialogRect.height;
@@ -664,6 +666,12 @@ class SimpleContextMenu extends DDD {
         top = below;
       } else if (height <= roomAbove) {
         top = rect.top - this.offset - height;
+      } else if (
+        // its whole height: the CSS cap can already be squeezing it
+        Math.max(height, dialog.scrollHeight) <=
+        area.bottom - area.top
+      ) {
+        top = Math.min(Math.max(area.top, below), area.bottom - height);
       } else if (roomBelow >= roomAbove) {
         top = below;
         dialog.style.maxHeight = `${Math.max(0, Math.floor(roomBelow))}px`;

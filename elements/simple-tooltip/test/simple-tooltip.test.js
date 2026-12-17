@@ -1,4 +1,5 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { resetMouse, sendKeys, sendMouse } from "@web/test-runner-commands";
 
 import "../simple-tooltip.js";
 
@@ -518,10 +519,42 @@ describe("simple-tooltip event wiring", () => {
     const tip = container.querySelector("simple-tooltip");
     const btn = container.querySelector("#ew-focus");
     await tip.updateComplete;
-    btn.dispatchEvent(new Event("focus"));
+    // keyboard focus (:focus-visible) shows it
+    await sendKeys({ press: "Tab" });
+    btn.focus();
+    expect(btn.matches(":focus-visible")).to.be.true;
     expect(tip._showing).to.be.true;
-    btn.dispatchEvent(new Event("blur"));
+    btn.blur();
     expect(tip._showing).to.be.false;
+  });
+
+  // haxtheweb/issues#3542 E3: a dialog closed with a click puts focus back
+  // on the button that opened it; the tip must not come up and stay
+  it("does not show for focus put back after a click", async () => {
+    const container = await fixture(html`
+      <div>
+        <button id="ew-click">B</button>
+        <simple-tooltip for="ew-click">tip</simple-tooltip>
+        <button id="ew-close" style="width:80px;height:30px">Close</button>
+      </div>
+    `);
+    const tip = container.querySelector("simple-tooltip");
+    const btn = container.querySelector("#ew-click");
+    const close = container.querySelector("#ew-close");
+    await tip.updateComplete;
+    // the dialog's Close, pressed with the mouse
+    const r = close.getBoundingClientRect();
+    await sendMouse({
+      type: "click",
+      position: [Math.round(r.left + 40), Math.round(r.top + 15)],
+    });
+    expect(close.matches(":focus")).to.be.true;
+    // and focus goes back to the button that opened it
+    btn.focus();
+    expect(btn.matches(":focus-visible")).to.be.false;
+    expect(tip._showing).to.not.equal(true);
+    btn.blur();
+    await resetMouse();
   });
 });
 

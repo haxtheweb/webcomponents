@@ -777,8 +777,22 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       limits && typeof limits === "object"
         ? Number(limits.maxUploadSizeMb)
         : NaN;
+    // the file types the site takes, when the CMS lists them: a refused
+    // type can then be answered with what is accepted
+    const extensions =
+      limits && Array.isArray(limits.acceptedExtensions)
+        ? limits.acceptedExtensions
+            .filter((ext) => typeof ext === "string" && ext.trim() !== "")
+            .map((ext) => ext.trim().replace(/^\./, "").toLowerCase())
+        : null;
+    const hasSize = Number.isFinite(mb) && mb > 0;
     this.uploadLimits =
-      Number.isFinite(mb) && mb > 0 ? { maxUploadSizeMb: mb } : null;
+      hasSize || extensions
+        ? Object.assign(
+            hasSize ? { maxUploadSizeMb: mb } : {},
+            extensions ? { acceptedExtensions: extensions } : {},
+          )
+        : null;
   }
   /**
    * Why a file can't go to the site's file store, before it is sent, or ""
@@ -788,7 +802,12 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    */
   uploadRefusal(file) {
     const limits = this.uploadLimits;
-    if (!limits || !file || typeof file.size !== "number") {
+    if (
+      !limits ||
+      !(limits.maxUploadSizeMb > 0) ||
+      !file ||
+      typeof file.size !== "number"
+    ) {
       return "";
     }
     const maxBytes = limits.maxUploadSizeMb * 1024 * 1024;
@@ -2957,6 +2976,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       e.detail.invokedBy ===
       this.haxTray.shadowRoot.querySelector("#haxcancelbutton")
     ) {
+      // the discarded block is not selected any more (#3542 D1)
+      this.activeNode = null;
       this.editMode = false;
       this.dispatchEvent(
         new CustomEvent("hax-cancel", {
@@ -5054,10 +5075,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     autorun(() => {
       const _mobx_val_0 = toJS(this.recentGizmoList);
       Promise.resolve().then(() => {
-        const recentGizmoList = _mobx_val_0;
-        if (recentGizmoList.length > 6) {
-          recentGizmoList.length = 6;
-        }
+        // the newest are at the end: keep those (cutting the length kept
+        // the oldest six for good; haxtheweb/issues#3542 D2)
+        const recentGizmoList = _mobx_val_0.slice(-6);
         // prevent writing to memory while we are writing to memory
         // so that MobX doesn't loop on itself
         if (recentGizmoList.length > 0 && !this.__writingMemory) {
@@ -5072,6 +5092,21 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         }
       });
     });
+  }
+  /**
+   * Note a block as just used: it moves to the end of recentGizmoList
+   * (newest last, as everything reading it expects), once
+   * @param {Object} gizmo the block's gizmo (needs a tag)
+   */
+  addRecentGizmo(gizmo) {
+    if (!gizmo || !gizmo.tag) {
+      return;
+    }
+    const kept = toJS(this.recentGizmoList || []).filter(
+      (item) => item && item.tag !== gizmo.tag,
+    );
+    kept.push(gizmo);
+    this.recentGizmoList = kept.slice(-12);
   }
   pushWithLimit(array, element, limit) {
     array.push(element);

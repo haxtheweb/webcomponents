@@ -781,3 +781,101 @@ describe("AppHaxSiteBars remixed from (haxtheweb/issues#2743)", () => {
     expect(el.shadowRoot.querySelector(".status li.remix")).to.equal(null);
   });
 });
+
+describe("AppHaxSiteBars restore and copy (haxtheweb/issues#3542 C6, C14)", () => {
+  const prev = {};
+  beforeEach(() => {
+    prev.AppHaxAPI = store.AppHaxAPI;
+    prev.toast = store.toast;
+    prev.refresh = store.refreshSiteListing;
+    prev.manifest = store.manifest;
+  });
+  afterEach(() => {
+    store.AppHaxAPI = prev.AppHaxAPI;
+    store.toast = prev.toast;
+    store.refreshSiteListing = prev.refresh;
+    store.manifest = prev.manifest;
+    globalThis.document
+      .querySelectorAll("app-hax-confirmation-modal")
+      .forEach((m) => m.remove());
+  });
+
+  it("Restore asks first, not as danger, and names the site by its title", async () => {
+    const {
+      fixture: fx,
+      html: h,
+      waitUntil: wu,
+    } = await import("@open-wc/testing");
+    const calls = [];
+    const toasts = [];
+    store.AppHaxAPI = {
+      makeCall: async (name, data) => {
+        calls.push([name, data]);
+        return { status: 200, data: {} };
+      },
+    };
+    store.toast = (msg) => toasts.push(msg);
+    store.refreshSiteListing = () => {};
+    const el = await fx(
+      h`<app-hax-site-bar archived archived-name="course-2"
+        ><span slot="heading">Physics course</span></app-hax-site-bar
+      >`,
+    );
+    const modal = el.restoreSite();
+    await modal.updateComplete;
+    expect(calls.length).to.equal(0);
+    expect(modal.dangerous).to.equal(false);
+    expect(modal.title).to.equal("Restore Physics course?");
+    expect(modal.confirmText).to.equal("Restore site");
+    await modal.confirmAction();
+    expect(calls[0][0]).to.equal("restoreArchivedSite");
+    expect(calls[0][1]).to.deep.equal({ archivedName: "course-2" });
+    expect(toasts).to.deep.equal(["Physics course restored"]);
+    modal.closeModal();
+    await wu(() => !modal.isConnected, "modal removed");
+  });
+
+  it("Cancel on the Restore confirm restores nothing", async () => {
+    const { fixture: fx, html: h } = await import("@open-wc/testing");
+    const calls = [];
+    store.AppHaxAPI = { makeCall: async (n) => calls.push(n) };
+    const el = await fx(
+      h`<app-hax-site-bar archived archived-name="course-2"
+        ><span slot="heading">Physics course</span></app-hax-site-bar
+      >`,
+    );
+    const modal = el.restoreSite();
+    await modal.updateComplete;
+    modal.closeModal();
+    expect(calls.length).to.equal(0);
+  });
+
+  it("after Copy it asks for focus on the new copy's card", async () => {
+    const el = createSiteBar();
+    store.activeSiteOp = "copySite";
+    store.activeSiteId = "test-site";
+    store.manifest = {
+      items: [
+        {
+          id: "test-site",
+          title: "My Site",
+          metadata: { site: { name: "my-site" } },
+        },
+      ],
+    };
+    store.AppHaxAPI = {
+      makeCall: async () => ({ status: 200 }),
+      lastResponse: {
+        copySite: { status: 200, data: { name: "my-site-1" } },
+      },
+    };
+    store.refreshSiteListing = () => {};
+    store.toast = () => {};
+    const asked = [];
+    const heard = (e) => asked.push(e.detail.name);
+    globalThis.addEventListener("app-hax-focus-site", heard);
+    await el.confirmOperation();
+    globalThis.removeEventListener("app-hax-focus-site", heard);
+    expect(asked).to.deep.equal(["my-site-1"]);
+  });
+});

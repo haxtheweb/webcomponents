@@ -97,6 +97,9 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       restore: "Restore",
       siteRestored: "{siteName} restored",
       siteRestoreFailed: "Unable to restore {siteName}",
+      restoreSiteTitle: "Restore {title}?",
+      restoreSiteMessage: "{title} goes back to your active sites.",
+      restoreSiteConfirm: "Restore site",
       siteDownloadFailed: "Unable to download {siteName}",
     };
     this.registerLocalization({
@@ -162,6 +165,14 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     if (menu && button) {
       menu.toggle(button);
     }
+  }
+
+  /** put focus on this card's options button */
+  focusOptions() {
+    const button =
+      this.shadowRoot &&
+      this.shadowRoot.querySelector(`#${this.moreOptionsId}`);
+    if (button) button.focus();
   }
 
   // the site options also run from Merlin on a site bar that is never
@@ -657,6 +668,19 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       store.toast(done, 3000, {
         hat: "random",
       });
+      // focus goes to the new copy's card once it is listed
+      // (haxtheweb/issues#3542 C14)
+      const cloneName =
+        op === "copySite" && opResponse && opResponse.data
+          ? opResponse.data.name
+          : "";
+      if (cloneName) {
+        globalThis.dispatchEvent(
+          new CustomEvent("app-hax-focus-site", {
+            detail: { name: cloneName },
+          }),
+        );
+      }
     }
   }
 
@@ -1315,12 +1339,41 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.openDownloadLink(response.data.link, response.data.name);
   }
 
-  /** move an archived site back among the live ones */
-  async restoreSite() {
+  /**
+   * Restore asks first, like Archive (not styled as danger), and both name
+   * the site by its title, as its card does (haxtheweb/issues#3542 C6)
+   */
+  restoreSite() {
     // the card is reused for another site once the list changes, so a menu
     // left open moved onto that site (haxtheweb/issues#3508)
     this.closeOptionsMenu();
-    const name = this.title || this.archivedName;
+    if (!this.archivedName) {
+      return;
+    }
+    const title = this._cardTitle() || this.archivedName;
+    const modal = document.createElement("app-hax-confirmation-modal");
+    modal.title = this.t.restoreSiteTitle.replace("{title}", () => title);
+    modal.message = this.t.restoreSiteMessage.replace("{title}", () => title);
+    modal.confirmText = this.t.restoreSiteConfirm;
+    modal.cancelText = this.t.cancel;
+    modal.dangerous = false;
+    modal.confirmAction = () => this._restoreArchivedSite(title);
+    modal.cancelAction = () => {};
+    document.body.appendChild(modal);
+    modal.openModal();
+    modal.addEventListener(
+      "close",
+      () => {
+        if (modal.parentNode) modal.parentNode.removeChild(modal);
+      },
+      { once: true },
+    );
+    return modal;
+  }
+
+  /** move an archived site back among the live ones */
+  async _restoreArchivedSite(title) {
+    const name = title || this._cardTitle() || this.archivedName;
     const api = store.AppHaxAPI;
     if (!this.archivedName || !api || typeof api.makeCall !== "function") {
       return;

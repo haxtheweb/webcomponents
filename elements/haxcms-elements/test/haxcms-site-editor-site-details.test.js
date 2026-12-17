@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, waitUntil } from "@open-wc/testing";
 import { toJS } from "mobx";
 import { store } from "../lib/core/haxcms-site-store.js";
 import { HAXCMSSiteEditor } from "../lib/core/haxcms-site-editor.js";
@@ -275,5 +275,84 @@ describe("haxcms-site-editor in-place saves", () => {
     expect(sent).to.deep.equal([
       ["site", { operation: "setDescription", description: "d" }, null],
     ]);
+  });
+});
+
+// haxtheweb/issues#3542 D9: unlocking toasted "Page details saved"; the
+// response handler never saw which operation was asked for
+describe("haxcms-site-editor saveNodeDetails toast", () => {
+  let has;
+  let call;
+  let toast;
+  let playSound;
+  let allows;
+  let toasts;
+  const savedManifest = store.manifest;
+  // the editor's own methods and strings, without rendering it (own data
+  // properties, so Lit's reactive setters are never reached)
+  const editor = Object.create(HAXCMSSiteEditor.prototype, {
+    t: { value: new HAXCMSSiteEditor().t },
+    setProcessingVisual: { value() {} },
+    dispatchEvent: { value: () => true },
+  });
+  beforeEach(() => {
+    store.manifest = {
+      id: "site",
+      title: "Site",
+      metadata: { site: { name: "site" } },
+      items: [
+        {
+          id: "item-1",
+          title: "One",
+          slug: "one",
+          location: "pages/one/index.html",
+          parent: null,
+          order: 0,
+          indent: 0,
+          metadata: { locked: true },
+        },
+      ],
+    };
+    has = MicroFrontendRegistry.has;
+    call = MicroFrontendRegistry.call;
+    toast = store.toast;
+    playSound = store.playSound;
+    allows = store.platformAllows;
+    toasts = [];
+    store.platformAllows = () => true;
+    store.toast = (msg) => toasts.push(msg);
+    store.playSound = () => {};
+    MicroFrontendRegistry.has = (name) => name === "@site/updateItem";
+    MicroFrontendRegistry.call = async (name, payload) => ({
+      status: 200,
+      data: {
+        id: "item-1",
+        metadata: { locked: payload.locked },
+      },
+    });
+  });
+  afterEach(() => {
+    MicroFrontendRegistry.has = has;
+    MicroFrontendRegistry.call = call;
+    store.toast = toast;
+    store.playSound = playSound;
+    store.platformAllows = allows;
+  });
+  after(() => {
+    store.manifest = savedManifest;
+  });
+
+  [
+    [false, "Page unlocked"],
+    [true, "Page locked"],
+  ].forEach(([locked, said]) => {
+    it(`says "${said}" when setLocked is ${locked}`, async () => {
+      const ok = await editor.saveNodeDetails({
+        detail: { id: "item-1", operation: "setLocked", locked },
+      });
+      expect(ok).to.equal(true);
+      await waitUntil(() => toasts.length > 0, "toasted", { timeout: 3000 });
+      expect(toasts).to.deep.equal([said]);
+    });
   });
 });

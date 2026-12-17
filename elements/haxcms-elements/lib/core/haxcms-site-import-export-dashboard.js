@@ -300,12 +300,14 @@ class HAXCMSSiteImportExportDashboard extends I18NMixin(DDD) {
     if (!item) {
       return "";
     }
+    // no aria-label: the card's own text (title, description, and the
+    // turned-off note) names it, so the name holds what is on screen (WCAG
+    // 2.5.3); an aria-label of the title alone hid the rest from AT
     return html`
       <button
         type="button"
         class="action-button"
         title="${this._actionDisabledTooltip(item)}"
-        aria-label="${this._actionText(item, "title")}"
         ?disabled="${this._isActionDisabled(item)}"
         @click="${() => this._emitAction(item)}"
       >

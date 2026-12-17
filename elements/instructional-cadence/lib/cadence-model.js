@@ -505,6 +505,7 @@ export function analyzeCadence(items, rows, options) {
         id: node.item.id,
         title: node.item.title,
         slug: node.item.slug,
+        parent: node.item.parent == null ? null : String(node.item.parent),
         depth: node.depth,
         weight: info.weight,
         ratio,

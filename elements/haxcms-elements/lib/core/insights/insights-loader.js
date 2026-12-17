@@ -27,7 +27,11 @@ import {
   SITE_API_STATE_KEY,
 } from "../utils/site-api-auth-fetch.js";
 import { runInsights } from "./insights-worker.js";
-import { reportPageCheckFromHtml } from "../utils/haxcms-page-check-report.js";
+import {
+  pageCheckFromHtml,
+  pageCheckTotals,
+  reportPageCheck,
+} from "../utils/haxcms-page-check-report.js";
 import {
   fetchRegionRecords,
   fetchRegionContent,
@@ -569,15 +573,21 @@ export async function loadInsights(opts = {}) {
   const extras = await extrasPromise;
   // the workbench shows each site's page check: report every page this
   // scan read (haxtheweb/issues#3455); never in the way of the scan
+  // the same counts go on the results, so the report can show the
+  // numbers the card shows (haxtheweb/issues#3542 G1)
+  const pageCheckPromise = pageCheckFromHtml(
+    // fetchInsightsPages() gives { html, item }: the id is the item's
+    pages.map((page) => ({
+      id: page.item && page.item.id ? page.item.id : page.id,
+      html: page.html,
+    })),
+  ).catch(() => null);
   if (opts.reportPageCheck !== false) {
-    reportPageCheckFromHtml(
-      // fetchInsightsPages() gives { html, item }: the id is the item's
-      pages.map((page) => ({
-        id: page.item && page.item.id ? page.item.id : page.id,
-        html: page.html,
-      })),
-      "insights",
-    ).catch(() => {});
+    pageCheckPromise
+      .then((checked) =>
+        checked ? reportPageCheck(checked, "insights") : false,
+      )
+      .catch(() => {});
   }
   // region content shows across the site, so the whole-site scan checks it
   // too (not the page-check report above: a region is not a page)
@@ -610,5 +620,9 @@ export async function loadInsights(opts = {}) {
     total: pages.length,
     message: `Scanned ${pages.length} pages`,
   });
+  const checked = await pageCheckPromise;
+  if (results && typeof results === "object" && checked) {
+    results.pageCheck = Object.assign(pageCheckTotals(checked), { scope });
+  }
   return results;
 }

@@ -1129,4 +1129,20 @@ describe("haxcms-site-store link pages", () => {
     expect(opened.length).to.equal(0);
     expect(store.activeId).to.equal("page-2");
   });
+
+  it("never follows a script link URL; the page shows instead", async () => {
+    globalThis.HAXCMSContext = "published";
+    const m = makeManifest();
+    m.items[1].metadata.linkUrl = "javascript:globalThis.__linkUrlRan=1";
+    m.items[1].metadata.linkTarget = "_self";
+    store.manifest = m;
+    visit("page-2");
+    await waitUntil(
+      () => store.activeId === "page-2",
+      "the page becomes active",
+    );
+    expect(globalThis.__linkUrlRan).to.equal(undefined);
+    expect(opened.length).to.equal(0);
+    delete globalThis.__linkUrlRan;
+  });
 });

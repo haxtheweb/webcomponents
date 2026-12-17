@@ -92,4 +92,70 @@ describe("app-hax-user-menu Escape", () => {
     await el.updateComplete;
     expect(el.isOpen).to.equal(false);
   });
+
+  // haxtheweb/issues#3542 E3: open over a dialog, Escape closed neither;
+  // now the menu takes it first and the dialog stays open
+  it("takes Escape before a dialog under it", async () => {
+    const host = await fixture(
+      html`<div>
+        <app-hax-user-menu></app-hax-user-menu>
+        <div id="dialog" tabindex="-1">dialog</div>
+      </div>`,
+    );
+    const el = host.querySelector("app-hax-user-menu");
+    const dialog = host.querySelector("#dialog");
+    let dialogSawEscape = false;
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") dialogSawEscape = true;
+    });
+    el.isOpen = true;
+    await el.updateComplete;
+    dialog.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await el.updateComplete;
+    expect(el.isOpen).to.equal(false);
+    expect(dialogSawEscape).to.equal(false);
+  });
+});
+
+describe("app-hax-user-menu focus return", () => {
+  // Escape from an item put focus on the page body: the toggle is a
+  // component whose button sits in its shadow root (WCAG 2.4.3)
+  it("Escape inside the menu returns focus to the toggle's button", async () => {
+    const el = await fixture(
+      html`<app-hax-user-menu>
+        <div slot="menuButton">
+          <app-hax-user-menu-toggle
+            aria-label="User menu"
+          ></app-hax-user-menu-toggle>
+        </div>
+        <button slot="main-menu" id="item">Item</button>
+      </app-hax-user-menu>`,
+    );
+    const toggle = el.querySelector("app-hax-user-menu-toggle");
+    await toggle.updateComplete;
+    el.isOpen = true;
+    await el.updateComplete;
+    const item = el.querySelector("#item");
+    item.focus();
+    item.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await el.updateComplete;
+    expect(el.isOpen).to.equal(false);
+    const inner = toggle.shadowRoot.querySelector("button");
+    expect(inner).to.exist;
+    expect(toggle.shadowRoot.activeElement).to.equal(inner);
+  });
 });

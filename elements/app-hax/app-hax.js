@@ -72,6 +72,10 @@ import { HaxUiDialogFrame } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 // toggle store darkmode
 function darkToggle(e) {
+  // a saved light / dark choice wins over the device
+  if (readPreference("hax.darkMode", null) !== null) {
+    return;
+  }
   if (e.matches) {
     // dark mode
     store.darkMode = true;
@@ -79,6 +83,14 @@ function darkToggle(e) {
     // light mode
     store.darkMode = false;
   }
+}
+
+/** the device asks for dark */
+function deviceIsDark() {
+  return !!(
+    globalThis.matchMedia &&
+    globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+  );
 }
 
 function soundToggle() {
@@ -644,6 +656,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       pageMissBurns: "the page miss.. it burns!!!",
       scaredOfTheDark: "I'm ascared of the dark",
       sunnyDayItIs: "Sunny day it is",
+      haxFutureTraveler: "HAX Future Traveler",
       soundOffHello: "Sound off.. hey! HELLO!?!",
       canHearMeNow: "You can hear me now? Good.",
       terribleThemesUnlocked:
@@ -1126,7 +1139,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       const _mobx_val_0 = toJS(store.darkMode);
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
-        writePreference("hax.darkMode", _mobx_val_0);
+        // following the device is not a saved choice: only a mode that
+        // differs from the device, or a choice already saved, is written,
+        // so Saved on this browser lists dark mode only once the person
+        // picked it (haxtheweb/issues#3542 C12)
+        if (
+          readPreference("hax.darkMode", null) !== null ||
+          _mobx_val_0 !== deviceIsDark()
+        ) {
+          writePreference("hax.darkMode", _mobx_val_0);
+        }
         requestAnimationFrame(() => {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");
@@ -1351,6 +1373,11 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         }
         .not-found code {
           font-family: var(--ddd-font-secondary, monospace);
+        }
+        /* main takes focus only so focus is not lost when a dialog that
+           opened on its own closes; it is not a control */
+        main:focus {
+          outline: none;
         }
         :host {
           overflow: visible;
@@ -2650,13 +2677,23 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
 
   _getSystemSettingsInvokedBy() {
     if (this.shadowRoot) {
+      // focus goes back to the user menu button, as My Settings does: the
+      // System Settings item sits in the menu, which is closed by then, so
+      // focus on it fell to the page body (haxtheweb/issues#3542 C8)
+      const toggle = this.shadowRoot.querySelector("#tbchar");
+      const button =
+        toggle && toggle.shadowRoot
+          ? toggle.shadowRoot.querySelector("button")
+          : null;
+      if (button) {
+        return button;
+      }
+      if (toggle) {
+        return toggle;
+      }
       const trigger = this.shadowRoot.querySelector("#systemsettingsbutton");
       if (trigger) {
         return trigger;
-      }
-      const fallback = this.shadowRoot.querySelector("#tbchar");
-      if (fallback) {
-        return fallback;
       }
     }
     return null;
@@ -3236,15 +3273,25 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
               name="app-header-post"
               @slotchange="${this._syncHeaderPostSlot}"
             ></slot>
-            <!-- the HAX mark: decorative, it says you are in HAX. Click
+            <!-- the HAX mark: it says you are in HAX, so it is named as an
+                 image (haxtheweb/issues#3542 I10), never a tab stop. Click
                  him and he glitches into another era, and stays there -->
-            <span class="haxLogo" id="hlogo" aria-hidden="true">
+            <span
+              class="haxLogo"
+              id="hlogo"
+              role="img"
+              aria-label="${this.t.haxFutureTraveler}"
+            >
               <hax-future-traveler-mark></hax-future-traveler-mark>
             </span>
           </div>
         </app-hax-top-bar>
       </div>
-      <main @click="${this.closeMenu}" ?inert="${this.adminDocked}">
+      <main
+        tabindex="-1"
+        @click="${this.closeMenu}"
+        ?inert="${this.adminDocked}"
+      >
         <confetti-container id="confetti">
           <section class="content">
             ${

@@ -56,7 +56,7 @@ describe("Site Kit dialog layout", () => {
         return (
           panel &&
           panel.shadowRoot &&
-          panel.shadowRoot.querySelector(".actions button")
+          panel.shadowRoot.querySelector(".actions button:not(.cancel)")
         );
       }, "the Kit dialog did not open");
       await panel.updateComplete;
@@ -71,10 +71,19 @@ describe("Site Kit dialog layout", () => {
         scrolling.map((n) => n.tagName + "#" + n.id + "." + n.className),
       ).to.deep.equal([]);
       const rect = panel.shadowRoot
-        .querySelector(".actions button")
+        .querySelector(".actions button:not(.cancel)")
         .getBoundingClientRect();
       expect(rect.bottom).to.be.at.most(globalThis.innerHeight);
       expect(rect.top).to.be.at.least(0);
+      // Cancel sits beside Download, in view, and closes the dialog
+      // (haxtheweb/issues#3542 E7)
+      const cancel = panel.shadowRoot.querySelector(".actions button.cancel");
+      expect(cancel.textContent.trim()).to.equal("Cancel");
+      expect(cancel.getBoundingClientRect().bottom).to.be.at.most(
+        globalThis.innerHeight,
+      );
+      cancel.click();
+      await waitUntil(() => !deepFind(document, "haxcms-site-platform-ui"));
       globalThis.dispatchEvent(new CustomEvent("simple-modal-hide"));
       await waitUntil(() => !deepFind(document, "haxcms-site-platform-ui"));
     });

@@ -74,6 +74,34 @@ describe("haxcms-in-place", () => {
     expect(el.textContent.trim()).to.equal("Site");
   });
 
+  // a value that runs to the screen's edge put the pencil off screen and
+  // made the page scroll sideways on a phone (WCAG 1.4.10, 2.4.11): there
+  // it sits inside the value's top end corner
+  it("keeps the pencil on screen for a value at the screen's edge", async () => {
+    login();
+    const el = await fixture(
+      html`<div style="width: 100%; margin: 0; padding: 0">
+        <haxcms-in-place
+          address="site:title"
+          style="display: block; width: 100%"
+          ><span data-in-place-text>Site</span></haxcms-in-place
+        >
+      </div>`,
+    ).then((wrap) => wrap.querySelector("haxcms-in-place"));
+    await waitUntil(() => el.available);
+    await waitUntil(() => el.atEdge, "a full width value is at the edge");
+    const chip = el.shadowRoot.querySelector(".chip");
+    const width = document.documentElement.clientWidth;
+    expect(chip.getBoundingClientRect().right).to.be.at.most(width);
+    // a short value keeps its pencil just past its end
+    const short = await text("site:title", "Site");
+    await waitUntil(() => short.available);
+    await short.updateComplete;
+    expect(short.atEdge).to.equal(false);
+    const c = short.shadowRoot.querySelector(".chip").getBoundingClientRect();
+    expect(c.left).to.be.at.least(short.getBoundingClientRect().right);
+  });
+
   it("offers its control to a logged-in person outside edit mode", async () => {
     login();
     const el = await text("site:title", "Site");

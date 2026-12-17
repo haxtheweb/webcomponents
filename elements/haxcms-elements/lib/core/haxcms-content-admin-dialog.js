@@ -278,6 +278,9 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       actions: "Actions",
       viewRevisions: "View revisions",
       viewPageRevisions: "View page revisions",
+      // haxtheweb/issues#3542 D14: one name for revisions everywhere
+      pageHistory: "Page history",
+      pageHistoryOf: "Page history: {title}",
       dropDocuments: "Drop documents here or",
       browseDocuments: "browse",
       dropDocumentsHint:
@@ -2786,7 +2789,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       },
       {
         id: "open-revisions",
-        label: this.t.viewPageRevisions,
+        label: this.t.pageHistory,
         icon: HaxUiAdminIcons.history,
         run: () => {
           const control = this._rowControl('[data-action="open-revisions"]');
@@ -3294,11 +3297,11 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
                   data-action="open-revisions"
                   data-node-id="${row.id}"
                   data-node-title="${row.title}"
-                  aria-label="${this.t.viewRevisionsOf.replace(
+                  aria-label="${this.t.pageHistoryOf.replace(
                     "{title}",
                     () => row.title,
                   )}"
-                  title="${this.t.viewPageRevisions}"
+                  title="${this.t.pageHistory}"
                   @click="${this._openRevisions}"
                 >
                   <simple-icon-lite
@@ -3411,7 +3414,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             icon="${HaxUiAdminIcons.history}"
             aria-hidden="true"
           ></simple-icon-lite>
-          ${this.t.viewPageRevisions}
+          ${this.t.pageHistory}
         </button>
       </div>
     </aside>`;

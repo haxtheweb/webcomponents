@@ -76,6 +76,10 @@ import { applySvgContrast } from "@haxtheweb/utils/lib/svg-contrast.js";
 import "@haxtheweb/replace-tag/replace-tag.js";
 // toggle store darkmode
 function darkToggle(e) {
+  // a saved light / dark choice wins over the device
+  if (readPreference("hax.darkMode", null) !== null) {
+    return;
+  }
   if (e.matches) {
     // dark mode
     store.darkMode = true;
@@ -558,15 +562,43 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
   _runPendingPageLoad(previousLocation = null, previousItemId = null) {
     const currentItem = toJS(store.activeItem);
     const currentItemId = currentItem && currentItem.id ? currentItem.id : null;
-    if (
-      this.__pendingPageLoad ||
+    const moved =
       (this.activeItemLocation &&
         this.activeItemLocation !== previousLocation) ||
-      (currentItemId && previousItemId && currentItemId !== previousItemId)
-    ) {
+      (currentItemId && previousItemId && currentItemId !== previousItemId);
+    if (this.__pendingPageLoad || moved) {
       this.__pendingPageLoad = false;
+      // a load asked for while the same page body was already on its way
+      // gets the same answer: don't ask again. Anything that can change
+      // the page (a save, a refresh, a newer site.json) changes the
+      // request, so it is still fetched (haxtheweb/issues#3542 J2)
+      if (!moved && this._samePageRequest(currentItemId)) {
+        return;
+      }
       this.loadPageData();
     }
+  }
+  /**
+   * What the next page body request would be, to compare with the last one
+   * @param {string|null} itemId the active item
+   * @returns {string}
+   */
+  _pageRequestKey(itemId) {
+    return JSON.stringify([
+      this.outlineLocation,
+      this.activeItemLocation,
+      itemId,
+      this._timeStamp,
+      this.__pageRefresh || 0,
+    ]);
+  }
+  /** whether the last page body fetched answers the next request too */
+  _samePageRequest(itemId) {
+    return (
+      !this.__freshNextPage &&
+      !!this.__lastPageRequest &&
+      this.__lastPageRequest === this._pageRequestKey(itemId)
+    );
   }
   _updateActiveItemContent(data, activeItem = null) {
     if (data) {
@@ -732,6 +764,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       this.loading = false;
       this._runPendingPageLoad(requestedLocation, requestedItemId);
     } else {
+      // what this request is, so a load queued behind it that would ask
+      // for the very same thing is not sent again (_runPendingPageLoad)
+      this.__lastPageRequest = this._pageRequestKey(requestedItemId);
       // a body warmed on intent is used once; a forced fresh load never is
       const warm = fetchOptions.cache ? null : this._takeWarmPage(url);
       await (warm || fetch(url, fetchOptions))
@@ -739,6 +774,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           if (response.ok) {
             return response.text();
           } else {
+            this.__lastPageRequest = null;
             this.display404Error();
             this.loading = false;
             this._runPendingPageLoad(requestedLocation, requestedItemId);
@@ -764,6 +800,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           this._runPendingPageLoad(requestedLocation, requestedItemId);
         })
         .catch((err) => {
+          this.__lastPageRequest = null;
           this.loading = false;
           this._setThemeBusyState(false);
           this._runPendingPageLoad(requestedLocation, requestedItemId);
@@ -802,7 +839,13 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
         // never used unchecked; the very first request (no timestamp)
         // matches a <link rel="preload"> of the same URL in the page shell
         let headers = { cache: "no-cache" };
-        await fetch(url, headers)
+        // the same site.json already on its way answers this call too: a
+        // newer one (after a save or a login) has a new stamp, so it is
+        // still asked for (haxtheweb/issues#3542 J2)
+        if (this.__manifestRequest && this.__manifestRequest.url === url) {
+          return this.__manifestRequest.done;
+        }
+        const done = fetch(url, headers)
           .then((response) => {
             if (response.ok) {
               return response.text();
@@ -824,7 +867,17 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
             this.loading = false;
             this._runPendingPageLoad();
             this.lastErrorChanged(err);
+          })
+          .finally(() => {
+            if (
+              this.__manifestRequest &&
+              this.__manifestRequest.done === done
+            ) {
+              this.__manifestRequest = null;
+            }
           });
+        this.__manifestRequest = { url, done };
+        await done;
       }
     }
   }
@@ -1545,7 +1598,19 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
         // preview's light / dark switch is for the preview only; never save it
-        if (!store.previewMode && !store.inPreviewFrame) {
+        // following the device is not a saved choice: write only a mode
+        // that differs from the device, or over a choice already saved
+        // (haxtheweb/issues#3542 C12)
+        const deviceDark = !!(
+          globalThis.matchMedia &&
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+        );
+        if (
+          !store.previewMode &&
+          !store.inPreviewFrame &&
+          (readPreference("hax.darkMode", null) !== null ||
+            _mobx_val_0 !== deviceDark)
+        ) {
           writePreference("hax.darkMode", _mobx_val_0);
         }
         applySiteColorScheme(_mobx_val_1);
@@ -2198,6 +2263,8 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
    * got a message that we need to update our page content
    */
   _triggerUpdatedNode(_e) {
+    // a refresh is always fetched, even when the same body is on its way
+    this.__pageRefresh = (this.__pageRefresh || 0) + 1;
     this.loadPageData();
   }
   /**

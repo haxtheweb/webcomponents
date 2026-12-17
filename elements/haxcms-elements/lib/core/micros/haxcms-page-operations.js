@@ -201,6 +201,8 @@ export class HAXCMSPageOperations extends I18NMixin(DDD) {
         ${
           store.platformAllows("addPage") && !this.editMode
             ? html`
+                <!-- no shortcut hint: Ctrl+Shift+9 is the top bar's
+                     "Add page", not this child page (haxtheweb/issues#3542 D8) -->
                 <haxcms-button-add
                   id="addpagebutton"
                   class="top-bar-button"
@@ -209,8 +211,6 @@ export class HAXCMSPageOperations extends I18NMixin(DDD) {
                   label="${this.t.addPage}"
                   type="child"
                   action-id="${this.actionId}"
-                  shortcut-label="${this._shortcut("cms-add-page").label}"
-                  key-shortcuts="${this._shortcut("cms-add-page").aria}"
                   merlin
                   @click="${this._closeDialog}"
                   show-text-label

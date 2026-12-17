@@ -108,5 +108,9 @@ export function closestPages(missed, items, count = 3) {
   return scored.slice(0, count);
 }
 
-/** below this a page is not close enough to offer as "Did you mean" */
-export const CLOSE_ENOUGH = 0.3;
+/**
+ * below this a page is not close enough to offer as "Did you mean": a typo
+ * or a cut-short address is; two addresses that only share a word ("page")
+ * are not (haxtheweb/issues#3542 I8)
+ */
+export const CLOSE_ENOUGH = 0.5;

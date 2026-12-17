@@ -659,3 +659,41 @@ describe("app-hax test", () => {
     });
   });
 });
+
+describe("app-hax dark mode and dialog focus (haxtheweb/issues#3542)", () => {
+  let element;
+  let prefs;
+  beforeEach(async () => {
+    prefs = await import("@haxtheweb/utils/lib/user-preferences.js");
+    element = await fixture(html`<app-hax base-path="/test/"></app-hax>`);
+    await element.updateComplete;
+  });
+
+  it("C12: following the device is not saved; a different choice is", async () => {
+    const { waitUntil } = await import("@open-wc/testing");
+    const deviceDark = globalThis.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    prefs.writePreference("hax.darkMode", undefined);
+    store.darkMode = !deviceDark;
+    await waitUntil(
+      () => prefs.readPreference("hax.darkMode", null) === !deviceDark,
+      "a mode unlike the device is saved",
+    );
+    prefs.writePreference("hax.darkMode", undefined);
+    store.darkMode = deviceDark;
+    // give the autorun its turn, then nothing was written
+    await new Promise((r) => requestAnimationFrame(r));
+    await element.updateComplete;
+    expect(prefs.readPreference("hax.darkMode", null)).to.equal(null);
+  });
+
+  it("C8: System Settings gives focus back to the user menu button", async () => {
+    const target = element._getSystemSettingsInvokedBy();
+    const toggle = element.shadowRoot.querySelector("#tbchar");
+    expect(target).to.exist;
+    expect(target === toggle || toggle.shadowRoot.contains(target)).to.equal(
+      true,
+    );
+  });
+});

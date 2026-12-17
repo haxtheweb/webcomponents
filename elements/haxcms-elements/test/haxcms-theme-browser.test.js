@@ -97,6 +97,17 @@ describe("haxcms-theme-browser", () => {
     expect(leaked).to.equal(0);
   });
 
+  it("grows with its content so only the page scrolls (haxtheweb/issues#3542 E6)", async () => {
+    const { filter } = await makeBrowser();
+    expect(filter.hasAttribute("flow")).to.equal(true);
+    const results = filter.shadowRoot.querySelector(".results");
+    expect(getComputedStyle(results).overflowY).to.equal("visible");
+    if (!filter.narrow) {
+      const facets = filter.shadowRoot.querySelector(".facets");
+      expect(getComputedStyle(facets).position).to.equal("sticky");
+    }
+  });
+
   it("passes the a11y audit", async () => {
     const { el } = await makeBrowser({ value: "papermod-theme" });
     await expect(el).shadowDom.to.be.accessible();

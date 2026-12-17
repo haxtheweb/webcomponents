@@ -384,9 +384,9 @@ describe("haxcms-content-admin-dialog section state", () => {
     expect(clicked.detail.source).to.equal("content-admin-dialog");
     expect(clicked.detail.invokedBy).to.equal(button);
     expect(button.getAttribute("aria-label")).to.equal(
-      "View revisions of Cell membrane",
+      "Page history: Cell membrane",
     );
-    expect(button.getAttribute("title")).to.equal("View page revisions");
+    expect(button.getAttribute("title")).to.equal("Page history");
   });
 });
 
@@ -1208,7 +1208,7 @@ describe("haxcms-content-admin-dialog page actions menu", () => {
     expect(el._focusId).to.equal("item-2");
     expect(labels(el)).to.deep.equal([
       "Open page",
-      "View page revisions",
+      "Page history",
       "Replace…",
       "Publish",
       "Unpublish",
@@ -1305,7 +1305,7 @@ describe("haxcms-content-admin-dialog page actions menu", () => {
     menu(el).close();
   });
 
-  it("View page revisions sends what the row button sends", async () => {
+  it("Page history sends what the row button sends", async () => {
     const el = await contentSection();
     await rightClick(el, "item-2");
     setTimeout(() => press(el, "open-revisions"));

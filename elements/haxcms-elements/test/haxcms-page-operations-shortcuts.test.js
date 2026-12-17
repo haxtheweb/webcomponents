@@ -24,17 +24,21 @@ describe("haxcms-page-operations shortcuts", () => {
     store.platformAllows = realAllows;
   });
 
-  it("shows Merlin's label for Add page", async () => {
+  // Ctrl+Shift+9 is the top bar's "Add page"; this row adds a child page,
+  // so it must not claim that shortcut (haxtheweb/issues#3542 D8)
+  it("Add child page shows no shortcut: Ctrl+Shift+9 adds a page", async () => {
     const el = await fixture(
       html`<haxcms-page-operations></haxcms-page-operations>`,
     );
     await el.updateComplete;
     const addPage = el.shadowRoot.querySelector("haxcms-button-add");
-    const descriptor = KeyboardShortcutManagerInstance.getById("cms-add-page");
-    expect(addPage.getAttribute("shortcut-label")).to.equal(
-      KeyboardShortcutManagerInstance.getLabel(descriptor),
-    );
-    expect(addPage.getAttribute("key-shortcuts")).to.equal("Control+Shift+9");
+    expect(addPage.getAttribute("type")).to.equal("child");
+    expect(addPage.getAttribute("label")).to.equal("Add child page");
+    expect(!!addPage.getAttribute("shortcut-label")).to.equal(false);
+    expect(!!addPage.getAttribute("key-shortcuts")).to.equal(false);
+    expect(
+      KeyboardShortcutManagerInstance.getById("cms-add-page").description,
+    ).to.equal("Add page");
   });
 
   it("Site outline has no shortcut: it lives under Site settings", async () => {

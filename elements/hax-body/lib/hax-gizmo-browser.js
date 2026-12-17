@@ -181,22 +181,24 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
       const _mobx_val_0 = toJS(HAXStore.recentGizmoList);
       Promise.resolve().then(() => {
         if (HAXStore.editMode) {
-          const recent = _mobx_val_0;
-          let recentList = [];
-          let recentTags = [];
-          recent.forEach((gizmo) => {
-            if (this._gizmoAllowedInTray(gizmo)) {
-              if (!recentTags.includes(gizmo.tag)) {
+          // the five most recently used blocks, the latest first. Keeping
+          // each block's first use and then dropping the oldest lost the
+          // one just inserted (haxtheweb/issues#3542 D2)
+          const recentList = [];
+          const recentTags = [];
+          (_mobx_val_0 || [])
+            .slice()
+            .reverse()
+            .forEach((gizmo) => {
+              if (
+                recentList.length < 5 &&
+                this._gizmoAllowedInTray(gizmo) &&
+                !recentTags.includes(gizmo.tag)
+              ) {
                 recentTags.push(gizmo.tag);
                 recentList.push(gizmo);
-                // limit to 5, then remove the 1st one
-                if (recentList.length > 5) {
-                  recentTags.shift();
-                  recentList.shift();
-                }
               }
-            }
-          });
+            });
           this.recentGizmoList = recentList;
         }
       });
@@ -545,7 +547,7 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
     } else {
       target = globalThis.document.createElement(e.target.eventData);
     }
-    HAXStore.recentGizmoList.push(schema.gizmo);
+    HAXStore.addRecentGizmo(schema.gizmo);
     HAXStore.__dragTarget = target;
     if (e.dataTransfer) {
       e.dataTransfer.effectAllowed = "move";

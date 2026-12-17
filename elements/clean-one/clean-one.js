@@ -7,7 +7,10 @@ import { HAXCMSLitElementTheme } from "@haxtheweb/haxcms-elements/lib/core/HAXCM
 import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSThemeParts.js";
 import { HAXCMSRememberRoute } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSRememberRoute.js";
 import { QRCodeMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/QRCodeMixin.js";
-import { HAXCMSReadingSettingsMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
+import {
+  HAXCMSReadingSettingsMixin,
+  READING_INK,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSReadingSettingsMixin.js";
 import { HAXCMSMobileMenuMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSMobileMenu.js";
 import { LTIResizingMixin } from "@haxtheweb/haxcms-elements/lib/core/utils/LTIResizingMixin.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
@@ -38,6 +41,13 @@ import { HAXCMSLearnerProgressMixin } from "@haxtheweb/haxcms-elements/lib/core/
 const bpBelowSm = unsafeCSS(DDDBreakpoints.sm - 1);
 const bpBelowMd = unsafeCSS(DDDBreakpoints.md - 1);
 const bpBelowLg = unsafeCSS(DDDBreakpoints.lg - 1);
+// a reader's page colour, for the chrome around the page (see styles)
+const readingInk = (page, role) =>
+  unsafeCSS(
+    role === "surface"
+      ? READING_INK[page].surfaces[0]
+      : READING_INK[page][role],
+  );
 const bpBelowXl = unsafeCSS(DDDBreakpoints.xl - 1);
 
 /**
@@ -128,6 +138,36 @@ class CleanOne extends LTIResizingMixin(
           background-color: var(--ddd-lightDark-7);
           color: var(--ddd-lightDark-text);
           color-scheme: light dark;
+        }
+        /* a reader's page colour (Text settings) runs through the whole
+           theme, not only the page: the menu, the space below the page,
+           the phone tray and My Learning take it too, and the theme's
+           light-dark() colours follow its light or dark
+           (haxtheweb/issues#3542 I1) */
+        :host([reading-page="light"]) {
+          --clean-one-reading-bg: ${readingInk("light", "page")};
+          --clean-one-reading-surface: ${readingInk("light", "surface")};
+          color-scheme: only light;
+        }
+        :host([reading-page="paper"]) {
+          --clean-one-reading-bg: ${readingInk("paper", "page")};
+          --clean-one-reading-surface: ${readingInk("paper", "surface")};
+          color-scheme: only light;
+        }
+        :host([reading-page="sepia"]) {
+          --clean-one-reading-bg: ${readingInk("sepia", "page")};
+          --clean-one-reading-surface: ${readingInk("sepia", "surface")};
+          color-scheme: only light;
+        }
+        :host([reading-page="dark"]) {
+          --clean-one-reading-bg: ${readingInk("dark", "page")};
+          --clean-one-reading-surface: ${readingInk("dark", "surface")};
+          color-scheme: only dark;
+        }
+        :host([reading-page]) {
+          --ddd-lightDark-7: var(--clean-one-reading-bg);
+          --ddd-lightDark-background: var(--clean-one-reading-bg);
+          --my-learning-button-background: var(--clean-one-reading-surface);
         }
         /* Monotone, the default, keeps the look the theme always had:
            hovering a row inverts it like the open page */

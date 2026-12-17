@@ -314,6 +314,27 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.platformConfig);
         Promise.resolve().then(() => {
           HAXStore.platformConfig = _mobx_val_0;
+          // blocks are marked restricted when they register; a Blocks save
+          // now applies without a page reload (haxtheweb/issues#3542 E2),
+          // so mark them again against the saved list
+          const gizmos = Array.isArray(HAXStore.gizmoList)
+            ? HAXStore.gizmoList
+            : [];
+          gizmos.forEach((gizmo) => {
+            if (
+              !gizmo ||
+              !gizmo.tag ||
+              typeof HAXStore.platformAllows !== "function"
+            ) {
+              return;
+            }
+            gizmo.platformRestricted = !(
+              HAXStore.platformAllows(gizmo.tag) ||
+              (HAXStore.requiredPrimitives &&
+                HAXStore.requiredPrimitives.has(gizmo.tag)) ||
+              (gizmo.tag === "site-view" && HAXStore.platformAllows("views"))
+            );
+          });
         });
       }),
     );
@@ -2903,8 +2924,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     }, 300);
   }
 
-  _handleManifestResponse(_e) {
-    // trigger a refresh of the data in node
+  /**
+   * A site settings save (Details, SEO, Appearance, Blocks, Editor,
+   * Platform) went through: load site.json again so the store, the theme
+   * and the editor's platform settings pick it up in place. No page reload:
+   * that collapsed the settings menu, moved focus and could bring up the
+   * service worker's update notice (haxtheweb/issues#3542 E2). The theme
+   * swaps on store.manifest's theme, and HAXStore.platformConfig follows
+   * store.platformConfig.
+   */
+  _refreshAfterSettingsSave() {
     store.playSound("coin");
     this.dispatchEvent(
       new CustomEvent("haxcms-trigger-update", {
@@ -2914,25 +2943,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         detail: true,
       }),
     );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+  }
+
+  _handleManifestResponse(_e) {
+    this._refreshAfterSettingsSave();
   }
 
   _handlePlatformSettingsResponse(_e) {
-    // mirror the site manifest save UX
-    store.playSound("coin");
-    this.dispatchEvent(
-      new CustomEvent("haxcms-trigger-update", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: true,
-      }),
-    );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+    this._refreshAfterSettingsSave();
   }
   _handleAllowedBlocksResponse(e) {
     this._handlePlatformSettingsResponse(e);
@@ -2942,19 +2960,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   }
 
   _handleAppearanceSettingsResponse(_e) {
-    // mirror the platform + manifest save UX
-    store.playSound("coin");
-    this.dispatchEvent(
-      new CustomEvent("haxcms-trigger-update", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: true,
-      }),
-    );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+    this._refreshAfterSettingsSave();
   }
 
   _handleNodeDetailsResponse(e) {
@@ -3892,6 +3898,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       if (status === 0 || status === 200) {
         this._handleNodeDetailsResponse({
           detail: {
+            // what was asked for, so the toast can say what it did
+            // ("Page unlocked", not "Page details saved";
+            // haxtheweb/issues#3542 D9)
+            ...detail,
             response: response,
             successMessage: successMessage,
           },

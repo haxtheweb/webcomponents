@@ -5,6 +5,7 @@
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { html, css } from "lit";
+import { repeat } from "lit/directives/repeat.js";
 import { autorun, toJS } from "mobx";
 import { varGet } from "@haxtheweb/utils/lib/object-path.js";
 import { store } from "./AppHaxStore.js";
@@ -45,6 +46,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
     this.searchItems = [];
     this.displayItems = [];
     this.searchTerm = "";
+    this.displayTerm = "";
     this.dark = false;
     this.currentIndex = 1;
     this.totalItems = 0;
@@ -79,12 +81,67 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
     });
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    this._focusSiteHandler = (e) => {
+      const name = e && e.detail ? e.detail.name : "";
+      if (name) {
+        this._pendingFocus = { name, until: Date.now() + 15000 };
+        this._focusPendingSite();
+      }
+    };
+    globalThis.addEventListener("app-hax-focus-site", this._focusSiteHandler);
+  }
+
+  disconnectedCallback() {
+    globalThis.removeEventListener(
+      "app-hax-focus-site",
+      this._focusSiteHandler,
+    );
+    super.disconnectedCallback();
+  }
+
+  updated(changedProperties) {
+    if (super.updated) {
+      super.updated(changedProperties);
+    }
+    if (this._pendingFocus) {
+      this._focusPendingSite();
+    }
+  }
+
+  /**
+   * After Copy the new site's card takes focus once it is listed, instead
+   * of focus landing on whatever card now sits where the old one was
+   * (haxtheweb/issues#3542 C14)
+   */
+  async _focusPendingSite() {
+    const pending = this._pendingFocus;
+    if (!pending || !this.shadowRoot) return;
+    if (Date.now() > pending.until) {
+      this._pendingFocus = null;
+      return;
+    }
+    const card = [
+      ...this.shadowRoot.querySelectorAll("app-hax-site-bar[data-site-name]"),
+    ].find((bar) => bar.getAttribute("data-site-name") === pending.name);
+    if (!card) return;
+    this._pendingFocus = null;
+    await card.updateComplete;
+    card.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (typeof card.focusOptions === "function") {
+      card.focusOptions();
+    }
+  }
+
   // Site.json is coming from
 
   static get properties() {
     return {
       ...super.properties,
       searchTerm: { type: String, reflect: true },
+      /** the search as typed (case kept) for the empty message */
+      displayTerm: { type: String, attribute: "display-term" },
       searchItems: { type: Array },
       displayItems: { type: Array },
       siteUrl: { type: String, attribute: "site-url" },
@@ -470,10 +527,19 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
         <ul id="results" @scroll="${this.handleScroll}">
           ${
             itemsToRender.length > 0
-              ? itemsToRender.map(
+              ? repeat(
+                  itemsToRender,
+                  // keyed by site so a card (and the focus in it) stays with
+                  // its site when the list changes (haxtheweb/issues#3542 C14)
+                  (item) => item.id || item.archivedName || item.slug,
                   (item) =>
                     html` <li>
                       <app-hax-site-bar
+                        data-site-name="${varGet(
+                          item,
+                          "metadata.site.name",
+                          "",
+                        )}"
                         ?dark="${this.dark}"
                         ?archived="${this.archived}"
                         archived-name="${item.archivedName || ""}"
@@ -531,8 +597,9 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
             ? html`<div id="noResult" role="status" aria-live="polite">
                 ${
                   this.searchTerm !== ""
-                    ? html`${this.t.noResults}
-                        <strong>"${this.searchTerm}"</strong>`
+                    ? html`${this.t.noResults}${" "}<strong
+                          >"${this.displayTerm || this.searchTerm}"</strong
+                        >`
                     : this.archived
                       ? this.t.noArchivedSites
                       : this.t.noResultsCreateNewSite

@@ -150,4 +150,29 @@ describe("app-hax-getting-started", () => {
     el.closeTour();
     expect(hasSeenGettingStarted(NAME)).to.equal(false);
   });
+
+  // opened on its own after sign in, nothing had focus, and skipping it left
+  // focus on the page body (WCAG 2.4.3): the workbench's main takes it
+  it("puts focus on the workbench's main when there was nothing to return to", async () => {
+    const host = document.createElement("div");
+    host.attachShadow({ mode: "open" }).innerHTML =
+      '<main tabindex="-1">Kits</main>';
+    document.body.appendChild(host);
+    const savedApp = store.appEl;
+    store.appEl = host;
+    try {
+      document.activeElement && document.activeElement.blur();
+      el.openTour(0, true);
+      await el.updateComplete;
+      el.closeTour("skipped");
+      const main = host.shadowRoot.querySelector("main");
+      await waitUntil(
+        () => host.shadowRoot.activeElement === main,
+        "main takes focus",
+      );
+    } finally {
+      store.appEl = savedApp;
+      host.remove();
+    }
+  });
 });

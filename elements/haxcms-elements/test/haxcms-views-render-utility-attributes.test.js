@@ -3,11 +3,21 @@ import {
   attributeStringFromProperties,
   renderRecordElementPreview,
   safeRecordAttributeName,
+  recordUrl,
 } from "../lib/core/utils/haxcms-views-render-utility.js";
 
 // security: site-view records can come from a remote JSON feed, so attribute
 // names and URL values from a record must never become script.
 describe("haxcms-views-render-utility attribute safety", () => {
+  it("never gives a record a script link; a safe candidate is used", () => {
+    expect(recordUrl({ url: "javascript:alert(1)" })).to.equal("");
+    expect(recordUrl({ slug: " data:text/html,x" })).to.equal("");
+    expect(
+      recordUrl({ slug: "vbscript:x", url: "https://example.com/a" }),
+    ).to.equal("https://example.com/a");
+    expect(recordUrl({ slug: "page-one" })).to.equal("page-one");
+  });
+
   it("keeps plain attribute names, including custom ones like one-line", () => {
     expect(safeRecordAttributeName("src")).to.equal("src");
     expect(safeRecordAttributeName("Alt")).to.equal("alt");

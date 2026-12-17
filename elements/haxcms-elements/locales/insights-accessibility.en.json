@@ -87,14 +87,14 @@
   "headingPagesOne": "1 page",
   "noHeadingErrors": "No heading order errors: every page steps down in order.",
   "contrastTitle": "Theme contrast",
-  "contrastHint": "Theme colour against text; AA needs {n}:1",
+  "contrastHint": "Theme color against text; AA needs {n}:1",
   "white": "White",
   "black": "Black",
   "textOn": "{fg} text on {bg}",
-  "themeWhite": "Theme colour with white text",
-  "themeBlack": "The same colour with dark text",
-  "dddWhite": "DDD default {name}, if the theme colour is dropped",
-  "noTheme": "No theme colour set",
+  "themeWhite": "Theme color with white text",
+  "themeBlack": "The same color with dark text",
+  "dddWhite": "DDD default {name}, if the theme color is dropped",
+  "noTheme": "No theme color set",
   "descHeading": "Titles and long descriptions",
   "descHint": "Animated GIF titles and descriptions, and image longdesc links",
   "descCaption": "Animated GIFs and images with their descriptions",
@@ -105,5 +105,7 @@
   "descSet": "Set",
   "wcag22Title": "WCAG 2.2 AA checks",
   "wcagChecksHint": "Checks of the saved pages and site settings",
-  "wcag22Caption": "WCAG 2.2 AA success criteria"
+  "wcag22Caption": "WCAG 2.2 AA success criteria",
+  "fileMissing": "File missing",
+  "fileMissingReason": "The image file was not found at this address. Upload it in Files or fix the address on the page."
 }

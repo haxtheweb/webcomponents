@@ -92,6 +92,39 @@ describe("haxcms-site-editor instantiation", () => {
   });
 });
 
+describe("haxcms-site-editor settings saves (haxtheweb/issues#3542 E2)", () => {
+  let element;
+  let saved = {};
+  let fired;
+  const record = () => fired++;
+
+  beforeEach(async () => {
+    saved = { manifest: store.manifest, appReady: store.appReady };
+    store.manifest = makeManifest();
+    store.appReady = true;
+    fired = 0;
+    element = await fixture(html`<haxcms-site-editor></haxcms-site-editor>`);
+    globalThis.addEventListener("haxcms-trigger-update", record);
+  });
+
+  afterEach(() => {
+    globalThis.removeEventListener("haxcms-trigger-update", record);
+    store.manifest = saved.manifest;
+    store.appReady = saved.appReady;
+  });
+
+  it("loads the site again in place, without reloading the page", async () => {
+    const response = { detail: { response: { status: 200, data: {} } } };
+    element._handleManifestResponse(response);
+    element._handleAppearanceSettingsResponse(response);
+    element._handleAllowedBlocksResponse(response);
+    element._handleEditorSettingsResponse(response);
+    element._handlePlatformSettingsResponse(response);
+    // each asks for site.json again; a page reload would end this run
+    expect(fired).to.equal(5);
+  });
+});
+
 describe("haxcms-site-editor _extractPageBreakItemId", () => {
   let element;
   let saved = {};

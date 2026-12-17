@@ -2177,7 +2177,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         // get schema for that version of events
         let schema = HAXStore.haxSchemaFromTag(e.detail.value);
 
-        HAXStore.recentGizmoList.push(schema.gizmo);
+        HAXStore.addRecentGizmo(schema.gizmo);
         if (
           (target.getAttribute("data-demo-schema") || e.detail.demoSchema) &&
           schema &&
@@ -2605,6 +2605,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           if (this.editMode) {
             await HAXStore.refreshActiveNodeForm();
           }
+        } else if (oldValue) {
+          // nothing is selected (the block was discarded or removed): the
+          // Configure form must not keep showing it (haxtheweb/issues#3542 D1)
+          this._clearActiveForm();
         }
       }
     });
@@ -2958,6 +2962,31 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
           this.__lockAllSettings(true);
         }, 0);
       }
+    }
+  }
+  /**
+   * Empty the Configure form and forget the block it was for
+   */
+  _clearActiveForm() {
+    this.activeTagName = "";
+    this.humanName = "";
+    this.locked = false;
+    this.__activePropSchema = null;
+    this.activeSchema = [
+      {
+        property: "settings",
+        inputMethod: "collapse",
+        properties: [],
+      },
+    ];
+    this.activeValue = {
+      settings: { configure: {}, advanced: {}, developer: {} },
+    };
+    const form =
+      this.shadowRoot && this.shadowRoot.querySelector("#settingsform");
+    if (form) {
+      form.fields = [];
+      form.value = {};
     }
   }
   _isNodeLocked(node) {

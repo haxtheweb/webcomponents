@@ -179,6 +179,28 @@ describe("haxcms-system-extend: plugins", () => {
     expect(el.dirty).to.be.false;
   });
 
+  it("No longer needed: the switch is the plugin, on keeps it (haxtheweb/issues#3542 H1)", async () => {
+    const { el, calls } = await make();
+    el._toggle(p(el, "quick-poll"));
+    const saved = el.save();
+    await el.updateComplete;
+    const review = el.shadowRoot.querySelector("dialog#review");
+    const pick = review.querySelector(
+      '[data-testid="haxcms-system-extend-release-pick"]',
+    );
+    expect(pick.getAttribute("aria-label")).to.equal("Keep Poll results on");
+    expect(pick.getAttribute("aria-checked")).to.equal("true");
+    pick.click();
+    await el.updateComplete;
+    expect(pick.getAttribute("aria-checked")).to.equal("false");
+    await el._confirm();
+    expect(await saved).to.be.true;
+    expect(calls.filter((c) => c[0] !== "listSystemPlugins")).to.deep.equal([
+      ["disableSystemPlugin", "quick-poll"],
+      ["disableSystemPlugin", "poll-results"],
+    ]);
+  });
+
   it("stops at a failure, says so and keeps what the registry reports", async () => {
     const { el, calls } = await make(["comments-store"]);
     const reads = () =>

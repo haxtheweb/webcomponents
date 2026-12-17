@@ -7,6 +7,7 @@ import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js"
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
 import { toJS } from "mobx";
+import { exportFileName } from "./export-file-name.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 
 export const PDFPageMixin = function (SuperClass) {
@@ -102,7 +103,7 @@ export const PDFPageMixin = function (SuperClass) {
           const link = globalThis.document.createElement("a");
           const objectUrl = globalThis.URL.createObjectURL(result.blob);
           link.href = objectUrl;
-          link.download = `${title}.pdf`;
+          link.download = `${exportFileName(title, "page")}.pdf`;
           link.target = "_blank";
           this.appendChild(link);
           link.click();

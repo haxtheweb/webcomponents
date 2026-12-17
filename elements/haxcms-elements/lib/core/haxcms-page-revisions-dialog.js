@@ -164,6 +164,7 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       fieldPublished: "Published",
       fieldHideInMenu: "Hidden from menus",
       fieldLocked: "Locked",
+      fieldTags: "Tags",
       yes: "Yes",
       no: "No",
       empty: "(empty)",
@@ -193,6 +194,10 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       restoreUndoes: "This undoes {count} later changes:",
       restoreUndoesOne: "This undoes 1 later change:",
       restoreRecorded: "Recorded as a new change: {message}",
+      restoreRecordedMessage:
+        "Page revision restored: {title}, the version from {when}",
+      savedWithOtherPages: "Saved together with changes to other pages",
+      pageNotInSite: "A page no longer in the site",
       cancel: "Cancel",
       restoring: "Restoring…",
       restoreFailed: "The version could not be restored. Nothing changed.",
@@ -209,6 +214,8 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       opShown: "Shown in menus",
       opLocked: "Locked",
       opUnlocked: "Unlocked",
+      opDescriptionChanged: "Description changed",
+      opTagsChanged: "Tags changed",
       structureChanged: "What changed in the outline",
       structureNotContent:
         "This changed where the page sits or how it is listed, not its content. Outline changes are made in Structure.",
@@ -885,13 +892,88 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       return text === "true" ? this.t.yes : this.t.no;
     }
     if (field === "parent") {
-      return text === "" ? this.t.topLevel : text;
+      return text === "" ? this.t.topLevel : this._pageName(text);
     }
     if (field === "order" && /^-?[0-9]+$/.test(text)) {
       // stored from 0; people count from 1
       return String(parseInt(text, 10) + 1);
     }
     return text === "" ? this.t.empty : text;
+  }
+
+  /**
+   * A page named by its title, never its id: an outline row can carry the
+   * parent's id when its title was not known (haxtheweb/issues#3542 B1).
+   */
+  _pageName(value) {
+    const text = String(value || "");
+    if (
+      !/^(item-[A-Za-z0-9_-]+|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i.test(
+        text,
+      )
+    ) {
+      return text;
+    }
+    const store =
+      globalThis.HAXCMS && globalThis.HAXCMS.instance
+        ? globalThis.HAXCMS.instance.store
+        : null;
+    const item =
+      store && typeof store.findItem === "function"
+        ? store.findItem(text)
+        : null;
+    return item && item.title ? String(item.title) : this.t.pageNotInSite;
+  }
+
+  /**
+   * Whether a row's commit subject is about another page: one save can
+   * change several pages (a bulk outline save locks one page and deletes
+   * another) and its one subject names only one of them
+   * (haxtheweb/issues#3542 B2).
+   */
+  _summaryIsOtherPage(revision) {
+    const nodeId = this._nodeId();
+    if (revision.subjectId) {
+      return !!nodeId && revision.subjectId !== nodeId;
+    }
+    if (!revision.subjectTitle || !this.nodeTitle) {
+      return false;
+    }
+    const names = [this.nodeTitle];
+    (revision.changes || []).forEach((c) => {
+      if (c.field === "title") {
+        names.push(c.from, c.to);
+      }
+    });
+    const want = revision.subjectTitle.trim().toLowerCase();
+    return !names.some(
+      (n) =>
+        String(n || "")
+          .trim()
+          .toLowerCase() === want,
+    );
+  }
+
+  /**
+   * The line under a row's label: the commit subject, or, when that subject
+   * is about another page, this page's own changes from the same save.
+   */
+  _summaryText(revision) {
+    if (!revision.summary || !this._summaryIsOtherPage(revision)) {
+      return revision.summary || "";
+    }
+    if (revision.changes && revision.changes.length) {
+      return revision.changes
+        .map(
+          (c) =>
+            `${this._fieldLabel(c.field)}: ${this._structureValue(
+              c.field,
+              c.from,
+            )} → ${this._structureValue(c.field, c.to)}`,
+        )
+        .join("; ");
+    }
+    return this.t.savedWithOtherPages;
   }
 
   _fieldLabel(field) {
@@ -1645,9 +1727,9 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
           >
           <span class="when">${this._time(revision)}</span>
           ${
-            revision.summary
-              ? html`<span class="sum" title="${revision.summary}"
-                  >${revision.summary}</span
+            this._summaryText(revision)
+              ? html`<span class="sum" title="${this._summaryText(revision)}"
+                  >${this._summaryText(revision)}</span
                 >`
               : nothing
           }
@@ -1740,8 +1822,9 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
             ${this._ago(revision) ? html`(${this._ago(revision)})` : nothing}
           </p>
           ${
-            revision.summary && revision.summary !== this._label(revision)
-              ? html`<p class="sub">${revision.summary}</p>`
+            this._summaryText(revision) &&
+            this._summaryText(revision) !== this._label(revision)
+              ? html`<p class="sub">${this._summaryText(revision)}</p>`
               : nothing
           }
           ${
@@ -1807,11 +1890,9 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
             </div>
           </div>
           ${this._renderBody(index, revision, mode)}
-          ${
-            revision.changes && revision.changes.length
-              ? this._renderChanges(revision.changes)
-              : nothing
-          }
+          ${this._renderChanges(
+            this._outlineOnlyChanges(index, mode, revision.changes || []),
+          )}
           ${this._renderTechnical(revision)}
         </div>
         <div class="actions">
@@ -1888,8 +1969,8 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
             ${this._ago(revision) ? html`(${this._ago(revision)})` : nothing}
           </p>
           ${
-            revision.summary
-              ? html`<p class="sub">${revision.summary}</p>`
+            this._summaryText(revision)
+              ? html`<p class="sub">${this._summaryText(revision)}</p>`
               : nothing
           }
           <p class="hax-ui-message note structure-note">
@@ -1919,6 +2000,26 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
         </div>
       </section>
     `;
+  }
+
+  /**
+   * Outline changes not already listed under "Page details changed": a
+   * title and address change is in both the page's details and site.json,
+   * and is listed once (haxtheweb/issues#3542 B4).
+   */
+  _outlineOnlyChanges(index, mode, changes) {
+    if (!changes.length) {
+      return changes;
+    }
+    const cmp = this._comparison(index, mode);
+    if (!cmp.before || !cmp.after) {
+      return changes;
+    }
+    const shown = diffItemMetadata(
+      cmp.before.itemMetadata,
+      cmp.after.itemMetadata,
+    ).map((c) => c.field);
+    return changes.filter((c) => shown.indexOf(c.field) === -1);
   }
 
   _renderChanges(changes) {
@@ -2159,13 +2260,12 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       .slice(0, index)
       .filter((r) => r.kind !== "structure");
     const note = this._cleanNote();
+    // what the history will read; the page id and commit stay out of it
+    // (haxtheweb/issues#3542 B1) and are in Technical details
     const message =
-      "Page revision restored: " +
-      (this.nodeTitle || this.t.pageHistory) +
-      " (" +
-      this._nodeId() +
-      ") from " +
-      String(revision.hash).substring(0, 12) +
+      this.t.restoreRecordedMessage
+        .replace("{title}", () => this.nodeTitle || this.t.pageHistory)
+        .replace("{when}", () => this._dateTime(revision)) +
       (note ? ": " + note : "");
     return html`
       <div class="scrim" @keydown="${this._onConfirmKeydown}">

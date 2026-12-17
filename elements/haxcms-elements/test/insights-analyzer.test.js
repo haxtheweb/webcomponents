@@ -146,16 +146,17 @@ describe("insights-analyzer: overview", () => {
     expect([byId.titledEmbeds.passed, byId.titledEmbeds.total]).to.deep.equal([
       2, 4,
     ]);
-    // the theme header region page is not checked for a description
+    // the theme header region page is not checked for a description, nor
+    // are the 3 pages with no words yet (haxtheweb/issues#3542 G4)
     expect([byId.descriptions.passed, byId.descriptions.total]).to.deep.equal([
-      13, 17,
+      13, 14,
     ]);
     expect([
       byId.practiceWithPractice.passed,
       byId.practiceWithPractice.total,
     ]).to.deep.equal([3, 4]);
-    // (50 + 11 + 50 + 76 + 75) / 5 = 52.4
-    expect(h.score).to.equal(52);
+    // (50 + 11 + 50 + 93 + 75) / 5 = 55.8
+    expect(h.score).to.equal(56);
   });
 
   it("leaves the health score null when no check has anything to measure", () => {
@@ -173,6 +174,18 @@ describe("insights-analyzer: overview", () => {
     r2.overview.health.checks.forEach((c) => {
       expect(c.score, c.id).to.equal(null);
     });
+  });
+
+  it("does not score a new blank site 0 / 100 (haxtheweb/issues#3542 G4)", () => {
+    const f = pageFacts("", { id: "a", title: "Welcome" }, spec);
+    const r = siteResults(
+      [f],
+      { items: [{ id: "a", title: "Welcome" }] },
+      spec,
+      RESULT_OPTIONS,
+    );
+    expect(r.overview.health.score).to.equal(null);
+    expect(r.instructional.weekCount).to.equal(0);
   });
 
   it("gives every finding a capped pageList of the pages it is about", () => {
@@ -756,6 +769,19 @@ describe("insights-analyzer: metadata", () => {
     const extras = await loadExtras("syllabus");
     extras.noJs.html =
       "<html><body><p>The syllabus lists policies and dates. See <a>https://genchem.science.psu.edu/</a> and more</p></body></html>";
+    const r = analyzeSite(
+      site.pages,
+      site.manifest,
+      spec,
+      Object.assign({ extras }, RESULT_OPTIONS),
+    );
+    expect(r.metadata.kpis.readableWithoutJs).to.equal(true);
+  });
+
+  it("passes the no-JS check when the served text is spelled with entities (haxtheweb/issues#3542 G2)", async () => {
+    const extras = await loadExtras("syllabus");
+    extras.noJs.html =
+      "<html><body><p>The&#32;syllabus <b>lists</b> policies&nbsp;and&#x20;dates.</p><p>See <a>https://genchem.science.psu.edu/</a> and more</p></body></html>";
     const r = analyzeSite(
       site.pages,
       site.manifest,

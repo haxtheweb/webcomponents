@@ -169,6 +169,38 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
                 { signal: this.activateController.signal },
               );
             }
+            // the heading follows the title as it is typed: page-break says
+            // when its title changes. The observer below watches the
+            // page-break that was there when editing began, which the
+            // editor replaces when it loads the page's content, so the
+            // heading stopped following (haxtheweb/issues#3542 D6)
+            globalThis.addEventListener(
+              "page-break-change",
+              (e) => {
+                const pageBreak =
+                  e && e.detail && e.detail.value ? e.detail.value : null;
+                if (
+                  !pageBreak ||
+                  !haxStore.activeHaxBody ||
+                  pageBreak !==
+                    haxStore.activeHaxBody.querySelector("page-break") ||
+                  typeof pageBreak.title !== "string" ||
+                  pageBreak.title === this.activeTitle
+                ) {
+                  return;
+                }
+                this.activeTitle = pageBreak.title;
+                this._setTitle(
+                  this._makeTitle(
+                    this.dynamicMethodology,
+                    this.activeTitle,
+                    this.parentTitle,
+                    this.ancestorTitle,
+                  ),
+                );
+              },
+              { signal: this.activateController.signal },
+            );
             this._inProgressPageBreak = new MutationObserver((mutationList) => {
               mutationList.forEach((mutation) => {
                 switch (mutation.type) {
@@ -446,6 +478,9 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
    */
   disconnectedCallback() {
     // clean up state
+    if (this.activateController) {
+      this.activateController.abort();
+    }
     for (let i in this.__disposer) {
       const disposer = this.__disposer[i];
       if (typeof disposer === "function") {

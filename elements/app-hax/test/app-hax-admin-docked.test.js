@@ -98,6 +98,43 @@ describe("haxcms-system-settings leave contract", () => {
     dialog._leaveDiscard();
     expect(dialog.activePanel).to.equal("themes");
   });
+
+  // the dialog opens as a modal, which turns off the dialog's own Escape:
+  // Escape did nothing; now it closes through the leave prompt, and keeps
+  // working for a field or open popup inside (WCAG 2.1.1, a11y audit)
+  it("Escape closes through the leave prompt, not from inside a field", async () => {
+    let hides = 0;
+    const count = () => (hides += 1);
+    globalThis.addEventListener("simple-modal-hide", count);
+    try {
+      const esc = (target) =>
+        target.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "Escape",
+            bubbles: true,
+            composed: true,
+            cancelable: true,
+          }),
+        );
+      esc(dialog);
+      expect(hides).to.equal(1);
+      const search = document.createElement("input");
+      search.type = "search";
+      dialog.shadowRoot.appendChild(search);
+      esc(search);
+      expect(hides, "a search field keeps Escape").to.equal(1);
+      search.remove();
+      makeDirty(dialog);
+      esc(dialog);
+      expect(hides, "unsaved changes ask first").to.equal(1);
+      await dialog.updateComplete;
+      expect(dialog.shadowRoot.querySelector(".leave")).to.not.equal(null);
+      dialog._leaveDiscard();
+      expect(hides).to.equal(2);
+    } finally {
+      globalThis.removeEventListener("simple-modal-hide", count);
+    }
+  });
 });
 
 describe("app-hax with System Settings docked", () => {

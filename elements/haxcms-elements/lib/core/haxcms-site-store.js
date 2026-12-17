@@ -12,6 +12,7 @@ import {
 } from "mobx";
 import { varExists, varGet } from "@haxtheweb/utils/lib/object-path.js";
 import { localStorageGet } from "@haxtheweb/utils/lib/storage.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
   readPreference,
   onPreferenceChanged,
@@ -1813,6 +1814,13 @@ class HAXCMSSiteStore extends HTMLElement {
           return true;
         });
         if (found) {
+          // Security (JS-URL): a page's link URL comes from site.json, which
+          // can be imported or remixed from anywhere; a javascript:, data: or
+          // vbscript: one is never followed, and the page shows instead
+          const linkUrl = sanitizeURLValue(
+            found.metadata && found.metadata.linkUrl,
+            "",
+          );
           // Check if this page has a link URL configured and user is not logged in
           // Only perform redirect check if the app and backend are fully ready to avoid timing issues.
           // A published (static) copy has no backend and no one can be logged
@@ -1823,8 +1831,7 @@ class HAXCMSSiteStore extends HTMLElement {
           if (
             store.appReady &&
             (store.cmsSiteEditorBackend.instance || staticCopy) &&
-            found.metadata &&
-            found.metadata.linkUrl &&
+            linkUrl &&
             !store.isLoggedIn
           ) {
             // Additional delay to ensure JWT authentication check is complete
@@ -1834,13 +1841,9 @@ class HAXCMSSiteStore extends HTMLElement {
                 // Handle link redirect for non-authenticated users
                 const linkTarget = found.metadata.linkTarget || "_self";
                 if (linkTarget === "_blank") {
-                  globalThis.open(
-                    found.metadata.linkUrl,
-                    "_blank",
-                    "noopener,noreferrer",
-                  );
+                  globalThis.open(linkUrl, "_blank", "noopener,noreferrer");
                 } else {
-                  globalThis.location.href = found.metadata.linkUrl;
+                  globalThis.location.href = linkUrl;
                 }
               } else {
                 // User is authenticated, proceed normally

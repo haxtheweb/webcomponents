@@ -309,6 +309,34 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           background-color: var(--hax-ui-primary);
           color: var(--hax-ui-on-primary);
         }
+        /* a locked page: Edit is off, and has to look it, not like the
+           filled primary action (haxtheweb/issues#3542 D9). Outlined on
+           the bar itself: the bar is always dark, so --hax-ui-surface (the
+           HAX UI light surface) under the bar's dark muted text drew an
+           empty white box with an invisible icon */
+        #editbutton[disabled] {
+          --simple-toolbar-button-bg: transparent;
+          --simple-toolbar-button-color: var(--hax-ui-text-muted);
+          --simple-toolbar-button-hover-bg: transparent;
+          --simple-toolbar-button-hover-color: var(--hax-ui-text-muted);
+          --simple-toolbar-button-disabled-color: var(--hax-ui-text-muted);
+          --simple-toolbar-button-disabled-bg: transparent;
+          --simple-toolbar-button-disabled-border-color: var(
+            --hax-ui-line-strong
+          );
+          --simple-toolbar-button-disabled-opacity: 1;
+          --simple-icon-color: var(--hax-ui-text-muted);
+          --ddd-animation-pulse-color: 0, 0, 0, 0;
+          background-color: transparent;
+          color: var(--hax-ui-text-muted);
+          box-shadow: none;
+        }
+        #editbutton[disabled]::part(button),
+        #editbutton[disabled]::part(button):hover {
+          cursor: not-allowed;
+          background-color: transparent;
+          color: var(--hax-ui-text-muted);
+        }
 
         #merlin {
           color: var(--ddd-theme-default-wonderPurple);
@@ -1536,6 +1564,41 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   // URL processing method similar to processFileContentsBasedOnUserDesire
+  /**
+   * A link from a URL goes in as a paragraph holding the link, never a bare
+   * block-level <a>, and takes the place of the empty paragraph the cursor
+   * sat in rather than landing after it (haxtheweb/issues#3542 D15)
+   * @param {string} url
+   * @returns {HTMLElement|null} the paragraph
+   */
+  _insertLinkParagraph(url) {
+    const body = HAXStore.activeHaxBody;
+    if (!body) {
+      return null;
+    }
+    const href = sanitizeURLValue(url, "");
+    if (!href) {
+      return null;
+    }
+    const link = globalThis.document.createElement("a");
+    link.setAttribute("href", href);
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener");
+    link.textContent = url;
+    const active = body.activeNode;
+    const empty =
+      active &&
+      active.tagName === "P" &&
+      active.parentNode &&
+      active.textContent.trim() === "" &&
+      !active.querySelector(":not(br)");
+    const paragraph = body.haxInsert("p", link.outerHTML, {});
+    if (empty && paragraph && active !== paragraph && active.parentNode) {
+      active.remove();
+    }
+    return paragraph;
+  }
+
   async processUrlContentsBasedOnUserDesire(values, mode) {
     const url = values.url;
     this.setProcessingVisual();
@@ -1606,11 +1669,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
 
         case "insert-rich-link":
           // Try to create a rich link with preview
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
 
         case "hax-default": {
@@ -1625,11 +1684,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             return;
           }
           // Fallback to simple link if HAX logic doesn't handle it
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
         }
 
@@ -1640,9 +1695,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             const range = selection.getRangeAt(0);
             const selectedText = selection.toString().trim();
 
-            if (selectedText && range) {
+            // Security (JS-URL): the address is never a javascript:, data:
+            // or vbscript: link; such an address links nothing
+            const href = sanitizeURLValue(url, "");
+            if (selectedText && range && href) {
               const linkElement = globalThis.document.createElement("a");
-              linkElement.setAttribute("href", url);
+              linkElement.setAttribute("href", href);
               linkElement.setAttribute("target", "_blank");
               linkElement.setAttribute("rel", "noopener noreferrer");
               linkElement.textContent = selectedText;
@@ -1667,21 +1725,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             }
           }
           // Fallback to simple link if no selection
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
         }
 
         case "insert-simple-link":
         default:
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
       }
 
@@ -2224,9 +2274,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 } else if (typeof response.data === "string") {
                   convertedHtml = response.data;
                 }
+                // the page takes the title the importer read from the file
+                // (its heading or document title), else the file's name
+                // (haxtheweb/issues#3542 A9)
+                const imported =
+                  response.data &&
+                  response.data.items &&
+                  response.data.items[0] &&
+                  typeof response.data.items[0].title === "string"
+                    ? response.data.items[0].title.trim()
+                    : response.data && typeof response.data.title === "string"
+                      ? response.data.title.trim()
+                      : "";
                 this.createNewNode(
                   mode.replace("create-", ""),
-                  values.data.name,
+                  imported || values.data.name,
                   convertedHtml || "<p></p>",
                   values && values.contextItemId ? values.contextItemId : null,
                   this._createOptionsFor(values),
@@ -3959,6 +4021,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         "Save or cancel the region you are editing before editing the page",
       editingRegion: "Editing {region}",
       exitPreview: "Exit preview",
+      haxFutureTraveler: "HAX Future Traveler",
       previewDevice: "Preview device",
       previewThisWindow: "This window",
       tryDifferentLook: "Try a different look",
@@ -4522,6 +4585,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (!e || e.pointerType !== "mouse" || this.editMode) {
       return;
     }
+    // a dialog is open: passing over the bar does not drop a menu over it
+    // (a click still opens it; haxtheweb/issues#3542 E3)
+    const modal =
+      globalThis.SimpleModal && globalThis.SimpleModal.requestAvailability
+        ? globalThis.SimpleModal.requestAvailability()
+        : null;
+    if (this.adminDocked || (modal && modal.opened)) {
+      return;
+    }
     const which = e.currentTarget.getAttribute("data-menu");
     clearTimeout(this.__menuHoverTimers[which]);
     this.__menuHoverTimers[which] = setTimeout(() => {
@@ -5014,14 +5086,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           </div>
           ${this._renderPreviewControls()}
           <span class="home-btn">
-            <!-- the HAX mark: decorative, it says you are in HAX; the way
-                 back to your sites is in the user menu. Click him and he
+            <!-- the HAX mark: it says you are in HAX, so it is named as an
+                 image (haxtheweb/issues#3542 I10), never a tab stop; the
+                 way back to your sites is in the user menu. Click him and he
                  glitches into another era, and stays there (an easter egg) -->
             <span
               class="haxLogo"
               id="backtosites"
               part="hax-logo"
-              aria-hidden="true"
+              role="img"
+              aria-label="${this.t.haxFutureTraveler}"
             >
               <hax-future-traveler-mark></hax-future-traveler-mark>
             </span>
@@ -7332,7 +7406,35 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (UserScaffoldInstance.readMemory("hasSeenHaxWelcome")) {
       return false;
     }
-    return !UserScaffoldInstance.readMemory(this._welcomeSeenKey());
+    const key = this._welcomeSeenKey();
+    if (UserScaffoldInstance.readMemory(key)) {
+      return false;
+    }
+    // it was once recorded per site ("hasSeenHaxWelcome:<user>:<site>"):
+    // someone who saw it under that record has seen it
+    // (haxtheweb/issues#3542 D7)
+    const memory = toJS(UserScaffoldInstance.memory) || {};
+    return !Object.keys(memory).some(
+      (name) => name.startsWith(key + ":") && memory[name],
+    );
+  }
+  /**
+   * True while another dialog or admin view is open (Site Settings, a
+   * report, a confirm): the welcome waits for it to close instead of
+   * opening on top of it (haxtheweb/issues#3542 D7)
+   */
+  _welcomeBlockedByView() {
+    if (this.adminDocked || store.adminMode) {
+      return true;
+    }
+    if (this._getAdminRoutePathFromLocation()) {
+      return true;
+    }
+    const modal =
+      globalThis.SimpleModal && globalThis.SimpleModal.requestAvailability
+        ? globalThis.SimpleModal.requestAvailability()
+        : null;
+    return !!(modal && modal.opened);
   }
   /**
    * True when the author is already at work: the page is in edit mode, or
@@ -7401,6 +7503,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         // the author started working before the welcome was ready: leave
         // them to it. Not marked seen, so it opens on their next visit
         if (this._authorIsBusy()) {
+          return;
+        }
+        // another dialog or admin view is open: wait for it to close. What
+        // they do in it is not "starting work", so the watch pauses and
+        // starts again once it has closed
+        if (this._welcomeBlockedByView()) {
+          this._stopWatchingAuthorInput();
+          this.__welcomeWaitedForView = true;
+          setTimeout(triggerWelcome, 1000);
+          return;
+        }
+        if (this.__welcomeWaitedForView) {
+          this.__welcomeWaitedForView = false;
+          this._watchAuthorInput();
+          setTimeout(triggerWelcome, 1500);
           return;
         }
         const merlinButton =
@@ -10944,6 +11061,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     globalThis.dispatchEvent(evt);
   }
   _cancelEditing(e) {
+    // the selected block goes with the discarded edits: nothing may keep
+    // offering its Configure form (haxtheweb/issues#3542 D1)
+    HAXStore.activeNode = null;
     this.editMode = false;
     store.playSound("error");
     this.dispatchEvent(

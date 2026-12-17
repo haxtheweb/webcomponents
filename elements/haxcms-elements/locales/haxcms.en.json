@@ -912,7 +912,7 @@
   "readingDark": "Dark",
   "readingDimming": "Text dimming",
   "readingOff": "Off",
-  "readingDimmingHint": "Softens text and links toward the page colour, for bright screens. At most they keep AA contrast.",
+  "readingDimmingHint": "Softens text and links toward the page color, for bright screens. At most they keep AA contrast.",
   "readingTexture": "Texture",
   "readingTextureStrength": "Texture strength",
   "readingTextureDarkHint": "On Dark it can only be fainter, so text keeps its contrast.",
@@ -1010,5 +1010,6 @@
   "deleteThisPageTitle": "Delete this page?",
   "finishRegionFirst": "Save or cancel the region you are editing before editing the page",
   "editingRegion": "Editing {region}",
-  "noFileChosen": "No file chosen. Nothing was imported."
+  "noFileChosen": "No file chosen. Nothing was imported.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

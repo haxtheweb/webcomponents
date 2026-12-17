@@ -63,6 +63,18 @@ describe("site-lost-page closest pages", () => {
     expect(best.score).to.be.at.most(CLOSE_ENOUGH);
   });
 
+  it("offers nothing for an address that only shares a word (#3542 I8)", () => {
+    const more = items.concat([
+      { id: "r", title: "Rerun page renamed", slug: "rerun-page-renamed" },
+    ]);
+    const [best] = closestPages("this-page-does-not-exist", more, 1);
+    expect(best.score).to.be.at.most(CLOSE_ENOUGH);
+    // a near miss of the same page still is
+    const [near] = closestPages("rerun-page", more, 1);
+    expect(near.item.slug).to.equal("rerun-page-renamed");
+    expect(near.score).to.be.above(CLOSE_ENOUGH);
+  });
+
   it("copes with no items and very long addresses", () => {
     expect(closestPages("anything", null, 3)).to.deep.equal([]);
     const [best] = closestPages("goggles" + "x".repeat(5000), items, 1);

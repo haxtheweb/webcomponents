@@ -152,5 +152,10 @@
   "sortNewest": "Newest first",
   "sortOldest": "Oldest first",
   "uploading": "Uploading…",
-  "renameFileTitle": "Rename file"
+  "renameFileTitle": "Rename file",
+  "uploadTypesAccepted": "This site accepts: {types}.",
+  "uploadTypesSetting": "Accepted file types are set in System Settings, Media, Accepted file formats.",
+  "scaleSkippedOne": "Nothing was scaled: the image is already {size} or smaller",
+  "scaleSkippedMany": "Nothing was scaled: {count} images are already {size} or smaller",
+  "scaleSkippedSome": "{count} already {size} or smaller, left as they were"
 }

@@ -355,6 +355,26 @@ class SimpleTooltip extends LitElement {
       clearTimeout(this.__hideTimer);
       this.show();
     };
+    // focus shows the tip when it is keyboard focus (:focus-visible). Focus
+    // put back on a button by a dialog that a click closed is not: the tip
+    // then stayed up over the page (haxtheweb/issues#3542 E3)
+    this.__boundFocusShow = (e) => {
+      let el = (e && e.target) || this._target;
+      // a component target (simple-icon-button-lite) focuses a control in
+      // its shadow root; only that innermost element matches :focus-visible
+      while (el && el.shadowRoot && el.shadowRoot.activeElement) {
+        el = el.shadowRoot.activeElement;
+      }
+      let visible = true;
+      try {
+        visible = !el || !el.matches || el.matches(":focus-visible");
+      } catch {
+        visible = true;
+      }
+      if (visible) {
+        this.__boundShow();
+      }
+    };
     this.__boundHide = this.hide.bind(this);
     this.__boundHideSoon = () => this._hideSoon();
     // Accessibility (WCAG 1.4.13): Escape dismisses a shown tooltip without
@@ -782,7 +802,7 @@ class SimpleTooltip extends LitElement {
   _addListeners() {
     if (this._target) {
       this._target.addEventListener("mouseenter", this.__boundShow);
-      this._target.addEventListener("focus", this.__boundShow);
+      this._target.addEventListener("focus", this.__boundFocusShow);
       this._target.addEventListener("mouseleave", this.__boundHideSoon);
       this._target.addEventListener("blur", this.__boundHide);
       this._target.addEventListener("tap", this.__boundHide);
@@ -984,7 +1004,7 @@ class SimpleTooltip extends LitElement {
   _removeListeners() {
     if (this._target) {
       this._target.removeEventListener("mouseenter", this.__boundShow);
-      this._target.removeEventListener("focus", this.__boundShow);
+      this._target.removeEventListener("focus", this.__boundFocusShow);
       this._target.removeEventListener("mouseleave", this.__boundHideSoon);
       this._target.removeEventListener("blur", this.__boundHide);
       this._target.removeEventListener("tap", this.__boundHide);

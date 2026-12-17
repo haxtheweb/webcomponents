@@ -1,4 +1,5 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { sendKeys } from "@web/test-runner-commands";
 
 import { A11yCollapse } from "../a11y-collapse.js";
 
@@ -1011,9 +1012,13 @@ describe("a11y-collapse tooltip interaction", () => {
     );
   });
 
-  it("shows the tooltip on focus and hides it on blur", async () => {
-    iconButton.dispatchEvent(new FocusEvent("focus"));
-    expect(tooltip._showing).to.be.true;
+  it("shows the tooltip on keyboard focus and hides it on blur", async () => {
+    // the tip shows for keyboard focus (:focus-visible) only
+    // (haxtheweb/issues#3542 E3): a key press makes the next focus a
+    // keyboard one
+    await sendKeys({ press: "Shift" });
+    iconButton.focus();
+    await waitUntil(() => tooltip._showing, "tooltip shows on keyboard focus");
     iconButton.dispatchEvent(new FocusEvent("blur"));
     expect(tooltip._showing).to.be.false;
     expect(tipDiv.classList.contains("hidden")).to.be.true;

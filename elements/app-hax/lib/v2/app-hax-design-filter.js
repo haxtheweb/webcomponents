@@ -55,6 +55,7 @@ export class AppHaxDesignFilter extends I18NMixin(DDDSuper(LitElement)) {
     this.selected = {};
     this.narrow = false;
     this.narrowWidth = 720;
+    this.flow = false;
     this.hint = "";
     this.selectable = false;
     this.value = "";
@@ -108,6 +109,9 @@ export class AppHaxDesignFilter extends I18NMixin(DDDSuper(LitElement)) {
       selected: { type: Object },
       narrow: { type: Boolean, reflect: true },
       narrowWidth: { type: Number, attribute: "narrow-width" },
+      // the filter grows to its content and the page around it scrolls:
+      // no scrolling boxes inside a scrolling page
+      flow: { type: Boolean, reflect: true },
       hint: { type: String },
       selectable: { type: Boolean, reflect: true },
       value: { type: String },
@@ -296,6 +300,17 @@ export class AppHaxDesignFilter extends I18NMixin(DDDSuper(LitElement)) {
         }
         :host([narrow]) .results {
           overflow: visible;
+        }
+        /* flow: one scrollbar, the page's; the facets stay in view beside
+           the cards as the page scrolls (haxtheweb/issues#3542 E6) */
+        :host([flow]) .results {
+          overflow: visible;
+        }
+        :host([flow]:not([narrow])) .facets {
+          overflow: visible;
+          position: sticky;
+          top: 0;
+          align-self: start;
         }
         .status {
           display: flex;

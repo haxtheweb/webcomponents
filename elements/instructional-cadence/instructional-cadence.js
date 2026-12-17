@@ -491,13 +491,34 @@ export class InstructionalCadence extends DDDSuper(I18NMixin(LitElement)) {
   _blankBeats(a) {
     const out = [];
     a.lessons.forEach((phrase) => {
+      const byId = {};
+      phrase.beats.forEach((beat) => {
+        byId[String(beat.id)] = beat;
+      });
       phrase.beats.forEach((beat) => {
         if (beat.rest && beat.leaf) {
-          out.push({ phrase: phrase.title, beat });
+          out.push({ trail: this._beatTrail(beat, byId), beat });
         }
       });
     });
     return out;
+  }
+
+  /**
+   * The pages above a beat inside its lesson, lesson first: "Lesson ›
+   * Segment › Page", never the lesson's name over a page it does not hold
+   * directly (haxtheweb/issues#3542 G5)
+   */
+  _beatTrail(beat, byId) {
+    const titles = [beat.title];
+    const seen = {};
+    let parent = beat.parent;
+    while (parent != null && byId[parent] && !seen[parent]) {
+      seen[parent] = true;
+      titles.unshift(byId[parent].title);
+      parent = byId[parent].parent;
+    }
+    return titles.join(" › ");
   }
 
   _renderStats(a, lessons) {
@@ -557,7 +578,7 @@ export class InstructionalCadence extends DDDSuper(I18NMixin(LitElement)) {
                           (item, i) =>
                             html`${i ? ", " : ""}${this._pageLink(
                               item.beat,
-                              `${item.phrase} › ${item.beat.title}`,
+                              item.trail,
                             )}`,
                         )}
                       </p>`

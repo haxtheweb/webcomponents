@@ -173,16 +173,18 @@ export const HAX_PREFERENCES = {
     default: "normal",
     schema: oneOf("normal", "relaxed"),
   },
-  // light, paper or sepia; dark is hax.darkMode
+  // the page colour the reader picked: light, paper, sepia or dark. None
+  // (null) follows the site's dark mode (hax.darkMode), which a page colour
+  // never changes (haxtheweb/issues#3542 I2)
   "reading.page": {
     group: "reading",
     sync: "person",
-    default: "light",
-    schema: oneOf("light", "paper", "sepia"),
+    default: null,
+    schema: oneOf("light", "paper", "sepia", "dark"),
     legacy: [
-      indexed("haxcms-userPref-colorTheme", ["light", "sepia", undefined]),
+      indexed("haxcms-userPref-colorTheme", [undefined, "sepia", undefined]),
       indexed("haxcms-bootstrap-userPref-colorTheme", [
-        "light",
+        undefined,
         undefined,
         undefined,
       ]),

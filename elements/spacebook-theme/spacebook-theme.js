@@ -492,6 +492,27 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
           color: var(--spacebook-theme-text-gray-300);
         }
 
+        /* the header floats over the reading page: with a reader's page
+           colour it takes that page's fill and ink, so its text never sits
+           on a page of the other lightness (haxtheweb/issues#3542 I2: Dark
+           no longer turns on the site's dark mode) */
+        :host([reading-page])
+          .site-header
+          :is(
+            .site-title-link,
+            .site-title,
+            .reading-settings-btn,
+            .mobile-menu-btn
+          ) {
+          color: var(--haxcms-reading-ink);
+        }
+        :host([reading-page]) .site-header .site-subtitle {
+          color: var(--haxcms-reading-muted-ink);
+        }
+        :host([reading-page]) .site-header .header-buttons {
+          background-color: var(--haxcms-reading-surface);
+        }
+
         /* Sidebar Navigation */
         .sidebar-nav {
           position: fixed;
@@ -1003,7 +1024,7 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
         ></button>
 
         <!-- Fixed Header -->
-        <header class="site-header">
+        <header class="site-header haxcms-reading-chrome">
           <!-- skip link first, inside a landmark so nothing sits outside one -->
           <a class="skip-link" href="#main-content">${this.t.skipToContent}</a>
           <nav class="header-nav" aria-label="${this.t.main}">

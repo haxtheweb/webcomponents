@@ -9,6 +9,23 @@
 import { domToCanvas } from "modern-screenshot";
 
 /**
+ * The style properties worth copying into a clone: the real ones, without
+ * custom properties (their values are already resolved into the real ones)
+ * @param {CSSStyleDeclaration} computed
+ * @returns {string[]}
+ */
+export function realProperties(computed) {
+  const out = [];
+  for (let i = 0; i < computed.length; i++) {
+    const name = computed.item(i);
+    if (!name.startsWith("--")) {
+      out.push(name);
+    }
+  }
+  return out;
+}
+
+/**
  * Draws the viewport as the visitor sees it.
  * - Only what is on screen or above it is cloned: everything below the fold
  *   is skipped (that is most of the cost), everything above is kept so the
@@ -82,12 +99,24 @@ export async function captureViewport(options) {
   // one pixel per CSS pixel: a report needs to be read, not printed, and a
   // 2x canvas is four times the drawing on the page's only thread
   const scale = 1;
+  // every clone copies the computed style of its original. Left to itself
+  // that is every property the browser lists, and on a HAX page that is
+  // over a thousand: DDD's custom properties, all already resolved into the
+  // real ones. Copying only the real ones draws the same picture for a
+  // fraction of the work; scrollbars (nine more style reads per element)
+  // are left out too. That was most of the freeze when flagging
+  // (haxtheweb/issues#3542 D18).
+  const props = realProperties(
+    globalThis.getComputedStyle(doc.documentElement),
+  );
   try {
     return await domToCanvas(doc.documentElement, {
       width: vw,
       height: vh,
       scale: scale,
       backgroundColor: globalThis.getComputedStyle(doc.body).backgroundColor,
+      includeStyleProperties: props,
+      features: { copyScrollbar: false },
       filter: (n) =>
         n.nodeType !== 1 ||
         keep.has(n) ||
