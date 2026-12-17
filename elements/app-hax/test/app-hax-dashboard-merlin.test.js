@@ -221,6 +221,14 @@ describe("app-hax: Merlin in the dashboard bar", () => {
     ]);
   });
 
+  it("names the HAX mark as an image, never a tab stop (#3542 I10)", () => {
+    const logo = el.shadowRoot.querySelector("#hlogo");
+    expect(logo.getAttribute("role")).to.equal("img");
+    expect(logo.getAttribute("aria-label")).to.equal("HAX Future Traveler");
+    expect(logo.hasAttribute("aria-hidden")).to.equal(false);
+    expect(logo.hasAttribute("tabindex")).to.equal(false);
+  });
+
   it("lists the dashboard operations before Community, with no Editor group", () => {
     const options = SuperDaemonInstance.allItems;
     const community = options.filter((o) => o.path.indexOf("Community/") === 0);

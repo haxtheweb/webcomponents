@@ -656,6 +656,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       pageMissBurns: "the page miss.. it burns!!!",
       scaredOfTheDark: "I'm ascared of the dark",
       sunnyDayItIs: "Sunny day it is",
+      haxFutureTraveler: "HAX Future Traveler",
       soundOffHello: "Sound off.. hey! HELLO!?!",
       canHearMeNow: "You can hear me now? Good.",
       terribleThemesUnlocked:
@@ -3267,9 +3268,15 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
               name="app-header-post"
               @slotchange="${this._syncHeaderPostSlot}"
             ></slot>
-            <!-- the HAX mark: decorative, it says you are in HAX. Click
+            <!-- the HAX mark: it says you are in HAX, so it is named as an
+                 image (haxtheweb/issues#3542 I10), never a tab stop. Click
                  him and he glitches into another era, and stays there -->
-            <span class="haxLogo" id="hlogo" aria-hidden="true">
+            <span
+              class="haxLogo"
+              id="hlogo"
+              role="img"
+              aria-label="${this.t.haxFutureTraveler}"
+            >
               <hax-future-traveler-mark></hax-future-traveler-mark>
             </span>
           </div>

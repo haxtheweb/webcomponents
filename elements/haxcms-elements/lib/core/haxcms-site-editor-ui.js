@@ -3959,6 +3959,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         "Save or cancel the region you are editing before editing the page",
       editingRegion: "Editing {region}",
       exitPreview: "Exit preview",
+      haxFutureTraveler: "HAX Future Traveler",
       previewDevice: "Preview device",
       previewThisWindow: "This window",
       tryDifferentLook: "Try a different look",
@@ -5014,14 +5015,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           </div>
           ${this._renderPreviewControls()}
           <span class="home-btn">
-            <!-- the HAX mark: decorative, it says you are in HAX; the way
-                 back to your sites is in the user menu. Click him and he
+            <!-- the HAX mark: it says you are in HAX, so it is named as an
+                 image (haxtheweb/issues#3542 I10), never a tab stop; the
+                 way back to your sites is in the user menu. Click him and he
                  glitches into another era, and stays there (an easter egg) -->
             <span
               class="haxLogo"
               id="backtosites"
               part="hax-logo"
-              aria-hidden="true"
+              role="img"
+              aria-label="${this.t.haxFutureTraveler}"
             >
               <hax-future-traveler-mark></hax-future-traveler-mark>
             </span>
