@@ -9,6 +9,25 @@ describe("JourneyTheme test", () => {
     `);
   });
 
+  it("never makes the banner a script link", () => {
+    element.manifest = {
+      title: "t",
+      metadata: {
+        theme: {
+          variables: {
+            image: "banner.png",
+            imageLink: "javascript:alert(1)",
+          },
+        },
+      },
+      items: [],
+    };
+    expect(element._bannerSaved.link).to.equal("");
+    element.manifest.metadata.theme.variables.imageLink =
+      "https://example.com/";
+    expect(element._bannerSaved.link).to.equal("https://example.com/");
+  });
+
   it("basic will it blend", async () => {
     expect(element).to.exist;
   });

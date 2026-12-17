@@ -851,7 +851,7 @@
       "count": 4
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 3
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-toast.js": {
@@ -1485,7 +1485,7 @@
       "count": 1
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
+      "count": 1
     }
   },
   "elements/page-contents-menu/page-contents-menu.js": {
@@ -2113,3 +2113,4 @@
     }
   }
 }
+

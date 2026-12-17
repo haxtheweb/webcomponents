@@ -285,7 +285,9 @@ class JourneyTheme extends HAXCMSLitElementTheme {
     return {
       image: v.image || "",
       alt: v.imageAlt || "",
-      link: v.imageLink || "",
+      // Security (JS-URL): the banner link from site.json is never a
+      // javascript:, data: or vbscript: link
+      link: sanitizeURLValue(v.imageLink, ""),
     };
   }
 

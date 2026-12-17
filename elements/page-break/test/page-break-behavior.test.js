@@ -418,6 +418,16 @@ describe("page-break rendering", () => {
     ).to.equal("page-slug");
   });
 
+  it("never renders a script link URL as a link", async () => {
+    const el = await fixture(html`<page-break title="Link"></page-break>`);
+    // set as a property, as site.json data reaches it, not through content
+    el.linkUrl = "javascript:alert(1)";
+    await el.updateComplete;
+    const link = el.shadowRoot.querySelector("a.link-url");
+    expect(link).to.exist;
+    expect(link.getAttribute("href")).to.equal("");
+  });
+
   it("renders link details when linkUrl is set", async () => {
     const el = await fixture(html`
       <page-break

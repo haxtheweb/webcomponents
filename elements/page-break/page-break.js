@@ -12,6 +12,7 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { pageBreakManager } from "./lib/page-break-manager.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
 // the editing band (styles + template) only matters while HAX is editing, so
 // it lives in its own module that is imported the first time any page-break
@@ -991,7 +992,7 @@ export class PageBreak extends IntersectionObserverMixin(
               </div>
               <a
                 class="link-url"
-                href="${this.linkUrl}"
+                href="${sanitizeURLValue(this.linkUrl, "")}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
