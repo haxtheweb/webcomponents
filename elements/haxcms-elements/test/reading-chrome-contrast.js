@@ -14,15 +14,19 @@ canvas.width = 1;
 canvas.height = 1;
 const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
-function paint(layers) {
+function paint(layers, topAlpha = 1) {
   ctx.clearRect(0, 0, 1, 1);
+  ctx.globalAlpha = 1;
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, 1, 1);
-  layers.forEach((c) => {
+  layers.forEach((c, i) => {
+    // the top layer can be drawn see-through (text in a faded element)
+    ctx.globalAlpha = i === layers.length - 1 ? topAlpha : 1;
     ctx.fillStyle = "#000";
     ctx.fillStyle = c;
     ctx.fillRect(0, 0, 1, 1);
   });
+  ctx.globalAlpha = 1;
   const d = ctx.getImageData(0, 0, 1, 1).data;
   return [d[0], d[1], d[2]];
 }
@@ -134,15 +138,20 @@ export function chromeContrastProblems(theme, seen = []) {
       r.bottom <= 0 ||
       r.left >= vw ||
       r.top >= vh ||
-      el.closest("[hidden], .sr-only, .visually-hidden") ||
-      opacity(el) < 0.2
+      el.closest("[hidden], .sr-only, .visually-hidden")
     ) {
+      continue;
+    }
+    // text that is drawn at all is read as drawn: a faded element's text
+    // blends into what is behind it
+    const shown = opacity(el);
+    if (shown < 0.05) {
       continue;
     }
     seen.push(text);
     const layers = backgroundLayers(el);
     const back = paint(layers);
-    const fore = paint([`rgb(${back.join(",")})`, cs.color]);
+    const fore = paint([`rgb(${back.join(",")})`, cs.color], shown);
     const a = luminance(fore);
     const b = luminance(back);
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);

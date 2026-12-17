@@ -100,6 +100,8 @@ function colours(el) {
     const cs = globalThis.getComputedStyle(node);
     out.push(cs.color, cs.backgroundColor, cs.backgroundImage.slice(0, 40));
   };
+  // the theme itself, which fades in on first load
+  out.push(globalThis.getComputedStyle(el).opacity);
   let node = el.querySelector("p");
   while (node && node !== globalThis.document.body) {
     if (node.nodeType === 1) {
@@ -175,6 +177,18 @@ export function contrastMatrix(THEMES, part) {
         await waitUntil(
           () => theme.shadowRoot?.querySelector(".reading-settings-btn"),
           `${tag} has no Text settings button`,
+        );
+        // a theme fades in once on first load (HAXCMSLitElementTheme): read
+        // its colours once it is all there, the way a visitor reads them.
+        // Measured mid-fade, its text blends into the page and every theme
+        // that is first on a fresh page fails (only the first: the reduced
+        // motion set further down makes the next ones appear at once)
+        await waitUntil(
+          () =>
+            theme.hasAttribute("theme-ready") &&
+            globalThis.getComputedStyle(theme).opacity === "1",
+          `${tag} never finished appearing`,
+          { timeout: 5000 },
         );
         await waitUntil(
           () => !theme.shadowRoot.querySelector("replace-tag"),
