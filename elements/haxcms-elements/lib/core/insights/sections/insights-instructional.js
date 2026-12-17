@@ -331,7 +331,13 @@ class InsightsInstructional extends I18NMixin(LitElement) {
       ${this._kpi(
         this.t.weeksNoPractice,
         k.weeksWithoutPractice,
-        weeks.length ? weeks.join(", ") : this.t.allWeeksNote,
+        weeks.length
+          ? weeks.join(", ")
+          : // a site with no weeks has nothing to say about practice per
+            // week (haxtheweb/issues#3542 G4)
+            ins.weekCount === 0
+            ? this.t.noWeeks
+            : this.t.allWeeksNote,
         k.weeksWithoutPractice ? "warning" : "",
       )}
       ${this._kpi(

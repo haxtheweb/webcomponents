@@ -3177,7 +3177,13 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   const fixNext = findings.slice(0, spec.overview.fixNextLimit);
 
   // -------------------------------------------------------- site health
-  const regionCount = facts.filter((f) => regions[f.id]).length;
+  // pages with words to describe: an empty page (a new blank site's) is
+  // not scored for its description, so a site with nothing in it yet is
+  // not "0 / 100" (haxtheweb/issues#3542 G4)
+  const describable = facts.filter((f) => !regions[f.id] && f.words > 0);
+  const describableMissing = describable.filter(
+    (f) => f.description === "" || f.description === "null",
+  ).length;
   const healthChecks = [
     {
       id: "headingsOnLongPages",
@@ -3206,8 +3212,8 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     {
       id: "descriptions",
       label: "Page descriptions",
-      passed: facts.length - regionCount - noDescription.length,
-      total: facts.length - regionCount,
+      passed: describable.length - describableMissing,
+      total: describable.length,
       how: "pages",
       howOne: "page",
     },
