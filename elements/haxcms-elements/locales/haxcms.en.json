@@ -490,6 +490,7 @@
   "saveSlugValue": "Save slug: {slug}",
   "saveDescriptionValue": "Save description: {description}",
   "clearDescription": "Clear description",
+  "noIconRemove": "No icon (remove the page icon)",
   "noIconsFoundFor": "No icons found for \"{search}\"",
   "noIconsAvailable": "No icons available",
   "showingIconsTypeToSearch": "Showing {shown} of {total} icons - type to search",
