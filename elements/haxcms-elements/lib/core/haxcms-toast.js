@@ -557,6 +557,23 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
     this.addEventListener("focusin", this._onPause, { signal });
     this.addEventListener("focusout", this._onResume, { signal });
     this.addEventListener("keydown", this._onKeydown, { signal });
+    // where focus was before it came into the toast, so closing the toast
+    // from its own button (or Esc) hands it back there instead of dropping
+    // it on the page body (WCAG 2.4.3)
+    globalThis.document.addEventListener(
+      "focusin",
+      (e) => {
+        if (e.target === this || this.contains(e.target)) {
+          return;
+        }
+        let active = globalThis.document.activeElement;
+        while (active && active.shadowRoot && active.shadowRoot.activeElement) {
+          active = active.shadowRoot.activeElement;
+        }
+        this.__focusBefore = active;
+      },
+      { signal, capture: true },
+    );
     // the person saved a new character (user menu / character builder):
     // the next toast, or the open one, shows it right away
     globalThis.addEventListener(
@@ -771,9 +788,20 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
   }
 
   _close() {
+    const hadFocus = this.matches(":focus-within");
     this.awaitingMerlinInput = false;
     this._clearTimers();
     this.hide();
+    const back = this.__focusBefore;
+    if (
+      hadFocus &&
+      back &&
+      back.isConnected &&
+      back !== globalThis.document.body &&
+      typeof back.focus === "function"
+    ) {
+      back.focus();
+    }
   }
 
   /**

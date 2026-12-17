@@ -198,6 +198,26 @@ describe("haxcms-toast", () => {
       expect(element.opened).to.be.false;
     });
 
+    // closing from its own button put focus on the page body (WCAG 2.4.3)
+    it("hands focus back to where it was when closed from inside", async () => {
+      const before = document.createElement("button");
+      before.textContent = "Before";
+      document.body.appendChild(before);
+      try {
+        before.focus();
+        show({ text: "View only mode", duration: 0 });
+        await element.updateComplete;
+        const close = element.shadowRoot.querySelector(".close");
+        close.focus();
+        close.click();
+        await element.updateComplete;
+        expect(element.opened).to.be.false;
+        expect(document.activeElement).to.equal(before);
+      } finally {
+        before.remove();
+      }
+    });
+
     it("pauses its timer while hovered or focused", async () => {
       show({ text: "Saved", duration: 300 });
       await element.updateComplete;
