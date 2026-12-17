@@ -309,6 +309,31 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           background-color: var(--hax-ui-primary);
           color: var(--hax-ui-on-primary);
         }
+        /* a locked page: Edit is off, and has to look it, not like the
+           filled primary action (haxtheweb/issues#3542 D9) */
+        #editbutton[disabled] {
+          --simple-toolbar-button-bg: var(--hax-ui-surface);
+          --simple-toolbar-button-color: var(--hax-ui-text-muted);
+          --simple-toolbar-button-hover-bg: var(--hax-ui-surface);
+          --simple-toolbar-button-hover-color: var(--hax-ui-text-muted);
+          --simple-toolbar-button-disabled-color: var(--hax-ui-text-muted);
+          --simple-toolbar-button-disabled-bg: var(--hax-ui-surface);
+          --simple-toolbar-button-disabled-border-color: var(
+            --hax-ui-line-strong
+          );
+          --simple-toolbar-button-disabled-opacity: 1;
+          --simple-icon-color: var(--hax-ui-text-muted);
+          --ddd-animation-pulse-color: 0, 0, 0, 0;
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text-muted);
+          box-shadow: none;
+        }
+        #editbutton[disabled]::part(button),
+        #editbutton[disabled]::part(button):hover {
+          cursor: not-allowed;
+          background-color: var(--hax-ui-surface);
+          color: var(--hax-ui-text-muted);
+        }
 
         #merlin {
           color: var(--ddd-theme-default-wonderPurple);

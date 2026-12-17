@@ -106,5 +106,16 @@ describe("haxcms-site-editor-ui while a region is open", () => {
     el.activeItem = { id: "a", metadata: { locked: true } };
     await el.updateComplete;
     expect(q("#editbutton").disabled).to.equal(true);
+    // and looks it: not the filled primary action (haxtheweb/issues#3542 D9)
+    const edit = q("#editbutton");
+    await edit.updateComplete;
+    const inner = edit.shadowRoot.querySelector("button");
+    expect(inner.disabled).to.equal(true);
+    const bg = getComputedStyle(edit).backgroundColor;
+    el.activeItem = { id: "a", metadata: { locked: false } };
+    await el.updateComplete;
+    await edit.updateComplete;
+    expect(edit.disabled).to.equal(false);
+    expect(getComputedStyle(edit).backgroundColor).to.not.equal(bg);
   });
 });

@@ -1394,6 +1394,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     this._flashGroup = null;
     this._nudgeId = null;
     this._undo = null;
+    this._notice = null;
     this.addEventListener(
       "pointerdown",
       (e) => {
@@ -1878,16 +1879,22 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         }
       </div>
       <div class="footer">
-        <div class="drag-status ${this._drag || this._undo ? "live" : ""}">
+        <div
+          class="drag-status ${
+            this._drag || this._undo || this._notice ? "live" : ""
+          }"
+        >
           <span class="status-text" aria-hidden="true"
             >${
               this._drag
                 ? this._statusText
                 : this._undo
                   ? this._undo.message
-                  : this._coarsePointer()
-                    ? this.t.touchDragHint
-                    : this.t.dragHint
+                  : this._notice
+                    ? this._notice
+                    : this._coarsePointer()
+                      ? this.t.touchDragHint
+                      : this.t.dragHint
             }</span
           >
           ${
@@ -3747,9 +3754,18 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
 
   _sayLocked(index) {
-    this.announceAction(
-      this.t.isLocked.replace("{title}", () => this.items[index].title),
+    const message = this.t.isLocked.replace(
+      "{title}",
+      () => this.items[index].title,
     );
+    this.announceAction(message);
+    // and on screen: F2 on a locked row looked like it did nothing
+    // (haxtheweb/issues#3542 D9)
+    this._notice = message;
+    clearTimeout(this._noticeTimer);
+    this._noticeTimer = setTimeout(() => {
+      this._notice = null;
+    }, NUDGE_MS);
   }
 
   // the level a page sits at: 1 at the top level
@@ -5824,6 +5840,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       _flashGroup: { state: true },
       _nudgeId: { state: true },
       _undo: { state: true },
+      // a short visible notice in the footer, e.g. why a locked page
+      // cannot be renamed (the live region says it too)
+      _notice: { state: true },
     };
   }
   willUpdate(changedProperties) {

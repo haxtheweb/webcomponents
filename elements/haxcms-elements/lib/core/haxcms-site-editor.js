@@ -3898,6 +3898,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       if (status === 0 || status === 200) {
         this._handleNodeDetailsResponse({
           detail: {
+            // what was asked for, so the toast can say what it did
+            // ("Page unlocked", not "Page details saved";
+            // haxtheweb/issues#3542 D9)
+            ...detail,
             response: response,
             successMessage: successMessage,
           },
