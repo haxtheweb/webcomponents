@@ -359,7 +359,12 @@ class SimpleTooltip extends LitElement {
     // put back on a button by a dialog that a click closed is not: the tip
     // then stayed up over the page (haxtheweb/issues#3542 E3)
     this.__boundFocusShow = (e) => {
-      const el = (e && e.target) || this._target;
+      let el = (e && e.target) || this._target;
+      // a component target (simple-icon-button-lite) focuses a control in
+      // its shadow root; only that innermost element matches :focus-visible
+      while (el && el.shadowRoot && el.shadowRoot.activeElement) {
+        el = el.shadowRoot.activeElement;
+      }
       let visible = true;
       try {
         visible = !el || !el.matches || el.matches(":focus-visible");
