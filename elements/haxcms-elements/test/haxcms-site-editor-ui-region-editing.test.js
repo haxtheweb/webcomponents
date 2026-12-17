@@ -112,6 +112,22 @@ describe("haxcms-site-editor-ui while a region is open", () => {
     const inner = edit.shadowRoot.querySelector("button");
     expect(inner.disabled).to.equal(true);
     const bg = getComputedStyle(edit).backgroundColor;
+    // and its icon can be seen: the off button once drew the HAX UI light
+    // surface under the bar's light muted icon, an empty white box (WCAG
+    // 1.4.11). Outlined on the always-dark bar, the icon holds 3:1 there.
+    expect(bg).to.equal("rgba(0, 0, 0, 0)");
+    const icon = edit.shadowRoot.querySelector("simple-icon-lite, simple-icon");
+    const parse = (c) => c.match(/[\d.]+/g).map(Number);
+    const [r, g, b, a = 1] = parse(getComputedStyle(icon).color);
+    const bar = [38, 38, 38]; // coalyGray, the bar in both schemes
+    const mix = [r, g, b].map((v, i) => v * a + bar[i] * (1 - a));
+    const lum = (rgb) =>
+      rgb
+        .map((v) => v / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+        .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const [hi, lo] = [lum(mix), lum(bar)].sort((x, y) => y - x);
+    expect((hi + 0.05) / (lo + 0.05)).to.be.at.least(3);
     el.activeItem = { id: "a", metadata: { locked: false } };
     await el.updateComplete;
     await edit.updateComplete;

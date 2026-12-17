@@ -481,33 +481,41 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
    * Focus the menu toggle button
    */
   _focusToggle() {
+    // the toggle is usually a component (app-hax-user-menu-toggle) whose
+    // button is in its own shadow root; focus() on its host does nothing,
+    // and the menu going inert then drops focus on the page body, so reach
+    // the real control (WCAG 2.4.3 focus returns to what opened the menu)
+    const FOCUSABLE = 'button, a[href], [tabindex]:not([tabindex="-1"])';
+    // first focusable control in el, walking into shadow roots in order
+    const reach = (el) => {
+      if (!el) {
+        return null;
+      }
+      if (el.matches && el.matches(FOCUSABLE)) {
+        return el;
+      }
+      const kids = el.shadowRoot ? el.shadowRoot.children : el.children || [];
+      for (const kid of kids) {
+        const found = reach(kid);
+        if (found) {
+          return found;
+        }
+      }
+      return null;
+    };
     const menuButtonSlot =
       this.shadowRoot &&
       this.shadowRoot.querySelector('slot[name="menuButton"]');
+    let target = null;
     if (menuButtonSlot) {
-      const assignedElements = menuButtonSlot.assignedElements({
-        flatten: true,
-      });
-      if (assignedElements && assignedElements.length > 0) {
-        const firstAssigned = assignedElements[0];
-        if (firstAssigned && typeof firstAssigned.focus === "function") {
-          firstAssigned.focus();
-          return;
-        }
-        if (firstAssigned && firstAssigned.querySelector) {
-          const nestedFocusable = firstAssigned.querySelector(
-            'button, a, [tabindex]:not([tabindex="-1"])',
-          );
-          if (nestedFocusable && typeof nestedFocusable.focus === "function") {
-            nestedFocusable.focus();
-            return;
-          }
-        }
-      }
+      const assigned = menuButtonSlot.assignedElements({ flatten: true });
+      target = reach(assigned && assigned[0]);
     }
-    const toggle = this.shadowRoot.querySelector(".menuToggle");
-    if (toggle && typeof toggle.focus === "function") {
-      toggle.focus();
+    if (!target) {
+      target = this.shadowRoot.querySelector(".menuToggle");
+    }
+    if (target && typeof target.focus === "function") {
+      target.focus();
     }
   }
 

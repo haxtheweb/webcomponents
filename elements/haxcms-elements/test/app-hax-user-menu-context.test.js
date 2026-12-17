@@ -123,3 +123,39 @@ describe("app-hax-user-menu Escape", () => {
     expect(dialogSawEscape).to.equal(false);
   });
 });
+
+describe("app-hax-user-menu focus return", () => {
+  // Escape from an item put focus on the page body: the toggle is a
+  // component whose button sits in its shadow root (WCAG 2.4.3)
+  it("Escape inside the menu returns focus to the toggle's button", async () => {
+    const el = await fixture(
+      html`<app-hax-user-menu>
+        <div slot="menuButton">
+          <app-hax-user-menu-toggle
+            aria-label="User menu"
+          ></app-hax-user-menu-toggle>
+        </div>
+        <button slot="main-menu" id="item">Item</button>
+      </app-hax-user-menu>`,
+    );
+    const toggle = el.querySelector("app-hax-user-menu-toggle");
+    await toggle.updateComplete;
+    el.isOpen = true;
+    await el.updateComplete;
+    const item = el.querySelector("#item");
+    item.focus();
+    item.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await el.updateComplete;
+    expect(el.isOpen).to.equal(false);
+    const inner = toggle.shadowRoot.querySelector("button");
+    expect(inner).to.exist;
+    expect(toggle.shadowRoot.activeElement).to.equal(inner);
+  });
+});

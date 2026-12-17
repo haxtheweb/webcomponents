@@ -310,28 +310,31 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           color: var(--hax-ui-on-primary);
         }
         /* a locked page: Edit is off, and has to look it, not like the
-           filled primary action (haxtheweb/issues#3542 D9) */
+           filled primary action (haxtheweb/issues#3542 D9). Outlined on
+           the bar itself: the bar is always dark, so --hax-ui-surface (the
+           HAX UI light surface) under the bar's dark muted text drew an
+           empty white box with an invisible icon */
         #editbutton[disabled] {
-          --simple-toolbar-button-bg: var(--hax-ui-surface);
+          --simple-toolbar-button-bg: transparent;
           --simple-toolbar-button-color: var(--hax-ui-text-muted);
-          --simple-toolbar-button-hover-bg: var(--hax-ui-surface);
+          --simple-toolbar-button-hover-bg: transparent;
           --simple-toolbar-button-hover-color: var(--hax-ui-text-muted);
           --simple-toolbar-button-disabled-color: var(--hax-ui-text-muted);
-          --simple-toolbar-button-disabled-bg: var(--hax-ui-surface);
+          --simple-toolbar-button-disabled-bg: transparent;
           --simple-toolbar-button-disabled-border-color: var(
             --hax-ui-line-strong
           );
           --simple-toolbar-button-disabled-opacity: 1;
           --simple-icon-color: var(--hax-ui-text-muted);
           --ddd-animation-pulse-color: 0, 0, 0, 0;
-          background-color: var(--hax-ui-surface);
+          background-color: transparent;
           color: var(--hax-ui-text-muted);
           box-shadow: none;
         }
         #editbutton[disabled]::part(button),
         #editbutton[disabled]::part(button):hover {
           cursor: not-allowed;
-          background-color: var(--hax-ui-surface);
+          background-color: transparent;
           color: var(--hax-ui-text-muted);
         }
 
