@@ -765,6 +765,19 @@ describe("insights-analyzer: metadata", () => {
     expect(r.metadata.kpis.readableWithoutJs).to.equal(true);
   });
 
+  it("passes the no-JS check when the served text is spelled with entities (haxtheweb/issues#3542 G2)", async () => {
+    const extras = await loadExtras("syllabus");
+    extras.noJs.html =
+      "<html><body><p>The&#32;syllabus <b>lists</b> policies&nbsp;and&#x20;dates.</p><p>See <a>https://genchem.science.psu.edu/</a> and more</p></body></html>";
+    const r = analyzeSite(
+      site.pages,
+      site.manifest,
+      spec,
+      Object.assign({ extras }, RESULT_OPTIONS),
+    );
+    expect(r.metadata.kpis.readableWithoutJs).to.equal(true);
+  });
+
   it("marks public-file checks not checked without loader extras", () => {
     const r = analyzeSite(site.pages, site.manifest, spec, RESULT_OPTIONS);
     const states = r.metadata.checks

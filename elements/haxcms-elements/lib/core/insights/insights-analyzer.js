@@ -229,6 +229,51 @@ function textOf(node, exclude) {
   return parts.join("");
 }
 
+const NAMED_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  rsquo: "\u2019",
+  lsquo: "\u2018",
+  rdquo: "\u201d",
+  ldquo: "\u201c",
+  mdash: "\u2014",
+  ndash: "\u2013",
+  hellip: "\u2026",
+};
+
+/** HTML character references in text, decoded (no DOM in a worker) */
+function decodeEntities(text) {
+  return String(text || "").replace(
+    /&(#x[0-9a-f]{1,6}|#[0-9]{1,7}|[a-z]{2,8});/gi,
+    (match, ref) => {
+      const lower = ref.toLowerCase();
+      if (lower.charAt(0) === "#") {
+        const code =
+          lower.charAt(1) === "x"
+            ? parseInt(lower.substring(2), 16)
+            : parseInt(lower.substring(1), 10);
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : match;
+      }
+      return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, lower)
+        ? NAMED_ENTITIES[lower]
+        : match;
+    },
+  );
+}
+
+/** lowercase letters and digits of a text, nothing else */
+function lettersOnly(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
 function squash(text) {
   return String(text || "")
     .replace(/\s+/g, " ")
@@ -2565,13 +2610,16 @@ export function siteResults(factsList, manifest, spec, options = {}) {
           .join(" ")
           .toLowerCase()
       : "";
-    const plain = squash(
-      String(noJs.html || "")
-        .replace(/<(script|style|template)[\s\S]*?<\/\1\s*>/gi, " ")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&nbsp;/g, " "),
-    ).toLowerCase();
-    readableWithoutJs = sample !== "" && plain.indexOf(sample) !== -1;
+    const plain = String(noJs.html || "")
+      .replace(/<(script|style|template)[\s\S]*?<\/\1\s*>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    // letters and digits only, entities decoded: the served page spells
+    // the same words with &#39;, &amp; or other spacing and punctuation,
+    // which failed sites whose pages do serve their text
+    // (haxtheweb/issues#3542 G2)
+    const served = lettersOnly(decodeEntities(plain));
+    const wanted = lettersOnly(sample);
+    readableWithoutJs = wanted !== "" && served.indexOf(wanted) !== -1;
     if (readableWithoutJs) {
       K(
         "noJs",
