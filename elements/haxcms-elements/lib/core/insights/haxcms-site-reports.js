@@ -73,6 +73,29 @@ const DENSITIES = ["compact", "default", "roomy"];
 const scanCache = { key: "", results: null, at: 0, promise: null };
 
 /**
+ * What a scan's results depend on in the outline: pages, where they sit,
+ * their addresses and whether they are published. A kept scan of an
+ * outline that has since changed is stale (missing pages, moved links) and
+ * is scanned again rather than shown (haxtheweb/issues#3542 G3).
+ * @param {Object} manifest
+ * @returns {string}
+ */
+export function outlineSignature(manifest) {
+  const items = manifest && Array.isArray(manifest.items) ? manifest.items : [];
+  return items
+    .map((item) =>
+      [
+        item.id,
+        item.parent || "",
+        item.order,
+        item.slug,
+        item.metadata && item.metadata.published === false ? 0 : 1,
+      ].join(":"),
+    )
+    .join("|");
+}
+
+/**
  * `haxcms-site-reports`
  * The Reports section of the one admin dialog (haxcms-site-admin): runs the
  * Insights analyzer in the browser over the site's pages and shows one of
@@ -202,9 +225,9 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
   }
 
   _cacheKey() {
-    return this._scope === "branch"
-      ? `branch:${this.selectedReportId}`
-      : "site";
+    const where =
+      this._scope === "branch" ? `branch:${this.selectedReportId}` : "site";
+    return `${where}|${outlineSignature(toJS(store.manifest))}`;
   }
 
   _isOwnScreen() {
