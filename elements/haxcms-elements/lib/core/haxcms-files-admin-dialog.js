@@ -184,6 +184,14 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       imageTransformedSepia: "Image transformed to sepia",
       imageTransformedBlackAndWhite: "Image transformed to black and white",
       scaledTo: "Scaled to {size}",
+      uploadTypesAccepted: "This site accepts: {types}.",
+      uploadTypesSetting:
+        "Accepted file types are set in System Settings, Media, Accepted file formats.",
+      scaleSkippedOne:
+        "Nothing was scaled: the image is already {size} or smaller",
+      scaleSkippedMany:
+        "Nothing was scaled: {count} images are already {size} or smaller",
+      scaleSkippedSome: "{count} already {size} or smaller, left as they were",
       compressedLevel: "Compressed ({level})",
       fileDuplicated: "File duplicated",
       processingProgress: "Processing {current} of {total}…",
@@ -1698,7 +1706,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     if (!this._canList) return;
     this.__listedSite = this.siteName;
     const cacheBustToken = this._nextCacheBustToken();
-    this.cacheBustToken = cacheBustToken;
+    // the new token goes on with the new rows, not before: the old rows
+    // drawn again with it asked for thumbnails of files just renamed or
+    // deleted (404s; haxtheweb/issues#3542 F4)
     this.loading = true;
     this.errorMessage = "";
     try {
@@ -1748,6 +1758,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       // it is sent (the backends send this with the list)
       HAXStore.setUploadLimits(this._readUploadLimits(response));
       this.pageTotal = this._readPageTotal(response);
+      this.cacheBustToken = cacheBustToken;
       this.rows = this._normPayload(response);
       this.selectedRows = new Set();
     } catch {
@@ -1800,6 +1811,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
 
   /** section contract: Browse opens the upload field's picker */
   browseFiles() {
+    this.errorMessage = "";
     this._browseToUpload();
   }
 
@@ -1820,6 +1832,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     if (!this._canUpload || this.busy || !detail) {
       return;
     }
+    // a new upload: the last one's refusal no longer applies
+    // (haxtheweb/issues#3542 F2)
+    this.errorMessage = "";
     const field = this._uploader();
     const queue =
       field && field.shadowRoot
@@ -1863,8 +1878,29 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   _onUploadFailed(e) {
     const message = e && e.detail ? e.detail.message : "";
     if (message) {
-      this.errorMessage = message;
+      this.errorMessage = this._withUploadTypeHint(message);
     }
+  }
+
+  /**
+   * A file type the site turns away: say which types it takes (when the
+   * backend lists them with the file list) and where that is set
+   * (haxtheweb/issues#3542 F2).
+   */
+  _withUploadTypeHint(message) {
+    if (!/file type not allowed/i.test(message)) {
+      return message;
+    }
+    const limits = HAXStore && HAXStore.uploadLimits;
+    const types =
+      limits && Array.isArray(limits.acceptedExtensions)
+        ? limits.acceptedExtensions
+        : [];
+    const accepted = types.length
+      ? ` ${this.t.uploadTypesAccepted.replace("{types}", () => types.join(", "))}`
+      : "";
+    const end = /[.!?]$/.test(message.trim()) ? "" : ".";
+    return `${message.trim()}${end}${accepted} ${this.t.uploadTypesSetting}`;
   }
 
   _onHaxUploadValueChanged(e) {
@@ -2218,16 +2254,31 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       else if (op === "black-and-white")
         message = this.t.imageTransformedBlackAndWhite;
       else if (op === "scale" && options && options.size)
-        message = this.t.scaledTo.replace("{size}", () => options.size);
+        message = this.t.scaledTo.replace("{size}", () =>
+          this._scaleLabel(options.size),
+        );
       else if (op === "compress" && options && options.level)
         message = this.t.compressedLevel.replace(
           "{level}",
           () => options.level,
         );
       else if (op === "duplicate") message = this.t.fileDuplicated;
+      // an image already no larger than the size is left as it was; the
+      // backend says so (scaled 0, skipped 1), and so does the message
+      // (haxtheweb/issues#3542 F3)
+      const skipped =
+        op === "scale" &&
+        d &&
+        d.data &&
+        (d.data.skipped > 0 || d.data.scaled === 0);
+      if (skipped) {
+        message = this.t.scaleSkippedOne.replace("{size}", () =>
+          this._scaleLabel(options.size),
+        );
+      }
       if (!silent) this._msg(message);
       if (!skipRefresh) await this.refreshFiles();
-      return { ok: true, message };
+      return { ok: true, message, skipped: !!skipped };
     } catch {
       this.errorMessage = this.t.fileOperationFailed;
       if (!silent) this._msg(this.errorMessage, true);
@@ -2255,6 +2306,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     this.errorMessage = "";
     let okCount = 0;
     let failCount = 0;
+    let skipCount = 0;
     let lastError = "";
     try {
       for (let idx = 0; idx < rows.length; idx++) {
@@ -2267,7 +2319,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           );
         }
         const result = await opFn(row, idx);
-        if (result && result.ok) {
+        if (result && result.ok && result.skipped) {
+          // nothing to do for this one (an image already small enough)
+          skipCount++;
+        } else if (result && result.ok) {
           okCount++;
           if (
             refreshMedia &&
@@ -2286,12 +2341,21 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         }
       }
       await this.refreshFiles();
-      if (failCount === 0) {
-        this._msg(
-          (okCount === 1 ? this.t.bulkSummaryFile : this.t.bulkSummaryFiles)
-            .replace("{verb}", () => summaryVerb)
-            .replace("{count}", () => okCount),
-        );
+      const skippedText =
+        skipCount && typeof opts.skipped === "function"
+          ? opts.skipped(skipCount, okCount + failCount === 0)
+          : "";
+      if (failCount === 0 && okCount === 0 && skippedText) {
+        // nothing changed: say so, never "Scaled: 1 file"
+        // (haxtheweb/issues#3542 F3)
+        this._msg(skippedText);
+      } else if (failCount === 0) {
+        const summary = (
+          okCount === 1 ? this.t.bulkSummaryFile : this.t.bulkSummaryFiles
+        )
+          .replace("{verb}", () => summaryVerb)
+          .replace("{count}", () => okCount);
+        this._msg(skippedText ? `${summary}. ${skippedText}` : summary);
       } else if (okCount === 0) {
         this.errorMessage =
           lastError || this.t.bulkFailed.replace("{verb}", () => summaryVerb);
@@ -2338,6 +2402,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       danger: true,
     });
   }
+  /** a scale preset as people read it: "150px", not "xs" */
+  _scaleLabel(size) {
+    return SCALE_PRESETS[size] ? SCALE_PRESETS[size].label : String(size || "");
+  }
   async _onBulkScale(rows, size) {
     const normalizedSize = typeof size === "string" ? size.trim() : "";
     if (!normalizedSize || !SCALE_PRESETS[normalizedSize]) return;
@@ -2359,8 +2427,19 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           silent: true,
           skipRefresh: true,
         }),
-      this.t.scaledTo.replace("{size}", () => normalizedSize),
-      { refreshMedia: true },
+      this.t.scaledTo.replace("{size}", () => this._scaleLabel(normalizedSize)),
+      {
+        refreshMedia: true,
+        skipped: (count, all) =>
+          (all
+            ? count === 1
+              ? this.t.scaleSkippedOne
+              : this.t.scaleSkippedMany
+            : this.t.scaleSkippedSome
+          )
+            .replace("{count}", () => count)
+            .replace("{size}", () => this._scaleLabel(normalizedSize)),
+      },
     );
   }
   async _onBulkRotate(rows) {
