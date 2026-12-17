@@ -777,8 +777,22 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       limits && typeof limits === "object"
         ? Number(limits.maxUploadSizeMb)
         : NaN;
+    // the file types the site takes, when the CMS lists them: a refused
+    // type can then be answered with what is accepted
+    const extensions =
+      limits && Array.isArray(limits.acceptedExtensions)
+        ? limits.acceptedExtensions
+            .filter((ext) => typeof ext === "string" && ext.trim() !== "")
+            .map((ext) => ext.trim().replace(/^\./, "").toLowerCase())
+        : null;
+    const hasSize = Number.isFinite(mb) && mb > 0;
     this.uploadLimits =
-      Number.isFinite(mb) && mb > 0 ? { maxUploadSizeMb: mb } : null;
+      hasSize || extensions
+        ? Object.assign(
+            hasSize ? { maxUploadSizeMb: mb } : {},
+            extensions ? { acceptedExtensions: extensions } : {},
+          )
+        : null;
   }
   /**
    * Why a file can't go to the site's file store, before it is sent, or ""
@@ -788,7 +802,12 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
    */
   uploadRefusal(file) {
     const limits = this.uploadLimits;
-    if (!limits || !file || typeof file.size !== "number") {
+    if (
+      !limits ||
+      !(limits.maxUploadSizeMb > 0) ||
+      !file ||
+      typeof file.size !== "number"
+    ) {
       return "";
     }
     const maxBytes = limits.maxUploadSizeMb * 1024 * 1024;
