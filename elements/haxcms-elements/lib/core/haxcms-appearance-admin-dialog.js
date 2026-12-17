@@ -465,18 +465,11 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           --haxcms-theme-picker-preview-height: 88px;
           font-family: var(--hax-ui-admin-font-family);
         }
-        /* the theme browser fills the open Theme group, with its facets
-           and cards scrolling inside it */
+        /* the theme browser takes its own height and the section scrolls:
+           one scrollbar, not scrolling facets and cards inside a scrolling
+           section (haxtheweb/issues#3542 E6) */
         haxcms-theme-browser {
-          --haxcms-theme-browser-height: min(70vh, 720px);
-        }
-        /* narrow: the facets stack over the cards and the section itself
-           scrolls, so the browser takes its own height (one scrollbar, not
-           a scrolling box inside a scrolling section) */
-        @media (max-width: 768px) {
-          haxcms-theme-browser {
-            --haxcms-theme-browser-height: auto;
-          }
+          --haxcms-theme-browser-height: auto;
         }
         /* status lines are the shared .hax-ui-message (danger tone for
            errors); only the spacing is local */
@@ -949,9 +942,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       return;
     }
     this._applyThemeSettingsForm(null);
-    const form = themeElement
-      ? await loadThemeSettingsForm(themeElement)
-      : null;
+    const form =
+      themeElement && (await this._themeDeclaresSettings(themeElement))
+        ? await loadThemeSettingsForm(themeElement)
+        : null;
     // a newer pick or a closed dialog wins
     if (request !== this.__themeSettingsRequest || !this.isConnected) {
       return;
@@ -961,6 +955,41 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     }
     this.__themeSettingsForm = form;
     this._applyThemeSettingsForm(form);
+  }
+
+  /**
+   * Whether a theme has a settings form to ask the site for. A theme in the
+   * shipped themes.json has one only when its entry names a settings file;
+   * a site's own theme (site.json metadata.theme) only when it does. A
+   * theme neither knows (a plugin's) is asked, and the answer is kept.
+   * Themes without settings are then never asked, on any load
+   * (haxtheweb/issues#3542 E6).
+   */
+  async _themeDeclaresSettings(themeElement) {
+    const listed =
+      this.__themesRegistry && typeof this.__themesRegistry === "object"
+        ? this.__themesRegistry[themeElement]
+        : null;
+    if (
+      listed &&
+      typeof listed === "object" &&
+      Object.prototype.hasOwnProperty.call(listed, "settings")
+    ) {
+      return !!listed.settings;
+    }
+    const manifest = toJS(store.manifest);
+    const own =
+      manifest && manifest.metadata && manifest.metadata.theme
+        ? manifest.metadata.theme
+        : null;
+    if (own && own.element === themeElement && own.settings) {
+      return true;
+    }
+    const shipped = await loadShippedThemes();
+    if (shipped && shipped[themeElement]) {
+      return !!shipped[themeElement].settings;
+    }
+    return true;
   }
 
   /** put a theme's settings form (or none) into the groups and values */

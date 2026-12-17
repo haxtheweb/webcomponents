@@ -50,7 +50,7 @@ class HAXCMSThemeBrowser extends I18NMixin(LitElement) {
           display: flex;
           flex-direction: column;
           min-height: 0;
-          height: var(--haxcms-theme-browser-height, min(70vh, 720px));
+          height: var(--haxcms-theme-browser-height, auto);
           font-family: var(--hax-ui-admin-font-family);
           color: var(--hax-ui-text);
         }
@@ -68,7 +68,6 @@ class HAXCMSThemeBrowser extends I18NMixin(LitElement) {
           border: 1px solid var(--hax-ui-line);
           border-radius: var(--hax-ui-radius-lg);
           background-color: var(--hax-ui-surface);
-          overflow: hidden;
           --app-hax-design-filter-toolbar-padding: var(--ddd-spacing-2, 8px)
             var(--ddd-spacing-3, 12px);
           --app-hax-design-filter-results-padding: var(--ddd-spacing-3, 12px)
@@ -208,6 +207,7 @@ class HAXCMSThemeBrowser extends I18NMixin(LitElement) {
         kind="blank"
         selectable
         narrow-width="560"
+        flow
         .label=${this.label || this.t.theme}
         .items=${items}
         .value=${this.value || ""}
