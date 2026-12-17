@@ -63,7 +63,7 @@ describe("haxcms-site-editor-ui: contributing with the goggles", function () {
         "Community: Request a feature",
       ],
       "Community/report-docs": ["flag", "docs"],
-      "Community/report-a11y": ["flag", "a11y"],
+      "Community/report-an-accessibility-issue": ["flag", "a11y"],
       "Community/report-translation": [
         "translate",
         "",
