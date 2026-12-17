@@ -2203,9 +2203,17 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
       this.setListeningStatus(true);
       return;
     }
-    return this.hal.speak(phrase, this.santaMode).then(() => {
+    return this.hal.speak(phrase, this.santaMode).then(async () => {
       this.playSound();
       this.setListeningStatus(true);
+      // listeningForInput reaches hal.enabled in updated(); when it was
+      // already true nothing changes there, so ask hal-9000 to start again
+      // if its listener stopped (it waited for consent or the mic prompt)
+      await this.updateComplete;
+      if (this.hal && typeof this.hal.ensureListening === "function") {
+        await this.hal.updateComplete;
+        this.hal.ensureListening();
+      }
     });
   }
 

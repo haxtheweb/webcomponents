@@ -1,4 +1,4 @@
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 import "../super-daemon.js";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 
@@ -48,7 +48,7 @@ describe("super-daemon voice consent comes first", () => {
   after(() => HaxConsent.clearAll());
 
   const fakeHal = (needs) => {
-    const calls = { speak: [], toast: [] };
+    const calls = { speak: [], toast: [], ensure: 0 };
     return {
       calls,
       santaMode: false,
@@ -59,6 +59,9 @@ describe("super-daemon voice consent comes first", () => {
       },
       setToast: (text, alwaysvisible, awaiting) =>
         calls.toast.push({ text, alwaysvisible, awaiting }),
+      ensureListening: () => {
+        calls.ensure += 1;
+      },
     };
   };
 
@@ -94,6 +97,9 @@ describe("super-daemon voice consent comes first", () => {
       }
       expect(hal.calls.speak).to.deep.equal(["How may I help you?"]);
       expect(el.listeningForInput).to.equal(true);
+      // listeningForInput may already have been true: hal is told to start
+      // again, or the listener that waited for consent never resumes
+      await waitUntil(() => hal.calls.ensure === 1, "hal told to listen");
     } finally {
       globalThis.removeEventListener("super-daemon-toast-show", onShow);
     }
@@ -107,6 +113,7 @@ describe("super-daemon voice consent comes first", () => {
     await el.startListening("How may I help you?");
     expect(hal.calls.speak).to.deep.equal(["How may I help you?"]);
     expect(el.listeningForInput).to.equal(true);
+    expect(hal.calls.ensure).to.equal(1);
   });
 
   it("a later allow elsewhere does not start listening by surprise", async () => {
@@ -121,5 +128,6 @@ describe("super-daemon voice consent comes first", () => {
     await aTimeout(50);
     expect(hal.calls.speak).to.be.empty;
     expect(el.listeningForInput).to.equal(false);
+    expect(hal.calls.ensure).to.equal(0);
   });
 });

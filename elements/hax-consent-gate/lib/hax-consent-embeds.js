@@ -31,8 +31,8 @@ const SELF_GATED = 'iframe-loader, replace-tag[with="iframe-loader"]';
 const selfGated = (iframe) =>
   !!(iframe.parentElement && iframe.closest(SELF_GATED));
 const loadGate = () => import("../hax-consent-gate.js");
-// the URL each held-back frame will load once allowed; kept here rather
-// than read back from the page, and shared by every copy of this module
+// the URL each held-back frame will load once allowed, shared by every copy
+// of this module; a copy of a held frame has no entry (see heldCopyAddress)
 const HELD = (globalThis.__haxConsentHeldFrames =
   globalThis.__haxConsentHeldFrames || new WeakMap());
 
@@ -89,6 +89,30 @@ function holdBack(iframe, consent, url) {
   }
 }
 
+/**
+ * The address a copy of a held-back frame may load. Copies (cloneNode, as
+ * replace-tag makes when it swaps in the real element) carry the held
+ * attributes but not the HELD entry, so their address is read back from
+ * data-hax-consent-src.
+ * Security: a page can write both attributes, so the address loads only
+ * when its own service is the one the frame is marked with. A frame marked
+ * for a service the visitor allowed can never load another host.
+ * @param {HTMLIFrameElement} iframe
+ * @returns {string|null}
+ */
+function heldCopyAddress(iframe) {
+  const url = frameAddress(iframe.getAttribute("data-hax-consent-src"));
+  const consent = url ? consentServiceForUrl(url) : null;
+  if (
+    !consent ||
+    consent.service !== iframe.getAttribute("data-hax-consent-service") ||
+    !HaxConsent.allowed(consent.service)
+  ) {
+    return null;
+  }
+  return url;
+}
+
 function release(iframe) {
   const anchor = (iframe.parentElement && iframe.closest(WRAPPERS)) || iframe;
   const gate = anchor.previousElementSibling;
@@ -99,9 +123,8 @@ function release(iframe) {
     anchor.style.display = anchor.getAttribute("data-hax-consent-display");
     anchor.removeAttribute("data-hax-consent-display");
   }
-  // security: the URL the frame had when it was held back, never one read
-  // back from the page, and only http(s)
-  const src = frameAddress(HELD.get(iframe));
+  // security: the URL the frame had when it was held back, and only http(s)
+  const src = frameAddress(HELD.get(iframe)) || heldCopyAddress(iframe);
   HELD.delete(iframe);
   iframe.removeAttribute("data-hax-consent-src");
   if (src) {
