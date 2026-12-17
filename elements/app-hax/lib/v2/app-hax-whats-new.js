@@ -20,6 +20,7 @@ import {
   fetchTips,
   prepareEntries,
   loadEntryTranslations,
+  WHATS_NEW_READ_EVENT,
 } from "./app-hax-notifications.js";
 
 /** past this many entries the dots give way to the "3 of 12" label alone */
@@ -143,6 +144,17 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
 
   close() {
     this.open = false;
+  }
+
+  /**
+   * Done on the last entry: What's New was read, so the bell's release
+   * welcome no longer shows as unread (haxtheweb/issues#3542 C7)
+   */
+  _done() {
+    if (this.mode === "whatsNew") {
+      globalThis.dispatchEvent(new CustomEvent(WHATS_NEW_READ_EVENT));
+    }
+    this.close();
   }
 
   _go(i) {
@@ -567,7 +579,7 @@ export class AppHaxWhatsNew extends I18NMixin(DDDSuper(LitElement)) {
             ? html`<button
                 class="hax-ui-btn primary"
                 type="button"
-                @click="${this.close}"
+                @click="${this._done}"
               >
                 <simple-icon-lite
                   icon="icons:check"

@@ -88,9 +88,29 @@ describe("app-hax-whats-new (haxtheweb/issues#3172)", () => {
     expect(el.index).to.equal(2);
     const done = footer(el).pop();
     expect(done.textContent).to.contain("Done");
+    // Done marks the release welcome read (haxtheweb/issues#3542 C7)
+    let read = 0;
+    const heard = () => read++;
+    globalThis.addEventListener("app-hax-whats-new-read", heard);
     done.click();
     await el.updateComplete;
+    globalThis.removeEventListener("app-hax-whats-new-read", heard);
     expect(el.open).to.equal(false);
+    expect(read).to.equal(1);
+  });
+
+  it("closing with X or Escape does not mark it read", async () => {
+    const el = await dialog();
+    await el.openWhatsNew("c");
+    await el.updateComplete;
+    let read = 0;
+    const heard = () => read++;
+    globalThis.addEventListener("app-hax-whats-new-read", heard);
+    q(el, ".hax-ui-dialog-close").click();
+    await el.updateComplete;
+    globalThis.removeEventListener("app-hax-whats-new-read", heard);
+    expect(el.open).to.equal(false);
+    expect(read).to.equal(0);
   });
 
   it("keeps every step the same size, with or without a picture", async () => {
