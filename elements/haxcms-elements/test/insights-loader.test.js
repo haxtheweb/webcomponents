@@ -270,6 +270,11 @@ describe("insights-loader: loadInsights", () => {
     });
     const got = JSON.parse(JSON.stringify(results));
     delete got.engine;
+    // the page check the site card counts, for the report's footer
+    // (haxtheweb/issues#3542 G1)
+    expect(got.pageCheck).to.include({ pages: 18, scope: "site" });
+    expect(got.pageCheck.fix).to.be.a("number");
+    delete got.pageCheck;
     expect(got).to.deep.equal(JSON.parse(JSON.stringify(expected)));
     const phases = progress
       .map((p) => p.phase)

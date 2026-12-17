@@ -126,6 +126,12 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         "Scanned {pages} pages in your browser {when} · results are not saved",
       scannedOne:
         "Scanned 1 page in your browser {when} · results are not saved",
+      scannedKept:
+        "Scanned {pages} pages in your browser {when}. This report is not kept; your site card keeps its page check.",
+      scannedOneKept:
+        "Scanned 1 page in your browser {when}. This report is not kept; your site card keeps its page check.",
+      pageCheckTotals:
+        "Page check of these pages, which your site card counts: {fix} to fix, {check} to review",
       justNow: "just now",
       minutesAgo: "{n} min ago",
       scanFailed: "The scan did not finish.",
@@ -400,9 +406,19 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         this._results.totals && this._results.totals.pages
           ? this._results.totals.pages
           : 0;
-      return (pages === 1 ? this.t.scannedOne : this.t.scanned)
+      // the scan sends each page's page check to the site card, so "not
+      // saved" was not true of everything (haxtheweb/issues#3542 G1)
+      const line = (pages === 1 ? this.t.scannedOneKept : this.t.scannedKept)
         .replace("{pages}", () => pages)
         .replace("{when}", () => when);
+      const check = this._results.pageCheck;
+      // the card counts every page check finding; the sections count
+      // issues their own way, so the card's numbers are named here
+      return check && check.scope === "site"
+        ? `${line} ${this.t.pageCheckTotals
+            .replace("{fix}", () => check.fix)
+            .replace("{check}", () => check.check)}.`
+        : line;
     }
     return "";
   }
