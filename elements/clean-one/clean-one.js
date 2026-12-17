@@ -21,6 +21,7 @@ import {
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/scroll-button/scroll-button.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
+import "@haxtheweb/haxcms-elements/lib/ui-components/site/site-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-tags.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-breadcrumb.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/progress/my-learning-button.js";
@@ -281,6 +282,35 @@ class CleanOne extends LTIResizingMixin(
         .learning-btn {
           margin-inline-start: var(--ddd-spacing-1);
         }
+        /* the site's name, a link home, in the top bar (haxtheweb/issues#3542
+           I6); it can be renamed there when logged in */
+        site-title {
+          color: var(--ddd-lightDark-1);
+          --site-title-link-display: block;
+          --site-title-link-text-decoration: none;
+          --site-title-heading-font-family: var(--ddd-font-navigation);
+          --site-title-heading-font-weight: var(--ddd-font-weight-bold);
+          --site-title-heading-margin: 0;
+          --site-title-heading-padding: 0;
+        }
+        .header-site-title {
+          min-width: 0;
+          max-width: 40ch;
+          --site-title-heading-font-size: var(--ddd-font-size-3xs);
+        }
+        .header-site-title::part(site-name) {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          line-height: var(--ddd-lh-150);
+        }
+        .page-site-title {
+          display: none;
+          --site-title-heading-font-size: var(--ddd-font-size-3xs);
+        }
+        .page-site-title::part(site-name) {
+          line-height: var(--ddd-lh-120);
+        }
         footer .learning-btn-mobile {
           display: none;
         }
@@ -362,6 +392,7 @@ class CleanOne extends LTIResizingMixin(
           display: flex;
           gap: 12px;
           align-items: center;
+          min-width: 0;
         }
         .pull-right > simple-icon-button-lite,
         .pull-right > simple-icon-button,
@@ -499,6 +530,10 @@ class CleanOne extends LTIResizingMixin(
           }
           site-breadcrumb {
             display: none;
+          }
+          .page-site-title:not([hidden]) {
+            display: block;
+            margin-block: var(--ddd-spacing-4) var(--ddd-spacing-2);
           }
           /* Text settings move from the hidden top bar to the tray */
           footer .reading-tray {
@@ -825,7 +860,9 @@ class CleanOne extends LTIResizingMixin(
         <div id="body" class="site-body" part="site-body">
           <div id="haxcms-theme-top"></div>
           <div class="site-inner">
-            <header class="site-header">
+            <!-- haxcms-reading-chrome: the bar sits over the page, so it
+                 takes the reader's page colour too (haxtheweb/issues#3542 I6) -->
+            <header class="site-header haxcms-reading-chrome">
               <div
                 class="btn-container"
                 part="${
@@ -846,6 +883,10 @@ class CleanOne extends LTIResizingMixin(
                     class="learning-btn"
                     part="my-learning-btn"
                   ></my-learning-button>
+                  <site-title
+                    class="header-site-title"
+                    part="site-title"
+                  ></site-title>
                 </div>
                 <div class="pull-right">
                   ${this.PDFPageButton("bottom")}
@@ -869,6 +910,12 @@ class CleanOne extends LTIResizingMixin(
             </header>
             <main class="page-wrapper haxcms-reading-page" role="main">
               <article class="main-content page-inner">
+                <!-- phones have no top bar: the site title leads the page -->
+                <site-title
+                  class="page-site-title"
+                  part="site-title-mobile"
+                  ?hidden="${this.searchTerm !== ""}"
+                ></site-title>
                 <site-breadcrumb
                   part="page-breadcrumb ${
                     this.editMode ? `edit-mode-active` : ``

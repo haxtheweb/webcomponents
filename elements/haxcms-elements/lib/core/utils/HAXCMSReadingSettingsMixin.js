@@ -2077,6 +2077,9 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
           :host([reading-page]) .haxcms-reading-page {
             background-color: var(--haxcms-reading-bg);
             background-image: var(--haxcms-reading-texture, none);
+            /* what the theme draws on the page (its title, breadcrumb,
+               previous / next) inherits the page's ink, not the site's */
+            color: var(--haxcms-reading-ink);
           }
           /* the text mixed toward the page by each role's own amount, so
              none goes below AA */

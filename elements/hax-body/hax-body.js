@@ -1978,6 +1978,179 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     this.__contextTargetHost = host;
     return target || node;
   }
+  /**
+   * Room for the block bar (haxtheweb/issues#3542 D3). The bar sits just
+   * above the active block; where the gap above that block is smaller than
+   * the bar it used to cover the text of the block before it. While a block
+   * is active the missing room is added above it, and the page scrolls by
+   * the same amount in the same frame, so the block being clicked or typed
+   * in stays exactly where it was on screen; when it stops being active the
+   * room goes the same way. The room is a rule in a stylesheet the editor
+   * adopts into the page (never a style or attribute on the content), so
+   * nothing of it is saved, and it only applies in edit mode.
+   */
+  _barRoomSheet() {
+    if (this.__barRoomSheet !== undefined) return this.__barRoomSheet;
+    this.__barRoomSheet = null;
+    const root = this.getRootNode && this.getRootNode();
+    if (
+      root &&
+      "adoptedStyleSheets" in root &&
+      typeof CSSStyleSheet !== "undefined" &&
+      CSSStyleSheet.prototype.replaceSync
+    ) {
+      try {
+        const sheet = new CSSStyleSheet();
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+        this.__barRoomSheet = sheet;
+      } catch {
+        this.__barRoomSheet = null;
+      }
+    }
+    return this.__barRoomSheet;
+  }
+  /** a selector that names `node` by its place under this hax-body */
+  _barRoomSelector(node) {
+    const steps = [];
+    let el = node;
+    while (el && el !== this) {
+      const parent = el.parentElement;
+      if (!parent) return null;
+      steps.unshift(`:nth-child(${[...parent.children].indexOf(el) + 1})`);
+      el = parent;
+    }
+    if (el !== this || !steps.length) return null;
+    return `hax-body[edit-mode] > ${steps.join(" > ")}`;
+  }
+  /** what scrolls the page `node` is on */
+  _barRoomScroller(node) {
+    const doc = globalThis.document;
+    let el = node;
+    while (el) {
+      el =
+        el.parentElement ||
+        (el.getRootNode && el.getRootNode() !== doc
+          ? el.getRootNode().host
+          : null);
+      if (!el || el === doc.body || el === doc.documentElement) break;
+      const overflow = globalThis.getComputedStyle(el).overflowY;
+      if (
+        /(auto|scroll|overlay)/.test(overflow) &&
+        el.scrollHeight > el.clientHeight
+      ) {
+        return el;
+      }
+    }
+    return doc.scrollingElement || doc.documentElement;
+  }
+  /**
+   * how much room `node` (laid out without any room of ours) is short of
+   * above it for the bar to clear the text of the block before it
+   */
+  _barRoomNeeded(node) {
+    if (
+      !node ||
+      !node.isConnected ||
+      !this.editMode ||
+      this.viewSourceToggle ||
+      node.tagName === "PAGE-BREAK" ||
+      this._contextTarget(node) !== node
+    ) {
+      return 0;
+    }
+    // the block before, skipping ones that take no space
+    let prev = node.previousElementSibling;
+    while (prev && prev.getBoundingClientRect().height === 0) {
+      prev = prev.previousElementSibling;
+    }
+    if (!prev) return 0;
+    const r = node.getBoundingClientRect(),
+      pr = prev.getBoundingClientRect();
+    // side by side (a grid column) is not above
+    if (pr.right <= r.left || pr.left >= r.right || pr.top >= r.top) return 0;
+    const bar =
+      this.shadowRoot && this.shadowRoot.querySelector("#topcontextmenu");
+    const height = bar ? bar.getBoundingClientRect().height : 0;
+    if (height > 0) this.__barRoomBarHeight = height;
+    // the bar sits on the block's focus outline, which is outside the block
+    const outline =
+      parseFloat(globalThis.getComputedStyle(node).outlineOffset) || 0;
+    const wanted =
+      (this.__barRoomBarHeight || 40) + Math.max(outline, 0) + 2 + 4;
+    return Math.max(0, Math.ceil(wanted - (r.top - pr.bottom)));
+  }
+  /**
+   * add, change or remove the room above the active block; `anchor` is the
+   * block that must not move on screen (the one just clicked or reached)
+   */
+  _reserveBarRoom(anchor = this.activeNode, anchorTop = null) {
+    const was = this.__barRoom;
+    const node =
+      this.editMode && this.activeNode && this.activeNode.isConnected
+        ? this.activeNode
+        : null;
+    if (!was && !node) return;
+    const sheet = this._barRoomSheet();
+    if (!sheet) return;
+    const keep =
+      anchor && anchor.isConnected
+        ? anchor
+        : node || (was && was.node.isConnected ? was.node : null);
+    // where it was last drawn: taken before the active block changed, when
+    // the caller has that
+    const top =
+      keep && keep === anchor && anchorTop !== null
+        ? anchorTop
+        : keep
+          ? keep.getBoundingClientRect().top
+          : null;
+    // the block laid out without our room, then the room it needs
+    if (was) {
+      sheet.replaceSync("");
+      this.__barRoom = null;
+    }
+    const need = node ? this._barRoomNeeded(node) : 0;
+    const selector = need > 0 ? this._barRoomSelector(node) : null;
+    if (selector) {
+      const y = node.getBoundingClientRect().top;
+      let margin =
+        (parseFloat(globalThis.getComputedStyle(node).marginTop) || 0) + need;
+      sheet.replaceSync(`${selector} { margin-top: ${margin}px !important; }`);
+      // margins that collapse with the block before give less than asked
+      const got = node.getBoundingClientRect().top - y;
+      if (got < need - 0.5) {
+        margin += need - got;
+        sheet.replaceSync(
+          `${selector} { margin-top: ${margin}px !important; }`,
+        );
+      }
+      this.__barRoom = { node: node, selector: selector, margin: margin };
+    }
+    if (keep && top !== null && keep.isConnected) {
+      const moved = keep.getBoundingClientRect().top - top;
+      if (Math.abs(moved) >= 0.5) {
+        // instant: a page that scrolls smoothly would show the move
+        this._barRoomScroller(keep).scrollBy({
+          top: moved,
+          behavior: "instant",
+        });
+      }
+    }
+    const bar = this.contextMenus && this.contextMenus.parent;
+    if (
+      (was || this.__barRoom) &&
+      bar &&
+      bar.setPosition &&
+      !HAXStore._lockContextPosition
+    ) {
+      bar.setPosition();
+    }
+  }
+  /** take the room away without moving anything back (leaving edit mode) */
+  _clearBarRoom() {
+    if (this.__barRoomSheet) this.__barRoomSheet.replaceSync("");
+    this.__barRoom = null;
+  }
   _motionBox(node, cls) {
     const layer = this.shadowRoot && this.shadowRoot.querySelector("#motion");
     if (!layer || !node || !node.getBoundingClientRect) return null;
@@ -5211,6 +5384,8 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         if (!this.viewSourceToggle && node === this.activeNode) {
           this.contextMenus.parent.target = this._contextTarget(node);
         }
+        // the bar's real height is known now (it wraps on narrow screens)
+        if (node === this.activeNode) this._reserveBarRoom(node);
         this.contextMenus.parent.setPosition();
       }, 50);
     }
@@ -6671,6 +6846,8 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
    * Notice the change between states for editing.
    */
   async _editModeChanged(newValue, oldValue) {
+    // leaving edit mode drops the bar room with the edit-mode rule
+    if (!newValue) this._clearBarRoom();
     // fire above that we have changed states so things can react if needed
     if (typeof oldValue !== typeof undefined) {
       // Suppress scroll-to-active/focus routines during the edit-mode
@@ -6994,6 +7171,14 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     // mutation observer that ensures state of hax applied correctly
     this._observer = new MutationObserver((mutations) => {
       let mutFind = false;
+      // a block added or removed above the active one moves it: the room
+      // follows it
+      if (
+        this.__barRoom &&
+        this._barRoomSelector(this.__barRoom.node) !== this.__barRoom.selector
+      ) {
+        this._reserveBarRoom(this.activeNode);
+      }
       if (
         !this.__ignoreActive &&
         !this.__dragMoving &&
@@ -8848,6 +9033,13 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
    * React to a new node being set to active.
    */
   async _activeNodeChanged(newValue, oldValue) {
+    // where the block being moved to is on screen, before the old one lets
+    // go of its active styles (they can change the space above it)
+    const keep = (newValue && newValue.isConnected && newValue) || oldValue;
+    const keepTop =
+      keep && keep.isConnected && keep.getBoundingClientRect
+        ? keep.getBoundingClientRect().top
+        : null;
     // close any open popover items
     globalThis.SimplePopoverManager.requestAvailability().opened = false;
     // ensures this is not visible as we could be editing a link and click away
@@ -8867,6 +9059,8 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     if (newValue) {
       newValue.setAttribute("data-hax-active", "data-hax-active");
     }
+    // room for the bar above the new block, before anything paints
+    this._reserveBarRoom(keep, keepTop);
     //prevent mutation
     if (!!newValue && !!oldValue && HAXStore.isGridPlateElement(newValue)) {
       this.__ignoreActive = true;

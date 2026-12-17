@@ -672,11 +672,12 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
     }
     // The inline details carry the option's description too, as the side
     // pane does, so a narrow screen loses nothing.
-    // Rows keep their inline details toggle wherever details can show:
-    // the wand popover (no pane) and the modal. In the modal the row hides
-    // the toggle while the side pane is showing (details-in-pane, wider
-    // than 800px); on narrow screens the pane is hidden, so the toggle is
-    // how details such as a media source's terms of service stay reachable.
+    // Rows keep their inline details wherever details can show: the wand
+    // popover (no pane) and the modal. In the modal the row hides them
+    // while the side pane is showing (details-in-pane, wider than 800px);
+    // on narrow screens the pane is hidden, so the row shows them while it
+    // is active or hovered, and they always describe the option, so
+    // details such as a media source's terms of service stay reachable.
     const inlineMore = !!item.more && (!this.mini || this.wand);
     return html`<super-daemon-row
       role="option"

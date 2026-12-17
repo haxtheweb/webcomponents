@@ -512,6 +512,21 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
         :host([reading-page]) .site-header .header-buttons {
           background-color: var(--haxcms-reading-surface);
         }
+        /* the header's own fill gives way to the page's in dark mode too */
+        :host([reading-page]) .site-header.haxcms-reading-chrome {
+          background-color: var(--haxcms-reading-bg);
+        }
+        /* the page title and previous / next sit on the reader's page:
+           they take its ink, not the site's light or dark greys */
+        :host([reading-page]) .main-content .article-header h1,
+        :host([reading-page]) .main-content .nav-link,
+        :host([reading-page]) .main-content .nav-title,
+        :host([reading-page]) .main-content .nav-link:hover .nav-title {
+          color: var(--haxcms-reading-ink);
+        }
+        :host([reading-page]) .main-content .nav-direction {
+          color: var(--haxcms-reading-link-ink);
+        }
 
         /* Sidebar Navigation */
         .sidebar-nav {
