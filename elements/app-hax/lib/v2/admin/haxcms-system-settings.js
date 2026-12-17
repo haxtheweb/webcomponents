@@ -520,7 +520,14 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
-    this._loadPanelData(this.activePanel);
+    // once: the modal moving the dialog into place connects it again, and
+    // a panel the route already opened has asked for its data
+    // (haxtheweb/issues#3542 H2)
+    if (
+      this.__panelDataLoadedFor !== this._normalizePanelKey(this.activePanel)
+    ) {
+      this._loadPanelData(this.activePanel);
+    }
     // the rail shows how many status checks need attention on every panel
     this._loadStatusData();
     // at narrow widths the rail holds its icons only
@@ -1817,6 +1824,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
 
   _loadPanelData(panelKey = "status") {
     const normalized = this._normalizePanelKey(panelKey);
+    this.__panelDataLoadedFor = normalized;
     if (normalized === "skeletons") {
       this._loadSkeletonOptions();
     } else if (normalized === "themes") {
@@ -2567,6 +2575,17 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (this.__mediaLoaded && !force) {
       return;
     }
+    // one request at a time: a second ask while one is out shares it
+    if (this.__mediaLoading) {
+      return this.__mediaLoading;
+    }
+    this.__mediaLoading = this._fetchMediaSettingsData().finally(() => {
+      this.__mediaLoading = null;
+    });
+    return this.__mediaLoading;
+  }
+
+  async _fetchMediaSettingsData() {
     const response = await this._callAppEndpoint(["getMediaSettings"]);
     if (response && response.data && typeof response.data === "object") {
       this._applyMediaSettingsRecord(response.data);
