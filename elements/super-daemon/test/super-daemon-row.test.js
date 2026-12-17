@@ -236,7 +236,7 @@ describe("super-daemon-row behavior", () => {
     expect(ran).to.equal(true);
   });
 
-  it("passes axe as an option inside a listbox, details toggle included", async () => {
+  it("passes axe as an option inside a listbox, details included", async () => {
     const wrap = await fixture(
       html`<div role="listbox" aria-label="Results">
         <super-daemon-row
@@ -251,8 +251,7 @@ describe("super-daemon-row behavior", () => {
     );
     const el = wrap.querySelector("super-daemon-row");
     await el.updateComplete;
-    // the details describe the option, since keyboard users do not reach
-    // the pointer-only toggle
+    // the details describe the option
     expect(el.ariaDescribedByElements[0]).to.equal(el.querySelector("p"));
     await expect(wrap).to.be.accessible();
   });
@@ -298,21 +297,104 @@ describe("super-daemon-row behavior", () => {
     expect(row.getAttribute("aria-selected")).to.equal(null);
   });
 
-  it("renders the external link icon and more details toggle", async () => {
+  it("renders the external link icon; details are a description, not a control", async () => {
+    // haxtheweb/issues#3542 A11Y-12: an option may not hold a control, so
+    // the details are part of the option (its accessible description) and
+    // show under the row while it is active or hovered
     const el = await fixture(
-      html`<super-daemon-row title="E" external-link more></super-daemon-row>`,
+      html`<super-daemon-row title="E" external-link more
+        ><p>Uses the provider's terms of service.</p></super-daemon-row
+      >`,
     );
     expect(el.shadowRoot.querySelector(".external-link-icon")).to.exist;
-    const moreBtn = el.shadowRoot.querySelector("simple-icon-button.more");
-    expect(moreBtn).to.exist;
-    expect(el.shadowRoot.querySelector("details")).to.exist;
-    // a pointer shortcut: not a separate tab stop inside the option
-    expect(moreBtn.getAttribute("aria-hidden")).to.equal("true");
-    el.toggleDetailsClick(new Event("click", { cancelable: true }));
-    expect(el.showDetails).to.equal(true);
-    el.toggleDetailsClick(new Event("click", { cancelable: true }));
-    expect(el.showDetails).to.equal(false);
-    el.openChanged({ target: { open: true } });
-    expect(el.showDetails).to.equal(true);
+    expect(el.shadowRoot.querySelector("simple-icon-button")).to.be.null;
+    expect(el.shadowRoot.querySelector("details")).to.be.null;
+    expect(el.shadowRoot.querySelector("summary")).to.be.null;
+    const details = el.shadowRoot.querySelector(".details");
+    expect(details).to.exist;
+    // nothing inside the row takes focus
+    const focusable = el.shadowRoot.querySelectorAll(
+      "button, a[href], input, select, textarea, details, summary, [tabindex]",
+    );
+    expect(focusable.length).to.equal(0);
+    // hidden until the row is active, then shown
+    expect(getComputedStyle(details).display).to.equal("none");
+    el.active = true;
+    await el.updateComplete;
+    expect(getComputedStyle(details).display).to.equal("block");
+    el.active = false;
+    el.showDetails = true;
+    await el.updateComplete;
+    expect(el.hasAttribute("show-details")).to.equal(true);
+    expect(getComputedStyle(details).display).to.equal("block");
+  });
+
+  it("describes the option with its details", async () => {
+    const wrap = await fixture(
+      html`<div role="listbox" aria-label="Results">
+        <super-daemon-row
+          role="option"
+          id="option-0"
+          tabindex="-1"
+          aria-selected="true"
+          title="Insert video"
+          more
+          ><p class="row-desc">Add a video from YouTube or a file.</p>
+          <p>Uses the provider's terms of service.</p></super-daemon-row
+        >
+      </div>`,
+    );
+    const el = wrap.querySelector("super-daemon-row");
+    await el.updateComplete;
+    const kids = [...el.children];
+    if ("ariaDescribedByElements" in el) {
+      expect(el.ariaDescribedByElements).to.deep.equal(kids);
+    } else {
+      const ids = el.getAttribute("aria-describedby").split(" ");
+      expect(ids).to.deep.equal(kids.map((k) => k.id));
+    }
+    // no nested-interactive (or any other) axe violation in the option
+    await expect(wrap).to.be.accessible();
+  });
+
+  it("shows a link in the details as text, so the option holds no control", async () => {
+    const wrap = await fixture(
+      html`<div role="listbox" aria-label="Results">
+        <super-daemon-row
+          role="option"
+          id="option-1"
+          tabindex="0"
+          aria-selected="true"
+          title="Contribute"
+          more
+          active
+          ><span>Project links</span>
+          <ul>
+            <li><a href="https://example.com/tos">Terms</a></li>
+          </ul></super-daemon-row
+        >
+      </div>`,
+    );
+    const el = wrap.querySelector("super-daemon-row");
+    await el.updateComplete;
+    // the source (and its link) never renders inside the option
+    expect(el.querySelector("a").getBoundingClientRect().height).to.equal(0);
+    // what shows is a copy, with the link as plain text
+    const shown = el.shadowRoot.querySelector(".details");
+    expect(getComputedStyle(shown).display).to.equal("block");
+    expect(shown.textContent).to.contain("Project links");
+    expect(shown.textContent).to.contain("Terms");
+    expect(shown.querySelector("a, button, [tabindex]")).to.be.null;
+    expect(el.ariaDescribedByElements.length).to.equal(2);
+    await expect(wrap).to.be.accessible();
+  });
+
+  it("drops the description when the row has no details", async () => {
+    const el = await fixture(
+      html`<super-daemon-row title="Plain"></super-daemon-row>`,
+    );
+    await el.updateComplete;
+    expect(el.hasAttribute("aria-describedby")).to.equal(false);
+    expect(el.shadowRoot.querySelector(".details")).to.be.null;
   });
 });
