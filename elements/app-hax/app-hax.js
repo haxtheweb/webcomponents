@@ -1374,6 +1374,11 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         .not-found code {
           font-family: var(--ddd-font-secondary, monospace);
         }
+        /* main takes focus only so focus is not lost when a dialog that
+           opened on its own closes; it is not a control */
+        main:focus {
+          outline: none;
+        }
         :host {
           overflow: visible;
           display: block;
@@ -3282,7 +3287,11 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           </div>
         </app-hax-top-bar>
       </div>
-      <main @click="${this.closeMenu}" ?inert="${this.adminDocked}">
+      <main
+        tabindex="-1"
+        @click="${this.closeMenu}"
+        ?inert="${this.adminDocked}"
+      >
         <confetti-container id="confetti">
           <section class="content">
             ${
