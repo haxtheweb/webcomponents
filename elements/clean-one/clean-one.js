@@ -964,12 +964,14 @@ class CleanOne extends LTIResizingMixin(
                 position="right"
                 class="navigation"
                 ?hide-label="${["xs", "sm"].includes(this.responsiveSize)}"
+                ?direction-label="${!["xs", "sm"].includes(this.responsiveSize)}"
               ></site-menu-button>
               <site-menu-button
                 type="next"
                 position="left"
                 class="navigation"
                 ?hide-label="${["xs", "sm"].includes(this.responsiveSize)}"
+                ?direction-label="${!["xs", "sm"].includes(this.responsiveSize)}"
               ></site-menu-button>
               <span class="reading-tray"
                 >${this.ReadingSettingsButton("left", null, "tray")}</span

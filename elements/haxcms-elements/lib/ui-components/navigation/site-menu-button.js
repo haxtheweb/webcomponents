@@ -90,6 +90,40 @@ class SiteMenuButton extends HAXCMSI18NMixin(
           );
         }
 
+        /* direction-label: a small "Previous" / "Next" under the arrow, so
+           the button says what it does without hovering. Hidden on small
+           screens, where themes show their compact buttons */
+        button.has-direction {
+          flex-direction: column;
+          gap: var(--ddd-spacing-1);
+        }
+        .direction {
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-4xs);
+          font-weight: var(--ddd-font-weight-medium);
+          line-height: var(--ddd-lh-120);
+          color: var(
+            --site-menu-button-direction-color,
+            var(
+              --site-menu-button-icon-fill-color,
+              light-dark(black, var(--ddd-theme-default-linkLight))
+            )
+          );
+        }
+        button:hover .direction,
+        button:focus .direction,
+        button:active .direction {
+          color: var(--site-menu-button-button-hover-color, inherit);
+        }
+        @media (max-width: 599.98px) {
+          .direction {
+            display: none;
+          }
+          button.has-direction {
+            gap: 0;
+          }
+        }
+
         /* nothing moves with prefers-reduced-motion */
         @media (prefers-reduced-motion: reduce) {
           :host,
@@ -134,8 +168,11 @@ class SiteMenuButton extends HAXCMSI18NMixin(
     this.t = {
       noPreviousPage: "No previous page",
       noNextPage: "No next page",
+      previous: "Previous",
+      next: "Next",
     };
     this.hideLabel = false;
+    this.directionLabel = false;
     this.__slottedText = "";
     this.__disposer = this.__disposer ? this.__disposer : [];
     this.__disposer.push(
@@ -180,9 +217,25 @@ class SiteMenuButton extends HAXCMSI18NMixin(
       return undefined;
     }
     if (this.label) {
-      return this.label;
+      // the visible "Previous" / "Next" leads the name (WCAG 2.5.3 label in
+      // name): "Next: Unit 1 Assignment"
+      return this.__showDirection
+        ? `${this.__directionText}: ${this.label}`
+        : this.label;
     }
     return this.type === "next" ? this.t.noNextPage : this.t.noPreviousPage;
+  }
+  get __directionText() {
+    return this.type === "next" ? this.t.next : this.t.previous;
+  }
+  // the caption only shows when asked for and the theme has not slotted its
+  // own text into the button
+  get __showDirection() {
+    return (
+      this.directionLabel &&
+      !this.__slottedText &&
+      ["prev", "next"].includes(this.type)
+    );
   }
   // recompute the text slotted into prefix/suffix; slotchange only fires when
   // the assigned node list changes, so a MutationObserver also watches for
@@ -228,10 +281,18 @@ class SiteMenuButton extends HAXCMSI18NMixin(
           ?disabled="${this.disabled}"
           ?raised="${this.raised}"
           aria-label="${ifDefined(this.__accessibleLabel)}"
+          class="${this.__showDirection ? "has-direction" : ""}"
           .part="${this.editMode ? `edit-mode-active button` : `button`}"
         >
           <slot name="prefix" @slotchange="${this.__syncSlottedText}"></slot>
           <simple-icon-lite icon="${this.icon}"></simple-icon-lite>
+          ${
+            this.__showDirection
+              ? html`<span class="direction" aria-hidden="true"
+                  >${this.__directionText}</span
+                >`
+              : ``
+          }
           <slot name="suffix" @slotchange="${this.__syncSlottedText}"></slot>
         </button>
       </a>
@@ -288,6 +349,15 @@ class SiteMenuButton extends HAXCMSI18NMixin(
       hideLabel: {
         type: Boolean,
         attribute: "hide-label",
+      },
+      /**
+       * show a small "Previous" / "Next" caption under the arrow (above
+       * small screens); the accessible name then starts with it
+       */
+      directionLabel: {
+        type: Boolean,
+        reflect: true,
+        attribute: "direction-label",
       },
       /**
        * text currently slotted into prefix/suffix, tracked so the accessible

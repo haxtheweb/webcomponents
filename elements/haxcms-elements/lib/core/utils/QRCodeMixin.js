@@ -15,7 +15,7 @@ import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
 const QR_GAP = 8;
 
 /**
- * QRCodeMixin: a "QR code for Current page" button for a theme
+ * QRCodeMixin: a "Share this page with a QR code" button for a theme
  * (this.QRCodeButton() / this.QRCodeButton("right") /
  * this.QRCodeButton("right", "below")).
  *
@@ -43,7 +43,7 @@ const QRCodeMixin = function (SuperClass) {
       this.__qrKeydown = this.__qrKeydown.bind(this);
       this.__qrReposition = this.__qrReposition.bind(this);
       this.t.currentPage = "Current page";
-      this.t.qrCodeForCurrentPage = "QR code for Current page";
+      this.t.qrCodeForCurrentPage = "Share this page with a QR code";
       this.t.qrCode = "QR code";
       if (!this.t.close) {
         this.t.close = "Close";

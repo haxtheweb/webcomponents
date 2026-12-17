@@ -109,7 +109,10 @@ class MapMenuSubmenu extends LitElement {
           color: inherit;
           background-color: transparent;
           position: var(--a11y-collapse-icon-position, absolute);
-          margin-left: 4px;
+          /* the expand disc sits in the row's start gutter, centered
+             between the menu edge and the title, so it touches neither;
+             it stays 24px across (WCAG 2.2 target size) */
+          margin-inline-start: 2px;
           --simple-icon-height: 24px;
           --simple-icon-width: 24px;
         }

@@ -43,9 +43,18 @@ describe("worksheet-download", () => {
     expect(link.hasAttribute("tabindex")).to.be.false;
     expect(el.shadowRoot.querySelector("button") === null).to.be.true;
     expect(link.textContent).to.include("Worksheet 1");
+    // the tile shows a document and only the trailing action shows the
+    // download arrow, so the row draws one download icon, not two
     expect(
-      el.shadowRoot.querySelector("simple-icon-lite").getAttribute("icon"),
-    ).to.equal("icons:file-download");
+      el.shadowRoot
+        .querySelector(".tile simple-icon-lite")
+        .getAttribute("icon"),
+    ).to.equal("icons:description");
+    expect(
+      el.shadowRoot.querySelectorAll(
+        'simple-icon-lite[icon="icons:file-download"]',
+      ).length,
+    ).to.equal(1);
     await expect(el).shadowDom.to.be.accessible();
   });
 
