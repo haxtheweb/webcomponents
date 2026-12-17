@@ -1201,7 +1201,7 @@
         },
         {
           "id": "new-0",
-          "title": "New item",
+          "title": "New page",
           "parent": null,
           "order": 1,
           "indent": 0,
@@ -1369,7 +1369,7 @@
         },
         {
           "id": "new-0",
-          "title": "New item",
+          "title": "New page",
           "parent": "p1",
           "order": 3,
           "indent": 1,
@@ -3126,7 +3126,7 @@
         },
         {
           "id": "new-0",
-          "title": "New item",
+          "title": "New page",
           "parent": "p1",
           "order": 1,
           "indent": 1,
@@ -3294,7 +3294,7 @@
         },
         {
           "id": "new-0",
-          "title": "New item",
+          "title": "New page",
           "parent": "c1",
           "order": 1,
           "indent": 2,
@@ -6924,7 +6924,7 @@
         },
         {
           "id": "new-0",
-          "title": "New item",
+          "title": "New page",
           "parent": "p1",
           "order": 3,
           "indent": 1,
@@ -7092,7 +7092,7 @@
         },
         {
           "id": "new-0",
-          "title": "New item",
+          "title": "New page",
           "parent": "c3",
           "order": 0,
           "indent": 2,
@@ -8862,7 +8862,7 @@
         },
         {
           "id": "new-0",
-          "title": "New item",
+          "title": "New page",
           "parent": null,
           "order": 3,
           "indent": 0,

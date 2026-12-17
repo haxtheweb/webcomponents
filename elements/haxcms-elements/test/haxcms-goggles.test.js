@@ -53,6 +53,34 @@ describe("haxcms-goggles (developer mode)", () => {
     expect(overlay()).to.equal(null);
   });
 
+  it("Escape turns the lens off, then a second Escape takes the goggles off (haxtheweb/issues#3546)", async () => {
+    GogglesState.set({ on: true, lensOn: true, lens: "code" });
+    const g = overlay();
+    g.phase = "";
+    await g.updateComplete;
+    const esc = (target = globalThis.document.body) =>
+      target.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          composed: true,
+        }),
+      );
+    esc();
+    expect(GogglesState.lensOn).to.equal(false);
+    expect(GogglesState.on).to.equal(true);
+    // Escape inside a dialog closes the dialog, not the goggles
+    const dialog = globalThis.document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    globalThis.document.body.appendChild(dialog);
+    esc(dialog);
+    expect(GogglesState.on).to.equal(true);
+    dialog.remove();
+    esc();
+    expect(GogglesState.on).to.equal(false);
+    await wait(50);
+  });
+
   it("holds clicks while the lenses are on and lets them through when off", async () => {
     const button = globalThis.document.createElement("button");
     button.textContent = "page button";

@@ -10,12 +10,12 @@
  * to maintain performance and keep the core UI editor lightweight.
  */
 
-import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { store } from "./haxcms-site-store.js";
 import {
   defineEraCheatCodes,
   addEraCheatCodeMethods,
   travelToNextEra,
+  cheatToast,
 } from "./haxcms-era-cheat-codes.js";
 
 // English defaults for cheat code toasts and Merlin speech. These methods are
@@ -497,6 +497,20 @@ export function defineCheatCodes(editorInstance, SuperDaemonInstance) {
 }
 
 /**
+ * Play a cheat's sound through whatever hosts the cheats: the workbench
+ * (app-hax) has its own playSound; the site editor goes through the site
+ * store, which stays quiet off a site.
+ * @param {Object} host - the element the cheats were added to
+ * @param {string} sound
+ */
+function cheatSound(host, sound) {
+  if (host && typeof host.playSound === "function") {
+    return host.playSound(sound);
+  }
+  return store.playSound(sound);
+}
+
+/**
  * Add all cheat code execution methods to the editor instance
  * @param {Object} editorInstance - The HAXcms site editor UI instance
  * @param {Object} SuperDaemonInstance - The SuperDaemon instance for Merlin
@@ -545,12 +559,12 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
         "hue-rotate(30deg) saturate(1.3) brightness(1.2)";
       rpgCharacter.style.transition = "all 0.3s ease-in-out";
 
-      HAXStore.toast(_t(editorInstance, "cheatDkModeActivated"));
-      store.playSound("success");
+      cheatToast(_t(editorInstance, "cheatDkModeActivated"));
+      cheatSound(editorInstance, "success");
     } else {
-      HAXStore.toast(_t(editorInstance, "cheatDkModeNoCharacter"));
+      cheatToast(_t(editorInstance, "cheatDkModeNoCharacter"));
     }
-    store.playSound("success");
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatDkModeSpeak"));
     SuperDaemonInstance.close();
   };
@@ -563,7 +577,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     body.style.transition = "transform 2s ease-in-out";
     body.style.transform = "rotate(720deg)";
 
-    HAXStore.toast(_t(editorInstance, "cheatBarrelRoll"));
+    cheatToast(_t(editorInstance, "cheatBarrelRoll"));
 
     setTimeout(() => {
       body.style.transform = "rotate(0deg)";
@@ -572,7 +586,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       }, 2000);
     }, 2000);
 
-    store.playSound("success");
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatBarrelRollSpeak"));
     SuperDaemonInstance.close();
   };
@@ -609,12 +623,12 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
         }
       }, 1000);
 
-      HAXStore.toast(_t(editorInstance, "cheatZombieSummoned"));
-      store.playSound("success");
+      cheatToast(_t(editorInstance, "cheatZombieSummoned"));
+      cheatSound(editorInstance, "success");
     } else {
-      HAXStore.toast(_t(editorInstance, "cheatZombieSummonFailed"));
+      cheatToast(_t(editorInstance, "cheatZombieSummonFailed"));
     }
-    store.playSound("success");
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatZombieSpeak"));
     SuperDaemonInstance.close();
   };
@@ -624,9 +638,9 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
    */
   editorInstance._executeCheatDDR = function () {
     // Play success sound multiple times for DDR effect
-    store.playSound("success");
-    setTimeout(() => store.playSound("success"), 200);
-    setTimeout(() => store.playSound("success"), 400);
+    cheatSound(editorInstance, "success");
+    setTimeout(() => cheatSound(editorInstance, "success"), 200);
+    setTimeout(() => cheatSound(editorInstance, "success"), 400);
 
     // Add dance floor effect to body
     const body = globalThis.document.body;
@@ -642,7 +656,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       body.style.filter = originalFilter;
     }, 300);
 
-    HAXStore.toast(_t(editorInstance, "cheatDanceDanceRevolution"));
+    cheatToast(_t(editorInstance, "cheatDanceDanceRevolution"));
     SuperDaemonInstance.merlinSpeak(
       _t(editorInstance, "cheatDanceDanceRevolutionSpeak"),
     );
@@ -656,16 +670,16 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     const SuperDaemon = globalThis.SuperDaemon;
     if (SuperDaemon && SuperDaemon.manager) {
       SuperDaemon.manager.santa = !SuperDaemon.manager.santa;
-      HAXStore.toast(
+      cheatToast(
         SuperDaemon.manager.santa
           ? _t(editorInstance, "cheatSantaModeActivated")
           : _t(editorInstance, "cheatSantaModeDeactivated"),
       );
     } else {
-      HAXStore.toast(_t(editorInstance, "cheatSantaModeUnavailable"));
+      cheatToast(_t(editorInstance, "cheatSantaModeUnavailable"));
     }
 
-    store.playSound("success");
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatSantaSpeak"));
     SuperDaemonInstance.close();
   };
@@ -677,7 +691,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
    */
   editorInstance._executeCheatTimeTravel = function () {
     const era = travelToNextEra();
-    HAXStore.toast(
+    cheatToast(
       _t(editorInstance, "cheatTimeTravelActivated").replace(
         "{era}",
         era.label,
@@ -699,7 +713,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
         "click",
         globalThis.beepClickHandler,
       );
-      HAXStore.toast(_t(editorInstance, "cheatBeepsDisabled"));
+      cheatToast(_t(editorInstance, "cheatBeepsDisabled"));
     } else {
       // Add beep mode
       globalThis.document.body.setAttribute("data-beeps-active", "true");
@@ -735,10 +749,10 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
         "click",
         globalThis.beepClickHandler,
       );
-      HAXStore.toast(_t(editorInstance, "cheatBeepsActivated"));
+      cheatToast(_t(editorInstance, "cheatBeepsActivated"));
     }
 
-    store.playSound("success");
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatBeepsSpeak"));
     SuperDaemonInstance.close();
   };
@@ -752,7 +766,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     if (existingMatrix) {
       // Remove matrix effect
       existingMatrix.remove();
-      HAXStore.toast(_t(editorInstance, "cheatMatrixDisabled"));
+      cheatToast(_t(editorInstance, "cheatMatrixDisabled"));
     } else {
       // Add matrix effect as overlay
       const matrixContainer = globalThis.document.createElement("div");
@@ -829,19 +843,19 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
 
       // on the root, not body, so a body filter (an era cheat) can't tint it
       globalThis.document.documentElement.appendChild(matrixContainer);
-      HAXStore.toast(_t(editorInstance, "cheatDarkWebActivated"));
+      cheatToast(_t(editorInstance, "cheatDarkWebActivated"));
 
       // Auto-remove after 20 seconds
       setTimeout(() => {
         const matrix = globalThis.document.getElementById("matrix-effect");
         if (matrix) {
           matrix.remove();
-          HAXStore.toast(_t(editorInstance, "cheatMatrixSessionTerminated"));
+          cheatToast(_t(editorInstance, "cheatMatrixSessionTerminated"));
         }
       }, 20000);
     }
 
-    store.playSound("success");
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatMatrixSpeak"));
     SuperDaemonInstance.close();
   };
@@ -954,8 +968,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       }
     });
 
-    HAXStore.toast(_t(editorInstance, "cheatRickRolled"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatRickRolled"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatRickRollSpeak"));
     SuperDaemonInstance.close();
   };
@@ -1029,8 +1043,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       globalThis.document.head.appendChild(style);
     }
 
-    HAXStore.toast(_t(editorInstance, "cheatNyanCatActivated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatNyanCatActivated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatNyanCatSpeak"));
     SuperDaemonInstance.close();
   };
@@ -1106,8 +1120,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       }
     }, 15000);
 
-    HAXStore.toast(_t(editorInstance, "cheatFutureTravelerActivated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatFutureTravelerActivated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(
       _t(editorInstance, "cheatFutureTravelerSpeak"),
     );
@@ -1175,7 +1189,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
         const body = globalThis.document.body;
         body.style.backgroundColor = "";
         body.style.filter = "";
-        HAXStore.toast(_t(editorInstance, "cheatTechnoPartyStopped"));
+        cheatToast(_t(editorInstance, "cheatTechnoPartyStopped"));
       }
     };
 
@@ -1187,8 +1201,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       }
     });
 
-    HAXStore.toast(_t(editorInstance, "cheatTechnoTime"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatTechnoTime"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatTechnoSpeak"));
     SuperDaemonInstance.close();
   };
@@ -1240,7 +1254,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       clearInterval(effectInterval);
       body.style.backgroundColor = "";
       body.style.filter = "";
-      HAXStore.toast(_t(editorInstance, "cheatTechnoPartyOver"));
+      cheatToast(_t(editorInstance, "cheatTechnoPartyOver"));
     }, 30000);
 
     // Return intervals for external cleanup
@@ -1260,7 +1274,7 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       await import("@haxtheweb/github-preview/lib/github-rpg-contributors.js");
     } catch (error) {
       console.warn("Failed to load github-rpg-contributors:", error);
-      HAXStore.toast(_t(editorInstance, "cheatCreditsLoadFailed"));
+      cheatToast(_t(editorInstance, "cheatCreditsLoadFailed"));
       return;
     }
 
@@ -1359,8 +1373,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       }
     });
 
-    HAXStore.toast(_t(editorInstance, "cheatCreditsRoll"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatCreditsRoll"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatCreditsSpeak"));
     SuperDaemonInstance.close();
   };
@@ -1458,11 +1472,11 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       if (hiddenVideo.parentNode) {
         hiddenVideo.remove();
       }
-      HAXStore.toast(_t(editorInstance, "cheatJokerSubsided"));
+      cheatToast(_t(editorInstance, "cheatJokerSubsided"));
     }, 10000);
 
-    HAXStore.toast(_t(editorInstance, "cheatJokerActivated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatJokerActivated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatJokerSpeak"));
     SuperDaemonInstance.close();
   };
@@ -1723,11 +1737,11 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       // Clear the popupWindows array
       popupWindows.length = 0;
 
-      HAXStore.toast(_t(editorInstance, "cheatFurbyAttackEnded"));
+      cheatToast(_t(editorInstance, "cheatFurbyAttackEnded"));
     }, 20000);
 
-    HAXStore.toast(_t(editorInstance, "cheatFurbyAttack"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatFurbyAttack"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatFurbySpeak"));
     SuperDaemonInstance.close();
   };
@@ -2130,8 +2144,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
 
     playStartupSound();
 
-    HAXStore.toast(_t(editorInstance, "cheatWindows95Activated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatWindows95Activated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatWindows95Speak"));
     SuperDaemonInstance.close();
   };
@@ -2278,8 +2292,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       ytmndOverlay.remove();
     });
 
-    HAXStore.toast(_t(editorInstance, "cheatYtmndActivated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatYtmndActivated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatYtmndSpeak"));
     SuperDaemonInstance.close();
   };
@@ -2442,8 +2456,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       geocitiesOverlay.remove();
     });
 
-    HAXStore.toast(_t(editorInstance, "cheatGeocitiesActivated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatGeocitiesActivated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatGeocitiesSpeak"));
     SuperDaemonInstance.close();
   };
@@ -2658,6 +2672,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     let pageClickHandler = (e) => {
       if (
         e.target !== clippy &&
+        // a click can reach the document itself, which has no closest()
+        typeof e.target.closest === "function" &&
         !e.target.closest("#clippy-assistant") &&
         Math.random() < 0.3
       ) {
@@ -2704,8 +2720,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
       }, 2000);
     });
 
-    HAXStore.toast(_t(editorInstance, "cheatClippyActivated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatClippyActivated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(_t(editorInstance, "cheatClippySpeak"));
     SuperDaemonInstance.close();
   };
@@ -3002,8 +3018,8 @@ export function addCheatCodeMethods(editorInstance, SuperDaemonInstance) {
 
     globalThis.document.body.appendChild(gameOverlay);
 
-    HAXStore.toast(_t(editorInstance, "cheatChickenButtActivated"));
-    store.playSound("success");
+    cheatToast(_t(editorInstance, "cheatChickenButtActivated"));
+    cheatSound(editorInstance, "success");
     SuperDaemonInstance.merlinSpeak(
       _t(editorInstance, "cheatChickenButtSpeak"),
     );

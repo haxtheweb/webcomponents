@@ -198,11 +198,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         "This page was not saved: the server could not save it. Your edits are kept in this browser.",
       pageNotSavedReason:
         "This page was not saved: {reason} Your edits are kept in this browser.",
-      pageSaved: "Page saved!",
-      outlineSaved: "Outline saved!",
+      pageSaved: "Page saved",
+      outlineSaved: "Outline saved",
       saveTimedOut:
         "Saving timed out: the server did not answer. Your changes are kept here, but the server may still finish saving them.",
-      operationCompleted: "Operation completed!",
+      operationCompleted: "Changes saved",
       pageLocked: "Page locked",
       pageUnlocked: "Page unlocked",
       pagePublished: "Page published",
@@ -214,7 +214,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       unableToCompleteOperationStatus:
         "Unable to complete operation ({status})",
       normalizedPageSlugs: "Normalized {count} page slugs",
-      createdTitle: "Created {title}!",
+      createdTitle: "Page created: {title}",
       processing: "Processing",
     };
     this.registerLocalization({

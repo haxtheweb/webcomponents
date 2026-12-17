@@ -1063,6 +1063,29 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   }
 
   /* ---------- looking at things ---------- */
+  /**
+   * Escape that belongs to something else open on the page: a dialog,
+   * a modal or Search and commands, which close on it themselves
+   */
+  _inOtherDialog(e) {
+    const path = e.composedPath ? e.composedPath() : [];
+    for (let i = 0; i < path.length; i++) {
+      const n = path[i];
+      if (n === this) {
+        return false;
+      }
+      if (
+        n.localName === "dialog" ||
+        n.localName === "super-daemon" ||
+        n.localName === "simple-modal" ||
+        (n.getAttribute && n.getAttribute("role") === "dialog") ||
+        (n.getAttribute && n.getAttribute("aria-modal") === "true")
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
   _own(e) {
     const path = e.composedPath ? e.composedPath() : [];
     for (let i = 0; i < path.length; i++) {
@@ -1252,6 +1275,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         GogglesState.set({ lens: "makers" });
       } else if (this.lensOn) {
         GogglesState.set({ lensOn: false });
+      } else if (!this._inOtherDialog(e)) {
+        // nothing left to let go of: a second Escape takes them off, like
+        // the Take off button. Not while a dialog or Search and commands
+        // has the key; Escape closes that first.
+        GogglesState.set({ on: false });
       } else {
         return;
       }

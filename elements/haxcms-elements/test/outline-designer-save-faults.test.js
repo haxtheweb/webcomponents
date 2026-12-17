@@ -84,7 +84,7 @@ function okResponse(items) {
 
 const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 
-// haxcms-site-editor shows "Outline saved!" this long after a save succeeds
+// haxcms-site-editor shows "Outline saved" this long after a save succeeds
 // (_handleOutlineResponse); wait past it before claiming no success was shown
 const OUTLINE_SAVED_TOAST_DELAY = 300;
 
@@ -540,7 +540,7 @@ describe("outline-designer Save Outline under injected faults", () => {
     expect(shell._canSave).to.be.false;
     expect(shell._save()).to.equal(false);
     expect(dangerToasts().length).to.equal(0);
-    await waitUntil(() => successToasts().length === 1, "Outline saved!");
+    await waitUntil(() => successToasts().length === 1, "Outline saved");
     expect(outlineCalls.length).to.equal(2);
   });
 

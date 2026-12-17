@@ -177,8 +177,9 @@ export const HaxUiAdminShell = [
       height: 1px;
     }
     .rail-item.sub {
-      height: calc(var(--hax-ui-row-height) - 4px);
-      padding: 0 var(--hax-ui-gap-md);
+      height: auto;
+      min-height: calc(var(--hax-ui-row-height) - 4px);
+      padding: 2px var(--hax-ui-gap-md);
       font-size: var(--hax-ui-admin-font-size-xs);
     }
     .rail-item.sub simple-icon-lite {
@@ -186,12 +187,13 @@ export const HaxUiAdminShell = [
       --simple-icon-height: 14px;
       opacity: 0.8;
     }
+    /* a part name wraps rather than truncates: a count beside it
+       ("Content health" with a badge) used to cut the name off */
     .rail-item.sub .label {
       flex: 1;
       min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
     .rail-item[aria-current="true"] {
       font-weight: var(--ddd-font-weight-bold, 700);

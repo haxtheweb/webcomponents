@@ -1,11 +1,25 @@
 import { expect } from "@open-wc/testing";
-import "../lib/v2/admin/haxcms-system-settings.js";
+import { railNarrowFor } from "../lib/v2/admin/haxcms-system-settings.js";
 
 describe("haxcms-system-settings HAX UI shell", () => {
   let el;
 
   beforeEach(() => {
     el = document.createElement("haxcms-system-settings");
+  });
+
+  it("keeps the rail as it is when a scrollbar comes and goes near the line (haxtheweb/issues#3546)", () => {
+    // a wide rail stays wide when a tall panel's scrollbar takes 15px
+    expect(railNarrowFor(765, false)).to.equal(false);
+    expect(railNarrowFor(750, false)).to.equal(false);
+    // a folded rail stays folded when the scrollbar goes
+    expect(railNarrowFor(750, true)).to.equal(true);
+    expect(railNarrowFor(758, true)).to.equal(true);
+    // well past either side it follows the width
+    expect(railNarrowFor(700, false)).to.equal(true);
+    expect(railNarrowFor(800, true)).to.equal(false);
+    // no width yet: nothing changes
+    expect(railNarrowFor(0, true)).to.equal(true);
   });
 
   it("opens on Status and sends the old launcher route there", () => {

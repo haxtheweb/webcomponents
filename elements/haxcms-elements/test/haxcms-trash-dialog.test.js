@@ -52,7 +52,7 @@ describe("haxcms-trash-dialog", () => {
     expect(rows[0].querySelector(".title").textContent).to.equal("Child page");
     const meta = rows[0].querySelector(".meta").textContent;
     expect(meta).to.contain("bto108");
-    expect(meta).to.contain("with Structure");
+    expect(meta).to.contain("in Structure");
     expect(meta).to.contain("/parent/child-page");
     // every row action has an icon and a label
     rows[0].querySelectorAll("button").forEach((b) => {

@@ -5229,10 +5229,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       sdStyle.removeProperty("--super-daemon-width");
       return;
     }
-    sdStyle.setProperty(
-      "--super-daemon-search-width",
-      `${Math.round(rect.width)}px`,
-    );
     // on a narrow window (the 768px breakpoint super-daemon pins the
     // popover to the window's edge at) the top bar field shrinks to an
     // icon; the popover keeps a readable width there instead of matching
@@ -5240,10 +5236,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // Wider windows keep the popover exactly over the field.
     const viewport = globalThis.innerWidth || 1024;
     const readable = viewport <= 768 ? Math.min(360, viewport - 32) : 0;
-    sdStyle.setProperty(
-      "--super-daemon-width",
-      `${Math.round(Math.max(rect.width, readable))}px`,
-    );
+    const width = `${Math.round(Math.max(rect.width, readable))}px`;
+    // the popover's own field too: opened by its keys or a command (not
+    // by tapping the folded button, which first opens it across the bar),
+    // it drew its field as narrow as that button (haxtheweb/issues#3546)
+    sdStyle.setProperty("--super-daemon-search-width", width);
+    sdStyle.setProperty("--super-daemon-width", width);
   }
 
   rpgStartWalk() {

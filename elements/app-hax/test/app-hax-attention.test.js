@@ -490,8 +490,11 @@ describe("bell says what it lists (haxtheweb/issues#3542 C7, C8)", () => {
     await el.updateComplete;
     // the badge still counts What's New
     expect(el.summary()).to.equal("1 notification");
-    // the panel's heading speaks for the list under it, which is empty
-    expect(summaryText(el)).to.equal("Nothing needs your attention (1 hidden)");
+    // the panel's heading says what the badge's 1 is: news, not a task
+    // (haxtheweb/issues#3546)
+    expect(summaryText(el)).to.equal(
+      "Nothing needs your attention. New in What's new: 1",
+    );
     expect(el.overall).to.equal("");
   });
 

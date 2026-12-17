@@ -491,6 +491,12 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       this._merlinRowSelectedWhileDocked.bind(this),
       { signal: this.windowControllers.signal },
     );
+    // typing the Konami code unlocks the cheat programs here as in a site
+    globalThis.addEventListener(
+      "super-daemon-konami-code",
+      this._konamiCodeActivated.bind(this),
+      { signal: this.windowControllers.signal },
+    );
     // a file dropped anywhere on the dashboard goes to Merlin. Capture
     // phase: user-scaffold's window drop listener stops the event from
     // reaching any listener after it
@@ -613,6 +619,12 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       unlockHiddenFeatures: "Unlock hidden features",
       showTerribleThemes: "Show terrible themes",
       showHiddenTemplates: "Show hidden Kits",
+      cheatCodes: "Cheat codes (↑↑↓↓←→←→ B A)",
+      cheatCodesDescription:
+        "Unlock silly extras. Or type up up down down left right left right B A anywhere, even with search open.",
+      cheatCodesUnlocked:
+        "🎮 Cheat codes unlocked! Check search and commands for new programs.",
+      failedToUnlockCheatCodes: "🎮 Failed to unlock cheat codes",
       goToSite: "Go to site",
       systemSettings: "System Settings",
       gettingStartedTour: "Getting started tour",
@@ -797,6 +809,24 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       eventName: "super-daemon-element-method",
       path: ">developer/hax/showHiddenTemplates",
       context: [">"],
+    });
+    // the Konami code, as in a site: listed last with the developer
+    // commands so people know the silly extras exist on the workbench too
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "cheatCodes" },
+      title: this.t.cheatCodes,
+      icon: "hardware:videogame-asset",
+      tags: ["Developer", "cheat", "konami", "secret", "fun", "silly"],
+      eventName: "super-daemon-element-method",
+      path: ">developer/cheat-codes",
+      context: [">"],
+      priority: 1000000,
+      more: html`<span>${this.t.cheatCodesDescription}</span>`,
+      value: {
+        target: this,
+        method: "_konamiCodeActivated",
+        args: [],
+      },
     });
     SuperDaemonInstance.defineOption({
       i18n: { context: this, title: "goToSite" },
@@ -1281,6 +1311,32 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       SuperDaemonInstance.merlinSpeak(this.t.hiddenTemplatesRevealed);
     });
   }
+  /**
+   * The Konami code (typed, or the Cheat codes command): load the same
+   * cheat programs the site editor has into Search and commands, once
+   */
+  async _konamiCodeActivated() {
+    if (this.__cheatCodesLoaded) {
+      return;
+    }
+    this.__cheatCodesLoaded = true;
+    try {
+      const cheats =
+        await import("@haxtheweb/haxcms-elements/lib/core/haxcms-cheat-codes.js");
+      cheats.addCheatCodeMethods(this, SuperDaemonInstance);
+      cheats.defineCheatCodes(this, SuperDaemonInstance);
+      store.toast(this.t.cheatCodesUnlocked);
+      // reopen already filtered to the cheats, which live in the
+      // developer (>) commands
+      SuperDaemonInstance.close();
+      this._openDashboardMerlin("cheat", ">");
+    } catch (error) {
+      this.__cheatCodesLoaded = false;
+      console.error(error);
+      store.toast(this.t.failedToUnlockCheatCodes);
+    }
+  }
+
   fireUnlocked() {
     this.unlockComingSoon = true;
     store.appEl.playSound("coin").then(() => {

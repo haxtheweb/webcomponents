@@ -340,6 +340,12 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
         .fr simple-fields.hax-ui-side-panel {
           --hax-ui-field-label-width-compact: 240px;
         }
+        /* the theme browser is a gallery, not a form field: it takes the
+           width the panel has, so its cards fill the row instead of three
+           columns beside an empty third */
+        .fr[data-field="manifest-metadata-theme-element"] {
+          grid-template-columns: 8px minmax(0, 1fr);
+        }
         .dot {
           display: block;
           width: 8px;
