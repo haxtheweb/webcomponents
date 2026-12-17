@@ -39,7 +39,9 @@ describe("QRCodeMixin", () => {
     );
     const btn = el.shadowRoot.querySelector("#qrcodebtn");
     expect(btn.getAttribute("part")).to.equal("qr-code-btn");
-    expect(btn.getAttribute("label")).to.equal("QR code for Current page");
+    expect(btn.getAttribute("label")).to.equal(
+      "Share this page with a QR code",
+    );
     expect(el.t.currentPage).to.equal("Current page");
     expect(el.showQRCode).to.equal(false);
     expect(panelOf(el).getAttribute("popover")).to.equal("auto");

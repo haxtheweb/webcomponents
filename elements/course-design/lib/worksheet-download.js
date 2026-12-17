@@ -196,7 +196,7 @@ export class WorksheetDownload extends I18NMixin(LitElement) {
         >
           <span class="tile" aria-hidden="true"
             ><simple-icon-lite
-              icon="icons:file-download"
+              icon="icons:description"
               aria-hidden="true"
             ></simple-icon-lite
           ></span>

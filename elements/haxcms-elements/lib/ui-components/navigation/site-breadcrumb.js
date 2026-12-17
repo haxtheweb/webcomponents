@@ -37,7 +37,9 @@ class SiteBreadcrumb extends HAXCMSI18NMixin(DDD) {
             var(--ddd-font-size-4xs, 16px)
           );
           max-inline-size: 100%;
-          overflow-wrap: anywhere;
+          /* a crumb wraps between words, never inside one ("Jukebo" /
+             "x"); only a single word wider than the whole trail breaks */
+          overflow-wrap: break-word;
           list-style: "/";
           gap: var(--ddd-spacing-2);
           display: flex;
@@ -68,7 +70,12 @@ class SiteBreadcrumb extends HAXCMSI18NMixin(DDD) {
             --site-breadcrumb-font-size,
             var(--ddd-font-size-4xs, 16px)
           );
-          min-inline-size: 0;
+          /* the trail shares its row: the parents give up room first, the
+             current page (last) holds its title on as few lines as it can */
+          flex: 0 1 auto;
+        }
+        ol.breadcrumb li:last-child {
+          flex-shrink: 0.25;
         }
         ol.breadcrumb li a {
           vertical-align: text-top;

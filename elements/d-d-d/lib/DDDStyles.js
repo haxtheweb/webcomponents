@@ -1757,26 +1757,31 @@ const DDDDataAttributesEnd = css`
     [data-accent][data-padding="xs"],
     [data-padding="xs"] {
       padding: var(--ddd-spacing-2);
+      --ddd-instructional-pad-start: var(--ddd-spacing-2);
     }
     [data-design-treatment="bg"][data-padding="s"],
     [data-accent][data-padding="s"],
     [data-padding="s"] {
       padding: var(--ddd-spacing-4);
+      --ddd-instructional-pad-start: var(--ddd-spacing-4);
     }
     [data-design-treatment="bg"][data-padding="m"],
     [data-accent][data-padding="m"],
     [data-padding="m"] {
       padding: var(--ddd-spacing-8);
+      --ddd-instructional-pad-start: var(--ddd-spacing-8);
     }
     [data-design-treatment="bg"][data-padding="l"],
     [data-accent][data-padding="l"],
     [data-padding="l"] {
       padding: var(--ddd-spacing-12);
+      --ddd-instructional-pad-start: var(--ddd-spacing-12);
     }
     [data-design-treatment="bg"][data-padding="xl"],
     [data-accent][data-padding="xl"],
     [data-padding="xl"] {
       padding: var(--ddd-spacing-16);
+      --ddd-instructional-pad-start: var(--ddd-spacing-16);
     }
     /* margin spacing */
     [data-margin="center"] {
@@ -1810,6 +1815,7 @@ const DDDDataAttributesEnd = css`
       [data-box-shadow]
     ) {
       padding: var(--ddd-spacing-3);
+      --ddd-instructional-pad-start: var(--ddd-spacing-3);
     }
     [data-padding="xs"]:is(
       [data-design-treatment="bg"],
@@ -1818,6 +1824,7 @@ const DDDDataAttributesEnd = css`
       [data-box-shadow]
     ) {
       padding: var(--ddd-spacing-2);
+      --ddd-instructional-pad-start: var(--ddd-spacing-2);
     }
   }
 
@@ -1993,12 +2000,18 @@ const DDDResetStart = css`
     padding: var(--ddd-spacing-1);
   }
 
+  /* An accent is always a light surface, in light and dark mode alike, so
+     everything drawn on it (text, list markers, links, nested elements)
+     takes its light-mode colors: the box draws in the light scheme and its
+     text is the accent ink. Otherwise a dark page lends the box its
+     dark-mode colors, such as pale list numbers on a pale yellow box. */
   p[data-accent],
   blockquote[data-accent],
   ol[data-accent],
   ul[data-accent],
   div[data-accent] {
-    color: light-dark(currentcolor, var(--ddd-theme-colorContrast));
+    color-scheme: light;
+    color: var(--ddd-theme-colorContrast);
     border: var(--ddd-border-sm);
     border-color: var(--ddd-theme-primary);
     border-width: var(--ddd-theme-border-size);
@@ -2304,9 +2317,14 @@ export const DDDReadingList = css`
   }
 `;
 const DDDResetEnd = css`
-  /* embedded media never pushes past the content column */
+  /* embedded media never pushes past the content column. A frame keeps
+     the default (light) scheme: when a frame's scheme differs from the
+     page it embeds, browsers paint the empty part of the frame an opaque
+     page color, which on a dark site is a white band under most players
+     (YouTube, Kaltura, NPR) whose pages never declare a scheme. */
   iframe {
     max-width: 100%;
+    color-scheme: normal;
   }
   ul li,
   ol li {
@@ -2655,6 +2673,41 @@ const DDDResetEnd = css`
     color: var(--ddd-theme-bgContrast, var(--lowContrast-override, black));
     padding: var(--ddd-spacing-3);
   }
+  /* A numbered primary is the same color in light and dark mode, so a
+     block filled with it draws in the scheme of that fill, not the page:
+     light fills (black ink) in the light scheme, dark fills (white ink) in
+     the dark one. Links, buttons and markers inside then match the fill
+     whatever mode the page is in. */
+  [data-design-treatment="bg"][data-primary="0"],
+  [data-design-treatment="bg"][data-primary="5"],
+  [data-design-treatment="bg"][data-primary="7"],
+  [data-design-treatment="bg"][data-primary="8"],
+  [data-design-treatment="bg"][data-primary="9"],
+  [data-design-treatment="bg"][data-primary="10"],
+  [data-design-treatment="bg"][data-primary="12"],
+  [data-design-treatment="bg"][data-primary="14"],
+  [data-design-treatment="bg"][data-primary="15"],
+  [data-design-treatment="bg"][data-primary="16"],
+  [data-design-treatment="bg"][data-primary="17"],
+  [data-design-treatment="bg"][data-primary="18"],
+  [data-design-treatment="bg"][data-primary="21"] {
+    color-scheme: light;
+  }
+  [data-design-treatment="bg"][data-primary="1"],
+  [data-design-treatment="bg"][data-primary="2"],
+  [data-design-treatment="bg"][data-primary="3"],
+  [data-design-treatment="bg"][data-primary="4"],
+  [data-design-treatment="bg"][data-primary="6"],
+  [data-design-treatment="bg"][data-primary="11"],
+  [data-design-treatment="bg"][data-primary="13"],
+  [data-design-treatment="bg"][data-primary="19"],
+  [data-design-treatment="bg"][data-primary="20"],
+  [data-design-treatment="bg"][data-primary="22"],
+  [data-design-treatment="bg"][data-primary="23"],
+  [data-design-treatment="bg"][data-primary="24"],
+  [data-design-treatment="bg"][data-primary="25"] {
+    color-scheme: dark;
+  }
 
   [data-instructional-action][data-design-treatment="bg"] {
     padding: var(--ddd-spacing-2);
@@ -2664,6 +2717,53 @@ const DDDResetEnd = css`
     background-color: var(--ddd-theme-bgContrast, black);
     margin-right: var(--ddd-spacing-3);
     margin-left: var(--ddd-spacing-1);
+  }
+  /* A heading with an instructional icon hangs its wrapped lines after
+     the icon: the icon sits in the start padding, out of the text flow, so
+     a second line lines up with the first line's text instead of starting
+     under the icon, and the icon no longer makes the first line taller than
+     the rest. The doubled :is() outranks the data-padding rules, which set
+     the padding shorthand; their start padding comes back through
+     --ddd-instructional-pad-start. */
+  :is(h1, h2, h3, h4, h5, h6)[data-instructional-action]:is(
+      [data-design-treatment],
+      :not([data-design-treatment])
+    ) {
+    --ddd-instructional-icon-offset: 0px;
+    --ddd-instructional-hang: calc(var(--ddd-icon-sm) + 4px);
+    padding-inline-start: calc(
+      var(--ddd-instructional-pad-start, 0px) + var(--ddd-instructional-hang)
+    );
+  }
+  :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6
+    )[data-instructional-action][data-design-treatment="bg"] {
+    --ddd-instructional-pad-start: var(--ddd-spacing-2);
+    --ddd-instructional-icon-offset: var(--ddd-spacing-1);
+    --ddd-instructional-hang: calc(
+      var(--ddd-icon-sm) + var(--ddd-spacing-1) + var(--ddd-spacing-3)
+    );
+    padding-block: var(--ddd-spacing-3);
+    padding-inline-end: var(--ddd-spacing-3);
+  }
+  :is(h1, h2, h3, h4, h5, h6)[data-instructional-action]:is(
+      [data-design-treatment],
+      :not([data-design-treatment])
+    )::before {
+    /* no insets: it keeps its place at the start of the first line */
+    position: absolute;
+    z-index: auto;
+    padding: 0;
+    margin-block: calc((1lh - var(--ddd-icon-sm)) / 2) 0;
+    margin-inline: calc(
+        var(--ddd-instructional-icon-offset) - var(--ddd-instructional-hang)
+      )
+      0;
   }
 
   [data-instructional-action]::before {
