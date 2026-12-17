@@ -278,6 +278,48 @@ describe("haxcms-appearance-admin-dialog", () => {
       expect(el.canSave).to.equal(true);
     });
 
+    // haxtheweb/issues#3546: after a theme save the Active flag stayed on
+    // the old theme and the unsaved marks stayed lit, so picking the old
+    // theme again in the same visit was not a change and saved nothing
+    it("follows the manifest after a save", async () => {
+      const themeField = (el) =>
+        el.groups
+          .find((g) => g.key === "theme")
+          .fields.find((f) => f.property === "manifest-metadata-theme-element");
+      const el = await appearance({ inShell: true });
+      el.applyThemePreviewSelection({ theme: "polaris-flex-theme" });
+      expect(el.changedFields).to.include("Theme");
+      expect(themeField(el).activeValue).to.equal("clean-one");
+      // the save lands: the manifest now holds the staged theme
+      const next = makeManifest();
+      next.metadata.theme.element = "polaris-flex-theme";
+      store.manifest = next;
+      await settle(el);
+      expect(el.changedFields).to.deep.equal([]);
+      expect(themeField(el).activeValue).to.equal("polaris-flex-theme");
+      // so going back to the old theme is a change that can be saved
+      el.applyThemePreviewSelection({ theme: "clean-one" });
+      expect(el.changedFields).to.include("Theme");
+      expect(
+        el._buildSavePayload().manifest.theme[
+          "manifest-metadata-theme-element"
+        ],
+      ).to.equal("clean-one");
+    });
+
+    it("keeps an unsaved edit when the manifest changes under it", async () => {
+      const el = await appearance({ inShell: true });
+      setField(el, "manifest-metadata-theme-variables-imageAlt", "New alt");
+      const next = makeManifest();
+      next.metadata.theme.variables.icon = "icons:home";
+      store.manifest = next;
+      await settle(el);
+      expect(el.values["manifest-metadata-theme-variables-imageAlt"]).to.equal(
+        "New alt",
+      );
+      expect(el.changedFields.length).to.equal(1);
+    });
+
     it("counts a theme preview selection as unsaved changes", async () => {
       const el = document.createElement("haxcms-appearance-admin-dialog");
       el.inShell = true;

@@ -6951,6 +6951,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     delete propvals["data-hax-empty"];
     delete propvals["data-hax-auto"];
     delete propvals["schema-map"];
+    // "it has scrolled into view" is what the page looks like right now,
+    // not content: saved, it made a page that was only scrolled read as
+    // edited, so Cancel asked about changes nobody made
+    // (haxtheweb/issues#3546)
+    delete propvals["element-visible"];
     if (propvals.class == "") {
       delete propvals.class;
     }

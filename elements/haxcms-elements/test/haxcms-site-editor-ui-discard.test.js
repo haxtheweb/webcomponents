@@ -72,6 +72,32 @@ describe("haxcms-site-editor-ui hover menus", () => {
     expect(ui.siteMenuOpen).to.equal(false);
   });
 
+  // haxtheweb/issues#3546: hover, then click before the hover delay ran.
+  // The click opened Site Settings and the menu then opened over it.
+  it("does not open when a dialog opened before the hover delay ran", () => {
+    const ui = bar();
+    const target = document.createElement("div");
+    target.setAttribute("data-menu", "site");
+    const timers = [];
+    const realTimeout = globalThis.setTimeout;
+    globalThis.setTimeout = (fn) => {
+      timers.push(fn);
+      return 0;
+    };
+    try {
+      HAXCMSSiteEditorUI.prototype._menuPointerEnter.call(ui, {
+        pointerType: "mouse",
+        currentTarget: target,
+      });
+    } finally {
+      globalThis.setTimeout = realTimeout;
+    }
+    // the click lands and docks the admin dialog, then the delay runs
+    ui.adminDocked = true;
+    timers.forEach((fn) => fn());
+    expect(ui.siteMenuOpen).to.equal(false);
+  });
+
   it("does not open on hover while a modal is open", () => {
     const real = globalThis.SimpleModal;
     globalThis.SimpleModal = { requestAvailability: () => ({ opened: true }) };

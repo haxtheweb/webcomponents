@@ -6,7 +6,7 @@ import { resolveThemeThumbnail } from "./utils/haxcms-admin-helpers.js";
 import { HaxcmsAdminSectionMixin } from "./admin/HaxcmsAdminSectionMixin.js";
 import { html, css, nothing } from "lit";
 import { live } from "lit/directives/live.js";
-import { toJS } from "mobx";
+import { toJS, reaction } from "mobx";
 import {
   HaxUiAdminTokens,
   HaxUiAdminPrimitives,
@@ -158,6 +158,24 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     super.connectedCallback();
     this.refreshFromManifest();
     this.__themesRegistryRequest = this._loadThemeRegistry();
+    // the manifest is what "saved" means here: when a save (from this
+    // section or anywhere else) changes the site's theme details, read
+    // them again so Active and the unsaved marks follow it
+    if (!this.__themeReaction) {
+      this.__themeReaction = reaction(
+        () => {
+          const manifest = toJS(store.manifest);
+          return JSON.stringify(
+            manifest && manifest.metadata && manifest.metadata.theme
+              ? manifest.metadata.theme
+              : null,
+          );
+        },
+        () => {
+          this._refreshKeepingStaged();
+        },
+      );
+    }
   }
 
   /**
@@ -692,6 +710,16 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     );
     // rebuild with the registry's theme names and palettes, keeping any
     // edits staged while it loaded
+    this._refreshKeepingStaged();
+  }
+
+  /**
+   * Read the manifest again and put back any edit that is still unsaved.
+   * After a save the manifest holds what was staged, so nothing is left
+   * staged: the Active flag moves to the saved theme and the section reads
+   * as saved.
+   */
+  _refreshKeepingStaged() {
     const staged = {};
     if (this.groups.length > 0) {
       Object.keys(this.values).forEach((key) => {
@@ -1321,6 +1349,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       this._previewDesignSystem(
         this.__baseline["manifest-metadata-theme-designSystem"],
       );
+    }
+    if (this.__themeReaction) {
+      this.__themeReaction();
+      this.__themeReaction = null;
     }
     super.disconnectedCallback();
   }
