@@ -895,7 +895,12 @@ async function checkCreation(page, out) {
   await open([{ id: "school", label: "School name", type: "text", required: true }]);
   await page.evaluate(async () => {
     const m = document.querySelector("app-hax-site-creation-modal");
-    m.siteName = "Valid name";
+    // the name as a person types it: set straight on the property, the name
+    // field re-rendered with it, reported it back and revalidated, which
+    // cleared the question's error before it was read (a probe artifact)
+    m._handleSiteNameInput({ detail: { value: "Valid name" } });
+    await m.updateComplete;
+    await new Promise((r) => setTimeout(r, 300));
     await m.createSite();
   });
   await settle(page, 400);
