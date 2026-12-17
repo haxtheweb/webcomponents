@@ -3,6 +3,8 @@ import {
   parseCommitMessage,
   legacyOp,
   readableSummary,
+  displaySummary,
+  summarySubject,
   describeRevision,
   revisionMatchesFilter,
   groupRevisionsByDay,
@@ -318,5 +320,81 @@ describe("readableSummary (haxtheweb/issues#3540)", () => {
       describeRevision({ message: "Node operation: setTitle on X (i)" })
         .summary,
     ).to.equal("Page renamed: X");
+  });
+});
+
+describe("revision model: haxtheweb/issues#3542", () => {
+  it("B1: keeps ids and hashes out of the summary", () => {
+    expect(
+      displaySummary(
+        "Page updated: Rerun page two (item-5718e3c0-1111-2222-3333-444455556666)",
+      ),
+    ).to.equal("Page updated: Rerun page two");
+    expect(displaySummary("Page added:Rerun page (item-9)")).to.equal(
+      "Page added: Rerun page",
+    );
+    expect(
+      displaySummary(
+        "Page revision restored: Intro (item-1) from 14c647e8ab4e",
+      ),
+    ).to.equal("Page revision restored: Intro");
+    expect(displaySummary("Outline updated in bulk")).to.equal(
+      "Outline updated in bulk",
+    );
+  });
+
+  it("B2: reads which page a subject names", () => {
+    expect(summarySubject("Page deleted: The Journal (item-9)")).to.deep.equal({
+      id: "item-9",
+      title: "The Journal",
+    });
+    const row = describeRevision({
+      message: "[H:updateSiteOutline:ab12] Page deleted: The Journal (item-9)",
+    });
+    expect(row.subjectId).to.equal("item-9");
+    expect(row.summary).to.equal("Page deleted: The Journal");
+  });
+
+  it("B4: counts a rename under Page details and page creation under Content", () => {
+    const row = describeRevision({
+      hash: "e5",
+      message: "[H:updateItem:ab12] Page details updated: A",
+      kind: "structure",
+      changes: [
+        { field: "slug", from: "a", to: "b" },
+        { field: "title", from: "A", to: "B" },
+      ],
+    });
+    expect(revisionMatchesFilter(row, "structure")).to.equal(true);
+    expect(revisionMatchesFilter(row, "details")).to.equal(true);
+    const created = describeRevision({ message: "A new journey begins" });
+    expect(created.family).to.equal("created");
+    expect(revisionMatchesFilter(created, "content")).to.equal(true);
+    const moved = describeRevision({
+      message: "[H:updateSiteOutline:ab12] Outline updated in bulk",
+      kind: "structure",
+      changes: [{ field: "order", from: "1", to: "2" }],
+    });
+    expect(revisionMatchesFilter(moved, "details")).to.equal(false);
+  });
+
+  it("B5: reads quiz blocks and links placed straight on the page", () => {
+    const link = '<a href="https://example.com">Example site</a>';
+    const before = `<p>Intro</p>${link}`;
+    const after = `<p>Intro</p>${link}<multiple-choice question="Which one?"><input correct value="This one"><input value="That one"></multiple-choice><p>Outro</p>`;
+    expect(htmlToText(after)).to.equal(
+      "Intro\n\nExample site\n\nWhich one? This one That one\n\nOutro",
+    );
+    const d = diffPageText(before, after);
+    const removed = d.runs.filter((r) => r.type === "del");
+    expect(removed.length).to.equal(0);
+    const added = d.runs
+      .filter((r) => r.type === "ins")
+      .map((r) => r.text)
+      .join("");
+    expect(added).to.contain("Which one?");
+    expect(htmlToText("<p>One <b>t</b>wo</p>plain <em>text</em>")).to.equal(
+      "One two\n\nplain text",
+    );
   });
 });

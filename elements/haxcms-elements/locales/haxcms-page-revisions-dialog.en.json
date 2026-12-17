@@ -143,5 +143,8 @@
   "viewSource": "HTML",
   "viewText": "Text",
   "yes": "Yes",
-  "yesterday": "Yesterday"
+  "yesterday": "Yesterday",
+  "restoreRecordedMessage": "Page revision restored: {title}, the version from {when}",
+  "savedWithOtherPages": "Saved together with changes to other pages",
+  "pageNotInSite": "A page no longer in the site"
 }

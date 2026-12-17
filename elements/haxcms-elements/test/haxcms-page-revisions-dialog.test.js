@@ -600,3 +600,84 @@ describe("haxcms-page-revisions-dialog structure and compare", () => {
     );
   });
 });
+
+describe("haxcms-page-revisions-dialog haxtheweb/issues#3542", () => {
+  const ROWS = [
+    {
+      hash: "f6".repeat(20),
+      author: "Bryan",
+      timestamp: now - 20,
+      date: new Date((now - 20) * 1000).toISOString(),
+      message: "[H:updateSiteOutline:ab12] Page deleted: The Journal (item-9)",
+      kind: "structure",
+      changes: [
+        { field: "locked", from: "false", to: "true" },
+        {
+          field: "parent",
+          from: "",
+          to: "item-gone",
+          fromId: "",
+          toId: "item-gone",
+        },
+      ],
+    },
+    {
+      hash: "e7".repeat(20),
+      author: "Bryan",
+      timestamp: now - 40,
+      date: new Date((now - 40) * 1000).toISOString(),
+      message: "[H:createItem:cd34] Page added:Intro (item-1)",
+      kind: "content",
+      changes: [],
+    },
+  ];
+  let onList;
+  afterEach(() => {
+    globalThis.removeEventListener("haxcms-load-node-revisions", onList);
+  });
+
+  it("B1, B2: names this page's own change, never an id", async () => {
+    onList = (e) => {
+      setTimeout(() =>
+        globalThis.dispatchEvent(
+          new CustomEvent("haxcms-node-revisions-loaded", {
+            detail: {
+              data: {
+                nodeId: e.detail.nodeId,
+                nodeTitle: "Intro",
+                total: ROWS.length,
+                revisions: ROWS,
+              },
+            },
+          }),
+        ),
+      );
+    };
+    globalThis.addEventListener("haxcms-load-node-revisions", onList);
+    const el = document.createElement("haxcms-page-revisions-dialog");
+    el.nodeId = "item-1";
+    el.nodeTitle = "Intro";
+    const host = await fixture(
+      html`<div style="height: 640px; width: 1000px"></div>`,
+    );
+    host.appendChild(el);
+    await waitUntil(() => el.revisions.length === 2, "revisions loaded");
+    await el.updateComplete;
+    const rows = [...el.shadowRoot.querySelectorAll("button.rev")];
+    const lockSum = rows[0].querySelector(".sum").textContent;
+    expect(lockSum).to.not.contain("The Journal");
+    expect(lockSum).to.contain("Locked: No → Yes");
+    expect(lockSum).to.not.contain("item-gone");
+    expect(rows[1].querySelector(".sum").textContent.trim()).to.equal(
+      "Page added: Intro",
+    );
+    expect(el.shadowRoot.textContent).to.not.contain("item-1");
+    // the page-added version counts as Content too
+    const content = el.shadowRoot.querySelector('.chip[data-filter="content"]');
+    expect(content.querySelector(".n").textContent).to.equal("1");
+    rows[0].click();
+    await el.updateComplete;
+    const parent = el.shadowRoot.querySelector('tr[data-field="parent"] ins');
+    expect(parent.textContent).to.equal("A page no longer in the site");
+  });
+});

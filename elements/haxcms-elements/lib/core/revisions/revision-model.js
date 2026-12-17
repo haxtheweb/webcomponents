@@ -164,6 +164,42 @@ export function readableSummary(summary) {
   return `${words}: ${match[2]}`;
 }
 
+/** a page id as backends put it in a commit subject: "(item-…)" or a UUID */
+const SUBJECT_ID =
+  /\s*\((item-[A-Za-z0-9_-]+|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\)/i;
+
+/**
+ * The page a commit subject names, as {id, title}: "Page deleted: The
+ * Journal (item-9)" gives {id: "item-9", title: "The Journal"}. Empty
+ * strings for what the subject does not say.
+ * @param {string} summary the subject, ids still in it
+ */
+export function summarySubject(summary) {
+  const text = String(summary || "");
+  const idMatch = SUBJECT_ID.exec(text);
+  const colon = text.indexOf(":");
+  let title = colon > 0 ? text.substring(colon + 1) : "";
+  title = title.replace(SUBJECT_ID, "").trim();
+  return { id: idMatch ? idMatch[1] : "", title: title };
+}
+
+/**
+ * A commit subject as people read it: no page ids ("(item-…)"), no commit
+ * hashes ("… from 14c647e8ab4e") and a space after the label's colon
+ * ("Page added:Rerun page" reads "Page added: Rerun page").
+ * haxtheweb/issues#3542 B1. The raw message stays in Technical details.
+ * @param {string} summary
+ * @returns {string}
+ */
+export function displaySummary(summary) {
+  return readableSummary(summary)
+    .replace(new RegExp(SUBJECT_ID.source, "gi"), "")
+    .replace(/\s+from\s+[0-9a-f]{7,40}(?=$|[\s:.,])/gi, "")
+    .replace(/^([A-Za-z][A-Za-z ]{1,40}):(?=\S)/, "$1: ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /**
  * Guess the op of a commit written before op codes, from its wording.
  * @param {string} summary
@@ -210,7 +246,12 @@ export function describeRevision(row) {
   revision.actor = parsed.actor;
   revision.op = op;
   revision.txn = parsed.txn;
-  revision.summary = readableSummary(parsed.summary);
+  // the page the subject names: a save of several pages (a bulk outline
+  // save) has one subject for all of them (haxtheweb/issues#3542 B2)
+  const subject = summarySubject(readableSummary(parsed.summary));
+  revision.subjectId = subject.id;
+  revision.subjectTitle = subject.title;
+  revision.summary = displaySummary(parsed.summary);
   revision.inferred = inferred;
   // no prefix and no HAX wording: made by hand, by another tool, or by an
   // agent writing files directly
@@ -237,6 +278,7 @@ export function describeRevision(row) {
       revision.labelKey = revision.structureLabelKeys[0];
     }
   }
+  revision.families = revisionFamilies(revision);
   return revision;
 }
 
@@ -336,6 +378,41 @@ export function currentContentIndex(revisions) {
   return previousContentIndex(revisions, -1);
 }
 
+/** outline fields that are page details (the Page details form sets them) */
+const DETAIL_FIELDS = ["title", "slug", "published", "hideInMenu", "locked"];
+
+/**
+ * Every filter chip a revision belongs to, so a chip's count matches the
+ * rows that show what it names (haxtheweb/issues#3542 B4): an outline row
+ * that renamed the page or changed its address is a Page details change
+ * too, one that moved it is Structure, and the version that first wrote
+ * the page's content (page added, site created) is Content.
+ * @param {Object} revision a described revision
+ * @returns {string[]}
+ */
+export function revisionFamilies(revision) {
+  if (!revision) {
+    return [];
+  }
+  const families = [revision.family];
+  const add = (family) => {
+    if (families.indexOf(family) === -1) {
+      families.push(family);
+    }
+  };
+  (revision.changes || []).forEach((c) => {
+    if (DETAIL_FIELDS.indexOf(c.field) !== -1) {
+      add("details");
+    } else if (c.field === "parent" || c.field === "order") {
+      add("structure");
+    }
+  });
+  if (revision.family === "created" && revision.kind !== "structure") {
+    add("content");
+  }
+  return families;
+}
+
 /**
  * Does a revision pass a filter chip? "created" and "other" only show
  * under All.
@@ -344,7 +421,13 @@ export function revisionMatchesFilter(revision, filter) {
   if (!filter || filter === "all") {
     return true;
   }
-  return !!revision && revision.family === filter;
+  if (!revision) {
+    return false;
+  }
+  const families = Array.isArray(revision.families)
+    ? revision.families
+    : [revision.family];
+  return families.indexOf(filter) !== -1;
 }
 
 /**
@@ -403,9 +486,70 @@ export function groupRevisionsByDay(revisions, now) {
 const BLOCK_TAGS =
   "p,h1,h2,h3,h4,h5,h6,li,blockquote,pre,figcaption,td,th,dt,dd,summary,caption";
 
+// inline tags: text in them runs on with the text around them
+const INLINE_TAGS = new Set([
+  "a",
+  "abbr",
+  "b",
+  "bdi",
+  "bdo",
+  "br",
+  "cite",
+  "code",
+  "data",
+  "dfn",
+  "em",
+  "i",
+  "img",
+  "input",
+  "kbd",
+  "label",
+  "mark",
+  "option",
+  "q",
+  "s",
+  "samp",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "time",
+  "u",
+  "var",
+  "wbr",
+]);
+// attributes HAX blocks keep their words in (a quiz's question, a
+// figure's caption); read only on custom elements
+const TEXT_ATTRIBUTES = ["question", "caption", "label", "alt", "title"];
+
+/** words a custom element or form field holds in attributes, not text */
+function attributeText(el) {
+  const words = [];
+  const tag = el.tagName.toLowerCase();
+  if (tag.indexOf("-") !== -1) {
+    TEXT_ATTRIBUTES.forEach((name) => {
+      const value = el.getAttribute(name);
+      if (value && value.trim()) {
+        words.push(value.trim());
+      }
+    });
+  }
+  // a quiz's answers are inputs with a value
+  if ((tag === "input" || tag === "option") && el.getAttribute("value")) {
+    words.push(el.getAttribute("value").trim());
+  }
+  return words;
+}
+
 /**
  * Readable text of stored page HTML, one block per paragraph. Nothing is
  * rendered or run: DOMParser builds an inert document.
+ *
+ * Text outside paragraph-like blocks counts too, in document order: a link
+ * or a quiz placed straight on the page is part of its text, so adding a
+ * quiz shows as added and a link that stayed is not read as removed
+ * (haxtheweb/issues#3542 B5).
  * @param {string} htmlString
  * @returns {string} blocks joined by blank lines
  */
@@ -426,26 +570,45 @@ export function htmlToText(htmlString) {
   );
   doc.querySelectorAll("script,style,template").forEach((el) => el.remove());
   const blocks = [];
-  const seen = new Set();
-  doc.body.querySelectorAll(BLOCK_TAGS).forEach((el) => {
-    // a block inside a block (li > p) is counted once, by its outer block
-    let parent = el.parentElement;
-    while (parent && parent !== doc.body) {
-      if (seen.has(parent)) {
-        return;
-      }
-      parent = parent.parentElement;
-    }
-    seen.add(el);
-    const text = el.textContent.replace(/\s+/g, " ").trim();
+  let loose = [];
+  const flush = () => {
+    const text = loose.join("").replace(/\s+/g, " ").trim();
     if (text) {
       blocks.push(text);
     }
-  });
-  if (!blocks.length) {
-    const text = doc.body.textContent.replace(/\s+/g, " ").trim();
-    return text;
-  }
+    loose = [];
+  };
+  const walk = (node) => {
+    node.childNodes.forEach((child) => {
+      if (child.nodeType === 3) {
+        loose.push(child.data);
+        return;
+      }
+      if (child.nodeType !== 1) {
+        return;
+      }
+      const tag = child.tagName.toLowerCase();
+      if (child.matches(BLOCK_TAGS)) {
+        // a block inside a block (li > p) is counted once, by its outer
+        // block
+        flush();
+        loose.push(child.textContent);
+        flush();
+        return;
+      }
+      const inline = INLINE_TAGS.has(tag);
+      if (!inline) {
+        flush();
+      }
+      attributeText(child).forEach((words) => loose.push(` ${words} `));
+      walk(child);
+      if (!inline) {
+        flush();
+      }
+    });
+  };
+  walk(doc.body);
+  flush();
   return blocks.join("\n\n");
 }
 
