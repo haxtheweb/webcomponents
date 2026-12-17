@@ -291,6 +291,10 @@ const STRUCTURE_FIELDS = [
   "published",
   "hideInMenu",
   "locked",
+  // page details the backends now report on a history row
+  // (haxtheweb/issues#3542 B6)
+  "description",
+  "tags",
 ];
 
 /**
@@ -355,6 +359,12 @@ export function structureLabelKeys(changes) {
   if (has.locked) {
     keys.push(has.locked.to === "true" ? "opLocked" : "opUnlocked");
   }
+  if (has.description) {
+    keys.push("opDescriptionChanged");
+  }
+  if (has.tags) {
+    keys.push("opTagsChanged");
+  }
   return keys;
 }
 
@@ -379,7 +389,15 @@ export function currentContentIndex(revisions) {
 }
 
 /** outline fields that are page details (the Page details form sets them) */
-const DETAIL_FIELDS = ["title", "slug", "published", "hideInMenu", "locked"];
+const DETAIL_FIELDS = [
+  "title",
+  "slug",
+  "published",
+  "hideInMenu",
+  "locked",
+  "description",
+  "tags",
+];
 
 /**
  * Every filter chip a revision belongs to, so a chip's count matches the

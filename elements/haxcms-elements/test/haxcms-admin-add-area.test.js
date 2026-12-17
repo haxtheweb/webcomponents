@@ -245,6 +245,26 @@ describe("Merlin's upload program opt-ins", () => {
     ]);
   });
 
+  it("titles the page with the heading the importer read (#3542 A9)", async () => {
+    MicroFrontendRegistry.call = async (name, data) => {
+      posted.push([name, data]);
+      return {
+        status: 200,
+        data: {
+          contents: "<p>converted</p>",
+          items: [{ id: "i", title: "Week one reading" }],
+        },
+      };
+    };
+    const record = [];
+    await proto().processFileContentsBasedOnUserDesire.call(
+      host(record),
+      values(),
+      "create-child",
+    );
+    expect(record[0][2]).to.equal("Week one reading");
+  });
+
   it("passes the parent and keepOpen through", async () => {
     const record = [];
     await proto().processFileContentsBasedOnUserDesire.call(

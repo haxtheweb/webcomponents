@@ -398,3 +398,22 @@ describe("revision model: haxtheweb/issues#3542", () => {
     );
   });
 });
+
+describe("revision-model description and tags rows (haxtheweb/issues#3542 B6)", () => {
+  const changes = normalizeStructureChanges([
+    { field: "description", from: "Old", to: "New" },
+    { field: "tags", from: "a", to: "a, b" },
+    { field: "bogus", from: "x", to: "y" },
+  ]);
+
+  it("keeps description and tags changes, drops unknown fields", () => {
+    expect(changes.map((c) => c.field)).to.deep.equal(["description", "tags"]);
+  });
+
+  it("names them in the row's labels", () => {
+    expect(structureLabelKeys(changes)).to.deep.equal([
+      "opDescriptionChanged",
+      "opTagsChanged",
+    ]);
+  });
+});

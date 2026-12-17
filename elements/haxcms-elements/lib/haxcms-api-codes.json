@@ -736,6 +736,7 @@
       "en": "This file type isn't allowed.",
       "match": [
         "file type not allowed",
+        "file type not allowed: (?:\\.(?<extension>[a-z0-9]+) files are|files with no extension are) not among this site's accepted file types",
         "file rejected during build\\.files import",
         "disallowed file extension in build\\.files",
         "unexpected upload field name.*"

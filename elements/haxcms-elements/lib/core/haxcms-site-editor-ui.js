@@ -2268,9 +2268,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 } else if (typeof response.data === "string") {
                   convertedHtml = response.data;
                 }
+                // the page takes the title the importer read from the file
+                // (its heading or document title), else the file's name
+                // (haxtheweb/issues#3542 A9)
+                const imported =
+                  response.data &&
+                  response.data.items &&
+                  response.data.items[0] &&
+                  typeof response.data.items[0].title === "string"
+                    ? response.data.items[0].title.trim()
+                    : response.data && typeof response.data.title === "string"
+                      ? response.data.title.trim()
+                      : "";
                 this.createNewNode(
                   mode.replace("create-", ""),
-                  values.data.name,
+                  imported || values.data.name,
                   convertedHtml || "<p></p>",
                   values && values.contextItemId ? values.contextItemId : null,
                   this._createOptionsFor(values),

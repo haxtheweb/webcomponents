@@ -164,6 +164,7 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       fieldPublished: "Published",
       fieldHideInMenu: "Hidden from menus",
       fieldLocked: "Locked",
+      fieldTags: "Tags",
       yes: "Yes",
       no: "No",
       empty: "(empty)",
@@ -213,6 +214,8 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       opShown: "Shown in menus",
       opLocked: "Locked",
       opUnlocked: "Unlocked",
+      opDescriptionChanged: "Description changed",
+      opTagsChanged: "Tags changed",
       structureChanged: "What changed in the outline",
       structureNotContent:
         "This changed where the page sits or how it is listed, not its content. Outline changes are made in Structure.",
