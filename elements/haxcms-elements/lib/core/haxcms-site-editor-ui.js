@@ -1561,6 +1561,41 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
 
   // URL processing method similar to processFileContentsBasedOnUserDesire
+  /**
+   * A link from a URL goes in as a paragraph holding the link, never a bare
+   * block-level <a>, and takes the place of the empty paragraph the cursor
+   * sat in rather than landing after it (haxtheweb/issues#3542 D15)
+   * @param {string} url
+   * @returns {HTMLElement|null} the paragraph
+   */
+  _insertLinkParagraph(url) {
+    const body = HAXStore.activeHaxBody;
+    if (!body) {
+      return null;
+    }
+    const href = sanitizeURLValue(url, "");
+    if (!href) {
+      return null;
+    }
+    const link = globalThis.document.createElement("a");
+    link.setAttribute("href", href);
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener");
+    link.textContent = url;
+    const active = body.activeNode;
+    const empty =
+      active &&
+      active.tagName === "P" &&
+      active.parentNode &&
+      active.textContent.trim() === "" &&
+      !active.querySelector(":not(br)");
+    const paragraph = body.haxInsert("p", link.outerHTML, {});
+    if (empty && paragraph && active !== paragraph && active.parentNode) {
+      active.remove();
+    }
+    return paragraph;
+  }
+
   async processUrlContentsBasedOnUserDesire(values, mode) {
     const url = values.url;
     this.setProcessingVisual();
@@ -1631,11 +1666,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
 
         case "insert-rich-link":
           // Try to create a rich link with preview
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
 
         case "hax-default": {
@@ -1650,11 +1681,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             return;
           }
           // Fallback to simple link if HAX logic doesn't handle it
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
         }
 
@@ -1692,21 +1719,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             }
           }
           // Fallback to simple link if no selection
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
         }
 
         case "insert-simple-link":
         default:
-          elementToInsert = HAXStore.activeHaxBody.haxInsert("a", url, {
-            href: url,
-            target: "_blank",
-            rel: "noopener",
-          });
+          elementToInsert = this._insertLinkParagraph(url);
           break;
       }
 
