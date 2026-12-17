@@ -10,6 +10,7 @@ import { autorun, toJS } from "mobx";
 import "./lib/hax-text-editor-toolbar.js";
 import {
   encapScript,
+  isUnsafeContentTag,
   KeyboardShortcutManagerInstance,
   removeBadJSEventAttributes,
   sanitizeHTMLForImport,
@@ -4694,7 +4695,14 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     // managing focus / state for it.
     this._contentState.setState("inserting", true);
 
-    // verify this tag is a valid one
+    // Security (JS-XSS): the tag is never one that runs or loads code (a
+    // <script> made with createElement runs once connected); such a block
+    // goes in as an empty paragraph
+    if (isUnsafeContentTag(tag)) {
+      tag = "p";
+      content = "";
+      properties = {};
+    }
     // create a new element fragment w/ content in it
     // if this is a custom-element it won't expand though
     let frag = globalThis.document.createElement(tag);

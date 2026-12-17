@@ -41,6 +41,7 @@ import {
 import {
   badIFrameAttributes,
   badJSEventAttributes,
+  isUnsafeContentTag,
   removeBadJSEventAttributes,
   sanitizeHTMLString,
   sanitizeNodeTree,
@@ -939,6 +940,13 @@ function haxElementToNode(haxSchema) {
   let tag = haxSchema.tag;
   let content = haxSchema.content ? haxSchema.content : "";
   let properties = haxSchema.properties ? haxSchema.properties : {};
+  // Security (JS-XSS): the tag is never one that runs or loads code; such a
+  // block becomes an empty paragraph
+  if (isUnsafeContentTag(tag)) {
+    tag = "p";
+    content = "";
+    properties = {};
+  }
   // support sandboxed environments which
   // will hate iframe tags but love webview
   if (

@@ -229,6 +229,20 @@ function isElementNode(node) {
   return !!node && node.nodeType === 1;
 }
 
+/**
+ * Whether a tag may never be created as a block of content.
+ * Security (JS-XSS): an element built from a tag name (haxElementToNode,
+ * hax-body's haxInsert) is made with createElement, and a <script> made
+ * that way runs when it is connected, whatever its content went through.
+ * So the tag itself is never script, nor one of badContentElements.
+ * @param {string} tag
+ * @returns {boolean}
+ */
+export function isUnsafeContentTag(tag) {
+  const name = typeof tag === "string" ? tag.trim().toLowerCase() : "";
+  return name === "script" || badContentElements.includes(name);
+}
+
 function isUnsafeContentElement(el) {
   const tag = (el.localName || "").toLowerCase();
   if (badContentElements.includes(tag)) {
