@@ -7379,7 +7379,35 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (UserScaffoldInstance.readMemory("hasSeenHaxWelcome")) {
       return false;
     }
-    return !UserScaffoldInstance.readMemory(this._welcomeSeenKey());
+    const key = this._welcomeSeenKey();
+    if (UserScaffoldInstance.readMemory(key)) {
+      return false;
+    }
+    // it was once recorded per site ("hasSeenHaxWelcome:<user>:<site>"):
+    // someone who saw it under that record has seen it
+    // (haxtheweb/issues#3542 D7)
+    const memory = toJS(UserScaffoldInstance.memory) || {};
+    return !Object.keys(memory).some(
+      (name) => name.startsWith(key + ":") && memory[name],
+    );
+  }
+  /**
+   * True while another dialog or admin view is open (Site Settings, a
+   * report, a confirm): the welcome waits for it to close instead of
+   * opening on top of it (haxtheweb/issues#3542 D7)
+   */
+  _welcomeBlockedByView() {
+    if (this.adminDocked || store.adminMode) {
+      return true;
+    }
+    if (this._getAdminRoutePathFromLocation()) {
+      return true;
+    }
+    const modal =
+      globalThis.SimpleModal && globalThis.SimpleModal.requestAvailability
+        ? globalThis.SimpleModal.requestAvailability()
+        : null;
+    return !!(modal && modal.opened);
   }
   /**
    * True when the author is already at work: the page is in edit mode, or
@@ -7448,6 +7476,21 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         // the author started working before the welcome was ready: leave
         // them to it. Not marked seen, so it opens on their next visit
         if (this._authorIsBusy()) {
+          return;
+        }
+        // another dialog or admin view is open: wait for it to close. What
+        // they do in it is not "starting work", so the watch pauses and
+        // starts again once it has closed
+        if (this._welcomeBlockedByView()) {
+          this._stopWatchingAuthorInput();
+          this.__welcomeWaitedForView = true;
+          setTimeout(triggerWelcome, 1000);
+          return;
+        }
+        if (this.__welcomeWaitedForView) {
+          this.__welcomeWaitedForView = false;
+          this._watchAuthorInput();
+          setTimeout(triggerWelcome, 1500);
           return;
         }
         const merlinButton =
