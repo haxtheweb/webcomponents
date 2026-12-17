@@ -408,11 +408,23 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     const width = globalThis.document.documentElement.clientWidth;
     const height = globalThis.innerHeight;
     const rtl = globalThis.getComputedStyle(this).direction === "rtl";
-    let left = rtl ? box.left : box.right - p.width;
+    // page tags sit under the page title, beside the menu: their editor
+    // opens under them and runs toward the content, so it covers neither
+    // (haxtheweb/issues#3542 D5). Other fields open above, at their end.
+    const under = this.below || !!(this._field && this._field.input === "tags");
+    let left = under
+      ? rtl
+        ? box.right - p.width
+        : box.left
+      : rtl
+        ? box.left
+        : box.right - p.width;
     left = Math.max(8, Math.min(left, width - 8 - p.width));
     const gap = 8;
-    let top = box.top - p.height - gap;
-    if (top < 8) {
+    let top = under ? box.bottom + gap : box.top - p.height - gap;
+    if (under && top + p.height > height - 8 && box.top - p.height - gap >= 8) {
+      top = box.top - p.height - gap;
+    } else if (!under && top < 8) {
       top = box.bottom + gap;
     }
     if (top + p.height > height - 8) {
