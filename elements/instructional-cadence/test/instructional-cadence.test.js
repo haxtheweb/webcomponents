@@ -69,3 +69,31 @@ describe("InstructionalCadence test", () => {
     await expect(element).shadowDom.to.be.accessible();
   });
 });
+
+describe("InstructionalCadence blank page trail (haxtheweb/issues#3542 G5)", () => {
+  it("names the pages above a blank page, not just the lesson", async () => {
+    const items = [
+      { id: "l", parent: null, title: "Lesson", slug: "l", order: 0 },
+      { id: "s", parent: "l", title: "Segment", slug: "l/s", order: 0 },
+      { id: "a", parent: "s", title: "Intro", slug: "l/s/a", order: 0 },
+      { id: "b", parent: "s", title: "Empty", slug: "l/s/b", order: 1 },
+      { id: "c", parent: "s", title: "Practice", slug: "l/s/c", order: 2 },
+    ];
+    const rows = [
+      { id: "l", words: 300 },
+      { id: "s", words: 200 },
+      { id: "a", words: 400 },
+      { id: "b", words: 0 },
+      { id: "c", words: 250 },
+    ];
+    const el = await fixture(html`
+      <instructional-cadence
+        lesson-depth="0"
+        .items="${items}"
+        .rows="${rows}"
+      ></instructional-cadence>
+    `);
+    const blank = el.shadowRoot.querySelector("p.blank");
+    expect(blank.textContent).to.contain("Lesson › Segment › Empty");
+  });
+});
