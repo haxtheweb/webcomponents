@@ -2177,7 +2177,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         // get schema for that version of events
         let schema = HAXStore.haxSchemaFromTag(e.detail.value);
 
-        HAXStore.recentGizmoList.push(schema.gizmo);
+        HAXStore.addRecentGizmo(schema.gizmo);
         if (
           (target.getAttribute("data-demo-schema") || e.detail.demoSchema) &&
           schema &&

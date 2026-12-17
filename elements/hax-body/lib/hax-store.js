@@ -5075,10 +5075,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     autorun(() => {
       const _mobx_val_0 = toJS(this.recentGizmoList);
       Promise.resolve().then(() => {
-        const recentGizmoList = _mobx_val_0;
-        if (recentGizmoList.length > 6) {
-          recentGizmoList.length = 6;
-        }
+        // the newest are at the end: keep those (cutting the length kept
+        // the oldest six for good; haxtheweb/issues#3542 D2)
+        const recentGizmoList = _mobx_val_0.slice(-6);
         // prevent writing to memory while we are writing to memory
         // so that MobX doesn't loop on itself
         if (recentGizmoList.length > 0 && !this.__writingMemory) {
@@ -5093,6 +5092,21 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         }
       });
     });
+  }
+  /**
+   * Note a block as just used: it moves to the end of recentGizmoList
+   * (newest last, as everything reading it expects), once
+   * @param {Object} gizmo the block's gizmo (needs a tag)
+   */
+  addRecentGizmo(gizmo) {
+    if (!gizmo || !gizmo.tag) {
+      return;
+    }
+    const kept = toJS(this.recentGizmoList || []).filter(
+      (item) => item && item.tag !== gizmo.tag,
+    );
+    kept.push(gizmo);
+    this.recentGizmoList = kept.slice(-12);
   }
   pushWithLimit(array, element, limit) {
     array.push(element);
