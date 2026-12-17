@@ -92,4 +92,34 @@ describe("app-hax-user-menu Escape", () => {
     await el.updateComplete;
     expect(el.isOpen).to.equal(false);
   });
+
+  // haxtheweb/issues#3542 E3: open over a dialog, Escape closed neither;
+  // now the menu takes it first and the dialog stays open
+  it("takes Escape before a dialog under it", async () => {
+    const host = await fixture(
+      html`<div>
+        <app-hax-user-menu></app-hax-user-menu>
+        <div id="dialog" tabindex="-1">dialog</div>
+      </div>`,
+    );
+    const el = host.querySelector("app-hax-user-menu");
+    const dialog = host.querySelector("#dialog");
+    let dialogSawEscape = false;
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") dialogSawEscape = true;
+    });
+    el.isOpen = true;
+    await el.updateComplete;
+    dialog.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        composed: true,
+        cancelable: true,
+      }),
+    );
+    await el.updateComplete;
+    expect(el.isOpen).to.equal(false);
+    expect(dialogSawEscape).to.equal(false);
+  });
 });

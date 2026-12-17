@@ -4567,6 +4567,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (!e || e.pointerType !== "mouse" || this.editMode) {
       return;
     }
+    // a dialog is open: passing over the bar does not drop a menu over it
+    // (a click still opens it; haxtheweb/issues#3542 E3)
+    const modal =
+      globalThis.SimpleModal && globalThis.SimpleModal.requestAvailability
+        ? globalThis.SimpleModal.requestAvailability()
+        : null;
+    if (this.adminDocked || (modal && modal.opened)) {
+      return;
+    }
     const which = e.currentTarget.getAttribute("data-menu");
     clearTimeout(this.__menuHoverTimers[which]);
     this.__menuHoverTimers[which] = setTimeout(() => {

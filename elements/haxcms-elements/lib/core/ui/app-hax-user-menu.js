@@ -62,9 +62,12 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
       "focusin",
       this.__boundDocumentFocusIn,
     );
+    // capture: a menu open over a dialog takes Escape before the dialog
+    // does, so one Escape closes the menu, not both (#3542 E3)
     globalThis.document.addEventListener(
       "keydown",
       this.__boundDocumentKeydown,
+      true,
     );
   }
 
@@ -72,6 +75,7 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
     globalThis.document.removeEventListener(
       "keydown",
       this.__boundDocumentKeydown,
+      true,
     );
     globalThis.document.removeEventListener(
       "pointerdown",
@@ -446,6 +450,8 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
     if (path.indexOf(this) !== -1) {
       return;
     }
+    e.preventDefault();
+    e.stopPropagation();
     this._closeMenu();
     this._focusToggle();
   }

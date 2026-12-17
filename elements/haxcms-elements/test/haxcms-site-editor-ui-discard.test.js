@@ -28,3 +28,59 @@ describe("haxcms-site-editor-ui discard", () => {
     expect(events).to.deep.equal(["hax-cancel"]);
   });
 });
+
+// haxtheweb/issues#3542 E3: the house's quick links dropped over an open
+// dialog when the pointer passed over the bar
+describe("haxcms-site-editor-ui hover menus", () => {
+  const enter = (ui) => {
+    const target = document.createElement("div");
+    target.setAttribute("data-menu", "site");
+    const timers = [];
+    const realTimeout = globalThis.setTimeout;
+    globalThis.setTimeout = (fn) => {
+      timers.push(fn);
+      return 0;
+    };
+    try {
+      HAXCMSSiteEditorUI.prototype._menuPointerEnter.call(ui, {
+        pointerType: "mouse",
+        currentTarget: target,
+      });
+    } finally {
+      globalThis.setTimeout = realTimeout;
+    }
+    timers.forEach((fn) => fn());
+  };
+  const bar = () => ({
+    editMode: false,
+    adminDocked: false,
+    siteMenuOpen: false,
+    userMenuOpen: false,
+    __menuHoverTimers: {},
+  });
+
+  it("opens on hover with nothing else open", () => {
+    const ui = bar();
+    enter(ui);
+    expect(ui.siteMenuOpen).to.equal(true);
+  });
+
+  it("does not open on hover over the docked admin dialog", () => {
+    const ui = bar();
+    ui.adminDocked = true;
+    enter(ui);
+    expect(ui.siteMenuOpen).to.equal(false);
+  });
+
+  it("does not open on hover while a modal is open", () => {
+    const real = globalThis.SimpleModal;
+    globalThis.SimpleModal = { requestAvailability: () => ({ opened: true }) };
+    try {
+      const ui = bar();
+      enter(ui);
+      expect(ui.siteMenuOpen).to.equal(false);
+    } finally {
+      globalThis.SimpleModal = real;
+    }
+  });
+});
