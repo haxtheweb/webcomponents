@@ -13,6 +13,29 @@ describe("page-break test", () => {
   it("passes the a11y audit", async () => {
     await expect(element).shadowDom.to.be.accessible();
   });
+
+  // haxtheweb/issues#2976: the page image is framed for the theme banner
+  it("reads its page image framing from the image-framing attribute", async () => {
+    const framing = '{"sm":{"x":0.12,"y":0,"w":0.763,"h":1}}';
+    const el = await fixture(html`
+      <page-break
+        image="files/hero.jpg"
+        image-framing="${framing}"
+      ></page-break>
+    `);
+    expect(el.imageFraming).to.equal(framing);
+  });
+
+  it("names the banner's shapes for the framing field, not its own frames", () => {
+    const shapes = element.framingShapes();
+    expect(shapes.map((s) => s.id)).to.deep.equal(["sm", "md", "lg", "xl"]);
+    shapes.forEach((s) => {
+      expect(s.width).to.be.above(0);
+      expect(s.height).to.be.above(0);
+    });
+    // page-break can't draw a size itself, so the dialog previews a box
+    expect(element.framingFrames).to.equal(undefined);
+  });
 });
 
 /*

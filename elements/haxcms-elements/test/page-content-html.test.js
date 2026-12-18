@@ -157,6 +157,27 @@ describe("buildPageContentHTML", () => {
     expect(holder.content.lastElementChild.outerHTML).to.equal("<p>body</p>");
   });
 
+  it("carries the page image and its framing on the page-break", () => {
+    const framing = '{"sm":{"x":0.12,"y":0,"w":0.763,"h":1}}';
+    const html = buildPageContentHTML(
+      "<p>body</p>",
+      item({ image: "files/hero.jpg", imageFraming: framing }),
+    );
+    const holder = document.createElement("template");
+    holder.innerHTML = html;
+    const first = holder.content.firstElementChild;
+    expect(first.getAttribute("image")).to.equal("files/hero.jpg");
+    expect(first.getAttribute("image-framing")).to.equal(framing);
+    // no framing, no attribute
+    holder.innerHTML = buildPageContentHTML(
+      "",
+      item({ image: "files/hero.jpg" }),
+    );
+    expect(
+      holder.content.firstElementChild.hasAttribute("image-framing"),
+    ).to.equal(false);
+  });
+
   it("marks unpublished, locked, hidden and platform-hidden pages", () => {
     const html = buildPageContentHTML(
       "",

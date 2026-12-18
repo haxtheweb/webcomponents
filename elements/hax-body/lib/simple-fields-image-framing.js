@@ -27,7 +27,8 @@ import {
  *
  * Schema keys: sourceProperty (the photo's setting), focalXProperty and
  * focalYProperty (0-100). The frames come from the element being edited
- * (its framingFrames()) when it has one, else the DDD screen sizes.
+ * (its framingShapes(), or framingFrames() when it draws each size itself)
+ * when it has one, else the DDD screen sizes.
  *
  * @element simple-fields-image-framing
  * @fires value-changed - `{ value }` after Done in the dialog
@@ -241,6 +242,11 @@ export class SimpleFieldsImageFraming extends DDDSuper(I18NMixin(LitElement)) {
 
   _frames() {
     const el = this._element();
+    // an element framing a photo it doesn't draw itself (page-break's page
+    // image, shown in the theme's banner) names the shapes only
+    if (el && typeof el.framingShapes === "function") {
+      return el.framingShapes();
+    }
     if (el && typeof el.framingFrames === "function") {
       return el.framingFrames();
     }
