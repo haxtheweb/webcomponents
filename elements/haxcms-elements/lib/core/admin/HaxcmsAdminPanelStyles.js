@@ -131,6 +131,15 @@ export const HaxcmsAdminPanelStyles = css`
       padding: var(--hax-ui-gap) var(--ddd-spacing-4, 16px)
         var(--ddd-spacing-6, 24px);
     }
+  }
+  /* the rows follow the width the panel has, not the window's: at a
+     780px window the menu beside it is open, so the panel is narrow while
+     the window is not, and a 240px label column left the inputs a sliver
+     (haxtheweb/issues#3546) */
+  details {
+    container-type: inline-size;
+  }
+  @container (max-width: 640px) {
     .fr {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--hax-ui-gap-md);

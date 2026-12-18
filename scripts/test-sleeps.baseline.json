@@ -39,7 +39,7 @@
   "elements/clean-two/test/clean-two-theme-wiring.test.js": 2,
   "elements/cms-hax/test/cms-hax-behaviors.test.js": 15,
   "elements/code-editor/test/code-editor-direct.test.js": 6,
-  "elements/code-editor/test/monaco-element.test.js": 5,
+  "elements/code-editor/test/monaco-element.test.js": 4,
   "elements/code-sample/test/code-sample-expanded.test.js": 1,
   "elements/code-sample/test/code-sample.test.js": 5,
   "elements/collection-list/test/collections-theme.test.js": 11,

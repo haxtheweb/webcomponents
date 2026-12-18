@@ -447,6 +447,34 @@ describe("insights-analyzer: content", () => {
 });
 
 describe("insights-analyzer: links", () => {
+  it("does not call a video player's fallback link URL text (haxtheweb/issues#3546 G5)", () => {
+    const url = "https://www.youtube.com/watch?v=zmext_0e4xQ";
+    const f = pageFacts(
+      `<video-player source="${url}"><a href="${url}">${url}</a></video-player><p><a href="${url}">${url}</a></p>`,
+      { id: "v", title: "Video" },
+      spec,
+    );
+    expect(f.links.map((l) => l.inPlayer)).to.deep.equal([true, false]);
+    const r = siteResults(
+      [f],
+      {
+        items: [
+          {
+            id: "v",
+            title: "Video",
+            slug: "video",
+            location: "pages/v/index.html",
+          },
+        ],
+      },
+      spec,
+      RESULT_OPTIONS,
+    );
+    const rows = r.links.findings.filter((row) => row.code === "urlAsText");
+    // the paragraph's link is still reported, the player's is not
+    expect(rows.length).to.equal(1);
+  });
+
   it("resolves internal links against site.json and shape-checks outside links", () => {
     const rows = results.links.findings;
     const codes = rows.map((r) => `${r.code}:${r.href}`);

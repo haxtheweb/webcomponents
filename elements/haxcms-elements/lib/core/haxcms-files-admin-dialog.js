@@ -873,6 +873,14 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           gap: var(--hax-ui-gap-md);
           padding-bottom: var(--hax-ui-gap-md);
         }
+        /* the selects sit on the same line as the search and the
+           select-all: simple-fields' own bottom margin lifted them above
+           it at mid widths (haxtheweb/issues#3546) */
+        .bar simple-fields-field {
+          --simple-fields-margin: 0;
+          --simple-fields-margin-small: 0;
+          margin: 0;
+        }
         .compact-bar .grow {
           flex: 1 1 160px;
           min-width: 0;
@@ -1760,7 +1768,14 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       this.pageTotal = this._readPageTotal(response);
       this.cacheBustToken = cacheBustToken;
       this.rows = this._normPayload(response);
-      this.selectedRows = new Set();
+      // an action reloads the list: the files still in it stay selected
+      // (a file keeps its id through rotate, scale and rename), so a run
+      // of actions on the same files needs no reselecting
+      // (haxtheweb/issues#3546)
+      const listed = new Set(this.rows.map((r) => this._rowKey(r)));
+      this.selectedRows = new Set(
+        [...this.selectedRows].filter((key) => listed.has(key)),
+      );
     } catch {
       this.errorMessage = this.t.unableToLoadFiles;
       this.rows = [];
@@ -2244,6 +2259,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         );
         if (!silent) this._msg(this.errorMessage, true);
         return { ok: false, message: this.errorMessage };
+      }
+      // a deleted file leaves the selection now, not when the list next
+      // says so; the files an action changed stay selected
+      if (op === "delete" && this.selectedRows.has(this._rowKey(row))) {
+        const next = new Set(this.selectedRows);
+        next.delete(this._rowKey(row));
+        this.selectedRows = next;
       }
       let message = this.t.fileOperationComplete;
       if (op === "delete") message = this.t.fileDeleted;

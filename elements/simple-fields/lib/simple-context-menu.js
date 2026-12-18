@@ -699,7 +699,17 @@ class SimpleContextMenu extends DDD {
    * scrolling ancestor (across shadow roots) that is on screen
    */
   _verticalBounds(anchorElement, viewportHeight) {
-    const area = { top: 0, bottom: viewportHeight };
+    // a page's fixed bar (HAXcms sets --simple-context-menu-top-inset to
+    // its bottom edge) is not room for a menu: it never opens over it
+    const inset = parseFloat(
+      globalThis
+        .getComputedStyle(this)
+        .getPropertyValue("--simple-context-menu-top-inset"),
+    );
+    const area = {
+      top: inset > 0 && inset < viewportHeight / 2 ? inset : 0,
+      bottom: viewportHeight,
+    };
     if (this.boundary !== "scroll-parent" || !anchorElement) {
       return area;
     }
@@ -720,7 +730,7 @@ class SimpleContextMenu extends DDD {
       const overflowY = globalThis.getComputedStyle(node).overflowY;
       if (overflowY === "auto" || overflowY === "scroll") {
         const r = node.getBoundingClientRect();
-        area.top = Math.max(0, r.top);
+        area.top = Math.max(area.top, r.top);
         area.bottom = Math.min(viewportHeight, r.bottom);
         break;
       }

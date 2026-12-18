@@ -8,7 +8,7 @@
     "priority": -2,
     "useCaseTitle": "Online Course",
     "useCaseDescription": "An online course on the Clean One theme, shown as a short orientation lesson that teaches learners how to find their way around a HAX site and edit a page.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-online-course-thumb.jpg",
     "category": ["Course"],
     "tags": ["online", "lesson", "orientation"],
     "attributes": []

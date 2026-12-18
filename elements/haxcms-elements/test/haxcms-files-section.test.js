@@ -318,6 +318,24 @@ describe("haxcms-files-admin-dialog section state", () => {
     expect(byId.delete.danger).to.equal(true);
   });
 
+  it("keeps the files still listed selected after an action reloads the list (haxtheweb/issues#3546)", async () => {
+    const el = await filesSection();
+    el._toggleSelectAll(true);
+    await el.updateComplete;
+    await el.runAction("rotate:rotate-90");
+    await waitUntil(() => !el.loading, "list reloaded");
+    await el.refreshFiles();
+    expect([...el.selectedRows].sort()).to.deep.equal(["u1", "u2", "u3"]);
+    // a file that is gone (deleted) drops out of the selection
+    const listed = FILES.slice(0, 2);
+    MicroFrontendRegistry.call = async () => ({
+      status: 200,
+      data: { files: listed, total: listed.length },
+    });
+    await el.refreshFiles();
+    expect([...el.selectedRows].sort()).to.deep.equal(["u1", "u2"]);
+  });
+
   it("clearSelection deselects and reports zero", async () => {
     const el = await filesSection();
     el._toggleSelectAll(true);

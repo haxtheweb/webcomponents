@@ -7,7 +7,7 @@
     "type": "skeleton",
     "useCaseTitle": "Writing",
     "useCaseDescription": "Nothing but the writing: a home page of recent posts, plain post pages and an archive by year.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-writing-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-writing-thumb.jpg",
     "category": ["Website", "Blog"],
     "tags": ["blog", "writing", "posts", "minimal"],
     "attributes": []

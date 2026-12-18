@@ -7,7 +7,7 @@
     "type": "skeleton",
     "useCaseTitle": "Club Website",
     "useCaseDescription": "A website for a student club or organization on the Polaris Flex theme: about, leadership, highlights, partners, events, a blog, resources and a way to join, shown with a sample book club.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-club-website-thumb.jpg",
     "category": ["Website", "Organization", "Blog"],
     "tags": ["club", "organization", "community"],
     "attributes": []

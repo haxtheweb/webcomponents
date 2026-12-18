@@ -299,6 +299,15 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
     );
   }
 
+  /**
+   * a picture that does not load (a Kit naming a screenshot this build does
+   * not have yet) shows the card's icon, not a broken image
+   */
+  _imageFailed() {
+    this._failedSource = this.source;
+    this.requestUpdate();
+  }
+
   openDemo() {
     if (this.demoLink) {
       globalThis.open(this.demoLink, "_blank");
@@ -309,7 +318,8 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
     const hasSource =
       this.source &&
       typeof this.source === "string" &&
-      this.source.trim() !== "";
+      this.source.trim() !== "" &&
+      this._failedSource !== this.source;
     const safeTitle =
       this.title && typeof this.title === "string" && this.title.trim() !== ""
         ? this.title.trim()
@@ -345,6 +355,7 @@ export class AppHaxUseCase extends I18NMixin(LitElement) {
                   loading="lazy"
                   decoding="async"
                   fetchpriority="high"
+                  @error="${this._imageFailed}"
                 />`
               : html`<div class="image-placeholder" aria-hidden="true">
                   <simple-icon-lite icon="${primaryIcon}"></simple-icon-lite>

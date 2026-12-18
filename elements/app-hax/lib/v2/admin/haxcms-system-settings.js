@@ -727,6 +727,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         .body {
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px)
             var(--ddd-spacing-5, 20px);
+          /* how far a sticky save bar in a panel (Plugins) reaches past
+             the body's padding to sit on its bottom edge */
+          --haxcms-admin-body-pad-bottom: var(--ddd-spacing-5, 20px);
         }
         .group-title:first-child {
           margin-top: 0;
@@ -1211,6 +1214,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           }
           .body {
             padding: var(--hax-ui-gap-lg);
+            --haxcms-admin-body-pad-bottom: var(--hax-ui-gap-lg);
           }
           .ftr {
             padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);

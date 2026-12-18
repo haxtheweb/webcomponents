@@ -24,7 +24,7 @@
  *     iframes: [{ src, host, hasTitle }],
  *     videos: [{ tag, source, host, youtube, hasTrack }],
  *     tables: { count, withoutHeaders },
- *     links: [{ href, name, hasName, viaImage }],
+ *     links: [{ href, name, hasName, viaImage, inPlayer }],
  *     tags: { tagName: count }, objectives: [text],
  *     termHits: [termMatch] (term words and dates in the body text) }
  *
@@ -822,6 +822,10 @@ export function pageFacts(html, item, spec, options = {}) {
           name,
           hasName: name !== "" || labelledBy !== "",
           viaImage: !aria && !text && imgAlt !== "",
+          // a link inside a video player is its fallback (a pasted video
+          // address), which the player draws over: nobody reads it as
+          // link text (haxtheweb/issues#3546 G5)
+          inPlayer: !!closest(el, (n) => videoTags.has(n.tag)),
         });
       }
     }
@@ -1472,7 +1476,10 @@ export function siteResults(factsList, manifest, spec, options = {}) {
             "Link has no text; add text, or alt text on the linked image, naming the link target",
           ),
         );
-      } else if (/^(https?:\/\/|www\.)\S+$/i.test(link.name)) {
+      } else if (
+        !link.inPlayer &&
+        /^(https?:\/\/|www\.)\S+$/i.test(link.name)
+      ) {
         urlAsText++;
         linkRows.push(
           L(

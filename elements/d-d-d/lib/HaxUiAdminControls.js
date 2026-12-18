@@ -134,6 +134,9 @@ export const HaxUiAdminControls = [
       background-image: none;
       box-shadow: none;
       border-color: var(--hax-ui-line-strong);
+      /* faded: a disabled Save at full strength read as a button that
+         works (haxtheweb/issues#3546 H2) */
+      opacity: 0.6;
     }
     .hax-ui-btn.hax-ui-btn.ghost:is([disabled], [aria-disabled="true"]),
     .hax-ui-btn.hax-ui-btn.ghost:is([disabled], [aria-disabled="true"]):hover {
