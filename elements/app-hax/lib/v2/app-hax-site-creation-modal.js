@@ -1223,6 +1223,29 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     return true;
   }
 
+  /**
+   * The siteFiles, config, lineage and title a HAXcms site import carries,
+   * or null when the build carries none of them
+   * @returns {Object|null}
+   */
+  _importBuild() {
+    const build = this.skeletonData && this.skeletonData.build;
+    const site = this.skeletonData && this.skeletonData.site;
+    if (!build || build.structure !== "import") {
+      return null;
+    }
+    const out = {};
+    ["siteFiles", "config", "lineage"].forEach((key) => {
+      if (build[key]) {
+        out[key] = build[key];
+      }
+    });
+    if (site && typeof site.title === "string" && site.title !== "") {
+      out.title = site.title;
+    }
+    return Object.keys(out).length > 0 ? out : null;
+  }
+
   _extractSkeletonMachineName() {
     if (!this.skeletonData || typeof this.skeletonData !== "object") {
       return null;
@@ -1488,6 +1511,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       if (this.skeletonData.build.files) {
         store.itemFiles = this.skeletonData.build.files;
       }
+      // what a HAXcms site import carries beyond its pages
+      store.importBuild = this._importBuild();
       store.skeletonMachineName =
         this.skeletonMachineName || this._extractSkeletonMachineName();
       store.skeletonChoices = this._choicePayload();
@@ -1503,6 +1528,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       store.site.type = "own";
       store.items = null;
       store.itemFiles = null;
+      store.importBuild = null;
       store.skeletonMachineName = null;
       store.skeletonChoices = null;
     }

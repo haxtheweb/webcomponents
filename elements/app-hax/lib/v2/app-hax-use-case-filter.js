@@ -170,6 +170,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       haxcmsImportDescription: "Import content from an existing HAXcms site",
       haxcmsImportTooltip: "HAXcms import",
       haxcmsImportPrompt: "URL for the HAXcms site",
+      haxcmsZipImportTitle: "HAXcms site",
+      haxcmsZipImportDescription:
+        "Import a site downloaded from HAX (a .zip with site.json) into a new HAX site, with its theme, files and settings",
+      haxcmsZipImportTooltip: "HAXcms site zip import",
+      siteZipImportOff:
+        "This server does not take site zips. Its operator can turn on site zip import.",
       notionImportDescription: "Import a Notion-exported git repo",
       notionImportTooltip: "Notion import",
       notionImportPrompt: "URL for the Notion git repo",
@@ -2084,6 +2090,23 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         demoLink: "#",
       },
       {
+        // a site zip (what Download site gives): the same import as a
+        // HAXcms site's address, with its own theme, files and site config
+        dataType: "import",
+        importKind: "file",
+        importType: "haxcms",
+        callback: "@system/haxcmsToSite",
+        fileType: "zip",
+        useCaseTitle: this.t.haxcmsZipImportTitle,
+        useCaseImage: "",
+        useCaseDescription: this.t.haxcmsZipImportDescription,
+        useCaseIcon: [
+          { icon: "hax:hax2022", tooltip: this.t.haxcmsZipImportTooltip },
+        ],
+        useCaseTag: ["Import", "HAXcms"],
+        demoLink: "#",
+      },
+      {
         dataType: "import",
         importKind: "url",
         importType: "gitbook",
@@ -3735,6 +3758,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         "txt",
         "pdf",
         "html",
+        "haxcms",
       ],
     };
     const items = this.getImportItems().filter(
@@ -3907,8 +3931,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       return [];
     }
     const ext = parts.pop().toLowerCase();
-    // .htm is the HTML File importer too, .markdown the Markdown one
-    const aliases = { htm: "html", markdown: "md" };
+    // .htm is the HTML File importer too, .markdown the Markdown one, and a
+    // .zip may be a HAXcms site (what Download site gives)
+    const aliases = { htm: "html", markdown: "md", zip: "haxcms" };
     const out = [];
     const core = this.importItemFor("file", aliases[ext] || ext);
     if (core && !core.plugin) {
@@ -4107,6 +4132,11 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           },
           theme: {},
         };
+        // a HAXcms site (a zip or its address) brings its own theme's code,
+        // its site config and its lineage, and keeps its theme and title
+        if (selectedTemplate.importType === "haxcms") {
+          this._carryHaxcmsSite(modal, response.data);
+        }
         if (
           response.data.site &&
           typeof response.data.site === "object" &&
@@ -4128,7 +4158,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         }
         store.clearProcessingVisual();
         if (store && store.toast) {
-          store.toast(this.t.importInvalidStructure, 3000);
+          store.toast(
+            this._siteZipImportOff(response)
+              ? this.t.siteZipImportOff
+              : this.t.importInvalidStructure,
+            this._siteZipImportOff(response) ? 5000 : 3000,
+          );
         }
         console.warn("Import did not return a valid structure:", response);
       }
@@ -4146,6 +4181,52 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       // return or unhandled path left it showing.
       store.clearProcessingVisual();
     }
+  }
+
+  /**
+   * What a HAXcms site import brings beyond its pages: its own theme's
+   * code and settings form (siteFiles), its site config and lineage, its
+   * theme and its title. createSite checks each of them again.
+   * @param {Object} modal the site creation modal
+   * @param {Object} data the import answer's data
+   */
+  _carryHaxcmsSite(modal, data) {
+    const build = modal.skeletonData.build;
+    const isObject = (value) =>
+      !!value && typeof value === "object" && !Array.isArray(value);
+    if (isObject(data.siteFiles) && Object.keys(data.siteFiles).length > 0) {
+      build.siteFiles = data.siteFiles;
+    }
+    if (isObject(data.config)) {
+      build.config = data.config;
+    }
+    if (Array.isArray(data.lineage) && data.lineage.length > 0) {
+      build.lineage = data.lineage;
+    }
+    const site = isObject(data.site) ? data.site : {};
+    if (typeof site.theme === "string" && site.theme !== "") {
+      modal.themeElement = site.theme;
+      modal.skeletonData.site.theme = site.theme;
+    }
+    if (typeof site.title === "string" && site.title.trim() !== "") {
+      modal.skeletonData.site.title = site.title.trim();
+    }
+  }
+
+  /**
+   * True when the server refused a site zip because site zip import is off
+   * (403, reason DISABLED)
+   * @param {Object} response a MicroFrontendRegistry answer
+   * @returns {boolean}
+   */
+  _siteZipImportOff(response) {
+    return !!(
+      response &&
+      response.status === 403 &&
+      response.body &&
+      response.body.data &&
+      response.body.data.reason === "DISABLED"
+    );
   }
 
   /**

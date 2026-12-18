@@ -42,6 +42,9 @@ class Store {
         : null;
     this.items = null;
     this.itemFiles = null;
+    // what a HAXcms site import carries beyond its pages: { siteFiles,
+    // config, lineage, title }, sent with an import's createSite
+    this.importBuild = null;
     this.skeletonMachineName = null;
     // answers to the chosen Kit's questions, keyed by choice id
     this.skeletonChoices = null;
@@ -236,6 +239,7 @@ class Store {
       newSitePromiseList: observable,
       items: observable, // site items / structure from a docx micro if option selected
       itemFiles: observable, // files related to the items to be imported from another site format
+      importBuild: observable, // a HAXcms site import's siteFiles, config, lineage and title
       // user related data
       jwt: observable, // JSON web token
       authValidated: observable, // connectionTest state
