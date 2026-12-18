@@ -17,7 +17,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/haxtheweb/webcomponents/tree/master/elements/instructional-cadence"
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/instructional-cadence"
   },
   "type": "module",
   "main": "instructional-cadence.js",

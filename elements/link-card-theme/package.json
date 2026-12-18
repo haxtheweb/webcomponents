@@ -17,7 +17,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/link-card-theme"
   },
   "type": "module",
   "main": "link-card-theme.js",

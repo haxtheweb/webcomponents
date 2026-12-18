@@ -14,7 +14,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/example-hax-element"
   },
   "type": "module",
   "main": "example-hax-element.js",

@@ -17,7 +17,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/twenty-six-theme"
   },
   "type": "module",
   "main": "twenty-six-theme.js",

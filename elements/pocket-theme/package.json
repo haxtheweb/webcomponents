@@ -17,7 +17,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/pocket-theme"
   },
   "type": "module",
   "main": "pocket-theme.js",

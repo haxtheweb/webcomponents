@@ -17,7 +17,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/haxtheweb/webcomponents/tree/master/elements/ecosystem-growth"
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/ecosystem-growth"
   },
   "type": "module",
   "main": "ecosystem-growth.js",

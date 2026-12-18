@@ -1,0 +1,80 @@
+name: publish
+# Publishes every element (elements/*) and build tool (tools/*) at the release
+# version to npm with npm trusted publishing (OIDC), so no npm token is stored
+# anywhere and npm adds provenance on its own (haxtheweb/issues#3543).
+#
+# It publishes the commit that `yarn run release-version` tagged v<version>,
+# using scripts/release-publish.mjs, which skips whatever is already on npm, so
+# a stopped run can simply be started again. It only runs when started by hand
+# (or, later, by the private ubiquity conductor through workflow_dispatch).
+# Merging to the default branch never publishes, and the local
+# `yarn run release-publish` keeps working until ubiquity is switched over.
+#
+# Setup on npmjs.com (once): every @haxtheweb package published from this repo
+# needs a trusted publisher pointing at haxtheweb/webcomponents, workflow file
+# publish.yml, environment "release". scripts/npm-trust.sh does that in bulk.
+# In this repo: create a "release" environment that requires maintainer approval.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish, e.g. 26.12.1. Publishes the commit tagged v<version>, whose lerna.json must have that version."
+        required: true
+        type: string
+      dry-run:
+        description: "List what would be published; publish nothing"
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    name: "npm publish elements and tools"
+    # Only a run started from the default branch can publish.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/v${{ inputs.version }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+      - name: Use npm 11 (trusted publishing needs 11.5.1 or later)
+        run: npm install -g npm@11.21.3
+      - name: Check the requested version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          CURRENT=$(node -p "require('./lerna.json').version")
+          if [ "$REQUESTED" != "$CURRENT" ]; then
+            echo "::error::lerna.json at tag v$REQUESTED says $CURRENT, not $REQUESTED."
+            exit 1
+          fi
+      - name: Publish what is missing
+        # release-publish.mjs only uses Node built-ins, so no install is
+        # needed. In GitHub Actions it adds --provenance on its own.
+        env:
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/release-publish.mjs --dry-run
+          else
+            node scripts/release-publish.mjs --concurrency 2
+            node scripts/release-publish.mjs --check
+          fi

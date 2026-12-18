@@ -15,7 +15,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/d-d-docs"
   },
   "type": "module",
   "main": "d-d-docs.js",
