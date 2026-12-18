@@ -648,3 +648,44 @@ describe("app-hax-confirmation-modal rendered", () => {
     el.remove();
   });
 });
+
+describe("app-hax-site-creation-modal deep link name", () => {
+  let before;
+  beforeEach(async () => {
+    before = globalThis.location.href;
+    await import("../lib/v2/app-hax-site-creation-modal.js");
+  });
+  afterEach(() => {
+    globalThis.history.replaceState(globalThis.history.state, "", before);
+  });
+
+  it("keeps ?name= while closed, so openModal can fill it in", () => {
+    const url = new URL(globalThis.location.href);
+    url.searchParams.set("use-case", "portfolio");
+    url.searchParams.set("name", "My work");
+    globalThis.history.replaceState(
+      globalThis.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+    const el = document.createElement("app-hax-site-creation-modal");
+    // what the site name field reports as it first renders
+    el._handleSiteNameInput({ detail: { value: "" } });
+    expect(new URL(globalThis.location.href).searchParams.get("name")).to.equal(
+      "My work",
+    );
+    expect(el._getNameParamFromUrl()).to.equal("My work");
+  });
+
+  it("still drops name= that matches the default once open", () => {
+    const el = document.createElement("app-hax-site-creation-modal");
+    el.open = true;
+    el.__defaultSiteName = "Portfolio";
+    el.siteName = "Portfolio";
+    el._updateUrlQueryParam("name", "Portfolio");
+    el._syncUrlNameParam();
+    expect(new URL(globalThis.location.href).searchParams.get("name")).to.equal(
+      null,
+    );
+  });
+});
