@@ -68,6 +68,12 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       sameAs: "Other profiles of this site",
       sameAsDescription:
         "One link per line to this site's or organization's profiles elsewhere (GitHub, LinkedIn, YouTube, Mastodon). Search engines use them to connect those profiles to this site.",
+      keywords: "Keywords",
+      keywordsDescription:
+        "What this site is about, separated by commas (for example: web components, open education). Search engines and AI agents read them as the site's main subjects.",
+      mcpServers: "MCP servers for agents",
+      mcpServersDescription:
+        "Opt in: one https address per line of an MCP server agents can use with this site, such as https://mcp.hax.cloud/mcp. Each one is listed in the site's agent discovery files. Leave it empty to list none.",
       language: "Language",
       languageDescription:
         "Language of this site. Search by name or code, or enter another code such as fr-CA.",
@@ -306,9 +312,23 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
             required: false,
           },
           {
+            property: "manifest-metadata-site-keywords",
+            title: this.t.keywords,
+            description: this.t.keywordsDescription,
+            inputMethod: "textfield",
+            required: false,
+          },
+          {
             property: "manifest-metadata-site-sameAs",
             title: this.t.sameAs,
             description: this.t.sameAsDescription,
+            inputMethod: "textarea",
+            required: false,
+          },
+          {
+            property: "manifest-metadata-site-mcp",
+            title: this.t.mcpServers,
+            description: this.t.mcpServersDescription,
             inputMethod: "textarea",
             required: false,
           },
@@ -552,6 +572,18 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
           .filter((link) => typeof link === "string" && link !== "")
           .join("\n")
       : "";
+    // metadata.site.keywords is a list; the form edits it comma separated
+    const keywords = Array.isArray(metadataSite.keywords)
+      ? metadataSite.keywords
+          .filter((word) => typeof word === "string" && word !== "")
+          .join(", ")
+      : "";
+    // metadata.site.mcp is a list; the form edits it one URL per line
+    const mcp = Array.isArray(metadataSite.mcp)
+      ? metadataSite.mcp
+          .filter((link) => typeof link === "string" && link !== "")
+          .join("\n")
+      : "";
     const siteDescription = this._firstDefinedString([
       manifest ? manifest.description : "",
     ]);
@@ -593,7 +625,9 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     values["manifest-description"] = siteDescription;
     values["manifest-metadata-site-logo"] = favicon;
     values["manifest-metadata-site-domain"] = domain;
+    values["manifest-metadata-site-keywords"] = keywords;
     values["manifest-metadata-site-sameAs"] = sameAs;
+    values["manifest-metadata-site-mcp"] = mcp;
     values["manifest-metadata-site-settings-lang"] = lang;
     values["manifest-metadata-site-settings-gaID"] = gaID;
     values["manifest-metadata-site-settings-private"] = this._toBoolValue(
@@ -731,6 +765,20 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       // the backend keeps only http(s) URLs (haxcms sameAs normalizer)
       sameAs: this.values["manifest-metadata-site-sameAs"]
         ? String(this.values["manifest-metadata-site-sameAs"])
+            .split(/[\r\n]+/)
+            .map((link) => link.trim())
+            .filter((link) => link !== "")
+        : [],
+      // the backend keeps plain, short keywords (haxcms siteDiscovery)
+      keywords: this.values["manifest-metadata-site-keywords"]
+        ? String(this.values["manifest-metadata-site-keywords"])
+            .split(/[,\r\n]+/)
+            .map((word) => word.trim())
+            .filter((word) => word !== "")
+        : [],
+      // the backend keeps only https URLs (haxcms siteDiscovery)
+      mcp: this.values["manifest-metadata-site-mcp"]
+        ? String(this.values["manifest-metadata-site-mcp"])
             .split(/[\r\n]+/)
             .map((link) => link.trim())
             .filter((link) => link !== "")

@@ -4412,11 +4412,25 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       : manifestSite && Array.isArray(manifestSite.sameAs)
         ? manifestSite.sameAs.filter((link) => typeof link === "string")
         : [];
+    // the site's keywords and the MCP servers it lists for agents
+    // (haxtheweb/issues#3550), lists the backends normalize
+    const keywords = Array.isArray(detail.keywords)
+      ? detail.keywords.filter((word) => typeof word === "string")
+      : manifestSite && Array.isArray(manifestSite.keywords)
+        ? manifestSite.keywords.filter((word) => typeof word === "string")
+        : [];
+    const mcp = Array.isArray(detail.mcp)
+      ? detail.mcp.filter((link) => typeof link === "string")
+      : manifestSite && Array.isArray(manifestSite.mcp)
+        ? manifestSite.mcp.filter((link) => typeof link === "string")
+        : [];
     const seoValues = {
       description,
       logo,
       domain,
       sameAs,
+      keywords,
+      mcp,
       lang,
       gaID,
       private: privateSite,
@@ -4461,6 +4475,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           "manifest.metadata.site.logo": logo,
           "manifest.metadata.site.domain": domain,
           "manifest.metadata.site.sameAs": sameAs,
+          "manifest.metadata.site.keywords": keywords,
+          "manifest.metadata.site.mcp": mcp,
           "manifest.metadata.site.settings.lang": lang,
           "manifest.metadata.site.settings.gaID": gaID,
           "manifest.metadata.site.settings.private": privateSite,

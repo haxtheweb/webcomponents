@@ -605,6 +605,58 @@ class HAXCMSBackendBeaker extends I18NMixin(LitElement) {
         delete this.manifest.metadata.site.sameAs;
       }
     }
+    // the site's keywords and the MCP servers it lists for agents
+    // (haxtheweb/issues#3550); the server backends normalize them further
+    // when they write a site's head and discovery files
+    const listFrom = (key) => {
+      if (hasOwn(detail, key)) {
+        return detail[key];
+      }
+      if (hasOwn(seo, key)) {
+        return seo[key];
+      }
+      if (hasOwn(manifestSeo, "manifest.metadata.site." + key)) {
+        return manifestSeo["manifest.metadata.site." + key];
+      }
+      return undefined;
+    };
+    const keywordsInput = listFrom("keywords");
+    if (typeof keywordsInput !== "undefined") {
+      const seen = new Set();
+      const keywords = (Array.isArray(keywordsInput) ? keywordsInput : [])
+        .filter((word) => typeof word === "string")
+        .map((word) => word.replace(/[<>"`\\{}]/g, "").trim())
+        .filter((word) => {
+          const key = word.toLowerCase();
+          if (word === "" || word.length > 64 || seen.has(key)) {
+            return false;
+          }
+          seen.add(key);
+          return true;
+        })
+        .slice(0, 12);
+      if (keywords.length > 0) {
+        this.manifest.metadata.site.keywords = keywords;
+      } else {
+        delete this.manifest.metadata.site.keywords;
+      }
+    }
+    const mcpInput = listFrom("mcp");
+    if (typeof mcpInput !== "undefined") {
+      const mcp = (Array.isArray(mcpInput) ? mcpInput : [])
+        .filter((link) => typeof link === "string")
+        .map((link) => link.trim())
+        .filter(
+          (link, index, list) =>
+            /^https:\/\/[^\s/?#]+/i.test(link) && list.indexOf(link) === index,
+        )
+        .slice(0, 4);
+      if (mcp.length > 0) {
+        this.manifest.metadata.site.mcp = mcp;
+      } else {
+        delete this.manifest.metadata.site.mcp;
+      }
+    }
     if (hasOwn(detail, "domain")) {
       this.manifest.metadata.site.domain = String(detail.domain || "");
     } else if (hasOwn(seo, "domain")) {
