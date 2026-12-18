@@ -4745,6 +4745,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
           : 0;
         newItem.metadata.locked = false;
         newItem.new = true;
+        newItem.title = this.t.newPage;
         newItem.contents = `<p></p>`;
         let end = this.items.indexOf(parent) + 1;
         while (
@@ -6139,6 +6140,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       // reference to what called for this to be created
       newItem.duplicate = item.id;
     } else {
+      // the label the add buttons use, not the schema's "New item"
+      newItem.title = this.t.newPage;
       newItem.contents = `<p></p>`;
     }
     newItems.push(newItem);

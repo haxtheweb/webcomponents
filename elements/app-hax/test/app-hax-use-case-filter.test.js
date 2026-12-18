@@ -2120,3 +2120,61 @@ describe("AppHaxUseCaseFilter search and sort (haxtheweb/issues#3542)", () => {
     expect(el.filteredSites.map((s) => s.id)).to.deep.equal(["a"]);
   });
 });
+
+describe("AppHaxUseCaseFilter opening a Kit (haxtheweb/issues#3546 C15)", () => {
+  let saved;
+  beforeEach(() => {
+    saved = {
+      set: store.setProcessingVisual,
+      clear: store.clearProcessingVisual,
+    };
+  });
+  afterEach(() => {
+    store.setProcessingVisual = saved.set;
+    store.clearProcessingVisual = saved.clear;
+  });
+
+  it("loads once however often the card is clicked, and shows progress on a slow load", async () => {
+    const el = createFilter();
+    const calls = { open: 0, busy: 0, cleared: 0 };
+    store.setProcessingVisual = () => calls.busy++;
+    store.clearProcessingVisual = () => calls.cleared++;
+    let finish;
+    el._openTemplateModal = () => {
+      calls.open++;
+      return new Promise((r) => {
+        finish = r;
+      });
+    };
+    const first = el.openTemplateModal({ dataType: "skeleton" });
+    el.openTemplateModal({ dataType: "skeleton" });
+    el.openTemplateModal({ dataType: "skeleton" });
+    expect(calls.open).to.equal(1);
+    await waitUntil(() => calls.busy === 1, "progress shown on a slow load");
+    finish();
+    await first;
+    expect(calls.cleared).to.equal(1);
+    // the next click loads again
+    el._openTemplateModal = async () => {
+      calls.open++;
+    };
+    await el.openTemplateModal({ dataType: "skeleton" });
+    expect(calls.open).to.equal(2);
+    // a quick load never flashes the notice
+    expect(calls.busy).to.equal(1);
+  });
+
+  it("leaves a failure toast up instead of clearing it with the notice", async () => {
+    const el = createFilter();
+    const calls = { cleared: 0, busy: 0 };
+    store.setProcessingVisual = () => calls.busy++;
+    store.clearProcessingVisual = () => calls.cleared++;
+    // a slow load: it fails once the progress notice is showing
+    el._openTemplateModal = async () => {
+      await waitUntil(() => calls.busy === 1, "progress shown on a slow load");
+      store.toast("Could not load the Kit");
+    };
+    await el.openTemplateModal({ dataType: "skeleton" });
+    expect(calls.cleared).to.equal(0);
+  });
+});

@@ -8,7 +8,7 @@
     "type": "skeleton",
     "useCaseTitle": "Blog",
     "useCaseDescription": "A blog starter on the Clean One theme: posts, a journal, topic pages, about and contact, shown with a sample coffee blog.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-blog-thumb.jpg",
     "category": ["Website", "Blog"],
     "tags": ["blog", "journal", "writing"],
     "attributes": []

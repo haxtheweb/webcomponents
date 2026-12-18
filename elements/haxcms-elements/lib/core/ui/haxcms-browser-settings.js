@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LitElement, html, css } from "lit";
+import { HAX_TRAVELER_ERAS } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
@@ -118,6 +119,12 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       value_serif: "Serif",
       value_sans: "Sans serif",
       value_sepia: "Sepia",
+      value_lens_code: "X-ray",
+      value_lens_makers: "Makers",
+      value_lens_person: "Makers",
+      value_lens_flag: "Flag",
+      value_lens_translate: "Translate",
+      value_lens_voice: "Voice",
       size_0: "Small",
       size_1: "Normal",
       size_2: "Large",
@@ -179,6 +186,20 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
   _label(key) {
     return this.t["pref_" + key.replace(/[^a-zA-Z0-9]/g, "_")] || key;
   }
+  // a remembered name in words: an era by its title, a lens by its label,
+  // other choices from the value_ strings; never the raw id
+  _named(key, v) {
+    if (key === "hax.travelerEra") {
+      const era = HAX_TRAVELER_ERAS.find((e) => e.id === v);
+      if (era) {
+        return era.label;
+      }
+    }
+    if (key === "goggles.lens" && this.t["value_lens_" + v]) {
+      return this.t["value_lens_" + v];
+    }
+    return this.t["value_" + v] || v;
+  }
   // the value in words: on / off, a named choice, or how many are saved
   _value(item) {
     const v = item.value;
@@ -202,7 +223,7 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       return String(v);
     }
     if (typeof v === "string") {
-      return this.t["value_" + v] || v;
+      return this._named(item.key, v);
     }
     if (Array.isArray(v)) {
       return this.t.count.replace("{count}", v.length);
@@ -216,7 +237,7 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
           .join(", ");
       }
       if (v.lens) {
-        return v.lens;
+        return this._named("goggles.lens", v.lens);
       }
       return this.t.count.replace("{count}", Object.keys(v).length);
     }

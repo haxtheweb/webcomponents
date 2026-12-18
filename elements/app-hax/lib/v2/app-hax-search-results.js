@@ -98,13 +98,44 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
       "app-hax-focus-site",
       this._focusSiteHandler,
     );
+    if (this._resultsObserver) {
+      this._resultsObserver.disconnect();
+      this._resultsObserver = null;
+    }
     super.disconnectedCallback();
+  }
+
+  /** whether the cards overflow the row, so the arrows have work to do */
+  _measureFit() {
+    const el = this.shadowRoot && this.shadowRoot.querySelector("#results");
+    if (!el) return;
+    const fits = el.scrollWidth <= el.clientWidth + 2;
+    if (fits !== this._fits) {
+      this._fits = fits;
+    }
   }
 
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);
     }
+    const el = this.shadowRoot && this.shadowRoot.querySelector("#results");
+    if (el && !this._resultsObserver && "ResizeObserver" in globalThis) {
+      this._resultsObserver = new ResizeObserver(() => this._measureFit());
+      this._resultsObserver.observe(el);
+    }
+    // a new search (or clearing one) starts the row at its first card, not
+    // part way along where the last list was scrolled (half a card showing)
+    if (
+      el &&
+      changedProperties.has("searchTerm") &&
+      changedProperties.get("searchTerm") !== undefined
+    ) {
+      // instant: the row scrolls smoothly, which would leave it part way
+      el.scrollTo({ left: 0, behavior: "instant" });
+      this.currentIndex = 1;
+    }
+    this._measureFit();
     if (this._pendingFocus) {
       this._focusPendingSite();
     }
@@ -150,6 +181,8 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
       sortOption: { type: String, attribute: "sort-option" },
       /** the items are archived sites: shown to restore, not to open */
       archived: { type: Boolean, reflect: true },
+      /** every card is in view: no arrows to scroll by */
+      _fits: { state: true },
     };
   }
 
@@ -512,7 +545,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           class="scroll-left"
           @click="${this.scrollLeft}"
           ?disabled="${this.isAtStart || this.totalItems <= 1}"
-          ?hidden="${this.totalItems <= 1}"
+          ?hidden="${this.totalItems <= 1 || this._fits}"
           aria-label="${this.t.previousSites}"
           aria-describedby="scroll-left-desc"
         >
@@ -615,7 +648,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           class="scroll-right"
           @click="${this.scrollRight}"
           ?disabled="${this.isAtEnd || this.totalItems <= 1}"
-          ?hidden="${this.totalItems <= 1}"
+          ?hidden="${this.totalItems <= 1 || this._fits}"
           aria-label="${this.t.nextSites}"
           aria-describedby="scroll-right-desc"
         >

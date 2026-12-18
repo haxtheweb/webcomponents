@@ -3335,7 +3335,51 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     }
   }
 
+  /**
+   * Open a Kit's dialog. The Kit file loads before the dialog can open; on
+   * a slow connection that took seconds with nothing on screen, so a card
+   * looked like it ignored clicks and each extra click started another load
+   * (haxtheweb/issues#3546 C15). Now a load past 300ms shows the processing
+   * notice, and clicks while one is loading are not stacked.
+   */
   async openTemplateModal(selectedTemplate) {
+    if (this.__openingTemplate) {
+      return;
+    }
+    this.__openingTemplate = true;
+    let showedBusy = false;
+    // a toast the load itself shows (could not load the Kit) replaces the
+    // notice and must stay up
+    let replaced = false;
+    const onToast = () => {
+      if (showedBusy) {
+        replaced = true;
+      }
+    };
+    const busy = setTimeout(() => {
+      if (store && typeof store.setProcessingVisual === "function") {
+        store.setProcessingVisual();
+        showedBusy = true;
+      }
+    }, 300);
+    globalThis.addEventListener("haxcms-toast-show", onToast);
+    try {
+      await this._openTemplateModal(selectedTemplate);
+    } finally {
+      clearTimeout(busy);
+      globalThis.removeEventListener("haxcms-toast-show", onToast);
+      if (
+        showedBusy &&
+        !replaced &&
+        typeof store.clearProcessingVisual === "function"
+      ) {
+        store.clearProcessingVisual();
+      }
+      this.__openingTemplate = false;
+    }
+  }
+
+  async _openTemplateModal(selectedTemplate) {
     const modal = this.shadowRoot.querySelector("#siteCreationModal");
     if (!modal || !selectedTemplate) {
       return;

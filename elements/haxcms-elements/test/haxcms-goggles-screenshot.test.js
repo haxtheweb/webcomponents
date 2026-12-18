@@ -26,6 +26,22 @@ describe("haxcms-goggles screenshot", function () {
     expect(computed.length).to.be.above(props.length);
   });
 
+  it("leaves out properties that draw nothing in a still picture (haxtheweb/issues#3546 D18)", async () => {
+    const computed = globalThis.getComputedStyle(
+      globalThis.document.documentElement,
+    );
+    const props = realProperties(computed);
+    [
+      "transition-duration",
+      "animation-name",
+      "cursor",
+      "pointer-events",
+    ].forEach((name) => expect(props).to.not.include(name));
+    ["display", "font-family", "border-top-color", "transform"].forEach(
+      (name) => expect(props).to.include(name),
+    );
+  });
+
   it("still draws the screen, colours and all", async () => {
     await setViewport({ width: 800, height: 600 });
     await fixture(

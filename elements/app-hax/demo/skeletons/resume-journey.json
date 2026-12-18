@@ -7,7 +7,7 @@
     "type": "skeleton",
     "useCaseTitle": "Resume Journey",
     "useCaseDescription": "A resume told as a journey on the Journey theme: education, experience, projects, skills and a way to reach out.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-journey-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-resume-journey-thumb.jpg",
     "category": ["Website", "Resume", "Portfolio"],
     "tags": ["resume", "career", "skills"],
     "attributes": []

@@ -5205,12 +5205,41 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     });
   }
   /**
+   * Menus anchored on the page (the page actions pencil) open above their
+   * button when there is no room below; on a phone that drew them over
+   * this fixed top bar. The bar's bottom edge is where the page starts for
+   * them (simple-context-menu reads it; haxtheweb/issues#3546).
+   */
+  _syncMenuTopInset() {
+    const bar =
+      this.shadowRoot && this.shadowRoot.querySelector("app-hax-top-bar");
+    const root = globalThis.document && globalThis.document.documentElement;
+    if (!bar || !root) {
+      return;
+    }
+    const bottom = Math.max(0, Math.round(bar.getBoundingClientRect().bottom));
+    root.style.setProperty("--simple-context-menu-top-inset", `${bottom}px`);
+    // the bar can move without the window resizing (something drawn above
+    // it, fonts settling): measure again when the page around it changes
+    if (!this.__menuInsetObserver && globalThis.ResizeObserver) {
+      this.__menuInsetObserver = new globalThis.ResizeObserver(() =>
+        this._syncMenuTopInset(),
+      );
+      this.__menuInsetObserver.observe(bar);
+      if (globalThis.document.body) {
+        this.__menuInsetObserver.observe(globalThis.document.body);
+      }
+    }
+  }
+
+  /**
    * The open Merlin popover draws its own field: keep it the same width as
    * the top bar field so it covers it exactly instead of overhanging, and
    * HAX UI dark like the bar it opens from. Measured, so it follows Merlin
    * when the bar's groups change width (edit mode, smaller screens).
    */
   _syncMerlinPopover() {
+    this._syncMenuTopInset();
     if (
       !this.shadowRoot ||
       !SuperDaemonInstance ||
@@ -5229,10 +5258,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       sdStyle.removeProperty("--super-daemon-width");
       return;
     }
-    sdStyle.setProperty(
-      "--super-daemon-search-width",
-      `${Math.round(rect.width)}px`,
-    );
     // on a narrow window (the 768px breakpoint super-daemon pins the
     // popover to the window's edge at) the top bar field shrinks to an
     // icon; the popover keeps a readable width there instead of matching
@@ -5240,10 +5265,12 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // Wider windows keep the popover exactly over the field.
     const viewport = globalThis.innerWidth || 1024;
     const readable = viewport <= 768 ? Math.min(360, viewport - 32) : 0;
-    sdStyle.setProperty(
-      "--super-daemon-width",
-      `${Math.round(Math.max(rect.width, readable))}px`,
-    );
+    const width = `${Math.round(Math.max(rect.width, readable))}px`;
+    // the popover's own field too: opened by its keys or a command (not
+    // by tapping the folded button, which first opens it across the bar),
+    // it drew its field as narrow as that button (haxtheweb/issues#3546)
+    sdStyle.setProperty("--super-daemon-search-width", width);
+    sdStyle.setProperty("--super-daemon-width", width);
   }
 
   rpgStartWalk() {
@@ -8692,6 +8719,15 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     if (this.__merlinFieldObserver) {
       this.__merlinFieldObserver.disconnect();
       this.__merlinFieldObserver = null;
+    }
+    if (this.__menuInsetObserver) {
+      this.__menuInsetObserver.disconnect();
+      this.__menuInsetObserver = null;
+    }
+    if (globalThis.document && globalThis.document.documentElement) {
+      globalThis.document.documentElement.style.removeProperty(
+        "--simple-context-menu-top-inset",
+      );
     }
     globalThis.removeEventListener(
       "hax-tray-files-manage",

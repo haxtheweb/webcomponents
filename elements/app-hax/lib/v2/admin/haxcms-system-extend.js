@@ -423,9 +423,12 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         .ref[data-kind="recommended"] {
           border-style: dashed;
         }
+        /* stuck to the bottom edge of the scrolling body, past its padding,
+           so no plugin row shows under the bar (haxtheweb/issues#3546) */
         .bar {
           position: sticky;
-          bottom: 0;
+          bottom: calc(-1 * var(--haxcms-admin-body-pad-bottom, 0px));
+          z-index: 1;
           display: flex;
           flex-wrap: wrap;
           align-items: center;

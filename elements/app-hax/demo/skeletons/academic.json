@@ -8,7 +8,7 @@
     "priority": 10,
     "useCaseTitle": "Academic",
     "useCaseDescription": "A research group or scholar site on the al-folio theme: about, publications by year, projects, teaching, people and contact, shown with a sample coastal ecology lab.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-al-folio-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-academic-thumb.jpg",
     "category": ["Website", "Research", "Portfolio"],
     "tags": ["academic", "research", "publications", "lab"],
     "attributes": []

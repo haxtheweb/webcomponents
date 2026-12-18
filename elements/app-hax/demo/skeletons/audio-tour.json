@@ -8,7 +8,7 @@
     "priority": 10,
     "useCaseTitle": "Audio tour",
     "useCaseDescription": "A phone-first audio tour app on the Pocket theme: tours made of stops, a recording on every stop, and one playlist of every recording, shown with two sample walking tours.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-pocket-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-audio-tour-thumb.jpg",
     "category": ["App"],
     "tags": ["audio", "tour", "app", "walking", "playlist"],
     "attributes": []

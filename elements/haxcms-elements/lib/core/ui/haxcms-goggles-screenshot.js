@@ -8,6 +8,14 @@
  */
 import { domToCanvas } from "modern-screenshot";
 
+// the properties that place and paint a box, by name or family: a report's
+// screenshot needs to be read, not to be a perfect copy. The clone copies
+// each one on every element it keeps, so this list is the clone's cost:
+// all 480 the browser lists made flagging freeze the page
+// (haxtheweb/issues#3546 D18)
+const DRAWN =
+  /^(-webkit-)?(display|position|inset|top|right|bottom|left|z-index|float|clear|box-sizing|width|height|min-width|min-height|max-width|max-height|inline-size|block-size|aspect-ratio|margin|padding|border|outline|box-shadow|background|color|opacity|visibility|overflow|clip|mask|filter|backdrop-filter|mix-blend-mode|isolation|transform|translate|rotate|scale|perspective|font|line-height|letter-spacing|word-spacing|text-|white-space|word-break|overflow-wrap|tab-size|direction|unicode-bidi|writing-mode|vertical-align|list-style|counter-|content|quotes|flex|order|align-|justify-|place-|gap|row-gap|column-gap|grid|columns|column-|object-|image-rendering|fill|stroke|stop-|paint-order|dominant-baseline|baseline-shift|shape-rendering|color-scheme|line-clamp|box-orient|box-decoration-break|table-layout|border-collapse|empty-cells|caption-side|resize|appearance|accent-color|contain|content-visibility|container|zoom)/;
+
 /**
  * The style properties worth copying into a clone: the real ones, without
  * custom properties (their values are already resolved into the real ones)
@@ -18,7 +26,7 @@ export function realProperties(computed) {
   const out = [];
   for (let i = 0; i < computed.length; i++) {
     const name = computed.item(i);
-    if (!name.startsWith("--")) {
+    if (!name.startsWith("--") && DRAWN.test(name)) {
       out.push(name);
     }
   }

@@ -7,7 +7,7 @@
     "type": "skeleton",
     "useCaseTitle": "Art Portfolio",
     "useCaseDescription": "An artist portfolio on the Clean Portfolio theme: artist statement, featured works, two series and a contact page for commissions.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-portfolio-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-art-portfolio-thumb.jpg",
     "category": ["Website", "Portfolio"],
     "tags": ["art", "gallery", "portfolio"],
     "attributes": []

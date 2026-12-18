@@ -7,7 +7,7 @@
     "type": "skeleton",
     "useCaseTitle": "Department or Office",
     "useCaseDescription": "A website for a university department, office or center on the Polaris Flex Sidebar theme: about, services, people, news, contact and a privacy page, shown with a sample learning design office.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-sidebar-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-department-thumb.jpg",
     "category": ["Website", "Organization"],
     "tags": ["department", "office", "organization", "university"],
     "attributes": []

@@ -418,7 +418,7 @@ describe("outline-designer data integrity", () => {
       );
       const added = items.find((i) => i.new);
       expect(added.parent).to.equal("A");
-      expect(shape(items)).to.contain("A2b@2 New item@1 A3@1");
+      expect(shape(items)).to.contain("A2b@2 New page@1 A3@1");
       // the pages after it move down one to make room, and say so
       const a3 = items.find((i) => i.id === "A3");
       expect(added.order).to.equal(2);
@@ -439,7 +439,7 @@ describe("outline-designer data integrity", () => {
       const added = items.find((i) => i.new);
       expect(added.parent).to.equal("A2");
       expect(added.order).to.equal(2);
-      expect(shape(items)).to.contain("A2b@2 New item@2 A3@1");
+      expect(shape(items)).to.contain("A2b@2 New page@2 A3@1");
     });
 
     it("duplicates a page with its sub-pages right after it", async () => {

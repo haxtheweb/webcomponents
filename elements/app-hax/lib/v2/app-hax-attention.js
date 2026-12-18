@@ -100,6 +100,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       allClear: "All your sites are clear",
       nothingYet: "Nothing needs your attention",
       nothingShownHidden: "Nothing needs your attention ({count} hidden)",
+      onlyNews: "Nothing needs your attention. New in What's new: {count}",
       pageCheckFix: "Page check: {count} to fix",
       pageCheckReview: "Page check: {count} to review",
       releaseWelcome: "Welcome to HAX {version}",
@@ -277,6 +278,14 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     }
     if (attention.length > 0) {
       return "";
+    }
+    // the bell's badge counts news too: say what it is counting, so a
+    // badge of 1 never sits beside "Nothing needs your attention"
+    const news = notificationCount(
+      visible.filter((i) => i.kind === "announcement"),
+    ).count;
+    if (news > 0) {
+      return this.t.onlyNews.replace("{count}", () => String(news));
     }
     return this._emptySummary(visible);
   }

@@ -830,7 +830,7 @@ describe("AppHaxSiteBars restore and copy (haxtheweb/issues#3542 C6, C14)", () =
     await modal.confirmAction();
     expect(calls[0][0]).to.equal("restoreArchivedSite");
     expect(calls[0][1]).to.deep.equal({ archivedName: "course-2" });
-    expect(toasts).to.deep.equal(["Physics course restored"]);
+    expect(toasts).to.deep.equal(["Site restored: Physics course"]);
     modal.closeModal();
     await wu(() => !modal.isConnected, "modal removed");
   });

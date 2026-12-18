@@ -1,4 +1,5 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { setViewport } from "@web/test-runner-commands";
 
 globalThis.appSettings = {};
 
@@ -590,6 +591,56 @@ describe("AppHaxSearchResults render", () => {
     expect(resolved).to.include("my-theme/lib/thumb.png");
     // cards present means no-results block is absent
     expect(el.shadowRoot.querySelector("#noResult")).to.not.exist;
+  });
+
+  it("shows no arrows when every card is in view, and a new search starts at the first card", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results
+        style="display:block;width:2400px"
+      ></app-hax-search-results>`,
+    );
+    await setViewport({ width: 1400, height: 800 });
+    el.displayItems = displayItems;
+    el.totalItems = displayItems.length;
+    await el.updateComplete;
+    // measured here too: a test page in the background gets no resize
+    // callbacks until it draws
+    await waitUntil(() => {
+      el._measureFit();
+      return el._fits === true;
+    }, "two cards fit");
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("#scroll-left-btn").hidden).to.equal(
+      true,
+    );
+    expect(el.shadowRoot.querySelector("#scroll-right-btn").hidden).to.equal(
+      true,
+    );
+    // narrow, the same cards overflow and the arrows come back
+    el.style.width = "220px";
+    await waitUntil(() => {
+      el._measureFit();
+      return el._fits === false;
+    }, "cards overflow");
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("#scroll-right-btn").hidden).to.equal(
+      false,
+    );
+    const row = el.shadowRoot.querySelector("#results");
+    row.scrollLeft = 120;
+    el.searchTerm = "site";
+    await el.updateComplete;
+    // back at the start: the first card is whole (the row snaps to its
+    // edge, a few px in because of the row's padding)
+    await waitUntil(() => {
+      const first = row.querySelector("li");
+      return (
+        first &&
+        first.getBoundingClientRect().left >= row.getBoundingClientRect().left
+      );
+    }, "first card in view");
+    expect(el.currentIndex).to.equal(1);
+    await setViewport({ width: 800, height: 600 });
   });
 
   it("renders no-results messaging with the search term", async () => {

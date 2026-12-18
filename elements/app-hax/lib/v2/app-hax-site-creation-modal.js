@@ -957,6 +957,13 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       this.siteName = current;
     }
 
+    // `name=` describes the open dialog. The site name field reports the
+    // value it renders with while the dialog is still closed, and that must
+    // not clear a deep link's ?name= before openModal reads it.
+    if (!this.open) {
+      return;
+    }
+
     // Only write `name=` when the user has changed it away from the default.
     if (!current || current === defaultName) {
       this._updateUrlQueryParam("name", "");

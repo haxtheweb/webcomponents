@@ -59,7 +59,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       siteOperationConfirmTitle: "{operationName} {siteName}?",
       siteOperationConfirmMessage:
         "Are you sure you want to {operation} {siteName}?",
-      siteOperationSuccessful: "{siteName} {operation} successful!",
+      siteOperationSuccessful: "{siteName} {operation} successful",
       siteOperationFailed: "{siteName} {operation} failed",
       copySiteTitle: "Copy {title}?",
       copySiteMessage:
@@ -69,8 +69,8 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       archiveSiteMessage:
         "{title} leaves your active sites. You can restore it or download it from Archived at any time.",
       archiveSiteConfirm: "Archive site",
-      siteCopied: "Copied {title}",
-      siteArchived: "Archived {title}",
+      siteCopied: "Site copied: {title}",
+      siteArchived: "Site archived: {title}",
       downloadPreparing: "Getting {siteName} ready to download",
       createTemplateFrom: "Create a Kit from {siteName}?",
       createTemplateMessage:
@@ -78,10 +78,10 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       saveToTemplates: "Save to Kits",
       downloadSkeleton: "Download Kit",
       downloadSkeletonNotConfigured: "Download Kit endpoint is not configured.",
-      skeletonDownloaded: "{siteName} Kit downloaded!",
+      skeletonDownloaded: "Kit downloaded: {siteName}",
       unableToDownloadSkeleton: "Unable to download the site as a Kit.",
       saveTemplateNotConfigured: "Save Kit endpoint is not configured.",
-      savedToTemplates: "{siteName} saved to Kits!",
+      savedToTemplates: "Kit saved: {siteName}",
       unableToSaveTemplate: "Unable to save site as a Kit.",
       siteStatus: "Site status",
       pageCheckFix: "{count} to fix",
@@ -95,7 +95,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       runPageCheck: "Run page check",
       archived: "Archived",
       restore: "Restore",
-      siteRestored: "{siteName} restored",
+      siteRestored: "Site restored: {siteName}",
       siteRestoreFailed: "Unable to restore {siteName}",
       restoreSiteTitle: "Restore {title}?",
       restoreSiteMessage: "{title} goes back to your active sites.",

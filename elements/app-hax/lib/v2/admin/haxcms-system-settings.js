@@ -62,6 +62,22 @@ const INSTALL_METHODS = [
 ];
 /** at or below this width (px) the rail holds its icons only */
 const NARROW_WIDTH = 760;
+/**
+ * Whether the rail holds its icons only, with some room either side of the
+ * line: a panel tall enough to bring a page scrollbar takes about 15px off
+ * the dialog, and near 760px that alone used to fold the rail on Plugins
+ * and Media and unfold it on Status and Kits, so targets jumped
+ * (haxtheweb/issues#3546). It folds below 736px and unfolds above 760px.
+ * @param {number} width the dialog's width
+ * @param {boolean} wasNarrow whether the rail is folded now
+ * @returns {boolean}
+ */
+export function railNarrowFor(width, wasNarrow) {
+  if (!(width > 0)) {
+    return wasNarrow;
+  }
+  return wasNarrow ? width <= NARROW_WIDTH : width <= NARROW_WIDTH - 24;
+}
 
 /**
  * Status rows grouped by area, by the keys both backends report
@@ -538,7 +554,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (globalThis.ResizeObserver && !this.__resizeObserver) {
       this.__resizeObserver = new globalThis.ResizeObserver((entries) => {
         const width = entries[0] ? entries[0].contentRect.width : 0;
-        const narrow = width > 0 && width <= NARROW_WIDTH;
+        const narrow = railNarrowFor(width, this._narrow);
         if (narrow !== this._narrow) {
           this._narrow = narrow;
         }
@@ -711,6 +727,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         .body {
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px)
             var(--ddd-spacing-5, 20px);
+          /* how far a sticky save bar in a panel (Plugins) reaches past
+             the body's padding to sit on its bottom edge */
+          --haxcms-admin-body-pad-bottom: var(--ddd-spacing-5, 20px);
         }
         .group-title:first-child {
           margin-top: 0;
@@ -1195,6 +1214,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           }
           .body {
             padding: var(--hax-ui-gap-lg);
+            --haxcms-admin-body-pad-bottom: var(--hax-ui-gap-lg);
           }
           .ftr {
             padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);

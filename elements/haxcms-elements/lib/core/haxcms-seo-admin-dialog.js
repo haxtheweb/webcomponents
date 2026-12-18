@@ -221,7 +221,9 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
           font-size: var(--hax-ui-admin-font-size-xs);
           color: var(--hax-ui-text-muted);
         }
-        @media (max-width: 767px) {
+        /* the panel's width, not the window's (haxtheweb/issues#3546):
+           the fieldset is the container (HaxcmsAdminPanelStyles) */
+        @container (max-width: 640px) {
           .fs-custom {
             grid-template-columns: minmax(0, 1fr);
           }

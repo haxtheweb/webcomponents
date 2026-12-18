@@ -53,6 +53,18 @@ describe("haxcms-browser-settings", () => {
     ).to.equal("Clear Dark mode");
   });
 
+  it("names an era and a lens, never their ids (haxtheweb/issues#3546)", async () => {
+    writePreference("hax.travelerEra", "wartime");
+    writePreference("goggles.lens", { lens: "flag" });
+    const el = await fixture(
+      html`<haxcms-browser-settings></haxcms-browser-settings>`,
+    );
+    const list = rows(el).join("|");
+    expect(list).to.contain("Future Traveler's era 1940s home front");
+    expect(list).to.contain("Goggles lens Flag");
+    expect(list).to.not.contain("wartime");
+  });
+
   it("clears one setting and says so", async () => {
     writePreference("hax.darkMode", true);
     writePreference("hax.sound", false);

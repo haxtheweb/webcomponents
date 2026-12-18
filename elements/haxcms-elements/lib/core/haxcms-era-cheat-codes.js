@@ -17,12 +17,29 @@
  * Loaded with haxcms-cheat-codes.js, after the Konami code.
  */
 
-import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { HAX_TRAVELER_ERAS } from "@haxtheweb/hax-network-bar/lib/hax-future-traveler.js";
 import {
   readPreference,
   writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+
+/**
+ * Show a cheat code toast. Cheats run in the site editor and on the
+ * workbench, which both listen for haxcms-toast-show, so this does not need
+ * the editor's HAXStore (loading it on the workbench would pull in the
+ * whole editor).
+ * @param {string} text
+ */
+export function cheatToast(text) {
+  globalThis.dispatchEvent(
+    new CustomEvent("haxcms-toast-show", {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      detail: { text: text, duration: 3000 },
+    }),
+  );
+}
 
 // English defaults; translations come from the editor's this.t (haxcms
 // namespace) when present, as the other cheat codes do
@@ -794,7 +811,7 @@ export function addEraCheatCodeMethods(editorInstance, SuperDaemonInstance) {
     }
     const [, era, effect, toast] = found;
     travelTo(era);
-    HAXStore.toast(_t(editorInstance, toast));
+    cheatToast(_t(editorInstance, toast));
     SuperDaemonInstance.close();
     if (!still() && EFFECTS[effect]) {
       Promise.resolve(

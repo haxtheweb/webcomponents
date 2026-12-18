@@ -25,5 +25,6 @@
   "jobDownloadIt": "Download it",
   "jobSiteDownloadFailed": "The site download stopped",
   "jobProgress": "{title}: progress",
-  "nothingShownHidden": "Nothing needs your attention ({count} hidden)"
+  "nothingShownHidden": "Nothing needs your attention ({count} hidden)",
+  "onlyNews": "Nothing needs your attention. New in What's new: {count}"
 }

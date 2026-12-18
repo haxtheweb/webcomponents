@@ -493,8 +493,8 @@ describe("outline-designer item operations", () => {
     element.addNewItem(0);
     expect(element.items.length).to.equal(1);
     expect(element.items[0].new).to.equal(true);
-    // JSONOutlineSchemaItem supplies the default title for a fresh page
-    expect(element.items[0].title).to.equal("New item");
+    // a fresh page gets the add buttons' label, not the schema default
+    expect(element.items[0].title).to.equal("New page");
   });
 
   it("requests navigation on goto without leaving the page when canceled", async () => {
