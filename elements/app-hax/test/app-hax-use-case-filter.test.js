@@ -1742,19 +1742,105 @@ describe("AppHaxUseCaseFilter importer plugins", () => {
     el.pluginImporters = el._pluginChoices(contributions);
     expect(
       el.importItemsForFileName("site.zip").map((i) => i.importType),
-    ).to.deep.equal(["importer-hugo", "importer-jekyll"]);
+    ).to.deep.equal(["haxcms", "importer-hugo", "importer-jekyll"]);
     expect(
       el.importItemsForFileName("notes.docx").map((i) => i.importType),
     ).to.deep.equal(["docx"]);
     expect(el.importItemsForFileName("no-extension")).to.deep.equal([]);
-    expect(el.importItemForFileName("site.zip").importType).to.equal(
-      "importer-hugo",
-    );
+    expect(el.importItemForFileName("site.zip").importType).to.equal("haxcms");
   });
 
   it("with no importer plugins the list is core's alone", () => {
     const el = createFilter();
     expect(el.getImportItems().some((item) => item.plugin)).to.equal(false);
+  });
+});
+
+describe("a HAXcms site zip imports with its theme, files and site config", () => {
+  it("offers a HAXcms site file card on the HAXcms import service", () => {
+    enableServices(["haxcms"]);
+    const el = createFilter();
+    const card = el.importItemFor("file", "haxcms");
+    expect(card, "a HAXcms site zip card").to.exist;
+    expect(card.callback).to.equal("@system/haxcmsToSite");
+    expect(card.fileType).to.equal("zip");
+    expect(el._fileExtensionsLabel(card)).to.equal(".zip");
+    expect(MicroFrontendRegistry.get(card.callback).endpoint).to.equal(
+      "/system/api/v1/site/import/haxcms",
+    );
+    // with no importer plugins a .zip goes straight to it
+    expect(
+      el.importItemsForFileName("my-site.zip").map((i) => i.importType),
+    ).to.deep.equal(["haxcms"]);
+    expect(el._importKinds("file").pop().importType).to.equal("haxcms");
+  });
+
+  it("keeps the site's own theme, title, theme code, config and lineage", () => {
+    const el = createFilter();
+    const modal = {
+      themeElement: "clean-one",
+      skeletonData: {
+        build: { type: "haxcms", structure: "import", items: [], files: {} },
+        site: { name: "dmd", theme: "clean-one" },
+      },
+    };
+    const lineage = [{ title: "Source" }];
+    el._carryHaxcmsSite(modal, {
+      siteFiles: { "custom/build/custom.es6.js": "/staged/a.js" },
+      config: { regions: [] },
+      lineage: lineage,
+      site: { title: " Digital Multimedia Design ", theme: "custom-dmd-theme" },
+    });
+    expect(modal.themeElement).to.equal("custom-dmd-theme");
+    expect(modal.skeletonData.site.theme).to.equal("custom-dmd-theme");
+    expect(modal.skeletonData.site.title).to.equal("Digital Multimedia Design");
+    expect(modal.skeletonData.build.siteFiles).to.deep.equal({
+      "custom/build/custom.es6.js": "/staged/a.js",
+    });
+    expect(modal.skeletonData.build.config).to.deep.equal({ regions: [] });
+    expect(modal.skeletonData.build.lineage).to.equal(lineage);
+  });
+
+  it("adds nothing an import did not bring", () => {
+    const el = createFilter();
+    const modal = {
+      themeElement: "clean-one",
+      skeletonData: {
+        build: { type: "haxcms", structure: "import", items: [] },
+        site: { name: "plain", theme: "clean-one" },
+      },
+    };
+    el._carryHaxcmsSite(modal, {
+      siteFiles: {},
+      config: null,
+      lineage: null,
+      site: { title: "", theme: null },
+    });
+    expect(modal.themeElement).to.equal("clean-one");
+    expect(modal.skeletonData.build).to.deep.equal({
+      type: "haxcms",
+      structure: "import",
+      items: [],
+    });
+    expect(modal.skeletonData.site.title).to.be.undefined;
+  });
+
+  it("says so when the server does not take site zips", () => {
+    const el = createFilter();
+    expect(
+      el._siteZipImportOff({
+        status: 403,
+        body: { data: { reason: "DISABLED" } },
+      }),
+    ).to.equal(true);
+    expect(el._siteZipImportOff({ status: 403, body: null })).to.equal(false);
+    expect(
+      el._siteZipImportOff({
+        status: 400,
+        body: { data: { reason: "INVALID_SITE" } },
+      }),
+    ).to.equal(false);
+    expect(el._siteZipImportOff(null)).to.equal(false);
   });
 });
 

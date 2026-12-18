@@ -1371,6 +1371,24 @@ export class AppHaxBackendAPI extends LitElement {
         files: useTrustedSkeleton ? null : itemFiles,
       },
     };
+    // a HAXcms site import: its own theme's code, site config, lineage and
+    // title (createSite reads them only for structure "import")
+    const importBuild = toJS(store.importBuild);
+    if (
+      site &&
+      site.structure === "import" &&
+      importBuild &&
+      typeof importBuild === "object"
+    ) {
+      ["siteFiles", "config", "lineage"].forEach((key) => {
+        if (importBuild[key]) {
+          buildData.build[key] = importBuild[key];
+        }
+      });
+      if (typeof importBuild.title === "string" && importBuild.title !== "") {
+        buildData.site.title = importBuild.title;
+      }
+    }
     const normalizedLicense = this._normalizeSiteLicense(site.license);
     if (normalizedLicense) {
       buildData.site.license = normalizedLicense;

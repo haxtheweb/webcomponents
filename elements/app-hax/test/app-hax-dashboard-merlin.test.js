@@ -433,6 +433,7 @@ describe("app-hax-use-case-filter: the two import cards", () => {
       "Text File",
       "PDF",
       "HTML File",
+      "HAXcms site",
     ]);
     // both lists flow into two columns
     expect(cards[0].querySelector(".import-kinds.two-col")).to.exist;

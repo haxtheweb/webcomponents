@@ -535,6 +535,30 @@ describe("AppHaxBackendAPI", () => {
       // prefix-matching order (cc-by matches 'by' before 'by-sa')
       expect(result.site.license).to.equal("by");
     });
+    it("sends a HAXcms site import's theme code, config, lineage and title", () => {
+      store.site.structure = "import";
+      store.importBuild = {
+        siteFiles: { "custom/build/custom.es6.js": "/staged/a.js" },
+        config: { regions: [] },
+        lineage: [{ title: "Source" }],
+        title: "Digital Multimedia Design",
+      };
+      const result = el._formatSitePostData();
+      expect(result.build.siteFiles).to.deep.equal({
+        "custom/build/custom.es6.js": "/staged/a.js",
+      });
+      expect(result.build.config).to.deep.equal({ regions: [] });
+      expect(result.build.lineage).to.deep.equal([{ title: "Source" }]);
+      expect(result.site.title).to.equal("Digital Multimedia Design");
+      store.importBuild = null;
+    });
+    it("sends none of it for any structure but import", () => {
+      store.importBuild = { siteFiles: { "custom/a.js": "/x" }, title: "T" };
+      const result = el._formatSitePostData();
+      expect(result.build.siteFiles).to.be.undefined;
+      expect(result.site.title).to.be.undefined;
+      store.importBuild = null;
+    });
     it("omits license when invalid", () => {
       store.site.license = "not-real";
       const result = el._formatSitePostData();
