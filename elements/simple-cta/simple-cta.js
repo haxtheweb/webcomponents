@@ -52,32 +52,51 @@ class SimpleCta extends DDDVocabulary(
           height: fit-content;
           margin: var(--ddd-stack-gap, var(--ddd-spacing-4)) 0 0;
           border-radius: var(--ddd-control-radius, var(--ddd-radius-xs));
-          --component-color: var(
-            --lowContrast-override,
+          /* palette accent roles, as a pair: the accent fills the button and
+            its ink is the text colour paired with it, so 4.5:1 holds for
+            every palette and bridge. With no data-palette they are unset
+            and the button falls back to what it drew before. */
+          --simple-cta-palette-fill: var(--ddd-palette-accent);
+          --simple-cta-palette-ink: var(--ddd-palette-accent-ink);
+          --simple-cta-palette-link: var(--ddd-palette-link);
+          /* accent priority, last match wins: DDD default, theme primary,
+            theme palette, then a colour picked on the element itself */
+          --simple-cta-fill: var(
+            --simple-cta-palette-fill,
+            var(--ddd-theme-primary, var(--ddd-theme-default-link))
+          );
+          --simple-cta-ink: var(
+            --simple-cta-palette-ink,
             var(
-              --ddd-theme-accent,
-              var(--ddd-theme-bgContrast, var(--ddd-theme-default-white))
+              --lowContrast-override,
+              var(
+                --ddd-theme-accent,
+                var(--ddd-theme-bgContrast, var(--ddd-theme-default-white))
+              )
             )
           );
-          --component-background-color: var(
-            --ddd-theme-primary,
-            var(--ddd-theme-default-link)
-          );
+          --component-color: var(--simple-cta-ink);
+          --component-background-color: var(--simple-cta-fill);
           --component-border-color: var(--component-color);
+        }
+
+        /* a colour picked on the element (data-primary or data-accent)
+          wins over the palette, and takes the whole pair with it so a
+          palette ink never lands on a picked fill. initial makes the
+          palette properties invalid, so the fallbacks above apply. */
+        :host([data-primary]),
+        :host([data-accent]) {
+          --simple-cta-palette-fill: initial;
+          --simple-cta-palette-ink: initial;
+          --simple-cta-palette-link: initial;
         }
 
         :host(:not([saturate]):hover),
         :host(:not([saturate]):focus-within),
         :host(:not([saturate]):active) {
-          --component-color: var(
-            --ddd-theme-primary,
-            var(--ddd-theme-default-link)
-          );
+          --component-color: var(--simple-cta-fill);
           --component-border-color: var(--component-color);
-          --component-background-color: var(
-            --lowContrast-override,
-            var(--ddd-theme-accent, var(--ddd-theme-bgContrast, white))
-          );
+          --component-background-color: var(--simple-cta-ink);
         }
 
         :host([hidden]) {
@@ -85,62 +104,32 @@ class SimpleCta extends DDDVocabulary(
         }
 
         :host([light]:not([appearance])) {
-          --component-color: var(
-            --ddd-theme-primary,
-            var(--ddd-theme-default-link)
-          );
+          --component-color: var(--simple-cta-fill);
           --component-border-color: var(--component-color);
-          --component-background-color: var(
-            --lowContrast-override,
-            var(
-              --ddd-theme-accent,
-              var(--ddd-theme-bgContrast, var(--ddd-theme-default-white))
-            )
-          );
+          --component-background-color: var(--simple-cta-ink);
         }
         :host([light]:not([appearance]):focus-within),
         :host([light]:not([appearance])) a:hover,
         :host([light]:not([appearance])) a:active {
-          --component-color: var(
-            --lowContrast-override,
-            var(--ddd-theme-accent, var(--ddd-theme-bgContrast, white))
-          );
+          --component-color: var(--simple-cta-ink);
           --component-border-color: var(--component-color);
-          --component-background-color: var(
-            --ddd-theme-primary,
-            var(--ddd-theme-default-link)
-          );
+          --component-background-color: var(--simple-cta-fill);
         }
 
         /* shared vocabulary (DDDVocabulary): appearance as a custom state,
            so the existing light attribute and appearance="outlined" draw
            the same thing */
         :host(:state(appearance-outlined)) {
-          --component-color: var(
-            --ddd-theme-primary,
-            var(--ddd-theme-default-link)
-          );
+          --component-color: var(--simple-cta-fill);
           --component-border-color: var(--component-color);
-          --component-background-color: var(
-            --lowContrast-override,
-            var(
-              --ddd-theme-accent,
-              var(--ddd-theme-bgContrast, var(--ddd-theme-default-white))
-            )
-          );
+          --component-background-color: var(--simple-cta-ink);
         }
         :host(:state(appearance-outlined):focus-within),
         :host(:state(appearance-outlined)) a:hover,
         :host(:state(appearance-outlined)) a:active {
-          --component-color: var(
-            --lowContrast-override,
-            var(--ddd-theme-accent, var(--ddd-theme-bgContrast, white))
-          );
+          --component-color: var(--simple-cta-ink);
           --component-border-color: var(--component-color);
-          --component-background-color: var(
-            --ddd-theme-primary,
-            var(--ddd-theme-default-link)
-          );
+          --component-background-color: var(--simple-cta-fill);
         }
 
         /* tonal: a soft fill of the button color */
@@ -152,15 +141,19 @@ class SimpleCta extends DDDVocabulary(
           --component-border-color: transparent;
           --component-background-color: color-mix(
             in srgb,
-            var(--ddd-theme-primary, var(--ddd-theme-default-link)) 16%,
+            var(--simple-cta-fill) 16%,
             transparent
           );
         }
-        /* plain: text only */
+        /* plain: text only, in the palette link colour when there is one
+          (it keeps 4.5:1 on light and dark pages) */
         :host(:state(appearance-plain)) {
-          --component-color: light-dark(
-            var(--ddd-theme-default-link),
-            var(--ddd-theme-default-linkLight)
+          --component-color: var(
+            --simple-cta-palette-link,
+            light-dark(
+              var(--ddd-theme-default-link),
+              var(--ddd-theme-default-linkLight)
+            )
           );
           --component-border-color: transparent;
           --component-background-color: transparent;
@@ -176,7 +169,7 @@ class SimpleCta extends DDDVocabulary(
           --component-border-color: transparent;
           --component-background-color: color-mix(
             in srgb,
-            var(--ddd-theme-primary, var(--ddd-theme-default-link)) 28%,
+            var(--simple-cta-fill) 28%,
             transparent
           );
         }

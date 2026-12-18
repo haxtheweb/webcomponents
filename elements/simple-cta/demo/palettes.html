@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes"
+    />
+    <title>SimpleCta: every palette</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import "@haxtheweb/d-d-d/d-d-d.js";
+      import { DDDPaletteRegistry } from "@haxtheweb/d-d-d/lib/DDDPaletteRegistry.js";
+      import "@haxtheweb/simple-icon/lib/simple-icons.js";
+      import "../simple-cta.js";
+
+      // one row per palette, each on a light and a dark page, with every
+      // appearance side by side. "No palette" first shows what a site with
+      // no palette keeps drawing.
+      const rows = globalThis.document.getElementById("rows");
+      const doc = globalThis.document;
+      function cta(text, attrs) {
+        const el = doc.createElement("simple-cta");
+        el.textContent = text;
+        el.setAttribute("link", "#");
+        Object.keys(attrs).forEach((name) => {
+          el.setAttribute(name, attrs[name]);
+        });
+        return el;
+      }
+      function surface(scheme) {
+        const div = doc.createElement("div");
+        div.className = "surface " + scheme;
+        div.append(
+          cta("Filled", {}),
+          cta("Outlined", { light: "" }),
+          cta("Tonal", { appearance: "tonal" }),
+          cta("Plain", { appearance: "plain" }),
+          cta("Large hotline", { large: "", hotline: "", "hide-icon": "" }),
+        );
+        return div;
+      }
+      function row(label, value) {
+        const section = doc.createElement("section");
+        section.className = "palette-row";
+        if (value !== null) {
+          section.setAttribute("data-palette", value);
+        }
+        const heading = doc.createElement("h2");
+        heading.textContent = label;
+        const code = doc.createElement("code");
+        code.textContent =
+          value === null ? "no data-palette" : 'data-palette="' + value + '"';
+        heading.append(" ", code);
+        section.append(heading, surface("light"), surface("dark"));
+        return section;
+      }
+      rows.append(row("No palette", null));
+      DDDPaletteRegistry.forEach((palette) => {
+        rows.append(row(palette.label, palette.dataPalette));
+      });
+    </script>
+    <style>
+      html {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        padding: var(--ddd-spacing-6);
+        font-family: var(--ddd-font-primary);
+        background-color: var(--ddd-theme-default-limestoneMaxLight);
+        color: var(--ddd-theme-default-coalyGray);
+      }
+      h1 {
+        font-size: var(--ddd-font-size-l);
+        margin: 0 0 var(--ddd-spacing-2);
+      }
+      .intro {
+        font-size: var(--ddd-font-size-4xs);
+        max-width: 70ch;
+        margin: 0 0 var(--ddd-spacing-6);
+      }
+      #rows {
+        display: grid;
+        gap: var(--ddd-spacing-4);
+      }
+      .palette-row {
+        display: grid;
+        grid-template-columns: minmax(160px, 220px) 1fr 1fr;
+        gap: var(--ddd-spacing-3);
+        align-items: stretch;
+      }
+      .palette-row h2 {
+        font-size: var(--ddd-font-size-4xs);
+        margin: 0;
+        align-self: center;
+      }
+      .palette-row h2 code {
+        display: block;
+        font-family: var(--ddd-font-navigation);
+        font-weight: var(--ddd-font-weight-regular);
+        opacity: 0.8;
+      }
+      .surface {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--ddd-spacing-3);
+        align-items: center;
+        padding: var(--ddd-spacing-4);
+        border-radius: var(--ddd-radius-md);
+      }
+      .surface simple-cta {
+        margin: 0;
+      }
+      .surface.light {
+        color-scheme: only light;
+        background-color: var(--ddd-theme-default-white);
+        border: var(--ddd-border-xs);
+        border-color: var(--ddd-theme-default-limestoneLight);
+      }
+      .surface.dark {
+        color-scheme: only dark;
+        background-color: var(--ddd-theme-default-potentialMidnight);
+        color: var(--ddd-theme-default-white);
+      }
+      @media (max-width: 900px) {
+        body {
+          padding: var(--ddd-spacing-3);
+        }
+        .palette-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>simple-cta on every palette</h1>
+    <p class="intro">
+      Each row sets one palette on a light and a dark page. The button fill
+      is the palette accent and its text is the ink paired with it; a
+      colour picked on the element itself (data-primary or data-accent)
+      still wins, as the last row shows.
+    </p>
+    <div id="rows"></div>
+    <h2 class="intro">A colour picked on the element wins over the palette</h2>
+    <section class="palette-row" data-palette="0">
+      <h2>Wisdom Walk Green <code>with data-primary="7"</code></h2>
+      <div class="surface light">
+        <simple-cta link="#" data-primary="7">Picked primary</simple-cta>
+        <simple-cta link="#" data-primary="7" light>Picked, outlined</simple-cta>
+      </div>
+      <div class="surface dark">
+        <simple-cta link="#" data-primary="7">Picked primary</simple-cta>
+        <simple-cta link="#" data-primary="7" light>Picked, outlined</simple-cta>
+      </div>
+    </section>
+  </body>
+</html>

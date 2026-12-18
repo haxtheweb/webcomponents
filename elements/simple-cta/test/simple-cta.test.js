@@ -539,3 +539,49 @@ describe("simple-cta shared vocabulary", () => {
     expect(btn(short).width < 120).to.equal(true);
   });
 });
+
+describe("simple-cta palette", () => {
+  // read a color the way the browser paints it, so palette tokens and
+  // fallbacks compare as plain rgb() strings
+  const paint = (host, prop) => {
+    const probe = globalThis.document.createElement("span");
+    probe.style.color = `var(${prop})`;
+    host.appendChild(probe);
+    const value = getComputedStyle(probe).color;
+    probe.remove();
+    return value;
+  };
+  const fill = (cta) =>
+    getComputedStyle(cta.shadowRoot.querySelector(".btn")).backgroundColor;
+
+  it("fills with the palette accent and its paired ink", async () => {
+    const box = await fixture(
+      html`<div data-palette="1"><simple-cta label="Go"></simple-cta></div>`,
+    );
+    const cta = box.querySelector("simple-cta");
+    await cta.updateComplete;
+    expect(fill(cta)).to.equal(paint(box, "--ddd-palette-accent"));
+    expect(
+      getComputedStyle(cta.shadowRoot.querySelector(".btn")).color,
+    ).to.equal(paint(box, "--ddd-palette-accent-ink"));
+  });
+
+  it("keeps a colour picked on the element over the palette", async () => {
+    const box = await fixture(
+      html`<div data-palette="1">
+        <simple-cta label="Go" data-primary="7"></simple-cta>
+      </div>`,
+    );
+    const cta = box.querySelector("simple-cta");
+    await cta.updateComplete;
+    expect(fill(cta)).to.not.equal(paint(box, "--ddd-palette-accent"));
+    expect(fill(cta)).to.equal(paint(cta, "--ddd-theme-primary"));
+  });
+
+  it("draws what it always did with no palette", async () => {
+    const cta = await fixture(html`<simple-cta label="Go"></simple-cta>`);
+    expect(fill(cta)).to.equal(
+      paint(cta, "--ddd-theme-primary, var(--ddd-theme-default-link)"),
+    );
+  });
+});
