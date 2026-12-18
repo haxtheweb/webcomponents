@@ -14,6 +14,15 @@ import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { applyFromStore } from "../../core/utils/storeApply.js";
 import "../../core/micros/haxcms-in-place.js";
+import {
+  FRAMING_SIZES,
+  FRAMING_FULL_WIDTHS,
+  parseFraming,
+  framingSource,
+  framingFullUrl,
+  framingCutUrl,
+  framingCutWidths,
+} from "@haxtheweb/d-d-d/lib/ImageFraming.js";
 
 export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
   static get tag() {
@@ -32,6 +41,10 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
       ? "av:pause-circle-outline"
       : "av:play-circle-outline";
     this.description = "";
+    // how the page image is framed at each screen size (the page's
+    // metadata.imageFraming; haxtheweb/issues#2976)
+    this.framing = "";
+    this._cutsFailed = false;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -67,8 +80,13 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
           let activeItem = _mobx_val_0;
           if (activeItem && activeItem.metadata && activeItem.metadata.image) {
             this.mediaSource = activeItem.metadata.image;
+            this.framing =
+              typeof activeItem.metadata.imageFraming === "string"
+                ? activeItem.metadata.imageFraming
+                : "";
           } else {
             this.mediaSource = "";
+            this.framing = "";
           }
         });
       }),
@@ -106,8 +124,15 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
       canPlay: { type: Boolean, attribute: "can-play" },
       icon: { type: String },
       description: { type: String },
+      /**
+       * How the image is framed at each screen size, custom sizes only:
+       * JSON of { sm|md|lg|xl: { x, y, w, h } } (see d-d-d ImageFraming.js);
+       * read from the active page's metadata.imageFraming
+       */
+      framing: { type: String },
       _activeId: { type: String, attribute: false },
       _draftImage: { type: String, attribute: false },
+      _cutsFailed: { type: Boolean, state: true },
     };
   }
 
@@ -124,6 +149,10 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
           height: var(--media-banner-height, 540px);
           width: 100%;
           z-index: 1;
+          overflow: hidden;
+        }
+        picture {
+          display: contents;
         }
         .media-banner::before {
           position: absolute;
@@ -245,6 +274,88 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
     ];
   }
 
+  /**
+   * Cuts made by the server for the framed image, when there can be any: a
+   * still image under files/ framed by hand, no unsaved pick showing, and
+   * none of them failed to load
+   */
+  _useCuts(custom) {
+    return (
+      !this._draftImage &&
+      !this._cutsFailed &&
+      Object.keys(custom).length > 0 &&
+      !!framingSource(this.mediaSource)
+    );
+  }
+
+  _imgError() {
+    // a cut that isn't there (an old static copy, a file added by hand):
+    // show the original and frame it with CSS instead
+    if (!this._cutsFailed && this.shadowRoot.querySelector("picture")) {
+      this._cutsFailed = true;
+    }
+  }
+
+  /**
+   * CSS that shows custom framings without cuts (a photo the server can't
+   * cut, or cuts that are missing): per screen size, the image is scaled and
+   * moved so the framed part fills the banner
+   */
+  _framingCss(custom) {
+    const rule = (r) =>
+      `img.photo { width: calc(100% / ${r.w}); height: calc(100% / ${r.h}); left: calc(-100% * ${r.x} / ${r.w}); top: calc(-100% * ${r.y} / ${r.h}); object-position: 50% 50%; }`;
+    return FRAMING_SIZES.filter((size) => custom[size.id])
+      .map((size) => `@media ${size.media} { ${rule(custom[size.id])} }`)
+      .join("\n");
+  }
+
+  _renderImage() {
+    // an unsaved pick has no framing yet
+    const custom = this._draftImage ? {} : parseFraming(this.framing);
+    const src = this._draftImage || this.mediaSource;
+    if (this._useCuts(custom)) {
+      const fullSet = FRAMING_FULL_WIDTHS.map(
+        (w) => `${framingFullUrl(this.mediaSource, w)} ${w}w`,
+      ).join(", ");
+      return html`<picture>
+        ${FRAMING_SIZES.filter((size) => custom[size.id]).map(
+          (size) =>
+            html`<source
+              media="${size.media}"
+              srcset="
+                ${framingCutWidths(size.id)
+                  .map(
+                    (w) =>
+                      `${framingCutUrl(this.mediaSource, size.id, custom[size.id], w)} ${w}w`,
+                  )
+                  .join(", ")}
+              "
+              sizes="100vw"
+            />`,
+        )}
+        <img
+          class="photo"
+          crossorigin="anonymous"
+          src="${src}"
+          srcset="${fullSet}"
+          sizes="100vw"
+          alt=""
+          fetchpriority="high"
+          @error="${this._imgError}"
+        />
+      </picture>`;
+    }
+    // set as a property: Lit doesn't bind inside style text
+    return html`<style .textContent="${this._framingCss(custom)}"></style
+      ><img
+        class="photo"
+        crossorigin="anonymous"
+        src="${src}"
+        alt=""
+        fetchpriority="high"
+      />`;
+  }
+
   setMediaType() {
     this.fileExt = this.mediaSource.split(".").pop();
     if (["mp4", "webm", "ogg"].includes(this.fileExt)) {
@@ -290,12 +401,8 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
                 inset
                 address="${this._activeId ? `page:image:${this._activeId}` : ""}"
                 .value="${this.mediaSource}"
-                ><img
-                  crossorigin="anonymous"
-                  src="${this._draftImage || this.mediaSource}"
-                  alt=""
-                  fetchpriority="high"
-              /></haxcms-in-place>
+                >${this._renderImage()}</haxcms-in-place
+              >
               ${
                 this.fileExt === "gif"
                   ? html`<div class="content">
@@ -360,6 +467,13 @@ export class SiteActiveMediaBanner extends I18NMixin(DDDSuper(LitElement)) {
     changedProperties.forEach((oldValue, propName) => {
       if (propName == "mediaSource") {
         this.setMediaType();
+      }
+      // a new image or framing gets another try at its cuts
+      if (
+        (propName === "mediaSource" || propName === "framing") &&
+        this._cutsFailed
+      ) {
+        this._cutsFailed = false;
       }
     });
   }

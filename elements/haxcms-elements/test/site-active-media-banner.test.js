@@ -3,6 +3,30 @@
 import { fixture, expect, html } from "@open-wc/testing";
 import { emulateMedia } from "@web/test-runner-commands";
 import { SiteActiveMediaBanner } from "../lib/ui-components/active-item/site-active-media-banner.js";
+import {
+  framingCutUrl,
+  framingFullUrl,
+} from "@haxtheweb/d-d-d/lib/ImageFraming.js";
+import {
+  MEDIA_BANNER_SHAPES,
+  mediaBannerFrames,
+} from "../lib/core/utils/media-banner-framing.js";
+
+const RECT = { x: 0.12, y: 0, w: 0.763, h: 1 };
+
+async function imageBanner(source, framing, keepCuts = false) {
+  const el = await fixture(
+    html`<site-active-media-banner></site-active-media-banner>`,
+  );
+  // the cuts aren't served here; keep them in place to look at them
+  if (keepCuts) el._imgError = () => {};
+  await el.updateComplete;
+  el.mediaSource = source;
+  el.framing = framing;
+  await el.updateComplete;
+  await el.updateComplete;
+  return el;
+}
 
 async function videoBanner() {
   const el = await fixture(
@@ -104,5 +128,88 @@ describe("site-active-media-banner", () => {
     await el.updateComplete;
     expect(el.mediaType).to.equal("");
     expect(el.shadowRoot.querySelector(".media-control")).to.not.exist;
+  });
+
+  describe("page image framing (haxtheweb/issues#2976)", () => {
+    it("serves a framed image from the cuts, one source per framed size", async () => {
+      const el = await imageBanner(
+        "files/hero.jpg",
+        JSON.stringify({ sm: RECT }),
+        true,
+      );
+      const picture = el.shadowRoot.querySelector("picture");
+      expect(picture).to.exist;
+      const sources = picture.querySelectorAll("source");
+      expect(sources.length).to.equal(1);
+      expect(sources[0].getAttribute("media")).to.equal("(max-width: 599px)");
+      expect(sources[0].getAttribute("srcset")).to.contain(
+        `${framingCutUrl("files/hero.jpg", "sm", RECT, 600)} 600w`,
+      );
+      const img = picture.querySelector("img.photo");
+      expect(img.getAttribute("src")).to.equal("files/hero.jpg");
+      expect(img.getAttribute("srcset")).to.contain(
+        `${framingFullUrl("files/hero.jpg", 1920)} 1920w`,
+      );
+      expect(img.getAttribute("alt")).to.equal("");
+    });
+
+    it("shows an unframed image as before", async () => {
+      const el = await imageBanner("files/hero.jpg", "");
+      expect(el.shadowRoot.querySelector("picture")).to.not.exist;
+      const img = el.shadowRoot.querySelector("img.photo");
+      expect(img.getAttribute("src")).to.equal("files/hero.jpg");
+      expect(img.hasAttribute("srcset")).to.equal(false);
+    });
+
+    it("frames with CSS when the server can't cut the image", async () => {
+      // a name with a space is not cut; the framing still applies
+      const el = await imageBanner(
+        "files/My Photo.jpg",
+        JSON.stringify({ sm: RECT }),
+      );
+      expect(el.shadowRoot.querySelector("picture")).to.not.exist;
+      const style = el.shadowRoot.querySelector(".media-banner style");
+      expect(style.textContent).to.contain("@media (max-width: 599px)");
+      expect(style.textContent).to.contain("calc(100% / 0.763)");
+    });
+
+    it("falls back to CSS framing when a cut fails to load", async () => {
+      const el = await imageBanner(
+        "files/hero.jpg",
+        JSON.stringify({ sm: RECT }),
+      );
+      el.shadowRoot
+        .querySelector("picture img")
+        .dispatchEvent(new Event("error"));
+      await el.updateComplete;
+      expect(el.shadowRoot.querySelector("picture")).to.not.exist;
+      expect(
+        el.shadowRoot.querySelector(".media-banner style").textContent,
+      ).to.contain("calc(100% / 0.763)");
+    });
+
+    it("ignores the framing while an unsaved pick shows", async () => {
+      const el = await imageBanner(
+        "files/hero.jpg",
+        JSON.stringify({ sm: RECT }),
+        true,
+      );
+      el._draftImage = "files/other.jpg";
+      await el.updateComplete;
+      expect(el.shadowRoot.querySelector("picture")).to.not.exist;
+      expect(
+        el.shadowRoot.querySelector("img.photo").getAttribute("src"),
+      ).to.equal("files/other.jpg");
+    });
+
+    it("names a banner shape for every DDD screen size", () => {
+      const frames = mediaBannerFrames();
+      expect(frames.map((f) => f.id)).to.deep.equal(["sm", "md", "lg", "xl"]);
+      frames.forEach((f) => {
+        expect(f.width).to.equal(MEDIA_BANNER_SHAPES[f.id].width);
+        expect(f.height).to.equal(MEDIA_BANNER_SHAPES[f.id].height);
+        expect(f.media).to.be.a("string");
+      });
+    });
   });
 });

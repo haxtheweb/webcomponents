@@ -157,4 +157,22 @@ describe("simple-fields-image-framing", () => {
     ).to.equal("Frame photo");
     await expect(el).shadowDom.to.be.accessible();
   });
+
+  it("frames for the shapes an element names with framingShapes()", async () => {
+    const el = await fixture(
+      html`<simple-fields-image-framing
+        .src="${PHOTO}"
+      ></simple-fields-image-framing>`,
+    );
+    const shapes = [
+      { id: "sm", label: "Phone", width: 390, height: 360 },
+      { id: "md", label: "Tablet", width: 768, height: 400 },
+    ];
+    // what HAX is editing: a page-break framing a banner it doesn't draw
+    el._element = () => ({
+      framingShapes: () => shapes,
+      framingFrames: () => [],
+    });
+    expect(el._frames()).to.equal(shapes);
+  });
 });

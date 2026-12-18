@@ -185,6 +185,18 @@
       }
     },
     {
+      "name": "image-framing",
+      "property": "imageFraming",
+      "type": "null",
+      "default": "null",
+      "description": "How the page's media is framed at each screen size where a theme shows it as a banner (site-active-media-banner), custom sizes only: JSON of { sm|md|lg|xl: { x, y, w, h } } (haxtheweb/issues#2976)",
+      "hax": {
+        "title": "Banner framing",
+        "input": "image-framing",
+        "options": null
+      }
+    },
+    {
       "name": "parent",
       "property": "parent",
       "type": "string",
@@ -494,6 +506,13 @@
           "noVoiceRecord": true
         },
         {
+          "property": "imageFraming",
+          "title": "Banner framing",
+          "description": "How the media sits in the theme's banner at each screen size, in themes that show it as a banner.",
+          "inputMethod": "image-framing",
+          "sourceProperty": "image"
+        },
+        {
           "property": "hideTitle",
           "title": "Hide page title",
           "description": "The page title shows by default. Hide it when the page starts with its own heading, such as a hero.",
@@ -583,7 +602,7 @@
       }
     ]
   },
-  "surfaceHash": "8b9210b61f35",
+  "surfaceHash": "c000fadd40d4",
   "walkthroughs": [],
   "videos": [],
   "motion": {
