@@ -949,18 +949,19 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   _syncUrlNameParam() {
-    // `name=` describes the open dialog. The site name field reports the
-    // value it renders with while the dialog is still closed, and that must
-    // not clear a deep link's ?name= before openModal reads it.
-    if (!this.open) {
-      return;
-    }
     const current = this._sanitizeNameForUrl(this.siteName);
     const defaultName = this._sanitizeNameForUrl(this.__defaultSiteName);
 
     // Keep the on-screen value sanitized as well.
     if (current !== this.siteName) {
       this.siteName = current;
+    }
+
+    // `name=` describes the open dialog. The site name field reports the
+    // value it renders with while the dialog is still closed, and that must
+    // not clear a deep link's ?name= before openModal reads it.
+    if (!this.open) {
+      return;
     }
 
     // Only write `name=` when the user has changed it away from the default.
