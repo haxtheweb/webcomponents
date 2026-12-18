@@ -37,6 +37,9 @@ const UNCHANGED_PAYLOAD = {
   logo: "files/leaf.png",
   domain: "https://example.edu/bio",
   sameAs: [],
+  // added with keywords and MCP listing (haxtheweb/issues#3550); empty by default
+  keywords: [],
+  mcp: [],
   lang: "en",
   gaID: "",
   private: false,
@@ -146,6 +149,40 @@ describe("haxcms-seo-admin-dialog save payload", () => {
     setTimeout(() => el.save());
     const e = await oneEvent(globalThis, "haxcms-save-seo-data");
     expect(e.detail.sameAs).to.deep.equal(m.metadata.site.sameAs);
+  });
+
+  it("loads keywords comma separated and MCP servers one per line, and sends lists back (#3550)", async () => {
+    const el = document.createElement("haxcms-seo-admin-dialog");
+    el.inShell = true;
+    const m = manifest();
+    m.metadata.site.keywords = ["HAX", "web components"];
+    m.metadata.site.mcp = ["https://mcp.hax.cloud/mcp"];
+    el.refreshFromManifest(m);
+    expect(el.values["manifest-metadata-site-keywords"]).to.equal(
+      "HAX, web components",
+    );
+    expect(el.values["manifest-metadata-site-mcp"]).to.equal(
+      "https://mcp.hax.cloud/mcp",
+    );
+    el._setValue(
+      "manifest-metadata-site-keywords",
+      "HAX,  web components ,, open education",
+    );
+    el._setValue(
+      "manifest-metadata-site-mcp",
+      "https://mcp.hax.cloud/mcp\n\n  https://b.example/mcp  ",
+    );
+    setTimeout(() => el.save());
+    const e = await oneEvent(globalThis, "haxcms-save-seo-data");
+    expect(e.detail.keywords).to.deep.equal([
+      "HAX",
+      "web components",
+      "open education",
+    ]);
+    expect(e.detail.mcp).to.deep.equal([
+      "https://mcp.hax.cloud/mcp",
+      "https://b.example/mcp",
+    ]);
   });
 
   it("will not save before settings load, like the old disabled Save", () => {
