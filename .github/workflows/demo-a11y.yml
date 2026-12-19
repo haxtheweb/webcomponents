@@ -1,0 +1,61 @@
+name: demo-a11y
+
+# Blocking for the elements a pull request touches: every page under an
+# element's demo/ passes axe-core's WCAG 2.2 A and AA rules (target size
+# included; color contrast is the contrast workflow's), in light and dark.
+#
+# For every element folder the pull request changes, the repo's
+# web-dev-server config serves every page under elements/<name>/demo/
+# (demo/index.html and each other standalone page) locally (never a live
+# site) and scripts/demo-a11y-check.mjs runs axe on it in Chromium with
+# prefers-reduced-motion: reduce, once light and once dark. Only a failure
+# missing from scripts/demo-a11y.baseline.json fails the job; baselined ones
+# are listed in the job summary. The baseline only shrinks: the first step
+# fails if this pull request adds entries to it. See CONTRIBUTING.md, "Demo
+# accessibility check".
+#
+# Runs on pull_request (not pull_request_target): no secrets, read-only token.
+on:
+  # No branch filter: stacked PRs (base is another feature branch) must run too.
+  pull_request:
+    paths:
+      - "elements/**"
+      - "scripts/demo-a11y*"
+      - "scripts/lib/contrast.mjs"
+      - "scripts/lib/demo-runner.mjs"
+      - "web-dev-server.config.mjs"
+      - ".github/workflows/demo-a11y.yml"
+      - ".github/actions/setup-playwright/**"
+permissions:
+  contents: read
+jobs:
+  demo-a11y:
+    name: Demo pages, WCAG 2.2 A and AA (light and dark)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # the PR merge commit with its base as first parent, so HEAD^1..HEAD is
+      # exactly this pull request's change
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Baseline only shrinks
+        run: node scripts/demo-a11y-check.mjs --check-baseline HEAD^1
+      - name: Install Playwright Chromium
+        # the local path, not the $/ self-repository form: $/ downloads the
+        # whole repo as an action archive, and that extraction fails here
+        uses: ./.github/actions/setup-playwright # zizmor: ignore[self-repository]
+        timeout-minutes: 12
+        with:
+          fonts: "true"
+      - name: WCAG 2.2 A and AA on demo pages of changed elements
+        run: node scripts/demo-a11y-check.mjs --base HEAD^1

@@ -9,13 +9,17 @@
  * mode and target, and a pull request may remove entries but never add them.
  *
  * How: the repo's web-dev-server config (web-dev-server.config.mjs) serves the
- * repo locally, never a live site. Each element's demo/index.html is opened in
- * Chromium (Playwright) with prefers-color-scheme light, then dark, reduced
+ * repo locally, never a live site. Every page under each element's demo/
+ * (demo/index.html and each other standalone page, demo-runner demoPages;
+ * results keyed by demo id) is opened in Chromium (Playwright) with prefers-color-scheme light, then dark, reduced
  * motion, and every request that leaves the local server aborted, so the
  * result is the same offline, locally and in CI. Animations are ended and the
  * layout must stop changing before measuring (scripts/lib/demo-runner.mjs
  * waitForSettledRender), so the result does not depend on how fast the
- * runner is. axe-core then runs only the color-contrast rule over the page,
+ * runner is. A page that paints no background gets the Canvas color the
+ * browser shows there (demo-runner { canvas: true }), so dark mode text is
+ * not measured against an assumed white. axe-core then runs only the
+ * color-contrast rule over the page,
  * shadow DOM included.
  *
  * Palettes: a HAXcms theme can be given any DDD palette (site settings set
@@ -79,7 +83,8 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { changedFiles, changedFolders } from "./lib/i18n-layout.mjs";
 import {
-  demoElements as listDemoElements,
+  demoFolder,
+  demoPages,
   launchChromium,
   openDemo,
   runPool,
@@ -233,8 +238,11 @@ function writeBaseline(elements, system = null) {
   fs.writeFileSync(BASELINE, JSON.stringify(data, null, 2) + "\n");
 }
 
-/** element folders that have a demo page */
-const demoElements = () => listDemoElements(root);
+/**
+ * every demo page: each element's demo/index.html (its folder name) and the
+ * other standalone pages under its demo/ ("<folder>/<page>.html")
+ */
+const demoElements = () => demoPages(root);
 
 /** the element's own source files (folder root and lib/), as text */
 function ownSources(element) {
@@ -342,15 +350,19 @@ const PALETTES = DDDPaletteRegistry.map((p) => ({
 
 function selectElements(all) {
   if (DESIGN_SYSTEM) {
-    // HAX blocks, and the site themes whose chrome takes a design system
+    // HAX blocks, and the site themes whose chrome takes a design system;
+    // their demo/index.html only (a bridge recolors the block, not the page)
     return selectBlocks(
-      all.filter((e) => isHaxBlock(root, e) || isDesignSystemTheme(e)),
+      all.filter(
+        (e) =>
+          e === demoFolder(e) && (isHaxBlock(root, e) || isDesignSystemTheme(e)),
+      ),
     );
   }
   if (ELEMENTS) {
     const want = new Set(ELEMENTS.split(",").map((t) => t.trim()));
     return {
-      picked: all.filter((e) => want.has(e)),
+      picked: all.filter((e) => want.has(e) || want.has(demoFolder(e))),
       why: `--elements (${want.size})`,
     };
   }
@@ -364,7 +376,7 @@ function selectElements(all) {
   }
   const folders = changedFolders(files);
   return {
-    picked: all.filter((e) => folders.has(e)),
+    picked: all.filter((e) => folders.has(demoFolder(e))),
     why: `element folders changed vs ${base || "local changes"}: ${[...folders].sort().join(", ") || "none"}`,
   };
 }
@@ -593,6 +605,7 @@ async function auditDemo(
     // measured at rest: animations ended, late renders landed
     const page = await openDemo(context, origin, element, PAGE_TIMEOUT, {
       settled: true,
+      canvas: true,
     });
     if (system) {
       const active = await page.evaluate(activateDesignSystemInPage, {

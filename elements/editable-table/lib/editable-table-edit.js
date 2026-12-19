@@ -299,11 +299,17 @@ class EditableTableEdit extends I18NMixin(editBehaviors(DDD)) {
           margin-inline-end: var(--ddd-spacing-6);
           --rich-text-editor-min-height: 12px;
         }
-        rich-text-editor:hover,
+        rich-text-editor:hover {
+          border: none !important;
+          outline: none !important;
+        }
+        /* the cell or caption being typed in shows the DDD focus ring,
+           which holds 3:1 in light, dark and forced colors (WCAG 2.4.7) */
         rich-text-editor:focus,
         rich-text-editor:focus-within {
           border: none !important;
-          outline: none !important;
+          outline: var(--ddd-focus-ring, 2px solid currentColor) !important;
+          outline-offset: calc(-1 * var(--ddd-focus-offset, 2px));
         }
         td .icon-container {
           position: absolute;

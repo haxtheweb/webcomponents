@@ -20,7 +20,7 @@ The `haxtheweb/webcomponents` monorepo is committed to ensuring that all web com
 ### Automated Testing
 - **444 test files** run axe-based accessibility assertions against WCAG 2.2 A and AA, target size (2.5.8) included, in CI via `yarn test:all`; a violation fails the pull request (`scripts/test-setup/axe-run-queue.js` turns on axe's `target-size` rule, which axe leaves off by default)
 - **Every HAX block** (as HAX inserts it) is checked on one page against WCAG 2.2 A and AA, contrast and target size included, in light and dark mode (`yarn test:all-blocks-a11y`)
-- **Element demos** are checked for color contrast in light and dark mode, forced colors, focus visibility, 320px reflow, target size (WCAG 2.5.8), dark mode and reduced motion on every pull request that changes them; known failures sit in shrink-only baselines
+- **Every element demo page** (each element's `demo/index.html` and every other standalone page under its `demo/`) is checked against all of axe's WCAG 2.2 A and AA rules, and for color contrast in light and dark mode, forced colors, focus visibility, 320px reflow, target size (WCAG 2.5.8), dark mode and reduced motion, on every pull request that changes it, and all of them every week (`demo-gates-weekly`); known failures sit in shrink-only baselines
 - The component gallery is audited against WCAG 2.2 A and AA on desktop and phone
 
 ### Audits behind the 2.2 claim
@@ -73,7 +73,7 @@ We are honest about areas where accessibility can be improved:
 
 ## Verification
 
-- **CI Testing:** All PRs run `yarn test:all` (axe, WCAG 2.2 A and AA) and the `all-blocks-a11y` check
+- **CI Testing:** All PRs run `yarn test:all` (axe, WCAG 2.2 A and AA), the `all-blocks-a11y` check and the element demo checks (`demo-a11y`, `contrast`, `a11y-modes`, `dark-motion`) on every demo page they change; `demo-gates-weekly` runs the demo checks on every demo page each week
 - **Manual Testing:** Recommended with screen readers (NVDA, VoiceOver) and keyboard-only navigation
 - **Component Gallery:** Live demos at the component gallery demonstrate accessible patterns
 
