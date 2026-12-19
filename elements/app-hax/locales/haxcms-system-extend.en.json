@@ -35,6 +35,8 @@
   "requiredHelp": "HAX needs this plugin; it cannot be turned off.",
   "locked": "Kept on",
   "lockedHelp": "This deployment keeps this plugin on.",
+  "onEverywhere": "On for every site",
+  "onEverywhereHelp": "This HAXcms turns it on for every site, so only a system administrator can turn it off.",
   "blocked": "Blocked",
   "blockedHelp": "This deployment does not allow this plugin.",
   "missing": "Needs {list}, which is not installed",

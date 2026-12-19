@@ -20,6 +20,15 @@
  * Save opens a review listing every change; confirming runs the calls in
  * order (turn off dependents before what they need, turn on what is needed
  * first), shows each one's result and reloads the registry.
+ *
+ * With scope="site" the same screen is Site Settings › Plugins
+ * (haxtheweb/issues#3506): `api` is the site adapter
+ * (haxcms-elements utils/haxcms-site-plugins-api.js), so every call reaches
+ * that site's plugin routes and a change is for that site only. What the
+ * host decides stays the host's: a plugin on for every site shows as on and
+ * can't be turned off here, blocked plugins and hidden helpers are left out
+ * of the list (a helper is still named where something requires it), and
+ * there is no "every site" choice.
  */
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -58,6 +67,10 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       ...super.properties,
       /** which panel of the Extend group: plugins or suppliers */
       view: { type: String, reflect: true },
+      /** whose plugins: the system's (System settings) or one site's (Site settings) */
+      scope: { type: String, reflect: true },
+      /** the backend to call; AppHaxAPI when unset. Site settings passes the site adapter */
+      api: { attribute: false },
       items: { state: true },
       loading: { state: true },
       loadError: { state: true },
@@ -84,6 +97,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   constructor() {
     super();
     this.view = "plugins";
+    this.scope = "system";
+    this.api = null;
     this.items = [];
     this.loading = false;
     this.loadError = "";
@@ -146,6 +161,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       requiredHelp: "HAX needs this plugin; it cannot be turned off.",
       locked: "Kept on",
       lockedHelp: "This deployment keeps this plugin on.",
+      onEverywhere: "On for every site",
+      onEverywhereHelp:
+        "This HAXcms turns it on for every site, so only a system administrator can turn it off.",
       blocked: "Blocked",
       blockedHelp: "This deployment does not allow this plugin.",
       missing: "Needs {list}, which is not installed",
@@ -651,6 +669,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
    * ---------------------------------------------------------------- */
 
   _backendApi() {
+    if (this.api) {
+      return this.api;
+    }
     if (
       globalThis.AppHaxAPI &&
       typeof globalThis.AppHaxAPI.requestAvailability === "function"
@@ -812,8 +833,13 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this._writeAddress();
   }
 
+  /** a site's plugins live inside the Site settings dialog, which owns the address */
+  get _ownsAddress() {
+    return this.scope !== "site";
+  }
+
   _readAddress() {
-    if (!globalThis.location) {
+    if (!globalThis.location || !this._ownsAddress) {
       return;
     }
     const params = new URLSearchParams(globalThis.location.search);
@@ -832,7 +858,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   }
 
   _writeAddress() {
-    if (!globalThis.location || !globalThis.history) {
+    if (!globalThis.location || !globalThis.history || !this._ownsAddress) {
       return;
     }
     const url = new URL(globalThis.location.href);
@@ -963,6 +989,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
    */
   _lock(p) {
     const on = this._isOn(p.id);
+    if (this._onEverywhere(p)) {
+      return { reason: this.t.onEverywhereHelp, tone: "lock" };
+    }
     if (p.required) {
       return { reason: this.t.requiredHelp, tone: "lock" };
     }
@@ -1212,8 +1241,21 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     return p && Array.isArray(p.enableOptions) ? p.enableOptions : [];
   }
 
+  /** on a site's list, a plugin the system turned on for every site */
+  _onEverywhere(p) {
+    return this.scope === "site" && !!p && p.scope === "system";
+  }
+
+  /** a site's list leaves out blocked plugins and hidden helpers (spec/03) */
+  _listed(p) {
+    return this.scope !== "site" || (!p.blocked && p.hidden !== true);
+  }
+
   /** whether the plugin does its work site by site (spec/03, Every site) */
   _offersEverySite(id) {
+    if (this.scope === "site") {
+      return false;
+    }
     const p = this._byId()[id];
     return !!(p && p.everySite === true);
   }
@@ -1438,7 +1480,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   }
 
   _views() {
-    const items = this.items || [];
+    const items = (this.items || []).filter((p) => this._listed(p));
     return [
       { id: "all", label: this.t.all, count: items.length },
       {
@@ -1462,6 +1504,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   _visible() {
     const q = (this._search || "").trim().toLowerCase();
     return (this.items || []).filter((p) => {
+      if (!this._listed(p)) {
+        return false;
+      }
       if (this._filter === "on" && !this._isOn(p.id)) {
         return false;
       }
@@ -1481,7 +1526,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   }
 
   _renderTools() {
-    const items = this.items || [];
+    const items = (this.items || []).filter((p) => this._listed(p));
     const on = items.filter((p) => this._isOn(p.id)).length;
     return html`
       <div class="tools">
@@ -1697,7 +1742,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       () => title,
     );
     const badges = [];
-    if (p.required) {
+    if (this._onEverywhere(p)) {
+      badges.push(this.t.onEverywhere);
+    } else if (p.required) {
       badges.push(this.t.required);
     } else if (p.locked) {
       badges.push(this.t.locked);
@@ -2154,7 +2201,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         </button>
       </div>`;
     }
-    if (!this.items.length) {
+    if (!this.items.filter((p) => this._listed(p)).length) {
       return html`<p class="hax-ui-empty">${this.t.noPlugins}</p>`;
     }
     const visible = this._visible();
@@ -2450,6 +2497,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     if (open && this._configurable(open)) {
       return html`<haxcms-system-plugin-page
         .plugin="${open}"
+        .api="${this.api}"
         .query="${this.__pageQuery}"
         @plugin-page-close="${() => this.configure("")}"
         @plugin-page-query="${(e) => this._pageQueryChanged(e)}"

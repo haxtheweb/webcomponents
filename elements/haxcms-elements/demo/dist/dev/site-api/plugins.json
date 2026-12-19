@@ -1,0 +1,364 @@
+{
+  "source": {
+    "repo": "https://github.com/haxtheweb/haxcms-plugins",
+    "commit": "e2b2a84cd681fb3af21e6289466ecd5b89a5568b",
+    "path": "optional-plugins/*/plugin.yaml",
+    "generator": "scripts/demo-site-plugins-fixture.mjs"
+  },
+  "plugins": [
+    {
+      "id": "ccmixter",
+      "title": "ccMixter music",
+      "description": "Search ccMixter for Creative Commons music. No API key needed.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "av:library-music",
+      "tags": [
+        "appstore",
+        "music",
+        "creative-commons"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "dailymotion",
+      "title": "Dailymotion videos",
+      "description": "Search Dailymotion for videos to embed. No API key needed.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "av:play-circle-filled",
+      "tags": [
+        "appstore",
+        "video"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "feeds",
+      "title": "RSS and Atom feeds",
+      "description": "Publishes rss.xml and atom.xml with the newest pages, so readers can follow the site.",
+      "version": "0.1.0",
+      "category": "publishing",
+      "icon": "communication:rss-feed",
+      "tags": [
+        "rss",
+        "atom",
+        "syndication"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "flickr",
+      "title": "Flickr",
+      "description": "Search Flickr from the editor and insert photos, filtered by license. The API key stays on the server.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "image:collections",
+      "tags": [
+        "images",
+        "appstore"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "giphy",
+      "title": "Giphy",
+      "description": "Search Giphy from the editor and insert animated images. The API key stays on the server.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "image:photo-library",
+      "tags": [
+        "gif",
+        "appstore"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "glossary",
+      "title": "Glossary",
+      "description": "Keeps a site glossary and explains each term where it first appears on a page.",
+      "version": "0.1.0",
+      "category": "content",
+      "icon": "icons:book",
+      "tags": [
+        "glossary",
+        "terms",
+        "education"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "google-analytics",
+      "title": "Google Analytics",
+      "description": "Adds Google Analytics to published pages after the visitor consents, using the measurement id set for each site.",
+      "version": "0.1.0",
+      "category": "analytics",
+      "icon": "icons:timeline",
+      "tags": [
+        "analytics",
+        "tracking"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "log",
+      "title": "Log",
+      "description": "Keeps a history of server-side warnings and errors from HAXcms and its plugins, with a screen to page through, delete and export it.",
+      "version": "0.1.0",
+      "category": "administration",
+      "icon": "icons:list",
+      "tags": [
+        "log",
+        "health"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "nasa",
+      "title": "NASA images",
+      "description": "Search NASA's public image library from the editor. No API key needed.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "image:photo-library",
+      "tags": [
+        "appstore",
+        "space",
+        "images"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "network-bar",
+      "title": "HAX network bar",
+      "description": "Puts the HAX network bar at the top of every page, above the site's theme. For sites that are part of the HAX network.",
+      "version": "0.1.0",
+      "category": "navigation",
+      "icon": "hax:hax2022",
+      "tags": [
+        "network",
+        "navigation",
+        "header"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "remix-button",
+      "title": "Remix with HAX button",
+      "description": "Adds a \"Remix with HAX\" button to each page's footer, so visitors can open a copy of the site in HAX when its license allows it.",
+      "version": "0.1.0",
+      "category": "content",
+      "icon": "hax:remix",
+      "tags": [
+        "remix",
+        "lineage",
+        "footer"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": [],
+      "enableOptions": [
+        {
+          "property": "region",
+          "title": "Where the button goes",
+          "description": "The footer region of the site's theme. Most themes have the main footer; some also have a second one.",
+          "inputMethod": "select",
+          "options": {
+            "footerPrimary": "Footer",
+            "footerSecondary": "Second footer"
+          },
+          "default": "footerPrimary",
+          "scopes": [
+            "site"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sketchfab",
+      "title": "Sketchfab models",
+      "description": "Search Sketchfab for 3D models to embed. No API key needed.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "icons:3d-rotation",
+      "tags": [
+        "appstore",
+        "3d",
+        "models"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "unsplash",
+      "title": "Unsplash",
+      "description": "Search Unsplash from the editor and insert open photos. The access key stays on the server.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "image:collections",
+      "tags": [
+        "images",
+        "appstore"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "vimeo",
+      "title": "Vimeo",
+      "description": "Search Vimeo from the editor and insert videos. The access token stays on the server.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "av:play-circle-filled",
+      "tags": [
+        "video",
+        "appstore"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube",
+      "description": "Search YouTube from the editor and insert videos. The API key stays on the server.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "mdi-action:youtube-play",
+      "tags": [
+        "video",
+        "appstore"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": []
+    }
+  ],
+  "settings": {
+    "feeds": [
+      {
+        "property": "limit",
+        "title": "Pages in the feed",
+        "description": "The newest pages by creation date",
+        "inputMethod": "number"
+      },
+      {
+        "property": "fullContent",
+        "title": "Full page content in Atom",
+        "description": "Off: Atom carries the summary only",
+        "inputMethod": "boolean"
+      }
+    ],
+    "flickr": [
+      {
+        "property": "apiKey",
+        "title": "Flickr API key",
+        "description": "Stored on the server; never sent to browsers",
+        "inputMethod": "textfield",
+        "required": true,
+        "x-secret": true
+      }
+    ],
+    "giphy": [
+      {
+        "property": "apiKey",
+        "title": "Giphy API key",
+        "description": "Stored on the server; never sent to browsers",
+        "inputMethod": "textfield",
+        "required": true,
+        "x-secret": true
+      }
+    ],
+    "google-analytics": [
+      {
+        "property": "measurementId",
+        "title": "Google Analytics ID",
+        "description": "Your measurement id (G-XXXXXXXXXX, or a legacy UA-XXXXX-Y). Analytics loads only after visitors consent.",
+        "inputMethod": "textfield",
+        "required": true
+      }
+    ],
+    "log": [
+      {
+        "property": "maxEntries",
+        "title": "Entries to keep",
+        "description": "Oldest entries are dropped beyond this",
+        "inputMethod": "number"
+      },
+      {
+        "property": "level",
+        "title": "Lowest level kept",
+        "description": "Warnings and errors by default; info keeps everything, for watching a local install while you work",
+        "inputMethod": "select",
+        "options": {
+          "info": "Info",
+          "warn": "Warnings",
+          "error": "Errors"
+        }
+      },
+      {
+        "property": "traces",
+        "title": "Record traces",
+        "description": "Keep the trace of every transaction: each hook, the storage scope, the site lock and each file read or written. For a local install or a test deployment while you work; off by default",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "maxTraces",
+        "title": "Traces to keep",
+        "description": "Oldest traces are dropped beyond this",
+        "inputMethod": "number"
+      }
+    ],
+    "unsplash": [
+      {
+        "property": "apiKey",
+        "title": "Unsplash access key",
+        "description": "Stored on the server; never sent to browsers",
+        "inputMethod": "textfield",
+        "required": true,
+        "x-secret": true
+      }
+    ],
+    "vimeo": [
+      {
+        "property": "apiKey",
+        "title": "Vimeo access token",
+        "description": "Stored on the server; never sent to browsers",
+        "inputMethod": "textfield",
+        "required": true,
+        "x-secret": true
+      }
+    ],
+    "youtube": [
+      {
+        "property": "apiKey",
+        "title": "YouTube Data API key",
+        "description": "From the Google Cloud console (YouTube Data API v3). Kept on the server; never sent to browsers.",
+        "inputMethod": "textfield",
+        "x-secret": true,
+        "required": true
+      }
+    ]
+  }
+}

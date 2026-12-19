@@ -152,6 +152,7 @@ const ADMIN_ROUTE_QUERY_PATHS = {
   blocks: "admin-blocks",
   editor: "admin-editor",
   features: "admin-features",
+  plugins: "admin-plugins",
   revisions: "admin-content-revisions",
 };
 
@@ -2885,6 +2886,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       details: "Details",
       editor: "Editor",
       features: "Features",
+      plugins: "Plugins",
       importExport: "Import / Export",
       darkModeToggle: "Dark Mode Toggle",
       soundToggle: "Sound Toggle",
@@ -5986,6 +5988,19 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       context: "admin",
       eventName: "super-daemon-element-method",
       path: "CMS/admin/features",
+    });
+    SuperDaemonInstance.defineOption({
+      title: this.t.adminSection.replace("{section}", () => this.t.plugins),
+      icon: HaxUiAdminIcons.components,
+      tags: ["CMS", "admin", "plugins", "plugin", "extend", "settings"],
+      value: {
+        target: this,
+        method: "_openSitePlugins",
+        args: [true],
+      },
+      context: "admin",
+      eventName: "super-daemon-element-method",
+      path: "CMS/admin/plugins",
     });
     if (store.platformAllows("uploadMedia")) {
       SuperDaemonInstance.defineOption({
@@ -10501,6 +10516,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       case "features":
         this._openPlatformSettings(true, "Features", routeOptions);
         return true;
+      case "plugins":
+        this._openSitePlugins(true, routeOptions);
+        return true;
       default:
         return false;
     }
@@ -12099,6 +12117,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       blocks: "Features › Blocks",
       editor: "Features › Toolbar",
       features: "Features",
+      plugins: "Plugins",
       transfer: "Import / Export",
       about: "About",
       content: content,
@@ -12516,6 +12535,20 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       return;
     }
     this._showSiteAdminShell("files", routeOptions);
+  }
+  /** Site Settings › Plugins (haxtheweb/issues#3506): this site's plugins */
+  _openSitePlugins(_fromSiteSettings = false, routeOptions = {}) {
+    if (!routeOptions.skipUrlUpdate) {
+      this.setAdminPath("plugins", routeOptions.historyMode || "push", false);
+      return;
+    }
+    if (!this._syncAdminRoutePath("plugins", routeOptions)) {
+      return;
+    }
+    if (!routeOptions.silent) {
+      store.playSound("click");
+    }
+    this._showSiteAdminShell("plugins", routeOptions);
   }
   _openViewsAdmin(_fromSiteSettings = false, routeOptions = {}) {
     if (!routeOptions.skipUrlUpdate) {
