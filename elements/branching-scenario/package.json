@@ -13,7 +13,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/branching-scenario"
   },
   "type": "module",
   "main": "branching-scenario.js",

@@ -14,7 +14,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/glossy-portfolio-theme"
   },
   "type": "module",
   "main": "glossy-portfolio-theme.js",

@@ -14,7 +14,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/media-playlist"
   },
   "type": "module",
   "main": "media-playlist.js",

@@ -14,7 +14,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/micro-game-base"
   },
   "type": "module",
   "main": "micro-game-base.js",

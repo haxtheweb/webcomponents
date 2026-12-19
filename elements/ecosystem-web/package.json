@@ -16,7 +16,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/haxtheweb/webcomponents/tree/master/elements/ecosystem-web"
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/ecosystem-web"
   },
   "type": "module",
   "main": "ecosystem-web.js",

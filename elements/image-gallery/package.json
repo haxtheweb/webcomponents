@@ -14,7 +14,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/image-gallery"
   },
   "type": "module",
   "main": "image-gallery.js",

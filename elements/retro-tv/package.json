@@ -16,7 +16,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/retro-tv"
   },
   "type": "module",
   "main": "retro-tv.js",

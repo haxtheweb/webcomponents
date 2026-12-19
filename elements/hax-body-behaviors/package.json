@@ -16,7 +16,8 @@
   "description": "Wire any element up to HAX",
   "repository": {
     "type": "git",
-    "url": "git@github.com:haxtheweb/webcomponents.git"
+    "url": "git+https://github.com/haxtheweb/webcomponents.git",
+    "directory": "elements/hax-body-behaviors"
   },
   "type": "module",
   "main": "hax-body-behaviors.js",
