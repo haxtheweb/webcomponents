@@ -123,6 +123,12 @@ export class HAXCMSSitePluginsAPI {
 
   /** The Extend screen's calls, by the system key each stands in for. */
   async makeCall(key, data = {}) {
+    // the haxcms-elements demo has no site API: a page-lived stand-in with
+    // the real shipped plugin list answers instead
+    if (globalThis.HAXCMSContext === "demo") {
+      const { demoSitePlugins } = await import("./haxcms-demo-site-plugins.js");
+      return demoSitePlugins().makeCall(key, data);
+    }
     const id = data && typeof data.plugin === "string" ? data.plugin : "";
     if (key === "listSystemPlugins") {
       return this._send("", "GET");
