@@ -16,7 +16,9 @@
  * ignores dark mode. Both share the demo runner (scripts/lib/demo-runner.mjs)
  * and the baseline rules (scripts/lib/gate-baseline.mjs).
  *
- * How: each changed element's demo/index.html opens in Chromium with
+ * How: every page under each changed element's demo/ (demo-runner
+ * demoPages: demo/index.html and each other standalone page, keyed by demo
+ * id) opens in Chromium with
  * reducedMotion "reduce", once with colorScheme light and once dark, served
  * locally with every outside request aborted. The element's own tags are the
  * ones whose customElements.define ran from a module in its folder. In the
@@ -47,7 +49,8 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { changedFiles, changedFolders } from "./lib/i18n-layout.mjs";
 import {
-  demoElements,
+  demoFolder,
+  demoPages,
   launchChromium,
   openDemo,
   runPool,
@@ -150,7 +153,7 @@ function selectElements(all) {
   if (wanted) {
     const want = new Set(wanted.split(",").map((t) => t.trim()));
     return {
-      picked: all.filter((e) => want.has(e)),
+      picked: all.filter((e) => want.has(e) || want.has(demoFolder(e))),
       why: `--elements (${want.size})`,
     };
   }
@@ -164,7 +167,7 @@ function selectElements(all) {
   }
   const folders = changedFolders(files);
   return {
-    picked: all.filter((e) => folders.has(e)),
+    picked: all.filter((e) => folders.has(demoFolder(e))),
     why: `element folders changed vs ${base || "local changes"}: ${[...folders].sort().join(", ") || "none"}`,
   };
 }
@@ -207,12 +210,15 @@ async function runDemo(browser, origin, element, mode) {
   try {
     await context.addInitScript(pageInit);
     const page = await openDemo(context, origin, element, PAGE_TIMEOUT);
-    const arg = { folder: element, threshold: MOTION_THRESHOLD_MS };
+    const arg = { folder: demoFolder(element), threshold: MOTION_THRESHOLD_MS };
     // colors are read before any hover or focus, so both schemes compare
     // the same resting state
     const atRest = await page.evaluate(pageCollect, arg);
     if (mode === "light") {
-      const { targets } = await page.evaluate(pageTargets, element);
+      const { targets } = await page.evaluate(
+        pageTargets,
+        demoFolder(element),
+      );
       for (let i = 0; i < targets; i++) {
         const at = await page.evaluate(pageTarget, i);
         if (at) {
@@ -330,7 +336,8 @@ async function main() {
   if (shrinkRef) {
     return checkBaselineShrinkOnly(shrinkRef);
   }
-  const { picked, why } = selectElements(demoElements(root));
+  // every demo page: demo/index.html and the other pages under demo/
+  const { picked, why } = selectElements(demoPages(root));
   console.log(`dark-motion: ${why}`);
   if (!picked.length) {
     console.log("dark-motion: no element demos to check.");

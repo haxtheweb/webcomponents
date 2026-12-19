@@ -4,8 +4,9 @@ name: a11y-modes
 # high contrast), focus visibility, reflow at 320 CSS px and target size.
 #
 # For every element folder the pull request changes, the repo's
-# web-dev-server config serves elements/<name>/demo/index.html locally (never
-# a live site) and scripts/a11y-modes-check.mjs opens it in Chromium with
+# web-dev-server config serves every page under elements/<name>/demo/
+# (demo/index.html and each other standalone page) locally (never a live
+# site) and scripts/a11y-modes-check.mjs opens it in Chromium with
 # prefers-reduced-motion: reduce in three contexts: forced-colors: active
 # (black palette), dark mode at 1280 px, and 320 px wide (1280 px at 400%
 # zoom). forced-focus / dark-focus: focusing a control changes no pixel by

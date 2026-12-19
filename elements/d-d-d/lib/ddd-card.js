@@ -275,6 +275,19 @@ export class DddCard extends I18NMixin(DDDSuper(LitElement)) {
           outline-color: var(--ddd-button-outline-color, black);
           outline-width: var(--ddd-button-outline-width, 2px);
         }
+        /* the DDD focus ring switches with the color scheme; a black ring
+           is under 3:1 on a dark page (WCAG 1.4.11 / 2.4.7) */
+        .button-wrapper a:focus-visible {
+          outline: var(--ddd-button-outline-width, 2px) solid
+            var(
+              --ddd-button-outline-color,
+              light-dark(
+                var(--ddd-theme-default-link),
+                var(--ddd-theme-default-linkLight)
+              )
+            );
+          outline-offset: var(--ddd-focus-offset, 2px);
+        }
 
         .button {
           transition: var(--ddd-card-button-transition, 0.3s all ease-in-out);

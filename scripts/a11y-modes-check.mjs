@@ -10,7 +10,9 @@
  * failure is already listed in scripts/a11y-modes.baseline.json. The
  * baseline only shrinks.
  *
- * How: each changed element's demo/index.html opens in Chromium with
+ * How: every page under each changed element's demo/ (demo-runner
+ * demoPages: demo/index.html and each other standalone page, keyed by demo
+ * id) opens in Chromium with
  * reducedMotion "reduce", served locally with every outside request
  * aborted, in three contexts:
  *   forced   1280x900, forcedColors "active", colorScheme dark (the black
@@ -97,7 +99,8 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { changedFiles, changedFolders } from "./lib/i18n-layout.mjs";
 import {
-  demoElements,
+  demoFolder,
+  demoPages,
   launchChromium,
   openDemo,
   runPool,
@@ -244,7 +247,7 @@ function selectElements(all) {
   if (wanted) {
     const want = new Set(wanted.split(",").map((t) => t.trim()));
     return {
-      picked: all.filter((e) => want.has(e)),
+      picked: all.filter((e) => want.has(e) || want.has(demoFolder(e))),
       why: `--elements (${want.size})`,
     };
   }
@@ -258,7 +261,7 @@ function selectElements(all) {
   }
   const folders = changedFolders(files);
   return {
-    picked: all.filter((e) => folders.has(e)),
+    picked: all.filter((e) => folders.has(demoFolder(e))),
     why: `element folders changed vs ${base || "local changes"}: ${[...folders].sort().join(", ") || "none"}`,
   };
 }
@@ -390,7 +393,7 @@ async function runDemo(browser, origin, element, mode) {
     // keyboard modality, so programmatic focus matches :focus-visible
     await page.keyboard.press("Shift");
     await page.mouse.move(0, 0);
-    const tags = await page.evaluate(pageSetup, element);
+    const tags = await page.evaluate(pageSetup, demoFolder(element));
     const r = { tags };
     const twoD = { twoDSelector: TWO_D_SELECTOR, twoDTag: TWO_D_TAG };
     if (mode === "reflow") {
@@ -499,13 +502,14 @@ async function main() {
   if (shrinkRef) {
     return checkBaselineShrinkOnly(shrinkRef);
   }
-  const all = demoElements(root);
+  // every demo page: demo/index.html and the other pages under demo/
+  const all = demoPages(root);
   const { picked: chosen, why } = selectElements(all);
-  const picked = chosen.filter((e) => !SKIP.has(e));
+  const picked = chosen.filter((e) => !SKIP.has(demoFolder(e)));
   console.log(`a11y-modes: ${why}`);
   if (picked.length < chosen.length) {
     console.log(
-      `a11y-modes: skipped ${chosen.filter((e) => SKIP.has(e)).join(", ")}`,
+      `a11y-modes: skipped ${chosen.filter((e) => SKIP.has(demoFolder(e))).join(", ")}`,
     );
   }
   if (!picked.length) {

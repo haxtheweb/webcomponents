@@ -6,8 +6,9 @@ name: contrast
 # (every site theme its folder ships, each palette, light and dark).
 #
 # For every element folder the pull request changes, the repo's
-# web-dev-server config serves elements/<name>/demo/index.html locally (never
-# a live site) and axe-core's color-contrast rule runs on it in Chromium with
+# web-dev-server config serves every page under elements/<name>/demo/
+# (demo/index.html and each other standalone page) locally (never a live
+# site) and axe-core's color-contrast rule runs on it in Chromium with
 # prefers-color-scheme light, then dark. Only a failure missing from
 # scripts/contrast.baseline.json (or more failing nodes than it lists) fails
 # the job; baselined failures are listed as advisory output in the job
@@ -36,7 +37,7 @@ jobs:
   contrast:
     name: Color contrast (light and dark)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       # the PR merge commit with its base as first parent, so HEAD^1..HEAD is
       # exactly this pull request's change
