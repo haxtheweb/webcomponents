@@ -41,7 +41,11 @@ import {
   waypointCreateKind,
   displayAddress,
   jobOf,
+  jobReport,
+  publishingOf,
+  publishingUpdate,
   refused,
+  siteTokenOf,
   WAYPOINT_POLL_MS,
   WAYPOINT_JOB_FINISHED,
 } from "./app-hax-waypoints.js";
@@ -191,6 +195,14 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._waypointRun = 0;
     this._waypointPollMs = WAYPOINT_POLL_MS;
     this._createdSite = null;
+    // the new site's token, when createSite hands one back, for saving its
+    // publishing settings (haxtheweb/issues#3483)
+    this._createdSiteToken = "";
+    // how the last save of those settings went: "", "saved", "locked"
+    // (the install holds a row the dialog can't change), "skipped" or
+    // "failed". Never shown as an error: the site is made either way.
+    this.waypointWiring = "";
+    this._wiringSave = null;
   }
 
   static get properties() {
@@ -1816,6 +1828,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.waypointPicks = [];
     this.waypointJobs = {};
     this._createdSite = null;
+    this._createdSiteToken = "";
+    this.waypointWiring = "";
+    this._wiringSave = null;
   }
 
   _toggleWaypointPick(key, on) {
@@ -1984,18 +1999,111 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.waypointJobs = jobs;
     return Promise.all(
       go.map((w) => this._runWaypointJob(w, jobs[w.key].kind)),
-    );
+    ).then(() => this._saveWaypointWiring());
   }
 
   /** Launch: a person asked for this one to go live */
   _launchWaypoint(w) {
-    this._runWaypointJob(w, "broadcast");
+    return this._runWaypointJob(w, "broadcast").then(() =>
+      this._saveWaypointWiring(),
+    );
   }
 
   /** Try again: the same job that failed */
   _retryWaypoint(w) {
     const rec = (this.waypointJobs || {})[w.key];
-    this._runWaypointJob(w, rec && rec.kind ? rec.kind : waypointCreateKind(w));
+    return this._runWaypointJob(
+      w,
+      rec && rec.kind ? rec.kind : waypointCreateKind(w),
+    ).then(() => this._saveWaypointWiring());
+  }
+
+  /**
+   * Remember where the site goes: save the optional Waypoints the person
+   * ticked, and every job's results, in the site's publishing settings
+   * (GET then PUT <site>/x/api/v1/publishing, haxtheweb/issues#3483).
+   * Locked rows are written by the install, so they're kept exactly as the
+   * site has them; a 409 waypoint-locked is expected and shows nothing.
+   * Works with or without the endpoint: with no site token, no endpoint or
+   * an answer that breaks the rules, nothing is saved and nothing shows.
+   * Saves one at a time, in order.
+   */
+  _saveWaypointWiring() {
+    const run = this._waypointRun;
+    const prev = this._wiringSave || Promise.resolve();
+    const next = prev
+      .then(() => this._saveWaypointWiringNow(run))
+      .catch(() => {
+        if (run === this._waypointRun) {
+          this.waypointWiring = "failed";
+        }
+      });
+    this._wiringSave = next;
+    return next;
+  }
+
+  async _saveWaypointWiringNow(run) {
+    const api = store && store.AppHaxAPI ? store.AppHaxAPI : null;
+    const token = this._createdSiteToken;
+    const site = this.siteUrl;
+    if (
+      run !== this._waypointRun ||
+      !this._createdSite ||
+      !token ||
+      !site ||
+      !api ||
+      typeof api.makeCall !== "function" ||
+      typeof api.supportsCall !== "function" ||
+      !api.supportsCall("getSitePublishing") ||
+      !api.supportsCall("saveSitePublishing")
+    ) {
+      this.waypointWiring = "skipped";
+      return;
+    }
+    const current = publishingOf(
+      await api.makeCall("getSitePublishing", { site, siteToken: token }),
+    );
+    if (run !== this._waypointRun) {
+      return;
+    }
+    if (!current) {
+      this.waypointWiring = "skipped";
+      return;
+    }
+    const picks = this.waypointPicks || [];
+    const ticked = (Array.isArray(this.waypoints) ? this.waypoints : []).filter(
+      (w) => w.mode === "optional" && picks.indexOf(w.key) !== -1,
+    );
+    const reports = {};
+    Object.entries(this.waypointJobs || {}).forEach(([key, rec]) => {
+      if (rec && rec.report) {
+        reports[key] = rec.report;
+      }
+    });
+    const body = publishingUpdate(current, ticked, reports);
+    if (!body) {
+      this.waypointWiring = "saved";
+      return;
+    }
+    const saved = await api.makeCall("saveSitePublishing", {
+      site,
+      siteToken: token,
+      body,
+    });
+    if (run !== this._waypointRun) {
+      return;
+    }
+    const reason =
+      saved && saved.data && typeof saved.data === "object"
+        ? saved.data.reason
+        : "";
+    if (saved && saved.status === 409 && reason === "waypoint-locked") {
+      this.waypointWiring = "locked";
+    } else if (refused(saved) || !saved.status) {
+      this.waypointWiring = "failed";
+    } else {
+      this.waypointWiring = "saved";
+    }
   }
 
   /**
@@ -2079,6 +2187,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       }
       job = next;
     }
+    const report = jobReport(kind, job);
     if (job.state === "done") {
       const result =
         job.result && typeof job.result === "object" ? job.result : {};
@@ -2087,10 +2196,17 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         state: "done",
         url: /^https?:\/\//i.test(url) ? url : "",
         live: result.live === true,
+        report,
       });
       return;
     }
-    fail(null, typeof job.error === "string" ? job.error.trim() : "");
+    set({
+      state: "failed",
+      error:
+        (typeof job.error === "string" ? job.error.trim() : "") ||
+        this.t.waypointFailed,
+      report,
+    });
   }
 
   /** the editing address for the success step, or null */
@@ -2410,6 +2526,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
       // Site creation completed successfully!
       const createResponse = createResult.data;
+      // the new site's own token, when the backend hands one back, so its
+      // publishing settings can be saved after the Waypoint jobs
+      this._createdSiteToken = siteTokenOf(createResult);
 
       // Set the real site URL from the API response
       if (createResponse && createResponse.slug) {

@@ -263,6 +263,18 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     pathParams: ["jobId"],
     requiresAppSettingsFlag: "waypoints",
   },
+  // a site's publishing settings, its Waypoint wiring (haxtheweb/issues#3483):
+  // the site API of one site, called with that site's token
+  // (haxcms-nodejs#522, haxcms-php#1034). Only made when the caller has the
+  // site's token, so a backend without it answers nothing and nothing shows.
+  getSitePublishing: {
+    siteApi: "v1/publishing",
+    method: "GET",
+  },
+  saveSitePublishing: {
+    siteApi: "v1/publishing",
+    method: "PUT",
+  },
 };
 // this element will manage all connectivity to the backend
 // this way everything is forced to request through calls to this
@@ -1197,6 +1209,13 @@ export class AppHaxBackendAPI extends LitElement {
       }
       // no refresh happened: make the call as usual
     }
+    if (systemAlias.siteApi) {
+      const siteResponse = await this._makeSiteApiCall(
+        systemAlias,
+        requestData,
+      );
+      return this._finalizeCallResponse(call, siteResponse, save, callback);
+    }
     const systemResponse = await this._makeSystemOperationCall(
       call,
       requestData,
@@ -1205,6 +1224,80 @@ export class AppHaxBackendAPI extends LitElement {
       callback,
     );
     return this._finalizeCallResponse(call, systemResponse, save, callback);
+  }
+
+  /**
+   * Call one site's own API (`<site>/x/api/<path>`) with that site's token,
+   * e.g. its publishing settings. data is { site, siteToken, body }: `site`
+   * is the site's address (what createSite answers as its slug or link).
+   * Security (SEC-SESSION): the tokens go only to this page's own origin,
+   * under the site's own path; anything else isn't called. A refusal is
+   * handed back as { status, data } and never ends the session: a site that
+   * says no is not a lost sign-in.
+   * @returns {Promise<object>} { status, data }, status 0 when not made
+   */
+  async _makeSiteApiCall(alias = {}, data = {}) {
+    const notMade = { status: 0, data: null };
+    const token =
+      typeof data.siteToken === "string" ? data.siteToken.trim() : "";
+    const site = typeof data.site === "string" ? data.site.trim() : "";
+    if (
+      token === "" ||
+      site === "" ||
+      !this.jwt ||
+      typeof globalThis.fetch !== "function"
+    ) {
+      return notMade;
+    }
+    let url = null;
+    try {
+      const here = new URL(globalThis.location.href);
+      const base = new URL(site, here);
+      if (!base.pathname.endsWith("/")) {
+        base.pathname += "/";
+      }
+      base.search = "";
+      base.hash = "";
+      url = new URL(`x/api/${alias.siteApi}`, base);
+      if (
+        base.origin !== here.origin ||
+        url.origin !== here.origin ||
+        url.pathname.indexOf(base.pathname) !== 0
+      ) {
+        return notMade;
+      }
+    } catch {
+      return notMade;
+    }
+    const method = alias.method || "GET";
+    const headers = {
+      Accept: "application/json",
+      Authorization: `Bearer ${this.jwt}`,
+      "X-HAXCMS-Site-Token": token,
+    };
+    const init = { method, headers, credentials: "same-origin" };
+    if (method !== "GET" && method !== "HEAD") {
+      headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(
+        data.body && typeof data.body === "object" ? data.body : {},
+      );
+    }
+    let response = null;
+    try {
+      response = await globalThis.fetch(url.href, init);
+    } catch {
+      return notMade;
+    }
+    let body = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = null;
+    }
+    return {
+      status: response.status,
+      data: body && typeof body === "object" ? body.data : null,
+    };
   }
 
   /**

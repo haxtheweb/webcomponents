@@ -5,8 +5,17 @@ globalThis.appSettings = {};
 const { store } = await import("../lib/v2/AppHaxStore.js");
 await import("../lib/v2/app-hax-site-creation-modal.js");
 const { AppHaxBackendAPI } = await import("../lib/v2/AppHaxBackendAPI.js");
-const { normalizeWaypoints, waypointCreateKind, waypointKey, displayAddress } =
-  await import("../lib/v2/app-hax-waypoints.js");
+const {
+  normalizeWaypoints,
+  waypointCreateKind,
+  waypointKey,
+  displayAddress,
+  publishingOf,
+  publishingUpdate,
+  jobReport,
+  siteTokenOf,
+  WAYPOINT_MAX,
+} = await import("../lib/v2/app-hax-waypoints.js");
 
 const caps = (...names) => {
   const out = {};
@@ -74,16 +83,22 @@ function waypointApi(options = {}) {
   const calls = [];
   const fail = new Set(options.fail || []);
   const jobs = {};
+  const offered = ["getSiteWaypoints", "startWaypointJob", "getWaypointJob"];
+  if (options.publishing !== undefined) {
+    offered.push("getSitePublishing", "saveSitePublishing");
+  }
   return {
     calls,
     supportsCall: (call) =>
-      options.supported === false
-        ? false
-        : ["getSiteWaypoints", "startWaypointJob", "getWaypointJob"].indexOf(
-            call,
-          ) !== -1,
+      options.supported === false ? false : offered.indexOf(call) !== -1,
     makeCall: async (call, data) => {
       calls.push({ call, data: JSON.parse(JSON.stringify(data || {})) });
+      if (call === "getSitePublishing") {
+        return options.publishing;
+      }
+      if (call === "saveSitePublishing") {
+        return options.putAnswer || { status: 200, data: { ...data.body } };
+      }
       if (call === "getSiteWaypoints") {
         if (options.wait) {
           await options.wait;
@@ -625,5 +640,385 @@ describe("Waypoints: after the site is made", () => {
     await el.updateComplete;
     await expect(el).shadowDom.to.be.accessible();
     el.closeModal();
+  });
+});
+
+// a site whose install locked Stage and Archive (written install-side)
+const STORED = {
+  status: 200,
+  data: {
+    waypoints: [
+      {
+        waypoint: "sites.example.edu#stage",
+        mode: "locked",
+        setBy: "install",
+        on: true,
+        status: null,
+        address: null,
+        job: null,
+        updated: null,
+      },
+      {
+        waypoint: "sites.example.edu#archive",
+        mode: "locked",
+        setBy: "install",
+        on: true,
+        status: null,
+        address: null,
+        job: null,
+        updated: null,
+      },
+    ],
+    canonical: null,
+  },
+};
+
+const row = (waypoint, extra = {}) => ({
+  waypoint,
+  mode: "optional",
+  setBy: "site",
+  on: true,
+  status: null,
+  address: null,
+  job: null,
+  updated: null,
+  ...extra,
+});
+
+describe("Waypoints: publishing settings, what the site sends", () => {
+  it("keeps a well-formed answer as it is", () => {
+    expect(publishingOf(STORED)).to.deep.equal(STORED.data);
+  });
+
+  it("refuses an answer that breaks any rule, so nothing is saved", () => {
+    const bad = [
+      null,
+      { status: 404, data: null },
+      { status: 200, data: { waypoints: "nope" } },
+      { status: 200, data: { waypoints: [row("no-hash")] } },
+      { status: 200, data: { waypoints: [row("a#b"), row("a#b")] } },
+      { status: 200, data: { waypoints: [row("a#b", { mode: "pinned" })] } },
+      { status: 200, data: { waypoints: [row("a#b", { setBy: "anyone" })] } },
+      { status: 200, data: { waypoints: [row("a#b", { on: "yes" })] } },
+      {
+        status: 200,
+        data: { waypoints: [row("a#b", { mode: "locked", on: false })] },
+      },
+      {
+        status: 200,
+        data: { waypoints: [row("a#b", { mode: "locked", setBy: "site" })] },
+      },
+      { status: 200, data: { waypoints: [row("a#b", { status: "done" })] } },
+      {
+        status: 200,
+        data: { waypoints: [row("a#b", { address: "javascript:alert(1)" })] },
+      },
+      {
+        status: 200,
+        data: {
+          waypoints: [row("a#b", { address: "https://u:p@example.edu/" })],
+        },
+      },
+      { status: 200, data: { waypoints: [row("a#b")], canonical: "c#d" } },
+      {
+        status: 200,
+        data: { waypoints: [row("a#b", { on: false })], canonical: "a#b" },
+      },
+      {
+        status: 200,
+        data: {
+          waypoints: Array.from({ length: WAYPOINT_MAX + 1 }, (_, i) =>
+            row(`s#w${i}`),
+          ),
+        },
+      },
+    ];
+    bad.forEach((answer) => expect(publishingOf(answer)).to.equal(null));
+  });
+});
+
+describe("Waypoints: publishing settings, what a job reports", () => {
+  const done = (result = {}) => ({
+    id: "j1",
+    state: "done",
+    result,
+    finished: "2026-12-19T15:00:00Z",
+  });
+
+  it("maps each job kind to waypoint-schema's site status", () => {
+    expect(jobReport("reserve", done()).status).to.equal("reserved");
+    expect(jobReport("beam", done()).status).to.equal("stored");
+    expect(
+      jobReport("broadcast", done({ url: "https://oer.example.edu/a/" })),
+    ).to.deep.equal({
+      status: "live",
+      address: "https://oer.example.edu/a/",
+      job: "j1",
+      updated: "2026-12-19T15:00:00Z",
+    });
+    expect(jobReport("broadcast", done({ live: false })).status).to.equal(
+      "private",
+    );
+    expect(jobReport("take-down", done()).status).to.equal("taken-down");
+  });
+
+  it("keeps no preview address and no status for a preview", () => {
+    const r = jobReport("preview", done({ url: "https://p.example.edu/?k=1" }));
+    expect(r.status).to.equal(null);
+    expect(r.address).to.equal(null);
+  });
+
+  it("records only the job id for a job that didn't finish", () => {
+    const r = jobReport("beam", { id: "j2", state: "failed", error: "no" });
+    expect(r.status).to.equal(null);
+    expect(r.job).to.equal("j2");
+  });
+
+  it("drops a job id or address waypoint-schema doesn't allow", () => {
+    expect(jobReport("beam", { id: "../x", state: "done" })).to.equal(null);
+    expect(
+      jobReport("broadcast", done({ url: "javascript:alert(1)" })).address,
+    ).to.equal(null);
+  });
+});
+
+describe("Waypoints: publishing settings, what the dialog saves", () => {
+  const ticked = normalizeWaypoints(WAYPOINTS).filter(
+    (w) => w.mode === "optional",
+  );
+
+  it("keeps locked rows as the install set them and adds the ticked ones", () => {
+    const body = publishingUpdate(publishingOf(STORED), ticked, {
+      "sites.example.edu#archive": {
+        status: "stored",
+        address: null,
+        job: "j9",
+        updated: "2026-12-19T15:00:00Z",
+      },
+    });
+    expect(
+      body.waypoints.map((r) => [r.waypoint, r.mode, r.setBy]),
+    ).to.deep.equal([
+      ["sites.example.edu#stage", "locked", "install"],
+      ["sites.example.edu#archive", "locked", "install"],
+      ["sites.example.edu#oer", "optional", "install"],
+      ["sites.example.edu#course", "optional", "kit"],
+    ]);
+    expect(body.waypoints[1]).to.include({ status: "stored", job: "j9" });
+    expect(body.canonical).to.equal(null);
+  });
+
+  it("never adds a locked row the site doesn't have", () => {
+    const locked = normalizeWaypoints(WAYPOINTS).filter(
+      (w) => w.mode === "locked",
+    );
+    const body = publishingUpdate(
+      { waypoints: [], canonical: null },
+      [...locked, ...ticked],
+      {},
+    );
+    expect(body.waypoints.every((r) => r.mode === "optional")).to.equal(true);
+  });
+
+  it("has nothing to save when nothing changed", () => {
+    expect(publishingUpdate(publishingOf(STORED), [], {})).to.equal(null);
+    expect(publishingUpdate(null, ticked, {})).to.equal(null);
+  });
+
+  it("stops at 32 Waypoints", () => {
+    const full = {
+      waypoints: Array.from({ length: WAYPOINT_MAX }, (_, i) => row(`s#w${i}`)),
+      canonical: null,
+    };
+    expect(publishingUpdate(full, ticked, {})).to.equal(null);
+  });
+
+  it("takes the site token only from the createSite answer", () => {
+    expect(siteTokenOf({ status: 200, siteToken: "abc_123" })).to.equal(
+      "abc_123",
+    );
+    expect(siteTokenOf({ data: { siteToken: "t-1" } })).to.equal("t-1");
+    expect(siteTokenOf({ data: { siteToken: "a b" } })).to.equal("");
+    expect(siteTokenOf({})).to.equal("");
+  });
+});
+
+describe("Waypoints: publishing settings after the site is made", () => {
+  let saved;
+  beforeEach(() => {
+    saved = store.AppHaxAPI;
+  });
+  afterEach(() => {
+    store.AppHaxAPI = saved;
+    document.body.style.overflow = "";
+  });
+
+  async function made(api, token = "site-token-1") {
+    const el = await openWith(api);
+    await waitUntil(() => el.waypoints.length === 4);
+    el.siteUrl = CREATED.slug;
+    el.currentStep = 3;
+    el._createdSiteToken = token;
+    await el._startWaypointJobs(CREATED);
+    await el.updateComplete;
+    return el;
+  }
+
+  it("reads, then saves the ticked Waypoint and every job's result", async () => {
+    const api = waypointApi({ publishing: STORED });
+    const el = await made(api);
+    const calls = api.calls.filter((c) => /Publishing$/.test(c.call));
+    expect(calls.map((c) => c.call)).to.deep.equal([
+      "getSitePublishing",
+      "saveSitePublishing",
+    ]);
+    calls.forEach((c) => {
+      expect(c.data.site).to.equal(CREATED.slug);
+      expect(c.data.siteToken).to.equal("site-token-1");
+    });
+    const body = calls[1].data.body;
+    expect(
+      body.waypoints.map((r) => [r.waypoint, r.mode, r.status]),
+    ).to.deep.equal([
+      ["sites.example.edu#stage", "locked", null],
+      ["sites.example.edu#archive", "locked", "stored"],
+      ["sites.example.edu#course", "optional", "reserved"],
+    ]);
+    // the unticked optional one isn't saved
+    expect(body.waypoints.map((r) => r.waypoint)).to.not.include(
+      "sites.example.edu#oer",
+    );
+    expect(el.waypointWiring).to.equal("saved");
+    el.closeModal();
+  });
+
+  it("records a launch once a person presses Launch", async () => {
+    const api = waypointApi({ publishing: STORED });
+    const el = await made(api);
+    await el._launchWaypoint(
+      el.waypoints.find((w) => w.key === "sites.example.edu#course"),
+    );
+    const puts = api.calls.filter((c) => c.call === "saveSitePublishing");
+    const course = puts[puts.length - 1].data.body.waypoints.find(
+      (r) => r.waypoint === "sites.example.edu#course",
+    );
+    expect(course).to.include({
+      status: "live",
+      address: "https://oer.example.edu/ist-256/",
+    });
+    el.closeModal();
+  });
+
+  it("takes a 409 waypoint-locked calmly: nothing alarming shows", async () => {
+    const api = waypointApi({
+      publishing: STORED,
+      putAnswer: {
+        status: 409,
+        data: { message: "locked", reason: "waypoint-locked" },
+      },
+    });
+    const el = await made(api);
+    expect(el.waypointWiring).to.equal("locked");
+    const dl = el.shadowRoot.querySelector("dl.wp-results");
+    expect(dl.textContent).to.not.contain("locked");
+    expect(dl.querySelector(".wp-bad")).to.equal(null);
+    el.closeModal();
+  });
+
+  it("saves nothing without the site's token", async () => {
+    const api = waypointApi({ publishing: STORED });
+    const el = await made(api, "");
+    expect(api.calls.filter((c) => /Publishing$/.test(c.call))).to.have.length(
+      0,
+    );
+    expect(el.waypointWiring).to.equal("skipped");
+    el.closeModal();
+  });
+
+  it("saves nothing when the site has no publishing endpoint", async () => {
+    const api = waypointApi({ publishing: { status: 404, data: null } });
+    const el = await made(api);
+    expect(api.calls.map((c) => c.call)).to.not.include("saveSitePublishing");
+    expect(el.waypointWiring).to.equal("skipped");
+    el.closeModal();
+  });
+
+  it("saves nothing when the backend doesn't offer it", async () => {
+    const api = waypointApi();
+    const el = await made(api);
+    expect(api.calls.filter((c) => /Publishing$/.test(c.call))).to.have.length(
+      0,
+    );
+    el.closeModal();
+  });
+});
+
+describe("Waypoints: the site API call", () => {
+  let realFetch;
+  let sent;
+  beforeEach(() => {
+    realFetch = globalThis.fetch;
+    sent = [];
+    globalThis.fetch = async (url, init) => {
+      sent.push({ url, init });
+      return new Response(
+        JSON.stringify({
+          status: 200,
+          data: { waypoints: [], canonical: null },
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    };
+  });
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+  });
+
+  function backend() {
+    const api = new AppHaxBackendAPI();
+    api.appSettings = {};
+    api.jwt = "jwt-1";
+    return api;
+  }
+
+  it("is always offered: the site token decides", () => {
+    const api = backend();
+    expect(api.supportsCall("getSitePublishing")).to.equal(true);
+    expect(api.supportsCall("saveSitePublishing")).to.equal(true);
+  });
+
+  it("sends the site token to the site's own x/api, on this origin", async () => {
+    const api = backend();
+    const got = await api.makeCall("saveSitePublishing", {
+      site: "/sites/ist-256/",
+      siteToken: "tok",
+      body: { waypoints: [], canonical: null },
+    });
+    expect(got.status).to.equal(200);
+    expect(sent).to.have.length(1);
+    expect(sent[0].url).to.equal(
+      `${location.origin}/sites/ist-256/x/api/v1/publishing`,
+    );
+    expect(sent[0].init.method).to.equal("PUT");
+    expect(sent[0].init.headers["X-HAXCMS-Site-Token"]).to.equal("tok");
+    expect(sent[0].init.headers.Authorization).to.equal("Bearer jwt-1");
+    expect(JSON.parse(sent[0].init.body)).to.deep.equal({
+      waypoints: [],
+      canonical: null,
+    });
+  });
+
+  it("never sends a token to another origin or without one", async () => {
+    const api = backend();
+    for (const data of [
+      { site: "https://evil.example/sites/a/", siteToken: "tok" },
+      { site: "//evil.example/sites/a/", siteToken: "tok" },
+      { site: "/sites/a/", siteToken: "" },
+      { site: "", siteToken: "tok" },
+    ]) {
+      const got = await api.makeCall("getSitePublishing", data);
+      expect(got.status).to.equal(0);
+    }
+    expect(sent).to.have.length(0);
   });
 });
