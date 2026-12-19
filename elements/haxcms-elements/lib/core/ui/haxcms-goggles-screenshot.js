@@ -6,7 +6,32 @@
  * (shadow roots included) with modern-screenshot (MIT). haxcms-goggles
  * imports this only when someone flags a piece, so nobody else pays for it.
  */
-import { domToCanvas } from "modern-screenshot";
+import { createContext, domToCanvas } from "modern-screenshot";
+
+// how long the clone may hold the page before it lets the page paint and
+// take input again (haxtheweb/issues#3546 D18)
+const SLICE_MS = 8;
+
+/**
+ * The frame modern-screenshot reads each tag's default style from. Left to
+ * itself the library gives its frame a srcdoc, so the blank document it
+ * reads from is replaced as soon as the page gets a turn, which the clone
+ * now gives it. A frame with no srcdoc keeps the same blank document the
+ * library has always read its defaults from.
+ * @param {Document} doc
+ * @returns {HTMLIFrameElement}
+ */
+function blankSandbox(doc) {
+  const frame = doc.createElement("iframe");
+  frame.setAttribute("aria-hidden", "true");
+  frame.tabIndex = -1;
+  frame.width = "0";
+  frame.height = "0";
+  frame.style.visibility = "hidden";
+  frame.style.position = "fixed";
+  doc.body.appendChild(frame);
+  return frame;
+}
 
 // the properties that place and paint a box, by name or family: a report's
 // screenshot needs to be read, not to be a perfect copy. The clone copies
@@ -117,8 +142,12 @@ export async function captureViewport(options) {
   const props = realProperties(
     globalThis.getComputedStyle(doc.documentElement),
   );
+  // made after the walk above, so it is never in `keep` and never drawn
+  const sandbox = blankSandbox(doc);
+  let last = globalThis.performance.now();
   try {
-    return await domToCanvas(doc.documentElement, {
+    const context = await createContext(doc.documentElement, {
+      autoDestruct: true,
       width: vw,
       height: vh,
       scale: scale,
@@ -132,7 +161,14 @@ export async function captureViewport(options) {
       onCloneNode: (root) => {
         root.style.marginTop = -y + "px";
       },
-      onCloneEachNode: (c) => {
+      // the clone awaits this after each node: hand the page back every
+      // few milliseconds so flagging no longer freezes it while the clone
+      // runs (one long task before)
+      onCloneEachNode: async (c) => {
+        if (globalThis.performance.now() - last > SLICE_MS) {
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          last = globalThis.performance.now();
+        }
         if (c.nodeType === 1 && c.hasAttribute("data-hax-shot-pin")) {
           const at = c.getAttribute("data-hax-shot-pin").split(" ");
           c.style.position = "fixed";
@@ -144,7 +180,11 @@ export async function captureViewport(options) {
         }
       },
     });
+    context.sandbox = sandbox;
+    return await domToCanvas(context);
   } finally {
     pinned.forEach((el) => el.removeAttribute("data-hax-shot-pin"));
+    // the library removes it when it is done; this covers a failed capture
+    sandbox.remove();
   }
 }

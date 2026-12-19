@@ -57,4 +57,30 @@ describe("haxcms-goggles screenshot", function () {
     const [r, g, b] = canvas.getContext("2d").getImageData(400, 500, 1, 1).data;
     expect([r, g, b]).to.deep.equal([0, 128, 0]);
   });
+
+  it("draws a long clone that hands the page back, and leaves no frame behind (haxtheweb/issues#3546 D18)", async () => {
+    await setViewport({ width: 800, height: 600 });
+    // enough on screen that the clone yields many times: each yield lets
+    // the page run, which used to swap out the library's own style sandbox
+    const cells = Array.from({ length: 1500 }, (_, i) => i);
+    await fixture(
+      html`<div
+        style="position: fixed; inset: 0; background-color: rgb(0, 0, 128); display: flex; flex-wrap: wrap; align-content: flex-start;"
+      >
+        ${cells.map(
+          (i) =>
+            html`<span style="width: 16px; height: 16px; font-size: 8px;"
+              >${i}</span
+            >`,
+        )}
+      </div>`,
+    );
+    const frames = globalThis.document.querySelectorAll("iframe").length;
+    const canvas = await captureViewport({ exclude: [] });
+    expect(globalThis.document.querySelectorAll("iframe").length).to.equal(
+      frames,
+    );
+    const [r, g, b] = canvas.getContext("2d").getImageData(790, 590, 1, 1).data;
+    expect([r, g, b]).to.deep.equal([0, 0, 128]);
+  });
 });
