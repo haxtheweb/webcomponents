@@ -34,9 +34,9 @@
         "description": "Meta jista' jintwi, ibda bħala ringiela magħluqa li turi biss il-mistoqsija u l-istatus tagħha."
       },
       {
-        "property": "collapsed",
-        "title": "Ibda magħluq",
-        "description": "Meta jista' jingħalaq, ibda bħala ringiela magħluqa li turi biss il-mistoqsija u l-istatus tagħha."
+        "property": "hashedAnswers",
+        "title": "Aħbi t-tweġibiet fil-paġna",
+        "description": "Għall-prattika biss. Jissejvja kull tweġiba bħala hash biex ma tkunx fil-kodiċi sors tal-paġna. L-istudenti xorta jistgħu jaqtgħu t-tweġibiet minn sett żgħir, għalhekk qatt tużah għal xogħol ivvalutat. It-tweġibiet issejvjati jidhru bħala tikek fl-editur; ikteb tweġiba ġdida biex tissostitwixxi waħda."
       }
     ]
   }

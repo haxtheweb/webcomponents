@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Páxina nai",
         "description": "Ruta da páxina nai."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Encadre do báner",
+        "description": "Como se sitúa o contido multimedia no báner do tema en cada tamaño de pantalla, nos temas que o amosan como báner."
       }
     ],
     "developer": [

@@ -34,9 +34,9 @@
         "description": "Þegar það er fellanlegt byrjar það sem lokuð lína sem sýnir aðeins spurninguna og stöðu hennar."
       },
       {
-        "property": "collapsed",
-        "title": "Byrja samanfellt",
-        "description": "Þegar hægt er að fella saman, byrja sem lokuð röð sem sýnir aðeins spurninguna og stöðu hennar."
+        "property": "hashedAnswers",
+        "title": "Fela svör á síðunni",
+        "description": "Aðeins til æfinga. Vistar hvert svar sem tætigildi (hash) svo það sé ekki í frumkóða síðunnar. Nemendur geta samt giskað á svör úr litlu mengi, svo notaðu þetta aldrei fyrir verkefni sem gilda til einkunnar. Vistuð svör birtast sem punktar í ritlinum; sláðu inn nýtt svar til að skipta einu út."
       }
     ]
   }

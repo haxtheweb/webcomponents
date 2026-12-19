@@ -34,9 +34,9 @@
         "description": "Pokud je sbalitelné, začne jako zavřený řádek zobrazující pouze otázku a její stav."
       },
       {
-        "property": "collapsed",
-        "title": "Začít sbaleně",
-        "description": "Pokud je sbalitelná, začne jako zavřený řádek, který ukazuje jen otázku a její stav."
+        "property": "hashedAnswers",
+        "title": "Skrýt odpovědi na stránce",
+        "description": "Pouze k procvičování. Každou odpověď uloží jako hash, takže není ve zdrojovém kódu stránky. Studenti mohou odpovědi z malé množiny stále uhodnout, proto to nikdy nepoužívejte pro hodnocenou práci. Uložené odpovědi se v editoru zobrazují jako tečky; zadáním nové odpovědi ji nahradíte."
       }
     ]
   }

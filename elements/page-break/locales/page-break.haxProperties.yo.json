@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Òbí",
         "description": "Ipa-ọ̀nà ojú-ìwé òbí."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Ètò fírémù àsíá",
+        "description": "Bí mídíà ṣe jókòó nínú àsíá àkòrí ní ìwọ̀n ojú-ìbojú kọ̀ọ̀kan, nínú àwọn àkòrí tí ó ń fi hàn bí àsíá."
       }
     ],
     "developer": [

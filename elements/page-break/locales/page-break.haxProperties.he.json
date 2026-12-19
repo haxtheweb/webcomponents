@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "הורה",
         "description": "הנתיב של עמוד ההורה."
+      },
+      {
+        "property": "imageFraming",
+        "title": "מסגור הבאנר",
+        "description": "איך המדיה ממוקמת בבאנר של ערכת העיצוב בכל גודל מסך, בערכות שמציגות אותה כבאנר."
       }
     ],
     "developer": [

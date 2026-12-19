@@ -34,9 +34,9 @@
         "description": "Pukukuy atiq kaptinqa, tapukuyllata hinaspa kay-kayninta rikuchiq wichq'asqa siq'i hina qallariy."
       },
       {
-        "property": "collapsed",
-        "title": "Pakasqata qallariy",
-        "description": "Pakakuq kaqtin, wichq'asqa siqi hina qallariy, tapuyllata kayninpatawan rikuchispa."
+        "property": "hashedAnswers",
+        "title": "Kutichiykunata p'anqapi pakay",
+        "description": "Yachaqanallapaq. Sapa kutichiyta hash hina waqaychan, p'anqapa pukyunpi mana kananpaq. Yachaqaqkunaqa huch'uy huñumanta kutichiykunata yuyaykuyta atinkuraqmi, chaymi ama hayk'appas kayta llamk'aykuna yupasqapaq llamk'achiychu. Waqaychasqa kutichiykunaqa editor nisqapi puntokuna hina rikhurinku; hukta rantinapaq musuq kutichiyta qillqay."
       }
     ]
   }

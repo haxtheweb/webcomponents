@@ -34,9 +34,9 @@
         "description": "Idan mai naɗewa ne, zai fara a matsayin layi rufaffe da ke nuna tambayar da matsayinta kawai."
       },
       {
-        "property": "collapsed",
-        "title": "Fara a naɗe",
-        "description": "Idan ana iya naɗewa, fara a matsayin layi a rufe da ke nuna tambayar da matsayinta kawai."
+        "property": "hashedAnswers",
+        "title": "Ɓoye amsoshi a cikin shafin",
+        "description": "Don gwaji kawai. Yana adana kowace amsa a matsayin hash don kada ta kasance a cikin tushen shafin. Ɗalibai har yanzu za su iya hasashen amsoshi daga ƙaramin rukuni, don haka kada ku taɓa amfani da wannan don aikin da ake ba da maki. Amsoshin da aka adana suna bayyana a matsayin ɗigo a cikin edita; rubuta sabuwar amsa don maye gurbin ɗaya."
       }
     ]
   }

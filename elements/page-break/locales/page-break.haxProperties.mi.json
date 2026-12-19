@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Matua",
         "description": "Ara o te whārangi matua."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Te anga o te pānera",
+        "description": "Te āhua o te noho o te pāpāho ki te pānera o te kaupapa i ia rahi mata, i ngā kaupapa e whakaatu ana hei pānera."
       }
     ],
     "developer": [

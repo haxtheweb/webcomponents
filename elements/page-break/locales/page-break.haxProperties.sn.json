@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Mubereki",
         "description": "Nzira yepeji yemubereki."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kurongedza bhena",
+        "description": "Kuti midhiya inogara sei mubhena retema pahukuru hwega hwega hwesikirini, mumatema anoiratidza sebhena."
       }
     ],
     "developer": [

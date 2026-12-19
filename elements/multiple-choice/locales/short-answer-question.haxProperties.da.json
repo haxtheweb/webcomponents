@@ -34,9 +34,9 @@
         "description": "Når det er sammenfoldeligt, starter det som en lukket række, der kun viser spørgsmålet og dets status."
       },
       {
-        "property": "collapsed",
-        "title": "Start sammenfoldet",
-        "description": "Når den kan foldes sammen, starter den som en lukket række, der kun viser spørgsmålet og dets status."
+        "property": "hashedAnswers",
+        "title": "Skjul svar på siden",
+        "description": "Kun til øvelse. Gemmer hvert svar som en hash, så det ikke står i sidens kildekode. Deltagere kan stadig gætte svar ud fra et lille udvalg, så brug aldrig dette til bedømt arbejde. Gemte svar vises som prikker i editoren; skriv et nyt svar for at erstatte et."
       }
     ]
   }

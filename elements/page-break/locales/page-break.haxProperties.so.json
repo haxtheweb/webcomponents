@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Waalid",
         "description": "Waddada bogga waalidka."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Qaabeynta banner-ka",
+        "description": "Sida warbaahintu ugu fadhido banner-ka mawduuca cabbir kasta oo shaashadda ah, mawduucyada u muujiya banner ahaan."
       }
     ],
     "developer": [

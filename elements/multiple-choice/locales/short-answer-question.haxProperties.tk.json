@@ -34,9 +34,9 @@
         "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň."
       },
       {
-        "property": "collapsed",
-        "title": "Ýygnalan ýagdaýda başla",
-        "description": "Ýygnalýan bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başla."
+        "property": "hashedAnswers",
+        "title": "Jogaplary sahypada gizle",
+        "description": "Diňe türgenleşik üçin. Her jogaby sahypanyň çeşme kodunda bolmaz ýaly hash görnüşinde saklaýar. Öwrenijiler kiçi toplumdan jogaplary henizem çaklap bilerler, şonuň üçin muny hiç haçan bahalandyrylýan işler üçin ulanmaň. Saklanan jogaplar redaktorda nokatlar bolup görünýär; birini çalyşmak üçin täze jogap ýazyň."
       }
     ]
   }

@@ -34,9 +34,9 @@
         "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält."
       },
       {
-        "property": "collapsed",
-        "title": "Eingeklappt starten",
-        "description": "Wenn einklappbar, als geschlossene Zeile starten, die nur die Frage und ihren Status zeigt."
+        "property": "hashedAnswers",
+        "title": "Antworten in der Seite verbergen",
+        "description": "Nur zum Üben. Speichert jede Antwort als Hash, damit sie nicht im Seitenquelltext steht. Lernende können Antworten aus einer kleinen Auswahl dennoch erraten, daher nie für bewertete Aufgaben verwenden. Gespeicherte Antworten erscheinen im Editor als Punkte; geben Sie eine neue Antwort ein, um eine zu ersetzen."
       }
     ]
   }

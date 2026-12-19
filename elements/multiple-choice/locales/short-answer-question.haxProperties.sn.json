@@ -34,9 +34,9 @@
         "description": "Painopeteka, tanga semutsetse wakavharwa unongoratidza mubvunzo nemamiriro awo."
       },
       {
-        "property": "collapsed",
-        "title": "Tanga yakapetwa",
-        "description": "Kana ichipetika, tanga semutsara wakavharwa unoratidza mubvunzo chete nemamiriro awo."
+        "property": "hashedAnswers",
+        "title": "Viga mhinduro papeji",
+        "description": "Zvekudzidzira chete. Inochengeta mhinduro imwe neimwe se hash kuitira kuti isave mukodhi yepeji. Vadzidzi vachiri kugona kufungidzira mhinduro kubva muboka diki, saka usambofa wakashandisa izvi pabasa rinopiwa mamakisi. Mhinduro dzakachengetwa dzinoratidzwa semadotsi mu editor; nyora mhinduro itsva kuti utsive imwe."
       }
     ]
   }

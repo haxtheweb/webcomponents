@@ -34,9 +34,9 @@
         "description": "Dema ku civandinê be, wekî rêzeyeke girtî dest pê dike ku tenê pirs û rewşa wê nîşan dide."
       },
       {
-        "property": "collapsed",
-        "title": "Girtî dest pê bike",
-        "description": "Dema ku dikare bê girtin, wek rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide."
+        "property": "hashedAnswers",
+        "title": "Bersivan di rûpelê de veşêre",
+        "description": "Tenê ji bo pratîkê. Her bersivê wekî hash tomar dike da ku ew di çavkaniya rûpelê de nebe. Fêrxwaz hîn jî dikarin bersivan ji komeke biçûk texmîn bikin, ji ber vê yekê qet vê ji bo karên bi not bi kar neynin. Bersivên tomarkirî di edîtorê de wekî xal xuya dibin; ji bo guhertina yekê bersiveke nû binivîsin."
       }
     ]
   }

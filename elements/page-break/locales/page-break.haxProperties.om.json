@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Maatii",
         "description": "Karaa fuula maatii."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Qindaa'ina baannarii",
+        "description": "Miidiyaan baannarii teemaa keessatti hamma iskiriinii hundaan akkamitti akka taa'u, teemota akka baannariitti agarsiisan keessatti."
       }
     ],
     "developer": [

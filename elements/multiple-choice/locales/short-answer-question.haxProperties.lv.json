@@ -34,9 +34,9 @@
         "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss."
       },
       {
-        "property": "collapsed",
-        "title": "Sākt sakļautu",
-        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu."
+        "property": "hashedAnswers",
+        "title": "Paslēpt atbildes lapā",
+        "description": "Tikai praksei. Saglabā katru atbildi kā jaucējvērtību, lai tā nebūtu lapas pirmkodā. Apmācāmie joprojām var uzminēt atbildes no neliela kopuma, tāpēc nekad neizmantojiet to vērtējamiem darbiem. Saglabātās atbildes redaktorā tiek rādītas kā punkti; ierakstiet jaunu atbildi, lai to aizstātu."
       }
     ]
   }

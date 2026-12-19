@@ -34,9 +34,9 @@
         "description": "Katlanabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla."
       },
       {
-        "property": "collapsed",
-        "title": "Daraltılmış başlat",
-        "description": "Daraltılabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başlat."
+        "property": "hashedAnswers",
+        "title": "Cevapları sayfada gizle",
+        "description": "Yalnızca alıştırma içindir. Her cevabı sayfa kaynağında yer almaması için karma (hash) olarak kaydeder. Öğrenciler yine de küçük bir kümeden cevapları tahmin edebilir, bu yüzden bunu asla notlandırılan çalışmalar için kullanmayın. Kayıtlı cevaplar düzenleyicide nokta olarak görünür; birini değiştirmek için yeni bir cevap yazın."
       }
     ]
   }

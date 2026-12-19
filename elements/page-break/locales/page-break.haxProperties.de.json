@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Übergeordnet",
         "description": "Pfad der übergeordneten Seite."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerausschnitt",
+        "description": "Wie das Medium im Banner des Themes bei jeder Bildschirmgröße sitzt, in Themes, die es als Banner zeigen."
       }
     ],
     "developer": [

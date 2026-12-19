@@ -34,9 +34,9 @@
         "description": "Begin bij inklapbaar als een gesloten rij die alleen de vraag en de status toont."
       },
       {
-        "property": "collapsed",
-        "title": "Ingeklapt starten",
-        "description": "Indien inklapbaar, start als gesloten rij die alleen de vraag en de status toont."
+        "property": "hashedAnswers",
+        "title": "Antwoorden in de pagina verbergen",
+        "description": "Alleen om te oefenen. Slaat elk antwoord op als hash, zodat het niet in de paginabron staat. Leerlingen kunnen antwoorden uit een kleine set nog steeds raden, dus gebruik dit nooit voor beoordeeld werk. Opgeslagen antwoorden verschijnen als puntjes in de editor; typ een nieuw antwoord om er een te vervangen."
       }
     ]
   }

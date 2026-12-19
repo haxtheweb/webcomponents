@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Părinte",
         "description": "Calea paginii părinte."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Încadrare banner",
+        "description": "Cum se așază conținutul media în bannerul temei la fiecare dimensiune de ecran, în temele care îl afișează ca banner."
       }
     ],
     "developer": [

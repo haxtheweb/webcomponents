@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Induk",
         "description": "Jalur halaman induk."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Pembingkaian banner",
+        "description": "Cara media ditempatkan di banner tema pada setiap ukuran layar, pada tema yang menampilkannya sebagai banner."
       }
     ],
     "developer": [

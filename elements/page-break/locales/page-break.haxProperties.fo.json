@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Yvirsíða",
         "description": "Slóð til yvirsíðuna."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Innramming av borða",
+        "description": "Hvussu miðilin situr í borðanum hjá temanum við hvørja skíggjastødd, í temum sum vísa hann sum borða."
       }
     ],
     "developer": [

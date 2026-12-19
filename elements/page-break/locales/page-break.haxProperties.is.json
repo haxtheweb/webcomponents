@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Yfirsíða",
         "description": "Slóð yfirsíðunnar."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Römmun borða",
+        "description": "Hvernig miðillinn situr í borða þemans við hverja skjástærð, í þemum sem sýna hann sem borða."
       }
     ],
     "developer": [

@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Tayta",
         "description": "Tayta rapipa ñannin."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banner sayachiy",
+        "description": "Imaynatam medio tema nisqapa banner-ninpi tiyan sapa pantalla hatun kaypi, banner hina rikuchiq temakunapi."
       }
     ],
     "developer": [

@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "الصفحة الأم",
         "description": "مسار الصفحة الأم."
+      },
+      {
+        "property": "imageFraming",
+        "title": "تأطير اللافتة",
+        "description": "كيفية ظهور الوسائط في لافتة السمة عند كل حجم شاشة، في السمات التي تعرضها كلافتة."
       }
     ],
     "developer": [

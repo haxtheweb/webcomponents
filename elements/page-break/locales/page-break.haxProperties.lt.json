@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Tėvinis",
         "description": "Tėvinio puslapio kelias."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banerio kadravimas",
+        "description": "Kaip medija išsidėsto temos baneryje kiekvieno dydžio ekrane, temose, kurios ją rodo kaip banerį."
       }
     ],
     "developer": [

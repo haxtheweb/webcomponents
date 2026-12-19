@@ -34,9 +34,9 @@
         "description": "As ynklapber, begjint it as in sletten rige dy't allinne de fraach en de status toant."
       },
       {
-        "property": "collapsed",
-        "title": "Ynklapt begjinne",
-        "description": "As it ynklapber is, begjin as in sletten rige dy't allinnich de fraach en de status sjen lit."
+        "property": "hashedAnswers",
+        "title": "Antwurden op de side ferstopje",
+        "description": "Allinnich foar oefening. Bewarret elk antwurd as hash, sadat it net yn de boarnekoade fan de side stiet. Learlingen kinne antwurden út in lytse set noch altyd riede, dus brûk dit nea foar beoardiele wurk. Bewarre antwurden ferskine as puntsjes yn de bewurker; typ in nij antwurd om ien te ferfangen."
       }
     ]
   }

@@ -34,9 +34,9 @@
         "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse."
       },
       {
-        "property": "collapsed",
-        "title": "Miwiti kanthi ditutup",
-        "description": "Yèn bisa ditutup, miwiti minangka baris sing ditutup sing mung nuduhaké pitakon lan statusé."
+        "property": "hashedAnswers",
+        "title": "Delikake jawaban ing kaca",
+        "description": "Mung kanggo latihan. Nyimpen saben jawaban minangka hash supaya ora ana ing sumber kaca. Siswa isih bisa ngira-ira jawaban saka set cilik, mula aja nganti nggunakake iki kanggo tugas sing dibiji. Jawaban sing disimpen katon minangka titik ing editor; ketik jawaban anyar kanggo ngganti salah sijine."
       }
     ]
   }

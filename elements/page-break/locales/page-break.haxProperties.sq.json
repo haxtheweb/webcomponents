@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Prindi",
         "description": "Shtegu i faqes prind."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kuadrimi i banerit",
+        "description": "Si vendoset media në banerin e temës në çdo madhësi ekrani, në temat që e shfaqin si baner."
       }
     ],
     "developer": [

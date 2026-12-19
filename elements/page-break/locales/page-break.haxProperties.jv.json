@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Induk",
         "description": "Path kaca induk."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Pambingkai banner",
+        "description": "Kepiye media dumunung ing banner tema ing saben ukuran layar, ing tema sing nampilake minangka banner."
       }
     ],
     "developer": [

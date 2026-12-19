@@ -34,9 +34,9 @@
         "description": "Če je zložljivo, začni kot zaprto vrstico, ki prikazuje samo vprašanje in njegovo stanje."
       },
       {
-        "property": "collapsed",
-        "title": "Začni strnjeno",
-        "description": "Če je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje."
+        "property": "hashedAnswers",
+        "title": "Skrij odgovore na strani",
+        "description": "Samo za vajo. Vsak odgovor shrani kot zgoščeno vrednost, da ni v izvorni kodi strani. Učenci lahko odgovore iz majhnega nabora še vedno uganejo, zato tega nikoli ne uporabljajte za ocenjevano delo. Shranjeni odgovori so v urejevalniku prikazani kot pike; za zamenjavo vnesite nov odgovor."
       }
     ]
   }

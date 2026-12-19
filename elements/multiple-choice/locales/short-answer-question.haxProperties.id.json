@@ -34,9 +34,9 @@
         "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
       },
       {
-        "property": "collapsed",
-        "title": "Mulai tertutup",
-        "description": "Saat dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
+        "property": "hashedAnswers",
+        "title": "Sembunyikan jawaban di halaman",
+        "description": "Hanya untuk latihan. Menyimpan setiap jawaban sebagai hash agar tidak ada di sumber halaman. Pelajar masih bisa menebak jawaban dari kumpulan kecil, jadi jangan pernah gunakan ini untuk tugas yang dinilai. Jawaban tersimpan ditampilkan sebagai titik di editor; ketik jawaban baru untuk menggantinya."
       }
     ]
   }

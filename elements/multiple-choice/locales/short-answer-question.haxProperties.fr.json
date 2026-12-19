@@ -34,9 +34,9 @@
         "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut."
       },
       {
-        "property": "collapsed",
-        "title": "Commencer replié",
-        "description": "Si repliable, commencer comme une ligne fermée qui n’affiche que la question et son état."
+        "property": "hashedAnswers",
+        "title": "Masquer les réponses dans la page",
+        "description": "Entraînement uniquement. Enregistre chaque réponse sous forme de hachage afin qu'elle n'apparaisse pas dans le code source de la page. Les apprenants peuvent encore deviner les réponses parmi un petit ensemble : ne l'utilisez donc jamais pour un travail noté. Les réponses enregistrées s'affichent sous forme de points dans l'éditeur ; saisissez une nouvelle réponse pour en remplacer une."
       }
     ]
   }

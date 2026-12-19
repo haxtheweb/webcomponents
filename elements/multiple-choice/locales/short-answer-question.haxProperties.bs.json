@@ -34,9 +34,9 @@
         "description": "Kada je sklopivo, počinje kao zatvoren red koji prikazuje samo pitanje i njegov status."
       },
       {
-        "property": "collapsed",
-        "title": "Počni skupljeno",
-        "description": "Kada je sklopivo, počni kao zatvoren red koji prikazuje samo pitanje i njegov status."
+        "property": "hashedAnswers",
+        "title": "Sakrij odgovore na stranici",
+        "description": "Samo za vježbu. Svaki odgovor sprema kao hash tako da nije u izvornom kodu stranice. Učenici i dalje mogu pogoditi odgovore iz malog skupa, zato ovo nikada ne koristite za ocjenjivani rad. Spremljeni odgovori prikazuju se kao tačke u uređivaču; upišite novi odgovor da zamijenite postojeći."
       }
     ]
   }

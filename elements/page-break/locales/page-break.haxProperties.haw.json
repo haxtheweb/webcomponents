@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Makua",
         "description": "Ala o ka ʻaoʻao makua."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Hoʻonoho lepa",
+        "description": "Pehea e noho ai ka media i ka lepa o ke kumuhana ma kēlā me kēia nui pakuhi, i nā kumuhana e hōʻike ana iā ia ma ke ʻano he lepa."
       }
     ],
     "developer": [

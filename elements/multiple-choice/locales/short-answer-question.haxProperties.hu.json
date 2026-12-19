@@ -34,9 +34,9 @@
         "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
       },
       {
-        "property": "collapsed",
-        "title": "Összecsukva induljon",
-        "description": "Összecsukható esetben zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
+        "property": "hashedAnswers",
+        "title": "Válaszok elrejtése az oldalon",
+        "description": "Csak gyakorláshoz. Minden választ hash-ként ment, így nem szerepel az oldal forráskódjában. A tanulók egy kis halmazból így is kitalálhatják a válaszokat, ezért soha ne használja értékelt feladathoz. A mentett válaszok pontokként jelennek meg a szerkesztőben; egy lecseréléséhez írjon be új választ."
       }
     ]
   }

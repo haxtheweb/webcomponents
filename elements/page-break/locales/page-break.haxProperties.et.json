@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Ülemleht",
         "description": "Ülemlehe tee."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bänneri kadreerimine",
+        "description": "Kuidas meedia paikneb teema bänneris igal ekraanisuurusel, teemades, mis näitavad seda bännerina."
       }
     ],
     "developer": [

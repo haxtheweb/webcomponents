@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Nadřazená stránka",
         "description": "Cesta nadřazené stránky."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Ořez banneru",
+        "description": "Jak se médium umístí v banneru motivu při každé velikosti obrazovky, v motivech, které ho zobrazují jako banner."
       }
     ],
     "developer": [

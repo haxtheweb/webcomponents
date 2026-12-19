@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Strona nadrzędna",
         "description": "Ścieżka strony nadrzędnej."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kadrowanie banera",
+        "description": "Jak multimedia układają się w banerze motywu przy każdym rozmiarze ekranu, w motywach, które wyświetlają je jako baner."
       }
     ],
     "developer": [

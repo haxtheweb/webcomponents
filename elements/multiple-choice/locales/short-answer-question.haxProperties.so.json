@@ -34,9 +34,9 @@
         "description": "Marka la isku laaban karo, ku bilow saf xiran oo muujinaya su'aasha iyo xaaladeeda oo keliya."
       },
       {
-        "property": "collapsed",
-        "title": "Ku bilow isku duuban",
-        "description": "Marka la duubi karo, ku bilow saf xiran oo muujinaya oo keliya su'aasha iyo xaaladdeeda."
+        "property": "hashedAnswers",
+        "title": "Ku qari jawaabaha bogga",
+        "description": "Tababar keliya. Jawaab kasta waxay u kaydisaa hash ahaan si aysan ugu jirin isha bogga. Ardaydu weli way ka qiyaasi karaan jawaabaha koox yar, markaa waligaa ha u isticmaalin shaqo la qiimeeyo. Jawaabaha la kaydiyay waxay tifaftiraha ugu muuqdaan dhibco; qor jawaab cusub si aad mid u beddesho."
       }
     ]
   }

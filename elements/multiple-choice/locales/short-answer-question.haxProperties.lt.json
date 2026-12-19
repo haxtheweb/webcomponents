@@ -34,9 +34,9 @@
         "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
       },
       {
-        "property": "collapsed",
-        "title": "Pradėti suskleistą",
-        "description": "Kai suskleidžiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
+        "property": "hashedAnswers",
+        "title": "Slėpti atsakymus puslapyje",
+        "description": "Tik praktikai. Kiekvieną atsakymą išsaugo kaip maišos reikšmę, kad jo nebūtų puslapio šaltinyje. Besimokantieji vis tiek gali atspėti atsakymus iš nedidelio rinkinio, todėl niekada nenaudokite to vertinamiems darbams. Išsaugoti atsakymai redaktoriuje rodomi taškais; norėdami pakeisti, įveskite naują atsakymą."
       }
     ]
   }

@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Ġenitur",
         "description": "Mogħdija tal-paġna ġenitur."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Ikkwadrar tal-banner",
+        "description": "Kif il-midja tpoġġi fil-banner tat-tema f'kull daqs tal-iskrin, f'temi li juruha bħala banner."
       }
     ],
     "developer": [

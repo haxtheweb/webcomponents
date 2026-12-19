@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Induk",
         "description": "Laluan halaman induk."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Pembingkaian sepanduk",
+        "description": "Cara media diletakkan dalam sepanduk tema pada setiap saiz skrin, dalam tema yang memaparkannya sebagai sepanduk."
       }
     ],
     "developer": [

@@ -34,9 +34,9 @@
         "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila."
       },
       {
-        "property": "collapsed",
-        "title": "Aloita pienennettynä",
-        "description": "Kun pienennettävissä, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja sen tilan."
+        "property": "hashedAnswers",
+        "title": "Piilota vastaukset sivulla",
+        "description": "Vain harjoitteluun. Tallentaa jokaisen vastauksen tiivisteenä, jotta se ei näy sivun lähdekoodissa. Oppijat voivat silti arvata vastauksia pienestä joukosta, joten älä koskaan käytä tätä arvioitaviin töihin. Tallennetut vastaukset näkyvät editorissa pisteinä; korvaa vastaus kirjoittamalla uusi."
       }
     ]
   }

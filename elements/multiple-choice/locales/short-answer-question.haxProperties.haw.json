@@ -34,9 +34,9 @@
         "description": "I ka wā hiki ke hōʻuku, hoʻomaka ma ke ʻano lālani pani ʻia e hōʻike ana i ka nīnau a me kona kūlana wale nō."
       },
       {
-        "property": "collapsed",
-        "title": "Hoʻomaka i ka pelu ʻia",
-        "description": "Ke hiki ke pelu ʻia, e hoʻomaka ma ke ʻano he lālani paʻa e hōʻike wale ana i ka nīnau a me kona kūlana."
+        "property": "hashedAnswers",
+        "title": "Hūnā i nā pane ma ka ʻaoʻao",
+        "description": "No ka hoʻomaʻamaʻa wale nō. Mālama ʻia kēlā me kēia pane ma ke ʻano he hash i ʻole ia e loaʻa ma ke kumu o ka ʻaoʻao. Hiki nō i nā haumāna ke koho wale i nā pane mai kahi pūʻulu liʻiliʻi, no laila mai hoʻohana loa i kēia no ka hana i helu ʻia. Hōʻike ʻia nā pane i mālama ʻia ma ke ʻano he kiko ma ka mea hoʻoponopono; kikokiko i pane hou e pani ai i kekahi."
       }
     ]
   }

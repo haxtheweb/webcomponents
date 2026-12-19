@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Yläsivu",
         "description": "Yläsivun polku."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerin rajaus",
+        "description": "Miten media asettuu teeman banneriin kullakin näyttökoolla teemoissa, jotka näyttävät sen bannerina."
       }
     ],
     "developer": [

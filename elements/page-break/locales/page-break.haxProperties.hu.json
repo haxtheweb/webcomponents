@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Szülőoldal",
         "description": "A szülőoldal útvonala."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banner keretezése",
+        "description": "Hogyan helyezkedik el a média a téma bannerében az egyes képernyőméreteken, azokban a témákban, amelyek bannerként jelenítik meg."
       }
     ],
     "developer": [

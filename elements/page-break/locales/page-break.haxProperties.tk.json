@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Ene sahypa",
         "description": "Ene sahypanyň ýoly."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banneriň çarçuwalanyşy",
+        "description": "Ony banner hökmünde görkezýän temalarda medianyň her ekran ölçeginde temanyň bannerinde nähili ýerleşýändigi."
       }
     ],
     "developer": [

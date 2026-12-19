@@ -34,9 +34,9 @@
         "description": "Xa igobeka, qala njengomqolo ovaliweyo obonisa umbuzo kuphela kunye nesimo sawo."
       },
       {
-        "property": "collapsed",
-        "title": "Qala usongiwe",
-        "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa kuphela umbuzo nemeko yawo."
+        "property": "hashedAnswers",
+        "title": "Fihla iimpendulo kwiphepha",
+        "description": "Kukuziqhelanisa kuphela. Igcina impendulo nganye njenge-hash ukuze ingabikho kumthombo wephepha. Abafundi basenokuqikelela iimpendulo kwiseti encinci, ngoko ungaze uyisebenzisele umsebenzi onikwa amanqaku. Iimpendulo ezigciniweyo ziboniswa njengamachaphaza kumhleli; chwetheza impendulo entsha ukuze uthathe indawo yenye."
       }
     ]
   }

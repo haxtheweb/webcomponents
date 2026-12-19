@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Vecāklapa",
         "description": "Vecāklapas ceļš."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banera kadrējums",
+        "description": "Kā multivide izvietojas motīva banerī katrā ekrāna izmērā motīvos, kas to rāda kā baneri."
       }
     ],
     "developer": [

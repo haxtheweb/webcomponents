@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Alder",
         "description": "Paad fan de âldersside."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerkadrearring",
+        "description": "Hoe't de media yn de banner fan it tema sit by elke skermgrutte, yn tema's dy't it as banner sjen litte."
       }
     ],
     "developer": [

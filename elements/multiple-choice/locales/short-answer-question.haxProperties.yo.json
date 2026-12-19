@@ -34,9 +34,9 @@
         "description": "Nígbà tó bá ṣeé ká, bẹ̀rẹ̀ bí ìlà tí a ti pa tó ń fi ìbéèrè àti ipò rẹ̀ nìkan hàn."
       },
       {
-        "property": "collapsed",
-        "title": "Bẹ̀rẹ̀ ní kíká",
-        "description": "Nígbà tí ó bá ṣeé ká, bẹ̀rẹ̀ gẹ́gẹ́ bí ìlà tí a pa dé tí ó ń fi ìbéèrè àti ipò rẹ̀ nìkan hàn."
+        "property": "hashedAnswers",
+        "title": "Fi àwọn ìdáhùn pamọ́ nínú ojú-ìwé",
+        "description": "Fún ìdánrawò nìkan. Ó ń fi ìdáhùn kọ̀ọ̀kan pamọ́ gẹ́gẹ́ bí hash kí ó má baà sí nínú orísun ojú-ìwé. Àwọn akẹ́kọ̀ọ́ ṣì lè fojú díwọ̀n ìdáhùn láti inú àkójọ kékeré, nítorí náà má ṣe lo èyí fún iṣẹ́ tí a ń fún ní máàkì láé. Àwọn ìdáhùn tí a fi pamọ́ ń hàn bí àmì kékeré nínú olóòtú; tẹ ìdáhùn tuntun láti rọ́pò ọ̀kan."
       }
     ]
   }

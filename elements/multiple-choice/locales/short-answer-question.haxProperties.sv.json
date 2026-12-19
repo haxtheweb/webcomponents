@@ -34,9 +34,9 @@
         "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
       },
       {
-        "property": "collapsed",
-        "title": "Börja hopfälld",
-        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
+        "property": "hashedAnswers",
+        "title": "Dölj svar på sidan",
+        "description": "Endast för övning. Sparar varje svar som en hash så att det inte finns i sidans källkod. Elever kan fortfarande gissa svar från en liten uppsättning, så använd aldrig detta för betygsatt arbete. Sparade svar visas som punkter i redigeraren; skriv ett nytt svar för att ersätta ett."
       }
     ]
   }

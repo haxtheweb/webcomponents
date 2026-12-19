@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "ወላጅ",
         "description": "የወላጅ ገጹ መንገድ።"
+      },
+      {
+        "property": "imageFraming",
+        "title": "የባነር ክፈፍ",
+        "description": "ሚዲያውን እንደ ባነር በሚያሳዩ ገጽታዎች ውስጥ፣ በእያንዳንዱ የማያ ገጽ መጠን ሚዲያው በገጽታው ባነር ውስጥ እንዴት እንደሚቀመጥ።"
       }
     ],
     "developer": [
