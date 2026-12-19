@@ -28,6 +28,8 @@
  *   ?demo-sites=empty  start with no sites (empty dashboard state)
  *   ?demo-latency=ms   delay every mocked response (exposes ordering races)
  *   ?demo-notify=toast add a finished job notification that toasts
+ *   ?demo-waypoints=off  offer no Waypoints ("Where it goes" stays hidden);
+ *                      =fail makes GitHub Pages fail once to show Try again
  *   ?demo-jwt-ttl=sec  access token lifetime (default 900; jwt-login refreshes
  *                      proactively 60s before exp, so try 75)
  *   ?demo-fail=a,b     force failures: "refresh" (refresh 401s), "logout"
@@ -1350,6 +1352,194 @@
         200,
         { openapi: "3.1.0", info: { title: "log", version: "26.12.0" }, paths },
       ];
+    },
+  );
+  // --- where a new site goes (haxtheweb/issues#3422) ---------------------------
+  // The Waypoints an install allows for a site, already filtered for this
+  // person and Kit, and the supplier jobs that set them up. Demo data only;
+  // the names follow waypoint-schema's sample campus. Switches:
+  //   ?demo-waypoints=off   the backend offers none (the section is hidden)
+  //   ?demo-waypoints=fail  GitHub Pages fails once, to show Try again
+  const WAYPOINTS_MODE = params.get("demo-waypoints") || "";
+  const can = (list) => {
+    const caps = {};
+    [
+      "authenticate",
+      "beam",
+      "broadcast",
+      "preview",
+      "privateBroadcast",
+    ].forEach((name) => {
+      caps[name] = { available: list.indexOf(name) !== -1 };
+    });
+    if (caps.authenticate.available) {
+      caps.authenticate.methods = ["oauth2-pkce"];
+    }
+    if (caps.privateBroadcast.available) {
+      caps.privateBroadcast.methods = ["identity-provider"];
+    }
+    return caps;
+  };
+  const DEMO_WAYPOINTS = [
+    {
+      id: "stage",
+      name: "Stage",
+      supplier: "sites.example.edu",
+      icon: "icons:visibility",
+      destination: "Campus stage",
+      access: "stage",
+      capabilities: can(["preview"]),
+      mode: "locked",
+      setBy: "install",
+    },
+    {
+      id: "archive",
+      name: "Archive",
+      supplier: "sites.example.edu",
+      icon: "icons:backup",
+      destination: "Campus GitLab",
+      access: "store",
+      capabilities: can(["beam"]),
+      mode: "locked",
+      setBy: "install",
+    },
+    {
+      id: "oer",
+      name: "OER - Public",
+      supplier: "sites.example.edu",
+      icon: "social:public",
+      destination: "oer.example.edu",
+      access: "oer",
+      capabilities: can(["broadcast", "preview"]),
+      mode: "optional",
+      setBy: "install",
+    },
+    {
+      id: "course",
+      name: "Course",
+      supplier: "sites.example.edu",
+      icon: "icons:lock",
+      destination: "courses.example.edu",
+      access: "course",
+      capabilities: can(["broadcast", "privateBroadcast"]),
+      mode: "optional",
+      setBy: "kit",
+    },
+    {
+      id: "pages",
+      name: "GitHub Pages",
+      supplier: "github.com",
+      icon: "mdi-social:github-circle",
+      destination: "you.github.io",
+      access: "open",
+      capabilities: can(["authenticate", "beam", "broadcast"]),
+      mode: "optional",
+      setBy: "install",
+    },
+  ];
+  const waypointJobs = {};
+  let waypointFailedOnce = false;
+  const JOB_STEPS = {
+    beam: ["Checking and sanitizing the upload", "Stored"],
+    reserve: ["Setting the name aside"],
+    preview: [
+      "Checking and sanitizing the upload",
+      "Building",
+      "Preview ready",
+    ],
+    broadcast: ["Checking and sanitizing the upload", "Building", "Live"],
+  };
+  function waypointJobView(job) {
+    const steps = JOB_STEPS[job.kind];
+    const out = {
+      id: job.id,
+      kind: job.kind,
+      site: job.site,
+      state: job.state,
+      step: job.state === "working" ? steps[job.at] || null : null,
+      progress: steps.slice(0, job.at + 1),
+      steps,
+      result: null,
+      error: null,
+    };
+    if (job.state === "done") {
+      const slug = job.site.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const hosts = {
+        stage: `https://${randomId().slice(0, 12)}.stage.example.edu/${slug}/?k=${randomId().slice(0, 10)}`,
+        oer: `https://oer.example.edu/${slug}/`,
+        course: `https://courses.example.edu/${slug}/`,
+        pages: `https://you.github.io/${slug}/`,
+      };
+      const live = job.kind === "broadcast";
+      out.result = { site: job.site, live };
+      if (job.kind !== "beam" && job.kind !== "reserve" && hosts[job.wp]) {
+        out.result.url =
+          job.kind === "preview" && job.wp !== "stage"
+            ? `https://${slug}.preview.example.edu/?k=${randomId().slice(0, 10)}`
+            : hosts[job.wp];
+      }
+    }
+    if (job.state === "failed") {
+      out.error =
+        "Your account already has 2 sites, which is the limit here. Remove one to add another";
+    }
+    return out;
+  }
+  route("GET", "/waypoints", "getSiteWaypoints", USER, async () => [
+    200,
+    ok({ waypoints: WAYPOINTS_MODE === "off" ? [] : DEMO_WAYPOINTS }),
+  ]);
+  route("POST", "/waypoints/jobs", "startWaypointJob", USER, async (req) => {
+    const body = req.body || {};
+    const name = String(body.waypoint || "");
+    const wp = DEMO_WAYPOINTS.find((w) => `${w.supplier}#${w.id}` === name);
+    // like a real supplier: an unknown Waypoint or a kind it can't do is
+    // refused, and nothing goes live unless a person asked for broadcast
+    if (!wp || !JOB_STEPS[body.kind]) {
+      return notFound("Waypoint not found");
+    }
+    const site = String((body.site && body.site.name) || "site");
+    const job = {
+      id: randomId()
+        .replace(/[^A-Za-z0-9_-]/g, "")
+        .slice(0, 24),
+      kind: body.kind,
+      wp: wp.id,
+      site,
+      state: "queued",
+      at: 0,
+      fail:
+        WAYPOINTS_MODE === "fail" && wp.id === "pages" && !waypointFailedOnce,
+    };
+    if (job.fail) {
+      waypointFailedOnce = true;
+    }
+    waypointJobs[job.id] = job;
+    return [202, { status: 202, data: { job: waypointJobView(job) } }];
+  });
+  route(
+    "GET",
+    "/waypoints/jobs/{jobId}",
+    "getWaypointJob",
+    USER,
+    async (req) => {
+      const job = waypointJobs[req.path.jobId];
+      if (!job) {
+        return notFound("Job not found");
+      }
+      // each look moves the job on a step, so the demo shows every state
+      if (job.state === "queued") {
+        job.state = "working";
+      } else if (job.state === "working") {
+        if (job.fail && job.at >= 1) {
+          job.state = "failed";
+        } else if (job.at + 1 >= JOB_STEPS[job.kind].length) {
+          job.state = "done";
+        } else {
+          job.at++;
+        }
+      }
+      return [200, ok({ job: waypointJobView(job) })];
     },
   );
   route("GET", "/skeletons", "systemSkeletonsGet", BEARER, async () => [

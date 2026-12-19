@@ -466,6 +466,9 @@
         globalThis.appSettings = {
           "demo": true,
           "iam": false,
+          // DEMO ONLY: this backend offers Waypoints (mock-system-api.js),
+          // so the create dialog asks where a new site goes
+          "waypoints": true,
           "method": "POST",
           "systemApiBasePath": mockApi,
           "systemOpenApiPath": `${mockApi}/openapi.json`,
