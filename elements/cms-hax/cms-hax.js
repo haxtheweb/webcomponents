@@ -175,15 +175,39 @@ class CmsHax extends LitElement {
       // convert this template content into the real thing
       // this helps with correctly preserving everything on the way down
       if (children != null) {
-        HAXStore.activeHaxBody.importContent(children.innerHTML);
-        setTimeout(() => {
-          // NOW we have the data imported
-          if (this.openDefault) {
-            HAXStore.editMode = true;
-          }
-        }, 2000);
+        this._importWhenIdle(children.innerHTML);
       }
     }
+  }
+
+  /**
+   * Invariant: the content handed to cms-hax is what the editor ends up
+   * with. h-a-x imports its own (empty) slot once the app store loads, and
+   * hax-body skips an import while another is running, so the template
+   * goes in after the app store has loaded and no import is in progress;
+   * otherwise it would be dropped or wiped by that first import.
+   */
+  _importWhenIdle(content, waited = 0) {
+    const body = HAXStore.activeHaxBody;
+    const importing =
+      body && body._contentState && body._contentState.getState("importing");
+    // give up waiting after ~10s and import anyway rather than lose content
+    if ((!HAXStore.appStoreLoaded || importing || !body) && waited < 600) {
+      globalThis.requestAnimationFrame(() =>
+        this._importWhenIdle(content, waited + 1),
+      );
+      return;
+    }
+    if (!body) {
+      return;
+    }
+    body.importContent(content);
+    setTimeout(() => {
+      // NOW we have the data imported
+      if (this.openDefault) {
+        HAXStore.editMode = true;
+      }
+    }, 2000);
   }
 
   /**

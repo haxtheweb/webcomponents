@@ -1,80 +1,96 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes"
+    />
+    <title>wysiwyg-hax demo</title>
+    <script>
+      globalThis.process = globalThis.process || {
+        env: {
+          NODE_ENV: "production",
+        },
+      };
+      globalThis.WCGlobalBasePath = "/node_modules/";
+    </script>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import "../wysiwyg-hax.js";
+    </script>
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
-  <title>wysiwyg-hax demo</title>
-  <script>
-    globalThis.process = globalThis.process || {
-      env: {
-        NODE_ENV: "production"
-      }
-    };
-    globalThis.WCGlobalBasePath = "/node_modules/";
-
-  </script>
-  <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
-  <script type="module">
-    import "../wysiwyg-hax.js";
-  </script>
-</head>
-
-<body>
-  <button class="button" type="submit">click to submit</button>
-  
-  <div id="wp-content-editor-container" class="wp-editor-container"><div id="ed_toolbar" class="quicktags-toolbar"></div><textarea class="wp-editor-area" style="height: 300px" autocomplete="off" cols="40" name="content" id="content">      &lt;grid-plate layout="1-1-1" responsive-size="sm" breakpoint-sm="900" breakpoint-md="1200" breakpoint-lg="1500" breakpoint-xl="1800" column-widths="[&amp;quot;33.3333333%&amp;quot;,&amp;quot;33.3333333%&amp;quot;,&amp;quot;33.3333333%&amp;quot;]" hide-ops responsive-width="1180" disable-responsive&gt;
-    &lt;p slot="col-1" style=""&gt;Some text to the left, an image to the right&lt;/p&gt;
-    &lt;img src="https://btopro.com/assets/banner.jpg" style="" slot="col-2" ="false"=""="false"/&gt;&lt;img style="width: 100%;" src="https://btopro.com/assets/banner.jpg" slot="col-3" ="false"=""="false"/&gt;&lt;/grid-plate&gt;
-    
-          </textarea></div>
-    </div>
-  <div class="vertical-section-container centered">
-    <textarea id="content" aria-label="HTML content">
-      <h3>Basic wysiwyg-hax demo</h3>
-      <grid-plate layout="1-1-1-1">
-        <p slot="col-1">This is some inner text pulled out of a wysiwyg textarea</p>
-        <p slot="col-1">This is some inner text pulled out of a wysiwyg textarea</p>
-        <p slot="col-2">This is some inner text pulled out of a wysiwyg textarea</p>
-        <p slot="col-2">This is some inner text pulled out of a wysiwyg textarea</p>
-        <p slot="col-2">This is some inner text pulled out of a wysiwyg textarea</p>
-        <p slot="col-3">This is some inner text pulled out of a wysiwyg textarea</p>
-        <p slot="col-3">This is some inner text pulled out of a wysiwyg textarea</p>
-        <p slot="col-4">This is some inner text pulled out of a wysiwyg textarea</p>
-      </grid-plate>
-      <h3>Basfdfsfsdf mo</h3>
-      <p>stuff and things</p>
-    </textarea>
-  </div>
-  <script async defer>
-    document.querySelector('button.button[type="submit"]').addEventListener('click', (e) => {
-      setTimeout(() => {
-        alert('would have saved: ' + document.querySelector('wysiwyg-hax').bodyValue);        
-      }, 0);
-    });
-    var haxThePress = document.createElement('wysiwyg-hax');
-    var temp = document.createElement('template');
-    // target the TinyMCE area
-    const content = document.querySelector('textarea#content');
-    // replicate what it was providing to the light DOM
-    haxThePress.fieldName = 'content';
-    haxThePress.fieldId = 'content';
-    haxThePress.openDefault = true;
-    haxThePress.elementAlign = 'right';
-    haxThePress.offsetMargin = "0px 0px 0px 0px";
-    haxThePress.syncBody = true;
-    haxThePress.fieldClass = 'coolClassName';
-    haxThePress.saveButtonSelector = document.querySelector('button.button[type="submit"]');
-    haxThePress.appStoreConnection = '{\"url\": \"sample-store.json\"}';
-    // set the template tag to the content previously in the textarea
-    temp.innerHTML = content.value;
-    // append the template tag into the wysiwyg
-    haxThePress.appendChild(temp.cloneNode(true));
-    // insert the field exactly where the tinymce was
-    content.parentNode.insertBefore(haxThePress, content);
-    // HAX the web
-    content.parentNode.removeChild(content);
-  </script>
-</body>
-
+  <body>
+    <main>
+      <h1>wysiwyg-hax demo</h1>
+      <p>
+        A stand-in for another system's edit form (here, a WordPress-style post
+        editor): wysiwyg-hax replaces the form's textarea with the HAX editor,
+        keeps a hidden field of the same name filled with the edited HTML, and
+        saves when the form's own submit button is pressed.
+      </p>
+      <form id="post" onsubmit="return false;">
+        <div id="wp-content-editor-container" class="wp-editor-container">
+          <label for="content">Post content</label>
+          <textarea
+            class="wp-editor-area"
+            style="height: 300px"
+            autocomplete="off"
+            cols="40"
+            name="content"
+            id="content"
+          >
+          <h2>Basic wysiwyg-hax demo</h2>
+          <p>This content came out of the form's textarea and is now edited with HAX.</p>
+          <grid-plate layout="1-1">
+            <p slot="col-1">Some text to the left, an image to the right.</p>
+            <img slot="col-2" src="../../d-d-d/lib/demo-media/placeholder-4x3.svg" alt="Placeholder image, 4 by 3" style="width: 100%;">
+          </grid-plate>
+          <p>stuff and things</p>
+        </textarea>
+        </div>
+        <button class="button" type="submit">Save post</button>
+      </form>
+      <h2>What the form would submit</h2>
+      <output id="submitted" for="content" aria-live="polite"
+        >Nothing saved yet.</output
+      >
+    </main>
+    <script>
+      document
+        .querySelector('button.button[type="submit"]')
+        .addEventListener("click", () => {
+          setTimeout(() => {
+            document.querySelector("#submitted").textContent =
+              "content = " + document.querySelector("wysiwyg-hax").bodyValue;
+          }, 0);
+        });
+      const haxThePress = document.createElement("wysiwyg-hax");
+      const temp = document.createElement("template");
+      // the textarea the other system's editor (TinyMCE) would take over
+      const content = document.querySelector("textarea#content");
+      // replicate what it was providing to the light DOM
+      haxThePress.fieldName = "content";
+      haxThePress.fieldId = "content";
+      haxThePress.openDefault = true;
+      haxThePress.elementAlign = "right";
+      haxThePress.offsetMargin = "0px 0px 0px 0px";
+      haxThePress.syncBody = true;
+      haxThePress.fieldClass = "coolClassName";
+      haxThePress.saveButtonSelector = document.querySelector(
+        'button.button[type="submit"]',
+      );
+      haxThePress.appStoreConnection = '{"url": "sample-store.json"}';
+      // set the template tag to the content previously in the textarea
+      temp.innerHTML = content.value;
+      // append the template tag into the wysiwyg
+      haxThePress.appendChild(temp.cloneNode(true));
+      // insert the field exactly where the textarea was, then remove it and
+      // its label (wysiwyg-hax renders the field the form submits)
+      content.parentNode.insertBefore(haxThePress, content);
+      content.parentNode.querySelector('label[for="content"]').remove();
+      content.parentNode.removeChild(content);
+    </script>
+  </body>
 </html>

@@ -149,7 +149,6 @@
   "editable-table-editor-rowcol": "@haxtheweb/editable-table/lib/editable-table-editor-rowcol.js",
   "editable-table-filter": "@haxtheweb/editable-table/lib/editable-table-filter.js",
   "editable-table-sort": "@haxtheweb/editable-table/lib/editable-table-sort.js",
-  "elmsln-loading": "@haxtheweb/elmsln-loading/elmsln-loading.js",
   "enhanced-text": "@haxtheweb/enhanced-text/enhanced-text.js",
   "event-badge": "@haxtheweb/event-badge/event-badge.js",
   "example-hax-element": "@haxtheweb/example-hax-element/example-hax-element.js",
