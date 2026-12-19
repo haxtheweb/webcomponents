@@ -21,6 +21,33 @@ after(() => {
   DeviceDetails.badDevice = realBadDevice;
 });
 
+describe("replace-tag on a slow device", () => {
+  it("makes click to load a keyboard control", async () => {
+    DeviceDetails.badDevice = async () => true;
+    try {
+      const el = await fixture(
+        html`<replace-tag with="undefined-rt-slow">text</replace-tag>`,
+      );
+      await waitUntil(
+        () => el.getAttribute("role") === "button",
+        "click to load prompt became a button",
+      );
+      expect(el.getAttribute("tabindex")).to.equal("0");
+      let loads = 0;
+      el.runReplacement = () => {
+        loads += 1;
+      };
+      el.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
+      expect(loads).to.equal(0);
+      el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+      el.dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+      expect(loads).to.equal(2);
+    } finally {
+      DeviceDetails.badDevice = async () => false;
+    }
+  });
+});
+
 describe("replace-tag basic construction", () => {
   it("passes the a11y audit", async () => {
     const el = await fixture(

@@ -257,13 +257,21 @@ export const editableTableStyles = [
     }
     *[numeric-styles] .tfoot-tr .th-or-td[negative],
     *[numeric-styles] .td[negative] .cell {
+      /* the same negative color the published table uses
+         (editable-table-display), so it holds contrast in dark mode */
       color: var(
         --editable-table-negative-color,
-        var(--simple-colors-default-theme-red-10, red)
+        light-dark(
+          var(--ddd-theme-default-original87Pink),
+          var(--ddd-theme-default-discoveryCoral)
+        )
       );
       --editable-table-cell-color: var(
         --editable-table-negative-color,
-        var(--simple-colors-default-theme-red-10, red)
+        light-dark(
+          var(--ddd-theme-default-original87Pink),
+          var(--ddd-theme-default-discoveryCoral)
+        )
       );
     }
     editable-table-display ::slotted(table) {

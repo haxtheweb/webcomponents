@@ -20,7 +20,14 @@
         margin: 0 auto;
       }
       .info {
-        background: #f0f0f0;
+        background: light-dark(
+          var(--ddd-theme-default-limestoneMaxLight, #f0f0f0),
+          var(--ddd-theme-default-potentialMidnight, #001e44)
+        );
+        color: light-dark(
+          var(--ddd-theme-default-coalyGray, #262626),
+          var(--ddd-theme-default-white, #ffffff)
+        );
         padding: 15px;
         border-radius: 4px;
         margin-bottom: 20px;

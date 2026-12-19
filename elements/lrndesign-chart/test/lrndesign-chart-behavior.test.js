@@ -280,6 +280,20 @@ describe("lrndesign-bar", () => {
     ).to.equal("true");
   });
 
+  it("lets the keyboard reach and scroll a shown data table", async () => {
+    const el = await fixture(
+      html`<lrndesign-bar show-table>${slottedTable}</lrndesign-bar>`,
+    );
+    const table = el.shadowRoot.querySelector(".table");
+    expect(table.getAttribute("tabindex")).to.equal("0");
+    expect(table.getAttribute("role")).to.equal("region");
+    expect(table.getAttribute("aria-label")).to.equal("Data table");
+    el.showTable = false;
+    await el.updateComplete;
+    expect(table.hasAttribute("tabindex")).to.equal(false);
+    expect(table.hasAttribute("role")).to.equal(false);
+  });
+
   it("offers a CSV download only with a data-source", async () => {
     expect(element.shadowRoot.querySelector("#download")).to.equal(null);
     const el = await fixture(
