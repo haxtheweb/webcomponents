@@ -1,4 +1,5 @@
 import { expect, fixture, html } from "@open-wc/testing";
+import { setViewport } from "@web/test-runner-commands";
 import "../lib/v2/admin/haxcms-system-extend.js";
 
 /** a registry like GET /system/api/v1/plugins answers, with each case */
@@ -380,5 +381,164 @@ describe("haxcms-system-extend: suppliers", () => {
     expect(buttons.length).to.be.greaterThan(0);
     buttons.forEach((b) => expect(b.disabled).to.be.true);
     await expect(el).shadowDom.to.be.accessible();
+  });
+});
+
+// Site Settings › Plugins (haxtheweb/issues#3506): the same screen with
+// scope="site" and an api handed to it, so calls reach the site's routes
+describe("haxcms-system-extend: one site's plugins", () => {
+  /** a site registry: one plugin on for every site, one a hidden helper */
+  function siteRegistry() {
+    return [
+      {
+        id: "glossary",
+        title: "Glossary",
+        enabled: false,
+        status: "available",
+      },
+      {
+        id: "network-bar",
+        title: "Network bar",
+        enabled: true,
+        status: "active",
+        scope: "system",
+      },
+      {
+        id: "remix-button",
+        title: "Remix button",
+        enabled: false,
+        status: "available",
+        everySite: true,
+        dependencies: ["remix-core"],
+      },
+      {
+        id: "remix-core",
+        title: "Remix core",
+        enabled: false,
+        status: "available",
+        hidden: true,
+      },
+      {
+        id: "stripe",
+        title: "Stripe",
+        enabled: false,
+        status: "available",
+        blocked: true,
+      },
+    ];
+  }
+
+  async function makeSite() {
+    const calls = [];
+    const api = {
+      async makeCall(key, data) {
+        calls.push([key, data && data.plugin, data]);
+        if (key === "listSystemPlugins") {
+          return { status: 200, data: siteRegistry() };
+        }
+        return { status: 200, data: { id: data.plugin, status: "active" } };
+      },
+    };
+    const el = await fixture(
+      html`<haxcms-system-extend
+        view="plugins"
+        scope="site"
+        .api="${api}"
+      ></haxcms-system-extend>`,
+    );
+    await el.load(true);
+    await el.updateComplete;
+    return { el, calls };
+  }
+
+  afterEach(() => {
+    delete globalThis.AppHaxAPI;
+  });
+
+  it("calls the api it was given, never AppHaxAPI", async () => {
+    let systemCalled = false;
+    globalThis.AppHaxAPI = {
+      instance: {
+        async makeCall() {
+          systemCalled = true;
+          return {};
+        },
+      },
+    };
+    const { el, calls } = await makeSite();
+    expect(systemCalled).to.be.false;
+    expect(calls[0][0]).to.equal("listSystemPlugins");
+    expect(el.items.length).to.equal(5);
+  });
+
+  it("leaves out blocked plugins and hidden helpers", async () => {
+    const { el } = await makeSite();
+    const ids = el._visible().map((x) => x.id);
+    expect(ids).to.deep.equal(["glossary", "network-bar", "remix-button"]);
+    const switches = el.shadowRoot.querySelectorAll(
+      'li.plugin [role="switch"]',
+    );
+    expect(switches.length).to.equal(3);
+  });
+
+  it("shows a plugin on for every site as on, and it can't be turned off here", async () => {
+    const { el } = await makeSite();
+    const bar = p(el, "network-bar");
+    expect(el._isOn("network-bar")).to.be.true;
+    expect(el._lock(bar).reason).to.contain("every site");
+    el._toggle(bar);
+    expect(el.dirty).to.be.false;
+    expect(el.shadowRoot.textContent).to.contain("On for every site");
+  });
+
+  it("turns on a hidden helper a plugin requires, and never offers every site", async () => {
+    const { el, calls } = await makeSite();
+    el._toggle(p(el, "remix-button"));
+    expect(el._staged).to.deep.equal({
+      "remix-button": true,
+      "remix-core": true,
+    });
+    expect(el._offersEverySite("remix-button")).to.be.false;
+    const saved = el.save();
+    await el.updateComplete;
+    await el._confirm();
+    expect(await saved).to.be.true;
+    const enables = calls.filter((c) => c[0] === "enableSystemPlugin");
+    expect(enables.map((c) => c[1])).to.deep.equal([
+      "remix-core",
+      "remix-button",
+    ]);
+    enables.forEach((c) => expect(c[2].everySite).to.equal(undefined));
+  });
+
+  it("doesn't touch the page address", async () => {
+    const before = globalThis.location.href;
+    const { el } = await makeSite();
+    el.configure("glossary");
+    expect(globalThis.location.href).to.equal(before);
+  });
+
+  it("is accessible", async () => {
+    const { el } = await makeSite();
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
+  it("fits a narrow dialog without scrolling sideways", async () => {
+    await setViewport({ width: 620, height: 800 });
+    try {
+      const { el } = await makeSite();
+      el.style.display = "block";
+      el.style.width = "560px";
+      await el.updateComplete;
+      expect(el.scrollWidth).to.be.at.most(el.clientWidth + 1);
+      el.shadowRoot.querySelectorAll("li.plugin").forEach((row) => {
+        expect(row.scrollWidth, row.textContent).to.be.at.most(
+          row.clientWidth + 1,
+        );
+      });
+      await expect(el).shadowDom.to.be.accessible();
+    } finally {
+      await setViewport({ width: 1280, height: 800 });
+    }
   });
 });

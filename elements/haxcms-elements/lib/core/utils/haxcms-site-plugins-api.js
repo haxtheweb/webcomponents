@@ -1,0 +1,224 @@
+/**
+ * Copyright 2026 The Pennsylvania State University
+ * @license Apache-2.0, see LICENSE for full text.
+ *
+ * The site's plugin API in the shape the system Extend screen calls
+ * (haxtheweb/issues#3506): Site Settings › Plugins renders the same
+ * haxcms-system-extend element with this adapter, so a site's plugin list,
+ * staging, dependency rules, review and Configure pages are the system's
+ * own, reaching the site plugin routes instead:
+ *   GET  <site>/x/api/v1/plugins                    the site's registry
+ *   POST <site>/x/api/v1/plugins/{plugin}/enable    on for this site only
+ *   POST <site>/x/api/v1/plugins/{plugin}/disable
+ *   GET  <site>/x/api/v1/plugins/{plugin}/settings  its settings form
+ *   POST <site>/x/api/v1/plugins/{plugin}/settings
+ * and a plugin's own site-scope operations through its openapi.json.
+ *
+ * Answers have makeCall's shape: { status, data, message } (an empty object
+ * for a key this adapter doesn't handle, as makeCall gives for a backend
+ * without the operation). Credentials are the editor's own (siteApiFetch and
+ * the site token); nothing here takes a token from its caller.
+ */
+import { siteApiFetch, SITE_API_STATE_KEY } from "./site-api-auth-fetch.js";
+import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
+
+const PLUGIN_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+const OPERATION_ID = /^[A-Za-z][A-Za-z0-9_]*$/;
+// a route under /v1/plugins: no "..", no unfilled {param}; "%" for
+// path parameters already encoded
+const ROUTE = /^[A-Za-z0-9._~/%-]*$/;
+// the system keys that stand for one plugin's site route
+const PLUGIN_KEYS = [
+  "enableSystemPlugin",
+  "disableSystemPlugin",
+  "getSystemPluginSettings",
+  "saveSystemPluginSettings",
+];
+
+/** The site API base (".../x/api") the registry connected to, or "". */
+function siteApiBase() {
+  const state = globalThis[SITE_API_STATE_KEY];
+  const base =
+    state && typeof state.siteApiBasePath === "string"
+      ? state.siteApiBasePath
+      : "";
+  return base.replace(/\/+$/, "");
+}
+
+export class HAXCMSSitePluginsAPI {
+  constructor() {
+    // plugin id -> { operationId -> { method, route } }
+    this.__ops = {};
+  }
+
+  /**
+   * One request to a site plugin route, answered as makeCall answers.
+   * @param {string} route under /v1/plugins (no leading slash), "" for the registry
+   * @param {string} method
+   * @param {Object} [opts] { body, query, raw }
+   */
+  async _send(route, method = "GET", opts = {}) {
+    const clean = String(route || "").replace(/^\/+/, "");
+    if (!ROUTE.test(clean) || clean.split("/").includes("..")) {
+      return { status: 400, data: null, message: "invalid plugin route" };
+    }
+    await waitForHAXCMSSiteApiRegistryReady();
+    const base = siteApiBase();
+    if (base === "") {
+      return {};
+    }
+    const url = new URL(
+      `${base}/v1/plugins${clean === "" ? "" : `/${clean}`}`,
+      globalThis.location.href,
+    );
+    Object.entries(opts.query || {}).forEach(([k, v]) => {
+      if (v !== undefined && v !== null) {
+        url.searchParams.set(k, String(v));
+      }
+    });
+    const state = globalThis[SITE_API_STATE_KEY] || {};
+    const headers = { Accept: "application/json" };
+    if (state.auth && state.auth.siteToken) {
+      headers["X-HAXCMS-Site-Token"] = state.auth.siteToken;
+    }
+    const init = { method, headers };
+    if (opts.body !== undefined) {
+      headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(opts.body);
+    }
+    let res;
+    try {
+      res = await siteApiFetch(url.href, init);
+    } catch (e) {
+      return {
+        status: 0,
+        data: null,
+        message: e && e.message ? e.message : "",
+      };
+    }
+    if (opts.raw) {
+      return res;
+    }
+    let body = null;
+    try {
+      body = await res.json();
+    } catch {
+      body = null;
+    }
+    if (!res.ok) {
+      return {
+        status: res.status,
+        data: body && body.data !== undefined ? body.data : null,
+        message:
+          (body && body.data && body.data.message) ||
+          (body && (body.message || body.error)) ||
+          "",
+      };
+    }
+    if (body && typeof body === "object" && "data" in body) {
+      return { status: res.status, data: body.data };
+    }
+    return { status: res.status, data: body };
+  }
+
+  /** The Extend screen's calls, by the system key each stands in for. */
+  async makeCall(key, data = {}) {
+    const id = data && typeof data.plugin === "string" ? data.plugin : "";
+    if (key === "listSystemPlugins") {
+      return this._send("", "GET");
+    }
+    if (!PLUGIN_KEYS.includes(key)) {
+      return {};
+    }
+    if (!PLUGIN_ID.test(id)) {
+      return { status: 404, data: null, message: "not installed" };
+    }
+    switch (key) {
+      case "enableSystemPlugin": {
+        // a site turns a plugin on for itself only: never everySite
+        const body = {};
+        if (data.options && typeof data.options === "object") {
+          body.options = data.options;
+        }
+        return this._send(`${id}/enable`, "POST", { body });
+      }
+      case "disableSystemPlugin":
+        return this._send(`${id}/disable`, "POST", { body: {} });
+      case "getSystemPluginSettings":
+        return this._send(`${id}/settings`, "GET");
+      case "saveSystemPluginSettings":
+        return this._send(`${id}/settings`, "POST", {
+          body: { values: data.values || {} },
+        });
+      default:
+        return {};
+    }
+  }
+
+  /** a plugin's site-scope operations, from its own openapi.json */
+  async _operations(plugin) {
+    if (this.__ops[plugin]) {
+      return this.__ops[plugin];
+    }
+    const answer = await this._send(`${plugin}/openapi.json`, "GET");
+    const doc = answer && answer.status === 200 ? answer.data : null;
+    const paths =
+      doc && doc.paths && typeof doc.paths === "object" ? doc.paths : {};
+    const mount = `/plugins/${plugin}/`;
+    const ops = {};
+    Object.keys(paths).forEach((p) => {
+      const at = String(p).indexOf(mount);
+      // only this plugin's own mount point
+      if (at === -1) {
+        return;
+      }
+      const route = `${plugin}/${String(p).slice(at + mount.length)}`;
+      ["get", "post", "put", "patch", "delete"].forEach((method) => {
+        const op = paths[p] && paths[p][method];
+        if (op && OPERATION_ID.test(String(op.operationId || ""))) {
+          ops[op.operationId] = { method: method.toUpperCase(), route };
+        }
+      });
+    });
+    if (Object.keys(ops).length) {
+      this.__ops[plugin] = ops;
+    }
+    return ops;
+  }
+
+  /**
+   * A plugin's own site-scope operation (its screen, or what a screen action
+   * names), answered as AppHaxAPI.callPluginOperation answers.
+   */
+  async callPluginOperation(plugin, operationId, options = {}) {
+    if (!PLUGIN_ID.test(String(plugin))) {
+      return { status: 404, data: null, message: "" };
+    }
+    const op = (await this._operations(plugin))[operationId];
+    if (!op) {
+      delete this.__ops[plugin];
+      return { status: 404, data: null, message: "" };
+    }
+    const query = Object.assign({}, (options && options.query) || {});
+    // path parameters come from the query, the rest stays in it
+    const route = op.route.replace(/\{([A-Za-z0-9_]+)\}/g, (all, name) => {
+      const v = query[name];
+      delete query[name];
+      return v === undefined ? all : encodeURIComponent(String(v));
+    });
+    const read = op.method === "GET" || op.method === "HEAD";
+    return this._send(route, op.method, {
+      query: read ? query : {},
+      body: read ? undefined : (options && options.body) || {},
+      raw: !!(options && options.download),
+    });
+  }
+}
+
+/** One adapter per page. */
+export function sitePluginsApi() {
+  if (!globalThis.__HAXCMSSitePluginsAPI) {
+    globalThis.__HAXCMSSitePluginsAPI = new HAXCMSSitePluginsAPI();
+  }
+  return globalThis.__HAXCMSSitePluginsAPI;
+}

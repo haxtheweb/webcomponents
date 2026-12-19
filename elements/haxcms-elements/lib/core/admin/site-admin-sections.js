@@ -332,6 +332,20 @@ export const SITE_ADMIN_SECTIONS = [
     ],
   },
   {
+    // this site's plugins (haxtheweb/issues#3506): the system Extend screen
+    // with the site's plugin routes; it draws its own Review and save
+    route: "plugins",
+    group: "advanced",
+    labelKey: "plugins",
+    descriptionKey: "pluginsDescription",
+    icon: HaxUiAdminIcons.components,
+    capability: null,
+    shell: true,
+    tag: "haxcms-site-plugins-ui",
+    load: () => import("../ui/haxcms-site-plugins-ui.js"),
+    footer: "none",
+  },
+  {
     route: "site",
     group: "advanced",
     labelKey: "details",

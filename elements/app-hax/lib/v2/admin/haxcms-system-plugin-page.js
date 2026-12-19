@@ -74,6 +74,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       plugin: { type: Object },
       /** the screen query to open with (from the address) */
       query: { type: Object },
+      /** the backend to call; AppHaxAPI when unset (Site settings passes its site adapter) */
+      api: { attribute: false },
       _form: { state: true },
       _values: { state: true },
       _secrets: { state: true },
@@ -94,6 +96,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     super();
     this.plugin = null;
     this.query = {};
+    this.api = null;
     this._form = null;
     this._values = {};
     this._secrets = {};
@@ -381,6 +384,10 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
    * ---------------------------------------------------------------- */
 
   _api() {
+    // Site settings hands over the site adapter (haxtheweb/issues#3506)
+    if (this.api) {
+      return this.api;
+    }
     if (
       globalThis.AppHaxAPI &&
       typeof globalThis.AppHaxAPI.requestAvailability === "function"

@@ -112,6 +112,7 @@ globalThis.WCAutoload.process = (_e) => {
                 globalThis.WCAutoloadRegistry = mergeSiteRegistry(
                   globalThis.WCAutoloadRegistry,
                   await response.json(),
+                  url,
                 );
               }
             } catch (e) {
@@ -247,11 +248,20 @@ export function siteRegistryURLs(doc) {
  * A site registry merged into the built-in one. Built-in tags win, and only
  * entries pointing at this origin are taken: a site registry lists files the
  * site itself serves, never another origin's code or a build path.
+ *
+ * An entry is an absolute URL, or a path relative to the registry file itself
+ * starting with "./" or "../" (haxtheweb/issues#3513): a static copy's plugin
+ * registry (files/haxcms-managed/plugins/registry.json) names its files
+ * beside it, so it works on any host. A relative entry is resolved against
+ * `registryUrl` and kept as an absolute URL, under the same origin rule. Any
+ * other form (a bare package path) would resolve against the build and is
+ * not a site file, so it is dropped.
  * @param {Object} builtIn tag -> path
- * @param {Object} extra tag -> absolute URL
+ * @param {Object} extra tag -> absolute URL, or "./" / "../" path
+ * @param {string} [registryUrl] the registry's own absolute URL
  * @returns {Object}
  */
-export function mergeSiteRegistry(builtIn, extra) {
+export function mergeSiteRegistry(builtIn, extra, registryUrl = "") {
   const out = { ...(builtIn || {}) };
   if (!extra || typeof extra !== "object") {
     return out;
@@ -260,12 +270,18 @@ export function mergeSiteRegistry(builtIn, extra) {
     if (out[tag] || !/^[a-z][a-z0-9]*-[a-z0-9-]*$/.test(tag)) {
       continue;
     }
+    const value = String(path);
     try {
-      if (new URL(String(path)).origin === globalThis.location.origin) {
-        out[tag] = String(path);
+      const relative = /^\.\.?\//.test(value);
+      if (relative && !registryUrl) {
+        continue;
+      }
+      const resolved = relative ? new URL(value, registryUrl) : new URL(value);
+      if (resolved.origin === globalThis.location.origin) {
+        out[tag] = relative ? resolved.href : value;
       }
     } catch {
-      // a relative path would resolve against the build: not a site file
+      // not a URL: a bare path would resolve against the build
     }
   }
   return out;
