@@ -17,7 +17,7 @@
   "copyHtml": "HTML",
   "copyImport": "JS import",
   "copyNpm": "npm install",
-  "copyCdn": "CDN script",
+  "copyCdn": "CDN سکرېپټ",
   "copySchema": "د JSON سکیما کاپي کړئ",
   "copied": "کاپي شو",
   "copyFailed": "کاپي ونه شو",

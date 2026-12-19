@@ -151,5 +151,11 @@
   "sortName": "Nimi",
   "sortNewest": "Uusin ensin",
   "sortOldest": "Vanhin ensin",
-  "uploading": "Ladataan…"
+  "uploading": "Ladataan…",
+  "renameFileTitle": "Nimeä tiedosto uudelleen",
+  "uploadTypesAccepted": "Tämä sivusto hyväksyy: {types}.",
+  "uploadTypesSetting": "Hyväksytyt tiedostotyypit asetetaan kohdassa Järjestelmäasetukset, Media, Hyväksytyt tiedostomuodot.",
+  "scaleSkippedOne": "Mitään ei skaalattu: kuva on jo {size} tai pienempi",
+  "scaleSkippedMany": "Mitään ei skaalattu: {count} kuvaa on jo {size} tai pienempiä",
+  "scaleSkippedSome": "{count} jo {size} tai pienempiä, jätetty ennalleen"
 }

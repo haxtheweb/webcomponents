@@ -27,5 +27,10 @@
   "themePreview": "تھیم کا پیش منظر",
   "save": "محفوظ کریں",
   "accentNone": "کوئی نہیں",
-  "changed": "تبدیل شدہ"
+  "changed": "تبدیل شدہ",
+  "themeSettings": "{name} کی ترتیبات",
+  "themeSettingsUnnamed": "تھیم کی ترتیبات",
+  "themeSettingsDescription": "اس تھیم کے فراہم کردہ اختیارات۔ ہر تھیم اپنے اختیارات رکھتی ہے، اس لیے تھیم بدل کر واپس آنے پر بھی وہ برقرار رہتے ہیں۔",
+  "themeSettingsNotSaved": "تھیم کی ترتیبات محفوظ نہیں ہوئیں: {message}",
+  "paletteColorsDescription": "وہ رنگ جو پوری تھیم استعمال کرتی ہے"
 }

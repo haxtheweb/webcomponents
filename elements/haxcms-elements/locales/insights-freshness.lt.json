@@ -80,8 +80,12 @@
   "historyFailedOne": "Nepavyko nuskaityti 1 puslapio istorijos.",
   "viewRevisions": "Rodyti versijas",
   "viewRevisionsOf": "Rodyti {title} versijas",
+  "pageHistory": "Puslapio istorija",
+  "pageHistoryOf": "Puslapio istorija: {title}",
   "morePages": "Dar +{n}",
   "remindersTitle": "Priminimai",
   "remindersText": "Priminimai apie puslapius, neliestus {days} d.",
-  "remindersTextYear": "Priminimai apie puslapius, neliestus metus."
+  "remindersTextYear": "Priminimai apie puslapius, neliestus metus.",
+  "timelineDatesHint": "Pagal tai, kada kiekvienas puslapis sukurtas ir paskutinį kartą pakeistas",
+  "noDatedChanges": "Kol kas nėra pakeitimų su data"
 }

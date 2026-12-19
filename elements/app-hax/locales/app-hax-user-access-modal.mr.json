@@ -9,5 +9,10 @@
   "loadingAddingUser": "वापरकर्ता जोडत आहे...",
   "grantAccessTo": "यांना प्रवेश द्या:",
   "networkErrorTryAgain": "नेटवर्क त्रुटी आली. कृपया पुन्हा प्रयत्न करा.",
-  "characterWillAppear": "तुम्ही वापरकर्तानाव प्रविष्ट केल्यावर पात्र दिसेल"
+  "characterWillAppear": "तुम्ही वापरकर्तानाव प्रविष्ट केल्यावर पात्र दिसेल",
+  "enterAUsername": "जोडायच्या व्यक्तीचे वापरकर्ता नाव प्रविष्ट करा.",
+  "whoHasAccess": "कोणाला प्रवेश आहे",
+  "siteOwner": "{name} (मालक)",
+  "onlyOwnerHasAccess": "आतापर्यंत फक्त मालकाला प्रवेश आहे.",
+  "loadingWhoHasAccess": "कोणाला प्रवेश आहे ते लोड करत आहे..."
 }

@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "título",
         "description": "Encabezado que se muestra sobre el modelo del curso."
       },
       {

@@ -80,8 +80,12 @@
   "historyFailedOne": "1 ਪੰਨੇ ਦਾ ਇਤਿਹਾਸ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
   "viewRevisions": "ਸੰਸ਼ੋਧਨ ਦੇਖੋ",
   "viewRevisionsOf": "{title} ਦੇ ਸੰਸ਼ੋਧਨ ਦੇਖੋ",
+  "pageHistory": "ਪੰਨੇ ਦਾ ਇਤਿਹਾਸ",
+  "pageHistoryOf": "ਪੰਨੇ ਦਾ ਇਤਿਹਾਸ: {title}",
   "morePages": "+{n} ਹੋਰ",
   "remindersTitle": "ਯਾਦ-ਦਹਾਨੀਆਂ",
   "remindersText": "{days} ਦਿਨਾਂ ਤੋਂ ਨਾ ਛੂਹੇ ਪੰਨਿਆਂ ਲਈ ਯਾਦ-ਦਹਾਨੀਆਂ।",
-  "remindersTextYear": "ਇੱਕ ਸਾਲ ਤੋਂ ਨਾ ਛੂਹੇ ਪੰਨਿਆਂ ਲਈ ਯਾਦ-ਦਹਾਨੀਆਂ।"
+  "remindersTextYear": "ਇੱਕ ਸਾਲ ਤੋਂ ਨਾ ਛੂਹੇ ਪੰਨਿਆਂ ਲਈ ਯਾਦ-ਦਹਾਨੀਆਂ।",
+  "timelineDatesHint": "ਹਰ ਪੰਨਾ ਕਦੋਂ ਬਣਿਆ ਅਤੇ ਆਖਰੀ ਵਾਰ ਕਦੋਂ ਬਦਲਿਆ, ਉਸ ਤੋਂ",
+  "noDatedChanges": "ਹਾਲੇ ਕੋਈ ਮਿਤੀ ਵਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਨਹੀਂ"
 }

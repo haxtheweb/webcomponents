@@ -55,6 +55,8 @@
   "actions": "การดำเนินการ",
   "viewRevisions": "ดูฉบับแก้ไข",
   "viewPageRevisions": "ดูประวัติการแก้ไขของหน้า",
+  "pageHistory": "ประวัติหน้า",
+  "pageHistoryOf": "ประวัติหน้า: {title}",
   "contentPagination": "การแบ่งหน้าเนื้อหา",
   "replaceSummary": "อัปเดต {pageCount} {pageUnit} โดยแทนที่ {replacementCount} {replacementUnit}",
   "pageUnit": "หน้า",
@@ -151,5 +153,7 @@
   "unpublish": "ยกเลิกการเผยแพร่",
   "unpublishedPages": "ยกเลิกการเผยแพร่แล้ว {count} หน้า",
   "unpublishing": "กำลังยกเลิกการเผยแพร่ {done} จาก {count}…",
-  "viewRevisionsOf": "ดูการแก้ไขของ {title}"
+  "viewRevisionsOf": "ดูการแก้ไขของ {title}",
+  "deleteOneToTrash": "“{title}” จะไปที่ถังขยะ คุณกู้คืนได้จากการตั้งค่าไซต์ เนื้อหา ถังขยะ ภายใน 30 วัน",
+  "deleteManyToTrash": "หน้าที่เลือก {count} หน้าจะไปที่ถังขยะ คุณกู้คืนได้จากการตั้งค่าไซต์ เนื้อหา ถังขยะ ภายใน 30 วัน"
 }

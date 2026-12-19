@@ -27,5 +27,10 @@
   "themePreview": "థీమ్ ప్రివ్యూ",
   "save": "సేవ్ చేయి",
   "accentNone": "ఏదీ లేదు",
-  "changed": "మార్చబడింది"
+  "changed": "మార్చబడింది",
+  "themeSettings": "{name} సెట్టింగ్‌లు",
+  "themeSettingsUnnamed": "థీమ్ సెట్టింగ్‌లు",
+  "themeSettingsDescription": "ఈ థీమ్ అందించే ఎంపికలు. ప్రతి థీమ్ తన స్వంత వాటిని ఉంచుకుంటుంది, కాబట్టి థీమ్‌లు మార్చి తిరిగి వచ్చినా అవి అలాగే ఉంటాయి.",
+  "themeSettingsNotSaved": "థీమ్ సెట్టింగ్‌లు సేవ్ కాలేదు: {message}",
+  "paletteColorsDescription": "మొత్తం థీమ్ ఉపయోగించే రంగులు"
 }

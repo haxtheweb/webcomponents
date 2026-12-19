@@ -61,5 +61,6 @@
   "thresholds": "Limiares",
   "thresholdsTitle": "Polo de agora os limiares son fixos.",
   "thresholdsInUse": "Un muro de texto ten máis de {perHeading} parágrafos por encabezado; unha páxina longa ten {longPage} parágrafos ou máis; unha páxina escasa ten menos de {thinWords} palabras.",
-  "thresholdsBody": "Poderanse axustar para cada sitio."
+  "thresholdsBody": "Poderanse axustar para cada sitio.",
+  "noWeeks": "Ningunha sección ten nome de semana."
 }

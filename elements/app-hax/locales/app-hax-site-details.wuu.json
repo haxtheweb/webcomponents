@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "侬确定要{operation} {siteName} 伐?",
   "siteOperationSuccessful": "{siteName} {operation}成功!",
-  "siteOperationFailed": "{siteName} {operation}失败"
+  "siteOperationFailed": "{siteName} {operation}失败",
+  "downloadPreparing": "辣准备下载 {siteName}"
 }

@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "መነጽሩን በትርጉም ያድርጉ፣ በቋንቋዎ የተሳሳቱትን ቃላት ጠቅ ያድርጉ እና ትክክለኛዎቹን ይስጡ። ማስገባት አስቀድሞ የተሞላ የGitHub ጉዳይ ይከፍታል።",
   "installAll": "HAXን ጫን፦ እሱን የሚያገኙባቸው ሁሉም መንገዶች",
   "installAllAbout": "አሳሹ፣ HAX CLI፣ Node.js፣ PHP፣ የዴስክቶፕ መተግበሪያው ወይም ለወኪልዎ ጥያቄ።",
-  "networkBar": "የ HAX አውታረ መረብ አሞሌ"
+  "networkBar": "የ HAX አውታረ መረብ አሞሌ",
+  "gogglesSuggestTemplate": "ማህበረሰብ፦ አብነት ይጠቁሙ",
+  "gogglesSuggestTemplateAbout": "መነጽሩን በምልክት ያድርጉ፣ እንደገና መጠቀም የሚፈልጉትን ክፍል ጠቅ ያድርጉና ለምን እንደሆነ ይግለጹ። አስገባ ከHTML ኮዱና ከቅጽበታዊ ገጽ እይታ ጋር የGitHub issue ይከፍታል፣ ስለዚህ ማንም ሊያስገባው የሚችል አብነት ሊሆን ይችላል።"
 }

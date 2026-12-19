@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "موجود HAXcms سائيٽ مان مواد درآمد ڪريو",
   "haxcmsImportTooltip": "HAXcms درآمد",
   "haxcmsImportPrompt": "HAXcms سائيٽ جو URL",
+  "haxcmsZipImportTitle": "HAXcms سائيٽ",
+  "haxcmsZipImportDescription": "HAX مان ڊائونلوڊ ڪيل سائيٽ (site.json سان .zip) کي ان جي ٿيم، فائلن ۽ سيٽنگن سميت نئين HAX سائيٽ ۾ امپورٽ ڪريو",
+  "haxcmsZipImportTooltip": "HAXcms سائيٽ زپ امپورٽ",
+  "siteZipImportOff": "هي سرور سائيٽ زپ قبول نٿو ڪري. ان جو آپريٽر سائيٽ زپ امپورٽ چالو ڪري سگهي ٿو.",
   "notionImportDescription": "Notion مان برآمد ٿيل git ريپو درآمد ڪريو",
   "notionImportTooltip": "Notion درآمد",
   "notionImportPrompt": "Notion git ريپو جو URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "بحث",
   "importKindQuiz": "ڪوئز",
   "importKindLink": "لنڪس",
-  "importKindFiles": "فائلون"
+  "importKindFiles": "فائلون",
+  "clearSearch": "ڳولا صاف ڪريو",
+  "showAllKits": "سڀ ڪٽون ڏيکاريو",
+  "archivedSitesHeading": "آرڪائيو ٿيل سائيٽون",
+  "homePageTitle": "گهر",
+  "homePageContent": "پنهنجي HAX سائيٽ شروع ڪرڻ لاءِ هي صفحو ايڊٽ ڪريو!",
+  "blankSiteDescriptionTheme": "Clean One ٿيم ۽ هڪ خالي گهر صفحو"
 }

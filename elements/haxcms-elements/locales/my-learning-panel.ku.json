@@ -34,5 +34,6 @@
   "complete": "Qediya",
   "editorTools": "Amûrên edîtorê",
   "showTracked": "Nîşan bide çi tê şopandin",
-  "showTrackedDetail": "Her blokê li ser rûpelê nîşan dike: çi ji bo pêşveçûnê tê hesibandin, çi daneyan dişîne û çi kesî ranegihandiye. Tenê kesên ku dikarin vê malperê biguherînin vê dibînin."
+  "showTrackedDetail": "Her blokê li ser rûpelê nîşan dike: çi ji bo pêşveçûnê tê hesibandin, çi daneyan dişîne û çi kesî ranegihandiye. Tenê kesên ku dikarin vê malperê biguherînin vê dibînin.",
+  "savedOnThisDeviceOnly": "Tenê li ser vê amûrê hatiye tomarkirin. Kesek din nikare bibîne heta ku ev malper wê neşîne embara tomarên fêrbûnê."
 }

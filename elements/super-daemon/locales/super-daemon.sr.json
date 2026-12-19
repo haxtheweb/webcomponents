@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} од {total} резултата",
   "runResult": "Покрени резултат",
   "sayPickResult": "други",
-  "voiceNeedsConsent": "Овај прегледач не може да разуме говор на вашем уређају."
+  "voiceNeedsConsent": "Овај прегледач не може да разуме говор на вашем уређају.",
+  "pathSite": "Сајт",
+  "pathEditor": "Уредник",
+  "pathSettings": "Подешавања",
+  "pathYou": "Ви",
+  "pathGettingStarted": "Први кораци"
 }

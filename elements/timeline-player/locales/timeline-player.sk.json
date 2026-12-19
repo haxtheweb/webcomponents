@@ -13,5 +13,7 @@
   "detail": "Detail časovej osi",
   "eventOf": "Udalosť {n} z {total}",
   "noEvents": "Pridajte zoznam udalostí, každú s dátumom v elemente time a nadpisom.",
-  "bce": "pred n. l."
+  "bce": "pred n. l.",
+  "enlargeImage": "Zväčšiť obrázok",
+  "close": "Zavrieť"
 }

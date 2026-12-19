@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Shigo da abun ciki daga gidan yanar gizo na HAXcms da ke akwai",
   "haxcmsImportTooltip": "Shigo da HAXcms",
   "haxcmsImportPrompt": "URL na gidan yanar gizo na HAXcms",
+  "haxcmsZipImportTitle": "Shafin HAXcms",
+  "haxcmsZipImportDescription": "Shigo da shafin da aka zazzage daga HAX (.zip mai site.json) zuwa sabon shafin HAX, tare da jigonsa, fayilolinsa da saitunansa",
+  "haxcmsZipImportTooltip": "Shigo da zip na shafin HAXcms",
+  "siteZipImportOff": "Wannan sabar ba ta karɓar zip na shafuka. Mai kula da ita zai iya kunna shigo da zip na shafuka.",
   "notionImportDescription": "Shigo da ma'ajiyar git da aka fitar daga Notion",
   "notionImportTooltip": "Shigo da Notion",
   "notionImportPrompt": "URL na ma'ajiyar git ta Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Tattaunawa",
   "importKindQuiz": "Tambayoyin gwaji",
   "importKindLink": "Hanyoyin haɗi",
-  "importKindFiles": "Fayiloli"
+  "importKindFiles": "Fayiloli",
+  "clearSearch": "Share bincike",
+  "showAllKits": "Nuna dukkan Kits",
+  "archivedSitesHeading": "Shafukan da aka adana",
+  "homePageTitle": "Gida",
+  "homePageContent": "Gyara wannan shafi don fara shafinka na HAX!",
+  "blankSiteDescriptionTheme": "Jigon Clean One da shafin Gida guda mara komai"
 }

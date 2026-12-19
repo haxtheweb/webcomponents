@@ -102,5 +102,10 @@
   "saveDescriptions": "Išsaugoti aprašus",
   "noDescriptions": "Šiuose puslapiuose nėra animuotų GIF ar ilgųjų aprašų.",
   "descMissing": "Trūksta",
-  "descSet": "Nustatyta"
+  "descSet": "Nustatyta",
+  "wcag22Title": "WCAG 2.2 AA patikros",
+  "wcagChecksHint": "Išsaugotų puslapių ir svetainės nustatymų patikros",
+  "wcag22Caption": "WCAG 2.2 AA sėkmės kriterijai",
+  "fileMissing": "Trūksta failo",
+  "fileMissingReason": "Šiuo adresu paveikslėlio failas nerastas. Įkelkite jį skiltyje Failai arba pataisykite adresą puslapyje."
 }

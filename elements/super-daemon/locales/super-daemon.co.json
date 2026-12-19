@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} nant'à {total} risultati",
   "runResult": "Eseguisce un risultatu",
   "sayPickResult": "u sicondu",
-  "voiceNeedsConsent": "Stu navigatore ùn pò micca capisce a parolla nantu à u vostru apparechju."
+  "voiceNeedsConsent": "Stu navigatore ùn pò micca capisce a parolla nantu à u vostru apparechju.",
+  "pathSite": "Situ",
+  "pathEditor": "Editore",
+  "pathSettings": "Parametri",
+  "pathYou": "Voi",
+  "pathGettingStarted": "Per principià"
 }

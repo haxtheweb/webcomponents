@@ -1,0 +1,16 @@
+{
+  "map": "Kort",
+  "download": "Sækja kortaskrá",
+  "downloadEarth": "Sækja fyrir Google Earth",
+  "noSource": "Engin kortaskrá hefur verið stillt.",
+  "previewSoon": "Gagnvirka kortið er ekki enn í boði hér. Sæktu skrána til að opna hana í kortaforriti.",
+  "loading": "Les kortaskrána…",
+  "unreadable": "Ekki var hægt að lesa þessa kortaskrá hér. Sæktu hana til að opna hana í kortaforriti.",
+  "places": "Staðir á þessu korti",
+  "noPlaces": "Þessi kortaskrá hefur enga staði til að birta.",
+  "point": "Punktur",
+  "path": "Leið",
+  "area": "Svæði",
+  "earthOnly": "Þessi skrá inniheldur einnig efni sem aðeins Google Earth getur sýnt, svo sem ferðir, þrívíddarlíkön eða tímahreyfimyndir. Sæktu hana til að sjá allt.",
+  "latLon": "{lat}, {lon}"
+}

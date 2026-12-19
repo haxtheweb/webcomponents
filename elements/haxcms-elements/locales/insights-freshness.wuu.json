@@ -80,8 +80,12 @@
   "historyFailedOne": "1 只页面个历史读勿出来。",
   "viewRevisions": "看修订",
   "viewRevisionsOf": "看 {title} 个修订",
+  "pageHistory": "页面历史",
+  "pageHistoryOf": "页面历史：{title}",
   "morePages": "+{n} 个",
   "remindersTitle": "提醒",
   "remindersText": "提醒 {days} 日呒没动过个页面。",
-  "remindersTextYear": "提醒一年呒没动过个页面。"
+  "remindersTextYear": "提醒一年呒没动过个页面。",
+  "timelineDatesHint": "根据每只页面啥辰光做个搭最后一趟改个",
+  "noDatedChanges": "还呒没带日期个改动"
 }

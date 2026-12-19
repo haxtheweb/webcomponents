@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} จาก {total} ผลลัพธ์",
   "runResult": "เรียกใช้ผลลัพธ์",
   "sayPickResult": "อันที่สอง",
-  "voiceNeedsConsent": "เบราว์เซอร์นี้ไม่สามารถเข้าใจเสียงพูดบนอุปกรณ์ของคุณได้"
+  "voiceNeedsConsent": "เบราว์เซอร์นี้ไม่สามารถเข้าใจเสียงพูดบนอุปกรณ์ของคุณได้",
+  "pathSite": "ไซต์",
+  "pathEditor": "ตัวแก้ไข",
+  "pathSettings": "การตั้งค่า",
+  "pathYou": "คุณ",
+  "pathGettingStarted": "เริ่มต้นใช้งาน"
 }

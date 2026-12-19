@@ -6,7 +6,7 @@
   "tryAbout": "Folosiți HAX chiar acum în această filă de browser. Nimic de instalat.",
   "learn": "Învățați",
   "learnAbout": "Tutoriale care predau HAX câte un flux pe rând.",
-  "lab": "Lab",
+  "lab": "Laborator",
   "labAbout": "HAX Lab: unde studenții și dezvoltatorii juniori învață livrând lucrări HAX reale.",
   "elements": "Componente web",
   "elementsAbout": "Fiecare element HAX, cu demonstrații live și ghiduri pas cu pas.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Pune ochelarii cu Traducere, dă clic pe cuvintele greșite în limba ta și oferă-le pe cele corecte. Trimiterea deschide un issue GitHub deja completat.",
   "installAll": "Instalați HAX: toate modurile de a-l obține",
   "installAllAbout": "Browserul, HAX CLI, Node.js, PHP, aplicația desktop sau un prompt pentru agentul dvs.",
-  "networkBar": "Bara de rețea HAX"
+  "networkBar": "Bara de rețea HAX",
+  "gogglesSuggestTemplate": "Comunitate: sugerați un șablon",
+  "gogglesSuggestTemplateAbout": "Puneți ochelarii cu Semnalare, faceți clic pe bucata pe care doriți s-o refolosiți și spuneți la ce servește. Trimiterea deschide un issue pe GitHub cu HTML-ul ei și o captură de ecran, ca să devină un șablon pe care oricine îl poate insera."
 }

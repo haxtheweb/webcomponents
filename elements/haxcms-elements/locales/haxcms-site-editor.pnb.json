@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "لکھاری دی ای میل",
   "inPlaceFieldAuthorSocialLink": "سوشل لنک",
   "inPlaceFieldAuthorSocialLink2": "دوجا سوشل لنک",
-  "inPlaceFieldPageTags": "صفحے دے ٹیگ"
+  "inPlaceFieldPageTags": "صفحے دے ٹیگ",
+  "revisionRestoredLatest": "بحال ہو گیا۔ ہُݨ ایہہ تازہ ترین ورژن اے؛ جیہڑا ورژن ایہنے بدلیا اوہ صفحے دی تاریخ وچ رہندا اے۔",
+  "pageLocked": "صفحہ لاک ہو گیا",
+  "pageUnlocked": "صفحہ ان لاک ہو گیا",
+  "pagePublished": "صفحہ شائع ہو گیا",
+  "pageUnpublished": "صفحہ غیر شائع ہو گیا",
+  "pageHiddenInMenu": "صفحہ مینیو توں لُکا دتا گیا",
+  "pageShownInMenu": "صفحہ مینیو وچ وکھایا گیا",
+  "pageDetailsSaved": "صفحے دیاں تفصیلاں محفوظ ہو گئیاں",
+  "siteDetailsSaved": "سائٹ دیاں تفصیلاں محفوظ ہو گئیاں",
+  "discardKeptEdits": "ایڈٹ چھڈو",
+  "keepKeptEdits": "رکھو",
+  "discardKeptEditsTitle": "غیر محفوظ ایڈٹ چھڈ دیو؟",
+  "discardKeptEditsMessage": "ایس براؤزر نے {title} لئی جیہڑے ایڈٹ رکھے سن اوہ ہٹا دتے جان گے۔ محفوظ صفحہ جویں اے اوویں رہے گا۔",
+  "keptEditsDiscarded": "{title} دے غیر محفوظ ایڈٹ چھڈ دتے گئے",
+  "pageNotSaved": "ایہہ صفحہ محفوظ نہیں ہویا: سرور ایہنوں محفوظ نہیں کر سکیا۔ تہاڈے ایڈٹ ایس براؤزر وچ رکھے گئے نیں۔",
+  "pageNotSavedReason": "ایہہ صفحہ محفوظ نہیں ہویا: {reason} تہاڈے ایڈٹ ایس براؤزر وچ رکھے گئے نیں۔"
 }

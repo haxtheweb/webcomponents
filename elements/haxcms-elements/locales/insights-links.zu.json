@@ -100,5 +100,6 @@
   "problemsCaption": "Izixhumanisi zangaphandle ezidinga ukunakwa",
   "result": "Umphumela",
   "noProblems": "Sonke isixhumanisi sangaphandle esihloliwe siphendulile.",
-  "noOutsideToCheck": "Azikho izixhumanisi zangaphandle okufanele zihlolwe."
+  "noOutsideToCheck": "Azikho izixhumanisi zangaphandle okufanele zihlolwe.",
+  "linkFindingsHint": "Kusukela ezixhumanisini ezikhasini ngalinye namakheli amakhasi esayithi"
 }

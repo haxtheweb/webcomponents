@@ -80,8 +80,12 @@
   "historyFailedOne": "Nhoroondo yepeji 1 haina kukwanisa kuverengwa.",
   "viewRevisions": "Ona shanduro",
   "viewRevisionsOf": "Ona shanduro dze{title}",
+  "pageHistory": "Nhoroondo yepeji",
+  "pageHistoryOf": "Nhoroondo yepeji: {title}",
   "morePages": "+{n} zvimwe",
   "remindersTitle": "Zviyeuchidzo",
   "remindersText": "Zviyeuchidzo zvemapeji asina kubatwa mumazuva {days}.",
-  "remindersTextYear": "Zviyeuchidzo zvemapeji asina kubatwa kwegore."
+  "remindersTextYear": "Zviyeuchidzo zvemapeji asina kubatwa kwegore.",
+  "timelineDatesHint": "Kubva pakagadzirwa peji imwe neimwe nepayakapedzisira kuchinjwa",
+  "noDatedChanges": "Hapana shanduko dzine mazuva parizvino"
 }

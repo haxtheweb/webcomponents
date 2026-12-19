@@ -197,7 +197,7 @@
         "description": "Voorwerp in de rechterhand.",
         "options": {
           "none": "Geen",
-          "football": "Football",
+          "football": "Voetbal",
           "hockey-stick": "Hockeystick",
           "sword": "Zwaard",
           "flag": "Vlag",

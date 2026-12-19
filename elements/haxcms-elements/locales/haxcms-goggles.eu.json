@@ -213,5 +213,8 @@
   "downloadReplay": "Deskargatu replay-a",
   "swappedCount": "Leku-markekin ordezkatutako fitxategi pribatuak: {count}",
   "pathLabel": "Bidea",
-  "githubAccount": "Txostenak GitHubera doaz; GitHub kontu bat behar duzu."
+  "githubAccount": "Txostenak GitHubera doaz; GitHub kontu bat behar duzu.",
+  "suggestTemplate": "Bihurtu txantiloi",
+  "whatTemplateFor": "Zertarako da, eta noiz erabiliko luke norbaitek?",
+  "templateMarkupNote": "Issueak zati honen HTMLa darama, edonork txerta dezakeen txantiloi bihur dadin. Ez sartu ezer pribaturik."
 }

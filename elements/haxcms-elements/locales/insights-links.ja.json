@@ -100,5 +100,6 @@
   "problemsCaption": "対応が必要な外部リンク",
   "result": "結果",
   "noProblems": "チェックしたすべての外部リンクが応答しました。",
-  "noOutsideToCheck": "チェックする外部リンクはありません。"
+  "noOutsideToCheck": "チェックする外部リンクはありません。",
+  "linkFindingsHint": "各ページのリンクとサイトのページのアドレスから"
 }

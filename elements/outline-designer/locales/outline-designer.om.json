@@ -107,6 +107,8 @@
   "lockedPage": "{title} cufameera",
   "markedPage": "{title} yeroo olkaa'amu ni balleeffama",
   "markedPages": "Fuulonni {count} yeroo olkaa'amu ni balleeffamu",
+  "markedPageKeepsSubpage": "{title} yeroo olkaa'amu ni haqama. Fuulli xiqqaan isaa hafee sadarkaa tokko ol ka'a",
+  "markedPageKeepsSubpages": "{title} yeroo olkaa'amu ni haqama. Fuulonni xiqqaan isaa {count} hafanii sadarkaa tokko ol ka'u",
   "moveCancelled": "Socho'suun haqameera",
   "movePage": "{title} socho'si",
   "movedDown": "{title} gadi socho'eera",

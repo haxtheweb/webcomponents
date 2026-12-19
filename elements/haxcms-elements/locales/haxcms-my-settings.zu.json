@@ -11,5 +11,9 @@
   "withdrawDetail": "Yonke insiza ibuyela ekubuzeni kuqala: amavidiyo, amamephu nokunye okushumekiwe kubuza futhi ngaphambi kokuthi kulayishe.",
   "withdrawAll": "Hoxisa zonke izinqumo",
   "privacyWithdrawn": "Izinqumo zobumfihlo zihoxisiwe. Insiza ngayinye izobuza futhi.",
-  "settingsCleared": "Izilungiselelo ezilondoloziwe zisuliwe. I-HAX ibuyele endleleni eqala ngayo kulesi siphequluli."
+  "settingsCleared": "Izilungiselelo ezilondoloziwe zisuliwe. I-HAX ibuyele endleleni eqala ngayo kulesi siphequluli.",
+  "discardCharacterTitle": "Lahla izinguquko zomlingiswa wakho?",
+  "discardCharacterMessage": "Umlingiswa wakho unezinguquko ezingakalondolozwa. Ukuvala manje kuwushiya unjengoba ubunjalo.",
+  "discardChanges": "Lahla izinguquko",
+  "keepEditing": "Qhubeka uhlela"
 }

@@ -145,5 +145,6 @@
   "zoom": "Povečava",
   "zoomFit": "Prilagodi celoten zemljevid",
   "zoomIn": "Povečaj",
-  "zoomOut": "Pomanjšaj"
+  "zoomOut": "Pomanjšaj",
+  "savedOnThisDeviceOnly": "Shranjeno samo v tej napravi. Nihče drug tega ne vidi, razen če to spletno mesto pošlje podatke v shrambo učnih zapisov."
 }

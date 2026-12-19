@@ -80,8 +80,12 @@
   "historyFailedOne": "Таърихи 1 саҳифаро хондан нашуд.",
   "viewRevisions": "Дидани таҳрирҳо",
   "viewRevisionsOf": "Дидани таҳрирҳои {title}",
+  "pageHistory": "Таърихи саҳифа",
+  "pageHistoryOf": "Таърихи саҳифа: {title}",
   "morePages": "+{n} дигар",
   "remindersTitle": "Хотиррасонҳо",
   "remindersText": "Хотиррасонҳо барои саҳифаҳое, ки {days} рӯз даст нахӯрдаанд.",
-  "remindersTextYear": "Хотиррасонҳо барои саҳифаҳое, ки як сол даст нахӯрдаанд."
+  "remindersTextYear": "Хотиррасонҳо барои саҳифаҳое, ки як сол даст нахӯрдаанд.",
+  "timelineDatesHint": "Аз рӯи вақти сохта шудан ва охирин тағйири ҳар саҳифа",
+  "noDatedChanges": "Ҳоло тағйироти санадор нест"
 }

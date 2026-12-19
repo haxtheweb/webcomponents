@@ -35,6 +35,8 @@
   "morePages": "+{count} још",
   "onePageHome": "Једна празна почетна страница, спремна за ваш садржај",
   "pagesCount": "Страница: {count}",
+  "blocksCount": "{count} блокова",
+  "blockCount": "1 блок",
   "pagesLabel": "Почетне странице",
   "palettes": "Палета боја: {count}",
   "previewTheme": "Прегледај ову тему",

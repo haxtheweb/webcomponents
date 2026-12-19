@@ -13,5 +13,7 @@
   "detail": "Butiran garis masa",
   "eventOf": "Peristiwa {n} daripada {total}",
   "noEvents": "Tambah senarai peristiwa, setiap satu dengan tarikh dalam elemen time dan tajuk.",
-  "bce": "SM"
+  "bce": "SM",
+  "enlargeImage": "Besarkan imej",
+  "close": "Tutup"
 }

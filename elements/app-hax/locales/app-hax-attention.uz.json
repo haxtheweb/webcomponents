@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Bir haftaga yashirildi",
   "dismissed": "Yopildi",
   "undo": "Bekor qilish",
-  "open": "Ochish"
+  "open": "Ochish",
+  "jobSiteDownload": "Sayt yuklab olinmoqda",
+  "jobStepCollect": "Sayt tayyorlanmoqda",
+  "jobStepZip": "Sayt arxivlanmoqda",
+  "jobSiteDownloadReady": "{name} tayyor",
+  "jobDownloadIt": "Yuklab olish",
+  "jobSiteDownloadFailed": "Saytni yuklab olish toʻxtadi",
+  "jobProgress": "{title}: jarayon",
+  "nothingShownHidden": "Hech narsa eʼtiboringizni talab qilmaydi ({count} ta yashirilgan)",
+  "onlyNews": "Hech narsa eʼtiboringizni talab qilmaydi. Yangiliklarda yangi: {count}"
 }

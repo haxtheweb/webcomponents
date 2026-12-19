@@ -27,5 +27,10 @@
   "themePreview": "Ukubuka Kuqala Kwethimu",
   "save": "Londoloza",
   "accentNone": "Lutho",
-  "changed": "kushintshiwe"
+  "changed": "kushintshiwe",
+  "themeSettings": "Izilungiselelo ze-{name}",
+  "themeSettingsUnnamed": "Izilungiselelo zetimu",
+  "themeSettingsDescription": "Izinketho le timu ezinikezayo. Itimu ngayinye igcina ezayo, ngakho ukushintsha amatimu bese ubuyela kuzigcina.",
+  "themeSettingsNotSaved": "Izilungiselelo zetimu azilondolozwanga: {message}",
+  "paletteColorsDescription": "Imibala esetshenziswa yitimu yonke"
 }

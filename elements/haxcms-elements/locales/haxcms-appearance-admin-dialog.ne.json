@@ -27,5 +27,10 @@
   "themePreview": "थिम पूर्वावलोकन",
   "save": "सुरक्षित गर्नुहोस्",
   "accentNone": "कुनै पनि होइन",
-  "changed": "परिवर्तित"
+  "changed": "परिवर्तित",
+  "themeSettings": "{name} सेटिङहरू",
+  "themeSettingsUnnamed": "थिम सेटिङहरू",
+  "themeSettingsDescription": "यो थिमले दिने विकल्पहरू। हरेक थिमले आफ्नै राख्छ, त्यसैले थिम बदलेर फर्कँदा पनि ती रहन्छन्।",
+  "themeSettingsNotSaved": "थिम सेटिङहरू सुरक्षित भएनन्: {message}",
+  "paletteColorsDescription": "पूरै थिमले प्रयोग गर्ने रङहरू"
 }

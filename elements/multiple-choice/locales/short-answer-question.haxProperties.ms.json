@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
         "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Sembunyikan jawapan dalam halaman",
+        "description": "Untuk latihan sahaja. Menyimpan setiap jawapan sebagai cincang supaya ia tiada dalam sumber halaman. Pelajar masih boleh meneka jawapan daripada set kecil, jadi jangan sekali-kali gunakan ini untuk kerja yang dinilai. Jawapan yang disimpan dipaparkan sebagai titik dalam editor; taip jawapan baharu untuk menggantikannya."
       }
     ]
   }

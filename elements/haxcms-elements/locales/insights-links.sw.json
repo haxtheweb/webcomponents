@@ -100,5 +100,6 @@
   "problemsCaption": "Viungo vya nje vinavyohitaji umakini",
   "result": "Matokeo",
   "noProblems": "Kila kiungo cha nje kilichokaguliwa kilijibu.",
-  "noOutsideToCheck": "Hakuna viungo vya nje vya kukagua."
+  "noOutsideToCheck": "Hakuna viungo vya nje vya kukagua.",
+  "linkFindingsHint": "Kutoka kwa viungo kwenye kila ukurasa na anwani za kurasa za tovuti"
 }

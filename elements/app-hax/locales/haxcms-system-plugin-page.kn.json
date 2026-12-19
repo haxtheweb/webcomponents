@@ -25,6 +25,7 @@
   "showing": "{total} ರಲ್ಲಿ {from}–{to}",
   "perPage": "ಪ್ರತಿ ಪುಟಕ್ಕೆ",
   "selectRow": "ಸಾಲು {n} ಆಯ್ಕೆಮಾಡಿ",
+  "rowNumber": "ಸಾಲು {n}",
   "selectAll": "ಈ ಪುಟದಲ್ಲಿರುವ ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ",
   "selectedCount": "{n} ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ",
   "format": "ಸ್ವರೂಪ",

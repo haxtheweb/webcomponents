@@ -80,8 +80,12 @@
   "historyFailedOne": "Níorbh fhéidir stair 1 leathanaigh a léamh.",
   "viewRevisions": "Féach ar athbhreithnithe",
   "viewRevisionsOf": "Féach ar athbhreithnithe {title}",
+  "pageHistory": "Stair an leathanaigh",
+  "pageHistoryOf": "Stair an leathanaigh: {title}",
   "morePages": "+{n} eile",
   "remindersTitle": "Meabhrúcháin",
   "remindersText": "Meabhrúcháin do leathanaigh nár baineadh leo le {days} lá.",
-  "remindersTextYear": "Meabhrúcháin do leathanaigh nár baineadh leo le bliain."
+  "remindersTextYear": "Meabhrúcháin do leathanaigh nár baineadh leo le bliain.",
+  "timelineDatesHint": "Ón uair a rinneadh gach leathanach agus a athraíodh é go deireanach",
+  "noDatedChanges": "Níl aon athruithe dátaithe fós"
 }

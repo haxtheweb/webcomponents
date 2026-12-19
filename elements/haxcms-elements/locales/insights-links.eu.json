@@ -100,5 +100,6 @@
   "problemsCaption": "Arreta behar duten kanpo-estekak",
   "result": "Emaitza",
   "noProblems": "Egiaztatutako kanpo-esteka guztiek erantzun dute.",
-  "noOutsideToCheck": "Ez dago egiaztatzeko kanpo-estekarik."
+  "noOutsideToCheck": "Ez dago egiaztatzeko kanpo-estekarik.",
+  "linkFindingsHint": "Orri bakoitzeko esteketatik eta gunearen orrien helbideetatik"
 }

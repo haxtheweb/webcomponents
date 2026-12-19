@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Nuoroda",
         "description": "Atsisiuntimo nuoroda."
+      },
+      {
+        "property": "label",
+        "title": "Etiketė",
+        "description": "Kas šis failas skaitytojams, rodoma virš pavadinimo (Skaitiniai, Programa, Dalijamoji medžiaga). Palikite tuščią, kad būtų rodoma „Užduočių lapas“."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Failo dydis",
+        "description": "Failo dydis baitais, rodomas po jo tipo."
       }
     ]
   }

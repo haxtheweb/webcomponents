@@ -102,5 +102,10 @@
   "saveDescriptions": "説明を保存",
   "noDescriptions": "これらのページにアニメーション GIF や詳細説明はありません。",
   "descMissing": "なし",
-  "descSet": "設定済み"
+  "descSet": "設定済み",
+  "wcag22Title": "WCAG 2.2 AA チェック",
+  "wcagChecksHint": "保存済みのページとサイト設定のチェック",
+  "wcag22Caption": "WCAG 2.2 AA 達成基準",
+  "fileMissing": "ファイルがありません",
+  "fileMissingReason": "このアドレスに画像ファイルが見つかりませんでした。ファイルでアップロードするか、ページ上のアドレスを修正してください。"
 }

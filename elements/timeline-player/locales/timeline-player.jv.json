@@ -13,5 +13,7 @@
   "detail": "Rincian garis wektu",
   "eventOf": "Kedadeyan {n} saka {total}",
   "noEvents": "Tambahake dhaptar kedadeyan, saben-saben nganggo tanggal ing elemen time lan judhul.",
-  "bce": "SM"
+  "bce": "SM",
+  "enlargeImage": "Gedhékaké gambar",
+  "close": "Tutup"
 }

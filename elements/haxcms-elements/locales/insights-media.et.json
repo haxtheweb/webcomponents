@@ -57,5 +57,7 @@
   "noTitledMedia": "Nendel lehtedel pole videoid ega manuseid.",
   "titleMissing": "Puudub",
   "titleGeneric": "Üldine",
-  "titleOk": "Tundub korras"
+  "titleOk": "Tundub korras",
+  "filesList": "Saidi failide loend",
+  "inFilesList": "Saidi failide loendis"
 }

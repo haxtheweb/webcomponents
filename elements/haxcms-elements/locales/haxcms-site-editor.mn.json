@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Зохиогчийн имэйл",
   "inPlaceFieldAuthorSocialLink": "Сошиал холбоос",
   "inPlaceFieldAuthorSocialLink2": "Хоёр дахь сошиал холбоос",
-  "inPlaceFieldPageTags": "Хуудасны шошго"
+  "inPlaceFieldPageTags": "Хуудасны шошго",
+  "revisionRestoredLatest": "Сэргээлээ. Одоо энэ нь хамгийн сүүлийн хувилбар; солигдсон нь Хуудасны түүхэд үлдэнэ.",
+  "pageLocked": "Хуудас түгжигдлээ",
+  "pageUnlocked": "Хуудасны түгжээ тайлагдлаа",
+  "pagePublished": "Хуудас нийтлэгдлээ",
+  "pageUnpublished": "Хуудасны нийтлэлийг цуцаллаа",
+  "pageHiddenInMenu": "Хуудсыг цэснээс нууллаа",
+  "pageShownInMenu": "Хуудсыг цэсэнд харуулж байна",
+  "pageDetailsSaved": "Хуудасны мэдээлэл хадгалагдлаа",
+  "siteDetailsSaved": "Сайтын мэдээлэл хадгалагдлаа",
+  "discardKeptEdits": "Засваруудыг цуцлах",
+  "keepKeptEdits": "Хадгалах",
+  "discardKeptEditsTitle": "Хадгалаагүй засваруудыг цуцлах уу?",
+  "discardKeptEditsMessage": "Энэ хөтчийн {title}-д зориулж хадгалсан засварууд устгагдана. Хадгалсан хуудас хэвээр үлдэнэ.",
+  "keptEditsDiscarded": "{title}-ийн хадгалаагүй засваруудыг цуцаллаа",
+  "pageNotSaved": "Энэ хуудас хадгалагдсангүй: сервер хадгалж чадсангүй. Таны засварууд энэ хөтөчид хадгалагдсан.",
+  "pageNotSavedReason": "Энэ хуудас хадгалагдсангүй: {reason} Таны засварууд энэ хөтөчид хадгалагдсан."
 }

@@ -1,0 +1,11 @@
+{
+  "designSystem": "设计系统",
+  "defaultChoice": "{name}（默认）",
+  "themeDefaultChoice": "{name}（主题默认）",
+  "by": "{maker}",
+  "official": "官方系统",
+  "haxOriginal": "HAX 做个",
+  "haxHomage": "HAX 致敬",
+  "seenIn": "辣 {places} 里看得到",
+  "site": "{name} 网站"
+}

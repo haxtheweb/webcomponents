@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Hoʻopili i ka JSON kūpono ma ʻaneʻi",
   "loadingFilePleaseWait": "Ke hoʻouka nei i ka faila, e kali iki...",
   "fileSystem": "ʻŌnaehana faila",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Wēlau URL (JSON)",
   "jsonDataBlob": "Puʻu ʻikepili JSON",
   "additionalCriteriaFeedback": "Manaʻo hoʻihoʻi {criteria} hou aku",
@@ -64,5 +64,9 @@
   "rosterCaption": "Nā haumāna: {students} · Nā haʻawina: {assignments}",
   "gridInstructions": "Neʻe nā pihi pua ma waena o nā helu, wehe ʻo Enter i ka hoʻohelu",
   "totalScore": "Huina helu",
-  "lockTotalScore": "Hoʻopaʻa i ka huina helu"
+  "lockTotalScore": "Hoʻopaʻa i ka huina helu",
+  "tagPicked": "Ua koho ʻia ʻo {tag}. E koho i kekahi pahu rubric, a i ʻole e kaomi iā Enter ma kona kahua, no ka hoʻohui ʻana.",
+  "tagPlaced": "Ua hoʻohui ʻia ʻo {tag} i {cell}.",
+  "tagUnpicked": "Ua waiho ʻia ʻo {tag}.",
+  "tagsHelp": "E kauō i kekahi lepili ma luna o kekahi pahu rubric, a i ʻole e koho i ka lepili a laila ka pahu."
 }

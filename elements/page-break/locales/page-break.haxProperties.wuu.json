@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "上级",
         "description": "上级页面个路径。"
+      },
+      {
+        "property": "imageFraming",
+        "title": "横幅取景",
+        "description": "勒拿媒体显示成横幅个主题里，媒体勒每种屏幕尺寸下摆勒主题横幅里个样子。"
       }
     ],
     "developer": [

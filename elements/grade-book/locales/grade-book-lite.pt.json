@@ -64,5 +64,9 @@
   "rosterCaption": "Alunos: {students} · Atividades: {assignments}",
   "gridInstructions": "As teclas de seta movem entre as notas, Enter abre a avaliação",
   "totalScore": "Pontuação total",
-  "lockTotalScore": "Bloquear pontuação total"
+  "lockTotalScore": "Bloquear pontuação total",
+  "tagPicked": "{tag} selecionada. Selecione uma célula da rubrica, ou pressione Enter no campo dela, para adicioná-la.",
+  "tagPlaced": "{tag} adicionada a {cell}.",
+  "tagUnpicked": "{tag} solta.",
+  "tagsHelp": "Arraste uma etiqueta para uma célula da rubrica, ou selecione a etiqueta e depois a célula."
 }

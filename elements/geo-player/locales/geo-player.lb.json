@@ -1,0 +1,16 @@
+{
+  "map": "Kaart",
+  "download": "Kaartefichier eroflueden",
+  "downloadEarth": "Fir Google Earth eroflueden",
+  "noSource": "Et ass kee Kaartefichier festgeluecht.",
+  "previewSoon": "Déi interaktiv Kaart ass hei nach net verfügbar. Lued de Fichier erof, fir en an enger Kaarten-App opzemaachen.",
+  "loading": "Kaartefichier gëtt gelies…",
+  "unreadable": "Dëse Kaartefichier konnt hei net gelies ginn. Lued en erof, fir en an enger Kaarten-App opzemaachen.",
+  "places": "Plazen op dëser Kaart",
+  "noPlaces": "Dëse Kaartefichier huet keng Plazen ze weisen.",
+  "point": "Punkt",
+  "path": "Wee",
+  "area": "Fläch",
+  "earthOnly": "Dëse Fichier huet och Inhalt, deen nëmme Google Earth weise kann, wéi Touren, 3D-Modeller oder Zäitanimatioun. Lued en erof, fir alles ze gesinn.",
+  "latLon": "{lat}, {lon}"
+}

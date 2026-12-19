@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Pa èyí tí ó bá yẹ kí àwọn olùlò máa rí ìjáde sáfà tuntun jùlọ lẹ́sẹ̀kẹsẹ̀.",
   "forceBrowserUpgrade": "Fi ipá mú ìmúdójúìwọ̀n aṣàwárí",
   "forceBrowserUpgradeDescription": "Béèrè fún àwọn aṣàwárí tó ń ṣe ìmúdójúìwọ̀n ara wọn kí a tó gbé ìrírí ojú òpó wọlé.",
+  "pageCache": "Káṣẹ̀ ojú-ìwé fún àwọn àlejò",
+  "pageCacheDescription": "Fi ẹ̀dà tí a fi pamọ́ ti ojú-ìwé kọ̀ọ̀kan han àwọn àlejò. Pa á fún ojú-òpó tí àwọn ojú-ìwé rẹ̀ gbọ́dọ̀ jẹ́ tuntun ní gbogbo ìbẹ̀wò.",
   "unableToLoadSiteDetails": "Kò ṣeé ṣe láti gbé àwọn àlàyé ojú òpó wọlé.",
   "noSiteDetails": "Kò sí àlàyé ojú òpó kankan.",
   "save": "Fi pamọ́",

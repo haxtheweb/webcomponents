@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ਇੱਕ ਹਫ਼ਤੇ ਲਈ ਲੁਕਾਇਆ",
   "dismissed": "ਖਾਰਜ ਕੀਤਾ",
   "undo": "ਅਣਕੀਤਾ ਕਰੋ",
-  "open": "ਖੋਲ੍ਹੋ"
+  "open": "ਖੋਲ੍ਹੋ",
+  "jobSiteDownload": "ਸਾਈਟ ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ",
+  "jobStepCollect": "ਸਾਈਟ ਤਿਆਰ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ",
+  "jobStepZip": "ਸਾਈਟ ਨੂੰ zip ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ",
+  "jobSiteDownloadReady": "{name} ਤਿਆਰ ਹੈ",
+  "jobDownloadIt": "ਡਾਊਨਲੋਡ ਕਰੋ",
+  "jobSiteDownloadFailed": "ਸਾਈਟ ਡਾਊਨਲੋਡ ਰੁਕ ਗਿਆ",
+  "jobProgress": "{title}: ਪ੍ਰਗਤੀ",
+  "nothingShownHidden": "ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਤੁਹਾਡੇ ਧਿਆਨ ਦੀ ਲੋੜ ਨਹੀਂ ({count} ਲੁਕੇ ਹੋਏ)",
+  "onlyNews": "ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਤੁਹਾਡੇ ਧਿਆਨ ਦੀ ਲੋੜ ਨਹੀਂ। ਨਵਾਂ ਕੀ ਹੈ ਵਿੱਚ ਨਵੇਂ: {count}"
 }

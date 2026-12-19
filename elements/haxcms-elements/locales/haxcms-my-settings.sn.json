@@ -11,5 +11,9 @@
   "withdrawDetail": "Sevhisi yega yega inodzokera kubvunza kutanga: mavhidhiyo, mamepu nezvimwe zvakaiswa zvinobvunzazve zvisati zvatakura.",
   "withdrawAll": "Bvisa sarudzo dzese",
   "privacyWithdrawn": "Sarudzo dzekuvanzika dzabviswa. Sevhisi yega yega ichabvunzazve.",
-  "settingsCleared": "Marongero akachengetwa abviswa. HAX yadzokera sezvainotanga pabrowser iyi."
+  "settingsCleared": "Marongero akachengetwa abviswa. HAX yadzokera sezvainotanga pabrowser iyi.",
+  "discardCharacterTitle": "Rasa shanduko dzemunhu wako?",
+  "discardCharacterMessage": "Munhu wako ane shanduko dzisina kuchengetwa. Kuvhara iye zvino kunomusiya sezvaaive.",
+  "discardChanges": "Rasa shanduko",
+  "keepEditing": "Ramba uchipepeta"
 }

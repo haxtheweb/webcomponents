@@ -55,6 +55,8 @@
   "actions": "Gochaalee",
   "viewRevisions": "Fooyya'iinsota ilaali",
   "viewPageRevisions": "Fooyya'iinsa fuulaa ilaali",
+  "pageHistory": "Seenaa fuulaa",
+  "pageHistoryOf": "Seenaa fuulaa: {title}",
   "contentPagination": "Fuula-qooduu qabiyyee",
   "replaceSummary": "{pageCount} {pageUnit} {replacementCount} {replacementUnit} n haaromfame.",
   "pageUnit": "fuula",
@@ -151,5 +153,7 @@
   "unpublish": "Maxxansa irraa kaasi",
   "unpublishedPages": "Fuulonni {count} maxxansa irraa ka'aniiru.",
   "unpublishing": "{count} keessaa {done} maxxansa irraa kaasaa jira…",
-  "viewRevisionsOf": "Fooyya'iinsa {title} ilaali"
+  "viewRevisionsOf": "Fooyya'iinsa {title} ilaali",
+  "deleteOneToTrash": "“{title}” gara Qoshaashaatti deema. Guyyoota 30f Qindaa'ina Marsariitii, Qabiyyee, Qoshaasha irraa deebisuu dandeessa.",
+  "deleteManyToTrash": "Fuulonni filataman {count} gara Qoshaashaatti deemu. Guyyoota 30f Qindaa'ina Marsariitii, Qabiyyee, Qoshaasha irraa deebisuu dandeessa."
 }

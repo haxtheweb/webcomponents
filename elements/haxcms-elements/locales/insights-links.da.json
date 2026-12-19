@@ -100,5 +100,6 @@
   "problemsCaption": "Eksterne links, der kræver opmærksomhed",
   "result": "Resultat",
   "noProblems": "Alle tjekkede eksterne links svarede.",
-  "noOutsideToCheck": "Ingen eksterne links at tjekke."
+  "noOutsideToCheck": "Ingen eksterne links at tjekke.",
+  "linkFindingsHint": "Ud fra linkene på hver side og adresserne på webstedets sider"
 }

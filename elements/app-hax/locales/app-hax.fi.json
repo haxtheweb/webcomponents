@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Avaa piilotetut ominaisuudet",
   "showTerribleThemes": "Näytä kamalat teemat",
   "showHiddenTemplates": "Näytä piilotetut mallit",
+  "cheatCodes": "Huijauskoodit (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Avaa hassuja lisäjuttuja. Tai kirjoita ylös ylös alas alas vasen oikea vasen oikea B A missä tahansa, myös haun ollessa auki.",
+  "cheatCodesUnlocked": "🎮 Huijauskoodit avattu! Katso uudet ohjelmat hausta ja komennoista.",
+  "failedToUnlockCheatCodes": "🎮 Huijauskoodien avaaminen epäonnistui",
   "goToSite": "Siirry sivustolle",
   "systemSettings": "Järjestelmäasetukset",
   "gettingStartedTour": "Aloitusesittely",
@@ -174,5 +178,15 @@
   "you": "Sinä",
   "yours": "Organisaatiosi",
   "pluginsPanel": "Laajennukset",
-  "suppliersPanel": "Toimittajat"
+  "suppliersPanel": "Toimittajat",
+  "gogglesSuggestTemplate": "Yhteisö: ehdota mallipohjaa",
+  "gogglesSuggestTemplateAbout": "Laita lasit päähän Merkitse-tilassa, napsauta osaa, jota haluaisit käyttää uudelleen, ja kerro, mihin se on tarkoitettu. Lähetä avaa GitHub-issuen, jossa on sen HTML ja kuvakaappaus, jotta siitä voi tulla mallipohja, jonka kuka tahansa voi lisätä.",
+  "activeTheme": "Käytössä",
+  "selectedTheme": "Valittu",
+  "activeAndSelected": "Käytössä nyt ja valittu",
+  "activeNow": "Käytössä nyt",
+  "selectedOnSave": "Valittu, tulee voimaan tallennettaessa",
+  "nothingAtAddressBefore": "Sivustoa tai sivua ei ole osoitteessa",
+  "nothingAtAddressAfter": ". Se voi olla kirjoitettu väärin, tai sivusto voi olla arkistoitu. Sivustosi ovat alla.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

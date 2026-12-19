@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} შედეგიდან {count}",
   "runResult": "შედეგის გაშვება",
   "sayPickResult": "მეორე",
-  "voiceNeedsConsent": "ამ ბრაუზერს არ შეუძლია მეტყველების ამოცნობა თქვენს მოწყობილობაზე."
+  "voiceNeedsConsent": "ამ ბრაუზერს არ შეუძლია მეტყველების ამოცნობა თქვენს მოწყობილობაზე.",
+  "pathSite": "საიტი",
+  "pathEditor": "რედაქტორი",
+  "pathSettings": "პარამეტრები",
+  "pathYou": "თქვენ",
+  "pathGettingStarted": "დაწყება"
 }

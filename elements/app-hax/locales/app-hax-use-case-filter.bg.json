@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Импортиране на съдържание от съществуващ HAXcms сайт",
   "haxcmsImportTooltip": "Импорт от HAXcms",
   "haxcmsImportPrompt": "URL на HAXcms сайта",
+  "haxcmsZipImportTitle": "Сайт на HAXcms",
+  "haxcmsZipImportDescription": "Импортирайте сайт, изтеглен от HAX (.zip със site.json), в нов сайт на HAX, с неговата тема, файлове и настройки",
+  "haxcmsZipImportTooltip": "Импорт на zip на сайт от HAXcms",
+  "siteZipImportOff": "Този сървър не приема zip архиви на сайтове. Операторът му може да включи импорта на zip архиви на сайтове.",
   "notionImportDescription": "Импортиране на git хранилище, експортирано от Notion",
   "notionImportTooltip": "Импорт от Notion",
   "notionImportPrompt": "URL на git хранилището на Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Дискусии",
   "importKindQuiz": "Тестове",
   "importKindLink": "Връзки",
-  "importKindFiles": "Файлове"
+  "importKindFiles": "Файлове",
+  "clearSearch": "Изчистване на търсенето",
+  "showAllKits": "Показване на всички комплекти",
+  "archivedSitesHeading": "Архивирани сайтове",
+  "homePageTitle": "Начало",
+  "homePageContent": "Редактирайте тази страница, за да започнете своя сайт на HAX!",
+  "blankSiteDescriptionTheme": "Темата Clean One и една празна страница Начало"
 }

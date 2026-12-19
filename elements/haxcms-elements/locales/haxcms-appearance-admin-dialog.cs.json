@@ -10,7 +10,7 @@
   "paletteGroupDescription": "Ovládejte barvy zvýraznění a tokeny palety DDD.",
   "accentColor": "Zvýrazňující barva",
   "accentColorDescription": "Barva zvýraznění použitá v motivech, které ji podporují",
-  "branding": "Branding",
+  "branding": "Značka",
   "brandingDescription": "Nastavte obrázky značky, ikony a související metadata.",
   "image": "Obrázek",
   "imageDescription": "Obrázek použitý v motivech, které ho podporují",
@@ -27,5 +27,10 @@
   "themePreview": "Náhled motivu",
   "save": "Uložit",
   "accentNone": "Žádný",
-  "changed": "změněno"
+  "changed": "změněno",
+  "themeSettings": "Nastavení {name}",
+  "themeSettingsUnnamed": "Nastavení motivu",
+  "themeSettingsDescription": "Možnosti, které tento motiv nabízí. Každý motiv si uchovává vlastní, takže se při přepnutí motivu a zpět zachovají.",
+  "themeSettingsNotSaved": "Nastavení motivu nebylo uloženo: {message}",
+  "paletteColorsDescription": "Barvy, které používá celý motiv"
 }

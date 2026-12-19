@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Oldalanként",
   "selectRow": "{n}. sor kijelölése",
+  "rowNumber": "{n}. sor",
   "selectAll": "Az oldalon lévő összes kijelölése",
   "selectedCount": "{n} kijelölve",
   "format": "Formátum",

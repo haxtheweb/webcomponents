@@ -62,5 +62,6 @@
   "noPages": "Nicio pagină scanată.",
   "comingSoon": "În curând",
   "trendsTitle": "Tendințe",
-  "trendsBody": "Cuvinte și pagini în timp și ce s-a modificat de la ultima scanare."
+  "trendsBody": "Cuvinte și pagini în timp și ce s-a modificat de la ultima scanare.",
+  "byTopPageHint": "Paginile din vârful structurii, cu tot ce se află sub ele"
 }

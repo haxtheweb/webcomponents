@@ -9,5 +9,10 @@
   "loadingAddingUser": "Engadindo usuario...",
   "grantAccessTo": "Conceder acceso a:",
   "networkErrorTryAgain": "Produciuse un erro de rede. Téntao de novo.",
-  "characterWillAppear": "O personaxe aparecerá cando introduzas un nome de usuario"
+  "characterWillAppear": "O personaxe aparecerá cando introduzas un nome de usuario",
+  "enterAUsername": "Introduce o nome de usuario da persoa que queres engadir.",
+  "whoHasAccess": "Quen ten acceso",
+  "siteOwner": "{name} (propietario)",
+  "onlyOwnerHasAccess": "Polo de agora só o propietario ten acceso.",
+  "loadingWhoHasAccess": "Cargando quen ten acceso..."
 }

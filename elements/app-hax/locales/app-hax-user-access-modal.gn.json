@@ -9,5 +9,10 @@
   "loadingAddingUser": "Ojembojoapyhína puruhára...",
   "grantAccessTo": "Eme'ẽ jeike:",
   "networkErrorTryAgain": "Oiko jejavy ñandutípe. Eñeha'ã jey.",
-  "characterWillAppear": "Tapicha'i ojehechaukáta rehaírõ puruhára réra"
+  "characterWillAppear": "Tapicha'i ojehechaukáta rehaírõ puruhára réra",
+  "enterAUsername": "Ehai poruhára réra pe tapicha rembojuajúva.",
+  "whoHasAccess": "Mávapa ikatu oike",
+  "siteOwner": "{name} (jára)",
+  "onlyOwnerHasAccess": "Jára añoite ikatu oike ko'ág̃a peve.",
+  "loadingWhoHasAccess": "Oñemyenyhẽhína mávapa ikatu oike..."
 }

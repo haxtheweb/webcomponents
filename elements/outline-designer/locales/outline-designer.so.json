@@ -107,6 +107,8 @@
   "lockedPage": "{title} waa la xiray",
   "markedPage": "{title} waa la tirtiri doonaa marka la kaydiyo",
   "markedPages": "{count} bog ayaa la tirtiri doonaa marka la kaydiyo",
+  "markedPageKeepsSubpage": "{title} waa la tirtiri doonaa marka la keydiyo. Boggiisa hoose wuu joogayaa oo kor u kacayaa hal heer",
+  "markedPageKeepsSubpages": "{title} waa la tirtiri doonaa marka la keydiyo. {count} boggiisa hoose way joogayaan oo kor u kacayaan hal heer",
   "moveCancelled": "Guuritaanka waa la joojiyay",
   "movePage": "Guuri {title}",
   "movedDown": "{title} hoos ayaa loo dhaqaajiyay",

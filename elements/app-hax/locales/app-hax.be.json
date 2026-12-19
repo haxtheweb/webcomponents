@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Разблакіраваць схаваныя функцыі",
   "showTerribleThemes": "Паказаць жахлівыя тэмы",
   "showHiddenTemplates": "Паказаць схаваныя шаблоны",
+  "cheatCodes": "Чыт-коды (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Адкрыйце смешныя дадаткі. Або набярыце ўверх уверх уніз уніз улева ўправа ўлева ўправа B A дзе заўгодна, нават з адкрытым пошукам.",
+  "cheatCodesUnlocked": "🎮 Чыт-коды адкрыты! Шукайце новыя праграмы ў пошуку і камандах.",
+  "failedToUnlockCheatCodes": "🎮 Не ўдалося адкрыць чыт-коды",
   "goToSite": "Перайсці на сайт",
   "systemSettings": "Сістэмныя налады",
   "gettingStartedTour": "Знаёмства для пачаткоўцаў",
@@ -174,5 +178,15 @@
   "you": "Вы",
   "yours": "Ваша арганізацыя",
   "pluginsPanel": "Убудовы",
-  "suppliersPanel": "Пастаўшчыкі"
+  "suppliersPanel": "Пастаўшчыкі",
+  "gogglesSuggestTemplate": "Супольнасць: прапанаваць шаблон",
+  "gogglesSuggestTemplateAbout": "Надзеньце акуляры з Flag, націсніце на фрагмент, які хочаце выкарыстаць паўторна, і напішыце, для чаго ён. Адпраўка адкрывае GitHub issue з яго HTML і здымкам экрана, каб ён мог стаць шаблонам, які кожны можа ўставіць.",
+  "activeTheme": "Актыўная",
+  "selectedTheme": "Выбрана",
+  "activeAndSelected": "Актыўная зараз і выбрана",
+  "activeNow": "Актыўная зараз",
+  "selectedOnSave": "Выбрана, прымяняецца пры захаванні",
+  "nothingAtAddressBefore": "Няма сайта або старонкі па адрасе",
+  "nothingAtAddressAfter": ". Магчыма, адрас набраны з памылкай або сайт архіваваны. Вашы сайты ніжэй.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

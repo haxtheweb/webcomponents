@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ஒரு வாரத்திற்கு மறைக்கப்பட்டது",
   "dismissed": "நிராகரிக்கப்பட்டது",
   "undo": "செயல்தவிர்",
-  "open": "திற"
+  "open": "திற",
+  "jobSiteDownload": "தளத்தைப் பதிவிறக்குகிறது",
+  "jobStepCollect": "தளத்தைத் தயார் செய்கிறது",
+  "jobStepZip": "தளத்தை zip செய்கிறது",
+  "jobSiteDownloadReady": "{name} தயார்",
+  "jobDownloadIt": "பதிவிறக்கு",
+  "jobSiteDownloadFailed": "தளப் பதிவிறக்கம் நின்றுவிட்டது",
+  "jobProgress": "{title}: முன்னேற்றம்",
+  "nothingShownHidden": "உங்கள் கவனம் தேவைப்படுவது எதுவும் இல்லை ({count} மறைக்கப்பட்டவை)",
+  "onlyNews": "உங்கள் கவனம் தேவைப்படுவது எதுவும் இல்லை. புதியவற்றில் புதிது: {count}"
 }

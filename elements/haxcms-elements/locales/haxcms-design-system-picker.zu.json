@@ -1,0 +1,11 @@
+{
+  "designSystem": "Uhlelo lokuklama",
+  "defaultChoice": "{name} (okuzenzakalelayo)",
+  "themeDefaultChoice": "{name} (okuzenzakalelayo kwetimu)",
+  "by": "{maker}",
+  "official": "Uhlelo olusemthethweni",
+  "haxOriginal": "Kwenziwe yi-HAX",
+  "haxHomage": "Inhlonipho ye-HAX",
+  "seenIn": "Kubonwe ku-{places}",
+  "site": "Isayithi le-{name}"
+}

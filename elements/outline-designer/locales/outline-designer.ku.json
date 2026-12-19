@@ -107,6 +107,8 @@
   "lockedPage": "{title} hate kilîtkirin",
   "markedPage": "{title} dê di tomarkirinê de bê jêbirin",
   "markedPages": "{count} rûpel dê di tomarkirinê de bên jêbirin",
+  "markedPageKeepsSubpage": "{title} dema tomarkirinê dê bê jêbirin. Binrûpela wê dimîne û astekê bilind dibe",
+  "markedPageKeepsSubpages": "{title} dema tomarkirinê dê bê jêbirin. {count} binrûpelên wê dimînin û astekê bilind dibin",
   "moveCancelled": "Barkirin hate betalkirin",
   "movePage": "{title} bar bike",
   "movedDown": "{title} ber bi jêr ve hate barkirin",

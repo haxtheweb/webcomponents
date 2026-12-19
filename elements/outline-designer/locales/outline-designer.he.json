@@ -107,6 +107,8 @@
   "lockedPage": "{title} ננעל",
   "markedPage": "{title} יימחק בשמירה",
   "markedPages": "{count} דפים יימחקו בשמירה",
+  "markedPageKeepsSubpage": "{title} יימחק בשמירה. דף המשנה שלו נשאר ועולה רמה אחת",
+  "markedPageKeepsSubpages": "{title} יימחק בשמירה. {count} דפי המשנה שלו נשארים ועולים רמה אחת",
   "moveCancelled": "ההעברה בוטלה",
   "movePage": "העברת {title}",
   "movedDown": "{title} הוזז למטה",

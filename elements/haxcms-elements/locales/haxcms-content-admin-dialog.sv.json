@@ -55,6 +55,8 @@
   "actions": "Åtgärder",
   "viewRevisions": "Visa versioner",
   "viewPageRevisions": "Visa sidversioner",
+  "pageHistory": "Sidhistorik",
+  "pageHistoryOf": "Sidhistorik: {title}",
   "contentPagination": "Sidnumrering för innehåll",
   "replaceSummary": "Uppdaterade {pageCount} {pageUnit} med {replacementCount} {replacementUnit}.",
   "pageUnit": "sida",
@@ -151,5 +153,7 @@
   "unpublish": "Avpublicera",
   "unpublishedPages": "Avpublicerade {count} sidor.",
   "unpublishing": "Avpublicerar {done} av {count}…",
-  "viewRevisionsOf": "Visa versioner av {title}"
+  "viewRevisionsOf": "Visa versioner av {title}",
+  "deleteOneToTrash": "”{title}” flyttas till papperskorgen. Du kan återställa den från Webbplatsinställningar, Innehåll, Papperskorg i 30 dagar.",
+  "deleteManyToTrash": "{count} valda sidor flyttas till papperskorgen. Du kan återställa dem från Webbplatsinställningar, Innehåll, Papperskorg i 30 dagar."
 }

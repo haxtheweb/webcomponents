@@ -45,7 +45,7 @@
   "interests": "ፍላጎቶች",
   "profileImageFor": "የመገለጫ ምስል፦",
   "fileSystem": "የፋይል ሥርዓት",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "የURL የመጨረሻ ነጥብ (JSON)",
   "jsonDataBlob": "የJSON ውሂብ ስብስብ",
   "additionalCriteriaFeedback": "ተጨማሪ የ{criteria} ግብረመልስ",
@@ -67,5 +67,9 @@
   "rosterCaption": "ተማሪዎች፦ {students} · ምደባዎች፦ {assignments}",
   "gridInstructions": "የቀስት ቁልፎች በውጤቶች መካከል ይንቀሳቀሳሉ፣ Enter ምዘናውን ይከፍታል",
   "totalScore": "ጠቅላላ ውጤት",
-  "lockTotalScore": "ጠቅላላ ውጤት ቆልፍ"
+  "lockTotalScore": "ጠቅላላ ውጤት ቆልፍ",
+  "tagPicked": "{tag} ተመርጧል። ለማከል የመመዘኛ ሕዋስ ይምረጡ ወይም በመስኩ ውስጥ Enter ይጫኑ።",
+  "tagPlaced": "{tag} ወደ {cell} ታክሏል።",
+  "tagUnpicked": "{tag} ተቀምጧል።",
+  "tagsHelp": "መለያውን ወደ የመመዘኛ ሕዋስ ይጎትቱ፣ ወይም መለያውን ከዚያም ሕዋሱን ይምረጡ።"
 }

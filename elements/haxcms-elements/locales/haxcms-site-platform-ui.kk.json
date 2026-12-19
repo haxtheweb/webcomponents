@@ -60,5 +60,6 @@
   "changed": "өзгертілді",
   "featureOff": "{label} өшірулі",
   "featureOn": "{label} қосулы",
-  "featuresOnCount": "{total} ішінен {on} қосулы"
+  "featuresOnCount": "{total} ішінен {on} қосулы",
+  "cancel": "Бас тарту"
 }

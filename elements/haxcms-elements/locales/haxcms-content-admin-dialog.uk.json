@@ -55,6 +55,8 @@
   "actions": "Дії",
   "viewRevisions": "Переглянути редакції",
   "viewPageRevisions": "Переглянути редакції сторінки",
+  "pageHistory": "Історія сторінки",
+  "pageHistoryOf": "Історія сторінки: {title}",
   "contentPagination": "Розбивка вмісту на сторінки",
   "replaceSummary": "Оновлено {pageCount} {pageUnit}, виконано {replacementCount} {replacementUnit}.",
   "pageUnit": "сторінку",
@@ -151,5 +153,7 @@
   "unpublish": "Скасувати публікацію",
   "unpublishedPages": "Скасовано публікацію сторінок: {count}.",
   "unpublishing": "Скасування публікації {done} з {count}…",
-  "viewRevisionsOf": "Переглянути редакції {title}"
+  "viewRevisionsOf": "Переглянути редакції {title}",
+  "deleteOneToTrash": "«{title}» буде переміщено в Кошик. Ви можете відновити її з Налаштувань сайту, Вміст, Кошик протягом 30 днів.",
+  "deleteManyToTrash": "Вибрані сторінки ({count}) буде переміщено в Кошик. Ви можете відновити їх з Налаштувань сайту, Вміст, Кошик протягом 30 днів."
 }

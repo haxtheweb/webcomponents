@@ -107,6 +107,8 @@
   "lockedPage": "Zablokowano {title}",
   "markedPage": "{title} zostanie usunięta przy zapisie",
   "markedPages": "Strony do usunięcia przy zapisie: {count}",
+  "markedPageKeepsSubpage": "{title} zostanie usunięta przy zapisie. Jej podstrona zostanie i przesunie się o poziom wyżej",
+  "markedPageKeepsSubpages": "{title} zostanie usunięta przy zapisie. Jej podstrony ({count}) zostaną i przesuną się o poziom wyżej",
   "moveCancelled": "Anulowano przenoszenie",
   "movePage": "Przenieś {title}",
   "movedDown": "Przeniesiono {title} w dół",

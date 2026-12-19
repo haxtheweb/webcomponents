@@ -80,8 +80,12 @@
   "historyFailedOne": "Không thể đọc lịch sử của 1 trang.",
   "viewRevisions": "Xem các phiên bản",
   "viewRevisionsOf": "Xem các phiên bản của {title}",
+  "pageHistory": "Lịch sử trang",
+  "pageHistoryOf": "Lịch sử trang: {title}",
   "morePages": "+{n} nữa",
   "remindersTitle": "Lời nhắc",
   "remindersText": "Lời nhắc cho các trang không được động đến trong {days} ngày.",
-  "remindersTextYear": "Lời nhắc cho các trang không được động đến trong một năm."
+  "remindersTextYear": "Lời nhắc cho các trang không được động đến trong một năm.",
+  "timelineDatesHint": "Dựa trên thời điểm mỗi trang được tạo và thay đổi gần nhất",
+  "noDatedChanges": "Chưa có thay đổi nào có ngày"
 }

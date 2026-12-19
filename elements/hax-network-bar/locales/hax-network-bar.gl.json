@@ -6,7 +6,7 @@
   "tryAbout": "Usa HAX agora mesmo nesta lapela do navegador. Non hai nada que instalar.",
   "learn": "Aprender",
   "learnAbout": "Titoriais que ensinan HAX un fluxo de cada vez.",
-  "lab": "Lab",
+  "lab": "Laboratorio",
   "labAbout": "HAX Lab: onde estudantes e desenvolvedores júnior aprenden publicando traballo real de HAX.",
   "elements": "Compoñentes web",
   "elementsAbout": "Todos os elementos de HAX, con demostracións en directo e percorridos.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Ponte as lentes con Traducir, fai clic nas palabras que están mal no teu idioma e indica as correctas. Enviar abre unha incidencia de GitHub xa cuberta.",
   "installAll": "Instalar HAX: todas as formas de conseguilo",
   "installAllAbout": "O navegador, o HAX CLI, Node.js, PHP, a aplicación de escritorio ou unha instrución para o teu axente.",
-  "networkBar": "Barra da rede HAX"
+  "networkBar": "Barra da rede HAX",
+  "gogglesSuggestTemplate": "Comunidade: suxire un modelo",
+  "gogglesSuggestTemplateAbout": "Ponte as lentes con Marcar, fai clic na peza que queiras reutilizar e di para que serve. Enviar abre unha incidencia en GitHub co seu HTML e unha captura de pantalla, para que poida converterse nun modelo que calquera poida inserir."
 }

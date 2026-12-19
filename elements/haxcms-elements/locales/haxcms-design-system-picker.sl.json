@@ -1,0 +1,11 @@
+{
+  "designSystem": "Oblikovni sistem",
+  "defaultChoice": "{name} (privzeto)",
+  "themeDefaultChoice": "{name} (privzeto za temo)",
+  "by": "{maker}",
+  "official": "Uradni sistem",
+  "haxOriginal": "Izdelal HAX",
+  "haxHomage": "Poklon HAX",
+  "seenIn": "Videno v {places}",
+  "site": "Spletno mesto {name}"
+}

@@ -102,5 +102,10 @@
   "saveDescriptions": "تفصیلاں محفوظ کرو",
   "noDescriptions": "ایہناں صفحیاں اُتے کوئی حرکت والی GIF یا لمی تفصیل نہیں۔",
   "descMissing": "غائب",
-  "descSet": "مقرر"
+  "descSet": "مقرر",
+  "wcag22Title": "WCAG 2.2 AA جانچاں",
+  "wcagChecksHint": "محفوظ صفحیاں تے سائٹ سیٹنگاں دیاں جانچاں",
+  "wcag22Caption": "WCAG 2.2 AA کامیابی دے معیار",
+  "fileMissing": "فائل غائب اے",
+  "fileMissingReason": "ایس پتے اُتے تصویر دی فائل نہیں لبھی۔ فائلاں وچ ایہنوں اپ لوڈ کرو یا صفحے اُتے پتہ ٹھیک کرو۔"
 }

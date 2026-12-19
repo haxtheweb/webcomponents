@@ -102,5 +102,10 @@
   "saveDescriptions": "Cadw disgrifiadau",
   "noDescriptions": "Dim GIFs wedi'u hanimeiddio na disgrifiadau hir ar y tudalennau hyn.",
   "descMissing": "Ar goll",
-  "descSet": "Wedi'i osod"
+  "descSet": "Wedi'i osod",
+  "wcag22Title": "Gwiriadau WCAG 2.2 AA",
+  "wcagChecksHint": "Gwiriadau o'r tudalennau a gadwyd a gosodiadau'r wefan",
+  "wcag22Caption": "Meini prawf llwyddiant WCAG 2.2 AA",
+  "fileMissing": "Ffeil ar goll",
+  "fileMissingReason": "Ni chafwyd hyd i'r ffeil delwedd yn y cyfeiriad hwn. Uwchlwythwch hi yn Ffeiliau neu cywirwch y cyfeiriad ar y dudalen."
 }

@@ -57,5 +57,7 @@
   "noTitledMedia": "Šajās lapās nav video vai iegultā satura.",
   "titleMissing": "Trūkst",
   "titleGeneric": "Vispārīgs",
-  "titleOk": "Izskatās labi"
+  "titleOk": "Izskatās labi",
+  "filesList": "Vietnes failu saraksts",
+  "inFilesList": "Vietnes failu sarakstā"
 }

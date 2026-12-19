@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Булган HAXcms сайтыннан эчтәлек импортлау",
   "haxcmsImportTooltip": "HAXcms импорты",
   "haxcmsImportPrompt": "HAXcms сайты URL-ы",
+  "haxcmsZipImportTitle": "HAXcms сайты",
+  "haxcmsZipImportDescription": "HAX-тан йөкләп алынган сайтны (site.json белән .zip) аның темасы, файллары һәм көйләүләре белән яңа HAX сайтына импортлау",
+  "haxcmsZipImportTooltip": "HAXcms сайты zip импорты",
+  "siteZipImportOff": "Бу сервер сайт zip-ларын кабул итми. Аның операторы сайт zip импортын кабыза ала.",
   "notionImportDescription": "Notion-нан экспортланган git репозиториен импортлау",
   "notionImportTooltip": "Notion импорты",
   "notionImportPrompt": "Notion git репозиторие URL-ы",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Фикер алышулар",
   "importKindQuiz": "Тестлар",
   "importKindLink": "Сылтамалар",
-  "importKindFiles": "Файллар"
+  "importKindFiles": "Файллар",
+  "clearSearch": "Эзләүне чистарту",
+  "showAllKits": "Барлык Kit-ларны күрсәтү",
+  "archivedSitesHeading": "Архивланган сайтлар",
+  "homePageTitle": "Баш бит",
+  "homePageContent": "HAX сайтыгызны башлау өчен бу битне үзгәртегез!",
+  "blankSiteDescriptionTheme": "Clean One темасы һәм бер буш Баш бит"
 }

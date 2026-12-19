@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mail autora",
   "inPlaceFieldAuthorSocialLink": "Łącze społecznościowe",
   "inPlaceFieldAuthorSocialLink2": "Drugie łącze społecznościowe",
-  "inPlaceFieldPageTags": "Tagi strony"
+  "inPlaceFieldPageTags": "Tagi strony",
+  "revisionRestoredLatest": "Przywrócono. To jest teraz najnowsza wersja; zastąpiona wersja pozostaje w Historii strony.",
+  "pageLocked": "Strona zablokowana",
+  "pageUnlocked": "Strona odblokowana",
+  "pagePublished": "Strona opublikowana",
+  "pageUnpublished": "Publikacja strony cofnięta",
+  "pageHiddenInMenu": "Strona ukryta w menu",
+  "pageShownInMenu": "Strona widoczna w menu",
+  "pageDetailsSaved": "Zapisano szczegóły strony",
+  "siteDetailsSaved": "Zapisano szczegóły witryny",
+  "discardKeptEdits": "Odrzuć zmiany",
+  "keepKeptEdits": "Zachowaj je",
+  "discardKeptEditsTitle": "Odrzucić niezapisane zmiany?",
+  "discardKeptEditsMessage": "Zmiany zachowane przez tę przeglądarkę dla {title} zostaną usunięte. Zapisana strona pozostanie bez zmian.",
+  "keptEditsDiscarded": "Odrzucono niezapisane zmiany w {title}",
+  "pageNotSaved": "Ta strona nie została zapisana: serwer nie mógł jej zapisać. Twoje zmiany są zachowane w tej przeglądarce.",
+  "pageNotSavedReason": "Ta strona nie została zapisana: {reason} Twoje zmiany są zachowane w tej przeglądarce."
 }

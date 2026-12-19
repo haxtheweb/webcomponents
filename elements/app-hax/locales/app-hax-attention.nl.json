@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Een week verborgen",
   "dismissed": "Gesloten",
   "undo": "Ongedaan maken",
-  "open": "Openen"
+  "open": "Openen",
+  "jobSiteDownload": "Een site downloaden",
+  "jobStepCollect": "De site voorbereiden",
+  "jobStepZip": "De site inpakken",
+  "jobSiteDownloadReady": "{name} is klaar",
+  "jobDownloadIt": "Downloaden",
+  "jobSiteDownloadFailed": "Het downloaden van de site is gestopt",
+  "jobProgress": "{title}: voortgang",
+  "nothingShownHidden": "Niets vraagt je aandacht ({count} verborgen)",
+  "onlyNews": "Niets vraagt je aandacht. Nieuw in Wat is er nieuw: {count}"
 }

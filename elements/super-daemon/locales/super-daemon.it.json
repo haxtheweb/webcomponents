@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} di {total} risultati",
   "runResult": "Esegui un risultato",
   "sayPickResult": "il secondo",
-  "voiceNeedsConsent": "Questo browser non riesce a capire la voce sul tuo dispositivo."
+  "voiceNeedsConsent": "Questo browser non riesce a capire la voce sul tuo dispositivo.",
+  "pathSite": "Sito",
+  "pathEditor": "Editor",
+  "pathSettings": "Impostazioni",
+  "pathYou": "Tu",
+  "pathGettingStarted": "Per iniziare"
 }

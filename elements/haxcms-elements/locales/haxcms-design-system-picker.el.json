@@ -1,0 +1,11 @@
+{
+  "designSystem": "Σύστημα σχεδίασης",
+  "defaultChoice": "{name} (προεπιλογή)",
+  "themeDefaultChoice": "{name} (προεπιλογή θέματος)",
+  "by": "{maker}",
+  "official": "Επίσημο σύστημα",
+  "haxOriginal": "Από το HAX",
+  "haxHomage": "Φόρος τιμής HAX",
+  "seenIn": "Εμφανίζεται σε {places}",
+  "site": "Ιστότοπος {name}"
+}

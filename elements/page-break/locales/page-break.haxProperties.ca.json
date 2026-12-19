@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Pàgina pare",
         "description": "Ruta de la pàgina pare."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Enquadrament del bàner",
+        "description": "Com se situa el contingut multimèdia al bàner del tema a cada mida de pantalla, en els temes que el mostren com a bàner."
       }
     ],
     "developer": [

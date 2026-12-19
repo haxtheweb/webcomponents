@@ -1,0 +1,11 @@
+{
+  "designSystem": "დიზაინ-სისტემა",
+  "defaultChoice": "{name} (ნაგულისხმევი)",
+  "themeDefaultChoice": "{name} (თემის ნაგულისხმევი)",
+  "by": "{maker}",
+  "official": "ოფიციალური სისტემა",
+  "haxOriginal": "შექმნილია HAX-ის მიერ",
+  "haxHomage": "HAX-ის ომაჟი",
+  "seenIn": "გამოიყენება: {places}",
+  "site": "{name}-ის საიტი"
+}

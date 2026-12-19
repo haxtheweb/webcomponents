@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Ulalo",
         "description": "Ulalo wa chotsitsa."
+      },
+      {
+        "property": "label",
+        "title": "Chizindikiro",
+        "description": "Zimene fayilo iyi ili kwa owerenga, zoonetsedwa pamwamba pa mutu (Zowerenga, Ndondomeko ya maphunziro, Zogawira). Siyani popanda kanthu kuti muonetse Pepala la ntchito."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Kukula kwa fayilo",
+        "description": "Kukula kwa fayilo mu ma byte, koonetsedwa pambuyo pa mtundu wake."
       }
     ]
   }

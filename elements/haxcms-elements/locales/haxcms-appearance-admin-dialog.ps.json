@@ -27,5 +27,10 @@
   "themePreview": "د بڼې مخکتنه",
   "save": "خوندي کول",
   "accentNone": "هیڅ",
-  "changed": "بدل شوی"
+  "changed": "بدل شوی",
+  "themeSettings": "د {name} امستنې",
+  "themeSettingsUnnamed": "د تیم امستنې",
+  "themeSettingsDescription": "هغه اختیارونه چې دا تیم یې وړاندې کوي. هر تیم خپل ساتي، نو د تیم بدلول او بېرته راتلل یې ساتي.",
+  "themeSettingsNotSaved": "د تیم امستنې خوندي نه شوې: {message}",
+  "paletteColorsDescription": "هغه رنګونه چې ټول تیم یې کاروي"
 }

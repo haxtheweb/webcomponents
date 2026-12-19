@@ -60,5 +60,6 @@
   "changed": "la beddelay",
   "featureOff": "{label} waa dansan yahay",
   "featureOn": "{label} waa shidan yahay",
-  "featuresOnCount": "{on} ka mid ah {total} waa shidan yihiin"
+  "featuresOnCount": "{on} ka mid ah {total} waa shidan yihiin",
+  "cancel": "Jooji"
 }

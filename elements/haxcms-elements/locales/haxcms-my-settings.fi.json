@@ -11,5 +11,9 @@
   "withdrawDetail": "Jokainen palvelu kysyy taas ensin: videot, kartat ja muut upotukset kysyvät uudelleen ennen latautumista.",
   "withdrawAll": "Peruuta kaikki valinnat",
   "privacyWithdrawn": "Tietosuojavalinnat peruttu. Jokainen palvelu kysyy uudelleen.",
-  "settingsCleared": "Tallennetut asetukset tyhjennetty. HAX on tässä selaimessa taas alkutilassaan."
+  "settingsCleared": "Tallennetut asetukset tyhjennetty. HAX on tässä selaimessa taas alkutilassaan.",
+  "discardCharacterTitle": "Hylätäänkö hahmosi muutokset?",
+  "discardCharacterMessage": "Hahmossasi on tallentamattomia muutoksia. Sulkeminen nyt jättää sen ennalleen.",
+  "discardChanges": "Hylkää muutokset",
+  "keepEditing": "Jatka muokkaamista"
 }

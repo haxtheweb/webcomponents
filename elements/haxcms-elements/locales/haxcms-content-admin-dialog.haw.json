@@ -55,6 +55,8 @@
   "actions": "Nā hana",
   "viewRevisions": "Nānā i nā hoʻoponopono hou",
   "viewPageRevisions": "Nānā i nā mana ʻaoʻao",
+  "pageHistory": "Moʻolelo ʻaoʻao",
+  "pageHistoryOf": "Moʻolelo ʻaoʻao: {title}",
   "contentPagination": "Hoʻokaʻawale ʻaoʻao ʻike",
   "replaceSummary": "Ua hoʻohou ʻia {pageCount} {pageUnit} me {replacementCount} {replacementUnit}.",
   "pageUnit": "ʻaoʻao",
@@ -151,5 +153,7 @@
   "unpublish": "Hoʻopau i ka paʻi",
   "unpublishedPages": "Ua hoʻopau ʻia ka paʻi ʻana o {count} ʻaoʻao.",
   "unpublishing": "Ke hoʻopau nei i ka paʻi ʻana o {done} o {count}…",
-  "viewRevisionsOf": "Nānā i nā hoʻoponopono hou o {title}"
+  "viewRevisionsOf": "Nānā i nā hoʻoponopono hou o {title}",
+  "deleteOneToTrash": "Hele ʻo “{title}” i ka Pahu ʻōpala. Hiki iā ʻoe ke hoʻihoʻi iā ia mai Nā hoʻonohonoho kahua, Nā maʻiʻo, Pahu ʻōpala no 30 lā.",
+  "deleteManyToTrash": "Hele nā ʻaoʻao i koho ʻia he {count} i ka Pahu ʻōpala. Hiki iā ʻoe ke hoʻihoʻi iā lākou mai Nā hoʻonohonoho kahua, Nā maʻiʻo, Pahu ʻōpala no 30 lā."
 }

@@ -57,5 +57,7 @@
   "noTitledMedia": "Na ovim stranicama nema videozapisa ni ugradnji.",
   "titleMissing": "Nedostaje",
   "titleGeneric": "Općenito",
-  "titleOk": "Izgleda u redu"
+  "titleOk": "Izgleda u redu",
+  "filesList": "Popis datoteka web-mjesta",
+  "inFilesList": "Na popisu datoteka web-mjesta"
 }

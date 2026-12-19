@@ -16,5 +16,8 @@
   "minutesAgo": "antaŭ {n} min",
   "scanFailed": "La skanado ne finiĝis.",
   "tryAgain": "Reprovi",
-  "noScreen": "Ĉi tiu ekrano ankoraŭ ne disponeblas."
+  "noScreen": "Ĉi tiu ekrano ankoraŭ ne disponeblas.",
+  "scannedKept": "Skanis {pages} paĝojn en via retumilo {when}. Ĉi tiu raporto ne estas konservata; via reteja karto konservas sian paĝokontrolon.",
+  "scannedOneKept": "Skanis 1 paĝon en via retumilo {when}. Ĉi tiu raporto ne estas konservata; via reteja karto konservas sian paĝokontrolon.",
+  "pageCheckTotals": "Paĝokontrolo de ĉi tiuj paĝoj, kiun via reteja karto kalkulas: {fix} korektendaj, {check} reviziendaj"
 }

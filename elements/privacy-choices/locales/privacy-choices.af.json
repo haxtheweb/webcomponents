@@ -1,5 +1,6 @@
 {
   "heading": "Dienste wat hierdie webwerf kan gebruik",
+  "headingBrowser": "Dienste wat HAX op hierdie blaaier kan gebruik",
   "allowPrefix": "Laat toe:",
   "stateAllow": "Toegelaat",
   "stateDeny": "Nie toegelaat nie",
@@ -7,6 +8,7 @@
   "withdrawAll": "Trek alle keuses terug",
   "changedAllow": "Gestoor: {service} word toegelaat.",
   "changedDeny": "Gestoor: {service} word nie toegelaat nie.",
+  "changedAsk": "Gestoor: {service} sal eers vra.",
   "withdrawn": "Alle keuses teruggetrek. Elke diens sal weer vra.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

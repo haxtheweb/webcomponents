@@ -1,5 +1,6 @@
 {
   "heading": "Tjänster som webbplatsen kan använda",
+  "headingBrowser": "Tjänster som HAX får använda i den här webbläsaren",
   "allowPrefix": "Tillåt",
   "stateAllow": "Tillåten",
   "stateDeny": "Inte tillåten",
@@ -7,6 +8,7 @@
   "withdrawAll": "Återkalla alla val",
   "changedAllow": "Sparat: {service} är tillåten.",
   "changedDeny": "Sparat: {service} är inte tillåten.",
+  "changedAsk": "Sparat: {service} frågar först.",
   "withdrawn": "Alla val har återkallats. Varje tjänst frågar igen.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

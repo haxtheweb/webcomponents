@@ -1,0 +1,11 @@
+{
+  "designSystem": "Designsystem",
+  "defaultChoice": "{name} (standard)",
+  "themeDefaultChoice": "{name} (temaets standard)",
+  "by": "{maker}",
+  "official": "Officielt system",
+  "haxOriginal": "Lavet af HAX",
+  "haxHomage": "HAX-hyldest",
+  "seenIn": "Set i {places}",
+  "site": "{name}-websted"
+}

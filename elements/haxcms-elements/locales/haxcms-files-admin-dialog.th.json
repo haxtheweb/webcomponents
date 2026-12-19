@@ -151,5 +151,11 @@
   "sortName": "ชื่อ",
   "sortNewest": "ใหม่ที่สุดก่อน",
   "sortOldest": "เก่าที่สุดก่อน",
-  "uploading": "กำลังอัปโหลด…"
+  "uploading": "กำลังอัปโหลด…",
+  "renameFileTitle": "เปลี่ยนชื่อไฟล์",
+  "uploadTypesAccepted": "ไซต์นี้รับ: {types}",
+  "uploadTypesSetting": "ประเภทไฟล์ที่รับกำหนดไว้ในการตั้งค่าระบบ สื่อ รูปแบบไฟล์ที่รับ",
+  "scaleSkippedOne": "ไม่มีการปรับขนาด: รูปภาพมีขนาด {size} หรือเล็กกว่าอยู่แล้ว",
+  "scaleSkippedMany": "ไม่มีการปรับขนาด: รูปภาพ {count} รูปมีขนาด {size} หรือเล็กกว่าอยู่แล้ว",
+  "scaleSkippedSome": "{count} รูปมีขนาด {size} หรือเล็กกว่าอยู่แล้ว จึงคงไว้ตามเดิม"
 }

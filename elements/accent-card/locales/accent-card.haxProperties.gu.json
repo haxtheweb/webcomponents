@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "છબી સંરેખણ",
         "description": "છબીની આડી ગોઠવણી",
         "options": {
           "left": "ડાબે",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "છબીનું ઊભું સંરેખણ",
         "description": "છબીની ઊભી ગોઠવણી",
         "options": {
           "top": "ઉપર",

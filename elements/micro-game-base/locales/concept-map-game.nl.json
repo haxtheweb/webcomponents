@@ -1,7 +1,7 @@
 {
   "idleTitle": "Vind elk concept",
   "idleSub": "Loop op elke tegel af om te leren wat het is. Het duurt ongeveer 20 seconden.",
-  "start": "Start",
+  "start": "Starten",
   "paused": "Gepauzeerd",
   "pausedSub": "Klik of druk op Enter om door te gaan.",
   "resume": "Hervatten",
@@ -16,7 +16,7 @@
   "copyFail": "De tekst is geselecteerd. Kopieer met Ctrl of Cmd + C.",
   "playAgain": "Nog een keer spelen",
   "of": "van",
-  "inTime": "in",
+  "inTime": "over",
   "seconds": "seconden",
   "stageLabel": "Conceptkaartspel. Loop met het personage naar elk concept.",
   "stageHow": "Loop met de pijltjestoetsen of W A S D. Druk op N om naar het volgende concept te lopen. Druk op Escape om te pauzeren. Druk op Tab om verder te gaan. De volledige tekst staat ook onder Lezen zonder te spelen.",

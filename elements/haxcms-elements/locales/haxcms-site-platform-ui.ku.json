@@ -60,5 +60,6 @@
   "changed": "guherî",
   "featureOff": "{label} girtî",
   "featureOn": "{label} vekirî",
-  "featuresOnCount": "{on} ji {total} vekirî"
+  "featuresOnCount": "{on} ji {total} vekirî",
+  "cancel": "Betal bike"
 }

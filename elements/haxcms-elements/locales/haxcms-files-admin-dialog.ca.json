@@ -151,5 +151,11 @@
   "sortName": "Nom",
   "sortNewest": "Primer els més nous",
   "sortOldest": "Primer els més antics",
-  "uploading": "S'està pujant…"
+  "uploading": "S'està pujant…",
+  "renameFileTitle": "Canvia el nom del fitxer",
+  "uploadTypesAccepted": "Aquest lloc accepta: {types}.",
+  "uploadTypesSetting": "Els tipus de fitxer acceptats es defineixen a Configuració del sistema, Multimèdia, Formats de fitxer acceptats.",
+  "scaleSkippedOne": "No s'ha redimensionat res: la imatge ja fa {size} o menys",
+  "scaleSkippedMany": "No s'ha redimensionat res: {count} imatges ja fan {size} o menys",
+  "scaleSkippedSome": "{count} ja fan {size} o menys, s'han deixat com estaven"
 }

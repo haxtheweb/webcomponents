@@ -1,5 +1,6 @@
 {
   "heading": "Paslaugos, kurias ši svetainė gali naudoti",
+  "headingBrowser": "Paslaugos, kurias HAX gali naudoti šioje naršyklėje",
   "allowPrefix": "Leisti",
   "stateAllow": "Leidžiama",
   "stateDeny": "Neleidžiama",
@@ -7,6 +8,7 @@
   "withdrawAll": "Atšaukti visus pasirinkimus",
   "changedAllow": "Išsaugota: {service} leidžiama.",
   "changedDeny": "Išsaugota: {service} neleidžiama.",
+  "changedAsk": "Išsaugota: {service} pirmiausia paklaus.",
   "withdrawn": "Visi pasirinkimai atšaukti. Kiekviena paslauga vėl paklaus.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

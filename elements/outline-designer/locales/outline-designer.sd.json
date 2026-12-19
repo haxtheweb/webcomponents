@@ -107,6 +107,8 @@
   "lockedPage": "{title} بند ڪيو ويو",
   "markedPage": "{title} محفوظ ڪرڻ تي ڊليٽ ٿيندو",
   "markedPages": "{count} صفحا محفوظ ڪرڻ تي ڊليٽ ٿيندا",
+  "markedPageKeepsSubpage": "{title} محفوظ ڪرڻ تي ختم ٿي ويندو. ان جو ذيلي صفحو رهندو ۽ هڪ سطح مٿي ويندو",
+  "markedPageKeepsSubpages": "{title} محفوظ ڪرڻ تي ختم ٿي ويندو. ان جا {count} ذيلي صفحا رهندا ۽ هڪ سطح مٿي ويندا",
   "moveCancelled": "منتقلي منسوخ ٿي",
   "movePage": "{title} منتقل ڪريو",
   "movedDown": "{title} هيٺ منتقل ڪيو ويو",

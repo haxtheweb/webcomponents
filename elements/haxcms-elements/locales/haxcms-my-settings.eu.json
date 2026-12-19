@@ -11,5 +11,9 @@
   "withdrawDetail": "Zerbitzu guztiak lehenik galdetzera itzultzen dira: bideoek, mapek eta beste txertatze batzuek berriro galdetuko dute kargatu aurretik.",
   "withdrawAll": "Kendu aukera guztiak",
   "privacyWithdrawn": "Pribatutasun-aukerak kenduta. Zerbitzu bakoitzak berriro galdetuko du.",
-  "settingsCleared": "Gordetako ezarpenak garbituta. HAX nabigatzaile honetan hasieran bezala dago berriro."
+  "settingsCleared": "Gordetako ezarpenak garbituta. HAX nabigatzaile honetan hasieran bezala dago berriro.",
+  "discardCharacterTitle": "Zure pertsonaiaren aldaketak baztertu?",
+  "discardCharacterMessage": "Zure pertsonaiak gorde gabeko aldaketak ditu. Orain ixten baduzu, lehen zegoen bezala geratuko da.",
+  "discardChanges": "Baztertu aldaketak",
+  "keepEditing": "Jarraitu editatzen"
 }

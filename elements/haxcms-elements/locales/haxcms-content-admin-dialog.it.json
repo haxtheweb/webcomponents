@@ -55,6 +55,8 @@
   "actions": "Azioni",
   "viewRevisions": "Visualizza revisioni",
   "viewPageRevisions": "Visualizza revisioni della pagina",
+  "pageHistory": "Cronologia della pagina",
+  "pageHistoryOf": "Cronologia della pagina: {title}",
   "contentPagination": "Paginazione dei contenuti",
   "replaceSummary": "Aggiornate {pageCount} {pageUnit} con {replacementCount} {replacementUnit}.",
   "pageUnit": "pagina",
@@ -151,5 +153,7 @@
   "unpublish": "Annulla pubblicazione",
   "unpublishedPages": "Pubblicazione annullata per {count} pagine.",
   "unpublishing": "Annullamento pubblicazione {done} di {count}…",
-  "viewRevisionsOf": "Visualizza le revisioni di {title}"
+  "viewRevisionsOf": "Visualizza le revisioni di {title}",
+  "deleteOneToTrash": "“{title}” va nel Cestino. Puoi ripristinarla da Impostazioni sito, Contenuti, Cestino per 30 giorni.",
+  "deleteManyToTrash": "{count} pagine selezionate vanno nel Cestino. Puoi ripristinarle da Impostazioni sito, Contenuti, Cestino per 30 giorni."
 }

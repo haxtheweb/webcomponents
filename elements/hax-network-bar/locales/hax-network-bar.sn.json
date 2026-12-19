@@ -8,7 +8,7 @@
   "learnAbout": "Zvidzidzo zvinodzidzisa HAX nzira imwe panguva.",
   "lab": "Lab",
   "labAbout": "HAX Lab: apo vadzidzi nevagadziri vachangotanga vanodzidza nekuburitsa basa chairo reHAX.",
-  "elements": "Web components",
+  "elements": "Zvikamu zvewebhu",
   "elementsAbout": "Element yese yeHAX, ine maratidziro mhenyu nekufamba nemumwe.",
   "cloud": "PRAW",
   "cloudAbout": "Uropi hwehurongwa hweHAX: munhu wese, mbiru nepurojekiti, uye mabatanidziro adzo.",
@@ -22,7 +22,7 @@
   "linkedin": "LinkedIn",
   "x": "X",
   "demoLabel": "Nezve demo iyi",
-  "demoTag": "Demo",
+  "demoTag": "Muenzaniso",
   "demoOptions": "Sarudzo dzemuenzaniso",
   "demoNotice": "Hapana backend pano, saka hapana chaunochinja chinochengetedzwa.",
   "demoNoticeShort": "Hapana chinochengetedzwa.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Pfeka magirazi une Shandura, baya mazwi asina kururama mumutauro wako uye ipa akarurama. Tumira inovhura nyaya yeGitHub yakatozadzwa.",
   "installAll": "Isa HAX: nzira dzese dzekuiwana",
   "installAllAbout": "Browser, HAX CLI, Node.js, PHP, app yepadesktop kana murayiridzo wemumiriri wako.",
-  "networkBar": "Bhawa renetiweki reHAX"
+  "networkBar": "Bhawa renetiweki reHAX",
+  "gogglesSuggestTemplate": "Nharaunda: Kurudzira template",
+  "gogglesSuggestTemplateAbout": "Pfeka magirazi neFlag, dzvanya chidimbu chaunoda kushandisa zvakare uye taura kuti ndechei. Tumira inovhura GitHub issue ine HTML yacho nemufananidzo wechiratidziro, kuti chive template chero ani zvake anogona kuisa."
 }

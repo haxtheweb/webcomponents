@@ -96,7 +96,7 @@
   "builtOn": "దీనిపై నిర్మించబడింది",
   "markup": "మార్కప్",
   "propertiesNow": "ప్రస్తుత లక్షణాలు ({count})",
-  "slots": "Slots",
+  "slots": "స్లాట్‌లు",
   "inTheEditor": "HAX ఎడిటర్‌లో",
   "editable": "సవరించదగినది",
   "editableAs": "\"{name}\"గా సవరించదగినది",
@@ -146,8 +146,8 @@
   "lensesOff": "లెన్స్‌లు ఆఫ్",
   "lensesOn": "లెన్స్‌లు ఆన్",
   "takeOff": "తీసివేయి",
-  "commitOne": "{count} commit",
-  "commitMany": "{count} commits",
+  "commitOne": "{count} కమిట్",
+  "commitMany": "{count} కమిట్‌లు",
   "yearRange": "{from} నుండి {to} వరకు",
   "lensTranslate": "అనువదించు",
   "lensTranslateSay": "అనువాద లెన్స్. గీత గీసిన ప్రతి టెక్స్ట్ భాగాన్నీ మెరుగుపరచవచ్చు. ఒకదాన్ని నొక్కండి.",
@@ -213,5 +213,8 @@
   "downloadReplay": "రీప్లే డౌన్‌లోడ్ చేయి",
   "swappedCount": "ప్లేస్‌హోల్డర్‌లతో మార్చబడిన ప్రైవేట్ ఫైల్‌లు: {count}",
   "pathLabel": "పాత్",
-  "githubAccount": "నివేదికలు GitHub‌కు వెళ్తాయి; మీకు GitHub ఖాతా అవసరం."
+  "githubAccount": "నివేదికలు GitHub‌కు వెళ్తాయి; మీకు GitHub ఖాతా అవసరం.",
+  "suggestTemplate": "దీన్ని టెంప్లేట్‌గా చేయండి",
+  "whatTemplateFor": "ఇది దేనికోసం, మరియు ఎవరైనా దీన్ని ఎప్పుడు ఉపయోగిస్తారు?",
+  "templateMarkupNote": "ఈ ఇష్యూలో ఈ భాగం యొక్క HTML ఉంటుంది, కాబట్టి అది ఎవరైనా చొప్పించగల టెంప్లేట్‌గా మారవచ్చు. ప్రైవేట్ అయినదేదీ చేర్చవద్దు."
 }

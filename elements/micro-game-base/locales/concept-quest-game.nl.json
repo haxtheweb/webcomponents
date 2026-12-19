@@ -1,7 +1,7 @@
 {
   "idleTitle": "Vind elk concept",
   "idleSub": "Loop rond. Concepten vinden jou.",
-  "start": "Start",
+  "start": "Starten",
   "paused": "Gepauzeerd",
   "pausedSub": "Klik of druk op Enter om door te gaan.",
   "resume": "Hervatten",
@@ -16,7 +16,7 @@
   "copyFail": "De tekst is geselecteerd. Kopieer met Ctrl of Cmd + C.",
   "playAgain": "Nog een keer spelen",
   "of": "van",
-  "inTime": "in",
+  "inTime": "over",
   "seconds": "seconden",
   "stageLabel": "Wereldspel. Laat het personage rondlopen. Concepten dagen je uit met vragen.",
   "stageHow": "Loop met de pijltjestoetsen of W A S D. Druk op N om naar het volgende huis te lopen. Als er een concept verschijnt, druk op 1 tot 4 of op Tab en Enter om te antwoorden. Druk op Tab om verder te gaan. De volledige tekst staat ook onder Lezen zonder te spelen.",

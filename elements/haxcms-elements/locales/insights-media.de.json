@@ -57,5 +57,7 @@
   "noTitledMedia": "Keine Videos oder Einbettungen auf diesen Seiten.",
   "titleMissing": "Fehlt",
   "titleGeneric": "Allgemein",
-  "titleOk": "Sieht gut aus"
+  "titleOk": "Sieht gut aus",
+  "filesList": "Die Dateiliste der Website",
+  "inFilesList": "In der Dateiliste der Website"
 }

@@ -11,5 +11,9 @@
   "withdrawDetail": "Tajaajilli hundi gara jalqaba gaafachuutti deebi'a: viidiyoowwan, kaartaawwan fi wantoonni biroo galfaman osoo hin fe'amin dura irra deebi'anii gaafatu.",
   "withdrawAll": "Filannoowwan hunda deebifadhu",
   "privacyWithdrawn": "Filannoowwan dhuunfaa deebifamaniiru. Tajaajilli hundi irra deebi'ee ni gaafata.",
-  "settingsCleared": "Qindaa'inawwan olkaa'aman haqamaniiru. HAX akkuma biraawzara kana irratti jalqabutti deebi'eera."
+  "settingsCleared": "Qindaa'inawwan olkaa'aman haqamaniiru. HAX akkuma biraawzara kana irratti jalqabutti deebi'eera.",
+  "discardCharacterTitle": "Jijjiirama amala keetii gatuu?",
+  "discardCharacterMessage": "Amalli kee jijjiirama hin olkaa'amne qaba. Amma cufuun akkuma ture isa dhiisa.",
+  "discardChanges": "Jijjiirama gati",
+  "keepEditing": "Gulaaluu itti fufi"
 }

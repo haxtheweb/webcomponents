@@ -213,5 +213,8 @@
   "downloadReplay": "Prenesi posnetek",
   "swappedCount": "Zasebne datoteke, zamenjane z nadomestnimi: {count}",
   "pathLabel": "Pot",
-  "githubAccount": "Poročila gredo na GitHub; potrebujete račun GitHub."
+  "githubAccount": "Poročila gredo na GitHub; potrebujete račun GitHub.",
+  "suggestTemplate": "Naredi predlogo",
+  "whatTemplateFor": "Čemu je namenjeno in kdaj bi ga kdo uporabil?",
+  "templateMarkupNote": "Issue vsebuje HTML tega dela, da lahko postane predloga, ki jo lahko vstavi vsak. Izpustite vse zasebno."
 }

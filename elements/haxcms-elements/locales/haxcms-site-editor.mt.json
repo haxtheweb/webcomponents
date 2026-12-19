@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email tal-awtur",
   "inPlaceFieldAuthorSocialLink": "Link soċjali",
   "inPlaceFieldAuthorSocialLink2": "It-tieni link soċjali",
-  "inPlaceFieldPageTags": "Tikketti tal-paġna"
+  "inPlaceFieldPageTags": "Tikketti tal-paġna",
+  "revisionRestoredLatest": "Irrestawrata. Issa hija l-aħħar verżjoni; dik li ssostitwiet tibqa' fl-Istorja tal-paġna.",
+  "pageLocked": "Paġna msakkra",
+  "pageUnlocked": "Paġna miftuħa",
+  "pagePublished": "Paġna ppubblikata",
+  "pageUnpublished": "Paġna mhux ippubblikata",
+  "pageHiddenInMenu": "Paġna moħbija mill-menu",
+  "pageShownInMenu": "Paġna murija fil-menu",
+  "pageDetailsSaved": "Dettalji tal-paġna ssejvjati",
+  "siteDetailsSaved": "Dettalji tas-sit issejvjati",
+  "discardKeptEdits": "Armi l-editjar",
+  "keepKeptEdits": "Żommhom",
+  "discardKeptEditsTitle": "Tarmi l-editjar mhux issejvjat?",
+  "discardKeptEditsMessage": "L-editjar li żamm dan il-browser għal {title} se jitneħħa. Il-paġna ssejvjata tibqa' kif inhi.",
+  "keptEditsDiscarded": "Ġie mormi l-editjar mhux issejvjat ta' {title}",
+  "pageNotSaved": "Din il-paġna ma ġietx issejvjata: is-server ma setax jissejvjaha. L-editjar tiegħek jinżamm f'dan il-browser.",
+  "pageNotSavedReason": "Din il-paġna ma ġietx issejvjata: {reason} L-editjar tiegħek jinżamm f'dan il-browser."
 }

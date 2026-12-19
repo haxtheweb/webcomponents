@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "Ang link para sa download."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Ano ang file na ito para sa mga mambabasa, ipinapakita sa itaas ng pamagat (Babasahin, Syllabus, Handout). Iwanang blangko para ipakita ang Worksheet."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Laki ng file",
+        "description": "Ang laki ng file sa bytes, ipinapakita pagkatapos ng uri nito."
       }
     ]
   }

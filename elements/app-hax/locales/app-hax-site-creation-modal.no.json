@@ -35,6 +35,8 @@
   "morePages": "+{count} til",
   "onePageHome": "Én tom startside, klar for innholdet ditt",
   "pagesCount": "{count} sider",
+  "blocksCount": "{count} blokker",
+  "blockCount": "1 blokk",
   "pagesLabel": "Startsider",
   "palettes": "{count} fargepaletter",
   "previewTheme": "Forhåndsvis dette temaet",

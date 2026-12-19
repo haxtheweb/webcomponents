@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Užsidėkite akinius su „Versti“, spustelėkite žodžius, kurie jūsų kalba neteisingi, ir nurodykite teisingus. Pateikus atidaroma jau užpildyta GitHub problema.",
   "installAll": "Įdiegti HAX: visi būdai ją gauti",
   "installAllAbout": "Naršyklė, HAX CLI, Node.js, PHP, darbalaukio programa arba užklausa jūsų agentui.",
-  "networkBar": "HAX tinklo juosta"
+  "networkBar": "HAX tinklo juosta",
+  "gogglesSuggestTemplate": "Bendruomenė: pasiūlykite šabloną",
+  "gogglesSuggestTemplateAbout": "Užsidėkite akinius su Vėliavos lęšiu, spustelėkite fragmentą, kurį norėtumėte panaudoti dar kartą, ir parašykite, kam jis skirtas. Pateikus atidaroma GitHub problema su jo HTML ir ekrano kopija, kad jis taptų šablonu, kurį gali įterpti bet kas."
 }

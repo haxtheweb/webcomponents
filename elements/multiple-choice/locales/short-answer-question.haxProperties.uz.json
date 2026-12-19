@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
         "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Javoblarni sahifada yashirish",
+        "description": "Faqat mashq uchun. Har bir javobni sahifa manba kodida bo‘lmasligi uchun xesh sifatida saqlaydi. O‘quvchilar baribir kichik to‘plamdan javoblarni taxmin qilishlari mumkin, shuning uchun buni hech qachon baholanadigan ishlar uchun ishlatmang. Saqlangan javoblar muharrirda nuqtalar sifatida ko‘rinadi; birini almashtirish uchun yangi javob kiriting."
       }
     ]
   }

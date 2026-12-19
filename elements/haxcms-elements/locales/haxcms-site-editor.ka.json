@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "ავტორის ელფოსტა",
   "inPlaceFieldAuthorSocialLink": "სოციალური ბმული",
   "inPlaceFieldAuthorSocialLink2": "მეორე სოციალური ბმული",
-  "inPlaceFieldPageTags": "გვერდის ტეგები"
+  "inPlaceFieldPageTags": "გვერდის ტეგები",
+  "revisionRestoredLatest": "აღდგა. ახლა ეს უახლესი ვერსიაა; ჩანაცვლებული ვერსია რჩება გვერდის ისტორიაში.",
+  "pageLocked": "გვერდი დაიბლოკა",
+  "pageUnlocked": "გვერდი განიბლოკა",
+  "pagePublished": "გვერდი გამოქვეყნდა",
+  "pageUnpublished": "გვერდის გამოქვეყნება გაუქმდა",
+  "pageHiddenInMenu": "გვერდი დაიმალა მენიუდან",
+  "pageShownInMenu": "გვერდი ჩანს მენიუში",
+  "pageDetailsSaved": "გვერდის დეტალები შენახულია",
+  "siteDetailsSaved": "საიტის დეტალები შენახულია",
+  "discardKeptEdits": "ცვლილებების გაუქმება",
+  "keepKeptEdits": "შენარჩუნება",
+  "discardKeptEditsTitle": "გავაუქმოთ შეუნახავი ცვლილებები?",
+  "discardKeptEditsMessage": "ცვლილებები, რომლებიც ამ ბრაუზერმა შეინახა {title}-ისთვის, წაიშლება. შენახული გვერდი დარჩება ისე, როგორც არის.",
+  "keptEditsDiscarded": "{title}-ის შეუნახავი ცვლილებები გაუქმდა",
+  "pageNotSaved": "გვერდი არ შეინახა: სერვერმა ვერ შეინახა. თქვენი ცვლილებები ინახება ამ ბრაუზერში.",
+  "pageNotSavedReason": "გვერდი არ შეინახა: {reason} თქვენი ცვლილებები ინახება ამ ბრაუზერში."
 }

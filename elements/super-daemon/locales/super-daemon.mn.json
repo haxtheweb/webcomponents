@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} үр дүнгийн {count}",
   "runResult": "Үр дүнг ажиллуулах",
   "sayPickResult": "хоёр дахь нь",
-  "voiceNeedsConsent": "Энэ хөтөч таны төхөөрөмж дээр яриаг ойлгож чадахгүй."
+  "voiceNeedsConsent": "Энэ хөтөч таны төхөөрөмж дээр яриаг ойлгож чадахгүй.",
+  "pathSite": "Сайт",
+  "pathEditor": "Засварлагч",
+  "pathSettings": "Тохиргоо",
+  "pathYou": "Та",
+  "pathGettingStarted": "Эхлэх"
 }

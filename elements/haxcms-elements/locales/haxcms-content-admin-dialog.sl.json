@@ -55,6 +55,8 @@
   "actions": "Dejanja",
   "viewRevisions": "Prikaži revizije",
   "viewPageRevisions": "Prikaži revizije strani",
+  "pageHistory": "Zgodovina strani",
+  "pageHistoryOf": "Zgodovina strani: {title}",
   "contentPagination": "Številčenje strani vsebine",
   "replaceSummary": "Posodobljeno: {pageCount} {pageUnit} z {replacementCount} {replacementUnit}.",
   "pageUnit": "stran",
@@ -151,5 +153,7 @@
   "unpublish": "Prekliči objavo",
   "unpublishedPages": "Preklicana objava strani: {count}.",
   "unpublishing": "Preklic objave {done} od {count} …",
-  "viewRevisionsOf": "Prikaži revizije: {title}"
+  "viewRevisionsOf": "Prikaži revizije: {title}",
+  "deleteOneToTrash": "»{title}« gre v Koš. 30 dni jo lahko obnovite v Nastavitve spletnega mesta, Vsebina, Koš.",
+  "deleteManyToTrash": "Izbrane strani ({count}) gredo v Koš. 30 dni jih lahko obnovite v Nastavitve spletnega mesta, Vsebina, Koš."
 }

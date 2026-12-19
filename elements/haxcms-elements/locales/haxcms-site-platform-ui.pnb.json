@@ -60,5 +60,6 @@
   "changed": "بدلیا",
   "featureOff": "{label} بند",
   "featureOn": "{label} چالو",
-  "featuresOnCount": "{total} وچوں {on} چالو"
+  "featuresOnCount": "{total} وچوں {on} چالو",
+  "cancel": "منسوخ کرو"
 }

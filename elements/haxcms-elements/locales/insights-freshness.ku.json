@@ -80,8 +80,12 @@
   "historyFailedOne": "Dîroka 1 rûpelê nehate xwendin.",
   "viewRevisions": "Guhertoyan bibîne",
   "viewRevisionsOf": "Guhertoyên {title} bibîne",
+  "pageHistory": "Dîroka rûpelê",
+  "pageHistoryOf": "Dîroka rûpelê: {title}",
   "morePages": "+{n} zêdetir",
   "remindersTitle": "Bîranîn",
   "remindersText": "Bîranîn ji bo rûpelên ku di {days} rojan de destê xwe nedane.",
-  "remindersTextYear": "Bîranîn ji bo rûpelên ku di salekê de destê xwe nedane."
+  "remindersTextYear": "Bîranîn ji bo rûpelên ku di salekê de destê xwe nedane.",
+  "timelineDatesHint": "Li gorî kengî her rûpel hate çêkirin û cara dawî hate guhertin",
+  "noDatedChanges": "Hîn guhertinên bi dîrok tune ne"
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Bắt đầu ở trạng thái thu gọn",
         "description": "Khi có thể thu gọn, bắt đầu dưới dạng hàng đóng chỉ hiển thị câu hỏi và trạng thái của nó."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ẩn đáp án trong trang",
+        "description": "Chỉ dùng để luyện tập. Lưu mỗi đáp án dưới dạng hash để nó không có trong mã nguồn trang. Người học vẫn có thể đoán đáp án từ một tập nhỏ, vì vậy đừng bao giờ dùng tính năng này cho bài được chấm điểm. Đáp án đã lưu hiển thị dưới dạng dấu chấm trong trình soạn thảo; nhập đáp án mới để thay thế."
       }
     ]
   }

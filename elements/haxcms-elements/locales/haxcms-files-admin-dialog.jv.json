@@ -151,5 +151,11 @@
   "sortName": "Jeneng",
   "sortNewest": "Paling anyar dhisik",
   "sortOldest": "Paling lawas dhisik",
-  "uploading": "Ngunggah…"
+  "uploading": "Ngunggah…",
+  "renameFileTitle": "Ganti jeneng berkas",
+  "uploadTypesAccepted": "Situs iki nampa: {types}.",
+  "uploadTypesSetting": "Jinis berkas sing ditampa disetel ing Setelan Sistem, Média, Format berkas sing ditampa.",
+  "scaleSkippedOne": "Ora ana sing diskala: gambaré wis {size} utawa luwih cilik",
+  "scaleSkippedMany": "Ora ana sing diskala: {count} gambar wis {size} utawa luwih cilik",
+  "scaleSkippedSome": "{count} wis {size} utawa luwih cilik, dijarna kaya sadurungé"
 }

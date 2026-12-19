@@ -51,7 +51,7 @@
   "embedCount": "{n} oñemoingéva",
   "embedOne": "1 oñemoingéva",
   "videoCount": "{n} video",
-  "videoOne": "1 video",
+  "videoOne": "1 ta'ãngaoku'e",
   "worksheet": "tembiapo kuatia",
   "hostCount": "{n} mog̃uahẽha",
   "hostOne": "1 mog̃uahẽha",
@@ -100,5 +100,6 @@
   "problemsCaption": "Joaju okaguáva oikotevẽva jesareko",
   "result": "Tembiapokue",
   "noProblems": "Opaite joaju okaguáva ojehechajeýva ombohovái.",
-  "noOutsideToCheck": "Ndaipóri joaju okaguáva ojehechajey hag̃ua."
+  "noOutsideToCheck": "Ndaipóri joaju okaguáva ojehechajey hag̃ua.",
+  "linkFindingsHint": "Peteĩteĩ kuatiarogue joajúgui ha ñanduti renda kuatiarogue tendágui"
 }

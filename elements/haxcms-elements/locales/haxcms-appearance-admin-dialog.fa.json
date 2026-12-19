@@ -27,5 +27,10 @@
   "themePreview": "پیش‌نمایش پوسته",
   "save": "ذخیره",
   "accentNone": "هیچ‌کدام",
-  "changed": "تغییر کرده"
+  "changed": "تغییر کرده",
+  "themeSettings": "تنظیمات {name}",
+  "themeSettingsUnnamed": "تنظیمات پوسته",
+  "themeSettingsDescription": "گزینه‌هایی که این پوسته ارائه می‌دهد. هر پوسته گزینه‌های خودش را نگه می‌دارد، پس تعویض پوسته و بازگشت، آن‌ها را حفظ می‌کند.",
+  "themeSettingsNotSaved": "تنظیمات پوسته ذخیره نشد: {message}",
+  "paletteColorsDescription": "رنگ‌هایی که کل پوسته استفاده می‌کند"
 }

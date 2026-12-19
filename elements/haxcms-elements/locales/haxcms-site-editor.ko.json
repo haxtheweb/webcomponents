@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "작성자 이메일",
   "inPlaceFieldAuthorSocialLink": "소셜 링크",
   "inPlaceFieldAuthorSocialLink2": "두 번째 소셜 링크",
-  "inPlaceFieldPageTags": "페이지 태그"
+  "inPlaceFieldPageTags": "페이지 태그",
+  "revisionRestoredLatest": "복원했습니다. 이제 최신 버전이며, 대체된 버전은 페이지 기록에 남아 있습니다.",
+  "pageLocked": "페이지 잠김",
+  "pageUnlocked": "페이지 잠금 해제됨",
+  "pagePublished": "페이지 게시됨",
+  "pageUnpublished": "페이지 게시 취소됨",
+  "pageHiddenInMenu": "메뉴에서 페이지 숨김",
+  "pageShownInMenu": "메뉴에 페이지 표시",
+  "pageDetailsSaved": "페이지 세부 정보 저장됨",
+  "siteDetailsSaved": "사이트 세부 정보 저장됨",
+  "discardKeptEdits": "편집 내용 버리기",
+  "keepKeptEdits": "유지",
+  "discardKeptEditsTitle": "저장하지 않은 편집 내용을 버릴까요?",
+  "discardKeptEditsMessage": "이 브라우저가 {title}에 대해 보관한 편집 내용이 삭제됩니다. 저장된 페이지는 그대로 유지됩니다.",
+  "keptEditsDiscarded": "{title}의 저장하지 않은 편집 내용을 버렸습니다",
+  "pageNotSaved": "이 페이지를 저장하지 못했습니다: 서버가 저장할 수 없었습니다. 편집 내용은 이 브라우저에 보관됩니다.",
+  "pageNotSavedReason": "이 페이지를 저장하지 못했습니다: {reason} 편집 내용은 이 브라우저에 보관됩니다."
 }

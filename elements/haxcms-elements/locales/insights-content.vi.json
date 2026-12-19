@@ -62,5 +62,6 @@
   "noPages": "Chưa quét trang nào.",
   "comingSoon": "Sắp ra mắt",
   "trendsTitle": "Xu hướng",
-  "trendsBody": "Số từ và số trang theo thời gian, và những gì đã thay đổi kể từ lần quét trước."
+  "trendsBody": "Số từ và số trang theo thời gian, và những gì đã thay đổi kể từ lần quét trước.",
+  "byTopPageHint": "Các trang cấp cao nhất trong dàn ý, cùng mọi thứ bên dưới"
 }

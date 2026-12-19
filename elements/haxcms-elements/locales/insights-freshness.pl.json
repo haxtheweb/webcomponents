@@ -80,8 +80,12 @@
   "historyFailedOne": "Nie udało się odczytać historii 1 strony.",
   "viewRevisions": "Wyświetl wersje",
   "viewRevisionsOf": "Wyświetl wersje: {title}",
+  "pageHistory": "Historia strony",
+  "pageHistoryOf": "Historia strony: {title}",
   "morePages": "+{n} więcej",
   "remindersTitle": "Przypomnienia",
   "remindersText": "Przypomnienia o stronach nieruszanych od {days} dni.",
-  "remindersTextYear": "Przypomnienia o stronach nieruszanych od roku."
+  "remindersTextYear": "Przypomnienia o stronach nieruszanych od roku.",
+  "timelineDatesHint": "Na podstawie dat utworzenia i ostatniej zmiany każdej strony",
+  "noDatedChanges": "Brak jeszcze zmian z datą"
 }

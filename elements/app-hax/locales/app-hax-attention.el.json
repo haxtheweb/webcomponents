@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Κρυφό για μία εβδομάδα",
   "dismissed": "Απορρίφθηκε",
   "undo": "Αναίρεση",
-  "open": "Άνοιγμα"
+  "open": "Άνοιγμα",
+  "jobSiteDownload": "Λήψη ιστότοπου",
+  "jobStepCollect": "Προετοιμασία του ιστότοπου",
+  "jobStepZip": "Συμπίεση του ιστότοπου",
+  "jobSiteDownloadReady": "Το {name} είναι έτοιμο",
+  "jobDownloadIt": "Λήψη",
+  "jobSiteDownloadFailed": "Η λήψη του ιστότοπου σταμάτησε",
+  "jobProgress": "{title}: πρόοδος",
+  "nothingShownHidden": "Τίποτα δεν χρειάζεται την προσοχή σας ({count} κρυφά)",
+  "onlyNews": "Τίποτα δεν χρειάζεται την προσοχή σας. Νέα στα Τι νέο υπάρχει: {count}"
 }

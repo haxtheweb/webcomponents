@@ -9,5 +9,10 @@
   "loadingAddingUser": "کارن زیاتېږي...",
   "grantAccessTo": "لاسرسی ورکړئ:",
   "networkErrorTryAgain": "د شبکې تېروتنه رامنځته شوه. مهرباني وکړئ بیا هڅه وکړئ.",
-  "characterWillAppear": "کله چې کارن نوم ولیکئ کرکټر به راښکاره شي"
+  "characterWillAppear": "کله چې کارن نوم ولیکئ کرکټر به راښکاره شي",
+  "enterAUsername": "د هغه کس کارن نوم ولیکئ چې زیاتول غواړئ.",
+  "whoHasAccess": "څوک لاسرسی لري",
+  "siteOwner": "{name} (مالک)",
+  "onlyOwnerHasAccess": "تر اوسه یوازې مالک لاسرسی لري.",
+  "loadingWhoHasAccess": "د لاسرسي لرونکو پورته کول..."
 }

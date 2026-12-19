@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Paveikslėlio lygiuotė",
         "description": "Paveikslėlio horizontalusis lygiavimas",
         "options": {
           "left": "kairėje",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Paveikslėlio vertikali lygiuotė",
         "description": "Paveikslėlio vertikalusis lygiavimas",
         "options": {
           "top": "viršuje",

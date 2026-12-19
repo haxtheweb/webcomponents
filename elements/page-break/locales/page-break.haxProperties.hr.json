@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Nadređena stranica",
         "description": "Putanja nadređene stranice."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kadriranje bannera",
+        "description": "Kako se medij smješta u banner teme pri svakoj veličini zaslona, u temama koje ga prikazuju kao banner."
       }
     ],
     "developer": [

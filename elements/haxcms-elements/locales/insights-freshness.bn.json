@@ -80,8 +80,12 @@
   "historyFailedOne": "১টি পৃষ্ঠার ইতিহাস পড়া যায়নি।",
   "viewRevisions": "সংশোধন দেখুন",
   "viewRevisionsOf": "{title}-এর সংশোধনগুলো দেখুন",
+  "pageHistory": "পৃষ্ঠার ইতিহাস",
+  "pageHistoryOf": "পৃষ্ঠার ইতিহাস: {title}",
   "morePages": "+আরও {n}টি",
   "remindersTitle": "রিমাইন্ডার",
   "remindersText": "{days} দিন ধরে স্পর্শ না করা পৃষ্ঠাগুলোর জন্য রিমাইন্ডার।",
-  "remindersTextYear": "এক বছর ধরে স্পর্শ না করা পৃষ্ঠাগুলোর জন্য রিমাইন্ডার।"
+  "remindersTextYear": "এক বছর ধরে স্পর্শ না করা পৃষ্ঠাগুলোর জন্য রিমাইন্ডার।",
+  "timelineDatesHint": "প্রতিটি পৃষ্ঠা কখন তৈরি ও সর্বশেষ পরিবর্তিত হয়েছে তা থেকে",
+  "noDatedChanges": "এখনও তারিখযুক্ত কোনো পরিবর্তন নেই"
 }

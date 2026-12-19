@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Оё мутмаин ҳастед, ки мехоҳед {siteName}-ро {operation} кунед?",
   "siteOperationSuccessful": "{operation}-и {siteName} бомуваффақият анҷом ёфт!",
-  "siteOperationFailed": "{operation}-и {siteName} муяссар нашуд"
+  "siteOperationFailed": "{operation}-и {siteName} муяссар нашуд",
+  "downloadPreparing": "Омода кардани {siteName} барои боргирӣ"
 }

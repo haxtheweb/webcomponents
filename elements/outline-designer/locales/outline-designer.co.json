@@ -107,6 +107,8 @@
   "lockedPage": "{title} chjosa",
   "markedPage": "{title} serà sguassata à l'arregistramentu",
   "markedPages": "{count} pagine seranu sguassate à l'arregistramentu",
+  "markedPageKeepsSubpage": "{title} serà sguassatu à l'arregistramentu. A so sottupagina ferma è codda d'un livellu",
+  "markedPageKeepsSubpages": "{title} serà sguassatu à l'arregistramentu. E so {count} sottupagine fermanu è coddanu d'un livellu",
   "moveCancelled": "Spiazzamentu annullatu",
   "movePage": "Spiazzà {title}",
   "movedDown": "{title} spiazzata inghjò",

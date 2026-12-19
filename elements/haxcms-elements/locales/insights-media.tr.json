@@ -57,5 +57,7 @@
   "noTitledMedia": "Bu sayfalarda video veya yerleştirme yok.",
   "titleMissing": "Eksik",
   "titleGeneric": "Genel",
-  "titleOk": "Sorunsuz görünüyor"
+  "titleOk": "Sorunsuz görünüyor",
+  "filesList": "Sitenin dosya listesi",
+  "inFilesList": "Sitenin dosya listesinde"
 }

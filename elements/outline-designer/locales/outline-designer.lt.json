@@ -107,6 +107,8 @@
   "lockedPage": "Užrakinta: {title}",
   "markedPage": "{title} bus ištrintas išsaugojus",
   "markedPages": "Išsaugojus bus ištrinta puslapių: {count}",
+  "markedPageKeepsSubpage": "{title} bus ištrintas išsaugant. Jo antrinis puslapis liks ir pakils vienu lygiu aukščiau",
+  "markedPageKeepsSubpages": "{title} bus ištrintas išsaugant. Jo antriniai puslapiai ({count}) liks ir pakils vienu lygiu aukščiau",
   "moveCancelled": "Perkėlimas atšauktas",
   "movePage": "Perkelti {title}",
   "movedDown": "{title} perkeltas žemyn",

@@ -35,6 +35,8 @@
   "morePages": "+තවත් {count}",
   "onePageHome": "එක් හිස් මුල් පිටුවක්, ඔබේ අන්තර්ගතය සඳහා සූදානම්",
   "pagesCount": "පිටු {count}",
+  "blocksCount": "කොටස් {count}",
+  "blockCount": "කොටස් 1ක්",
   "pagesLabel": "ආරම්භක පිටු",
   "palettes": "වර්ණ තල {count}",
   "previewTheme": "මෙම තේමාව පෙරදසුන් කරන්න",

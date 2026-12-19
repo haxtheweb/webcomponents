@@ -60,5 +60,6 @@
   "changed": "imebadilishwa",
   "featureOff": "{label} imezimwa",
   "featureOn": "{label} imewashwa",
-  "featuresOnCount": "{on} kati ya {total} zimewashwa"
+  "featuresOnCount": "{on} kati ya {total} zimewashwa",
+  "cancel": "Ghairi"
 }

@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Tắt tùy chọn này nếu người dùng luôn cần thấy ngay kết quả mới nhất từ máy chủ.",
   "forceBrowserUpgrade": "Bắt buộc nâng cấp trình duyệt",
   "forceBrowserUpgradeDescription": "Yêu cầu trình duyệt luôn cập nhật trước khi tải trải nghiệm trang web.",
+  "pageCache": "Bộ nhớ đệm trang cho khách truy cập",
+  "pageCacheDescription": "Phục vụ khách truy cập bằng bản sao đã lưu của mỗi trang. Tắt đi với trang web cần tạo trang mới ở mỗi lượt truy cập.",
   "unableToLoadSiteDetails": "Không thể tải chi tiết trang web.",
   "noSiteDetails": "Không có chi tiết trang web nào.",
   "save": "Lưu",

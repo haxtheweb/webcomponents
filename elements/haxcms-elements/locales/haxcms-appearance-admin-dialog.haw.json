@@ -27,5 +27,10 @@
   "themePreview": "Hōʻike mua kumuhana",
   "save": "Mālama",
   "accentNone": "ʻAʻohe",
-  "changed": "loli"
+  "changed": "loli",
+  "themeSettings": "Nā hoʻonohonoho {name}",
+  "themeSettingsUnnamed": "Nā hoʻonohonoho kumuhana",
+  "themeSettingsDescription": "Nā koho a kēia kumuhana e hāʻawi ai. Mālama kēlā me kēia kumuhana i kāna iho, no laila ke hoʻololi ʻoe i nā kumuhana a hoʻi mai, mālama ʻia lākou.",
+  "themeSettingsNotSaved": "ʻAʻole i mālama ʻia nā hoʻonohonoho kumuhana: {message}",
+  "paletteColorsDescription": "Nā waihoʻoluʻu a ke kumuhana holoʻokoʻa e hoʻohana ai"
 }

@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Keçid",
         "description": "Endirmə keçidi."
+      },
+      {
+        "property": "label",
+        "title": "Etiket",
+        "description": "Bu faylın oxucular üçün nə olduğu, başlığın üstündə göstərilir (Oxu materialı, Tədris proqramı, Paylama materialı). İş vərəqi göstərmək üçün boş saxlayın."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Fayl ölçüsü",
+        "description": "Faylın baytla ölçüsü, növündən sonra göstərilir."
       }
     ]
   }

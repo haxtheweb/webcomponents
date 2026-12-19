@@ -213,5 +213,8 @@
   "downloadReplay": "ดาวน์โหลดรีเพลย์",
   "swappedCount": "ไฟล์ส่วนตัวที่ถูกแทนที่ด้วยตัวแทน: {count}",
   "pathLabel": "พาธ",
-  "githubAccount": "รายงานจะส่งไปที่ GitHub คุณต้องมีบัญชี GitHub"
+  "githubAccount": "รายงานจะส่งไปที่ GitHub คุณต้องมีบัญชี GitHub",
+  "suggestTemplate": "ทำเป็นเทมเพลต",
+  "whatTemplateFor": "ใช้ทำอะไร และใครจะใช้เมื่อไร",
+  "templateMarkupNote": "issue จะมี HTML ของส่วนนี้ เพื่อให้กลายเป็นเทมเพลตที่ทุกคนแทรกได้ อย่าใส่ข้อมูลส่วนตัว"
 }

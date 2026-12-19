@@ -67,5 +67,9 @@
   "rosterCaption": "Elever: {students} · Opgaver: {assignments}",
   "gridInstructions": "Piletasterne flytter mellem karakterer, Enter åbner bedømmelse",
   "totalScore": "Samlet score",
-  "lockTotalScore": "Lås samlet score"
+  "lockTotalScore": "Lås samlet score",
+  "tagPicked": "{tag} valgt. Vælg en celle i rubrikken, eller tryk Enter i dens felt, for at tilføje det.",
+  "tagPlaced": "{tag} tilføjet til {cell}.",
+  "tagUnpicked": "{tag} lagt fra.",
+  "tagsHelp": "Træk et tag hen på en celle i rubrikken, eller vælg tagget og derefter cellen."
 }

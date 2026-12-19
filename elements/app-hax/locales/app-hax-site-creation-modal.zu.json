@@ -35,6 +35,8 @@
   "morePages": "+{count} ngaphezulu",
   "onePageHome": "Ikhasi Lasekhaya elilodwa elingenalutho, elilungele okuqukethwe kwakho",
   "pagesCount": "Amakhasi angu-{count}",
+  "blocksCount": "amabhulokhi angu-{count}",
+  "blockCount": "ibhulokhi eli-1",
   "pagesLabel": "Amakhasi okuqala",
   "palettes": "Amaphalethi ombala angu-{count}",
   "previewTheme": "Buka kuqala le timu",

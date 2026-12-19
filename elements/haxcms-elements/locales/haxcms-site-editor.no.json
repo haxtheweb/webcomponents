@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Forfatterens e-post",
   "inPlaceFieldAuthorSocialLink": "Lenke til sosiale medier",
   "inPlaceFieldAuthorSocialLink2": "Andre lenke til sosiale medier",
-  "inPlaceFieldPageTags": "Sideetiketter"
+  "inPlaceFieldPageTags": "Sideetiketter",
+  "revisionRestoredLatest": "Gjenopprettet. Den er nå den nyeste versjonen; den den erstattet blir liggende i Sidehistorikk.",
+  "pageLocked": "Side låst",
+  "pageUnlocked": "Side låst opp",
+  "pagePublished": "Side publisert",
+  "pageUnpublished": "Side avpublisert",
+  "pageHiddenInMenu": "Side skjult fra menyen",
+  "pageShownInMenu": "Side vist i menyen",
+  "pageDetailsSaved": "Sidedetaljer lagret",
+  "siteDetailsSaved": "Nettstedsdetaljer lagret",
+  "discardKeptEdits": "Forkast endringer",
+  "keepKeptEdits": "Behold dem",
+  "discardKeptEditsTitle": "Forkaste ulagrede endringer?",
+  "discardKeptEditsMessage": "Endringene denne nettleseren tok vare på for {title}, fjernes. Den lagrede siden forblir som den er.",
+  "keptEditsDiscarded": "Forkastet de ulagrede endringene i {title}",
+  "pageNotSaved": "Denne siden ble ikke lagret: serveren kunne ikke lagre den. Endringene dine er tatt vare på i denne nettleseren.",
+  "pageNotSavedReason": "Denne siden ble ikke lagret: {reason} Endringene dine er tatt vare på i denne nettleseren."
 }

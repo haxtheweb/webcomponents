@@ -151,5 +151,11 @@
   "sortName": "Nav",
   "sortNewest": "Pêşî yên herî nû",
   "sortOldest": "Pêşî yên herî kevn",
-  "uploading": "Tê barkirin…"
+  "uploading": "Tê barkirin…",
+  "renameFileTitle": "Navê pelê biguherîne",
+  "uploadTypesAccepted": "Ev malper qebûl dike: {types}.",
+  "uploadTypesSetting": "Cureyên pelan ên qebûlkirî di Mîhengên Pergalê, Medya, Formatên pelan ên qebûlkirî de tên danîn.",
+  "scaleSkippedOne": "Tiştek nehat pîvandin: wêne jixwe {size} an biçûktir e",
+  "scaleSkippedMany": "Tiştek nehat pîvandin: {count} wêne jixwe {size} an biçûktir in",
+  "scaleSkippedSome": "{count} jixwe {size} an biçûktir, wek xwe hatin hiştin"
 }

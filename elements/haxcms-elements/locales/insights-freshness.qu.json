@@ -80,8 +80,12 @@
   "historyFailedOne": "Manam 1 panqapa willakuyninta ñawinchayta atikurqanchu.",
   "viewRevisions": "Qhawapasqakunata qhaway",
   "viewRevisionsOf": "{title} pa qhawapasqankunata qhaway",
+  "pageHistory": "P'anqa willakuy",
+  "pageHistoryOf": "P'anqa willakuy: {title}",
   "morePages": "+{n} aswan",
   "remindersTitle": "Yuyarichiykuna",
   "remindersText": "{days} p'unchaykunapi mana llamiykusqa panqakunapaq yuyarichiykuna.",
-  "remindersTextYear": "Huk watapi mana llamiykusqa panqakunapaq yuyarichiykuna."
+  "remindersTextYear": "Huk watapi mana llamiykusqa panqakunapaq yuyarichiykuna.",
+  "timelineDatesHint": "Sapa p'anqa ruwasqa, qhipa kuti tikrasqa pachamanta",
+  "noDatedChanges": "Manaraq p'unchawniyuq tikraykuna kanchu"
 }

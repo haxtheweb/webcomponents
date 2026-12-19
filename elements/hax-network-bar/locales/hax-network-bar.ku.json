@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Berçavkan bi moda «Werger» li xwe bike, li peyvên şaş ên bi zimanê xwe bitikîne û yên rast binivîse. Şandin pirsgirêkeke GitHub a jixwe tijîkirî vedike.",
   "installAll": "HAX saz bike: her awayê bidestxistina wê",
   "installAllAbout": "Gerok, HAX CLI, Node.js, PHP, sepana sermaseyê an promptek ji bo agentê te.",
-  "networkBar": "Darika tora HAX"
+  "networkBar": "Darika tora HAX",
+  "gogglesSuggestTemplate": "Civak: Şablonekê pêşniyar bike",
+  "gogglesSuggestTemplateAbout": "Berçavkan bi Nîşan bike li xwe bike, li beşa ku dixwazî dîsa bikar bînî bitikîne û bibêje ji bo çi ye. Şandin bi HTML û wêneyê ekranê re GitHub issue vedike, da ku bibe şablonek ku her kes dikare têxe."
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "İstifadəçi əlavə edilir...",
   "grantAccessTo": "Giriş verilsin:",
   "networkErrorTryAgain": "Şəbəkə xətası baş verdi. Lütfən, yenidən cəhd edin.",
-  "characterWillAppear": "İstifadəçi adı daxil etdikdə personaj görünəcək"
+  "characterWillAppear": "İstifadəçi adı daxil etdikdə personaj görünəcək",
+  "enterAUsername": "Əlavə ediləcək şəxsin istifadəçi adını daxil edin.",
+  "whoHasAccess": "Kimin girişi var",
+  "siteOwner": "{name} (sahibi)",
+  "onlyOwnerHasAccess": "Hələlik yalnız sahibinin girişi var.",
+  "loadingWhoHasAccess": "Kimin girişi olduğu yüklənir..."
 }

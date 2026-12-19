@@ -27,5 +27,10 @@
   "themePreview": "થીમ પૂર્વાવલોકન",
   "save": "સાચવો",
   "accentNone": "કોઈ નહીં",
-  "changed": "બદલાયું"
+  "changed": "બદલાયું",
+  "themeSettings": "{name} સેટિંગ્સ",
+  "themeSettingsUnnamed": "થીમ સેટિંગ્સ",
+  "themeSettingsDescription": "આ થીમ આપે છે તે વિકલ્પો. દરેક થીમ પોતાના વિકલ્પો રાખે છે, તેથી થીમ બદલીને પાછા આવતાં તે જળવાઈ રહે છે.",
+  "themeSettingsNotSaved": "થીમ સેટિંગ્સ સાચવાઈ નથી: {message}",
+  "paletteColorsDescription": "આખી થીમ વાપરે છે તે રંગો"
 }

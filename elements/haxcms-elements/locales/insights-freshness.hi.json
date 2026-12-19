@@ -80,8 +80,12 @@
   "historyFailedOne": "1 पेज का इतिहास पढ़ा नहीं जा सका।",
   "viewRevisions": "संशोधन देखें",
   "viewRevisionsOf": "{title} के संशोधन देखें",
+  "pageHistory": "पेज इतिहास",
+  "pageHistoryOf": "पेज इतिहास: {title}",
   "morePages": "+{n} और",
   "remindersTitle": "रिमाइंडर",
   "remindersText": "{days} दिनों से न छुए गए पेजों के लिए रिमाइंडर।",
-  "remindersTextYear": "एक साल से न छुए गए पेजों के लिए रिमाइंडर।"
+  "remindersTextYear": "एक साल से न छुए गए पेजों के लिए रिमाइंडर।",
+  "timelineDatesHint": "हर पेज कब बना और आखिरी बार कब बदला, इसके आधार पर",
+  "noDatedChanges": "अभी तक कोई दिनांकित बदलाव नहीं"
 }

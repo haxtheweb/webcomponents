@@ -213,5 +213,8 @@
   "downloadReplay": "تنزيل الإعادة",
   "swappedCount": "ملفات خاصة استُبدلت بعناصر نائبة: {count}",
   "pathLabel": "المسار",
-  "githubAccount": "تذهب التقارير إلى GitHub؛ تحتاج إلى حساب GitHub."
+  "githubAccount": "تذهب التقارير إلى GitHub؛ تحتاج إلى حساب GitHub.",
+  "suggestTemplate": "اجعله قالبًا",
+  "whatTemplateFor": "ما الغرض منه، ومتى قد يستخدمه أحد؟",
+  "templateMarkupNote": "تحمل المشكلة HTML هذا الجزء، ليصبح قالبًا يمكن لأي شخص إدراجه. لا تُدرج أي شيء خاص."
 }

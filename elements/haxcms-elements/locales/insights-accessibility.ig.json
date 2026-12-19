@@ -102,5 +102,10 @@
   "saveDescriptions": "Chekwaa nkọwa",
   "noDescriptions": "Enweghị GIF na-emegharị ahụ ma ọ bụ nkọwa ogologo n'ibe ndị a.",
   "descMissing": "Adịghị",
-  "descSet": "E setịrị"
+  "descSet": "E setịrị",
+  "wcag22Title": "Nlele WCAG 2.2 AA",
+  "wcagChecksHint": "Nlele nke ibe echekwara na ntọala saịtị",
+  "wcag22Caption": "Ụkpụrụ ịga nke ọma WCAG 2.2 AA",
+  "fileMissing": "Faịlụ efuola",
+  "fileMissingReason": "Achọtaghị faịlụ foto ahụ n'adreesị a. Bulite ya na Faịlụ ma ọ bụ dozie adreesị ahụ n'ibe ahụ."
 }

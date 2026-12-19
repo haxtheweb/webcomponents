@@ -107,6 +107,8 @@
   "lockedPage": "S'ha bloquejat {title}",
   "markedPage": "{title} se suprimirà en desar",
   "markedPages": "{count} pàgines se suprimiran en desar",
+  "markedPageKeepsSubpage": "{title} se suprimirà en desar. La seva subpàgina es manté i puja un nivell",
+  "markedPageKeepsSubpages": "{title} se suprimirà en desar. Les seves {count} subpàgines es mantenen i pugen un nivell",
   "moveCancelled": "S'ha cancel·lat el trasllat",
   "movePage": "Mou {title}",
   "movedDown": "S'ha mogut {title} cap avall",

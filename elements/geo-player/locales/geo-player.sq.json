@@ -1,0 +1,16 @@
+{
+  "map": "Hartë",
+  "download": "Shkarko skedarin e hartës",
+  "downloadEarth": "Shkarko për Google Earth",
+  "noSource": "Nuk është caktuar asnjë skedar harte.",
+  "previewSoon": "Harta interaktive nuk është ende e disponueshme këtu. Shkarkoni skedarin për ta hapur në një aplikacion hartash.",
+  "loading": "Po lexohet skedari i hartës…",
+  "unreadable": "Ky skedar harte nuk mund të lexohej këtu. Shkarkojeni për ta hapur në një aplikacion hartash.",
+  "places": "Vende në këtë hartë",
+  "noPlaces": "Ky skedar harte nuk ka vende për të listuar.",
+  "point": "Pikë",
+  "path": "Shteg",
+  "area": "Zonë",
+  "earthOnly": "Ky skedar ka gjithashtu përmbajtje që vetëm Google Earth mund ta shfaqë, si ture, modele 3D ose animacion në kohë. Shkarkojeni për të parë gjithçka.",
+  "latLon": "{lat}, {lon}"
+}

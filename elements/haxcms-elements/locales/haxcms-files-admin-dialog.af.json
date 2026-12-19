@@ -151,5 +151,11 @@
   "sortName": "Naam",
   "sortNewest": "Nuutste eerste",
   "sortOldest": "Oudste eerste",
-  "uploading": "Laai op…"
+  "uploading": "Laai op…",
+  "renameFileTitle": "Hernoem lêer",
+  "uploadTypesAccepted": "Hierdie werf aanvaar: {types}.",
+  "uploadTypesSetting": "Aanvaarde lêertipes word gestel in Stelselinstellings, Media, Aanvaarde lêerformate.",
+  "scaleSkippedOne": "Niks is geskaal nie: die beeld is reeds {size} of kleiner",
+  "scaleSkippedMany": "Niks is geskaal nie: {count} beelde is reeds {size} of kleiner",
+  "scaleSkippedSome": "{count} reeds {size} of kleiner, gelaat soos hulle was"
 }

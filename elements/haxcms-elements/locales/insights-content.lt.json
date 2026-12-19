@@ -62,5 +62,6 @@
   "noPages": "Nenuskaitytas nė vienas puslapis.",
   "comingSoon": "Netrukus",
   "trendsTitle": "Tendencijos",
-  "trendsBody": "Žodžiai ir puslapiai laikui bėgant bei kas pasikeitė nuo paskutinio nuskaitymo."
+  "trendsBody": "Žodžiai ir puslapiai laikui bėgant bei kas pasikeitė nuo paskutinio nuskaitymo.",
+  "byTopPageHint": "Aukščiausio struktūros lygio puslapiai su viskuo, kas po jais"
 }

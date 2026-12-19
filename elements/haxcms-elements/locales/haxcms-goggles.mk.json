@@ -213,5 +213,8 @@
   "downloadReplay": "Преземи снимка",
   "swappedCount": "Приватни датотеки заменети со заменски: {count}",
   "pathLabel": "Патека",
-  "githubAccount": "Пријавите одат на GitHub; потребна ви е GitHub сметка."
+  "githubAccount": "Пријавите одат на GitHub; потребна ви е GitHub сметка.",
+  "suggestTemplate": "Направи го шаблон",
+  "whatTemplateFor": "За што е и кога би го користел некој?",
+  "templateMarkupNote": "Issue-то го носи HTML-от на овој дел, за да може да стане шаблон што секој може да го вметне. Изоставете сè што е приватно."
 }

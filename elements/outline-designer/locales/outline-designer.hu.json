@@ -107,6 +107,8 @@
   "lockedPage": "{title} zárolva",
   "markedPage": "{title} mentéskor törlődik",
   "markedPages": "{count} oldal mentéskor törlődik",
+  "markedPageKeepsSubpage": "{title} mentéskor törlődik. Az aloldala megmarad, és egy szinttel feljebb kerül",
+  "markedPageKeepsSubpages": "{title} mentéskor törlődik. A(z) {count} aloldala megmarad, és egy szinttel feljebb kerül",
   "moveCancelled": "Áthelyezés megszakítva",
   "movePage": "{title} áthelyezése",
   "movedDown": "{title} lejjebb helyezve",

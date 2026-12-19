@@ -1,5 +1,10 @@
 {
   "missingTitle": "Sernav tune ye",
   "closeLecturePlayer": "Lêdera dersê bigire",
-  "openLecturePlayer": "Lêdera dersê veke"
+  "openLecturePlayer": "Lêdera dersê veke",
+  "smallVideoSize": "Mezinahiya vîdyoyê ya biçûk",
+  "normalVideoSize": "Mezinahiya vîdyoyê ya normal",
+  "largeVideoSize": "Mezinahiya vîdyoyê ya mezin",
+  "previousSlide": "Slayda berê",
+  "nextSlide": "Slayda pêş"
 }

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-Mail vum Auteur",
   "inPlaceFieldAuthorSocialLink": "Social-Media-Link",
   "inPlaceFieldAuthorSocialLink2": "Zweete Social-Media-Link",
-  "inPlaceFieldPageTags": "Säiten-Tags"
+  "inPlaceFieldPageTags": "Säiten-Tags",
+  "revisionRestoredLatest": "Erëmhiergestallt. Et ass elo déi neist Versioun; déi, déi et ersat huet, bleift an der Säitegeschicht.",
+  "pageLocked": "Säit gespaart",
+  "pageUnlocked": "Säit entspaart",
+  "pagePublished": "Säit publizéiert",
+  "pageUnpublished": "Säit net méi publizéiert",
+  "pageHiddenInMenu": "Säit am Menü verstoppt",
+  "pageShownInMenu": "Säit am Menü gewisen",
+  "pageDetailsSaved": "Säitendetailer gespäichert",
+  "siteDetailsSaved": "Site-Detailer gespäichert",
+  "discardKeptEdits": "Ännerunge verwerfen",
+  "keepKeptEdits": "Behalen",
+  "discardKeptEditsTitle": "Net gespäichert Ännerunge verwerfen?",
+  "discardKeptEditsMessage": "D'Ännerungen, déi dëse Browser fir {title} gehal huet, ginn ewechgeholl. Déi gespäichert Säit bleift wéi se ass.",
+  "keptEditsDiscarded": "Déi net gespäichert Ännerungen un {title} verworf",
+  "pageNotSaved": "Dës Säit gouf net gespäichert: de Server konnt se net späicheren. Är Ännerunge ginn an dësem Browser gehal.",
+  "pageNotSavedReason": "Dës Säit gouf net gespäichert: {reason} Är Ännerunge ginn an dësem Browser gehal."
 }

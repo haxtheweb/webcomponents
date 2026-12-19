@@ -17,5 +17,14 @@
   "hiddenForAWeek": "מוסתר לשבוע",
   "dismissed": "נסגר",
   "undo": "ביטול פעולה",
-  "open": "פתיחה"
+  "open": "פתיחה",
+  "jobSiteDownload": "מוריד אתר",
+  "jobStepCollect": "מכין את האתר",
+  "jobStepZip": "מכווץ את האתר",
+  "jobSiteDownloadReady": "{name} מוכן",
+  "jobDownloadIt": "הורדה",
+  "jobSiteDownloadFailed": "הורדת האתר נעצרה",
+  "jobProgress": "{title}: התקדמות",
+  "nothingShownHidden": "אין דבר שדורש את תשומת לבך ({count} מוסתרים)",
+  "onlyNews": "אין דבר שדורש את תשומת לבך. חדש ב„מה חדש”: {count}"
 }

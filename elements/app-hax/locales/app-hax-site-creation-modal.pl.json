@@ -35,6 +35,8 @@
   "morePages": "+{count} więcej",
   "onePageHome": "Jedna pusta strona główna, gotowa na Twoją treść",
   "pagesCount": "Strony: {count}",
+  "blocksCount": "Bloki: {count}",
+  "blockCount": "1 blok",
   "pagesLabel": "Strony startowe",
   "palettes": "Palety kolorów: {count}",
   "previewTheme": "Podgląd tego motywu",

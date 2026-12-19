@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Vypnite, ak majú používatelia vždy okamžite vidieť najnovší výstup servera.",
   "forceBrowserUpgrade": "Vynútiť aktualizáciu prehliadača",
   "forceBrowserUpgradeDescription": "Pred načítaním webu vyžadovať priebežne aktualizované prehliadače.",
+  "pageCache": "Vyrovnávacia pamäť stránok pre návštevníkov",
+  "pageCacheDescription": "Poskytovať návštevníkom stránky z uloženej kópie. Vypnite pre stránku, ktorej stránky sa musia vykresliť nanovo pri každej návšteve.",
   "unableToLoadSiteDetails": "Podrobnosti webu sa nepodarilo načítať.",
   "noSiteDetails": "Nie sú dostupné žiadne podrobnosti webu.",
   "save": "Uložiť",

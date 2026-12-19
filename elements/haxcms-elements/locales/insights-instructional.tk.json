@@ -61,5 +61,6 @@
   "thresholds": "Çäkler",
   "thresholdsTitle": "Çäkler häzirlikçe üýtgewsiz.",
   "thresholdsInUse": "Tekst diwarynda her sözbaşa {perHeading} abzasdan köp bar; uzyn sahypada {longPage} ýa-da köp abzas bar; ýuka sahypada {thinWords} sözden az bar.",
-  "thresholdsBody": "Olary her saýt üçin sazlap bolar."
+  "thresholdsBody": "Olary her saýt üçin sazlap bolar.",
+  "noWeeks": "Hepde diýip atlandyrylan bölüm ýok."
 }

@@ -13,5 +13,7 @@
   "detail": "Ajajoone üksikasjad",
   "eventOf": "Sündmus {n}/{total}",
   "noEvents": "Lisa sündmuste loend, igaühel kuupäev time-elemendis ja pealkiri.",
-  "bce": "eKr"
+  "bce": "eKr",
+  "enlargeImage": "Suurenda pilti",
+  "close": "Sulge"
 }

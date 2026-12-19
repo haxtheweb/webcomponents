@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Tu bawer î ku dixwazî {siteName} {operation}?",
   "siteOperationSuccessful": "{siteName} {operation} bi serkeftî bû!",
-  "siteOperationFailed": "{siteName} {operation} bi ser neket"
+  "siteOperationFailed": "{siteName} {operation} bi ser neket",
+  "downloadPreparing": "{siteName} ji bo daxistinê tê amadekirin"
 }

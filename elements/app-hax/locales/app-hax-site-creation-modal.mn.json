@@ -35,6 +35,8 @@
   "morePages": "+{count} бусад",
   "onePageHome": "Таны агуулгад бэлэн нэг хоосон Нүүр хуудас",
   "pagesCount": "{count} хуудас",
+  "blocksCount": "{count} блок",
+  "blockCount": "1 блок",
   "pagesLabel": "Эхлэлийн хуудсууд",
   "palettes": "{count} өнгөний палитр",
   "previewTheme": "Энэ загварыг урьдчилан харах",

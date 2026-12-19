@@ -60,5 +60,6 @@
   "changed": "променено",
   "featureOff": "{label} – изключено",
   "featureOn": "{label} – включено",
-  "featuresOnCount": "{on} от {total} включени"
+  "featuresOnCount": "{on} от {total} включени",
+  "cancel": "Отказ"
 }

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} dari {total} hasil",
   "runResult": "Jalankan hasil",
   "sayPickResult": "yang kedua",
-  "voiceNeedsConsent": "Browser ini tidak dapat mengenali ucapan di perangkat Anda."
+  "voiceNeedsConsent": "Browser ini tidak dapat mengenali ucapan di perangkat Anda.",
+  "pathSite": "Situs",
+  "pathEditor": "Editor",
+  "pathSettings": "Pengaturan",
+  "pathYou": "Anda",
+  "pathGettingStarted": "Memulai"
 }

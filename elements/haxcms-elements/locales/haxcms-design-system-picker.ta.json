@@ -1,0 +1,11 @@
+{
+  "designSystem": "வடிவமைப்பு அமைப்பு",
+  "defaultChoice": "{name} (இயல்புநிலை)",
+  "themeDefaultChoice": "{name} (தீம் இயல்புநிலை)",
+  "by": "{maker}",
+  "official": "அதிகாரப்பூர்வ அமைப்பு",
+  "haxOriginal": "HAX உருவாக்கியது",
+  "haxHomage": "HAX அஞ்சலி",
+  "seenIn": "{places} இல் காணப்பட்டது",
+  "site": "{name} தளம்"
+}

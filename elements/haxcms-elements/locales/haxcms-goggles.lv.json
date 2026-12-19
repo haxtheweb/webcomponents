@@ -146,7 +146,7 @@
   "lensesOff": "Lēcas izslēgtas",
   "lensesOn": "Lēcas ieslēgtas",
   "takeOff": "Noņemt",
-  "commitOne": "{count} commit",
+  "commitOne": "{count} komits",
   "commitMany": "{count} commit",
   "yearRange": "{from}–{to}",
   "lensTranslate": "Tulkot",
@@ -213,5 +213,8 @@
   "downloadReplay": "Lejupielādēt ierakstu",
   "swappedCount": "Privātie faili, aizstāti ar vietturiem: {count}",
   "pathLabel": "Ceļš",
-  "githubAccount": "Ziņojumi tiek sūtīti uz GitHub; jums vajadzīgs GitHub konts."
+  "githubAccount": "Ziņojumi tiek sūtīti uz GitHub; jums vajadzīgs GitHub konts.",
+  "suggestTemplate": "Padarīt par veidni",
+  "whatTemplateFor": "Kam tas paredzēts un kad kāds to izmantotu?",
+  "templateMarkupNote": "Pieteikumā ir šīs daļas HTML, lai tā varētu kļūt par veidni, ko ikviens var ievietot. Neiekļaujiet neko privātu."
 }

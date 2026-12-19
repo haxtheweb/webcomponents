@@ -1,5 +1,6 @@
 {
   "heading": "Services que ce site peut utiliser",
+  "headingBrowser": "Services que HAX peut utiliser dans ce navigateur",
   "allowPrefix": "Autoriser",
   "stateAllow": "Autorisé",
   "stateDeny": "Non autorisé",
@@ -7,6 +8,7 @@
   "withdrawAll": "Retirer tous les choix",
   "changedAllow": "Enregistré : {service} est autorisé.",
   "changedDeny": "Enregistré : {service} n'est pas autorisé.",
+  "changedAsk": "Enregistré : {service} demandera d’abord.",
   "withdrawn": "Tous les choix ont été retirés. Chaque service redemandera.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

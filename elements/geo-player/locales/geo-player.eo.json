@@ -1,0 +1,16 @@
+{
+  "map": "Mapo",
+  "download": "Elŝuti mapdosieron",
+  "downloadEarth": "Elŝuti por Google Earth",
+  "noSource": "Neniu mapdosiero estas agordita.",
+  "previewSoon": "La interaga mapo ankoraŭ ne disponeblas ĉi tie. Elŝutu la dosieron por malfermi ĝin en mapa aplikaĵo.",
+  "loading": "Legado de la mapdosiero…",
+  "unreadable": "Ne eblis legi ĉi tiun mapdosieron ĉi tie. Elŝutu ĝin por malfermi ĝin en mapa aplikaĵo.",
+  "places": "Lokoj sur ĉi tiu mapo",
+  "noPlaces": "Ĉi tiu mapdosiero ne havas lokojn por listigi.",
+  "point": "Punkto",
+  "path": "Vojo",
+  "area": "Areo",
+  "earthOnly": "Ĉi tiu dosiero ankaŭ enhavas aferojn, kiujn nur Google Earth povas montri, ekzemple gvidatajn ekskursojn, 3D-modelojn aŭ tempan animacion. Elŝutu ĝin por vidi ĉion.",
+  "latLon": "{lat}, {lon}"
+}

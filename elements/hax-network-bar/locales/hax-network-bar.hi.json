@@ -6,7 +6,7 @@
   "tryAbout": "इसी ब्राउज़र टैब में अभी HAX का उपयोग करें। कुछ भी इंस्टॉल नहीं करना।",
   "learn": "सीखें",
   "learnAbout": "ट्यूटोरियल जो HAX को एक बार में एक प्रवाह सिखाते हैं।",
-  "lab": "Lab",
+  "lab": "लैब",
   "labAbout": "HAX Lab: जहाँ छात्र और जूनियर डेवलपर असली HAX काम पूरा करके सीखते हैं।",
   "elements": "वेब कंपोनेंट",
   "elementsAbout": "हर HAX एलिमेंट, लाइव डेमो और walkthrough के साथ।",
@@ -18,7 +18,7 @@
   "remix": "HAX Future Traveler को रीमिक्स करें",
   "github": "GitHub",
   "discord": "Discord",
-  "issues": "Issues",
+  "issues": "इश्यू",
   "linkedin": "LinkedIn",
   "x": "X",
   "demoLabel": "इस डेमो के बारे में",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "अनुवाद के साथ गॉगल्स पहनें, अपनी भाषा में गलत शब्दों पर क्लिक करें और सही शब्द दें। सबमिट करने पर पहले से भरा हुआ GitHub issue खुलता है।",
   "installAll": "HAX इंस्टॉल करें: इसे पाने के सभी तरीके",
   "installAllAbout": "ब्राउज़र, HAX CLI, Node.js, PHP, डेस्कटॉप ऐप या आपके एजेंट के लिए प्रॉम्प्ट।",
-  "networkBar": "HAX नेटवर्क बार"
+  "networkBar": "HAX नेटवर्क बार",
+  "gogglesSuggestTemplate": "समुदाय: टेम्पलेट सुझाएँ",
+  "gogglesSuggestTemplateAbout": "फ़्लैग के साथ गॉगल्स पहनें, जिस हिस्से का आप दोबारा उपयोग करना चाहते हैं उस पर क्लिक करें और बताएँ कि वह किसलिए है। सबमिट करने पर उसके HTML और स्क्रीनशॉट के साथ एक GitHub issue खुलता है, ताकि वह ऐसा टेम्पलेट बन सके जिसे कोई भी जोड़ सके।"
 }

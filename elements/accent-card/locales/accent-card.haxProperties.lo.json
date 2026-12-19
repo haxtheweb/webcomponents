@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "ການຈັດຮູບພາບ",
         "description": "ການຈັດວາງຮູບພາບແນວນອນ",
         "options": {
           "left": "ຊ້າຍ",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "ການຈັດຮູບພາບແນວຕັ້ງ",
         "description": "ການຈັດວາງຮູບພາບແນວຕັ້ງ",
         "options": {
           "top": "ເທິງ",

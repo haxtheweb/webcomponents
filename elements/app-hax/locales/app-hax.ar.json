@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "فتح الميزات المخفية",
   "showTerribleThemes": "إظهار السمات الرديئة",
   "showHiddenTemplates": "إظهار القوالب المخفية",
+  "cheatCodes": "رموز الغش (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "افتح إضافات طريفة. أو اكتب أعلى أعلى أسفل أسفل يسار يمين يسار يمين B A في أي مكان، حتى والبحث مفتوح.",
+  "cheatCodesUnlocked": "🎮 تم فتح رموز الغش! تفقّد البحث والأوامر لبرامج جديدة.",
+  "failedToUnlockCheatCodes": "🎮 تعذّر فتح رموز الغش",
   "goToSite": "الانتقال إلى الموقع",
   "systemSettings": "إعدادات النظام",
   "gettingStartedTour": "جولة البدء",
@@ -174,5 +178,15 @@
   "you": "أنت",
   "yours": "مؤسستك",
   "pluginsPanel": "الإضافات",
-  "suppliersPanel": "المورّدون"
+  "suppliersPanel": "المورّدون",
+  "gogglesSuggestTemplate": "المجتمع: اقترح قالبًا",
+  "gogglesSuggestTemplateAbout": "ارتدِ النظارة مع وضع الإشارة، وانقر على الجزء الذي تريد إعادة استخدامه وقل ما الغرض منه. يفتح الإرسال مشكلة في GitHub تتضمن HTML الخاص به ولقطة شاشة، ليصبح قالبًا يمكن لأي شخص إدراجه.",
+  "activeTheme": "نشطة",
+  "selectedTheme": "محددة",
+  "activeAndSelected": "نشطة الآن ومحددة",
+  "activeNow": "نشطة الآن",
+  "selectedOnSave": "محددة، تُطبَّق عند الحفظ",
+  "nothingAtAddressBefore": "لا يوجد موقع أو صفحة على",
+  "nothingAtAddressAfter": ". ربما كُتب العنوان خطأً، أو ربما أُرشف الموقع. مواقعك أدناه.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} ang {siteName}?",
   "siteOperationConfirmMessage": "Sigurado ka bang gusto mong {operation} ang {siteName}?",
   "siteOperationSuccessful": "Matagumpay ang {operation} ng {siteName}!",
-  "siteOperationFailed": "Nabigo ang {operation} ng {siteName}"
+  "siteOperationFailed": "Nabigo ang {operation} ng {siteName}",
+  "downloadPreparing": "Inihahanda ang {siteName} para i-download"
 }

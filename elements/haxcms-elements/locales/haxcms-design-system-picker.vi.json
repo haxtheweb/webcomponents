@@ -1,0 +1,11 @@
+{
+  "designSystem": "Hệ thống thiết kế",
+  "defaultChoice": "{name} (mặc định)",
+  "themeDefaultChoice": "{name} (mặc định của giao diện)",
+  "by": "{maker}",
+  "official": "Hệ thống chính thức",
+  "haxOriginal": "Do HAX tạo",
+  "haxHomage": "HAX tôn vinh",
+  "seenIn": "Xuất hiện ở {places}",
+  "site": "Trang web {name}"
+}

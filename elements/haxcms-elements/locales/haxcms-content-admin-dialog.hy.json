@@ -55,6 +55,8 @@
   "actions": "Գործողություններ",
   "viewRevisions": "Դիտել տարբերակները",
   "viewPageRevisions": "Դիտել էջի տարբերակները",
+  "pageHistory": "Էջի պատմություն",
+  "pageHistoryOf": "Էջի պատմություն՝ {title}",
   "contentPagination": "Բովանդակության էջավորում",
   "replaceSummary": "Թարմացվեց {pageCount} {pageUnit}՝ {replacementCount} {replacementUnit}ով.",
   "pageUnit": "էջ",
@@ -151,5 +153,7 @@
   "unpublish": "Չեղարկել հրապարակումը",
   "unpublishedPages": "{count} էջի հրապարակումը չեղարկվեց։",
   "unpublishing": "Հրապարակումը չեղարկվում է {done}-ը {count}-ից…",
-  "viewRevisionsOf": "Դիտել {title}-ի խմբագրումները"
+  "viewRevisionsOf": "Դիտել {title}-ի խմբագրումները",
+  "deleteOneToTrash": "«{title}»-ը տեղափոխվում է Աղբարկղ։ 30 օրվա ընթացքում կարող եք այն վերականգնել Կայքի կարգավորումներ, Բովանդակություն, Աղբարկղ բաժնից։",
+  "deleteManyToTrash": "{count} ընտրված էջ տեղափոխվում է Աղբարկղ։ 30 օրվա ընթացքում կարող եք դրանք վերականգնել Կայքի կարգավորումներ, Բովանդակություն, Աղբարկղ բաժնից։"
 }

@@ -144,7 +144,7 @@
   "weightB": "Přidá 10 až 40 KB",
   "weightC": "Přidá přes 40 KB",
   "weightText": "{package}: vlastní soubor má {gz}; celkem načítá {load}, z toho {adds} nad rámec sdíleného jádra.",
-  "kb": "{n} KB",
+  "kb": "{n} kB",
   "yes": "ano",
   "no": "ne",
   "authorSource": "Zdroj sítě",

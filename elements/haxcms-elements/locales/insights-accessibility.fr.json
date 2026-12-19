@@ -102,5 +102,10 @@
   "saveDescriptions": "Enregistrer les descriptions",
   "noDescriptions": "Aucun GIF animé ni description longue sur ces pages.",
   "descMissing": "Manquant",
-  "descSet": "Défini"
+  "descSet": "Défini",
+  "wcag22Title": "Vérifications WCAG 2.2 AA",
+  "wcagChecksHint": "Vérifications des pages enregistrées et des paramètres du site",
+  "wcag22Caption": "Critères de succès WCAG 2.2 AA",
+  "fileMissing": "Fichier manquant",
+  "fileMissingReason": "Le fichier image est introuvable à cette adresse. Téléversez-le dans Fichiers ou corrigez l’adresse sur la page."
 }

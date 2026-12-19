@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Ligazón",
         "description": "A ligazón da descarga."
+      },
+      {
+        "property": "label",
+        "title": "Etiqueta",
+        "description": "Que é este ficheiro para os lectores, mostrado enriba do título (Lectura, Programa, Material). Déixao baleiro para mostrar Folla de traballo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Tamaño do ficheiro",
+        "description": "O tamaño do ficheiro en bytes, mostrado despois do seu tipo."
       }
     ]
   }

@@ -60,5 +60,6 @@
   "changed": "tikrasqa",
   "featureOff": "{label} wañusqa",
   "featureOn": "{label} kawsachisqa",
-  "featuresOnCount": "{on} {total} manta kawsachisqa"
+  "featuresOnCount": "{on} {total} manta kawsachisqa",
+  "cancel": "Saqiy"
 }

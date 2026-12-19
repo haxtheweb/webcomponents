@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Imefichwa kwa wiki moja",
   "dismissed": "Imeondolewa",
   "undo": "Tendua",
-  "open": "Fungua"
+  "open": "Fungua",
+  "jobSiteDownload": "Inapakua tovuti",
+  "jobStepCollect": "Inaandaa tovuti",
+  "jobStepZip": "Inabana tovuti kuwa zip",
+  "jobSiteDownloadReady": "{name} iko tayari",
+  "jobDownloadIt": "Ipakue",
+  "jobSiteDownloadFailed": "Upakuaji wa tovuti umesimama",
+  "jobProgress": "{title}: maendeleo",
+  "nothingShownHidden": "Hakuna kinachohitaji umakini wako ({count} zimefichwa)",
+  "onlyNews": "Hakuna kinachohitaji umakini wako. Mapya katika Kipya: {count}"
 }

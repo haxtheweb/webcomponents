@@ -61,5 +61,6 @@
   "thresholds": "Sojloj",
   "thresholdsTitle": "Sojloj estas fiksitaj nuntempe.",
   "thresholdsInUse": "Teksta muro havas pli ol {perHeading} alineojn por titolo; longa paĝo havas {longPage} aŭ pli da alineoj; maldika paĝo havas malpli ol {thinWords} vortojn.",
-  "thresholdsBody": "Ili estos agordeblaj por ĉiu retejo."
+  "thresholdsBody": "Ili estos agordeblaj por ĉiu retejo.",
+  "noWeeks": "Neniu sekcio estas nomita kiel semajno."
 }

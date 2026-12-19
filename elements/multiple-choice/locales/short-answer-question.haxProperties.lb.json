@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Zesummegeklappt starten",
         "description": "Wann zesummeklappbar, fänkt et als zougemaachten Zeil un, déi nëmmen d'Fro an hire Status weist."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Äntwerten op der Säit verstoppen",
+        "description": "Nëmme fir ze üben. Späichert all Äntwert als Hash, sou datt se net am Quelltext vun der Säit steet. Léierender kënnen Äntwerten aus enger klenger Auswiel trotzdem roden, benotzt dat also ni fir bewäert Aarbecht. Gespäichert Äntwerten ginn am Editor als Punkte gewisen; tippt eng nei Äntwert fir eng ze ersetzen."
       }
     ]
   }

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} van {total} resultaten",
   "runResult": "Een resultaat uitvoeren",
   "sayPickResult": "de tweede",
-  "voiceNeedsConsent": "Deze browser kan spraak niet op je apparaat verwerken."
+  "voiceNeedsConsent": "Deze browser kan spraak niet op je apparaat verwerken.",
+  "pathSite": "Site",
+  "pathEditor": "Editor",
+  "pathSettings": "Instellingen",
+  "pathYou": "Jij",
+  "pathGettingStarted": "Aan de slag"
 }

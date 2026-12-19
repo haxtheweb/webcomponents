@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min tagasi",
   "scanFailed": "Skannimine ei lõppenud.",
   "tryAgain": "Proovi uuesti",
-  "noScreen": "See kuva pole veel saadaval."
+  "noScreen": "See kuva pole veel saadaval.",
+  "scannedKept": "Skaneeriti {pages} lehte sinu brauseris {when}. Seda aruannet ei säilitata; sinu saidikaart säilitab oma lehekontrolli.",
+  "scannedOneKept": "Skaneeriti 1 leht sinu brauseris {when}. Seda aruannet ei säilitata; sinu saidikaart säilitab oma lehekontrolli.",
+  "pageCheckTotals": "Nende lehtede lehekontroll, mida sinu saidikaart arvestab: {fix} parandada, {check} üle vaadata"
 }

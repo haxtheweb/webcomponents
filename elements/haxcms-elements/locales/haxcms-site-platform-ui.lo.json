@@ -60,5 +60,6 @@
   "changed": "ປ່ຽນແປງແລ້ວ",
   "featureOff": "{label} ປິດ",
   "featureOn": "{label} ເປີດ",
-  "featuresOnCount": "ເປີດ {on} ຈາກ {total}"
+  "featuresOnCount": "ເປີດ {on} ຈາກ {total}",
+  "cancel": "ຍົກເລີກ"
 }

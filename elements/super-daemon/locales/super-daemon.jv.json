@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} saka {total} asil",
   "runResult": "Jalanake asil",
   "sayPickResult": "nomer loro",
-  "voiceNeedsConsent": "Browser iki ora bisa ngerteni wicara ing piranti panjenengan."
+  "voiceNeedsConsent": "Browser iki ora bisa ngerteni wicara ing piranti panjenengan.",
+  "pathSite": "Situs",
+  "pathEditor": "Editor",
+  "pathSettings": "Setelan",
+  "pathYou": "Sampéyan",
+  "pathGettingStarted": "Miwiti"
 }

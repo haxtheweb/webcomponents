@@ -100,5 +100,6 @@
   "problemsCaption": "Eksterne lenker som trenger oppmerksomhet",
   "result": "Resultat",
   "noProblems": "Alle sjekkede eksterne lenker svarte.",
-  "noOutsideToCheck": "Ingen eksterne lenker å sjekke."
+  "noOutsideToCheck": "Ingen eksterne lenker å sjekke.",
+  "linkFindingsHint": "Fra lenkene på hver side og adressene til nettstedets sider"
 }

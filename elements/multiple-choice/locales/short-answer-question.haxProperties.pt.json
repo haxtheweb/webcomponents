@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Começar recolhido",
         "description": "Quando recolhível, começar como uma linha fechada que mostra apenas a pergunta e o seu estado."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ocultar respostas na página",
+        "description": "Apenas para prática. Salva cada resposta como um hash para que ela não fique no código-fonte da página. Os alunos ainda podem adivinhar respostas de um conjunto pequeno, então nunca use isto para trabalhos avaliados. As respostas salvas aparecem como pontos no editor; digite uma nova resposta para substituir uma."
       }
     ]
   }

@@ -1,5 +1,6 @@
 {
   "heading": "Masevhisi anogona kushandiswa nesaiti iyi",
+  "headingBrowser": "Masevhisi anogona kushandiswa neHAX pabrowser iyi",
   "allowPrefix": "Bvumira",
   "stateAllow": "Zvabvumirwa",
   "stateDeny": "Hazvina kubvumirwa",
@@ -7,6 +8,7 @@
   "withdrawAll": "Bvisa sarudzo dzese",
   "changedAllow": "Zvachengetwa: {service} yabvumirwa.",
   "changedDeny": "Zvachengetwa: {service} haina kubvumirwa.",
+  "changedAsk": "Zvachengetwa: {service} ichatanga kubvunza.",
   "withdrawn": "Sarudzo dzese dzabviswa. Sevhisi imwe neimwe ichabvunza zvakare.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

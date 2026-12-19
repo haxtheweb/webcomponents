@@ -35,6 +35,8 @@
   "morePages": "+{count} थप",
   "onePageHome": "एउटा खाली गृह पृष्ठ, तपाईंको सामग्रीका लागि तयार",
   "pagesCount": "{count} पृष्ठ",
+  "blocksCount": "{count} ब्लक",
+  "blockCount": "१ ब्लक",
   "pagesLabel": "सुरुआती पृष्ठहरू",
   "palettes": "{count} रङ प्यालेट",
   "previewTheme": "यो थिमको पूर्वावलोकन गर्नुहोस्",

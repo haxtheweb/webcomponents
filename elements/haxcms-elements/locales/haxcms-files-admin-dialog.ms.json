@@ -151,5 +151,11 @@
   "sortName": "Nama",
   "sortNewest": "Terbaharu dahulu",
   "sortOldest": "Terlama dahulu",
-  "uploading": "Memuat naik…"
+  "uploading": "Memuat naik…",
+  "renameFileTitle": "Namakan semula fail",
+  "uploadTypesAccepted": "Laman ini menerima: {types}.",
+  "uploadTypesSetting": "Jenis fail yang diterima ditetapkan dalam Tetapan Sistem, Media, Format fail yang diterima.",
+  "scaleSkippedOne": "Tiada apa-apa diskalakan: imej sudah {size} atau lebih kecil",
+  "scaleSkippedMany": "Tiada apa-apa diskalakan: {count} imej sudah {size} atau lebih kecil",
+  "scaleSkippedSome": "{count} sudah {size} atau lebih kecil, dibiarkan seperti asal"
 }

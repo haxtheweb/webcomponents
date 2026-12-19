@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "naslov",
         "description": "Naslov, prikazan nad modelom tečaja."
       },
       {

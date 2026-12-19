@@ -102,5 +102,10 @@
   "saveDescriptions": "Tavsiflarni saqlash",
   "noDescriptions": "Bu sahifalarda animatsiyali GIFlar yoki uzun tavsiflar yoʻq.",
   "descMissing": "Yoʻq",
-  "descSet": "Belgilangan"
+  "descSet": "Belgilangan",
+  "wcag22Title": "WCAG 2.2 AA tekshiruvlari",
+  "wcagChecksHint": "Saqlangan sahifalar va sayt sozlamalarini tekshirish",
+  "wcag22Caption": "WCAG 2.2 AA muvaffaqiyat mezonlari",
+  "fileMissing": "Fayl yoʻq",
+  "fileMissingReason": "Rasm fayli bu manzilda topilmadi. Uni Fayllarga yuklang yoki sahifadagi manzilni tuzating."
 }

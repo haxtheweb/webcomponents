@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "親",
         "description": "親ページのパス。"
+      },
+      {
+        "property": "imageFraming",
+        "title": "バナーの構図",
+        "description": "メディアをバナーとして表示するテーマで、各画面サイズにおいてテーマのバナー内にメディアをどう配置するか。"
       }
     ],
     "developer": [

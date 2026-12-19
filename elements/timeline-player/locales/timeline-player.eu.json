@@ -13,5 +13,7 @@
   "detail": "Kronologiaren xehetasuna",
   "eventOf": "{n}. gertaera, guztira {total}",
   "noEvents": "Gehitu gertaeren zerrenda bat, bakoitza time elementu bateko data batekin eta izenburu batekin.",
-  "bce": "K.a."
+  "bce": "K.a.",
+  "enlargeImage": "Handitu irudia",
+  "close": "Itxi"
 }

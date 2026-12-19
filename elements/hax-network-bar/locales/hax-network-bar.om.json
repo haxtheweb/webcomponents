@@ -6,9 +6,9 @@
   "tryAbout": "HAX amma tabii barbaadduu kanaa keessatti fayyadami. Wanti dhaabamu hin jiru.",
   "learn": "Baradhu",
   "learnAbout": "Barnoota HAX yeroo tokkotti adeemsa tokko barsiisan.",
-  "lab": "Lab",
+  "lab": "Laabii",
   "labAbout": "HAX Lab: bakka barattootni fi misoomsitoonni jalqabaa hojii HAX dhugaa raawwachuun itti baratan.",
-  "elements": "Web components",
+  "elements": "Qaamolee weebii",
   "elementsAbout": "Elementii HAX hunda, agarsiisa kallattii fi qajeelfama waliin.",
   "cloud": "PRAW",
   "cloudAbout": "Sammuu sirna-naannoo HAX: nama, utubaa fi pirojektii hunda, akkamitti akka wal qunnaman.",
@@ -39,7 +39,7 @@
   "installIntro": "Karaawwan HAX itti argattu hunda. Isa akkaataa ati itti hojjettu waliin walsimu filadhu; booda gidduu isaanii jijjiiruu dandeessa, marsariitiiwwan tokkuma.",
   "installBack": "Karaawwan HAX itti dhaabdu hunda",
   "installClose": "Cufi",
-  "installBeta": "Beta",
+  "installBeta": "Beetaa",
   "installBestFor": "Kan caalaatti ta'u",
   "installSteps": "Tarkaanfiiwwan",
   "installMore": "Dabalata",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Gaachana ijaa Hiiki wajjin kaa'adhu, jechoota afaan keetiin dogoggora ta'an tuqi, kanneen sirrii ta'an kenni. Ergi rakkoo GitHub duraan guutame bana.",
   "installAll": "HAX dhaabi: karaawwan itti argattu hunda",
   "installAllAbout": "Barbaadduu, HAX CLI, Node.js, PHP, appii desktop ykn ajaja eejentii keetiif.",
-  "networkBar": "Barruu networkii HAX"
+  "networkBar": "Barruu networkii HAX",
+  "gogglesSuggestTemplate": "Hawaasa: Tempileetii yaadi",
+  "gogglesSuggestTemplateAbout": "Gaggalchaa Flag waliin uffadhu, kutaa irra deebiin fayyadamuu barbaaddu tuqiitii maaliif akka ta'e ibsi. Ergi GitHub issue HTML isaa fi suuraa iskiriinii waliin bana, akka tempileetii namni kamiyyuu galchuu danda'u ta'uuf."
 }

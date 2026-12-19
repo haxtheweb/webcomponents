@@ -34,5 +34,6 @@
   "complete": "Concluído",
   "editorTools": "Ferramentas do editor",
   "showTracked": "Mostrar o que é rastreado",
-  "showTrackedDetail": "Sinaliza cada bloco da página: o que conta para o progresso, o que envia dados e o que ninguém declarou. Só quem pode editar este site vê isto."
+  "showTrackedDetail": "Sinaliza cada bloco da página: o que conta para o progresso, o que envia dados e o que ninguém declarou. Só quem pode editar este site vê isto.",
+  "savedOnThisDeviceOnly": "Salvo apenas neste dispositivo. Ninguém mais pode vê-lo, a menos que este site o envie para um repositório de registros de aprendizagem."
 }

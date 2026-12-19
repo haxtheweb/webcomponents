@@ -34,5 +34,6 @@
   "complete": "Rampung",
   "editorTools": "Piranti editor",
   "showTracked": "Tuduhaké apa sing dilacak",
-  "showTrackedDetail": "Nandhani saben blok ing kaca: apa sing diétung kanggo kemajuan, apa sing ngirim data lan apa sing durung diumumaké sapa waé. Mung wong sing bisa ngowahi situs iki sing bisa ndeleng."
+  "showTrackedDetail": "Nandhani saben blok ing kaca: apa sing diétung kanggo kemajuan, apa sing ngirim data lan apa sing durung diumumaké sapa waé. Mung wong sing bisa ngowahi situs iki sing bisa ndeleng.",
+  "savedOnThisDeviceOnly": "Mung disimpen ing piranti iki. Ora ana wong liya sing bisa ndeleng kajaba situs iki ngirim menyang learning record store."
 }

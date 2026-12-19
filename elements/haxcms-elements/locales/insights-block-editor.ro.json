@@ -35,7 +35,7 @@
   "element": "Element și pagină",
   "status": "Stare",
   "actions": "Acțiuni",
-  "include": "Include",
+  "include": "Includeți",
   "includeRow": "Modifică {attribute} pe {page}",
   "valueFor": "{attribute} pe {element}, {page}",
   "notSet": "nesetat",

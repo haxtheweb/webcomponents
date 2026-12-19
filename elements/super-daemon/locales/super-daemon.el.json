@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} από {total} αποτελέσματα",
   "runResult": "Εκτέλεση αποτελέσματος",
   "sayPickResult": "δεύτερο",
-  "voiceNeedsConsent": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να αναγνωρίσει ομιλία στη συσκευή σας."
+  "voiceNeedsConsent": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να αναγνωρίσει ομιλία στη συσκευή σας.",
+  "pathSite": "Ιστότοπος",
+  "pathEditor": "Επεξεργαστής",
+  "pathSettings": "Ρυθμίσεις",
+  "pathYou": "Εσείς",
+  "pathGettingStarted": "Ξεκινώντας"
 }

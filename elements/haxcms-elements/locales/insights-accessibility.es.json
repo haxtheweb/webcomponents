@@ -102,5 +102,10 @@
   "saveDescriptions": "Guardar descripciones",
   "noDescriptions": "No hay GIF animados ni descripciones largas en estas páginas.",
   "descMissing": "Falta",
-  "descSet": "Definida"
+  "descSet": "Definida",
+  "wcag22Title": "Comprobaciones WCAG 2.2 AA",
+  "wcagChecksHint": "Comprobaciones de las páginas guardadas y los ajustes del sitio",
+  "wcag22Caption": "Criterios de conformidad WCAG 2.2 AA",
+  "fileMissing": "Falta el archivo",
+  "fileMissingReason": "No se encontró el archivo de imagen en esta dirección. Súbelo en Archivos o corrige la dirección en la página."
 }

@@ -27,5 +27,10 @@
   "themePreview": "معاينة السمة",
   "save": "حفظ",
   "accentNone": "لا شيء",
-  "changed": "تغيّر"
+  "changed": "تغيّر",
+  "themeSettings": "إعدادات {name}",
+  "themeSettingsUnnamed": "إعدادات السمة",
+  "themeSettingsDescription": "الخيارات التي توفرها هذه السمة. تحتفظ كل سمة بخياراتها، لذا يحافظ التبديل بين السمات والعودة عليها.",
+  "themeSettingsNotSaved": "لم تُحفظ إعدادات السمة: {message}",
+  "paletteColorsDescription": "الألوان التي تستخدمها السمة بأكملها"
 }

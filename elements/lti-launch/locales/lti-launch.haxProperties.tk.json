@@ -32,11 +32,11 @@
         "description": "Diňe LTI 1.3: guralyň giriş başlangyç salgysy. Muny, client ID we deployment ID bilen düwme ýönekeý baglanyşygy açmagyň ýerine LTI giriş haýyşyny iberýär. Işe girizmegi tamamlamak üçin bu saýtyň LTI hyzmaty gerek."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI müşderi ID",
         "description": "Guralyň bu saýta beren client ID-si. Gizlin däl, köpçülikleýin kesgitleýji: bu ýere hiç haçan açar ýa-da gizlin maglumat goýmaň."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI ýerleşdiriş ID",
         "description": "Guralyň bu saýta beren deployment ID-si. Gizlin däl, köpçülikleýin kesgitleýji."
       },
       {

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} av {total}",
   "perPage": "Fyri hvørja síðu",
   "selectRow": "Vel rað {n}",
+  "rowNumber": "røð {n}",
   "selectAll": "Vel alt á hesi síðuni",
   "selectedCount": "{n} valt",
   "format": "Snið",

@@ -57,5 +57,7 @@
   "noTitledMedia": "Ez dago bideorik edo txertaturik orri hauetan.",
   "titleMissing": "Falta da",
   "titleGeneric": "Orokorra",
-  "titleOk": "Ondo dirudi"
+  "titleOk": "Ondo dirudi",
+  "filesList": "Gunearen fitxategi-zerrenda",
+  "inFilesList": "Gunearen fitxategi-zerrendan"
 }

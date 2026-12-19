@@ -151,5 +151,11 @@
   "sortName": "নাম",
   "sortNewest": "নতুনগুলো আগে",
   "sortOldest": "পুরোনোগুলো আগে",
-  "uploading": "আপলোড হচ্ছে…"
+  "uploading": "আপলোড হচ্ছে…",
+  "renameFileTitle": "ফাইলের নাম পরিবর্তন",
+  "uploadTypesAccepted": "এই সাইট গ্রহণ করে: {types}।",
+  "uploadTypesSetting": "গ্রহণযোগ্য ফাইলের ধরন সিস্টেম সেটিংস, মিডিয়া, গ্রহণযোগ্য ফাইল ফরম্যাট-এ সেট করা হয়।",
+  "scaleSkippedOne": "কিছুই স্কেল করা হয়নি: ছবিটি ইতিমধ্যে {size} বা তার চেয়ে ছোট",
+  "scaleSkippedMany": "কিছুই স্কেল করা হয়নি: {count}টি ছবি ইতিমধ্যে {size} বা তার চেয়ে ছোট",
+  "scaleSkippedSome": "{count}টি ইতিমধ্যে {size} বা তার চেয়ে ছোট, যেমন ছিল তেমনই রাখা হয়েছে"
 }

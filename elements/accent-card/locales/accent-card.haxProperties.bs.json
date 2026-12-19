@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Poravnanje slike",
         "description": "Vodoravno poravnanje slike",
         "options": {
           "left": "lijevo",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Vertikalno poravnanje slike",
         "description": "Okomito poravnanje slike",
         "options": {
           "top": "vrh",

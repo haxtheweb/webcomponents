@@ -100,5 +100,6 @@
   "problemsCaption": "Mga panlabas na link na nangangailangan ng pansin",
   "result": "Resulta",
   "noProblems": "Sumagot ang bawat nasuring panlabas na link.",
-  "noOutsideToCheck": "Walang panlabas na link na susuriin."
+  "noOutsideToCheck": "Walang panlabas na link na susuriin.",
+  "linkFindingsHint": "Mula sa mga link sa bawat pahina at sa mga address ng mga pahina ng site"
 }

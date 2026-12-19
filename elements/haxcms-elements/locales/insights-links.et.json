@@ -100,5 +100,6 @@
   "problemsCaption": "Tähelepanu vajavad välislingid",
   "result": "Tulemus",
   "noProblems": "Iga kontrollitud välislink vastas.",
-  "noOutsideToCheck": "Pole välislinke, mida kontrollida."
+  "noOutsideToCheck": "Pole välislinke, mida kontrollida.",
+  "linkFindingsHint": "Iga lehe linkide ja saidi lehtede aadresside põhjal"
 }

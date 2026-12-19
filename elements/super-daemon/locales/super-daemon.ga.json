@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} as {total} toradh",
   "runResult": "Rith toradh",
   "sayPickResult": "an dara ceann",
-  "voiceNeedsConsent": "Ní féidir leis an mbrabhsálaí seo caint a thuiscint ar do ghléas."
+  "voiceNeedsConsent": "Ní féidir leis an mbrabhsálaí seo caint a thuiscint ar do ghléas.",
+  "pathSite": "Suíomh",
+  "pathEditor": "Eagarthóir",
+  "pathSettings": "Socruithe",
+  "pathYou": "Tusa",
+  "pathGettingStarted": "Ag tosú"
 }

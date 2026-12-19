@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Alusta volditult",
         "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Peida vastused lehel",
+        "description": "Ainult harjutamiseks. Salvestab iga vastuse räsina, et see poleks lehe lähtekoodis. Õppijad saavad väikesest valikust siiski vastuseid ära arvata, seega ära kasuta seda kunagi hinnatava töö jaoks. Salvestatud vastused kuvatakse redaktoris punktidena; asendamiseks sisesta uus vastus."
       }
     ]
   }

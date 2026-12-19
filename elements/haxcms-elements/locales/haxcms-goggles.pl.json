@@ -213,5 +213,8 @@
   "downloadReplay": "Pobierz replay",
   "swappedCount": "Prywatne pliki zastąpione symbolami zastępczymi: {count}",
   "pathLabel": "Ścieżka",
-  "githubAccount": "Zgłoszenia trafiają do GitHub; potrzebujesz konta GitHub."
+  "githubAccount": "Zgłoszenia trafiają do GitHub; potrzebujesz konta GitHub.",
+  "suggestTemplate": "Zrób z tego szablon",
+  "whatTemplateFor": "Do czego to służy i kiedy ktoś by z tego skorzystał?",
+  "templateMarkupNote": "Zgłoszenie zawiera HTML tego fragmentu, aby mógł stać się szablonem, który każdy może wstawić. Pomiń wszystko, co prywatne."
 }

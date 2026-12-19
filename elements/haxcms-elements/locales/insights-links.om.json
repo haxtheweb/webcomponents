@@ -100,5 +100,6 @@
   "problemsCaption": "Liinkiiwwan alaa xiyyeeffannaa barbaadan",
   "result": "Bu'aa",
   "noProblems": "Liinkiin alaa mirkanaa'e hundi deebiseera.",
-  "noOutsideToCheck": "Liinkiiwwan alaa mirkanaa'an hin jiran."
+  "noOutsideToCheck": "Liinkiiwwan alaa mirkanaa'an hin jiran.",
+  "linkFindingsHint": "Geessituuwwan fuula tokkoon tokkoo irra jiranii fi teessoo fuulota marsariitii irraa"
 }

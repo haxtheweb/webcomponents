@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}؟",
   "siteOperationConfirmMessage": "کی تسیں پکا {siteName} نوں {operation} کرنا چاہندے او؟",
   "siteOperationSuccessful": "{siteName} {operation} کامیاب!",
-  "siteOperationFailed": "{siteName} {operation} ناکام"
+  "siteOperationFailed": "{siteName} {operation} ناکام",
+  "downloadPreparing": "{siteName} ڈاؤن لوڈ لئی تیار کیتی جا رہی اے"
 }

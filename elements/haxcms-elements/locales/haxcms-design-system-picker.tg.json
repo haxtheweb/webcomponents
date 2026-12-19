@@ -1,0 +1,11 @@
+{
+  "designSystem": "Системаи дизайн",
+  "defaultChoice": "{name} (пешфарз)",
+  "themeDefaultChoice": "{name} (пешфарзи мавзӯъ)",
+  "by": "{maker}",
+  "official": "Системаи расмӣ",
+  "haxOriginal": "Сохти HAX",
+  "haxHomage": "Эҳтироми HAX",
+  "seenIn": "Дида шудааст дар {places}",
+  "site": "Сомонаи {name}"
+}

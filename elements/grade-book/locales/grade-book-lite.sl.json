@@ -1,7 +1,7 @@
 {
   "downloadingPdfPleaseWait": "Prenašanje PDF, počakajte ...",
   "downloadPdf": "Prenesi PDF",
-  "csvURL": "CSV URL",
+  "csvURL": "URL za CSV",
   "points": "Točke",
   "criteria": "Merila",
   "description": "Opis",
@@ -64,5 +64,9 @@
   "rosterCaption": "Študenti: {students} · Naloge: {assignments}",
   "gridInstructions": "Smerne tipke se premikajo med ocenami, Enter odpre ocenjevanje",
   "totalScore": "Skupni rezultat",
-  "lockTotalScore": "Zakleni skupni rezultat"
+  "lockTotalScore": "Zakleni skupni rezultat",
+  "tagPicked": "{tag} izbrana. Izberite celico rubrike ali v njenem polju pritisnite Enter, da jo dodate.",
+  "tagPlaced": "{tag} dodana v {cell}.",
+  "tagUnpicked": "{tag} odložena.",
+  "tagsHelp": "Povlecite oznako na celico rubrike ali izberite oznako in nato celico."
 }

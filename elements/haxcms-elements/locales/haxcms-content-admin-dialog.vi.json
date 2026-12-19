@@ -55,6 +55,8 @@
   "actions": "Thao tác",
   "viewRevisions": "Xem các bản sửa đổi",
   "viewPageRevisions": "Xem các bản sửa đổi của trang",
+  "pageHistory": "Lịch sử trang",
+  "pageHistoryOf": "Lịch sử trang: {title}",
   "contentPagination": "Phân trang nội dung",
   "replaceSummary": "Đã cập nhật {pageCount} {pageUnit} với {replacementCount} {replacementUnit}.",
   "pageUnit": "trang",
@@ -151,5 +153,7 @@
   "unpublish": "Hủy xuất bản",
   "unpublishedPages": "Đã hủy xuất bản {count} trang.",
   "unpublishing": "Đang hủy xuất bản {done} trên {count}…",
-  "viewRevisionsOf": "Xem các phiên bản của {title}"
+  "viewRevisionsOf": "Xem các phiên bản của {title}",
+  "deleteOneToTrash": "“{title}” sẽ vào Thùng rác. Bạn có thể khôi phục từ Cài đặt trang web, Nội dung, Thùng rác trong 30 ngày.",
+  "deleteManyToTrash": "{count} trang đã chọn sẽ vào Thùng rác. Bạn có thể khôi phục từ Cài đặt trang web, Nội dung, Thùng rác trong 30 ngày."
 }

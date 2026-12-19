@@ -55,6 +55,8 @@
   "actions": "操作",
   "viewRevisions": "版の履歴を表示",
   "viewPageRevisions": "ページのリビジョンを表示",
+  "pageHistory": "ページ履歴",
+  "pageHistoryOf": "ページ履歴: {title}",
   "contentPagination": "コンテンツのページ送り",
   "replaceSummary": "{pageCount} {pageUnit}を更新し、{replacementCount} {replacementUnit}を行いました。",
   "pageUnit": "ページ",
@@ -151,5 +153,7 @@
   "unpublish": "非公開にする",
   "unpublishedPages": "{count} ページを非公開にしました。",
   "unpublishing": "非公開にしています {done}/{count}…",
-  "viewRevisionsOf": "{title} のリビジョンを表示"
+  "viewRevisionsOf": "{title} のリビジョンを表示",
+  "deleteOneToTrash": "「{title}」はゴミ箱に移動します。30 日間は サイト設定 > コンテンツ > ゴミ箱 から復元できます。",
+  "deleteManyToTrash": "選択した {count} ページはゴミ箱に移動します。30 日間は サイト設定 > コンテンツ > ゴミ箱 から復元できます。"
 }

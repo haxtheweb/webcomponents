@@ -25,6 +25,7 @@
   "showing": "{from}–{to} af {total}",
   "perPage": "Pr. side",
   "selectRow": "Vælg række {n}",
+  "rowNumber": "række {n}",
   "selectAll": "Vælg alle på denne side",
   "selectedCount": "{n} valgt",
   "format": "Format",

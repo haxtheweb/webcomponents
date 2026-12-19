@@ -80,8 +80,12 @@
   "historyFailedOne": "Не удалось прочитать историю 1 страницы.",
   "viewRevisions": "Просмотреть версии",
   "viewRevisionsOf": "Просмотреть версии: {title}",
+  "pageHistory": "История страницы",
+  "pageHistoryOf": "История страницы: {title}",
   "morePages": "+{n} ещё",
   "remindersTitle": "Напоминания",
   "remindersText": "Напоминания о страницах, которые не менялись {days} дн.",
-  "remindersTextYear": "Напоминания о страницах, которые не менялись год."
+  "remindersTextYear": "Напоминания о страницах, которые не менялись год.",
+  "timelineDatesHint": "По датам создания и последнего изменения каждой страницы",
+  "noDatedChanges": "Пока нет изменений с датами"
 }

@@ -35,6 +35,8 @@
   "morePages": "+{count} тагын",
   "onePageHome": "Эчтәлегегез өчен әзер бер буш Баш бит",
   "pagesCount": "{count} бит",
+  "blocksCount": "{count} блок",
+  "blockCount": "1 блок",
   "pagesLabel": "Башлангыч битләр",
   "palettes": "{count} төс палитрасы",
   "previewTheme": "Бу теманы алдан карау",

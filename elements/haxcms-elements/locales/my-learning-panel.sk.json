@@ -34,5 +34,6 @@
   "complete": "Dokončené",
   "editorTools": "Nástroje editora",
   "showTracked": "Zobraziť, čo sa sleduje",
-  "showTrackedDetail": "Označí každý blok na stránke: čo sa započítava do postupu, čo odosiela údaje a čo nikto nedeklaroval. Vidia to len ľudia, ktorí môžu upravovať tento web."
+  "showTrackedDetail": "Označí každý blok na stránke: čo sa započítava do postupu, čo odosiela údaje a čo nikto nedeklaroval. Vidia to len ľudia, ktorí môžu upravovať tento web.",
+  "savedOnThisDeviceOnly": "Uložené iba v tomto zariadení. Nikto iný to nevidí, pokiaľ to táto stránka neodošle do úložiska záznamov o učení."
 }

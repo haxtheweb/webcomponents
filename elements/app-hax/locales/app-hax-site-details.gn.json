@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Eréparei piko rejaposeha {operation} {siteName} ndive?",
   "siteOperationSuccessful": "{siteName} {operation} oiko porã!",
-  "siteOperationFailed": "{siteName} {operation} ndoikói"
+  "siteOperationFailed": "{siteName} {operation} ndoikói",
+  "downloadPreparing": "Oñembosako'ihína {siteName} oñemboguejy hag̃ua"
 }

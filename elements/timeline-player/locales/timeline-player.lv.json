@@ -13,5 +13,7 @@
   "detail": "Laika skalas detaļas",
   "eventOf": "{n}. notikums no {total}",
   "noEvents": "Pievienojiet notikumu sarakstu, katram norādot datumu time elementā un virsrakstu.",
-  "bce": "p.m.ē."
+  "bce": "p.m.ē.",
+  "enlargeImage": "Palielināt attēlu",
+  "close": "Aizvērt"
 }

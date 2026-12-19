@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} ичинен {count} жыйынтык",
   "runResult": "Жыйынтыкты аткаруу",
   "sayPickResult": "экинчиси",
-  "voiceNeedsConsent": "Бул браузер кепти түзмөгүңүздө тааный албайт."
+  "voiceNeedsConsent": "Бул браузер кепти түзмөгүңүздө тааный албайт.",
+  "pathSite": "Сайт",
+  "pathEditor": "Редактор",
+  "pathSettings": "Жөндөөлөр",
+  "pathYou": "Сиз",
+  "pathGettingStarted": "Баштоо"
 }

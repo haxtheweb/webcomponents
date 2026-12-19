@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Heke divê bikarhêner her dem yekser derketina herî dawî ya serverê bibînin, vê neçalak bike.",
   "forceBrowserUpgrade": "Nûkirina gerokê bi zorê",
   "forceBrowserUpgradeDescription": "Berî barkirina ezmûna malperê gerokên evergreen bixwaze.",
+  "pageCache": "Cacheya rûpelan ji bo mêvanan",
+  "pageCacheDescription": "Rûpelan ji bo mêvanan ji kopiyeke tomarkirî ya her rûpelê pêşkêş bike. Ji bo malpera ku rûpelên wê divê di her serdanê de ji nû ve bên çêkirin bigire.",
   "unableToLoadSiteDetails": "Hûrgiliyên malperê nayên barkirin.",
   "noSiteDetails": "Tu hûrgiliyên malperê berdest nînin.",
   "save": "Tomar bike",

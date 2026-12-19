@@ -1,5 +1,10 @@
 {
   "missingTitle": "Trūksta pavadinimo",
   "closeLecturePlayer": "Uždaryti paskaitų grotuvą",
-  "openLecturePlayer": "Atidaryti paskaitų grotuvą"
+  "openLecturePlayer": "Atidaryti paskaitų grotuvą",
+  "smallVideoSize": "Mažas vaizdo įrašo dydis",
+  "normalVideoSize": "Įprastas vaizdo įrašo dydis",
+  "largeVideoSize": "Didelis vaizdo įrašo dydis",
+  "previousSlide": "Ankstesnė skaidrė",
+  "nextSlide": "Kita skaidrė"
 }

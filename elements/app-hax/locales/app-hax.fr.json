@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Débloquer les fonctionnalités cachées",
   "showTerribleThemes": "Afficher les thèmes affreux",
   "showHiddenTemplates": "Afficher les modèles cachés",
+  "cheatCodes": "Codes de triche (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Débloquez des bonus farfelus. Ou tapez haut haut bas bas gauche droite gauche droite B A n’importe où, même avec la recherche ouverte.",
+  "cheatCodesUnlocked": "🎮 Codes de triche débloqués ! Consultez la recherche et les commandes pour de nouveaux programmes.",
+  "failedToUnlockCheatCodes": "🎮 Impossible de débloquer les codes de triche",
   "goToSite": "Aller au site",
   "systemSettings": "Paramètres système",
   "gettingStartedTour": "Visite de prise en main",
@@ -174,5 +178,15 @@
   "you": "Vous",
   "yours": "Votre organisation",
   "pluginsPanel": "Plugins",
-  "suppliersPanel": "Fournisseurs"
+  "suppliersPanel": "Fournisseurs",
+  "gogglesSuggestTemplate": "Communauté : suggérer un modèle",
+  "gogglesSuggestTemplateAbout": "Mettez les lunettes avec Signaler, cliquez sur l’élément que vous aimeriez réutiliser et dites à quoi il sert. Envoyer ouvre un ticket GitHub avec son HTML et une capture d’écran, pour qu’il devienne un modèle que tout le monde peut insérer.",
+  "activeTheme": "Actif",
+  "selectedTheme": "Sélectionné",
+  "activeAndSelected": "Actif et sélectionné",
+  "activeNow": "Actif",
+  "selectedOnSave": "Sélectionné, appliqué à l’enregistrement",
+  "nothingAtAddressBefore": "Il n’y a aucun site ni aucune page à",
+  "nothingAtAddressAfter": ". L’adresse est peut-être mal saisie, ou le site est peut-être archivé. Vos sites sont ci-dessous.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -64,5 +64,9 @@
   "rosterCaption": "Studenti: {students} · Uzdevumi: {assignments}",
   "gridInstructions": "Bulttaustiņi pārvietojas starp vērtējumiem, Enter atver vērtēšanu",
   "totalScore": "Kopējais punktu skaits",
-  "lockTotalScore": "Bloķēt kopējo punktu skaitu"
+  "lockTotalScore": "Bloķēt kopējo punktu skaitu",
+  "tagPicked": "{tag} paņemts. Atlasiet rubrikas šūnu vai nospiediet Enter tās laukā, lai to pievienotu.",
+  "tagPlaced": "{tag} pievienots šūnai {cell}.",
+  "tagUnpicked": "{tag} nolikts.",
+  "tagsHelp": "Velciet tagu uz rubrikas šūnu vai atlasiet tagu un pēc tam šūnu."
 }

@@ -100,5 +100,6 @@
   "problemsCaption": "Ārējās saites, kurām nepieciešama uzmanība",
   "result": "Rezultāts",
   "noProblems": "Katra pārbaudītā ārējā saite atbildēja.",
-  "noOutsideToCheck": "Nav ārējo saišu, ko pārbaudīt."
+  "noOutsideToCheck": "Nav ārējo saišu, ko pārbaudīt.",
+  "linkFindingsHint": "No saitēm katrā lapā un vietnes lapu adresēm"
 }

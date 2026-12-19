@@ -34,5 +34,6 @@
   "complete": "Kész",
   "editorTools": "Szerkesztőeszközök",
   "showTracked": "Mit követünk megjelenítése",
-  "showTrackedDetail": "Megjelöl minden blokkot az oldalon: mi számít bele a haladásba, mi küld adatot, és mit nem deklarált senki. Ezt csak azok látják, akik szerkeszthetik ezt a webhelyet."
+  "showTrackedDetail": "Megjelöl minden blokkot az oldalon: mi számít bele a haladásba, mi küld adatot, és mit nem deklarált senki. Ezt csak azok látják, akik szerkeszthetik ezt a webhelyet.",
+  "savedOnThisDeviceOnly": "Csak ezen az eszközön mentve. Senki más nem látja, hacsak ez a webhely el nem küldi egy tanulási adattárba (LRS)."
 }

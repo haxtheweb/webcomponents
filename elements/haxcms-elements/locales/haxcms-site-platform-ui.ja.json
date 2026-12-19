@@ -60,5 +60,6 @@
   "changed": "変更あり",
   "featureOff": "{label} オフ",
   "featureOn": "{label} オン",
-  "featuresOnCount": "{total} 個中 {on} 個がオン"
+  "featuresOnCount": "{total} 個中 {on} 個がオン",
+  "cancel": "キャンセル"
 }

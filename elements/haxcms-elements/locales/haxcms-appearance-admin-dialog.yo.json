@@ -27,5 +27,10 @@
   "themePreview": "Àwòtẹ́lẹ̀ Àkòrí",
   "save": "Fi pamọ́",
   "accentNone": "Kò sí",
-  "changed": "ó ti yí padà"
+  "changed": "ó ti yí padà",
+  "themeSettings": "Ètò {name}",
+  "themeSettingsUnnamed": "Ètò àkòrí",
+  "themeSettingsDescription": "Àwọn àṣàyàn tí àkòrí yìí ń pèsè. Àkòrí kọ̀ọ̀kan ń pa tirẹ̀ mọ́, nítorí náà yíyí àkòrí padà àti pípadà sí i yóò pa wọ́n mọ́.",
+  "themeSettingsNotSaved": "A kò fi ètò àkòrí pamọ́: {message}",
+  "paletteColorsDescription": "Àwọn àwọ̀ tí gbogbo àkòrí náà ń lò"
 }

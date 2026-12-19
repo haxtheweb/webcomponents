@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "ካለ የHAXcms ድረ-ገጽ ይዘት አስመጣ",
   "haxcmsImportTooltip": "HAXcms ማስመጣት",
   "haxcmsImportPrompt": "የHAXcms ድረ-ገጹ URL",
+  "haxcmsZipImportTitle": "HAXcms ድረ ገጽ",
+  "haxcmsZipImportDescription": "ከHAX የወረደ ድረ ገጽን (site.json ያለው .zip) ከገጽታው፣ ፋይሎቹና ቅንብሮቹ ጋር ወደ አዲስ HAX ድረ ገጽ ያስመጡ",
+  "haxcmsZipImportTooltip": "የHAXcms ድረ ገጽ zip ማስመጣት",
+  "siteZipImportOff": "ይህ አገልጋይ የድረ ገጽ zip አይቀበልም። አስተዳዳሪው የድረ ገጽ zip ማስመጣትን ማብራት ይችላል።",
   "notionImportDescription": "ከNotion የተላከ git ማከማቻ አስመጣ",
   "notionImportTooltip": "Notion ማስመጣት",
   "notionImportPrompt": "የNotion git ማከማቻ URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "ውይይቶች",
   "importKindQuiz": "ፈተናዎች",
   "importKindLink": "አገናኞች",
-  "importKindFiles": "ፋይሎች"
+  "importKindFiles": "ፋይሎች",
+  "clearSearch": "ፍለጋን አጽዳ",
+  "showAllKits": "ሁሉንም ኪቶች አሳይ",
+  "archivedSitesHeading": "በማህደር የተቀመጡ ድረ ገጾች",
+  "homePageTitle": "መነሻ",
+  "homePageContent": "በHAX ድረ ገጽዎ ለመጀመር ይህን ገጽ ያርትዑ!",
+  "blankSiteDescriptionTheme": "የClean One ገጽታ እና አንድ ባዶ መነሻ ገጽ"
 }

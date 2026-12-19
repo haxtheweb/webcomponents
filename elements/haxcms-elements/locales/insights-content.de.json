@@ -62,5 +62,6 @@
   "noPages": "Keine Seiten geprüft.",
   "comingSoon": "Demnächst verfügbar",
   "trendsTitle": "Trends",
-  "trendsBody": "Wörter und Seiten im Zeitverlauf und was sich seit der letzten Prüfung geändert hat."
+  "trendsBody": "Wörter und Seiten im Zeitverlauf und was sich seit der letzten Prüfung geändert hat.",
+  "byTopPageHint": "Seiten auf oberster Ebene der Gliederung, mit allem darunter"
 }

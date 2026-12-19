@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Kei te tino hiahia koe ki te {operation} i a {siteName}?",
   "siteOperationSuccessful": "I angitu te {operation} o {siteName}!",
-  "siteOperationFailed": "I rahua te {operation} o {siteName}"
+  "siteOperationFailed": "I rahua te {operation} o {siteName}",
+  "downloadPreparing": "E whakarite ana i a {siteName} kia tikiakehia"
 }

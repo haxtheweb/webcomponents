@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Sidd Dir sécher, datt Dir {siteName} {operation} wëllt?",
   "siteOperationSuccessful": "{siteName}: {operation} erfollegräich!",
-  "siteOperationFailed": "{siteName}: {operation} feelgeschloen"
+  "siteOperationFailed": "{siteName}: {operation} feelgeschloen",
+  "downloadPreparing": "{siteName} gëtt fir den Erofluede preparéiert"
 }

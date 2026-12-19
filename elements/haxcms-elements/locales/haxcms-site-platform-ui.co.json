@@ -60,5 +60,6 @@
   "changed": "cambiatu",
   "featureOff": "{label} disattivatu",
   "featureOn": "{label} attivatu",
-  "featuresOnCount": "{on} attivati nant'à {total}"
+  "featuresOnCount": "{on} attivati nant'à {total}",
+  "cancel": "Annullà"
 }

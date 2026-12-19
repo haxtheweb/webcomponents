@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Электронная пошта аўтара",
   "inPlaceFieldAuthorSocialLink": "Спасылка на сацсетку",
   "inPlaceFieldAuthorSocialLink2": "Другая спасылка на сацсетку",
-  "inPlaceFieldPageTags": "Тэгі старонкі"
+  "inPlaceFieldPageTags": "Тэгі старонкі",
+  "revisionRestoredLatest": "Адноўлена. Цяпер гэта апошняя версія; замененая застаецца ў гісторыі старонкі.",
+  "pageLocked": "Старонка заблакавана",
+  "pageUnlocked": "Старонка разблакавана",
+  "pagePublished": "Старонка апублікавана",
+  "pageUnpublished": "Публікацыя старонкі знята",
+  "pageHiddenInMenu": "Старонка схавана з меню",
+  "pageShownInMenu": "Старонка паказана ў меню",
+  "pageDetailsSaved": "Звесткі старонкі захаваны",
+  "siteDetailsSaved": "Звесткі сайта захаваны",
+  "discardKeptEdits": "Скасаваць праўкі",
+  "keepKeptEdits": "Пакінуць",
+  "discardKeptEditsTitle": "Скасаваць незахаваныя праўкі?",
+  "discardKeptEditsMessage": "Праўкі для {title}, захаваныя ў гэтым браўзеры, будуць выдалены. Захаваная старонка застанецца без змен.",
+  "keptEditsDiscarded": "Незахаваныя праўкі {title} скасаваны",
+  "pageNotSaved": "Старонка не захавана: сервер не змог яе захаваць. Вашы праўкі захаваны ў гэтым браўзеры.",
+  "pageNotSavedReason": "Старонка не захавана: {reason} Вашы праўкі захаваны ў гэтым браўзеры."
 }

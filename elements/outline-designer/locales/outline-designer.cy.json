@@ -107,6 +107,8 @@
   "lockedPage": "Wedi cloi {title}",
   "markedPage": "Bydd {title} yn cael ei dileu wrth gadw",
   "markedPages": "Bydd {count} tudalen yn cael eu dileu wrth gadw",
+  "markedPageKeepsSubpage": "Bydd {title} yn cael ei dileu wrth gadw. Mae ei his-dudalen yn aros ac yn symud i fyny lefel",
+  "markedPageKeepsSubpages": "Bydd {title} yn cael ei dileu wrth gadw. Mae ei {count} is-dudalen yn aros ac yn symud i fyny lefel",
   "moveCancelled": "Symud wedi'i ganslo",
   "movePage": "Symud {title}",
   "movedDown": "Wedi symud {title} i lawr",

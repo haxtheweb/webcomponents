@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Iimaylka qoraaga",
   "inPlaceFieldAuthorSocialLink": "Xiriiriye bulsho",
   "inPlaceFieldAuthorSocialLink2": "Xiriiriye bulsho labaad",
-  "inPlaceFieldPageTags": "Calaamadaha bogga"
+  "inPlaceFieldPageTags": "Calaamadaha bogga",
+  "revisionRestoredLatest": "Waa la soo celiyay. Hadda waa nooca ugu dambeeyay; kii uu beddelay wuxuu ku jiraa Taariikhda bogga.",
+  "pageLocked": "Bogga waa la quful",
+  "pageUnlocked": "Bogga waa la furay",
+  "pagePublished": "Bogga waa la daabacay",
+  "pageUnpublished": "Bogga daabacaaddiisa waa laga noqday",
+  "pageHiddenInMenu": "Bogga waa laga qariyay liiska",
+  "pageShownInMenu": "Bogga waxaa lagu muujiyay liiska",
+  "pageDetailsSaved": "Faahfaahinta bogga waa la keydiyay",
+  "siteDetailsSaved": "Faahfaahinta goobta waa la keydiyay",
+  "discardKeptEdits": "Tuur tafatirka",
+  "keepKeptEdits": "Hay",
+  "discardKeptEditsTitle": "Ma tuuraysaa tafatirka aan la keydin?",
+  "discardKeptEditsMessage": "Tafatirka browser-kani u hayay {title} waa la saari doonaa. Bogga la keydiyay sidiisa ayuu ahaanayaa.",
+  "keptEditsDiscarded": "Waa la tuuray tafatirka aan la keydin ee {title}",
+  "pageNotSaved": "Boggan lama keydin: server-ku ma keydin karin. Tafatirkaaga waxaa lagu hayaa browser-kan.",
+  "pageNotSavedReason": "Boggan lama keydin: {reason} Tafatirkaaga waxaa lagu hayaa browser-kan."
 }

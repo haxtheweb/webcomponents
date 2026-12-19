@@ -55,6 +55,8 @@
   "actions": "Eylemler",
   "viewRevisions": "Revizyonları görüntüle",
   "viewPageRevisions": "Sayfa revizyonlarını görüntüle",
+  "pageHistory": "Sayfa geçmişi",
+  "pageHistoryOf": "Sayfa geçmişi: {title}",
   "contentPagination": "İçerik sayfalandırması",
   "replaceSummary": "{pageCount} {pageUnit} güncellendi, {replacementCount} {replacementUnit} yapıldı.",
   "pageUnit": "sayfa",
@@ -151,5 +153,7 @@
   "unpublish": "Yayından kaldır",
   "unpublishedPages": "{count} sayfa yayından kaldırıldı.",
   "unpublishing": "{count} öğeden {done} tanesi yayından kaldırılıyor…",
-  "viewRevisionsOf": "{title} sürümlerini görüntüle"
+  "viewRevisionsOf": "{title} sürümlerini görüntüle",
+  "deleteOneToTrash": "“{title}” Çöp Kutusu'na gider. 30 gün boyunca Site Ayarları, İçerik, Çöp Kutusu'ndan geri yükleyebilirsiniz.",
+  "deleteManyToTrash": "Seçili {count} sayfa Çöp Kutusu'na gider. 30 gün boyunca Site Ayarları, İçerik, Çöp Kutusu'ndan geri yükleyebilirsiniz."
 }

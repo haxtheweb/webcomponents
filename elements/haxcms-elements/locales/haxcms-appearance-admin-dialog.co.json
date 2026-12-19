@@ -27,5 +27,10 @@
   "themePreview": "Anteprima di u tema",
   "save": "Salvà",
   "accentNone": "Nisunu",
-  "changed": "cambiatu"
+  "changed": "cambiatu",
+  "themeSettings": "Parametri di {name}",
+  "themeSettingsUnnamed": "Parametri di u tema",
+  "themeSettingsDescription": "Opzioni chì stu tema prupone. Ogni tema mantene e soie, dunque cambiendu di tema è vultendu, sò cunservate.",
+  "themeSettingsNotSaved": "I parametri di u tema ùn sò micca stati arregistrati: {message}",
+  "paletteColorsDescription": "I culori chì tuttu u tema adopra"
 }

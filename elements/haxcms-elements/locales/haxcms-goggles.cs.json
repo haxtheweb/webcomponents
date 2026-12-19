@@ -213,5 +213,8 @@
   "downloadReplay": "Stáhnout záznam",
   "swappedCount": "Soukromé soubory nahrazené zástupnými: {count}",
   "pathLabel": "Cesta",
-  "githubAccount": "Hlášení jdou na GitHub; potřebujete účet GitHub."
+  "githubAccount": "Hlášení jdou na GitHub; potřebujete účet GitHub.",
+  "suggestTemplate": "Udělat z toho šablonu",
+  "whatTemplateFor": "K čemu slouží a kdy by to někdo použil?",
+  "templateMarkupNote": "Issue obsahuje HTML této části, aby se z ní mohla stát šablona, kterou může vložit kdokoli. Vynechte cokoli soukromého."
 }

@@ -35,6 +35,8 @@
   "morePages": "+{count} കൂടി",
   "onePageHome": "നിങ്ങളുടെ ഉള്ളടക്കത്തിനായി തയ്യാറായ ഒരു ശൂന്യ ഹോം പേജ്",
   "pagesCount": "{count} പേജുകൾ",
+  "blocksCount": "{count} ബ്ലോക്കുകൾ",
+  "blockCount": "1 ബ്ലോക്ക്",
   "pagesLabel": "തുടക്ക പേജുകൾ",
   "palettes": "{count} നിറക്കൂട്ടുകൾ",
   "previewTheme": "ഈ തീം പ്രിവ്യൂ ചെയ്യുക",

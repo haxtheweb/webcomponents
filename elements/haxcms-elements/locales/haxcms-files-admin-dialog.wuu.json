@@ -151,5 +151,11 @@
   "sortName": "名字",
   "sortNewest": "新个排前头",
   "sortOldest": "老个排前头",
-  "uploading": "上传当中…"
+  "uploading": "上传当中…",
+  "renameFileTitle": "重命名文件",
+  "uploadTypesAccepted": "搿只网站收：{types}。",
+  "uploadTypesSetting": "接受个文件类型辣 系统设置、媒体、接受个文件格式 里设定。",
+  "scaleSkippedOne": "呒没缩放：图片已经是 {size} 或者更小",
+  "scaleSkippedMany": "呒没缩放：{count} 张图片已经是 {size} 或者更小",
+  "scaleSkippedSome": "{count} 张已经是 {size} 或者更小，保持原样"
 }

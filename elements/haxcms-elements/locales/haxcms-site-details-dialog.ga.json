@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Díchumasaigh é seo más ceart d'úsáideoirí an t-aschur is déanaí ón bhfreastalaí a fheiceáil láithreach i gcónaí.",
   "forceBrowserUpgrade": "Cuir uasghrádú brabhsálaí i bhfeidhm",
   "forceBrowserUpgradeDescription": "Éiligh brabhsálaithe síorghlasa sula lódáiltear taithí an tsuímh.",
+  "pageCache": "Taisce leathanach do chuairteoirí",
+  "pageCacheDescription": "Freastail lódáil leathanach cuairteoirí ó chóip stóráilte de gach leathanach. Cas as é do shuíomh a gcaithfear a leathanaigh a rindreáil as an nua ar gach cuairt.",
   "unableToLoadSiteDetails": "Ní féidir sonraí an tsuímh a lódáil.",
   "noSiteDetails": "Níl sonraí suímh ar fáil.",
   "save": "Sábháil",

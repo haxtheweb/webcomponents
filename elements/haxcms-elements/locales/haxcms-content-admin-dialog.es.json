@@ -55,6 +55,8 @@
   "actions": "Acciones",
   "viewRevisions": "Ver revisiones",
   "viewPageRevisions": "Ver revisiones de la página",
+  "pageHistory": "Historial de la página",
+  "pageHistoryOf": "Historial de la página: {title}",
   "contentPagination": "Paginación del contenido",
   "replaceSummary": "Se actualizaron {pageCount} {pageUnit} con {replacementCount} {replacementUnit}.",
   "pageUnit": "página",
@@ -151,5 +153,7 @@
   "unpublish": "Despublicar",
   "unpublishedPages": "Se despublicaron {count} páginas.",
   "unpublishing": "Despublicando {done} de {count}…",
-  "viewRevisionsOf": "Ver revisiones de {title}"
+  "viewRevisionsOf": "Ver revisiones de {title}",
+  "deleteOneToTrash": "“{title}” va a la Papelera. Puedes restaurarla desde Ajustes del sitio, Contenido, Papelera durante 30 días.",
+  "deleteManyToTrash": "{count} páginas seleccionadas van a la Papelera. Puedes restaurarlas desde Ajustes del sitio, Contenido, Papelera durante 30 días."
 }

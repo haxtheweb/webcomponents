@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Qala igoqiwe",
         "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Fihla izimpendulo ekhasini",
+        "description": "Okokuzijwayeza kuphela. Ilondoloza impendulo ngayinye njenge-hash ukuze ingabi semthonjeni wekhasi. Abafundi basengaqagela izimpendulo eqoqweni elincane, ngakho ungalokothi usebenzise lokhu emsebenzini onikezwa amamaki. Izimpendulo ezilondoloziwe zibonakala njengamachashazi kusihleli; thayipha impendulo entsha ukuze uthathe indawo yeyodwa."
       }
     ]
   }

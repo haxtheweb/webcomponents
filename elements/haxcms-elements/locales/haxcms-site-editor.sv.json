@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Författarens e-post",
   "inPlaceFieldAuthorSocialLink": "Länk till sociala medier",
   "inPlaceFieldAuthorSocialLink2": "Andra länk till sociala medier",
-  "inPlaceFieldPageTags": "Sidans taggar"
+  "inPlaceFieldPageTags": "Sidans taggar",
+  "revisionRestoredLatest": "Återställd. Den är nu den senaste versionen; den som ersattes finns kvar i Sidhistorik.",
+  "pageLocked": "Sidan låst",
+  "pageUnlocked": "Sidan upplåst",
+  "pagePublished": "Sidan publicerad",
+  "pageUnpublished": "Sidan avpublicerad",
+  "pageHiddenInMenu": "Sidan dold i menyn",
+  "pageShownInMenu": "Sidan visas i menyn",
+  "pageDetailsSaved": "Siddetaljer sparade",
+  "siteDetailsSaved": "Webbplatsdetaljer sparade",
+  "discardKeptEdits": "Kasta ändringar",
+  "keepKeptEdits": "Behåll dem",
+  "discardKeptEditsTitle": "Kasta osparade ändringar?",
+  "discardKeptEditsMessage": "Ändringarna som den här webbläsaren sparade för {title} tas bort. Den sparade sidan förblir som den är.",
+  "keptEditsDiscarded": "De osparade ändringarna i {title} har kastats",
+  "pageNotSaved": "Sidan sparades inte: servern kunde inte spara den. Dina ändringar finns kvar i den här webbläsaren.",
+  "pageNotSavedReason": "Sidan sparades inte: {reason} Dina ändringar finns kvar i den här webbläsaren."
 }

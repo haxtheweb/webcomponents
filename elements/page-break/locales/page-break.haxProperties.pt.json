@@ -45,7 +45,7 @@
       },
       {
         "property": "tags",
-        "title": "Tags",
+        "title": "Etiquetas",
         "description": "Lista de tags separadas por vírgula."
       },
       {
@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Pai",
         "description": "Caminho da página pai."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Enquadramento do banner",
+        "description": "Como a mídia se posiciona no banner do tema em cada tamanho de tela, nos temas que a exibem como banner."
       }
     ],
     "developer": [

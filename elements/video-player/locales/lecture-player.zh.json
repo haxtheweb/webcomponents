@@ -1,5 +1,10 @@
 {
   "missingTitle": "缺少标题",
   "closeLecturePlayer": "关闭讲座播放器",
-  "openLecturePlayer": "打开讲座播放器"
+  "openLecturePlayer": "打开讲座播放器",
+  "smallVideoSize": "小视频尺寸",
+  "normalVideoSize": "正常视频尺寸",
+  "largeVideoSize": "大视频尺寸",
+  "previousSlide": "上一张幻灯片",
+  "nextSlide": "下一张幻灯片"
 }

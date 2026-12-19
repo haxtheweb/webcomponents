@@ -34,5 +34,6 @@
   "complete": "Kuqediwe",
   "editorTools": "Amathuluzi omhleli",
   "showTracked": "Bonisa okulandelelwayo",
-  "showTrackedDetail": "Imaka yonke ibhulokhi ekhasini: lokho okubalwa enqubekweni, lokho okuthumela idatha nalokho okungamenyezelwanga muntu. Kubonwa kuphela abantu abangahlela leli sayithi."
+  "showTrackedDetail": "Imaka yonke ibhulokhi ekhasini: lokho okubalwa enqubekweni, lokho okuthumela idatha nalokho okungamenyezelwanga muntu. Kubonwa kuphela abantu abangahlela leli sayithi.",
+  "savedOnThisDeviceOnly": "Kulondolozwe kule divayisi kuphela. Akekho omunye ongakubona ngaphandle uma leli sayithi likuthumela endaweni yokugcina amarekhodi okufunda."
 }

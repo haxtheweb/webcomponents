@@ -57,5 +57,7 @@
   "noTitledMedia": "이 페이지들에 동영상이나 임베드가 없습니다.",
   "titleMissing": "없음",
   "titleGeneric": "일반적",
-  "titleOk": "문제 없음"
+  "titleOk": "문제 없음",
+  "filesList": "사이트의 파일 목록",
+  "inFilesList": "사이트의 파일 목록에 있음"
 }

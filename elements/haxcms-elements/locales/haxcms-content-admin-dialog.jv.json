@@ -55,6 +55,8 @@
   "actions": "Tumindak",
   "viewRevisions": "Deleng révisi",
   "viewPageRevisions": "Deleng revisi kaca",
+  "pageHistory": "Riwayat kaca",
+  "pageHistoryOf": "Riwayat kaca: {title}",
   "contentPagination": "Paginasi isi",
   "replaceSummary": "Nganyari {pageCount} {pageUnit} kanthi {replacementCount} {replacementUnit}.",
   "pageUnit": "kaca",
@@ -151,5 +153,7 @@
   "unpublish": "Batalaké terbitan",
   "unpublishedPages": "Terbitan {count} kaca wis dibatalaké.",
   "unpublishing": "Mbatalaké terbitan {done} saka {count}…",
-  "viewRevisionsOf": "Deleng révisi {title}"
+  "viewRevisionsOf": "Deleng révisi {title}",
+  "deleteOneToTrash": "“{title}” mlebu Tong Sampah. Sampéyan bisa mbalèkaké saka Setelan Situs, Isi, Tong Sampah sajroné 30 dina.",
+  "deleteManyToTrash": "{count} kaca sing dipilih mlebu Tong Sampah. Sampéyan bisa mbalèkaké saka Setelan Situs, Isi, Tong Sampah sajroné 30 dina."
 }

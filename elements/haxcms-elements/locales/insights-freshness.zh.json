@@ -80,8 +80,12 @@
   "historyFailedOne": "无法读取 1 个页面的历史记录。",
   "viewRevisions": "查看修订版本",
   "viewRevisionsOf": "查看 {title} 的修订版本",
+  "pageHistory": "页面历史",
+  "pageHistoryOf": "页面历史：{title}",
   "morePages": "另外 {n} 个",
   "remindersTitle": "提醒",
   "remindersText": "为 {days} 天内未改动的页面设置提醒。",
-  "remindersTextYear": "为一年内未改动的页面设置提醒。"
+  "remindersTextYear": "为一年内未改动的页面设置提醒。",
+  "timelineDatesHint": "根据每个页面的创建时间和最后修改时间",
+  "noDatedChanges": "尚无带日期的更改"
 }

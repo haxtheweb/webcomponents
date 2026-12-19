@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Atrakinti paslėptas funkcijas",
   "showTerribleThemes": "Rodyti siaubingas temas",
   "showHiddenTemplates": "Rodyti paslėptus šablonus",
+  "cheatCodes": "Slapti kodai (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Atrakinkite linksmus priedus. Arba bet kur įveskite aukštyn aukštyn žemyn žemyn kairėn dešinėn kairėn dešinėn B A, net kai atverta paieška.",
+  "cheatCodesUnlocked": "🎮 Slapti kodai atrakinti! Naujų programų ieškokite paieškoje ir komandose.",
+  "failedToUnlockCheatCodes": "🎮 Nepavyko atrakinti slaptų kodų",
   "goToSite": "Eiti į svetainę",
   "systemSettings": "Sistemos nustatymai",
   "gettingStartedTour": "Pradžios turas",
@@ -174,5 +178,15 @@
   "you": "Jūs",
   "yours": "Jūsų organizacija",
   "pluginsPanel": "Papildiniai",
-  "suppliersPanel": "Tiekėjai"
+  "suppliersPanel": "Tiekėjai",
+  "gogglesSuggestTemplate": "Bendruomenė: pasiūlykite šabloną",
+  "gogglesSuggestTemplateAbout": "Užsidėkite akinius su Vėliavos lęšiu, spustelėkite fragmentą, kurį norėtumėte panaudoti dar kartą, ir parašykite, kam jis skirtas. Pateikus atidaroma GitHub problema su jo HTML ir ekrano kopija, kad jis taptų šablonu, kurį gali įterpti bet kas.",
+  "activeTheme": "Aktyvi",
+  "selectedTheme": "Pasirinkta",
+  "activeAndSelected": "Dabar aktyvi ir pasirinkta",
+  "activeNow": "Dabar aktyvi",
+  "selectedOnSave": "Pasirinkta, bus pritaikyta išsaugojus",
+  "nothingAtAddressBefore": "Nėra svetainės ar puslapio adresu",
+  "nothingAtAddressAfter": ". Gal adresas įvestas klaidingai arba svetainė archyvuota. Jūsų svetainės pateiktos žemiau.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

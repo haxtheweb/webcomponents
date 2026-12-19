@@ -9,5 +9,10 @@
   "loadingAddingUser": "Ana ƙara mai amfani...",
   "grantAccessTo": "Ba da dama ga:",
   "networkErrorTryAgain": "Kuskuren hanyar sadarwa ya faru. Da fatan za a sake gwadawa.",
-  "characterWillAppear": "Hali zai bayyana idan ka shigar da sunan mai amfani"
+  "characterWillAppear": "Hali zai bayyana idan ka shigar da sunan mai amfani",
+  "enterAUsername": "Shigar da sunan mai amfani na mutumin da za a ƙara.",
+  "whoHasAccess": "Wanda ke da dama",
+  "siteOwner": "{name} (mai shi)",
+  "onlyOwnerHasAccess": "Mai shi kaɗai ke da dama ya zuwa yanzu.",
+  "loadingWhoHasAccess": "Ana loda waɗanda ke da dama..."
 }

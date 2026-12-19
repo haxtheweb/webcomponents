@@ -18,7 +18,7 @@
           "": "-- tune --",
           "content": "Naverok",
           "assessment": "Nirxandin",
-          "quiz": "Quiz",
+          "quiz": "Pirsname",
           "submission": "Şandin",
           "lesson": "Ders",
           "module": "Modûl",
@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Dêûbav",
         "description": "Rêya rûpela dêûbav."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Çarçoveya bannerê",
+        "description": "Medya di bannera temayê de li her mezinahiya ekranê çawa cih digire, di temayên ku wê wekî banner nîşan didin de."
       }
     ],
     "developer": [

@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Bạn có chắc muốn {operation} {siteName}?",
   "siteOperationSuccessful": "{operation} {siteName} thành công!",
-  "siteOperationFailed": "{operation} {siteName} thất bại"
+  "siteOperationFailed": "{operation} {siteName} thất bại",
+  "downloadPreparing": "Đang chuẩn bị {siteName} để tải xuống"
 }

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mail auteur",
   "inPlaceFieldAuthorSocialLink": "Sociale link",
   "inPlaceFieldAuthorSocialLink2": "Tweede sociale link",
-  "inPlaceFieldPageTags": "Paginatags"
+  "inPlaceFieldPageTags": "Paginatags",
+  "revisionRestoredLatest": "Hersteld. Het is nu de nieuwste versie; de vervangen versie blijft in Paginageschiedenis.",
+  "pageLocked": "Pagina vergrendeld",
+  "pageUnlocked": "Pagina ontgrendeld",
+  "pagePublished": "Pagina gepubliceerd",
+  "pageUnpublished": "Pagina niet meer gepubliceerd",
+  "pageHiddenInMenu": "Pagina verborgen in het menu",
+  "pageShownInMenu": "Pagina getoond in het menu",
+  "pageDetailsSaved": "Paginagegevens opgeslagen",
+  "siteDetailsSaved": "Sitegegevens opgeslagen",
+  "discardKeptEdits": "Bewerkingen verwerpen",
+  "keepKeptEdits": "Behouden",
+  "discardKeptEditsTitle": "Niet-opgeslagen bewerkingen verwerpen?",
+  "discardKeptEditsMessage": "De bewerkingen die deze browser voor {title} heeft bewaard, worden verwijderd. De opgeslagen pagina blijft zoals hij is.",
+  "keptEditsDiscarded": "Niet-opgeslagen bewerkingen aan {title} verworpen",
+  "pageNotSaved": "Deze pagina is niet opgeslagen: de server kon hem niet opslaan. Je bewerkingen worden in deze browser bewaard.",
+  "pageNotSavedReason": "Deze pagina is niet opgeslagen: {reason} Je bewerkingen worden in deze browser bewaard."
 }

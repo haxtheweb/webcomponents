@@ -35,6 +35,8 @@
   "morePages": "+{count} în plus",
   "onePageHome": "O singură pagină Acasă goală, pregătită pentru conținutul tău",
   "pagesCount": "{count} pagini",
+  "blocksCount": "{count} blocuri",
+  "blockCount": "1 bloc",
   "pagesLabel": "Pagini de pornire",
   "palettes": "{count} palete de culori",
   "previewTheme": "Previzualizează această temă",

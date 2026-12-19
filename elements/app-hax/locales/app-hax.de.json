@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Versteckte Funktionen freischalten",
   "showTerribleThemes": "Schreckliche Themes anzeigen",
   "showHiddenTemplates": "Versteckte Vorlagen anzeigen",
+  "cheatCodes": "Cheatcodes (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Schalte alberne Extras frei. Oder tippe überall hoch hoch runter runter links rechts links rechts B A, auch bei geöffneter Suche.",
+  "cheatCodesUnlocked": "🎮 Cheatcodes freigeschaltet! Sieh in „Suche und Befehle“ nach neuen Programmen.",
+  "failedToUnlockCheatCodes": "🎮 Cheatcodes konnten nicht freigeschaltet werden",
   "goToSite": "Zur Website",
   "systemSettings": "Systemeinstellungen",
   "gettingStartedTour": "Einführungstour",
@@ -174,5 +178,15 @@
   "you": "Sie",
   "yours": "Ihre Organisation",
   "pluginsPanel": "Plugins",
-  "suppliersPanel": "Anbieter"
+  "suppliersPanel": "Anbieter",
+  "gogglesSuggestTemplate": "Community: Vorlage vorschlagen",
+  "gogglesSuggestTemplateAbout": "Setze die Brille mit „Markieren“ auf, klicke auf das Element, das du wiederverwenden möchtest, und sag, wofür es gedacht ist. „Absenden“ öffnet ein GitHub-Issue mit dem HTML und einem Screenshot, damit daraus eine Vorlage werden kann, die alle einfügen können.",
+  "activeTheme": "Aktiv",
+  "selectedTheme": "Ausgewählt",
+  "activeAndSelected": "Jetzt aktiv und ausgewählt",
+  "activeNow": "Jetzt aktiv",
+  "selectedOnSave": "Ausgewählt, gilt nach dem Speichern",
+  "nothingAtAddressBefore": "Es gibt keine Website oder Seite unter",
+  "nothingAtAddressAfter": ". Möglicherweise ist die Adresse falsch geschrieben oder die Website wurde archiviert. Deine Websites findest du unten.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

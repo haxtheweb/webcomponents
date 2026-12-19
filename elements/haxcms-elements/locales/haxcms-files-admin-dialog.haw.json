@@ -151,5 +151,11 @@
   "sortName": "Inoa",
   "sortNewest": "Ka hou loa ma mua",
   "sortOldest": "Ka kahiko loa ma mua",
-  "uploading": "Ke hoʻouka nei…"
+  "uploading": "Ke hoʻouka nei…",
+  "renameFileTitle": "Kapa hou i ka waihona",
+  "uploadTypesAccepted": "ʻAe kēia kahua i: {types}.",
+  "uploadTypesSetting": "Hoʻonohonoho ʻia nā ʻano waihona i ʻae ʻia ma Nā hoʻonohonoho ʻōnaehana, Pāpaho, Nā ʻano waihona i ʻae ʻia.",
+  "scaleSkippedOne": "ʻAʻohe mea i hoʻoliʻiliʻi ʻia: he {size} a liʻiliʻi aʻe paha ke kiʻi",
+  "scaleSkippedMany": "ʻAʻohe mea i hoʻoliʻiliʻi ʻia: he {size} a liʻiliʻi aʻe paha nā kiʻi he {count}",
+  "scaleSkippedSome": "{count} he {size} a liʻiliʻi aʻe paha, waiho ʻia e like me ma mua"
 }

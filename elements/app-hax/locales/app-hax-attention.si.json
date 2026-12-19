@@ -17,5 +17,14 @@
   "hiddenForAWeek": "සතියකට සඟවා ඇත",
   "dismissed": "ඉවත ලන ලදී",
   "undo": "අහෝසි කරන්න",
-  "open": "විවෘත කරන්න"
+  "open": "විවෘත කරන්න",
+  "jobSiteDownload": "අඩවියක් බාගනිමින්",
+  "jobStepCollect": "අඩවිය සූදානම් කරමින්",
+  "jobStepZip": "අඩවිය zip කරමින්",
+  "jobSiteDownloadReady": "{name} සූදානම්",
+  "jobDownloadIt": "බාගන්න",
+  "jobSiteDownloadFailed": "අඩවිය බාගැනීම නැවතුණි",
+  "jobProgress": "{title}: ප්‍රගතිය",
+  "nothingShownHidden": "ඔබේ අවධානය අවශ්‍ය කිසිවක් නැත ({count} සඟවා ඇත)",
+  "onlyNews": "ඔබේ අවධානය අවශ්‍ය කිසිවක් නැත. අලුත් දේ තුළ නව: {count}"
 }

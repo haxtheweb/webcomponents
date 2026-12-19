@@ -11,5 +11,9 @@
   "withdrawDetail": "Ĉiu servo denove demandas unue: videoj, mapoj kaj aliaj enkorpigaĵoj denove demandas antaŭ ol ŝargiĝi.",
   "withdrawAll": "Nuligi ĉiujn elektojn",
   "privacyWithdrawn": "Privatecaj elektoj nuligitaj. Ĉiu servo denove demandos.",
-  "settingsCleared": "Konservitaj agordoj forigitaj. HAX revenis al sia komenca stato en ĉi tiu retumilo."
+  "settingsCleared": "Konservitaj agordoj forigitaj. HAX revenis al sia komenca stato en ĉi tiu retumilo.",
+  "discardCharacterTitle": "Ĉu forĵeti la ŝanĝojn de via rolulo?",
+  "discardCharacterMessage": "Via rolulo havas nekonservitajn ŝanĝojn. Fermi nun lasas ĝin kia ĝi estis.",
+  "discardChanges": "Forĵeti ŝanĝojn",
+  "keepEditing": "Daŭrigi redakti"
 }

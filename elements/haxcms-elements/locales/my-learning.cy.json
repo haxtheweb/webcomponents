@@ -145,5 +145,6 @@
   "zoom": "Chwyddo",
   "zoomFit": "Ffitio'r map cyfan",
   "zoomIn": "Chwyddo i mewn",
-  "zoomOut": "Chwyddo allan"
+  "zoomOut": "Chwyddo allan",
+  "savedOnThisDeviceOnly": "Wedi'i gadw ar y ddyfais hon yn unig. All neb arall ei weld oni bai fod y wefan hon yn ei anfon i storfa cofnodion dysgu."
 }

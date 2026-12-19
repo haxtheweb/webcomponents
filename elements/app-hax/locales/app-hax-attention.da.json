@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Skjult i en uge",
   "dismissed": "Afvist",
   "undo": "Fortryd",
-  "open": "Åbn"
+  "open": "Åbn",
+  "jobSiteDownload": "Downloader et websted",
+  "jobStepCollect": "Gør webstedet klar",
+  "jobStepZip": "Pakker webstedet som zip",
+  "jobSiteDownloadReady": "{name} er klar",
+  "jobDownloadIt": "Download det",
+  "jobSiteDownloadFailed": "Download af webstedet stoppede",
+  "jobProgress": "{title}: fremskridt",
+  "nothingShownHidden": "Intet kræver din opmærksomhed ({count} skjult)",
+  "onlyNews": "Intet kræver din opmærksomhed. Nyt i Nyheder: {count}"
 }

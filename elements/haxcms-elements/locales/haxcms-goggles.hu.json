@@ -213,5 +213,8 @@
   "downloadReplay": "Visszajátszás letöltése",
   "swappedCount": "Helyőrzőkre cserélt privát fájlok: {count}",
   "pathLabel": "Útvonal",
-  "githubAccount": "A jelentések a GitHubra kerülnek; GitHub-fiók szükséges."
+  "githubAccount": "A jelentések a GitHubra kerülnek; GitHub-fiók szükséges.",
+  "suggestTemplate": "Legyen belőle sablon",
+  "whatTemplateFor": "Mire való, és mikor használná valaki?",
+  "templateMarkupNote": "Az issue tartalmazza ennek a résznek a HTML-jét, így olyan sablon lehet belőle, amelyet bárki beszúrhat. Hagyjon ki minden személyes adatot."
 }

@@ -16,5 +16,8 @@
   "minutesAgo": "{n} minuke i hala",
   "scanFailed": "ʻAʻole i pau ka nānā ʻana.",
   "tryAgain": "Hoʻāʻo hou",
-  "noScreen": "ʻAʻole loaʻa kēia pākū i kēia manawa."
+  "noScreen": "ʻAʻole loaʻa kēia pākū i kēia manawa.",
+  "scannedKept": "Ua kālailai ʻia nā ʻaoʻao he {pages} ma kāu polokalamu kele {when}. ʻAʻole mālama ʻia kēia hōʻike; mālama kāu kāleka kahua i kona hōʻoia ʻaoʻao.",
+  "scannedOneKept": "Ua kālailai ʻia 1 ʻaoʻao ma kāu polokalamu kele {when}. ʻAʻole mālama ʻia kēia hōʻike; mālama kāu kāleka kahua i kona hōʻoia ʻaoʻao.",
+  "pageCheckTotals": "Hōʻoia ʻaoʻao o kēia mau ʻaoʻao, i helu ʻia e kāu kāleka kahua: {fix} e hoʻoponopono, {check} e nānā"
 }

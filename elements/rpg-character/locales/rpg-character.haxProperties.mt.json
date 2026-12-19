@@ -51,7 +51,7 @@
           "goggles": "Nuċċalijiet tas-sigurtà",
           "chef": "Kappell tal-kok",
           "straw": "Kappell tal-għazel",
-          "beret": "Beret",
+          "beret": "Beritta",
           "mail": "Kappell tal-postman",
           "pilot": "Kappell tal-pilota",
           "astronaut": "Elmu spazjali",
@@ -130,7 +130,7 @@
           "ghost": "Fantażma",
           "pumpkin": "Qargħa ħamra",
           "zombie": "Żombi",
-          "santa": "Santa",
+          "santa": "Santa Klaws",
           "elf": "Elf",
           "reindeer": "Ren",
           "snowman": "Raġel tas-silġ",
@@ -335,7 +335,7 @@
         "description": "Skates jew skateboard.",
         "options": {
           "none": "Xejn",
-          "skates": "Skates",
+          "skates": "Skejts",
           "skateboard": "Skateboard",
           "hoverboard": "Hoverboard"
         }

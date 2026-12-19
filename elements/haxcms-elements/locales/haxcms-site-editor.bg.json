@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Имейл на автора",
   "inPlaceFieldAuthorSocialLink": "Връзка към социална мрежа",
   "inPlaceFieldAuthorSocialLink2": "Втора връзка към социална мрежа",
-  "inPlaceFieldPageTags": "Етикети на страницата"
+  "inPlaceFieldPageTags": "Етикети на страницата",
+  "revisionRestoredLatest": "Възстановено. Сега това е най-новата версия; заменената остава в Историята на страницата.",
+  "pageLocked": "Страницата е заключена",
+  "pageUnlocked": "Страницата е отключена",
+  "pagePublished": "Страницата е публикувана",
+  "pageUnpublished": "Публикуването на страницата е отменено",
+  "pageHiddenInMenu": "Страницата е скрита от менюто",
+  "pageShownInMenu": "Страницата е показана в менюто",
+  "pageDetailsSaved": "Данните на страницата са запазени",
+  "siteDetailsSaved": "Данните на сайта са запазени",
+  "discardKeptEdits": "Отхвърляне на редакциите",
+  "keepKeptEdits": "Запазване",
+  "discardKeptEditsTitle": "Отхвърляне на незапазените редакции?",
+  "discardKeptEditsMessage": "Редакциите, които този браузър е запазил за {title}, ще бъдат премахнати. Запазената страница остава непроменена.",
+  "keptEditsDiscarded": "Незапазените редакции на {title} са отхвърлени",
+  "pageNotSaved": "Тази страница не е запазена: сървърът не можа да я запази. Редакциите ви се пазят в този браузър.",
+  "pageNotSavedReason": "Тази страница не е запазена: {reason} Редакциите ви се пазят в този браузър."
 }

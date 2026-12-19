@@ -1,7 +1,7 @@
 {
   "downloadingPdfPleaseWait": "PDF-ka waa la soo dejinayaa, fadlan sug...",
   "downloadPdf": "Soo dejiso PDF",
-  "csvURL": "CSV URL",
+  "csvURL": "URL-ka CSV",
   "points": "Dhibcaha",
   "criteria": "Shuruudaha",
   "description": "Sharaxaad",
@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Halkan ku dheji JSON sax ah",
   "loadingFilePleaseWait": "Faylka waa la soo rarayaa, fadlan sug...",
   "fileSystem": "Nidaamka faylasha",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Barta URL (JSON)",
   "jsonDataBlob": "Xog JSON ah",
   "additionalCriteriaFeedback": "Jawaab-celin dheeraad ah oo {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "Ardayda: {students} · Hawlaha: {assignments}",
   "gridInstructions": "Furayaasha fallaadhaha ayaa u dhaqaaqa u dhexeeya darajooyinka, Enter wuxuu furaa darajaynta",
   "totalScore": "Wadarta dhibcaha",
-  "lockTotalScore": "Quful wadarta dhibcaha"
+  "lockTotalScore": "Quful wadarta dhibcaha",
+  "tagPicked": "{tag} waa la doortay. Dooro unug rubric ah, ama ku riix Enter goobtiisa, si aad ugu darto.",
+  "tagPlaced": "{tag} waxaa lagu daray {cell}.",
+  "tagUnpicked": "{tag} waa la dhigay.",
+  "tagsHelp": "U jiid summad unug rubric ah, ama dooro summadda kadibna unugga."
 }

@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Gepatro",
         "description": "Vojo de la gepatra paĝo."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kadrigo de la kapbildo",
+        "description": "Kiel la aŭdvidaĵo sidas en la kapbildo de la etoso je ĉiu ekrangrando, en etosoj kiuj montras ĝin kiel kapbildon."
       }
     ],
     "developer": [

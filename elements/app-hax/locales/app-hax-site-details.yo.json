@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ṣé o dájú pé o fẹ́ {operation} {siteName}?",
   "siteOperationSuccessful": "{operation} {siteName} ti ṣàṣeyọrí!",
-  "siteOperationFailed": "{operation} {siteName} kùnà"
+  "siteOperationFailed": "{operation} {siteName} kùnà",
+  "downloadPreparing": "À ń pèsè {siteName} fún ìgbàsílẹ̀"
 }

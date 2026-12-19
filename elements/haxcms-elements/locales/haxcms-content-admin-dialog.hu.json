@@ -55,6 +55,8 @@
   "actions": "Műveletek",
   "viewRevisions": "Változatok megtekintése",
   "viewPageRevisions": "Oldalváltozatok megtekintése",
+  "pageHistory": "Oldalelőzmények",
+  "pageHistoryOf": "Oldalelőzmények: {title}",
   "contentPagination": "Tartalom lapozása",
   "replaceSummary": "{pageCount} {pageUnit} frissítve, {replacementCount} {replacementUnit} történt.",
   "pageUnit": "oldal",
@@ -151,5 +153,7 @@
   "unpublish": "Közzététel visszavonása",
   "unpublishedPages": "{count} oldal közzététele visszavonva.",
   "unpublishing": "Közzététel visszavonása: {done} / {count}…",
-  "viewRevisionsOf": "{title} változatainak megtekintése"
+  "viewRevisionsOf": "{title} változatainak megtekintése",
+  "deleteOneToTrash": "„{title}” a Kukába kerül. 30 napig visszaállíthatja a Webhelybeállítások, Tartalom, Kuka alatt.",
+  "deleteManyToTrash": "{count} kijelölt oldal a Kukába kerül. 30 napig visszaállíthatja őket a Webhelybeállítások, Tartalom, Kuka alatt."
 }

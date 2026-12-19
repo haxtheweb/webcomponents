@@ -35,6 +35,8 @@
   "morePages": "另外 {count} 个",
   "onePageHome": "一个空白首页，等你添加内容",
   "pagesCount": "{count} 个页面",
+  "blocksCount": "{count} 个区块",
+  "blockCount": "1 个区块",
   "pagesLabel": "起始页面",
   "palettes": "{count} 种配色方案",
   "previewTheme": "预览此主题",

@@ -27,5 +27,10 @@
   "themePreview": "Mövzu önizləməsi",
   "save": "Saxla",
   "accentNone": "Heç biri",
-  "changed": "dəyişib"
+  "changed": "dəyişib",
+  "themeSettings": "{name} parametrləri",
+  "themeSettingsUnnamed": "Mövzu parametrləri",
+  "themeSettingsDescription": "Bu mövzunun təklif etdiyi seçimlər. Hər mövzu özününkünü saxlayır, buna görə mövzunu dəyişib geri qayıtdıqda onlar qalır.",
+  "themeSettingsNotSaved": "Mövzu parametrləri yadda saxlanmadı: {message}",
+  "paletteColorsDescription": "Bütün mövzunun istifadə etdiyi rənglər"
 }

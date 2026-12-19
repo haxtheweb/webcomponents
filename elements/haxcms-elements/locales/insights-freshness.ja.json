@@ -80,8 +80,12 @@
   "historyFailedOne": "1 ページの履歴を読み込めませんでした。",
   "viewRevisions": "リビジョンを表示",
   "viewRevisionsOf": "{title} のリビジョンを表示",
+  "pageHistory": "ページ履歴",
+  "pageHistoryOf": "ページ履歴: {title}",
   "morePages": "ほか {n} 件",
   "remindersTitle": "リマインダー",
   "remindersText": "{days} 日間更新されていないページのリマインダー。",
-  "remindersTextYear": "1 年間更新されていないページのリマインダー。"
+  "remindersTextYear": "1 年間更新されていないページのリマインダー。",
+  "timelineDatesHint": "各ページの作成日時と最終更新日時から",
+  "noDatedChanges": "日付付きの変更はまだありません"
 }

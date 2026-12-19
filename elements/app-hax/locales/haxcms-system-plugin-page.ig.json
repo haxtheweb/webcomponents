@@ -25,6 +25,7 @@
   "showing": "{from}–{to} n'ime {total}",
   "perPage": "Kwa ibe",
   "selectRow": "Họrọ ahịrị {n}",
+  "rowNumber": "ahịrị {n}",
   "selectAll": "Họrọ ihe niile na ibe a",
   "selectedCount": "Ahọrọla {n}",
   "format": "Usoro",

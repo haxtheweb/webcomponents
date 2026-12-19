@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Rejtett funkciók feloldása",
   "showTerribleThemes": "Borzalmas témák megjelenítése",
   "showHiddenTemplates": "Rejtett sablonok megjelenítése",
+  "cheatCodes": "Csalókódok (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Oldjon fel vicces extrákat. Vagy írja be bárhol: fel fel le le balra jobbra balra jobbra B A, akár nyitott keresés mellett is.",
+  "cheatCodesUnlocked": "🎮 Csalókódok feloldva! Nézze meg a keresést és a parancsokat új programokért.",
+  "failedToUnlockCheatCodes": "🎮 Nem sikerült feloldani a csalókódokat",
   "goToSite": "Ugrás a webhelyre",
   "systemSettings": "Rendszerbeállítások",
   "gettingStartedTour": "Bevezető bemutató",
@@ -174,5 +178,15 @@
   "you": "Ön",
   "yours": "Az Ön szervezete",
   "pluginsPanel": "Bővítmények",
-  "suppliersPanel": "Szállítók"
+  "suppliersPanel": "Szállítók",
+  "gogglesSuggestTemplate": "Közösség: Sablon javaslása",
+  "gogglesSuggestTemplateAbout": "Vegye fel a szemüveget a Jelölés lencsével, kattintson az újrahasznosítani kívánt részre, és írja le, mire való. A beküldés megnyit egy GitHub issue-t a HTML-jével és egy képernyőképpel, így olyan sablon lehet belőle, amelyet bárki beszúrhat.",
+  "activeTheme": "Aktív",
+  "selectedTheme": "Kiválasztva",
+  "activeAndSelected": "Most aktív és kiválasztva",
+  "activeNow": "Most aktív",
+  "selectedOnSave": "Kiválasztva, mentéskor lép életbe",
+  "nothingAtAddressBefore": "Nincs webhely vagy oldal ezen a címen:",
+  "nothingAtAddressAfter": ". Lehet, hogy elírta, vagy a webhely archiválva van. A webhelyei alább láthatók.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

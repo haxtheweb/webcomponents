@@ -102,5 +102,10 @@
   "saveDescriptions": "설명 저장",
   "noDescriptions": "이 페이지들에 애니메이션 GIF나 긴 설명이 없습니다.",
   "descMissing": "없음",
-  "descSet": "설정됨"
+  "descSet": "설정됨",
+  "wcag22Title": "WCAG 2.2 AA 검사",
+  "wcagChecksHint": "저장된 페이지와 사이트 설정 검사",
+  "wcag22Caption": "WCAG 2.2 AA 성공 기준",
+  "fileMissing": "파일 없음",
+  "fileMissingReason": "이 주소에서 이미지 파일을 찾을 수 없습니다. 파일에서 업로드하거나 페이지의 주소를 수정하세요."
 }

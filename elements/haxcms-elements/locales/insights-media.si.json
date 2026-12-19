@@ -57,5 +57,7 @@
   "noTitledMedia": "මෙම පිටුවල වීඩියෝ හෝ කාවැද්දීම් නැත.",
   "titleMissing": "අස්ථානගත",
   "titleGeneric": "සාමාන්‍ය",
-  "titleOk": "හොඳයි වගේ"
+  "titleOk": "හොඳයි වගේ",
+  "filesList": "අඩවියේ ගොනු ලැයිස්තුව",
+  "inFilesList": "අඩවියේ ගොනු ලැයිස්තුවේ"
 }

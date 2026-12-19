@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Overordnet",
         "description": "Stien til den overordnede siden."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerutsnitt",
+        "description": "Hvordan mediet plasseres i temaets banner ved hver skjermstørrelse, i temaer som viser det som banner."
       }
     ],
     "developer": [

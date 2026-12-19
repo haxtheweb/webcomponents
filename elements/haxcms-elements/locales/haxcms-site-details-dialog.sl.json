@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "To onemogočite, če naj uporabniki vedno takoj vidijo najnovejši izhod strežnika.",
   "forceBrowserUpgrade": "Vsili nadgradnjo brskalnika",
   "forceBrowserUpgradeDescription": "Pred nalaganjem spletnega mesta zahtevaj sodobne (evergreen) brskalnike.",
+  "pageCache": "Predpomnilnik strani za obiskovalce",
+  "pageCacheDescription": "Obiskovalcem streži strani iz shranjene kopije vsake strani. Izklopite za spletno mesto, katerega strani se morajo ob vsakem obisku izrisati na novo.",
   "unableToLoadSiteDetails": "Podrobnosti spletnega mesta ni mogoče naložiti.",
   "noSiteDetails": "Ni razpoložljivih podrobnosti spletnega mesta.",
   "save": "Shrani",

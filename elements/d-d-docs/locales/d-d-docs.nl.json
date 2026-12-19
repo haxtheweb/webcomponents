@@ -9,7 +9,7 @@
   "cssVariableLabelTitleCase": "CSS-variabele:",
   "availableBorders": "Beschikbare randen",
   "availableBreakpoints": "Beschikbare breakpoints",
-  "breakpoint": "Breakpoint",
+  "breakpoint": "Breekpunt",
   "size": "Grootte",
   "breakpointSizesNote": "Formaten zijn benoemd naar breedte, niet naar apparaat, zodat dezelfde schaal de viewport (thema's) of de eigen breedte van een element (grid-plate) beschrijft. CSS-variabelen kunnen niet in media queries worden gebruikt, dus importeer de getallen:",
   "readableFromJsViaCssVariables": "Leesbaar vanuit JS via css-variabelen:",

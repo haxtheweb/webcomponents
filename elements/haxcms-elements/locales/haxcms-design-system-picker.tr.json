@@ -1,0 +1,11 @@
+{
+  "designSystem": "Tasarım sistemi",
+  "defaultChoice": "{name} (varsayılan)",
+  "themeDefaultChoice": "{name} (tema varsayılanı)",
+  "by": "{maker}",
+  "official": "Resmi sistem",
+  "haxOriginal": "HAX yapımı",
+  "haxHomage": "HAX saygı duruşu",
+  "seenIn": "{places} içinde görüldü",
+  "site": "{name} sitesi"
+}

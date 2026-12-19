@@ -1,0 +1,11 @@
+{
+  "designSystem": "Córas dearaidh",
+  "defaultChoice": "{name} (réamhshocrú)",
+  "themeDefaultChoice": "{name} (réamhshocrú an téama)",
+  "by": "{maker}",
+  "official": "Córas oifigiúil",
+  "haxOriginal": "Déanta ag HAX",
+  "haxHomage": "Ómós HAX",
+  "seenIn": "Le feiceáil in {places}",
+  "site": "Suíomh {name}"
+}

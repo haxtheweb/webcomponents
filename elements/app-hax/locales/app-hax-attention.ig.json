@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Ezoro ya otu izu",
   "dismissed": "Ewepụrụ ya",
   "undo": "Gbanwee azụ",
-  "open": "Mepee"
+  "open": "Mepee",
+  "jobSiteDownload": "Na-ebudata saịtị",
+  "jobStepCollect": "Na-akwado saịtị ahụ",
+  "jobStepZip": "Na-akpakọ saịtị ahụ",
+  "jobSiteDownloadReady": "{name} adịla njikere",
+  "jobDownloadIt": "Budata ya",
+  "jobSiteDownloadFailed": "Mbudata saịtị ahụ kwụsịrị",
+  "jobProgress": "{title}: ọganihu",
+  "nothingShownHidden": "Ọ dịghị ihe chọrọ nlebara anya gị (ezoro {count})",
+  "onlyNews": "Ọ dịghị ihe chọrọ nlebara anya gị. Ọhụrụ n'Ihe ọhụrụ: {count}"
 }

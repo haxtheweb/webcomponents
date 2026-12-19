@@ -11,5 +11,9 @@
   "withdrawDetail": "Ọrụ ọ bụla ga-alaghachi ịjụ ajụjụ mbụ: vidiyo, maapụ na ihe ndị ọzọ etinyere ga-ajụ ọzọ tupu ha ebunye.",
   "withdrawAll": "Wepụ nhọrọ niile",
   "privacyWithdrawn": "Ewepụla nhọrọ nzuzo. Ọrụ ọ bụla ga-ajụ ọzọ.",
-  "settingsCleared": "Ehichapụla ntọala echekwara. HAX alaghachila ka ọ na-amalite na ihe nchọgharị a."
+  "settingsCleared": "Ehichapụla ntọala echekwara. HAX alaghachila ka ọ na-amalite na ihe nchọgharị a.",
+  "discardCharacterTitle": "Tụfuo mgbanwe agwa gị?",
+  "discardCharacterMessage": "Agwa gị nwere mgbanwe echekwaghị. Imechi ugbu a ga-ahapụ ya ka ọ dị na mbụ.",
+  "discardChanges": "Tụfuo mgbanwe",
+  "keepEditing": "Gaa n'ihu na-edezi"
 }

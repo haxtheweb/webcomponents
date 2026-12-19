@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "De Link fir den Download."
+      },
+      {
+        "property": "label",
+        "title": "Etikett",
+        "description": "Wat dëse Fichier fir d'Lieser ass, iwwer dem Titel gewisen (Lektüre, Syllabus, Handout). Loosst et eidel, fir Aarbechtsblat ze weisen."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Fichiersgréisst",
+        "description": "D'Gréisst vum Fichier a Bytes, no sengem Typ gewisen."
       }
     ]
   }

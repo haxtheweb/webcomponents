@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Бір аптаға жасырылды",
   "dismissed": "Жабылды",
   "undo": "Болдырмау",
-  "open": "Ашу"
+  "open": "Ашу",
+  "jobSiteDownload": "Сайт жүктеп алынуда",
+  "jobStepCollect": "Сайт дайындалуда",
+  "jobStepZip": "Сайт zip-ке бумалануда",
+  "jobSiteDownloadReady": "{name} дайын",
+  "jobDownloadIt": "Жүктеп алу",
+  "jobSiteDownloadFailed": "Сайтты жүктеп алу тоқтады",
+  "jobProgress": "{title}: барысы",
+  "nothingShownHidden": "Назар аударуды қажет ететін ештеңе жоқ ({count} жасырылған)",
+  "onlyNews": "Назар аударуды қажет ететін ештеңе жоқ. «Не жаңа» бөліміндегі жаңалар: {count}"
 }

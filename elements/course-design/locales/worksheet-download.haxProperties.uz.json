@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Havola",
         "description": "Yuklab olish havolasi."
+      },
+      {
+        "property": "label",
+        "title": "Yorliq",
+        "description": "Bu fayl oʻquvchilar uchun nima ekanligi, sarlavha ustida koʻrsatiladi (Oʻqish, Oʻquv dasturi, Tarqatma). Ish varagʻi koʻrsatilishi uchun boʻsh qoldiring."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Fayl hajmi",
+        "description": "Faylning baytlardagi hajmi, uning turidan keyin koʻrsatiladi."
       }
     ]
   }

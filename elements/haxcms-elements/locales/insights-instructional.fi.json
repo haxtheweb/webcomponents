@@ -61,5 +61,6 @@
   "thresholds": "Kynnysarvot",
   "thresholdsTitle": "Kynnysarvot ovat toistaiseksi kiinteitä.",
   "thresholdsInUse": "Tekstimuurissa on yli {perHeading} kappaletta otsikkoa kohden; pitkässä sivussa on vähintään {longPage} kappaletta; ohuessa sivussa on alle {thinWords} sanaa.",
-  "thresholdsBody": "Niitä voi myöhemmin säätää sivustokohtaisesti."
+  "thresholdsBody": "Niitä voi myöhemmin säätää sivustokohtaisesti.",
+  "noWeeks": "Mitään osiota ei ole nimetty viikoiksi."
 }

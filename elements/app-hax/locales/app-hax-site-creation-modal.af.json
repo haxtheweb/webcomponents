@@ -35,6 +35,8 @@
   "morePages": "+{count} meer",
   "onePageHome": "Een leë tuisblad, gereed vir jou inhoud",
   "pagesCount": "{count} bladsye",
+  "blocksCount": "{count} blokke",
+  "blockCount": "1 blok",
   "pagesLabel": "Beginbladsye",
   "palettes": "{count} kleurpalette",
   "previewTheme": "Voorskou van hierdie tema",

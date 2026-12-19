@@ -18,7 +18,7 @@
           "": "-- wala --",
           "content": "Nilalaman",
           "assessment": "Pagtatasa",
-          "quiz": "Quiz",
+          "quiz": "Pagsusulit",
           "submission": "Pagpapasa",
           "lesson": "Aralin",
           "module": "Module",
@@ -86,7 +86,7 @@
       },
       {
         "property": "slug",
-        "title": "Path",
+        "title": "Daan",
         "description": "URL slug para sa pahinang ito."
       },
       {
@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Parent",
         "description": "Path ng parent na pahina."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Pag-frame ng banner",
+        "description": "Kung paano nakapuwesto ang media sa banner ng tema sa bawat laki ng screen, sa mga temang nagpapakita nito bilang banner."
       }
     ],
     "developer": [

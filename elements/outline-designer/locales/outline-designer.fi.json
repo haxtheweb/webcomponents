@@ -107,6 +107,8 @@
   "lockedPage": "{title} lukittu",
   "markedPage": "{title} poistetaan tallennettaessa",
   "markedPages": "{count} sivua poistetaan tallennettaessa",
+  "markedPageKeepsSubpage": "{title} poistetaan tallennettaessa. Sen alasivu säilyy ja siirtyy tason ylemmäs",
+  "markedPageKeepsSubpages": "{title} poistetaan tallennettaessa. Sen {count} alasivua säilyvät ja siirtyvät tason ylemmäs",
   "moveCancelled": "Siirto peruttu",
   "movePage": "Siirrä {title}",
   "movedDown": "{title} siirretty alas",

@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Lumpuhkan ini jika pengguna sepatutnya sentiasa melihat output pelayan terkini dengan serta-merta.",
   "forceBrowserUpgrade": "Paksa naik taraf pelayar",
   "forceBrowserUpgradeDescription": "Perlukan pelayar evergreen sebelum memuatkan pengalaman laman.",
+  "pageCache": "Cache halaman untuk pelawat",
+  "pageCacheDescription": "Sajikan halaman kepada pelawat daripada salinan tersimpan setiap halaman. Matikan untuk laman yang halamannya mesti dipaparkan baharu pada setiap lawatan.",
   "unableToLoadSiteDetails": "Tidak dapat memuatkan butiran laman.",
   "noSiteDetails": "Tiada butiran laman tersedia.",
   "save": "Simpan",

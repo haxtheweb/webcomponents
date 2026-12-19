@@ -17,5 +17,14 @@
   "hiddenForAWeek": "已经隐脱一个礼拜",
   "dismissed": "已经关脱",
   "undo": "撤销",
-  "open": "打开"
+  "open": "打开",
+  "jobSiteDownload": "辣下载网站",
+  "jobStepCollect": "辣准备网站",
+  "jobStepZip": "辣打包网站",
+  "jobSiteDownloadReady": "{name} 准备好了",
+  "jobDownloadIt": "下载",
+  "jobSiteDownloadFailed": "网站下载停脱了",
+  "jobProgress": "{title}：进度",
+  "nothingShownHidden": "呒没啥要侬关心个（{count} 只隐藏了）",
+  "onlyNews": "呒没啥要侬关心个。新功能里有新个：{count}"
 }

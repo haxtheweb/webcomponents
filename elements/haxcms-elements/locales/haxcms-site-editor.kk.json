@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Автордың электрондық поштасы",
   "inPlaceFieldAuthorSocialLink": "Әлеуметтік желі сілтемесі",
   "inPlaceFieldAuthorSocialLink2": "Екінші әлеуметтік желі сілтемесі",
-  "inPlaceFieldPageTags": "Бет тегтері"
+  "inPlaceFieldPageTags": "Бет тегтері",
+  "revisionRestoredLatest": "Қалпына келтірілді. Енді бұл ең соңғы нұсқа; ол ауыстырған нұсқа Бет тарихында қалады.",
+  "pageLocked": "Бет құлыпталды",
+  "pageUnlocked": "Бет құлпы ашылды",
+  "pagePublished": "Бет жарияланды",
+  "pageUnpublished": "Бет жариялаудан алынды",
+  "pageHiddenInMenu": "Бет мәзірден жасырылды",
+  "pageShownInMenu": "Бет мәзірде көрсетілді",
+  "pageDetailsSaved": "Бет мәліметтері сақталды",
+  "siteDetailsSaved": "Сайт мәліметтері сақталды",
+  "discardKeptEdits": "Өңдеулерді алып тастау",
+  "keepKeptEdits": "Сақтап қалу",
+  "discardKeptEditsTitle": "Сақталмаған өңдеулер алынып тасталсын ба?",
+  "discardKeptEditsMessage": "Бұл браузер {title} үшін сақтаған өңдеулер жойылады. Сақталған бет өзгеріссіз қалады.",
+  "keptEditsDiscarded": "{title} бетіндегі сақталмаған өңдеулер алынып тасталды",
+  "pageNotSaved": "Бұл бет сақталмады: сервер оны сақтай алмады. Өңдеулеріңіз осы браузерде сақталды.",
+  "pageNotSavedReason": "Бұл бет сақталмады: {reason} Өңдеулеріңіз осы браузерде сақталды."
 }

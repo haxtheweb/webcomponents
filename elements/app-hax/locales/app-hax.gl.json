@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Desbloquear funcións ocultas",
   "showTerribleThemes": "Mostrar temas terribles",
   "showHiddenTemplates": "Mostrar modelos ocultos",
+  "cheatCodes": "Trucos (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Desbloquea extras divertidos. Ou escribe arriba arriba abaixo abaixo esquerda dereita esquerda dereita B A en calquera lugar, mesmo coa busca aberta.",
+  "cheatCodesUnlocked": "🎮 Trucos desbloqueados! Mira a busca e os comandos para ver novos programas.",
+  "failedToUnlockCheatCodes": "🎮 Non se puideron desbloquear os trucos",
   "goToSite": "Ir ao sitio",
   "systemSettings": "Configuración do sistema",
   "gettingStartedTour": "Percorrido de iniciación",
@@ -174,5 +178,15 @@
   "you": "Ti",
   "yours": "A túa organización",
   "pluginsPanel": "Complementos",
-  "suppliersPanel": "Provedores"
+  "suppliersPanel": "Provedores",
+  "gogglesSuggestTemplate": "Comunidade: suxire un modelo",
+  "gogglesSuggestTemplateAbout": "Ponte as lentes con Marcar, fai clic na peza que queiras reutilizar e di para que serve. Enviar abre unha incidencia en GitHub co seu HTML e unha captura de pantalla, para que poida converterse nun modelo que calquera poida inserir.",
+  "activeTheme": "Activo",
+  "selectedTheme": "Seleccionado",
+  "activeAndSelected": "Activo agora e seleccionado",
+  "activeNow": "Activo agora",
+  "selectedOnSave": "Seleccionado, aplícase ao gardar",
+  "nothingAtAddressBefore": "Non hai ningún sitio nin páxina en",
+  "nothingAtAddressAfter": ". Pode estar mal escrito, ou o sitio pode estar arquivado. Os teus sitios están debaixo.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

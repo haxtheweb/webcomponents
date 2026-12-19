@@ -27,5 +27,10 @@
   "themePreview": "Theme-Vorschau",
   "save": "Speichern",
   "accentNone": "Keine",
-  "changed": "geändert"
+  "changed": "geändert",
+  "themeSettings": "Einstellungen für {name}",
+  "themeSettingsUnnamed": "Theme-Einstellungen",
+  "themeSettingsDescription": "Optionen, die dieses Theme bietet. Jedes Theme behält seine eigenen, sodass sie beim Wechseln und Zurückwechseln erhalten bleiben.",
+  "themeSettingsNotSaved": "Theme-Einstellungen wurden nicht gespeichert: {message}",
+  "paletteColorsDescription": "Die Farben, die das gesamte Theme verwendet"
 }

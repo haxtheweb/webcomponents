@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Umzali",
         "description": "Indlela yekhasi elingumzali."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Ukuhlela isibhengezo",
+        "description": "Ukuthi imidiya ihlala kanjani esibhengezweni setimu kusayizi ngamunye wesikrini, kumatimu ayibonisa njengesibhengezo."
       }
     ],
     "developer": [

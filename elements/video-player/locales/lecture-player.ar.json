@@ -1,5 +1,10 @@
 {
   "missingTitle": "العنوان مفقود",
   "closeLecturePlayer": "إغلاق مشغل المحاضرات",
-  "openLecturePlayer": "فتح مشغل المحاضرات"
+  "openLecturePlayer": "فتح مشغل المحاضرات",
+  "smallVideoSize": "حجم فيديو صغير",
+  "normalVideoSize": "حجم فيديو عادي",
+  "largeVideoSize": "حجم فيديو كبير",
+  "previousSlide": "الشريحة السابقة",
+  "nextSlide": "الشريحة التالية"
 }

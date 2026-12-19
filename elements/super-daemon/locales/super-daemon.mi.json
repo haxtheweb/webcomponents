@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} o te {total} hua",
   "runResult": "Whakahaere i tētahi hua",
   "sayPickResult": "tuarua",
-  "voiceNeedsConsent": "Kāore e taea e tēnei pūtirotiro te mōhio ki te reo kōrero i tō pūrere."
+  "voiceNeedsConsent": "Kāore e taea e tēnei pūtirotiro te mōhio ki te reo kōrero i tō pūrere.",
+  "pathSite": "Pae",
+  "pathEditor": "Kaiwhakatika",
+  "pathSettings": "Tautuhinga",
+  "pathYou": "Koe",
+  "pathGettingStarted": "Tīmatanga"
 }

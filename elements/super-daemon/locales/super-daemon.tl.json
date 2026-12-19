@@ -97,10 +97,15 @@
   "typeSlashOrToSwitch": "I-type ang / o > para lumipat",
   "site": "Site",
   "editor": "Editor",
-  "cheatCodes": "Cheat codes",
+  "cheatCodes": "Mga cheat code",
   "openFullMerlin": "Buksan ang buong Merlin",
   "resultsOfTotal": "{count} sa {total} resulta",
   "runResult": "Magpatakbo ng resulta",
   "sayPickResult": "ikalawa",
-  "voiceNeedsConsent": "Hindi maintindihan ng browser na ito ang pananalita sa iyong device."
+  "voiceNeedsConsent": "Hindi maintindihan ng browser na ito ang pananalita sa iyong device.",
+  "pathSite": "Site",
+  "pathEditor": "Editor",
+  "pathSettings": "Mga Setting",
+  "pathYou": "Ikaw",
+  "pathGettingStarted": "Pagsisimula"
 }

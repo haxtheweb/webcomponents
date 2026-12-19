@@ -14,6 +14,18 @@
         "property": "link",
         "title": "リンク",
         "description": "ダウンロードのリンク。"
+      },
+      {
+        "property": "label",
+        "title": "ラベル",
+        "description": "読者にとってこのファイルが何かを示し、タイトルの上に表示します (読み物、シラバス、配布資料)。空欄の場合はワークシートと表示します。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "ファイルサイズ",
+        "description": "ファイルのサイズ (バイト)。種類の後に表示されます。"
       }
     ]
   }

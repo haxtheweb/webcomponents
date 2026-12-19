@@ -60,5 +60,6 @@
   "changed": "loli",
   "featureOff": "{label} pio",
   "featureOn": "{label} ā",
-  "featuresOnCount": "{on} o {total} ā"
+  "featuresOnCount": "{on} o {total} ā",
+  "cancel": "Kāpae"
 }

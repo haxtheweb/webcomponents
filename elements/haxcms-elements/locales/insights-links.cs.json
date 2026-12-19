@@ -100,5 +100,6 @@
   "problemsCaption": "Externí odkazy, které vyžadují pozornost",
   "result": "Výsledek",
   "noProblems": "Všechny zkontrolované externí odkazy odpověděly.",
-  "noOutsideToCheck": "Žádné externí odkazy ke kontrole."
+  "noOutsideToCheck": "Žádné externí odkazy ke kontrole.",
+  "linkFindingsHint": "Podle odkazů na každé stránce a adres stránek webu"
 }

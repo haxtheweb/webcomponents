@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "लेखक का ईमेल",
   "inPlaceFieldAuthorSocialLink": "सोशल लिंक",
   "inPlaceFieldAuthorSocialLink2": "दूसरा सोशल लिंक",
-  "inPlaceFieldPageTags": "पेज टैग"
+  "inPlaceFieldPageTags": "पेज टैग",
+  "revisionRestoredLatest": "पुनर्स्थापित किया गया। अब यह नवीनतम संस्करण है; जिसे इसने बदला वह पेज इतिहास में रहता है।",
+  "pageLocked": "पेज लॉक किया गया",
+  "pageUnlocked": "पेज अनलॉक किया गया",
+  "pagePublished": "पेज प्रकाशित किया गया",
+  "pageUnpublished": "पेज अप्रकाशित किया गया",
+  "pageHiddenInMenu": "पेज मेनू से छिपाया गया",
+  "pageShownInMenu": "पेज मेनू में दिखाया गया",
+  "pageDetailsSaved": "पेज विवरण सहेजे गए",
+  "siteDetailsSaved": "साइट विवरण सहेजे गए",
+  "discardKeptEdits": "संपादन रद्द करें",
+  "keepKeptEdits": "इन्हें रखें",
+  "discardKeptEditsTitle": "बिना सहेजे संपादन रद्द करें?",
+  "discardKeptEditsMessage": "इस ब्राउज़र द्वारा {title} के लिए रखे गए संपादन हटा दिए जाएँगे। सहेजा गया पेज जैसा है वैसा ही रहेगा।",
+  "keptEditsDiscarded": "{title} के बिना सहेजे संपादन रद्द किए गए",
+  "pageNotSaved": "यह पेज सहेजा नहीं गया: सर्वर इसे सहेज नहीं सका। आपके संपादन इस ब्राउज़र में रखे गए हैं।",
+  "pageNotSavedReason": "यह पेज सहेजा नहीं गया: {reason} आपके संपादन इस ब्राउज़र में रखे गए हैं।"
 }

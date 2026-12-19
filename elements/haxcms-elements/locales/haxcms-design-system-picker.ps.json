@@ -1,0 +1,11 @@
+{
+  "designSystem": "د ډیزاین سیسټم",
+  "defaultChoice": "{name} (ډیفالټ)",
+  "themeDefaultChoice": "{name} (د تیم ډیفالټ)",
+  "by": "{maker}",
+  "official": "رسمي سیسټم",
+  "haxOriginal": "د HAX لخوا جوړ شوی",
+  "haxHomage": "د HAX درناوی",
+  "seenIn": "په {places} کې لیدل شوی",
+  "site": "د {name} سایټ"
+}

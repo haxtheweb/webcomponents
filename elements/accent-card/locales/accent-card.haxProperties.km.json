@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "ការតម្រៀបរូបភាព",
         "description": "ការតម្រឹមផ្ដេករូបភាព",
         "options": {
           "left": "ឆ្វេង",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "ការតម្រៀបរូបភាពបញ្ឈរ",
         "description": "ការតម្រឹមបញ្ឈររូបភាព",
         "options": {
           "top": "ខាងលើ",

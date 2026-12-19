@@ -34,5 +34,6 @@
   "complete": "Liðugt",
   "editorTools": "Ritilsamboð",
   "showTracked": "Vís, hvat verður sporað",
-  "showTrackedDetail": "Merkir hvønn blokk á síðuni: hvat telur við í framgongdini, hvat sendir dátur og hvat eingin hevur kunngjørt. Bert fólk, sum kunnu rætta hesa heimasíðuna, síggja hetta."
+  "showTrackedDetail": "Merkir hvønn blokk á síðuni: hvat telur við í framgongdini, hvat sendir dátur og hvat eingin hevur kunngjørt. Bert fólk, sum kunnu rætta hesa heimasíðuna, síggja hetta.",
+  "savedOnThisDeviceOnly": "Bert goymt á hesi eind. Eingin annar kann síggja tað, uttan so at henda heimasíðan sendir tað til eina lærudátugoymslu."
 }

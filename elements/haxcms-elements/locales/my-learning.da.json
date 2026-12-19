@@ -145,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Tilpas hele kortet",
   "zoomIn": "Zoom ind",
-  "zoomOut": "Zoom ud"
+  "zoomOut": "Zoom ud",
+  "savedOnThisDeviceOnly": "Kun gemt på denne enhed. Ingen andre kan se det, medmindre webstedet sender det til et learning record store."
 }

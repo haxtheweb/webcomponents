@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName}: {siteName}?",
   "siteOperationConfirmMessage": "Kas soovid kindlasti alustada toimingut „{operation}” saidil {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} õnnestus!",
-  "siteOperationFailed": "{siteName}: {operation} ebaõnnestus"
+  "siteOperationFailed": "{siteName}: {operation} ebaõnnestus",
+  "downloadPreparing": "Saidi {siteName} ettevalmistamine allalaadimiseks"
 }

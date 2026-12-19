@@ -80,7 +80,7 @@
   "stateBroken": "Kua pakaru",
   "stateCheck": "Arowhaitia ā-ringa",
   "stateRedirected": "Kua anga kē",
-  "stateOk": "OK",
+  "stateOk": "Āe",
   "stateSkipped": "Kāore i arowhaitia",
   "reasonHttp": "HTTP {status}",
   "reasonRefused": "I whakakāhore i tētahi arowhai aunoa (HTTP {status})",
@@ -100,5 +100,6 @@
   "problemsCaption": "Ngā hononga ā-waho me aro atu",
   "result": "Hua",
   "noProblems": "I whakautu ia hononga ā-waho kua arowhaitia.",
-  "noOutsideToCheck": "Kāore he hononga ā-waho hei arowhai."
+  "noOutsideToCheck": "Kāore he hononga ā-waho hei arowhai.",
+  "linkFindingsHint": "Mai i ngā hononga i ia whārangi me ngā wāhitau o ngā whārangi o te pae"
 }

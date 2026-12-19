@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Comença plegat",
         "description": "Quan és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Amaga les respostes a la pàgina",
+        "description": "Només per a pràctica. Desa cada resposta com a hash perquè no aparegui al codi font de la pàgina. Els aprenents encara poden endevinar respostes d'un conjunt petit, així que no ho feu servir mai per a treballs avaluats. Les respostes desades es mostren com a punts a l'editor; escriviu una resposta nova per substituir-ne una."
       }
     ]
   }

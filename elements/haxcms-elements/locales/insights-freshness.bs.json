@@ -80,8 +80,12 @@
   "historyFailedOne": "Historiju nije bilo moguće pročitati za 1 stranicu.",
   "viewRevisions": "Prikaži revizije",
   "viewRevisionsOf": "Prikaži revizije: {title}",
+  "pageHistory": "Historija stranice",
+  "pageHistoryOf": "Historija stranice: {title}",
   "morePages": "+još {n}",
   "remindersTitle": "Podsjetnici",
   "remindersText": "Podsjetnici za stranice koje nisu dirane {days} dana.",
-  "remindersTextYear": "Podsjetnici za stranice koje nisu dirane godinu dana."
+  "remindersTextYear": "Podsjetnici za stranice koje nisu dirane godinu dana.",
+  "timelineDatesHint": "Prema tome kada je svaka stranica napravljena i posljednji put izmijenjena",
+  "noDatedChanges": "Još nema datiranih izmjena"
 }

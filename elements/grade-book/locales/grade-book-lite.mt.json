@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Waħħal JSON validu hawn",
   "loadingFilePleaseWait": "Qed jittella' l-fajl, jekk jogħġbok stenna...",
   "fileSystem": "Sistema tal-fajls",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Endpoint URL (JSON)",
   "jsonDataBlob": "Blob tad-data JSON",
   "additionalCriteriaFeedback": "Feedback addizzjonali dwar {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "Studenti: {students} · Kompiti: {assignments}",
   "gridInstructions": "Il-ċwievet tal-vleġeġ jiċċaqalqu bejn il-gradi, Enter jiftaħ il-gradar",
   "totalScore": "Skor totali",
-  "lockTotalScore": "Illokkja l-iskor totali"
+  "lockTotalScore": "Illokkja l-iskor totali",
+  "tagPicked": "{tag} magħżul. Agħżel ċellola tar-rubrika, jew agħfas Enter fil-qasam tagħha, biex iżżidu.",
+  "tagPlaced": "{tag} miżjud ma' {cell}.",
+  "tagUnpicked": "{tag} tneħħa.",
+  "tagsHelp": "Kaxkar tikketta fuq ċellola tar-rubrika, jew agħżel it-tikketta u mbagħad iċ-ċellola."
 }

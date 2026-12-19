@@ -64,5 +64,9 @@
   "rosterCaption": "Õpilased: {students} · Ülesanded: {assignments}",
   "gridInstructions": "Nooleklahvid liiguvad hinnete vahel, Enter avab hindamise",
   "totalScore": "Koguhinne",
-  "lockTotalScore": "Lukusta koguhinne"
+  "lockTotalScore": "Lukusta koguhinne",
+  "tagPicked": "{tag} valitud. Selle lisamiseks vali hindamismaatriksi lahter või vajuta selle väljal Enter.",
+  "tagPlaced": "{tag} lisatud lahtrisse {cell}.",
+  "tagUnpicked": "{tag} maha pandud.",
+  "tagsHelp": "Lohista silt hindamismaatriksi lahtrisse või vali silt ja seejärel lahter."
 }

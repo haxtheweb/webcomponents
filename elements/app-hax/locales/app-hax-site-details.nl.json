@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Weet je zeker dat je {siteName} wilt {operation}?",
   "siteOperationSuccessful": "{siteName} {operation} gelukt!",
-  "siteOperationFailed": "{siteName} {operation} mislukt"
+  "siteOperationFailed": "{siteName} {operation} mislukt",
+  "downloadPreparing": "{siteName} wordt klaargemaakt om te downloaden"
 }

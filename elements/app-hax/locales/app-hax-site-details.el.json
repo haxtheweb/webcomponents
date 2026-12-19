@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName};",
   "siteOperationConfirmMessage": "Είστε βέβαιοι ότι θέλετε {operation} του {siteName};",
   "siteOperationSuccessful": "{siteName}: επιτυχής {operation}!",
-  "siteOperationFailed": "{siteName}: αποτυχία ({operation})"
+  "siteOperationFailed": "{siteName}: αποτυχία ({operation})",
+  "downloadPreparing": "Προετοιμασία του {siteName} για λήψη"
 }

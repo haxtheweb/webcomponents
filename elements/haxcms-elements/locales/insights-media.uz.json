@@ -57,5 +57,7 @@
   "noTitledMedia": "Bu sahifalarda videolar yoki joylashtirmalar yoʻq.",
   "titleMissing": "Yoʻq",
   "titleGeneric": "Umumiy",
-  "titleOk": "Joyida"
+  "titleOk": "Joyida",
+  "filesList": "Saytning fayllar roʻyxati",
+  "inFilesList": "Saytning fayllar roʻyxatida"
 }

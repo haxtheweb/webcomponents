@@ -79,7 +79,7 @@
         "title": "Crossorigin",
         "description": "Vísir, um CORS skal nýtast.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "dulnevnt",
           "use-credentials": "use-credentials"
         }
       },

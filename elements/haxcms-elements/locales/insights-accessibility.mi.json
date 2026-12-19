@@ -55,7 +55,7 @@
   "altCaption": "Ngā whakaahua me ō rātou alt text",
   "preview": "Arokite",
   "imageAndPage": "Whakaahua me te whārangi",
-  "altText": "Alt text",
+  "altText": "Kupu alt",
   "status": "Tūnga",
   "actions": "Ngā mahi",
   "altFor": "Alt text mō {file} i {page}",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Tiakina ngā whakaahuatanga",
   "noDescriptions": "Kāore he GIF hākoritanga, he whakaahuatanga roa rānei i ēnei whārangi.",
   "descMissing": "Kei te ngaro",
-  "descSet": "Kua tautuhia"
+  "descSet": "Kua tautuhia",
+  "wcag22Title": "Ngā arowhai WCAG 2.2 AA",
+  "wcagChecksHint": "Ngā arowhai o ngā whārangi kua tiakina me ngā tautuhinga pae",
+  "wcag22Caption": "Ngā paearu angitu WCAG 2.2 AA",
+  "fileMissing": "Kua ngaro te kōnae",
+  "fileMissingReason": "Kāore i kitea te kōnae atahanga i tēnei wāhitau. Tukuake ki Ngā kōnae, whakatikaina rānei te wāhitau i te whārangi."
 }

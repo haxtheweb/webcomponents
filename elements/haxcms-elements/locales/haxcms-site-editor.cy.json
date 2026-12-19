@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-bost yr awdur",
   "inPlaceFieldAuthorSocialLink": "Dolen gymdeithasol",
   "inPlaceFieldAuthorSocialLink2": "Ail ddolen gymdeithasol",
-  "inPlaceFieldPageTags": "Tagiau'r dudalen"
+  "inPlaceFieldPageTags": "Tagiau'r dudalen",
+  "revisionRestoredLatest": "Wedi'i adfer. Dyma'r fersiwn ddiweddaraf nawr; mae'r un a ddisodlwyd yn aros yn Hanes y dudalen.",
+  "pageLocked": "Tudalen wedi'i chloi",
+  "pageUnlocked": "Tudalen wedi'i datgloi",
+  "pagePublished": "Tudalen wedi'i chyhoeddi",
+  "pageUnpublished": "Tudalen wedi'i dadgyhoeddi",
+  "pageHiddenInMenu": "Tudalen wedi'i chuddio o'r ddewislen",
+  "pageShownInMenu": "Tudalen yn cael ei dangos yn y ddewislen",
+  "pageDetailsSaved": "Manylion y dudalen wedi'u cadw",
+  "siteDetailsSaved": "Manylion y wefan wedi'u cadw",
+  "discardKeptEdits": "Taflu golygiadau",
+  "keepKeptEdits": "Eu cadw",
+  "discardKeptEditsTitle": "Taflu golygiadau heb eu cadw?",
+  "discardKeptEditsMessage": "Bydd y golygiadau a gadwodd y porwr hwn ar gyfer {title} yn cael eu tynnu. Mae'r dudalen a gadwyd yn aros fel y mae.",
+  "keptEditsDiscarded": "Wedi taflu'r golygiadau heb eu cadw i {title}",
+  "pageNotSaved": "Ni chadwyd y dudalen hon: doedd y gweinydd ddim yn gallu ei chadw. Mae eich golygiadau'n cael eu cadw yn y porwr hwn.",
+  "pageNotSavedReason": "Ni chadwyd y dudalen hon: {reason} Mae eich golygiadau'n cael eu cadw yn y porwr hwn."
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Historiken för 1 sida kunde inte läsas.",
   "viewRevisions": "Visa versioner",
   "viewRevisionsOf": "Visa versioner av {title}",
+  "pageHistory": "Sidhistorik",
+  "pageHistoryOf": "Sidhistorik: {title}",
   "morePages": "+{n} till",
   "remindersTitle": "Påminnelser",
   "remindersText": "Påminnelser för sidor som inte rörts på {days} dagar.",
-  "remindersTextYear": "Påminnelser för sidor som inte rörts på ett år."
+  "remindersTextYear": "Påminnelser för sidor som inte rörts på ett år.",
+  "timelineDatesHint": "Utifrån när varje sida skapades och senast ändrades",
+  "noDatedChanges": "Inga daterade ändringar än"
 }

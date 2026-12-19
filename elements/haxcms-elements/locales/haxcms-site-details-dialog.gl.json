@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Desactiva isto se os usuarios deben ver sempre a saída máis recente do servidor de inmediato.",
   "forceBrowserUpgrade": "Forzar a actualización do navegador",
   "forceBrowserUpgradeDescription": "Requirir navegadores actualizados antes de cargar a experiencia do sitio.",
+  "pageCache": "Caché de páxinas para visitantes",
+  "pageCacheDescription": "Servir aos visitantes as páxinas desde unha copia almacenada de cada unha. Desactívao nun sitio cuxas páxinas deban xerarse de novo en cada visita.",
   "unableToLoadSiteDetails": "Non se puideron cargar os detalles do sitio.",
   "noSiteDetails": "Non hai detalles do sitio dispoñibles.",
   "save": "Gardar",

@@ -35,6 +35,8 @@
   "morePages": "+{count} aðrar",
   "onePageHome": "Ein tóm forsíða, klár til títt innihald",
   "pagesCount": "{count} síður",
+  "blocksCount": "{count} blokkar",
+  "blockCount": "1 blokkur",
   "pagesLabel": "Byrjanarsíður",
   "palettes": "{count} litaspjøld",
   "previewTheme": "Forskoða hetta tema",

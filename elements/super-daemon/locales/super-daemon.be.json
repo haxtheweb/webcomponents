@@ -57,7 +57,7 @@
   "voiceOrdinals": "нулявы|першы|другі|трэці|чацвёрты|пяты|шосты|сёмы|восьмы|дзевяты",
   "voicePickPrefixes": "нумар|варыянт|элемент|вынік|выбраць|абраць|той",
   "voicePickSuffix": "адзін",
-  "voiceNumberSoundalikes": "won=1|to=2|too=2|tu=2|tree=3|free=3|for=4|fore=4|ate=8",
+  "voiceNumberSoundalikes": "адзін=1|адна=1|адно=1|два=2|дзве=2|тры=3|чатыры=4|пяць=5|шэсць=6|сем=7|восем=8|дзевяць=9",
   "voiceNext": "далей|уніз|наступны",
   "voiceBack": "назад|папярэдні|уверх|вярнуцца",
   "voiceRun": "выканаць|ідзі|так|зрабі гэта|адкрыць|гэты",
@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} з {total} вынікаў",
   "runResult": "Выканаць вынік",
   "sayPickResult": "другі",
-  "voiceNeedsConsent": "Гэты браўзер не можа распазнаваць маўленне на вашай прыладзе."
+  "voiceNeedsConsent": "Гэты браўзер не можа распазнаваць маўленне на вашай прыладзе.",
+  "pathSite": "Сайт",
+  "pathEditor": "Рэдактар",
+  "pathSettings": "Налады",
+  "pathYou": "Вы",
+  "pathGettingStarted": "Пачатак работы"
 }

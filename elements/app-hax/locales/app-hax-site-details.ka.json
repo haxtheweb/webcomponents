@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName}: {siteName}?",
   "siteOperationConfirmMessage": "დარწმუნებული ხართ, რომ გსურთ {siteName}-ის {operation}?",
   "siteOperationSuccessful": "{siteName}: {operation} წარმატებით დასრულდა!",
-  "siteOperationFailed": "{siteName}: {operation} ვერ მოხერხდა"
+  "siteOperationFailed": "{siteName}: {operation} ვერ მოხერხდა",
+  "downloadPreparing": "{siteName} მზადდება ჩამოსატვირთად"
 }

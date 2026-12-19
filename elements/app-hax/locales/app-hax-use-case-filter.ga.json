@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Iompórtáil ábhar ó shuíomh HAXcms atá ann cheana",
   "haxcmsImportTooltip": "Iompórtáil HAXcms",
   "haxcmsImportPrompt": "URL an tsuímh HAXcms",
+  "haxcmsZipImportTitle": "Suíomh HAXcms",
+  "haxcmsZipImportDescription": "Iompórtáil suíomh a íoslódáladh ó HAX (.zip le site.json) isteach i suíomh HAX nua, lena théama, a chomhaid agus a shocruithe",
+  "haxcmsZipImportTooltip": "Iompórtáil zip suímh HAXcms",
+  "siteZipImportOff": "Ní ghlacann an freastalaí seo le zipeanna suímh. Is féidir lena oibreoir iompórtáil zip suímh a chasadh air.",
   "notionImportDescription": "Iompórtáil stór git a easpórtáladh ó Notion",
   "notionImportTooltip": "Iompórtáil Notion",
   "notionImportPrompt": "URL an stóir git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Plé",
   "importKindQuiz": "Tráthrialacha",
   "importKindLink": "Naisc",
-  "importKindFiles": "Comhaid"
+  "importKindFiles": "Comhaid",
+  "clearSearch": "Glan an cuardach",
+  "showAllKits": "Taispeáin gach Kit",
+  "archivedSitesHeading": "Suíomhanna cartlannaithe",
+  "homePageTitle": "Baile",
+  "homePageContent": "Cuir an leathanach seo in eagar chun tús a chur le do shuíomh HAX!",
+  "blankSiteDescriptionTheme": "An téama Clean One agus leathanach Baile bán amháin"
 }

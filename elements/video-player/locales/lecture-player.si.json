@@ -1,5 +1,10 @@
 {
   "missingTitle": "මාතෘකාව නොමැත",
   "closeLecturePlayer": "දේශන වාදකය වසන්න",
-  "openLecturePlayer": "දේශන වාදකය විවෘත කරන්න"
+  "openLecturePlayer": "දේශන වාදකය විවෘත කරන්න",
+  "smallVideoSize": "කුඩා වීඩියෝ ප්‍රමාණය",
+  "normalVideoSize": "සාමාන්‍ය වීඩියෝ ප්‍රමාණය",
+  "largeVideoSize": "විශාල වීඩියෝ ප්‍රමාණය",
+  "previousSlide": "පෙර ස්ලයිඩය",
+  "nextSlide": "ඊළඟ ස්ලයිඩය"
 }

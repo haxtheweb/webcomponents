@@ -1,0 +1,16 @@
+{
+  "map": "Kaart",
+  "download": "Kaartbestand downloaden",
+  "downloadEarth": "Downloaden voor Google Earth",
+  "noSource": "Er is geen kaartbestand ingesteld.",
+  "previewSoon": "De interactieve kaart is hier nog niet beschikbaar. Download het bestand om het in een kaartapp te openen.",
+  "loading": "Kaartbestand lezen…",
+  "unreadable": "Dit kaartbestand kon hier niet worden gelezen. Download het om het in een kaartapp te openen.",
+  "places": "Plaatsen op deze kaart",
+  "noPlaces": "Dit kaartbestand heeft geen plaatsen om te tonen.",
+  "point": "Punt",
+  "path": "Route",
+  "area": "Gebied",
+  "earthOnly": "Dit bestand bevat ook inhoud die alleen Google Earth kan tonen, zoals rondleidingen, 3D-modellen of tijdanimatie. Download het om alles te zien.",
+  "latLon": "{lat}, {lon}"
+}

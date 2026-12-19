@@ -9,5 +9,10 @@
   "loadingAddingUser": "ተጠቃሚ በማከል ላይ...",
   "grantAccessTo": "መዳረሻ ስጥ ለ:",
   "networkErrorTryAgain": "የአውታረ መረብ ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ።",
-  "characterWillAppear": "የተጠቃሚ ስም ሲያስገቡ ገጸ-ባህሪው ይታያል"
+  "characterWillAppear": "የተጠቃሚ ስም ሲያስገቡ ገጸ-ባህሪው ይታያል",
+  "enterAUsername": "የሚያክሉትን ሰው የተጠቃሚ ስም ያስገቡ።",
+  "whoHasAccess": "መዳረሻ ያለው ማን ነው",
+  "siteOwner": "{name} (ባለቤት)",
+  "onlyOwnerHasAccess": "እስካሁን መዳረሻ ያለው ባለቤቱ ብቻ ነው።",
+  "loadingWhoHasAccess": "መዳረሻ ያላቸው በመጫን ላይ..."
 }

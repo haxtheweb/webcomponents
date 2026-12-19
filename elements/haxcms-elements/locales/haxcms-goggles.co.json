@@ -213,5 +213,8 @@
   "downloadReplay": "Scaricà a riproduzzione",
   "swappedCount": "Schedarii privati rimpiazzati da sustituti: {count}",
   "pathLabel": "Chjassu",
-  "githubAccount": "I raporti vanu nant'à GitHub; vi ci vole un contu GitHub."
+  "githubAccount": "I raporti vanu nant'à GitHub; vi ci vole un contu GitHub.",
+  "suggestTemplate": "Fanne un mudellu",
+  "whatTemplateFor": "À chì serve, è quandu qualchissia l'aduprerebbe?",
+  "templateMarkupNote": "A issue porta l'HTML di stu pezzu, cusì pò diventà un mudellu chì ognunu pò inserisce. Lasciate fora tuttu ciò ch'hè privatu."
 }

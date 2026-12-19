@@ -107,6 +107,8 @@
   "lockedPage": "{title} kilidləndi",
   "markedPage": "{title} saxlama zamanı silinəcək",
   "markedPages": "{count} səhifə saxlama zamanı silinəcək",
+  "markedPageKeepsSubpage": "{title} yadda saxlandıqda silinəcək. Onun alt səhifəsi qalır və bir səviyyə yuxarı keçir",
+  "markedPageKeepsSubpages": "{title} yadda saxlandıqda silinəcək. Onun {count} alt səhifəsi qalır və bir səviyyə yuxarı keçir",
   "moveCancelled": "Köçürmə ləğv edildi",
   "movePage": "{title} köçür",
   "movedDown": "{title} aşağı köçürüldü",

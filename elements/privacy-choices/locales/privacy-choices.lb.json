@@ -1,5 +1,6 @@
 {
   "heading": "Servicer, déi dëse Site benotze kann",
+  "headingBrowser": "Servicer, déi HAX an dësem Browser benotze kann",
   "allowPrefix": "Erlaben:",
   "stateAllow": "Erlaabt",
   "stateDeny": "Net erlaabt",
@@ -7,6 +8,7 @@
   "withdrawAll": "All Wiel zréckzéien",
   "changedAllow": "Gespäichert: {service} ass erlaabt.",
   "changedDeny": "Gespäichert: {service} ass net erlaabt.",
+  "changedAsk": "Gespäichert: {service} freet fir d'éischt.",
   "withdrawn": "All Wiel zréckgezunn. All Service freet nach eng Kéier.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -107,6 +107,8 @@
   "lockedPage": "{title} op slot set",
   "markedPage": "{title} wurdt wiske by it bewarjen",
   "markedPages": "{count} siden wurde wiske by it bewarjen",
+  "markedPageKeepsSubpage": "{title} wurdt by it bewarjen wiske. De ûnderside bliuwt en giet in nivo omheech",
+  "markedPageKeepsSubpages": "{title} wurdt by it bewarjen wiske. De {count} ûndersiden bliuwe en gean in nivo omheech",
   "moveCancelled": "Ferpleatsen annulearre",
   "movePage": "{title} ferpleatse",
   "movedDown": "{title} omleech ferpleatst",

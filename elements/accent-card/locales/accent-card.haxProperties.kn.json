@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "ಚಿತ್ರ ಜೋಡಣೆ",
         "description": "ಚಿತ್ರದ ಅಡ್ಡ ಜೋಡಣೆ",
         "options": {
           "left": "ಎಡ",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "ಚಿತ್ರದ ಲಂಬ ಜೋಡಣೆ",
         "description": "ಚಿತ್ರದ ಲಂಬ ಜೋಡಣೆ",
         "options": {
           "top": "ಮೇಲೆ",

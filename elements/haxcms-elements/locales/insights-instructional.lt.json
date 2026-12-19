@@ -61,5 +61,6 @@
   "thresholds": "Ribos",
   "thresholdsTitle": "Kol kas ribos yra fiksuotos.",
   "thresholdsInUse": "Teksto siena – kai vienai antraštei tenka daugiau nei {perHeading} pastraipų; ilgas puslapis turi {longPage} ar daugiau pastraipų; menkas puslapis turi mažiau nei {thinWords} žodžių.",
-  "thresholdsBody": "Jas bus galima koreguoti kiekvienai svetainei."
+  "thresholdsBody": "Jas bus galima koreguoti kiekvienai svetainei.",
+  "noWeeks": "Nė vienas skyrius nepavadintas savaite."
 }

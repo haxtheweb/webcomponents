@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} ຈາກ {total} ຜົນລັບ",
   "runResult": "ແລ່ນຜົນລັບ",
   "sayPickResult": "ອັນທີສອງ",
-  "voiceNeedsConsent": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດເຂົ້າໃຈສຽງເວົ້າໃນອຸປະກອນຂອງທ່ານໄດ້."
+  "voiceNeedsConsent": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດເຂົ້າໃຈສຽງເວົ້າໃນອຸປະກອນຂອງທ່ານໄດ້.",
+  "pathSite": "ເວັບໄຊ",
+  "pathEditor": "ຕົວແກ້ໄຂ",
+  "pathSettings": "ການຕັ້ງຄ່າ",
+  "pathYou": "ທ່ານ",
+  "pathGettingStarted": "ເລີ່ມຕົ້ນ"
 }

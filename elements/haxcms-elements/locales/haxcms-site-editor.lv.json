@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Autora e-pasts",
   "inPlaceFieldAuthorSocialLink": "Sociālā tīkla saite",
   "inPlaceFieldAuthorSocialLink2": "Otrā sociālā tīkla saite",
-  "inPlaceFieldPageTags": "Lapas tagi"
+  "inPlaceFieldPageTags": "Lapas tagi",
+  "revisionRestoredLatest": "Atjaunots. Tagad tā ir jaunākā versija; aizstātā paliek lapas vēsturē.",
+  "pageLocked": "Lapa bloķēta",
+  "pageUnlocked": "Lapa atbloķēta",
+  "pagePublished": "Lapa publicēta",
+  "pageUnpublished": "Lapas publicēšana atcelta",
+  "pageHiddenInMenu": "Lapa paslēpta izvēlnē",
+  "pageShownInMenu": "Lapa parādīta izvēlnē",
+  "pageDetailsSaved": "Lapas informācija saglabāta",
+  "siteDetailsSaved": "Vietnes informācija saglabāta",
+  "discardKeptEdits": "Atmest labojumus",
+  "keepKeptEdits": "Paturēt",
+  "discardKeptEditsTitle": "Atmest nesaglabātos labojumus?",
+  "discardKeptEditsMessage": "Labojumi, ko šis pārlūks saglabāja lapai {title}, tiks noņemti. Saglabātā lapa paliek, kāda ir.",
+  "keptEditsDiscarded": "Atmesti nesaglabātie labojumi lapai {title}",
+  "pageNotSaved": "Šī lapa netika saglabāta: serveris to nevarēja saglabāt. Jūsu labojumi glabājas šajā pārlūkā.",
+  "pageNotSavedReason": "Šī lapa netika saglabāta: {reason} Jūsu labojumi glabājas šajā pārlūkā."
 }

@@ -213,5 +213,8 @@
   "downloadReplay": "Изтегляне на записа",
   "swappedCount": "Лични файлове, заменени с контейнери: {count}",
   "pathLabel": "Път",
-  "githubAccount": "Докладите отиват в GitHub; нужен ви е акаунт в GitHub."
+  "githubAccount": "Докладите отиват в GitHub; нужен ви е акаунт в GitHub.",
+  "suggestTemplate": "Превръщане в шаблон",
+  "whatTemplateFor": "За какво е и кога някой би го използвал?",
+  "templateMarkupNote": "Проблемът съдържа HTML на тази част, за да може тя да стане шаблон, който всеки да вмъква. Пропуснете всичко лично."
 }

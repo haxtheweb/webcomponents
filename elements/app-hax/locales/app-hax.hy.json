@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Բացել թաքնված հնարավորությունները",
   "showTerribleThemes": "Ցույց տալ սարսափելի թեմաները",
   "showHiddenTemplates": "Ցույց տալ թաքնված ձևանմուշները",
+  "cheatCodes": "Գաղտնի կոդեր (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Բացեք զվարճալի հավելումներ։ Կամ մուտքագրեք վեր վեր վար վար ձախ աջ ձախ աջ B A ցանկացած տեղում, նույնիսկ բաց որոնման ժամանակ։",
+  "cheatCodesUnlocked": "🎮 Գաղտնի կոդերը բացված են։ Նոր ծրագրերի համար նայեք որոնումն ու հրամանները։",
+  "failedToUnlockCheatCodes": "🎮 Չհաջողվեց բացել գաղտնի կոդերը",
   "goToSite": "Անցնել կայք",
   "systemSettings": "Համակարգի կարգավորումներ",
   "gettingStartedTour": "Ծանոթացման շրջայց",
@@ -174,5 +178,15 @@
   "you": "Դուք",
   "yours": "Ձեր կազմակերպությունը",
   "pluginsPanel": "Հավելումներ",
-  "suppliersPanel": "Մատակարարներ"
+  "suppliersPanel": "Մատակարարներ",
+  "gogglesSuggestTemplate": "Համայնք՝ առաջարկել ձևանմուշ",
+  "gogglesSuggestTemplateAbout": "Դրեք ակնոցները «Նշում» ոսպնյակով, սեղմեք այն մասի վրա, որը կցանկանայիք կրկին օգտագործել, և ասեք, թե ինչի համար է։ Ուղարկելը բացում է GitHub issue՝ դրա HTML-ով և էկրանի պատկերով, որպեսզի այն դառնա ձևանմուշ, որը յուրաքանչյուրը կարող է տեղադրել։",
+  "activeTheme": "Ակտիվ",
+  "selectedTheme": "Ընտրված",
+  "activeAndSelected": "Ակտիվ է և ընտրված",
+  "activeNow": "Ակտիվ է",
+  "selectedOnSave": "Ընտրված է, կկիրառվի պահպանելիս",
+  "nothingAtAddressBefore": "Կայք կամ էջ չկա այս հասցեով՝",
+  "nothingAtAddressAfter": "։ Հնարավոր է՝ սխալ է մուտքագրված, կամ կայքը արխիվացված է։ Ձեր կայքերը ներքևում են։",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

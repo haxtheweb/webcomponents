@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importo përmbajtje nga një sajt ekzistues HAXcms",
   "haxcmsImportTooltip": "Import HAXcms",
   "haxcmsImportPrompt": "URL-ja e sajtit HAXcms",
+  "haxcmsZipImportTitle": "Sajt HAXcms",
+  "haxcmsZipImportDescription": "Importoni një sajt të shkarkuar nga HAX (një .zip me site.json) në një sajt të ri HAX, me temën, skedarët dhe cilësimet e tij",
+  "haxcmsZipImportTooltip": "Importim i zip-it të sajtit HAXcms",
+  "siteZipImportOff": "Ky server nuk pranon zip-e sajtesh. Operatori i tij mund të aktivizojë importimin e zip-eve.",
   "notionImportDescription": "Importo një depo git të eksportuar nga Notion",
   "notionImportTooltip": "Import Notion",
   "notionImportPrompt": "URL-ja e depos git të Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskutime",
   "importKindQuiz": "Kuize",
   "importKindLink": "Lidhje",
-  "importKindFiles": "Skedarë"
+  "importKindFiles": "Skedarë",
+  "clearSearch": "Pastro kërkimin",
+  "showAllKits": "Shfaq të gjitha Kit-et",
+  "archivedSitesHeading": "Sajte të arkivuara",
+  "homePageTitle": "Kreu",
+  "homePageContent": "Redaktoni këtë faqe për të filluar me sajtin tuaj HAX!",
+  "blankSiteDescriptionTheme": "Tema Clean One dhe një faqe Kreu bosh"
 }

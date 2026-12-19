@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ви впевнені, що хочете {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: операція «{operation}» успішна!",
-  "siteOperationFailed": "{siteName}: операція «{operation}» не вдалася"
+  "siteOperationFailed": "{siteName}: операція «{operation}» не вдалася",
+  "downloadPreparing": "Підготовка {siteName} до завантаження"
 }

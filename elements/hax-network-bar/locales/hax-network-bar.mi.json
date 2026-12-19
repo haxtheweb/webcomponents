@@ -6,7 +6,7 @@
   "tryAbout": "Whakamahia a HAX ināianei tonu i tēnei ripa pūtirotiro. Kāore he mea hei tāuta.",
   "learn": "Ako",
   "learnAbout": "Ngā akoranga e whakaako ana i a HAX, kotahi te rere i te wā kotahi.",
-  "lab": "Lab",
+  "lab": "Taiwhanga",
   "labAbout": "HAX Lab: te wāhi e ako ai ngā ākonga me ngā kaiwhakawhanake hou mā te tuku mahi HAX tūturu.",
   "elements": "Ngā wāhanga tukutuku",
   "elementsAbout": "Ia huānga HAX, me ngā whakaaturanga ora me ngā aratohu.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Whakamaua ngā mōhiti me \"Whakamāori\", pāwhiritia ngā kupu hē i tō reo, ka hoatu i ngā kupu tika. Mā te Tuku e whakatuwhera tētahi take GitHub kua whakakīia kētia.",
   "installAll": "Tāuta HAX: ngā huarahi katoa hei whiwhi",
   "installAllAbout": "Te pūtirotiro, te HAX CLI, Node.js, PHP, te taupānga papamahi, tētahi kupu tohu rānei mō tō kaihoko.",
-  "networkBar": "Pae whatunga HAX"
+  "networkBar": "Pae whatunga HAX",
+  "gogglesSuggestTemplate": "Hapori: Tūtohua he tauira",
+  "gogglesSuggestTemplateAbout": "Whakakāhia ngā mōwhiti me te Haki, pāwhiritia te wāhanga e hiahia ana koe ki te whakamahi anō, ka kī he aha tōna take. Ka whakatuwhera a Tuku i tētahi take GitHub me tōna HTML me tētahi whakaahua mata, kia taea ai e te katoa te kōkuhu hei tauira."
 }

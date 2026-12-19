@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName} ကို {operationName} မလား?",
   "siteOperationConfirmMessage": "{siteName} ကို {operation} ရန် သေချာပါသလား?",
   "siteOperationSuccessful": "{siteName} {operation} အောင်မြင်ပါပြီ!",
-  "siteOperationFailed": "{siteName} {operation} မအောင်မြင်ပါ"
+  "siteOperationFailed": "{siteName} {operation} မအောင်မြင်ပါ",
+  "downloadPreparing": "{siteName} ကို ဒေါင်းလုဒ်အတွက် ပြင်ဆင်နေသည်"
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Zgodovine 1 strani ni bilo mogoče prebrati.",
   "viewRevisions": "Prikaži revizije",
   "viewRevisionsOf": "Prikaži revizije: {title}",
+  "pageHistory": "Zgodovina strani",
+  "pageHistoryOf": "Zgodovina strani: {title}",
   "morePages": "+{n} več",
   "remindersTitle": "Opomniki",
   "remindersText": "Opomniki za strani, ki se jih nihče ni dotaknil {days} dni.",
-  "remindersTextYear": "Opomniki za strani, ki se jih nihče ni dotaknil eno leto."
+  "remindersTextYear": "Opomniki za strani, ki se jih nihče ni dotaknil eno leto.",
+  "timelineDatesHint": "Glede na to, kdaj je bila vsaka stran ustvarjena in nazadnje spremenjena",
+  "noDatedChanges": "Še ni datiranih sprememb"
 }

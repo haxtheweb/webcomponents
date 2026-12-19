@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Tengill",
         "description": "Tengillinn fyrir niðurhalið."
+      },
+      {
+        "property": "label",
+        "title": "Merki",
+        "description": "Hvað þessi skrá er fyrir lesendur, sýnt fyrir ofan titilinn (Lesefni, Kennsluáætlun, Dreifiblað). Hafðu autt til að sýna Verkefnablað."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Skráarstærð",
+        "description": "Stærð skrárinnar í bætum, sýnd á eftir tegund hennar."
       }
     ]
   }

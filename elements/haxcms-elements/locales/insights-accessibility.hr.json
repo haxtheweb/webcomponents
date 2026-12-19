@@ -102,5 +102,10 @@
   "saveDescriptions": "Spremi opise",
   "noDescriptions": "Na ovim stranicama nema animiranih GIF-ova ni dugih opisa.",
   "descMissing": "Nedostaje",
-  "descSet": "Postavljeno"
+  "descSet": "Postavljeno",
+  "wcag22Title": "WCAG 2.2 AA provjere",
+  "wcagChecksHint": "Provjere spremljenih stranica i postavki web-mjesta",
+  "wcag22Caption": "WCAG 2.2 AA kriteriji uspješnosti",
+  "fileMissing": "Datoteka nedostaje",
+  "fileMissingReason": "Datoteka slike nije pronađena na ovoj adresi. Prenesite je u Datotekama ili ispravite adresu na stranici."
 }

@@ -16,5 +16,8 @@
   "minutesAgo": "il y a {n} min",
   "scanFailed": "L'analyse ne s'est pas terminée.",
   "tryAgain": "Réessayer",
-  "noScreen": "Cet écran n'est pas encore disponible."
+  "noScreen": "Cet écran n'est pas encore disponible.",
+  "scannedKept": "{pages} pages analysées dans votre navigateur {when}. Ce rapport n’est pas conservé ; la fiche de votre site conserve sa vérification des pages.",
+  "scannedOneKept": "1 page analysée dans votre navigateur {when}. Ce rapport n’est pas conservé ; la fiche de votre site conserve sa vérification des pages.",
+  "pageCheckTotals": "Vérification de ces pages, comptée sur la fiche de votre site : {fix} à corriger, {check} à revoir"
 }

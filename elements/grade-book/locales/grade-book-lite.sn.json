@@ -64,5 +64,9 @@
   "rosterCaption": "Vadzidzi: {students} · Mabasa: {assignments}",
   "gridInstructions": "Makiyi ane museve anofamba pakati pamamakisi, Enter inovhura kuyera",
   "totalScore": "Mamakisi ese",
-  "lockTotalScore": "Vhara mamakisi ese"
+  "lockTotalScore": "Vhara mamakisi ese",
+  "tagPicked": "{tag} yasarudzwa. Sarudza sero rerubric, kana dzvanya Enter muchikamu charo, kuti uriise.",
+  "tagPlaced": "{tag} yawedzerwa ku{cell}.",
+  "tagUnpicked": "{tag} yaiswa pasi.",
+  "tagsHelp": "Kweva tag uiise pasero rerubric, kana sarudza tag wobva wasarudza sero."
 }

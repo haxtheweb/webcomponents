@@ -25,6 +25,7 @@
   "showing": "{from}–{to} o {total}",
   "perPage": "Ia whārangi",
   "selectRow": "Tīpakohia te rārangi {n}",
+  "rowNumber": "rārangi {n}",
   "selectAll": "Tīpakohia te katoa i tēnei whārangi",
   "selectedCount": "{n} kua tīpakohia",
   "format": "Hōputu",

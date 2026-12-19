@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "Baixa el fitxer del mapa",
+  "downloadEarth": "Baixa per a Google Earth",
+  "noSource": "No s'ha definit cap fitxer de mapa.",
+  "previewSoon": "El mapa interactiu encara no està disponible aquí. Baixeu el fitxer per obrir-lo en una aplicació de mapes.",
+  "loading": "S'està llegint el fitxer del mapa…",
+  "unreadable": "Aquest fitxer de mapa no s'ha pogut llegir aquí. Baixeu-lo per obrir-lo en una aplicació de mapes.",
+  "places": "Llocs d'aquest mapa",
+  "noPlaces": "Aquest fitxer de mapa no té cap lloc per mostrar.",
+  "point": "Punt",
+  "path": "Camí",
+  "area": "Àrea",
+  "earthOnly": "Aquest fitxer també té contingut que només Google Earth pot mostrar, com ara recorreguts, models 3D o animacions temporals. Baixeu-lo per veure-ho tot.",
+  "latLon": "{lat}, {lon}"
+}

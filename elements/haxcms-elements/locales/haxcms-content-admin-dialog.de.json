@@ -55,6 +55,8 @@
   "actions": "Aktionen",
   "viewRevisions": "Versionen anzeigen",
   "viewPageRevisions": "Seitenversionen anzeigen",
+  "pageHistory": "Seitenverlauf",
+  "pageHistoryOf": "Seitenverlauf: {title}",
   "contentPagination": "Seitennavigation für Inhalte",
   "replaceSummary": "{pageCount} {pageUnit} mit {replacementCount} {replacementUnit} aktualisiert.",
   "pageUnit": "Seite",
@@ -151,5 +153,7 @@
   "unpublish": "Veröffentlichung aufheben",
   "unpublishedPages": "Veröffentlichung von {count} Seiten aufgehoben.",
   "unpublishing": "Veröffentlichung von {done} von {count} wird aufgehoben…",
-  "viewRevisionsOf": "Versionen von {title} anzeigen"
+  "viewRevisionsOf": "Versionen von {title} anzeigen",
+  "deleteOneToTrash": "„{title}“ kommt in den Papierkorb. Du kannst sie 30 Tage lang unter Website-Einstellungen, Inhalt, Papierkorb wiederherstellen.",
+  "deleteManyToTrash": "{count} ausgewählte Seiten kommen in den Papierkorb. Du kannst sie 30 Tage lang unter Website-Einstellungen, Inhalt, Papierkorb wiederherstellen."
 }

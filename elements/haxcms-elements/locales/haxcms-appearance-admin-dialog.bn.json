@@ -27,5 +27,10 @@
   "themePreview": "থিম প্রিভিউ",
   "save": "সংরক্ষণ করুন",
   "accentNone": "কোনোটি নয়",
-  "changed": "বদলেছে"
+  "changed": "বদলেছে",
+  "themeSettings": "{name} সেটিংস",
+  "themeSettingsUnnamed": "থিম সেটিংস",
+  "themeSettingsDescription": "এই থিমের দেওয়া বিকল্পগুলো। প্রতিটি থিম নিজের বিকল্প রাখে, তাই থিম বদলে আবার ফিরে এলেও সেগুলো থাকে।",
+  "themeSettingsNotSaved": "থিম সেটিংস সংরক্ষিত হয়নি: {message}",
+  "paletteColorsDescription": "পুরো থিম যে রংগুলো ব্যবহার করে"
 }

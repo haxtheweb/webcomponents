@@ -213,5 +213,8 @@
   "downloadReplay": "Qayta ijroni yuklab olish",
   "swappedCount": "Oʻrinbosarlar bilan almashtirilgan shaxsiy fayllar: {count}",
   "pathLabel": "Yoʻl",
-  "githubAccount": "Hisobotlar GitHub'ga yuboriladi; sizga GitHub hisobi kerak."
+  "githubAccount": "Hisobotlar GitHub'ga yuboriladi; sizga GitHub hisobi kerak.",
+  "suggestTemplate": "Shablonga aylantirish",
+  "whatTemplateFor": "U nima uchun va kim qachon undan foydalanadi?",
+  "templateMarkupNote": "Issue bu qismning HTML kodini oʻz ichiga oladi, shunda u har kim qoʻsha oladigan shablonga aylanishi mumkin. Shaxsiy narsalarni qoldirmang."
 }

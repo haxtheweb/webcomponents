@@ -1,0 +1,16 @@
+{
+  "map": "Kort",
+  "download": "Tak kortfílu niður",
+  "downloadEarth": "Tak niður til Google Earth",
+  "noSource": "Eingin kortfíla er ásett.",
+  "previewSoon": "Gagnvirka kortið er ikki tøkt her enn. Tak fíluna niður fyri at lata hana upp í einari kortapp.",
+  "loading": "Lesi kortfíluna…",
+  "unreadable": "Hendan kortfílan kundi ikki lesast her. Tak hana niður fyri at lata hana upp í einari kortapp.",
+  "places": "Støð á hesum korti",
+  "noPlaces": "Hendan kortfílan hevur eingi støð at vísa.",
+  "point": "Punkt",
+  "path": "Leið",
+  "area": "Øki",
+  "earthOnly": "Hendan fílan hevur eisini innihald, sum bert Google Earth kann vísa, so sum ferðir, 3D-modellir ella tíðaranimatión. Tak hana niður fyri at síggja alt.",
+  "latLon": "{lat}, {lon}"
+}

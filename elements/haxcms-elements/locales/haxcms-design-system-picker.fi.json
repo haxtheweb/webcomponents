@@ -1,0 +1,11 @@
+{
+  "designSystem": "Suunnittelujärjestelmä",
+  "defaultChoice": "{name} (oletus)",
+  "themeDefaultChoice": "{name} (teeman oletus)",
+  "by": "{maker}",
+  "official": "Virallinen järjestelmä",
+  "haxOriginal": "HAXin tekemä",
+  "haxHomage": "HAX-kunnianosoitus",
+  "seenIn": "Nähty: {places}",
+  "site": "{name}-sivusto"
+}

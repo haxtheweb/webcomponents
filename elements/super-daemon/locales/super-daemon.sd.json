@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} مان {count} نتيجا",
   "runResult": "نتيجو هلايو",
   "sayPickResult": "ٻيو",
-  "voiceNeedsConsent": "هي برائوزر توهان جي ڊوائيس تي ڳالهه نٿو سمجهي سگهي."
+  "voiceNeedsConsent": "هي برائوزر توهان جي ڊوائيس تي ڳالهه نٿو سمجهي سگهي.",
+  "pathSite": "سائيٽ",
+  "pathEditor": "ايڊيٽر",
+  "pathSettings": "سيٽنگون",
+  "pathYou": "توهان",
+  "pathGettingStarted": "شروعات"
 }

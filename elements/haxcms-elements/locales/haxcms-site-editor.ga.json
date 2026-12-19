@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Ríomhphost an údair",
   "inPlaceFieldAuthorSocialLink": "Nasc sóisialta",
   "inPlaceFieldAuthorSocialLink2": "Dara nasc sóisialta",
-  "inPlaceFieldPageTags": "Clibeanna an leathanaigh"
+  "inPlaceFieldPageTags": "Clibeanna an leathanaigh",
+  "revisionRestoredLatest": "Athchóirithe. Is é an leagan is déanaí anois é; fanann an ceann a d’athsholáthair sé in Stair an leathanaigh.",
+  "pageLocked": "Leathanach faoi ghlas",
+  "pageUnlocked": "Leathanach díghlasáilte",
+  "pagePublished": "Leathanach foilsithe",
+  "pageUnpublished": "Leathanach díofhoilsithe",
+  "pageHiddenInMenu": "Leathanach i bhfolach ón roghchlár",
+  "pageShownInMenu": "Leathanach le feiceáil sa roghchlár",
+  "pageDetailsSaved": "Sonraí an leathanaigh sábháilte",
+  "siteDetailsSaved": "Sonraí an tsuímh sábháilte",
+  "discardKeptEdits": "Cuileáil eagarthóireacht",
+  "keepKeptEdits": "Coinnigh iad",
+  "discardKeptEditsTitle": "Cuileáil eagarthóireacht gan sábháil?",
+  "discardKeptEditsMessage": "Bainfear an eagarthóireacht a choinnigh an brabhsálaí seo do {title}. Fanann an leathanach sábháilte mar atá.",
+  "keptEditsDiscarded": "Cuileáladh an eagarthóireacht gan sábháil ar {title}",
+  "pageNotSaved": "Níor sábháladh an leathanach seo: níorbh fhéidir leis an bhfreastalaí é a shábháil. Coinnítear d’eagarthóireacht sa bhrabhsálaí seo.",
+  "pageNotSavedReason": "Níor sábháladh an leathanach seo: {reason} Coinnítear d’eagarthóireacht sa bhrabhsálaí seo."
 }

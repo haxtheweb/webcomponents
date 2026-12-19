@@ -102,5 +102,10 @@
   "saveDescriptions": "Ajiye bayanai",
   "noDescriptions": "Babu GIF masu motsi ko dogayen bayanai a waɗannan shafuka.",
   "descMissing": "Babu",
-  "descSet": "An saita"
+  "descSet": "An saita",
+  "wcag22Title": "Binciken WCAG 2.2 AA",
+  "wcagChecksHint": "Binciken shafukan da aka ajiye da saitunan shafi",
+  "wcag22Caption": "Ma'aunin nasara na WCAG 2.2 AA",
+  "fileMissing": "Fayil ya ɓace",
+  "fileMissingReason": "Ba a sami fayil ɗin hoto a wannan adireshi ba. Loda shi a Fayiloli ko gyara adireshin a shafin."
 }

@@ -16,5 +16,8 @@
   "minutesAgo": "imizuzu engu-{n} edlule",
   "scanFailed": "Ukuskena akuqedanga.",
   "tryAgain": "Zama futhi",
-  "noScreen": "Lesi sikrini asikatholakali."
+  "noScreen": "Lesi sikrini asikatholakali.",
+  "scannedKept": "Kuskenwe amakhasi angu-{pages} esipheqululini sakho {when}. Lo mbiko awugcinwa; ikhadi lesayithi lakho ligcina ukuhlolwa kwalo kwamakhasi.",
+  "scannedOneKept": "Kuskenwe ikhasi eli-1 esipheqululini sakho {when}. Lo mbiko awugcinwa; ikhadi lesayithi lakho ligcina ukuhlolwa kwalo kwamakhasi.",
+  "pageCheckTotals": "Ukuhlolwa kwala makhasi, ikhadi lesayithi lakho elikubalayo: {fix} okumele kulungiswe, {check} okumele kubuyekezwe"
 }

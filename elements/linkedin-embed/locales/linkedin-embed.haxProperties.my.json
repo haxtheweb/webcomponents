@@ -14,7 +14,7 @@
     "advanced": [
       {
         "property": "locale",
-        "title": "Locale",
+        "title": "ဒေသဆက်တင်",
         "description": "en_US ကဲ့သို့ locale metadata တန်ဖိုး။"
       }
     ]

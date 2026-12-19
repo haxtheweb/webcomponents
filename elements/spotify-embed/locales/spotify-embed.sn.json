@@ -1,9 +1,9 @@
 {
-  "audio": "Audio",
+  "audio": "Odhiyo",
   "openOnSpotify": "Vhura paSpotify mutebhu itsva",
   "embedTitle": "Spotify Embed",
-  "trackEmbedTitle": "Spotify Track Embed",
-  "albumEmbedTitle": "Spotify Album Embed",
-  "playlistEmbedTitle": "Spotify Playlist Embed",
-  "artistEmbedTitle": "Spotify Artist Embed"
+  "trackEmbedTitle": "Spotify Embed yerwiyo",
+  "albumEmbedTitle": "Spotify Embed yealbum",
+  "playlistEmbedTitle": "Spotify Embed yeplaylist",
+  "artistEmbedTitle": "Spotify Embed yemuimbi"
 }

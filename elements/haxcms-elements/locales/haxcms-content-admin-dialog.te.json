@@ -55,6 +55,8 @@
   "actions": "చర్యలు",
   "viewRevisions": "సవరణలను చూడండి",
   "viewPageRevisions": "పేజీ సవరణలను వీక్షించండి",
+  "pageHistory": "పేజీ చరిత్ర",
+  "pageHistoryOf": "పేజీ చరిత్ర: {title}",
   "contentPagination": "కంటెంట్ పేజీకరణ",
   "replaceSummary": "{replacementCount} {replacementUnit}తో {pageCount} {pageUnit} నవీకరించబడ్డాయి.",
   "pageUnit": "పేజీ",
@@ -151,5 +153,7 @@
   "unpublish": "ప్రచురణ రద్దు చేయి",
   "unpublishedPages": "{count} పేజీల ప్రచురణ రద్దు చేయబడింది.",
   "unpublishing": "{count} లో {done} ప్రచురణ రద్దు చేస్తోంది…",
-  "viewRevisionsOf": "{title} సవరణలను చూడు"
+  "viewRevisionsOf": "{title} సవరణలను చూడు",
+  "deleteOneToTrash": "“{title}” ట్రాష్‌కు వెళ్తుంది. మీరు దీన్ని 30 రోజుల పాటు సైట్ సెట్టింగ్‌లు, కంటెంట్, ట్రాష్ నుండి పునరుద్ధరించవచ్చు.",
+  "deleteManyToTrash": "ఎంచుకున్న {count} పేజీలు ట్రాష్‌కు వెళ్తాయి. మీరు వాటిని 30 రోజుల పాటు సైట్ సెట్టింగ్‌లు, కంటెంట్, ట్రాష్ నుండి పునరుద్ధరించవచ్చు."
 }

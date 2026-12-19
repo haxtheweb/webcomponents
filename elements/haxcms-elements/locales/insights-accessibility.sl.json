@@ -102,5 +102,10 @@
   "saveDescriptions": "Shrani opise",
   "noDescriptions": "Na teh straneh ni animiranih GIF-ov ali dolgih opisov.",
   "descMissing": "Manjka",
-  "descSet": "Nastavljeno"
+  "descSet": "Nastavljeno",
+  "wcag22Title": "Preverjanja WCAG 2.2 AA",
+  "wcagChecksHint": "Preverjanja shranjenih strani in nastavitev spletnega mesta",
+  "wcag22Caption": "Merila uspešnosti WCAG 2.2 AA",
+  "fileMissing": "Datoteka manjka",
+  "fileMissingReason": "Slikovne datoteke na tem naslovu ni bilo mogoče najti. Naložite jo v Datoteke ali popravite naslov na strani."
 }

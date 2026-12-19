@@ -1,0 +1,16 @@
+{
+  "map": "Kartta",
+  "download": "Lataa karttatiedosto",
+  "downloadEarth": "Lataa Google Earthia varten",
+  "noSource": "Karttatiedostoa ei ole asetettu.",
+  "previewSoon": "Interaktiivinen kartta ei ole vielä käytettävissä täällä. Lataa tiedosto avataksesi sen karttasovelluksessa.",
+  "loading": "Luetaan karttatiedostoa…",
+  "unreadable": "Tätä karttatiedostoa ei voitu lukea täällä. Lataa se avataksesi sen karttasovelluksessa.",
+  "places": "Paikat tällä kartalla",
+  "noPlaces": "Tässä karttatiedostossa ei ole listattavia paikkoja.",
+  "point": "Piste",
+  "path": "Reitti",
+  "area": "Alue",
+  "earthOnly": "Tässä tiedostossa on myös sisältöä, jonka vain Google Earth voi näyttää, kuten kierroksia, 3D-malleja tai aika-animaatiota. Lataa se nähdäksesi kaiken.",
+  "latLon": "{lat}, {lon}"
+}

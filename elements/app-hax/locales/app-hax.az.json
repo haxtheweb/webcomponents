@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Gizli funksiyaları aç",
   "showTerribleThemes": "Dəhşətli mövzuları göstər",
   "showHiddenTemplates": "Gizli şablonları göstər",
+  "cheatCodes": "Hiylə kodları (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Əyləncəli əlavələri açın. Və ya istənilən yerdə, hətta axtarış açıq olanda belə, yuxarı yuxarı aşağı aşağı sol sağ sol sağ B A yazın.",
+  "cheatCodesUnlocked": "🎮 Hiylə kodları açıldı! Yeni proqramlar üçün axtarış və əmrlərə baxın.",
+  "failedToUnlockCheatCodes": "🎮 Hiylə kodlarını açmaq alınmadı",
   "goToSite": "Sayta keç",
   "systemSettings": "Sistem parametrləri",
   "gettingStartedTour": "Başlanğıc turu",
@@ -174,5 +178,15 @@
   "you": "Siz",
   "yours": "Təşkilatınız",
   "pluginsPanel": "Plaginlər",
-  "suppliersPanel": "Təchizatçılar"
+  "suppliersPanel": "Təchizatçılar",
+  "gogglesSuggestTemplate": "İcma: şablon təklif edin",
+  "gogglesSuggestTemplateAbout": "İşarə ilə eynəyi taxın, yenidən istifadə etmək istədiyiniz hissəyə klikləyin və nə üçün olduğunu deyin. Göndər onun HTML-i və ekran şəkli ilə GitHub məsələsi açır ki, o, hər kəsin daxil edə biləcəyi şablona çevrilsin.",
+  "activeTheme": "Aktiv",
+  "selectedTheme": "Seçilib",
+  "activeAndSelected": "İndi aktivdir və seçilib",
+  "activeNow": "İndi aktivdir",
+  "selectedOnSave": "Seçilib, yadda saxladıqda tətbiq olunur",
+  "nothingAtAddressBefore": "Bu ünvanda sayt və ya səhifə yoxdur:",
+  "nothingAtAddressAfter": ". Səhv yazılmış ola bilər və ya sayt arxivlənmiş ola bilər. Saytlarınız aşağıdadır.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

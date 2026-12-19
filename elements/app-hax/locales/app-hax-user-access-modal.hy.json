@@ -9,5 +9,10 @@
   "loadingAddingUser": "Օգտատերն ավելացվում է...",
   "grantAccessTo": "Տրամադրել հասանելիություն՝",
   "networkErrorTryAgain": "Ցանցային սխալ տեղի ունեցավ: Խնդրում ենք կրկին փորձել.",
-  "characterWillAppear": "Կերպարը կհայտնվի, երբ մուտքագրեք օգտանուն"
+  "characterWillAppear": "Կերպարը կհայտնվի, երբ մուտքագրեք օգտանուն",
+  "enterAUsername": "Մուտքագրեք ավելացվող անձի օգտանունը։",
+  "whoHasAccess": "Ով ունի մուտք",
+  "siteOwner": "{name} (սեփականատեր)",
+  "onlyOwnerHasAccess": "Առայժմ մուտք ունի միայն սեփականատերը։",
+  "loadingWhoHasAccess": "Բեռնվում է, թե ով ունի մուտք..."
 }

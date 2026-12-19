@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Lidhja",
         "description": "Lidhja për shkarkimin."
+      },
+      {
+        "property": "label",
+        "title": "Etiketa",
+        "description": "Çfarë është ky skedar për lexuesit, shfaqur mbi titull (Lexim, Program mësimor, Material). Lëreni bosh për të shfaqur Fletë pune."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Madhësia e skedarit",
+        "description": "Madhësia e skedarit në bajtë, shfaqur pas llojit të tij."
       }
     ]
   }

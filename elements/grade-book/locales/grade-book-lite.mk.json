@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Залепете валиден JSON тука",
   "loadingFilePleaseWait": "Се вчитува датотеката, ве молиме почекајте...",
   "fileSystem": "Датотечен систем",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL крајна точка (JSON)",
   "jsonDataBlob": "JSON блок на податоци",
   "additionalCriteriaFeedback": "Дополнителни повратни информации за {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "Ученици: {students} · Задачи: {assignments}",
   "gridInstructions": "Копчињата со стрелки се движат меѓу оцените, Enter го отвора оценувањето",
   "totalScore": "Вкупен резултат",
-  "lockTotalScore": "Заклучи го вкупниот резултат"
+  "lockTotalScore": "Заклучи го вкупниот резултат",
+  "tagPicked": "{tag} е избрана. Изберете ќелија од рубриката или притиснете Enter во нејзиното поле за да ја додадете.",
+  "tagPlaced": "{tag} е додадена во {cell}.",
+  "tagUnpicked": "{tag} е спуштена.",
+  "tagsHelp": "Повлечете ознака врз ќелија од рубриката или изберете ја ознаката, а потоа ќелијата."
 }

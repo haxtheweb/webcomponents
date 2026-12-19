@@ -57,5 +57,7 @@
   "noTitledMedia": "Níl aon fhíseáin ná leabuithe ar na leathanaigh seo.",
   "titleMissing": "Ar iarraidh",
   "titleGeneric": "Ginearálta",
-  "titleOk": "Is cosúil go bhfuil sé ceart go leor"
+  "titleOk": "Is cosúil go bhfuil sé ceart go leor",
+  "filesList": "Liosta comhad an tsuímh",
+  "inFilesList": "I liosta comhad an tsuímh"
 }

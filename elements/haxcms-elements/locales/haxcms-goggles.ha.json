@@ -96,7 +96,7 @@
   "builtOn": "An gina a kan",
   "markup": "Markup",
   "propertiesNow": "Kaddarori a yanzu ({count})",
-  "slots": "Slots",
+  "slots": "Ramuka",
   "inTheEditor": "A cikin editan HAX",
   "editable": "Ana iya gyarawa",
   "editableAs": "Ana iya gyarawa a matsayin \"{name}\"",
@@ -213,5 +213,8 @@
   "downloadReplay": "Sauke maimaitawa",
   "swappedCount": "Fayilolin sirri da aka maye da masu riƙe wuri: {count}",
   "pathLabel": "Hanya",
-  "githubAccount": "Rahotanni suna zuwa GitHub; kana buƙatar asusun GitHub."
+  "githubAccount": "Rahotanni suna zuwa GitHub; kana buƙatar asusun GitHub.",
+  "suggestTemplate": "Mai da shi samfuri",
+  "whatTemplateFor": "Mene ne amfaninsa, kuma yaushe wani zai yi amfani da shi?",
+  "templateMarkupNote": "Issue ɗin yana ɗauke da HTML na wannan ɓangare, don ya zama samfurin da kowa zai iya sakawa. Kada ka saka komai na sirri."
 }

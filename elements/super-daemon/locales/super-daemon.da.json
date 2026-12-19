@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} af {total} resultater",
   "runResult": "Kør et resultat",
   "sayPickResult": "den anden",
-  "voiceNeedsConsent": "Denne browser kan ikke forstå tale på din enhed."
+  "voiceNeedsConsent": "Denne browser kan ikke forstå tale på din enhed.",
+  "pathSite": "Websted",
+  "pathEditor": "Editor",
+  "pathSettings": "Indstillinger",
+  "pathYou": "Dig",
+  "pathGettingStarted": "Kom godt i gang"
 }

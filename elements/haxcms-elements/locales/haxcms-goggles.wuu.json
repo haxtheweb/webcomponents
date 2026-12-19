@@ -213,5 +213,8 @@
   "downloadReplay": "下载回放",
   "swappedCount": "换成占位文件个私人文件：{count}",
   "pathLabel": "路径",
-  "githubAccount": "报告会发到 GitHub；侬要有一个 GitHub 账号。"
+  "githubAccount": "报告会发到 GitHub；侬要有一个 GitHub 账号。",
+  "suggestTemplate": "做成模板",
+  "whatTemplateFor": "伊派啥用场，啥人啥辰光会用伊？",
+  "templateMarkupNote": "搿只 issue 带牢搿部分个 HTML，让伊变成大家侪好插进去个模板。私人个物事勿要放进去。"
 }

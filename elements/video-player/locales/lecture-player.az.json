@@ -1,5 +1,10 @@
 {
   "missingTitle": "Başlıq yoxdur",
   "closeLecturePlayer": "Mühazirə pleyerini bağla",
-  "openLecturePlayer": "Mühazirə pleyerini aç"
+  "openLecturePlayer": "Mühazirə pleyerini aç",
+  "smallVideoSize": "Kiçik video ölçüsü",
+  "normalVideoSize": "Normal video ölçüsü",
+  "largeVideoSize": "Böyük video ölçüsü",
+  "previousSlide": "Əvvəlki slayd",
+  "nextSlide": "Növbəti slayd"
 }

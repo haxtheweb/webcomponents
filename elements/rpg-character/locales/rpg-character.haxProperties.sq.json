@@ -68,7 +68,7 @@
           "hood": "Mantel me kapuç",
           "plumber-cap": "Kapelë hidrauliku",
           "trainer-cap": "Kapelë trajneri",
-          "fedora": "Fedora",
+          "fedora": "Kapelë fedora",
           "long-cap": "Kësulë e gjatë me majë",
           "cowl": "Kapuç me veshë",
           "winged-helmet": "Përkrenare me krahë",
@@ -336,7 +336,7 @@
         "options": {
           "none": "Asnjë",
           "skates": "Patina",
-          "skateboard": "Skateboard",
+          "skateboard": "Skejtbord",
           "hoverboard": "Dërrasë fluturuese"
         }
       },

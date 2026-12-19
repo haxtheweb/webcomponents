@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Voer inhoud in uit 'n bestaande HAXcms-webwerf",
   "haxcmsImportTooltip": "HAXcms-invoer",
   "haxcmsImportPrompt": "URL vir die HAXcms-webwerf",
+  "haxcmsZipImportTitle": "HAXcms-werf",
+  "haxcmsZipImportDescription": "Voer 'n werf wat van HAX afgelaai is ('n .zip met site.json) in 'n nuwe HAX-werf in, met sy tema, lêers en instellings",
+  "haxcmsZipImportTooltip": "HAXcms-werf-zip-invoer",
+  "siteZipImportOff": "Hierdie bediener aanvaar nie werf-zips nie. Sy operateur kan werf-zip-invoer aanskakel.",
   "notionImportDescription": "Voer 'n Notion-uitgevoerde git-bewaarplek in",
   "notionImportTooltip": "Notion-invoer",
   "notionImportPrompt": "URL vir die Notion-git-bewaarplek",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Besprekings",
   "importKindQuiz": "Vasvrae",
   "importKindLink": "Skakels",
-  "importKindFiles": "Lêers"
+  "importKindFiles": "Lêers",
+  "clearSearch": "Vee soektog uit",
+  "showAllKits": "Wys alle Kits",
+  "archivedSitesHeading": "Geargiveerde werwe",
+  "homePageTitle": "Tuis",
+  "homePageContent": "Redigeer hierdie bladsy om met jou HAX-werf te begin!",
+  "blankSiteDescriptionTheme": "Die Clean One-tema en een leë Tuisblad"
 }

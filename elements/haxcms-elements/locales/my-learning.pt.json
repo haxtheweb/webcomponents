@@ -145,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Ajustar o mapa inteiro",
   "zoomIn": "Aumentar zoom",
-  "zoomOut": "Diminuir zoom"
+  "zoomOut": "Diminuir zoom",
+  "savedOnThisDeviceOnly": "Salvo apenas neste dispositivo. Ninguém mais pode vê-lo, a menos que este site o envie para um repositório de registros de aprendizagem."
 }

@@ -61,5 +61,6 @@
   "thresholds": "Trothwyon",
   "thresholdsTitle": "Mae'r trothwyon yn sefydlog am y tro.",
   "thresholdsInUse": "Mae gan wal o destun fwy na {perHeading} paragraff i bob pennawd; mae gan dudalen hir {longPage} paragraff neu fwy; mae gan dudalen denau lai na {thinWords} gair.",
-  "thresholdsBody": "Bydd modd eu haddasu ar gyfer pob gwefan."
+  "thresholdsBody": "Bydd modd eu haddasu ar gyfer pob gwefan.",
+  "noWeeks": "Does dim adrannau wedi'u henwi fel wythnosau."
 }

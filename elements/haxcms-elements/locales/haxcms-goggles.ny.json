@@ -213,5 +213,8 @@
   "downloadReplay": "Tsitsani kubwereza",
   "swappedCount": "Mafayilo achinsinsi osinthidwa ndi zoimira: {count}",
   "pathLabel": "Njira",
-  "githubAccount": "Malipoti amapita ku GitHub; mukufunika akaunti ya GitHub."
+  "githubAccount": "Malipoti amapita ku GitHub; mukufunika akaunti ya GitHub.",
+  "suggestTemplate": "Ipangeni template",
+  "whatTemplateFor": "Ndi ya chiyani, ndipo munthu angaigwiritse ntchito liti?",
+  "templateMarkupNote": "Nkhaniyi ili ndi HTML ya gawo ili, kuti likhale template imene aliyense angalowetse. Musaikemo chilichonse chachinsinsi."
 }

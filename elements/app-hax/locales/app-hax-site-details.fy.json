@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Binne jo der wis fan dat jo {siteName} {operation} wolle?",
   "siteOperationSuccessful": "{siteName} {operation} slagge!",
-  "siteOperationFailed": "{siteName} {operation} mislearre"
+  "siteOperationFailed": "{siteName} {operation} mislearre",
+  "downloadPreparing": "{siteName} klearmeitsje om te downloaden"
 }

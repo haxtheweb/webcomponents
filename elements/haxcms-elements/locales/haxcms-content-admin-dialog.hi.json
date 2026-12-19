@@ -55,6 +55,8 @@
   "actions": "क्रियाएँ",
   "viewRevisions": "संशोधन देखें",
   "viewPageRevisions": "पेज संशोधन देखें",
+  "pageHistory": "पेज इतिहास",
+  "pageHistoryOf": "पेज इतिहास: {title}",
   "contentPagination": "सामग्री पेजिनेशन",
   "replaceSummary": "{replacementCount} {replacementUnit} के साथ {pageCount} {pageUnit} अपडेट किए गए।",
   "pageUnit": "पेज",
@@ -151,5 +153,7 @@
   "unpublish": "अप्रकाशित करें",
   "unpublishedPages": "{count} पेज अप्रकाशित किए गए।",
   "unpublishing": "{count} में से {done} अप्रकाशित किए जा रहे हैं…",
-  "viewRevisionsOf": "{title} के संशोधन देखें"
+  "viewRevisionsOf": "{title} के संशोधन देखें",
+  "deleteOneToTrash": "“{title}” ट्रैश में जाएगा। आप इसे 30 दिनों तक साइट सेटिंग्स, सामग्री, ट्रैश से पुनर्स्थापित कर सकते हैं।",
+  "deleteManyToTrash": "{count} चयनित पेज ट्रैश में जाएँगे। आप इन्हें 30 दिनों तक साइट सेटिंग्स, सामग्री, ट्रैश से पुनर्स्थापित कर सकते हैं।"
 }

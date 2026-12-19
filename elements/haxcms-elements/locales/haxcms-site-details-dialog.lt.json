@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Išjunkite tai, jei naudotojai visada turėtų iškart matyti naujausią serverio išvestį.",
   "forceBrowserUpgrade": "Priverstinai atnaujinti naršyklę",
   "forceBrowserUpgradeDescription": "Prieš įkeliant svetainę reikalauti nuolat atnaujinamų naršyklių.",
+  "pageCache": "Puslapių podėlis lankytojams",
+  "pageCacheDescription": "Lankytojams pateikti puslapius iš išsaugotos kiekvieno puslapio kopijos. Išjunkite svetainei, kurios puslapiai turi būti atvaizduojami iš naujo per kiekvieną apsilankymą.",
   "unableToLoadSiteDetails": "Nepavyko įkelti svetainės informacijos.",
   "noSiteDetails": "Svetainės informacijos nėra.",
   "save": "Išsaugoti",

@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Slókk hetta, um brúkarar altíð skulu síggja seinasta úrslitið frá ambætaranum beinanvegin.",
   "forceBrowserUpgrade": "Tvinga kagadagføring",
   "forceBrowserUpgradeDescription": "Krev sígrønar kagar, áðrenn vevstaðurin verður innlisin.",
+  "pageCache": "Síðugoymsla fyri vitjandi",
+  "pageCacheDescription": "Veit síðuinnlesingar hjá vitjandi úr einum goymdum avriti av hvørji síðu. Sløkk fyri eina heimasíðu, hvørs síður mugu gerast nýggjar við hvørja vitjan.",
   "unableToLoadSiteDetails": "Kundi ikki innlesa smálutir um vevstaðin.",
   "noSiteDetails": "Eingir smálutir um vevstaðin eru tøkir.",
   "save": "Goym",

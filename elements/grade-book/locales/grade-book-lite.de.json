@@ -64,5 +64,9 @@
   "rosterCaption": "Lernende: {students} · Aufgaben: {assignments}",
   "gridInstructions": "Pfeiltasten wechseln zwischen den Noten, die Eingabetaste öffnet die Bewertung",
   "totalScore": "Gesamtpunktzahl",
-  "lockTotalScore": "Gesamtpunktzahl sperren"
+  "lockTotalScore": "Gesamtpunktzahl sperren",
+  "tagPicked": "{tag} ausgewählt. Wähle eine Bewertungszelle aus oder drücke Enter in ihrem Feld, um es hinzuzufügen.",
+  "tagPlaced": "{tag} zu {cell} hinzugefügt.",
+  "tagUnpicked": "{tag} abgelegt.",
+  "tagsHelp": "Ziehe ein Tag auf eine Bewertungszelle oder wähle zuerst das Tag und dann die Zelle aus."
 }

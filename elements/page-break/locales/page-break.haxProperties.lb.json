@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Elterendeel",
         "description": "Pfad vun der iwwergeuerdenter Säit."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerausschnëtt",
+        "description": "Wéi d'Medien am Banner vum Thema op all Schiermgréisst sëtzen, an Themen, déi se als Banner weisen."
       }
     ],
     "developer": [

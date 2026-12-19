@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Hasi tolestuta",
         "description": "Tolesgarria denean, itxitako errenkada gisa hasten da, galdera eta haren egoera soilik erakutsiz."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ezkutatu erantzunak orrian",
+        "description": "Praktikarako soilik. Erantzun bakoitza hash gisa gordetzen du, orriaren iturburuan egon ez dadin. Ikasleek oraindik asma ditzakete erantzunak multzo txiki batetik, beraz, ez erabili inoiz hau ebaluatutako lanetarako. Gordetako erantzunak puntu gisa agertzen dira editorean; idatzi erantzun berri bat bat ordezkatzeko."
       }
     ]
   }

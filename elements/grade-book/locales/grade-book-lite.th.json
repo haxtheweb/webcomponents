@@ -41,7 +41,7 @@
   "loadingFilePleaseWait": "กำลังโหลดไฟล์ โปรดรอสักครู่...",
   "fileSystem": "ระบบไฟล์",
   "googleDocs": "Google เอกสาร",
-  "urlEndpointJSON": "URL endpoint (JSON)",
+  "urlEndpointJSON": "URL ปลายทาง (JSON)",
   "jsonDataBlob": "ก้อนข้อมูล JSON",
   "additionalCriteriaFeedback": "ข้อเสนอแนะเพิ่มเติมสำหรับ {criteria}",
   "outOfPoints": "/ {points} คะแนน",
@@ -64,5 +64,9 @@
   "rosterCaption": "นักเรียน: {students} · งาน: {assignments}",
   "gridInstructions": "ใช้ปุ่มลูกศรเลื่อนระหว่างเกรด กด Enter เพื่อเปิดการให้คะแนน",
   "totalScore": "คะแนนรวม",
-  "lockTotalScore": "ล็อกคะแนนรวม"
+  "lockTotalScore": "ล็อกคะแนนรวม",
+  "tagPicked": "เลือก {tag} แล้ว เลือกช่องในเกณฑ์การให้คะแนน หรือกด Enter ในช่องนั้นเพื่อเพิ่ม",
+  "tagPlaced": "เพิ่ม {tag} ลงใน {cell} แล้ว",
+  "tagUnpicked": "วาง {tag} ลงแล้ว",
+  "tagsHelp": "ลากแท็กไปวางบนช่องในเกณฑ์การให้คะแนน หรือเลือกแท็กแล้วเลือกช่อง"
 }

@@ -27,5 +27,10 @@
   "themePreview": "Предпросмотр темы",
   "save": "Сохранить",
   "accentNone": "Нет",
-  "changed": "изменено"
+  "changed": "изменено",
+  "themeSettings": "Настройки {name}",
+  "themeSettingsUnnamed": "Настройки темы",
+  "themeSettingsDescription": "Параметры, которые предлагает эта тема. Каждая тема хранит свои, поэтому при смене темы и возврате они сохраняются.",
+  "themeSettingsNotSaved": "Настройки темы не сохранены: {message}",
+  "paletteColorsDescription": "Цвета, используемые во всей теме"
 }

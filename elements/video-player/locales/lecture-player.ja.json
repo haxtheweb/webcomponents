@@ -1,5 +1,10 @@
 {
   "missingTitle": "タイトルなし",
   "closeLecturePlayer": "講義プレーヤーを閉じる",
-  "openLecturePlayer": "講義プレーヤーを開く"
+  "openLecturePlayer": "講義プレーヤーを開く",
+  "smallVideoSize": "動画サイズ小",
+  "normalVideoSize": "動画サイズ標準",
+  "largeVideoSize": "動画サイズ大",
+  "previousSlide": "前のスライド",
+  "nextSlide": "次のスライド"
 }

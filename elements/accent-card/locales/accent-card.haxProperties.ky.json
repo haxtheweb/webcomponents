@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Сүрөттү тегиздөө",
         "description": "Сүрөттүн горизонталдык тегиздөөсү",
         "options": {
           "left": "сол",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Сүрөттү тик тегиздөө",
         "description": "Сүрөттүн вертикалдык тегиздөөсү",
         "options": {
           "top": "үстү",

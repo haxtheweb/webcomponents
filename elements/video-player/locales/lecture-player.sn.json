@@ -1,5 +1,10 @@
 {
   "missingTitle": "Musoro Haupo",
   "closeLecturePlayer": "Vhara Chitambi Chezvidzidzo",
-  "openLecturePlayer": "Vhura Chitambi Chezvidzidzo"
+  "openLecturePlayer": "Vhura Chitambi Chezvidzidzo",
+  "smallVideoSize": "Saizi diki yevhidhiyo",
+  "normalVideoSize": "Saizi yakajairika yevhidhiyo",
+  "largeVideoSize": "Saizi huru yevhidhiyo",
+  "previousSlide": "Slide yapfuura",
+  "nextSlide": "Slide inotevera"
 }

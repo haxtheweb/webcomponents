@@ -55,6 +55,8 @@
   "actions": "Действия",
   "viewRevisions": "Просмотреть версии",
   "viewPageRevisions": "Просмотреть версии страницы",
+  "pageHistory": "История страницы",
+  "pageHistoryOf": "История страницы: {title}",
   "contentPagination": "Разбивка содержимого на страницы",
   "replaceSummary": "Обновлено {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "стр.",
@@ -151,5 +153,7 @@
   "unpublish": "Снять с публикации",
   "unpublishedPages": "Снято с публикации страниц: {count}.",
   "unpublishing": "Снятие с публикации: {done} из {count}…",
-  "viewRevisionsOf": "Просмотреть версии: {title}"
+  "viewRevisionsOf": "Просмотреть версии: {title}",
+  "deleteOneToTrash": "«{title}» будет перемещена в корзину. Её можно восстановить в течение 30 дней в разделе «Настройки сайта», «Содержимое», «Корзина».",
+  "deleteManyToTrash": "Выбранные страницы ({count}) будут перемещены в корзину. Их можно восстановить в течение 30 дней в разделе «Настройки сайта», «Содержимое», «Корзина»."
 }

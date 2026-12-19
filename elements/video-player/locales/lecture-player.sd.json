@@ -1,5 +1,10 @@
 {
   "missingTitle": "عنوان موجود ناهي",
   "closeLecturePlayer": "ليڪچر پليئر بند ڪريو",
-  "openLecturePlayer": "ليڪچر پليئر کوليو"
+  "openLecturePlayer": "ليڪچر پليئر کوليو",
+  "smallVideoSize": "ننڍي وڊيو سائيز",
+  "normalVideoSize": "عام وڊيو سائيز",
+  "largeVideoSize": "وڏي وڊيو سائيز",
+  "previousSlide": "پويون سلائيڊ",
+  "nextSlide": "اڳيون سلائيڊ"
 }

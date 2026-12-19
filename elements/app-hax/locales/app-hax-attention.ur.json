@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ایک ہفتے کے لیے چھپا دیا گیا",
   "dismissed": "برخاست کر دیا گیا",
   "undo": "کالعدم کریں",
-  "open": "کھولیں"
+  "open": "کھولیں",
+  "jobSiteDownload": "سائٹ ڈاؤن لوڈ ہو رہی ہے",
+  "jobStepCollect": "سائٹ تیار کی جا رہی ہے",
+  "jobStepZip": "سائٹ کو زپ کیا جا رہا ہے",
+  "jobSiteDownloadReady": "{name} تیار ہے",
+  "jobDownloadIt": "ڈاؤن لوڈ کریں",
+  "jobSiteDownloadFailed": "سائٹ کا ڈاؤن لوڈ رک گیا",
+  "jobProgress": "{title}: پیش رفت",
+  "nothingShownHidden": "کسی چیز کو آپ کی توجہ کی ضرورت نہیں ({count} چھپے ہوئے)",
+  "onlyNews": "کسی چیز کو آپ کی توجہ کی ضرورت نہیں۔ نیا کیا ہے میں نئے: {count}"
 }

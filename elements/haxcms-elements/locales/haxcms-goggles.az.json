@@ -213,5 +213,8 @@
   "downloadReplay": "Təkrarı endir",
   "swappedCount": "Yer tutucularla əvəz edilmiş şəxsi fayllar: {count}",
   "pathLabel": "Yol",
-  "githubAccount": "Hesabatlar GitHub-a gedir; GitHub hesabınız olmalıdır."
+  "githubAccount": "Hesabatlar GitHub-a gedir; GitHub hesabınız olmalıdır.",
+  "suggestTemplate": "Şablona çevir",
+  "whatTemplateFor": "Bu nə üçündür və kimsə onu nə vaxt istifadə edərdi?",
+  "templateMarkupNote": "Məsələ bu hissənin HTML-ini daşıyır ki, o, hər kəsin daxil edə biləcəyi şablona çevrilsin. Şəxsi heç nə əlavə etməyin."
 }

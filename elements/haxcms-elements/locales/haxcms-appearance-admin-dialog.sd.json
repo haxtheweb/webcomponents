@@ -27,5 +27,10 @@
   "themePreview": "ٿيم جو پيش منظر",
   "save": "محفوظ ڪريو",
   "accentNone": "ڪوبه نه",
-  "changed": "بدليل"
+  "changed": "بدليل",
+  "themeSettings": "{name} سيٽنگون",
+  "themeSettingsUnnamed": "ٿيم سيٽنگون",
+  "themeSettingsDescription": "هيءَ ٿيم جيڪي اختيار ڏئي ٿي. هر ٿيم پنهنجا رکي ٿي، تنهن ڪري ٿيم بدلائڻ ۽ واپس اچڻ سان اهي برقرار رهن ٿا.",
+  "themeSettingsNotSaved": "ٿيم سيٽنگون محفوظ نه ٿيون: {message}",
+  "paletteColorsDescription": "رنگ جيڪي سڄي ٿيم استعمال ڪري ٿي"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Bir həftəlik gizlədildi",
   "dismissed": "Bağlandı",
   "undo": "Geri qaytar",
-  "open": "Aç"
+  "open": "Aç",
+  "jobSiteDownload": "Sayt endirilir",
+  "jobStepCollect": "Sayt hazırlanır",
+  "jobStepZip": "Sayt sıxılır",
+  "jobSiteDownloadReady": "{name} hazırdır",
+  "jobDownloadIt": "Endir",
+  "jobSiteDownloadFailed": "Saytın endirilməsi dayandı",
+  "jobProgress": "{title}: irəliləyiş",
+  "nothingShownHidden": "Diqqətinizi tələb edən heç nə yoxdur ({count} gizli)",
+  "onlyNews": "Diqqətinizi tələb edən heç nə yoxdur. «Yeniliklər» bölməsində yeni: {count}"
 }

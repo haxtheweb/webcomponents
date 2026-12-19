@@ -102,5 +102,10 @@
   "resultsOfTotal": "Nsonaazụ {count} n'ime {total}",
   "runResult": "Mee nsonaazụ",
   "sayPickResult": "nke abụọ",
-  "voiceNeedsConsent": "Ihe nchọgharị a enweghị ike ịghọta okwu na ngwaọrụ gị."
+  "voiceNeedsConsent": "Ihe nchọgharị a enweghị ike ịghọta okwu na ngwaọrụ gị.",
+  "pathSite": "Saịtị",
+  "pathEditor": "Onye ndezi",
+  "pathSettings": "Ntọala",
+  "pathYou": "Gị",
+  "pathGettingStarted": "Ịmalite"
 }

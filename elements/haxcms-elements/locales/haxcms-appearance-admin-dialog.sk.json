@@ -27,5 +27,10 @@
   "themePreview": "Náhľad témy",
   "save": "Uložiť",
   "accentNone": "Žiadny",
-  "changed": "zmenené"
+  "changed": "zmenené",
+  "themeSettings": "Nastavenia {name}",
+  "themeSettingsUnnamed": "Nastavenia témy",
+  "themeSettingsDescription": "Možnosti, ktoré táto téma ponúka. Každá téma si uchováva vlastné, takže pri prepnutí na inú tému a späť zostanú zachované.",
+  "themeSettingsNotSaved": "Nastavenia témy neboli uložené: {message}",
+  "paletteColorsDescription": "Farby, ktoré používa celá téma"
 }

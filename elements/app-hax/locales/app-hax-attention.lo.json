@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ເຊື່ອງໄວ້ໜຶ່ງອາທິດ",
   "dismissed": "ປິດແລ້ວ",
   "undo": "ເອົາຄືນ",
-  "open": "ເປີດ"
+  "open": "ເປີດ",
+  "jobSiteDownload": "ກຳລັງດາວໂຫຼດເວັບໄຊ",
+  "jobStepCollect": "ກຳລັງກຽມເວັບໄຊ",
+  "jobStepZip": "ກຳລັງບີບອັດເວັບໄຊ",
+  "jobSiteDownloadReady": "{name} ພ້ອມແລ້ວ",
+  "jobDownloadIt": "ດາວໂຫຼດ",
+  "jobSiteDownloadFailed": "ການດາວໂຫຼດເວັບໄຊຢຸດແລ້ວ",
+  "jobProgress": "{title}: ຄວາມຄືບໜ້າ",
+  "nothingShownHidden": "ບໍ່ມີຫຍັງຕ້ອງການຄວາມສົນໃຈຂອງທ່ານ (ເຊື່ອງໄວ້ {count})",
+  "onlyNews": "ບໍ່ມີຫຍັງຕ້ອງການຄວາມສົນໃຈຂອງທ່ານ. ໃໝ່ໃນ ມີຫຍັງໃໝ່: {count}"
 }

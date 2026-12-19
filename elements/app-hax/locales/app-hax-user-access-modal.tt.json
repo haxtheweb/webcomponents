@@ -9,5 +9,10 @@
   "loadingAddingUser": "Кулланучы өстәлә...",
   "grantAccessTo": "Керү хокукы бирү:",
   "networkErrorTryAgain": "Челтәр хатасы килеп чыкты. Зинһар, кабат тырышып карагыз.",
-  "characterWillAppear": "Кулланучы исемен керткәч, персонаж барлыкка киләчәк"
+  "characterWillAppear": "Кулланучы исемен керткәч, персонаж барлыкка киләчәк",
+  "enterAUsername": "Өстәләчәк кешенең кулланучы исемен кертегез.",
+  "whoHasAccess": "Кемнең керү хокукы бар",
+  "siteOwner": "{name} (хуҗа)",
+  "onlyOwnerHasAccess": "Әлегә хуҗаның гына керү хокукы бар.",
+  "loadingWhoHasAccess": "Керү хокукы булганнар йөкләнә..."
 }

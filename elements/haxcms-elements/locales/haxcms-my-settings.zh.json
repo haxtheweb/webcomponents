@@ -11,5 +11,9 @@
   "withdrawDetail": "每项服务都将恢复为先询问：视频、地图和其他嵌入内容在加载前会再次询问。",
   "withdrawAll": "撤回所有选择",
   "privacyWithdrawn": "隐私选择已撤回。每项服务都会再次询问。",
-  "settingsCleared": "已清除保存的设置。HAX 已恢复为在此浏览器上的初始状态。"
+  "settingsCleared": "已清除保存的设置。HAX 已恢复为在此浏览器上的初始状态。",
+  "discardCharacterTitle": "放弃你对角色的更改？",
+  "discardCharacterMessage": "你的角色有未保存的更改。现在关闭将保持其原样。",
+  "discardChanges": "放弃更改",
+  "keepEditing": "继续编辑"
 }

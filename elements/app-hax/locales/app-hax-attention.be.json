@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Схавана на тыдзень",
   "dismissed": "Адхілена",
   "undo": "Адрабіць",
-  "open": "Адкрыць"
+  "open": "Адкрыць",
+  "jobSiteDownload": "Спампоўка сайта",
+  "jobStepCollect": "Падрыхтоўка сайта",
+  "jobStepZip": "Архіваванне сайта",
+  "jobSiteDownloadReady": "{name} гатовы",
+  "jobDownloadIt": "Спампаваць",
+  "jobSiteDownloadFailed": "Спампоўка сайта спынілася",
+  "jobProgress": "{title}: ход выканання",
+  "nothingShownHidden": "Нічога не патрабуе вашай увагі ({count} схавана)",
+  "onlyNews": "Нічога не патрабуе вашай увагі. Новае ў раздзеле «Што новага»: {count}"
 }

@@ -102,5 +102,10 @@
   "saveDescriptions": "Zapisz opisy",
   "noDescriptions": "Brak animowanych GIF-ów lub długich opisów na tych stronach.",
   "descMissing": "Brak",
-  "descSet": "Ustawiono"
+  "descSet": "Ustawiono",
+  "wcag22Title": "Kontrole WCAG 2.2 AA",
+  "wcagChecksHint": "Kontrole zapisanych stron i ustawień witryny",
+  "wcag22Caption": "Kryteria sukcesu WCAG 2.2 AA",
+  "fileMissing": "Brak pliku",
+  "fileMissingReason": "Nie znaleziono pliku obrazu pod tym adresem. Prześlij go w Plikach lub popraw adres na stronie."
 }

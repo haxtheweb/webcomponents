@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Nne",
         "description": "Ụzọ peeji nne."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Nhazi banner",
+        "description": "Otú mgbasa ozi si nọdụ n'ime banner nke isiokwu ahụ n'oke ihuenyo ọ bụla, n'isiokwu ndị na-egosi ya dịka banner."
       }
     ],
     "developer": [

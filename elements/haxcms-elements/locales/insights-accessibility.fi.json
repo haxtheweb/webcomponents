@@ -102,5 +102,10 @@
   "saveDescriptions": "Tallenna kuvaukset",
   "noDescriptions": "Näillä sivuilla ei ole animoituja GIF-kuvia tai pitkiä kuvauksia.",
   "descMissing": "Puuttuu",
-  "descSet": "Asetettu"
+  "descSet": "Asetettu",
+  "wcag22Title": "WCAG 2.2 AA -tarkistukset",
+  "wcagChecksHint": "Tallennettujen sivujen ja sivustoasetusten tarkistukset",
+  "wcag22Caption": "WCAG 2.2 AA -onnistumiskriteerit",
+  "fileMissing": "Tiedosto puuttuu",
+  "fileMissingReason": "Kuvatiedostoa ei löytynyt tästä osoitteesta. Lataa se kohdassa Tiedostot tai korjaa osoite sivulla."
 }

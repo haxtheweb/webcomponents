@@ -13,5 +13,7 @@
   "detail": "Idővonal részletei",
   "eventOf": "{n}. esemény / {total}",
   "noEvents": "Adj hozzá egy eseménylistát, mindegyikhez egy dátummal egy time elemben és egy címsorral.",
-  "bce": "i. e."
+  "bce": "i. e.",
+  "enlargeImage": "Kép nagyítása",
+  "close": "Bezárás"
 }

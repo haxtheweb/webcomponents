@@ -6,7 +6,7 @@
   "tryAbout": "Használja a HAX-et most ebben a böngészőlapon. Nincs mit telepíteni.",
   "learn": "Tanulás",
   "learnAbout": "Oktatóanyagok, amelyek egyszerre egy folyamatot tanítanak meg a HAX-ből.",
-  "lab": "Lab",
+  "lab": "Labor",
   "labAbout": "HAX Lab: ahol hallgatók és kezdő fejlesztők valódi HAX-munka kiadásával tanulnak.",
   "elements": "Webkomponensek",
   "elementsAbout": "Minden HAX elem élő bemutatókkal és útmutatókkal.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Vedd fel a szemüveget a Fordítás lencsével, kattints a nyelveden hibás szavakra, és add meg a helyeseket. A Beküldés egy előre kitöltött GitHub issue-t nyit meg.",
   "installAll": "A HAX telepítése: minden beszerzési mód",
   "installAllAbout": "A böngésző, a HAX CLI, a Node.js, a PHP, az asztali alkalmazás vagy egy prompt az ügynökének.",
-  "networkBar": "HAX hálózati sáv"
+  "networkBar": "HAX hálózati sáv",
+  "gogglesSuggestTemplate": "Közösség: Sablon javaslása",
+  "gogglesSuggestTemplateAbout": "Vegye fel a szemüveget a Jelölés lencsével, kattintson az újrahasznosítani kívánt részre, és írja le, mire való. A beküldés megnyit egy GitHub issue-t a HTML-jével és egy képernyőképpel, így olyan sablon lehet belőle, amelyet bárki beszúrhat."
 }

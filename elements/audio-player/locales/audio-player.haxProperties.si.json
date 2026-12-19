@@ -64,7 +64,7 @@
         "title": "Crossorigin",
         "description": "CORS භාවිත කළ යුතුද යන්න දක්වයි.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "නිර්නාමික",
           "use-credentials": "use-credentials"
         }
       },

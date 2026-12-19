@@ -107,6 +107,8 @@
   "lockedPage": "ล็อก {title} แล้ว",
   "markedPage": "{title} จะถูกลบเมื่อบันทึก",
   "markedPages": "{count} หน้าจะถูกลบเมื่อบันทึก",
+  "markedPageKeepsSubpage": "{title} จะถูกลบเมื่อบันทึก หน้าย่อยของหน้านี้จะยังอยู่และเลื่อนขึ้นหนึ่งระดับ",
+  "markedPageKeepsSubpages": "{title} จะถูกลบเมื่อบันทึก หน้าย่อย {count} หน้าจะยังอยู่และเลื่อนขึ้นหนึ่งระดับ",
   "moveCancelled": "ยกเลิกการย้ายแล้ว",
   "movePage": "ย้าย {title}",
   "movedDown": "ย้าย {title} ลงแล้ว",

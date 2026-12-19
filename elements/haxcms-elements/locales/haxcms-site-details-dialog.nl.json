@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Schakel dit uit als gebruikers altijd direct de nieuwste serveruitvoer moeten zien.",
   "forceBrowserUpgrade": "Browserupgrade afdwingen",
   "forceBrowserUpgradeDescription": "Evergreen-browsers vereisen voordat de site wordt geladen.",
+  "pageCache": "Paginacache voor bezoekers",
+  "pageCacheDescription": "Laad pagina's voor bezoekers uit een opgeslagen kopie van elke pagina. Schakel uit voor een site waarvan de pagina's bij elk bezoek vers moeten worden opgebouwd.",
   "unableToLoadSiteDetails": "Kan sitedetails niet laden.",
   "noSiteDetails": "Er zijn geen sitedetails beschikbaar.",
   "save": "Opslaan",

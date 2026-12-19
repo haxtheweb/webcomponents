@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Malŝlosi kaŝitajn funkciojn",
   "showTerribleThemes": "Montri terurajn etosojn",
   "showHiddenTemplates": "Montri kaŝitajn ŝablonojn",
+  "cheatCodes": "Trompokodoj (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Malŝlosu amuzajn kromaĵojn. Aŭ tajpu supren supren malsupren malsupren maldekstren dekstren maldekstren dekstren B A ie ajn, eĉ kun malfermita serĉo.",
+  "cheatCodesUnlocked": "🎮 Trompokodoj malŝlositaj! Rigardu serĉon kaj komandojn por novaj programoj.",
+  "failedToUnlockCheatCodes": "🎮 Ne eblis malŝlosi trompokodojn",
   "goToSite": "Iri al retejo",
   "systemSettings": "Sistemaj agordoj",
   "gettingStartedTour": "Enkonduka gvidado",
@@ -174,5 +178,15 @@
   "you": "Vi",
   "yours": "Via organizaĵo",
   "pluginsPanel": "Kromprogramoj",
-  "suppliersPanel": "Provizantoj"
+  "suppliersPanel": "Provizantoj",
+  "gogglesSuggestTemplate": "Komunumo: Proponi ŝablonon",
+  "gogglesSuggestTemplateAbout": "Surmetu la okulvitrojn kun Marki, alklaku la pecon, kiun vi volas reuzi, kaj diru por kio ĝi servas. Sendi malfermas GitHub-an issue kun ĝia HTML kaj ekrankopio, por ke ĝi fariĝu ŝablono, kiun ĉiu povas enmeti.",
+  "activeTheme": "Aktiva",
+  "selectedTheme": "Elektita",
+  "activeAndSelected": "Nun aktiva kaj elektita",
+  "activeNow": "Nun aktiva",
+  "selectedOnSave": "Elektita, efikas kiam vi konservas",
+  "nothingAtAddressBefore": "Ne estas retejo aŭ paĝo ĉe",
+  "nothingAtAddressAfter": ". Eble ĝi estas mistajpita, aŭ la retejo estas arkivita. Viaj retejoj estas sube.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

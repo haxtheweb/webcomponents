@@ -35,6 +35,8 @@
   "morePages": "+{count} נוספים",
   "onePageHome": "דף בית ריק אחד, מוכן לתוכן שלך",
   "pagesCount": "{count} דפים",
+  "blocksCount": "{count} בלוקים",
+  "blockCount": "בלוק אחד",
   "pagesLabel": "דפי פתיחה",
   "palettes": "{count} ערכות צבעים",
   "previewTheme": "תצוגה מקדימה של ערכת נושא זו",

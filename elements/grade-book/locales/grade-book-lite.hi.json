@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "यहाँ मान्य JSON चिपकाएँ",
   "loadingFilePleaseWait": "फ़ाइल लोड हो रही है, कृपया प्रतीक्षा करें...",
   "fileSystem": "फ़ाइल सिस्टम",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL एंडपॉइंट (JSON)",
   "jsonDataBlob": "JSON डेटा ब्लॉब",
   "additionalCriteriaFeedback": "अतिरिक्त {criteria} फ़ीडबैक",
@@ -64,5 +64,9 @@
   "rosterCaption": "छात्र: {students} · असाइनमेंट: {assignments}",
   "gridInstructions": "ऐरो कुंजियाँ ग्रेड के बीच जाती हैं, Enter ग्रेडिंग खोलता है",
   "totalScore": "कुल अंक",
-  "lockTotalScore": "कुल अंक लॉक करें"
+  "lockTotalScore": "कुल अंक लॉक करें",
+  "tagPicked": "{tag} चुना गया। इसे जोड़ने के लिए रूब्रिक सेल चुनें, या उसके फ़ील्ड में Enter दबाएँ।",
+  "tagPlaced": "{tag} को {cell} में जोड़ा गया।",
+  "tagUnpicked": "{tag} रख दिया गया।",
+  "tagsHelp": "टैग को रूब्रिक सेल पर खींचें, या पहले टैग और फिर सेल चुनें।"
 }

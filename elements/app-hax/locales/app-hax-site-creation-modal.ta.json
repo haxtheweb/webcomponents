@@ -35,6 +35,8 @@
   "morePages": "+{count} மேலும்",
   "onePageHome": "உங்கள் உள்ளடக்கத்திற்குத் தயாரான ஒரு வெற்று முகப்புப் பக்கம்",
   "pagesCount": "{count} பக்கங்கள்",
+  "blocksCount": "{count} தொகுதிகள்",
+  "blockCount": "1 தொகுதி",
   "pagesLabel": "தொடக்கப் பக்கங்கள்",
   "palettes": "{count} வண்ணத் தட்டுகள்",
   "previewTheme": "இந்தத் தீமை முன்னோட்டமிடு",

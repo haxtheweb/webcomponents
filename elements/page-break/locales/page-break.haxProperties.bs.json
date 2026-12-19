@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Roditelj",
         "description": "Putanja roditeljske stranice."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kadriranje banera",
+        "description": "Kako se medij smješta u baner teme na svakoj veličini ekrana, u temama koje ga prikazuju kao baner."
       }
     ],
     "developer": [

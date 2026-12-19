@@ -9,5 +9,10 @@
   "loadingAddingUser": "Lägger till användare...",
   "grantAccessTo": "Ge åtkomst till:",
   "networkErrorTryAgain": "Ett nätverksfel uppstod. Försök igen.",
-  "characterWillAppear": "Figuren visas när du anger ett användarnamn"
+  "characterWillAppear": "Figuren visas när du anger ett användarnamn",
+  "enterAUsername": "Ange användarnamnet för personen som ska läggas till.",
+  "whoHasAccess": "Vem har åtkomst",
+  "siteOwner": "{name} (ägare)",
+  "onlyOwnerHasAccess": "Hittills har bara ägaren åtkomst.",
+  "loadingWhoHasAccess": "Läser in vem som har åtkomst..."
 }

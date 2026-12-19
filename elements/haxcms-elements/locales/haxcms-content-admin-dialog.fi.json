@@ -55,6 +55,8 @@
   "actions": "Toiminnot",
   "viewRevisions": "Näytä versiot",
   "viewPageRevisions": "Näytä sivun versiot",
+  "pageHistory": "Sivun historia",
+  "pageHistoryOf": "Sivun historia: {title}",
   "contentPagination": "Sisällön sivutus",
   "replaceSummary": "Päivitetty {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "sivu",
@@ -151,5 +153,7 @@
   "unpublish": "Peru julkaisu",
   "unpublishedPages": "Perui {count} sivun julkaisun.",
   "unpublishing": "Perutaan julkaisua {done}/{count}…",
-  "viewRevisionsOf": "Näytä versiot: {title}"
+  "viewRevisionsOf": "Näytä versiot: {title}",
+  "deleteOneToTrash": "”{title}” siirtyy roskakoriin. Voit palauttaa sen 30 päivän ajan kohdasta Sivuston asetukset, Sisältö, Roskakori.",
+  "deleteManyToTrash": "{count} valittua sivua siirtyy roskakoriin. Voit palauttaa ne 30 päivän ajan kohdasta Sivuston asetukset, Sisältö, Roskakori."
 }

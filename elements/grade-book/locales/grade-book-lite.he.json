@@ -64,5 +64,9 @@
   "rosterCaption": "תלמידים: {students} · מטלות: {assignments}",
   "gridInstructions": "מקשי החצים עוברים בין הציונים, Enter פותח את מתן הציונים",
   "totalScore": "ציון כולל",
-  "lockTotalScore": "נעילת הציון הכולל"
+  "lockTotalScore": "נעילת הציון הכולל",
+  "tagPicked": "{tag} נבחר. יש לבחור תא במחוון, או ללחוץ Enter בשדה שלו, כדי להוסיף אותו.",
+  "tagPlaced": "{tag} נוסף אל {cell}.",
+  "tagUnpicked": "{tag} הונח.",
+  "tagsHelp": "יש לגרור תגית אל תא במחוון, או לבחור את התגית ואז את התא."
 }

@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Rasm tekislash",
         "description": "Rasmning gorizontal tekislanishi",
         "options": {
           "left": "chap",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Rasmni vertikal tekislash",
         "description": "Rasmning vertikal tekislanishi",
         "options": {
           "top": "yuqori",

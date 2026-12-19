@@ -213,5 +213,8 @@
   "downloadReplay": "Descargar replay",
   "swappedCount": "Archivos privados sustituidos por marcadores de posición: {count}",
   "pathLabel": "Ruta",
-  "githubAccount": "Los informes van a GitHub; necesitas una cuenta de GitHub."
+  "githubAccount": "Los informes van a GitHub; necesitas una cuenta de GitHub.",
+  "suggestTemplate": "Convertirlo en plantilla",
+  "whatTemplateFor": "¿Para qué sirve y cuándo lo usaría alguien?",
+  "templateMarkupNote": "El issue incluye el HTML de esta pieza, para que pueda convertirse en una plantilla que cualquiera pueda insertar. No incluyas nada privado."
 }

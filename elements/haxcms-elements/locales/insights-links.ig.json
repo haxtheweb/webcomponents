@@ -58,7 +58,7 @@
   "embedHosts": "Host ntinye",
   "embedHostsHint": "Ebe iframe si ebuga",
   "noEmbedHosts": "Ọ dịghị ntinye na-esi na saịtị ndị ọzọ ebuga.",
-  "host": "Host",
+  "host": "Onye nnabata",
   "count": "Ọnụ ọgụgụ",
   "outsideList": "Njikọ n'èzí site na host",
   "outsideListHint": "Njikọ {n} na-apụ na saịtị",
@@ -100,5 +100,6 @@
   "problemsCaption": "Njikọ n'èzí chọrọ nlebara anya",
   "result": "Nsonaazụ",
   "noProblems": "Njikọ n'èzí ọ bụla e lelere zara.",
-  "noOutsideToCheck": "Ọ dịghị njikọ n'èzí a ga-elele."
+  "noOutsideToCheck": "Ọ dịghị njikọ n'èzí a ga-elele.",
+  "linkFindingsHint": "Site na njikọ dị n'ibe ọ bụla na adreesị nke ibe saịtị ahụ"
 }

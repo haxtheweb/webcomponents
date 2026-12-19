@@ -80,8 +80,12 @@
   "historyFailedOne": "Geskiedenis vir 1 bladsy kon nie gelees word nie.",
   "viewRevisions": "Bekyk hersienings",
   "viewRevisionsOf": "Bekyk hersienings van {title}",
+  "pageHistory": "Bladsygeskiedenis",
+  "pageHistoryOf": "Bladsygeskiedenis: {title}",
   "morePages": "+{n} meer",
   "remindersTitle": "Herinneringe",
   "remindersText": "Herinneringe vir bladsye wat in {days} dae nie aangeraak is nie.",
-  "remindersTextYear": "Herinneringe vir bladsye wat in 'n jaar nie aangeraak is nie."
+  "remindersTextYear": "Herinneringe vir bladsye wat in 'n jaar nie aangeraak is nie.",
+  "timelineDatesHint": "Van wanneer elke bladsy gemaak en laas verander is",
+  "noDatedChanges": "Nog geen gedateerde veranderinge nie"
 }

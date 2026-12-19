@@ -1,5 +1,10 @@
 {
   "missingTitle": "ርዕስ የለም",
   "closeLecturePlayer": "የንግግር ማጫወቻ ዝጋ",
-  "openLecturePlayer": "የንግግር ማጫወቻ ክፈት"
+  "openLecturePlayer": "የንግግር ማጫወቻ ክፈት",
+  "smallVideoSize": "አነስተኛ የቪዲዮ መጠን",
+  "normalVideoSize": "መደበኛ የቪዲዮ መጠን",
+  "largeVideoSize": "ትልቅ የቪዲዮ መጠን",
+  "previousSlide": "ቀዳሚ ስላይድ",
+  "nextSlide": "ቀጣይ ስላይድ"
 }

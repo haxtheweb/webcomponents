@@ -11,5 +11,9 @@
   "withdrawDetail": "Adeeg kasta wuxuu dib ugu noqonayaa inuu marka hore weydiiyo: muuqaallada, khariidadaha iyo waxyaabaha kale ee la dhex geliyay mar kale ayay weydiinayaan ka hor inta aysan soo bixin.",
   "withdrawAll": "Ka noqo dhammaan doorashooyinka",
   "privacyWithdrawn": "Doorashooyinka asturnaanta waa laga noqday. Adeeg kasta mar kale ayuu weydiin doonaa.",
-  "settingsCleared": "Dejimihii la kaydiyay waa la nadiifiyay. HAX wuxuu ku noqday sidii uu ku bilaabmo biraawsarkan."
+  "settingsCleared": "Dejimihii la kaydiyay waa la nadiifiyay. HAX wuxuu ku noqday sidii uu ku bilaabmo biraawsarkan.",
+  "discardCharacterTitle": "Ma tuuraysaa isbeddellada jilahaaga?",
+  "discardCharacterMessage": "Jilahaagu wuxuu leeyahay isbeddello aan la keydin. Hadda xiriddu waxay uga tagaysaa sidii uu ahaa.",
+  "discardChanges": "Tuur isbeddellada",
+  "keepEditing": "Sii wad tafatirka"
 }

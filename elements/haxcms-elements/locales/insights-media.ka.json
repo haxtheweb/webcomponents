@@ -57,5 +57,7 @@
   "noTitledMedia": "ამ გვერდებზე ვიდეოები ან ჩაშენებები არ არის.",
   "titleMissing": "აკლია",
   "titleGeneric": "ზოგადი",
-  "titleOk": "რიგზეა"
+  "titleOk": "რიგზეა",
+  "filesList": "საიტის ფაილების სია",
+  "inFilesList": "საიტის ფაილების სიაში"
 }

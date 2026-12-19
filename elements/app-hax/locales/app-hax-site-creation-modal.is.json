@@ -35,6 +35,8 @@
   "morePages": "+{count} í viðbót",
   "onePageHome": "Ein auð forsíða, tilbúin fyrir efnið þitt",
   "pagesCount": "{count} síður",
+  "blocksCount": "{count} kubbar",
+  "blockCount": "1 kubbur",
   "pagesLabel": "Upphafssíður",
   "palettes": "{count} litaspjöld",
   "previewTheme": "Forskoða þetta þema",

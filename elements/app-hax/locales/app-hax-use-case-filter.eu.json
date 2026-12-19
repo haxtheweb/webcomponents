@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Inportatu edukia lehendik dagoen HAXcms gune batetik",
   "haxcmsImportTooltip": "HAXcms inportazioa",
   "haxcmsImportPrompt": "HAXcms gunearen URLa",
+  "haxcmsZipImportTitle": "HAXcms gunea",
+  "haxcmsZipImportDescription": "Inportatu HAXetik deskargatutako gune bat (site.json duen .zip bat) HAX gune berri batera, bere gai, fitxategi eta ezarpenekin",
+  "haxcmsZipImportTooltip": "HAXcms gunearen zip inportazioa",
+  "siteZipImportOff": "Zerbitzari honek ez du guneen zip-ik onartzen. Bere arduradunak gaitu dezake guneen zip inportazioa.",
   "notionImportDescription": "Inportatu Notionetik esportatutako git biltegi bat",
   "notionImportTooltip": "Notion inportazioa",
   "notionImportPrompt": "Notion git biltegiaren URLa",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Eztabaidak",
   "importKindQuiz": "Galdetegiak",
   "importKindLink": "Estekak",
-  "importKindFiles": "Fitxategiak"
+  "importKindFiles": "Fitxategiak",
+  "clearSearch": "Garbitu bilaketa",
+  "showAllKits": "Erakutsi kit guztiak",
+  "archivedSitesHeading": "Artxibatutako guneak",
+  "homePageTitle": "Hasiera",
+  "homePageContent": "Editatu orri hau zure HAX gunearekin hasteko!",
+  "blankSiteDescriptionTheme": "Clean One gaia eta hasiera-orri huts bat"
 }

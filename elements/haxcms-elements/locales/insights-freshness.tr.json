@@ -80,8 +80,12 @@
   "historyFailedOne": "1 sayfanın geçmişi okunamadı.",
   "viewRevisions": "Sürümleri görüntüle",
   "viewRevisionsOf": "{title} sürümlerini görüntüle",
+  "pageHistory": "Sayfa geçmişi",
+  "pageHistoryOf": "Sayfa geçmişi: {title}",
   "morePages": "+{n} tane daha",
   "remindersTitle": "Hatırlatıcılar",
   "remindersText": "{days} gündür dokunulmayan sayfalar için hatırlatıcılar.",
-  "remindersTextYear": "Bir yıldır dokunulmayan sayfalar için hatırlatıcılar."
+  "remindersTextYear": "Bir yıldır dokunulmayan sayfalar için hatırlatıcılar.",
+  "timelineDatesHint": "Her sayfanın oluşturulduğu ve en son değiştirildiği zamana göre",
+  "noDatedChanges": "Henüz tarihli değişiklik yok"
 }

@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Chinongedzo",
         "description": "Chinongedzo chezvinodhaunirodhwa."
+      },
+      {
+        "property": "label",
+        "title": "Chinyorwa",
+        "description": "Zvinoreva faira iri kuvaverengi, zvinoratidzwa pamusoro pezita (Kuverenga, Syllabus, Handout). Siya pasina chinhu kuti uratidze Worksheet."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Saizi yefaira",
+        "description": "Saizi yefaira mumabytes, inoratidzwa mushure memhando yaro."
       }
     ]
   }

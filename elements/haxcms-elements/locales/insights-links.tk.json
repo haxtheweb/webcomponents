@@ -100,5 +100,6 @@
   "problemsCaption": "Üns talap edýän daşky baglanyşyklar",
   "result": "Netije",
   "noProblems": "Barlanan her daşky baglanyşyk jogap berdi.",
-  "noOutsideToCheck": "Barlamaly daşky baglanyşyk ýok."
+  "noOutsideToCheck": "Barlamaly daşky baglanyşyk ýok.",
+  "linkFindingsHint": "Her sahypadaky baglanyşyklardan we saýtyň sahypalarynyň salgylaryndan"
 }

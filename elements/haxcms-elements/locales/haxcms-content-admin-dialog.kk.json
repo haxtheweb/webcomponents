@@ -55,6 +55,8 @@
   "actions": "Әрекеттер",
   "viewRevisions": "Нұсқаларды қарау",
   "viewPageRevisions": "Бет нұсқаларын қарау",
+  "pageHistory": "Бет тарихы",
+  "pageHistoryOf": "Бет тарихы: {title}",
   "contentPagination": "Мазмұн беттері",
   "replaceSummary": "{pageCount} {pageUnit} жаңартылды, {replacementCount} {replacementUnit}.",
   "pageUnit": "бет",
@@ -151,5 +153,7 @@
   "unpublish": "Жариялаудан алу",
   "unpublishedPages": "{count} бет жариялаудан алынды.",
   "unpublishing": "{count} ішінен {done} жариялаудан алынуда…",
-  "viewRevisionsOf": "{title} нұсқаларын көру"
+  "viewRevisionsOf": "{title} нұсқаларын көру",
+  "deleteOneToTrash": "«{title}» Себетке жіберіледі. Оны 30 күн бойы Сайт параметрлері, Мазмұн, Себет бөлімінен қалпына келтіруге болады.",
+  "deleteManyToTrash": "Таңдалған {count} бет Себетке жіберіледі. Оларды 30 күн бойы Сайт параметрлері, Мазмұн, Себет бөлімінен қалпына келтіруге болады."
 }

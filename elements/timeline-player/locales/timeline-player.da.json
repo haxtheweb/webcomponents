@@ -13,5 +13,7 @@
   "detail": "Tidslinjedetaljer",
   "eventOf": "Begivenhed {n} af {total}",
   "noEvents": "Tilføj en liste over begivenheder, hver med en dato i et time-element og en overskrift.",
-  "bce": "f.Kr."
+  "bce": "f.Kr.",
+  "enlargeImage": "Forstør billede",
+  "close": "Luk"
 }

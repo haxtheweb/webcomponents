@@ -1,0 +1,11 @@
+{
+  "designSystem": "Untwerpsysteem",
+  "defaultChoice": "{name} (standert)",
+  "themeDefaultChoice": "{name} (tema-standert)",
+  "by": "{maker}",
+  "official": "Offisjeel systeem",
+  "haxOriginal": "Makke troch HAX",
+  "haxHomage": "HAX-hommaazje",
+  "seenIn": "Sjoen yn {places}",
+  "site": "{name}-side"
+}

@@ -35,6 +35,8 @@
   "morePages": "+{count} zvimwe",
   "onePageHome": "Peji rimwe reKumba risina chinhu, rakagadzirira zvirimo zvako",
   "pagesCount": "Mapeji {count}",
+  "blocksCount": "mablock {count}",
+  "blockCount": "block 1",
   "pagesLabel": "Mapeji ekutanga",
   "palettes": "Mapaleti emavara {count}",
   "previewTheme": "Ona dingindira iri",

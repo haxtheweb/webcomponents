@@ -55,7 +55,7 @@
   "altCaption": "Imej dan alt text masing-masing",
   "preview": "Pratonton",
   "imageAndPage": "Imej dan halaman",
-  "altText": "Alt text",
+  "altText": "Teks alt",
   "status": "Status",
   "actions": "Tindakan",
   "altFor": "Alt text untuk {file} pada {page}",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Simpan keterangan",
   "noDescriptions": "Tiada GIF animasi atau keterangan panjang pada halaman ini.",
   "descMissing": "Tiada",
-  "descSet": "Ditetapkan"
+  "descSet": "Ditetapkan",
+  "wcag22Title": "Semakan WCAG 2.2 AA",
+  "wcagChecksHint": "Semakan halaman yang disimpan dan tetapan laman",
+  "wcag22Caption": "Kriteria kejayaan WCAG 2.2 AA",
+  "fileMissing": "Fail tiada",
+  "fileMissingReason": "Fail imej tidak ditemui di alamat ini. Muat naiknya dalam Fail atau betulkan alamat pada halaman."
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Kāore i taea te pānui i te hītori mō te 1 whārangi.",
   "viewRevisions": "Tirohia ngā putanga",
   "viewRevisionsOf": "Tirohia ngā putanga o {title}",
+  "pageHistory": "Hītori whārangi",
+  "pageHistoryOf": "Hītori whārangi: {title}",
   "morePages": "+{n} anō",
   "remindersTitle": "Ngā whakamaumahara",
   "remindersText": "Ngā whakamaumahara mō ngā whārangi kāore i pāngia i ngā rā {days}.",
-  "remindersTextYear": "Ngā whakamaumahara mō ngā whārangi kāore i pāngia i roto i te tau."
+  "remindersTextYear": "Ngā whakamaumahara mō ngā whārangi kāore i pāngia i roto i te tau.",
+  "timelineDatesHint": "Mai i te wā i hangaia ai ia whārangi me tōna panonitanga whakamutunga",
+  "noDatedChanges": "Kāore anō he panonitanga whai rā"
 }

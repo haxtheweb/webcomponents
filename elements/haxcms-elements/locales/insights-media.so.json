@@ -57,5 +57,7 @@
   "noTitledMedia": "Ma jiraan muuqaallo ama embed-yo bogaggan.",
   "titleMissing": "Maqan",
   "titleGeneric": "Guud",
-  "titleOk": "Wuu fiican yahay"
+  "titleOk": "Wuu fiican yahay",
+  "filesList": "Liiska faylasha goobta",
+  "inFilesList": "Ku jira liiska faylasha goobta"
 }

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} ee {total}",
   "perPage": "Bog kasta",
   "selectRow": "Dooro safka {n}",
+  "rowNumber": "safka {n}",
   "selectAll": "Dooro dhammaan boggan",
   "selectedCount": "{n} la doortay",
   "format": "Qaabka",

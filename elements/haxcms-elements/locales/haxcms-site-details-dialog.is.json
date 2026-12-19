@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Slökktu á þessu ef notendur eiga alltaf að sjá nýjasta úttak þjónsins strax.",
   "forceBrowserUpgrade": "Þvinga uppfærslu vafra",
   "forceBrowserUpgradeDescription": "Krefjast sísuppfærðra vafra áður en vefurinn er hlaðinn.",
+  "pageCache": "Síðuskyndiminni fyrir gesti",
+  "pageCacheDescription": "Birta gestum vistað afrit af hverri síðu. Slökktu á þessu fyrir vef þar sem síður verða að teiknast nýjar í hverri heimsókn.",
   "unableToLoadSiteDetails": "Ekki tókst að hlaða upplýsingum um vefinn.",
   "noSiteDetails": "Engar upplýsingar um vefinn eru tiltækar.",
   "save": "Vista",

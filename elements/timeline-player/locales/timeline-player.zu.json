@@ -13,5 +13,7 @@
   "detail": "Imininingwane yomugqa wesikhathi",
   "eventOf": "Umcimbi {n} kwangu-{total}",
   "noEvents": "Engeza uhlu lwemicimbi, ngamunye unosuku ku-elementi ye-time kanye nesihloko.",
-  "bce": "ngaphambi kweNkathi Evamile"
+  "bce": "ngaphambi kweNkathi Evamile",
+  "enlargeImage": "Khulisa isithombe",
+  "close": "Vala"
 }

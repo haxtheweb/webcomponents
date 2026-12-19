@@ -151,5 +151,11 @@
   "sortName": "Navn",
   "sortNewest": "Nyeste først",
   "sortOldest": "Ældste først",
-  "uploading": "Uploader…"
+  "uploading": "Uploader…",
+  "renameFileTitle": "Omdøb fil",
+  "uploadTypesAccepted": "Dette websted accepterer: {types}.",
+  "uploadTypesSetting": "Accepterede filtyper angives under Systemindstillinger, Medier, Accepterede filformater.",
+  "scaleSkippedOne": "Intet blev skaleret: billedet er allerede {size} eller mindre",
+  "scaleSkippedMany": "Intet blev skaleret: {count} billeder er allerede {size} eller mindre",
+  "scaleSkippedSome": "{count} allerede {size} eller mindre, efterladt som de var"
 }

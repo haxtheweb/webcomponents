@@ -27,5 +27,10 @@
   "themePreview": "Попередній перегляд теми",
   "save": "Зберегти",
   "accentNone": "Немає",
-  "changed": "змінено"
+  "changed": "змінено",
+  "themeSettings": "Налаштування {name}",
+  "themeSettingsUnnamed": "Налаштування теми",
+  "themeSettingsDescription": "Параметри, які пропонує ця тема. Кожна тема зберігає власні, тож вони не зникнуть, якщо перемкнути тему й повернутися.",
+  "themeSettingsNotSaved": "Налаштування теми не збережено: {message}",
+  "paletteColorsDescription": "Кольори, які використовує вся тема"
 }

@@ -1,0 +1,11 @@
+{
+  "designSystem": "ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ",
+  "defaultChoice": "{name} (ਪੂਰਵ-ਨਿਰਧਾਰਿਤ)",
+  "themeDefaultChoice": "{name} (ਥੀਮ ਪੂਰਵ-ਨਿਰਧਾਰਿਤ)",
+  "by": "{maker}",
+  "official": "ਅਧਿਕਾਰਤ ਸਿਸਟਮ",
+  "haxOriginal": "HAX ਵੱਲੋਂ ਬਣਾਇਆ",
+  "haxHomage": "HAX ਸ਼ਰਧਾਂਜਲੀ",
+  "seenIn": "{places} ਵਿੱਚ ਦੇਖਿਆ",
+  "site": "{name} ਸਾਈਟ"
+}

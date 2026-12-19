@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "Stáhnout soubor mapy",
+  "downloadEarth": "Stáhnout pro Google Earth",
+  "noSource": "Nebyl nastaven žádný soubor mapy.",
+  "previewSoon": "Interaktivní mapa zde zatím není k dispozici. Stáhněte soubor a otevřete jej v mapové aplikaci.",
+  "loading": "Načítání souboru mapy…",
+  "unreadable": "Tento soubor mapy zde nelze přečíst. Stáhněte jej a otevřete v mapové aplikaci.",
+  "places": "Místa na této mapě",
+  "noPlaces": "Tento soubor mapy neobsahuje žádná místa.",
+  "point": "Bod",
+  "path": "Trasa",
+  "area": "Oblast",
+  "earthOnly": "Tento soubor obsahuje i obsah, který umí zobrazit jen Google Earth, například prohlídky, 3D modely nebo časovou animaci. Stáhněte jej, abyste viděli vše.",
+  "latLon": "{lat}, {lon}"
+}

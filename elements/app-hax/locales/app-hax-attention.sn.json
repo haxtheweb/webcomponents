@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Zvakavigwa kwevhiki",
   "dismissed": "Zvabviswa",
   "undo": "Dzosera",
-  "open": "Vhura"
+  "open": "Vhura",
+  "jobSiteDownload": "Kudhaunirodha saiti",
+  "jobStepCollect": "Kugadzirira saiti",
+  "jobStepZip": "Kuzipa saiti",
+  "jobSiteDownloadReady": "{name} yagadzirira",
+  "jobDownloadIt": "Idhaunirodhe",
+  "jobSiteDownloadFailed": "Kudhaunirodha saiti kwamira",
+  "jobProgress": "{title}: kufambira mberi",
+  "nothingShownHidden": "Hapana chinoda kutarisa kwako ({count} zvakavanzwa)",
+  "onlyNews": "Hapana chinoda kutarisa kwako. Zvitsva muZvitsva: {count}"
 }

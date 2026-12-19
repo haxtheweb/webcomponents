@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Faka izibuko ngokuthi Humusha, chofoza amagama angalungile olimini lwakho bese unikeza alungile. Ukuhambisa kuvula i-GitHub issue esivele sigcwalisiwe.",
   "installAll": "Faka i-HAX: zonke izindlela zokuyithola",
   "installAllAbout": "Isiphequluli, i-HAX CLI, i-Node.js, i-PHP, uhlelo lokusebenza lwedeskithophu noma umyalelo we-ejenti yakho.",
-  "networkBar": "Ibha yenethiwekhi ye-HAX"
+  "networkBar": "Ibha yenethiwekhi ye-HAX",
+  "gogglesSuggestTemplate": "Umphakathi: Phakamisa ithempulethi",
+  "gogglesSuggestTemplateAbout": "Faka izibuko ngefulegi, chofoza ingxenye ongathanda ukuyisebenzisa futhi bese usho ukuthi eyani. Thumela kuvula udaba lwe-GitHub olune-HTML yayo nesithombe-skrini, ukuze ibe yithempulethi noma ubani angayifaka."
 }

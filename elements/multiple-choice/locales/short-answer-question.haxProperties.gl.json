@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Comezar pregado",
         "description": "Cando é despregable, comeza como unha fila pechada que só amosa a pregunta e o seu estado."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ocultar respostas na páxina",
+        "description": "Só para práctica. Garda cada resposta como un hash para que non estea no código fonte da páxina. O alumnado aínda pode adiviñar respostas dun conxunto pequeno, así que nunca o uses para traballos avaliados. As respostas gardadas móstranse como puntos no editor; escribe unha resposta nova para substituír unha."
       }
     ]
   }

@@ -102,5 +102,10 @@
   "saveDescriptions": "විස්තර සුරකින්න",
   "noDescriptions": "මෙම පිටුවල සජීවිකරණ GIF හෝ දිගු විස්තර නැත.",
   "descMissing": "අස්ථානගත",
-  "descSet": "සකසා ඇත"
+  "descSet": "සකසා ඇත",
+  "wcag22Title": "WCAG 2.2 AA පරීක්ෂා",
+  "wcagChecksHint": "සුරකින ලද පිටු සහ අඩවි සැකසුම් පරීක්ෂා",
+  "wcag22Caption": "WCAG 2.2 AA සාර්ථකත්ව නිර්ණායක",
+  "fileMissing": "ගොනුව නැත",
+  "fileMissingReason": "රූප ගොනුව මෙම ලිපිනයෙහි හමු නොවීය. ගොනු තුළ එය උඩුගත කරන්න නැතහොත් පිටුවේ ලිපිනය නිවැරදි කරන්න."
 }

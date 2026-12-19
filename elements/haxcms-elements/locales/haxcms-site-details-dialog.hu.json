@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Kapcsold ki, ha a felhasználóknak mindig azonnal a legfrissebb szerverkimenetet kell látniuk.",
   "forceBrowserUpgrade": "Böngészőfrissítés kényszerítése",
   "forceBrowserUpgradeDescription": "Folyamatosan frissülő böngészők megkövetelése a webhely betöltése előtt.",
+  "pageCache": "Oldalgyorsítótár a látogatóknak",
+  "pageCacheDescription": "A látogatók minden oldal tárolt másolatát kapják. Kapcsolja ki olyan webhelynél, amelynek oldalait minden látogatáskor frissen kell előállítani.",
   "unableToLoadSiteDetails": "Nem sikerült betölteni a webhely részleteit.",
   "noSiteDetails": "Nincsenek elérhető webhelyrészletek.",
   "save": "Mentés",

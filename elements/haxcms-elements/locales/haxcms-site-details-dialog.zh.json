@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "如果用户应始终立即看到最新的服务器输出，请禁用此项。",
   "forceBrowserUpgrade": "强制升级浏览器",
   "forceBrowserUpgradeDescription": "要求使用常青浏览器才能加载站点体验。",
+  "pageCache": "访客页面缓存",
+  "pageCacheDescription": "为访客提供每个页面的存储副本。如果站点的页面必须在每次访问时重新渲染，请关闭此项。",
   "unableToLoadSiteDetails": "无法加载站点详细信息。",
   "noSiteDetails": "没有可用的站点详细信息。",
   "save": "保存",

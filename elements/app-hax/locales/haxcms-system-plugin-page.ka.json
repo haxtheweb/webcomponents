@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "გვერდზე",
   "selectRow": "მწკრივის {n} არჩევა",
+  "rowNumber": "მწკრივი {n}",
   "selectAll": "ყველას არჩევა ამ გვერდზე",
   "selectedCount": "არჩეულია {n}",
   "format": "ფორმატი",

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Teldupostur høvundans",
   "inPlaceFieldAuthorSocialLink": "Sosialt leinki",
   "inPlaceFieldAuthorSocialLink2": "Annað sosialt leinki",
-  "inPlaceFieldPageTags": "Frámerki síðunnar"
+  "inPlaceFieldPageTags": "Frámerki síðunnar",
+  "revisionRestoredLatest": "Endurstovnað. Hetta er nýggjasta útgávan nú; tann, sum hon kom í staðin fyri, verður verandi í Søga síðunnar.",
+  "pageLocked": "Síða læst",
+  "pageUnlocked": "Síða upplæst",
+  "pagePublished": "Síða útgivin",
+  "pageUnpublished": "Síða tikin úr útgávu",
+  "pageHiddenInMenu": "Síða fjald í valmyndini",
+  "pageShownInMenu": "Síða víst í valmyndini",
+  "pageDetailsSaved": "Síðuupplýsingar goymdar",
+  "siteDetailsSaved": "Heimasíðuupplýsingar goymdar",
+  "discardKeptEdits": "Kasta broytingar",
+  "keepKeptEdits": "Halt tær",
+  "discardKeptEditsTitle": "Kasta ógoymdar broytingar?",
+  "discardKeptEditsMessage": "Broytingarnar, sum hesin kagin goymdi fyri {title}, verða strikaðar. Goymda síðan verður verandi, sum hon er.",
+  "keptEditsDiscarded": "Kastaði ógoymdu broytingarnar á {title}",
+  "pageNotSaved": "Henda síðan varð ikki goymd: ambætarin kundi ikki goyma hana. Tínar broytingar verða goymdar í hesum kaga.",
+  "pageNotSavedReason": "Henda síðan varð ikki goymd: {reason} Tínar broytingar verða goymdar í hesum kaga."
 }

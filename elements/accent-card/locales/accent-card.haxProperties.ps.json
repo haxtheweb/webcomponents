@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "د انځور برابرول",
         "description": "د انځور افقي برابرول",
         "options": {
           "left": "چپ",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "د انځور عمودي برابرول",
         "description": "د انځور عمودي برابرول",
         "options": {
           "top": "پورته",

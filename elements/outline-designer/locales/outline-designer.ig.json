@@ -107,6 +107,8 @@
   "lockedPage": "E kpochiri {title}",
   "markedPage": "A ga-ehichapụ {title} mgbe a chekwara",
   "markedPages": "A ga-ehichapụ ibe {count} mgbe a chekwara",
+  "markedPageKeepsSubpage": "A ga-ehichapụ {title} mgbe ị chekwara. Ibe nta ya ga-anọgide ma rigoo otu ọkwa",
+  "markedPageKeepsSubpages": "A ga-ehichapụ {title} mgbe ị chekwara. Ibe nta ya {count} ga-anọgide ma rigoo otu ọkwa",
   "moveCancelled": "Akagburu mbugharị",
   "movePage": "Kwaga {title}",
   "movedDown": "E bugharịrị {title} ala",

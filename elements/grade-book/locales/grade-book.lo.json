@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL ຂອງ CSV",
   "points": "ຄະແນນ",
   "criteria": "ເກນ",
   "description": "ຄຳອະທິບາຍ",
@@ -45,7 +45,7 @@
   "interests": "ຄວາມສົນໃຈ",
   "profileImageFor": "ຮູບໂປຣໄຟລ໌ຂອງ",
   "fileSystem": "ລະບົບໄຟລ໌",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL endpoint (JSON)",
   "jsonDataBlob": "ກ້ອນຂໍ້ມູນ JSON",
   "additionalCriteriaFeedback": "ຄຳຕິຊົມເພີ່ມເຕີມສຳລັບ {criteria}",
@@ -67,5 +67,9 @@
   "rosterCaption": "ນັກຮຽນ: {students} · ວຽກມອບໝາຍ: {assignments}",
   "gridInstructions": "ປຸ່ມລູກສອນເລື່ອນລະຫວ່າງຄະແນນ, ກົດ Enter ເພື່ອເປີດການໃຫ້ຄະແນນ",
   "totalScore": "ຄະແນນລວມ",
-  "lockTotalScore": "ລັອກຄະແນນລວມ"
+  "lockTotalScore": "ລັອກຄະແນນລວມ",
+  "tagPicked": "ເລືອກ {tag} ແລ້ວ. ເລືອກຊ່ອງເກນການໃຫ້ຄະແນນ, ຫຼື ກົດ Enter ໃນຊ່ອງຂອງມັນ, ເພື່ອເພີ່ມ.",
+  "tagPlaced": "ເພີ່ມ {tag} ໃສ່ {cell} ແລ້ວ.",
+  "tagUnpicked": "ວາງ {tag} ລົງແລ້ວ.",
+  "tagsHelp": "ລາກປ້າຍກຳກັບໄປໃສ່ຊ່ອງເກນການໃຫ້ຄະແນນ, ຫຼື ເລືອກປ້າຍກຳກັບ ແລ້ວເລືອກຊ່ອງ."
 }

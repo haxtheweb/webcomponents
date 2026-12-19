@@ -25,6 +25,7 @@
   "showing": "{from}–{to} នៃ {total}",
   "perPage": "ក្នុងមួយទំព័រ",
   "selectRow": "ជ្រើសរើសជួរ {n}",
+  "rowNumber": "ជួរ {n}",
   "selectAll": "ជ្រើសរើសទាំងអស់នៅលើទំព័រនេះ",
   "selectedCount": "បានជ្រើសរើស {n}",
   "format": "ទម្រង់",

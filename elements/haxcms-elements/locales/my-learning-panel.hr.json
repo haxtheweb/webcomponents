@@ -10,8 +10,8 @@
   "goTo": "Idi na {name}",
   "openMyLearning": "Otvori Moje učenje",
   "reading": "Čitanje",
-  "video": "Video",
-  "audio": "Audio",
+  "video": "Videozapis",
+  "audio": "Zvuk",
   "collapse": "Proširi / sažmi",
   "quiz": "Kviz",
   "checklist": "Popis za provjeru",
@@ -34,5 +34,6 @@
   "complete": "Dovršeno",
   "editorTools": "Alati uređivača",
   "showTracked": "Prikaži što se prati",
-  "showTrackedDetail": "Označava svaki blok na stranici: što se računa u napredak, što šalje podatke i što nitko nije deklarirao. Ovo vide samo osobe koje mogu uređivati ovo web-mjesto."
+  "showTrackedDetail": "Označava svaki blok na stranici: što se računa u napredak, što šalje podatke i što nitko nije deklarirao. Ovo vide samo osobe koje mogu uređivati ovo web-mjesto.",
+  "savedOnThisDeviceOnly": "Spremljeno samo na ovom uređaju. Nitko drugi to ne može vidjeti osim ako ovo web-mjesto to ne pošalje u spremište zapisa o učenju."
 }

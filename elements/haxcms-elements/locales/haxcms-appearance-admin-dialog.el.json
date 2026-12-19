@@ -27,5 +27,10 @@
   "themePreview": "Προεπισκόπηση θέματος",
   "save": "Αποθήκευση",
   "accentNone": "Κανένα",
-  "changed": "αλλάχθηκε"
+  "changed": "αλλάχθηκε",
+  "themeSettings": "Ρυθμίσεις {name}",
+  "themeSettingsUnnamed": "Ρυθμίσεις θέματος",
+  "themeSettingsDescription": "Επιλογές που προσφέρει αυτό το θέμα. Κάθε θέμα κρατά τις δικές του, οπότε διατηρούνται αν αλλάξετε θέμα και επιστρέψετε.",
+  "themeSettingsNotSaved": "Οι ρυθμίσεις θέματος δεν αποθηκεύτηκαν: {message}",
+  "paletteColorsDescription": "Τα χρώματα που χρησιμοποιεί όλο το θέμα"
 }

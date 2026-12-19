@@ -45,7 +45,7 @@
   "interests": "Interessi",
   "profileImageFor": "Immagine del profilo di",
   "fileSystem": "File system",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Endpoint URL (JSON)",
   "jsonDataBlob": "Blob di dati JSON",
   "additionalCriteriaFeedback": "Feedback aggiuntivo su {criteria}",
@@ -67,5 +67,9 @@
   "rosterCaption": "Studenti: {students} · Compiti: {assignments}",
   "gridInstructions": "I tasti freccia si spostano tra i voti, Invio apre la valutazione",
   "totalScore": "Punteggio totale",
-  "lockTotalScore": "Blocca il punteggio totale"
+  "lockTotalScore": "Blocca il punteggio totale",
+  "tagPicked": "{tag} selezionato. Seleziona una cella della rubrica, o premi Enter nel suo campo, per aggiungerlo.",
+  "tagPlaced": "{tag} aggiunto a {cell}.",
+  "tagUnpicked": "{tag} rilasciato.",
+  "tagsHelp": "Trascina un tag su una cella della rubrica, oppure seleziona il tag e poi la cella."
 }

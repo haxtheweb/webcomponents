@@ -35,6 +35,8 @@
   "morePages": "+{count} további",
   "onePageHome": "Egy üres kezdőlap, készen a tartalmára",
   "pagesCount": "{count} oldal",
+  "blocksCount": "{count} blokk",
+  "blockCount": "1 blokk",
   "pagesLabel": "Kezdőoldalak",
   "palettes": "{count} színpaletta",
   "previewTheme": "Téma előnézete",

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Эл. почта автора",
   "inPlaceFieldAuthorSocialLink": "Ссылка на соцсеть",
   "inPlaceFieldAuthorSocialLink2": "Вторая ссылка на соцсеть",
-  "inPlaceFieldPageTags": "Теги страницы"
+  "inPlaceFieldPageTags": "Теги страницы",
+  "revisionRestoredLatest": "Восстановлено. Теперь это последняя версия; заменённая остаётся в истории страницы.",
+  "pageLocked": "Страница заблокирована",
+  "pageUnlocked": "Страница разблокирована",
+  "pagePublished": "Страница опубликована",
+  "pageUnpublished": "Страница снята с публикации",
+  "pageHiddenInMenu": "Страница скрыта из меню",
+  "pageShownInMenu": "Страница показана в меню",
+  "pageDetailsSaved": "Сведения о странице сохранены",
+  "siteDetailsSaved": "Сведения о сайте сохранены",
+  "discardKeptEdits": "Отменить правки",
+  "keepKeptEdits": "Оставить",
+  "discardKeptEditsTitle": "Отменить несохранённые правки?",
+  "discardKeptEditsMessage": "Правки, сохранённые этим браузером для {title}, будут удалены. Сохранённая страница останется без изменений.",
+  "keptEditsDiscarded": "Несохранённые правки для {title} отменены",
+  "pageNotSaved": "Страница не сохранена: сервер не смог её сохранить. Ваши правки сохранены в этом браузере.",
+  "pageNotSavedReason": "Страница не сохранена: {reason} Ваши правки сохранены в этом браузере."
 }

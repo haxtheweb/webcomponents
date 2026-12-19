@@ -1,0 +1,16 @@
+{
+  "map": "Zemljevid",
+  "download": "Prenesi datoteko zemljevida",
+  "downloadEarth": "Prenesi za Google Earth",
+  "noSource": "Datoteka zemljevida ni nastavljena.",
+  "previewSoon": "Interaktivni zemljevid tukaj še ni na voljo. Prenesite datoteko in jo odprite v aplikaciji za zemljevide.",
+  "loading": "Branje datoteke zemljevida …",
+  "unreadable": "Te datoteke zemljevida tukaj ni bilo mogoče prebrati. Prenesite jo in odprite v aplikaciji za zemljevide.",
+  "places": "Kraji na tem zemljevidu",
+  "noPlaces": "Ta datoteka zemljevida nima krajev za prikaz.",
+  "point": "Točka",
+  "path": "Pot",
+  "area": "Območje",
+  "earthOnly": "Ta datoteka vsebuje tudi vsebino, ki jo lahko prikaže le Google Earth, na primer oglede, 3D-modele ali časovno animacijo. Prenesite jo, da vidite vse.",
+  "latLon": "{lat}, {lon}"
+}

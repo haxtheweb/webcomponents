@@ -39,7 +39,7 @@
   "installIntro": "获取 HAX 个所有办法。拣一个适合侬做事体方式个；以后好换，网站侪一样。",
   "installBack": "安装 HAX 个所有办法",
   "installClose": "关脱",
-  "installBeta": "Beta",
+  "installBeta": "测试版",
   "installBestFor": "最适合",
   "installSteps": "步骤",
   "installMore": "更多",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "拿“翻译”戴上护目镜，点一记侬个语言里翻错脱个字，写上正确个。提交会打开一个已经填好个 GitHub issue。",
   "installAll": "安装 HAX：所有获取办法",
   "installAllAbout": "浏览器、HAX CLI、Node.js、PHP、桌面应用，或者拨侬代理个一段提示词。",
-  "networkBar": "HAX 网络栏"
+  "networkBar": "HAX 网络栏",
+  "gogglesSuggestTemplate": "社区：推荐一只模板",
+  "gogglesSuggestTemplateAbout": "戴上 Flag 眼镜，点一记侬想重用个部分，讲讲伊派啥用场。提交会开一只 GitHub issue，带上伊个 HTML 搭截图，让伊变成大家侪好插进去个模板。"
 }

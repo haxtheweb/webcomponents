@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "pavadinimas",
         "description": "Antraštė, rodoma virš kurso modelio."
       },
       {

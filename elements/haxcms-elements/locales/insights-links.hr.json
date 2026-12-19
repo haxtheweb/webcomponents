@@ -100,5 +100,6 @@
   "problemsCaption": "Vanjske poveznice koje trebaju pozornost",
   "result": "Rezultat",
   "noProblems": "Svaka provjerena vanjska poveznica je odgovorila.",
-  "noOutsideToCheck": "Nema vanjskih poveznica za provjeru."
+  "noOutsideToCheck": "Nema vanjskih poveznica za provjeru.",
+  "linkFindingsHint": "Prema poveznicama na svakoj stranici i adresama stranica web-mjesta"
 }

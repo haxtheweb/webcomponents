@@ -1,5 +1,6 @@
 {
   "heading": "Tjenester, som dette websted kan bruge",
+  "headingBrowser": "Tjenester, HAX kan bruge i denne browser",
   "allowPrefix": "Tillad",
   "stateAllow": "Tilladt",
   "stateDeny": "Ikke tilladt",
@@ -7,6 +8,7 @@
   "withdrawAll": "Tilbagekald alle valg",
   "changedAllow": "Gemt: {service} er tilladt.",
   "changedDeny": "Gemt: {service} er ikke tilladt.",
+  "changedAsk": "Gemt: {service} spørger først.",
   "withdrawn": "Alle valg er tilbagekaldt. Hver tjeneste spørger igen.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

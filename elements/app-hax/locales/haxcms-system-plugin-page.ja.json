@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "1 ページあたり",
   "selectRow": "行 {n} を選択",
+  "rowNumber": "{n} 行目",
   "selectAll": "このページのすべてを選択",
   "selectedCount": "{n} 件選択中",
   "format": "形式",

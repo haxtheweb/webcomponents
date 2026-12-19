@@ -60,5 +60,6 @@
   "changed": "diowahi",
   "featureOff": "{label} mati",
   "featureOn": "{label} urip",
-  "featuresOnCount": "{on} saka {total} urip"
+  "featuresOnCount": "{on} saka {total} urip",
+  "cancel": "Batal"
 }

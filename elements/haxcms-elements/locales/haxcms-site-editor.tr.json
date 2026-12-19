@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Yazar e-postası",
   "inPlaceFieldAuthorSocialLink": "Sosyal medya bağlantısı",
   "inPlaceFieldAuthorSocialLink2": "İkinci sosyal medya bağlantısı",
-  "inPlaceFieldPageTags": "Sayfa etiketleri"
+  "inPlaceFieldPageTags": "Sayfa etiketleri",
+  "revisionRestoredLatest": "Geri yüklendi. Artık en son sürüm bu; yerini aldığı sürüm Sayfa geçmişi'nde kalır.",
+  "pageLocked": "Sayfa kilitlendi",
+  "pageUnlocked": "Sayfanın kilidi açıldı",
+  "pagePublished": "Sayfa yayımlandı",
+  "pageUnpublished": "Sayfa yayından kaldırıldı",
+  "pageHiddenInMenu": "Sayfa menüden gizlendi",
+  "pageShownInMenu": "Sayfa menüde gösteriliyor",
+  "pageDetailsSaved": "Sayfa ayrıntıları kaydedildi",
+  "siteDetailsSaved": "Site ayrıntıları kaydedildi",
+  "discardKeptEdits": "Düzenlemeleri at",
+  "keepKeptEdits": "Sakla",
+  "discardKeptEditsTitle": "Kaydedilmemiş düzenlemeler atılsın mı?",
+  "discardKeptEditsMessage": "Bu tarayıcının {title} için sakladığı düzenlemeler kaldırılacak. Kaydedilmiş sayfa olduğu gibi kalır.",
+  "keptEditsDiscarded": "{title} için kaydedilmemiş düzenlemeler atıldı",
+  "pageNotSaved": "Bu sayfa kaydedilmedi: sunucu kaydedemedi. Düzenlemeleriniz bu tarayıcıda saklanıyor.",
+  "pageNotSavedReason": "Bu sayfa kaydedilmedi: {reason} Düzenlemeleriniz bu tarayıcıda saklanıyor."
 }

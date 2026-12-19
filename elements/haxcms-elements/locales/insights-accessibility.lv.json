@@ -102,5 +102,10 @@
   "saveDescriptions": "Saglabāt aprakstus",
   "noDescriptions": "Šajās lapās nav animētu GIF vai garu aprakstu.",
   "descMissing": "Trūkst",
-  "descSet": "Iestatīts"
+  "descSet": "Iestatīts",
+  "wcag22Title": "WCAG 2.2 AA pārbaudes",
+  "wcagChecksHint": "Saglabāto lapu un vietnes iestatījumu pārbaudes",
+  "wcag22Caption": "WCAG 2.2 AA veiksmes kritēriji",
+  "fileMissing": "Trūkst faila",
+  "fileMissingReason": "Attēla fails šajā adresē netika atrasts. Augšupielādējiet to sadaļā Faili vai izlabojiet adresi lapā."
 }

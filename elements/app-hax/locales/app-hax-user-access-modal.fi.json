@@ -9,5 +9,10 @@
   "loadingAddingUser": "Lisätään käyttäjää...",
   "grantAccessTo": "Myönnä käyttöoikeus:",
   "networkErrorTryAgain": "Tapahtui verkkovirhe. Yritä uudelleen.",
-  "characterWillAppear": "Hahmo ilmestyy, kun kirjoitat käyttäjänimen"
+  "characterWillAppear": "Hahmo ilmestyy, kun kirjoitat käyttäjänimen",
+  "enterAUsername": "Anna lisättävän henkilön käyttäjänimi.",
+  "whoHasAccess": "Kenellä on pääsy",
+  "siteOwner": "{name} (omistaja)",
+  "onlyOwnerHasAccess": "Toistaiseksi vain omistajalla on pääsy.",
+  "loadingWhoHasAccess": "Ladataan, kenellä on pääsy..."
 }

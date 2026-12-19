@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Inizia compresso",
         "description": "Se comprimibile, parte come una riga chiusa che mostra solo la domanda e il suo stato."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Nascondi le risposte nella pagina",
+        "description": "Solo per esercitazione. Salva ogni risposta come hash, così non compare nel sorgente della pagina. Gli studenti possono comunque indovinare le risposte da un piccolo insieme, quindi non usarlo mai per lavori valutati. Le risposte salvate appaiono come punti nell'editor; digita una nuova risposta per sostituirne una."
       }
     ]
   }

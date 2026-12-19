@@ -1,5 +1,6 @@
 {
   "heading": "Bu saýtyň ulanyp biljek hyzmatlary",
+  "headingBrowser": "HAX-yň bu brauzerde ulanyp biljek hyzmatlary",
   "allowPrefix": "Rugsat ber:",
   "stateAllow": "Rugsat berildi",
   "stateDeny": "Rugsat berilmedi",
@@ -7,6 +8,7 @@
   "withdrawAll": "Ähli saýlawlary yzyna al",
   "changedAllow": "Ýatda saklandy: {service} hyzmatyna rugsat berildi.",
   "changedDeny": "Ýatda saklandy: {service} hyzmatyna rugsat berilmedi.",
+  "changedAsk": "Ýatda saklandy: {service} ilki sorar.",
   "withdrawn": "Ähli saýlawlar yzyna alyndy. Her hyzmat ýene sorar.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

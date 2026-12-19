@@ -15,7 +15,7 @@
   "readAsText": "Léigh an tsiúlóid treoraithe seo mar théacs",
   "copy": "Cóipeáil",
   "copyHtml": "HTML",
-  "copyImport": "JS import",
+  "copyImport": "Iompórtáil JS",
   "copyNpm": "npm install",
   "copyCdn": "Script CDN",
   "copySchema": "Cóipeáil scéimre JSON",

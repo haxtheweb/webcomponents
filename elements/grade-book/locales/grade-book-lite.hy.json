@@ -41,7 +41,7 @@
   "loadingFilePleaseWait": "Ֆայլը բեռնվում է, խնդրում ենք սպասել...",
   "fileSystem": "Ֆայլային համակարգ",
   "googleDocs": "Google Docs",
-  "urlEndpointJSON": "URL endpoint (JSON)",
+  "urlEndpointJSON": "URL վերջնակետ (JSON)",
   "jsonDataBlob": "JSON տվյալների բլոկ",
   "additionalCriteriaFeedback": "Լրացուցիչ կարծիք՝ {criteria}",
   "outOfPoints": "/ {points} միավոր",
@@ -64,5 +64,9 @@
   "rosterCaption": "Ուսանողներ՝ {students} · Առաջադրանքներ՝ {assignments}",
   "gridInstructions": "Սլաքների ստեղները տեղաշարժվում են գնահատականների միջև, Enter-ը բացում է գնահատումը",
   "totalScore": "Ընդհանուր միավոր",
-  "lockTotalScore": "Արգելափակել ընդհանուր միավորը"
+  "lockTotalScore": "Արգելափակել ընդհանուր միավորը",
+  "tagPicked": "{tag}-ն ընտրված է։ Ընտրեք գնահատման աղյուսակի բջիջ կամ սեղմեք Enter դրա դաշտում՝ ավելացնելու համար։",
+  "tagPlaced": "{tag}-ն ավելացվեց {cell}-ին։",
+  "tagUnpicked": "{tag}-ն դրվեց։",
+  "tagsHelp": "Քաշեք պիտակը գնահատման աղյուսակի բջջի վրա կամ ընտրեք պիտակը, ապա բջիջը։"
 }

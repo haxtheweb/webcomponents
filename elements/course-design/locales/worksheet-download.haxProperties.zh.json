@@ -14,6 +14,18 @@
         "property": "link",
         "title": "链接",
         "description": "下载项的链接。"
+      },
+      {
+        "property": "label",
+        "title": "标签",
+        "description": "此文件对读者而言是什么，显示在标题上方（阅读材料、教学大纲、讲义）。留空则显示“练习单”。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "文件大小",
+        "description": "文件大小（以字节为单位），显示在其类型之后。"
       }
     ]
   }

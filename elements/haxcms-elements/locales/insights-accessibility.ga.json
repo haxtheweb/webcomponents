@@ -102,5 +102,10 @@
   "saveDescriptions": "Sábháil cur síos",
   "noDescriptions": "Níl aon GIFanna beochana ná cur síos fada ar na leathanaigh seo.",
   "descMissing": "Ar iarraidh",
-  "descSet": "Socraithe"
+  "descSet": "Socraithe",
+  "wcag22Title": "Seiceálacha WCAG 2.2 AA",
+  "wcagChecksHint": "Seiceálacha ar na leathanaigh shábháilte agus ar shocruithe an tsuímh",
+  "wcag22Caption": "Critéir ratha WCAG 2.2 AA",
+  "fileMissing": "Comhad ar iarraidh",
+  "fileMissingReason": "Níor aimsíodh an comhad íomhá ag an seoladh seo. Uaslódáil é in Comhaid nó ceartaigh an seoladh ar an leathanach."
 }

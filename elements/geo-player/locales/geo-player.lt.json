@@ -1,0 +1,16 @@
+{
+  "map": "Žemėlapis",
+  "download": "Atsisiųsti žemėlapio failą",
+  "downloadEarth": "Atsisiųsti Google Earth",
+  "noSource": "Žemėlapio failas nenustatytas.",
+  "previewSoon": "Interaktyvus žemėlapis čia dar nepasiekiamas. Atsisiųskite failą ir atidarykite jį žemėlapių programoje.",
+  "loading": "Skaitomas žemėlapio failas…",
+  "unreadable": "Šio žemėlapio failo čia nepavyko perskaityti. Atsisiųskite jį ir atidarykite žemėlapių programoje.",
+  "places": "Vietos šiame žemėlapyje",
+  "noPlaces": "Šiame žemėlapio faile nėra vietų, kurias būtų galima išvardyti.",
+  "point": "Taškas",
+  "path": "Kelias",
+  "area": "Plotas",
+  "earthOnly": "Šiame faile taip pat yra turinio, kurį gali parodyti tik Google Earth, pvz., turai, 3D modeliai ar laiko animacija. Atsisiųskite jį, kad pamatytumėte viską.",
+  "latLon": "{lat}, {lon}"
+}

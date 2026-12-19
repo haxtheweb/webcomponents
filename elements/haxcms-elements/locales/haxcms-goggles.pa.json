@@ -213,5 +213,8 @@
   "downloadReplay": "ਰੀਪਲੇ ਡਾਊਨਲੋਡ ਕਰੋ",
   "swappedCount": "ਪਲੇਸਹੋਲਡਰਾਂ ਨਾਲ ਬਦਲੀਆਂ ਨਿੱਜੀ ਫ਼ਾਈਲਾਂ: {count}",
   "pathLabel": "ਪਾਥ",
-  "githubAccount": "ਰਿਪੋਰਟਾਂ GitHub 'ਤੇ ਜਾਂਦੀਆਂ ਹਨ; ਤੁਹਾਨੂੰ GitHub ਖਾਤੇ ਦੀ ਲੋੜ ਹੈ।"
+  "githubAccount": "ਰਿਪੋਰਟਾਂ GitHub 'ਤੇ ਜਾਂਦੀਆਂ ਹਨ; ਤੁਹਾਨੂੰ GitHub ਖਾਤੇ ਦੀ ਲੋੜ ਹੈ।",
+  "suggestTemplate": "ਇਸਨੂੰ ਟੈਮਪਲੇਟ ਬਣਾਓ",
+  "whatTemplateFor": "ਇਹ ਕਿਸ ਲਈ ਹੈ, ਅਤੇ ਕੋਈ ਇਸਨੂੰ ਕਦੋਂ ਵਰਤੇਗਾ?",
+  "templateMarkupNote": "ਇਸ issue ਵਿੱਚ ਇਸ ਹਿੱਸੇ ਦਾ HTML ਹੁੰਦਾ ਹੈ, ਤਾਂ ਜੋ ਇਹ ਇੱਕ ਟੈਮਪਲੇਟ ਬਣ ਸਕੇ ਜਿਸਨੂੰ ਕੋਈ ਵੀ ਪਾ ਸਕੇ। ਕੋਈ ਵੀ ਨਿੱਜੀ ਚੀਜ਼ ਸ਼ਾਮਲ ਨਾ ਕਰੋ।"
 }

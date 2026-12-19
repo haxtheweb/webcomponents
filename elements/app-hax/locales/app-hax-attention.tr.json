@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Bir hafta gizlendi",
   "dismissed": "Kapatıldı",
   "undo": "Geri al",
-  "open": "Aç"
+  "open": "Aç",
+  "jobSiteDownload": "Site indiriliyor",
+  "jobStepCollect": "Site hazırlanıyor",
+  "jobStepZip": "Site sıkıştırılıyor",
+  "jobSiteDownloadReady": "{name} hazır",
+  "jobDownloadIt": "İndir",
+  "jobSiteDownloadFailed": "Site indirmesi durdu",
+  "jobProgress": "{title}: ilerleme",
+  "nothingShownHidden": "İlgilenmeniz gereken bir şey yok ({count} gizli)",
+  "onlyNews": "İlgilenmeniz gereken bir şey yok. Yenilikler'de yeni: {count}"
 }

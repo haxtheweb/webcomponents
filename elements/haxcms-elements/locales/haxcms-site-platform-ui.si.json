@@ -60,5 +60,6 @@
   "changed": "වෙනස් විය",
   "featureOff": "{label} අක්‍රියයි",
   "featureOn": "{label} සක්‍රියයි",
-  "featuresOnCount": "{total} න් {on} ක් සක්‍රියයි"
+  "featuresOnCount": "{total} න් {on} ක් සක්‍රියයි",
+  "cancel": "අවලංගු කරන්න"
 }

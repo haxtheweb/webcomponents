@@ -11,5 +11,9 @@
   "withdrawDetail": "Ntchito iliyonse ibwerera kufunsa kaye: makanema, mamapu ndi zina zoikidwa zidzafunsanso zisanatsegulidwe.",
   "withdrawAll": "Chotsani zosankha zonse",
   "privacyWithdrawn": "Zosankha zachinsinsi zachotsedwa. Ntchito iliyonse idzafunsanso.",
-  "settingsCleared": "Zokonda zosungidwa zachotsedwa. HAX yabwerera momwe imayambira pa msakatuli uyu."
+  "settingsCleared": "Zokonda zosungidwa zachotsedwa. HAX yabwerera momwe imayambira pa msakatuli uyu.",
+  "discardCharacterTitle": "Taya zosintha za munthu wanu?",
+  "discardCharacterMessage": "Munthu wanu ali ndi zosintha zosasungidwa. Kutseka tsopano kumamusiya monga momwe analili.",
+  "discardChanges": "Tayani zosintha",
+  "keepEditing": "Pitirizani kusintha"
 }

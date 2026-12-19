@@ -9,5 +9,10 @@
   "loadingAddingUser": "กำลังเพิ่มผู้ใช้...",
   "grantAccessTo": "ให้สิทธิ์เข้าถึงแก่:",
   "networkErrorTryAgain": "เกิดข้อผิดพลาดของเครือข่าย โปรดลองอีกครั้ง",
-  "characterWillAppear": "ตัวละครจะปรากฏขึ้นเมื่อคุณป้อนชื่อผู้ใช้"
+  "characterWillAppear": "ตัวละครจะปรากฏขึ้นเมื่อคุณป้อนชื่อผู้ใช้",
+  "enterAUsername": "ป้อนชื่อผู้ใช้ของบุคคลที่จะเพิ่ม",
+  "whoHasAccess": "ผู้ที่มีสิทธิ์เข้าถึง",
+  "siteOwner": "{name} (เจ้าของ)",
+  "onlyOwnerHasAccess": "ขณะนี้มีเพียงเจ้าของที่มีสิทธิ์เข้าถึง",
+  "loadingWhoHasAccess": "กำลังโหลดผู้ที่มีสิทธิ์เข้าถึง..."
 }

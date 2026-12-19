@@ -55,6 +55,8 @@
   "actions": "Hereketler",
   "viewRevisions": "Wersiýalary görmek",
   "viewPageRevisions": "Sahypanyň wersiýalaryny gör",
+  "pageHistory": "Sahypanyň taryhy",
+  "pageHistoryOf": "Sahypanyň taryhy: {title}",
   "contentPagination": "Mazmunyň sahypalara bölünişi",
   "replaceSummary": "{pageCount} {pageUnit} {replacementCount} {replacementUnit} bilen täzelendi.",
   "pageUnit": "sahypa",
@@ -151,5 +153,7 @@
   "unpublish": "Neşirden aýyr",
   "unpublishedPages": "{count} sahypa neşirden aýryldy.",
   "unpublishing": "{count} sanydan {done} neşirden aýrylýar…",
-  "viewRevisionsOf": "{title} wersiýalaryny gör"
+  "viewRevisionsOf": "{title} wersiýalaryny gör",
+  "deleteOneToTrash": "“{title}” sebede gidýär. Ony 30 günüň dowamynda Saýt sazlamalary, Mazmun, Sebet bölüminden dikeldip bilersiňiz.",
+  "deleteManyToTrash": "Saýlanan {count} sahypa sebede gidýär. Olary 30 günüň dowamynda Saýt sazlamalary, Mazmun, Sebet bölüminden dikeldip bilersiňiz."
 }

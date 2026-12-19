@@ -9,5 +9,10 @@
   "loadingAddingUser": "Ke hoʻohui nei i ka mea hoʻohana...",
   "grantAccessTo": "Hāʻawi i ke komo iā:",
   "networkErrorTryAgain": "Ua loaʻa kahi hewa pūnaewele. E ʻoluʻolu e hoʻāʻo hou.",
-  "characterWillAppear": "E ʻike ʻia ke kiʻi kanaka ke hoʻokomo ʻoe i inoa mea hoʻohana"
+  "characterWillAppear": "E ʻike ʻia ke kiʻi kanaka ke hoʻokomo ʻoe i inoa mea hoʻohana",
+  "enterAUsername": "E kikokiko i ka inoa mea hoʻohana o ke kanaka e hoʻohui ai.",
+  "whoHasAccess": "ʻO wai ka mea i loaʻa ke komo",
+  "siteOwner": "{name} (kahu)",
+  "onlyOwnerHasAccess": "ʻO ke kahu wale nō ka mea i loaʻa ke komo i kēia manawa.",
+  "loadingWhoHasAccess": "Ke hoʻouka nei i ka poʻe i loaʻa ke komo..."
 }

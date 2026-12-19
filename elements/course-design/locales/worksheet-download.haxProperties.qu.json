@@ -14,6 +14,18 @@
         "property": "link",
         "title": "T'inki",
         "description": "Uraqachiypa t'inkin."
+      },
+      {
+        "property": "label",
+        "title": "Sutichay",
+        "description": "Kay willañiqi ñawiriqkunapaq imachus, sutipa hanaqninpi rikuchisqa (Ñawiriy, Silabo, Rakina). Ch'usaqta saqiy Llamk'ana p'anqa rikuchinanpaq."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Willañiqi sayay",
+        "description": "Willañiqipa sayaynin bytes-pi, layanpa qhipanpi rikuchisqa."
       }
     ]
   }

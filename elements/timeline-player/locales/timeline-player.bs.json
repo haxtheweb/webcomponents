@@ -13,5 +13,7 @@
   "detail": "Detalj vremenske linije",
   "eventOf": "Događaj {n} od {total}",
   "noEvents": "Dodajte listu događaja, svaki s datumom u elementu time i naslovom.",
-  "bce": "p. n. e."
+  "bce": "p. n. e.",
+  "enlargeImage": "Uvećaj sliku",
+  "close": "Zatvori"
 }

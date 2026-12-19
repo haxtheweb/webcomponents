@@ -151,5 +151,11 @@
   "sortName": "Име",
   "sortNewest": "Първо най-новите",
   "sortOldest": "Първо най-старите",
-  "uploading": "Качване…"
+  "uploading": "Качване…",
+  "renameFileTitle": "Преименуване на файла",
+  "uploadTypesAccepted": "Този сайт приема: {types}.",
+  "uploadTypesSetting": "Приеманите типове файлове се задават в Системни настройки, Медия, Приемани файлови формати.",
+  "scaleSkippedOne": "Нищо не е мащабирано: изображението вече е {size} или по-малко",
+  "scaleSkippedMany": "Нищо не е мащабирано: {count} изображения вече са {size} или по-малки",
+  "scaleSkippedSome": "{count} вече са {size} или по-малки, оставени са без промяна"
 }

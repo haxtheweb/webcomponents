@@ -13,5 +13,7 @@
   "detail": "Zäitstrahl-Detail",
   "eventOf": "Evenement {n} vu {total}",
   "noEvents": "Setzt eng Lëscht vun Evenementer derbäi, all mat engem Datum an engem time-Element an enger Iwwerschrëft.",
-  "bce": "v. Chr."
+  "bce": "v. Chr.",
+  "enlargeImage": "Bild vergréisseren",
+  "close": "Zoumaachen"
 }

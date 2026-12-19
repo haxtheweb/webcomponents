@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "гарчиг",
         "description": "Хичээлийн загварын дээр харагдах гарчиг."
       },
       {

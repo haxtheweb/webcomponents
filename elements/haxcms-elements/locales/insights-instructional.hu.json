@@ -61,5 +61,6 @@
   "thresholds": "Küszöbértékek",
   "thresholdsTitle": "A küszöbértékek egyelőre rögzítettek.",
   "thresholdsInUse": "Szövegfal: címsoronként több mint {perHeading} bekezdés; hosszú oldal: legalább {longPage} bekezdés; vékony oldal: {thinWords} szónál kevesebb.",
-  "thresholdsBody": "Később webhelyenként állíthatók lesznek."
+  "thresholdsBody": "Később webhelyenként állíthatók lesznek.",
+  "noWeeks": "Egyik szakasz sincs hétként elnevezve."
 }

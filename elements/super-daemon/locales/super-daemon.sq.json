@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} nga {total} rezultate",
   "runResult": "Ekzekuto një rezultat",
   "sayPickResult": "i dyti",
-  "voiceNeedsConsent": "Ky shfletues nuk e kupton dot të folurën në pajisjen tuaj."
+  "voiceNeedsConsent": "Ky shfletues nuk e kupton dot të folurën në pajisjen tuaj.",
+  "pathSite": "Sajti",
+  "pathEditor": "Redaktori",
+  "pathSettings": "Cilësimet",
+  "pathYou": "Ju",
+  "pathGettingStarted": "Si të filloni"
 }

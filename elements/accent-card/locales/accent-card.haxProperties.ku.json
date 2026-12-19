@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Rêzkirina wêneyê",
         "description": "Rêzkirina Asoyî ya Wêneyê",
         "options": {
           "left": "çep",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Rêzkirina wêneyê ya stûnî",
         "description": "Rêzkirina Stûnî ya Wêneyê",
         "options": {
           "top": "jor",

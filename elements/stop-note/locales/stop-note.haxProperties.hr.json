@@ -20,7 +20,7 @@
         "title": "Status",
         "description": "Postavljanje statusa mijenja boje i ikone u skladu s njim",
         "options": {
-          "stop": "Stop",
+          "stop": "Zaustavi",
           "warning": "Upozorenje",
           "success": "Potvrda",
           "info": "Obavijest",

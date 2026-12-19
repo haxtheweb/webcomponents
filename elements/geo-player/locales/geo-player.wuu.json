@@ -1,0 +1,16 @@
+{
+  "map": "地图",
+  "download": "下载地图文件",
+  "downloadEarth": "下载拨 Google Earth 用",
+  "noSource": "还呒没设定地图文件。",
+  "previewSoon": "互动地图搿搭还用勿来。下载文件，用地图应用打开。",
+  "loading": "辣读地图文件…",
+  "unreadable": "搿只地图文件搿搭读勿出。下载下来用地图应用打开。",
+  "places": "搿张地图浪个地方",
+  "noPlaces": "搿只地图文件里呒没地方好列出来。",
+  "point": "点",
+  "path": "路线",
+  "area": "区域",
+  "earthOnly": "搿只文件里还有只有 Google Earth 显示得出个内容，比方导览、3D 模型或者时间动画。下载下来就看得到全部。",
+  "latLon": "{lat}, {lon}"
+}

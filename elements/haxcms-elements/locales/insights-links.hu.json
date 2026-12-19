@@ -100,5 +100,6 @@
   "problemsCaption": "Figyelmet igénylő külső hivatkozások",
   "result": "Eredmény",
   "noProblems": "Minden ellenőrzött külső hivatkozás válaszolt.",
-  "noOutsideToCheck": "Nincs ellenőrizendő külső hivatkozás."
+  "noOutsideToCheck": "Nincs ellenőrizendő külső hivatkozás.",
+  "linkFindingsHint": "Az egyes oldalak hivatkozásai és a webhely oldalainak címei alapján"
 }

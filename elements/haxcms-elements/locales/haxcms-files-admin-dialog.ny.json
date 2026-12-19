@@ -151,5 +151,11 @@
   "sortName": "Dzina",
   "sortNewest": "Zatsopano choyamba",
   "sortOldest": "Zakale choyamba",
-  "uploading": "Tikukweza…"
+  "uploading": "Tikukweza…",
+  "renameFileTitle": "Sinthani dzina la fayilo",
+  "uploadTypesAccepted": "Webusayiti iyi imalandira: {types}.",
+  "uploadTypesSetting": "Mitundu ya mafayilo yovomerezeka imaikidwa mu Zokonda za Dongosolo, Zofalitsa, Mitundu ya mafayilo yovomerezeka.",
+  "scaleSkippedOne": "Palibe chimene chasinthidwa kukula: chithunzi ndi {size} kale kapena chocheperapo",
+  "scaleSkippedMany": "Palibe chimene chasinthidwa kukula: zithunzi {count} ndi {size} kale kapena zocheperapo",
+  "scaleSkippedSome": "{count} ndi {size} kale kapena zocheperapo, zasiyidwa monga zinalili"
 }

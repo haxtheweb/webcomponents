@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Kholo",
         "description": "Njira ya tsamba la kholo."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kakonzedwe ka chikwangwani",
+        "description": "Momwe zofalitsa zimakhalira mu chikwangwani cha mutu pa kukula kulikonse kwa sikirini, m'mitu yomwe imaziwonetsa ngati chikwangwani."
       }
     ],
     "developer": [

@@ -1,5 +1,6 @@
 {
   "heading": "A webhely által használható szolgáltatások",
+  "headingBrowser": "Szolgáltatások, amelyeket a HAX ebben a böngészőben használhat",
   "allowPrefix": "Engedélyezés:",
   "stateAllow": "Engedélyezve",
   "stateDeny": "Nincs engedélyezve",
@@ -7,6 +8,7 @@
   "withdrawAll": "Minden választás visszavonása",
   "changedAllow": "Mentve: {service} engedélyezve.",
   "changedDeny": "Mentve: {service} nincs engedélyezve.",
+  "changedAsk": "Mentve: {service} előbb rákérdez.",
   "withdrawn": "Minden választás visszavonva. Minden szolgáltatás újra rákérdez.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

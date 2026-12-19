@@ -94,9 +94,9 @@
   "placedInside": "placerad inuti",
   "madeIn": "Gjord i",
   "builtOn": "Byggd på",
-  "markup": "Markup",
+  "markup": "Kod",
   "propertiesNow": "Egenskaper just nu ({count})",
-  "slots": "Slots",
+  "slots": "Platser (slots)",
   "inTheEditor": "I HAX-redigeraren",
   "editable": "Redigerbar",
   "editableAs": "Redigerbar som ”{name}”",
@@ -213,5 +213,8 @@
   "downloadReplay": "Ladda ner återuppspelning",
   "swappedCount": "Privata filer utbytta mot platshållare: {count}",
   "pathLabel": "Sökväg",
-  "githubAccount": "Rapporter går till GitHub; du behöver ett GitHub-konto."
+  "githubAccount": "Rapporter går till GitHub; du behöver ett GitHub-konto.",
+  "suggestTemplate": "Gör det till en mall",
+  "whatTemplateFor": "Vad är den till för, och när skulle någon använda den?",
+  "templateMarkupNote": "Ärendet innehåller den här delens HTML, så att den kan bli en mall som alla kan infoga. Utelämna allt privat."
 }

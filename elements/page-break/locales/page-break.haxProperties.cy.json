@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Rhiant",
         "description": "Llwybr y dudalen rhiant."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Fframio baner",
+        "description": "Sut mae'r cyfryngau'n eistedd ym maner y thema ar bob maint sgrin, mewn themâu sy'n ei ddangos fel baner."
       }
     ],
     "developer": [

@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Allineamentu di l'imagine",
         "description": "Allineamentu orizontale di l'imagine",
         "options": {
           "left": "manca",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Allineamentu verticale di l'imagine",
         "description": "Allineamentu verticale di l'imagine",
         "options": {
           "top": "sopra",

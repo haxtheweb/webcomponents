@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sistema de diseño",
+  "defaultChoice": "{name} (predeterminado)",
+  "themeDefaultChoice": "{name} (predeterminado del tema)",
+  "by": "{maker}",
+  "official": "Sistema oficial",
+  "haxOriginal": "Hecho por HAX",
+  "haxHomage": "Homenaje de HAX",
+  "seenIn": "Visto en {places}",
+  "site": "Sitio de {name}"
+}

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Nedostaje naslov",
   "closeLecturePlayer": "Zatvori plejer predavanja",
-  "openLecturePlayer": "Otvori plejer predavanja"
+  "openLecturePlayer": "Otvori plejer predavanja",
+  "smallVideoSize": "Mala veličina videa",
+  "normalVideoSize": "Normalna veličina videa",
+  "largeVideoSize": "Velika veličina videa",
+  "previousSlide": "Prethodni slajd",
+  "nextSlide": "Sljedeći slajd"
 }

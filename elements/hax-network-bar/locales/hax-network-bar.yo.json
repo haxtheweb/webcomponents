@@ -6,7 +6,7 @@
   "tryAbout": "Lo HAX báyìí nínú táàbù aṣàwákiri yìí. Kò sí nǹkan láti fi sori.",
   "learn": "Kọ́",
   "learnAbout": "Àwọn ẹ̀kọ́ tó ń kọ́ni ní HAX ní ìlànà kan lẹ́ẹ̀kan.",
-  "lab": "Lab",
+  "lab": "Ilé-ìwádìí",
   "labAbout": "HAX Lab: ibi tí àwọn akẹ́kọ̀ọ́ àti àwọn olùgbéejáde tuntun ti ń kọ́ ẹ̀kọ́ nípa ṣíṣe iṣẹ́ HAX gidi.",
   "elements": "Àwọn ẹ̀yà wẹ́ẹ̀bù",
   "elementsAbout": "Gbogbo ẹ̀yà HAX, pẹ̀lú àwọn àfihàn láàyè àti ìtọ́sọ́nà.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Wọ àwọn awò-ojú pẹ̀lú Ìtúmọ̀, tẹ àwọn ọ̀rọ̀ tí kò tọ̀nà nínú èdè rẹ kí o sì fún wa ní èyí tó tọ̀nà. Fífi ránṣẹ́ yóò ṣí GitHub issue tí a ti kún tẹ́lẹ̀.",
   "installAll": "Fi HAX sori: gbogbo ọ̀nà láti rí i gbà",
   "installAllAbout": "Aṣàwákiri, HAX CLI, Node.js, PHP, ìṣàfilọ́lẹ̀ kọ̀ǹpútà tàbí ìtọ́ni fún aṣojú rẹ.",
-  "networkBar": "Ọ̀pá nẹ́tíwọ̀ọ̀kì HAX"
+  "networkBar": "Ọ̀pá nẹ́tíwọ̀ọ̀kì HAX",
+  "gogglesSuggestTemplate": "Àwùjọ: Dábàá àwòṣe kan",
+  "gogglesSuggestTemplateAbout": "Wọ awò ojú pẹ̀lú Àmì, tẹ apá tí o fẹ́ tún lò kí o sì sọ ohun tí ó wà fún. Fi ránṣẹ́ máa ṣí issue GitHub kan pẹ̀lú HTML rẹ̀ àti àwòrán ojú-ìbojú, kí ó lè di àwòṣe tí ẹnikẹ́ni lè fi sínú."
 }

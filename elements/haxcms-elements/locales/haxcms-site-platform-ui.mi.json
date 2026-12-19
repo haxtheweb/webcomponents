@@ -60,5 +60,6 @@
   "changed": "kua panonitia",
   "featureOff": "{label} kua weto",
   "featureOn": "{label} kua kā",
-  "featuresOnCount": "{on} o te {total} kua kā"
+  "featuresOnCount": "{on} o te {total} kua kā",
+  "cancel": "Whakakore"
 }

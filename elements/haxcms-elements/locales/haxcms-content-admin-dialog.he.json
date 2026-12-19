@@ -55,6 +55,8 @@
   "actions": "פעולות",
   "viewRevisions": "הצגת גרסאות",
   "viewPageRevisions": "צפייה בגרסאות הדף",
+  "pageHistory": "היסטוריית הדף",
+  "pageHistoryOf": "היסטוריית הדף: {title}",
   "contentPagination": "עימוד התוכן",
   "replaceSummary": "עודכנו {pageCount} {pageUnit} עם {replacementCount} {replacementUnit}.",
   "pageUnit": "דף",
@@ -151,5 +153,7 @@
   "unpublish": "ביטול פרסום",
   "unpublishedPages": "בוטל הפרסום של {count} דפים.",
   "unpublishing": "מבטל פרסום {done} מתוך {count}…",
-  "viewRevisionsOf": "הצגת הגרסאות של {title}"
+  "viewRevisionsOf": "הצגת הגרסאות של {title}",
+  "deleteOneToTrash": "„{title}” יועבר לאשפה. אפשר לשחזר אותו מהגדרות האתר, תוכן, אשפה במשך 30 יום.",
+  "deleteManyToTrash": "{count} הדפים שנבחרו יועברו לאשפה. אפשר לשחזר אותם מהגדרות האתר, תוכן, אשפה במשך 30 יום."
 }

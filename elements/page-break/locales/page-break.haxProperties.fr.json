@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Parent",
         "description": "Chemin de la page parente."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Cadrage de la bannière",
+        "description": "Comment le média se place dans la bannière du thème à chaque taille d'écran, dans les thèmes qui l'affichent en bannière."
       }
     ],
     "developer": [

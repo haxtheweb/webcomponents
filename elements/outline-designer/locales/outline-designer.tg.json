@@ -107,6 +107,8 @@
   "lockedPage": "{title} қулф шуд",
   "markedPage": "{title} ҳангоми нигоҳдорӣ нест карда мешавад",
   "markedPages": "{count} саҳифа ҳангоми нигоҳдорӣ нест карда мешавад",
+  "markedPageKeepsSubpage": "{title} ҳангоми захира нест карда мешавад. Зерсаҳифаи он мемонад ва як сатҳ боло меравад",
+  "markedPageKeepsSubpages": "{title} ҳангоми захира нест карда мешавад. {count} зерсаҳифаи он мемонанд ва як сатҳ боло мераванд",
   "moveCancelled": "Интиқол бекор шуд",
   "movePage": "Интиқоли {title}",
   "movedDown": "{title} ба поён интиқол ёфт",

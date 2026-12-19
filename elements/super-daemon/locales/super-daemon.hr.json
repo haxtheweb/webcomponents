@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} od {total} rezultata",
   "runResult": "Pokreni rezultat",
   "sayPickResult": "drugi",
-  "voiceNeedsConsent": "Ovaj preglednik ne može razumjeti govor na vašem uređaju."
+  "voiceNeedsConsent": "Ovaj preglednik ne može razumjeti govor na vašem uređaju.",
+  "pathSite": "Web-mjesto",
+  "pathEditor": "Uređivač",
+  "pathSettings": "Postavke",
+  "pathYou": "Vi",
+  "pathGettingStarted": "Prvi koraci"
 }

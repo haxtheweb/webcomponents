@@ -32,11 +32,11 @@
         "description": "Bert LTI 1.3: innritingarbyrjanaradressan hjá amboðnum. Við hesi, einum client ID og einum deployment ID sendir knøtturin eina LTI-innritingarumbøn í staðin fyri at lata eitt vanligt leinki upp. At fullføra byrjanina krevur LTI-tænastuna hjá hesi síðuni."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI viðskiftara-ID",
         "description": "Client ID, sum amboðið gav hesi síðuni. Ein almenn eyðmerking, ikki eitt loyndarmál: set ongantíð lyklar ella loyndarmál her."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI uppsetingar-ID",
         "description": "Deployment ID, sum amboðið gav hesi síðuni. Ein almenn eyðmerking, ikki eitt loyndarmál."
       },
       {

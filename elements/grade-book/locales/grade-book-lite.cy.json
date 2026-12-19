@@ -64,5 +64,9 @@
   "rosterCaption": "Myfyrwyr: {students} · Aseiniadau: {assignments}",
   "gridInstructions": "Mae'r bysellau saeth yn symud rhwng graddau, mae Enter yn agor y graddio",
   "totalScore": "Cyfanswm y sgôr",
-  "lockTotalScore": "Cloi cyfanswm y sgôr"
+  "lockTotalScore": "Cloi cyfanswm y sgôr",
+  "tagPicked": "{tag} wedi'i godi. Dewiswch gell yn y cyfarwyddyd sgorio, neu pwyswch Enter yn ei maes, i'w ychwanegu.",
+  "tagPlaced": "{tag} wedi'i ychwanegu at {cell}.",
+  "tagUnpicked": "{tag} wedi'i osod i lawr.",
+  "tagsHelp": "Llusgwch dag ar gell yn y cyfarwyddyd sgorio, neu dewiswch y tag ac yna'r gell."
 }

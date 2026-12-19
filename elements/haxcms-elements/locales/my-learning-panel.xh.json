@@ -34,5 +34,6 @@
   "complete": "Kugqityiwe",
   "editorTools": "Izixhobo zomhleli",
   "showTracked": "Bonisa okulandelelwayo",
-  "showTrackedDetail": "Iphawula yonke ibhloko ephepheni: yintoni ebalelwa kwinkqubela, yintoni ethumela idatha nento engachazwanga mntu. Ngabantu abanokuhlela esi siza kuphela abakubonayo oku."
+  "showTrackedDetail": "Iphawula yonke ibhloko ephepheni: yintoni ebalelwa kwinkqubela, yintoni ethumela idatha nento engachazwanga mntu. Ngabantu abanokuhlela esi siza kuphela abakubonayo oku.",
+  "savedOnThisDeviceOnly": "Igcinwe kwesi sixhobo kuphela. Akukho mntu wumbi onokuyibona ngaphandle kokuba le sayithi iyithumela kwivenkile yeerekhodi zokufunda."
 }

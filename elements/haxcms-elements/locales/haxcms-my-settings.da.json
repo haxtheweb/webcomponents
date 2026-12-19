@@ -11,5 +11,9 @@
   "withdrawDetail": "Alle tjenester spørger igen først: videoer, kort og andre indlejringer spørger igen, før de indlæses.",
   "withdrawAll": "Træk alle valg tilbage",
   "privacyWithdrawn": "Privatlivsvalg trukket tilbage. Hver tjeneste spørger igen.",
-  "settingsCleared": "Gemte indstillinger ryddet. HAX er tilbage til, hvordan det starter i denne browser."
+  "settingsCleared": "Gemte indstillinger ryddet. HAX er tilbage til, hvordan det starter i denne browser.",
+  "discardCharacterTitle": "Kassér ændringerne af din figur?",
+  "discardCharacterMessage": "Din figur har ændringer, der ikke er gemt. Lukker du nu, forbliver den, som den var.",
+  "discardChanges": "Kassér ændringer",
+  "keepEditing": "Fortsæt redigering"
 }

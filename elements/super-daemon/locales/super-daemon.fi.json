@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} / {total} tulosta",
   "runResult": "Suorita tulos",
   "sayPickResult": "toinen",
-  "voiceNeedsConsent": "Tämä selain ei pysty tunnistamaan puhetta laitteellasi."
+  "voiceNeedsConsent": "Tämä selain ei pysty tunnistamaan puhetta laitteellasi.",
+  "pathSite": "Sivusto",
+  "pathEditor": "Editori",
+  "pathSettings": "Asetukset",
+  "pathYou": "Sinä",
+  "pathGettingStarted": "Aloitus"
 }

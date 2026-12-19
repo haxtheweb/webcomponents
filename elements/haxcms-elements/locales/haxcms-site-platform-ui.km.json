@@ -60,5 +60,6 @@
   "changed": "បានផ្លាស់ប្តូរ",
   "featureOff": "{label} បិទ",
   "featureOn": "{label} បើក",
-  "featuresOnCount": "{on} ក្នុងចំណោម {total} បើក"
+  "featuresOnCount": "{on} ក្នុងចំណោម {total} បើក",
+  "cancel": "បោះបង់"
 }

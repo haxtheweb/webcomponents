@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Pornește pliat",
         "description": "Când este pliabil, pornește ca un rând închis care arată doar întrebarea și starea ei."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ascunde răspunsurile în pagină",
+        "description": "Doar pentru exersare. Salvează fiecare răspuns ca hash, astfel încât să nu apară în sursa paginii. Cursanții pot totuși ghici răspunsurile dintr-un set mic, deci nu folosiți niciodată această opțiune pentru lucrări notate. Răspunsurile salvate apar ca puncte în editor; tastați un răspuns nou pentru a-l înlocui pe unul."
       }
     ]
   }

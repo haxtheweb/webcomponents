@@ -107,6 +107,8 @@
   "lockedPage": "{title} a fost blocată",
   "markedPage": "{title} va fi ștearsă la salvare",
   "markedPages": "{count} pagini vor fi șterse la salvare",
+  "markedPageKeepsSubpage": "{title} va fi ștearsă la salvare. Subpagina ei rămâne și urcă un nivel",
+  "markedPageKeepsSubpages": "{title} va fi ștearsă la salvare. Cele {count} subpagini ale ei rămân și urcă un nivel",
   "moveCancelled": "Mutare anulată",
   "movePage": "Mută {title}",
   "movedDown": "{title} a fost mutată în jos",

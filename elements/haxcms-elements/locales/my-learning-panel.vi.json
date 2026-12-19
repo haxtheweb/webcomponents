@@ -34,5 +34,6 @@
   "complete": "Hoàn thành",
   "editorTools": "Công cụ biên tập",
   "showTracked": "Hiện những gì được theo dõi",
-  "showTrackedDetail": "Đánh dấu mọi khối trên trang: cái gì được tính vào tiến độ, cái gì gửi dữ liệu và cái gì chưa ai khai báo. Chỉ những người có thể sửa trang web này mới thấy."
+  "showTrackedDetail": "Đánh dấu mọi khối trên trang: cái gì được tính vào tiến độ, cái gì gửi dữ liệu và cái gì chưa ai khai báo. Chỉ những người có thể sửa trang web này mới thấy.",
+  "savedOnThisDeviceOnly": "Chỉ lưu trên thiết bị này. Không ai khác thấy được trừ khi trang web này gửi đến kho lưu hồ sơ học tập."
 }

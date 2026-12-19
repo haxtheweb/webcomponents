@@ -55,6 +55,8 @@
   "actions": "Agoj",
   "viewRevisions": "Vidi reviziojn",
   "viewPageRevisions": "Vidi paĝajn reviziojn",
+  "pageHistory": "Paĝa historio",
+  "pageHistoryOf": "Paĝa historio: {title}",
   "contentPagination": "Paĝigo de enhavo",
   "replaceSummary": "{pageCount} {pageUnit} ĝisdatigita(j) per {replacementCount} {replacementUnit}.",
   "pageUnit": "paĝo",
@@ -151,5 +153,7 @@
   "unpublish": "Malpublikigi",
   "unpublishedPages": "Malpublikigis {count} paĝojn.",
   "unpublishing": "Malpublikigante {done} el {count}…",
-  "viewRevisionsOf": "Vidi reviziojn de {title}"
+  "viewRevisionsOf": "Vidi reviziojn de {title}",
+  "deleteOneToTrash": "“{title}” iras al la Rubujo. Vi povas restarigi ĝin el Retejaj agordoj, Enhavo, Rubujo dum 30 tagoj.",
+  "deleteManyToTrash": "{count} elektitaj paĝoj iras al la Rubujo. Vi povas restarigi ilin el Retejaj agordoj, Enhavo, Rubujo dum 30 tagoj."
 }

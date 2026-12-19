@@ -61,5 +61,6 @@
   "thresholds": "Lävendid",
   "thresholdsTitle": "Lävendid on praegu fikseeritud.",
   "thresholdsInUse": "Tekstimüüris on üle {perHeading} lõigu pealkirja kohta; pikal lehel on {longPage} või rohkem lõiku; õhukesel lehel on alla {thinWords} sõna.",
-  "thresholdsBody": "Neid saab tulevikus saidi kaupa reguleerida."
+  "thresholdsBody": "Neid saab tulevikus saidi kaupa reguleerida.",
+  "noWeeks": "Ühtegi jaotist pole nimetatud nädalaks."
 }

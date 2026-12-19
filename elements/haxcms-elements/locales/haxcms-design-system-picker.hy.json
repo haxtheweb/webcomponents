@@ -1,0 +1,11 @@
+{
+  "designSystem": "Դիզայն համակարգ",
+  "defaultChoice": "{name} (լռելյայն)",
+  "themeDefaultChoice": "{name} (թեմայի լռելյայն)",
+  "by": "{maker}",
+  "official": "Պաշտոնական համակարգ",
+  "haxOriginal": "Ստեղծված է HAX-ի կողմից",
+  "haxHomage": "HAX հարգանքի տուրք",
+  "seenIn": "Երևում է՝ {places}",
+  "site": "{name} կայք"
+}

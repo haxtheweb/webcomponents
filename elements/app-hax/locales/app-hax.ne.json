@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "लुकेका सुविधाहरू अनलक गर्नुहोस्",
   "showTerribleThemes": "भयानक थिमहरू देखाउनुहोस्",
   "showHiddenTemplates": "लुकेका टेम्प्लेटहरू देखाउनुहोस्",
+  "cheatCodes": "चीट कोडहरू (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "रमाइला अतिरिक्त सुविधाहरू खोल्नुहोस्। वा खोज खुला हुँदा पनि जहाँ पनि माथि माथि तल तल बायाँ दायाँ बायाँ दायाँ B A टाइप गर्नुहोस्।",
+  "cheatCodesUnlocked": "🎮 चीट कोडहरू खुले! नयाँ कार्यक्रमहरूका लागि खोज र आदेशहरू हेर्नुहोस्।",
+  "failedToUnlockCheatCodes": "🎮 चीट कोडहरू खोल्न असफल भयो",
   "goToSite": "साइटमा जानुहोस्",
   "systemSettings": "प्रणाली सेटिङहरू",
   "gettingStartedTour": "सुरु गर्ने भ्रमण",
@@ -174,5 +178,15 @@
   "you": "तपाईं",
   "yours": "तपाईंको संस्था",
   "pluginsPanel": "प्लगइनहरू",
-  "suppliersPanel": "आपूर्तिकर्ताहरू"
+  "suppliersPanel": "आपूर्तिकर्ताहरू",
+  "gogglesSuggestTemplate": "समुदाय: टेम्प्लेट सुझाव दिनुहोस्",
+  "gogglesSuggestTemplateAbout": "झण्डासहित गगल्स लगाउनुहोस्, पुनः प्रयोग गर्न चाहेको भागमा क्लिक गर्नुहोस् र त्यो केका लागि हो भन्नुहोस्। पेश गर्दा त्यसको HTML र स्क्रिनसटसहित GitHub issue खुल्छ, ताकि यो जो कोहीले घुसाउन सक्ने टेम्प्लेट बन्न सकोस्।",
+  "activeTheme": "सक्रिय",
+  "selectedTheme": "छानिएको",
+  "activeAndSelected": "अहिले सक्रिय र छानिएको",
+  "activeNow": "अहिले सक्रिय",
+  "selectedOnSave": "छानिएको, सुरक्षित गर्दा लागू हुन्छ",
+  "nothingAtAddressBefore": "यस ठेगानामा कुनै साइट वा पृष्ठ छैन:",
+  "nothingAtAddressAfter": "। यो गलत टाइप भएको हुन सक्छ, वा साइट अभिलेखित भएको हुन सक्छ। तपाईंका साइटहरू तल छन्।",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Mzazi",
         "description": "Njia ya ukurasa mzazi."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Uwekaji wa bango",
+        "description": "Jinsi midia inavyokaa kwenye bango la mandhari katika kila ukubwa wa skrini, katika mandhari zinazoionyesha kama bango."
       }
     ],
     "developer": [

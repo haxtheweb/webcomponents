@@ -100,5 +100,6 @@
   "problemsCaption": "Leinki út, sum krevja ans",
   "result": "Úrslit",
   "noProblems": "Hvørt kannað leinki út svaraði.",
-  "noOutsideToCheck": "Eingi leinki út at kanna."
+  "noOutsideToCheck": "Eingi leinki út at kanna.",
+  "linkFindingsHint": "Úr leinkjunum á hvørji síðu og adressunum á síðunum á heimasíðuni"
 }

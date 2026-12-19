@@ -107,6 +107,8 @@
   "lockedPage": "{title} umefungwa",
   "markedPage": "{title} utafutwa wakati wa kuhifadhi",
   "markedPages": "Kurasa {count} zitafutwa wakati wa kuhifadhi",
+  "markedPageKeepsSubpage": "{title} itafutwa ukihifadhi. Ukurasa wake mdogo unabaki na kupanda ngazi moja",
+  "markedPageKeepsSubpages": "{title} itafutwa ukihifadhi. Kurasa zake ndogo {count} zinabaki na kupanda ngazi moja",
   "moveCancelled": "Uhamishaji umeghairiwa",
   "movePage": "Hamisha {title}",
   "movedDown": "{title} umehamishwa chini",

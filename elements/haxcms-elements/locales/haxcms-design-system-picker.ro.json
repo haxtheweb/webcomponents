@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sistem de design",
+  "defaultChoice": "{name} (implicit)",
+  "themeDefaultChoice": "{name} (implicit temei)",
+  "by": "{maker}",
+  "official": "Sistem oficial",
+  "haxOriginal": "Creat de HAX",
+  "haxHomage": "Omagiu HAX",
+  "seenIn": "Văzut în {places}",
+  "site": "Site {name}"
+}

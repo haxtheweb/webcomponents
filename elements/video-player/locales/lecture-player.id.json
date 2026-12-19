@@ -1,5 +1,10 @@
 {
   "missingTitle": "Judul Tidak Ada",
   "closeLecturePlayer": "Tutup Pemutar Kuliah",
-  "openLecturePlayer": "Buka Pemutar Kuliah"
+  "openLecturePlayer": "Buka Pemutar Kuliah",
+  "smallVideoSize": "Ukuran video kecil",
+  "normalVideoSize": "Ukuran video normal",
+  "largeVideoSize": "Ukuran video besar",
+  "previousSlide": "Slide sebelumnya",
+  "nextSlide": "Slide berikutnya"
 }

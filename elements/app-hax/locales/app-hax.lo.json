@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "ປົດລັອກຄຸນສົມບັດທີ່ເຊື່ອງໄວ້",
   "showTerribleThemes": "ສະແດງທີມທີ່ຂີ້ຮ້າຍ",
   "showHiddenTemplates": "ສະແດງແມ່ແບບທີ່ເຊື່ອງໄວ້",
+  "cheatCodes": "ລະຫັດໂກງ (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "ປົດລັອກສິ່ງພິເສດມ່ວນໆ. ຫຼື ພິມ ຂຶ້ນ ຂຶ້ນ ລົງ ລົງ ຊ້າຍ ຂວາ ຊ້າຍ ຂວາ B A ບ່ອນໃດກໍໄດ້, ເຖິງແມ່ນວ່າເປີດການຊອກຫາຢູ່.",
+  "cheatCodesUnlocked": "🎮 ປົດລັອກລະຫັດໂກງແລ້ວ! ກວດເບິ່ງການຊອກຫາ ແລະ ຄຳສັ່ງເພື່ອຫາໂປຣແກຣມໃໝ່.",
+  "failedToUnlockCheatCodes": "🎮 ປົດລັອກລະຫັດໂກງບໍ່ສຳເລັດ",
   "goToSite": "ໄປທີ່ເວັບໄຊ",
   "systemSettings": "ການຕັ້ງຄ່າລະບົບ",
   "gettingStartedTour": "ທົວແນະນຳການເລີ່ມຕົ້ນ",
@@ -174,5 +178,15 @@
   "you": "ທ່ານ",
   "yours": "ອົງກອນຂອງທ່ານ",
   "pluginsPanel": "ປລັກອິນ",
-  "suppliersPanel": "ຜູ້ສະໜອງ"
+  "suppliersPanel": "ຜູ້ສະໜອງ",
+  "gogglesSuggestTemplate": "ຊຸມຊົນ: ແນະນຳແມ່ແບບ",
+  "gogglesSuggestTemplateAbout": "ໃສ່ແວ່ນຕາພ້ອມທຸງ, ຄລິກສ່ວນທີ່ທ່ານຢາກນຳໃຊ້ຄືນ ແລະ ບອກວ່າມັນໃຊ້ເພື່ອຫຍັງ. ການສົ່ງຈະເປີດບັນຫາໃນ GitHub ພ້ອມ HTML ແລະ ຮູບໜ້າຈໍ, ເພື່ອໃຫ້ມັນກາຍເປັນແມ່ແບບທີ່ທຸກຄົນສາມາດແຊກໄດ້.",
+  "activeTheme": "ໃຊ້ງານຢູ່",
+  "selectedTheme": "ເລືອກແລ້ວ",
+  "activeAndSelected": "ໃຊ້ງານຢູ່ ແລະ ເລືອກແລ້ວ",
+  "activeNow": "ໃຊ້ງານຢູ່ດຽວນີ້",
+  "selectedOnSave": "ເລືອກແລ້ວ, ຈະນຳໃຊ້ເມື່ອທ່ານບັນທຶກ",
+  "nothingAtAddressBefore": "ບໍ່ມີເວັບໄຊ ຫຼື ໜ້າໃດຢູ່ທີ່",
+  "nothingAtAddressAfter": ". ອາດພິມຜິດ, ຫຼື ເວັບໄຊອາດຖືກເກັບໄວ້. ເວັບໄຊຂອງທ່ານຢູ່ດ້ານລຸ່ມ.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

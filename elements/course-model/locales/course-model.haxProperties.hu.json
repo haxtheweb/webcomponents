@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "cím",
         "description": "A kurzusmodell felett megjelenő címsor."
       },
       {

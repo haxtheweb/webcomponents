@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Fungua vipengele vilivyofichwa",
   "showTerribleThemes": "Onyesha mandhari mabaya",
   "showHiddenTemplates": "Onyesha violezo vilivyofichwa",
+  "cheatCodes": "Misimbo ya siri (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Fungua ziada za kuchekesha. Au andika juu juu chini chini kushoto kulia kushoto kulia B A popote, hata utafutaji ukiwa wazi.",
+  "cheatCodesUnlocked": "🎮 Misimbo ya siri imefunguliwa! Angalia utafutaji na amri kwa programu mpya.",
+  "failedToUnlockCheatCodes": "🎮 Imeshindwa kufungua misimbo ya siri",
   "goToSite": "Nenda kwenye tovuti",
   "systemSettings": "Mipangilio ya Mfumo",
   "gettingStartedTour": "Ziara ya kuanza",
@@ -174,5 +178,15 @@
   "you": "Wewe",
   "yours": "Shirika lako",
   "pluginsPanel": "Programu-jalizi",
-  "suppliersPanel": "Wasambazaji"
+  "suppliersPanel": "Wasambazaji",
+  "gogglesSuggestTemplate": "Jumuiya: Pendekeza kiolezo",
+  "gogglesSuggestTemplateAbout": "Vaa miwani ukiwa na Alama, bofya kipande unachotaka kutumia tena na useme ni cha nini. Kutuma kunafungua issue ya GitHub yenye HTML yake na picha ya skrini, ili kiwe kiolezo ambacho mtu yeyote anaweza kuingiza.",
+  "activeTheme": "Hai",
+  "selectedTheme": "Imechaguliwa",
+  "activeAndSelected": "Hai sasa na imechaguliwa",
+  "activeNow": "Hai sasa",
+  "selectedOnSave": "Imechaguliwa, itatumika ukihifadhi",
+  "nothingAtAddressBefore": "Hakuna tovuti wala ukurasa katika",
+  "nothingAtAddressAfter": ". Huenda imeandikwa vibaya, au tovuti imehifadhiwa kwenye kumbukumbu. Tovuti zako ziko hapa chini.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Título ausente",
   "closeLecturePlayer": "Fechar o reprodutor de aulas",
-  "openLecturePlayer": "Abrir o reprodutor de aulas"
+  "openLecturePlayer": "Abrir o reprodutor de aulas",
+  "smallVideoSize": "Vídeo pequeno",
+  "normalVideoSize": "Vídeo normal",
+  "largeVideoSize": "Vídeo grande",
+  "previousSlide": "Slide anterior",
+  "nextSlide": "Próximo slide"
 }

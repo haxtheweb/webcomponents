@@ -61,5 +61,6 @@
   "thresholds": "しきい値",
   "thresholdsTitle": "しきい値は現在固定です。",
   "thresholdsInUse": "テキストの壁は見出しあたり {perHeading} 段落を超えるもの、長いページは {longPage} 段落以上のもの、内容の薄いページは {thinWords} 語未満のものです。",
-  "thresholdsBody": "今後、サイトごとに調整できるようになります。"
+  "thresholdsBody": "今後、サイトごとに調整できるようになります。",
+  "noWeeks": "週として名付けられたセクションはありません。"
 }

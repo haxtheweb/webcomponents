@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Rreshtimi i imazhit",
         "description": "Shtrirja horizontale e imazhit",
         "options": {
           "left": "majtas",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Rreshtimi vertikal i imazhit",
         "description": "Shtrirja vertikale e imazhit",
         "options": {
           "top": "lart",

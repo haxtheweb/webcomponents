@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Povezava",
         "description": "Povezava za prenos."
+      },
+      {
+        "property": "label",
+        "title": "Oznaka",
+        "description": "Kaj je ta datoteka za bralce, prikazano nad naslovom (Branje, Učni načrt, Izroček). Pustite prazno za prikaz Delovni list."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Velikost datoteke",
+        "description": "Velikost datoteke v bajtih, prikazana za njeno vrsto."
       }
     ]
   }

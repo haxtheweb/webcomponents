@@ -1,5 +1,6 @@
 {
   "heading": "Adeegyada goobtani isticmaali karto",
+  "headingBrowser": "Adeegyada HAX ku isticmaali karo browser-kan",
   "allowPrefix": "Oggolow",
   "stateAllow": "Waa la oggol yahay",
   "stateDeny": "Lama oggola",
@@ -7,6 +8,7 @@
   "withdrawAll": "Ka noqo dhammaan doorashooyinka",
   "changedAllow": "Waa la keydiyey: {service} waa la oggol yahay.",
   "changedDeny": "Waa la keydiyey: {service} lama oggola.",
+  "changedAsk": "Waa la keydiyay: {service} marka hore wuu weydiin doonaa.",
   "withdrawn": "Dhammaan doorashooyinka waa laga noqday. Adeeg kastaa mar kale ayuu weydiin doonaa.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -1,5 +1,6 @@
 {
   "heading": "Servísio ko tenda ikatúva oipuru",
+  "headingBrowser": "Mba'epytyvõ HAX oipurukuaáva ko kundahárape",
   "allowPrefix": "Emoneĩ",
   "stateAllow": "Oñemoneĩ",
   "stateDeny": "Noñemoneĩri",
@@ -7,6 +8,7 @@
   "withdrawAll": "Eipe'a opaite jeporavo",
   "changedAllow": "Oñeñongatúma: {service} oñemoneĩ.",
   "changedDeny": "Oñeñongatúma: {service} noñemoneĩri.",
+  "changedAsk": "Oñeñongatu: {service} oporandúta raẽ.",
   "withdrawn": "Oñemboguéma opaite jeporavo. Peteĩteĩ servísio oporandujeýta.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

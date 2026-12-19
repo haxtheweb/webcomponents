@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Hono",
         "description": "Te hono mō te tikiake."
+      },
+      {
+        "property": "label",
+        "title": "Tapanga",
+        "description": "He aha tēnei kōnae mō ngā kaipānui, ka whakaaturia ki runga ake i te taitara (Pānui, Marautanga, Tuhinga tuku). Waiho kia wātea hei whakaatu i te Rau mahi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Rahi kōnae",
+        "description": "Te rahi o te kōnae i ngā paita, ka whakaaturia i muri i tōna momo."
       }
     ]
   }

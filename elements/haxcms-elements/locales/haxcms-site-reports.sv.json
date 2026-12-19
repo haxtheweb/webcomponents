@@ -16,5 +16,8 @@
   "minutesAgo": "för {n} min sedan",
   "scanFailed": "Skanningen slutfördes inte.",
   "tryAgain": "Försök igen",
-  "noScreen": "Den här vyn är inte tillgänglig än."
+  "noScreen": "Den här vyn är inte tillgänglig än.",
+  "scannedKept": "Skannade {pages} sidor i din webbläsare {when}. Rapporten sparas inte; ditt webbplatskort behåller sin sidkontroll.",
+  "scannedOneKept": "Skannade 1 sida i din webbläsare {when}. Rapporten sparas inte; ditt webbplatskort behåller sin sidkontroll.",
+  "pageCheckTotals": "Sidkontroll av dessa sidor, som ditt webbplatskort räknar: {fix} att åtgärda, {check} att granska"
 }

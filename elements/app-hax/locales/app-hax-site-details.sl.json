@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ali ste prepričani, da želite izvesti dejanje {operation} za {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} uspešno!",
-  "siteOperationFailed": "{siteName}: {operation} ni uspelo"
+  "siteOperationFailed": "{siteName}: {operation} ni uspelo",
+  "downloadPreparing": "Pripravljanje {siteName} za prenos"
 }

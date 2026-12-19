@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Bubata ọdịnaya site na saịtị HAXcms dị adị",
   "haxcmsImportTooltip": "Mbubata HAXcms",
   "haxcmsImportPrompt": "URL maka saịtị HAXcms",
+  "haxcmsZipImportTitle": "Saịtị HAXcms",
+  "haxcmsZipImportDescription": "Bubata saịtị ebudatara site na HAX (.zip nwere site.json) n'ime saịtị HAX ọhụrụ, ya na isiokwu ya, faịlụ ya na ntọala ya",
+  "haxcmsZipImportTooltip": "Mbubata zip saịtị HAXcms",
+  "siteZipImportOff": "Sava a anaghị anabata zip saịtị. Onye na-arụ ya nwere ike ịgbanye mbubata zip saịtị.",
   "notionImportDescription": "Bubata repo git Notion bupụrụ",
   "notionImportTooltip": "Mbubata Notion",
   "notionImportPrompt": "URL maka repo git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Mkparịta ụka",
   "importKindQuiz": "Ajụjụ nnwale",
   "importKindLink": "Njikọ",
-  "importKindFiles": "Faịlụ"
+  "importKindFiles": "Faịlụ",
+  "clearSearch": "Kpochapụ ọchụchọ",
+  "showAllKits": "Gosi Kit niile",
+  "archivedSitesHeading": "Saịtị echekwara n'ebe nchekwa",
+  "homePageTitle": "Ụlọ",
+  "homePageContent": "Dezie ibe a iji malite saịtị HAX gị!",
+  "blankSiteDescriptionTheme": "Isiokwu Clean One na otu ibe Ụlọ efu"
 }

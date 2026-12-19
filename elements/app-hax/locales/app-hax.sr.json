@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Откључај скривене функције",
   "showTerribleThemes": "Прикажи ужасне теме",
   "showHiddenTemplates": "Прикажи скривене шаблоне",
+  "cheatCodes": "Шифре за варање (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Откључајте блесаве додатке. Или било где откуцајте горе горе доле доле лево десно лево десно B A, чак и док је претрага отворена.",
+  "cheatCodesUnlocked": "🎮 Шифре за варање откључане! Потражите нове програме у претрази и командама.",
+  "failedToUnlockCheatCodes": "🎮 Откључавање шифри за варање није успело",
   "goToSite": "Иди на сајт",
   "systemSettings": "Системска подешавања",
   "gettingStartedTour": "Водич за почетак",
@@ -174,5 +178,15 @@
   "you": "Ви",
   "yours": "Ваша организација",
   "pluginsPanel": "Додаци",
-  "suppliersPanel": "Добављачи"
+  "suppliersPanel": "Добављачи",
+  "gogglesSuggestTemplate": "Заједница: предложите шаблон",
+  "gogglesSuggestTemplateAbout": "Ставите наочаре са Заставицом, кликните на део који желите поново да користите и реците чему служи. Слање отвара GitHub проблем са његовим HTML-ом и снимком екрана, да би могао постати шаблон који свако може да убаци.",
+  "activeTheme": "Активна",
+  "selectedTheme": "Изабрана",
+  "activeAndSelected": "Сада активна и изабрана",
+  "activeNow": "Сада активна",
+  "selectedOnSave": "Изабрана, примењује се када сачувате",
+  "nothingAtAddressBefore": "Нема сајта ни странице на адреси",
+  "nothingAtAddressAfter": ". Можда је погрешно откуцана или је сајт архивиран. Ваши сајтови су испод.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

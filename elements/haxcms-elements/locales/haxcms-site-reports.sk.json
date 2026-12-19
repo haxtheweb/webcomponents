@@ -16,5 +16,8 @@
   "minutesAgo": "pred {n} min",
   "scanFailed": "Skenovanie sa nedokončilo.",
   "tryAgain": "Skúsiť znova",
-  "noScreen": "Táto obrazovka zatiaľ nie je k dispozícii."
+  "noScreen": "Táto obrazovka zatiaľ nie je k dispozícii.",
+  "scannedKept": "Vo vašom prehliadači sa {when} skontrolovali stránky ({pages}). Tento prehľad sa neuchováva; karta vašej stránky si ponechá kontrolu stránok.",
+  "scannedOneKept": "Vo vašom prehliadači sa {when} skontrolovala 1 stránka. Tento prehľad sa neuchováva; karta vašej stránky si ponechá kontrolu stránok.",
+  "pageCheckTotals": "Kontrola týchto stránok, ktorú započítava karta vašej stránky: na opravu {fix}, na preverenie {check}"
 }

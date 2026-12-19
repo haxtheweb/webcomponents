@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-peyama nivîskar",
   "inPlaceFieldAuthorSocialLink": "Girêdana civakî",
   "inPlaceFieldAuthorSocialLink2": "Girêdana civakî ya duyem",
-  "inPlaceFieldPageTags": "Etîketên rûpelê"
+  "inPlaceFieldPageTags": "Etîketên rûpelê",
+  "revisionRestoredLatest": "Hate vegerandin. Niha guhertoya herî dawî ye; ya ku guhert di Dîroka rûpelê de dimîne.",
+  "pageLocked": "Rûpel hate kilîtkirin",
+  "pageUnlocked": "Kilîta rûpelê vebû",
+  "pagePublished": "Rûpel hate weşandin",
+  "pageUnpublished": "Weşana rûpelê hate rakirin",
+  "pageHiddenInMenu": "Rûpel ji menuyê hate veşartin",
+  "pageShownInMenu": "Rûpel di menuyê de tê nîşandan",
+  "pageDetailsSaved": "Hûrguliyên rûpelê hatin tomarkirin",
+  "siteDetailsSaved": "Hûrguliyên malperê hatin tomarkirin",
+  "discardKeptEdits": "Guherandinan bavêje",
+  "keepKeptEdits": "Wan biparêze",
+  "discardKeptEditsTitle": "Guherandinên netomarkirî bavêjî?",
+  "discardKeptEditsMessage": "Guherandinên ku vê gerokê ji bo {title} parastine dê bên rakirin. Rûpela tomarkirî wek xwe dimîne.",
+  "keptEditsDiscarded": "Guherandinên netomarkirî yên {title} hatin avêtin",
+  "pageNotSaved": "Ev rûpel nehat tomarkirin: server nikarîbû tomar bike. Guherandinên te di vê gerokê de tên parastin.",
+  "pageNotSavedReason": "Ev rûpel nehat tomarkirin: {reason} Guherandinên te di vê gerokê de tên parastin."
 }

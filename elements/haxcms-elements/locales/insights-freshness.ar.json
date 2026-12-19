@@ -80,8 +80,12 @@
   "historyFailedOne": "تعذّرت قراءة السجل لصفحة واحدة.",
   "viewRevisions": "عرض المراجعات",
   "viewRevisionsOf": "عرض مراجعات {title}",
+  "pageHistory": "سجل الصفحة",
+  "pageHistoryOf": "سجل الصفحة: {title}",
   "morePages": "+{n} أخرى",
   "remindersTitle": "التذكيرات",
   "remindersText": "تذكيرات للصفحات التي لم تُلمس منذ {days} يومًا.",
-  "remindersTextYear": "تذكيرات للصفحات التي لم تُلمس منذ عام."
+  "remindersTextYear": "تذكيرات للصفحات التي لم تُلمس منذ عام.",
+  "timelineDatesHint": "بناءً على وقت إنشاء كل صفحة وآخر تغيير لها",
+  "noDatedChanges": "لا توجد تغييرات مؤرخة بعد"
 }

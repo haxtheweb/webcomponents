@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Piattatu per una settimana",
   "dismissed": "Scartatu",
   "undo": "Disfà",
-  "open": "Apre"
+  "open": "Apre",
+  "jobSiteDownload": "Scaricamentu di un situ",
+  "jobStepCollect": "Preparazione di u situ",
+  "jobStepZip": "Cumpressione di u situ",
+  "jobSiteDownloadReady": "{name} hè prontu",
+  "jobDownloadIt": "Scaricallu",
+  "jobSiteDownloadFailed": "U scaricamentu di u situ s'hè piantatu",
+  "jobProgress": "{title}: prugressione",
+  "nothingShownHidden": "Nunda ùn hà bisognu di a vostra attenzione ({count} piattati)",
+  "onlyNews": "Nunda ùn hà bisognu di a vostra attenzione. Novu in Nutizie: {count}"
 }

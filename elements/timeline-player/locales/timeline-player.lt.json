@@ -13,5 +13,7 @@
   "detail": "Laiko juostos detalės",
   "eventOf": "Įvykis {n} iš {total}",
   "noEvents": "Pridėkite įvykių sąrašą, kiekvienam nurodydami datą time elemente ir antraštę.",
-  "bce": "pr. Kr."
+  "bce": "pr. Kr.",
+  "enlargeImage": "Padidinti paveikslėlį",
+  "close": "Uždaryti"
 }

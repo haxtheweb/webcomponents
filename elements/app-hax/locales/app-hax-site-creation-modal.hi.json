@@ -35,6 +35,8 @@
   "morePages": "+{count} और",
   "onePageHome": "एक खाली होम पेज, आपकी सामग्री के लिए तैयार",
   "pagesCount": "{count} पेज",
+  "blocksCount": "{count} ब्लॉक",
+  "blockCount": "1 ब्लॉक",
   "pagesLabel": "शुरुआती पेज",
   "palettes": "{count} रंग पैलेट",
   "previewTheme": "इस थीम का पूर्वावलोकन करें",

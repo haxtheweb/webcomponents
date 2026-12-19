@@ -61,5 +61,6 @@
   "thresholds": "Terskler",
   "thresholdsTitle": "Tersklene er faste foreløpig.",
   "thresholdsInUse": "En tekstvegg har mer enn {perHeading} avsnitt per overskrift; en lang side har {longPage} eller flere avsnitt; en tynn side har under {thinWords} ord.",
-  "thresholdsBody": "De blir justerbare per nettsted."
+  "thresholdsBody": "De blir justerbare per nettsted.",
+  "noWeeks": "Ingen seksjoner er navngitt som uker."
 }

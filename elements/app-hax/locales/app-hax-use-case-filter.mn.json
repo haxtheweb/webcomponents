@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Одоо байгаа HAXcms сайтаас агуулга импортлох",
   "haxcmsImportTooltip": "HAXcms импорт",
   "haxcmsImportPrompt": "HAXcms сайтын URL",
+  "haxcmsZipImportTitle": "HAXcms сайт",
+  "haxcmsZipImportDescription": "HAX-аас татсан сайтыг (site.json-тэй .zip) загвар, файл, тохиргоотой нь шинэ HAX сайт руу импортлох",
+  "haxcmsZipImportTooltip": "HAXcms сайтын zip импорт",
+  "siteZipImportOff": "Энэ сервер сайтын zip хүлээн авдаггүй. Түүний оператор сайтын zip импортыг асааж болно.",
   "notionImportDescription": "Notion-оос экспортолсон git репозиторийг импортлох",
   "notionImportTooltip": "Notion импорт",
   "notionImportPrompt": "Notion git репозиторийн URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Хэлэлцүүлгүүд",
   "importKindQuiz": "Сорилууд",
   "importKindLink": "Холбоосууд",
-  "importKindFiles": "Файлууд"
+  "importKindFiles": "Файлууд",
+  "clearSearch": "Хайлтыг цэвэрлэх",
+  "showAllKits": "Бүх Kit-ийг харуулах",
+  "archivedSitesHeading": "Архивласан сайтууд",
+  "homePageTitle": "Нүүр",
+  "homePageContent": "HAX сайтаа эхлүүлэхийн тулд энэ хуудсыг засна уу!",
+  "blankSiteDescriptionTheme": "Clean One загвар ба нэг хоосон Нүүр хуудас"
 }

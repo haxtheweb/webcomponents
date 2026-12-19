@@ -20,7 +20,7 @@
         "title": "Stádas",
         "description": "Athraíonn socrú an stádais na dathanna agus na deilbhíní dá réir",
         "options": {
-          "stop": "Stop",
+          "stop": "Stad",
           "warning": "Rabhadh",
           "success": "Deimhniú",
           "info": "Fógra",

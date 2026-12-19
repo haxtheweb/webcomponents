@@ -25,6 +25,7 @@
   "showing": "{total}-ൽ {from}–{to}",
   "perPage": "ഓരോ പേജിലും",
   "selectRow": "വരി {n} തിരഞ്ഞെടുക്കുക",
+  "rowNumber": "വരി {n}",
   "selectAll": "ഈ പേജിലെ എല്ലാം തിരഞ്ഞെടുക്കുക",
   "selectedCount": "{n} തിരഞ്ഞെടുത്തു",
   "format": "ഫോർമാറ്റ്",

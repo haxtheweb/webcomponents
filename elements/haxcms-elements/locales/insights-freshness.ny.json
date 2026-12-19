@@ -80,8 +80,12 @@
   "historyFailedOne": "Mbiri ya tsamba 1 sinathe kuwerengedwa.",
   "viewRevisions": "Onani zosintha",
   "viewRevisionsOf": "Onani zosintha za {title}",
+  "pageHistory": "Mbiri ya tsamba",
+  "pageHistoryOf": "Mbiri ya tsamba: {title}",
   "morePages": "+{n} zina",
   "remindersTitle": "Zikumbutso",
   "remindersText": "Zikumbutso za masamba osakhudzidwa m'masiku {days}.",
-  "remindersTextYear": "Zikumbutso za masamba osakhudzidwa m'chaka chimodzi."
+  "remindersTextYear": "Zikumbutso za masamba osakhudzidwa m'chaka chimodzi.",
+  "timelineDatesHint": "Kuchokera pamene tsamba lililonse linapangidwa ndi kusinthidwa komaliza",
+  "noDatedChanges": "Palibe zosintha zokhala ndi tsiku pakali pano"
 }

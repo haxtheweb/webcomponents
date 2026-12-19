@@ -9,5 +9,10 @@
   "loadingAddingUser": "Ajout de l'utilisateur...",
   "grantAccessTo": "Accorder l'accès à :",
   "networkErrorTryAgain": "Une erreur réseau s'est produite. Veuillez réessayer.",
-  "characterWillAppear": "Le personnage apparaîtra lorsque vous saisirez un nom d'utilisateur"
+  "characterWillAppear": "Le personnage apparaîtra lorsque vous saisirez un nom d'utilisateur",
+  "enterAUsername": "Saisissez le nom d’utilisateur de la personne à ajouter.",
+  "whoHasAccess": "Qui a accès",
+  "siteOwner": "{name} (propriétaire)",
+  "onlyOwnerHasAccess": "Pour l’instant, seul le propriétaire a accès.",
+  "loadingWhoHasAccess": "Chargement des personnes ayant accès..."
 }

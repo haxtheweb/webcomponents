@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Overordnet",
         "description": "Sti til den overordnede side."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerudsnit",
+        "description": "Hvordan mediet placeres i temaets banner ved hver skærmstørrelse, i temaer der viser det som banner."
       }
     ],
     "developer": [
@@ -134,7 +139,7 @@
           "page": "Side (standard)",
           "taxonomy": "Taksonomi",
           "taxonomyTerm": "Taksonomiterm",
-          "region": "Region"
+          "region": "Område"
         }
       },
       {

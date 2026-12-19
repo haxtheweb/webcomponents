@@ -27,5 +27,10 @@
   "themePreview": "Nlele isiokwu",
   "save": "Chekwaa",
   "accentNone": "Ọ dịghị",
-  "changed": "gbanwere"
+  "changed": "gbanwere",
+  "themeSettings": "Ntọala {name}",
+  "themeSettingsUnnamed": "Ntọala isiokwu",
+  "themeSettingsDescription": "Nhọrọ isiokwu a na-enye. Isiokwu ọ bụla na-edebe nke ya, ya mere ịgbanwe isiokwu ma laghachi na-edebe ha.",
+  "themeSettingsNotSaved": "Echekwaghị ntọala isiokwu: {message}",
+  "paletteColorsDescription": "Agba isiokwu ahụ dum na-eji"
 }

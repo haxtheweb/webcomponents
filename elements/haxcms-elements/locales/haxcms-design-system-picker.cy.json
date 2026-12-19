@@ -1,0 +1,11 @@
+{
+  "designSystem": "System ddylunio",
+  "defaultChoice": "{name} (rhagosodiad)",
+  "themeDefaultChoice": "{name} (rhagosodiad y thema)",
+  "by": "{maker}",
+  "official": "System swyddogol",
+  "haxOriginal": "Wedi'i wneud gan HAX",
+  "haxHomage": "Teyrnged HAX",
+  "seenIn": "I'w weld yn {places}",
+  "site": "Gwefan {name}"
+}

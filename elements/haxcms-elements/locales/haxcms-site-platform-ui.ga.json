@@ -60,5 +60,6 @@
   "changed": "athraithe",
   "featureOff": "{label} múchta",
   "featureOn": "{label} ar siúl",
-  "featuresOnCount": "{on} as {total} ar siúl"
+  "featuresOnCount": "{on} as {total} ar siúl",
+  "cancel": "Cealaigh"
 }

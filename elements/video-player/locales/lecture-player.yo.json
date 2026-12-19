@@ -1,5 +1,10 @@
 {
   "missingTitle": "Àkọlé kò sí",
   "closeLecturePlayer": "Pa ẹ̀rọ ìdánilẹ́kọ̀ọ́ dé",
-  "openLecturePlayer": "Ṣí ẹ̀rọ ìdánilẹ́kọ̀ọ́"
+  "openLecturePlayer": "Ṣí ẹ̀rọ ìdánilẹ́kọ̀ọ́",
+  "smallVideoSize": "Fídíò kékeré",
+  "normalVideoSize": "Fídíò àbọ̀",
+  "largeVideoSize": "Fídíò ńlá",
+  "previousSlide": "Àwòrán-ìfihàn tó ṣáájú",
+  "nextSlide": "Àwòrán-ìfihàn tó kàn"
 }

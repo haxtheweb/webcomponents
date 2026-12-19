@@ -27,5 +27,10 @@
   "themePreview": "Forhåndsvisning av tema",
   "save": "Lagre",
   "accentNone": "Ingen",
-  "changed": "endret"
+  "changed": "endret",
+  "themeSettings": "Innstillinger for {name}",
+  "themeSettingsUnnamed": "Temainnstillinger",
+  "themeSettingsDescription": "Alternativer dette temaet tilbyr. Hvert tema beholder sine egne, så de bevares hvis du bytter tema og tilbake.",
+  "themeSettingsNotSaved": "Temainnstillingene ble ikke lagret: {message}",
+  "paletteColorsDescription": "Fargene hele temaet bruker"
 }

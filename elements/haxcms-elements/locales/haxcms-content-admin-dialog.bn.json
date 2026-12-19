@@ -55,6 +55,8 @@
   "actions": "অ্যাকশন",
   "viewRevisions": "সংশোধনগুলো দেখুন",
   "viewPageRevisions": "পেজের রিভিশন দেখুন",
+  "pageHistory": "পৃষ্ঠার ইতিহাস",
+  "pageHistoryOf": "পৃষ্ঠার ইতিহাস: {title}",
   "contentPagination": "কনটেন্ট পেজিনেশন",
   "replaceSummary": "{pageCount}টি {pageUnit} আপডেট হয়েছে, {replacementCount}টি {replacementUnit}সহ।",
   "pageUnit": "পেজ",
@@ -151,5 +153,7 @@
   "unpublish": "অপ্রকাশ করুন",
   "unpublishedPages": "{count}টি পৃষ্ঠা অপ্রকাশ করা হয়েছে।",
   "unpublishing": "{count}টির মধ্যে {done}টি অপ্রকাশ করা হচ্ছে…",
-  "viewRevisionsOf": "{title}-এর সংশোধনগুলো দেখুন"
+  "viewRevisionsOf": "{title}-এর সংশোধনগুলো দেখুন",
+  "deleteOneToTrash": "“{title}” ট্র্যাশে যাবে। ৩০ দিন পর্যন্ত সাইট সেটিংস, কনটেন্ট, ট্র্যাশ থেকে এটি পুনরুদ্ধার করতে পারবেন।",
+  "deleteManyToTrash": "নির্বাচিত {count}টি পৃষ্ঠা ট্র্যাশে যাবে। ৩০ দিন পর্যন্ত সাইট সেটিংস, কনটেন্ট, ট্র্যাশ থেকে এগুলো পুনরুদ্ধার করতে পারবেন।"
 }

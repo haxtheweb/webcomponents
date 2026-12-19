@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sistema tad-disinn",
+  "defaultChoice": "{name} (default)",
+  "themeDefaultChoice": "{name} (default tat-tema)",
+  "by": "{maker}",
+  "official": "Sistema uffiċjali",
+  "haxOriginal": "Magħmul minn HAX",
+  "haxHomage": "Omaġġ HAX",
+  "seenIn": "Jidher f'{places}",
+  "site": "Sit {name}"
+}

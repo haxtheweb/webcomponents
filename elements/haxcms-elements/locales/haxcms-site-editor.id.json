@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email penulis",
   "inPlaceFieldAuthorSocialLink": "Tautan media sosial",
   "inPlaceFieldAuthorSocialLink2": "Tautan media sosial kedua",
-  "inPlaceFieldPageTags": "Tag halaman"
+  "inPlaceFieldPageTags": "Tag halaman",
+  "revisionRestoredLatest": "Dipulihkan. Sekarang ini versi terbaru; versi yang digantikannya tetap ada di Riwayat halaman.",
+  "pageLocked": "Halaman dikunci",
+  "pageUnlocked": "Halaman dibuka kuncinya",
+  "pagePublished": "Halaman diterbitkan",
+  "pageUnpublished": "Halaman batal diterbitkan",
+  "pageHiddenInMenu": "Halaman disembunyikan dari menu",
+  "pageShownInMenu": "Halaman ditampilkan di menu",
+  "pageDetailsSaved": "Detail halaman disimpan",
+  "siteDetailsSaved": "Detail situs disimpan",
+  "discardKeptEdits": "Buang editan",
+  "keepKeptEdits": "Simpan saja",
+  "discardKeptEditsTitle": "Buang editan yang belum disimpan?",
+  "discardKeptEditsMessage": "Editan yang disimpan browser ini untuk {title} akan dihapus. Halaman yang tersimpan tetap seperti adanya.",
+  "keptEditsDiscarded": "Editan yang belum disimpan pada {title} dibuang",
+  "pageNotSaved": "Halaman ini tidak disimpan: server tidak dapat menyimpannya. Editan Anda disimpan di browser ini.",
+  "pageNotSavedReason": "Halaman ini tidak disimpan: {reason} Editan Anda disimpan di browser ini."
 }

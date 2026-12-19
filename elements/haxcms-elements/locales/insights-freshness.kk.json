@@ -80,8 +80,12 @@
   "historyFailedOne": "1 беттің тарихын оқу мүмкін болмады.",
   "viewRevisions": "Нұсқаларды көру",
   "viewRevisionsOf": "{title} нұсқаларын көру",
+  "pageHistory": "Бет тарихы",
+  "pageHistoryOf": "Бет тарихы: {title}",
   "morePages": "+{n} тағы",
   "remindersTitle": "Еске салғыштар",
   "remindersText": "{days} күн бойы өзгертілмеген беттер үшін еске салғыштар.",
-  "remindersTextYear": "Бір жыл бойы өзгертілмеген беттер үшін еске салғыштар."
+  "remindersTextYear": "Бір жыл бойы өзгертілмеген беттер үшін еске салғыштар.",
+  "timelineDatesHint": "Әр беттің жасалған және соңғы өзгертілген уақыты бойынша",
+  "noDatedChanges": "Күні көрсетілген өзгерістер әлі жоқ"
 }

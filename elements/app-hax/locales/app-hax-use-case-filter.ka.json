@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "შიგთავსის იმპორტი არსებული HAXcms საიტიდან",
   "haxcmsImportTooltip": "HAXcms იმპორტი",
   "haxcmsImportPrompt": "HAXcms საიტის URL",
+  "haxcmsZipImportTitle": "HAXcms საიტი",
+  "haxcmsZipImportDescription": "HAX-დან ჩამოტვირთული საიტის (.zip site.json-ით) იმპორტი ახალ HAX საიტში, მისი თემით, ფაილებითა და პარამეტრებით",
+  "haxcmsZipImportTooltip": "HAXcms საიტის zip-ის იმპორტი",
+  "siteZipImportOff": "ეს სერვერი არ იღებს საიტების zip ფაილებს. მის ოპერატორს შეუძლია zip-იმპორტის ჩართვა.",
   "notionImportDescription": "Notion-იდან ექსპორტირებული git რეპოზიტორიის იმპორტი",
   "notionImportTooltip": "Notion იმპორტი",
   "notionImportPrompt": "Notion git რეპოზიტორიის URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "დისკუსიები",
   "importKindQuiz": "ქვიზები",
   "importKindLink": "ბმულები",
-  "importKindFiles": "ფაილები"
+  "importKindFiles": "ფაილები",
+  "clearSearch": "ძიების გასუფთავება",
+  "showAllKits": "ყველა ნაკრების ჩვენება",
+  "archivedSitesHeading": "დაარქივებული საიტები",
+  "homePageTitle": "მთავარი",
+  "homePageContent": "შეცვალეთ ეს გვერდი, რომ დაიწყოთ მუშაობა თქვენს HAX საიტზე!",
+  "blankSiteDescriptionTheme": "თემა Clean One და ერთი ცარიელი მთავარი გვერდი"
 }

@@ -13,5 +13,7 @@
   "detail": "Faahfaahinta jadwalka waqtiga",
   "eventOf": "Dhacdo {n} ee {total}",
   "noEvents": "Ku dar liis dhacdooyin ah, mid walba leh taariikh ku jirta curiyaha time iyo cinwaan.",
-  "bce": "CH"
+  "bce": "CH",
+  "enlargeImage": "Weynee sawirka",
+  "close": "Xir"
 }

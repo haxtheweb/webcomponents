@@ -17,5 +17,14 @@
   "hiddenForAWeek": "დამალულია ერთი კვირით",
   "dismissed": "დახურულია",
   "undo": "დაბრუნება",
-  "open": "გახსნა"
+  "open": "გახსნა",
+  "jobSiteDownload": "საიტის ჩამოტვირთვა",
+  "jobStepCollect": "საიტის მომზადება",
+  "jobStepZip": "საიტის zip-ად შეკუმშვა",
+  "jobSiteDownloadReady": "{name} მზადაა",
+  "jobDownloadIt": "ჩამოტვირთვა",
+  "jobSiteDownloadFailed": "საიტის ჩამოტვირთვა შეწყდა",
+  "jobProgress": "{title}: პროგრესი",
+  "nothingShownHidden": "არაფერი საჭიროებს თქვენს ყურადღებას ({count} დამალულია)",
+  "onlyNews": "არაფერი საჭიროებს თქვენს ყურადღებას. ახალი სიახლეებში: {count}"
 }

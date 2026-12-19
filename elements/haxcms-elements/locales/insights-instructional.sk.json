@@ -61,5 +61,6 @@
   "thresholds": "Prahové hodnoty",
   "thresholdsTitle": "Prahové hodnoty sú zatiaľ pevné.",
   "thresholdsInUse": "Stena textu má viac ako {perHeading} odsekov na nadpis; dlhá stránka má {longPage} alebo viac odsekov; riedka stránka má menej ako {thinWords} slov.",
-  "thresholdsBody": "Bude ich možné upraviť pre každý web."
+  "thresholdsBody": "Bude ich možné upraviť pre každý web.",
+  "noWeeks": "Žiadne sekcie nie sú pomenované ako týždne."
 }

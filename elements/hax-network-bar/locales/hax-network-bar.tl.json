@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Isuot ang goggles na may Isalin, i-click ang mga salitang mali sa iyong wika at ibigay ang mga tama. Ang Isumite ay magbubukas ng GitHub issue na napunan na.",
   "installAll": "I-install ang HAX: lahat ng paraan para makuha ito",
   "installAllAbout": "Ang browser, ang HAX CLI, Node.js, PHP, ang desktop app o isang prompt para sa iyong agent.",
-  "networkBar": "Network bar ng HAX"
+  "networkBar": "Network bar ng HAX",
+  "gogglesSuggestTemplate": "Komunidad: Magmungkahi ng template",
+  "gogglesSuggestTemplateAbout": "Isuot ang goggles na may Flag, i-click ang bahaging gusto mong gamitin muli at sabihin kung para saan ito. Ang Isumite ay magbubukas ng GitHub issue na may HTML at screenshot nito, para maging template ito na maaaring ipasok ng sinuman."
 }

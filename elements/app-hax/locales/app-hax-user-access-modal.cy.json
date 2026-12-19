@@ -9,5 +9,10 @@
   "loadingAddingUser": "Yn ychwanegu defnyddiwr...",
   "grantAccessTo": "Rhoi mynediad i:",
   "networkErrorTryAgain": "Digwyddodd gwall rhwydwaith. Rhowch gynnig arall arni.",
-  "characterWillAppear": "Bydd y cymeriad yn ymddangos pan fyddwch yn rhoi enw defnyddiwr"
+  "characterWillAppear": "Bydd y cymeriad yn ymddangos pan fyddwch yn rhoi enw defnyddiwr",
+  "enterAUsername": "Rhowch enw defnyddiwr y person i'w ychwanegu.",
+  "whoHasAccess": "Pwy sydd â mynediad",
+  "siteOwner": "{name} (perchennog)",
+  "onlyOwnerHasAccess": "Dim ond y perchennog sydd â mynediad hyd yma.",
+  "loadingWhoHasAccess": "Yn llwytho pwy sydd â mynediad..."
 }

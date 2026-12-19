@@ -57,5 +57,7 @@
   "noTitledMedia": "Kāore he ataata, he tāmau rānei i ēnei whārangi.",
   "titleMissing": "Kei te ngaro",
   "titleGeneric": "Whānui",
-  "titleOk": "Kei te pai te āhua"
+  "titleOk": "Kei te pai te āhua",
+  "filesList": "Te rārangi kōnae o te pae",
+  "inFilesList": "I te rārangi kōnae o te pae"
 }

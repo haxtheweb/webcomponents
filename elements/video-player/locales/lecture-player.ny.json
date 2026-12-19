@@ -1,5 +1,10 @@
 {
   "missingTitle": "Mutu ukusowa",
   "closeLecturePlayer": "Tsekani chosewerera maphunziro",
-  "openLecturePlayer": "Tsegulani chosewerera maphunziro"
+  "openLecturePlayer": "Tsegulani chosewerera maphunziro",
+  "smallVideoSize": "Kanema kakang'ono",
+  "normalVideoSize": "Kanema wa kukula kwabwinobwino",
+  "largeVideoSize": "Kanema wamkulu",
+  "previousSlide": "Silaidi yapita",
+  "nextSlide": "Silaidi yotsatira"
 }

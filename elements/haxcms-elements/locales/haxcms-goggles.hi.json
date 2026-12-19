@@ -213,5 +213,8 @@
   "downloadReplay": "रीप्ले डाउनलोड करें",
   "swappedCount": "प्लेसहोल्डर से बदली गई निजी फ़ाइलें: {count}",
   "pathLabel": "पाथ",
-  "githubAccount": "रिपोर्ट GitHub पर जाती हैं; आपको GitHub खाते की ज़रूरत है।"
+  "githubAccount": "रिपोर्ट GitHub पर जाती हैं; आपको GitHub खाते की ज़रूरत है।",
+  "suggestTemplate": "इसे टेम्पलेट बनाएँ",
+  "whatTemplateFor": "यह किसलिए है, और कोई इसका उपयोग कब करेगा?",
+  "templateMarkupNote": "issue में इस हिस्से का HTML होता है, ताकि यह ऐसा टेम्पलेट बन सके जिसे कोई भी जोड़ सके। कुछ भी निजी शामिल न करें।"
 }

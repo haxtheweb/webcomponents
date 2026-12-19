@@ -64,5 +64,9 @@
   "rosterCaption": "Nemendur: {students} · Verkefni: {assignments}",
   "gridInstructions": "Örvatakkar fara á milli einkunna, Enter opnar einkunnagjöf",
   "totalScore": "Heildarstig",
-  "lockTotalScore": "Læsa heildarstigum"
+  "lockTotalScore": "Læsa heildarstigum",
+  "tagPicked": "{tag} valið. Veldu reit í matskvarða, eða ýttu á Enter í reit hans, til að bæta því við.",
+  "tagPlaced": "{tag} bætt við {cell}.",
+  "tagUnpicked": "{tag} sett niður.",
+  "tagsHelp": "Dragðu merki á reit í matskvarða, eða veldu merkið og síðan reitinn."
 }

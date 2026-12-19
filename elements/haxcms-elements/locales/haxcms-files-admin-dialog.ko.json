@@ -151,5 +151,11 @@
   "sortName": "이름",
   "sortNewest": "최신순",
   "sortOldest": "오래된 순",
-  "uploading": "업로드 중…"
+  "uploading": "업로드 중…",
+  "renameFileTitle": "파일 이름 바꾸기",
+  "uploadTypesAccepted": "이 사이트에서 허용하는 형식: {types}.",
+  "uploadTypesSetting": "허용되는 파일 형식은 시스템 설정 > 미디어 > 허용되는 파일 형식에서 설정합니다.",
+  "scaleSkippedOne": "크기를 조정하지 않았습니다: 이미지가 이미 {size} 이하입니다",
+  "scaleSkippedMany": "크기를 조정하지 않았습니다: 이미지 {count}개가 이미 {size} 이하입니다",
+  "scaleSkippedSome": "{count}개는 이미 {size} 이하여서 그대로 두었습니다"
 }

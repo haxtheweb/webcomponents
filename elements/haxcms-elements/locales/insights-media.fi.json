@@ -57,5 +57,7 @@
   "noTitledMedia": "Näillä sivuilla ei ole videoita tai upotteita.",
   "titleMissing": "Puuttuu",
   "titleGeneric": "Yleinen",
-  "titleOk": "Näyttää hyvältä"
+  "titleOk": "Näyttää hyvältä",
+  "filesList": "Sivuston tiedostoluettelo",
+  "inFilesList": "Sivuston tiedostoluettelossa"
 }

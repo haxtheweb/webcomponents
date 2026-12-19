@@ -9,5 +9,10 @@
   "loadingAddingUser": "Menambah pengguna...",
   "grantAccessTo": "Beri akses kepada:",
   "networkErrorTryAgain": "Ralat rangkaian berlaku. Sila cuba lagi.",
-  "characterWillAppear": "Watak akan muncul apabila anda memasukkan nama pengguna"
+  "characterWillAppear": "Watak akan muncul apabila anda memasukkan nama pengguna",
+  "enterAUsername": "Masukkan nama pengguna orang yang hendak ditambah.",
+  "whoHasAccess": "Siapa yang mempunyai akses",
+  "siteOwner": "{name} (pemilik)",
+  "onlyOwnerHasAccess": "Setakat ini hanya pemilik yang mempunyai akses.",
+  "loadingWhoHasAccess": "Memuatkan siapa yang mempunyai akses..."
 }

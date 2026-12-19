@@ -55,6 +55,8 @@
   "actions": "الإجراءات",
   "viewRevisions": "عرض المراجعات",
   "viewPageRevisions": "عرض مراجعات الصفحة",
+  "pageHistory": "سجل الصفحة",
+  "pageHistoryOf": "سجل الصفحة: {title}",
   "contentPagination": "ترقيم صفحات المحتوى",
   "replaceSummary": "تم تحديث {pageCount} {pageUnit} بـ {replacementCount} {replacementUnit}.",
   "pageUnit": "صفحة",
@@ -151,5 +153,7 @@
   "unpublish": "إلغاء النشر",
   "unpublishedPages": "تم إلغاء نشر {count} صفحات.",
   "unpublishing": "جارٍ إلغاء نشر {done} من {count}…",
-  "viewRevisionsOf": "عرض مراجعات {title}"
+  "viewRevisionsOf": "عرض مراجعات {title}",
+  "deleteOneToTrash": "تنتقل “{title}” إلى سلة المهملات. يمكنك استعادتها من إعدادات الموقع، المحتوى، سلة المهملات لمدة 30 يومًا.",
+  "deleteManyToTrash": "تنتقل {count} صفحات محددة إلى سلة المهملات. يمكنك استعادتها من إعدادات الموقع، المحتوى، سلة المهملات لمدة 30 يومًا."
 }

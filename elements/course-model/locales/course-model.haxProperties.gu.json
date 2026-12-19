@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "શીર્ષક",
         "description": "કોર્સ મોડેલની ઉપર બતાવેલ હેડિંગ."
       },
       {

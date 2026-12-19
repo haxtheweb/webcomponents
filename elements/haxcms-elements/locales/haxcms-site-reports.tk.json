@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min öň",
   "scanFailed": "Skanirleme tamamlanmady.",
   "tryAgain": "Gaýtadan synanyş",
-  "noScreen": "Bu ekran entek elýeterli däl."
+  "noScreen": "Bu ekran entek elýeterli däl.",
+  "scannedKept": "{when} brauzeriňizde {pages} sahypa skanirlendi. Bu hasabat saklanmaýar; saýt kartyňyz öz sahypa barlagyny saklaýar.",
+  "scannedOneKept": "{when} brauzeriňizde 1 sahypa skanirlendi. Bu hasabat saklanmaýar; saýt kartyňyz öz sahypa barlagyny saklaýar.",
+  "pageCheckTotals": "Saýt kartyňyzyň hasaplaýan bu sahypalarynyň barlagy: düzetmeli {fix}, gözden geçirmeli {check}"
 }

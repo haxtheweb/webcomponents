@@ -1,0 +1,16 @@
+{
+  "map": "Map",
+  "download": "Llwytho ffeil map i lawr",
+  "downloadEarth": "Llwytho i lawr ar gyfer Google Earth",
+  "noSource": "Does dim ffeil map wedi'i gosod.",
+  "previewSoon": "Dydy'r map rhyngweithiol ddim ar gael yma eto. Llwythwch y ffeil i lawr i'w hagor mewn ap mapiau.",
+  "loading": "Yn darllen y ffeil map…",
+  "unreadable": "Doedd dim modd darllen y ffeil map hon yma. Llwythwch hi i lawr i'w hagor mewn ap mapiau.",
+  "places": "Lleoedd ar y map hwn",
+  "noPlaces": "Does gan y ffeil map hon ddim lleoedd i'w rhestru.",
+  "point": "Pwynt",
+  "path": "Llwybr",
+  "area": "Ardal",
+  "earthOnly": "Mae gan y ffeil hon hefyd gynnwys y gall Google Earth yn unig ei ddangos, fel teithiau, modelau 3D neu animeiddio amser. Llwythwch hi i lawr i weld popeth.",
+  "latLon": "{lat}, {lon}"
+}

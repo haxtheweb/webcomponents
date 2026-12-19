@@ -13,5 +13,7 @@
   "detail": "Bal'ina hiriira yeroo",
   "eventOf": "Taatee {n} kan {total} keessaa",
   "noEvents": "Tarree taateewwanii dabali, tokkoon tokkoon isaanii guyyaa elementii time keessa jiru fi mata-duree qabaachuu qabu.",
-  "bce": "DhKD"
+  "bce": "DhKD",
+  "enlargeImage": "Suuraa guddisi",
+  "close": "Cufi"
 }

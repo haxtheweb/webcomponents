@@ -60,5 +60,6 @@
   "changed": "binago",
   "featureOff": "Naka-off ang {label}",
   "featureOn": "Naka-on ang {label}",
-  "featuresOnCount": "{on} sa {total} ang naka-on"
+  "featuresOnCount": "{on} sa {total} ang naka-on",
+  "cancel": "Kanselahin"
 }

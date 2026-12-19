@@ -151,5 +151,11 @@
   "sortName": "نوم",
   "sortNewest": "نوی لومړی",
   "sortOldest": "زوړ لومړی",
-  "uploading": "پورته کېږي…"
+  "uploading": "پورته کېږي…",
+  "renameFileTitle": "د فایل نوم بدل کړئ",
+  "uploadTypesAccepted": "دا سایټ مني: {types}.",
+  "uploadTypesSetting": "منل شوي فایل ډولونه د سیسټم امستنو، رسنیو، منل شویو فایل بڼو کې ټاکل کېږي.",
+  "scaleSkippedOne": "هېڅ شی کوچنی نه شو: انځور دمخه {size} یا کوچنی دی",
+  "scaleSkippedMany": "هېڅ شی کوچنی نه شو: {count} انځورونه دمخه {size} یا کوچني دي",
+  "scaleSkippedSome": "{count} دمخه {size} یا کوچني دي، هماغسې پرېښودل شول"
 }

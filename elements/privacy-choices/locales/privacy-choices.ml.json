@@ -1,5 +1,6 @@
 {
   "heading": "ഈ സൈറ്റിന് ഉപയോഗിക്കാവുന്ന സേവനങ്ങൾ",
+  "headingBrowser": "ഈ ബ്രൗസറിൽ HAX-ന് ഉപയോഗിക്കാവുന്ന സേവനങ്ങൾ",
   "allowPrefix": "അനുവദിക്കുക:",
   "stateAllow": "അനുവദിച്ചു",
   "stateDeny": "അനുവദിച്ചിട്ടില്ല",
@@ -7,6 +8,7 @@
   "withdrawAll": "എല്ലാ തിരഞ്ഞെടുപ്പുകളും പിൻവലിക്കുക",
   "changedAllow": "സംരക്ഷിച്ചു: {service} അനുവദിച്ചിരിക്കുന്നു.",
   "changedDeny": "സംരക്ഷിച്ചു: {service} അനുവദിച്ചിട്ടില്ല.",
+  "changedAsk": "സംരക്ഷിച്ചു: {service} ആദ്യം ചോദിക്കും.",
   "withdrawn": "എല്ലാ തിരഞ്ഞെടുപ്പുകളും പിൻവലിച്ചു. ഓരോ സേവനവും വീണ്ടും ചോദിക്കും.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

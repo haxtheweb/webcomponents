@@ -1,0 +1,16 @@
+{
+  "map": "Peta",
+  "download": "Undhuh berkas peta",
+  "downloadEarth": "Undhuh kanggo Google Earth",
+  "noSource": "Durung ana berkas peta sing disetel.",
+  "previewSoon": "Peta interaktif durung kasedhiya ing kéné. Undhuh berkasé kanggo mbukak ing aplikasi peta.",
+  "loading": "Maca berkas peta…",
+  "unreadable": "Berkas peta iki ora bisa diwaca ing kéné. Undhuhen kanggo mbukak ing aplikasi peta.",
+  "places": "Panggonan ing peta iki",
+  "noPlaces": "Berkas peta iki ora duwé panggonan kanggo didaftar.",
+  "point": "Titik",
+  "path": "Dalan",
+  "area": "Wilayah",
+  "earthOnly": "Berkas iki uga duwé isi sing mung bisa dituduhaké Google Earth, kayata tur, modhèl 3D utawa animasi wektu. Undhuhen kanggo ndeleng kabèh.",
+  "latLon": "{lat}, {lon}"
+}

@@ -6,7 +6,7 @@
   "tryAbout": "Notaðu HAX strax í þessum vafraflipa. Ekkert að setja upp.",
   "learn": "Læra",
   "learnAbout": "Kennsluefni sem kenna HAX eitt ferli í einu.",
-  "lab": "Lab",
+  "lab": "Tilraunastofa",
   "labAbout": "HAX Lab: þar sem nemendur og nýir forritarar læra með því að gefa út raunverulega HAX-vinnu.",
   "elements": "Vefíhlutir",
   "elementsAbout": "Allir HAX-íhlutir, með lifandi sýnidæmum og leiðsögn.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Settu upp gleraugun með Þýða, smelltu á orðin sem eru röng á þínu tungumáli og gefðu upp þau réttu. Senda opnar GitHub-mál sem er þegar útfyllt.",
   "installAll": "Setja upp HAX: allar leiðir til að fá það",
   "installAllAbout": "Vafrinn, HAX CLI, Node.js, PHP, skjáborðsforritið eða kvaðning fyrir gervigreindarfulltrúann þinn.",
-  "networkBar": "HAX netstikan"
+  "networkBar": "HAX netstikan",
+  "gogglesSuggestTemplate": "Samfélag: Stinga upp á sniðmáti",
+  "gogglesSuggestTemplateAbout": "Settu upp gleraugun með Flag, smelltu á hlutann sem þú vilt endurnýta og segðu til hvers hann er. Senda opnar GitHub issue með HTML hans og skjámynd, svo hann geti orðið sniðmát sem hver sem er getur sett inn."
 }

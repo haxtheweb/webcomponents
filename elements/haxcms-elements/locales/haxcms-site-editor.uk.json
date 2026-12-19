@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Електронна пошта автора",
   "inPlaceFieldAuthorSocialLink": "Посилання на соцмережу",
   "inPlaceFieldAuthorSocialLink2": "Друге посилання на соцмережу",
-  "inPlaceFieldPageTags": "Теги сторінки"
+  "inPlaceFieldPageTags": "Теги сторінки",
+  "revisionRestoredLatest": "Відновлено. Тепер це найновіша версія; та, яку вона замінила, залишається в Історії сторінки.",
+  "pageLocked": "Сторінку заблоковано",
+  "pageUnlocked": "Сторінку розблоковано",
+  "pagePublished": "Сторінку опубліковано",
+  "pageUnpublished": "Сторінку знято з публікації",
+  "pageHiddenInMenu": "Сторінку приховано з меню",
+  "pageShownInMenu": "Сторінку показано в меню",
+  "pageDetailsSaved": "Відомості сторінки збережено",
+  "siteDetailsSaved": "Відомості сайту збережено",
+  "discardKeptEdits": "Скасувати зміни",
+  "keepKeptEdits": "Залишити",
+  "discardKeptEditsTitle": "Скасувати незбережені зміни?",
+  "discardKeptEditsMessage": "Зміни, які цей браузер зберіг для {title}, буде видалено. Збережена сторінка залишиться без змін.",
+  "keptEditsDiscarded": "Незбережені зміни в {title} скасовано",
+  "pageNotSaved": "Цю сторінку не збережено: сервер не зміг її зберегти. Ваші зміни збережено в цьому браузері.",
+  "pageNotSavedReason": "Цю сторінку не збережено: {reason} Ваші зміни збережено в цьому браузері."
 }

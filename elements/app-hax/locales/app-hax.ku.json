@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Taybetmendiyên veşartî veke",
   "showTerribleThemes": "Temayên xerab nîşan bide",
   "showHiddenTemplates": "Şablonên veşartî nîşan bide",
+  "cheatCodes": "Kodên hîlekirinê (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Zêdeyên henekî veke. An li her derê, heta dema lêgerîn vekirî be, binivîse jor jor jêr jêr çep rast çep rast B A.",
+  "cheatCodesUnlocked": "🎮 Kodên hîlekirinê vebûn! Ji bo bernameyên nû li lêgerîn û fermanan binêre.",
+  "failedToUnlockCheatCodes": "🎮 Vekirina kodên hîlekirinê bi ser neket",
   "goToSite": "Here malperê",
   "systemSettings": "Mîhengên pergalê",
   "gettingStartedTour": "Gera destpêkê",
@@ -174,5 +178,15 @@
   "you": "Tu",
   "yours": "Rêxistina te",
   "pluginsPanel": "Pêvek",
-  "suppliersPanel": "Dabînker"
+  "suppliersPanel": "Dabînker",
+  "gogglesSuggestTemplate": "Civak: Şablonekê pêşniyar bike",
+  "gogglesSuggestTemplateAbout": "Berçavkan bi Nîşan bike li xwe bike, li beşa ku dixwazî dîsa bikar bînî bitikîne û bibêje ji bo çi ye. Şandin bi HTML û wêneyê ekranê re GitHub issue vedike, da ku bibe şablonek ku her kes dikare têxe.",
+  "activeTheme": "Çalak",
+  "selectedTheme": "Hilbijartî",
+  "activeAndSelected": "Niha çalak û hilbijartî",
+  "activeNow": "Niha çalak",
+  "selectedOnSave": "Hilbijartî, dema tomar bikî tê sepandin",
+  "nothingAtAddressBefore": "Tu malper an rûpel tune ye li",
+  "nothingAtAddressAfter": ". Dibe ku şaş hatibe nivîsîn, an malper hatibe arşîvkirin. Malperên te li jêr in.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

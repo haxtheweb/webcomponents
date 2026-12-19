@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} ji {total} encaman",
   "runResult": "Encamekê bimeşîne",
   "sayPickResult": "duyem",
-  "voiceNeedsConsent": "Ev gerok nikare axaftinê li ser cîhaza te fêm bike."
+  "voiceNeedsConsent": "Ev gerok nikare axaftinê li ser cîhaza te fêm bike.",
+  "pathSite": "Malper",
+  "pathEditor": "Edîtor",
+  "pathSettings": "Mîheng",
+  "pathYou": "Tu",
+  "pathGettingStarted": "Destpêk"
 }

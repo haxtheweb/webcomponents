@@ -1,5 +1,10 @@
 {
   "missingTitle": "Teideal ar iarraidh",
   "closeLecturePlayer": "Dún an seinnteoir léachta",
-  "openLecturePlayer": "Oscail an seinnteoir léachta"
+  "openLecturePlayer": "Oscail an seinnteoir léachta",
+  "smallVideoSize": "Méid físe beag",
+  "normalVideoSize": "Méid físe gnáth",
+  "largeVideoSize": "Méid físe mór",
+  "previousSlide": "Sleamhnán roimhe seo",
+  "nextSlide": "An chéad sleamhnán eile"
 }

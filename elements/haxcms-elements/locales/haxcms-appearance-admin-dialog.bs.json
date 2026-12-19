@@ -27,5 +27,10 @@
   "themePreview": "Pregled teme",
   "save": "Sačuvaj",
   "accentNone": "Nijedan",
-  "changed": "izmijenjeno"
+  "changed": "izmijenjeno",
+  "themeSettings": "Postavke: {name}",
+  "themeSettingsUnnamed": "Postavke teme",
+  "themeSettingsDescription": "Opcije koje ova tema nudi. Svaka tema čuva svoje, pa se zadržavaju i kad promijenite temu i vratite se.",
+  "themeSettingsNotSaved": "Postavke teme nisu sačuvane: {message}",
+  "paletteColorsDescription": "Boje koje koristi cijela tema"
 }

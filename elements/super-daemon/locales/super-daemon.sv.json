@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} av {total} resultat",
   "runResult": "Kör ett resultat",
   "sayPickResult": "den andra",
-  "voiceNeedsConsent": "Den här webbläsaren kan inte förstå tal på din enhet."
+  "voiceNeedsConsent": "Den här webbläsaren kan inte förstå tal på din enhet.",
+  "pathSite": "Webbplats",
+  "pathEditor": "Redigerare",
+  "pathSettings": "Inställningar",
+  "pathYou": "Du",
+  "pathGettingStarted": "Kom igång"
 }

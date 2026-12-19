@@ -27,5 +27,10 @@
   "themePreview": "Teema eelvaade",
   "save": "Salvesta",
   "accentNone": "Puudub",
-  "changed": "muudetud"
+  "changed": "muudetud",
+  "themeSettings": "{name} seaded",
+  "themeSettingsUnnamed": "Teema seaded",
+  "themeSettingsDescription": "Selle teema pakutavad valikud. Iga teema hoiab enda omi, nii et teema vahetamisel ja tagasi minnes jäävad need alles.",
+  "themeSettingsNotSaved": "Teema seadeid ei salvestatud: {message}",
+  "paletteColorsDescription": "Värvid, mida kogu teema kasutab"
 }

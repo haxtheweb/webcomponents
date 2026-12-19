@@ -60,5 +60,6 @@
   "changed": "feroare",
   "featureOff": "{label} út",
   "featureOn": "{label} oan",
-  "featuresOnCount": "{on} fan {total} oan"
+  "featuresOnCount": "{on} fan {total} oan",
+  "cancel": "Annulearje"
 }

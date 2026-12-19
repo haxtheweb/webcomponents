@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "Il-link għat-tniżżil."
+      },
+      {
+        "property": "label",
+        "title": "Tikketta",
+        "description": "X'inhu dan il-fajl għall-qarrejja, muri fuq it-titlu (Qari, Sillabu, Handout). Ħallih vojt biex juri Worksheet."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Daqs tal-fajl",
+        "description": "Id-daqs tal-fajl f'bytes, muri wara t-tip tiegħu."
       }
     ]
   }

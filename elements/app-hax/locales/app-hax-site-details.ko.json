@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName} {operationName}?",
   "siteOperationConfirmMessage": "{siteName}을(를) {operation}하시겠습니까?",
   "siteOperationSuccessful": "{siteName} {operation} 성공!",
-  "siteOperationFailed": "{siteName} {operation} 실패"
+  "siteOperationFailed": "{siteName} {operation} 실패",
+  "downloadPreparing": "{siteName} 다운로드 준비 중"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "مخفي لمدة أسبوع",
   "dismissed": "تم التجاهل",
   "undo": "تراجع",
-  "open": "فتح"
+  "open": "فتح",
+  "jobSiteDownload": "جارٍ تنزيل موقع",
+  "jobStepCollect": "جارٍ تجهيز الموقع",
+  "jobStepZip": "جارٍ ضغط الموقع",
+  "jobSiteDownloadReady": "{name} جاهز",
+  "jobDownloadIt": "نزّله",
+  "jobSiteDownloadFailed": "توقف تنزيل الموقع",
+  "jobProgress": "{title}: التقدم",
+  "nothingShownHidden": "لا شيء يحتاج إلى انتباهك ({count} مخفي)",
+  "onlyNews": "لا شيء يحتاج إلى انتباهك. جديد في ما الجديد: {count}"
 }

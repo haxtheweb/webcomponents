@@ -62,5 +62,6 @@
   "noPages": "Tidak ada halaman yang dipindai.",
   "comingSoon": "Segera hadir",
   "trendsTitle": "Tren",
-  "trendsBody": "Kata dan halaman dari waktu ke waktu, serta apa yang berubah sejak pemindaian terakhir."
+  "trendsBody": "Kata dan halaman dari waktu ke waktu, serta apa yang berubah sejak pemindaian terakhir.",
+  "byTopPageHint": "Halaman di bagian atas kerangka, beserta semua yang ada di bawahnya"
 }

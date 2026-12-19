@@ -1,5 +1,6 @@
 {
   "heading": "خدمتون جيڪي هيءَ سائيٽ استعمال ڪري سگهي ٿي",
+  "headingBrowser": "خدمتون جيڪي HAX هن برائوزر تي استعمال ڪري سگهي ٿو",
   "allowPrefix": "اجازت ڏيو",
   "stateAllow": "اجازت آهي",
   "stateDeny": "اجازت ناهي",
@@ -7,6 +8,7 @@
   "withdrawAll": "سڀ چونڊون واپس وٺو",
   "changedAllow": "محفوظ ٿيو: {service} جي اجازت آهي.",
   "changedDeny": "محفوظ ٿيو: {service} جي اجازت ناهي.",
+  "changedAsk": "محفوظ ٿيو: {service} پهريان پڇندو.",
   "withdrawn": "سڀ چونڊون واپس ورتيون ويون. هر خدمت ٻيهر پڇندي.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

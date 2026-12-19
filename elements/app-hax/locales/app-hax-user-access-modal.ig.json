@@ -9,5 +9,10 @@
   "loadingAddingUser": "Na-atinye onye ọrụ...",
   "grantAccessTo": "Nye ohere na:",
   "networkErrorTryAgain": "Njehie netwọk mere. Biko nwaa ọzọ.",
-  "characterWillAppear": "Agwa ga-apụta mgbe ị tinyere aha njirimara"
+  "characterWillAppear": "Agwa ga-apụta mgbe ị tinyere aha njirimara",
+  "enterAUsername": "Tinye aha njirimara nke onye a ga-agbakwunye.",
+  "whoHasAccess": "Onye nwere ohere",
+  "siteOwner": "{name} (onye nwe ya)",
+  "onlyOwnerHasAccess": "Naanị onye nwe ya nwere ohere ruo ugbu a.",
+  "loadingWhoHasAccess": "Na-ebunye ndị nwere ohere..."
 }

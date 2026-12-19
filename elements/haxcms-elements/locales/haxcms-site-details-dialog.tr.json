@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Kullanıcıların en son sunucu çıktısını her zaman hemen görmesi gerekiyorsa bunu devre dışı bırakın.",
   "forceBrowserUpgrade": "Tarayıcı yükseltmesini zorunlu kıl",
   "forceBrowserUpgradeDescription": "Site deneyimini yüklemeden önce sürekli güncellenen tarayıcılar gerektir.",
+  "pageCache": "Ziyaretçiler için sayfa önbelleği",
+  "pageCacheDescription": "Ziyaretçilerin sayfa yüklemelerini her sayfanın saklanan bir kopyasından sunun. Sayfaları her ziyarette yeniden oluşturulması gereken bir site için kapatın.",
   "unableToLoadSiteDetails": "Site ayrıntıları yüklenemedi.",
   "noSiteDetails": "Kullanılabilir site ayrıntısı yok.",
   "save": "Kaydet",

@@ -145,5 +145,6 @@
   "zoom": "Forstørring",
   "zoomFit": "Tilpassa alt kortið",
   "zoomIn": "Forstørra",
-  "zoomOut": "Minka"
+  "zoomOut": "Minka",
+  "savedOnThisDeviceOnly": "Bert goymt á hesi eind. Eingin annar kann síggja tað, uttan so at henda heimasíðan sendir tað til eina lærudátugoymslu."
 }

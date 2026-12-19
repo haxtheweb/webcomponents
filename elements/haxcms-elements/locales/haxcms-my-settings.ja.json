@@ -11,5 +11,9 @@
   "withdrawDetail": "すべてのサービスが再び事前に確認するようになります。動画、地図、その他の埋め込みは読み込む前にもう一度確認します。",
   "withdrawAll": "すべての選択を取り消す",
   "privacyWithdrawn": "プライバシーの選択を取り消しました。各サービスが再度確認します。",
-  "settingsCleared": "保存された設定を消去しました。このブラウザーの HAX は初期状態に戻りました。"
+  "settingsCleared": "保存された設定を消去しました。このブラウザーの HAX は初期状態に戻りました。",
+  "discardCharacterTitle": "キャラクターの変更を破棄しますか?",
+  "discardCharacterMessage": "キャラクターに保存されていない変更があります。今閉じると元のままになります。",
+  "discardChanges": "変更を破棄",
+  "keepEditing": "編集を続ける"
 }

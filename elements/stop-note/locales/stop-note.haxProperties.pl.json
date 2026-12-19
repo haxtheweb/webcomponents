@@ -17,10 +17,10 @@
       },
       {
         "property": "status",
-        "title": "Status",
+        "title": "Stan",
         "description": "Ustawienie statusu odpowiednio zmienia kolory i ikony",
         "options": {
-          "stop": "Stop",
+          "stop": "Zatrzymaj",
           "warning": "Ostrzeżenie",
           "success": "Potwierdzenie",
           "info": "Uwaga",

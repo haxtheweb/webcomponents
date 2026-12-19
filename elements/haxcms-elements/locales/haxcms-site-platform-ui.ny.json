@@ -60,5 +60,6 @@
   "changed": "zasinthidwa",
   "featureOff": "{label} yazimitsidwa",
   "featureOn": "{label} yayatsidwa",
-  "featuresOnCount": "{on} mwa {total} zayatsidwa"
+  "featuresOnCount": "{on} mwa {total} zayatsidwa",
+  "cancel": "Lekani"
 }

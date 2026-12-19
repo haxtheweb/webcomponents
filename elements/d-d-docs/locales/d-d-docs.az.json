@@ -14,7 +14,7 @@
   "breakpointSizesNote": "Ölçülər cihaza görə deyil, enə görə adlandırılır, beləliklə eyni şkala həm görüntü sahəsini (mövzular), həm də elementin öz enini (grid-plate) təsvir edir. CSS dəyişənləri media sorğularında istifadə edilə bilmədiyi üçün rəqəmləri idxal edin:",
   "readableFromJsViaCssVariables": "JS-dən css dəyişənləri vasitəsilə oxuna bilər:",
   "layoutWidths": "Maket enləri",
-  "region": "Region",
+  "region": "Bölgə",
   "width": "En",
   "cssVariable": "css dəyişəni",
   "layoutWidthAliasesNote": "Mövzular öz bölgələrini {contentWidth}, {sidebarWidth}, {containerWidth} və {layoutGutter} ləqəbləri ilə təsvir edir. Şəbəkə elementləri {gridGap} və {gridItemSpacing} istifadə edir.",

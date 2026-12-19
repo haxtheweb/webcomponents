@@ -27,5 +27,10 @@
   "themePreview": "Chithunzithunzi cha Mawonekedwe",
   "save": "Sungani",
   "accentNone": "Palibe",
-  "changed": "zasinthidwa"
+  "changed": "zasinthidwa",
+  "themeSettings": "Zokonda za {name}",
+  "themeSettingsUnnamed": "Zokonda za maonekedwe",
+  "themeSettingsDescription": "Zosankha zimene maonekedwe awa amapereka. Maonekedwe aliwonse amasunga zake, choncho kusintha maonekedwe ndi kubwerera kumazisunga.",
+  "themeSettingsNotSaved": "Zokonda za maonekedwe sizinasungidwe: {message}",
+  "paletteColorsDescription": "Mitundu imene maonekedwe onse amagwiritsa ntchito"
 }

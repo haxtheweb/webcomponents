@@ -13,5 +13,7 @@
   "detail": "Vaqt chizig‘i tafsiloti",
   "eventOf": "Voqea {n} / {total}",
   "noEvents": "Voqealar ro‘yxatini qo‘shing, har birida time elementidagi sana va sarlavha bo‘lsin.",
-  "bce": "mil. avv."
+  "bce": "mil. avv.",
+  "enlargeImage": "Rasmni kattalashtirish",
+  "close": "Yopish"
 }

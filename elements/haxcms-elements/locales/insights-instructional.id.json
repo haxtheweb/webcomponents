@@ -61,5 +61,6 @@
   "thresholds": "Ambang batas",
   "thresholdsTitle": "Ambang batas untuk saat ini tetap.",
   "thresholdsInUse": "Dinding teks memiliki lebih dari {perHeading} paragraf per judul; halaman panjang memiliki {longPage} paragraf atau lebih; halaman tipis memiliki kurang dari {thinWords} kata.",
-  "thresholdsBody": "Ambang batas akan dapat disesuaikan per situs."
+  "thresholdsBody": "Ambang batas akan dapat disesuaikan per situs.",
+  "noWeeks": "Tidak ada bagian yang dinamai sebagai minggu."
 }

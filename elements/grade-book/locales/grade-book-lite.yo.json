@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Lẹ JSON tó fẹsẹ̀ múlẹ̀ síbí",
   "loadingFilePleaseWait": "Ó ń gbé fáìlì wọlé, jọ̀wọ́ dúró...",
   "fileSystem": "Ètò fáìlì",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Ibi URL (JSON)",
   "jsonDataBlob": "Àkójọ dátà JSON",
   "additionalCriteriaFeedback": "Èsì {criteria} míràn",
@@ -64,5 +64,9 @@
   "rosterCaption": "Àwọn akẹ́kọ̀ọ́: {students} · Àwọn iṣẹ́ àyànfúnni: {assignments}",
   "gridInstructions": "Àwọn kọ́kọ́rọ́ ọfà ń gbé láàrin àwọn máàkì, Enter ń ṣí ìsàmì-fúnni",
   "totalScore": "Àpapọ̀ máàkì",
-  "lockTotalScore": "Tìpa àpapọ̀ máàkì"
+  "lockTotalScore": "Tìpa àpapọ̀ máàkì",
+  "tagPicked": "A ti mú {tag}. Yan sẹ́ẹ̀lì rúbríkì kan, tàbí tẹ Enter nínú pápá rẹ̀, láti fi kún un.",
+  "tagPlaced": "A ti fi {tag} kún {cell}.",
+  "tagUnpicked": "A ti gbé {tag} sílẹ̀.",
+  "tagsHelp": "Fa àmì kan sórí sẹ́ẹ̀lì rúbríkì kan, tàbí yan àmì náà lẹ́yìn náà sẹ́ẹ̀lì náà."
 }

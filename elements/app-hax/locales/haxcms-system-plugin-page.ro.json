@@ -25,6 +25,7 @@
   "showing": "{from}–{to} din {total}",
   "perPage": "Pe pagină",
   "selectRow": "Selectează rândul {n}",
+  "rowNumber": "rândul {n}",
   "selectAll": "Selectează tot de pe această pagină",
   "selectedCount": "{n} selectate",
   "format": "Format",

@@ -67,5 +67,9 @@
   "rosterCaption": "ਵਿਦਿਆਰਥੀ: {students} · ਅਸਾਈਨਮੈਂਟਾਂ: {assignments}",
   "gridInstructions": "ਐਰੋ ਕੁੰਜੀਆਂ ਗ੍ਰੇਡਾਂ ਵਿਚਕਾਰ ਜਾਂਦੀਆਂ ਹਨ, Enter ਗ੍ਰੇਡਿੰਗ ਖੋਲ੍ਹਦੀ ਹੈ",
   "totalScore": "ਕੁੱਲ ਸਕੋਰ",
-  "lockTotalScore": "ਕੁੱਲ ਸਕੋਰ ਲਾਕ ਕਰੋ"
+  "lockTotalScore": "ਕੁੱਲ ਸਕੋਰ ਲਾਕ ਕਰੋ",
+  "tagPicked": "{tag} ਚੁਣਿਆ ਗਿਆ। ਇਸਨੂੰ ਜੋੜਨ ਲਈ ਰੂਬਰਿਕ ਸੈੱਲ ਚੁਣੋ, ਜਾਂ ਉਸਦੇ ਖੇਤਰ ਵਿੱਚ Enter ਦਬਾਓ।",
+  "tagPlaced": "{tag} ਨੂੰ {cell} ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ।",
+  "tagUnpicked": "{tag} ਰੱਖ ਦਿੱਤਾ ਗਿਆ।",
+  "tagsHelp": "ਟੈਗ ਨੂੰ ਰੂਬਰਿਕ ਸੈੱਲ ਉੱਤੇ ਖਿੱਚੋ, ਜਾਂ ਟੈਗ ਅਤੇ ਫਿਰ ਸੈੱਲ ਚੁਣੋ।"
 }

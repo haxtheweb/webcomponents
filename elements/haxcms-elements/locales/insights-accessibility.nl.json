@@ -102,5 +102,10 @@
   "saveDescriptions": "Beschrijvingen opslaan",
   "noDescriptions": "Geen geanimeerde GIF's of lange beschrijvingen op deze pagina's.",
   "descMissing": "Ontbreekt",
-  "descSet": "Ingesteld"
+  "descSet": "Ingesteld",
+  "wcag22Title": "WCAG 2.2 AA-controles",
+  "wcagChecksHint": "Controles van de opgeslagen pagina's en site-instellingen",
+  "wcag22Caption": "WCAG 2.2 AA-succescriteria",
+  "fileMissing": "Bestand ontbreekt",
+  "fileMissingReason": "Het afbeeldingsbestand is niet gevonden op dit adres. Upload het in Bestanden of corrigeer het adres op de pagina."
 }

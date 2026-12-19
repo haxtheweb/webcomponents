@@ -6,7 +6,7 @@
   "tryAbout": "Uporabljajte HAX takoj v tem zavihku brskalnika. Ničesar ni treba namestiti.",
   "learn": "Učenje",
   "learnAbout": "Vadnice, ki učijo HAX en potek naenkrat.",
-  "lab": "Lab",
+  "lab": "Laboratorij",
   "labAbout": "HAX Lab: kjer se študenti in mlajši razvijalci učijo z oddajanjem pravega dela za HAX.",
   "elements": "Spletne komponente",
   "elementsAbout": "Vsak element HAX s predstavitvami v živo in vodniki.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Nadenite si očala z načinom Prevedi, kliknite besede, ki so v vašem jeziku napačne, in navedite pravilne. Oddaja odpre že izpolnjen GitHub issue.",
   "installAll": "Namesti HAX: vsi načini, kako ga dobiti",
   "installAllAbout": "Brskalnik, HAX CLI, Node.js, PHP, namizna aplikacija ali poziv za vašega agenta.",
-  "networkBar": "Omrežna vrstica HAX"
+  "networkBar": "Omrežna vrstica HAX",
+  "gogglesSuggestTemplate": "Skupnost: predlagaj predlogo",
+  "gogglesSuggestTemplateAbout": "Nadenite si očala z Zastavico, kliknite del, ki bi ga radi ponovno uporabili, in povejte, čemu je namenjen. Oddaja odpre GitHub issue z njegovim HTML in posnetkom zaslona, da lahko postane predloga, ki jo lahko vstavi vsak."
 }

@@ -6,7 +6,7 @@
   "fromScratch": "Od začiatku",
   "startFromBlankSiteWithTheme": "Začnite s prázdnym webom pomocou témy",
   "fromScratchTooltip": "Od začiatku",
-  "import": "Import",
+  "import": "Importovať",
   "importContentFromExistingSource": "Importovať obsah z existujúceho zdroja",
   "importContent": "Importovať obsah",
   "quickCreateOptions": "Možnosti rýchleho vytvorenia",
@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importovať obsah z existujúceho webu HAXcms",
   "haxcmsImportTooltip": "Import HAXcms",
   "haxcmsImportPrompt": "URL webu HAXcms",
+  "haxcmsZipImportTitle": "Stránka HAXcms",
+  "haxcmsZipImportDescription": "Importujte stránku stiahnutú z HAX (.zip so site.json) do novej stránky HAX aj s jej témou, súbormi a nastaveniami",
+  "haxcmsZipImportTooltip": "Import zip stránky HAXcms",
+  "siteZipImportOff": "Tento server neprijíma zip súbory stránok. Jeho prevádzkovateľ môže zapnúť import zip stránok.",
   "notionImportDescription": "Importovať git repozitár exportovaný z Notion",
   "notionImportTooltip": "Import z Notion",
   "notionImportPrompt": "URL git repozitára Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskusie",
   "importKindQuiz": "Kvízy",
   "importKindLink": "Odkazy",
-  "importKindFiles": "Súbory"
+  "importKindFiles": "Súbory",
+  "clearSearch": "Vymazať hľadanie",
+  "showAllKits": "Zobraziť všetky súpravy",
+  "archivedSitesHeading": "Archivované stránky",
+  "homePageTitle": "Domov",
+  "homePageContent": "Upravte túto stránku a začnite so svojou stránkou HAX!",
+  "blankSiteDescriptionTheme": "Téma Clean One a jedna prázdna domovská stránka"
 }

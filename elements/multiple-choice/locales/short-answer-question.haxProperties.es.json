@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Iniciar plegado",
         "description": "Si es plegable, comienza como una fila cerrada que solo muestra la pregunta y su estado."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ocultar respuestas en la página",
+        "description": "Solo para práctica. Guarda cada respuesta como un hash para que no aparezca en el código fuente de la página. Los estudiantes aún pueden adivinar respuestas de un conjunto pequeño, así que nunca lo uses para trabajos calificados. Las respuestas guardadas se muestran como puntos en el editor; escribe una nueva respuesta para reemplazarla."
       }
     ]
   }

@@ -60,5 +60,6 @@
   "changed": "மாற்றப்பட்டது",
   "featureOff": "{label} அணைக்கப்பட்டது",
   "featureOn": "{label} இயக்கத்தில்",
-  "featuresOnCount": "{total} இல் {on} இயக்கத்தில்"
+  "featuresOnCount": "{total} இல் {on} இயக்கத்தில்",
+  "cancel": "ரத்துசெய்"
 }

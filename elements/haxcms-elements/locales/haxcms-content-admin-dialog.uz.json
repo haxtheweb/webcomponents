@@ -55,6 +55,8 @@
   "actions": "Amallar",
   "viewRevisions": "Tahrirlar tarixini ko‘rish",
   "viewPageRevisions": "Sahifa tahrirlarini koʻrish",
+  "pageHistory": "Sahifa tarixi",
+  "pageHistoryOf": "Sahifa tarixi: {title}",
   "contentPagination": "Kontent sahifalari",
   "replaceSummary": "{pageCount} {pageUnit} yangilandi, {replacementCount} {replacementUnit}.",
   "pageUnit": "sahifa",
@@ -151,5 +153,7 @@
   "unpublish": "Nashrdan olish",
   "unpublishedPages": "{count} ta sahifa nashrdan olindi.",
   "unpublishing": "{count} tadan {done} tasi nashrdan olinmoqda…",
-  "viewRevisionsOf": "{title} tahrirlarini koʻrish"
+  "viewRevisionsOf": "{title} tahrirlarini koʻrish",
+  "deleteOneToTrash": "“{title}” Savatga oʻtadi. Uni 30 kun davomida Sayt sozlamalari, Kontent, Savatdan tiklashingiz mumkin.",
+  "deleteManyToTrash": "{count} ta tanlangan sahifa Savatga oʻtadi. Ularni 30 kun davomida Sayt sozlamalari, Kontent, Savatdan tiklashingiz mumkin."
 }

@@ -35,6 +35,8 @@
   "morePages": "+{count} ещё",
   "onePageHome": "Одна пустая главная страница, готовая для вашего контента",
   "pagesCount": "Страниц: {count}",
+  "blocksCount": "Блоков: {count}",
+  "blockCount": "1 блок",
   "pagesLabel": "Стартовые страницы",
   "palettes": "Цветовых палитр: {count}",
   "previewTheme": "Предпросмотр этой темы",

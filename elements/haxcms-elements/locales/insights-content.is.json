@@ -62,5 +62,6 @@
   "noPages": "Engar síður skannaðar.",
   "comingSoon": "Væntanlegt",
   "trendsTitle": "Þróun",
-  "trendsBody": "Orð og síður yfir tíma, og hvað hefur breyst frá síðustu skönnun."
+  "trendsBody": "Orð og síður yfir tíma, og hvað hefur breyst frá síðustu skönnun.",
+  "byTopPageHint": "Síður efst í útlínunni, með öllu sem er undir þeim"
 }

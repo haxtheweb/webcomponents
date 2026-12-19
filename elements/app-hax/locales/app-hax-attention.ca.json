@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Amagat durant una setmana",
   "dismissed": "Descartat",
   "undo": "Desfés",
-  "open": "Obre"
+  "open": "Obre",
+  "jobSiteDownload": "S'està baixant un lloc",
+  "jobStepCollect": "S'està preparant el lloc",
+  "jobStepZip": "S'està comprimint el lloc",
+  "jobSiteDownloadReady": "{name} està a punt",
+  "jobDownloadIt": "Baixa'l",
+  "jobSiteDownloadFailed": "La baixada del lloc s'ha aturat",
+  "jobProgress": "{title}: progrés",
+  "nothingShownHidden": "Res no requereix la vostra atenció ({count} amagats)",
+  "onlyNews": "Res no requereix la vostra atenció. Nou a Novetats: {count}"
 }

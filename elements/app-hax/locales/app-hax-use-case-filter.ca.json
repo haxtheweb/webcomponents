@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importa contingut d'un lloc HAXcms existent",
   "haxcmsImportTooltip": "Importació de HAXcms",
   "haxcmsImportPrompt": "URL del lloc HAXcms",
+  "haxcmsZipImportTitle": "Lloc HAXcms",
+  "haxcmsZipImportDescription": "Importa un lloc baixat d'HAX (un .zip amb site.json) a un lloc HAX nou, amb el seu tema, fitxers i configuració",
+  "haxcmsZipImportTooltip": "Importació de zip de lloc HAXcms",
+  "siteZipImportOff": "Aquest servidor no accepta zips de llocs. El seu operador pot activar la importació de zips de llocs.",
   "notionImportDescription": "Importa un repositori git exportat de Notion",
   "notionImportTooltip": "Importació de Notion",
   "notionImportPrompt": "URL del repositori git de Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Debats",
   "importKindQuiz": "Qüestionaris",
   "importKindLink": "Enllaços",
-  "importKindFiles": "Fitxers"
+  "importKindFiles": "Fitxers",
+  "clearSearch": "Esborra la cerca",
+  "showAllKits": "Mostra tots els kits",
+  "archivedSitesHeading": "Llocs arxivats",
+  "homePageTitle": "Inici",
+  "homePageContent": "Editeu aquesta pàgina per començar el vostre lloc HAX!",
+  "blankSiteDescriptionTheme": "El tema Clean One i una pàgina d'inici en blanc"
 }

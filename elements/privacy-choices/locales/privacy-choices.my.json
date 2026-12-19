@@ -1,5 +1,6 @@
 {
   "heading": "ဤဆိုက်က အသုံးပြုနိုင်သော ဝန်ဆောင်မှုများ",
+  "headingBrowser": "ဤဘရောက်ဇာတွင် HAX သုံးနိုင်သော ဝန်ဆောင်မှုများ",
   "allowPrefix": "ခွင့်ပြုရန်:",
   "stateAllow": "ခွင့်ပြုထားသည်",
   "stateDeny": "ခွင့်မပြုထားပါ",
@@ -7,6 +8,7 @@
   "withdrawAll": "ရွေးချယ်ချက်အားလုံးကို ရုပ်သိမ်းရန်",
   "changedAllow": "သိမ်းပြီး: {service} ကို ခွင့်ပြုထားသည်။",
   "changedDeny": "သိမ်းပြီး: {service} ကို ခွင့်မပြုထားပါ။",
+  "changedAsk": "သိမ်းပြီးပါပြီ- {service} က အရင်မေးပါမည်။",
   "withdrawn": "ရွေးချယ်ချက်အားလုံးကို ရုပ်သိမ်းပြီးပါပြီ။ ဝန်ဆောင်မှုတိုင်းက ထပ်မံမေးပါမည်။",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -61,5 +61,6 @@
   "thresholds": "Ambang",
   "thresholdsTitle": "Ambang saiki isih tetep.",
   "thresholdsInUse": "Tembok teks duwé luwih saka {perHeading} paragraf saben irah-irahan; kaca dawa duwé {longPage} paragraf utawa luwih; kaca tipis duwé kurang saka {thinWords} tembung.",
-  "thresholdsBody": "Mbésuk bisa diatur saben situs."
+  "thresholdsBody": "Mbésuk bisa diatur saben situs.",
+  "noWeeks": "Ora ana bagéan sing dijenengi minggu."
 }

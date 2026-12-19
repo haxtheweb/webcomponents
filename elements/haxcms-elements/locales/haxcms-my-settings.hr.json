@@ -11,5 +11,9 @@
   "withdrawDetail": "Svaka usluga ponovno prvo pita: videozapisi, karte i drugi ugrađeni sadržaji ponovno pitaju prije učitavanja.",
   "withdrawAll": "Povuci sve izbore",
   "privacyWithdrawn": "Izbori privatnosti povučeni. Svaka usluga ponovno će pitati.",
-  "settingsCleared": "Spremljene postavke izbrisane. HAX je vraćen na početno stanje u ovom pregledniku."
+  "settingsCleared": "Spremljene postavke izbrisane. HAX je vraćen na početno stanje u ovom pregledniku.",
+  "discardCharacterTitle": "Odbaciti promjene lika?",
+  "discardCharacterMessage": "Vaš lik ima nespremljene promjene. Ako sada zatvorite, ostat će kakav je bio.",
+  "discardChanges": "Odbaci promjene",
+  "keepEditing": "Nastavi uređivati"
 }

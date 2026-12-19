@@ -27,5 +27,10 @@
   "themePreview": "Réamhamharc Téama",
   "save": "Sábháil",
   "accentNone": "Dada",
-  "changed": "athraithe"
+  "changed": "athraithe",
+  "themeSettings": "Socruithe {name}",
+  "themeSettingsUnnamed": "Socruithe téama",
+  "themeSettingsDescription": "Roghanna a thairgeann an téama seo. Coinníonn gach téama a chuid féin, mar sin coinnítear iad má athraíonn tú téama agus ar ais.",
+  "themeSettingsNotSaved": "Níor sábháladh socruithe an téama: {message}",
+  "paletteColorsDescription": "Na dathanna a úsáideann an téama ar fad"
 }

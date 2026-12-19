@@ -1,5 +1,5 @@
 {
-  "lensXray": "X-ray",
+  "lensXray": "I-X-ray",
   "lensVoice": "Izwi",
   "voiceOnSay": "Izwi livuliwe. Sho umyalo, noma ucindezele owodwa kubha.",
   "voiceOffSay": "Izwi livaliwe.",
@@ -213,5 +213,8 @@
   "downloadReplay": "Landa ukuphinda-dlala",
   "swappedCount": "Amafayela ayimfihlo ashintshwe ngezimeli-ndawo: {count}",
   "pathLabel": "Indlela",
-  "githubAccount": "Imibiko iya ku-GitHub; udinga i-akhawunti ye-GitHub."
+  "githubAccount": "Imibiko iya ku-GitHub; udinga i-akhawunti ye-GitHub.",
+  "suggestTemplate": "Kwenze ithempulethi",
+  "whatTemplateFor": "Kungokwani, futhi umuntu angakusebenzisa nini?",
+  "templateMarkupNote": "Udaba luphethe i-HTML yale ngxenye, ukuze ibe yithempulethi noma ubani angayifaka. Ungafaki lutho oluyimfihlo."
 }

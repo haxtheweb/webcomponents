@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "استيراد محتوى من موقع HAXcms موجود",
   "haxcmsImportTooltip": "استيراد HAXcms",
   "haxcmsImportPrompt": "URL موقع HAXcms",
+  "haxcmsZipImportTitle": "موقع HAXcms",
+  "haxcmsZipImportDescription": "استورد موقعًا منزّلًا من HAX (ملف .zip يحتوي على site.json) إلى موقع HAX جديد، مع سمته وملفاته وإعداداته",
+  "haxcmsZipImportTooltip": "استيراد ملف zip لموقع HAXcms",
+  "siteZipImportOff": "لا يقبل هذا الخادم ملفات zip للمواقع. يمكن لمشغّله تفعيل استيراد ملفات zip للمواقع.",
   "notionImportDescription": "استيراد مستودع git مُصدَّر من Notion",
   "notionImportTooltip": "استيراد Notion",
   "notionImportPrompt": "URL مستودع git الخاص بـ Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "المناقشات",
   "importKindQuiz": "الاختبارات القصيرة",
   "importKindLink": "الروابط",
-  "importKindFiles": "الملفات"
+  "importKindFiles": "الملفات",
+  "clearSearch": "مسح البحث",
+  "showAllKits": "عرض كل الحزم",
+  "archivedSitesHeading": "المواقع المؤرشفة",
+  "homePageTitle": "الرئيسية",
+  "homePageContent": "حرّر هذه الصفحة لتبدأ العمل على موقع HAX الخاص بك!",
+  "blankSiteDescriptionTheme": "سمة Clean One وصفحة رئيسية فارغة واحدة"
 }

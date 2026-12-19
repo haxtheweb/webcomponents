@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importer innhold fra et eksisterende HAXcms-nettsted",
   "haxcmsImportTooltip": "HAXcms-import",
   "haxcmsImportPrompt": "URL til HAXcms-nettstedet",
+  "haxcmsZipImportTitle": "HAXcms-nettsted",
+  "haxcmsZipImportDescription": "Importer et nettsted lastet ned fra HAX (en .zip med site.json) til et nytt HAX-nettsted, med tema, filer og innstillinger",
+  "haxcmsZipImportTooltip": "Zip-import av HAXcms-nettsted",
+  "siteZipImportOff": "Denne serveren tar ikke imot zip-filer av nettsteder. Driftsansvarlig kan slå på zip-import.",
   "notionImportDescription": "Importer et git-repo eksportert fra Notion",
   "notionImportTooltip": "Notion-import",
   "notionImportPrompt": "URL til Notion-git-repoet",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskusjoner",
   "importKindQuiz": "Quizer",
   "importKindLink": "Lenker",
-  "importKindFiles": "Filer"
+  "importKindFiles": "Filer",
+  "clearSearch": "Tøm søk",
+  "showAllKits": "Vis alle Kits",
+  "archivedSitesHeading": "Arkiverte nettsteder",
+  "homePageTitle": "Hjem",
+  "homePageContent": "Rediger denne siden for å komme i gang med HAX-nettstedet ditt!",
+  "blankSiteDescriptionTheme": "Temaet Clean One og én tom Hjem-side"
 }

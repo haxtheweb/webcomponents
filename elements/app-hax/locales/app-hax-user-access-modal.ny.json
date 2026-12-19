@@ -9,5 +9,10 @@
   "loadingAddingUser": "Akuwonjezera wogwiritsa ntchito...",
   "grantAccessTo": "Patsani mwayi kwa:",
   "networkErrorTryAgain": "Vuto la netiweki lachitika. Chonde yesaninso.",
-  "characterWillAppear": "Munthu adzaonekera mukalowetsa dzina la wogwiritsa ntchito"
+  "characterWillAppear": "Munthu adzaonekera mukalowetsa dzina la wogwiritsa ntchito",
+  "enterAUsername": "Lembani dzina la wogwiritsa ntchito la munthu woti muwonjezere.",
+  "whoHasAccess": "Amene ali ndi mwayi wolowa",
+  "siteOwner": "{name} (mwini)",
+  "onlyOwnerHasAccess": "Mpaka pano mwini yekha ndi amene ali ndi mwayi wolowa.",
+  "loadingWhoHasAccess": "Ikutsegula amene ali ndi mwayi wolowa..."
 }

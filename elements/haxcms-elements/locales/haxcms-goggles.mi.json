@@ -213,5 +213,8 @@
   "downloadReplay": "Tikiake te tukurua",
   "swappedCount": "Ngā kōnae matatapu kua whakakapia: {count}",
   "pathLabel": "Ara",
-  "githubAccount": "Ka haere ngā pūrongo ki GitHub; me whai pūkete GitHub koe."
+  "githubAccount": "Ka haere ngā pūrongo ki GitHub; me whai pūkete GitHub koe.",
+  "suggestTemplate": "Whakaritea hei tauira",
+  "whatTemplateFor": "He aha tōna take, ā, āhea ka whakamahia e tētahi?",
+  "templateMarkupNote": "Kei te take te HTML o tēnei wāhanga, kia taea ai e te katoa te kōkuhu hei tauira. Waiho i waho ngā mea tūmataiti."
 }

@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Mở khóa tính năng ẩn",
   "showTerribleThemes": "Hiển thị giao diện tệ hại",
   "showHiddenTemplates": "Hiển thị mẫu ẩn",
+  "cheatCodes": "Mã gian lận (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Mở khóa các tính năng vui nhộn. Hoặc gõ lên lên xuống xuống trái phải trái phải B A ở bất cứ đâu, kể cả khi đang mở tìm kiếm.",
+  "cheatCodesUnlocked": "🎮 Đã mở khóa mã gian lận! Xem tìm kiếm và lệnh để thấy chương trình mới.",
+  "failedToUnlockCheatCodes": "🎮 Không mở khóa được mã gian lận",
   "goToSite": "Đi đến trang web",
   "systemSettings": "Cài đặt hệ thống",
   "gettingStartedTour": "Hướng dẫn bắt đầu",
@@ -174,5 +178,15 @@
   "you": "Bạn",
   "yours": "Tổ chức của bạn",
   "pluginsPanel": "Plugin",
-  "suppliersPanel": "Nhà cung cấp"
+  "suppliersPanel": "Nhà cung cấp",
+  "gogglesSuggestTemplate": "Cộng đồng: Đề xuất mẫu",
+  "gogglesSuggestTemplateAbout": "Đeo kính với chế độ Đánh dấu, nhấp vào phần bạn muốn dùng lại và cho biết nó dùng để làm gì. Gửi sẽ mở một issue trên GitHub kèm HTML và ảnh chụp màn hình, để nó có thể trở thành mẫu mà ai cũng chèn được.",
+  "activeTheme": "Đang dùng",
+  "selectedTheme": "Đã chọn",
+  "activeAndSelected": "Đang dùng và đã chọn",
+  "activeNow": "Đang dùng",
+  "selectedOnSave": "Đã chọn, áp dụng khi bạn lưu",
+  "nothingAtAddressBefore": "Không có trang web hoặc trang nào tại",
+  "nothingAtAddressAfter": ". Có thể đã gõ sai, hoặc trang web đã được lưu trữ. Các trang web của bạn ở bên dưới.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

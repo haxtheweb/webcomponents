@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Ngenisa okuqukethwe kusuka kusayithi ekhona ye-HAXcms",
   "haxcmsImportTooltip": "Ukungenisa kwe-HAXcms",
   "haxcmsImportPrompt": "I-URL yesayithi ye-HAXcms",
+  "haxcmsZipImportTitle": "Isayithi le-HAXcms",
+  "haxcmsZipImportDescription": "Ngenisa isayithi elilandwe ku-HAX (i-.zip ene-site.json) kusayithi elisha le-HAX, kanye netimu yalo, amafayela nezilungiselelo",
+  "haxcmsZipImportTooltip": "Ukungenisa i-zip yesayithi le-HAXcms",
+  "siteZipImportOff": "Le seva ayamukeli ama-zip esayithi. Umqhubi wayo angavula ukungenisa i-zip yesayithi.",
   "notionImportDescription": "Ngenisa i-repo ye-git ekhishwe ku-Notion",
   "notionImportTooltip": "Ukungenisa kwe-Notion",
   "notionImportPrompt": "I-URL ye-repo ye-git ye-Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Izingxoxo",
   "importKindQuiz": "Izivivinyo ezincane",
   "importKindLink": "Izixhumanisi",
-  "importKindFiles": "Amafayela"
+  "importKindFiles": "Amafayela",
+  "clearSearch": "Sula usesho",
+  "showAllKits": "Bonisa wonke ama-Kit",
+  "archivedSitesHeading": "Amasayithi agciniwe",
+  "homePageTitle": "Ikhaya",
+  "homePageContent": "Hlela leli khasi ukuze uqale isayithi lakho le-HAX!",
+  "blankSiteDescriptionTheme": "Itimu ethi Clean One nekhasi Lekhaya elilodwa elingenalutho"
 }

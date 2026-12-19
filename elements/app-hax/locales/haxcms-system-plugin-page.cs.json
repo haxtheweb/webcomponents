@@ -25,6 +25,7 @@
   "showing": "{from}–{to} z {total}",
   "perPage": "Na stránku",
   "selectRow": "Vybrat řádek {n}",
+  "rowNumber": "řádek {n}",
   "selectAll": "Vybrat vše na této stránce",
   "selectedCount": "Vybráno: {n}",
   "format": "Formát",

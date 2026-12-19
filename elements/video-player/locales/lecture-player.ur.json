@@ -1,5 +1,10 @@
 {
   "missingTitle": "عنوان موجود نہیں",
   "closeLecturePlayer": "لیکچر پلیئر بند کریں",
-  "openLecturePlayer": "لیکچر پلیئر کھولیں"
+  "openLecturePlayer": "لیکچر پلیئر کھولیں",
+  "smallVideoSize": "ویڈیو کا چھوٹا سائز",
+  "normalVideoSize": "ویڈیو کا عام سائز",
+  "largeVideoSize": "ویڈیو کا بڑا سائز",
+  "previousSlide": "پچھلی سلائیڈ",
+  "nextSlide": "اگلی سلائیڈ"
 }

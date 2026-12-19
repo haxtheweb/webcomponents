@@ -79,7 +79,7 @@
         "title": "Crossorigin",
         "description": "CORS колдонулаарын көрсөтөт.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "анонимдүү",
           "use-credentials": "use-credentials"
         }
       },

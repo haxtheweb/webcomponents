@@ -151,5 +151,11 @@
   "sortName": "නම",
   "sortNewest": "නවතම පළමුව",
   "sortOldest": "පැරණිතම පළමුව",
-  "uploading": "උඩුගත කරමින්…"
+  "uploading": "උඩුගත කරමින්…",
+  "renameFileTitle": "ගොනුව නැවත නම් කරන්න",
+  "uploadTypesAccepted": "මෙම අඩවිය භාර ගන්නේ: {types}.",
+  "uploadTypesSetting": "පිළිගත් ගොනු වර්ග පද්ධති සැකසුම්, මාධ්‍ය, පිළිගත් ගොනු ආකෘති තුළ සකසා ඇත.",
+  "scaleSkippedOne": "කිසිවක් පරිමාණය නොකළේය: රූපය දැනටමත් {size} හෝ ඊට කුඩාය",
+  "scaleSkippedMany": "කිසිවක් පරිමාණය නොකළේය: රූප {count} දැනටමත් {size} හෝ ඊට කුඩාය",
+  "scaleSkippedSome": "{count} දැනටමත් {size} හෝ ඊට කුඩාය, තිබූ ලෙසම තබන ලදී"
 }

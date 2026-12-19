@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ಒಂದು ವಾರ ಮರೆಮಾಡಲಾಗಿದೆ",
   "dismissed": "ವಜಾಗೊಳಿಸಲಾಗಿದೆ",
   "undo": "ಹಿಂತೆಗೆಯಿರಿ",
-  "open": "ತೆರೆಯಿರಿ"
+  "open": "ತೆರೆಯಿರಿ",
+  "jobSiteDownload": "ಸೈಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "jobStepCollect": "ಸೈಟ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ",
+  "jobStepZip": "ಸೈಟ್ ಜಿಪ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+  "jobSiteDownloadReady": "{name} ಸಿದ್ಧವಾಗಿದೆ",
+  "jobDownloadIt": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+  "jobSiteDownloadFailed": "ಸೈಟ್ ಡೌನ್‌ಲೋಡ್ ನಿಂತಿದೆ",
+  "jobProgress": "{title}: ಪ್ರಗತಿ",
+  "nothingShownHidden": "ನಿಮ್ಮ ಗಮನ ಬೇಕಾದದ್ದು ಏನೂ ಇಲ್ಲ ({count} ಮರೆಮಾಡಲಾಗಿದೆ)",
+  "onlyNews": "ನಿಮ್ಮ ಗಮನ ಬೇಕಾದದ್ದು ಏನೂ ಇಲ್ಲ. ಹೊಸದೇನು ವಿಭಾಗದಲ್ಲಿ ಹೊಸದು: {count}"
 }

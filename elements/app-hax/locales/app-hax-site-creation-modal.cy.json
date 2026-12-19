@@ -35,6 +35,8 @@
   "morePages": "+{count} arall",
   "onePageHome": "Un dudalen Hafan wag, yn barod ar gyfer eich cynnwys",
   "pagesCount": "{count} tudalen",
+  "blocksCount": "{count} bloc",
+  "blockCount": "1 bloc",
   "pagesLabel": "Tudalennau cychwyn",
   "palettes": "{count} palet lliw",
   "previewTheme": "Rhagweld y thema hon",

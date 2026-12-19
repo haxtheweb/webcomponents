@@ -14,6 +14,18 @@
         "property": "link",
         "title": "링크",
         "description": "다운로드 링크."
+      },
+      {
+        "property": "label",
+        "title": "레이블",
+        "description": "독자에게 이 파일이 무엇인지 제목 위에 표시합니다(읽기 자료, 강의계획서, 유인물). 비워 두면 워크시트로 표시됩니다."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "파일 크기",
+        "description": "파일 크기(바이트)로, 형식 뒤에 표시됩니다."
       }
     ]
   }

@@ -13,5 +13,7 @@
   "detail": "Podrobnosti časovnice",
   "eventOf": "Dogodek {n} od {total}",
   "noEvents": "Dodajte seznam dogodkov, vsakega z datumom v elementu time in naslovom.",
-  "bce": "pr. n. št."
+  "bce": "pr. n. št.",
+  "enlargeImage": "Povečaj sliko",
+  "close": "Zapri"
 }

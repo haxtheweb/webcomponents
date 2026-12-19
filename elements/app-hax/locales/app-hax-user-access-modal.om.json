@@ -9,5 +9,10 @@
   "loadingAddingUser": "Fayyadamaa dabalaa jira...",
   "grantAccessTo": "Hayyama kenni:",
   "networkErrorTryAgain": "Dogoggorri neetworkii uumameera. Maaloo irra deebi'ii yaali.",
-  "characterWillAppear": "Yeroo maqaa fayyadamaa galchitu taphataan ni mul'ata"
+  "characterWillAppear": "Yeroo maqaa fayyadamaa galchitu taphataan ni mul'ata",
+  "enterAUsername": "Maqaa fayyadamaa nama dabaluu barbaaddu galchi.",
+  "whoHasAccess": "Eenyutu hayyama qaba",
+  "siteOwner": "{name} (abbaa)",
+  "onlyOwnerHasAccess": "Hanga ammaatti abbaan qofatu hayyama qaba.",
+  "loadingWhoHasAccess": "Eenyu akka hayyama qabu fe'aa jira..."
 }

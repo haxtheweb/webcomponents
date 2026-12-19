@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Gurasoa",
         "description": "Orri gurasoaren bidea."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerreko enkoadratzea",
+        "description": "Nola kokatzen den multimedia gaiaren bannerrean pantaila-tamaina bakoitzean, banner gisa erakusten duten gaietan."
       }
     ],
     "developer": [

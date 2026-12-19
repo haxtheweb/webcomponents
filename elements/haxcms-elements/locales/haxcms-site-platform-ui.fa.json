@@ -60,5 +60,6 @@
   "changed": "تغییر کرده",
   "featureOff": "{label} خاموش",
   "featureOn": "{label} روشن",
-  "featuresOnCount": "{on} از {total} روشن"
+  "featuresOnCount": "{on} از {total} روشن",
+  "cancel": "لغو"
 }

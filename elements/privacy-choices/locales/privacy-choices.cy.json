@@ -1,5 +1,6 @@
 {
   "heading": "Gwasanaethau y gall y wefan hon eu defnyddio",
+  "headingBrowser": "Gwasanaethau y gall HAX eu defnyddio yn y porwr hwn",
   "allowPrefix": "Caniatáu",
   "stateAllow": "Wedi'i ganiatáu",
   "stateDeny": "Heb ei ganiatáu",
@@ -7,6 +8,7 @@
   "withdrawAll": "Tynnu pob dewis yn ôl",
   "changedAllow": "Wedi'i gadw: mae {service} wedi'i ganiatáu.",
   "changedDeny": "Wedi'i gadw: nid yw {service} wedi'i ganiatáu.",
+  "changedAsk": "Wedi cadw: bydd {service} yn gofyn yn gyntaf.",
   "withdrawn": "Pob dewis wedi'i dynnu'n ôl. Bydd pob gwasanaeth yn gofyn eto.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

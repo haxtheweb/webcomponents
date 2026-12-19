@@ -55,6 +55,8 @@
   "actions": "Actions",
   "viewRevisions": "Voir les révisions",
   "viewPageRevisions": "Voir les révisions de la page",
+  "pageHistory": "Historique de la page",
+  "pageHistoryOf": "Historique de la page : {title}",
   "contentPagination": "Pagination du contenu",
   "replaceSummary": "{pageCount} {pageUnit} mise(s) à jour avec {replacementCount} {replacementUnit}.",
   "pageUnit": "page",
@@ -151,5 +153,7 @@
   "unpublish": "Dépublier",
   "unpublishedPages": "{count} pages dépubliées.",
   "unpublishing": "Dépublication de {done} sur {count}…",
-  "viewRevisionsOf": "Voir les révisions de {title}"
+  "viewRevisionsOf": "Voir les révisions de {title}",
+  "deleteOneToTrash": "« {title} » va dans la corbeille. Vous pouvez la restaurer depuis Paramètres du site, Contenu, Corbeille pendant 30 jours.",
+  "deleteManyToTrash": "{count} pages sélectionnées vont dans la corbeille. Vous pouvez les restaurer depuis Paramètres du site, Contenu, Corbeille pendant 30 jours."
 }

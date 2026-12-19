@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Отключване на скрити функции",
   "showTerribleThemes": "Показване на ужасни теми",
   "showHiddenTemplates": "Показване на скрити шаблони",
+  "cheatCodes": "Чийт кодове (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Отключете забавни екстри. Или въведете нагоре нагоре надолу надолу наляво надясно наляво надясно B A навсякъде, дори при отворено търсене.",
+  "cheatCodesUnlocked": "🎮 Чийт кодовете са отключени! Вижте търсенето и командите за нови програми.",
+  "failedToUnlockCheatCodes": "🎮 Неуспешно отключване на чийт кодовете",
   "goToSite": "Към сайта",
   "systemSettings": "Системни настройки",
   "gettingStartedTour": "Обиколка за начинаещи",
@@ -174,5 +178,15 @@
   "you": "Вие",
   "yours": "Вашата организация",
   "pluginsPanel": "Приставки",
-  "suppliersPanel": "Доставчици"
+  "suppliersPanel": "Доставчици",
+  "gogglesSuggestTemplate": "Общност: предложете шаблон",
+  "gogglesSuggestTemplateAbout": "Сложете очилата с Отбелязване, щракнете върху частта, която искате да използвате повторно, и кажете за какво е. Изпращането отваря проблем в GitHub с нейния HTML и екранна снимка, за да може да стане шаблон, който всеки да вмъква.",
+  "activeTheme": "Активна",
+  "selectedTheme": "Избрана",
+  "activeAndSelected": "Активна сега и избрана",
+  "activeNow": "Активна сега",
+  "selectedOnSave": "Избрана, прилага се при запазване",
+  "nothingAtAddressBefore": "Няма сайт или страница на",
+  "nothingAtAddressAfter": ". Възможно е адресът да е сгрешен или сайтът да е архивиран. Вашите сайтове са по-долу.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Walang Pamagat",
   "closeLecturePlayer": "Isara ang Lecture Player",
-  "openLecturePlayer": "Buksan ang Lecture Player"
+  "openLecturePlayer": "Buksan ang Lecture Player",
+  "smallVideoSize": "Maliit na laki ng video",
+  "normalVideoSize": "Normal na laki ng video",
+  "largeVideoSize": "Malaking laki ng video",
+  "previousSlide": "Nakaraang slide",
+  "nextSlide": "Susunod na slide"
 }

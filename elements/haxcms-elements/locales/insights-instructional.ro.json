@@ -61,5 +61,6 @@
   "thresholds": "Praguri",
   "thresholdsTitle": "Pragurile sunt fixe deocamdată.",
   "thresholdsInUse": "Un zid de text are mai mult de {perHeading} paragrafe per titlu; o pagină lungă are {longPage} sau mai multe paragrafe; o pagină săracă are sub {thinWords} cuvinte.",
-  "thresholdsBody": "Vor putea fi ajustate pentru fiecare site."
+  "thresholdsBody": "Vor putea fi ajustate pentru fiecare site.",
+  "noWeeks": "Nicio secțiune nu este denumită ca săptămână."
 }

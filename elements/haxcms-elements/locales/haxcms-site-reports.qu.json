@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min ñawpaqta",
   "scanFailed": "Qhawariyqa manam tukurqanchu.",
   "tryAgain": "Hukmanta ruway",
-  "noScreen": "Kay pantallaqa manaraq kanchu."
+  "noScreen": "Kay pantallaqa manaraq kanchu.",
+  "scannedKept": "{pages} p'anqakuna maskanaykipi qhawarisqa {when}. Kay willakuyqa manam waqaychakunchu; kiti tarjetaykim p'anqa qhawariyninta hap'in.",
+  "scannedOneKept": "1 p'anqa maskanaykipi qhawarisqa {when}. Kay willakuyqa manam waqaychakunchu; kiti tarjetaykim p'anqa qhawariyninta hap'in.",
+  "pageCheckTotals": "Kay p'anqakunapa qhawariynin, kiti tarjetayki yupasqan: {fix} allichanapaq, {check} qhawarinapaq"
 }

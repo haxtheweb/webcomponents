@@ -5,7 +5,7 @@
   "anotherPicture": "Een andere afbeelding tonen",
   "anotherTheme": "Een ander thema tonen",
   "switcherHeading": "Dezelfde site, jouw keuze. Wissel live:",
-  "remix": "Remix",
+  "remix": "Remixen",
   "remixRandom": "Remix deze site: een willekeurig gekozen uiterlijk",
   "remixOptions": "Alle manieren tonen om deze site te remixen",
   "pagesUnder": "Pagina's onder {name}",
@@ -13,5 +13,6 @@
   "next": "Volgende",
   "pages": "Vorige en volgende pagina",
   "footerLinks": "Meer",
-  "pageIntro": "Pagina-introductie"
+  "pageIntro": "Pagina-introductie",
+  "eraLogo": "HAX: de Future Traveler in {era}. Stuur hem naar het volgende tijdperk"
 }

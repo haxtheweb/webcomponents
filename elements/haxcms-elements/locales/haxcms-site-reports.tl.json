@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min ang nakalipas",
   "scanFailed": "Hindi natapos ang scan.",
   "tryAgain": "Subukang muli",
-  "noScreen": "Hindi pa available ang screen na ito."
+  "noScreen": "Hindi pa available ang screen na ito.",
+  "scannedKept": "Na-scan ang {pages} pahina sa iyong browser {when}. Hindi itinatago ang ulat na ito; itinatago ng iyong site card ang page check nito.",
+  "scannedOneKept": "Na-scan ang 1 pahina sa iyong browser {when}. Hindi itinatago ang ulat na ito; itinatago ng iyong site card ang page check nito.",
+  "pageCheckTotals": "Page check ng mga pahinang ito, na binibilang ng iyong site card: {fix} aayusin, {check} susuriin"
 }

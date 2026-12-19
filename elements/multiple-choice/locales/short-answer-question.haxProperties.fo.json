@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Byrja saman fellað",
         "description": "Tá spurningurin er fellandi, byrjar hann sum ein afturlatin røð, ið bert vísir spurningin og støðu hansara."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Fjal svar á síðuni",
+        "description": "Bert til venjing. Goymir hvørt svar sum eitt hash, so tað ikki er í keldukotuni á síðuni. Lærandi kunnu framvegis gita svar úr einum lítlum úrvali, so brúka hetta ongantíð til mett arbeiði. Goymd svar síggjast sum prikkar í ritlinum; skriva eitt nýtt svar fyri at skifta eitt út."
       }
     ]
   }

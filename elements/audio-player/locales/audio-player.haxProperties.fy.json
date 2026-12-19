@@ -64,7 +64,7 @@
         "title": "Crossorigin",
         "description": "Jout oan oft CORS brûkt wurde moat.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "anonym",
           "use-credentials": "use-credentials"
         }
       },

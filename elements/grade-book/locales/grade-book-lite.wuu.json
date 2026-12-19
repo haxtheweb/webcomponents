@@ -64,5 +64,9 @@
   "rosterCaption": "学生：{students} · 作业：{assignments}",
   "gridInstructions": "用方向键勒各个成绩之间移动,按 Enter 键打开打分",
   "totalScore": "总分",
-  "lockTotalScore": "锁定总分"
+  "lockTotalScore": "锁定总分",
+  "tagPicked": "{tag} 拣好了。拣一只评分表格子，或者辣伊个栏里揿 Enter，就好加进去。",
+  "tagPlaced": "{tag} 加到 {cell} 里了。",
+  "tagUnpicked": "{tag} 放下来了。",
+  "tagsHelp": "拿标签拖到评分表格子上，或者先拣标签再拣格子。"
 }

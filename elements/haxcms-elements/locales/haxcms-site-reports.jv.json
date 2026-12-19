@@ -16,5 +16,8 @@
   "minutesAgo": "{n} menit kepungkur",
   "scanFailed": "Pemindaian ora rampung.",
   "tryAgain": "Jajal manèh",
-  "noScreen": "Layar iki durung kasedhiya."
+  "noScreen": "Layar iki durung kasedhiya.",
+  "scannedKept": "{pages} kaca dipindai ing browser sampéyan {when}. Laporan iki ora disimpen; kertu situs sampéyan tetep nyimpen pamriksan kacané.",
+  "scannedOneKept": "1 kaca dipindai ing browser sampéyan {when}. Laporan iki ora disimpen; kertu situs sampéyan tetep nyimpen pamriksan kacané.",
+  "pageCheckTotals": "Pamriksan kaca-kaca iki, sing diétung kertu situs sampéyan: {fix} kudu dibenakaké, {check} kudu ditinjau"
 }

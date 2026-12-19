@@ -1,0 +1,16 @@
+{
+  "map": "Máàpù",
+  "download": "Ṣe ìgbàsílẹ̀ fáìlì máàpù",
+  "downloadEarth": "Ṣe ìgbàsílẹ̀ fún Google Earth",
+  "noSource": "A kò tíì ṣètò fáìlì máàpù kankan.",
+  "previewSoon": "Máàpù ìbánisọ̀rọ̀ kò tíì sí níbí. Ṣe ìgbàsílẹ̀ fáìlì náà láti ṣí i nínú áàpù máàpù kan.",
+  "loading": "À ń ka fáìlì máàpù…",
+  "unreadable": "A kò lè ka fáìlì máàpù yìí níbí. Ṣe ìgbàsílẹ̀ rẹ̀ láti ṣí i nínú áàpù máàpù kan.",
+  "places": "Àwọn ibi tí ó wà lórí máàpù yìí",
+  "noPlaces": "Fáìlì máàpù yìí kò ní àwọn ibi láti tò.",
+  "point": "Ojú-àmì",
+  "path": "Ọ̀nà",
+  "area": "Agbègbè",
+  "earthOnly": "Fáìlì yìí tún ní àkóónú tí Google Earth nìkan lè fi hàn, bí ìrìn-àjò, àwòṣe 3D tàbí eré-ìdárayá àkókò. Ṣe ìgbàsílẹ̀ rẹ̀ láti rí gbogbo rẹ̀.",
+  "latLon": "{lat}, {lon}"
+}

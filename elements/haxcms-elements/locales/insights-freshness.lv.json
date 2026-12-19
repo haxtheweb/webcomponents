@@ -80,8 +80,12 @@
   "historyFailedOne": "Neizdevās nolasīt 1 lapas vēsturi.",
   "viewRevisions": "Skatīt versijas",
   "viewRevisionsOf": "Skatīt {title} versijas",
+  "pageHistory": "Lapas vēsture",
+  "pageHistoryOf": "Lapas vēsture: {title}",
   "morePages": "Vēl +{n}",
   "remindersTitle": "Atgādinājumi",
   "remindersText": "Atgādinājumi par lapām, kas nav aiztiktas {days} dienas.",
-  "remindersTextYear": "Atgādinājumi par lapām, kas nav aiztiktas gadu."
+  "remindersTextYear": "Atgādinājumi par lapām, kas nav aiztiktas gadu.",
+  "timelineDatesHint": "Pēc tā, kad katra lapa izveidota un pēdējo reizi mainīta",
+  "noDatedChanges": "Vēl nav datētu izmaiņu"
 }

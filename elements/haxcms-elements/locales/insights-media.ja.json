@@ -57,5 +57,7 @@
   "noTitledMedia": "これらのページに動画や埋め込みはありません。",
   "titleMissing": "なし",
   "titleGeneric": "一般的",
-  "titleOk": "問題なさそうです"
+  "titleOk": "問題なさそうです",
+  "filesList": "サイトのファイル一覧",
+  "inFilesList": "サイトのファイル一覧内"
 }

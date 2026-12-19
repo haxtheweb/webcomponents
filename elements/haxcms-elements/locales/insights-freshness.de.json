@@ -80,8 +80,12 @@
   "historyFailedOne": "Der Verlauf für 1 Seite konnte nicht gelesen werden.",
   "viewRevisions": "Versionen anzeigen",
   "viewRevisionsOf": "Versionen von {title} anzeigen",
+  "pageHistory": "Seitenverlauf",
+  "pageHistoryOf": "Seitenverlauf: {title}",
   "morePages": "+{n} weitere",
   "remindersTitle": "Erinnerungen",
   "remindersText": "Erinnerungen für Seiten, die seit {days} Tagen nicht bearbeitet wurden.",
-  "remindersTextYear": "Erinnerungen für Seiten, die seit einem Jahr nicht bearbeitet wurden."
+  "remindersTextYear": "Erinnerungen für Seiten, die seit einem Jahr nicht bearbeitet wurden.",
+  "timelineDatesHint": "Nach Erstellungs- und letztem Änderungsdatum jeder Seite",
+  "noDatedChanges": "Noch keine datierten Änderungen"
 }

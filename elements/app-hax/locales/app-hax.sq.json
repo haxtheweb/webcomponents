@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Zhblloko veçoritë e fshehura",
   "showTerribleThemes": "Shfaq temat e tmerrshme",
   "showHiddenTemplates": "Shfaq shabllonet e fshehura",
+  "cheatCodes": "Kode mashtrimi (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Zhbllokoni shtesa argëtuese. Ose shtypni lart lart poshtë poshtë majtas djathtas majtas djathtas B A kudo, edhe me kërkimin të hapur.",
+  "cheatCodesUnlocked": "🎮 Kodet e mashtrimit u zhbllokuan! Shikoni kërkimin dhe komandat për programe të reja.",
+  "failedToUnlockCheatCodes": "🎮 Zhbllokimi i kodeve të mashtrimit dështoi",
   "goToSite": "Shko te sajti",
   "systemSettings": "Cilësimet e sistemit",
   "gettingStartedTour": "Turi i fillimit",
@@ -174,5 +178,15 @@
   "you": "Ju",
   "yours": "Organizata juaj",
   "pluginsPanel": "Shtojca",
-  "suppliersPanel": "Furnizues"
+  "suppliersPanel": "Furnizues",
+  "gogglesSuggestTemplate": "Komuniteti: Sugjeroni një shabllon",
+  "gogglesSuggestTemplateAbout": "Vendosni syzet me Flamur, klikoni pjesën që doni të ripërdorni dhe tregoni për çfarë shërben. Dërgimi hap një çështje në GitHub me HTML-në e saj dhe një pamje ekrani, që të bëhet një shabllon që kushdo mund ta fusë.",
+  "activeTheme": "Aktive",
+  "selectedTheme": "E zgjedhur",
+  "activeAndSelected": "Aktive tani dhe e zgjedhur",
+  "activeNow": "Aktive tani",
+  "selectedOnSave": "E zgjedhur, zbatohet kur ruani",
+  "nothingAtAddressBefore": "Nuk ka sajt ose faqe në",
+  "nothingAtAddressAfter": ". Mund të jetë shkruar gabim, ose sajti mund të jetë arkivuar. Sajtet tuaja janë më poshtë.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

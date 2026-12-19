@@ -14,6 +14,18 @@
         "property": "link",
         "title": "链接",
         "description": "下载个链接。"
+      },
+      {
+        "property": "label",
+        "title": "标签",
+        "description": "搿只文件对读者来讲是啥，显示辣标题上头（阅读、教学大纲、讲义）。空牢就显示“练习单”。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "文件大小",
+        "description": "文件大小（字节），显示辣类型后头。"
       }
     ]
   }

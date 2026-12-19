@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min gelede",
   "scanFailed": "Die skandering het nie klaargemaak nie.",
   "tryAgain": "Probeer weer",
-  "noScreen": "Hierdie skerm is nog nie beskikbaar nie."
+  "noScreen": "Hierdie skerm is nog nie beskikbaar nie.",
+  "scannedKept": "{pages} bladsye {when} in jou blaaier geskandeer. Hierdie verslag word nie gehou nie; jou werfkaart behou sy bladsykontrole.",
+  "scannedOneKept": "1 bladsy {when} in jou blaaier geskandeer. Hierdie verslag word nie gehou nie; jou werfkaart behou sy bladsykontrole.",
+  "pageCheckTotals": "Bladsykontrole van hierdie bladsye, wat jou werfkaart tel: {fix} om reg te stel, {check} om na te gaan"
 }

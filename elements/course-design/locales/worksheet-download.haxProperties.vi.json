@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Liên kết",
         "description": "Liên kết tải xuống."
+      },
+      {
+        "property": "label",
+        "title": "Nhãn",
+        "description": "Tệp này là gì đối với người đọc, hiển thị phía trên tiêu đề (Bài đọc, Đề cương, Tài liệu phát tay). Để trống để hiển thị Phiếu bài tập."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Dung lượng tệp",
+        "description": "Dung lượng tệp tính bằng byte, hiển thị sau loại tệp."
       }
     ]
   }

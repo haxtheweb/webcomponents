@@ -17,5 +17,14 @@
   "hiddenForAWeek": "일주일 동안 숨김",
   "dismissed": "닫음",
   "undo": "실행 취소",
-  "open": "열기"
+  "open": "열기",
+  "jobSiteDownload": "사이트 다운로드 중",
+  "jobStepCollect": "사이트 준비 중",
+  "jobStepZip": "사이트 압축 중",
+  "jobSiteDownloadReady": "{name} 준비 완료",
+  "jobDownloadIt": "다운로드",
+  "jobSiteDownloadFailed": "사이트 다운로드가 중단되었습니다",
+  "jobProgress": "{title}: 진행 상황",
+  "nothingShownHidden": "확인할 항목이 없습니다 ({count}개 숨김)",
+  "onlyNews": "확인할 항목이 없습니다. 새로운 소식의 새 항목: {count}"
 }

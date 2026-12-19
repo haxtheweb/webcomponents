@@ -61,5 +61,6 @@
   "thresholds": "ገደቦች",
   "thresholdsTitle": "ገደቦቹ ለጊዜው ቋሚ ናቸው።",
   "thresholdsInUse": "የጽሑፍ ግድግዳ በአንድ አርዕስት ከ{perHeading} በላይ አንቀጾች አሉት፤ ረጅም ገጽ {longPage} ወይም ከዚያ በላይ አንቀጾች አሉት፤ ቀጭን ገጽ ከ{thinWords} ቃላት በታች አለው።",
-  "thresholdsBody": "ለእያንዳንዱ ጣቢያ የሚስተካከሉ ይሆናሉ።"
+  "thresholdsBody": "ለእያንዳንዱ ጣቢያ የሚስተካከሉ ይሆናሉ።",
+  "noWeeks": "እንደ ሳምንት የተሰየመ ክፍል የለም።"
 }

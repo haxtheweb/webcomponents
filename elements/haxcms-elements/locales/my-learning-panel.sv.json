@@ -34,5 +34,6 @@
   "complete": "Klart",
   "editorTools": "Redigeringsverktyg",
   "showTracked": "Visa vad som spåras",
-  "showTrackedDetail": "Flaggar varje block på sidan: vad som räknas mot förloppet, vad som skickar data och vad ingen har deklarerat. Bara personer som kan redigera den här webbplatsen ser detta."
+  "showTrackedDetail": "Flaggar varje block på sidan: vad som räknas mot förloppet, vad som skickar data och vad ingen har deklarerat. Bara personer som kan redigera den här webbplatsen ser detta.",
+  "savedOnThisDeviceOnly": "Sparat endast på den här enheten. Ingen annan kan se det om inte webbplatsen skickar det till en learning record store."
 }

@@ -102,5 +102,10 @@
   "resultsOfTotal": "Rezultatov: {count} od {total}",
   "runResult": "Zaženi rezultat",
   "sayPickResult": "drugi",
-  "voiceNeedsConsent": "Ta brskalnik ne more razumeti govora na vaši napravi."
+  "voiceNeedsConsent": "Ta brskalnik ne more razumeti govora na vaši napravi.",
+  "pathSite": "Spletno mesto",
+  "pathEditor": "Urejevalnik",
+  "pathSettings": "Nastavitve",
+  "pathYou": "Vi",
+  "pathGettingStarted": "Prvi koraki"
 }

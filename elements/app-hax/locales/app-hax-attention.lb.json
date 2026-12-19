@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Fir eng Woch verstoppt",
   "dismissed": "Ofgeleent",
   "undo": "Réckgängeg maachen",
-  "open": "Opmaachen"
+  "open": "Opmaachen",
+  "jobSiteDownload": "Site gëtt erofgelueden",
+  "jobStepCollect": "Site gëtt preparéiert",
+  "jobStepZip": "Site gëtt gezippt",
+  "jobSiteDownloadReady": "{name} ass prett",
+  "jobDownloadIt": "Eroflueden",
+  "jobSiteDownloadFailed": "Den Erofluede vum Site ass gestoppt",
+  "jobProgress": "{title}: Fortschrëtt",
+  "nothingShownHidden": "Näischt brauch Är Opmierksamkeet ({count} verstoppt)",
+  "onlyNews": "Näischt brauch Är Opmierksamkeet. Nei an Neiegkeeten: {count}"
 }

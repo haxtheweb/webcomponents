@@ -1,5 +1,10 @@
 {
   "missingTitle": "Başlık eksik",
   "closeLecturePlayer": "Ders oynatıcısını kapat",
-  "openLecturePlayer": "Ders oynatıcısını aç"
+  "openLecturePlayer": "Ders oynatıcısını aç",
+  "smallVideoSize": "Küçük video boyutu",
+  "normalVideoSize": "Normal video boyutu",
+  "largeVideoSize": "Büyük video boyutu",
+  "previousSlide": "Önceki slayt",
+  "nextSlide": "Sonraki slayt"
 }

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Correu electrònic de l'autor",
   "inPlaceFieldAuthorSocialLink": "Enllaç social",
   "inPlaceFieldAuthorSocialLink2": "Segon enllaç social",
-  "inPlaceFieldPageTags": "Etiquetes de la pàgina"
+  "inPlaceFieldPageTags": "Etiquetes de la pàgina",
+  "revisionRestoredLatest": "Restaurat. Ara és la versió més recent; la que ha substituït es manté a l'Historial de la pàgina.",
+  "pageLocked": "Pàgina bloquejada",
+  "pageUnlocked": "Pàgina desbloquejada",
+  "pagePublished": "Pàgina publicada",
+  "pageUnpublished": "Pàgina despublicada",
+  "pageHiddenInMenu": "Pàgina amagada del menú",
+  "pageShownInMenu": "Pàgina mostrada al menú",
+  "pageDetailsSaved": "Detalls de la pàgina desats",
+  "siteDetailsSaved": "Detalls del lloc desats",
+  "discardKeptEdits": "Descarta les edicions",
+  "keepKeptEdits": "Conserva-les",
+  "discardKeptEditsTitle": "Voleu descartar les edicions no desades?",
+  "discardKeptEditsMessage": "S'eliminaran les edicions que aquest navegador ha guardat per a {title}. La pàgina desada es queda tal com és.",
+  "keptEditsDiscarded": "S'han descartat les edicions no desades de {title}",
+  "pageNotSaved": "Aquesta pàgina no s'ha desat: el servidor no l'ha pogut desar. Les vostres edicions es guarden en aquest navegador.",
+  "pageNotSavedReason": "Aquesta pàgina no s'ha desat: {reason} Les vostres edicions es guarden en aquest navegador."
 }

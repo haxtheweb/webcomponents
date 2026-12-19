@@ -151,5 +151,11 @@
   "sortName": "Navn",
   "sortNewest": "Nyeste først",
   "sortOldest": "Eldste først",
-  "uploading": "Laster opp …"
+  "uploading": "Laster opp …",
+  "renameFileTitle": "Gi filen nytt navn",
+  "uploadTypesAccepted": "Dette nettstedet godtar: {types}.",
+  "uploadTypesSetting": "Godtatte filtyper angis i Systeminnstillinger, Medier, Godtatte filformater.",
+  "scaleSkippedOne": "Ingenting ble skalert: bildet er allerede {size} eller mindre",
+  "scaleSkippedMany": "Ingenting ble skalert: {count} bilder er allerede {size} eller mindre",
+  "scaleSkippedSome": "{count} allerede {size} eller mindre, latt være som de var"
 }

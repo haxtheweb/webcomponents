@@ -80,8 +80,12 @@
   "historyFailedOne": "1 પાનાનો ઇતિહાસ વાંચી શકાયો નહીં.",
   "viewRevisions": "સંસ્કરણો જુઓ",
   "viewRevisionsOf": "{title} નાં સંસ્કરણો જુઓ",
+  "pageHistory": "પેજ ઇતિહાસ",
+  "pageHistoryOf": "પેજ ઇતિહાસ: {title}",
   "morePages": "+{n} વધુ",
   "remindersTitle": "રિમાઇન્ડર",
   "remindersText": "{days} દિવસથી ન સ્પર્શાયેલાં પાનાં માટે રિમાઇન્ડર.",
-  "remindersTextYear": "એક વર્ષથી ન સ્પર્શાયેલાં પાનાં માટે રિમાઇન્ડર."
+  "remindersTextYear": "એક વર્ષથી ન સ્પર્શાયેલાં પાનાં માટે રિમાઇન્ડર.",
+  "timelineDatesHint": "દરેક પેજ ક્યારે બન્યું અને છેલ્લે ક્યારે બદલાયું તેના આધારે",
+  "noDatedChanges": "હજી કોઈ તારીખવાળા ફેરફારો નથી"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Disembunyikan selama seminggu",
   "dismissed": "Diketepikan",
   "undo": "Buat asal",
-  "open": "Buka"
+  "open": "Buka",
+  "jobSiteDownload": "Memuat turun laman",
+  "jobStepCollect": "Menyediakan laman",
+  "jobStepZip": "Memampatkan laman",
+  "jobSiteDownloadReady": "{name} sudah sedia",
+  "jobDownloadIt": "Muat turun",
+  "jobSiteDownloadFailed": "Muat turun laman terhenti",
+  "jobProgress": "{title}: kemajuan",
+  "nothingShownHidden": "Tiada apa-apa yang memerlukan perhatian anda ({count} disembunyikan)",
+  "onlyNews": "Tiada apa-apa yang memerlukan perhatian anda. Baharu dalam Apa yang baharu: {count}"
 }

@@ -1,6 +1,6 @@
 {
   "palette": "အရောင်စု",
-  "theme": "Theme",
+  "theme": "အပြင်အဆင်",
   "themeGroupDescription": "သင့်ဆိုက်အတွက် လက်ရှိ အပြင်အဆင်ကို ရွေးပါ။",
   "themeFieldDescription": "သင့်ဆိုက်အတွက် ဒီဇိုင်းနှင့် တင်ပြမှု အလွှာ",
   "designSystem": "ဒီဇိုင်းစနစ်",
@@ -14,7 +14,7 @@
   "brandingDescription": "အမှတ်တံဆိပ် ပုံများ၊ အိုင်ကွန်များနှင့် ဆက်စပ် metadata ကို သတ်မှတ်ပါ။",
   "image": "ပုံ",
   "imageDescription": "ပုံကို အကောင်အထည်ဖော်သော အပြင်အဆင်များတွင် အသုံးချသော ပုံ",
-  "bannerAlt": "Banner alt",
+  "bannerAlt": "ဘန်နာ alt",
   "bannerAltDescription": "banner ပုံအတွက် အစားထိုး စာသား",
   "bannerLink": "Banner လင့်ခ်",
   "bannerLinkDescription": "ရွေးချယ်နိုင်သော banner ပုံ လင့်ခ်",
@@ -27,5 +27,10 @@
   "themePreview": "အပြင်အဆင် အစမ်းကြည့်ရန်",
   "save": "သိမ်းရန်",
   "accentNone": "မရှိ",
-  "changed": "ပြောင်းလဲထားသည်"
+  "changed": "ပြောင်းလဲထားသည်",
+  "themeSettings": "{name} ဆက်တင်များ",
+  "themeSettingsUnnamed": "အပြင်အဆင် ဆက်တင်များ",
+  "themeSettingsDescription": "ဤအပြင်အဆင်က ပေးသော ရွေးချယ်စရာများ။ အပြင်အဆင်တိုင်းသည် ကိုယ်ပိုင်ဆက်တင်ကို ထိန်းထားသဖြင့် အပြင်အဆင်ပြောင်းပြီး ပြန်လာလျှင်လည်း ကျန်ရှိနေပါမည်။",
+  "themeSettingsNotSaved": "အပြင်အဆင် ဆက်တင်များကို မသိမ်းရပါ- {message}",
+  "paletteColorsDescription": "အပြင်အဆင်တစ်ခုလုံး သုံးသော အရောင်များ"
 }

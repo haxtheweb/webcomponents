@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count}/{total} kết quả",
   "runResult": "Chạy một kết quả",
   "sayPickResult": "cái thứ hai",
-  "voiceNeedsConsent": "Trình duyệt này không thể hiểu giọng nói ngay trên thiết bị của bạn."
+  "voiceNeedsConsent": "Trình duyệt này không thể hiểu giọng nói ngay trên thiết bị của bạn.",
+  "pathSite": "Trang web",
+  "pathEditor": "Trình soạn thảo",
+  "pathSettings": "Cài đặt",
+  "pathYou": "Bạn",
+  "pathGettingStarted": "Bắt đầu"
 }

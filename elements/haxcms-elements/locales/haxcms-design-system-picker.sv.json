@@ -1,0 +1,11 @@
+{
+  "designSystem": "Designsystem",
+  "defaultChoice": "{name} (standard)",
+  "themeDefaultChoice": "{name} (temats standard)",
+  "by": "{maker}",
+  "official": "Officiellt system",
+  "haxOriginal": "Gjort av HAX",
+  "haxHomage": "HAX-hyllning",
+  "seenIn": "Syns i {places}",
+  "site": "Webbplatsen {name}"
+}

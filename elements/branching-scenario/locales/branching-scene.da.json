@@ -5,7 +5,7 @@
   "mixedEnding": "Blandet slutning",
   "poorEnding": "Dårlig slutning",
   "scoreOf": "Score {score} af {max}",
-  "scoreOnly": "Score {score}",
+  "scoreOnly": "Point {score}",
   "startScene": "Start",
   "sceneIdLabel": "Scene-id",
   "needsId": "Tilføj et scene-id, så valg kan linke til denne scene.",

@@ -102,5 +102,10 @@
   "saveDescriptions": "Leírások mentése",
   "noDescriptions": "Ezeken az oldalakon nincsenek animált GIF-ek vagy hosszú leírások.",
   "descMissing": "Hiányzik",
-  "descSet": "Beállítva"
+  "descSet": "Beállítva",
+  "wcag22Title": "WCAG 2.2 AA ellenőrzések",
+  "wcagChecksHint": "A mentett oldalak és webhelybeállítások ellenőrzése",
+  "wcag22Caption": "WCAG 2.2 AA sikerkritériumok",
+  "fileMissing": "Hiányzó fájl",
+  "fileMissingReason": "A képfájl nem található ezen a címen. Töltse fel a Fájlok között, vagy javítsa a címet az oldalon."
 }

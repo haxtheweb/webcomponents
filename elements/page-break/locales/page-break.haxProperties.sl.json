@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Nadrejena",
         "description": "Pot nadrejene strani."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Kadriranje pasice",
+        "description": "Kako je medij postavljen v pasici teme pri vsaki velikosti zaslona, v temah, ki ga prikazujejo kot pasico."
       }
     ],
     "developer": [

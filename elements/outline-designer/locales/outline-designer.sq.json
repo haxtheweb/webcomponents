@@ -107,6 +107,8 @@
   "lockedPage": "U kyç {title}",
   "markedPage": "{title} do të fshihet gjatë ruajtjes",
   "markedPages": "{count} faqe do të fshihen gjatë ruajtjes",
+  "markedPageKeepsSubpage": "{title} do të fshihet kur të ruani. Nënfaqja e saj mbetet dhe ngjitet një nivel lart",
+  "markedPageKeepsSubpages": "{title} do të fshihet kur të ruani. {count} nënfaqet e saj mbeten dhe ngjiten një nivel lart",
   "moveCancelled": "Zhvendosja u anulua",
   "movePage": "Zhvendos {title}",
   "movedDown": "{title} u zhvendos poshtë",

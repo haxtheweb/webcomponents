@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "লেখকের ইমেল",
   "inPlaceFieldAuthorSocialLink": "সোশ্যাল লিঙ্ক",
   "inPlaceFieldAuthorSocialLink2": "দ্বিতীয় সোশ্যাল লিঙ্ক",
-  "inPlaceFieldPageTags": "পৃষ্ঠার ট্যাগ"
+  "inPlaceFieldPageTags": "পৃষ্ঠার ট্যাগ",
+  "revisionRestoredLatest": "পুনরুদ্ধার হয়েছে। এটি এখন সর্বশেষ সংস্করণ; যেটিকে এটি প্রতিস্থাপন করেছে তা পৃষ্ঠার ইতিহাসে থাকবে।",
+  "pageLocked": "পৃষ্ঠা লক করা হয়েছে",
+  "pageUnlocked": "পৃষ্ঠা আনলক করা হয়েছে",
+  "pagePublished": "পৃষ্ঠা প্রকাশিত হয়েছে",
+  "pageUnpublished": "পৃষ্ঠার প্রকাশ বাতিল হয়েছে",
+  "pageHiddenInMenu": "মেনু থেকে পৃষ্ঠা লুকানো হয়েছে",
+  "pageShownInMenu": "মেনুতে পৃষ্ঠা দেখানো হচ্ছে",
+  "pageDetailsSaved": "পৃষ্ঠার বিবরণ সংরক্ষিত",
+  "siteDetailsSaved": "সাইটের বিবরণ সংরক্ষিত",
+  "discardKeptEdits": "সম্পাদনা বাতিল করুন",
+  "keepKeptEdits": "রেখে দিন",
+  "discardKeptEditsTitle": "অসংরক্ষিত সম্পাদনা বাতিল করবেন?",
+  "discardKeptEditsMessage": "এই ব্রাউজার {title}-এর জন্য যে সম্পাদনাগুলো রেখেছিল তা সরানো হবে। সংরক্ষিত পৃষ্ঠাটি যেমন আছে তেমনই থাকবে।",
+  "keptEditsDiscarded": "{title}-এর অসংরক্ষিত সম্পাদনা বাতিল করা হয়েছে",
+  "pageNotSaved": "এই পৃষ্ঠাটি সংরক্ষিত হয়নি: সার্ভার এটি সংরক্ষণ করতে পারেনি। আপনার সম্পাদনা এই ব্রাউজারে রাখা আছে।",
+  "pageNotSavedReason": "এই পৃষ্ঠাটি সংরক্ষিত হয়নি: {reason} আপনার সম্পাদনা এই ব্রাউজারে রাখা আছে।"
 }

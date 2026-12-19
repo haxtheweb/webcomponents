@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Correo electrónico del autor",
   "inPlaceFieldAuthorSocialLink": "Enlace social",
   "inPlaceFieldAuthorSocialLink2": "Segundo enlace social",
-  "inPlaceFieldPageTags": "Etiquetas de la página"
+  "inPlaceFieldPageTags": "Etiquetas de la página",
+  "revisionRestoredLatest": "Restaurada. Ahora es la versión más reciente; la que reemplazó se queda en el Historial de la página.",
+  "pageLocked": "Página bloqueada",
+  "pageUnlocked": "Página desbloqueada",
+  "pagePublished": "Página publicada",
+  "pageUnpublished": "Página despublicada",
+  "pageHiddenInMenu": "Página oculta en el menú",
+  "pageShownInMenu": "Página visible en el menú",
+  "pageDetailsSaved": "Detalles de la página guardados",
+  "siteDetailsSaved": "Detalles del sitio guardados",
+  "discardKeptEdits": "Descartar ediciones",
+  "keepKeptEdits": "Conservarlas",
+  "discardKeptEditsTitle": "¿Descartar las ediciones sin guardar?",
+  "discardKeptEditsMessage": "Se eliminarán las ediciones que este navegador guardó para {title}. La página guardada se queda como está.",
+  "keptEditsDiscarded": "Se descartaron las ediciones sin guardar de {title}",
+  "pageNotSaved": "Esta página no se guardó: el servidor no pudo guardarla. Tus ediciones se conservan en este navegador.",
+  "pageNotSavedReason": "Esta página no se guardó: {reason} Tus ediciones se conservan en este navegador."
 }

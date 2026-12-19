@@ -1,5 +1,6 @@
 {
   "heading": "Ngā ratonga ka taea e tēnei pae te whakamahi",
+  "headingBrowser": "Ngā ratonga ka taea e HAX te whakamahi i tēnei pūtirotiro",
   "allowPrefix": "Whakaaetia a",
   "stateAllow": "Kua whakaaetia",
   "stateDeny": "Kāore i whakaaetia",
@@ -7,6 +8,7 @@
   "withdrawAll": "Unuhia ngā kōwhiringa katoa",
   "changedAllow": "Kua tiakina: kua whakaaetia a {service}.",
   "changedDeny": "Kua tiakina: kāore a {service} i whakaaetia.",
+  "changedAsk": "Kua tiakina: ka pātai tuatahi a {service}.",
   "withdrawn": "Kua unuhia ngā kōwhiringa katoa. Ka pātai anō ia ratonga.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

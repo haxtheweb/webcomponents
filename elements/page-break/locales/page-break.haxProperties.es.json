@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Página principal",
         "description": "Ruta de la página principal."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Encuadre del banner",
+        "description": "Cómo se coloca el contenido multimedia en el banner del tema en cada tamaño de pantalla, en los temas que lo muestran como banner."
       }
     ],
     "developer": [

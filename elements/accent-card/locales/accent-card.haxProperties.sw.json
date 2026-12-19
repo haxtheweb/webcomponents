@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Mpangilio wa picha",
         "description": "Mpangilio Mlalo wa Picha",
         "options": {
           "left": "kushoto",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Mpangilio wima wa picha",
         "description": "Mpangilio Wima wa Picha",
         "options": {
           "top": "juu",

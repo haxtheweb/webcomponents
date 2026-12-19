@@ -27,5 +27,10 @@
   "themePreview": "Temany deslapky görmek",
   "save": "Ýatda saklamak",
   "accentNone": "Hiç biri",
-  "changed": "üýtgedildi"
+  "changed": "üýtgedildi",
+  "themeSettings": "{name} sazlamalary",
+  "themeSettingsUnnamed": "Tema sazlamalary",
+  "themeSettingsDescription": "Bu temanyň hödürleýän opsiýalary. Her tema özüniňkini saklaýar, şonuň üçin temany üýtgedip, yzyna gaýtarmak olary saklaýar.",
+  "themeSettingsNotSaved": "Tema sazlamalary ýatda saklanmady: {message}",
+  "paletteColorsDescription": "Bütin temanyň ulanýan reňkleri"
 }

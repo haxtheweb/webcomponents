@@ -60,5 +60,6 @@
   "changed": "փոփոխված",
   "featureOff": "{label}՝ անջատված",
   "featureOn": "{label}՝ միացված",
-  "featuresOnCount": "{on}-ը {total}-ից միացված"
+  "featuresOnCount": "{on}-ը {total}-ից միացված",
+  "cancel": "Չեղարկել"
 }

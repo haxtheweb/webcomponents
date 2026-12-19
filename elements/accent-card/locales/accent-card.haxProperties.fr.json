@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Alignement de l’image",
         "description": "Alignement horizontal de l'image",
         "options": {
           "left": "gauche",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Alignement vertical de l’image",
         "description": "Alignement vertical de l'image",
         "options": {
           "top": "haut",

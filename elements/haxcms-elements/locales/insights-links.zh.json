@@ -100,5 +100,6 @@
   "problemsCaption": "需要处理的外部链接",
   "result": "结果",
   "noProblems": "所有已检查的外部链接都有响应。",
-  "noOutsideToCheck": "没有需要检查的外部链接。"
+  "noOutsideToCheck": "没有需要检查的外部链接。",
+  "linkFindingsHint": "根据每个页面上的链接和站点页面的地址"
 }

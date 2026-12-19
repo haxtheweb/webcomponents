@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "src",
-        "title": "Tableau URL",
+        "title": "URL ຂອງ Tableau",
         "description": "URL ຂອງປຶ້ມວຽກ ຫຼື ມຸມມອງ Tableau."
       },
       {

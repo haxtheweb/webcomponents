@@ -62,5 +62,6 @@
   "noPages": "No se analizaron páginas.",
   "comingSoon": "Próximamente",
   "trendsTitle": "Tendencias",
-  "trendsBody": "Palabras y páginas a lo largo del tiempo, y qué cambió desde el último análisis."
+  "trendsBody": "Palabras y páginas a lo largo del tiempo, y qué cambió desde el último análisis.",
+  "byTopPageHint": "Páginas del nivel superior del esquema, con todo lo que hay debajo"
 }

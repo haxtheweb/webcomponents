@@ -6,7 +6,7 @@
   "tryAbout": "HAX'ı hemen bu tarayıcı sekmesinde kullanın. Kurulacak bir şey yok.",
   "learn": "Öğren",
   "learnAbout": "HAX'ı her seferinde bir akışla öğreten eğitimler.",
-  "lab": "Lab",
+  "lab": "Laboratuvar",
   "labAbout": "HAX Lab: öğrencilerin ve genç geliştiricilerin gerçek HAX işleri yayınlayarak öğrendiği yer.",
   "elements": "Web bileşenleri",
   "elementsAbout": "Canlı demolar ve adım adım anlatımlarla her HAX öğesi.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "“Çevir” ile gözlüğü takın, dilinizde yanlış olan kelimelere tıklayın ve doğrularını yazın. “Gönder”, önceden doldurulmuş bir GitHub sorunu açar.",
   "installAll": "HAX'ı kur: edinmenin tüm yolları",
   "installAllAbout": "Tarayıcı, HAX CLI, Node.js, PHP, masaüstü uygulaması veya ajanınız için bir istem.",
-  "networkBar": "HAX ağ çubuğu"
+  "networkBar": "HAX ağ çubuğu",
+  "gogglesSuggestTemplate": "Topluluk: Şablon öner",
+  "gogglesSuggestTemplateAbout": "Gözlüğü İşaretle ile takın, yeniden kullanmak istediğiniz parçaya tıklayın ve ne için olduğunu söyleyin. Gönder, HTML'si ve bir ekran görüntüsüyle bir GitHub issue'su açar; böylece herkesin ekleyebileceği bir şablona dönüşebilir."
 }

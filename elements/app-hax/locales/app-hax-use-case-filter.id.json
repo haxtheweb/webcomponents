@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Impor konten dari situs HAXcms yang ada",
   "haxcmsImportTooltip": "Impor HAXcms",
   "haxcmsImportPrompt": "URL situs HAXcms",
+  "haxcmsZipImportTitle": "Situs HAXcms",
+  "haxcmsZipImportDescription": "Impor situs yang diunduh dari HAX (file .zip dengan site.json) ke situs HAX baru, beserta tema, file, dan pengaturannya",
+  "haxcmsZipImportTooltip": "Impor zip situs HAXcms",
+  "siteZipImportOff": "Server ini tidak menerima zip situs. Operatornya dapat mengaktifkan impor zip situs.",
   "notionImportDescription": "Impor repo git hasil ekspor Notion",
   "notionImportTooltip": "Impor Notion",
   "notionImportPrompt": "URL repo git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskusi",
   "importKindQuiz": "Kuis",
   "importKindLink": "Tautan",
-  "importKindFiles": "File"
+  "importKindFiles": "File",
+  "clearSearch": "Hapus pencarian",
+  "showAllKits": "Tampilkan semua Kit",
+  "archivedSitesHeading": "Situs yang diarsipkan",
+  "homePageTitle": "Beranda",
+  "homePageContent": "Edit halaman ini untuk mulai membangun situs HAX Anda!",
+  "blankSiteDescriptionTheme": "Tema Clean One dan satu halaman Beranda kosong"
 }

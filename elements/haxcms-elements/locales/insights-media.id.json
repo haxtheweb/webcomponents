@@ -57,5 +57,7 @@
   "noTitledMedia": "Tidak ada video atau sematan di halaman-halaman ini.",
   "titleMissing": "Tidak ada",
   "titleGeneric": "Umum",
-  "titleOk": "Tampak baik"
+  "titleOk": "Tampak baik",
+  "filesList": "Daftar file situs",
+  "inFilesList": "Di daftar file situs"
 }

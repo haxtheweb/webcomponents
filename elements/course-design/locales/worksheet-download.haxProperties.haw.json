@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Loulou",
         "description": "Ka loulou no ka hoʻoiho."
+      },
+      {
+        "property": "label",
+        "title": "Lepili",
+        "description": "He aha kēia waihona no ka poʻe heluhelu, hōʻike ʻia ma luna o ka poʻo inoa (Heluhelu, Papa haʻawina, Pepa hāʻawi). E waiho hakahaka no ka hōʻike ʻana iā Pepa hana."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Nui waihona",
+        "description": "Ka nui o ka waihona ma nā bytes, hōʻike ʻia ma hope o kona ʻano."
       }
     ]
   }

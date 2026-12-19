@@ -13,5 +13,7 @@
   "detail": "Detalhe da linha do tempo",
   "eventOf": "Evento {n} de {total}",
   "noEvents": "Adicione uma lista de eventos, cada um com uma data em um elemento time e um título.",
-  "bce": "a.C."
+  "bce": "a.C.",
+  "enlargeImage": "Ampliar imagem",
+  "close": "Fechar"
 }

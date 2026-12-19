@@ -1,5 +1,6 @@
 {
   "heading": "Huduma ambazo tovuti hii inaweza kutumia",
+  "headingBrowser": "Huduma ambazo HAX inaweza kutumia kwenye kivinjari hiki",
   "allowPrefix": "Ruhusu",
   "stateAllow": "Imeruhusiwa",
   "stateDeny": "Haijaruhusiwa",
@@ -7,6 +8,7 @@
   "withdrawAll": "Ondoa chaguo zote",
   "changedAllow": "Imehifadhiwa: {service} imeruhusiwa.",
   "changedDeny": "Imehifadhiwa: {service} haijaruhusiwa.",
+  "changedAsk": "Imehifadhiwa: {service} itauliza kwanza.",
   "withdrawn": "Chaguo zote zimeondolewa. Kila huduma itauliza tena.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

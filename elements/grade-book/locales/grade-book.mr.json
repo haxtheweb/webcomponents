@@ -45,7 +45,7 @@
   "interests": "आवडी",
   "profileImageFor": "प्रोफाइल प्रतिमा:",
   "fileSystem": "फाइल सिस्टम",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google दस्तऐवज",
   "urlEndpointJSON": "URL एंडपॉइंट (JSON)",
   "jsonDataBlob": "JSON डेटा ब्लॉब",
   "additionalCriteriaFeedback": "अतिरिक्त {criteria} अभिप्राय",
@@ -67,5 +67,9 @@
   "rosterCaption": "विद्यार्थी: {students} · असाइनमेंट: {assignments}",
   "gridInstructions": "अ‍ॅरो कीज श्रेणींमध्ये फिरतात, Enter ग्रेडिंग उघडते",
   "totalScore": "एकूण गुण",
-  "lockTotalScore": "एकूण गुण लॉक करा"
+  "lockTotalScore": "एकूण गुण लॉक करा",
+  "tagPicked": "{tag} निवडले. ते जोडण्यासाठी रुब्रिक सेल निवडा किंवा त्याच्या फील्डमध्ये Enter दाबा.",
+  "tagPlaced": "{tag} {cell} मध्ये जोडले.",
+  "tagUnpicked": "{tag} खाली ठेवले.",
+  "tagsHelp": "टॅग रुब्रिक सेलवर ड्रॅग करा, किंवा आधी टॅग आणि मग सेल निवडा."
 }

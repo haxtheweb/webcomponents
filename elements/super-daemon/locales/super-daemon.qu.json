@@ -95,12 +95,17 @@
   "developer": "Desarrollador",
   "searchIn": "Maypi t'aqwiy",
   "typeSlashOrToSwitch": "/ utaq > qillqay tikranaykipaq",
-  "site": "Site",
+  "site": "Kiti",
   "editor": "Allichaq",
   "cheatCodes": "Cheat códigokuna",
   "openFullMerlin": "Hunt'asqa Merlinta kichay",
   "resultsOfTotal": "{total}manta {count} resultado",
   "runResult": "Resultadota ruway",
   "sayPickResult": "iskay ñiqin",
-  "voiceNeedsConsent": "Kay web maskaqqa mana rimayta antachaykipi entiendeyta atinchu."
+  "voiceNeedsConsent": "Kay web maskaqqa mana rimayta antachaykipi entiendeyta atinchu.",
+  "pathSite": "Kiti",
+  "pathEditor": "Allichaq",
+  "pathSettings": "Churanakuna",
+  "pathYou": "Qam",
+  "pathGettingStarted": "Qallarispa"
 }

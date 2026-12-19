@@ -107,6 +107,8 @@
   "lockedPage": "An kulle {title}",
   "markedPage": "Za a share {title} idan an ajiye",
   "markedPages": "Za a share shafuka {count} idan an ajiye",
+  "markedPageKeepsSubpage": "Za a goge {title} idan an ajiye. Ƙaramin shafinsa zai zauna kuma ya hau mataki ɗaya",
+  "markedPageKeepsSubpages": "Za a goge {title} idan an ajiye. Ƙananan shafukansa {count} za su zauna kuma su hau mataki ɗaya",
   "moveCancelled": "An soke matsarwa",
   "movePage": "Matsar da {title}",
   "movedDown": "An matsar da {title} ƙasa",

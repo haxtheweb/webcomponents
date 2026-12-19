@@ -13,5 +13,7 @@
   "detail": "Hûrguliyên xeta demê",
   "eventOf": "Bûyera {n} ji {total}",
   "noEvents": "Lîsteyek bûyeran zêde bike, her yek bi dîrokek di hêmanek time de û sernavek.",
-  "bce": "BZ"
+  "bce": "BZ",
+  "enlargeImage": "Wêneyê mezin bike",
+  "close": "Bigire"
 }

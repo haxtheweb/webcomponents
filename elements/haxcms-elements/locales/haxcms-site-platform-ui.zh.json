@@ -60,5 +60,6 @@
   "changed": "已更改",
   "featureOff": "{label} 已关闭",
   "featureOn": "{label} 已开启",
-  "featuresOnCount": "已开启 {on} / {total}"
+  "featuresOnCount": "已开启 {on} / {total}",
+  "cancel": "取消"
 }

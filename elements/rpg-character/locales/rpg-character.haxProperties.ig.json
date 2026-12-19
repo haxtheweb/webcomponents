@@ -31,7 +31,7 @@
           "edit": "Dezie",
           "pirate": "Onye ohi ụgbọ mmiri",
           "apple": "Apụl",
-          "banana": "Banana",
+          "banana": "Unere",
           "orange": "Oroma",
           "pineapple": "Painiapụl",
           "strawberry": "Strọberị",
@@ -212,8 +212,8 @@
           "book": "Akwụkwọ",
           "apple": "Apụl",
           "flask": "Karama sayensị",
-          "spatula": "Spatula",
-          "pitchfork": "Pitchfork",
+          "spatula": "Ngaji ntụgharị",
+          "pitchfork": "Ngwụ ahịhịa",
           "paintbrush": "Brọshị agba",
           "guitar": "Gita",
           "envelope": "Akwụkwọ ozi",
@@ -335,8 +335,8 @@
         "description": "Skates ma ọ bụ skateboard.",
         "options": {
           "none": "Ọ dịghị",
-          "skates": "Skates",
-          "skateboard": "Skateboard",
+          "skates": "Akpụkpọ ụkwụ skate",
+          "skateboard": "Bọọdụ skate",
           "hoverboard": "Bọọdụ na-efe efe"
         }
       },

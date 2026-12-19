@@ -151,5 +151,11 @@
   "sortName": "نام",
   "sortNewest": "جدیدترین اول",
   "sortOldest": "قدیمی‌ترین اول",
-  "uploading": "در حال بارگذاری…"
+  "uploading": "در حال بارگذاری…",
+  "renameFileTitle": "تغییر نام فایل",
+  "uploadTypesAccepted": "این سایت می‌پذیرد: {types}.",
+  "uploadTypesSetting": "انواع فایل پذیرفته‌شده در «تنظیمات سیستم، رسانه، قالب‌های فایل پذیرفته‌شده» تنظیم می‌شوند.",
+  "scaleSkippedOne": "چیزی تغییر اندازه نداد: تصویر از قبل {size} یا کوچک‌تر است",
+  "scaleSkippedMany": "چیزی تغییر اندازه نداد: {count} تصویر از قبل {size} یا کوچک‌تر هستند",
+  "scaleSkippedSome": "{count} از قبل {size} یا کوچک‌تر بودند و همان‌طور ماندند"
 }

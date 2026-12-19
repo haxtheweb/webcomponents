@@ -94,7 +94,7 @@
   "placedInside": "erin geplaatst",
   "madeIn": "Gemaakt in",
   "builtOn": "Gebouwd op",
-  "markup": "Markup",
+  "markup": "Opmaak",
   "propertiesNow": "Eigenschappen op dit moment ({count})",
   "slots": "Slots",
   "inTheEditor": "In de HAX-editor",
@@ -213,5 +213,8 @@
   "downloadReplay": "Replay downloaden",
   "swappedCount": "Privébestanden vervangen door placeholders: {count}",
   "pathLabel": "Pad",
-  "githubAccount": "Meldingen gaan naar GitHub; je hebt een GitHub-account nodig."
+  "githubAccount": "Meldingen gaan naar GitHub; je hebt een GitHub-account nodig.",
+  "suggestTemplate": "Maak er een sjabloon van",
+  "whatTemplateFor": "Waarvoor is het, en wanneer zou iemand het gebruiken?",
+  "templateMarkupNote": "Het issue bevat de HTML van dit onderdeel, zodat het een sjabloon kan worden dat iedereen kan invoegen. Laat alles wat privé is weg."
 }

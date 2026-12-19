@@ -32,15 +32,15 @@
         "description": "LTI 1.3 wale nō: ka helu wahi hoʻomaka komo o ka mea hana. Me kēia, he client ID a me he deployment ID, hoʻouna ke pihi i kahi noi komo LTI ma kahi o ka wehe ʻana i kahi loulou maʻalahi. Pono ka lawelawe LTI o kēia kahua e hoʻopau i ka hoʻomaka ʻana."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI ID mea kūʻai",
         "description": "Ka client ID a ka mea hana i hāʻawi ai i kēia kahua. He mea hōʻike lehulehu, ʻaʻole he huna: mai kau loa i nā kī a i ʻole nā huna ma ʻaneʻi."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI ID hoʻonohonoho",
         "description": "Ka deployment ID a ka mea hana i hāʻawi ai i kēia kahua. He mea hōʻike lehulehu, ʻaʻole he huna."
       },
       {
-        "title": "LTI issuer",
+        "title": "LTI mea hoʻopuka",
         "description": "Ka helu wahi e hōʻike ana i kēia kahua i ka mea hana. E waiho hakahaka e hoʻohana i ka helu wahi o ke kahua e noho ai ka ʻaoʻao."
       },
       {

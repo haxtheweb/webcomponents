@@ -1,0 +1,11 @@
+{
+  "designSystem": "Design system",
+  "defaultChoice": "{name} (default)",
+  "themeDefaultChoice": "{name} (default ng tema)",
+  "by": "{maker}",
+  "official": "Opisyal na system",
+  "haxOriginal": "Gawa ng HAX",
+  "haxHomage": "Pagpupugay ng HAX",
+  "seenIn": "Makikita sa {places}",
+  "site": "Site ng {name}"
+}

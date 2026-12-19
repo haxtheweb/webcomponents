@@ -145,5 +145,6 @@
   "zoom": "Zooma",
   "zoomFit": "Doitu mapa osoa",
   "zoomIn": "Handiagotu",
-  "zoomOut": "Txikiagotu"
+  "zoomOut": "Txikiagotu",
+  "savedOnThisDeviceOnly": "Gailu honetan bakarrik gordeta. Inork ezin du ikusi, gune honek ikaskuntza-erregistroen biltegi batera bidaltzen ez badu behintzat."
 }

@@ -35,6 +35,8 @@
   "morePages": "+{count} zina",
   "onePageHome": "Tsamba limodzi la Kunyumba lopanda kanthu, lokonzekera zomwe mudzaika",
   "pagesCount": "Masamba {count}",
+  "blocksCount": "Zigawo {count}",
+  "blockCount": "Chigawo 1",
   "pagesLabel": "Masamba oyambira",
   "palettes": "Mitundu ya mitundu {count}",
   "previewTheme": "Onani kaonekedwe aka",

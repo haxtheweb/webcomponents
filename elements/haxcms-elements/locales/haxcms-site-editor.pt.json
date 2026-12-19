@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mail do autor",
   "inPlaceFieldAuthorSocialLink": "Link de rede social",
   "inPlaceFieldAuthorSocialLink2": "Segundo link de rede social",
-  "inPlaceFieldPageTags": "Tags da página"
+  "inPlaceFieldPageTags": "Tags da página",
+  "revisionRestoredLatest": "Restaurado. Agora é a versão mais recente; a que ela substituiu fica no Histórico da página.",
+  "pageLocked": "Página bloqueada",
+  "pageUnlocked": "Página desbloqueada",
+  "pagePublished": "Página publicada",
+  "pageUnpublished": "Página despublicada",
+  "pageHiddenInMenu": "Página oculta do menu",
+  "pageShownInMenu": "Página exibida no menu",
+  "pageDetailsSaved": "Detalhes da página salvos",
+  "siteDetailsSaved": "Detalhes do site salvos",
+  "discardKeptEdits": "Descartar edições",
+  "keepKeptEdits": "Manter",
+  "discardKeptEditsTitle": "Descartar edições não salvas?",
+  "discardKeptEditsMessage": "As edições que este navegador guardou para {title} serão removidas. A página salva continua como está.",
+  "keptEditsDiscarded": "Edições não salvas de {title} descartadas",
+  "pageNotSaved": "Esta página não foi salva: o servidor não conseguiu salvá-la. Suas edições ficam guardadas neste navegador.",
+  "pageNotSavedReason": "Esta página não foi salva: {reason} Suas edições ficam guardadas neste navegador."
 }

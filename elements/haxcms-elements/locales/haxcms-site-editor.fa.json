@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "ایمیل نویسنده",
   "inPlaceFieldAuthorSocialLink": "پیوند شبکهٔ اجتماعی",
   "inPlaceFieldAuthorSocialLink2": "پیوند دوم شبکهٔ اجتماعی",
-  "inPlaceFieldPageTags": "برچسب‌های صفحه"
+  "inPlaceFieldPageTags": "برچسب‌های صفحه",
+  "revisionRestoredLatest": "بازیابی شد. اکنون این آخرین نسخه است؛ نسخهٔ جایگزین‌شده در تاریخچهٔ صفحه می‌ماند.",
+  "pageLocked": "صفحه قفل شد",
+  "pageUnlocked": "قفل صفحه باز شد",
+  "pagePublished": "صفحه منتشر شد",
+  "pageUnpublished": "انتشار صفحه لغو شد",
+  "pageHiddenInMenu": "صفحه از منو پنهان شد",
+  "pageShownInMenu": "صفحه در منو نمایش داده شد",
+  "pageDetailsSaved": "جزئیات صفحه ذخیره شد",
+  "siteDetailsSaved": "جزئیات سایت ذخیره شد",
+  "discardKeptEdits": "دور ریختن ویرایش‌ها",
+  "keepKeptEdits": "نگه داشتن",
+  "discardKeptEditsTitle": "ویرایش‌های ذخیره‌نشده دور ریخته شوند؟",
+  "discardKeptEditsMessage": "ویرایش‌هایی که این مرورگر برای {title} نگه داشته حذف می‌شوند. صفحهٔ ذخیره‌شده همان‌طور می‌ماند.",
+  "keptEditsDiscarded": "ویرایش‌های ذخیره‌نشدهٔ {title} دور ریخته شد",
+  "pageNotSaved": "این صفحه ذخیره نشد: سرور نتوانست آن را ذخیره کند. ویرایش‌های شما در این مرورگر نگه داشته شده‌اند.",
+  "pageNotSavedReason": "این صفحه ذخیره نشد: {reason} ویرایش‌های شما در این مرورگر نگه داشته شده‌اند."
 }

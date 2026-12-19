@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min ohasava'ekue",
   "scanFailed": "Jehechajey ndopái.",
   "tryAgain": "Eñeha'ãjey",
-  "noScreen": "Ko mba'erechaha ndaipóri gueteri."
+  "noScreen": "Ko mba'erechaha ndaipóri gueteri.",
+  "scannedKept": "Ojehesa'ỹijo {pages} kuatiarogue nde kundahárape {when}. Ko marandu ndojeñongatúi; nde ñanduti renda kuatia'i oñongatu kuatiarogue ñehesa'ỹijo.",
+  "scannedOneKept": "Ojehesa'ỹijo 1 kuatiarogue nde kundahárape {when}. Ko marandu ndojeñongatúi; nde ñanduti renda kuatia'i oñongatu kuatiarogue ñehesa'ỹijo.",
+  "pageCheckTotals": "Ko'ã kuatiarogue ñehesa'ỹijo, nde ñanduti renda kuatia'i oipapáva: {fix} oñemyatyrõva'erã, {check} ojehechajeyva'erã"
 }

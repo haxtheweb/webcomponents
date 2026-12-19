@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Dolen",
         "description": "Y ddolen ar gyfer y lawrlwythiad."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Beth yw'r ffeil hon i ddarllenwyr, wedi'i dangos uwchben y teitl (Darllen, Maes llafur, Taflen). Gadewch yn wag i ddangos Taflen waith."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Maint y ffeil",
+        "description": "Maint y ffeil mewn beitiau, wedi'i ddangos ar ôl ei math."
       }
     ]
   }

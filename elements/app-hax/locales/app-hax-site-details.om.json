@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Dhugumaan {siteName} {operation} barbaaddaa?",
   "siteOperationSuccessful": "{siteName} {operation} milkaa'eera!",
-  "siteOperationFailed": "{siteName} {operation} hin milkoofne"
+  "siteOperationFailed": "{siteName} {operation} hin milkoofne",
+  "downloadPreparing": "{siteName} buusuuf qopheessaa jira"
 }

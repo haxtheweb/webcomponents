@@ -17,5 +17,14 @@
   "hiddenForAWeek": "La qariyey muddo toddobaad ah",
   "dismissed": "La iska xiray",
   "undo": "Ka noqo",
-  "open": "Fur"
+  "open": "Fur",
+  "jobSiteDownload": "Soo dejinta goob",
+  "jobStepCollect": "Diyaarinta goobta",
+  "jobStepZip": "Cufnaanta goobta (zip)",
+  "jobSiteDownloadReady": "{name} waa diyaar",
+  "jobDownloadIt": "Soo deji",
+  "jobSiteDownloadFailed": "Soo dejinta goobta way joogsatay",
+  "jobProgress": "{title}: horumarka",
+  "nothingShownHidden": "Waxba uma baahna dareenkaaga ({count} qarsoon)",
+  "onlyNews": "Waxba uma baahna dareenkaaga. Cusub gudaha Waxa cusub: {count}"
 }

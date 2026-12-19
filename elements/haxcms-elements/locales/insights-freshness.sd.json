@@ -80,8 +80,12 @@
   "historyFailedOne": "1 صفحي جي تاريخ پڙهي نه سگهجي.",
   "viewRevisions": "نظرثاني ٿيل نسخا ڏسو",
   "viewRevisionsOf": "{title} جا نظرثاني ٿيل نسخا ڏسو",
+  "pageHistory": "صفحي جي تاريخ",
+  "pageHistoryOf": "صفحي جي تاريخ: {title}",
   "morePages": "+{n} وڌيڪ",
   "remindersTitle": "ياد ڏياريون",
   "remindersText": "انهن صفحن لاءِ ياد ڏياريون جن کي {days} ڏينهن ۾ ڇهيو نه ويو.",
-  "remindersTextYear": "انهن صفحن لاءِ ياد ڏياريون جن کي هڪ سال ۾ ڇهيو نه ويو."
+  "remindersTextYear": "انهن صفحن لاءِ ياد ڏياريون جن کي هڪ سال ۾ ڇهيو نه ويو.",
+  "timelineDatesHint": "جڏهن هر صفحو ٺاهيو ويو ۽ آخري ڀيرو تبديل ٿيو",
+  "noDatedChanges": "اڃا ڪا تاريخ واري تبديلي ناهي"
 }

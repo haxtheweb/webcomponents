@@ -6,7 +6,7 @@
   "tryAbout": "Gunakan HAX sekarang dalam tab pelayar ini. Tiada apa yang perlu dipasang.",
   "learn": "Belajar",
   "learnAbout": "Tutorial yang mengajar HAX satu aliran pada satu masa.",
-  "lab": "Lab",
+  "lab": "Makmal",
   "labAbout": "HAX Lab: tempat pelajar dan pembangun junior belajar dengan menghasilkan kerja HAX sebenar.",
   "elements": "Komponen web",
   "elementsAbout": "Setiap elemen HAX, dengan demo langsung dan panduan.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Pakai gogal dengan Terjemah, klik perkataan yang salah dalam bahasa anda dan berikan yang betul. Hantar membuka isu GitHub yang sudah diisi.",
   "installAll": "Pasang HAX: semua cara untuk mendapatkannya",
   "installAllAbout": "Pelayar, HAX CLI, Node.js, PHP, aplikasi desktop atau gesaan untuk ejen anda.",
-  "networkBar": "Bar rangkaian HAX"
+  "networkBar": "Bar rangkaian HAX",
+  "gogglesSuggestTemplate": "Komuniti: Cadangkan templat",
+  "gogglesSuggestTemplateAbout": "Pakai goggles dengan Bendera, klik bahagian yang anda mahu guna semula dan nyatakan kegunaannya. Hantar akan membuka isu GitHub dengan HTML dan tangkapan skrinnya, supaya ia boleh menjadi templat yang boleh disisipkan oleh sesiapa sahaja."
 }

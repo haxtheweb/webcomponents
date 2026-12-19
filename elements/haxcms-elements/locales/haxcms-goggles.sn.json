@@ -131,7 +131,7 @@
   "whatDoYouWish": "Unoshuvira kuti chiite sei?",
   "page": "Peji",
   "none": "hapana",
-  "theme": "Theme",
+  "theme": "Teme",
   "viewport": "Viewport",
   "source": "Kwakabva",
   "unknown": "hazvizivikanwe",
@@ -146,7 +146,7 @@
   "lensesOff": "Malenzi akadzimwa",
   "lensesOn": "Malenzi akabatidzwa",
   "takeOff": "Bvisa",
-  "commitOne": "{count} commit",
+  "commitOne": "commit {count}",
   "commitMany": "{count} macommit",
   "yearRange": "{from} kusvika {to}",
   "lensTranslate": "Shandura",
@@ -213,5 +213,8 @@
   "downloadReplay": "Dhawunirodha kudzokorora",
   "swappedCount": "Mafaira akavanzika akatsiviwa nezvinomiririra: {count}",
   "pathLabel": "Nzira",
-  "githubAccount": "Mishumo inoenda kuGitHub; unoda akaundi yeGitHub."
+  "githubAccount": "Mishumo inoenda kuGitHub; unoda akaundi yeGitHub.",
+  "suggestTemplate": "Iite template",
+  "whatTemplateFor": "Ndechei, uye munhu angachishandisa rini?",
+  "templateMarkupNote": "Issue yacho ine HTML yechidimbu ichi, kuti chive template chero ani zvake anogona kuisa. Siya chero chinhu chakavanzika."
 }

@@ -27,5 +27,10 @@
   "themePreview": "தீம் முன்னோட்டம்",
   "save": "சேமி",
   "accentNone": "எதுவுமில்லை",
-  "changed": "மாற்றப்பட்டது"
+  "changed": "மாற்றப்பட்டது",
+  "themeSettings": "{name} அமைப்புகள்",
+  "themeSettingsUnnamed": "தீம் அமைப்புகள்",
+  "themeSettingsDescription": "இந்தத் தீம் வழங்கும் விருப்பங்கள். ஒவ்வொரு தீமும் தன்னுடையதை வைத்திருக்கும், எனவே தீம் மாற்றித் திரும்பினாலும் அவை இருக்கும்.",
+  "themeSettingsNotSaved": "தீம் அமைப்புகள் சேமிக்கப்படவில்லை: {message}",
+  "paletteColorsDescription": "முழுத் தீமும் பயன்படுத்தும் வண்ணங்கள்"
 }

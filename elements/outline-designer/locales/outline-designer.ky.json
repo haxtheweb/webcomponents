@@ -107,6 +107,8 @@
   "lockedPage": "{title} кулпуланды",
   "markedPage": "{title} сактаганда өчүрүлөт",
   "markedPages": "{count} барак сактаганда өчүрүлөт",
+  "markedPageKeepsSubpage": "{title} сактаганда өчүрүлөт. Анын ички бети калат жана бир деңгээл жогору жылат",
+  "markedPageKeepsSubpages": "{title} сактаганда өчүрүлөт. Анын {count} ички бети калат жана бир деңгээл жогору жылат",
   "moveCancelled": "Жылдыруу жокко чыгарылды",
   "movePage": "Жылдыруу: {title}",
   "movedDown": "{title} төмөн жылдырылды",

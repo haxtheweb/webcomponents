@@ -102,5 +102,10 @@
   "saveDescriptions": "وضاحتیں محفوظ کریں",
   "noDescriptions": "ان صفحات پر کوئی متحرک GIF یا طویل وضاحت نہیں۔",
   "descMissing": "موجود نہیں",
-  "descSet": "مقرر"
+  "descSet": "مقرر",
+  "wcag22Title": "WCAG 2.2 AA جانچ",
+  "wcagChecksHint": "محفوظ شدہ صفحات اور سائٹ کی ترتیبات کی جانچ",
+  "wcag22Caption": "WCAG 2.2 AA کامیابی کے معیار",
+  "fileMissing": "فائل موجود نہیں",
+  "fileMissingReason": "تصویر کی فائل اس پتے پر نہیں ملی۔ اسے فائلز میں اپ لوڈ کریں یا صفحے پر پتہ درست کریں۔"
 }

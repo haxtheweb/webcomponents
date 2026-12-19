@@ -80,8 +80,12 @@
   "historyFailedOne": "L'historique de 1 page n'a pas pu être lu.",
   "viewRevisions": "Voir les révisions",
   "viewRevisionsOf": "Voir les révisions de {title}",
+  "pageHistory": "Historique de la page",
+  "pageHistoryOf": "Historique de la page : {title}",
   "morePages": "+{n} de plus",
   "remindersTitle": "Rappels",
   "remindersText": "Rappels pour les pages non modifiées depuis {days} jours.",
-  "remindersTextYear": "Rappels pour les pages non modifiées depuis un an."
+  "remindersTextYear": "Rappels pour les pages non modifiées depuis un an.",
+  "timelineDatesHint": "D’après la date de création et de dernière modification de chaque page",
+  "noDatedChanges": "Aucune modification datée pour l’instant"
 }

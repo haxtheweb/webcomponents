@@ -9,5 +9,10 @@
   "loadingAddingUser": "در حال افزودن کاربر...",
   "grantAccessTo": "اعطای دسترسی به:",
   "networkErrorTryAgain": "خطای شبکه رخ داد. لطفاً دوباره تلاش کنید.",
-  "characterWillAppear": "شخصیت پس از وارد کردن نام کاربری نمایان می‌شود"
+  "characterWillAppear": "شخصیت پس از وارد کردن نام کاربری نمایان می‌شود",
+  "enterAUsername": "نام کاربری فردی را که می‌خواهید اضافه کنید وارد کنید.",
+  "whoHasAccess": "چه کسی دسترسی دارد",
+  "siteOwner": "{name} (مالک)",
+  "onlyOwnerHasAccess": "تا اینجا فقط مالک دسترسی دارد.",
+  "loadingWhoHasAccess": "در حال بارگذاری افراد دارای دسترسی..."
 }

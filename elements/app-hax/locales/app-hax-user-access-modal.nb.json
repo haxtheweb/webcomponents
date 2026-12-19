@@ -9,5 +9,10 @@
   "loadingAddingUser": "Legger til bruker...",
   "grantAccessTo": "Gi tilgang til:",
   "networkErrorTryAgain": "Det oppstod en nettverksfeil. Prøv igjen.",
-  "characterWillAppear": "Figuren vises når du skriver inn et brukernavn"
+  "characterWillAppear": "Figuren vises når du skriver inn et brukernavn",
+  "enterAUsername": "Skriv inn brukernavnet til personen som skal legges til.",
+  "whoHasAccess": "Hvem har tilgang",
+  "siteOwner": "{name} (eier)",
+  "onlyOwnerHasAccess": "Bare eieren har tilgang så langt.",
+  "loadingWhoHasAccess": "Laster inn hvem som har tilgang..."
 }

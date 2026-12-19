@@ -80,8 +80,12 @@
   "historyFailedOne": "1 էջի պատմությունը չհաջողվեց կարդալ։",
   "viewRevisions": "Դիտել խմբագրումները",
   "viewRevisionsOf": "Դիտել {title}-ի խմբագրումները",
+  "pageHistory": "Էջի պատմություն",
+  "pageHistoryOf": "Էջի պատմություն՝ {title}",
   "morePages": "+{n} ևս",
   "remindersTitle": "Հիշեցումներ",
   "remindersText": "Հիշեցումներ {days} օր չշոշափված էջերի համար։",
-  "remindersTextYear": "Հիշեցումներ մեկ տարի չշոշափված էջերի համար։"
+  "remindersTextYear": "Հիշեցումներ մեկ տարի չշոշափված էջերի համար։",
+  "timelineDatesHint": "Ըստ յուրաքանչյուր էջի ստեղծման և վերջին փոփոխման ժամանակի",
+  "noDatedChanges": "Ամսաթվով փոփոխություններ դեռ չկան"
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Historii 1 stránky se nepodařilo přečíst.",
   "viewRevisions": "Zobrazit revize",
   "viewRevisionsOf": "Zobrazit revize {title}",
+  "pageHistory": "Historie stránky",
+  "pageHistoryOf": "Historie stránky: {title}",
   "morePages": "+{n} další",
   "remindersTitle": "Připomínky",
   "remindersText": "Připomínky pro stránky, na které se nesáhlo {days} dní.",
-  "remindersTextYear": "Připomínky pro stránky, na které se nesáhlo rok."
+  "remindersTextYear": "Připomínky pro stránky, na které se nesáhlo rok.",
+  "timelineDatesHint": "Podle data vytvoření a poslední změny každé stránky",
+  "noDatedChanges": "Zatím žádné datované změny"
 }

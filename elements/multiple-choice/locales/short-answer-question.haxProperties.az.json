@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Yığılmış başla",
         "description": "Yığıla bildikdə, yalnız sualı və statusunu göstərən bağlı sıra kimi başlayır."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Cavabları səhifədə gizlət",
+        "description": "Yalnız məşq üçün. Hər cavabı heş kimi saxlayır ki, səhifənin mənbə kodunda olmasın. Öyrənənlər kiçik çoxluqdan cavabları yenə də təxmin edə bilər, ona görə bunu heç vaxt qiymətləndirilən iş üçün istifadə etməyin. Saxlanmış cavablar redaktorda nöqtələr kimi görünür; birini əvəz etmək üçün yeni cavab yazın."
       }
     ]
   }

@@ -12,7 +12,7 @@
       },
       {
         "property": "visualizer",
-        "title": "Visualization",
+        "title": "Visualisasyon",
         "description": "Istilo ng visualization para sa music file.",
         "options": {
           "staff": "Staff",

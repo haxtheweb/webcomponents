@@ -67,5 +67,9 @@
   "rosterCaption": "Študenti: {students} · Úlohy: {assignments}",
   "gridInstructions": "Šípky sa pohybujú medzi známkami, Enter otvorí hodnotenie",
   "totalScore": "Celkové skóre",
-  "lockTotalScore": "Zamknúť celkové skóre"
+  "lockTotalScore": "Zamknúť celkové skóre",
+  "tagPicked": "{tag} vybraté. Vyberte bunku hodnotiacej tabuľky alebo v jej poli stlačte Enter, aby ste ho pridali.",
+  "tagPlaced": "{tag} pridané do {cell}.",
+  "tagUnpicked": "{tag} odložené.",
+  "tagsHelp": "Presuňte značku na bunku hodnotiacej tabuľky alebo vyberte značku a potom bunku."
 }

@@ -1,0 +1,11 @@
+{
+  "designSystem": "ប្រព័ន្ធរចនា",
+  "defaultChoice": "{name} (លំនាំដើម)",
+  "themeDefaultChoice": "{name} (លំនាំដើមរចនាប័ទ្ម)",
+  "by": "{maker}",
+  "official": "ប្រព័ន្ធផ្លូវការ",
+  "haxOriginal": "បង្កើតដោយ HAX",
+  "haxHomage": "ការគោរពរបស់ HAX",
+  "seenIn": "ឃើញនៅក្នុង {places}",
+  "site": "គេហទំព័រ {name}"
+}

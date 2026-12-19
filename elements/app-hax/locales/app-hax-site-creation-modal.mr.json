@@ -35,6 +35,8 @@
   "morePages": "+{count} आणखी",
   "onePageHome": "तुमच्या मजकुरासाठी तयार असलेले एक रिकामे मुख्यपृष्ठ",
   "pagesCount": "{count} पृष्ठे",
+  "blocksCount": "{count} ब्लॉक",
+  "blockCount": "1 ब्लॉक",
   "pagesLabel": "सुरुवातीची पृष्ठे",
   "palettes": "{count} रंगसंगती",
   "previewTheme": "या थीमचे पूर्वावलोकन करा",

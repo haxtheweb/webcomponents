@@ -27,5 +27,10 @@
   "themePreview": "Pêşdîtina temayê",
   "save": "Tomar bike",
   "accentNone": "Tune",
-  "changed": "guherî"
+  "changed": "guherî",
+  "themeSettings": "Mîhengên {name}",
+  "themeSettingsUnnamed": "Mîhengên temayê",
+  "themeSettingsDescription": "Vebijarkên ku ev tema pêşkêş dike. Her tema yên xwe diparêze, ji ber vê guhertina temayê û vegerandin wan diparêze.",
+  "themeSettingsNotSaved": "Mîhengên temayê nehatin tomarkirin: {message}",
+  "paletteColorsDescription": "Rengên ku hemû tema bikar tîne"
 }

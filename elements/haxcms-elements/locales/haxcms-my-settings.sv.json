@@ -11,5 +11,9 @@
   "withdrawDetail": "Alla tjänster går tillbaka till att fråga först: videor, kartor och andra inbäddningar frågar igen innan de laddas.",
   "withdrawAll": "Återkalla alla val",
   "privacyWithdrawn": "Integritetsvalen återkallade. Varje tjänst frågar igen.",
-  "settingsCleared": "Sparade inställningar rensade. HAX är tillbaka till hur det startar i den här webbläsaren."
+  "settingsCleared": "Sparade inställningar rensade. HAX är tillbaka till hur det startar i den här webbläsaren.",
+  "discardCharacterTitle": "Kasta ändringarna av din karaktär?",
+  "discardCharacterMessage": "Din karaktär har ändringar som inte har sparats. Om du stänger nu förblir den som den var.",
+  "discardChanges": "Kasta ändringar",
+  "keepEditing": "Fortsätt redigera"
 }

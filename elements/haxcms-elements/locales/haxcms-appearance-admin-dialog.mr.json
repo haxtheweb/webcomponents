@@ -27,5 +27,10 @@
   "themePreview": "थीम पूर्वावलोकन",
   "save": "जतन करा",
   "accentNone": "काहीही नाही",
-  "changed": "बदलले"
+  "changed": "बदलले",
+  "themeSettings": "{name} सेटिंग्ज",
+  "themeSettingsUnnamed": "थीम सेटिंग्ज",
+  "themeSettingsDescription": "ही थीम देत असलेले पर्याय. प्रत्येक थीम स्वतःचे पर्याय ठेवते, त्यामुळे थीम बदलून परत आल्यावरही ते राहतात.",
+  "themeSettingsNotSaved": "थीम सेटिंग्ज जतन झाल्या नाहीत: {message}",
+  "paletteColorsDescription": "संपूर्ण थीम वापरत असलेले रंग"
 }

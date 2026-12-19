@@ -1,5 +1,6 @@
 {
   "heading": "Pakalpojumi, ko šī vietne var izmantot",
+  "headingBrowser": "Pakalpojumi, ko HAX var izmantot šajā pārlūkā",
   "allowPrefix": "Atļaut",
   "stateAllow": "Atļauts",
   "stateDeny": "Nav atļauts",
@@ -7,6 +8,7 @@
   "withdrawAll": "Atsaukt visas izvēles",
   "changedAllow": "Saglabāts: {service} ir atļauts.",
   "changedDeny": "Saglabāts: {service} nav atļauts.",
+  "changedAsk": "Saglabāts: {service} vispirms jautās.",
   "withdrawn": "Visas izvēles atsauktas. Katrs pakalpojums jautās vēlreiz.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

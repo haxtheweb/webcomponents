@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ert tú vís/ur í, at tú vilt {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} eydnaðist!",
-  "siteOperationFailed": "{siteName} {operation} miseydnaðist"
+  "siteOperationFailed": "{siteName} {operation} miseydnaðist",
+  "downloadPreparing": "Ger {siteName} klára at taka niður"
 }

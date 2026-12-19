@@ -61,5 +61,6 @@
   "thresholds": "Ngā paepae",
   "thresholdsTitle": "Kua pūmau ngā paepae mō tēnei wā.",
   "thresholdsInUse": "Neke atu i ngā kōwae {perHeading} mō ia upoko i tētahi pakitara kuputuhi; {longPage}, neke atu rānei ngā kōwae i tētahi whārangi roa; i raro i te {thinWords} kupu i tētahi whārangi angiangi.",
-  "thresholdsBody": "Ka taea te whakarite mō ia pae ā muri ake."
+  "thresholdsBody": "Ka taea te whakarite mō ia pae ā muri ake.",
+  "noWeeks": "Kāore he wāhanga kua whakaingoatia hei wiki."
 }

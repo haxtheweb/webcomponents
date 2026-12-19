@@ -20,7 +20,7 @@
         "description": "Dai al tag un colore con significato. Lascia vuoto per un tag neutro.",
         "options": {
           "": "Neutro",
-          "brand": "Brand",
+          "brand": "Marchio",
           "success": "Successo",
           "warning": "Attenzione",
           "danger": "Pericolo"
@@ -65,7 +65,7 @@
           "teal": "Verde acqua",
           "green": "Verde",
           "light-green": "Verde chiaro",
-          "lime": "Lime",
+          "lime": "Verde lime",
           "yellow": "Giallo",
           "amber": "Ambra",
           "orange": "Arancione",

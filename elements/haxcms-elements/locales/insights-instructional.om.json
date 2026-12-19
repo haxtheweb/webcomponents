@@ -61,5 +61,6 @@
   "thresholds": "Daangaalee",
   "thresholdsTitle": "Daangaaleen amma dhaabbataa dha.",
   "thresholdsInUse": "Dallaan barruu mata duree tokkoof keeyyatoota {perHeading} ol qaba; fuulli dheeraan keeyyatoota {longPage} ykn isaa ol qaba; fuulli qal'aan jechoota {thinWords} gadi qaba.",
-  "thresholdsBody": "Marsariitii tokkoon tokkoon isaatiif ni jijjiiramu."
+  "thresholdsBody": "Marsariitii tokkoon tokkoon isaatiif ni jijjiiramu.",
+  "noWeeks": "Kutaan akka torbeetti moggaafame hin jiru."
 }

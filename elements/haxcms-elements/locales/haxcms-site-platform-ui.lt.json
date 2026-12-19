@@ -60,5 +60,6 @@
   "changed": "pakeista",
   "featureOff": "{label} išjungta",
   "featureOn": "{label} įjungta",
-  "featuresOnCount": "Įjungta {on} iš {total}"
+  "featuresOnCount": "Įjungta {on} iš {total}",
+  "cancel": "Atšaukti"
 }

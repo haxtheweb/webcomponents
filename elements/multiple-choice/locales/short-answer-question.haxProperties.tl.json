@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Magsimulang nakatiklop",
         "description": "Kapag natitiklop, magsimula bilang saradong hilera na nagpapakita lamang ng tanong at ng katayuan nito."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Itago ang mga sagot sa pahina",
+        "description": "Pang-praktis lamang. Sine-save ang bawat sagot bilang hash para wala ito sa source ng pahina. Maaari pa ring hulaan ng mga mag-aaral ang mga sagot mula sa maliit na hanay, kaya huwag itong gamitin kailanman para sa gawaing may grado. Lumalabas bilang mga tuldok sa editor ang mga naka-save na sagot; mag-type ng bagong sagot para palitan ang isa."
       }
     ]
   }

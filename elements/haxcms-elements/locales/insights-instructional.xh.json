@@ -61,5 +61,6 @@
   "thresholds": "Imida",
   "thresholdsTitle": "Imida imisiwe okwangoku.",
   "thresholdsInUse": "Udonga lombhalo lunemihlathi engaphezu kwe-{perHeading} kwintloko nganye; iphepha elide linemihlathi engu-{longPage} nangaphezulu; iphepha elibhityileyo linamagama angaphantsi kwe-{thinWords}.",
-  "thresholdsBody": "Iya kulungiseka kwisiza ngasinye."
+  "thresholdsBody": "Iya kulungiseka kwisiza ngasinye.",
+  "noWeeks": "Akukho macandelo athiywe njengeeveki."
 }

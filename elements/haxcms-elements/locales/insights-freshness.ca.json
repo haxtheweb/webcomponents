@@ -80,8 +80,12 @@
   "historyFailedOne": "No s'ha pogut llegir l'historial d'1 pàgina.",
   "viewRevisions": "Mostra les revisions",
   "viewRevisionsOf": "Mostra les revisions de {title}",
+  "pageHistory": "Historial de la pàgina",
+  "pageHistoryOf": "Historial de la pàgina: {title}",
   "morePages": "+{n} més",
   "remindersTitle": "Recordatoris",
   "remindersText": "Recordatoris per a pàgines que no s'han tocat en {days} dies.",
-  "remindersTextYear": "Recordatoris per a pàgines que no s'han tocat en un any."
+  "remindersTextYear": "Recordatoris per a pàgines que no s'han tocat en un any.",
+  "timelineDatesHint": "A partir de quan es va crear i modificar per última vegada cada pàgina",
+  "noDatedChanges": "Encara no hi ha canvis amb data"
 }

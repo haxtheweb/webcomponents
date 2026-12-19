@@ -100,5 +100,6 @@
   "problemsCaption": "Vanjske veze koje zahtijevaju pažnju",
   "result": "Rezultat",
   "noProblems": "Svaka provjerena vanjska veza je odgovorila.",
-  "noOutsideToCheck": "Nema vanjskih veza za provjeru."
+  "noOutsideToCheck": "Nema vanjskih veza za provjeru.",
+  "linkFindingsHint": "Iz linkova na svakoj stranici i adresa stranica sajta"
 }

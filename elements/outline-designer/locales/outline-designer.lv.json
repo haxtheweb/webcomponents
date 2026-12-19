@@ -107,6 +107,8 @@
   "lockedPage": "Bloķēta: {title}",
   "markedPage": "{title} tiks dzēsta pēc saglabāšanas",
   "markedPages": "Pēc saglabāšanas tiks dzēstas lapas: {count}",
+  "markedPageKeepsSubpage": "{title} tiks dzēsta saglabājot. Tās apakšlapa paliek un pārvietojas līmeni augstāk",
+  "markedPageKeepsSubpages": "{title} tiks dzēsta saglabājot. Tās {count} apakšlapas paliek un pārvietojas līmeni augstāk",
   "moveCancelled": "Pārvietošana atcelta",
   "movePage": "Pārvietot {title}",
   "movedDown": "{title} pārvietota uz leju",

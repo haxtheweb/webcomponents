@@ -27,5 +27,10 @@
   "themePreview": "Tema Önizlemesi",
   "save": "Kaydet",
   "accentNone": "Yok",
-  "changed": "değişti"
+  "changed": "değişti",
+  "themeSettings": "{name} ayarları",
+  "themeSettingsUnnamed": "Tema ayarları",
+  "themeSettingsDescription": "Bu temanın sunduğu seçenekler. Her tema kendi seçeneklerini saklar; bu yüzden tema değiştirip geri döndüğünüzde korunurlar.",
+  "themeSettingsNotSaved": "Tema ayarları kaydedilmedi: {message}",
+  "paletteColorsDescription": "Temanın tamamının kullandığı renkler"
 }

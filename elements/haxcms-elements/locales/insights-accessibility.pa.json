@@ -102,5 +102,10 @@
   "saveDescriptions": "ਵੇਰਵੇ ਸੰਭਾਲੋ",
   "noDescriptions": "ਇਹਨਾਂ ਪੰਨਿਆਂ 'ਤੇ ਕੋਈ ਐਨੀਮੇਟਿਡ GIF ਜਾਂ ਲੰਬੇ ਵੇਰਵੇ ਨਹੀਂ।",
   "descMissing": "ਗੁੰਮ",
-  "descSet": "ਸੈੱਟ"
+  "descSet": "ਸੈੱਟ",
+  "wcag22Title": "WCAG 2.2 AA ਜਾਂਚਾਂ",
+  "wcagChecksHint": "ਸੰਭਾਲੇ ਪੰਨਿਆਂ ਅਤੇ ਸਾਈਟ ਸੈਟਿੰਗਾਂ ਦੀਆਂ ਜਾਂਚਾਂ",
+  "wcag22Caption": "WCAG 2.2 AA ਸਫਲਤਾ ਮਾਪਦੰਡ",
+  "fileMissing": "ਫ਼ਾਈਲ ਗੁੰਮ ਹੈ",
+  "fileMissingReason": "ਇਸ ਪਤੇ ਉੱਤੇ ਚਿੱਤਰ ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲੀ। ਇਸਨੂੰ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਪੰਨੇ ਉੱਤੇ ਪਤਾ ਠੀਕ ਕਰੋ।"
 }

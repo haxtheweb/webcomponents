@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "作者邮箱",
   "inPlaceFieldAuthorSocialLink": "社交链接",
   "inPlaceFieldAuthorSocialLink2": "第二个社交链接",
-  "inPlaceFieldPageTags": "页面标签"
+  "inPlaceFieldPageTags": "页面标签",
+  "revisionRestoredLatest": "恢复好了。现在伊是最新版本；拨伊替换脱个留辣页面历史里。",
+  "pageLocked": "页面锁牢了",
+  "pageUnlocked": "页面解锁了",
+  "pagePublished": "页面发布了",
+  "pageUnpublished": "页面撤回发布了",
+  "pageHiddenInMenu": "页面从菜单里隐藏了",
+  "pageShownInMenu": "页面辣菜单里显示了",
+  "pageDetailsSaved": "页面详情保存好了",
+  "siteDetailsSaved": "网站详情保存好了",
+  "discardKeptEdits": "放弃编辑",
+  "keepKeptEdits": "保留",
+  "discardKeptEditsTitle": "放弃呒没保存个编辑？",
+  "discardKeptEditsMessage": "搿只浏览器为 {title} 留牢个编辑会删脱。保存好个页面保持原样。",
+  "keptEditsDiscarded": "{title} 呒没保存个编辑放弃了",
+  "pageNotSaved": "搿只页面呒没保存：服务器保存勿牢。侬个编辑留辣搿只浏览器里。",
+  "pageNotSavedReason": "搿只页面呒没保存：{reason} 侬个编辑留辣搿只浏览器里。"
 }

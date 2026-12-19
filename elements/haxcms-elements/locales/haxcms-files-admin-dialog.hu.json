@@ -151,5 +151,11 @@
   "sortName": "Név",
   "sortNewest": "Legújabb elöl",
   "sortOldest": "Legrégebbi elöl",
-  "uploading": "Feltöltés…"
+  "uploading": "Feltöltés…",
+  "renameFileTitle": "Fájl átnevezése",
+  "uploadTypesAccepted": "Ez a webhely ezeket fogadja: {types}.",
+  "uploadTypesSetting": "Az elfogadott fájltípusok a Rendszerbeállítások, Média, Elfogadott fájlformátumok alatt állíthatók be.",
+  "scaleSkippedOne": "Semmi sem lett átméretezve: a kép már {size} vagy kisebb",
+  "scaleSkippedMany": "Semmi sem lett átméretezve: {count} kép már {size} vagy kisebb",
+  "scaleSkippedSome": "{count} már {size} vagy kisebb, változatlanul maradt"
 }

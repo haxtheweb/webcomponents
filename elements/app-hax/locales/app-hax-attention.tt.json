@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Бер атнага яшерелде",
   "dismissed": "Ябылды",
   "undo": "Кире кайтару",
-  "open": "Ачу"
+  "open": "Ачу",
+  "jobSiteDownload": "Сайт йөкләп алына",
+  "jobStepCollect": "Сайт әзерләнә",
+  "jobStepZip": "Сайт архивлана",
+  "jobSiteDownloadReady": "{name} әзер",
+  "jobDownloadIt": "Йөкләп алу",
+  "jobSiteDownloadFailed": "Сайтны йөкләп алу туктады",
+  "jobProgress": "{title}: барыш",
+  "nothingShownHidden": "Игътибарыгызны таләп иткән нәрсә юк ({count} яшерелгән)",
+  "onlyNews": "Игътибарыгызны таләп иткән нәрсә юк. Яңалыкларда яңа: {count}"
 }

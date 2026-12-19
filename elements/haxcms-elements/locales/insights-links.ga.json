@@ -100,5 +100,6 @@
   "problemsCaption": "Naisc sheachtracha a dteastaíonn aird uathu",
   "result": "Toradh",
   "noProblems": "D'fhreagair gach nasc seachtrach a seiceáladh.",
-  "noOutsideToCheck": "Níl aon naisc sheachtracha le seiceáil."
+  "noOutsideToCheck": "Níl aon naisc sheachtracha le seiceáil.",
+  "linkFindingsHint": "Ó na naisc ar gach leathanach agus ó sheoltaí leathanaigh an tsuímh"
 }

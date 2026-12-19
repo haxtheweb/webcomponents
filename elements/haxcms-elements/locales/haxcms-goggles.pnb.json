@@ -213,5 +213,8 @@
   "downloadReplay": "ری پلے ڈاؤن لوڈ کرو",
   "swappedCount": "پلیس ہولڈراں نال بدلیاں نجی فائلاں: {count}",
   "pathLabel": "پاتھ",
-  "githubAccount": "رپورٹاں GitHub اُتے جاندیاں نیں؛ تہانوں GitHub کھاتے دی لوڑ اے۔"
+  "githubAccount": "رپورٹاں GitHub اُتے جاندیاں نیں؛ تہانوں GitHub کھاتے دی لوڑ اے۔",
+  "suggestTemplate": "ایہنوں ٹیمپلیٹ بݨاؤ",
+  "whatTemplateFor": "ایہہ کس لئی اے، تے کوئی ایہنوں کدوں ورتے گا؟",
+  "templateMarkupNote": "issue وچ ایس حصے دا HTML ہوندا اے، تاں جو ایہہ اجیہا ٹیمپلیٹ بݨ سکے جو ہر کوئی پا سکے۔ کوئی وی نجی شے نہ پاؤ۔"
 }

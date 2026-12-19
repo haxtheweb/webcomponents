@@ -35,6 +35,8 @@
   "morePages": "+{count} gehiago",
   "onePageHome": "Hasiera orri huts bakarra, zure edukirako prest",
   "pagesCount": "{count} orri",
+  "blocksCount": "{count} bloke",
+  "blockCount": "Bloke 1",
   "pagesLabel": "Hasierako orriak",
   "palettes": "{count} kolore-paleta",
   "previewTheme": "Aurreikusi gai hau",

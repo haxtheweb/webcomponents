@@ -1,0 +1,16 @@
+{
+  "map": "Karte",
+  "download": "Kartendatei herunterladen",
+  "downloadEarth": "Für Google Earth herunterladen",
+  "noSource": "Es wurde keine Kartendatei festgelegt.",
+  "previewSoon": "Die interaktive Karte ist hier noch nicht verfügbar. Lade die Datei herunter, um sie in einer Karten-App zu öffnen.",
+  "loading": "Kartendatei wird gelesen…",
+  "unreadable": "Diese Kartendatei konnte hier nicht gelesen werden. Lade sie herunter, um sie in einer Karten-App zu öffnen.",
+  "places": "Orte auf dieser Karte",
+  "noPlaces": "Diese Kartendatei enthält keine Orte zum Auflisten.",
+  "point": "Punkt",
+  "path": "Pfad",
+  "area": "Fläche",
+  "earthOnly": "Diese Datei enthält auch Inhalte, die nur Google Earth anzeigen kann, etwa Touren, 3D-Modelle oder Zeitanimationen. Lade sie herunter, um alles zu sehen.",
+  "latLon": "{lat}, {lon}"
+}

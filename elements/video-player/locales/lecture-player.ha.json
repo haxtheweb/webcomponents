@@ -1,5 +1,10 @@
 {
   "missingTitle": "Babu take",
   "closeLecturePlayer": "Rufe mai kunna lacca",
-  "openLecturePlayer": "Buɗe mai kunna lacca"
+  "openLecturePlayer": "Buɗe mai kunna lacca",
+  "smallVideoSize": "Ƙaramin girman bidiyo",
+  "normalVideoSize": "Girman bidiyo na al'ada",
+  "largeVideoSize": "Babban girman bidiyo",
+  "previousSlide": "Faifan baya",
+  "nextSlide": "Faifan gaba"
 }

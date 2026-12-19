@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Ponte las gafas con Traducir, haz clic en las palabras que están mal en tu idioma y escribe las correctas. Enviar abre una incidencia de GitHub ya rellenada.",
   "installAll": "Instalar HAX: todas las formas de obtenerlo",
   "installAllAbout": "El navegador, la HAX CLI, Node.js, PHP, la aplicación de escritorio o una instrucción para tu agente.",
-  "networkBar": "Barra de red de HAX"
+  "networkBar": "Barra de red de HAX",
+  "gogglesSuggestTemplate": "Comunidad: Sugerir una plantilla",
+  "gogglesSuggestTemplateAbout": "Ponte las gafas con Marcar, haz clic en la pieza que quieras reutilizar y di para qué sirve. Al enviar se abre un issue de GitHub con su HTML y una captura de pantalla, para que pueda convertirse en una plantilla que cualquiera pueda insertar."
 }

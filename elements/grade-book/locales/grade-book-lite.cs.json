@@ -1,7 +1,7 @@
 {
   "downloadingPdfPleaseWait": "Stahování PDF, čekejte prosím...",
   "downloadPdf": "Stáhnout PDF",
-  "csvURL": "CSV URL",
+  "csvURL": "URL adresa CSV",
   "points": "Body",
   "criteria": "Kritéria",
   "description": "Popis",
@@ -64,5 +64,9 @@
   "rosterCaption": "Studenti: {students} · Úkoly: {assignments}",
   "gridInstructions": "Šipky se pohybují mezi známkami, Enter otevře hodnocení",
   "totalScore": "Celkové skóre",
-  "lockTotalScore": "Zamknout celkové skóre"
+  "lockTotalScore": "Zamknout celkové skóre",
+  "tagPicked": "Vybráno: {tag}. Pro přidání vyberte buňku hodnoticí tabulky nebo v jejím poli stiskněte Enter.",
+  "tagPlaced": "{tag} přidáno do {cell}.",
+  "tagUnpicked": "{tag} odloženo.",
+  "tagsHelp": "Přetáhněte štítek na buňku hodnoticí tabulky, nebo vyberte štítek a pak buňku."
 }

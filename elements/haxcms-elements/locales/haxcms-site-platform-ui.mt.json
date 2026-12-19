@@ -60,5 +60,6 @@
   "changed": "mibdul",
   "featureOff": "{label} mitfi",
   "featureOn": "{label} mixgħul",
-  "featuresOnCount": "{on} minn {total} mixgħula"
+  "featuresOnCount": "{on} minn {total} mixgħula",
+  "cancel": "Ikkanċella"
 }

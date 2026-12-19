@@ -1,5 +1,6 @@
 {
   "heading": "Gune honek erabil ditzakeen zerbitzuak",
+  "headingBrowser": "HAXek nabigatzaile honetan erabil ditzakeen zerbitzuak",
   "allowPrefix": "Baimendu",
   "stateAllow": "Baimenduta",
   "stateDeny": "Baimendu gabe",
@@ -7,6 +8,7 @@
   "withdrawAll": "Kendu aukera guztiak",
   "changedAllow": "Gordeta: {service} baimenduta dago.",
   "changedDeny": "Gordeta: {service} ez dago baimenduta.",
+  "changedAsk": "Gordeta: {service} zerbitzuak lehenik galdetuko du.",
   "withdrawn": "Aukera guztiak kendu dira. Zerbitzu bakoitzak berriro galdetuko du.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

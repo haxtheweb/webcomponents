@@ -60,5 +60,6 @@
   "changed": "змінено",
   "featureOff": "{label} вимкнено",
   "featureOn": "{label} увімкнено",
-  "featuresOnCount": "Увімкнено {on} з {total}"
+  "featuresOnCount": "Увімкнено {on} з {total}",
+  "cancel": "Скасувати"
 }

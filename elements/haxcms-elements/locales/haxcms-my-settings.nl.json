@@ -11,5 +11,9 @@
   "withdrawDetail": "Elke dienst vraagt weer eerst: video's, kaarten en andere insluitingen vragen het opnieuw voordat ze laden.",
   "withdrawAll": "Alle keuzes intrekken",
   "privacyWithdrawn": "Privacykeuzes ingetrokken. Elke dienst vraagt het opnieuw.",
-  "settingsCleared": "Opgeslagen instellingen gewist. HAX is terug zoals het begint in deze browser."
+  "settingsCleared": "Opgeslagen instellingen gewist. HAX is terug zoals het begint in deze browser.",
+  "discardCharacterTitle": "Wijzigingen aan je personage verwerpen?",
+  "discardCharacterMessage": "Je personage heeft wijzigingen die niet zijn opgeslagen. Als je nu sluit, blijft het zoals het was.",
+  "discardChanges": "Wijzigingen verwerpen",
+  "keepEditing": "Verder bewerken"
 }

@@ -27,5 +27,10 @@
   "themePreview": "테마 미리보기",
   "save": "저장",
   "accentNone": "없음",
-  "changed": "변경됨"
+  "changed": "변경됨",
+  "themeSettings": "{name} 설정",
+  "themeSettingsUnnamed": "테마 설정",
+  "themeSettingsDescription": "이 테마가 제공하는 옵션입니다. 테마마다 따로 보관되므로 테마를 바꿨다가 돌아와도 유지됩니다.",
+  "themeSettingsNotSaved": "테마 설정을 저장하지 못했습니다: {message}",
+  "paletteColorsDescription": "테마 전체에서 사용하는 색상"
 }

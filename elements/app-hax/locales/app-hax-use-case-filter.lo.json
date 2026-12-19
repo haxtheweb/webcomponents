@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "ນຳເຂົ້າເນື້ອຫາຈາກເວັບໄຊ HAXcms ທີ່ມີຢູ່",
   "haxcmsImportTooltip": "ນຳເຂົ້າ HAXcms",
   "haxcmsImportPrompt": "URL ຂອງເວັບໄຊ HAXcms",
+  "haxcmsZipImportTitle": "ເວັບໄຊ HAXcms",
+  "haxcmsZipImportDescription": "ນຳເຂົ້າເວັບໄຊທີ່ດາວໂຫຼດຈາກ HAX (ໄຟລ໌ .zip ທີ່ມີ site.json) ໄປເປັນເວັບໄຊ HAX ໃໝ່, ພ້ອມທີມ, ໄຟລ໌ ແລະ ການຕັ້ງຄ່າ",
+  "haxcmsZipImportTooltip": "ນຳເຂົ້າ zip ເວັບໄຊ HAXcms",
+  "siteZipImportOff": "ເຊີບເວີນີ້ບໍ່ຮັບໄຟລ໌ zip ຂອງເວັບໄຊ. ຜູ້ດູແລສາມາດເປີດການນຳເຂົ້າ zip ໄດ້.",
   "notionImportDescription": "ນຳເຂົ້າ repo git ທີ່ສົ່ງອອກຈາກ Notion",
   "notionImportTooltip": "ນຳເຂົ້າ Notion",
   "notionImportPrompt": "URL ຂອງ repo git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "ການສົນທະນາ",
   "importKindQuiz": "ແບບທົດສອບ",
   "importKindLink": "ລິ້ງ",
-  "importKindFiles": "ໄຟລ໌"
+  "importKindFiles": "ໄຟລ໌",
+  "clearSearch": "ລຶບການຊອກຫາ",
+  "showAllKits": "ສະແດງຊຸດທັງໝົດ",
+  "archivedSitesHeading": "ເວັບໄຊທີ່ເກັບໄວ້",
+  "homePageTitle": "ໜ້າຫຼັກ",
+  "homePageContent": "ແກ້ໄຂໜ້ານີ້ເພື່ອເລີ່ມຕົ້ນເວັບໄຊ HAX ຂອງທ່ານ!",
+  "blankSiteDescriptionTheme": "ທີມ Clean One ແລະ ໜ້າຫຼັກເປົ່າໜຶ່ງໜ້າ"
 }

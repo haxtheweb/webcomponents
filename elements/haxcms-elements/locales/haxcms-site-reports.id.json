@@ -16,5 +16,8 @@
   "minutesAgo": "{n} menit yang lalu",
   "scanFailed": "Pemindaian tidak selesai.",
   "tryAgain": "Coba lagi",
-  "noScreen": "Layar ini belum tersedia."
+  "noScreen": "Layar ini belum tersedia.",
+  "scannedKept": "Memindai {pages} halaman di browser Anda {when}. Laporan ini tidak disimpan; kartu situs Anda menyimpan pemeriksaan halamannya.",
+  "scannedOneKept": "Memindai 1 halaman di browser Anda {when}. Laporan ini tidak disimpan; kartu situs Anda menyimpan pemeriksaan halamannya.",
+  "pageCheckTotals": "Pemeriksaan halaman dari halaman-halaman ini, yang dihitung kartu situs Anda: {fix} untuk diperbaiki, {check} untuk ditinjau"
 }

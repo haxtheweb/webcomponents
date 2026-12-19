@@ -31,7 +31,7 @@
           "edit": "Allichay",
           "pirate": "Pirata",
           "apple": "Mansana",
-          "banana": "Banana",
+          "banana": "Plátano",
           "orange": "Naranja",
           "pineapple": "Piña",
           "strawberry": "Frutilla",
@@ -130,7 +130,7 @@
           "ghost": "Phantasma",
           "pumpkin": "Zapallo",
           "zombie": "Zombi",
-          "santa": "Santa",
+          "santa": "Papa Noel",
           "elf": "Elfo",
           "reindeer": "Reno",
           "snowman": "Rit'i runa",
@@ -201,7 +201,7 @@
           "hockey-stick": "Hockey k'aspi",
           "sword": "Espada",
           "flag": "Bandera",
-          "milkshake": "Milkshake",
+          "milkshake": "Malteada",
           "phone": "Telefono",
           "trophy": "Trofeo",
           "basketball": "Basquet pelota",
@@ -336,7 +336,7 @@
         "options": {
           "none": "Mana ima",
           "skates": "Patines",
-          "skateboard": "Skateboard",
+          "skateboard": "Patineta",
           "hoverboard": "Phawaq tabla"
         }
       },

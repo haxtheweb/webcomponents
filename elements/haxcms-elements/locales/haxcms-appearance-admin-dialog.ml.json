@@ -27,5 +27,10 @@
   "themePreview": "തീം പ്രിവ്യൂ",
   "save": "സംരക്ഷിക്കുക",
   "accentNone": "ഒന്നുമില്ല",
-  "changed": "മാറ്റി"
+  "changed": "മാറ്റി",
+  "themeSettings": "{name} ക്രമീകരണങ്ങൾ",
+  "themeSettingsUnnamed": "തീം ക്രമീകരണങ്ങൾ",
+  "themeSettingsDescription": "ഈ തീം നൽകുന്ന ഓപ്ഷനുകൾ. ഓരോ തീമും സ്വന്തം ഓപ്ഷനുകൾ സൂക്ഷിക്കുന്നു, അതിനാൽ തീം മാറ്റി തിരികെ വന്നാലും അവ നിലനിൽക്കും.",
+  "themeSettingsNotSaved": "തീം ക്രമീകരണങ്ങൾ സംരക്ഷിച്ചില്ല: {message}",
+  "paletteColorsDescription": "തീം മുഴുവൻ ഉപയോഗിക്കുന്ന നിറങ്ങൾ"
 }

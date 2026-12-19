@@ -35,6 +35,8 @@
   "morePages": "+{count} aswan",
   "onePageHome": "Huk ch'usaq Qallariy panqa, imaykikunapaq listo",
   "pagesCount": "{count} panqakuna",
+  "blocksCount": "{count} bloquekuna",
+  "blockCount": "1 bloque",
   "pagesLabel": "Qallariy panqakuna",
   "palettes": "{count} llimp'i huñukuna",
   "previewTheme": "Kay rikch'ayta ñawpaqta qhaway",

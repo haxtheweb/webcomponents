@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Datgloi nodweddion cudd",
   "showTerribleThemes": "Dangos themâu ofnadwy",
   "showHiddenTemplates": "Dangos templedi cudd",
+  "cheatCodes": "Codau twyllo (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Datgloi pethau ychwanegol gwirion. Neu teipiwch i fyny i fyny i lawr i lawr chwith de chwith de B A unrhyw le, hyd yn oed gyda'r chwilio ar agor.",
+  "cheatCodesUnlocked": "🎮 Codau twyllo wedi'u datgloi! Edrychwch yn y chwilio a'r gorchmynion am raglenni newydd.",
+  "failedToUnlockCheatCodes": "🎮 Methwyd datgloi'r codau twyllo",
   "goToSite": "Mynd i'r wefan",
   "systemSettings": "Gosodiadau'r System",
   "gettingStartedTour": "Taith dechrau arni",
@@ -174,5 +178,15 @@
   "you": "Chi",
   "yours": "Eich sefydliad",
   "pluginsPanel": "Ategion",
-  "suppliersPanel": "Cyflenwyr"
+  "suppliersPanel": "Cyflenwyr",
+  "gogglesSuggestTemplate": "Cymuned: Awgrymu templed",
+  "gogglesSuggestTemplateAbout": "Gwisgwch y gogls gyda Flag, cliciwch y darn yr hoffech ei ailddefnyddio a dywedwch beth yw ei bwrpas. Mae Cyflwyno'n agor issue GitHub gyda'i HTML a sgrinlun, fel y gall ddod yn dempled y gall unrhyw un ei fewnosod.",
+  "activeTheme": "Gweithredol",
+  "selectedTheme": "Wedi'i ddewis",
+  "activeAndSelected": "Gweithredol nawr ac wedi'i ddewis",
+  "activeNow": "Gweithredol nawr",
+  "selectedOnSave": "Wedi'i ddewis, yn dod i rym pan fyddwch yn cadw",
+  "nothingAtAddressBefore": "Does dim gwefan na thudalen yn",
+  "nothingAtAddressAfter": ". Efallai iddo gael ei gamdeipio, neu fod y wefan wedi'i harchifo. Mae eich gwefannau isod.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

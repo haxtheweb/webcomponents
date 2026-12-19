@@ -25,6 +25,7 @@
   "showing": "{from}–{to} з {total}",
   "perPage": "На старонку",
   "selectRow": "Выбраць радок {n}",
+  "rowNumber": "радок {n}",
   "selectAll": "Выбраць усё на гэтай старонцы",
   "selectedCount": "Выбрана: {n}",
   "format": "Фармат",

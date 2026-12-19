@@ -137,7 +137,7 @@
   "kindAudio": "Awdjo",
   "kindFile": "Fajl",
   "kindImage": "Immaġni",
-  "kindVideo": "Video",
+  "kindVideo": "Vidjo",
   "noneSelectedToInspect": "Agħżel fajl biex tara d-dettalji tiegħu. L-azzjonijiet jinsabu fil-bar ta' taħt.",
   "openFile": "Iftaħ {name}",
   "openFileInNewTab": "Iftaħ il-fajl",
@@ -151,5 +151,11 @@
   "sortName": "Isem",
   "sortNewest": "L-aktar ġodda l-ewwel",
   "sortOldest": "L-eqdem l-ewwel",
-  "uploading": "Qed jittella'…"
+  "uploading": "Qed jittella'…",
+  "renameFileTitle": "Ibdel l-isem tal-fajl",
+  "uploadTypesAccepted": "Dan is-sit jaċċetta: {types}.",
+  "uploadTypesSetting": "It-tipi ta' fajls aċċettati jiġu ssettjati f'Settings tas-Sistema, Midja, Formati ta' fajls aċċettati.",
+  "scaleSkippedOne": "Xejn ma ġie skalat: l-istampa diġà hija {size} jew iżgħar",
+  "scaleSkippedMany": "Xejn ma ġie skalat: {count} stampi diġà huma {size} jew iżgħar",
+  "scaleSkippedSome": "{count} diġà {size} jew iżgħar, tħallew kif kienu"
 }

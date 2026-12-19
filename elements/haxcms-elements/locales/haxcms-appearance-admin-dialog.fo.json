@@ -27,5 +27,10 @@
   "themePreview": "Forsýning av tema",
   "save": "Goym",
   "accentNone": "Einki",
-  "changed": "broytt"
+  "changed": "broytt",
+  "themeSettings": "{name} stillingar",
+  "themeSettingsUnnamed": "Temastillingar",
+  "themeSettingsDescription": "Valmøguleikar, sum hetta temað býður. Hvørt tema goymir sínar egnu, so at skifta tema og aftur varðveitir tær.",
+  "themeSettingsNotSaved": "Temastillingar vórðu ikki goymdar: {message}",
+  "paletteColorsDescription": "Litirnir, sum alt temað brúkar"
 }

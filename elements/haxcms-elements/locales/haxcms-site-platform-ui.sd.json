@@ -60,5 +60,6 @@
   "changed": "بدليل",
   "featureOff": "{label} بند",
   "featureOn": "{label} چالو",
-  "featuresOnCount": "{total} مان {on} چالو"
+  "featuresOnCount": "{total} مان {on} چالو",
+  "cancel": "منسوخ ڪريو"
 }

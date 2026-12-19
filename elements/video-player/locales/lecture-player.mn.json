@@ -1,5 +1,10 @@
 {
   "missingTitle": "Гарчиг байхгүй",
   "closeLecturePlayer": "Лекц тоглуулагчийг хаах",
-  "openLecturePlayer": "Лекц тоглуулагчийг нээх"
+  "openLecturePlayer": "Лекц тоглуулагчийг нээх",
+  "smallVideoSize": "Жижиг видео хэмжээ",
+  "normalVideoSize": "Энгийн видео хэмжээ",
+  "largeVideoSize": "Том видео хэмжээ",
+  "previousSlide": "Өмнөх слайд",
+  "nextSlide": "Дараагийн слайд"
 }

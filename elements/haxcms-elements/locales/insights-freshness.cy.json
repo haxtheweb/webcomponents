@@ -80,8 +80,12 @@
   "historyFailedOne": "Doedd dim modd darllen hanes 1 dudalen.",
   "viewRevisions": "Gweld diwygiadau",
   "viewRevisionsOf": "Gweld diwygiadau {title}",
+  "pageHistory": "Hanes y dudalen",
+  "pageHistoryOf": "Hanes y dudalen: {title}",
   "morePages": "+{n} arall",
   "remindersTitle": "Nodiadau atgoffa",
   "remindersText": "Nodiadau atgoffa ar gyfer tudalennau heb eu cyffwrdd ers {days} diwrnod.",
-  "remindersTextYear": "Nodiadau atgoffa ar gyfer tudalennau heb eu cyffwrdd ers blwyddyn."
+  "remindersTextYear": "Nodiadau atgoffa ar gyfer tudalennau heb eu cyffwrdd ers blwyddyn.",
+  "timelineDatesHint": "O pryd y gwnaed pob tudalen a phryd y'i newidiwyd ddiwethaf",
+  "noDatedChanges": "Dim newidiadau wedi'u dyddio eto"
 }

@@ -34,5 +34,6 @@
   "complete": "Valmis",
   "editorTools": "Editorin työkalut",
   "showTracked": "Näytä, mitä seurataan",
-  "showTrackedDetail": "Merkitsee jokaisen sivun lohkon: mikä lasketaan edistymiseen, mikä lähettää tietoja ja mitä kukaan ei ole ilmoittanut. Vain tätä sivustoa muokkaamaan pystyvät näkevät tämän."
+  "showTrackedDetail": "Merkitsee jokaisen sivun lohkon: mikä lasketaan edistymiseen, mikä lähettää tietoja ja mitä kukaan ei ole ilmoittanut. Vain tätä sivustoa muokkaamaan pystyvät näkevät tämän.",
+  "savedOnThisDeviceOnly": "Tallennettu vain tälle laitteelle. Kukaan muu ei näe sitä, ellei tämä sivusto lähetä sitä oppimistietovarastoon."
 }

@@ -16,5 +16,8 @@
   "minutesAgo": "fyri {n} min. síðan",
   "scanFailed": "Skanningin gjørdist ikki liðug.",
   "tryAgain": "Royn aftur",
-  "noScreen": "Henda síðan er ikki tøk enn."
+  "noScreen": "Henda síðan er ikki tøk enn.",
+  "scannedKept": "Kannaði {pages} síður í tínum kaga {when}. Henda frágreiðingin verður ikki goymd; heimasíðukortið hjá tær varðveitir síðukanningina.",
+  "scannedOneKept": "Kannaði 1 síðu í tínum kaga {when}. Henda frágreiðingin verður ikki goymd; heimasíðukortið hjá tær varðveitir síðukanningina.",
+  "pageCheckTotals": "Síðukanning av hesum síðum, sum heimasíðukortið hjá tær telur: {fix} at rætta, {check} at endurskoða"
 }

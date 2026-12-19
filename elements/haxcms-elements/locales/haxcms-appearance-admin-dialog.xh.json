@@ -27,5 +27,10 @@
   "themePreview": "Umbono woMxholo",
   "save": "Gcina",
   "accentNone": "Akukho",
-  "changed": "kutshintshiwe"
+  "changed": "kutshintshiwe",
+  "themeSettings": "Iisetingi ze-{name}",
+  "themeSettingsUnnamed": "Iisetingi zomxholo",
+  "themeSettingsDescription": "Ukhetho olunikwa ngulo mxholo. Umxholo ngamnye ugcina olwawo, ngoko ukutshintsha imixholo uze ubuye kuyalugcina.",
+  "themeSettingsNotSaved": "Iisetingi zomxholo azigcinwanga: {message}",
+  "paletteColorsDescription": "Imibala esetyenziswa ngumxholo wonke"
 }

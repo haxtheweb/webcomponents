@@ -15,7 +15,7 @@
   "readAsText": "Прочитане на демонстрацията като текст",
   "copy": "Копиране",
   "copyHtml": "HTML",
-  "copyImport": "JS import",
+  "copyImport": "JS импорт",
   "copyNpm": "npm install",
   "copyCdn": "CDN скрипт",
   "copySchema": "Копиране на JSON на схемата",

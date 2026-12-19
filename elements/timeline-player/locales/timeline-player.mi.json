@@ -13,5 +13,7 @@
   "detail": "Taipitopito rārangi wā",
   "eventOf": "Takahanga {n} o {total}",
   "noEvents": "Tāpiria he rārangi takahanga, he rā tō ia takahanga i tētahi huānga time me tētahi upoko.",
-  "bce": "i mua i a Karaiti"
+  "bce": "i mua i a Karaiti",
+  "enlargeImage": "Whakanui atahanga",
+  "close": "Kati"
 }

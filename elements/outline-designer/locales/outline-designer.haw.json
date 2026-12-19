@@ -107,6 +107,8 @@
   "lockedPage": "Ua laka ʻia ʻo {title}",
   "markedPage": "E holoi ʻia ʻo {title} ke mālama ʻia",
   "markedPages": "E holoi ʻia {count} ʻaoʻao ke mālama ʻia",
+  "markedPageKeepsSubpage": "E holoi ʻia ʻo {title} ke mālama ʻia. Noho kona ʻaoʻao lalo a neʻe i luna i hoʻokahi pae",
+  "markedPageKeepsSubpages": "E holoi ʻia ʻo {title} ke mālama ʻia. Noho kona {count} ʻaoʻao lalo a neʻe i luna i hoʻokahi pae",
   "moveCancelled": "Ua hoʻopau ʻia ka hoʻoneʻe",
   "movePage": "Hoʻoneʻe iā {title}",
   "movedDown": "Ua hoʻoneʻe ʻia ʻo {title} i lalo",

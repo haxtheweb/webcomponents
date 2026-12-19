@@ -55,6 +55,8 @@
   "actions": "Aðgerðir",
   "viewRevisions": "Skoða útgáfur",
   "viewPageRevisions": "Skoða útgáfur síðu",
+  "pageHistory": "Saga síðu",
+  "pageHistoryOf": "Saga síðu: {title}",
   "contentPagination": "Síðuskipting efnis",
   "replaceSummary": "Uppfærði {pageCount} {pageUnit} með {replacementCount} {replacementUnit}.",
   "pageUnit": "síðu",
@@ -151,5 +153,7 @@
   "unpublish": "Fela",
   "unpublishedPages": "{count} síður faldar.",
   "unpublishing": "Felur {done} af {count}…",
-  "viewRevisionsOf": "Skoða útgáfur af {title}"
+  "viewRevisionsOf": "Skoða útgáfur af {title}",
+  "deleteOneToTrash": "„{title}“ fer í ruslið. Þú getur endurheimt hana úr Vefstillingar, Efni, Rusl í 30 daga.",
+  "deleteManyToTrash": "{count} valdar síður fara í ruslið. Þú getur endurheimt þær úr Vefstillingar, Efni, Rusl í 30 daga."
 }

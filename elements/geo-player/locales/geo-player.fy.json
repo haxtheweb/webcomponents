@@ -1,0 +1,16 @@
+{
+  "map": "Kaart",
+  "download": "Kaartbestân downloade",
+  "downloadEarth": "Downloade foar Google Earth",
+  "noSource": "Der is gjin kaartbestân ynsteld.",
+  "previewSoon": "De ynteraktive kaart is hjir noch net beskikber. Download it bestân om it yn in kaartapp te iepenjen.",
+  "loading": "Kaartbestân lêze…",
+  "unreadable": "Dit kaartbestân koe hjir net lêzen wurde. Download it om it yn in kaartapp te iepenjen.",
+  "places": "Plakken op dizze kaart",
+  "noPlaces": "Dit kaartbestân hat gjin plakken om te listjen.",
+  "point": "Punt",
+  "path": "Paad",
+  "area": "Gebiet",
+  "earthOnly": "Dit bestân hat ek ynhâld dy't allinnich Google Earth sjen litte kin, lykas rûntochten, 3D-modellen of tiidanimaasje. Download it om alles te sjen.",
+  "latLon": "{lat}, {lon}"
+}

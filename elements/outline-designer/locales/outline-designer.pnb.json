@@ -107,6 +107,8 @@
   "lockedPage": "{title} نوں تالا لایا",
   "markedPage": "{title} محفوظ کرن تے مٹ جاوے گا",
   "markedPages": "{count} صفحے محفوظ کرن تے مٹ جان گے",
+  "markedPageKeepsSubpage": "محفوظ کرن تے {title} مٹا دتا جاوے گا۔ ایہدا ذیلی صفحہ رہے گا تے اک درجہ اُتے چلا جاوے گا",
+  "markedPageKeepsSubpages": "محفوظ کرن تے {title} مٹا دتا جاوے گا۔ ایہدے {count} ذیلی صفحے رہن گے تے اک درجہ اُتے چلے جان گے",
   "moveCancelled": "ہلانا منسوخ",
   "movePage": "{title} ہلاؤ",
   "movedDown": "{title} تھلے ہلایا",

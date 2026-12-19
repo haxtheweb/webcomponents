@@ -9,5 +9,10 @@
   "loadingAddingUser": "صارف شامل کیتا جا رہیا اے...",
   "grantAccessTo": "ایہناں نوں رسائی دیو:",
   "networkErrorTryAgain": "نیٹ ورک غلطی ہو گئی۔ مہربانی کر کے فیر کوشش کرو۔",
-  "characterWillAppear": "صارف ناں لکھن تے کردار نظر آوے گا"
+  "characterWillAppear": "صارف ناں لکھن تے کردار نظر آوے گا",
+  "enterAUsername": "جیہڑے بندے نوں جوڑنا اے اوہدا یوزر ناں لکھو۔",
+  "whoHasAccess": "کہنوں رسائی اے",
+  "siteOwner": "{name} (مالک)",
+  "onlyOwnerHasAccess": "ہلے تک صرف مالک نوں رسائی اے۔",
+  "loadingWhoHasAccess": "رسائی والے لوڈ ہو رہے نیں..."
 }

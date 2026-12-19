@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Pateni iki yen pangguna kudu tansah weruh output server paling anyar langsung.",
   "forceBrowserUpgrade": "Peksa nganyarke browser",
   "forceBrowserUpgradeDescription": "Mbutuhake browser evergreen sadurunge ngemot pengalaman situs.",
+  "pageCache": "Cache kaca kanggo pengunjung",
+  "pageCacheDescription": "Sajikna muatan kaca pengunjung saka salinan saben kaca sing disimpen. Patènana kanggo situs sing kacané kudu dirender anyar saben kunjungan.",
   "unableToLoadSiteDetails": "Ora bisa ngemot rincian situs.",
   "noSiteDetails": "Ora ana rincian situs sing kasedhiya.",
   "save": "Simpen",

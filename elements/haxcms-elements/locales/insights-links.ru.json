@@ -80,7 +80,7 @@
   "stateBroken": "Не работает",
   "stateCheck": "Проверить вручную",
   "stateRedirected": "Перенаправляется",
-  "stateOk": "OK",
+  "stateOk": "ОК",
   "stateSkipped": "Не проверено",
   "reasonHttp": "HTTP {status}",
   "reasonRefused": "Отклонил автоматическую проверку (HTTP {status})",
@@ -100,5 +100,6 @@
   "problemsCaption": "Внешние ссылки, требующие внимания",
   "result": "Результат",
   "noProblems": "Все проверенные внешние ссылки ответили.",
-  "noOutsideToCheck": "Нет внешних ссылок для проверки."
+  "noOutsideToCheck": "Нет внешних ссылок для проверки.",
+  "linkFindingsHint": "По ссылкам на каждой странице и адресам страниц сайта"
 }

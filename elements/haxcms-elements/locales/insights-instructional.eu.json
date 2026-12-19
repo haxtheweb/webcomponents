@@ -61,5 +61,6 @@
   "thresholds": "Atalaseak",
   "thresholdsTitle": "Atalaseak finkoak dira oraingoz.",
   "thresholdsInUse": "Testu-horma batek {perHeading} paragrafo baino gehiago ditu goiburu bakoitzeko; orri luze batek {longPage} paragrafo edo gehiago ditu; orri mehar batek {thinWords} hitz baino gutxiago ditu.",
-  "thresholdsBody": "Gune bakoitzerako doitu ahal izango dira."
+  "thresholdsBody": "Gune bakoitzerako doitu ahal izango dira.",
+  "noWeeks": "Ez dago asteen izena duen atalik."
 }

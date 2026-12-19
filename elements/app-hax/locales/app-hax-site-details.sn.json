@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Une chokwadi here kuti unoda ku{operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} zvabudirira!",
-  "siteOperationFailed": "{siteName} {operation} zvakundikana"
+  "siteOperationFailed": "{siteName} {operation} zvakundikana",
+  "downloadPreparing": "Kugadzirira {siteName} kuti idhaunirodhwe"
 }

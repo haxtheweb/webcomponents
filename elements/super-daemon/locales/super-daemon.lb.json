@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} vun {total} Resultater",
   "runResult": "E Resultat ausféieren",
   "sayPickResult": "zweet een",
-  "voiceNeedsConsent": "Dëse Browser kann Sprooch net op Ärem Apparat verstoen."
+  "voiceNeedsConsent": "Dëse Browser kann Sprooch net op Ärem Apparat verstoen.",
+  "pathSite": "Site",
+  "pathEditor": "Editor",
+  "pathSettings": "Astellungen",
+  "pathYou": "Dir",
+  "pathGettingStarted": "Éischt Schrëtt"
 }

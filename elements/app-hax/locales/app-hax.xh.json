@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Vula iimpawu ezifihliweyo",
   "showTerribleThemes": "Bonisa imixholo emibi kakhulu",
   "showHiddenTemplates": "Bonisa iitemplate ezifihliweyo",
+  "cheatCodes": "Iikhowudi zokukopela (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Vula izongezelelo ezihlekisayo. Okanye chwetheza phezulu phezulu ezantsi ezantsi ekhohlo ekunene ekhohlo ekunene B A naphi na, nokuba ukhangelo luvulekile.",
+  "cheatCodesUnlocked": "🎮 Iikhowudi zokukopela zivuliwe! Jonga ukhangelo nemiyalelo ukufumana iinkqubo ezintsha.",
+  "failedToUnlockCheatCodes": "🎮 Ayiphumelelanga ukuvula iikhowudi zokukopela",
   "goToSite": "Yiya kwisayithi",
   "systemSettings": "Iisetingi zeNkqubo",
   "gettingStartedTour": "Ukhenketho lokuqalisa",
@@ -174,5 +178,15 @@
   "you": "Wena",
   "yours": "Umbutho wakho",
   "pluginsPanel": "Iiplagi",
-  "suppliersPanel": "Ababoneleli"
+  "suppliersPanel": "Ababoneleli",
+  "gogglesSuggestTemplate": "Uluntu: Cebisa itemplate",
+  "gogglesSuggestTemplateAbout": "Faka iigoggles ezino-Flag, cofa isiqwenga ofuna ukusisebenzisa kwakhona uze uthi senzelwe ntoni. Ukuthumela kuvula i-issue ye-GitHub ene-HTML yaso nomfanekiso wesikrini, ukuze sibe yitemplate nabani na anokuyifaka.",
+  "activeTheme": "Iyasebenza",
+  "selectedTheme": "Ikhethiwe",
+  "activeAndSelected": "Iyasebenza ngoku kwaye ikhethiwe",
+  "activeNow": "Iyasebenza ngoku",
+  "selectedOnSave": "Ikhethiwe, isebenza xa ugcina",
+  "nothingAtAddressBefore": "Akukho sayithi okanye phepha ku",
+  "nothingAtAddressAfter": ". Isenokuba ichwethezwe kakubi, okanye isayithi isenokuba igcinwe kwi-akhayivu. Iisayithi zakho zingezantsi.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -100,5 +100,6 @@
   "problemsCaption": "Extern Linken, déi Opmierksamkeet brauchen",
   "result": "Resultat",
   "noProblems": "All gepréiften externe Link huet geäntwert.",
-  "noOutsideToCheck": "Keng extern Linken ze préiwen."
+  "noOutsideToCheck": "Keng extern Linken ze préiwen.",
+  "linkFindingsHint": "Vun de Linken op all Säit an den Adressen vun de Säite vum Site"
 }

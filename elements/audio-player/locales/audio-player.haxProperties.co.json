@@ -64,7 +64,7 @@
         "title": "Crossorigin",
         "description": "Indica s'è CORS deve esse adupratu.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "anonimu",
           "use-credentials": "use-credentials"
         }
       },

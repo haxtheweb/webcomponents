@@ -27,5 +27,10 @@
   "themePreview": "טעמע־פֿאָרויסבליק",
   "save": "אױפֿהיטן",
   "accentNone": "קיינער",
-  "changed": "געביטן"
+  "changed": "געביטן",
+  "themeSettings": "{name} באַשטימונגען",
+  "themeSettingsUnnamed": "טעמע־באַשטימונגען",
+  "themeSettingsDescription": "אָפּציעס וואָס די טעמע גיט. יעדע טעמע האַלט אירע אייגענע, אַזוי אַז ווען מען בײַט טעמעס און צוריק, בלײַבן זיי.",
+  "themeSettingsNotSaved": "טעמע־באַשטימונגען זײַנען נישט געהיט געוואָרן: {message}",
+  "paletteColorsDescription": "די פֿאַרבן וואָס די גאַנצע טעמע ניצט"
 }

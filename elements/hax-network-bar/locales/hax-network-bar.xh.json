@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Nxiba iiglasi ngoGuqulela, cofa amagama angalunganga kulwimi lwakho uze unike achanekileyo. Ukungenisa kuvula i-GitHub issue esele igcwalisiwe.",
   "installAll": "Faka i-HAX: zonke iindlela zokuyifumana",
   "installAllAbout": "Ibhrawuza, i-HAX CLI, Node.js, PHP, usetyenziso lwedesktop okanye umyalelo we-arhente yakho.",
-  "networkBar": "Ibha yenethiwekhi ye-HAX"
+  "networkBar": "Ibha yenethiwekhi ye-HAX",
+  "gogglesSuggestTemplate": "Uluntu: Cebisa itemplate",
+  "gogglesSuggestTemplateAbout": "Faka iigoggles ezino-Flag, cofa isiqwenga ofuna ukusisebenzisa kwakhona uze uthi senzelwe ntoni. Ukuthumela kuvula i-issue ye-GitHub ene-HTML yaso nomfanekiso wesikrini, ukuze sibe yitemplate nabani na anokuyifaka."
 }

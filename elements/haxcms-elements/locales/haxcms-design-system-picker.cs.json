@@ -1,0 +1,11 @@
+{
+  "designSystem": "Design systém",
+  "defaultChoice": "{name} (výchozí)",
+  "themeDefaultChoice": "{name} (výchozí motivu)",
+  "by": "{maker}",
+  "official": "Oficiální systém",
+  "haxOriginal": "Vytvořeno HAX",
+  "haxHomage": "Pocta od HAX",
+  "seenIn": "K vidění v {places}",
+  "site": "Web {name}"
+}

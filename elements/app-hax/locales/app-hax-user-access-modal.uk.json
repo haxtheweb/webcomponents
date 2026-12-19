@@ -9,5 +9,10 @@
   "loadingAddingUser": "Додавання користувача...",
   "grantAccessTo": "Надати доступ:",
   "networkErrorTryAgain": "Сталася помилка мережі. Спробуйте ще раз.",
-  "characterWillAppear": "Персонаж з'явиться, коли ви введете ім'я користувача"
+  "characterWillAppear": "Персонаж з'явиться, коли ви введете ім'я користувача",
+  "enterAUsername": "Введіть ім'я користувача людини, яку треба додати.",
+  "whoHasAccess": "Хто має доступ",
+  "siteOwner": "{name} (власник)",
+  "onlyOwnerHasAccess": "Поки що доступ має лише власник.",
+  "loadingWhoHasAccess": "Завантаження списку тих, хто має доступ..."
 }

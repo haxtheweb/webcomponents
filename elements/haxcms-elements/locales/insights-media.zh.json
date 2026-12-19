@@ -57,5 +57,7 @@
   "noTitledMedia": "这些页面上没有视频或嵌入内容。",
   "titleMissing": "缺失",
   "titleGeneric": "笼统",
-  "titleOk": "看起来没问题"
+  "titleOk": "看起来没问题",
+  "filesList": "站点的文件列表",
+  "inFilesList": "在站点的文件列表中"
 }

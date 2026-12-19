@@ -62,5 +62,6 @@
   "noPages": "Ni pregledanih strani.",
   "comingSoon": "Kmalu na voljo",
   "trendsTitle": "Trendi",
-  "trendsBody": "Besede in strani skozi čas ter kaj se je spremenilo od zadnjega pregleda."
+  "trendsBody": "Besede in strani skozi čas ter kaj se je spremenilo od zadnjega pregleda.",
+  "byTopPageHint": "Strani na vrhu orisa z vsem, kar je pod njimi"
 }

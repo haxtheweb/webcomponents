@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Outeur se e-pos",
   "inPlaceFieldAuthorSocialLink": "Sosiale skakel",
   "inPlaceFieldAuthorSocialLink2": "Tweede sosiale skakel",
-  "inPlaceFieldPageTags": "Bladsy-etikette"
+  "inPlaceFieldPageTags": "Bladsy-etikette",
+  "revisionRestoredLatest": "Herstel. Dit is nou die nuutste weergawe; die een wat dit vervang het, bly in Bladsygeskiedenis.",
+  "pageLocked": "Bladsy gesluit",
+  "pageUnlocked": "Bladsy ontsluit",
+  "pagePublished": "Bladsy gepubliseer",
+  "pageUnpublished": "Bladsy ongepubliseer",
+  "pageHiddenInMenu": "Bladsy uit die kieslys versteek",
+  "pageShownInMenu": "Bladsy in die kieslys gewys",
+  "pageDetailsSaved": "Bladsybesonderhede gestoor",
+  "siteDetailsSaved": "Werfbesonderhede gestoor",
+  "discardKeptEdits": "Verwerp wysigings",
+  "keepKeptEdits": "Hou hulle",
+  "discardKeptEditsTitle": "Verwerp ongestoorde wysigings?",
+  "discardKeptEditsMessage": "Die wysigings wat hierdie blaaier vir {title} gehou het, sal verwyder word. Die gestoorde bladsy bly soos dit is.",
+  "keptEditsDiscarded": "Die ongestoorde wysigings aan {title} is verwerp",
+  "pageNotSaved": "Hierdie bladsy is nie gestoor nie: die bediener kon dit nie stoor nie. Jou wysigings word in hierdie blaaier gehou.",
+  "pageNotSavedReason": "Hierdie bladsy is nie gestoor nie: {reason} Jou wysigings word in hierdie blaaier gehou."
 }

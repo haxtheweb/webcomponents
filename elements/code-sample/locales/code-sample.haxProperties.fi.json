@@ -17,7 +17,7 @@
           "json": "JSON-data",
           "yaml": "YAML",
           "php": "PHP",
-          "bash": "Shell (Bash)",
+          "bash": "Komentotulkki (Bash)",
           "text": "Pelkkä teksti"
         }
       },

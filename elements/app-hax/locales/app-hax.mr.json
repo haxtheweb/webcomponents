@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "लपवलेली वैशिष्ट्ये अनलॉक करा",
   "showTerribleThemes": "भयानक थीम दाखवा",
   "showHiddenTemplates": "लपवलेले टेम्पलेट दाखवा",
+  "cheatCodes": "चीट कोड (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "मजेदार अतिरिक्त गोष्टी अनलॉक करा. किंवा कुठेही, शोध उघडा असतानाही, वर वर खाली खाली डावे उजवे डावे उजवे B A टाइप करा.",
+  "cheatCodesUnlocked": "🎮 चीट कोड अनलॉक झाले! नवीन प्रोग्रामसाठी शोध आणि आदेश तपासा.",
+  "failedToUnlockCheatCodes": "🎮 चीट कोड अनलॉक करता आले नाहीत",
   "goToSite": "साइटवर जा",
   "systemSettings": "सिस्टम सेटिंग्ज",
   "gettingStartedTour": "सुरुवातीची टूर",
@@ -174,5 +178,15 @@
   "you": "तुम्ही",
   "yours": "तुमची संस्था",
   "pluginsPanel": "प्लगइन्स",
-  "suppliersPanel": "पुरवठादार"
+  "suppliersPanel": "पुरवठादार",
+  "gogglesSuggestTemplate": "समुदाय: टेम्पलेट सुचवा",
+  "gogglesSuggestTemplateAbout": "ध्वज सह गॉगल घाला, पुन्हा वापरायचा असलेला भाग क्लिक करा आणि तो कशासाठी आहे ते सांगा. सबमिट केल्यावर त्याच्या HTML आणि स्क्रीनशॉटसह GitHub इश्यू उघडतो, जेणेकरून तो कोणीही घालू शकेल असा टेम्पलेट बनू शकेल.",
+  "activeTheme": "सक्रिय",
+  "selectedTheme": "निवडलेले",
+  "activeAndSelected": "आता सक्रिय आणि निवडलेले",
+  "activeNow": "आता सक्रिय",
+  "selectedOnSave": "निवडलेले, जतन केल्यावर लागू होते",
+  "nothingAtAddressBefore": "या पत्त्यावर कोणतीही साइट किंवा पृष्ठ नाही:",
+  "nothingAtAddressAfter": ". ते चुकीचे टाइप केलेले असू शकते, किंवा साइट संग्रहित केलेली असू शकते. तुमच्या साइट्स खाली आहेत.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

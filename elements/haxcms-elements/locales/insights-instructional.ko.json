@@ -61,5 +61,6 @@
   "thresholds": "기준값",
   "thresholdsTitle": "기준값은 현재 고정되어 있습니다.",
   "thresholdsInUse": "텍스트 벽은 제목당 단락이 {perHeading}개를 넘는 경우, 긴 페이지는 단락이 {longPage}개 이상인 경우, 내용이 적은 페이지는 {thinWords}단어 미만인 경우입니다.",
-  "thresholdsBody": "앞으로 사이트별로 조정할 수 있게 됩니다."
+  "thresholdsBody": "앞으로 사이트별로 조정할 수 있게 됩니다.",
+  "noWeeks": "주 단위로 이름 붙은 섹션이 없습니다."
 }

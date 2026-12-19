@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email dell'autore",
   "inPlaceFieldAuthorSocialLink": "Link social",
   "inPlaceFieldAuthorSocialLink2": "Secondo link social",
-  "inPlaceFieldPageTags": "Tag della pagina"
+  "inPlaceFieldPageTags": "Tag della pagina",
+  "revisionRestoredLatest": "Ripristinata. Ora è la versione più recente; quella sostituita resta nella Cronologia della pagina.",
+  "pageLocked": "Pagina bloccata",
+  "pageUnlocked": "Pagina sbloccata",
+  "pagePublished": "Pagina pubblicata",
+  "pageUnpublished": "Pagina non pubblicata",
+  "pageHiddenInMenu": "Pagina nascosta dal menu",
+  "pageShownInMenu": "Pagina mostrata nel menu",
+  "pageDetailsSaved": "Dettagli della pagina salvati",
+  "siteDetailsSaved": "Dettagli del sito salvati",
+  "discardKeptEdits": "Annulla modifiche",
+  "keepKeptEdits": "Mantienile",
+  "discardKeptEditsTitle": "Annullare le modifiche non salvate?",
+  "discardKeptEditsMessage": "Le modifiche conservate da questo browser per {title} saranno rimosse. La pagina salvata resta com'è.",
+  "keptEditsDiscarded": "Modifiche non salvate a {title} annullate",
+  "pageNotSaved": "Questa pagina non è stata salvata: il server non è riuscito a salvarla. Le tue modifiche sono conservate in questo browser.",
+  "pageNotSavedReason": "Questa pagina non è stata salvata: {reason} Le tue modifiche sono conservate in questo browser."
 }

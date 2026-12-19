@@ -60,5 +60,6 @@
   "changed": "spremenjeno",
   "featureOff": "{label} izklopljeno",
   "featureOn": "{label} vklopljeno",
-  "featuresOnCount": "Vklopljeno: {on} od {total}"
+  "featuresOnCount": "Vklopljeno: {on} od {total}",
+  "cancel": "Prekliči"
 }

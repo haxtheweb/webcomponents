@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Begin ingevou",
         "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Versteek antwoorde in die bladsy",
+        "description": "Slegs vir oefening. Stoor elke antwoord as 'n hash sodat dit nie in die bladsybron is nie. Leerders kan steeds antwoorde uit 'n klein stel raai, so moet dit nooit vir gegradeerde werk gebruik nie. Gestoorde antwoorde verskyn as kolletjies in die redigeerder; tik 'n nuwe antwoord om een te vervang."
       }
     ]
   }

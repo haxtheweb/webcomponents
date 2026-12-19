@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sistem desain",
+  "defaultChoice": "{name} (gawan)",
+  "themeDefaultChoice": "{name} (gawan téma)",
+  "by": "{maker}",
+  "official": "Sistem resmi",
+  "haxOriginal": "Digawé déning HAX",
+  "haxHomage": "Pakurmatan HAX",
+  "seenIn": "Katon ing {places}",
+  "site": "Situs {name}"
+}

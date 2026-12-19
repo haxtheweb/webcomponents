@@ -32,15 +32,15 @@
         "description": "LTI 1.3 kawai: adireshin fara shiga na kayan aikin. Da wannan, client ID da deployment ID maɓallin yana aika buƙatar shiga ta LTI maimakon buɗe mahaɗi mai sauƙi. Kammala ƙaddamarwar yana buƙatar sabis ɗin LTI na wannan shafi."
       },
       {
-        "title": "LTI client ID",
+        "title": "ID na abokin hulɗa na LTI",
         "description": "Client ID da kayan aikin ya ba wannan shafi. Mai ganowa na jama'a, ba sirri ba: kada ka taɓa sanya maɓallai ko sirri a nan."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "ID na turawa na LTI",
         "description": "Deployment ID da kayan aikin ya ba wannan shafi. Mai ganowa na jama'a, ba sirri ba."
       },
       {
-        "title": "LTI issuer",
+        "title": "Mai bayarwa na LTI",
         "description": "Adireshin da ke gabatar da wannan shafi ga kayan aikin. Bar shi babu komai don amfani da adireshin shafin da wannan shafi yake a kai."
       },
       {

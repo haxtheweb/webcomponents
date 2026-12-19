@@ -9,5 +9,10 @@
   "loadingAddingUser": "E tāpiri ana i te kaiwhakamahi...",
   "grantAccessTo": "Tuku urunga ki:",
   "networkErrorTryAgain": "I puta he hapa whatunga. Me whakamātau anō.",
-  "characterWillAppear": "Ka puta mai te kiripuaki ina tāurua koe i tētahi ingoa kaiwhakamahi"
+  "characterWillAppear": "Ka puta mai te kiripuaki ina tāurua koe i tētahi ingoa kaiwhakamahi",
+  "enterAUsername": "Tāurua te ingoa kaiwhakamahi o te tangata hei tāpiri.",
+  "whoHasAccess": "Ko wai ka whai urunga",
+  "siteOwner": "{name} (kaipupuri)",
+  "onlyOwnerHasAccess": "Ko te kaipupuri anake kua whai urunga i tēnei wā.",
+  "loadingWhoHasAccess": "E uta ana i te hunga whai urunga..."
 }

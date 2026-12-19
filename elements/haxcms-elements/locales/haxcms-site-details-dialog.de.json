@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Deaktiviere dies, wenn Benutzer immer sofort die neueste Serverausgabe sehen sollen.",
   "forceBrowserUpgrade": "Browser-Upgrade erzwingen",
   "forceBrowserUpgradeDescription": "Aktuelle (Evergreen-)Browser verlangen, bevor die Website geladen wird.",
+  "pageCache": "Seitencache für Besucher",
+  "pageCacheDescription": "Seitenaufrufe von Besuchern aus einer gespeicherten Kopie jeder Seite ausliefern. Für Websites ausschalten, deren Seiten bei jedem Besuch neu gerendert werden müssen.",
   "unableToLoadSiteDetails": "Website-Details konnten nicht geladen werden.",
   "noSiteDetails": "Keine Website-Details verfügbar.",
   "save": "Speichern",

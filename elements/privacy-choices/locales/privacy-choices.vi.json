@@ -1,5 +1,6 @@
 {
   "heading": "Các dịch vụ trang này có thể dùng",
+  "headingBrowser": "Dịch vụ HAX có thể dùng trên trình duyệt này",
   "allowPrefix": "Cho phép",
   "stateAllow": "Đã cho phép",
   "stateDeny": "Không cho phép",
@@ -7,6 +8,7 @@
   "withdrawAll": "Rút lại mọi lựa chọn",
   "changedAllow": "Đã lưu: {service} được cho phép.",
   "changedDeny": "Đã lưu: {service} không được cho phép.",
+  "changedAsk": "Đã lưu: {service} sẽ hỏi trước.",
   "withdrawn": "Đã rút lại mọi lựa chọn. Mỗi dịch vụ sẽ hỏi lại.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Bir hepdeläp gizlendi",
   "dismissed": "Ýapyldy",
   "undo": "Yzyna al",
-  "open": "Aç"
+  "open": "Aç",
+  "jobSiteDownload": "Saýt ýüklenip alynýar",
+  "jobStepCollect": "Saýt taýýarlanýar",
+  "jobStepZip": "Saýt gysylýar",
+  "jobSiteDownloadReady": "{name} taýýar",
+  "jobDownloadIt": "Ýükläp al",
+  "jobSiteDownloadFailed": "Saýtyň ýüklenip alnyşy togtady",
+  "jobProgress": "{title}: ösüş",
+  "nothingShownHidden": "Hiç zat siziň ünsüňizi talap etmeýär ({count} gizlin)",
+  "onlyNews": "Hiç zat siziň ünsüňizi talap etmeýär. «Näme täze» bölüminde täze: {count}"
 }

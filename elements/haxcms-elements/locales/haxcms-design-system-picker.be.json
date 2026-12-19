@@ -1,0 +1,11 @@
+{
+  "designSystem": "Дызайн-сістэма",
+  "defaultChoice": "{name} (па змаўчанні)",
+  "themeDefaultChoice": "{name} (па змаўчанні тэмы)",
+  "by": "{maker}",
+  "official": "Афіцыйная сістэма",
+  "haxOriginal": "Зроблена HAX",
+  "haxHomage": "Даніна HAX",
+  "seenIn": "Сустракаецца ў {places}",
+  "site": "Сайт {name}"
+}

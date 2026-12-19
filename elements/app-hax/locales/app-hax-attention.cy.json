@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Wedi'i guddio am wythnos",
   "dismissed": "Wedi'i ddiystyru",
   "undo": "Dadwneud",
-  "open": "Agor"
+  "open": "Agor",
+  "jobSiteDownload": "Yn llwytho gwefan i lawr",
+  "jobStepCollect": "Yn paratoi'r wefan",
+  "jobStepZip": "Yn sipio'r wefan",
+  "jobSiteDownloadReady": "Mae {name} yn barod",
+  "jobDownloadIt": "Llwytho i lawr",
+  "jobSiteDownloadFailed": "Stopiodd llwytho'r wefan i lawr",
+  "jobProgress": "{title}: cynnydd",
+  "nothingShownHidden": "Does dim angen eich sylw ({count} wedi'u cuddio)",
+  "onlyNews": "Does dim angen eich sylw. Newydd yn Beth sy'n newydd: {count}"
 }

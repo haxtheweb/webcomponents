@@ -102,5 +102,10 @@
   "saveDescriptions": "Düşündirişleri ýatda sakla",
   "noDescriptions": "Bu sahypalarda animirlenen GIF ýa-da uzyn düşündiriş ýok.",
   "descMissing": "Ýok",
-  "descSet": "Bellenen"
+  "descSet": "Bellenen",
+  "wcag22Title": "WCAG 2.2 AA barlaglary",
+  "wcagChecksHint": "Ýatda saklanan sahypalaryň we saýt sazlamalarynyň barlaglary",
+  "wcag22Caption": "WCAG 2.2 AA üstünlik ölçegleri",
+  "fileMissing": "Faýl ýok",
+  "fileMissingReason": "Surat faýly bu salgyda tapylmady. Ony Faýllar bölümine ýükläň ýa-da sahypadaky salgyny düzediň."
 }

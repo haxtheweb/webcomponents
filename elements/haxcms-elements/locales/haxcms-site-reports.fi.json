@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min sitten",
   "scanFailed": "Tarkistus ei valmistunut.",
   "tryAgain": "Yritä uudelleen",
-  "noScreen": "Tämä näkymä ei ole vielä käytettävissä."
+  "noScreen": "Tämä näkymä ei ole vielä käytettävissä.",
+  "scannedKept": "{pages} sivua tarkistettu selaimessasi {when}. Tätä raporttia ei säilytetä; sivustokorttisi säilyttää sivutarkistuksensa.",
+  "scannedOneKept": "1 sivu tarkistettu selaimessasi {when}. Tätä raporttia ei säilytetä; sivustokorttisi säilyttää sivutarkistuksensa.",
+  "pageCheckTotals": "Näiden sivujen tarkistus, jonka sivustokorttisi laskee: {fix} korjattavaa, {check} tarkistettavaa"
 }

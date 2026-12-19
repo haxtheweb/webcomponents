@@ -17,5 +17,14 @@
   "hiddenForAWeek": "એક અઠવાડિયા માટે છુપાવેલ",
   "dismissed": "અવગણ્યું",
   "undo": "પૂર્વવત્ કરો",
-  "open": "ખોલો"
+  "open": "ખોલો",
+  "jobSiteDownload": "સાઇટ ડાઉનલોડ થઈ રહી છે",
+  "jobStepCollect": "સાઇટ તૈયાર કરી રહ્યા છીએ",
+  "jobStepZip": "સાઇટ ઝિપ કરી રહ્યા છીએ",
+  "jobSiteDownloadReady": "{name} તૈયાર છે",
+  "jobDownloadIt": "ડાઉનલોડ કરો",
+  "jobSiteDownloadFailed": "સાઇટ ડાઉનલોડ અટકી ગયું",
+  "jobProgress": "{title}: પ્રગતિ",
+  "nothingShownHidden": "કંઈપણ તમારું ધ્યાન માંગતું નથી ({count} છુપાયેલ)",
+  "onlyNews": "કંઈપણ તમારું ધ્યાન માંગતું નથી. નવું શું છે માં નવું: {count}"
 }

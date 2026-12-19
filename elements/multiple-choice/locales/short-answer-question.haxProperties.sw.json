@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
         "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ficha majibu kwenye ukurasa",
+        "description": "Kwa mazoezi tu. Huhifadhi kila jibu kama hashi ili lisiwe kwenye chanzo cha ukurasa. Wanafunzi bado wanaweza kubahatisha majibu kutoka kwenye seti ndogo, kwa hivyo usitumie hii kamwe kwa kazi inayotathminiwa. Majibu yaliyohifadhiwa huonekana kama nukta kwenye kihariri; andika jibu jipya ili kubadilisha moja."
       }
     ]
   }

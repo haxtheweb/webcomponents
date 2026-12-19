@@ -32,11 +32,11 @@
         "description": "Yalnız LTI 1.3: alətin giriş başlatma ünvanı. Bununla, client ID və deployment ID ilə düymə adi keçid açmaq əvəzinə LTI giriş sorğusu göndərir. İşə salmanı tamamlamaq üçün bu saytın LTI xidməti lazımdır."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI müştəri ID",
         "description": "Alətin bu sayta verdiyi client ID. Gizli məlumat deyil, açıq identifikatordur: buraya heç vaxt açar və ya sirr qoymayın."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI yerləşdirmə ID",
         "description": "Alətin bu sayta verdiyi deployment ID. Gizli məlumat deyil, açıq identifikatordur."
       },
       {

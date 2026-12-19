@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Njikọ",
         "description": "Njikọ maka ibudata ahụ."
+      },
+      {
+        "property": "label",
+        "title": "Akara",
+        "description": "Ihe faịlụ a bụ nye ndị na-agụ, egosiri n'elu aha (Ọgụgụ, Usoro ọmụmụ, Akwụkwọ nkesa). Hapụ ya efu iji gosi Mpempe ọrụ."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Nha faịlụ",
+        "description": "Nha faịlụ ahụ na bytes, egosiri mgbe ụdị ya gasịrị."
       }
     ]
   }

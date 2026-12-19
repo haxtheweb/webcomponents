@@ -16,5 +16,8 @@
   "minutesAgo": "há {n} min",
   "scanFailed": "A verificação não terminou.",
   "tryAgain": "Tentar de novo",
-  "noScreen": "Esta tela ainda não está disponível."
+  "noScreen": "Esta tela ainda não está disponível.",
+  "scannedKept": "{pages} páginas verificadas no seu navegador {when}. Este relatório não é guardado; o cartão do seu site mantém a verificação de páginas.",
+  "scannedOneKept": "1 página verificada no seu navegador {when}. Este relatório não é guardado; o cartão do seu site mantém a verificação de páginas.",
+  "pageCheckTotals": "Verificação destas páginas, contada no cartão do seu site: {fix} para corrigir, {check} para revisar"
 }

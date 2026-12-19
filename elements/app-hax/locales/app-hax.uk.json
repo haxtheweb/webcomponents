@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Розблокувати приховані функції",
   "showTerribleThemes": "Показати жахливі теми",
   "showHiddenTemplates": "Показати приховані шаблони",
+  "cheatCodes": "Чит-коди (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Розблокуйте кумедні бонуси. Або введіть вгору вгору вниз вниз ліворуч праворуч ліворуч праворуч B A будь-де, навіть із відкритим пошуком.",
+  "cheatCodesUnlocked": "🎮 Чит-коди розблоковано! Шукайте нові програми в пошуку й командах.",
+  "failedToUnlockCheatCodes": "🎮 Не вдалося розблокувати чит-коди",
   "goToSite": "Перейти на сайт",
   "systemSettings": "Системні налаштування",
   "gettingStartedTour": "Ознайомчий тур",
@@ -174,5 +178,15 @@
   "you": "Ви",
   "yours": "Ваша організація",
   "pluginsPanel": "Плагіни",
-  "suppliersPanel": "Постачальники"
+  "suppliersPanel": "Постачальники",
+  "gogglesSuggestTemplate": "Спільнота: Запропонувати шаблон",
+  "gogglesSuggestTemplateAbout": "Надягніть окуляри з Прапорцем, клацніть фрагмент, який хочете використати повторно, і скажіть, для чого він. Надсилання відкриває issue на GitHub з його HTML і знімком екрана, щоб він міг стати шаблоном, який будь-хто зможе вставити.",
+  "activeTheme": "Активна",
+  "selectedTheme": "Вибрана",
+  "activeAndSelected": "Активна зараз і вибрана",
+  "activeNow": "Активна зараз",
+  "selectedOnSave": "Вибрана, застосується після збереження",
+  "nothingAtAddressBefore": "Немає сайту чи сторінки за адресою",
+  "nothingAtAddressAfter": ". Можливо, адресу введено з помилкою або сайт архівовано. Ваші сайти нижче.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

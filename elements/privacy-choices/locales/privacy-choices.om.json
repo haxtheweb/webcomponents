@@ -1,5 +1,6 @@
 {
   "heading": "Tajaajiloota marsariitiin kun itti fayyadamuu danda'u",
+  "headingBrowser": "Tajaajila HAX biraawzara kana irratti fayyadamuu danda'u",
   "allowPrefix": "Hayyami:",
   "stateAllow": "Hayyamameera",
   "stateDeny": "Hin hayyamamne",
@@ -7,6 +8,7 @@
   "withdrawAll": "Filannoowwan hunda deebisi",
   "changedAllow": "Olkaa'ameera: {service} hayyamameera.",
   "changedDeny": "Olkaa'ameera: {service} hin hayyamamne.",
+  "changedAsk": "Olkaa'ame: {service} dursee ni gaafata.",
   "withdrawn": "Filannoowwan hundi deebifamaniiru. Tajaajilli hundi irra deebi'ee ni gaafata.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

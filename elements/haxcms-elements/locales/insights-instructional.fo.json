@@ -61,5 +61,6 @@
   "thresholds": "Markvirðir",
   "thresholdsTitle": "Markvirðini eru fast í løtuni.",
   "thresholdsInUse": "Ein tekstmúrur hevur fleiri enn {perHeading} petti fyri hvørja yvirskrift; ein long síða hevur {longPage} ella fleiri petti; ein tunn síða hevur undir {thinWords} orð.",
-  "thresholdsBody": "Tey verða seinni stillilig fyri hvørja heimasíðu."
+  "thresholdsBody": "Tey verða seinni stillilig fyri hvørja heimasíðu.",
+  "noWeeks": "Eingir partar eru nevndir sum vikur."
 }

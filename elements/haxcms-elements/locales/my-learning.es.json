@@ -145,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Ajustar todo el mapa",
   "zoomIn": "Acercar",
-  "zoomOut": "Alejar"
+  "zoomOut": "Alejar",
+  "savedOnThisDeviceOnly": "Guardado solo en este dispositivo. Nadie más puede verlo a menos que este sitio lo envíe a un almacén de registros de aprendizaje."
 }

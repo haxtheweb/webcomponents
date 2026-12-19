@@ -1,0 +1,16 @@
+{
+  "map": "Imephu",
+  "download": "Landa ifayela lemephu",
+  "downloadEarth": "Landela i-Google Earth",
+  "noSource": "Alikho ifayela lemephu elisethiwe.",
+  "previewSoon": "Imephu esebenzisanayo ayikatholakali lapha okwamanje. Landa ifayela ukuze ulivule kuhlelo lokusebenza lwemephu.",
+  "loading": "Kufundwa ifayela lemephu…",
+  "unreadable": "Leli fayela lemephu alikwazanga ukufundwa lapha. Lilande ukuze ulivule kuhlelo lokusebenza lwemephu.",
+  "places": "Izindawo kule mephu",
+  "noPlaces": "Leli fayela lemephu alinazo izindawo zokubhalwa.",
+  "point": "Iphoyinti",
+  "path": "Indlela",
+  "area": "Indawo",
+  "earthOnly": "Leli fayela linokuqukethwe okungaboniswa yi-Google Earth kuphela, njengokuvakasha, amamodeli e-3D noma ukugqwayiza kwesikhathi. Lilande ukuze ubone konke.",
+  "latLon": "{lat}, {lon}"
+}

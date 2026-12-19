@@ -102,5 +102,10 @@
   "saveDescriptions": "Gorde deskribapenak",
   "noDescriptions": "Ez dago GIF animaturik edo deskribapen luzerik orri hauetan.",
   "descMissing": "Falta da",
-  "descSet": "Ezarrita"
+  "descSet": "Ezarrita",
+  "wcag22Title": "WCAG 2.2 AA egiaztapenak",
+  "wcagChecksHint": "Gordetako orrien eta gunearen ezarpenen egiaztapenak",
+  "wcag22Caption": "WCAG 2.2 AA arrakasta-irizpideak",
+  "fileMissing": "Fitxategia falta da",
+  "fileMissingReason": "Ez da irudi-fitxategia aurkitu helbide honetan. Igo ezazu Fitxategiak atalean edo zuzendu helbidea orrian."
 }

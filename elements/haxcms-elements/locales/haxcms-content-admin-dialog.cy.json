@@ -55,6 +55,8 @@
   "actions": "Gweithredoedd",
   "viewRevisions": "Gweld diwygiadau",
   "viewPageRevisions": "Gweld diwygiadau'r dudalen",
+  "pageHistory": "Hanes y dudalen",
+  "pageHistoryOf": "Hanes y dudalen: {title}",
   "contentPagination": "Tudalennu'r cynnwys",
   "replaceSummary": "Diweddarwyd {pageCount} {pageUnit} gyda {replacementCount} {replacementUnit}.",
   "pageUnit": "tudalen",
@@ -151,5 +153,7 @@
   "unpublish": "Dadgyhoeddi",
   "unpublishedPages": "Wedi dadgyhoeddi {count} tudalen.",
   "unpublishing": "Yn dadgyhoeddi {done} o {count}…",
-  "viewRevisionsOf": "Gweld diwygiadau {title}"
+  "viewRevisionsOf": "Gweld diwygiadau {title}",
+  "deleteOneToTrash": "Mae “{title}” yn mynd i'r Sbwriel. Gallwch ei hadfer o Osodiadau'r Wefan, Cynnwys, Sbwriel am 30 diwrnod.",
+  "deleteManyToTrash": "Mae {count} tudalen a ddewiswyd yn mynd i'r Sbwriel. Gallwch eu hadfer o Osodiadau'r Wefan, Cynnwys, Sbwriel am 30 diwrnod."
 }

@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Linkki",
         "description": "Latauksen linkki."
+      },
+      {
+        "property": "label",
+        "title": "Nimiö",
+        "description": "Mikä tämä tiedosto on lukijoille, näytetään otsikon yllä (Luettava, Opintojakson kuvaus, Moniste). Jätä tyhjäksi näyttääksesi Tehtävämoniste."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Tiedostokoko",
+        "description": "Tiedoston koko tavuina, näytetään tyypin jälkeen."
       }
     ]
   }

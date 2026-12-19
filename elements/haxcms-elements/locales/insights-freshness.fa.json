@@ -80,8 +80,12 @@
   "historyFailedOne": "تاریخچهٔ ۱ صفحه خوانده نشد.",
   "viewRevisions": "مشاهدهٔ نسخه‌ها",
   "viewRevisionsOf": "مشاهدهٔ نسخه‌های {title}",
+  "pageHistory": "تاریخچهٔ صفحه",
+  "pageHistoryOf": "تاریخچهٔ صفحه: {title}",
   "morePages": "+{n} مورد دیگر",
   "remindersTitle": "یادآوری‌ها",
   "remindersText": "یادآوری برای صفحه‌هایی که {days} روز دست نخورده‌اند.",
-  "remindersTextYear": "یادآوری برای صفحه‌هایی که یک سال دست نخورده‌اند."
+  "remindersTextYear": "یادآوری برای صفحه‌هایی که یک سال دست نخورده‌اند.",
+  "timelineDatesHint": "بر اساس زمان ساخت و آخرین تغییر هر صفحه",
+  "noDatedChanges": "هنوز تغییر تاریخ‌داری نیست"
 }

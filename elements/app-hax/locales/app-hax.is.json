@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Opna falda eiginleika",
   "showTerribleThemes": "Sýna hræðileg þemu",
   "showHiddenTemplates": "Sýna falin sniðmát",
+  "cheatCodes": "Svindlkóðar (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Opnaðu fyrir kjánalega aukahluti. Eða sláðu inn upp upp niður niður vinstri hægri vinstri hægri B A hvar sem er, jafnvel með leitina opna.",
+  "cheatCodesUnlocked": "🎮 Svindlkóðar opnaðir! Skoðaðu leit og skipanir fyrir ný forrit.",
+  "failedToUnlockCheatCodes": "🎮 Ekki tókst að opna svindlkóða",
   "goToSite": "Fara á vef",
   "systemSettings": "Kerfisstillingar",
   "gettingStartedTour": "Kynningarferð",
@@ -174,5 +178,15 @@
   "you": "Þú",
   "yours": "Fyrirtækið þitt",
   "pluginsPanel": "Viðbætur",
-  "suppliersPanel": "Birgjar"
+  "suppliersPanel": "Birgjar",
+  "gogglesSuggestTemplate": "Samfélag: Stinga upp á sniðmáti",
+  "gogglesSuggestTemplateAbout": "Settu upp gleraugun með Flag, smelltu á hlutann sem þú vilt endurnýta og segðu til hvers hann er. Senda opnar GitHub issue með HTML hans og skjámynd, svo hann geti orðið sniðmát sem hver sem er getur sett inn.",
+  "activeTheme": "Virkt",
+  "selectedTheme": "Valið",
+  "activeAndSelected": "Virkt núna og valið",
+  "activeNow": "Virkt núna",
+  "selectedOnSave": "Valið, tekur gildi þegar þú vistar",
+  "nothingAtAddressBefore": "Það er enginn vefur eða síða á",
+  "nothingAtAddressAfter": ". Það gæti verið innsláttarvilla, eða vefurinn gæti verið í geymslu. Vefirnir þínir eru hér fyrir neðan.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "පරිශීලකයා එක් කරමින්...",
   "grantAccessTo": "ප්‍රවේශය ලබා දෙන්න:",
   "networkErrorTryAgain": "ජාල දෝෂයක් ඇති විය. කරුණාකර නැවත උත්සාහ කරන්න.",
-  "characterWillAppear": "ඔබ පරිශීලක නාමයක් ඇතුළු කළ විට චරිතය දිස් වේ"
+  "characterWillAppear": "ඔබ පරිශීලක නාමයක් ඇතුළු කළ විට චරිතය දිස් වේ",
+  "enterAUsername": "එක් කිරීමට අවශ්‍ය පුද්ගලයාගේ පරිශීලක නාමය ඇතුළත් කරන්න.",
+  "whoHasAccess": "ප්‍රවේශය ඇත්තේ කාටද",
+  "siteOwner": "{name} (හිමිකරු)",
+  "onlyOwnerHasAccess": "මේ දක්වා ප්‍රවේශය ඇත්තේ හිමිකරුට පමණි.",
+  "loadingWhoHasAccess": "ප්‍රවේශය ඇත්තේ කාටදැයි පූරණය කරමින්..."
 }

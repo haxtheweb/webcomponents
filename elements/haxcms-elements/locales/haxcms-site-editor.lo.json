@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "ອີເມວຜູ້ຂຽນ",
   "inPlaceFieldAuthorSocialLink": "ລິ້ງໂຊຊຽວ",
   "inPlaceFieldAuthorSocialLink2": "ລິ້ງໂຊຊຽວທີສອງ",
-  "inPlaceFieldPageTags": "ແທັກຂອງໜ້າ"
+  "inPlaceFieldPageTags": "ແທັກຂອງໜ້າ",
+  "revisionRestoredLatest": "ກູ້ຄືນແລ້ວ. ດຽວນີ້ມັນເປັນເວີຊັນຫຼ້າສຸດ; ອັນທີ່ມັນແທນທີ່ຍັງຢູ່ໃນ ປະຫວັດໜ້າ.",
+  "pageLocked": "ລັອກໜ້າແລ້ວ",
+  "pageUnlocked": "ປົດລັອກໜ້າແລ້ວ",
+  "pagePublished": "ເຜີຍແຜ່ໜ້າແລ້ວ",
+  "pageUnpublished": "ຍົກເລີກການເຜີຍແຜ່ໜ້າແລ້ວ",
+  "pageHiddenInMenu": "ເຊື່ອງໜ້າຈາກເມນູແລ້ວ",
+  "pageShownInMenu": "ສະແດງໜ້າໃນເມນູແລ້ວ",
+  "pageDetailsSaved": "ບັນທຶກລາຍລະອຽດໜ້າແລ້ວ",
+  "siteDetailsSaved": "ບັນທຶກລາຍລະອຽດເວັບໄຊແລ້ວ",
+  "discardKeptEdits": "ຍົກເລີກການແກ້ໄຂ",
+  "keepKeptEdits": "ເກັບໄວ້",
+  "discardKeptEditsTitle": "ຍົກເລີກການແກ້ໄຂທີ່ຍັງບໍ່ໄດ້ບັນທຶກບໍ?",
+  "discardKeptEditsMessage": "ການແກ້ໄຂທີ່ບຣາວເຊີນີ້ເກັບໄວ້ສຳລັບ {title} ຈະຖືກລຶບອອກ. ໜ້າທີ່ບັນທຶກແລ້ວຍັງຄືເກົ່າ.",
+  "keptEditsDiscarded": "ຍົກເລີກການແກ້ໄຂທີ່ຍັງບໍ່ໄດ້ບັນທຶກໃນ {title} ແລ້ວ",
+  "pageNotSaved": "ໜ້ານີ້ບໍ່ໄດ້ຖືກບັນທຶກ: ເຊີບເວີບໍ່ສາມາດບັນທຶກມັນໄດ້. ການແກ້ໄຂຂອງທ່ານຖືກເກັບໄວ້ໃນບຣາວເຊີນີ້.",
+  "pageNotSavedReason": "ໜ້ານີ້ບໍ່ໄດ້ຖືກບັນທຶກ: {reason} ການແກ້ໄຂຂອງທ່ານຖືກເກັບໄວ້ໃນບຣາວເຊີນີ້."
 }

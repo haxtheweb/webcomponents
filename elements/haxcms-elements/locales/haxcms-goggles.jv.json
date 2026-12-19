@@ -212,6 +212,9 @@
   "replayTooBig": "Replay iki kegedhen kanggo pranala. Unduh lan seret berkase menyang masalah kasebut.",
   "downloadReplay": "Unduh replay",
   "swappedCount": "Berkas pribadi sing diganti karo pangganti: {count}",
-  "pathLabel": "Path",
-  "githubAccount": "Laporan dikirim menyang GitHub; panjenengan butuh akun GitHub."
+  "pathLabel": "Dalan",
+  "githubAccount": "Laporan dikirim menyang GitHub; panjenengan butuh akun GitHub.",
+  "suggestTemplate": "Dadèkaké cithakan",
+  "whatTemplateFor": "Iki kanggo apa, lan kapan wong bakal nganggo?",
+  "templateMarkupNote": "Issue iki nggawa HTML bagéan iki, supaya bisa dadi cithakan sing bisa dilebokaké sapa waé. Aja lebokaké apa waé sing pribadi."
 }

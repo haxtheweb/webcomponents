@@ -60,5 +60,6 @@
   "changed": "બદલાયું",
   "featureOff": "{label} બંધ",
   "featureOn": "{label} ચાલુ",
-  "featuresOnCount": "{total} માંથી {on} ચાલુ"
+  "featuresOnCount": "{total} માંથી {on} ચાલુ",
+  "cancel": "રદ કરો"
 }

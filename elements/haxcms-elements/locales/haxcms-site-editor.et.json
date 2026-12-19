@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Autori e-post",
   "inPlaceFieldAuthorSocialLink": "Sotsiaalmeedia link",
   "inPlaceFieldAuthorSocialLink2": "Teine sotsiaalmeedia link",
-  "inPlaceFieldPageTags": "Lehe sildid"
+  "inPlaceFieldPageTags": "Lehe sildid",
+  "revisionRestoredLatest": "Taastatud. See on nüüd uusim versioon; asendatud versioon jääb lehe ajalukku.",
+  "pageLocked": "Leht lukustatud",
+  "pageUnlocked": "Leht lukust vabastatud",
+  "pagePublished": "Leht avaldatud",
+  "pageUnpublished": "Lehe avaldamine tühistatud",
+  "pageHiddenInMenu": "Leht menüüst peidetud",
+  "pageShownInMenu": "Leht menüüs kuvatud",
+  "pageDetailsSaved": "Lehe üksikasjad salvestatud",
+  "siteDetailsSaved": "Saidi üksikasjad salvestatud",
+  "discardKeptEdits": "Loobu muudatustest",
+  "keepKeptEdits": "Jäta alles",
+  "discardKeptEditsTitle": "Kas loobuda salvestamata muudatustest?",
+  "discardKeptEditsMessage": "Muudatused, mida see brauser lehe {title} jaoks hoidis, eemaldatakse. Salvestatud leht jääb samaks.",
+  "keptEditsDiscarded": "Lehe {title} salvestamata muudatustest loobuti",
+  "pageNotSaved": "Seda lehte ei salvestatud: server ei saanud seda salvestada. Sinu muudatused on selles brauseris alles.",
+  "pageNotSavedReason": "Seda lehte ei salvestatud: {reason} Sinu muudatused on selles brauseris alles."
 }

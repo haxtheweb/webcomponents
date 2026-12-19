@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Er du sikker på at du vil {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} var vellykket!",
-  "siteOperationFailed": "{siteName}: {operation} mislyktes"
+  "siteOperationFailed": "{siteName}: {operation} mislyktes",
+  "downloadPreparing": "Gjør {siteName} klar for nedlasting"
 }

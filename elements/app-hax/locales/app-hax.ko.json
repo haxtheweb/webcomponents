@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "숨겨진 기능 잠금 해제",
   "showTerribleThemes": "끔찍한 테마 보기",
   "showHiddenTemplates": "숨겨진 템플릿 보기",
+  "cheatCodes": "치트 코드 (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "재미있는 추가 기능을 잠금 해제하세요. 또는 검색이 열려 있어도 어디서든 위 위 아래 아래 왼쪽 오른쪽 왼쪽 오른쪽 B A를 입력하세요.",
+  "cheatCodesUnlocked": "🎮 치트 코드 잠금 해제! 검색 및 명령에서 새 프로그램을 확인하세요.",
+  "failedToUnlockCheatCodes": "🎮 치트 코드 잠금 해제 실패",
   "goToSite": "사이트로 이동",
   "systemSettings": "시스템 설정",
   "gettingStartedTour": "시작하기 둘러보기",
@@ -174,5 +178,15 @@
   "you": "나",
   "yours": "내 조직",
   "pluginsPanel": "플러그인",
-  "suppliersPanel": "공급자"
+  "suppliersPanel": "공급자",
+  "gogglesSuggestTemplate": "커뮤니티: 템플릿 제안",
+  "gogglesSuggestTemplateAbout": "깃발 고글을 쓰고 재사용하려는 부분을 클릭한 뒤 용도를 적어 주세요. 제출하면 HTML과 스크린샷이 담긴 GitHub 이슈가 열려, 누구나 삽입할 수 있는 템플릿이 될 수 있습니다.",
+  "activeTheme": "활성",
+  "selectedTheme": "선택됨",
+  "activeAndSelected": "현재 활성 및 선택됨",
+  "activeNow": "현재 활성",
+  "selectedOnSave": "선택됨, 저장하면 적용됨",
+  "nothingAtAddressBefore": "다음 주소에 사이트나 페이지가 없습니다:",
+  "nothingAtAddressAfter": ". 잘못 입력했거나 사이트가 보관되었을 수 있습니다. 내 사이트는 아래에 있습니다.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} מתוך {total}",
   "perPage": "לכל עמוד",
   "selectRow": "בחירת שורה {n}",
+  "rowNumber": "שורה {n}",
   "selectAll": "בחירת הכול בעמוד זה",
   "selectedCount": "{n} נבחרו",
   "format": "פורמט",

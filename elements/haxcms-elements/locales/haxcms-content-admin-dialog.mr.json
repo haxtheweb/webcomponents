@@ -55,6 +55,8 @@
   "actions": "क्रिया",
   "viewRevisions": "आवृत्त्या पहा",
   "viewPageRevisions": "पानाच्या आवृत्त्या पाहा",
+  "pageHistory": "पृष्ठ इतिहास",
+  "pageHistoryOf": "पृष्ठ इतिहास: {title}",
   "contentPagination": "मजकूर पृष्ठांकन",
   "replaceSummary": "{replacementCount} {replacementUnit} सह {pageCount} {pageUnit} अद्यतनित केले.",
   "pageUnit": "पान",
@@ -151,5 +153,7 @@
   "unpublish": "अप्रकाशित करा",
   "unpublishedPages": "{count} पृष्ठे अप्रकाशित केली.",
   "unpublishing": "{count} पैकी {done} अप्रकाशित करत आहे…",
-  "viewRevisionsOf": "{title} च्या आवृत्त्या पाहा"
+  "viewRevisionsOf": "{title} च्या आवृत्त्या पाहा",
+  "deleteOneToTrash": "“{title}” कचरापेटीत जाते. तुम्ही ते 30 दिवसांपर्यंत साइट सेटिंग्ज, सामग्री, कचरापेटी येथून पुनर्संचयित करू शकता.",
+  "deleteManyToTrash": "निवडलेली {count} पृष्ठे कचरापेटीत जातात. तुम्ही ती 30 दिवसांपर्यंत साइट सेटिंग्ज, सामग्री, कचरापेटी येथून पुनर्संचयित करू शकता."
 }

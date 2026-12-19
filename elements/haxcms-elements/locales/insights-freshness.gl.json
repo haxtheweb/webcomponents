@@ -80,8 +80,12 @@
   "historyFailedOne": "Non se puido ler o historial de 1 páxina.",
   "viewRevisions": "Ver as revisións",
   "viewRevisionsOf": "Ver as revisións de {title}",
+  "pageHistory": "Historial da páxina",
+  "pageHistoryOf": "Historial da páxina: {title}",
   "morePages": "+{n} máis",
   "remindersTitle": "Lembretes",
   "remindersText": "Lembretes para páxinas que non se tocaron en {days} días.",
-  "remindersTextYear": "Lembretes para páxinas que non se tocaron nun ano."
+  "remindersTextYear": "Lembretes para páxinas que non se tocaron nun ano.",
+  "timelineDatesHint": "A partir de cando se creou e se modificou por última vez cada páxina",
+  "noDatedChanges": "Aínda non hai cambios con data"
 }

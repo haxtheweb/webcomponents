@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} / {total} találat",
   "runResult": "Találat futtatása",
   "sayPickResult": "a második",
-  "voiceNeedsConsent": "Ez a böngésző nem tudja az eszközén felismerni a beszédet."
+  "voiceNeedsConsent": "Ez a böngésző nem tudja az eszközén felismerni a beszédet.",
+  "pathSite": "Webhely",
+  "pathEditor": "Szerkesztő",
+  "pathSettings": "Beállítások",
+  "pathYou": "Ön",
+  "pathGettingStarted": "Első lépések"
 }

@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Lat upp fjaldar funktiónir",
   "showTerribleThemes": "Vís ræðulig tema",
   "showHiddenTemplates": "Vís fjaldar fyrimyndir",
+  "cheatCodes": "Snýtikotur (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Lat upp løgin eyka. Ella skriva upp upp niður niður vinstra høgra vinstra høgra B A hvar sum helst, eisini við leiting opnari.",
+  "cheatCodesUnlocked": "🎮 Snýtikotur latnar upp! Hygg í leiting og boð eftir nýggjum forritum.",
+  "failedToUnlockCheatCodes": "🎮 Miseydnaðist at lata upp snýtikotur",
   "goToSite": "Far til vevstaðin",
   "systemSettings": "Kervisstillingar",
   "gettingStartedTour": "Byrjanarrundferð",
@@ -174,5 +178,15 @@
   "you": "Tú",
   "yours": "Tín felagsskapur",
   "pluginsPanel": "Íbøtur",
-  "suppliersPanel": "Veitarar"
+  "suppliersPanel": "Veitarar",
+  "gogglesSuggestTemplate": "Felagsskapur: Skjót upp eina skabelón",
+  "gogglesSuggestTemplateAbout": "Set brillurnar á við Merk, trýst á partin, tú vilt nýta aftur, og sig, hvat hann er til. Send letur upp eitt GitHub issue við HTML og einari skíggjamynd, so hann kann gerast ein skabelón, sum øll kunnu seta inn.",
+  "activeTheme": "Virkin",
+  "selectedTheme": "Valt",
+  "activeAndSelected": "Virkin nú og valt",
+  "activeNow": "Virkin nú",
+  "selectedOnSave": "Valt, verður nýtt, tá tú goymir",
+  "nothingAtAddressBefore": "Eingin heimasíða ella síða er á",
+  "nothingAtAddressAfter": ". Tað kann vera skeivt skrivað, ella heimasíðan kann vera skjalfest. Tínar heimasíður eru niðanfyri.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

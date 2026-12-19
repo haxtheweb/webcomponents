@@ -35,6 +35,8 @@
   "morePages": "+နောက်ထပ် {count} ခု",
   "onePageHome": "သင့်အကြောင်းအရာအတွက် အသင့်ဖြစ်နေသော ပင်မစာမျက်နှာ အလွတ်တစ်ခု",
   "pagesCount": "စာမျက်နှာ {count} ခု",
+  "blocksCount": "ဘလောက် {count} ခု",
+  "blockCount": "ဘလောက် ၁ ခု",
   "pagesLabel": "စတင်စာမျက်နှာများ",
   "palettes": "အရောင်စုံ {count} ခု",
   "previewTheme": "ဤပုံစံကို အစမ်းကြည့်ပါ",

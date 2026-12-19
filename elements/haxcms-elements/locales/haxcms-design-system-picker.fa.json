@@ -1,0 +1,11 @@
+{
+  "designSystem": "سیستم طراحی",
+  "defaultChoice": "{name} (پیش‌فرض)",
+  "themeDefaultChoice": "{name} (پیش‌فرض پوسته)",
+  "by": "{maker}",
+  "official": "سیستم رسمی",
+  "haxOriginal": "ساخت HAX",
+  "haxHomage": "ادای احترام HAX",
+  "seenIn": "دیده‌شده در {places}",
+  "site": "سایت {name}"
+}

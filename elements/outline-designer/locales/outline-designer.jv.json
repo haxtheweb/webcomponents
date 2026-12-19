@@ -107,6 +107,8 @@
   "lockedPage": "{title} dikunci",
   "markedPage": "{title} bakal dibusak nalika disimpen",
   "markedPages": "{count} kaca bakal dibusak nalika disimpen",
+  "markedPageKeepsSubpage": "{title} bakal dibusak nalika disimpen. Sub-kacané tetep ana lan munggah sak tingkat",
+  "markedPageKeepsSubpages": "{title} bakal dibusak nalika disimpen. {count} sub-kacané tetep ana lan munggah sak tingkat",
   "moveCancelled": "Pamindhahan dibatalaké",
   "movePage": "Pindhah {title}",
   "movedDown": "{title} dipindhah mudhun",

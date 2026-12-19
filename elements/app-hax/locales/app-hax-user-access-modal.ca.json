@@ -9,5 +9,10 @@
   "loadingAddingUser": "S'està afegint l'usuari...",
   "grantAccessTo": "Concedeix accés a:",
   "networkErrorTryAgain": "S'ha produït un error de xarxa. Torna-ho a provar.",
-  "characterWillAppear": "El personatge apareixerà quan introdueixis un nom d'usuari"
+  "characterWillAppear": "El personatge apareixerà quan introdueixis un nom d'usuari",
+  "enterAUsername": "Introduïu el nom d'usuari de la persona que voleu afegir.",
+  "whoHasAccess": "Qui hi té accés",
+  "siteOwner": "{name} (propietari)",
+  "onlyOwnerHasAccess": "De moment només el propietari hi té accés.",
+  "loadingWhoHasAccess": "S'està carregant qui hi té accés..."
 }

@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Lien",
         "description": "Le lien du téléchargement."
+      },
+      {
+        "property": "label",
+        "title": "Libellé",
+        "description": "Ce qu’est ce fichier pour les lecteurs, affiché au-dessus du titre (Lecture, Programme, Polycopié). Laissez vide pour afficher Fiche d’exercices."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Taille du fichier",
+        "description": "La taille du fichier en octets, affichée après son type."
       }
     ]
   }

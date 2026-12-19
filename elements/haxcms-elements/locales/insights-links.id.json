@@ -100,5 +100,6 @@
   "problemsCaption": "Tautan luar yang perlu perhatian",
   "result": "Hasil",
   "noProblems": "Setiap tautan luar yang diperiksa menjawab.",
-  "noOutsideToCheck": "Tidak ada tautan luar untuk diperiksa."
+  "noOutsideToCheck": "Tidak ada tautan luar untuk diperiksa.",
+  "linkFindingsHint": "Dari tautan di setiap halaman dan alamat halaman-halaman situs"
 }

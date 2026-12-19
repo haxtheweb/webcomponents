@@ -25,6 +25,7 @@
   "showing": "{from}–{to} kwezi-{total}",
   "perPage": "Ngephepha",
   "selectRow": "Khetha umqolo {n}",
+  "rowNumber": "umqolo {n}",
   "selectAll": "Khetha zonke kweli phepha",
   "selectedCount": "Kukhethwe {n}",
   "format": "Ifomathi",

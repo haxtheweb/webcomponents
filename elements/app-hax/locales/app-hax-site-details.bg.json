@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} на {siteName}?",
   "siteOperationConfirmMessage": "Сигурни ли сте, че искате {operation} на {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} – успешно!",
-  "siteOperationFailed": "{siteName}: {operation} – неуспешно"
+  "siteOperationFailed": "{siteName}: {operation} – неуспешно",
+  "downloadPreparing": "Подготвяне на {siteName} за изтегляне"
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Не вдалося прочитати історію 1 сторінки.",
   "viewRevisions": "Переглянути редакції",
   "viewRevisionsOf": "Переглянути редакції {title}",
+  "pageHistory": "Історія сторінки",
+  "pageHistoryOf": "Історія сторінки: {title}",
   "morePages": "Ще +{n}",
   "remindersTitle": "Нагадування",
   "remindersText": "Нагадування для сторінок, яких не торкалися {days} днів.",
-  "remindersTextYear": "Нагадування для сторінок, яких не торкалися рік."
+  "remindersTextYear": "Нагадування для сторінок, яких не торкалися рік.",
+  "timelineDatesHint": "За датами створення та останньої зміни кожної сторінки",
+  "noDatedChanges": "Поки немає датованих змін"
 }

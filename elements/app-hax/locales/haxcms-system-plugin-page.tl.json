@@ -25,6 +25,7 @@
   "showing": "{from}–{to} sa {total}",
   "perPage": "Bawat pahina",
   "selectRow": "Piliin ang hilera {n}",
+  "rowNumber": "hanay {n}",
   "selectAll": "Piliin lahat sa pahinang ito",
   "selectedCount": "{n} ang napili",
   "format": "Pormat",

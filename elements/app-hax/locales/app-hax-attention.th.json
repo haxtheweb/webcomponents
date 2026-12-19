@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ซ่อนไว้หนึ่งสัปดาห์",
   "dismissed": "ปิดแล้ว",
   "undo": "เลิกทำ",
-  "open": "เปิด"
+  "open": "เปิด",
+  "jobSiteDownload": "กำลังดาวน์โหลดไซต์",
+  "jobStepCollect": "กำลังเตรียมไซต์",
+  "jobStepZip": "กำลังบีบอัดไซต์",
+  "jobSiteDownloadReady": "{name} พร้อมแล้ว",
+  "jobDownloadIt": "ดาวน์โหลด",
+  "jobSiteDownloadFailed": "การดาวน์โหลดไซต์หยุดลง",
+  "jobProgress": "{title}: ความคืบหน้า",
+  "nothingShownHidden": "ไม่มีอะไรต้องให้คุณดำเนินการ (ซ่อน {count} รายการ)",
+  "onlyNews": "ไม่มีอะไรต้องให้คุณดำเนินการ รายการใหม่ในมีอะไรใหม่: {count}"
 }

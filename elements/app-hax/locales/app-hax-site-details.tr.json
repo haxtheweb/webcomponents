@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName}: {siteName}?",
   "siteOperationConfirmMessage": "{siteName} için {operation} işlemini yapmak istediğinizden emin misiniz?",
   "siteOperationSuccessful": "{siteName} {operation} işlemi başarılı!",
-  "siteOperationFailed": "{siteName} {operation} işlemi başarısız"
+  "siteOperationFailed": "{siteName} {operation} işlemi başarısız",
+  "downloadPreparing": "{siteName} indirmeye hazırlanıyor"
 }

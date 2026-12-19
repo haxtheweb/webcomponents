@@ -151,5 +151,11 @@
   "sortName": "Aha",
   "sortNewest": "Nke kachasị ọhụrụ na mbụ",
   "sortOldest": "Nke kachasị ochie na mbụ",
-  "uploading": "Na-ebugo…"
+  "uploading": "Na-ebugo…",
+  "renameFileTitle": "Nye faịlụ aha ọhụrụ",
+  "uploadTypesAccepted": "Saịtị a na-anabata: {types}.",
+  "uploadTypesSetting": "A na-edobe ụdị faịlụ anabatara na Ntọala Sistemụ, Mgbasa ozi, Ụdị faịlụ anabatara.",
+  "scaleSkippedOne": "Ọ dịghị ihe a gbanwere nha ya: foto ahụ adịlarị {size} ma ọ bụ obere karịa",
+  "scaleSkippedMany": "Ọ dịghị ihe a gbanwere nha ya: foto {count} adịlarị {size} ma ọ bụ obere karịa",
+  "scaleSkippedSome": "{count} adịlarị {size} ma ọ bụ obere karịa, a hapụrụ ha ka ha dị"
 }

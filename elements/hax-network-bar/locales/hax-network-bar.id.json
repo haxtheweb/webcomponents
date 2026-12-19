@@ -18,7 +18,7 @@
   "remix": "Remiks HAX Future Traveler",
   "github": "GitHub",
   "discord": "Discord",
-  "issues": "Issues",
+  "issues": "Isu",
   "linkedin": "LinkedIn",
   "x": "X",
   "demoLabel": "Tentang demo ini",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Pakai kacamata dengan Terjemahkan, klik kata-kata yang salah dalam bahasa Anda, lalu berikan yang benar. Kirim akan membuka GitHub issue yang sudah terisi.",
   "installAll": "Instal HAX: semua cara mendapatkannya",
   "installAllAbout": "Browser, HAX CLI, Node.js, PHP, aplikasi desktop, atau prompt untuk agen Anda.",
-  "networkBar": "Bilah jaringan HAX"
+  "networkBar": "Bilah jaringan HAX",
+  "gogglesSuggestTemplate": "Komunitas: Sarankan templat",
+  "gogglesSuggestTemplateAbout": "Pakai kacamata dengan Flag, klik bagian yang ingin Anda gunakan ulang dan jelaskan kegunaannya. Kirim akan membuka isu GitHub berisi HTML dan tangkapan layarnya, sehingga bisa menjadi templat yang dapat disisipkan siapa saja."
 }

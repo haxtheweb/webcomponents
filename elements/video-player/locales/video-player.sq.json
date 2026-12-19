@@ -57,7 +57,7 @@
   "trackTypeCaptions": "Titra",
   "trackTypeDescriptions": "Përshkrime",
   "trackTypeChapters": "Kapituj",
-  "trackTypeMetadata": "Metadata",
+  "trackTypeMetadata": "Meta të dhëna",
   "audioDescriptionLabel": "Përshkrim audio",
   "audioDescriptionTitle": "Gjurma e përshkrimit audio",
   "audioDescriptionDescription": "URL për një gjurmë përshkrimi audio (skedar MP3) që rrëfen elementet vizuale.",

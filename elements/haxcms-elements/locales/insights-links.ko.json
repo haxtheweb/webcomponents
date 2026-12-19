@@ -100,5 +100,6 @@
   "problemsCaption": "확인이 필요한 외부 링크",
   "result": "결과",
   "noProblems": "확인한 모든 외부 링크가 응답했습니다.",
-  "noOutsideToCheck": "확인할 외부 링크가 없습니다."
+  "noOutsideToCheck": "확인할 외부 링크가 없습니다.",
+  "linkFindingsHint": "각 페이지의 링크와 사이트 페이지 주소 기준"
 }

@@ -1,0 +1,16 @@
+{
+  "map": "Nexşe",
+  "download": "Pelê nexşeyê daxe",
+  "downloadEarth": "Ji bo Google Earth daxe",
+  "noSource": "Tu pelê nexşeyê nehatiye danîn.",
+  "previewSoon": "Nexşeya înteraktîf hîn li vir tune ye. Pelê daxe da ku di sepana nexşeyê de vekî.",
+  "loading": "Pelê nexşeyê tê xwendin…",
+  "unreadable": "Ev pelê nexşeyê li vir nehat xwendin. Wî daxe da ku di sepana nexşeyê de vekî.",
+  "places": "Cihên li ser vê nexşeyê",
+  "noPlaces": "Di vî pelê nexşeyê de tu cih tune ne ku bên rêzkirin.",
+  "point": "Xal",
+  "path": "Rê",
+  "area": "Dever",
+  "earthOnly": "Di vî pelî de naveroka ku tenê Google Earth dikare nîşan bide jî heye, wek gerr, modelên 3D an anîmasyona demê. Ji bo dîtina hemûyan wî daxe.",
+  "latLon": "{lat}, {lon}"
+}

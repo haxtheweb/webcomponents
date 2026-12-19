@@ -55,6 +55,8 @@
   "actions": "Çalakî",
   "viewRevisions": "Guhertoyan bibîne",
   "viewPageRevisions": "Guhertoyên rûpelê bibîne",
+  "pageHistory": "Dîroka rûpelê",
+  "pageHistoryOf": "Dîroka rûpelê: {title}",
   "contentPagination": "Rûpelkirina naverokê",
   "replaceSummary": "{pageCount} {pageUnit} bi {replacementCount} {replacementUnit} hatin nûkirin.",
   "pageUnit": "rûpel",
@@ -151,5 +153,7 @@
   "unpublish": "Ji weşanê rake",
   "unpublishedPages": "{count} rûpel ji weşanê hatin rakirin.",
   "unpublishing": "{done} ji {count} ji weşanê tên rakirin…",
-  "viewRevisionsOf": "Guhertoyên {title} bibîne"
+  "viewRevisionsOf": "Guhertoyên {title} bibîne",
+  "deleteOneToTrash": "“{title}” diçe Çopê. Tu dikarî 30 rojan ji Mîhengên Malperê, Naverok, Çop wê vegerînî.",
+  "deleteManyToTrash": "{count} rûpelên hilbijartî diçin Çopê. Tu dikarî 30 rojan ji Mîhengên Malperê, Naverok, Çop wan vegerînî."
 }

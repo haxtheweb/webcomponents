@@ -60,5 +60,6 @@
   "changed": "gewijzigd",
   "featureOff": "{label} uit",
   "featureOn": "{label} aan",
-  "featuresOnCount": "{on} van {total} aan"
+  "featuresOnCount": "{on} van {total} aan",
+  "cancel": "Annuleren"
 }

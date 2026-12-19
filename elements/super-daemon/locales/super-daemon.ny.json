@@ -102,5 +102,10 @@
   "resultsOfTotal": "Zotsatira {count} mwa {total}",
   "runResult": "Yendetsani zotsatira",
   "sayPickResult": "chachiwiri",
-  "voiceNeedsConsent": "Msakatuli uyu sungamvetse mawu pa chipangizo chanu."
+  "voiceNeedsConsent": "Msakatuli uyu sungamvetse mawu pa chipangizo chanu.",
+  "pathSite": "Webusayiti",
+  "pathEditor": "Mkonzi",
+  "pathSettings": "Zokonda",
+  "pathYou": "Inu",
+  "pathGettingStarted": "Kuyamba"
 }

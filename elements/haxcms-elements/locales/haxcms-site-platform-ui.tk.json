@@ -60,5 +60,6 @@
   "changed": "üýtgedildi",
   "featureOff": "{label} öçük",
   "featureOn": "{label} açyk",
-  "featuresOnCount": "{total} sanydan {on} açyk"
+  "featuresOnCount": "{total} sanydan {on} açyk",
+  "cancel": "Ýatyr"
 }

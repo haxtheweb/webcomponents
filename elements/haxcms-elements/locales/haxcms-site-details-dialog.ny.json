@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Zimitsani izi ngati ogwiritsa ntchito ayenera kuona nthawi zonse zotuluka zaposachedwa za seva nthawi yomweyo.",
   "forceBrowserUpgrade": "Kakamizani kukweza msakatuli",
   "forceBrowserUpgradeDescription": "Funani asakatuli osinthidwa nthawi zonse musanatsegule webusayiti.",
+  "pageCache": "Kusunga masamba kwa alendo",
+  "pageCacheDescription": "Patsani alendo masamba kuchokera ku kope losungidwa la tsamba lililonse. Zimitsani pa webusayiti imene masamba ake ayenera kupangidwa mwatsopano pa ulendo uliwonse.",
   "unableToLoadSiteDetails": "Sitinathe kutsegula zambiri za webusayiti.",
   "noSiteDetails": "Palibe zambiri za webusayiti zomwe zilipo.",
   "save": "Sungani",

@@ -1,0 +1,16 @@
+{
+  "map": "Peta",
+  "download": "Unduh file peta",
+  "downloadEarth": "Unduh untuk Google Earth",
+  "noSource": "Belum ada file peta yang diatur.",
+  "previewSoon": "Peta interaktif belum tersedia di sini. Unduh file untuk membukanya di aplikasi peta.",
+  "loading": "Membaca file peta…",
+  "unreadable": "File peta ini tidak dapat dibaca di sini. Unduh untuk membukanya di aplikasi peta.",
+  "places": "Tempat di peta ini",
+  "noPlaces": "File peta ini tidak memiliki tempat untuk ditampilkan.",
+  "point": "Titik",
+  "path": "Jalur",
+  "area": "Area",
+  "earthOnly": "File ini juga berisi konten yang hanya dapat ditampilkan Google Earth, seperti tur, model 3D, atau animasi waktu. Unduh untuk melihat semuanya.",
+  "latLon": "{lat}, {lon}"
+}

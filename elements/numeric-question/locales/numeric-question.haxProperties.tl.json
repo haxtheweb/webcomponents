@@ -10,7 +10,7 @@
         "description": "Kung ano ang itinatanong sa mga mag-aaral. Isulat ang pangalan ng variable sa braces, tulad ng {d}, para ipakita ang halaga nito."
       },
       {
-        "title": "Unit",
+        "title": "Yunit",
         "description": "Ipinapakita bilang teksto sa tabi ng answer field, halimbawa km/h."
       },
       {
@@ -35,7 +35,7 @@
         "title": "Uri ng tolerance",
         "description": "Absolute: dagdag o bawas ang tolerance. Porsyento: dagdag o bawas ang porsyentong iyon ng eksaktong sagot.",
         "options": {
-          "absolute": "Absolute",
+          "absolute": "Lubos",
           "percent": "Porsyento"
         }
       },

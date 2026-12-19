@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Orriko",
   "selectRow": "Hautatu {n}. errenkada",
+  "rowNumber": "{n}. errenkada",
   "selectAll": "Hautatu orri honetako guztiak",
   "selectedCount": "{n} hautatuta",
   "format": "Formatua",

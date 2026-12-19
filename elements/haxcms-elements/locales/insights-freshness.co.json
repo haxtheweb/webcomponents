@@ -80,8 +80,12 @@
   "historyFailedOne": "A storia d'1 pagina ùn hà pussutu esse letta.",
   "viewRevisions": "Vede e revisioni",
   "viewRevisionsOf": "Vede e revisioni di {title}",
+  "pageHistory": "Storia di a pagina",
+  "pageHistoryOf": "Storia di a pagina: {title}",
   "morePages": "+{n} di più",
   "remindersTitle": "Prumemoria",
   "remindersText": "Prumemoria per e pagine micca tocche dapoi {days} ghjorni.",
-  "remindersTextYear": "Prumemoria per e pagine micca tocche dapoi un annu."
+  "remindersTextYear": "Prumemoria per e pagine micca tocche dapoi un annu.",
+  "timelineDatesHint": "Da quandu ogni pagina hè stata creata è mudificata l'ultima volta",
+  "noDatedChanges": "Ancu nisun cambiamentu datatu"
 }

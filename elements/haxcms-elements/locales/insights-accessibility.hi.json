@@ -102,5 +102,10 @@
   "saveDescriptions": "विवरण सहेजें",
   "noDescriptions": "इन पेजों पर कोई एनिमेटेड GIF या लंबा विवरण नहीं।",
   "descMissing": "मौजूद नहीं",
-  "descSet": "सेट है"
+  "descSet": "सेट है",
+  "wcag22Title": "WCAG 2.2 AA जाँचें",
+  "wcagChecksHint": "सहेजे गए पेजों और साइट सेटिंग्स की जाँच",
+  "wcag22Caption": "WCAG 2.2 AA सफलता मानदंड",
+  "fileMissing": "फ़ाइल नहीं मिली",
+  "fileMissingReason": "इस पते पर छवि फ़ाइल नहीं मिली। इसे फ़ाइलें में अपलोड करें या पेज पर पता ठीक करें।"
 }

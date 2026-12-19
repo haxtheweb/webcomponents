@@ -57,5 +57,7 @@
   "noTitledMedia": "No hi ha vídeos ni incrustacions en aquestes pàgines.",
   "titleMissing": "Falta",
   "titleGeneric": "Genèric",
-  "titleOk": "Sembla correcte"
+  "titleOk": "Sembla correcte",
+  "filesList": "La llista de fitxers del lloc",
+  "inFilesList": "A la llista de fitxers del lloc"
 }

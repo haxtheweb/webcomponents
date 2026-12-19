@@ -151,5 +151,11 @@
   "sortName": "Numm",
   "sortNewest": "Neist als éischt",
   "sortOldest": "Eelst als éischt",
-  "uploading": "Gëtt eropgelueden…"
+  "uploading": "Gëtt eropgelueden…",
+  "renameFileTitle": "Fichier ëmbenennen",
+  "uploadTypesAccepted": "Dëse Site akzeptéiert: {types}.",
+  "uploadTypesSetting": "Akzeptéiert Fichierstypen ginn a Systemastellungen, Medien, Akzeptéiert Fichiersformater festgeluecht.",
+  "scaleSkippedOne": "Näischt gouf skaléiert: d'Bild ass schonn {size} oder méi kleng",
+  "scaleSkippedMany": "Näischt gouf skaléiert: {count} Biller sinn schonn {size} oder méi kleng",
+  "scaleSkippedSome": "{count} schonn {size} oder méi kleng, sou gelooss wéi se waren"
 }

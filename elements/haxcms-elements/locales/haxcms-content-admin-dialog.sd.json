@@ -55,6 +55,8 @@
   "actions": "عمل",
   "viewRevisions": "نظرثانيون ڏسو",
   "viewPageRevisions": "صفحي جون نظرثانيون ڏسو",
+  "pageHistory": "صفحي جي تاريخ",
+  "pageHistoryOf": "صفحي جي تاريخ: {title}",
   "contentPagination": "مواد جا صفحا",
   "replaceSummary": "{pageCount} {pageUnit} اپڊيٽ ڪيا ويا، {replacementCount} {replacementUnit} سان.",
   "pageUnit": "صفحو",
@@ -151,5 +153,7 @@
   "unpublish": "اشاعت ختم ڪريو",
   "unpublishedPages": "{count} صفحن جي اشاعت ختم ڪئي وئي.",
   "unpublishing": "{count} مان {done} جي اشاعت ختم ٿي رهي آهي…",
-  "viewRevisionsOf": "{title} جا نظرثاني ٿيل نسخا ڏسو"
+  "viewRevisionsOf": "{title} جا نظرثاني ٿيل نسخا ڏسو",
+  "deleteOneToTrash": "“{title}” ڪچري دان ۾ وڃي ٿو. توهان 30 ڏينهن تائين ان کي سائيٽ سيٽنگون، مواد، ڪچرو دان مان بحال ڪري سگهو ٿا.",
+  "deleteManyToTrash": "{count} چونڊيل صفحا ڪچري دان ۾ وڃن ٿا. توهان 30 ڏينهن تائين انهن کي سائيٽ سيٽنگون، مواد، ڪچرو دان مان بحال ڪري سگهو ٿا."
 }

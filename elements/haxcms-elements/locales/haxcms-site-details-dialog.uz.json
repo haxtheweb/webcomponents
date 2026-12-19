@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Agar foydalanuvchilar doim serverning eng soʻnggi natijasini darhol koʻrishi kerak boʻlsa, buni oʻchiring.",
   "forceBrowserUpgrade": "Brauzerni yangilashga majburlash",
   "forceBrowserUpgradeDescription": "Saytni yuklashdan oldin doimiy yangilanadigan brauzerlarni talab qilish.",
+  "pageCache": "Tashrif buyuruvchilar uchun sahifa keshi",
+  "pageCacheDescription": "Tashrif buyuruvchilarga sahifalarni har bir sahifaning saqlangan nusxasidan berish. Sahifalari har tashrifda yangidan yaratilishi kerak boʻlgan sayt uchun oʻchiring.",
   "unableToLoadSiteDetails": "Sayt tafsilotlarini yuklab boʻlmadi.",
   "noSiteDetails": "Sayt tafsilotlari mavjud emas.",
   "save": "Saqlash",

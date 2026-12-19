@@ -1,5 +1,10 @@
 {
   "missingTitle": "Izenburua falta da",
   "closeLecturePlayer": "Itxi hitzaldi-erreproduzigailua",
-  "openLecturePlayer": "Ireki hitzaldi-erreproduzigailua"
+  "openLecturePlayer": "Ireki hitzaldi-erreproduzigailua",
+  "smallVideoSize": "Bideo-tamaina txikia",
+  "normalVideoSize": "Bideo-tamaina normala",
+  "largeVideoSize": "Bideo-tamaina handia",
+  "previousSlide": "Aurreko diapositiba",
+  "nextSlide": "Hurrengo diapositiba"
 }

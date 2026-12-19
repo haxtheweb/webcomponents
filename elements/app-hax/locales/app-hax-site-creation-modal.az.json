@@ -35,6 +35,8 @@
   "morePages": "+{count} daha",
   "onePageHome": "Məzmununuz üçün hazır bir boş Ana səhifə",
   "pagesCount": "{count} səhifə",
+  "blocksCount": "{count} blok",
+  "blockCount": "1 blok",
   "pagesLabel": "Başlanğıc səhifələri",
   "palettes": "{count} rəng palitrası",
   "previewTheme": "Bu mövzuya önbaxış",

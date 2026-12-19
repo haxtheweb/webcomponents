@@ -34,5 +34,6 @@
   "complete": "已完成",
   "editorTools": "编辑者工具",
   "showTracked": "显示追踪内容",
-  "showTrackedDetail": "标记页面上的每个区块：哪些计入进度、哪些发送数据、哪些尚未声明。只有能编辑此站点的人才能看到。"
+  "showTrackedDetail": "标记页面上的每个区块：哪些计入进度、哪些发送数据、哪些尚未声明。只有能编辑此站点的人才能看到。",
+  "savedOnThisDeviceOnly": "仅保存在此设备上。除非此站点将其发送到学习记录存储，否则其他人无法看到。"
 }

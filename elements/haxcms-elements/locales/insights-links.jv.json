@@ -100,5 +100,6 @@
   "problemsCaption": "Pranala njaba sing butuh kawigatèn",
   "result": "Asil",
   "noProblems": "Saben pranala njaba sing dipriksa mangsuli.",
-  "noOutsideToCheck": "Ora ana pranala njaba sing kudu dipriksa."
+  "noOutsideToCheck": "Ora ana pranala njaba sing kudu dipriksa.",
+  "linkFindingsHint": "Saka tautan ing saben kaca lan alamat kaca-kaca situs"
 }

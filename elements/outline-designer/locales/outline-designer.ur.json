@@ -107,6 +107,8 @@
   "lockedPage": "{title} مقفل کیا",
   "markedPage": "{title} محفوظ کرنے پر حذف ہو جائے گا",
   "markedPages": "{count} صفحات محفوظ کرنے پر حذف ہو جائیں گے",
+  "markedPageKeepsSubpage": "محفوظ کرنے پر {title} حذف ہو جائے گا۔ اس کا ذیلی صفحہ باقی رہے گا اور ایک درجہ اوپر چلا جائے گا",
+  "markedPageKeepsSubpages": "محفوظ کرنے پر {title} حذف ہو جائے گا۔ اس کے {count} ذیلی صفحات باقی رہیں گے اور ایک درجہ اوپر چلے جائیں گے",
   "moveCancelled": "منتقلی منسوخ",
   "movePage": "{title} منتقل کریں",
   "movedDown": "{title} نیچے منتقل کیا",

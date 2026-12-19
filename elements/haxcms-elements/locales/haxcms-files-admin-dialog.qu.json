@@ -63,7 +63,7 @@
   "insertedSkipped": "{count} willañiqi(kuna) churasqa; {skipped} mana llapanpaq URL-yuq saqisqa.",
   "insertedIntoPage": "{count} willañiqi(kuna) p'anqaman churasqa",
   "type": "Laya",
-  "extension": "Extension",
+  "extension": "Extensión",
   "extensionPlaceholder": "rikch'anachiy png",
   "nameContains": "Sutipi kachkan",
   "nameContainsPlaceholder": "willañiqip sutin…",
@@ -151,5 +151,11 @@
   "sortName": "Suti",
   "sortNewest": "Aswan musuqkuna ñawpaqta",
   "sortOldest": "Aswan mawk'akuna ñawpaqta",
-  "uploading": "Wichachichkan…"
+  "uploading": "Wichachichkan…",
+  "renameFileTitle": "Willañiqipa sutinta tikray",
+  "uploadTypesAccepted": "Kay kiti chaskin: {types}.",
+  "uploadTypesSetting": "Chaskisqa willañiqi laya kunaqa Sistema Churanakuna, Media, Chaskisqa willañiqi formatokuna nisqapi churakun.",
+  "scaleSkippedOne": "Manam imapas tupuchisqachu: siq'iqa ñam {size} utaq aswan huch'uy",
+  "scaleSkippedMany": "Manam imapas tupuchisqachu: {count} siq'ikunaqa ñam {size} utaq aswan huch'uy",
+  "scaleSkippedSome": "{count} ñam {size} utaq aswan huch'uy, kasqanku hinalla saqisqa"
 }

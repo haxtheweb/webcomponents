@@ -1,5 +1,6 @@
 {
   "heading": "Nā lawelawe e hiki i kēia pūnaewele ke hoʻohana",
+  "headingBrowser": "Nā lawelawe hiki iā HAX ke hoʻohana ma kēia polokalamu kele",
   "allowPrefix": "ʻAe iā",
   "stateAllow": "ʻAe ʻia",
   "stateDeny": "ʻAʻole i ʻae ʻia",
@@ -7,6 +8,7 @@
   "withdrawAll": "Hoʻihoʻi i nā koho a pau",
   "changedAllow": "Mālama ʻia: ua ʻae ʻia ʻo {service}.",
   "changedDeny": "Mālama ʻia: ʻaʻole i ʻae ʻia ʻo {service}.",
+  "changedAsk": "Ua mālama ʻia: e nīnau mua ana ʻo {service}.",
   "withdrawn": "Ua hoʻihoʻi ʻia nā koho a pau. E nīnau hou kēlā me kēia lawelawe.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

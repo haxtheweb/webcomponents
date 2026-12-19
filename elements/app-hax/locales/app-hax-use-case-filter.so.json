@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Ka soo deji waxyaabo goob HAXcms ah oo jirta",
   "haxcmsImportTooltip": "Soo dejinta HAXcms",
   "haxcmsImportPrompt": "URL-ka goobta HAXcms",
+  "haxcmsZipImportTitle": "Goobta HAXcms",
+  "haxcmsZipImportDescription": "Soo geli goob laga soo dejiyay HAX (.zip leh site.json) goob HAX cusub, oo ay la socdaan muuqaalkeeda, faylasheeda iyo dejinteeda",
+  "haxcmsZipImportTooltip": "Soo gelinta zip-ka goobta HAXcms",
+  "siteZipImportOff": "Server-kani ma aqbalo zip-yada goobta. Maamulihiisa ayaa shidi kara soo gelinta zip-ka goobta.",
   "notionImportDescription": "Soo deji kayd git ah oo Notion laga dhoofiyay",
   "notionImportTooltip": "Soo dejinta Notion",
   "notionImportPrompt": "URL-ka kaydka git ee Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Doodo",
   "importKindQuiz": "Imtixaanno gaagaaban",
   "importKindLink": "Xiriiriyeyaal",
-  "importKindFiles": "Faylal"
+  "importKindFiles": "Faylal",
+  "clearSearch": "Nadiifi raadinta",
+  "showAllKits": "Muuji dhammaan Kit-yada",
+  "archivedSitesHeading": "Goobaha kaydsan",
+  "homePageTitle": "Bogga hore",
+  "homePageContent": "Wax ka beddel boggan si aad u bilowdo goobtaada HAX!",
+  "blankSiteDescriptionTheme": "Muuqaalka Clean One iyo hal bog hore oo bannaan"
 }

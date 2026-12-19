@@ -16,5 +16,8 @@
   "minutesAgo": "{n} munud yn ôl",
   "scanFailed": "Ni orffennodd y sgan.",
   "tryAgain": "Rhoi cynnig arall arni",
-  "noScreen": "Dydy'r sgrin hon ddim ar gael eto."
+  "noScreen": "Dydy'r sgrin hon ddim ar gael eto.",
+  "scannedKept": "Sganiwyd {pages} tudalen yn eich porwr {when}. Ni chedwir yr adroddiad hwn; mae cerdyn eich gwefan yn cadw ei wiriad tudalennau.",
+  "scannedOneKept": "Sganiwyd 1 dudalen yn eich porwr {when}. Ni chedwir yr adroddiad hwn; mae cerdyn eich gwefan yn cadw ei wiriad tudalennau.",
+  "pageCheckTotals": "Gwiriad tudalennau o'r tudalennau hyn, y mae cerdyn eich gwefan yn eu cyfrif: {fix} i'w trwsio, {check} i'w hadolygu"
 }

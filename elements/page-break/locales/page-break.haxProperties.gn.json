@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Ru",
         "description": "Kuatiarogue ru rape."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banner ñemohenda",
+        "description": "Mba'éichapa pe medio oĩ tema banner-pe opaite pantalla tuichakuépe, umi tema ohechaukáva banner ramo."
       }
     ],
     "developer": [

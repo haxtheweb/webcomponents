@@ -55,6 +55,8 @@
   "actions": "Дејства",
   "viewRevisions": "Прикажи ревизии",
   "viewPageRevisions": "Прегледај ревизии на страницата",
+  "pageHistory": "Историја на страницата",
+  "pageHistoryOf": "Историја на страницата: {title}",
   "contentPagination": "Пагинација на содржината",
   "replaceSummary": "Ажурирано: {pageCount} {pageUnit} со {replacementCount} {replacementUnit}.",
   "pageUnit": "страница",
@@ -151,5 +153,7 @@
   "unpublish": "Повлечи од објава",
   "unpublishedPages": "Повлечени се од објава {count} страници.",
   "unpublishing": "Се повлекува од објава {done} од {count}…",
-  "viewRevisionsOf": "Прикажи ги ревизиите на {title}"
+  "viewRevisionsOf": "Прикажи ги ревизиите на {title}",
+  "deleteOneToTrash": "„{title}“ оди во Корпата. Можете да ја вратите од Поставки на сајтот, Содржина, Корпа во рок од 30 дена.",
+  "deleteManyToTrash": "{count} избрани страници одат во Корпата. Можете да ги вратите од Поставки на сајтот, Содржина, Корпа во рок од 30 дена."
 }

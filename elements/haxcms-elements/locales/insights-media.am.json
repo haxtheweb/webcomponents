@@ -57,5 +57,7 @@
   "noTitledMedia": "በእነዚህ ገጾች ላይ ቪዲዮዎች ወይም የተከተቱ የሉም።",
   "titleMissing": "የጎደለ",
   "titleGeneric": "አጠቃላይ",
-  "titleOk": "ደህና ይመስላል"
+  "titleOk": "ደህና ይመስላል",
+  "filesList": "የድረ ገጹ የፋይሎች ዝርዝር",
+  "inFilesList": "በድረ ገጹ የፋይሎች ዝርዝር ውስጥ"
 }

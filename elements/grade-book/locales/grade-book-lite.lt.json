@@ -64,5 +64,9 @@
   "rosterCaption": "Studentai: {students} · Užduotys: {assignments}",
   "gridInstructions": "Rodyklių klavišais judama tarp pažymių, Enter atveria vertinimą",
   "totalScore": "Bendras balas",
-  "lockTotalScore": "Užrakinti bendrą balą"
+  "lockTotalScore": "Užrakinti bendrą balą",
+  "tagPicked": "Pasirinkta {tag}. Pasirinkite vertinimo lentelės langelį arba jo lauke paspauskite Enter, kad pridėtumėte.",
+  "tagPlaced": "{tag} pridėta prie {cell}.",
+  "tagUnpicked": "{tag} padėta.",
+  "tagsHelp": "Nuvilkite žymą ant vertinimo lentelės langelio arba pasirinkite žymą, o tada langelį."
 }

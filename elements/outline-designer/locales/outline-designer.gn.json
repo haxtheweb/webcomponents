@@ -107,6 +107,8 @@
   "lockedPage": "Oñemboty {title}",
   "markedPage": "{title} oñemboguetéta oñeñongatúvo",
   "markedPages": "{count} kuatiarogue oñemboguetéta oñeñongatúvo",
+  "markedPageKeepsSubpage": "{title} oñembogue reñongatúvo. Ikuatiarogue'i opyta ha ojupi peteĩ ñemohenda",
+  "markedPageKeepsSubpages": "{title} oñembogue reñongatúvo. Ikuatiarogue'i {count} opyta ha ojupi peteĩ ñemohenda",
   "moveCancelled": "Ñemongu'e oñeheja",
   "movePage": "Mongu'e {title}",
   "movedDown": "Oñemongu'e {title} yvy gotyo",

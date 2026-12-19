@@ -151,5 +151,11 @@
   "sortName": "Magac",
   "sortNewest": "Kan ugu cusub marka hore",
   "sortOldest": "Kan ugu duqsan marka hore",
-  "uploading": "Waa la shubayaa…"
+  "uploading": "Waa la shubayaa…",
+  "renameFileTitle": "Magac cusub u bixi faylka",
+  "uploadTypesAccepted": "Goobtani waxay aqbashaa: {types}.",
+  "uploadTypesSetting": "Noocyada faylasha la aqbalo waxaa lagu dejiyaa Dejinta Nidaamka, Warbaahin, Qaababka faylasha la aqbalo.",
+  "scaleSkippedOne": "Waxba lama cabbirin: sawirku horeba waa {size} ama ka yar",
+  "scaleSkippedMany": "Waxba lama cabbirin: {count} sawir horeba waa {size} ama ka yar",
+  "scaleSkippedSome": "{count} horeba waa {size} ama ka yar, sidii ay ahaayeen ayaa looga tagay"
 }

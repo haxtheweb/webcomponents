@@ -9,5 +9,10 @@
   "loadingAddingUser": "Qed jiżdied l-utent...",
   "grantAccessTo": "Agħti aċċess lil:",
   "networkErrorTryAgain": "Seħħ żball fin-netwerk. Jekk jogħġbok erġa' pprova.",
-  "characterWillAppear": "Il-karattru jidher meta tdaħħal isem tal-utent"
+  "characterWillAppear": "Il-karattru jidher meta tdaħħal isem tal-utent",
+  "enterAUsername": "Daħħal l-isem tal-utent tal-persuna li trid iżżid.",
+  "whoHasAccess": "Min għandu aċċess",
+  "siteOwner": "{name} (sid)",
+  "onlyOwnerHasAccess": "S'issa s-sid biss għandu aċċess.",
+  "loadingWhoHasAccess": "Qed jitgħabba min għandu aċċess..."
 }

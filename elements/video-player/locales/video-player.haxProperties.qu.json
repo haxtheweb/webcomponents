@@ -79,7 +79,7 @@
         "title": "Crossorigin",
         "description": "CORS llamk'achinachus kasqanta willan.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "mana sutiyuq",
           "use-credentials": "use-credentials"
         }
       },

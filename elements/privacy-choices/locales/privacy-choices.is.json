@@ -1,5 +1,6 @@
 {
   "heading": "Þjónustur sem þessi vefur getur notað",
+  "headingBrowser": "Þjónustur sem HAX getur notað í þessum vafra",
   "allowPrefix": "Leyfa",
   "stateAllow": "Leyft",
   "stateDeny": "Ekki leyft",
@@ -7,6 +8,7 @@
   "withdrawAll": "Draga öll val til baka",
   "changedAllow": "Vistað: {service} er leyft.",
   "changedDeny": "Vistað: {service} er ekki leyft.",
+  "changedAsk": "Vistað: {service} spyr fyrst.",
   "withdrawn": "Öll val dregin til baka. Hver þjónusta mun spyrja aftur.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -80,8 +80,12 @@
   "historyFailedOne": "د ۱ پاڼې تاریخچه ونه لوستل شوه.",
   "viewRevisions": "نسخې وګورئ",
   "viewRevisionsOf": "د {title} نسخې وګورئ",
+  "pageHistory": "د پاڼې تاریخچه",
+  "pageHistoryOf": "د پاڼې تاریخچه: {title}",
   "morePages": "+{n} نور",
   "remindersTitle": "یادونې",
   "remindersText": "د هغو پاڼو لپاره یادونې چې په {days} ورځو کې نه دي لمس شوې.",
-  "remindersTextYear": "د هغو پاڼو لپاره یادونې چې په یو کال کې نه دي لمس شوې."
+  "remindersTextYear": "د هغو پاڼو لپاره یادونې چې په یو کال کې نه دي لمس شوې.",
+  "timelineDatesHint": "له هغه وخته چې هره پاڼه جوړه او وروستی ځل بدله شوه",
+  "noDatedChanges": "تر اوسه نېټه لرونکي بدلونونه نشته"
 }

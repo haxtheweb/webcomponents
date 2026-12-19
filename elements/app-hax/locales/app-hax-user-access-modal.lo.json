@@ -9,5 +9,10 @@
   "loadingAddingUser": "ກຳລັງເພີ່ມຜູ້ໃຊ້...",
   "grantAccessTo": "ໃຫ້ສິດເຂົ້າເຖິງແກ່:",
   "networkErrorTryAgain": "ເກີດຂໍ້ຜິດພາດເຄືອຂ່າຍ. ກະລຸນາລອງໃໝ່.",
-  "characterWillAppear": "ຕົວລະຄອນຈະປາກົດເມື່ອທ່ານໃສ່ຊື່ຜູ້ໃຊ້"
+  "characterWillAppear": "ຕົວລະຄອນຈະປາກົດເມື່ອທ່ານໃສ່ຊື່ຜູ້ໃຊ້",
+  "enterAUsername": "ປ້ອນຊື່ຜູ້ໃຊ້ຂອງຄົນທີ່ຈະເພີ່ມ.",
+  "whoHasAccess": "ໃຜມີສິດເຂົ້າເຖິງ",
+  "siteOwner": "{name} (ເຈົ້າຂອງ)",
+  "onlyOwnerHasAccess": "ມາຮອດຕອນນີ້ມີແຕ່ເຈົ້າຂອງທີ່ມີສິດເຂົ້າເຖິງ.",
+  "loadingWhoHasAccess": "ກຳລັງໂຫຼດຜູ້ທີ່ມີສິດເຂົ້າເຖິງ..."
 }

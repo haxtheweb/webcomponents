@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "אַרײַנקלעבן גילטיקן JSON דאָ",
   "loadingFilePleaseWait": "לאָדט טעקע, ביטע וואַרט...",
   "fileSystem": "טעקע־סיסטעם",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL ענדפּונקט (JSON)",
   "jsonDataBlob": "JSON דאַטן־בלאָב",
   "additionalCriteriaFeedback": "נאָך אָפּרוף פֿאַר {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "תּלמידים: {students} · אַסיינמענטס: {assignments}",
   "gridInstructions": "פֿײַל־קלאַוויעס באַוועגן צווישן גריידס, Enter עפֿנט גרײדינג",
   "totalScore": "גאַנצער סקאָר",
-  "lockTotalScore": "שליסן דעם גאַנצן סקאָר"
+  "lockTotalScore": "שליסן דעם גאַנצן סקאָר",
+  "tagPicked": "{tag} אויסגעקליבן. קלײַבט אויס אַ צעל אין דער אָפּשאַצונג־טאַבעלע, אָדער דריקט Enter אין איר פֿעלד, כּדי עס צוצולייגן.",
+  "tagPlaced": "{tag} צוגעלייגט צו {cell}.",
+  "tagUnpicked": "{tag} אַוועקגעלייגט.",
+  "tagsHelp": "שלעפּט אַ טאַג אויף אַ צעל אין דער אָפּשאַצונג־טאַבעלע, אָדער קלײַבט אויס דעם טאַג און דערנאָך די צעל."
 }

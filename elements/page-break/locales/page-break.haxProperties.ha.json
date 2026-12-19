@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Uwa",
         "description": "Hanyar shafin uwa."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Tsarin hoton banner",
+        "description": "Yadda kafofin watsa labarai ke zama a cikin banner na jigo a kowane girman allo, a jigogin da ke nuna shi a matsayin banner."
       }
     ],
     "developer": [

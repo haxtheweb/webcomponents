@@ -1,5 +1,10 @@
 {
   "missingTitle": "Kua Ngaro te Taitara",
   "closeLecturePlayer": "Kati i te Pūrei Kauhau",
-  "openLecturePlayer": "Whakatuwhera i te Pūrei Kauhau"
+  "openLecturePlayer": "Whakatuwhera i te Pūrei Kauhau",
+  "smallVideoSize": "Rahi ataata iti",
+  "normalVideoSize": "Rahi ataata noa",
+  "largeVideoSize": "Rahi ataata nui",
+  "previousSlide": "Kiriata o mua",
+  "nextSlide": "Kiriata e whai ake"
 }

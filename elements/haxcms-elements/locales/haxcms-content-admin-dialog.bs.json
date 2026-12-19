@@ -55,6 +55,8 @@
   "actions": "Radnje",
   "viewRevisions": "Prikaži revizije",
   "viewPageRevisions": "Prikaži revizije stranice",
+  "pageHistory": "Historija stranice",
+  "pageHistoryOf": "Historija stranice: {title}",
   "contentPagination": "Straničenje sadržaja",
   "replaceSummary": "Ažurirano: {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "stranica",
@@ -151,5 +153,7 @@
   "unpublish": "Povuci objavu",
   "unpublishedPages": "Povučena objava stranica: {count}.",
   "unpublishing": "Povlačenje objave {done} od {count}…",
-  "viewRevisionsOf": "Prikaži revizije: {title}"
+  "viewRevisionsOf": "Prikaži revizije: {title}",
+  "deleteOneToTrash": "„{title}” ide u Smeće. Možete je vratiti iz Postavke stranice, Sadržaj, Smeće u roku od 30 dana.",
+  "deleteManyToTrash": "Odabrane stranice ({count}) idu u Smeće. Možete ih vratiti iz Postavke stranice, Sadržaj, Smeće u roku od 30 dana."
 }

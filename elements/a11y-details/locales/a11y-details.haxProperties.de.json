@@ -7,7 +7,7 @@
     "configure": [
       {
         "slot": "summary",
-        "title": "Button",
+        "title": "Schaltfläche",
         "description": "Zusammenfassung des Inhalts, der verborgen ist, z. B. „Info“, „Metadaten“ usw."
       },
       {

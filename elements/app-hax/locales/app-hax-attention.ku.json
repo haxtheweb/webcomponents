@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Ji bo hefteyekê hate veşartin",
   "dismissed": "Hate girtin",
   "undo": "Vegerîne",
-  "open": "Veke"
+  "open": "Veke",
+  "jobSiteDownload": "Malperek tê daxistin",
+  "jobStepCollect": "Malper tê amadekirin",
+  "jobStepZip": "Malper tê zipkirin",
+  "jobSiteDownloadReady": "{name} amade ye",
+  "jobDownloadIt": "Daxe",
+  "jobSiteDownloadFailed": "Daxistina malperê rawestiya",
+  "jobProgress": "{title}: pêşveçûn",
+  "nothingShownHidden": "Tiştek ne hewceyî bala te ye ({count} veşartî)",
+  "onlyNews": "Tiştek ne hewceyî bala te ye. Nû di Çi nû ye de: {count}"
 }

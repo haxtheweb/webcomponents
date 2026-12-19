@@ -1,5 +1,10 @@
 {
   "missingTitle": "Isihloko asikho",
   "closeLecturePlayer": "Vala isidlali sezifundo",
-  "openLecturePlayer": "Vula isidlali sezifundo"
+  "openLecturePlayer": "Vula isidlali sezifundo",
+  "smallVideoSize": "Ubungakanani bevidiyo obuncinci",
+  "normalVideoSize": "Ubungakanani bevidiyo obuqhelekileyo",
+  "largeVideoSize": "Ubungakanani bevidiyo obukhulu",
+  "previousSlide": "Isilayidi sangaphambili",
+  "nextSlide": "Isilayidi esilandelayo"
 }

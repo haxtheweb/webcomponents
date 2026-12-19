@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Vala oku ukuba abasebenzisi kufuneka bahlale bebona isiphumo samva nje seseva ngokukhawuleza.",
   "forceBrowserUpgrade": "Nyanzela ukuphuculwa kwesikhangeli",
   "forceBrowserUpgradeDescription": "Funa izikhangeli ezihlala zihlaziyiwe ngaphambi kokulayisha amava esayithi.",
+  "pageCache": "I-cache yamaphepha yeendwendwe",
+  "pageCacheDescription": "Nika iindwendwe amaphepha ukusuka kwikopi egciniweyo yephepha ngalinye. Cima kwisayithi amaphepha ayo afanele enziwe ngokutsha ngalo lonke ixesha.",
   "unableToLoadSiteDetails": "Ayikwazi ukulayisha iinkcukacha zesayithi.",
   "noSiteDetails": "Akukho nkcukacha zesayithi zikhoyo.",
   "save": "Gcina",

@@ -1,5 +1,6 @@
 {
   "heading": "Бұл сайт пайдалана алатын қызметтер",
+  "headingBrowser": "HAX осы браузерде пайдалана алатын қызметтер",
   "allowPrefix": "Рұқсат ету:",
   "stateAllow": "Рұқсат етілген",
   "stateDeny": "Рұқсат етілмеген",
@@ -7,6 +8,7 @@
   "withdrawAll": "Барлық таңдауды кері қайтару",
   "changedAllow": "Сақталды: {service} рұқсат етілді.",
   "changedDeny": "Сақталды: {service} рұқсат етілмеген.",
+  "changedAsk": "Сақталды: {service} алдымен сұрайды.",
   "withdrawn": "Барлық таңдау кері қайтарылды. Әр қызмет қайта сұрайды.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

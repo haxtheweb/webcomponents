@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Tīmata ka hinga",
         "description": "Ina taea te hinga, tīmata hei rarangi kati e whakaatu ana i te pātai me tōna āhua anake."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Hunaia ngā whakautu i te whārangi",
+        "description": "Mō te whakaharatau anake. Ka tiakina ia whakautu hei hash kia kore ai e kitea i te pūtake o te whārangi. Ka taea tonu e ngā ākonga te matapae i ngā whakautu i tētahi huinga iti, nō reira kaua rawa e whakamahia mō ngā mahi ka mākahia. Ka whakaaturia ngā whakautu kua tiakina hei ira i te ētita; patohia he whakautu hou hei whakakapi i tētahi."
       }
     ]
   }

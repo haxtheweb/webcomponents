@@ -212,6 +212,9 @@
   "replayTooBig": "Replay ini terlalu besar untuk tautan. Unduh lalu seret filenya ke issue.",
   "downloadReplay": "Unduh replay",
   "swappedCount": "File pribadi yang diganti dengan placeholder: {count}",
-  "pathLabel": "Path",
-  "githubAccount": "Laporan dikirim ke GitHub; Anda memerlukan akun GitHub."
+  "pathLabel": "Jalur",
+  "githubAccount": "Laporan dikirim ke GitHub; Anda memerlukan akun GitHub.",
+  "suggestTemplate": "Jadikan templat",
+  "whatTemplateFor": "Untuk apa ini, dan kapan seseorang akan menggunakannya?",
+  "templateMarkupNote": "Isu ini membawa HTML bagian ini, sehingga bisa menjadi templat yang dapat disisipkan siapa saja. Jangan sertakan apa pun yang bersifat pribadi."
 }

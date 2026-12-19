@@ -57,5 +57,7 @@
   "noTitledMedia": "په دې پاڼو کې هیڅ ویډیو یا ځای‌پرځای شوی نشته.",
   "titleMissing": "ورک",
   "titleGeneric": "عمومي",
-  "titleOk": "سم ښکاري"
+  "titleOk": "سم ښکاري",
+  "filesList": "د سایټ د فایلونو لېست",
+  "inFilesList": "د سایټ د فایلونو په لېست کې"
 }

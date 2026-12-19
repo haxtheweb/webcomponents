@@ -1,0 +1,16 @@
+{
+  "map": "Hartă",
+  "download": "Descărcați fișierul hărții",
+  "downloadEarth": "Descărcați pentru Google Earth",
+  "noSource": "Nu a fost setat niciun fișier de hartă.",
+  "previewSoon": "Harta interactivă nu este încă disponibilă aici. Descărcați fișierul pentru a-l deschide într-o aplicație de hărți.",
+  "loading": "Se citește fișierul hărții…",
+  "unreadable": "Acest fișier de hartă nu a putut fi citit aici. Descărcați-l pentru a-l deschide într-o aplicație de hărți.",
+  "places": "Locuri pe această hartă",
+  "noPlaces": "Acest fișier de hartă nu are locuri de afișat.",
+  "point": "Punct",
+  "path": "Traseu",
+  "area": "Zonă",
+  "earthOnly": "Acest fișier are și conținut pe care doar Google Earth îl poate afișa, cum ar fi tururi, modele 3D sau animații în timp. Descărcați-l pentru a vedea tot.",
+  "latLon": "{lat}, {lon}"
+}

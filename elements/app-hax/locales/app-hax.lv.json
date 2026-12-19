@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Atbloķēt slēptās funkcijas",
   "showTerribleThemes": "Rādīt briesmīgos motīvus",
   "showHiddenTemplates": "Rādīt slēptās veidnes",
+  "cheatCodes": "Krāpšanās kodi (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Atbloķējiet jautrus papildinājumus. Vai jebkur ierakstiet augšup augšup lejup lejup pa kreisi pa labi pa kreisi pa labi B A, pat ar atvērtu meklēšanu.",
+  "cheatCodesUnlocked": "🎮 Krāpšanās kodi atbloķēti! Meklējiet jaunas programmas meklēšanā un komandās.",
+  "failedToUnlockCheatCodes": "🎮 Neizdevās atbloķēt krāpšanās kodus",
   "goToSite": "Doties uz vietni",
   "systemSettings": "Sistēmas iestatījumi",
   "gettingStartedTour": "Ievada ekskursija",
@@ -174,5 +178,15 @@
   "you": "Jūs",
   "yours": "Jūsu organizācija",
   "pluginsPanel": "Spraudņi",
-  "suppliersPanel": "Piegādātāji"
+  "suppliersPanel": "Piegādātāji",
+  "gogglesSuggestTemplate": "Kopiena: ieteikt veidni",
+  "gogglesSuggestTemplateAbout": "Uzlieciet brilles ar Karogu, noklikšķiniet uz daļas, ko vēlaties izmantot atkārtoti, un pastāstiet, kam tā paredzēta. Iesniegšana atver GitHub pieteikumu ar tās HTML un ekrānuzņēmumu, lai tā varētu kļūt par veidni, ko ikviens var ievietot.",
+  "activeTheme": "Aktīvs",
+  "selectedTheme": "Atlasīts",
+  "activeAndSelected": "Pašlaik aktīvs un atlasīts",
+  "activeNow": "Pašlaik aktīvs",
+  "selectedOnSave": "Atlasīts, stāsies spēkā pēc saglabāšanas",
+  "nothingAtAddressBefore": "Nav vietnes vai lapas adresē",
+  "nothingAtAddressAfter": ". Iespējams, tā ir ierakstīta kļūdaini vai vietne ir arhivēta. Jūsu vietnes ir zemāk.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

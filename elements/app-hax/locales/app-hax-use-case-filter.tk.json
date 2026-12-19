@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Bar bolan HAXcms saýtyndan mazmun import et",
   "haxcmsImportTooltip": "HAXcms importy",
   "haxcmsImportPrompt": "HAXcms saýtynyň URL-i",
+  "haxcmsZipImportTitle": "HAXcms saýty",
+  "haxcmsZipImportDescription": "HAX-dan ýüklenip alnan saýty (site.json bolan .zip) temasy, faýllary we sazlamalary bilen täze HAX saýtyna import ediň",
+  "haxcmsZipImportTooltip": "HAXcms saýtynyň zip importy",
+  "siteZipImportOff": "Bu serwer saýt zip-lerini kabul etmeýär. Onuň operatory saýt zip importyny açyp biler.",
   "notionImportDescription": "Notion-dan eksport edilen git repozitoriýasyny import et",
   "notionImportTooltip": "Notion importy",
   "notionImportPrompt": "Notion git repozitoriýasynyň URL-i",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Ara alyp maslahatlaşmalar",
   "importKindQuiz": "Testler",
   "importKindLink": "Baglanyşyklar",
-  "importKindFiles": "Faýllar"
+  "importKindFiles": "Faýllar",
+  "clearSearch": "Gözlegi arassala",
+  "showAllKits": "Ähli toplumlary görkez",
+  "archivedSitesHeading": "Arhiwlenen saýtlar",
+  "homePageTitle": "Baş sahypa",
+  "homePageContent": "HAX saýtyňyzy başlamak üçin bu sahypany redaktirläň!",
+  "blankSiteDescriptionTheme": "Clean One temasy we bir boş baş sahypa"
 }

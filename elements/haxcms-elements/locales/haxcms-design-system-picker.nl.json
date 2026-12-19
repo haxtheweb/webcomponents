@@ -1,0 +1,11 @@
+{
+  "designSystem": "Ontwerpsysteem",
+  "defaultChoice": "{name} (standaard)",
+  "themeDefaultChoice": "{name} (thema-standaard)",
+  "by": "{maker}",
+  "official": "Officieel systeem",
+  "haxOriginal": "Gemaakt door HAX",
+  "haxHomage": "HAX-hommage",
+  "seenIn": "Gezien in {places}",
+  "site": "Site van {name}"
+}

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "هڪ هفتي لاءِ لڪايل",
   "dismissed": "بند ڪيل",
   "undo": "واپس ڪريو",
-  "open": "کوليو"
+  "open": "کوليو",
+  "jobSiteDownload": "سائيٽ ڊائونلوڊ ٿي رهي آهي",
+  "jobStepCollect": "سائيٽ تيار ٿي رهي آهي",
+  "jobStepZip": "سائيٽ زپ ٿي رهي آهي",
+  "jobSiteDownloadReady": "{name} تيار آهي",
+  "jobDownloadIt": "ڊائونلوڊ ڪريو",
+  "jobSiteDownloadFailed": "سائيٽ جو ڊائونلوڊ بند ٿي ويو",
+  "jobProgress": "{title}: پيشرفت",
+  "nothingShownHidden": "ڪنهن به شيءِ کي توهان جي توجه جي ضرورت ناهي ({count} لڪيل)",
+  "onlyNews": "ڪنهن به شيءِ کي توهان جي توجه جي ضرورت ناهي. نئين ڇا آهي ۾ نوان: {count}"
 }

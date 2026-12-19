@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importă conținut dintr-un site HAXcms existent",
   "haxcmsImportTooltip": "Import HAXcms",
   "haxcmsImportPrompt": "URL-ul site-ului HAXcms",
+  "haxcmsZipImportTitle": "Site HAXcms",
+  "haxcmsZipImportDescription": "Importați un site descărcat din HAX (un .zip cu site.json) într-un site HAX nou, cu tema, fișierele și setările lui",
+  "haxcmsZipImportTooltip": "Import zip de site HAXcms",
+  "siteZipImportOff": "Acest server nu acceptă arhive zip de site. Operatorul lui poate activa importul de arhive zip.",
   "notionImportDescription": "Importă un depozit git exportat din Notion",
   "notionImportTooltip": "Import Notion",
   "notionImportPrompt": "URL-ul depozitului git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Discuții",
   "importKindQuiz": "Chestionare",
   "importKindLink": "Linkuri",
-  "importKindFiles": "Fișiere"
+  "importKindFiles": "Fișiere",
+  "clearSearch": "Ștergeți căutarea",
+  "showAllKits": "Afișați toate kiturile",
+  "archivedSitesHeading": "Site-uri arhivate",
+  "homePageTitle": "Acasă",
+  "homePageContent": "Editați această pagină pentru a începe site-ul dvs. HAX!",
+  "blankSiteDescriptionTheme": "Tema Clean One și o pagină Acasă goală"
 }

@@ -102,5 +102,10 @@
   "saveDescriptions": "Beschreiwunge späicheren",
   "noDescriptions": "Keng animéiert GIFen oder laang Beschreiwungen op dëse Säiten.",
   "descMissing": "Feelt",
-  "descSet": "Gesat"
+  "descSet": "Gesat",
+  "wcag22Title": "WCAG 2.2 AA-Kontrollen",
+  "wcagChecksHint": "Kontrolle vun de gespäicherte Säiten an de Site-Astellungen",
+  "wcag22Caption": "WCAG 2.2 AA-Erfollegskritären",
+  "fileMissing": "Fichier feelt",
+  "fileMissingReason": "De Bildfichier gouf op dëser Adress net fonnt. Luet en an de Fichieren erop oder verbessert d'Adress op der Säit."
 }

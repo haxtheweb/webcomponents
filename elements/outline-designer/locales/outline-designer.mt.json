@@ -107,6 +107,8 @@
   "lockedPage": "{title} ġiet imsakkra",
   "markedPage": "{title} se titħassar meta tissejvja",
   "markedPages": "{count} paġni se jitħassru meta tissejvja",
+  "markedPageKeepsSubpage": "{title} se jitħassar meta tissejvja. Is-sottopaġna tiegħu tibqa' u titla' livell",
+  "markedPageKeepsSubpages": "{title} se jitħassar meta tissejvja. Il-{count} sottopaġni tiegħu jibqgħu u jitilgħu livell",
   "moveCancelled": "Iċ-ċaqliq ġie kkanċellat",
   "movePage": "Ċaqlaq {title}",
   "movedDown": "{title} tniżżlet 'l isfel",

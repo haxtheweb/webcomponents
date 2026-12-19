@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sniðkervi",
+  "defaultChoice": "{name} (sjálvvalt)",
+  "themeDefaultChoice": "{name} (sjálvvalt hjá tema)",
+  "by": "{maker}",
+  "official": "Almenn kervi",
+  "haxOriginal": "Gjørt av HAX",
+  "haxHomage": "HAX heiðursgáva",
+  "seenIn": "Sæð í {places}",
+  "site": "{name} heimasíða"
+}

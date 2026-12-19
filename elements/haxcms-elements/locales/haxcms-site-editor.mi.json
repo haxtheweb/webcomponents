@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Īmēra kaituhi",
   "inPlaceFieldAuthorSocialLink": "Hononga pāpori",
   "inPlaceFieldAuthorSocialLink2": "Hononga pāpori tuarua",
-  "inPlaceFieldPageTags": "Ngā tūtohu whārangi"
+  "inPlaceFieldPageTags": "Ngā tūtohu whārangi",
+  "revisionRestoredLatest": "Kua whakahokia. Ko te putanga hou rawa tēnei ināianei; ka noho te mea i whakakapia ki Hītori whārangi.",
+  "pageLocked": "Kua rakaina te whārangi",
+  "pageUnlocked": "Kua wetekina te whārangi",
+  "pagePublished": "Kua whakaputaina te whārangi",
+  "pageUnpublished": "Kua tangohia te whakaputanga o te whārangi",
+  "pageHiddenInMenu": "Kua hunaia te whārangi i te tahua",
+  "pageShownInMenu": "Kua whakaaturia te whārangi i te tahua",
+  "pageDetailsSaved": "Kua tiakina ngā taipitopito whārangi",
+  "siteDetailsSaved": "Kua tiakina ngā taipitopito pae",
+  "discardKeptEdits": "Whakarere whakatikatika",
+  "keepKeptEdits": "Puritia",
+  "discardKeptEditsTitle": "Whakarere i ngā whakatikatika kāore anō kia tiakina?",
+  "discardKeptEditsMessage": "Ka tangohia ngā whakatikatika i puritia e tēnei pūtirotiro mō {title}. Ka noho tonu te whārangi kua tiakina.",
+  "keptEditsDiscarded": "Kua whakarerea ngā whakatikatika kāore anō kia tiakina ki {title}",
+  "pageNotSaved": "Kāore i tiakina tēnei whārangi: kāore i taea e te tūmau te tiaki. Kei tēnei pūtirotiro ō whakatikatika e puritia ana.",
+  "pageNotSavedReason": "Kāore i tiakina tēnei whārangi: {reason} Kei tēnei pūtirotiro ō whakatikatika e puritia ana."
 }

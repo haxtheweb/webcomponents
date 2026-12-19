@@ -55,6 +55,8 @@
   "actions": "Akcie",
   "viewRevisions": "Zobraziť revízie",
   "viewPageRevisions": "Zobraziť revízie stránky",
+  "pageHistory": "História stránky",
+  "pageHistoryOf": "História stránky: {title}",
   "contentPagination": "Stránkovanie obsahu",
   "replaceSummary": "Aktualizované: {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "stránka",
@@ -151,5 +153,7 @@
   "unpublish": "Zrušiť zverejnenie",
   "unpublishedPages": "Zrušené zverejnenie stránok: {count}.",
   "unpublishing": "Ruší sa zverejnenie {done} z {count}…",
-  "viewRevisionsOf": "Zobraziť revízie: {title}"
+  "viewRevisionsOf": "Zobraziť revízie: {title}",
+  "deleteOneToTrash": "„{title}“ sa presunie do Koša. Počas 30 dní ju môžete obnoviť v Nastaveniach stránky, Obsah, Kôš.",
+  "deleteManyToTrash": "Vybrané stránky ({count}) sa presunú do Koša. Počas 30 dní ich môžete obnoviť v Nastaveniach stránky, Obsah, Kôš."
 }

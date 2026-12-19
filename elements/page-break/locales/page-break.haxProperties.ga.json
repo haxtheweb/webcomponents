@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Tuismitheoir",
         "description": "Cosán an leathanaigh tuismitheora."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Frámaíocht na meirge",
+        "description": "Conas a shuíonn na meáin i meirge an téama ag gach méid scáileáin, i dtéamaí a thaispeánann iad mar mheirge."
       }
     ],
     "developer": [

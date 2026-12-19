@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ị ji n'aka na ị chọrọ {operation} {siteName}?",
   "siteOperationSuccessful": "{operation} {siteName} gara nke ọma!",
-  "siteOperationFailed": "{operation} {siteName} dara"
+  "siteOperationFailed": "{operation} {siteName} dara",
+  "downloadPreparing": "Na-akwado {siteName} maka mbudata"
 }

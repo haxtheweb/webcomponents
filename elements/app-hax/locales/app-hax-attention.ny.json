@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Zabisidwa kwa sabata",
   "dismissed": "Zachotsedwa",
   "undo": "Bwezerani",
-  "open": "Tsegulani"
+  "open": "Tsegulani",
+  "jobSiteDownload": "Ikutsitsa webusayiti",
+  "jobStepCollect": "Ikukonza webusayiti",
+  "jobStepZip": "Ikupanga webusayiti kukhala zip",
+  "jobSiteDownloadReady": "{name} yakonzeka",
+  "jobDownloadIt": "Yitsitseni",
+  "jobSiteDownloadFailed": "Kutsitsa webusayiti kwayima",
+  "jobProgress": "{title}: kupita patsogolo",
+  "nothingShownHidden": "Palibe chofuna chidwi chanu ({count} zabisika)",
+  "onlyNews": "Palibe chofuna chidwi chanu. Zatsopano mu Zatsopano: {count}"
 }

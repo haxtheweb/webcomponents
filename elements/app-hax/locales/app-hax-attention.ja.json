@@ -17,5 +17,14 @@
   "hiddenForAWeek": "1 週間非表示",
   "dismissed": "閉じました",
   "undo": "元に戻す",
-  "open": "開く"
+  "open": "開く",
+  "jobSiteDownload": "サイトをダウンロード中",
+  "jobStepCollect": "サイトを準備中",
+  "jobStepZip": "サイトを zip に圧縮中",
+  "jobSiteDownloadReady": "{name} の準備ができました",
+  "jobDownloadIt": "ダウンロード",
+  "jobSiteDownloadFailed": "サイトのダウンロードが停止しました",
+  "jobProgress": "{title}: 進行状況",
+  "nothingShownHidden": "対応が必要なものはありません ({count} 件非表示)",
+  "onlyNews": "対応が必要なものはありません。新着情報の新着: {count}"
 }

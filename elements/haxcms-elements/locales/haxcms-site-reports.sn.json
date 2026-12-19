@@ -16,5 +16,8 @@
   "minutesAgo": "maminitsi {n} apfuura",
   "scanFailed": "Kuongorora hakuna kupera.",
   "tryAgain": "Edza zvakare",
-  "noScreen": "Skrini iyi haisati yawanikwa."
+  "noScreen": "Skrini iyi haisati yawanikwa.",
+  "scannedKept": "Mapeji {pages} aongororwa mubrowser yako {when}. Mushumo uyu hauchengetwe; kadhi resaiti yako rinochengeta kuongororwa kwemapeji.",
+  "scannedOneKept": "Peji 1 yaongororwa mubrowser yako {when}. Mushumo uyu hauchengetwe; kadhi resaiti yako rinochengeta kuongororwa kwemapeji.",
+  "pageCheckTotals": "Kuongororwa kwemapeji aya, kunoverengwa nekadhi resaiti yako: {fix} zvekugadzirisa, {check} zvekuongorora"
 }

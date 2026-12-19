@@ -1,5 +1,10 @@
 {
   "missingTitle": "Sarlavha yo‘q",
   "closeLecturePlayer": "Ma’ruza pleyerini yopish",
-  "openLecturePlayer": "Ma’ruza pleyerini ochish"
+  "openLecturePlayer": "Ma’ruza pleyerini ochish",
+  "smallVideoSize": "Kichik video oʻlchami",
+  "normalVideoSize": "Oddiy video oʻlchami",
+  "largeVideoSize": "Katta video oʻlchami",
+  "previousSlide": "Oldingi slayd",
+  "nextSlide": "Keyingi slayd"
 }

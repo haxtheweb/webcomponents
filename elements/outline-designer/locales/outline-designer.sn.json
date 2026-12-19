@@ -107,6 +107,8 @@
   "lockedPage": "{title} rakiyiwa",
   "markedPage": "{title} richadzimwa pakuchengetedza",
   "markedPages": "Mapeji {count} achadzimwa pakuchengetedza",
+  "markedPageKeepsSubpage": "{title} ichadzimwa kana wachengeta. Peji yayo diki inosara uye inokwira padanho",
+  "markedPageKeepsSubpages": "{title} ichadzimwa kana wachengeta. Mapeji ayo madiki {count} anosara uye anokwira padanho",
   "moveCancelled": "Kutamisa kwakanzurwa",
   "movePage": "Tamisa {title}",
   "movedDown": "{title} radzikiswa",

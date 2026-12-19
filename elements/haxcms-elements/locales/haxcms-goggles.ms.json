@@ -146,7 +146,7 @@
   "lensesOff": "Kanta dimatikan",
   "lensesOn": "Kanta dihidupkan",
   "takeOff": "Tanggalkan",
-  "commitOne": "{count} commit",
+  "commitOne": "{count} komit",
   "commitMany": "{count} commit",
   "yearRange": "{from} hingga {to}",
   "lensTranslate": "Terjemah",
@@ -213,5 +213,8 @@
   "downloadReplay": "Muat turun main semula",
   "swappedCount": "Fail peribadi yang ditukar dengan pemegang tempat: {count}",
   "pathLabel": "Laluan",
-  "githubAccount": "Laporan dihantar ke GitHub; anda memerlukan akaun GitHub."
+  "githubAccount": "Laporan dihantar ke GitHub; anda memerlukan akaun GitHub.",
+  "suggestTemplate": "Jadikan templat",
+  "whatTemplateFor": "Untuk apa ia, dan bila seseorang akan menggunakannya?",
+  "templateMarkupNote": "Isu ini membawa HTML bahagian ini, supaya ia boleh menjadi templat yang boleh disisipkan oleh sesiapa sahaja. Jangan sertakan apa-apa yang peribadi."
 }

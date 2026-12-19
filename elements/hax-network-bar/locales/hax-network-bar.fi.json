@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Laita lasit päähän Käännä-tilassa, napsauta sanoja, jotka ovat väärin omalla kielelläsi, ja anna oikeat. Lähetä avaa valmiiksi täytetyn GitHub-issuen.",
   "installAll": "Asenna HAX: kaikki tavat saada se",
   "installAllAbout": "Selain, HAX CLI, Node.js, PHP, työpöytäsovellus tai kehote agentillesi.",
-  "networkBar": "HAX-verkoston palkki"
+  "networkBar": "HAX-verkoston palkki",
+  "gogglesSuggestTemplate": "Yhteisö: ehdota mallipohjaa",
+  "gogglesSuggestTemplateAbout": "Laita lasit päähän Merkitse-tilassa, napsauta osaa, jota haluaisit käyttää uudelleen, ja kerro, mihin se on tarkoitettu. Lähetä avaa GitHub-issuen, jossa on sen HTML ja kuvakaappaus, jotta siitä voi tulla mallipohja, jonka kuka tahansa voi lisätä."
 }

@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Ulungelelwaniso lomfanekiso",
         "description": "Ulungelelwaniso loMfanekiso oluThe tyaba",
         "options": {
           "left": "ekhohlo",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Ulungelelwaniso olumileyo lomfanekiso",
         "description": "Ulungelelwaniso loMfanekiso oluThe nkqo",
         "options": {
           "top": "phezulu",

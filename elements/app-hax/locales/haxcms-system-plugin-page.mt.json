@@ -25,6 +25,7 @@
   "showing": "{from}–{to} minn {total}",
   "perPage": "Għal kull paġna",
   "selectRow": "Agħżel ir-ringiela {n}",
+  "rowNumber": "ringiela {n}",
   "selectAll": "Agħżel kollox f'din il-paġna",
   "selectedCount": "{n} magħżula",
   "format": "Formattar",

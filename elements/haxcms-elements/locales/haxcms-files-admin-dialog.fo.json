@@ -151,5 +151,11 @@
   "sortName": "Navn",
   "sortNewest": "Nýggjasta fyrst",
   "sortOldest": "Elsta fyrst",
-  "uploading": "Sendir upp…"
+  "uploading": "Sendir upp…",
+  "renameFileTitle": "Nýnevn fílu",
+  "uploadTypesAccepted": "Henda heimasíðan tekur ímóti: {types}.",
+  "uploadTypesSetting": "Góðtiknir fílusløg verða ásett í Kervisstillingar, Miðlar, Góðtikin fílusnið.",
+  "scaleSkippedOne": "Einki varð skalerað: myndin er longu {size} ella minni",
+  "scaleSkippedMany": "Einki varð skalerað: {count} myndir eru longu {size} ella minni",
+  "scaleSkippedSome": "{count} longu {size} ella minni, latnar vera sum tær vóru"
 }

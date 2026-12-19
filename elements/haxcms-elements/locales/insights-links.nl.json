@@ -12,7 +12,7 @@
   "slugMismatchNote": "pagina's te hernoemen",
   "textbookLinks": "Links naar studieboeken",
   "textbookNote": "op {n} pagina's",
-  "embeds": "Embeds",
+  "embeds": "Insluitingen",
   "embedsNote": "iframes op {n} pagina's",
   "embedsNoteOne": "iframes op 1 pagina",
   "outsideLinks": "Externe links",
@@ -48,8 +48,8 @@
   "leanOn": "Pagina's die leunen op externe hosts",
   "leanOnHint": "Embeds en video's per pagina",
   "noLeanOn": "Geen pagina's zijn afhankelijk van embeds of externe video's.",
-  "embedCount": "{n} embeds",
-  "embedOne": "1 embed",
+  "embedCount": "{n} insluitingen",
+  "embedOne": "1 insluiting",
   "videoCount": "{n} video's",
   "videoOne": "1 video",
   "worksheet": "werkblad",
@@ -100,5 +100,6 @@
   "problemsCaption": "Externe links die aandacht nodig hebben",
   "result": "Resultaat",
   "noProblems": "Elke gecontroleerde externe link gaf antwoord.",
-  "noOutsideToCheck": "Geen externe links om te controleren."
+  "noOutsideToCheck": "Geen externe links om te controleren.",
+  "linkFindingsHint": "Op basis van de links op elke pagina en de adressen van de pagina's van de site"
 }

@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Отклучи скриени функции",
   "showTerribleThemes": "Прикажи ужасни теми",
   "showHiddenTemplates": "Прикажи скриени шаблони",
+  "cheatCodes": "Кодови за мамење (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Отклучете смешни додатоци. Или впишете горе горе долу долу лево десно лево десно B A каде било, дури и кога пребарувањето е отворено.",
+  "cheatCodesUnlocked": "🎮 Кодовите за мамење се отклучени! Погледнете ги новите програми во пребарување и команди.",
+  "failedToUnlockCheatCodes": "🎮 Неуспешно отклучување на кодовите за мамење",
   "goToSite": "Оди на сајтот",
   "systemSettings": "Системски поставки",
   "gettingStartedTour": "Тура за почеток",
@@ -174,5 +178,15 @@
   "you": "Вие",
   "yours": "Вашата организација",
   "pluginsPanel": "Приклучоци",
-  "suppliersPanel": "Добавувачи"
+  "suppliersPanel": "Добавувачи",
+  "gogglesSuggestTemplate": "Заедница: предложете шаблон",
+  "gogglesSuggestTemplateAbout": "Ставете ги очилата со Означи, кликнете на делот што би сакале повторно да го користите и кажете за што е. Испрати отвора issue на GitHub со неговиот HTML и слика од екранот, за да може да стане шаблон што секој може да го вметне.",
+  "activeTheme": "Активна",
+  "selectedTheme": "Избрана",
+  "activeAndSelected": "Активна сега и избрана",
+  "activeNow": "Активна сега",
+  "selectedOnSave": "Избрана, се применува кога ќе зачувате",
+  "nothingAtAddressBefore": "Нема сајт или страница на",
+  "nothingAtAddressAfter": ". Можеби е погрешно впишано или сајтот е архивиран. Вашите сајтови се подолу.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

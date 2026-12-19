@@ -9,5 +9,10 @@
   "loadingAddingUser": "Lagi nambahake panganggo...",
   "grantAccessTo": "Wenehi akses marang:",
   "networkErrorTryAgain": "Ana kesalahan jaringan. Mangga coba maneh.",
-  "characterWillAppear": "Karakter bakal katon nalika sampeyan nglebokake jeneng pangguna"
+  "characterWillAppear": "Karakter bakal katon nalika sampeyan nglebokake jeneng pangguna",
+  "enterAUsername": "Lebokna jeneng panganggo wong sing arep ditambahaké.",
+  "whoHasAccess": "Sapa sing duwé akses",
+  "siteOwner": "{name} (sing duwé)",
+  "onlyOwnerHasAccess": "Nganti saiki mung sing duwé sing duwé akses.",
+  "loadingWhoHasAccess": "Ngemot sapa sing duwé akses..."
 }

@@ -100,5 +100,6 @@
   "problemsCaption": "Ytri tenglar sem þarfnast athygli",
   "result": "Niðurstaða",
   "noProblems": "Allir athugaðir ytri tenglar svöruðu.",
-  "noOutsideToCheck": "Engir ytri tenglar til að athuga."
+  "noOutsideToCheck": "Engir ytri tenglar til að athuga.",
+  "linkFindingsHint": "Úr tenglunum á hverri síðu og vistföngum síðna vefsins"
 }

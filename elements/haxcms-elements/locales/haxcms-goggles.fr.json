@@ -213,5 +213,8 @@
   "downloadReplay": "Télécharger le replay",
   "swappedCount": "Fichiers privés remplacés par des substituts : {count}",
   "pathLabel": "Chemin",
-  "githubAccount": "Les rapports vont sur GitHub ; il vous faut un compte GitHub."
+  "githubAccount": "Les rapports vont sur GitHub ; il vous faut un compte GitHub.",
+  "suggestTemplate": "En faire un modèle",
+  "whatTemplateFor": "À quoi sert-il, et quand l’utiliserait-on ?",
+  "templateMarkupNote": "Le ticket contient le HTML de cet élément, pour qu’il devienne un modèle que tout le monde peut insérer. N’y mettez rien de privé."
 }

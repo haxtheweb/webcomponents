@@ -1,0 +1,16 @@
+{
+  "map": "Kart",
+  "download": "Last ned kartfil",
+  "downloadEarth": "Last ned for Google Earth",
+  "noSource": "Ingen kartfil er angitt.",
+  "previewSoon": "Det interaktive kartet er ikke tilgjengelig her ennå. Last ned filen for å åpne den i en kartapp.",
+  "loading": "Leser kartfilen…",
+  "unreadable": "Denne kartfilen kunne ikke leses her. Last den ned for å åpne den i en kartapp.",
+  "places": "Steder på dette kartet",
+  "noPlaces": "Denne kartfilen har ingen steder å vise.",
+  "point": "Punkt",
+  "path": "Sti",
+  "area": "Område",
+  "earthOnly": "Denne filen har også innhold som bare Google Earth kan vise, som turer, 3D-modeller eller tidsanimasjon. Last den ned for å se alt.",
+  "latLon": "{lat}, {lon}"
+}

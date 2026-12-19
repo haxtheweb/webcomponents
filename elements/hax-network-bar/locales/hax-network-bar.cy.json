@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Gwisgwch y gogls gyda Cyfieithu, cliciwch y geiriau sy'n anghywir yn eich iaith a rhowch y rhai cywir. Mae Cyflwyno'n agor mater GitHub sydd eisoes wedi'i lenwi.",
   "installAll": "Gosod HAX: pob ffordd i'w gael",
   "installAllAbout": "Y porwr, y HAX CLI, Node.js, PHP, yr ap bwrdd gwaith neu anogwr i'ch asiant.",
-  "networkBar": "Bar rhwydwaith HAX"
+  "networkBar": "Bar rhwydwaith HAX",
+  "gogglesSuggestTemplate": "Cymuned: Awgrymu templed",
+  "gogglesSuggestTemplateAbout": "Gwisgwch y gogls gyda Flag, cliciwch y darn yr hoffech ei ailddefnyddio a dywedwch beth yw ei bwrpas. Mae Cyflwyno'n agor issue GitHub gyda'i HTML a sgrinlun, fel y gall ddod yn dempled y gall unrhyw un ei fewnosod."
 }

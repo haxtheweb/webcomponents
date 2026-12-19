@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Ouer",
         "description": "Pad van die ouerbladsy."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banieromraming",
+        "description": "Hoe die media by elke skermgrootte in die tema se banier sit, in temas wat dit as 'n banier wys."
       }
     ],
     "developer": [

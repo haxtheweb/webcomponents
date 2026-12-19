@@ -100,5 +100,6 @@
   "problemsCaption": "Pautan luar yang perlukan perhatian",
   "result": "Keputusan",
   "noProblems": "Setiap pautan luar yang disemak telah menjawab.",
-  "noOutsideToCheck": "Tiada pautan luar untuk disemak."
+  "noOutsideToCheck": "Tiada pautan luar untuk disemak.",
+  "linkFindingsHint": "Daripada pautan pada setiap halaman dan alamat halaman laman"
 }

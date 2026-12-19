@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "父页面",
         "description": "父页面的路径。"
+      },
+      {
+        "property": "imageFraming",
+        "title": "横幅取景",
+        "description": "在以横幅显示媒体的主题中，媒体在各屏幕尺寸下于主题横幅中的位置。"
       }
     ],
     "developer": [

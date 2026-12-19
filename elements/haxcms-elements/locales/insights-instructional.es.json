@@ -61,5 +61,6 @@
   "thresholds": "Umbrales",
   "thresholdsTitle": "Por ahora los umbrales son fijos.",
   "thresholdsInUse": "Un muro de texto tiene más de {perHeading} párrafos por encabezado; una página larga tiene {longPage} o más párrafos; una página escasa tiene menos de {thinWords} palabras.",
-  "thresholdsBody": "Se podrán ajustar por sitio."
+  "thresholdsBody": "Se podrán ajustar por sitio.",
+  "noWeeks": "No hay secciones nombradas como semanas."
 }

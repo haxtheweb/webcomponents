@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titel feelt",
   "closeLecturePlayer": "Virliesungsplayer zoumaachen",
-  "openLecturePlayer": "Virliesungsplayer opmaachen"
+  "openLecturePlayer": "Virliesungsplayer opmaachen",
+  "smallVideoSize": "Kleng Videogréisst",
+  "normalVideoSize": "Normal Videogréisst",
+  "largeVideoSize": "Grouss Videogréisst",
+  "previousSlide": "Viregt Dia",
+  "nextSlide": "Nächst Dia"
 }

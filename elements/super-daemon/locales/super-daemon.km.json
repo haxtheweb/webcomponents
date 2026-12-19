@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} ក្នុងចំណោម {total} លទ្ធផល",
   "runResult": "ដំណើរការលទ្ធផល",
   "sayPickResult": "ទីពីរ",
-  "voiceNeedsConsent": "កម្មវិធីរុករកនេះមិនអាចយល់សំឡេងនៅលើឧបករណ៍របស់អ្នកបានទេ។"
+  "voiceNeedsConsent": "កម្មវិធីរុករកនេះមិនអាចយល់សំឡេងនៅលើឧបករណ៍របស់អ្នកបានទេ។",
+  "pathSite": "គេហទំព័រ",
+  "pathEditor": "កម្មវិធីកែសម្រួល",
+  "pathSettings": "ការកំណត់",
+  "pathYou": "អ្នក",
+  "pathGettingStarted": "ចាប់ផ្ដើម"
 }

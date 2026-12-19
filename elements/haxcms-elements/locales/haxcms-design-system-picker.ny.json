@@ -1,0 +1,11 @@
+{
+  "designSystem": "Dongosolo la kapangidwe",
+  "defaultChoice": "{name} (yokhazikika)",
+  "themeDefaultChoice": "{name} (yokhazikika ya maonekedwe)",
+  "by": "{maker}",
+  "official": "Dongosolo lovomerezeka",
+  "haxOriginal": "Lopangidwa ndi HAX",
+  "haxHomage": "Ulemu wa HAX",
+  "seenIn": "Limaoneka mu {places}",
+  "site": "Webusayiti ya {name}"
+}

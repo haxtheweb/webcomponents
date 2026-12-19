@@ -25,6 +25,7 @@
   "showing": "{from}–{to} von {total}",
   "perPage": "Pro Seite",
   "selectRow": "Zeile {n} auswählen",
+  "rowNumber": "Zeile {n}",
   "selectAll": "Alle auf dieser Seite auswählen",
   "selectedCount": "{n} ausgewählt",
   "format": "Format",

@@ -55,6 +55,8 @@
   "actions": "Tembiapo",
   "viewRevisions": "Hecha ñemoambue",
   "viewPageRevisions": "Ehecha kuatiarogue ñemoambuekue",
+  "pageHistory": "Kuatiarogue rembiasakue",
+  "pageHistoryOf": "Kuatiarogue rembiasakue: {title}",
   "contentPagination": "Tetepy kuatiarogue rupi",
   "replaceSummary": "Oñembohekopyahu {pageCount} {pageUnit} {replacementCount} {replacementUnit} reheve.",
   "pageUnit": "kuatiarogue",
@@ -151,5 +153,7 @@
   "unpublish": "Mboguete ñemoherakuã",
   "unpublishedPages": "Ojepe'a {count} kuatiarogue ñemoherakuã.",
   "unpublishing": "Ojepe'a ñemoherakuã {done} {count} apytégui…",
-  "viewRevisionsOf": "Ehecha {title} ñemoambuekuéra"
+  "viewRevisionsOf": "Ehecha {title} ñemoambuekuéra",
+  "deleteOneToTrash": "“{title}” oho Yty ryrúpe. Ikatu remyengovia Ñanduti renda Ñemboheko, Tetepy, Yty ryru-gui 30 ára aja.",
+  "deleteManyToTrash": "{count} kuatiarogue jeiporavopyre oho Yty ryrúpe. Ikatu remyengovia Ñanduti renda Ñemboheko, Tetepy, Yty ryru-gui 30 ára aja."
 }

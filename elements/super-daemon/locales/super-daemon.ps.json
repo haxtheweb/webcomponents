@@ -102,5 +102,10 @@
   "resultsOfTotal": "له {total} څخه {count} پایلې",
   "runResult": "پایله چلول",
   "sayPickResult": "دویم",
-  "voiceNeedsConsent": "دا براوزر ستاسو په وسیله کې وینا نشي پوهېدلی."
+  "voiceNeedsConsent": "دا براوزر ستاسو په وسیله کې وینا نشي پوهېدلی.",
+  "pathSite": "سایټ",
+  "pathEditor": "سمونګر",
+  "pathSettings": "امستنې",
+  "pathYou": "تاسو",
+  "pathGettingStarted": "پیل کول"
 }

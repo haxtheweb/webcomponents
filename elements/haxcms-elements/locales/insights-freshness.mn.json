@@ -80,8 +80,12 @@
   "historyFailedOne": "1 хуудасны түүхийг уншиж чадсангүй.",
   "viewRevisions": "Засваруудыг харах",
   "viewRevisionsOf": "{title}-ийн засваруудыг харах",
+  "pageHistory": "Хуудасны түүх",
+  "pageHistoryOf": "Хуудасны түүх: {title}",
   "morePages": "+{n} бусад",
   "remindersTitle": "Сануулагч",
   "remindersText": "{days} хоног хөндөөгүй хуудсуудын сануулагч.",
-  "remindersTextYear": "Нэг жил хөндөөгүй хуудсуудын сануулагч."
+  "remindersTextYear": "Нэг жил хөндөөгүй хуудсуудын сануулагч.",
+  "timelineDatesHint": "Хуудас бүр хэзээ үүсч, хамгийн сүүлд өөрчлөгдсөнөөс",
+  "noDatedChanges": "Огноотой өөрчлөлт одоогоор алга"
 }

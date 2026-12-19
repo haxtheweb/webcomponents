@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "ਚਿੱਤਰ ਇਕਸਾਰਤਾ",
         "description": "ਚਿੱਤਰ ਖਿਤਿਜੀ ਇਕਸਾਰਤਾ",
         "options": {
           "left": "ਖੱਬੇ",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "ਚਿੱਤਰ ਲੰਬਕਾਰੀ ਇਕਸਾਰਤਾ",
         "description": "ਚਿੱਤਰ ਲੰਬਕਾਰੀ ਇਕਸਾਰਤਾ",
         "options": {
           "top": "ਉੱਪਰ",

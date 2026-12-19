@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "നിലവിലുള്ള ഒരു HAXcms സൈറ്റിൽ നിന്ന് ഉള്ളടക്കം ഇമ്പോർട്ട് ചെയ്യുക",
   "haxcmsImportTooltip": "HAXcms ഇമ്പോർട്ട്",
   "haxcmsImportPrompt": "HAXcms സൈറ്റിന്റെ URL",
+  "haxcmsZipImportTitle": "HAXcms സൈറ്റ്",
+  "haxcmsZipImportDescription": "HAX-ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്ത ഒരു സൈറ്റ് (site.json ഉള്ള ഒരു .zip) അതിന്റെ തീം, ഫയലുകൾ, ക്രമീകരണങ്ങൾ സഹിതം ഒരു പുതിയ HAX സൈറ്റിലേക്ക് ഇംപോർട്ട് ചെയ്യുക",
+  "haxcmsZipImportTooltip": "HAXcms സൈറ്റ് zip ഇംപോർട്ട്",
+  "siteZipImportOff": "ഈ സെർവർ സൈറ്റ് zip-കൾ സ്വീകരിക്കുന്നില്ല. ഇതിന്റെ ഓപ്പറേറ്റർക്ക് സൈറ്റ് zip ഇംപോർട്ട് ഓണാക്കാം.",
   "notionImportDescription": "Notion-ൽ നിന്ന് എക്സ്പോർട്ട് ചെയ്ത ഒരു git റിപ്പോ ഇമ്പോർട്ട് ചെയ്യുക",
   "notionImportTooltip": "Notion ഇമ്പോർട്ട്",
   "notionImportPrompt": "Notion git റിപ്പോയുടെ URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "ചർച്ചകൾ",
   "importKindQuiz": "ക്വിസുകൾ",
   "importKindLink": "ലിങ്കുകൾ",
-  "importKindFiles": "ഫയലുകൾ"
+  "importKindFiles": "ഫയലുകൾ",
+  "clearSearch": "തിരയൽ മായ്ക്കുക",
+  "showAllKits": "എല്ലാ കിറ്റുകളും കാണിക്കുക",
+  "archivedSitesHeading": "ആർക്കൈവ് ചെയ്ത സൈറ്റുകൾ",
+  "homePageTitle": "ഹോം",
+  "homePageContent": "നിങ്ങളുടെ HAX സൈറ്റ് ആരംഭിക്കാൻ ഈ പേജ് എഡിറ്റ് ചെയ്യുക!",
+  "blankSiteDescriptionTheme": "Clean One തീമും ഒരു ശൂന്യമായ ഹോം പേജും"
 }

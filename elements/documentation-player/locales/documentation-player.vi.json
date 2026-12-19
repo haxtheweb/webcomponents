@@ -15,7 +15,7 @@
   "readAsText": "Đọc hướng dẫn này dưới dạng văn bản",
   "copy": "Sao chép",
   "copyHtml": "HTML",
-  "copyImport": "JS import",
+  "copyImport": "Import JS",
   "copyNpm": "npm install",
   "copyCdn": "Tập lệnh CDN",
   "copySchema": "Sao chép JSON lược đồ",

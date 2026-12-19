@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Marsariitii HAXcms jiru irraa qabiyyee galchi",
   "haxcmsImportTooltip": "Galchii HAXcms",
   "haxcmsImportPrompt": "URL marsariitii HAXcms",
+  "haxcmsZipImportTitle": "Marsariitii HAXcms",
+  "haxcmsZipImportDescription": "Marsariitii HAX irraa buufame (.zip site.json qabu) gara marsariitii HAX haaraatti teemii, faayilootaa fi qindaa'ina isaa waliin galchi",
+  "haxcmsZipImportTooltip": "Zip marsariitii HAXcms galchuu",
+  "siteZipImportOff": "Saarvarri kun zip marsariitii hin fudhatu. Hojjechiisaan isaa galchuu zip marsariitii banuu danda'a.",
   "notionImportDescription": "Ripoo git Notion irraa al ergame galchi",
   "notionImportTooltip": "Galchii Notion",
   "notionImportPrompt": "URL ripoo git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Marii",
   "importKindQuiz": "Gaaffiiwwan qormaataa",
   "importKindLink": "Liinkiiwwan",
-  "importKindFiles": "Faayiloota"
+  "importKindFiles": "Faayiloota",
+  "clearSearch": "Barbaacha qulqulleessi",
+  "showAllKits": "Kit hunda agarsiisi",
+  "archivedSitesHeading": "Marsariitiiwwan kuufaman",
+  "homePageTitle": "Fuula jalqabaa",
+  "homePageContent": "Marsariitii HAX kee jalqabuuf fuula kana gulaali!",
+  "blankSiteDescriptionTheme": "Teemii Clean One fi fuula jalqabaa duwwaa tokko"
 }

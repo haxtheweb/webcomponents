@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "ಲೇಖಕರ ಇಮೇಲ್",
   "inPlaceFieldAuthorSocialLink": "ಸಾಮಾಜಿಕ ಲಿಂಕ್",
   "inPlaceFieldAuthorSocialLink2": "ಎರಡನೇ ಸಾಮಾಜಿಕ ಲಿಂಕ್",
-  "inPlaceFieldPageTags": "ಪುಟದ ಟ್ಯಾಗ್‌ಗಳು"
+  "inPlaceFieldPageTags": "ಪುಟದ ಟ್ಯಾಗ್‌ಗಳು",
+  "revisionRestoredLatest": "ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ. ಇದು ಈಗ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿ; ಇದು ಬದಲಾಯಿಸಿದ ಆವೃತ್ತಿ ಪುಟದ ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
+  "pageLocked": "ಪುಟ ಲಾಕ್ ಆಗಿದೆ",
+  "pageUnlocked": "ಪುಟ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ",
+  "pagePublished": "ಪುಟ ಪ್ರಕಟಿಸಲಾಗಿದೆ",
+  "pageUnpublished": "ಪುಟ ಪ್ರಕಟಣೆ ಹಿಂಪಡೆಯಲಾಗಿದೆ",
+  "pageHiddenInMenu": "ಪುಟವನ್ನು ಮೆನುವಿನಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ",
+  "pageShownInMenu": "ಪುಟವನ್ನು ಮೆನುವಿನಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ",
+  "pageDetailsSaved": "ಪುಟದ ವಿವರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
+  "siteDetailsSaved": "ಸೈಟ್ ವಿವರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
+  "discardKeptEdits": "ಸಂಪಾದನೆಗಳನ್ನು ತ್ಯಜಿಸಿ",
+  "keepKeptEdits": "ಅವುಗಳನ್ನು ಇಡಿ",
+  "discardKeptEditsTitle": "ಉಳಿಸದ ಸಂಪಾದನೆಗಳನ್ನು ತ್ಯಜಿಸಬೇಕೇ?",
+  "discardKeptEditsMessage": "{title} ಗಾಗಿ ಈ ಬ್ರೌಸರ್ ಇಟ್ಟಿರುವ ಸಂಪಾದನೆಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಉಳಿಸಿದ ಪುಟ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.",
+  "keptEditsDiscarded": "{title} ನ ಉಳಿಸದ ಸಂಪಾದನೆಗಳನ್ನು ತ್ಯಜಿಸಲಾಗಿದೆ",
+  "pageNotSaved": "ಈ ಪುಟವನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ: ಸರ್ವರ್ ಅದನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪಾದನೆಗಳನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇಡಲಾಗಿದೆ.",
+  "pageNotSavedReason": "ಈ ಪುಟವನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ: {reason} ನಿಮ್ಮ ಸಂಪಾದನೆಗಳನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇಡಲಾಗಿದೆ."
 }

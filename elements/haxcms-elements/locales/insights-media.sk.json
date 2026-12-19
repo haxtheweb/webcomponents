@@ -57,5 +57,7 @@
   "noTitledMedia": "Na týchto stránkach nie sú žiadne videá ani vloženia.",
   "titleMissing": "Chýba",
   "titleGeneric": "Všeobecný",
-  "titleOk": "Vyzerá v poriadku"
+  "titleOk": "Vyzerá v poriadku",
+  "filesList": "Zoznam súborov stránky",
+  "inFilesList": "V zozname súborov stránky"
 }

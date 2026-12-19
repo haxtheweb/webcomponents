@@ -1,0 +1,11 @@
+{
+  "designSystem": "Dezajnsistemo",
+  "defaultChoice": "{name} (defaŭlta)",
+  "themeDefaultChoice": "{name} (etosa defaŭlto)",
+  "by": "{maker}",
+  "official": "Oficiala sistemo",
+  "haxOriginal": "Farita de HAX",
+  "haxHomage": "Omaĝo de HAX",
+  "seenIn": "Vidita en {places}",
+  "site": "Retejo {name}"
+}

@@ -60,5 +60,6 @@
   "changed": "געביטן",
   "featureOff": "{label} אויסגעלאָשן",
   "featureOn": "{label} אָנגעצונדן",
-  "featuresOnCount": "{on} פֿון {total} אָנגעצונדן"
+  "featuresOnCount": "{on} פֿון {total} אָנגעצונדן",
+  "cancel": "אַנולירן"
 }

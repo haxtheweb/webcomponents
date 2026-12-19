@@ -25,6 +25,7 @@
   "showing": "{from}–{to} saka {total}",
   "perPage": "Saben kaca",
   "selectRow": "Pilih baris {n}",
+  "rowNumber": "baris {n}",
   "selectAll": "Pilih kabeh ing kaca iki",
   "selectedCount": "{n} dipilih",
   "format": "Format",

@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "titulli",
         "description": "Titulli që shfaqet mbi modelin e kursit."
       },
       {

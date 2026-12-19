@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "作成者のメールアドレス",
   "inPlaceFieldAuthorSocialLink": "SNS リンク",
   "inPlaceFieldAuthorSocialLink2": "2 つ目の SNS リンク",
-  "inPlaceFieldPageTags": "ページのタグ"
+  "inPlaceFieldPageTags": "ページのタグ",
+  "revisionRestoredLatest": "復元しました。これが最新版になり、置き換えられた版はページ履歴に残ります。",
+  "pageLocked": "ページをロックしました",
+  "pageUnlocked": "ページのロックを解除しました",
+  "pagePublished": "ページを公開しました",
+  "pageUnpublished": "ページを非公開にしました",
+  "pageHiddenInMenu": "ページをメニューから非表示にしました",
+  "pageShownInMenu": "ページをメニューに表示しました",
+  "pageDetailsSaved": "ページの詳細を保存しました",
+  "siteDetailsSaved": "サイトの詳細を保存しました",
+  "discardKeptEdits": "編集を破棄",
+  "keepKeptEdits": "残す",
+  "discardKeptEditsTitle": "未保存の編集を破棄しますか?",
+  "discardKeptEditsMessage": "このブラウザが {title} 用に保持していた編集は削除されます。保存済みのページはそのままです。",
+  "keptEditsDiscarded": "{title} の未保存の編集を破棄しました",
+  "pageNotSaved": "このページは保存されませんでした: サーバーが保存できませんでした。編集内容はこのブラウザに保持されています。",
+  "pageNotSavedReason": "このページは保存されませんでした: {reason} 編集内容はこのブラウザに保持されています。"
 }

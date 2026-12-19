@@ -57,5 +57,7 @@
   "noTitledMedia": "Ingen videoer eller indlejringer på disse sider.",
   "titleMissing": "Mangler",
   "titleGeneric": "Generisk",
-  "titleOk": "Ser fint ud"
+  "titleOk": "Ser fint ud",
+  "filesList": "Webstedets filliste",
+  "inFilesList": "I webstedets filliste"
 }

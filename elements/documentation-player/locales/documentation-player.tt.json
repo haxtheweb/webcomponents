@@ -15,7 +15,7 @@
   "readAsText": "Бу күрсәтмәне текст итеп укырга",
   "copy": "Күчереп алу",
   "copyHtml": "HTML",
-  "copyImport": "JS import",
+  "copyImport": "JS импорт",
   "copyNpm": "npm install",
   "copyCdn": "CDN скрипты",
   "copySchema": "Схема JSON-ын күчереп алу",

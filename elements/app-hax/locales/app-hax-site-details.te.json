@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName} {operationName}?",
   "siteOperationConfirmMessage": "మీరు ఖచ్చితంగా {siteName}ను {operation} చేయాలనుకుంటున్నారా?",
   "siteOperationSuccessful": "{siteName} {operation} విజయవంతమైంది!",
-  "siteOperationFailed": "{siteName} {operation} విఫలమైంది"
+  "siteOperationFailed": "{siteName} {operation} విఫలమైంది",
+  "downloadPreparing": "{siteName}ను డౌన్‌లోడ్ కోసం సిద్ధం చేస్తోంది"
 }

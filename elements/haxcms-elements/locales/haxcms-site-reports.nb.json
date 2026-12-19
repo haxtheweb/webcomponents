@@ -16,5 +16,8 @@
   "minutesAgo": "for {n} min siden",
   "scanFailed": "Skanningen ble ikke fullført.",
   "tryAgain": "Prøv igjen",
-  "noScreen": "Denne skjermen er ikke tilgjengelig ennå."
+  "noScreen": "Denne skjermen er ikke tilgjengelig ennå.",
+  "scannedKept": "Skannet {pages} sider i nettleseren din {when}. Denne rapporten lagres ikke; nettstedskortet ditt beholder sidekontrollen.",
+  "scannedOneKept": "Skannet 1 side i nettleseren din {when}. Denne rapporten lagres ikke; nettstedskortet ditt beholder sidekontrollen.",
+  "pageCheckTotals": "Sidekontroll av disse sidene, som nettstedskortet ditt teller: {fix} å rette, {check} å gjennomgå"
 }

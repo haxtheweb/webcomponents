@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Slå av dette hvis brukerne alltid skal se nyeste serverutdata umiddelbart.",
   "forceBrowserUpgrade": "Tving nettleseroppgradering",
   "forceBrowserUpgradeDescription": "Krev oppdaterte nettlesere før nettstedet lastes.",
+  "pageCache": "Sidebuffer for besøkende",
+  "pageCacheDescription": "Server besøkendes sidevisninger fra en lagret kopi av hver side. Slå av for et nettsted der sidene må gjengis på nytt ved hvert besøk.",
   "unableToLoadSiteDetails": "Kan ikke laste nettstedsdetaljer.",
   "noSiteDetails": "Ingen nettstedsdetaljer er tilgjengelige.",
   "save": "Lagre",

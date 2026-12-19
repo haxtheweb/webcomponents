@@ -61,5 +61,6 @@
   "thresholds": "Miganhu",
   "thresholdsTitle": "Miganhu yakatemwa parizvino.",
   "thresholdsInUse": "Madziro emavara ane ndima dzinopfuura {perHeading} pamusoro umwe; peji refu rine ndima {longPage} kana kupfuura; peji rakatetepa rine mazwi ari pasi pe{thinWords}.",
-  "thresholdsBody": "Ichagona kuchinjwa pasaiti imwe neimwe."
+  "thresholdsBody": "Ichagona kuchinjwa pasaiti imwe neimwe.",
+  "noWeeks": "Hapana zvikamu zvakatumidzwa sevhiki."
 }

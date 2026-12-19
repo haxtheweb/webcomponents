@@ -32,7 +32,7 @@
       },
       {
         "property": "offset",
-        "title": "Offset",
+        "title": "ရွှေ့ထားမှု",
         "description": "ပုံတွင် ဘယ် သို့မဟုတ် ညာ offset အသုံးချရန်။",
         "options": {
           "none": "မရှိ",

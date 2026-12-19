@@ -102,5 +102,10 @@
   "saveDescriptions": "Londoloza izincazelo",
   "noDescriptions": "Awekho ama-GIF anyakazayo noma izincazelo ezinde kulawa makhasi.",
   "descMissing": "Akukho",
-  "descSet": "Kusethiwe"
+  "descSet": "Kusethiwe",
+  "wcag22Title": "Ukuhlola kwe-WCAG 2.2 AA",
+  "wcagChecksHint": "Ukuhlolwa kwamakhasi alondoloziwe nezilungiselelo zesayithi",
+  "wcag22Caption": "Izindlela zempumelelo ze-WCAG 2.2 AA",
+  "fileMissing": "Ifayela alikho",
+  "fileMissingReason": "Ifayela lesithombe alitholakalanga kuleli kheli. Lilayishe kokuthi Amafayela noma ulungise ikheli ekhasini."
 }

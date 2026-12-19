@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Odkaz",
         "description": "Odkaz na stiahnutie."
+      },
+      {
+        "property": "label",
+        "title": "Označenie",
+        "description": "Čo je tento súbor pre čitateľov, zobrazené nad názvom (Čítanie, Sylabus, Podklady). Nechajte prázdne, aby sa zobrazil Pracovný list."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Veľkosť súboru",
+        "description": "Veľkosť súboru v bajtoch, zobrazená za jeho typom."
       }
     ]
   }

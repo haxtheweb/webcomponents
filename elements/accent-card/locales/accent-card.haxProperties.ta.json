@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "பட சீரமைப்பு",
         "description": "படக் கிடைமட்டச் சீரமைப்பு",
         "options": {
           "left": "இடது",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "பட செங்குத்துச் சீரமைப்பு",
         "description": "படச் செங்குத்துச் சீரமைப்பு",
         "options": {
           "top": "மேல்",

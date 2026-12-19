@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "隠し機能を解除",
   "showTerribleThemes": "ひどいテーマを表示",
   "showHiddenTemplates": "隠しテンプレートを表示",
+  "cheatCodes": "裏技コード (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "おまけ機能を解放します。または検索を開いていても、どこでも 上 上 下 下 左 右 左 右 B A と入力してください。",
+  "cheatCodesUnlocked": "🎮 裏技コードを解放しました!検索とコマンドで新しいプログラムを確認してください。",
+  "failedToUnlockCheatCodes": "🎮 裏技コードを解放できませんでした",
   "goToSite": "サイトへ移動",
   "systemSettings": "システム設定",
   "gettingStartedTour": "はじめてガイドツアー",
@@ -174,5 +178,15 @@
   "you": "あなた",
   "yours": "あなたの組織",
   "pluginsPanel": "プラグイン",
-  "suppliersPanel": "サプライヤー"
+  "suppliersPanel": "サプライヤー",
+  "gogglesSuggestTemplate": "コミュニティ: テンプレートを提案",
+  "gogglesSuggestTemplateAbout": "フラグ付きのゴーグルをかけ、再利用したい部分をクリックして用途を書いてください。送信すると、その HTML とスクリーンショット付きの GitHub issue が開き、誰でも挿入できるテンプレートになれます。",
+  "activeTheme": "有効",
+  "selectedTheme": "選択中",
+  "activeAndSelected": "現在有効で選択中",
+  "activeNow": "現在有効",
+  "selectedOnSave": "選択中、保存時に適用",
+  "nothingAtAddressBefore": "次の場所にサイトやページはありません:",
+  "nothingAtAddressAfter": "。入力ミスか、サイトがアーカイブされている可能性があります。あなたのサイトは下にあります。",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

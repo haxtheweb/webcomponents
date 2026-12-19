@@ -151,5 +151,11 @@
   "sortName": "Nomi",
   "sortNewest": "Avval eng yangisi",
   "sortOldest": "Avval eng eskisi",
-  "uploading": "Yuklanmoqda…"
+  "uploading": "Yuklanmoqda…",
+  "renameFileTitle": "Fayl nomini oʻzgartirish",
+  "uploadTypesAccepted": "Bu sayt qabul qiladi: {types}.",
+  "uploadTypesSetting": "Qabul qilinadigan fayl turlari Tizim sozlamalari, Media, Qabul qilinadigan fayl formatlarida belgilanadi.",
+  "scaleSkippedOne": "Hech narsa oʻlchamlanmadi: rasm allaqachon {size} yoki undan kichik",
+  "scaleSkippedMany": "Hech narsa oʻlchamlanmadi: {count} ta rasm allaqachon {size} yoki undan kichik",
+  "scaleSkippedSome": "{count} tasi allaqachon {size} yoki undan kichik, oʻz holicha qoldirildi"
 }

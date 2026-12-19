@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Dezactivează această opțiune dacă utilizatorii trebuie să vadă întotdeauna imediat cel mai recent rezultat al serverului.",
   "forceBrowserUpgrade": "Forțează actualizarea browserului",
   "forceBrowserUpgradeDescription": "Solicită browsere actualizate automat înainte de încărcarea experienței site-ului.",
+  "pageCache": "Cache de pagini pentru vizitatori",
+  "pageCacheDescription": "Servește vizitatorilor paginile dintr-o copie stocată a fiecărei pagini. Dezactivați pentru un site ale cărui pagini trebuie generate din nou la fiecare vizită.",
   "unableToLoadSiteDetails": "Nu se pot încărca detaliile site-ului.",
   "noSiteDetails": "Nu există detalii ale site-ului disponibile.",
   "save": "Salvează",

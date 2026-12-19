@@ -107,6 +107,8 @@
   "lockedPage": "{title} gesperrt",
   "markedPage": "{title} wird beim Speichern gelöscht",
   "markedPages": "{count} Seiten werden beim Speichern gelöscht",
+  "markedPageKeepsSubpage": "{title} wird beim Speichern gelöscht. Die Unterseite bleibt erhalten und rückt eine Ebene nach oben",
+  "markedPageKeepsSubpages": "{title} wird beim Speichern gelöscht. Die {count} Unterseiten bleiben erhalten und rücken eine Ebene nach oben",
   "moveCancelled": "Verschieben abgebrochen",
   "movePage": "{title} verschieben",
   "movedDown": "{title} nach unten verschoben",

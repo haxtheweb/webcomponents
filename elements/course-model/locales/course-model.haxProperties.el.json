@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "τίτλος",
         "description": "Επικεφαλίδα που εμφανίζεται πάνω από το μοντέλο του μαθήματος."
       },
       {

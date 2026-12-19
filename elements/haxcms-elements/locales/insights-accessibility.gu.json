@@ -55,7 +55,7 @@
   "altCaption": "છબીઓ અને તેમનું alt text",
   "preview": "પૂર્વાવલોકન",
   "imageAndPage": "છબી અને પાનું",
-  "altText": "Alt text",
+  "altText": "Alt ટેક્સ્ટ",
   "status": "સ્થિતિ",
   "actions": "ક્રિયાઓ",
   "altFor": "{page} પર {file} માટે alt text",
@@ -102,5 +102,10 @@
   "saveDescriptions": "વર્ણનો સાચવો",
   "noDescriptions": "આ પાનાં પર કોઈ ઍનિમેટેડ GIF અથવા લાંબાં વર્ણનો નથી.",
   "descMissing": "ખૂટે છે",
-  "descSet": "સેટ છે"
+  "descSet": "સેટ છે",
+  "wcag22Title": "WCAG 2.2 AA તપાસ",
+  "wcagChecksHint": "સાચવેલાં પેજ અને સાઇટ સેટિંગ્સની તપાસ",
+  "wcag22Caption": "WCAG 2.2 AA સફળતાના માપદંડ",
+  "fileMissing": "ફાઇલ ખૂટે છે",
+  "fileMissingReason": "આ સરનામે છબી ફાઇલ મળી નથી. તેને ફાઇલોમાં અપલોડ કરો અથવા પેજ પરનું સરનામું સુધારો."
 }

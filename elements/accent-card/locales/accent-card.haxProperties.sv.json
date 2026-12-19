@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Bildjustering",
         "description": "Bildens horisontella justering",
         "options": {
           "left": "vänster",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Vertikal bildjustering",
         "description": "Bildens vertikala justering",
         "options": {
           "top": "topp",

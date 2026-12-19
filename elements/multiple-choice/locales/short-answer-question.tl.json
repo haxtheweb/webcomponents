@@ -32,7 +32,7 @@
   "shortAnswerDirections": "I-type ang sagot na sa tingin mo ay sumasagot sa tanong. Kapag tapos ka na, piliin ang {checkAnswer}. Makakatanggap ka ng feedback na nagsasabi kung tama ang iyong sagot.",
   "yourAnswer": "Ang iyong sagot",
   "typeYourAnswerHere": "I-type ang iyong sagot dito..",
-  "quiz": "Quiz",
+  "quiz": "Pagsusulit",
   "practice": "Pagsasanay",
   "questionType": "Maikling sagot",
   "attemptsUsed": "Pagsubok {used} sa {max}",

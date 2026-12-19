@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} af {total} niðurstöðum",
   "runResult": "Keyra niðurstöðu",
   "sayPickResult": "númer tvö",
-  "voiceNeedsConsent": "Þessi vafri getur ekki skilið tal í tækinu þínu."
+  "voiceNeedsConsent": "Þessi vafri getur ekki skilið tal í tækinu þínu.",
+  "pathSite": "Vefur",
+  "pathEditor": "Ritill",
+  "pathSettings": "Stillingar",
+  "pathYou": "Þú",
+  "pathGettingStarted": "Að byrja"
 }

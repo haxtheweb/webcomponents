@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Kiungo",
         "description": "Kiungo cha upakuaji."
+      },
+      {
+        "property": "label",
+        "title": "Lebo",
+        "description": "Faili hili ni nini kwa wasomaji, linaloonyeshwa juu ya kichwa (Usomaji, Mtaala, Kitini). Acha tupu ili kuonyesha Karatasi ya kazi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Ukubwa wa faili",
+        "description": "Ukubwa wa faili kwa baiti, unaoonyeshwa baada ya aina yake."
       }
     ]
   }

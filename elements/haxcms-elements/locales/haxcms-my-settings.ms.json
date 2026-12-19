@@ -11,5 +11,9 @@
   "withdrawDetail": "Setiap perkhidmatan kembali meminta kebenaran dahulu: video, peta dan benaman lain bertanya semula sebelum dimuatkan.",
   "withdrawAll": "Tarik balik semua pilihan",
   "privacyWithdrawn": "Pilihan privasi ditarik balik. Setiap perkhidmatan akan bertanya semula.",
-  "settingsCleared": "Tetapan tersimpan dikosongkan. HAX kembali seperti asalnya pada pelayar ini."
+  "settingsCleared": "Tetapan tersimpan dikosongkan. HAX kembali seperti asalnya pada pelayar ini.",
+  "discardCharacterTitle": "Buang perubahan watak anda?",
+  "discardCharacterMessage": "Watak anda mempunyai perubahan yang belum disimpan. Menutup sekarang akan membiarkannya seperti asal.",
+  "discardChanges": "Buang perubahan",
+  "keepEditing": "Teruskan menyunting"
 }

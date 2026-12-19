@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} 个结果里 {count} 个",
   "runResult": "运行一个结果",
   "sayPickResult": "第二个",
-  "voiceNeedsConsent": "搿只浏览器勿能在侬个设备上听懂讲闲话。"
+  "voiceNeedsConsent": "搿只浏览器勿能在侬个设备上听懂讲闲话。",
+  "pathSite": "网站",
+  "pathEditor": "编辑器",
+  "pathSettings": "设置",
+  "pathYou": "侬",
+  "pathGettingStarted": "入门"
 }

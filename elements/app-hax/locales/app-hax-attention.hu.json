@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Elrejtve egy hétre",
   "dismissed": "Elvetve",
   "undo": "Visszavonás",
-  "open": "Megnyitás"
+  "open": "Megnyitás",
+  "jobSiteDownload": "Webhely letöltése",
+  "jobStepCollect": "A webhely előkészítése",
+  "jobStepZip": "A webhely tömörítése",
+  "jobSiteDownloadReady": "{name} elkészült",
+  "jobDownloadIt": "Letöltés",
+  "jobSiteDownloadFailed": "A webhely letöltése leállt",
+  "jobProgress": "{title}: folyamat",
+  "nothingShownHidden": "Semmi sem igényli a figyelmét ({count} elrejtve)",
+  "onlyNews": "Semmi sem igényli a figyelmét. Új az Újdonságok között: {count}"
 }

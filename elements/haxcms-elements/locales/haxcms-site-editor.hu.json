@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Szerző e-mail-címe",
   "inPlaceFieldAuthorSocialLink": "Közösségi hivatkozás",
   "inPlaceFieldAuthorSocialLink2": "Második közösségi hivatkozás",
-  "inPlaceFieldPageTags": "Oldal címkéi"
+  "inPlaceFieldPageTags": "Oldal címkéi",
+  "revisionRestoredLatest": "Visszaállítva. Most ez a legújabb verzió; a lecserélt verzió az Oldalelőzményekben marad.",
+  "pageLocked": "Oldal zárolva",
+  "pageUnlocked": "Oldal feloldva",
+  "pagePublished": "Oldal közzétéve",
+  "pageUnpublished": "Oldal közzététele visszavonva",
+  "pageHiddenInMenu": "Oldal elrejtve a menüből",
+  "pageShownInMenu": "Oldal megjelenítve a menüben",
+  "pageDetailsSaved": "Oldal adatai mentve",
+  "siteDetailsSaved": "Webhely adatai mentve",
+  "discardKeptEdits": "Módosítások elvetése",
+  "keepKeptEdits": "Megtartás",
+  "discardKeptEditsTitle": "Elveti a nem mentett módosításokat?",
+  "discardKeptEditsMessage": "A böngésző által {title} számára megőrzött módosítások törlődnek. A mentett oldal változatlan marad.",
+  "keptEditsDiscarded": "{title} nem mentett módosításai elvetve",
+  "pageNotSaved": "Az oldal nem lett mentve: a szerver nem tudta menteni. A módosításai ebben a böngészőben megmaradnak.",
+  "pageNotSavedReason": "Az oldal nem lett mentve: {reason} A módosításai ebben a böngészőben megmaradnak."
 }

@@ -151,5 +151,11 @@
   "sortName": "Zita",
   "sortNewest": "Zvitsva kutanga",
   "sortOldest": "Zvekare kutanga",
-  "uploading": "Kuapuroda…"
+  "uploading": "Kuapuroda…",
+  "renameFileTitle": "Tumidza faira zita idzva",
+  "uploadTypesAccepted": "Saiti iyi inogamuchira: {types}.",
+  "uploadTypesSetting": "Mhando dzemafaira dzinogamuchirwa dzinoiswa muZvirongwa zveSystem, Midhiya, Mhando dzemafaira dzinogamuchirwa.",
+  "scaleSkippedOne": "Hapana chakagadziriswa saizi: mufananidzo watove {size} kana diki",
+  "scaleSkippedMany": "Hapana chakagadziriswa saizi: mifananidzo {count} yatove {size} kana diki",
+  "scaleSkippedSome": "{count} yatove {size} kana diki, yasiiwa sezvayaive"
 }

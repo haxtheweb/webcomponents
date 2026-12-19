@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ertu viss um að þú viljir {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} tókst!",
-  "siteOperationFailed": "{siteName}: {operation} mistókst"
+  "siteOperationFailed": "{siteName}: {operation} mistókst",
+  "downloadPreparing": "Undirbý {siteName} fyrir niðurhal"
 }

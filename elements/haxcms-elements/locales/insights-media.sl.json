@@ -57,5 +57,7 @@
   "noTitledMedia": "Na teh straneh ni videov ali vdelav.",
   "titleMissing": "Manjka",
   "titleGeneric": "Splošen",
-  "titleOk": "Videti je v redu"
+  "titleOk": "Videti je v redu",
+  "filesList": "Seznam datotek spletnega mesta",
+  "inFilesList": "V seznamu datotek spletnega mesta"
 }

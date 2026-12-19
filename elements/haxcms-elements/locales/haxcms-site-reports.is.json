@@ -16,5 +16,8 @@
   "minutesAgo": "fyrir {n} mín.",
   "scanFailed": "Skönnuninni lauk ekki.",
   "tryAgain": "Reyna aftur",
-  "noScreen": "Þessi skjár er ekki tiltækur enn."
+  "noScreen": "Þessi skjár er ekki tiltækur enn.",
+  "scannedKept": "Skannaði {pages} síður í vafranum þínum {when}. Þessi skýrsla er ekki geymd; vefspjaldið þitt heldur síðuathuguninni.",
+  "scannedOneKept": "Skannaði 1 síðu í vafranum þínum {when}. Þessi skýrsla er ekki geymd; vefspjaldið þitt heldur síðuathuguninni.",
+  "pageCheckTotals": "Síðuathugun þessara síðna, sem vefspjaldið þitt telur: {fix} til að laga, {check} til að yfirfara"
 }

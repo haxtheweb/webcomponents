@@ -57,7 +57,7 @@
   "voiceOrdinals": "нулев|първи|втори|трети|четвърти|пети|шести|седми|осми|девети",
   "voicePickPrefixes": "номер|опция|елемент|резултат|избери|изберете|този",
   "voicePickSuffix": "един",
-  "voiceNumberSoundalikes": "won=1|to=2|too=2|tu=2|tree=3|free=3|for=4|fore=4|ate=8",
+  "voiceNumberSoundalikes": "една=1|едно=1|два=2|две=2|тре=3|четри=4|пед=5|шес=6|седми=7|осми=8|девет=9",
   "voiceNext": "следващ|надолу|следващия",
   "voiceBack": "назад|предишен|нагоре|върни се",
   "voiceRun": "изпълни|давай|да|направи го|отвори го|този",
@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} от {total} резултата",
   "runResult": "Изпълнение на резултат",
   "sayPickResult": "втория",
-  "voiceNeedsConsent": "Този браузър не може да разпознава реч на вашето устройство."
+  "voiceNeedsConsent": "Този браузър не може да разпознава реч на вашето устройство.",
+  "pathSite": "Сайт",
+  "pathEditor": "Редактор",
+  "pathSettings": "Настройки",
+  "pathYou": "Вие",
+  "pathGettingStarted": "Първи стъпки"
 }

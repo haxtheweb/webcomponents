@@ -102,5 +102,10 @@
   "resultsOfTotal": "ප්‍රතිඵල {total} න් {count}",
   "runResult": "ප්‍රතිඵලයක් ධාවනය කරන්න",
   "sayPickResult": "දෙවෙනි එක",
-  "voiceNeedsConsent": "මෙම බ්‍රවුසරයට ඔබගේ උපාංගය මත කථනය තේරුම් ගත නොහැක."
+  "voiceNeedsConsent": "මෙම බ්‍රවුසරයට ඔබගේ උපාංගය මත කථනය තේරුම් ගත නොහැක.",
+  "pathSite": "අඩවිය",
+  "pathEditor": "සංස්කාරකය",
+  "pathSettings": "සැකසුම්",
+  "pathYou": "ඔබ",
+  "pathGettingStarted": "ආරම්භ කිරීම"
 }

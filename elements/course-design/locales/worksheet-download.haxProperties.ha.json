@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Mahaɗi",
         "description": "Hanyar haɗin saukewa."
+      },
+      {
+        "property": "label",
+        "title": "Lakabi",
+        "description": "Abin da wannan fayil yake ga masu karatu, ana nunawa sama da take (Karatu, Manhaja, Takarda). Bar shi babu komai don nuna Takardar aiki."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Girman fayil",
+        "description": "Girman fayil a bytes, ana nunawa bayan nau'insa."
       }
     ]
   }

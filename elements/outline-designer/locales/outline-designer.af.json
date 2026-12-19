@@ -107,6 +107,8 @@
   "lockedPage": "{title} gesluit",
   "markedPage": "{title} sal met stoor geskrap word",
   "markedPages": "{count} bladsye sal met stoor geskrap word",
+  "markedPageKeepsSubpage": "{title} sal by stoor geskrap word. Sy subbladsy bly en skuif 'n vlak op",
+  "markedPageKeepsSubpages": "{title} sal by stoor geskrap word. Sy {count} subbladsye bly en skuif 'n vlak op",
   "moveCancelled": "Skuif gekanselleer",
   "movePage": "Skuif {title}",
   "movedDown": "{title} afgeskuif",

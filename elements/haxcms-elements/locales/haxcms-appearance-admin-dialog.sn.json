@@ -27,5 +27,10 @@
   "themePreview": "Ongororo yeDingindira",
   "save": "Chengeta",
   "accentNone": "Hapana",
-  "changed": "zvachinjwa"
+  "changed": "zvachinjwa",
+  "themeSettings": "Zvirongwa zve{name}",
+  "themeSettingsUnnamed": "Zvirongwa zveteme",
+  "themeSettingsDescription": "Sarudzo dzinopiwa neteme iyi. Teme imwe neimwe inochengeta dzayo, saka kuchinja teme wodzoka kunodzichengeta.",
+  "themeSettingsNotSaved": "Zvirongwa zveteme hazvina kuchengetwa: {message}",
+  "paletteColorsDescription": "Mavara anoshandiswa neteme yese"
 }

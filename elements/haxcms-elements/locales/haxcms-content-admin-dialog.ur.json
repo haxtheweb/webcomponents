@@ -55,6 +55,8 @@
   "actions": "کارروائیاں",
   "viewRevisions": "نظرثانیاں دیکھیں",
   "viewPageRevisions": "صفحے کی نظرثانیاں دیکھیں",
+  "pageHistory": "صفحے کی تاریخ",
+  "pageHistoryOf": "صفحے کی تاریخ: {title}",
   "contentPagination": "مواد کی صفحہ بندی",
   "replaceSummary": "{pageCount} {pageUnit} میں {replacementCount} {replacementUnit} کے ساتھ اپ ڈیٹ کیا گیا۔",
   "pageUnit": "صفحہ",
@@ -151,5 +153,7 @@
   "unpublish": "غیر شائع کریں",
   "unpublishedPages": "{count} صفحات غیر شائع ہو گئے۔",
   "unpublishing": "{count} میں سے {done} غیر شائع ہو رہے ہیں…",
-  "viewRevisionsOf": "{title} کے نظرثانی شدہ نسخے دیکھیں"
+  "viewRevisionsOf": "{title} کے نظرثانی شدہ نسخے دیکھیں",
+  "deleteOneToTrash": "“{title}” ردی کی ٹوکری میں چلا جائے گا۔ آپ اسے 30 دن تک سائٹ کی ترتیبات، مواد، ردی کی ٹوکری سے بحال کر سکتے ہیں۔",
+  "deleteManyToTrash": "{count} منتخب صفحات ردی کی ٹوکری میں چلے جائیں گے۔ آپ انہیں 30 دن تک سائٹ کی ترتیبات، مواد، ردی کی ٹوکری سے بحال کر سکتے ہیں۔"
 }

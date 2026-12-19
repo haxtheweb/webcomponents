@@ -25,6 +25,7 @@
   "showing": "{from}–{to} pa{total}",
   "perPage": "Pa peji",
   "selectRow": "Sarudza mutsara {n}",
+  "rowNumber": "mutsara {n}",
   "selectAll": "Sarudza zvose papeji iyi",
   "selectedCount": "{n} zvasarudzwa",
   "format": "Fomati",

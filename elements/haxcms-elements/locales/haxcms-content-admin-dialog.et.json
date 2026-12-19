@@ -55,6 +55,8 @@
   "actions": "Toimingud",
   "viewRevisions": "Vaata redaktsioone",
   "viewPageRevisions": "Vaata lehe redaktsioone",
+  "pageHistory": "Lehe ajalugu",
+  "pageHistoryOf": "Lehe ajalugu: {title}",
   "contentPagination": "Sisu lehekülgedeks jaotamine",
   "replaceSummary": "Uuendati {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "leht",
@@ -151,5 +153,7 @@
   "unpublish": "Tühista avaldamine",
   "unpublishedPages": "{count} lehe avaldamine tühistati.",
   "unpublishing": "Avaldamise tühistamine: {done} / {count}…",
-  "viewRevisionsOf": "Vaata redaktsioone: {title}"
+  "viewRevisionsOf": "Vaata redaktsioone: {title}",
+  "deleteOneToTrash": "„{title}” läheb prügikasti. Saad selle 30 päeva jooksul taastada jaotisest Saidi seaded, Sisu, Prügikast.",
+  "deleteManyToTrash": "{count} valitud lehte lähevad prügikasti. Saad need 30 päeva jooksul taastada jaotisest Saidi seaded, Sisu, Prügikast."
 }

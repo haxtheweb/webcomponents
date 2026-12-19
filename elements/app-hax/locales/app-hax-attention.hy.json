@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Թաքցված է մեկ շաբաթով",
   "dismissed": "Մերժված է",
   "undo": "Հետարկել",
-  "open": "Բացել"
+  "open": "Բացել",
+  "jobSiteDownload": "Կայքի ներբեռնում",
+  "jobStepCollect": "Կայքը պատրաստվում է",
+  "jobStepZip": "Կայքը սեղմվում է zip-ի",
+  "jobSiteDownloadReady": "{name}-ը պատրաստ է",
+  "jobDownloadIt": "Ներբեռնել",
+  "jobSiteDownloadFailed": "Կայքի ներբեռնումը դադարեց",
+  "jobProgress": "{title}՝ ընթացք",
+  "nothingShownHidden": "Ոչինչ ձեր ուշադրությունը չի պահանջում ({count} թաքցված)",
+  "onlyNews": "Ոչինչ ձեր ուշադրությունը չի պահանջում։ Նորություններում նոր է՝ {count}"
 }

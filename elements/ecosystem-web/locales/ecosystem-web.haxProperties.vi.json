@@ -37,7 +37,7 @@
         "options": {
           "": "Chỉ kết nối",
           "fresh": "Độ mới",
-          "bus": "Bus factor",
+          "bus": "Hệ số bus",
           "impact": "Tác động",
           "evidence": "Bằng chứng",
           "parity": "Tương đương",

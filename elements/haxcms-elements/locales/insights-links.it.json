@@ -100,5 +100,6 @@
   "problemsCaption": "Link esterni che richiedono attenzione",
   "result": "Risultato",
   "noProblems": "Tutti i link esterni controllati hanno risposto.",
-  "noOutsideToCheck": "Nessun link esterno da controllare."
+  "noOutsideToCheck": "Nessun link esterno da controllare.",
+  "linkFindingsHint": "Dai link in ogni pagina e dagli indirizzi delle pagine del sito"
 }

@@ -107,6 +107,8 @@
   "lockedPage": "Læsti {title}",
   "markedPage": "{title} verður strikað við goymslu",
   "markedPages": "{count} síður verða strikaðar við goymslu",
+  "markedPageKeepsSubpage": "{title} verður strikað, tá goymt verður. Undirsíðan verður verandi og flytur eitt stig upp",
+  "markedPageKeepsSubpages": "{title} verður strikað, tá goymt verður. Tær {count} undirsíðurnar verða verandi og flyta eitt stig upp",
   "moveCancelled": "Flyting angrað",
   "movePage": "Flyt {title}",
   "movedDown": "Flutti {title} niður",

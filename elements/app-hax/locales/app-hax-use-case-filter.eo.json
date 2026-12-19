@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importi enhavon el ekzistanta HAXcms-retejo",
   "haxcmsImportTooltip": "HAXcms-importo",
   "haxcmsImportPrompt": "URL de la HAXcms-retejo",
+  "haxcmsZipImportTitle": "HAXcms-retejo",
+  "haxcmsZipImportDescription": "Importu retejon elŝutitan el HAX (.zip kun site.json) en novan HAX-retejon, kun ĝiaj etoso, dosieroj kaj agordoj",
+  "haxcmsZipImportTooltip": "Importo de HAXcms-retejo el zip",
+  "siteZipImportOff": "Ĉi tiu servilo ne akceptas retejajn zip-dosierojn. Ĝia operaciisto povas ŝalti la importon de retejaj zip-dosieroj.",
   "notionImportDescription": "Importi git-deponejon eksportitan el Notion",
   "notionImportTooltip": "Notion-importo",
   "notionImportPrompt": "URL de la Notion-git-deponejo",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskutoj",
   "importKindQuiz": "Kvizoj",
   "importKindLink": "Ligiloj",
-  "importKindFiles": "Dosieroj"
+  "importKindFiles": "Dosieroj",
+  "clearSearch": "Vakigi serĉon",
+  "showAllKits": "Montri ĉiujn ilarojn",
+  "archivedSitesHeading": "Arkivitaj retejoj",
+  "homePageTitle": "Hejmo",
+  "homePageContent": "Redaktu ĉi tiun paĝon por komenci vian HAX-retejon!",
+  "blankSiteDescriptionTheme": "La etoso Clean One kaj unu malplena hejmpaĝo"
 }

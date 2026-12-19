@@ -55,6 +55,8 @@
   "actions": "אַקציעס",
   "viewRevisions": "באַטראַכטן רעוויזיעס",
   "viewPageRevisions": "קוק בלאַט־רעוויזיעס",
+  "pageHistory": "בלאַט־היסטאָריע",
+  "pageHistoryOf": "בלאַט־היסטאָריע: {title}",
   "contentPagination": "אינהאַלט־בלעטערונג",
   "replaceSummary": "דערהײַנטיקט {pageCount} {pageUnit} מיט {replacementCount} {replacementUnit}.",
   "pageUnit": "זײַט",
@@ -151,5 +153,7 @@
   "unpublish": "אָפּפּובליקירן",
   "unpublishedPages": "{count} בלעטער אָפּפּובליקירט.",
   "unpublishing": "אָפּפּובליקירט {done} פֿון {count}…",
-  "viewRevisionsOf": "זען ווערסיעס פֿון {title}"
+  "viewRevisionsOf": "זען ווערסיעס פֿון {title}",
+  "deleteOneToTrash": "„{title}“ גייט אין מיסט־קאָרב. איר קענט עס צוריקשטעלן פֿון וועבזײַטל־באַשטימונגען, אינהאַלט, מיסט־קאָרב במשך 30 טעג.",
+  "deleteManyToTrash": "{count} אויסגעקליבענע בלעטער גייען אין מיסט־קאָרב. איר קענט זיי צוריקשטעלן פֿון וועבזײַטל־באַשטימונגען, אינהאַלט, מיסט־קאָרב במשך 30 טעג."
 }

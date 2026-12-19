@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Bovenliggend",
         "description": "Pad van de bovenliggende pagina."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerkadrering",
+        "description": "Hoe de media in de banner van het thema staat bij elke schermgrootte, in thema's die het als banner tonen."
       }
     ],
     "developer": [

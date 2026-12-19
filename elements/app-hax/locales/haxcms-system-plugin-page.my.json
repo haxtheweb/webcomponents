@@ -25,6 +25,7 @@
   "showing": "{total} အနက် {from}–{to}",
   "perPage": "စာမျက်နှာတစ်ခုလျှင်",
   "selectRow": "အတန်း {n} ကို ရွေးရန်",
+  "rowNumber": "အတန်း {n}",
   "selectAll": "ဤစာမျက်နှာရှိ အားလုံးကို ရွေးရန်",
   "selectedCount": "{n} ခု ရွေးထားသည်",
   "format": "ဖော်မတ်",

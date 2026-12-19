@@ -13,5 +13,7 @@
   "detail": "Tímalínuupplýsingar",
   "eventOf": "Atburður {n} af {total}",
   "noEvents": "Bættu við lista yfir atburði, hver með dagsetningu í time-einingu og fyrirsögn.",
-  "bce": "f.Kr."
+  "bce": "f.Kr.",
+  "enlargeImage": "Stækka mynd",
+  "close": "Loka"
 }

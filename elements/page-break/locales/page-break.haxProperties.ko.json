@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "상위 페이지",
         "description": "상위 페이지의 경로입니다."
+      },
+      {
+        "property": "imageFraming",
+        "title": "배너 프레이밍",
+        "description": "미디어를 배너로 표시하는 테마에서 화면 크기별로 테마 배너 안에 미디어가 배치되는 방식입니다."
       }
     ],
     "developer": [

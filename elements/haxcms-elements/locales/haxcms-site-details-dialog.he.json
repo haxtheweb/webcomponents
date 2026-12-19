@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "השביתו זאת אם המשתמשים צריכים לראות תמיד את פלט השרת העדכני ביותר מיד.",
   "forceBrowserUpgrade": "אילוץ שדרוג דפדפן",
   "forceBrowserUpgradeDescription": "דרישת דפדפנים מתעדכנים לפני טעינת חוויית האתר.",
+  "pageCache": "מטמון דפים למבקרים",
+  "pageCacheDescription": "הגשת טעינות הדפים למבקרים מעותק שמור של כל דף. יש לכבות עבור אתר שהדפים שלו חייבים להיות מעובדים מחדש בכל ביקור.",
   "unableToLoadSiteDetails": "לא ניתן לטעון את פרטי האתר.",
   "noSiteDetails": "אין פרטי אתר זמינים.",
   "save": "שמירה",

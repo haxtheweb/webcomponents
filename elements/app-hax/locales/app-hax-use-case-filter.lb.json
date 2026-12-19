@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Inhalt vun enger existéierender HAXcms-Site importéieren",
   "haxcmsImportTooltip": "HAXcms-Import",
   "haxcmsImportPrompt": "URL vun der HAXcms-Site",
+  "haxcmsZipImportTitle": "HAXcms-Site",
+  "haxcmsZipImportDescription": "E Site, deen aus HAX erofgeluede gouf (eng .zip mat site.json), an en neien HAX-Site importéieren, mat sengem Thema, senge Fichieren an Astellungen",
+  "haxcmsZipImportTooltip": "HAXcms-Site-Zip importéieren",
+  "siteZipImportOff": "Dëse Server hëlt keng Site-Zips un. Säi Bedreiwer kann den Import vu Site-Zips aschalten.",
   "notionImportDescription": "E Git-Repo aus engem Notion-Export importéieren",
   "notionImportTooltip": "Notion-Import",
   "notionImportPrompt": "URL vum Notion-Git-Repo",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskussiounen",
   "importKindQuiz": "Quizzen",
   "importKindLink": "Linken",
-  "importKindFiles": "Fichieren"
+  "importKindFiles": "Fichieren",
+  "clearSearch": "Sich läschen",
+  "showAllKits": "All Kits weisen",
+  "archivedSitesHeading": "Archivéiert Siten",
+  "homePageTitle": "Doheem",
+  "homePageContent": "Ännert dës Säit, fir mat Ärem HAX-Site unzefänken!",
+  "blankSiteDescriptionTheme": "D'Thema Clean One an eng eidel Startsäit"
 }

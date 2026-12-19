@@ -27,5 +27,10 @@
   "themePreview": "Теманы алдан карау",
   "save": "Саклау",
   "accentNone": "Юк",
-  "changed": "үзгәргән"
+  "changed": "үзгәргән",
+  "themeSettings": "{name} көйләүләре",
+  "themeSettingsUnnamed": "Тема көйләүләре",
+  "themeSettingsDescription": "Бу тема тәкъдим иткән параметрлар. Һәр тема үзенекен саклый, шуңа күрә теманы алыштырып кире кайтканда алар саклана.",
+  "themeSettingsNotSaved": "Тема көйләүләре сакланмады: {message}",
+  "paletteColorsDescription": "Бөтен тема куллана торган төсләр"
 }

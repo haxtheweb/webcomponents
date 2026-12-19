@@ -80,8 +80,12 @@
   "historyFailedOne": "Seenaan fuula 1 dubbifamuu hin dandeenye.",
   "viewRevisions": "Fooyya'iinsa ilaali",
   "viewRevisionsOf": "Fooyya'iinsa {title} ilaali",
+  "pageHistory": "Seenaa fuulaa",
+  "pageHistoryOf": "Seenaa fuulaa: {title}",
   "morePages": "+{n} dabalataa",
   "remindersTitle": "Yaadachiisota",
   "remindersText": "Yaadachiisota fuulota guyyoota {days} keessatti hin tuqamneef.",
-  "remindersTextYear": "Yaadachiisota fuulota waggaa tokko keessatti hin tuqamneef."
+  "remindersTextYear": "Yaadachiisota fuulota waggaa tokko keessatti hin tuqamneef.",
+  "timelineDatesHint": "Yeroo fuulli tokkoon tokkoon uumamee fi dhuma irratti jijjiiramee irraa",
+  "noDatedChanges": "Ammallee jijjiiramni guyyaa qabu hin jiru"
 }

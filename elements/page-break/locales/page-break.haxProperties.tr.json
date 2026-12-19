@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Üst sayfa",
         "description": "Üst sayfanın yolu."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banner çerçeveleme",
+        "description": "Medyayı banner olarak gösteren temalarda, medyanın her ekran boyutunda temanın bannerında nasıl yerleştiği."
       }
     ],
     "developer": [

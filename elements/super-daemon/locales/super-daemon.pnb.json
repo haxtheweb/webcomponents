@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} وچوں {count} نتیجے",
   "runResult": "نتیجہ چلاؤ",
   "sayPickResult": "دوجا",
-  "voiceNeedsConsent": "ایہ براؤزر تہاڈی ڈیوائس اُتے بولی نہیں سمجھ سکدا۔"
+  "voiceNeedsConsent": "ایہ براؤزر تہاڈی ڈیوائس اُتے بولی نہیں سمجھ سکدا۔",
+  "pathSite": "سائٹ",
+  "pathEditor": "ایڈیٹر",
+  "pathSettings": "سیٹنگاں",
+  "pathYou": "تسیں",
+  "pathGettingStarted": "شروع کرنا"
 }

@@ -57,5 +57,7 @@
   "noTitledMedia": "Palibe mavidiyo kapena zoyikidwa mkati pa masamba awa.",
   "titleMissing": "Ikusowa",
   "titleGeneric": "Wamba",
-  "titleOk": "Zikuwoneka bwino"
+  "titleOk": "Zikuwoneka bwino",
+  "filesList": "Mndandanda wa mafayilo a webusayiti",
+  "inFilesList": "Mu mndandanda wa mafayilo a webusayiti"
 }

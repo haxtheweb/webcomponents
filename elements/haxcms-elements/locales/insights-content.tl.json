@@ -62,5 +62,6 @@
   "noPages": "Walang na-scan na pahina.",
   "comingSoon": "Malapit na",
   "trendsTitle": "Mga trend",
-  "trendsBody": "Mga salita at pahina sa paglipas ng panahon, at kung ano ang nagbago mula noong huling scan."
+  "trendsBody": "Mga salita at pahina sa paglipas ng panahon, at kung ano ang nagbago mula noong huling scan.",
+  "byTopPageHint": "Mga pahina sa itaas ng outline, kasama ang lahat ng nasa ilalim nila"
 }

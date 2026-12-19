@@ -27,5 +27,10 @@
   "themePreview": "Temavoorskou",
   "save": "Stoor",
   "accentNone": "Geen",
-  "changed": "verander"
+  "changed": "verander",
+  "themeSettings": "{name}-instellings",
+  "themeSettingsUnnamed": "Tema-instellings",
+  "themeSettingsDescription": "Opsies wat hierdie tema bied. Elke tema hou sy eie, so as jy temas wissel en terugkeer, bly hulle behoue.",
+  "themeSettingsNotSaved": "Tema-instellings is nie gestoor nie: {message}",
+  "paletteColorsDescription": "Die kleure wat die hele tema gebruik"
 }

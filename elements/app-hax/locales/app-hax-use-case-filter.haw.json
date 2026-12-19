@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Hoʻokomo i ka ʻike mai kahi pūnaewele HAXcms e kū nei",
   "haxcmsImportTooltip": "Hoʻokomo HAXcms",
   "haxcmsImportPrompt": "URL no ka pūnaewele HAXcms",
+  "haxcmsZipImportTitle": "Kahua HAXcms",
+  "haxcmsZipImportDescription": "E lawe mai i kekahi kahua i hoʻoili iho ʻia mai HAX (he .zip me site.json) i loko o kekahi kahua HAX hou, me kona kumuhana, nā waihona a me nā hoʻonohonoho",
+  "haxcmsZipImportTooltip": "Lawe mai zip kahua HAXcms",
+  "siteZipImportOff": "ʻAʻole ʻae kēia kikowaena i nā zip kahua. Hiki i kona luna ke hoʻā i ka lawe mai zip kahua.",
   "notionImportDescription": "Hoʻokomo i kahi waihona git i hoʻopuka ʻia mai Notion",
   "notionImportTooltip": "Hoʻokomo Notion",
   "notionImportPrompt": "URL no ka waihona git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Nā kūkā",
   "importKindQuiz": "Nā hōʻike pōkole",
   "importKindLink": "Nā loulou",
-  "importKindFiles": "Nā faila"
+  "importKindFiles": "Nā faila",
+  "clearSearch": "Holoi i ka huli",
+  "showAllKits": "Hōʻike i nā Kit a pau",
+  "archivedSitesHeading": "Nā kahua i waihona ʻia",
+  "homePageTitle": "Hale",
+  "homePageContent": "E hoʻoponopono i kēia ʻaoʻao no ka hoʻomaka ʻana i kou kahua HAX!",
+  "blankSiteDescriptionTheme": "Ke kumuhana Clean One a me hoʻokahi ʻaoʻao Home hakahaka"
 }

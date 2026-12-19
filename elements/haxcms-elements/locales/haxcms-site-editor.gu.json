@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "લેખકનો ઇમેઇલ",
   "inPlaceFieldAuthorSocialLink": "સોશિયલ લિંક",
   "inPlaceFieldAuthorSocialLink2": "બીજી સોશિયલ લિંક",
-  "inPlaceFieldPageTags": "પાનાના ટૅગ"
+  "inPlaceFieldPageTags": "પાનાના ટૅગ",
+  "revisionRestoredLatest": "પુનઃસ્થાપિત. હવે તે સૌથી નવું સંસ્કરણ છે; જે બદલાયું તે પેજ ઇતિહાસમાં રહે છે.",
+  "pageLocked": "પેજ લૉક થયું",
+  "pageUnlocked": "પેજ અનલૉક થયું",
+  "pagePublished": "પેજ પ્રકાશિત થયું",
+  "pageUnpublished": "પેજ અપ્રકાશિત થયું",
+  "pageHiddenInMenu": "પેજ મેનૂમાંથી છુપાવ્યું",
+  "pageShownInMenu": "પેજ મેનૂમાં બતાવ્યું",
+  "pageDetailsSaved": "પેજની વિગતો સાચવી",
+  "siteDetailsSaved": "સાઇટની વિગતો સાચવી",
+  "discardKeptEdits": "ફેરફારો કાઢી નાખો",
+  "keepKeptEdits": "રાખો",
+  "discardKeptEditsTitle": "ન સાચવેલા ફેરફારો કાઢી નાખવા છે?",
+  "discardKeptEditsMessage": "આ બ્રાઉઝરે {title} માટે રાખેલા ફેરફારો દૂર કરવામાં આવશે. સાચવેલું પેજ જેમ છે તેમ રહેશે.",
+  "keptEditsDiscarded": "{title} ના ન સાચવેલા ફેરફારો કાઢી નાખ્યા",
+  "pageNotSaved": "આ પેજ સાચવાયું નથી: સર્વર તેને સાચવી શક્યું નહીં. તમારા ફેરફારો આ બ્રાઉઝરમાં રાખવામાં આવ્યા છે.",
+  "pageNotSavedReason": "આ પેજ સાચવાયું નથી: {reason} તમારા ફેરફારો આ બ્રાઉઝરમાં રાખવામાં આવ્યા છે."
 }

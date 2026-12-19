@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Долоо хоног нуусан",
   "dismissed": "Хаасан",
   "undo": "Буцаах",
-  "open": "Нээх"
+  "open": "Нээх",
+  "jobSiteDownload": "Сайт татаж байна",
+  "jobStepCollect": "Сайтыг бэлдэж байна",
+  "jobStepZip": "Сайтыг zip болгож байна",
+  "jobSiteDownloadReady": "{name} бэлэн боллоо",
+  "jobDownloadIt": "Татах",
+  "jobSiteDownloadFailed": "Сайт татах үйл зогслоо",
+  "jobProgress": "{title}: явц",
+  "nothingShownHidden": "Таны анхаарал шаардах зүйл алга ({count} нуусан)",
+  "onlyNews": "Таны анхаарал шаардах зүйл алга. Шинэ зүйлс хэсэгт шинэ: {count}"
 }

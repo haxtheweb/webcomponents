@@ -57,5 +57,7 @@
   "noTitledMedia": "ਇਹਨਾਂ ਪੰਨਿਆਂ 'ਤੇ ਕੋਈ ਵੀਡੀਓ ਜਾਂ ਐਂਬੈੱਡ ਨਹੀਂ।",
   "titleMissing": "ਗੁੰਮ",
   "titleGeneric": "ਆਮ",
-  "titleOk": "ਠੀਕ ਲੱਗਦਾ ਹੈ"
+  "titleOk": "ਠੀਕ ਲੱਗਦਾ ਹੈ",
+  "filesList": "ਸਾਈਟ ਦੀ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ",
+  "inFilesList": "ਸਾਈਟ ਦੀ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ ਵਿੱਚ"
 }

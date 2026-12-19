@@ -55,6 +55,8 @@
   "actions": "Veprimet",
   "viewRevisions": "Shiko rishikimet",
   "viewPageRevisions": "Shiko rishikimet e faqes",
+  "pageHistory": "Historiku i faqes",
+  "pageHistoryOf": "Historiku i faqes: {title}",
   "contentPagination": "Faqosja e përmbajtjes",
   "replaceSummary": "U përditësuan {pageCount} {pageUnit} me {replacementCount} {replacementUnit}.",
   "pageUnit": "faqe",
@@ -151,5 +153,7 @@
   "unpublish": "Çpubliko",
   "unpublishedPages": "U çpublikuan {count} faqe.",
   "unpublishing": "Po çpublikohet {done} nga {count}…",
-  "viewRevisionsOf": "Shiko rishikimet e {title}"
+  "viewRevisionsOf": "Shiko rishikimet e {title}",
+  "deleteOneToTrash": "“{title}” shkon te Koshi. Mund ta riktheni nga Cilësimet e sajtit, Përmbajtja, Koshi për 30 ditë.",
+  "deleteManyToTrash": "{count} faqet e zgjedhura shkojnë te Koshi. Mund t'i riktheni nga Cilësimet e sajtit, Përmbajtja, Koshi për 30 ditë."
 }

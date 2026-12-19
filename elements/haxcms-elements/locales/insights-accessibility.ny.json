@@ -102,5 +102,10 @@
   "saveDescriptions": "Sungani mafotokozedwe",
   "noDescriptions": "Palibe GIF zoyenda kapena mafotokozedwe aatali pa masamba awa.",
   "descMissing": "Zikusowa",
-  "descSet": "Zaikidwa"
+  "descSet": "Zaikidwa",
+  "wcag22Title": "Mayeso a WCAG 2.2 AA",
+  "wcagChecksHint": "Mayeso a masamba osungidwa ndi zokonda za webusayiti",
+  "wcag22Caption": "Miyezo ya kupambana ya WCAG 2.2 AA",
+  "fileMissing": "Fayilo palibe",
+  "fileMissingReason": "Fayilo ya chithunzi sinapezeke pa adilesi iyi. Yikwezeni mu Mafayilo kapena konzani adilesi pa tsambalo."
 }

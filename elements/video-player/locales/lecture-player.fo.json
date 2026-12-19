@@ -1,5 +1,10 @@
 {
   "missingTitle": "Heiti manglar",
   "closeLecturePlayer": "Lat fyrilestraspælaran aftur",
-  "openLecturePlayer": "Lat fyrilestraspælaran upp"
+  "openLecturePlayer": "Lat fyrilestraspælaran upp",
+  "smallVideoSize": "Lítil videostødd",
+  "normalVideoSize": "Vanlig videostødd",
+  "largeVideoSize": "Stór videostødd",
+  "previousSlide": "Undanfarna glæra",
+  "nextSlide": "Næsta glæra"
 }

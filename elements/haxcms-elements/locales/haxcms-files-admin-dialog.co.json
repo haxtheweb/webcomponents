@@ -151,5 +151,11 @@
   "sortName": "Nome",
   "sortNewest": "I più recenti prima",
   "sortOldest": "I più antichi prima",
-  "uploading": "Mandatura…"
+  "uploading": "Mandatura…",
+  "renameFileTitle": "Rinuminà u schedariu",
+  "uploadTypesAccepted": "Stu situ accetta: {types}.",
+  "uploadTypesSetting": "I tipi di schedarii accettati sò definiti in Parametri di u sistema, Media, Furmati di schedarii accettati.",
+  "scaleSkippedOne": "Nunda ùn hè statu ridimensiunatu: l'imagine hè dighjà {size} o più chjuca",
+  "scaleSkippedMany": "Nunda ùn hè statu ridimensiunatu: {count} imagine sò dighjà {size} o più chjuche",
+  "scaleSkippedSome": "{count} dighjà {size} o più chjuche, lasciate cum'elle eranu"
 }

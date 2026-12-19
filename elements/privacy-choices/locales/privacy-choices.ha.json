@@ -1,5 +1,6 @@
 {
   "heading": "Sabis ɗin da wannan shafin zai iya amfani da su",
+  "headingBrowser": "Ayyukan da HAX zai iya amfani da su a wannan burauza",
   "allowPrefix": "Ba da izini ga",
   "stateAllow": "An ba da izini",
   "stateDeny": "Ba a ba da izini ba",
@@ -7,6 +8,7 @@
   "withdrawAll": "Janye duk zaɓuɓɓuka",
   "changedAllow": "An adana: an ba {service} izini.",
   "changedDeny": "An adana: ba a ba {service} izini ba.",
+  "changedAsk": "An ajiye: {service} zai fara tambaya.",
   "withdrawn": "An janye duk zaɓuɓɓuka. Kowane sabis zai sake tambaya.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "标题",
         "description": "显示在课程模型上方的标题。"
       },
       {

@@ -9,5 +9,10 @@
   "loadingAddingUser": "Přidávání uživatele...",
   "grantAccessTo": "Udělit přístup:",
   "networkErrorTryAgain": "Došlo k chybě sítě. Zkuste to prosím znovu.",
-  "characterWillAppear": "Postava se zobrazí po zadání uživatelského jména"
+  "characterWillAppear": "Postava se zobrazí po zadání uživatelského jména",
+  "enterAUsername": "Zadejte uživatelské jméno osoby, kterou chcete přidat.",
+  "whoHasAccess": "Kdo má přístup",
+  "siteOwner": "{name} (vlastník)",
+  "onlyOwnerHasAccess": "Zatím má přístup jen vlastník.",
+  "loadingWhoHasAccess": "Načítání, kdo má přístup..."
 }

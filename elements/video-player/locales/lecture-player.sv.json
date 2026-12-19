@@ -1,5 +1,10 @@
 {
   "missingTitle": "Rubrik saknas",
   "closeLecturePlayer": "Stäng föreläsningsspelaren",
-  "openLecturePlayer": "Öppna föreläsningsspelaren"
+  "openLecturePlayer": "Öppna föreläsningsspelaren",
+  "smallVideoSize": "Liten videostorlek",
+  "normalVideoSize": "Normal videostorlek",
+  "largeVideoSize": "Stor videostorlek",
+  "previousSlide": "Föregående bild",
+  "nextSlide": "Nästa bild"
 }

@@ -107,6 +107,8 @@
   "lockedPage": "تم قفل {title}",
   "markedPage": "ستُحذف {title} عند الحفظ",
   "markedPages": "ستُحذف {count} صفحات عند الحفظ",
+  "markedPageKeepsSubpage": "سيُحذف {title} عند الحفظ. تبقى صفحته الفرعية وتنتقل مستوى للأعلى",
+  "markedPageKeepsSubpages": "سيُحذف {title} عند الحفظ. تبقى صفحاته الفرعية الـ {count} وتنتقل مستوى للأعلى",
   "moveCancelled": "أُلغي النقل",
   "movePage": "نقل {title}",
   "movedDown": "تم نقل {title} لأسفل",

@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Överordnad",
         "description": "Sökväg till den överordnade sidan."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Bannerbeskärning",
+        "description": "Hur mediet placeras i temats banner vid varje skärmstorlek, i teman som visar det som en banner."
       }
     ],
     "developer": [

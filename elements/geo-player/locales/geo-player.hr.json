@@ -1,0 +1,16 @@
+{
+  "map": "Karta",
+  "download": "Preuzmi datoteku karte",
+  "downloadEarth": "Preuzmi za Google Earth",
+  "noSource": "Datoteka karte nije postavljena.",
+  "previewSoon": "Interaktivna karta ovdje još nije dostupna. Preuzmite datoteku da biste je otvorili u aplikaciji za karte.",
+  "loading": "Čitanje datoteke karte…",
+  "unreadable": "Ovu datoteku karte nije moguće pročitati ovdje. Preuzmite je da biste je otvorili u aplikaciji za karte.",
+  "places": "Mjesta na ovoj karti",
+  "noPlaces": "Ova datoteka karte nema mjesta za prikaz.",
+  "point": "Točka",
+  "path": "Putanja",
+  "area": "Područje",
+  "earthOnly": "Ova datoteka sadrži i sadržaj koji može prikazati samo Google Earth, poput obilazaka, 3D modela ili vremenske animacije. Preuzmite je da biste vidjeli sve.",
+  "latLon": "{lat}, {lon}"
+}

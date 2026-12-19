@@ -1,0 +1,16 @@
+{
+  "map": "Khariidad",
+  "download": "Soo deji faylka khariidadda",
+  "downloadEarth": "U soo deji Google Earth",
+  "noSource": "Fayl khariidad ah lama dejin.",
+  "previewSoon": "Khariidadda is-dhexgalka ah halkan weli lagama heli karo. Soo deji faylka si aad ugu furto app khariidad.",
+  "loading": "Waxaa la akhrinayaa faylka khariidadda…",
+  "unreadable": "Faylkan khariidadda halkan lama akhrin karin. Soo deji si aad ugu furto app khariidad.",
+  "places": "Meelaha ku yaal khariidaddan",
+  "noPlaces": "Faylkan khariidaddu ma laha meelo la taxo.",
+  "point": "Barta",
+  "path": "Waddo",
+  "area": "Aag",
+  "earthOnly": "Faylkani wuxuu kaloo leeyahay nuxur Google Earth oo keliya muujin karo, sida socdaalo, moodallo 3D ah ama dhaqdhaqaaq waqti. Soo deji si aad wax walba u aragto.",
+  "latLon": "{lat}, {lon}"
+}

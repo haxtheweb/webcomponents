@@ -60,5 +60,6 @@
   "changed": "modificat",
   "featureOff": "{label} dezactivat",
   "featureOn": "{label} activat",
-  "featuresOnCount": "{on} din {total} activate"
+  "featuresOnCount": "{on} din {total} activate",
+  "cancel": "Anulați"
 }

@@ -107,6 +107,8 @@
   "lockedPage": "{title} verrouillé",
   "markedPage": "{title} sera supprimé à l'enregistrement",
   "markedPages": "{count} pages seront supprimées à l'enregistrement",
+  "markedPageKeepsSubpage": "{title} sera supprimée à l’enregistrement. Sa sous-page reste et remonte d’un niveau",
+  "markedPageKeepsSubpages": "{title} sera supprimée à l’enregistrement. Ses {count} sous-pages restent et remontent d’un niveau",
   "moveCancelled": "Déplacement annulé",
   "movePage": "Déplacer {title}",
   "movedDown": "{title} déplacé vers le bas",

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} o {total}",
   "perPage": "Fesul tudalen",
   "selectRow": "Dewis rhes {n}",
+  "rowNumber": "rhes {n}",
   "selectAll": "Dewis y cyfan ar y dudalen hon",
   "selectedCount": "{n} wedi'u dewis",
   "format": "Fformat",

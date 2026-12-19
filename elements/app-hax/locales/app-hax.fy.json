@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Ferburgen funksjes ûntskoattelje",
   "showTerribleThemes": "Ferskriklike tema's toane",
   "showHiddenTemplates": "Ferburgen sjabloanen toane",
+  "cheatCodes": "Cheatkoades (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Untskoattelje gekke ekstra's. Of typ oeral omheech omheech omleech omleech lofts rjochts lofts rjochts B A, sels mei sykjen iepen.",
+  "cheatCodesUnlocked": "🎮 Cheatkoades ûntskoattele! Sjoch yn sykjen en kommando's foar nije programma's.",
+  "failedToUnlockCheatCodes": "🎮 Cheatkoades ûntskoatteljen mislearre",
   "goToSite": "Nei webstee gean",
   "systemSettings": "Systeemynstellings",
   "gettingStartedTour": "Rûnlieding om te begjinnen",
@@ -174,5 +178,15 @@
   "you": "Jo",
   "yours": "Jo organisaasje",
   "pluginsPanel": "Plugins",
-  "suppliersPanel": "Leveransiers"
+  "suppliersPanel": "Leveransiers",
+  "gogglesSuggestTemplate": "Mienskip: In sjabloan foarstelle",
+  "gogglesSuggestTemplateAbout": "Doch de bril op mei Flagge, klik op it stik dat jo opnij brûke wolle en sis wêr't it foar is. Ferstjoere iepenet in GitHub-issue mei de HTML en in skermôfbylding, sadat it in sjabloan wurde kin dat elkenien ynfoegje kin.",
+  "activeTheme": "Aktyf",
+  "selectedTheme": "Selektearre",
+  "activeAndSelected": "No aktyf en selektearre",
+  "activeNow": "No aktyf",
+  "selectedOnSave": "Selektearre, jildt as jo bewarje",
+  "nothingAtAddressBefore": "Der is gjin side op",
+  "nothingAtAddressAfter": ". It kin ferkeard typt wêze, of de side is argivearre. Jo siden steane hjirûnder.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

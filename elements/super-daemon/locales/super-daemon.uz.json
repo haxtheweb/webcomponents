@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} ta natijadan {count} tasi",
   "runResult": "Natijani ishga tushirish",
   "sayPickResult": "ikkinchisi",
-  "voiceNeedsConsent": "Bu brauzer qurilmangizda nutqni tushuna olmaydi."
+  "voiceNeedsConsent": "Bu brauzer qurilmangizda nutqni tushuna olmaydi.",
+  "pathSite": "Sayt",
+  "pathEditor": "Muharrir",
+  "pathSettings": "Sozlamalar",
+  "pathYou": "Siz",
+  "pathGettingStarted": "Boshlash"
 }

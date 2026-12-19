@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Komenci faldita",
         "description": "Kiam faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Kaŝi respondojn en la paĝo",
+        "description": "Nur por ekzercado. Konservas ĉiun respondon kiel haketaĵon, por ke ĝi ne estu en la fontokodo de la paĝo. Lernantoj ankoraŭ povas diveni respondojn el malgranda aro, do neniam uzu ĉi tion por taksata laboro. Konservitaj respondoj aperas kiel punktoj en la redaktilo; tajpu novan respondon por anstataŭigi unu."
       }
     ]
   }

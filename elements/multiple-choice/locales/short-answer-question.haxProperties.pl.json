@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Zacznij zwinięte",
         "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ukryj odpowiedzi na stronie",
+        "description": "Tylko do ćwiczeń. Zapisuje każdą odpowiedź jako skrót (hash), aby nie było jej w źródle strony. Uczący się nadal mogą zgadnąć odpowiedzi z małego zbioru, więc nigdy nie używaj tego do ocenianych zadań. Zapisane odpowiedzi są wyświetlane w edytorze jako kropki; wpisz nową odpowiedź, aby ją zastąpić."
       }
     ]
   }

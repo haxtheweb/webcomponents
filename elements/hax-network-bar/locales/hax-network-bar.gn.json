@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Emoĩ lénte Mbohasápe, eikutu ñe'ẽ ivaíva nde ñe'ẽme ha eme'ẽ umi iporãva. Emondo oipe'a peteĩ GitHub issue henyhẽmava.",
   "installAll": "Emohenda HAX: opaite tape rehupyty hag̃ua",
   "installAllAbout": "Kundahára, HAX CLI, Node.js, PHP, aplicación escritorio peg̃uarã térã peteĩ ñe'ẽ ne agente-pe g̃uarã.",
-  "networkBar": "HAX ñanduti barra"
+  "networkBar": "HAX ñanduti barra",
+  "gogglesSuggestTemplate": "Atyguasu: Ehechauka peteĩ tembiecharã",
+  "gogglesSuggestTemplateAbout": "Emoĩ tesa'ãngarupa Flag ndive, eñemboka pe pehẽngue reipurusejeyva'ekue ha ere mba'épa oservi. Mondo oipe'a peteĩ GitHub issue iHTML ha ta'ãnga ndive, ikatu hag̃uáicha oiko tembiecharã oimeraẽva omoinge hag̃ua."
 }

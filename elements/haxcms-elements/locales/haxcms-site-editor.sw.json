@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Barua pepe ya mwandishi",
   "inPlaceFieldAuthorSocialLink": "Kiungo cha mitandao ya kijamii",
   "inPlaceFieldAuthorSocialLink2": "Kiungo cha pili cha mitandao ya kijamii",
-  "inPlaceFieldPageTags": "Lebo za ukurasa"
+  "inPlaceFieldPageTags": "Lebo za ukurasa",
+  "revisionRestoredLatest": "Imerejeshwa. Sasa ndilo toleo la hivi karibuni; lile ililobadilisha linabaki katika Historia ya ukurasa.",
+  "pageLocked": "Ukurasa umefungwa",
+  "pageUnlocked": "Ukurasa umefunguliwa",
+  "pagePublished": "Ukurasa umechapishwa",
+  "pageUnpublished": "Ukurasa umeondolewa uchapishaji",
+  "pageHiddenInMenu": "Ukurasa umefichwa kwenye menyu",
+  "pageShownInMenu": "Ukurasa unaonyeshwa kwenye menyu",
+  "pageDetailsSaved": "Maelezo ya ukurasa yamehifadhiwa",
+  "siteDetailsSaved": "Maelezo ya tovuti yamehifadhiwa",
+  "discardKeptEdits": "Tupa mabadiliko",
+  "keepKeptEdits": "Yabaki",
+  "discardKeptEditsTitle": "Tupa mabadiliko ambayo hayajahifadhiwa?",
+  "discardKeptEditsMessage": "Mabadiliko ambayo kivinjari hiki kilihifadhi kwa {title} yataondolewa. Ukurasa uliohifadhiwa unabaki kama ulivyo.",
+  "keptEditsDiscarded": "Mabadiliko ambayo hayajahifadhiwa ya {title} yametupwa",
+  "pageNotSaved": "Ukurasa huu haukuhifadhiwa: seva haikuweza kuuhifadhi. Mabadiliko yako yamehifadhiwa kwenye kivinjari hiki.",
+  "pageNotSavedReason": "Ukurasa huu haukuhifadhiwa: {reason} Mabadiliko yako yamehifadhiwa kwenye kivinjari hiki."
 }

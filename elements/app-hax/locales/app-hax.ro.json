@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Deblochează funcțiile ascunse",
   "showTerribleThemes": "Arată temele groaznice",
   "showHiddenTemplates": "Arată șabloanele ascunse",
+  "cheatCodes": "Coduri secrete (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Deblocați extra-uri amuzante. Sau tastați sus sus jos jos stânga dreapta stânga dreapta B A oriunde, chiar și cu căutarea deschisă.",
+  "cheatCodesUnlocked": "🎮 Coduri secrete deblocate! Verificați căutarea și comenzile pentru programe noi.",
+  "failedToUnlockCheatCodes": "🎮 Codurile secrete nu au putut fi deblocate",
   "goToSite": "Mergi la site",
   "systemSettings": "Setări de sistem",
   "gettingStartedTour": "Tur de inițiere",
@@ -174,5 +178,15 @@
   "you": "Tu",
   "yours": "Organizația ta",
   "pluginsPanel": "Pluginuri",
-  "suppliersPanel": "Furnizori"
+  "suppliersPanel": "Furnizori",
+  "gogglesSuggestTemplate": "Comunitate: sugerați un șablon",
+  "gogglesSuggestTemplateAbout": "Puneți ochelarii cu Semnalare, faceți clic pe bucata pe care doriți s-o refolosiți și spuneți la ce servește. Trimiterea deschide un issue pe GitHub cu HTML-ul ei și o captură de ecran, ca să devină un șablon pe care oricine îl poate insera.",
+  "activeTheme": "Active",
+  "selectedTheme": "Selectată",
+  "activeAndSelected": "Activă acum și selectată",
+  "activeNow": "Activă acum",
+  "selectedOnSave": "Selectată, se aplică la salvare",
+  "nothingAtAddressBefore": "Nu există niciun site sau pagină la",
+  "nothingAtAddressAfter": ". Poate fi scris greșit sau site-ul poate fi arhivat. Site-urile dvs. sunt mai jos.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

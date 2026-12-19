@@ -10,7 +10,7 @@
   "subsection": "小节",
   "name": "名字:",
   "enterName": "输入名字",
-  "url": "URL:",
+  "url": "URL：",
   "enterUrl": "输入 URL",
   "activeNode": "活动节点?",
   "nodeId": "节点 {id}"

@@ -35,6 +35,8 @@
   "morePages": "+{count} pa",
   "onePageHome": "Isang blangkong Pangunahing pahina, handa para sa iyong nilalaman",
   "pagesCount": "{count} pahina",
+  "blocksCount": "{count} block",
+  "blockCount": "1 block",
   "pagesLabel": "Mga panimulang pahina",
   "palettes": "{count} paleta ng kulay",
   "previewTheme": "I-preview ang temang ito",

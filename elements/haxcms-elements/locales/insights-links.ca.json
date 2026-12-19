@@ -100,5 +100,6 @@
   "problemsCaption": "Enllaços externs que requereixen atenció",
   "result": "Resultat",
   "noProblems": "Tots els enllaços externs comprovats han respost.",
-  "noOutsideToCheck": "No hi ha enllaços externs per comprovar."
+  "noOutsideToCheck": "No hi ha enllaços externs per comprovar.",
+  "linkFindingsHint": "A partir dels enllaços de cada pàgina i de les adreces de les pàgines del lloc"
 }

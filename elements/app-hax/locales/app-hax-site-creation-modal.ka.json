@@ -35,6 +35,8 @@
   "morePages": "+{count} კიდევ",
   "onePageHome": "ერთი ცარიელი მთავარი გვერდი, მზად თქვენი კონტენტისთვის",
   "pagesCount": "{count} გვერდი",
+  "blocksCount": "{count} ბლოკი",
+  "blockCount": "1 ბლოკი",
   "pagesLabel": "საწყისი გვერდები",
   "palettes": "{count} ფერთა პალიტრა",
   "previewTheme": "ამ თემის გადახედვა",

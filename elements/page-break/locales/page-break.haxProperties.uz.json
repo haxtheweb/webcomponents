@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Ota sahifa",
         "description": "Ota sahifaning yoʻli."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Banner ramkasi",
+        "description": "Mediani banner sifatida ko‘rsatadigan mavzularda, har bir ekran o‘lchamida media mavzu bannerida qanday joylashishi."
       }
     ],
     "developer": [

@@ -13,5 +13,7 @@
   "detail": "Tydlynbesonderhede",
   "eventOf": "Gebeurtenis {n} van {total}",
   "noEvents": "Voeg 'n lys gebeurtenisse by, elk met 'n datum in 'n time-element en 'n opskrif.",
-  "bce": "v.C."
+  "bce": "v.C.",
+  "enlargeImage": "Vergroot beeld",
+  "close": "Maak toe"
 }

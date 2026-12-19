@@ -46,7 +46,7 @@
   "profileImageFor": "Профиль суреті:",
   "fileSystem": "Файлдық жүйе",
   "googleDocs": "Google құжаттары",
-  "urlEndpointJSON": "URL endpoint (JSON)",
+  "urlEndpointJSON": "URL соңғы нүктесі (JSON)",
   "jsonDataBlob": "JSON деректер блогы",
   "additionalCriteriaFeedback": "{criteria} бойынша қосымша кері байланыс",
   "outOfPoints": "/ {points} ұпай",
@@ -67,5 +67,9 @@
   "rosterCaption": "Студенттер: {students} · Тапсырмалар: {assignments}",
   "gridInstructions": "Көрсеткі пернелері бағалар арасында жылжиды, Enter бағалауды ашады",
   "totalScore": "Жалпы балл",
-  "lockTotalScore": "Жалпы баллды құлыптау"
+  "lockTotalScore": "Жалпы баллды құлыптау",
+  "tagPicked": "{tag} таңдалды. Қосу үшін рубрика ұяшығын таңдаңыз немесе оның өрісінде Enter пернесін басыңыз.",
+  "tagPlaced": "{tag} {cell} ұяшығына қосылды.",
+  "tagUnpicked": "{tag} қойылды.",
+  "tagsHelp": "Тегті рубрика ұяшығына сүйреңіз немесе тегті, содан кейін ұяшықты таңдаңыз."
 }

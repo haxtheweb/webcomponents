@@ -16,5 +16,8 @@
   "minutesAgo": "{n} meneti ki muri",
   "scanFailed": "Kāore i oti te matawai.",
   "tryAgain": "Whakamātau anō",
-  "noScreen": "Kāore anō tēnei mata kia wātea."
+  "noScreen": "Kāore anō tēnei mata kia wātea.",
+  "scannedKept": "I matawaihia ngā whārangi {pages} i tō pūtirotiro {when}. Kāore tēnei pūrongo e puritia; ka puritia e tō kāri pae tōna arowhai whārangi.",
+  "scannedOneKept": "I matawaihia te whārangi 1 i tō pūtirotiro {when}. Kāore tēnei pūrongo e puritia; ka puritia e tō kāri pae tōna arowhai whārangi.",
+  "pageCheckTotals": "Arowhai whārangi o ēnei whārangi, ka tatauria e tō kāri pae: {fix} hei whakatika, {check} hei arotake"
 }

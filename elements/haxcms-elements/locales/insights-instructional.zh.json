@@ -61,5 +61,6 @@
   "thresholds": "阈值",
   "thresholdsTitle": "阈值目前是固定的。",
   "thresholdsInUse": "大段文字指每个标题下超过 {perHeading} 段；长页面指有 {longPage} 段或以上；内容单薄的页面指少于 {thinWords} 个字词。",
-  "thresholdsBody": "以后可以按站点进行调整。"
+  "thresholdsBody": "以后可以按站点进行调整。",
+  "noWeeks": "没有以周命名的章节。"
 }

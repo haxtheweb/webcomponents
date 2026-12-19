@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "CSV-URL",
   "points": "Poäng",
   "criteria": "Kriterier",
   "description": "Beskrivning",
@@ -67,5 +67,9 @@
   "rosterCaption": "Elever: {students} · Uppgifter: {assignments}",
   "gridInstructions": "Piltangenterna flyttar mellan betyg, Enter öppnar bedömning",
   "totalScore": "Totalpoäng",
-  "lockTotalScore": "Lås totalpoäng"
+  "lockTotalScore": "Lås totalpoäng",
+  "tagPicked": "{tag} vald. Välj en cell i bedömningsmatrisen, eller tryck på Enter i dess fält, för att lägga till den.",
+  "tagPlaced": "{tag} lades till i {cell}.",
+  "tagUnpicked": "{tag} släppt.",
+  "tagsHelp": "Dra en tagg till en cell i bedömningsmatrisen, eller välj taggen och sedan cellen."
 }

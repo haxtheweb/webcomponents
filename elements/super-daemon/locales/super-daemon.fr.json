@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} résultats sur {total}",
   "runResult": "Exécuter un résultat",
   "sayPickResult": "le deuxième",
-  "voiceNeedsConsent": "Ce navigateur ne peut pas reconnaître la parole sur votre appareil."
+  "voiceNeedsConsent": "Ce navigateur ne peut pas reconnaître la parole sur votre appareil.",
+  "pathSite": "Site",
+  "pathEditor": "Éditeur",
+  "pathSettings": "Paramètres",
+  "pathYou": "Vous",
+  "pathGettingStarted": "Premiers pas"
 }

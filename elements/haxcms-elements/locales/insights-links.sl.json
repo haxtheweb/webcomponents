@@ -100,5 +100,6 @@
   "problemsCaption": "Zunanje povezave, ki zahtevajo pozornost",
   "result": "Rezultat",
   "noProblems": "Vsaka preverjena zunanja povezava se je odzvala.",
-  "noOutsideToCheck": "Ni zunanjih povezav za preverjanje."
+  "noOutsideToCheck": "Ni zunanjih povezav za preverjanje.",
+  "linkFindingsHint": "Iz povezav na vsaki strani in naslovov strani spletnega mesta"
 }

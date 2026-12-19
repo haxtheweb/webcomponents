@@ -35,6 +35,8 @@
   "morePages": "+{count} mear",
   "onePageHome": "Ien lege startside, klear foar jo ynhâld",
   "pagesCount": "{count} siden",
+  "blocksCount": "{count} blokken",
+  "blockCount": "1 blok",
   "pagesLabel": "Startsiden",
   "palettes": "{count} kleurpaletten",
   "previewTheme": "Foarbyld fan dit tema",

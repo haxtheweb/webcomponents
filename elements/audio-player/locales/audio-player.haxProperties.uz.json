@@ -64,7 +64,7 @@
         "title": "Crossorigin",
         "description": "CORS dan foydalanish kerakligini bildiradi.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "anonim",
           "use-credentials": "use-credentials"
         }
       },

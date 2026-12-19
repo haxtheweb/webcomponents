@@ -32,11 +32,11 @@
         "description": "LTI 1.3 pekee: anwani ya zana ya kuanzisha kuingia. Pamoja na hii, client ID na deployment ID, kitufe hutuma ombi la kuingia la LTI badala ya kufungua kiungo cha kawaida. Kukamilisha uzinduzi kunahitaji huduma ya LTI ya tovuti hii."
       },
       {
-        "title": "LTI client ID",
+        "title": "ID ya mteja wa LTI",
         "description": "Client ID ambayo zana iliipa tovuti hii. Kitambulisho cha umma, si siri: usiweke kamwe funguo au siri hapa."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "ID ya usambazaji wa LTI",
         "description": "Deployment ID ambayo zana iliipa tovuti hii. Kitambulisho cha umma, si siri."
       },
       {

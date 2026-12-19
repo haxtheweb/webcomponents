@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Site sicuri di vulè {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} riesciutu!",
-  "siteOperationFailed": "{siteName}: {operation} fallitu"
+  "siteOperationFailed": "{siteName}: {operation} fallitu",
+  "downloadPreparing": "Preparazione di {siteName} per u scaricamentu"
 }

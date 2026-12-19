@@ -9,5 +9,10 @@
   "loadingAddingUser": "Aldonante uzanton...",
   "grantAccessTo": "Doni aliron al:",
   "networkErrorTryAgain": "Reta eraro okazis. Bonvolu reprovi.",
-  "characterWillAppear": "La rolulo aperos kiam vi enigos uzantnomon"
+  "characterWillAppear": "La rolulo aperos kiam vi enigos uzantnomon",
+  "enterAUsername": "Enigu la uzantnomon de la aldonota persono.",
+  "whoHasAccess": "Kiu havas aliron",
+  "siteOwner": "{name} (posedanto)",
+  "onlyOwnerHasAccess": "Ĝis nun nur la posedanto havas aliron.",
+  "loadingWhoHasAccess": "Ŝargado de tiuj, kiuj havas aliron..."
 }

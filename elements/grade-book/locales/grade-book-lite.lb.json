@@ -64,5 +64,9 @@
   "rosterCaption": "Studenten: {students} · Aufgaben: {assignments}",
   "gridInstructions": "D'Pfeiltaste bewege sech tëscht de Note, d'Enter-Tast mécht d'Bewäertung op",
   "totalScore": "Gesamtpunktzuel",
-  "lockTotalScore": "Gesamtpunktzuel spären"
+  "lockTotalScore": "Gesamtpunktzuel spären",
+  "tagPicked": "{tag} ausgewielt. Wielt eng Bewäertungszell oder dréckt Enter an hirem Feld, fir et derbäizesetzen.",
+  "tagPlaced": "{tag} bäi {cell} derbäigesat.",
+  "tagUnpicked": "{tag} erofgesat.",
+  "tagsHelp": "Zitt en Tag op eng Bewäertungszell, oder wielt den Tag an dann d'Zell."
 }

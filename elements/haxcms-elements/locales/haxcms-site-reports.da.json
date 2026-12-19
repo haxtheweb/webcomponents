@@ -16,5 +16,8 @@
   "minutesAgo": "for {n} min. siden",
   "scanFailed": "Scanningen blev ikke færdig.",
   "tryAgain": "Prøv igen",
-  "noScreen": "Denne skærm er ikke tilgængelig endnu."
+  "noScreen": "Denne skærm er ikke tilgængelig endnu.",
+  "scannedKept": "Scannede {pages} sider i din browser {when}. Denne rapport gemmes ikke; dit webstedskort beholder sit sidetjek.",
+  "scannedOneKept": "Scannede 1 side i din browser {when}. Denne rapport gemmes ikke; dit webstedskort beholder sit sidetjek.",
+  "pageCheckTotals": "Sidetjek af disse sider, som dit webstedskort tæller: {fix} at rette, {check} at gennemgå"
 }

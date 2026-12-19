@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName}: {siteName}?",
   "siteOperationConfirmMessage": "Biztosan végrehajtod a következő műveletet: {operation} – {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} sikeres!",
-  "siteOperationFailed": "{siteName}: {operation} sikertelen"
+  "siteOperationFailed": "{siteName}: {operation} sikertelen",
+  "downloadPreparing": "{siteName} előkészítése letöltésre"
 }

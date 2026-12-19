@@ -100,5 +100,6 @@
   "problemsCaption": "Girêdanên derve yên ku hewceyî baldariyê ne",
   "result": "Encam",
   "noProblems": "Her girêdana derve ya kontrolkirî bersiv da.",
-  "noOutsideToCheck": "Girêdanên derve ji bo kontrolê tune ne."
+  "noOutsideToCheck": "Girêdanên derve ji bo kontrolê tune ne.",
+  "linkFindingsHint": "Ji girêdanên li ser her rûpelê û navnîşanên rûpelên malperê"
 }

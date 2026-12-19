@@ -61,5 +61,6 @@
   "thresholds": "Soglie",
   "thresholdsTitle": "Per ora le soglie sono fisse.",
   "thresholdsInUse": "Un muro di testo ha più di {perHeading} paragrafi per intestazione; una pagina lunga ha {longPage} o più paragrafi; una pagina scarna ha meno di {thinWords} parole.",
-  "thresholdsBody": "Saranno regolabili per ogni sito."
+  "thresholdsBody": "Saranno regolabili per ogni sito.",
+  "noWeeks": "Nessuna sezione è denominata come settimana."
 }

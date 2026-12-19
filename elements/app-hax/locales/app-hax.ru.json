@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Открыть скрытые функции",
   "showTerribleThemes": "Показать ужасные темы",
   "showHiddenTemplates": "Показать скрытые шаблоны",
+  "cheatCodes": "Чит-коды (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Откройте забавные бонусы. Или наберите вверх вверх вниз вниз влево вправо влево вправо B A где угодно, даже при открытом поиске.",
+  "cheatCodesUnlocked": "🎮 Чит-коды разблокированы! Ищите новые программы в поиске и командах.",
+  "failedToUnlockCheatCodes": "🎮 Не удалось разблокировать чит-коды",
   "goToSite": "Перейти на сайт",
   "systemSettings": "Системные настройки",
   "gettingStartedTour": "Вводный тур",
@@ -174,5 +178,15 @@
   "you": "Вы",
   "yours": "Ваша организация",
   "pluginsPanel": "Плагины",
-  "suppliersPanel": "Поставщики"
+  "suppliersPanel": "Поставщики",
+  "gogglesSuggestTemplate": "Сообщество: предложить шаблон",
+  "gogglesSuggestTemplateAbout": "Наденьте очки с режимом «Флаг», нажмите на фрагмент, который хотите использовать повторно, и опишите, для чего он. Отправка открывает issue на GitHub с его HTML и снимком экрана, чтобы он стал шаблоном, который может вставить любой.",
+  "activeTheme": "Активна",
+  "selectedTheme": "Выбрана",
+  "activeAndSelected": "Активна сейчас и выбрана",
+  "activeNow": "Активна сейчас",
+  "selectedOnSave": "Выбрана, применится при сохранении",
+  "nothingAtAddressBefore": "Нет сайта или страницы по адресу",
+  "nothingAtAddressAfter": ". Возможно, адрес набран с ошибкой или сайт в архиве. Ваши сайты ниже.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

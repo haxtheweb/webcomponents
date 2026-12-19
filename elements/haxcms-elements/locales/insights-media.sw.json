@@ -40,7 +40,7 @@
   "imageOne": "Picha 1",
   "noSections": "Bado hakuna media katika sehemu yoyote.",
   "mediaIndexHint": "Hutumiwa na utafutaji, maonyesho ya kukagua viungo na llms.txt",
-  "media": "Media",
+  "media": "Midia",
   "inHtml": "Katika HTML ya ukurasa",
   "gap": "Pengo",
   "missing": "{n} hazipo",
@@ -57,5 +57,7 @@
   "noTitledMedia": "Hakuna video wala vilivyopachikwa kwenye kurasa hizi.",
   "titleMissing": "Hakipo",
   "titleGeneric": "Cha jumla",
-  "titleOk": "Inaonekana sawa"
+  "titleOk": "Inaonekana sawa",
+  "filesList": "Orodha ya faili za tovuti",
+  "inFilesList": "Katika orodha ya faili za tovuti"
 }

@@ -60,5 +60,6 @@
   "changed": "muudetud",
   "featureOff": "{label} väljas",
   "featureOn": "{label} sees",
-  "featuresOnCount": "{on} / {total} sees"
+  "featuresOnCount": "{on} / {total} sees",
+  "cancel": "Tühista"
 }

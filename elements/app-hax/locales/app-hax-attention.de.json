@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Für eine Woche ausgeblendet",
   "dismissed": "Verworfen",
   "undo": "Rückgängig",
-  "open": "Öffnen"
+  "open": "Öffnen",
+  "jobSiteDownload": "Website wird heruntergeladen",
+  "jobStepCollect": "Website wird vorbereitet",
+  "jobStepZip": "Website wird gepackt",
+  "jobSiteDownloadReady": "{name} ist bereit",
+  "jobDownloadIt": "Herunterladen",
+  "jobSiteDownloadFailed": "Der Website-Download wurde abgebrochen",
+  "jobProgress": "{title}: Fortschritt",
+  "nothingShownHidden": "Nichts erfordert deine Aufmerksamkeit ({count} ausgeblendet)",
+  "onlyNews": "Nichts erfordert deine Aufmerksamkeit. Neu unter „Neuigkeiten“: {count}"
 }

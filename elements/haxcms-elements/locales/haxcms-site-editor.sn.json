@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email yemunyori",
   "inPlaceFieldAuthorSocialLink": "Chinongedzo chenzanga",
   "inPlaceFieldAuthorSocialLink2": "Chinongedzo chechipiri chenzanga",
-  "inPlaceFieldPageTags": "Mavara epeji"
+  "inPlaceFieldPageTags": "Mavara epeji",
+  "revisionRestoredLatest": "Yadzorerwa. Ndiyo vhezheni itsva iye zvino; yayatsiva inosara muNhoroondo yepeji.",
+  "pageLocked": "Peji yakiyiwa",
+  "pageUnlocked": "Peji yavhurwa",
+  "pagePublished": "Peji yaburitswa",
+  "pageUnpublished": "Peji yabviswa pakuburitswa",
+  "pageHiddenInMenu": "Peji yavanzwa mumenyu",
+  "pageShownInMenu": "Peji yaratidzwa mumenyu",
+  "pageDetailsSaved": "Ruzivo rwepeji rwachengetwa",
+  "siteDetailsSaved": "Ruzivo rwesaiti rwachengetwa",
+  "discardKeptEdits": "Rasa zvakapepetwa",
+  "keepKeptEdits": "Zvichengete",
+  "discardKeptEditsTitle": "Rasa zvakapepetwa zvisina kuchengetwa?",
+  "discardKeptEditsMessage": "Zvakapepetwa zvakachengetwa nebrowser iyi zve{title} zvichabviswa. Peji yakachengetwa inosara sezvayakaita.",
+  "keptEditsDiscarded": "Zvakapepetwa zvisina kuchengetwa zve{title} zvaraswa",
+  "pageNotSaved": "Peji iyi haina kuchengetwa: sevha haina kukwanisa kuichengeta. Zvawakapepeta zvakachengetwa mubrowser iyi.",
+  "pageNotSavedReason": "Peji iyi haina kuchengetwa: {reason} Zvawakapepeta zvakachengetwa mubrowser iyi."
 }

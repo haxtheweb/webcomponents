@@ -55,7 +55,7 @@
   "altCaption": "L-immaġnijiet u l-alt text tagħhom",
   "preview": "Dehra",
   "imageAndPage": "Immaġni u paġna",
-  "altText": "Alt text",
+  "altText": "Test alt",
   "status": "Status",
   "actions": "Azzjonijiet",
   "altFor": "Alt text għal {file} f'{page}",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Issejvja d-deskrizzjonijiet",
   "noDescriptions": "L-ebda GIF animata jew deskrizzjoni twila f'dawn il-paġni.",
   "descMissing": "Nieqes",
-  "descSet": "Issettjat"
+  "descSet": "Issettjat",
+  "wcag22Title": "Kontrolli WCAG 2.2 AA",
+  "wcagChecksHint": "Kontrolli tal-paġni ssejvjati u s-settings tas-sit",
+  "wcag22Caption": "Kriterji ta' suċċess WCAG 2.2 AA",
+  "fileMissing": "Fajl nieqes",
+  "fileMissingReason": "Il-fajl tal-istampa ma nstabx f'dan l-indirizz. Tellgħu f'Fajls jew irranġa l-indirizz fuq il-paġna."
 }

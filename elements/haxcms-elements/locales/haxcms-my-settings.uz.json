@@ -11,5 +11,9 @@
   "withdrawDetail": "Har bir xizmat yana avval soʻraydigan boʻladi: videolar, xaritalar va boshqa joylashtirilgan kontent yuklanishdan oldin yana soʻraydi.",
   "withdrawAll": "Barcha tanlovlarni bekor qilish",
   "privacyWithdrawn": "Maxfiylik tanlovlari bekor qilindi. Har bir xizmat yana soʻraydi.",
-  "settingsCleared": "Saqlangan sozlamalar tozalandi. HAX ushbu brauzerda boshlangʻich holatiga qaytdi."
+  "settingsCleared": "Saqlangan sozlamalar tozalandi. HAX ushbu brauzerda boshlangʻich holatiga qaytdi.",
+  "discardCharacterTitle": "Personaj oʻzgarishlari bekor qilinsinmi?",
+  "discardCharacterMessage": "Personajingizda saqlanmagan oʻzgarishlar bor. Hozir yopsangiz, u avvalgidek qoladi.",
+  "discardChanges": "Oʻzgarishlarni bekor qilish",
+  "keepEditing": "Tahrirlashni davom ettirish"
 }

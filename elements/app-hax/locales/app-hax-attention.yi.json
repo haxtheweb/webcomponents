@@ -17,5 +17,14 @@
   "hiddenForAWeek": "באַהאַלטן אויף אַ װאָך",
   "dismissed": "אָפּגעזאָגט",
   "undo": "אָפּטאָן",
-  "open": "עפֿענען"
+  "open": "עפֿענען",
+  "jobSiteDownload": "לאָדט אַראָפּ אַ וועבזײַטל",
+  "jobStepCollect": "גרייט צו דאָס וועבזײַטל",
+  "jobStepZip": "פּאַקט אײַן דאָס וועבזײַטל",
+  "jobSiteDownloadReady": "{name} איז גרייט",
+  "jobDownloadIt": "אַראָפּלאָדן",
+  "jobSiteDownloadFailed": "דאָס אַראָפּלאָדן פֿונעם וועבזײַטל האָט זיך אָפּגעשטעלט",
+  "jobProgress": "{title}: פֿאָרשריט",
+  "nothingShownHidden": "גאָרנישט דאַרף אײַער אויפֿמערקזאַמקייט ({count} באַהאַלטן)",
+  "onlyNews": "גאָרנישט דאַרף אײַער אויפֿמערקזאַמקייט. נײַ אין וואָס איז נײַ: {count}"
 }

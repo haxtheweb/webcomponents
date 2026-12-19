@@ -80,8 +80,12 @@
   "historyFailedOne": "1 صفحے کی تاریخ نہیں پڑھی جا سکی۔",
   "viewRevisions": "نظرثانی شدہ نسخے دیکھیں",
   "viewRevisionsOf": "{title} کے نظرثانی شدہ نسخے دیکھیں",
+  "pageHistory": "صفحے کی تاریخ",
+  "pageHistoryOf": "صفحے کی تاریخ: {title}",
   "morePages": "+{n} مزید",
   "remindersTitle": "یاددہانیاں",
   "remindersText": "ان صفحات کے لیے یاددہانیاں جنہیں {days} دنوں سے چھوا نہیں گیا۔",
-  "remindersTextYear": "ان صفحات کے لیے یاددہانیاں جنہیں ایک سال سے چھوا نہیں گیا۔"
+  "remindersTextYear": "ان صفحات کے لیے یاددہانیاں جنہیں ایک سال سے چھوا نہیں گیا۔",
+  "timelineDatesHint": "ہر صفحہ کب بنا اور آخری بار کب بدلا، اس کی بنیاد پر",
+  "noDatedChanges": "ابھی تک تاریخ والی کوئی تبدیلی نہیں"
 }

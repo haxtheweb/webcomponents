@@ -213,5 +213,8 @@
   "downloadReplay": "Íoslódáil an t-athsheinm",
   "swappedCount": "Comhaid phríobháideacha a malartaíodh le hionadchoinneálaithe: {count}",
   "pathLabel": "Conair",
-  "githubAccount": "Téann tuairiscí chuig GitHub; teastaíonn cuntas GitHub uait."
+  "githubAccount": "Téann tuairiscí chuig GitHub; teastaíonn cuntas GitHub uait.",
+  "suggestTemplate": "Déan teimpléad de",
+  "whatTemplateFor": "Cad chuige é, agus cathain a d’úsáidfeadh duine é?",
+  "templateMarkupNote": "Iompraíonn an tsaincheist HTML an phíosa seo, ionas gur féidir teimpléad a dhéanamh de ar féidir le duine ar bith a chur isteach. Fág amach aon rud príobháideach."
 }

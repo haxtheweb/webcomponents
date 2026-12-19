@@ -25,6 +25,7 @@
   "showing": "{total} ичинен {from}–{to}",
   "perPage": "Бир баракка",
   "selectRow": "{n}-катарды тандоо",
+  "rowNumber": "{n}-сап",
   "selectAll": "Бул барактагынын баарын тандоо",
   "selectedCount": "{n} тандалды",
   "format": "Формат",

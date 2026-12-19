@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "ఇప్పటికే ఉన్న HAXcms సైట్ నుండి కంటెంట్‌ను దిగుమతి చేయండి",
   "haxcmsImportTooltip": "HAXcms దిగుమతి",
   "haxcmsImportPrompt": "HAXcms సైట్ కోసం URL",
+  "haxcmsZipImportTitle": "HAXcms సైట్",
+  "haxcmsZipImportDescription": "HAX నుండి డౌన్‌లోడ్ చేసిన సైట్‌ను (site.json ఉన్న .zip) దాని థీమ్, ఫైల్‌లు మరియు సెట్టింగ్‌లతో సహా కొత్త HAX సైట్‌లోకి దిగుమతి చేయండి",
+  "haxcmsZipImportTooltip": "HAXcms సైట్ జిప్ దిగుమతి",
+  "siteZipImportOff": "ఈ సర్వర్ సైట్ జిప్‌లను స్వీకరించదు. దీని ఆపరేటర్ సైట్ జిప్ దిగుమతిని ఆన్ చేయవచ్చు.",
   "notionImportDescription": "Notion నుండి ఎగుమతి చేసిన git రిపోను దిగుమతి చేయండి",
   "notionImportTooltip": "Notion దిగుమతి",
   "notionImportPrompt": "Notion git రిపో కోసం URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "చర్చలు",
   "importKindQuiz": "క్విజ్‌లు",
   "importKindLink": "లింక్‌లు",
-  "importKindFiles": "ఫైల్‌లు"
+  "importKindFiles": "ఫైల్‌లు",
+  "clearSearch": "శోధనను క్లియర్ చేయండి",
+  "showAllKits": "అన్ని కిట్‌లను చూపించు",
+  "archivedSitesHeading": "ఆర్కైవ్ చేసిన సైట్‌లు",
+  "homePageTitle": "హోమ్",
+  "homePageContent": "మీ HAX సైట్‌ను ప్రారంభించడానికి ఈ పేజీని సవరించండి!",
+  "blankSiteDescriptionTheme": "Clean One థీమ్ మరియు ఒక ఖాళీ హోమ్ పేజీ"
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Fillo e palosur",
         "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Fshihi përgjigjet në faqe",
+        "description": "Vetëm për praktikë. Ruan çdo përgjigje si hash që të mos jetë në burimin e faqes. Nxënësit mund t'i hamendësojnë ende përgjigjet nga një grup i vogël, prandaj mos e përdorni kurrë për punë që vlerësohet. Përgjigjet e ruajtura shfaqen si pika në redaktues; shkruani një përgjigje të re për të zëvendësuar një."
       }
     ]
   }

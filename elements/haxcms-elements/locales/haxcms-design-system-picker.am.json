@@ -1,0 +1,11 @@
+{
+  "designSystem": "የንድፍ ስርዓት",
+  "defaultChoice": "{name} (ነባሪ)",
+  "themeDefaultChoice": "{name} (የገጽታ ነባሪ)",
+  "by": "{maker}",
+  "official": "ይፋዊ ስርዓት",
+  "haxOriginal": "በHAX የተሰራ",
+  "haxHomage": "የHAX ክብር",
+  "seenIn": "በ{places} ውስጥ የታየ",
+  "site": "የ{name} ድረ ገጽ"
+}

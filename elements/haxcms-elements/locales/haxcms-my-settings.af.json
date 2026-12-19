@@ -11,5 +11,9 @@
   "withdrawDetail": "Elke diens vra weer eers: video's, kaarte en ander inbeddings vra weer voordat hulle laai.",
   "withdrawAll": "Trek alle keuses terug",
   "privacyWithdrawn": "Privaatheidskeuses teruggetrek. Elke diens sal weer vra.",
-  "settingsCleared": "Gestoorde instellings uitgevee. HAX is terug soos dit op hierdie blaaier begin."
+  "settingsCleared": "Gestoorde instellings uitgevee. HAX is terug soos dit op hierdie blaaier begin.",
+  "discardCharacterTitle": "Verwerp jou karakterveranderinge?",
+  "discardCharacterMessage": "Jou karakter het veranderinge wat nie gestoor is nie. As jy nou toemaak, bly dit soos dit was.",
+  "discardChanges": "Verwerp veranderinge",
+  "keepEditing": "Hou aan redigeer"
 }

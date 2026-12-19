@@ -35,6 +35,8 @@
   "morePages": "+{count} till",
   "onePageHome": "En tom startsida, redo för ditt innehåll",
   "pagesCount": "{count} sidor",
+  "blocksCount": "{count} block",
+  "blockCount": "1 block",
   "pagesLabel": "Startsidor",
   "palettes": "{count} färgpaletter",
   "previewTheme": "Förhandsgranska det här temat",

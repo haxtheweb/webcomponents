@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Kayta wañuchiy ruraqkuna servidorpa qhipa lluqsiyninta utqaylla rikunanku kaptinqa.",
   "forceBrowserUpgrade": "Navegador musuqchayta kamachiy",
   "forceBrowserUpgradeDescription": "Tiyanata manaraq apamuchkaspa evergreen navegadorkunata mañay.",
+  "pageCache": "Watukuqkunapaq p'anqa caché",
+  "pageCacheDescription": "Watukuqkunaman sapa p'anqapa waqaychasqa kikinchayninmanta qukuy. Wañuchiy sapa watukuypi musuq ruwakunan p'anqakunayuq kitipaq.",
   "unableToLoadSiteDetails": "Mana atikunchu tiyanap detallenkunata apamuyta.",
   "noSiteDetails": "Mana tiyanap detallenkuna kanchu.",
   "save": "Waqaychay",

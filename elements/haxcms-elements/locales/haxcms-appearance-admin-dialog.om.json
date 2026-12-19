@@ -27,5 +27,10 @@
   "themePreview": "Agarsiisa Duraa Teemii",
   "save": "Olkaa'i",
   "accentNone": "Homaa",
-  "changed": "jijjiirame"
+  "changed": "jijjiirame",
+  "themeSettings": "Qindaa'ina {name}",
+  "themeSettingsUnnamed": "Qindaa'ina teemii",
+  "themeSettingsDescription": "Filannoowwan teemiin kun dhiyeessu. Teemiin hundi kan mataa isaa tursa, kanaaf teemii jijjiiranii deebi'uun isaan ni tursa.",
+  "themeSettingsNotSaved": "Qindaa'inni teemii hin olkaa'amne: {message}",
+  "paletteColorsDescription": "Halluuwwan teemiin guutuun fayyadamu"
 }

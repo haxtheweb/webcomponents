@@ -151,5 +151,11 @@
   "sortName": "Naam",
   "sortNewest": "Nieuwste eerst",
   "sortOldest": "Oudste eerst",
-  "uploading": "Uploaden…"
+  "uploading": "Uploaden…",
+  "renameFileTitle": "Bestand hernoemen",
+  "uploadTypesAccepted": "Deze site accepteert: {types}.",
+  "uploadTypesSetting": "Geaccepteerde bestandstypen stel je in bij Systeeminstellingen, Media, Geaccepteerde bestandsformaten.",
+  "scaleSkippedOne": "Niets geschaald: de afbeelding is al {size} of kleiner",
+  "scaleSkippedMany": "Niets geschaald: {count} afbeeldingen zijn al {size} of kleiner",
+  "scaleSkippedSome": "{count} al {size} of kleiner, ongewijzigd gelaten"
 }

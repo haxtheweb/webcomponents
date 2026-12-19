@@ -213,5 +213,8 @@
   "downloadReplay": "Tak replay niður",
   "swappedCount": "Privatar fílur skiftar út við plásshaldarar: {count}",
   "pathLabel": "Leið",
-  "githubAccount": "Frágreiðingar fara til GitHub; tú hevur brúk fyri eini GitHub-kontu."
+  "githubAccount": "Frágreiðingar fara til GitHub; tú hevur brúk fyri eini GitHub-kontu.",
+  "suggestTemplate": "Ger tað til eina skabelón",
+  "whatTemplateFor": "Hvat er tað til, og nær fór onkur at brúkt tað?",
+  "templateMarkupNote": "Issue'ið ber HTML hjá hesum parti, so hann kann gerast ein skabelón, sum øll kunnu seta inn. Lat alt privat vera uttanfyri."
 }

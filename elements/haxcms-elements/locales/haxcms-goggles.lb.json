@@ -213,5 +213,8 @@
   "downloadReplay": "Replay eroflueden",
   "swappedCount": "Privat Fichieren duerch Plazhalter ersat: {count}",
   "pathLabel": "Pfad",
-  "githubAccount": "Berichter ginn op GitHub; Dir braucht e GitHub-Kont."
+  "githubAccount": "Berichter ginn op GitHub; Dir braucht e GitHub-Kont.",
+  "suggestTemplate": "Eng Schabloun draus maachen",
+  "whatTemplateFor": "Wofir ass et, a wéini géif een et benotzen?",
+  "templateMarkupNote": "D'Issue enthält den HTML vun dësem Stéck, sou datt et eng Schabloun ka ginn, déi jidderee kann asetzen. Loosst alles Privates ewech."
 }

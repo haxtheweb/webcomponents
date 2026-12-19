@@ -17,5 +17,14 @@
   "hiddenForAWeek": "In wike ferstoppe",
   "dismissed": "Negearre",
   "undo": "Ungedien meitsje",
-  "open": "Iepenje"
+  "open": "Iepenje",
+  "jobSiteDownload": "In side downloade",
+  "jobStepCollect": "De side klearmeitsje",
+  "jobStepZip": "De side zippe",
+  "jobSiteDownloadReady": "{name} is klear",
+  "jobDownloadIt": "Downloade",
+  "jobSiteDownloadFailed": "It downloaden fan de side is stoppe",
+  "jobProgress": "{title}: fuortgong",
+  "nothingShownHidden": "Neat hat jo omtinken nedich ({count} ferburgen)",
+  "onlyNews": "Neat hat jo omtinken nedich. Nij yn Wat is der nij: {count}"
 }

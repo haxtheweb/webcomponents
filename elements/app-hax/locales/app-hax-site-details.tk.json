@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName}: {operationName}?",
   "siteOperationConfirmMessage": "{siteName} saýtyny {operation} isleýändigiňize ynanýarsyňyzmy?",
   "siteOperationSuccessful": "{siteName}: {operation} üstünlikli boldy!",
-  "siteOperationFailed": "{siteName}: {operation} şowsuz boldy"
+  "siteOperationFailed": "{siteName}: {operation} şowsuz boldy",
+  "downloadPreparing": "{siteName} ýüklemäge taýýarlanýar"
 }

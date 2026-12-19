@@ -100,5 +100,6 @@
   "problemsCaption": "Links esterni li jeħtieġu attenzjoni",
   "result": "Riżultat",
   "noProblems": "Kull link estern iċċekkjat wieġeb.",
-  "noOutsideToCheck": "L-ebda link estern x'jiġi ċċekkjat."
+  "noOutsideToCheck": "L-ebda link estern x'jiġi ċċekkjat.",
+  "linkFindingsHint": "Mill-links f'kull paġna u l-indirizzi tal-paġni tas-sit"
 }

@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Ներմուծել բովանդակություն գոյություն ունեցող HAXcms կայքից",
   "haxcmsImportTooltip": "HAXcms ներմուծում",
   "haxcmsImportPrompt": "HAXcms կայքի URL-ը",
+  "haxcmsZipImportTitle": "HAXcms կայք",
+  "haxcmsZipImportDescription": "Ներմուծել HAX-ից ներբեռնված կայքը (.zip՝ site.json-ով) նոր HAX կայքի մեջ՝ իր թեմայով, ֆայլերով և կարգավորումներով",
+  "haxcmsZipImportTooltip": "HAXcms կայքի zip-ի ներմուծում",
+  "siteZipImportOff": "Այս սերվերը կայքի zip-եր չի ընդունում։ Դրա օպերատորը կարող է միացնել կայքի zip-ի ներմուծումը։",
   "notionImportDescription": "Ներմուծել Notion-ից արտահանված git պահոց",
   "notionImportTooltip": "Notion ներմուծում",
   "notionImportPrompt": "Notion git պահոցի URL-ը",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Քննարկումներ",
   "importKindQuiz": "Թեստեր",
   "importKindLink": "Հղումներ",
-  "importKindFiles": "Ֆայլեր"
+  "importKindFiles": "Ֆայլեր",
+  "clearSearch": "Մաքրել որոնումը",
+  "showAllKits": "Ցույց տալ բոլոր հավաքածուները",
+  "archivedSitesHeading": "Արխիվացված կայքեր",
+  "homePageTitle": "Գլխավոր",
+  "homePageContent": "Խմբագրեք այս էջը՝ ձեր HAX կայքի վրա աշխատանքը սկսելու համար։",
+  "blankSiteDescriptionTheme": "Clean One թեման և մեկ դատարկ գլխավոր էջ"
 }

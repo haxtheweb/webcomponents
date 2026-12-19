@@ -25,6 +25,7 @@
   "showing": "{from}–{to} kan {total} keessaa",
   "perPage": "Fuula tokkotti",
   "selectRow": "Toora {n} filadhu",
+  "rowNumber": "tarree {n}",
   "selectAll": "Fuula kana irratti hunda filadhu",
   "selectedCount": "{n} filatame",
   "format": "Bifa",

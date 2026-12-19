@@ -1,5 +1,10 @@
 {
   "missingTitle": "Pealkiri puudub",
   "closeLecturePlayer": "Sulge loengumängija",
-  "openLecturePlayer": "Ava loengumängija"
+  "openLecturePlayer": "Ava loengumängija",
+  "smallVideoSize": "Väike video suurus",
+  "normalVideoSize": "Tavaline video suurus",
+  "largeVideoSize": "Suur video suurus",
+  "previousSlide": "Eelmine slaid",
+  "nextSlide": "Järgmine slaid"
 }

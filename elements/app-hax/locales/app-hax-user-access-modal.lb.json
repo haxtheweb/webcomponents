@@ -9,5 +9,10 @@
   "loadingAddingUser": "Benotzer gëtt derbäigesat...",
   "grantAccessTo": "Zougang ginn un:",
   "networkErrorTryAgain": "Et ass en Netzwierkfeeler opgetrueden. Probéiert w.e.g. nach eng Kéier.",
-  "characterWillAppear": "De Charakter erschéngt, wann Dir e Benotzernumm agitt"
+  "characterWillAppear": "De Charakter erschéngt, wann Dir e Benotzernumm agitt",
+  "enterAUsername": "Gitt de Benotzernumm vun der Persoun an, déi derbäigesat soll ginn.",
+  "whoHasAccess": "Wien Zougang huet",
+  "siteOwner": "{name} (Besëtzer)",
+  "onlyOwnerHasAccess": "Bis elo huet nëmmen de Besëtzer Zougang.",
+  "loadingWhoHasAccess": "Lueden, wien Zougang huet..."
 }

@@ -1,5 +1,6 @@
 {
   "heading": "Storitve, ki jih to spletno mesto lahko uporablja",
+  "headingBrowser": "Storitve, ki jih HAX lahko uporablja v tem brskalniku",
   "allowPrefix": "Dovoli",
   "stateAllow": "Dovoljeno",
   "stateDeny": "Ni dovoljeno",
@@ -7,6 +8,7 @@
   "withdrawAll": "Prekliči vse izbire",
   "changedAllow": "Shranjeno: {service} je dovoljen.",
   "changedDeny": "Shranjeno: {service} ni dovoljen.",
+  "changedAsk": "Shranjeno: {service} bo najprej vprašal.",
   "withdrawn": "Vse izbire so preklicane. Vsaka storitev bo znova vprašala.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName}: {operationName}?",
   "siteOperationConfirmMessage": "{siteName} сайтын {operation} теләвегезгә ышанасызмы?",
   "siteOperationSuccessful": "{siteName}: {operation} уңышлы!",
-  "siteOperationFailed": "{siteName}: {operation} уңышсыз"
+  "siteOperationFailed": "{siteName}: {operation} уңышсыз",
+  "downloadPreparing": "{siteName} йөкләп алуга әзерләнә"
 }

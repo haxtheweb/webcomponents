@@ -1,5 +1,10 @@
 {
   "missingTitle": "Сарлавҳа мавҷуд нест",
   "closeLecturePlayer": "Пӯшидани плеери лексия",
-  "openLecturePlayer": "Кушодани плеери лексия"
+  "openLecturePlayer": "Кушодани плеери лексия",
+  "smallVideoSize": "Андозаи хурди видео",
+  "normalVideoSize": "Андозаи муқаррарии видео",
+  "largeVideoSize": "Андозаи калони видео",
+  "previousSlide": "Слайди қаблӣ",
+  "nextSlide": "Слайди навбатӣ"
 }

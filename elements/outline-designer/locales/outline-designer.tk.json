@@ -107,6 +107,8 @@
   "lockedPage": "{title} gulplandy",
   "markedPage": "{title} ýatda saklananda pozular",
   "markedPages": "{count} sahypa ýatda saklananda pozular",
+  "markedPageKeepsSubpage": "{title} ýatda saklananda pozular. Onuň kiçi sahypasy galýar we bir dereje ýokary geçýär",
+  "markedPageKeepsSubpages": "{title} ýatda saklananda pozular. Onuň {count} kiçi sahypasy galýar we bir dereje ýokary geçýär",
   "moveCancelled": "Göçürme ýatyryldy",
   "movePage": "{title} göçür",
   "movedDown": "{title} aşak göçürildi",

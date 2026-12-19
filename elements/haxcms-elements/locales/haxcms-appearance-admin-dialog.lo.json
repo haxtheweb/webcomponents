@@ -27,5 +27,10 @@
   "themePreview": "ຕົວຢ່າງທີມ",
   "save": "ບັນທຶກ",
   "accentNone": "ບໍ່ມີ",
-  "changed": "ປ່ຽນແປງແລ້ວ"
+  "changed": "ປ່ຽນແປງແລ້ວ",
+  "themeSettings": "ການຕັ້ງຄ່າ {name}",
+  "themeSettingsUnnamed": "ການຕັ້ງຄ່າທີມ",
+  "themeSettingsDescription": "ຕົວເລືອກທີ່ທີມນີ້ສະເໜີ. ແຕ່ລະທີມເກັບຂອງຕົນເອງ, ສະນັ້ນການສະຫຼັບທີມແລ້ວກັບຄືນຈະຮັກສາພວກມັນໄວ້.",
+  "themeSettingsNotSaved": "ການຕັ້ງຄ່າທີມບໍ່ໄດ້ຖືກບັນທຶກ: {message}",
+  "paletteColorsDescription": "ສີທີ່ທີມທັງໝົດໃຊ້"
 }

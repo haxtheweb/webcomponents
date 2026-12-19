@@ -9,5 +9,10 @@
   "loadingAddingUser": "استعمال ڪندڙ شامل ٿي رهيو آهي...",
   "grantAccessTo": "رسائي ڏيو:",
   "networkErrorTryAgain": "نيٽ ورڪ غلطي ٿي. مهرباني ڪري ٻيهر ڪوشش ڪريو.",
-  "characterWillAppear": "صارف نالو داخل ڪرڻ تي ڪردار ظاهر ٿيندو"
+  "characterWillAppear": "صارف نالو داخل ڪرڻ تي ڪردار ظاهر ٿيندو",
+  "enterAUsername": "شامل ڪرڻ واري شخص جو يوزر نالو داخل ڪريو.",
+  "whoHasAccess": "ڪنهن کي رسائي آهي",
+  "siteOwner": "{name} (مالڪ)",
+  "onlyOwnerHasAccess": "اڃا تائين صرف مالڪ کي رسائي آهي.",
+  "loadingWhoHasAccess": "رسائي وارا لوڊ ٿي رهيا آهن..."
 }

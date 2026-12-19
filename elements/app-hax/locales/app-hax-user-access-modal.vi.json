@@ -9,5 +9,10 @@
   "loadingAddingUser": "Đang thêm người dùng...",
   "grantAccessTo": "Cấp quyền truy cập cho:",
   "networkErrorTryAgain": "Đã xảy ra lỗi mạng. Vui lòng thử lại.",
-  "characterWillAppear": "Nhân vật sẽ xuất hiện khi bạn nhập tên người dùng"
+  "characterWillAppear": "Nhân vật sẽ xuất hiện khi bạn nhập tên người dùng",
+  "enterAUsername": "Nhập tên người dùng của người cần thêm.",
+  "whoHasAccess": "Ai có quyền truy cập",
+  "siteOwner": "{name} (chủ sở hữu)",
+  "onlyOwnerHasAccess": "Hiện chỉ chủ sở hữu có quyền truy cập.",
+  "loadingWhoHasAccess": "Đang tải danh sách người có quyền truy cập..."
 }

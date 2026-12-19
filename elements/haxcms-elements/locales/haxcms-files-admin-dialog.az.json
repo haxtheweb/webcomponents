@@ -151,5 +151,11 @@
   "sortName": "Ad",
   "sortNewest": "Əvvəlcə ən yeni",
   "sortOldest": "Əvvəlcə ən köhnə",
-  "uploading": "Yüklənir…"
+  "uploading": "Yüklənir…",
+  "renameFileTitle": "Faylın adını dəyiş",
+  "uploadTypesAccepted": "Bu sayt qəbul edir: {types}.",
+  "uploadTypesSetting": "Qəbul edilən fayl növləri Sistem parametrləri, Media, Qəbul edilən fayl formatları bölməsində təyin edilir.",
+  "scaleSkippedOne": "Heç nə miqyaslanmadı: şəkil artıq {size} və ya daha kiçikdir",
+  "scaleSkippedMany": "Heç nə miqyaslanmadı: {count} şəkil artıq {size} və ya daha kiçikdir",
+  "scaleSkippedSome": "{count} artıq {size} və ya daha kiçikdir, olduğu kimi saxlanıldı"
 }

@@ -11,5 +11,9 @@
   "withdrawDetail": "Kull servizz jerġa' jistaqsi l-ewwel: vidjows, mapep u inkorporazzjonijiet oħra jerġgħu jistaqsu qabel jitgħabbew.",
   "withdrawAll": "Irtira l-għażliet kollha",
   "privacyWithdrawn": "L-għażliet tal-privatezza ġew irtirati. Kull servizz jerġa' jistaqsi.",
-  "settingsCleared": "L-issettjar salvat tħassar. HAX reġa' kif jibda f'dan il-brawżer."
+  "settingsCleared": "L-issettjar salvat tħassar. HAX reġa' kif jibda f'dan il-brawżer.",
+  "discardCharacterTitle": "Tarmi l-bidliet fil-karattru tiegħek?",
+  "discardCharacterMessage": "Il-karattru tiegħek għandu bidliet mhux issejvjati. Jekk tagħlaq issa jibqa' kif kien.",
+  "discardChanges": "Armi l-bidliet",
+  "keepEditing": "Kompli editja"
 }

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email panganggit",
   "inPlaceFieldAuthorSocialLink": "Pranala sosial",
   "inPlaceFieldAuthorSocialLink2": "Pranala sosial kapindho",
-  "inPlaceFieldPageTags": "Tag kaca"
+  "inPlaceFieldPageTags": "Tag kaca",
+  "revisionRestoredLatest": "Dibalèkaké. Saiki dadi vèrsi paling anyar; sing diganti tetep ana ing Riwayat kaca.",
+  "pageLocked": "Kaca dikunci",
+  "pageUnlocked": "Kunci kaca dibukak",
+  "pagePublished": "Kaca diterbitaké",
+  "pageUnpublished": "Kaca ora diterbitaké",
+  "pageHiddenInMenu": "Kaca didhelikaké saka menu",
+  "pageShownInMenu": "Kaca dituduhaké ing menu",
+  "pageDetailsSaved": "Rincian kaca disimpen",
+  "siteDetailsSaved": "Rincian situs disimpen",
+  "discardKeptEdits": "Buang suntingan",
+  "keepKeptEdits": "Tetepna",
+  "discardKeptEditsTitle": "Buang suntingan sing durung disimpen?",
+  "discardKeptEditsMessage": "Suntingan sing disimpen browser iki kanggo {title} bakal dibusak. Kaca sing wis disimpen tetep kaya saiki.",
+  "keptEditsDiscarded": "Suntingan sing durung disimpen ing {title} dibuang",
+  "pageNotSaved": "Kaca iki ora disimpen: server ora bisa nyimpen. Suntingan sampéyan disimpen ing browser iki.",
+  "pageNotSavedReason": "Kaca iki ora disimpen: {reason} Suntingan sampéyan disimpen ing browser iki."
 }

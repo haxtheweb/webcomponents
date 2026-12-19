@@ -79,7 +79,7 @@
         "title": "Crossorigin",
         "description": "Določa, ali se uporablja CORS.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "anonimno",
           "use-credentials": "use-credentials"
         }
       },

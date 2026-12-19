@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Ynhâld ymportearje út in besteande HAXcms-webstee",
   "haxcmsImportTooltip": "HAXcms-ymport",
   "haxcmsImportPrompt": "URL fan de HAXcms-webstee",
+  "haxcmsZipImportTitle": "HAXcms-side",
+  "haxcmsZipImportDescription": "Ymportearje in side dy't fan HAX downloade is (in .zip mei site.json) yn in nije HAX-side, mei tema, bestannen en ynstellingen",
+  "haxcmsZipImportTooltip": "Zip-ymport fan HAXcms-side",
+  "siteZipImportOff": "Dizze server nimt gjin side-zips oan. De behearder kin zip-ymport fan siden ynskeakelje.",
   "notionImportDescription": "In út Notion eksportearre git-repo ymportearje",
   "notionImportTooltip": "Notion-ymport",
   "notionImportPrompt": "URL fan de Notion-git-repo",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskusjes",
   "importKindQuiz": "Kwissen",
   "importKindLink": "Keppelings",
-  "importKindFiles": "Bestannen"
+  "importKindFiles": "Bestannen",
+  "clearSearch": "Sykjen wiskje",
+  "showAllKits": "Alle Kits sjen litte",
+  "archivedSitesHeading": "Argivearre siden",
+  "homePageTitle": "Thús",
+  "homePageContent": "Bewurkje dizze side om te begjinnen mei jo HAX-side!",
+  "blankSiteDescriptionTheme": "It tema Clean One en ien lege thússide"
 }

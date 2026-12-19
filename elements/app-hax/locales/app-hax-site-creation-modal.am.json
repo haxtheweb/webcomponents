@@ -35,6 +35,8 @@
   "morePages": "+{count} ተጨማሪ",
   "onePageHome": "አንድ ባዶ የመነሻ ገጽ፣ ለይዘትዎ ዝግጁ",
   "pagesCount": "{count} ገጾች",
+  "blocksCount": "{count} ብሎኮች",
+  "blockCount": "1 ብሎክ",
   "pagesLabel": "መነሻ ገጾች",
   "palettes": "{count} የቀለም ቤተ-ስዕሎች",
   "previewTheme": "ይህን ገጽታ ቅድመ-ዕይታ",

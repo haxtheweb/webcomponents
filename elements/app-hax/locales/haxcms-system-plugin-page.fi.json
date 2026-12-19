@@ -25,6 +25,7 @@
   "showing": "{from}–{to}/{total}",
   "perPage": "Sivua kohden",
   "selectRow": "Valitse rivi {n}",
+  "rowNumber": "rivi {n}",
   "selectAll": "Valitse kaikki tältä sivulta",
   "selectedCount": "{n} valittu",
   "format": "Muoto",

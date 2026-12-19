@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Embogue kóva puruhára ohechava'erãramo akóinte servidor jehechauka ipyahuvéva pya'e.",
   "forceBrowserUpgrade": "Ejerure kundahára ñembohekopyahu",
   "forceBrowserUpgradeDescription": "Ejerure kundahára ipyahúva tenda ñemyenyhẽ mboyve.",
+  "pageCache": "Kuatiarogue ñongatu ohóva visitante-pe g̃uarã",
+  "pageCacheDescription": "Eme'ẽ visitante-pe kuatiarogue peteĩ kópia ñongatupyrégui. Embogue ñanduti renda ikuatiarogue oñembopyahuva'erã opa visita-pe.",
   "unableToLoadSiteDetails": "Ndaikatúi oñemyenyhẽ tenda mba'emimi.",
   "noSiteDetails": "Ndaipóri tenda mba'emimi.",
   "save": "Ñongatu",

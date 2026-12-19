@@ -25,6 +25,7 @@
   "showing": "{from}–{to} de {total}",
   "perPage": "Per pàgina",
   "selectRow": "Selecciona la fila {n}",
+  "rowNumber": "fila {n}",
   "selectAll": "Selecciona-ho tot en aquesta pàgina",
   "selectedCount": "{n} seleccionats",
   "format": "Format",

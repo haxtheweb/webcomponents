@@ -16,5 +16,8 @@
   "minutesAgo": "{n} minit lalu",
   "scanFailed": "Imbasan tidak selesai.",
   "tryAgain": "Cuba lagi",
-  "noScreen": "Skrin ini belum tersedia."
+  "noScreen": "Skrin ini belum tersedia.",
+  "scannedKept": "{pages} halaman diimbas dalam pelayar anda {when}. Laporan ini tidak disimpan; kad laman anda menyimpan semakan halamannya.",
+  "scannedOneKept": "1 halaman diimbas dalam pelayar anda {when}. Laporan ini tidak disimpan; kad laman anda menyimpan semakan halamannya.",
+  "pageCheckTotals": "Semakan halaman bagi halaman ini, yang dikira oleh kad laman anda: {fix} untuk dibaiki, {check} untuk disemak"
 }

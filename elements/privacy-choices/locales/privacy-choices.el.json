@@ -1,5 +1,6 @@
 {
   "heading": "Υπηρεσίες που μπορεί να χρησιμοποιεί αυτός ο ιστότοπος",
+  "headingBrowser": "Υπηρεσίες που μπορεί να χρησιμοποιεί το HAX σε αυτό το πρόγραμμα περιήγησης",
   "allowPrefix": "Να επιτρέπεται:",
   "stateAllow": "Επιτρέπεται",
   "stateDeny": "Δεν επιτρέπεται",
@@ -7,6 +8,7 @@
   "withdrawAll": "Ανάκληση όλων των επιλογών",
   "changedAllow": "Αποθηκεύτηκε: το {service} επιτρέπεται.",
   "changedDeny": "Αποθηκεύτηκε: το {service} δεν επιτρέπεται.",
+  "changedAsk": "Αποθηκεύτηκε: το {service} θα ρωτά πρώτα.",
   "withdrawn": "Όλες οι επιλογές ανακλήθηκαν. Κάθε υπηρεσία θα ρωτήσει ξανά.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

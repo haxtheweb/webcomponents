@@ -35,6 +35,8 @@
   "morePages": "+{count} дигар",
   "onePageHome": "Як саҳифаи асосии холӣ, барои мундариҷаи шумо тайёр",
   "pagesCount": "{count} саҳифа",
+  "blocksCount": "{count} блок",
+  "blockCount": "1 блок",
   "pagesLabel": "Саҳифаҳои ибтидоӣ",
   "palettes": "{count} палитраи ранг",
   "previewTheme": "Пешнамоиши ин мавзӯъ",

@@ -57,7 +57,7 @@
   "voiceOrdinals": "sıfırıncı|birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yeddinci|səkkizinci|doqquzuncu",
   "voicePickPrefixes": "nömrə|seçim|element|nəticə|seç|seçin",
   "voicePickSuffix": "bir",
-  "voiceNumberSoundalikes": "won=1|to=2|too=2|tu=2|tree=3|free=3|for=4|fore=4|ate=8",
+  "voiceNumberSoundalikes": "bır=1|bi=1|ikki=2|iki=2|üc=3|uç=3|dört=4|dörd=4|beş=5|bes=5|altı=6|yeddi=7|səkkiz=8|sekkiz=8|doqquz=9",
   "voiceNext": "növbəti|aşağı|növbəti biri",
   "voiceBack": "geri|əvvəlki|yuxarı|geri qayıt",
   "voiceRun": "işə sal|get|bəli|et|aç|həmin",
@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} nəticədən {count}",
   "runResult": "Nəticəni işə sal",
   "sayPickResult": "ikinci biri",
-  "voiceNeedsConsent": "Bu brauzer cihazınızda nitqi başa düşə bilmir."
+  "voiceNeedsConsent": "Bu brauzer cihazınızda nitqi başa düşə bilmir.",
+  "pathSite": "Sayt",
+  "pathEditor": "Redaktor",
+  "pathSettings": "Parametrlər",
+  "pathYou": "Siz",
+  "pathGettingStarted": "Başlanğıc"
 }

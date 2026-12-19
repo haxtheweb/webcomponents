@@ -1,5 +1,10 @@
 {
   "missingTitle": "Ady ýok",
   "closeLecturePlayer": "Leksiýa pleýerini ýapmak",
-  "openLecturePlayer": "Leksiýa pleýerini açmak"
+  "openLecturePlayer": "Leksiýa pleýerini açmak",
+  "smallVideoSize": "Kiçi wideo ölçegi",
+  "normalVideoSize": "Adaty wideo ölçegi",
+  "largeVideoSize": "Uly wideo ölçegi",
+  "previousSlide": "Öňki slaýd",
+  "nextSlide": "Indiki slaýd"
 }

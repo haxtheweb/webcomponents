@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "የተደበቁ ባህሪያትን ክፈት",
   "showTerribleThemes": "አስከፊ ገጽታዎችን አሳይ",
   "showHiddenTemplates": "የተደበቁ አብነቶችን አሳይ",
+  "cheatCodes": "ሚስጥራዊ ኮዶች (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "አስቂኝ ተጨማሪዎችን ይክፈቱ። ወይም ፍለጋ ክፍት ቢሆንም በየትኛውም ቦታ ላይ ላይ ታች ታች ግራ ቀኝ ግራ ቀኝ B A ብለው ይተይቡ።",
+  "cheatCodesUnlocked": "🎮 ሚስጥራዊ ኮዶች ተከፍተዋል! ለአዳዲስ ፕሮግራሞች ፍለጋንና ትዕዛዞችን ይመልከቱ።",
+  "failedToUnlockCheatCodes": "🎮 ሚስጥራዊ ኮዶችን መክፈት አልተሳካም",
   "goToSite": "ወደ ድረ-ገጹ ሂድ",
   "systemSettings": "የሥርዓት ቅንብሮች",
   "gettingStartedTour": "የመጀመሪያ ጉብኝት",
@@ -174,5 +178,15 @@
   "you": "እርስዎ",
   "yours": "የእርስዎ ድርጅት",
   "pluginsPanel": "ተሰኪዎች",
-  "suppliersPanel": "አቅራቢዎች"
+  "suppliersPanel": "አቅራቢዎች",
+  "gogglesSuggestTemplate": "ማህበረሰብ፦ አብነት ይጠቁሙ",
+  "gogglesSuggestTemplateAbout": "መነጽሩን በምልክት ያድርጉ፣ እንደገና መጠቀም የሚፈልጉትን ክፍል ጠቅ ያድርጉና ለምን እንደሆነ ይግለጹ። አስገባ ከHTML ኮዱና ከቅጽበታዊ ገጽ እይታ ጋር የGitHub issue ይከፍታል፣ ስለዚህ ማንም ሊያስገባው የሚችል አብነት ሊሆን ይችላል።",
+  "activeTheme": "ንቁ",
+  "selectedTheme": "የተመረጠ",
+  "activeAndSelected": "አሁን ንቁ እና የተመረጠ",
+  "activeNow": "አሁን ንቁ",
+  "selectedOnSave": "የተመረጠ፣ ሲያስቀምጡ ይተገበራል",
+  "nothingAtAddressBefore": "በዚህ አድራሻ ድረ ገጽ ወይም ገጽ የለም፦",
+  "nothingAtAddressAfter": "። በስህተት ተተይቦ ሊሆን ይችላል፣ ወይም ድረ ገጹ በማህደር ተቀምጦ ሊሆን ይችላል። ድረ ገጾችዎ ከታች ናቸው።",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

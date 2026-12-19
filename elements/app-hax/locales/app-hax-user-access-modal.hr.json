@@ -9,5 +9,10 @@
   "loadingAddingUser": "Dodavanje korisnika...",
   "grantAccessTo": "Dodijeli pristup:",
   "networkErrorTryAgain": "Došlo je do mrežne pogreške. Pokušajte ponovno.",
-  "characterWillAppear": "Lik će se pojaviti kada unesete korisničko ime"
+  "characterWillAppear": "Lik će se pojaviti kada unesete korisničko ime",
+  "enterAUsername": "Unesite korisničko ime osobe koju želite dodati.",
+  "whoHasAccess": "Tko ima pristup",
+  "siteOwner": "{name} (vlasnik)",
+  "onlyOwnerHasAccess": "Zasad pristup ima samo vlasnik.",
+  "loadingWhoHasAccess": "Učitavanje popisa osoba s pristupom..."
 }

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Имејл аутора",
   "inPlaceFieldAuthorSocialLink": "Друштвена мрежа",
   "inPlaceFieldAuthorSocialLink2": "Друга друштвена мрежа",
-  "inPlaceFieldPageTags": "Ознаке странице"
+  "inPlaceFieldPageTags": "Ознаке странице",
+  "revisionRestoredLatest": "Враћено. Сада је ово најновија верзија; замењена остаје у Историји странице.",
+  "pageLocked": "Страница закључана",
+  "pageUnlocked": "Страница откључана",
+  "pagePublished": "Страница објављена",
+  "pageUnpublished": "Објављивање странице повучено",
+  "pageHiddenInMenu": "Страница скривена из менија",
+  "pageShownInMenu": "Страница приказана у менију",
+  "pageDetailsSaved": "Детаљи странице сачувани",
+  "siteDetailsSaved": "Детаљи сајта сачувани",
+  "discardKeptEdits": "Одбаци измене",
+  "keepKeptEdits": "Задржи их",
+  "discardKeptEditsTitle": "Одбацити несачуване измене?",
+  "discardKeptEditsMessage": "Измене које је овај прегледач сачувао за {title} биће уклоњене. Сачувана страница остаје каква јесте.",
+  "keptEditsDiscarded": "Одбачене несачуване измене за {title}",
+  "pageNotSaved": "Ова страница није сачувана: сервер није могао да је сачува. Ваше измене се чувају у овом прегледачу.",
+  "pageNotSavedReason": "Ова страница није сачувана: {reason} Ваше измене се чувају у овом прегледачу."
 }

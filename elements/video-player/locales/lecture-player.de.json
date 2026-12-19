@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titel fehlt",
   "closeLecturePlayer": "Vorlesungsplayer schließen",
-  "openLecturePlayer": "Vorlesungsplayer öffnen"
+  "openLecturePlayer": "Vorlesungsplayer öffnen",
+  "smallVideoSize": "Kleine Videogröße",
+  "normalVideoSize": "Normale Videogröße",
+  "largeVideoSize": "Große Videogröße",
+  "previousSlide": "Vorherige Folie",
+  "nextSlide": "Nächste Folie"
 }

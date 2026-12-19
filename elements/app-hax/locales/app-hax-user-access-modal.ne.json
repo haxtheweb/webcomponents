@@ -9,5 +9,10 @@
   "loadingAddingUser": "प्रयोगकर्ता थपिँदैछ...",
   "grantAccessTo": "यसलाई पहुँच दिनुहोस्:",
   "networkErrorTryAgain": "नेटवर्क त्रुटि भयो। कृपया फेरि प्रयास गर्नुहोस्।",
-  "characterWillAppear": "प्रयोगकर्ता नाम प्रविष्ट गर्दा पात्र देखा पर्नेछ"
+  "characterWillAppear": "प्रयोगकर्ता नाम प्रविष्ट गर्दा पात्र देखा पर्नेछ",
+  "enterAUsername": "थप्ने व्यक्तिको प्रयोगकर्ता नाम प्रविष्ट गर्नुहोस्।",
+  "whoHasAccess": "पहुँच भएकाहरू",
+  "siteOwner": "{name} (मालिक)",
+  "onlyOwnerHasAccess": "अहिलेसम्म मालिकसँग मात्र पहुँच छ।",
+  "loadingWhoHasAccess": "पहुँच भएकाहरू लोड गर्दै..."
 }

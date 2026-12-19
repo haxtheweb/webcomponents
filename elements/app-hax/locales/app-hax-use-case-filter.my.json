@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "ရှိပြီးသား HAXcms ဆိုက်မှ အကြောင်းအရာကို တင်သွင်းရန်",
   "haxcmsImportTooltip": "HAXcms တင်သွင်းမှု",
   "haxcmsImportPrompt": "HAXcms ဆိုက်၏ URL",
+  "haxcmsZipImportTitle": "HAXcms ဆိုက်",
+  "haxcmsZipImportDescription": "HAX မှ ဒေါင်းလုဒ်လုပ်ထားသော ဆိုက်တစ်ခု (site.json ပါသော .zip) ကို ၎င်း၏ အပြင်အဆင်၊ ဖိုင်များနှင့် ဆက်တင်များနှင့်အတူ HAX ဆိုက်အသစ်ထဲသို့ တင်သွင်းရန်",
+  "haxcmsZipImportTooltip": "HAXcms ဆိုက် zip တင်သွင်းခြင်း",
+  "siteZipImportOff": "ဤဆာဗာသည် ဆိုက် zip များကို လက်မခံပါ။ ၎င်း၏ စီမံသူက ဆိုက် zip တင်သွင်းခြင်းကို ဖွင့်ပေးနိုင်ပါသည်။",
   "notionImportDescription": "Notion မှ ထုတ်ယူထားသော git repo ကို တင်သွင်းရန်",
   "notionImportTooltip": "Notion တင်သွင်းမှု",
   "notionImportPrompt": "Notion git repo ၏ URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "ဆွေးနွေးမှုများ",
   "importKindQuiz": "စာမေးပွဲငယ်များ",
   "importKindLink": "လင့်ခ်များ",
-  "importKindFiles": "ဖိုင်များ"
+  "importKindFiles": "ဖိုင်များ",
+  "clearSearch": "ရှာဖွေမှုကို ရှင်းရန်",
+  "showAllKits": "Kit အားလုံးကို ပြရန်",
+  "archivedSitesHeading": "သိမ်းဆည်းထားသော ဆိုက်များ",
+  "homePageTitle": "ပင်မစာမျက်နှာ",
+  "homePageContent": "သင့် HAX ဆိုက်ကို စတင်ရန် ဤစာမျက်နှာကို တည်းဖြတ်ပါ!",
+  "blankSiteDescriptionTheme": "Clean One အပြင်အဆင်နှင့် ဗလာ ပင်မစာမျက်နှာတစ်ခု"
 }

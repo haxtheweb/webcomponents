@@ -210,8 +210,11 @@
   "replayHelp": "Et replay lader en vedligeholder åbne dette på et testwebsted og se problemet. Filer fra dit websted udskiftes med pladsholdere.",
   "previewSent": "Se alt, hvad der sendes",
   "replayTooBig": "Dette replay er for stort til linket. Download det, og træk filen ind i issuet.",
-  "downloadReplay": "Download replay",
+  "downloadReplay": "Download genafspilning",
   "swappedCount": "Private filer udskiftet med pladsholdere: {count}",
   "pathLabel": "Sti",
-  "githubAccount": "Rapporter sendes til GitHub; du skal have en GitHub-konto."
+  "githubAccount": "Rapporter sendes til GitHub; du skal have en GitHub-konto.",
+  "suggestTemplate": "Gør det til en skabelon",
+  "whatTemplateFor": "Hvad er det til, og hvornår ville nogen bruge det?",
+  "templateMarkupNote": "Issuet indeholder denne dels HTML, så den kan blive en skabelon, som alle kan indsætte. Udelad alt privat."
 }

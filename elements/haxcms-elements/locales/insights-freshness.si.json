@@ -80,8 +80,12 @@
   "historyFailedOne": "පිටු 1 ක ඉතිහාසය කියවිය නොහැකි විය.",
   "viewRevisions": "සංශෝධන බලන්න",
   "viewRevisionsOf": "{title} හි සංශෝධන බලන්න",
+  "pageHistory": "පිටු ඉතිහාසය",
+  "pageHistoryOf": "පිටු ඉතිහාසය: {title}",
   "morePages": "+තවත් {n}",
   "remindersTitle": "සිහිකැඳවීම්",
   "remindersText": "දින {days} ක් තුළ ස්පර්ශ නොකළ පිටු සඳහා සිහිකැඳවීම්.",
-  "remindersTextYear": "වසරක් තුළ ස්පර්ශ නොකළ පිටු සඳහා සිහිකැඳවීම්."
+  "remindersTextYear": "වසරක් තුළ ස්පර්ශ නොකළ පිටු සඳහා සිහිකැඳවීම්.",
+  "timelineDatesHint": "සෑම පිටුවක්ම සාදන ලද සහ අවසන් වරට වෙනස් කළ කාලයේ සිට",
+  "noDatedChanges": "තවම දිනයක් සහිත වෙනස්කම් නැත"
 }

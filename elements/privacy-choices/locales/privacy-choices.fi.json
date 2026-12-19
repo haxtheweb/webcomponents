@@ -1,5 +1,6 @@
 {
   "heading": "Palvelut, joita tämä sivusto voi käyttää",
+  "headingBrowser": "Palvelut, joita HAX voi käyttää tässä selaimessa",
   "allowPrefix": "Salli",
   "stateAllow": "Sallittu",
   "stateDeny": "Ei sallittu",
@@ -7,6 +8,7 @@
   "withdrawAll": "Peru kaikki valinnat",
   "changedAllow": "Tallennettu: {service} on sallittu.",
   "changedDeny": "Tallennettu: {service} ei ole sallittu.",
+  "changedAsk": "Tallennettu: {service} kysyy ensin.",
   "withdrawn": "Kaikki valinnat peruttu. Jokainen palvelu kysyy uudelleen.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

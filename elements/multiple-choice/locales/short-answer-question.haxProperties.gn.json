@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Eñepyrũ mbohýipe",
         "description": "Oñembohýiva vove, oñepyrũ rysýi tipapáva ramo ohechaukáva añoite porandu ha hembiapo."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Ñomi umi mbohovái kuatiaroguépe",
+        "description": "Ñembokatupyrýpe g̃uarã añoite. Oñongatu peteĩteĩ mbohovái hash ramo ani hag̃ua oĩ kuatiarogue ypykuépe. Umi temimbo'e ikatu gueteri oimo'ã mbohovái peteĩ aty michĩgui, upévare ani araka'eve eipuru kóva tembiapo oñembopapáva g̃uarã. Umi mbohovái oñongatupyre ojehecha kyta ramo editor-pe; ehai mbohovái pyahu emyengovia hag̃ua peteĩ."
       }
     ]
   }

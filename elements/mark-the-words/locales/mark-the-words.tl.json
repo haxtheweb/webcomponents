@@ -34,7 +34,7 @@
   "numCorrectOutOfGuessed": "May {correct} kang tama sa {total} ({guessed} ang hinulaan)",
   "wordsSelectedFeedback": "Feedback sa mga napiling salita",
   "wordsNotSelectedFeedback": "Feedback sa mga hindi napiling salita",
-  "quiz": "Quiz",
+  "quiz": "Pagsusulit",
   "practice": "Pagsasanay",
   "questionType": "Markahan ang mga salita",
   "attemptsUsed": "Pagsubok {used} sa {max}",

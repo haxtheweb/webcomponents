@@ -20,7 +20,7 @@
         "title": "Statuss",
         "description": "Iestatot statusu, attiecīgi mainās krāsas un ikonas",
         "options": {
-          "stop": "Stop",
+          "stop": "Apturēt",
           "warning": "Brīdinājums",
           "success": "Apstiprinājums",
           "info": "Paziņojums",

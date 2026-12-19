@@ -55,7 +55,7 @@
   "altCaption": "Слики и нивниот alt text",
   "preview": "Преглед",
   "imageAndPage": "Слика и страница",
-  "altText": "Alt text",
+  "altText": "Alt текст",
   "status": "Статус",
   "actions": "Дејства",
   "altFor": "Alt text за {file} на {page}",
@@ -76,7 +76,7 @@
   "filterChecks": "Филтрирај проверки",
   "fails": "Не поминува",
   "passes": "Поминува",
-  "sc": "SC",
+  "sc": "КУ",
   "criterion": "Критериум",
   "result": "Резултат",
   "found": "Што најдовме",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Зачувај ги описите",
   "noDescriptions": "Нема анимирани GIF-ови или долги описи на овие страници.",
   "descMissing": "Недостасува",
-  "descSet": "Поставено"
+  "descSet": "Поставено",
+  "wcag22Title": "WCAG 2.2 AA проверки",
+  "wcagChecksHint": "Проверки на зачуваните страници и поставките на сајтот",
+  "wcag22Caption": "WCAG 2.2 AA критериуми за успех",
+  "fileMissing": "Недостасува датотека",
+  "fileMissingReason": "Датотеката со слика не е пронајдена на оваа адреса. Подигнете ја во Датотеки или поправете ја адресата на страницата."
 }

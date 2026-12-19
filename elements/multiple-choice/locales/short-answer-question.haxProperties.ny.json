@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Yambani yopindidwa",
         "description": "Ikapindika, yambani ngati mzere wotsekedwa womwe umangowonetsa funso ndi momwe lilili."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Bisani mayankho patsamba",
+        "description": "Zoyeserera zokha. Imasunga yankho lililonse ngati hash kuti lisapezeke m'magwero a tsamba. Ophunzira angathebe kulingalira mayankho kuchokera pagulu laling'ono, choncho musagwiritse ntchito izi pa ntchito yopatsidwa magiredi. Mayankho osungidwa amawoneka ngati madontho mu mkonzi; lembani yankho latsopano kuti musinthe limodzi."
       }
     ]
   }

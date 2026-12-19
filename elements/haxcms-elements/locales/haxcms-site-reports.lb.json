@@ -16,5 +16,8 @@
   "minutesAgo": "virun {n} Min.",
   "scanFailed": "De Scan ass net fäerdeg ginn.",
   "tryAgain": "Nach eng Kéier probéieren",
-  "noScreen": "Dësen Ecran ass nach net disponibel."
+  "noScreen": "Dësen Ecran ass nach net disponibel.",
+  "scannedKept": "{pages} Säiten {when} an Ärem Browser gescannt. Dëse Bericht gëtt net gehal; Är Site-Kaart behält hir Säitekontroll.",
+  "scannedOneKept": "1 Säit {when} an Ärem Browser gescannt. Dëse Bericht gëtt net gehal; Är Site-Kaart behält hir Säitekontroll.",
+  "pageCheckTotals": "Säitekontroll vun dëse Säiten, déi Är Site-Kaart zielt: {fix} ze flécken, {check} ze iwwerpréiwen"
 }

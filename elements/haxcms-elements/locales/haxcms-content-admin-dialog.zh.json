@@ -55,6 +55,8 @@
   "actions": "操作",
   "viewRevisions": "查看修订版本",
   "viewPageRevisions": "查看页面修订版本",
+  "pageHistory": "页面历史",
+  "pageHistoryOf": "页面历史：{title}",
   "contentPagination": "内容分页",
   "replaceSummary": "已更新 {pageCount} {pageUnit}，共 {replacementCount} {replacementUnit}。",
   "pageUnit": "个页面",
@@ -151,5 +153,7 @@
   "unpublish": "取消发布",
   "unpublishedPages": "已取消发布 {count} 个页面。",
   "unpublishing": "正在取消发布 {done} / {count}…",
-  "viewRevisionsOf": "查看 {title} 的修订版本"
+  "viewRevisionsOf": "查看 {title} 的修订版本",
+  "deleteOneToTrash": "“{title}”将移至回收站。你可以在 30 天内从“站点设置 > 内容 > 回收站”中恢复它。",
+  "deleteManyToTrash": "所选的 {count} 个页面将移至回收站。你可以在 30 天内从“站点设置 > 内容 > 回收站”中恢复它们。"
 }

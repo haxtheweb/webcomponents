@@ -80,8 +80,12 @@
   "historyFailedOne": "L-istorja ta' paġna 1 ma setgħetx tinqara.",
   "viewRevisions": "Ara r-reviżjonijiet",
   "viewRevisionsOf": "Ara r-reviżjonijiet ta' {title}",
+  "pageHistory": "Storja tal-paġna",
+  "pageHistoryOf": "Storja tal-paġna: {title}",
   "morePages": "+{n} oħra",
   "remindersTitle": "Tfakkiriet",
   "remindersText": "Tfakkiriet għal paġni li ma ntmessux għal {days} jum.",
-  "remindersTextYear": "Tfakkiriet għal paġni li ma ntmessux għal sena."
+  "remindersTextYear": "Tfakkiriet għal paġni li ma ntmessux għal sena.",
+  "timelineDatesHint": "Minn meta kull paġna saret u nbidlet l-aħħar",
+  "noDatedChanges": "Għad m'hemmx bidliet b'data"
 }

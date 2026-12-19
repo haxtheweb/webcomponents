@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Autoriaus el. paštas",
   "inPlaceFieldAuthorSocialLink": "Socialinio tinklo nuoroda",
   "inPlaceFieldAuthorSocialLink2": "Antra socialinio tinklo nuoroda",
-  "inPlaceFieldPageTags": "Puslapio žymos"
+  "inPlaceFieldPageTags": "Puslapio žymos",
+  "revisionRestoredLatest": "Atkurta. Dabar tai naujausia versija; pakeistoji lieka puslapio istorijoje.",
+  "pageLocked": "Puslapis užrakintas",
+  "pageUnlocked": "Puslapis atrakintas",
+  "pagePublished": "Puslapis paskelbtas",
+  "pageUnpublished": "Puslapio paskelbimas atšauktas",
+  "pageHiddenInMenu": "Puslapis paslėptas meniu",
+  "pageShownInMenu": "Puslapis rodomas meniu",
+  "pageDetailsSaved": "Puslapio informacija išsaugota",
+  "siteDetailsSaved": "Svetainės informacija išsaugota",
+  "discardKeptEdits": "Atmesti pakeitimus",
+  "keepKeptEdits": "Palikti",
+  "discardKeptEditsTitle": "Atmesti neišsaugotus pakeitimus?",
+  "discardKeptEditsMessage": "Šios naršyklės išsaugoti {title} pakeitimai bus pašalinti. Išsaugotas puslapis liks nepakitęs.",
+  "keptEditsDiscarded": "Atmesti neišsaugoti {title} pakeitimai",
+  "pageNotSaved": "Šis puslapis neišsaugotas: serveriui nepavyko jo išsaugoti. Jūsų pakeitimai laikomi šioje naršyklėje.",
+  "pageNotSavedReason": "Šis puslapis neišsaugotas: {reason} Jūsų pakeitimai laikomi šioje naršyklėje."
 }

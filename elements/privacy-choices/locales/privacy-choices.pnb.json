@@ -1,5 +1,6 @@
 {
   "heading": "سروساں جو ایہ سائٹ ورت سکدی اے",
+  "headingBrowser": "اوہ سروساں جو HAX ایس براؤزر اُتے ورت سکدا اے",
   "allowPrefix": "اجازت دیو:",
   "stateAllow": "اجازت اے",
   "stateDeny": "اجازت نہیں",
@@ -7,6 +8,7 @@
   "withdrawAll": "ساریاں چوناں واپس لوو",
   "changedAllow": "محفوظ: {service} دی اجازت اے۔",
   "changedDeny": "محفوظ: {service} دی اجازت نہیں اے۔",
+  "changedAsk": "محفوظ ہو گیا: {service} پہلاں پچھے گا۔",
   "withdrawn": "ساریاں چوناں واپس لے لئیاں گئیاں۔ ہر سروس فیر پچھے گی۔",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

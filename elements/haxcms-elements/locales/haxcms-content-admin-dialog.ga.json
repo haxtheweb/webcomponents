@@ -55,6 +55,8 @@
   "actions": "Gníomhartha",
   "viewRevisions": "Féach ar leasuithe",
   "viewPageRevisions": "Féach ar leasuithe an leathanaigh",
+  "pageHistory": "Stair an leathanaigh",
+  "pageHistoryOf": "Stair an leathanaigh: {title}",
   "contentPagination": "Leathanú an ábhair",
   "replaceSummary": "Nuashonraíodh {pageCount} {pageUnit} le {replacementCount} {replacementUnit}.",
   "pageUnit": "leathanach",
@@ -151,5 +153,7 @@
   "unpublish": "Dífhoilsigh",
   "unpublishedPages": "Dífhoilsíodh {count} leathanach.",
   "unpublishing": "{done} as {count} á ndífhoilsiú…",
-  "viewRevisionsOf": "Féach ar athbhreithnithe {title}"
+  "viewRevisionsOf": "Féach ar athbhreithnithe {title}",
+  "deleteOneToTrash": "Téann “{title}” go dtí an Bruscar. Is féidir leat é a athchóiriú ó Socruithe an tSuímh, Ábhar, Bruscar ar feadh 30 lá.",
+  "deleteManyToTrash": "Téann {count} leathanach roghnaithe go dtí an Bruscar. Is féidir leat iad a athchóiriú ó Socruithe an tSuímh, Ábhar, Bruscar ar feadh 30 lá."
 }

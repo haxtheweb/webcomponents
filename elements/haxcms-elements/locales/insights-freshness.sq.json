@@ -80,8 +80,12 @@
   "historyFailedOne": "Historiku për 1 faqe nuk mund të lexohej.",
   "viewRevisions": "Shiko rishikimet",
   "viewRevisionsOf": "Shiko rishikimet e {title}",
+  "pageHistory": "Historiku i faqes",
+  "pageHistoryOf": "Historiku i faqes: {title}",
   "morePages": "+{n} të tjera",
   "remindersTitle": "Kujtesat",
   "remindersText": "Kujtesa për faqet e paprekura prej {days} ditësh.",
-  "remindersTextYear": "Kujtesa për faqet e paprekura prej një viti."
+  "remindersTextYear": "Kujtesa për faqet e paprekura prej një viti.",
+  "timelineDatesHint": "Nga kur u krijua dhe u ndryshua për herë të fundit çdo faqe",
+  "noDatedChanges": "Ende pa ndryshime me datë"
 }

@@ -35,6 +35,8 @@
   "morePages": "+{count} ngaphezulu",
   "onePageHome": "Iphepha leKhaya elinye elingenanto, lilungele umxholo wakho",
   "pagesCount": "Amaphepha angu-{count}",
+  "blocksCount": "iibhloko ezi-{count}",
+  "blockCount": "ibhloko e-1",
   "pagesLabel": "Amaphepha okuqala",
   "palettes": "Iiphalethi zemibala ezingu-{count}",
   "previewTheme": "Jonga lo mxholo kuqala",

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Thiếu tiêu đề",
   "closeLecturePlayer": "Đóng trình phát bài giảng",
-  "openLecturePlayer": "Mở trình phát bài giảng"
+  "openLecturePlayer": "Mở trình phát bài giảng",
+  "smallVideoSize": "Video cỡ nhỏ",
+  "normalVideoSize": "Video cỡ thường",
+  "largeVideoSize": "Video cỡ lớn",
+  "previousSlide": "Trang chiếu trước",
+  "nextSlide": "Trang chiếu sau"
 }

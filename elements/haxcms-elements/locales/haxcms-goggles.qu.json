@@ -213,5 +213,8 @@
   "downloadReplay": "Replay uraykachiy",
   "swappedCount": "Rantinkunawan tikrasqa sapan archivokuna: {count}",
   "pathLabel": "Ñan",
-  "githubAccount": "Willakuykunaqa GitHub-man rinku; GitHub cuentaykim kanan."
+  "githubAccount": "Willakuykunaqa GitHub-man rinku; GitHub cuentaykim kanan.",
+  "suggestTemplate": "Plantillaman tukuchiy",
+  "whatTemplateFor": "Imapaqmi, hayk'aqtaq pipas llamk'achinman?",
+  "templateMarkupNote": "Issue-qa kay rakipa HTML-ninta apan, chhaynapi pipas churanan plantilla kananpaq. Ama ima pakasqatapas churaychu."
 }

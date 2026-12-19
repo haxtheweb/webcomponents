@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min fà",
   "scanFailed": "L'analisi ùn hè finita.",
   "tryAgain": "Pruvà torna",
-  "noScreen": "Stu screnu ùn hè ancu dispunibule."
+  "noScreen": "Stu screnu ùn hè ancu dispunibule.",
+  "scannedKept": "{pages} pagine analizate in u vostru navigatore {when}. Stu raportu ùn hè micca cunservatu; a carta di u vostru situ mantene a so verificazione di pagine.",
+  "scannedOneKept": "1 pagina analizata in u vostru navigatore {when}. Stu raportu ùn hè micca cunservatu; a carta di u vostru situ mantene a so verificazione di pagine.",
+  "pageCheckTotals": "Verificazione di ste pagine, cuntate da a carta di u vostru situ: {fix} da currighje, {check} da rivede"
 }

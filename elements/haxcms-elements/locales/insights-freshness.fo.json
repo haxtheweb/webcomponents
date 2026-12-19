@@ -80,8 +80,12 @@
   "historyFailedOne": "Søgan fyri 1 síðu kundi ikki lesast.",
   "viewRevisions": "Vís útgávur",
   "viewRevisionsOf": "Vís útgávur av {title}",
+  "pageHistory": "Søga síðunnar",
+  "pageHistoryOf": "Søga síðunnar: {title}",
   "morePages": "+{n} aðrar",
   "remindersTitle": "Áminningar",
   "remindersText": "Áminningar um síður, sum ikki eru nortar í {days} dagar.",
-  "remindersTextYear": "Áminningar um síður, sum ikki eru nortar í eitt ár."
+  "remindersTextYear": "Áminningar um síður, sum ikki eru nortar í eitt ár.",
+  "timelineDatesHint": "Frá tá ið hvør síða varð gjørd og seinast broytt",
+  "noDatedChanges": "Ongar dagfestar broytingar enn"
 }

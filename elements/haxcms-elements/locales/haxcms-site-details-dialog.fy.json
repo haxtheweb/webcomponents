@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Skeakelje dit út as brûkers altyd fuortendaliks de lêste serverútfier sjen moatte.",
   "forceBrowserUpgrade": "Blêderupgrade ôftwinge",
   "forceBrowserUpgradeDescription": "Evergreen-blêders fereaskje foardat de webstee laden wurdt.",
+  "pageCache": "Sidecache foar besikers",
+  "pageCacheDescription": "Tsjinje siden foar besikers út in bewarre kopy fan elke side. Skeakelje út foar in side wêrfan de siden by elk besyk farsk opboud wurde moatte.",
   "unableToLoadSiteDetails": "Kin websteedetails net lade.",
   "noSiteDetails": "Der binne gjin websteedetails beskikber.",
   "save": "Bewarje",

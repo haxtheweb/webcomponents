@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Didelikake seminggu",
   "dismissed": "Ditutup",
   "undo": "Wurungake",
-  "open": "Bukak"
+  "open": "Bukak",
+  "jobSiteDownload": "Ngundhuh situs",
+  "jobStepCollect": "Nyiyapaké situs",
+  "jobStepZip": "Ngompres situs",
+  "jobSiteDownloadReady": "{name} wis siap",
+  "jobDownloadIt": "Undhuhen",
+  "jobSiteDownloadFailed": "Undhuhan situs mandheg",
+  "jobProgress": "{title}: kemajuan",
+  "nothingShownHidden": "Ora ana sing perlu digatèkaké ({count} didhelikaké)",
+  "onlyNews": "Ora ana sing perlu digatèkaké. Anyar ing Apa sing anyar: {count}"
 }

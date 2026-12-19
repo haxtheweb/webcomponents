@@ -1,5 +1,10 @@
 {
   "missingTitle": "ไม่มีชื่อเรื่อง",
   "closeLecturePlayer": "ปิดเครื่องเล่นการบรรยาย",
-  "openLecturePlayer": "เปิดเครื่องเล่นการบรรยาย"
+  "openLecturePlayer": "เปิดเครื่องเล่นการบรรยาย",
+  "smallVideoSize": "วิดีโอขนาดเล็ก",
+  "normalVideoSize": "วิดีโอขนาดปกติ",
+  "largeVideoSize": "วิดีโอขนาดใหญ่",
+  "previousSlide": "สไลด์ก่อนหน้า",
+  "nextSlide": "สไลด์ถัดไป"
 }

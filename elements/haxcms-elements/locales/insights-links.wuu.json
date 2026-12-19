@@ -100,5 +100,6 @@
   "problemsCaption": "要关注个外部链接",
   "result": "结果",
   "noProblems": "每个检查过个外部链接侪有回应。",
-  "noOutsideToCheck": "呒没外部链接好检查。"
+  "noOutsideToCheck": "呒没外部链接好检查。",
+  "linkFindingsHint": "根据每只页面浪个链接搭网站页面个地址"
 }

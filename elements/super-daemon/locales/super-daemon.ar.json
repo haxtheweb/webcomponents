@@ -57,7 +57,7 @@
   "voiceOrdinals": "الصفري|الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع",
   "voicePickPrefixes": "رقم|خيار|عنصر|نتيجة|اختر|حدد|ال",
   "voicePickSuffix": "واحد",
-  "voiceNumberSoundalikes": "won=1|to=2|too=2|tu=2|tree=3|free=3|for=4|fore=4|ate=8",
+  "voiceNumberSoundalikes": "واحد=1|وحدة=1|اثنين=2|اثنان=2|إتنين=2|ثلاثة=3|تلاتة=3|أربعة=4|اربعة=4|ثمانية=8|تمانية=8",
   "voiceNext": "التالي|أسفل|التالي",
   "voiceBack": "رجوع|السابق|أعلى|ارجع",
   "voiceRun": "شغّل|اذهب|نعم|نفّذ|افتحه|هذا",
@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} من {total} نتيجة",
   "runResult": "تشغيل نتيجة",
   "sayPickResult": "الثاني",
-  "voiceNeedsConsent": "لا يستطيع هذا المتصفح فهم الكلام على جهازك."
+  "voiceNeedsConsent": "لا يستطيع هذا المتصفح فهم الكلام على جهازك.",
+  "pathSite": "الموقع",
+  "pathEditor": "المحرر",
+  "pathSettings": "الإعدادات",
+  "pathYou": "أنت",
+  "pathGettingStarted": "البدء"
 }

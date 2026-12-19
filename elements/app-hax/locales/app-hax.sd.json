@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "لڪيل خاصيتون کوليو",
   "showTerribleThemes": "خراب ٿيمز ڏيکاريو",
   "showHiddenTemplates": "لڪيل سانچا ڏيکاريو",
+  "cheatCodes": "چيٽ ڪوڊ (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "مزاحيه اضافي شيون کوليو. يا ڪٿي به مٿي مٿي هيٺ هيٺ کاٻي ساڄي کاٻي ساڄي B A ٽائيپ ڪريو، ڳولا کليل هجڻ وقت به.",
+  "cheatCodesUnlocked": "🎮 چيٽ ڪوڊ کلي ويا! نون پروگرامن لاءِ ڳولا ۽ ڪمانڊون ڏسو.",
+  "failedToUnlockCheatCodes": "🎮 چيٽ ڪوڊ کولڻ ۾ ناڪامي",
   "goToSite": "سائيٽ تي وڃو",
   "systemSettings": "سسٽم سيٽنگون",
   "gettingStartedTour": "شروعاتي دورو",
@@ -174,5 +178,15 @@
   "you": "توهان",
   "yours": "توهان جو ادارو",
   "pluginsPanel": "پلگ انز",
-  "suppliersPanel": "فراهم ڪندڙ"
+  "suppliersPanel": "فراهم ڪندڙ",
+  "gogglesSuggestTemplate": "ڪميونٽي: سانچو تجويز ڪريو",
+  "gogglesSuggestTemplateAbout": "جهنڊي سان چشما پايو، اهو حصو ڪلڪ ڪريو جيڪو توهان ٻيهر استعمال ڪرڻ چاهيو ٿا ۽ ٻڌايو ته اهو ڇا لاءِ آهي. جمع ڪرائڻ سان ان جي HTML ۽ اسڪرين شاٽ سان GitHub مسئلو کلي ٿو، ته جيئن اهو اهڙو سانچو بڻجي سگهي جيڪو ڪو به داخل ڪري سگهي.",
+  "activeTheme": "فعال",
+  "selectedTheme": "چونڊيل",
+  "activeAndSelected": "هاڻي فعال ۽ چونڊيل",
+  "activeNow": "هاڻي فعال",
+  "selectedOnSave": "چونڊيل، محفوظ ڪرڻ تي لاڳو ٿيندو",
+  "nothingAtAddressBefore": "ڪا به سائيٽ يا صفحو ناهي هتي:",
+  "nothingAtAddressAfter": ". ٿي سگهي ٿو غلط ٽائيپ ٿيو هجي، يا سائيٽ آرڪائيو ٿيل هجي. توهان جون سائيٽون هيٺ آهن.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

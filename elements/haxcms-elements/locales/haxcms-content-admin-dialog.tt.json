@@ -55,6 +55,8 @@
   "actions": "Гамәлләр",
   "viewRevisions": "Редакцияләрне карау",
   "viewPageRevisions": "Бит версияләрен карау",
+  "pageHistory": "Бит тарихы",
+  "pageHistoryOf": "Бит тарихы: {title}",
   "contentPagination": "Эчтәлек битләргә бүленеше",
   "replaceSummary": "{pageCount} {pageUnit} яңартылды, {replacementCount} {replacementUnit}.",
   "pageUnit": "бит",
@@ -151,5 +153,7 @@
   "unpublish": "Бастырудан алу",
   "unpublishedPages": "{count} бит бастырудан алынды.",
   "unpublishing": "{count} арасыннан {done} бастырудан алына…",
-  "viewRevisionsOf": "{title} версияләрен карау"
+  "viewRevisionsOf": "{title} версияләрен карау",
+  "deleteOneToTrash": "«{title}» Кәрзингә күчә. Аны 30 көн эчендә Сайт көйләүләре, Эчтәлек, Кәрзин бүлегеннән торгызырга мөмкин.",
+  "deleteManyToTrash": "{count} сайланган бит Кәрзингә күчә. Аларны 30 көн эчендә Сайт көйләүләре, Эчтәлек, Кәрзин бүлегеннән торгызырга мөмкин."
 }

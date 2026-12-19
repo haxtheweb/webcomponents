@@ -34,5 +34,6 @@
   "complete": "Selesai",
   "editorTools": "Alat editor",
   "showTracked": "Tampilkan yang dilacak",
-  "showTrackedDetail": "Menandai setiap blok di halaman: apa yang dihitung untuk kemajuan, apa yang mengirim data, dan apa yang belum dideklarasikan siapa pun. Hanya orang yang dapat mengedit situs ini yang melihatnya."
+  "showTrackedDetail": "Menandai setiap blok di halaman: apa yang dihitung untuk kemajuan, apa yang mengirim data, dan apa yang belum dideklarasikan siapa pun. Hanya orang yang dapat mengedit situs ini yang melihatnya.",
+  "savedOnThisDeviceOnly": "Hanya disimpan di perangkat ini. Tidak ada orang lain yang dapat melihatnya kecuali situs ini mengirimkannya ke penyimpanan catatan pembelajaran."
 }

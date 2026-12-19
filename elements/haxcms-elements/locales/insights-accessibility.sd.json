@@ -102,5 +102,10 @@
   "saveDescriptions": "وضاحتون محفوظ ڪريو",
   "noDescriptions": "انهن صفحن تي ڪي متحرڪ GIF يا ڊگهيون وضاحتون ناهن.",
   "descMissing": "غائب",
-  "descSet": "مقرر"
+  "descSet": "مقرر",
+  "wcag22Title": "WCAG 2.2 AA جانچون",
+  "wcagChecksHint": "محفوظ ڪيل صفحن ۽ سائيٽ سيٽنگن جون جانچون",
+  "wcag22Caption": "WCAG 2.2 AA ڪاميابي جا معيار",
+  "fileMissing": "فائل غائب آهي",
+  "fileMissingReason": "تصوير جي فائل هن پتي تي نه ملي. ان کي فائلن ۾ اپلوڊ ڪريو يا صفحي تي پتو درست ڪريو."
 }

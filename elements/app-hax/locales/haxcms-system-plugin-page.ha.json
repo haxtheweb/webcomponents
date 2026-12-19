@@ -25,6 +25,7 @@
   "showing": "{from}–{to} cikin {total}",
   "perPage": "A kowane shafi",
   "selectRow": "Zaɓi layi {n}",
+  "rowNumber": "layi {n}",
   "selectAll": "Zaɓi duka a wannan shafi",
   "selectedCount": "An zaɓi {n}",
   "format": "Tsari",

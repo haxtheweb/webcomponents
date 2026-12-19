@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Vai tiešām vēlaties {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} – veiksmīgi!",
-  "siteOperationFailed": "{siteName}: {operation} – neizdevās"
+  "siteOperationFailed": "{siteName}: {operation} – neizdevās",
+  "downloadPreparing": "{siteName} tiek sagatavota lejupielādei"
 }

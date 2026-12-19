@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Apa sampeyan yakin arep {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} kasil!",
-  "siteOperationFailed": "{siteName} {operation} gagal"
+  "siteOperationFailed": "{siteName} {operation} gagal",
+  "downloadPreparing": "Nyiyapaké {siteName} kanggo diundhuh"
 }

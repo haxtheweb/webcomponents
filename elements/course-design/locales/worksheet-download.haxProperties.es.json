@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Enlace",
         "description": "El enlace de la descarga."
+      },
+      {
+        "property": "label",
+        "title": "Etiqueta",
+        "description": "Qué es este archivo para los lectores, se muestra encima del título (Lectura, Programa, Material). Déjalo vacío para mostrar Hoja de trabajo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Tamaño del archivo",
+        "description": "El tamaño del archivo en bytes, se muestra después de su tipo."
       }
     ]
   }

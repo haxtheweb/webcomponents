@@ -1,5 +1,10 @@
 {
   "missingTitle": "Վերնագիրը բացակայում է",
   "closeLecturePlayer": "Փակել դասախոսության նվագարկիչը",
-  "openLecturePlayer": "Բացել դասախոսության նվագարկիչը"
+  "openLecturePlayer": "Բացել դասախոսության նվագարկիչը",
+  "smallVideoSize": "Տեսանյութի փոքր չափ",
+  "normalVideoSize": "Տեսանյութի սովորական չափ",
+  "largeVideoSize": "Տեսանյութի մեծ չափ",
+  "previousSlide": "Նախորդ սլայդ",
+  "nextSlide": "Հաջորդ սլայդ"
 }

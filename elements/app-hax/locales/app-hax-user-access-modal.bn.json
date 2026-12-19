@@ -9,5 +9,10 @@
   "loadingAddingUser": "ব্যবহারকারী যোগ করা হচ্ছে...",
   "grantAccessTo": "অ্যাক্সেস দিন:",
   "networkErrorTryAgain": "নেটওয়ার্ক ত্রুটি হয়েছে। আবার চেষ্টা করুন।",
-  "characterWillAppear": "ইউজারনেম দিলে ক্যারেক্টার দেখা যাবে"
+  "characterWillAppear": "ইউজারনেম দিলে ক্যারেক্টার দেখা যাবে",
+  "enterAUsername": "যাকে যোগ করবেন তার ব্যবহারকারী নাম লিখুন।",
+  "whoHasAccess": "কার অ্যাক্সেস আছে",
+  "siteOwner": "{name} (মালিক)",
+  "onlyOwnerHasAccess": "এখন পর্যন্ত শুধু মালিকের অ্যাক্সেস আছে।",
+  "loadingWhoHasAccess": "কার অ্যাক্সেস আছে তা লোড হচ্ছে..."
 }

@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Uvezite sadržaj s postojećeg HAXcms mjesta",
   "haxcmsImportTooltip": "HAXcms uvoz",
   "haxcmsImportPrompt": "URL HAXcms mjesta",
+  "haxcmsZipImportTitle": "HAXcms web-mjesto",
+  "haxcmsZipImportDescription": "Uvezite web-mjesto preuzeto iz HAX-a (.zip sa site.json) u novo HAX web-mjesto, s njegovom temom, datotekama i postavkama",
+  "haxcmsZipImportTooltip": "Uvoz zip datoteke HAXcms web-mjesta",
+  "siteZipImportOff": "Ovaj poslužitelj ne prima zip datoteke web-mjesta. Njegov operater može uključiti uvoz zip datoteka web-mjesta.",
   "notionImportDescription": "Uvezite git repozitorij izvezen iz Notiona",
   "notionImportTooltip": "Notion uvoz",
   "notionImportPrompt": "URL Notion git repozitorija",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Rasprave",
   "importKindQuiz": "Kvizovi",
   "importKindLink": "Poveznice",
-  "importKindFiles": "Datoteke"
+  "importKindFiles": "Datoteke",
+  "clearSearch": "Očisti pretraživanje",
+  "showAllKits": "Prikaži sve Kitove",
+  "archivedSitesHeading": "Arhivirana web-mjesta",
+  "homePageTitle": "Početna",
+  "homePageContent": "Uredite ovu stranicu da biste započeli sa svojim HAX web-mjestom!",
+  "blankSiteDescriptionTheme": "Tema Clean One i jedna prazna početna stranica"
 }

@@ -27,5 +27,10 @@
   "themePreview": "ตัวอย่างธีม",
   "save": "บันทึก",
   "accentNone": "ไม่มี",
-  "changed": "เปลี่ยนแปลงแล้ว"
+  "changed": "เปลี่ยนแปลงแล้ว",
+  "themeSettings": "การตั้งค่า {name}",
+  "themeSettingsUnnamed": "การตั้งค่าธีม",
+  "themeSettingsDescription": "ตัวเลือกที่ธีมนี้มีให้ แต่ละธีมเก็บค่าของตนเอง การสลับธีมแล้วกลับมาจะยังคงค่าไว้",
+  "themeSettingsNotSaved": "ไม่ได้บันทึกการตั้งค่าธีม: {message}",
+  "paletteColorsDescription": "สีที่ทั้งธีมใช้"
 }

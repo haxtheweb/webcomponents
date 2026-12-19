@@ -151,5 +151,11 @@
   "sortName": "名前",
   "sortNewest": "新しい順",
   "sortOldest": "古い順",
-  "uploading": "アップロード中…"
+  "uploading": "アップロード中…",
+  "renameFileTitle": "ファイル名を変更",
+  "uploadTypesAccepted": "このサイトで使えるファイル: {types}。",
+  "uploadTypesSetting": "受け付けるファイル形式は、システム設定 > メディア > 受け付けるファイル形式 で設定します。",
+  "scaleSkippedOne": "縮小されたものはありません: 画像はすでに {size} 以下です",
+  "scaleSkippedMany": "縮小されたものはありません: {count} 枚の画像はすでに {size} 以下です",
+  "scaleSkippedSome": "{count} 枚はすでに {size} 以下のため、そのままにしました"
 }

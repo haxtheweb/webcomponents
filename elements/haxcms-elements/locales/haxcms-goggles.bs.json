@@ -213,5 +213,8 @@
   "downloadReplay": "Preuzmi snimak",
   "swappedCount": "Privatne datoteke zamijenjene zamjenskim sadržajem: {count}",
   "pathLabel": "Putanja",
-  "githubAccount": "Prijave idu na GitHub; potreban vam je GitHub račun."
+  "githubAccount": "Prijave idu na GitHub; potreban vam je GitHub račun.",
+  "suggestTemplate": "Napravi šablon",
+  "whatTemplateFor": "Čemu služi i kada bi ga neko koristio?",
+  "templateMarkupNote": "Issue sadrži HTML ovog dijela, kako bi postao šablon koji svako može umetnuti. Izostavite sve privatno."
 }

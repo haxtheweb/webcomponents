@@ -60,5 +60,6 @@
   "changed": "değişti",
   "featureOff": "{label} kapalı",
   "featureOn": "{label} açık",
-  "featuresOnCount": "{total} özellikten {on} tanesi açık"
+  "featuresOnCount": "{total} özellikten {on} tanesi açık",
+  "cancel": "İptal"
 }

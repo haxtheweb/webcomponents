@@ -107,6 +107,8 @@
   "lockedPage": "{title} wichq'asqa",
   "markedPage": "{title} waqaychaspa pichakunqa",
   "markedPages": "{count} panqakuna waqaychaspa pichakunqa",
+  "markedPageKeepsSubpage": "{title} waqaychaqtiyki pichasqa kanqa. Uchuy p'anqanqa qhipakun, huk patamanmi wichan",
+  "markedPageKeepsSubpages": "{title} waqaychaqtiyki pichasqa kanqa. {count} uchuy p'anqankuna qhipakunku, huk patamanmi wichanku",
   "moveCancelled": "Kuyuchiy saqisqa",
   "movePage": "{title} kuyuchiy",
   "movedDown": "{title} uraman kuyuchisqa",

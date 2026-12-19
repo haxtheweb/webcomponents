@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Leka uila mea kākau",
   "inPlaceFieldAuthorSocialLink": "Loulou pāpaho kaiaulu",
   "inPlaceFieldAuthorSocialLink2": "Loulou pāpaho kaiaulu ʻelua",
-  "inPlaceFieldPageTags": "Nā lepili ʻaoʻao"
+  "inPlaceFieldPageTags": "Nā lepili ʻaoʻao",
+  "revisionRestoredLatest": "Ua hoʻihoʻi ʻia. ʻO ia ka mana hou loa i kēia manawa; noho ka mea āna i pani ai ma Moʻolelo ʻaoʻao.",
+  "pageLocked": "Ua laka ʻia ka ʻaoʻao",
+  "pageUnlocked": "Ua wehe ʻia ka laka o ka ʻaoʻao",
+  "pagePublished": "Ua paʻi ʻia ka ʻaoʻao",
+  "pageUnpublished": "Ua hoʻopau ʻia ka paʻi ʻana o ka ʻaoʻao",
+  "pageHiddenInMenu": "Ua hūnā ʻia ka ʻaoʻao mai ka papa kuhikuhi",
+  "pageShownInMenu": "Ua hōʻike ʻia ka ʻaoʻao ma ka papa kuhikuhi",
+  "pageDetailsSaved": "Ua mālama ʻia nā kikoʻī ʻaoʻao",
+  "siteDetailsSaved": "Ua mālama ʻia nā kikoʻī kahua",
+  "discardKeptEdits": "Kiola i nā hoʻoponopono",
+  "keepKeptEdits": "Mālama iā lākou",
+  "discardKeptEditsTitle": "Kiola i nā hoʻoponopono ʻaʻole i mālama ʻia?",
+  "discardKeptEditsMessage": "E wehe ʻia nā hoʻoponopono i mālama ʻia e kēia polokalamu kele no {title}. Noho ka ʻaoʻao i mālama ʻia e like me ia.",
+  "keptEditsDiscarded": "Ua kiola ʻia nā hoʻoponopono ʻaʻole i mālama ʻia o {title}",
+  "pageNotSaved": "ʻAʻole i mālama ʻia kēia ʻaoʻao: ʻaʻole hiki i ke kikowaena ke mālama iā ia. Mālama ʻia kāu mau hoʻoponopono ma kēia polokalamu kele.",
+  "pageNotSavedReason": "ʻAʻole i mālama ʻia kēia ʻaoʻao: {reason} Mālama ʻia kāu mau hoʻoponopono ma kēia polokalamu kele."
 }

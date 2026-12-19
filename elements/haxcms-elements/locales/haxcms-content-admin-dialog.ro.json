@@ -55,6 +55,8 @@
   "actions": "Acțiuni",
   "viewRevisions": "Vezi reviziile",
   "viewPageRevisions": "Vezi reviziile paginii",
+  "pageHistory": "Istoricul paginii",
+  "pageHistoryOf": "Istoricul paginii: {title}",
   "contentPagination": "Paginarea conținutului",
   "replaceSummary": "Au fost actualizate {pageCount} {pageUnit} cu {replacementCount} {replacementUnit}.",
   "pageUnit": "pagină",
@@ -151,5 +153,7 @@
   "unpublish": "Anulează publicarea",
   "unpublishedPages": "Pagini retrase din publicare: {count}.",
   "unpublishing": "Se retrage din publicare {done} din {count}…",
-  "viewRevisionsOf": "Vezi reviziile pentru {title}"
+  "viewRevisionsOf": "Vezi reviziile pentru {title}",
+  "deleteOneToTrash": "„{title}” ajunge în Coșul de gunoi. O puteți restaura din Setări site, Conținut, Coș de gunoi timp de 30 de zile.",
+  "deleteManyToTrash": "{count} pagini selectate ajung în Coșul de gunoi. Le puteți restaura din Setări site, Conținut, Coș de gunoi timp de 30 de zile."
 }

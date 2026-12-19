@@ -55,6 +55,8 @@
   "actions": "Ekintzak",
   "viewRevisions": "Ikusi berrikuspenak",
   "viewPageRevisions": "Ikusi orriaren berrikuspenak",
+  "pageHistory": "Orriaren historia",
+  "pageHistoryOf": "Orriaren historia: {title}",
   "contentPagination": "Edukiaren orrikatzea",
   "replaceSummary": "{pageCount} {pageUnit} eguneratu dira, {replacementCount} {replacementUnit} eginez.",
   "pageUnit": "orri",
@@ -151,5 +153,7 @@
   "unpublish": "Desargitaratu",
   "unpublishedPages": "{count} orri desargitaratu dira.",
   "unpublishing": "Desargitaratzen: {count}(e)tik {done}…",
-  "viewRevisionsOf": "Ikusi {title}(r)en berrikuspenak"
+  "viewRevisionsOf": "Ikusi {title}(r)en berrikuspenak",
+  "deleteOneToTrash": "“{title}” zakarrontzira doa. 30 egunez leheneratu dezakezu Gunearen ezarpenak, Edukia, Zakarrontzia ataletik.",
+  "deleteManyToTrash": "Hautatutako {count} orri zakarrontzira doaz. 30 egunez leheneratu ditzakezu Gunearen ezarpenak, Edukia, Zakarrontzia ataletik."
 }

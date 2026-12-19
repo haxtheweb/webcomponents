@@ -151,5 +151,11 @@
   "sortName": "Назва",
   "sortNewest": "Спачатку новыя",
   "sortOldest": "Спачатку старыя",
-  "uploading": "Загрузка…"
+  "uploading": "Загрузка…",
+  "renameFileTitle": "Перайменаваць файл",
+  "uploadTypesAccepted": "Гэты сайт прымае: {types}.",
+  "uploadTypesSetting": "Дазволеныя тыпы файлаў задаюцца ў раздзеле Сістэмныя налады, Медыя, Дазволеныя фарматы файлаў.",
+  "scaleSkippedOne": "Нічога не маштабавана: выява ўжо {size} або меншая",
+  "scaleSkippedMany": "Нічога не маштабавана: выявы ({count}) ужо {size} або меншыя",
+  "scaleSkippedSome": "{count} ужо {size} або меншыя, пакінуты без змен"
 }

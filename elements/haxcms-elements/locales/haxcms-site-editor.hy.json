@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Հեղինակի էլ. փոստ",
   "inPlaceFieldAuthorSocialLink": "Սոցիալական հղում",
   "inPlaceFieldAuthorSocialLink2": "Երկրորդ սոցիալական հղում",
-  "inPlaceFieldPageTags": "Էջի պիտակներ"
+  "inPlaceFieldPageTags": "Էջի պիտակներ",
+  "revisionRestoredLatest": "Վերականգնված է։ Այժմ սա վերջին տարբերակն է. փոխարինվածը մնում է Էջի պատմության մեջ։",
+  "pageLocked": "Էջը կողպված է",
+  "pageUnlocked": "Էջը ապակողպված է",
+  "pagePublished": "Էջը հրապարակված է",
+  "pageUnpublished": "Էջը հանված է հրապարակումից",
+  "pageHiddenInMenu": "Էջը թաքցված է ընտրացանկից",
+  "pageShownInMenu": "Էջը ցուցադրվում է ընտրացանկում",
+  "pageDetailsSaved": "Էջի մանրամասները պահպանված են",
+  "siteDetailsSaved": "Կայքի մանրամասները պահպանված են",
+  "discardKeptEdits": "Չեղարկել խմբագրումները",
+  "keepKeptEdits": "Պահել դրանք",
+  "discardKeptEditsTitle": "Չեղարկե՞լ չպահպանված խմբագրումները",
+  "discardKeptEditsMessage": "Այս դիտարկիչի կողմից {title}-ի համար պահված խմբագրումները կհեռացվեն։ Պահպանված էջը մնում է ինչպես կա։",
+  "keptEditsDiscarded": "{title}-ի չպահպանված խմբագրումները չեղարկվեցին",
+  "pageNotSaved": "Այս էջը չպահպանվեց. սերվերը չկարողացավ այն պահպանել։ Ձեր խմբագրումները պահված են այս դիտարկիչում։",
+  "pageNotSavedReason": "Այս էջը չպահպանվեց. {reason} Ձեր խմբագրումները պահված են այս դիտարկիչում։"
 }

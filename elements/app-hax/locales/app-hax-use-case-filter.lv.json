@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importēt saturu no esošas HAXcms vietnes",
   "haxcmsImportTooltip": "HAXcms importēšana",
   "haxcmsImportPrompt": "HAXcms vietnes URL",
+  "haxcmsZipImportTitle": "HAXcms vietne",
+  "haxcmsZipImportDescription": "Importēt no HAX lejupielādētu vietni (.zip ar site.json) jaunā HAX vietnē ar tās motīvu, failiem un iestatījumiem",
+  "haxcmsZipImportTooltip": "HAXcms vietnes zip imports",
+  "siteZipImportOff": "Šis serveris nepieņem vietņu zip failus. Tā operators var ieslēgt vietņu zip importu.",
   "notionImportDescription": "Importēt no Notion eksportētu git repozitoriju",
   "notionImportTooltip": "Notion importēšana",
   "notionImportPrompt": "Notion git repozitorija URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskusijas",
   "importKindQuiz": "Testi",
   "importKindLink": "Saites",
-  "importKindFiles": "Faili"
+  "importKindFiles": "Faili",
+  "clearSearch": "Notīrīt meklēšanu",
+  "showAllKits": "Rādīt visus komplektus",
+  "archivedSitesHeading": "Arhivētās vietnes",
+  "homePageTitle": "Sākums",
+  "homePageContent": "Rediģējiet šo lapu, lai sāktu darbu ar savu HAX vietni!",
+  "blankSiteDescriptionTheme": "Motīvs Clean One un viena tukša sākumlapa"
 }

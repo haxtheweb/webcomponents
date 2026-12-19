@@ -35,6 +35,8 @@
   "morePages": "+{count} nữa",
   "onePageHome": "Một Trang chủ trống, sẵn sàng cho nội dung của bạn",
   "pagesCount": "{count} trang",
+  "blocksCount": "{count} khối",
+  "blockCount": "1 khối",
   "pagesLabel": "Trang khởi đầu",
   "palettes": "{count} bảng màu",
   "previewTheme": "Xem trước giao diện này",

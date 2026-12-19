@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Analluogwch hwn os dylai defnyddwyr bob amser weld allbwn diweddaraf y gweinydd ar unwaith.",
   "forceBrowserUpgrade": "Gorfodi uwchraddio'r porwr",
   "forceBrowserUpgradeDescription": "Mynnu porwyr bytholwyrdd cyn llwytho profiad y wefan.",
+  "pageCache": "Storfa dudalennau i ymwelwyr",
+  "pageCacheDescription": "Gweini tudalennau i ymwelwyr o gopi wedi'i storio o bob tudalen. Diffoddwch ar gyfer gwefan y mae'n rhaid rendro ei thudalennau'n ffres ar bob ymweliad.",
   "unableToLoadSiteDetails": "Methu llwytho manylion y wefan.",
   "noSiteDetails": "Nid oes manylion gwefan ar gael.",
   "save": "Cadw",

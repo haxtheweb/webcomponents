@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Gunakake kacamata nganggo Terjemahake, klik tembung sing salah ing basa sampeyan lan wenehi sing bener. Kirim mbukak issue GitHub sing wis diisi.",
   "installAll": "Pasang HAX: kabeh cara kanggo entuk",
   "installAllAbout": "Browser, HAX CLI, Node.js, PHP, aplikasi desktop utawa prompt kanggo agen panjenengan.",
-  "networkBar": "Bilah jaringan HAX"
+  "networkBar": "Bilah jaringan HAX",
+  "gogglesSuggestTemplate": "Komunitas: Usulaké cithakan",
+  "gogglesSuggestTemplateAbout": "Anggo kacamata nganggo Flag, klik bagéan sing arep kokanggo manèh lan critakaké gunané. Kirim mbukak issue GitHub kanthi HTML lan gambar layaré, supaya bisa dadi cithakan sing bisa dilebokaké sapa waé."
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Malite ka ọ daba",
         "description": "Mgbe ọ nwere ike ịdaba, ọ na-amalite dị ka ahịrị emechiri nke na-egosi naanị ajụjụ na ọnọdụ ya."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Zoo azịza n'ime peeji",
+        "description": "Maka mmega naanị. Ọ na-echekwa azịza ọ bụla dịka hash ka ọ ghara ịdị na koodu isi mmalite peeji. Ndị mmụta ka nwere ike ịkọ azịza site n'obere otu, ya mere ejila nke a mee ọrụ a na-enye akara. Azịza echekwara na-egosi dịka ntụpọ n'ime ndezi; dee azịza ọhụrụ iji dochie otu."
       }
     ]
   }

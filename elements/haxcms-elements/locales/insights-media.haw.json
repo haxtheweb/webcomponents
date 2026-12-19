@@ -40,7 +40,7 @@
   "imageOne": "1 kiʻi",
   "noSections": "ʻAʻohe media ma kekahi māhele i kēia manawa.",
   "mediaIndexHint": "Hoʻohana ʻia e ka huli, nā nānā mua loulou a me llms.txt",
-  "media": "Media",
+  "media": "Pāpaho",
   "inHtml": "Ma ka HTML ʻaoʻao",
   "gap": "Hakahaka",
   "missing": "{n} nalowale",
@@ -57,5 +57,7 @@
   "noTitledMedia": "ʻAʻohe wikiō a hoʻokomo paha ma kēia mau ʻaoʻao.",
   "titleMissing": "Nele",
   "titleGeneric": "Laulā",
-  "titleOk": "Maikaʻi ka ʻike ʻana"
+  "titleOk": "Maikaʻi ka ʻike ʻana",
+  "filesList": "Ka papa inoa waihona o ke kahua",
+  "inFilesList": "Ma ka papa inoa waihona o ke kahua"
 }

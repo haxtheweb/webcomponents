@@ -145,5 +145,6 @@
   "zoom": "Yakınlaştırma",
   "zoomFit": "Haritanın tamamını sığdır",
   "zoomIn": "Yakınlaştır",
-  "zoomOut": "Uzaklaştır"
+  "zoomOut": "Uzaklaştır",
+  "savedOnThisDeviceOnly": "Yalnızca bu cihaza kaydedildi. Bu site bir öğrenme kayıt deposuna göndermedikçe başka kimse göremez."
 }

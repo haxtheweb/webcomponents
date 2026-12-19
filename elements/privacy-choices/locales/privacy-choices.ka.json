@@ -1,5 +1,6 @@
 {
   "heading": "სერვისები, რომლებიც ამ საიტს შეუძლია გამოიყენოს",
+  "headingBrowser": "სერვისები, რომლებიც HAX-ს შეუძლია გამოიყენოს ამ ბრაუზერში",
   "allowPrefix": "დაშვება:",
   "stateAllow": "დაშვებულია",
   "stateDeny": "არ არის დაშვებული",
@@ -7,6 +8,7 @@
   "withdrawAll": "ყველა არჩევანის გაუქმება",
   "changedAllow": "შენახულია: {service} დაშვებულია.",
   "changedDeny": "შენახულია: {service} არ არის დაშვებული.",
+  "changedAsk": "შენახულია: {service} ჯერ იკითხავს.",
   "withdrawn": "ყველა არჩევანი გაუქმდა. თითოეული სერვისი ხელახლა გკითხავთ.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "العنوان",
         "description": "العنوان المعروض فوق نموذج المقرر."
       },
       {

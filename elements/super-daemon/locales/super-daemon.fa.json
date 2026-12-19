@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} از {total} نتیجه",
   "runResult": "اجرای یک نتیجه",
   "sayPickResult": "دومی",
-  "voiceNeedsConsent": "این مرورگر نمی‌تواند گفتار را روی دستگاه شما بفهمد."
+  "voiceNeedsConsent": "این مرورگر نمی‌تواند گفتار را روی دستگاه شما بفهمد.",
+  "pathSite": "سایت",
+  "pathEditor": "ویرایشگر",
+  "pathSettings": "تنظیمات",
+  "pathYou": "شما",
+  "pathGettingStarted": "شروع کار"
 }

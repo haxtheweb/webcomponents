@@ -151,5 +151,11 @@
   "sortName": "Ainm",
   "sortNewest": "An ceann is nuaí ar dtús",
   "sortOldest": "An ceann is sine ar dtús",
-  "uploading": "Á uaslódáil…"
+  "uploading": "Á uaslódáil…",
+  "renameFileTitle": "Athainmnigh an comhad",
+  "uploadTypesAccepted": "Glacann an suíomh seo le: {types}.",
+  "uploadTypesSetting": "Socraítear cineálacha comhad a nglactar leo in Socruithe an Chórais, Meáin, Formáidí comhad a nglactar leo.",
+  "scaleSkippedOne": "Níor scálaíodh aon rud: tá an íomhá {size} nó níos lú cheana féin",
+  "scaleSkippedMany": "Níor scálaíodh aon rud: tá {count} íomhá {size} nó níos lú cheana féin",
+  "scaleSkippedSome": "{count} {size} nó níos lú cheana féin, fágtha mar a bhí"
 }

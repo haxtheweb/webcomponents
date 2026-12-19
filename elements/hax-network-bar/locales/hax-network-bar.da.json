@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Tag brillerne på med Oversæt, klik på de ord, der er forkerte på dit sprog, og angiv de rigtige. Indsend åbner et GitHub-issue, der allerede er udfyldt.",
   "installAll": "Installer HAX: alle måder at få det på",
   "installAllAbout": "Browseren, HAX CLI, Node.js, PHP, skrivebordsappen eller en prompt til din agent.",
-  "networkBar": "HAX-netværksbjælke"
+  "networkBar": "HAX-netværksbjælke",
+  "gogglesSuggestTemplate": "Fællesskab: Foreslå en skabelon",
+  "gogglesSuggestTemplateAbout": "Tag brillerne på med Flag, klik på den del, du gerne vil genbruge, og fortæl, hvad den skal bruges til. Indsend åbner et GitHub-issue med dens HTML og et skærmbillede, så den kan blive en skabelon, som alle kan indsætte."
 }

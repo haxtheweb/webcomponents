@@ -32,11 +32,11 @@
         "description": "Endast LTI 1.3: verktygets adress för att initiera inloggning. Med den, ett client ID och ett deployment ID skickar knappen en LTI-inloggningsbegäran i stället för att öppna en vanlig länk. För att slutföra starten krävs webbplatsens LTI-tjänst."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI-klient-ID",
         "description": "Client ID som verktyget gav den här webbplatsen. En offentlig identifierare, ingen hemlighet: lägg aldrig nycklar eller hemligheter här."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI-distributions-ID",
         "description": "Deployment ID som verktyget gav den här webbplatsen. En offentlig identifierare, ingen hemlighet."
       },
       {

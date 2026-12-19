@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Esteka",
         "description": "Deskargaren esteka."
+      },
+      {
+        "property": "label",
+        "title": "Etiketa",
+        "description": "Zer den fitxategi hau irakurleentzat, izenburuaren gainean erakutsia (Irakurgaia, Ikasgai-programa, Banagaia). Utzi hutsik Lan-orria erakusteko."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Fitxategiaren tamaina",
+        "description": "Fitxategiaren tamaina bytetan, motaren ondoren erakutsia."
       }
     ]
   }

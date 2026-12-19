@@ -25,6 +25,7 @@
   "showing": "{from}–{to} de {total}",
   "perPage": "Por página",
   "selectRow": "Seleccionar fila {n}",
+  "rowNumber": "fila {n}",
   "selectAll": "Seleccionar todo en esta página",
   "selectedCount": "{n} seleccionados",
   "format": "Formato",

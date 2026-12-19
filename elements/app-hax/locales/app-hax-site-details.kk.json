@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName}: {operationName}?",
   "siteOperationConfirmMessage": "{siteName} сайтына {operation} әрекетін орындағыңыз келетініне сенімдісіз бе?",
   "siteOperationSuccessful": "{siteName}: {operation} сәтті орындалды!",
-  "siteOperationFailed": "{siteName}: {operation} сәтсіз аяқталды"
+  "siteOperationFailed": "{siteName}: {operation} сәтсіз аяқталды",
+  "downloadPreparing": "{siteName} жүктеп алуға дайындалуда"
 }

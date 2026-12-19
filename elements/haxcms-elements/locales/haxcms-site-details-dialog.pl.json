@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Wyłącz tę opcję, jeśli użytkownicy powinni zawsze od razu widzieć najnowsze dane z serwera.",
   "forceBrowserUpgrade": "Wymuś aktualizację przeglądarki",
   "forceBrowserUpgradeDescription": "Wymagaj aktualnych przeglądarek przed wczytaniem witryny.",
+  "pageCache": "Pamięć podręczna stron dla odwiedzających",
+  "pageCacheDescription": "Wyświetlaj odwiedzającym strony z zapisanej kopii. Wyłącz dla witryny, której strony muszą być renderowane na nowo przy każdej wizycie.",
   "unableToLoadSiteDetails": "Nie można wczytać szczegółów witryny.",
   "noSiteDetails": "Brak dostępnych szczegółów witryny.",
   "save": "Zapisz",

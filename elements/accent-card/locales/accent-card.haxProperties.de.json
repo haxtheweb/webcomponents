@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Bildausrichtung",
         "description": "Horizontale Bildausrichtung",
         "options": {
           "left": "links",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Vertikale Bildausrichtung",
         "description": "Vertikale Bildausrichtung",
         "options": {
           "top": "oben",

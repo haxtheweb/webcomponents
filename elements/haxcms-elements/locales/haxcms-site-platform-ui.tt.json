@@ -60,5 +60,6 @@
   "changed": "үзгәргән",
   "featureOff": "{label} сүнгән",
   "featureOn": "{label} кабызылган",
-  "featuresOnCount": "{total} арасыннан {on} кабызылган"
+  "featuresOnCount": "{total} арасыннан {on} кабызылган",
+  "cancel": "Баш тарту"
 }

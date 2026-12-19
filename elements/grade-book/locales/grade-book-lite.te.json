@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "చెల్లుబాటు అయ్యే JSON ను ఇక్కడ అతికించండి",
   "loadingFilePleaseWait": "ఫైల్ లోడ్ అవుతోంది, దయచేసి వేచి ఉండండి...",
   "fileSystem": "ఫైల్ సిస్టమ్",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google డాక్స్",
   "urlEndpointJSON": "URL ఎండ్‌పాయింట్ (JSON)",
   "jsonDataBlob": "JSON డేటా బ్లాబ్",
   "additionalCriteriaFeedback": "అదనపు {criteria} అభిప్రాయం",
@@ -64,5 +64,9 @@
   "rosterCaption": "విద్యార్థులు: {students} · అసైన్‌మెంట్‌లు: {assignments}",
   "gridInstructions": "బాణం కీలు గ్రేడ్‌ల మధ్య కదులుతాయి, Enter గ్రేడింగ్‌ను తెరుస్తుంది",
   "totalScore": "మొత్తం స్కోరు",
-  "lockTotalScore": "మొత్తం స్కోరును లాక్ చేయండి"
+  "lockTotalScore": "మొత్తం స్కోరును లాక్ చేయండి",
+  "tagPicked": "{tag} ఎంచుకోబడింది. దీన్ని జోడించడానికి రూబ్రిక్ సెల్‌ను ఎంచుకోండి, లేదా దాని ఫీల్డ్‌లో Enter నొక్కండి.",
+  "tagPlaced": "{tag} {cell}కి జోడించబడింది.",
+  "tagUnpicked": "{tag} వదిలివేయబడింది.",
+  "tagsHelp": "ట్యాగ్‌ను రూబ్రిక్ సెల్‌పైకి లాగండి, లేదా ట్యాగ్‌ను ఎంచుకుని తర్వాత సెల్‌ను ఎంచుకోండి."
 }

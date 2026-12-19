@@ -34,7 +34,7 @@
   "searchAndReplace": "ძიება და ჩანაცვლება",
   "searchType": "ძიების ტიპი",
   "fullText": "სრული ტექსტი",
-  "querySelector": "Query selector",
+  "querySelector": "მოთხოვნის სელექტორი",
   "caseSensitive": "რეგისტრის გათვალისწინება",
   "no": "არა",
   "yes": "დიახ",
@@ -55,6 +55,8 @@
   "actions": "მოქმედებები",
   "viewRevisions": "ვერსიების ნახვა",
   "viewPageRevisions": "გვერდის ვერსიების ნახვა",
+  "pageHistory": "გვერდის ისტორია",
+  "pageHistoryOf": "გვერდის ისტორია: {title}",
   "contentPagination": "შიგთავსის გვერდებად დაყოფა",
   "replaceSummary": "განახლდა {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "გვერდი",
@@ -151,5 +153,7 @@
   "unpublish": "გამოქვეყნების გაუქმება",
   "unpublishedPages": "{count} გვერდს გაუუქმდა გამოქვეყნება.",
   "unpublishing": "გამოქვეყნება უქმდება {done} / {count}…",
-  "viewRevisionsOf": "{title}-ის ვერსიების ნახვა"
+  "viewRevisionsOf": "{title}-ის ვერსიების ნახვა",
+  "deleteOneToTrash": "„{title}“ გადავა სანაგვეში. 30 დღის განმავლობაში შეგიძლიათ აღადგინოთ: საიტის პარამეტრები, შიგთავსი, სანაგვე.",
+  "deleteManyToTrash": "{count} არჩეული გვერდი გადავა სანაგვეში. 30 დღის განმავლობაში შეგიძლიათ აღადგინოთ: საიტის პარამეტრები, შიგთავსი, სანაგვე."
 }

@@ -57,5 +57,7 @@
   "noTitledMedia": "यी पृष्ठहरूमा कुनै भिडियो वा इम्बेड छैन।",
   "titleMissing": "छुटेको",
   "titleGeneric": "सामान्य",
-  "titleOk": "ठीक देखिन्छ"
+  "titleOk": "ठीक देखिन्छ",
+  "filesList": "साइटको फाइल सूची",
+  "inFilesList": "साइटको फाइल सूचीमा"
 }

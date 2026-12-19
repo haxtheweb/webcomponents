@@ -61,5 +61,6 @@
   "thresholds": "Oke",
   "thresholdsTitle": "Oke ndị a kwụ chịm ugbu a.",
   "thresholdsInUse": "Mgbidi ederede nwere ihe karịrị paragraf {perHeading} kwa isiokwu ederede; ibe ogologo nwere paragraf {longPage} ma ọ bụ karịa; ibe dị mkpa nwere ihe na-erughị okwu {thinWords}.",
-  "thresholdsBody": "A ga-enwe ike ịgbanwe ha kwa saịtị."
+  "thresholdsBody": "A ga-enwe ike ịgbanwe ha kwa saịtị.",
+  "noWeeks": "Ọ dịghị ngalaba akpọrọ aha dị ka izu."
 }

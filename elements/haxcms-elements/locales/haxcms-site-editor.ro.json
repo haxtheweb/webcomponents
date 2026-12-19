@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mailul autorului",
   "inPlaceFieldAuthorSocialLink": "Legătură socială",
   "inPlaceFieldAuthorSocialLink2": "A doua legătură socială",
-  "inPlaceFieldPageTags": "Etichetele paginii"
+  "inPlaceFieldPageTags": "Etichetele paginii",
+  "revisionRestoredLatest": "Restaurat. Acum este cea mai recentă versiune; cea înlocuită rămâne în Istoricul paginii.",
+  "pageLocked": "Pagină blocată",
+  "pageUnlocked": "Pagină deblocată",
+  "pagePublished": "Pagină publicată",
+  "pageUnpublished": "Pagină nepublicată",
+  "pageHiddenInMenu": "Pagină ascunsă din meniu",
+  "pageShownInMenu": "Pagină afișată în meniu",
+  "pageDetailsSaved": "Detaliile paginii au fost salvate",
+  "siteDetailsSaved": "Detaliile site-ului au fost salvate",
+  "discardKeptEdits": "Renunțați la editări",
+  "keepKeptEdits": "Păstrați-le",
+  "discardKeptEditsTitle": "Renunțați la editările nesalvate?",
+  "discardKeptEditsMessage": "Editările păstrate de acest browser pentru {title} vor fi eliminate. Pagina salvată rămâne așa cum este.",
+  "keptEditsDiscarded": "S-a renunțat la editările nesalvate ale {title}",
+  "pageNotSaved": "Această pagină nu a fost salvată: serverul nu a putut-o salva. Editările dvs. sunt păstrate în acest browser.",
+  "pageNotSavedReason": "Această pagină nu a fost salvată: {reason} Editările dvs. sunt păstrate în acest browser."
 }

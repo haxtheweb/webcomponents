@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Skryté na týždeň",
   "dismissed": "Zavreté",
   "undo": "Vrátiť späť",
-  "open": "Otvoriť"
+  "open": "Otvoriť",
+  "jobSiteDownload": "Sťahuje sa stránka",
+  "jobStepCollect": "Pripravuje sa stránka",
+  "jobStepZip": "Komprimuje sa stránka",
+  "jobSiteDownloadReady": "{name} je pripravené",
+  "jobDownloadIt": "Stiahnuť",
+  "jobSiteDownloadFailed": "Sťahovanie stránky sa zastavilo",
+  "jobProgress": "{title}: priebeh",
+  "nothingShownHidden": "Nič nevyžaduje vašu pozornosť (skryté: {count})",
+  "onlyNews": "Nič nevyžaduje vašu pozornosť. Nové v sekcii Novinky: {count}"
 }

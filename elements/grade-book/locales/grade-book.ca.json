@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL del CSV",
   "points": "Punts",
   "criteria": "Criteris",
   "description": "Descripció",
@@ -67,5 +67,9 @@
   "rosterCaption": "Estudiants: {students} · Tasques: {assignments}",
   "gridInstructions": "Les tecles de fletxa es mouen entre les notes, Enter obre la qualificació",
   "totalScore": "Puntuació total",
-  "lockTotalScore": "Bloqueja la puntuació total"
+  "lockTotalScore": "Bloqueja la puntuació total",
+  "tagPicked": "{tag} seleccionada. Seleccioneu una cel·la de la rúbrica, o premeu Enter al seu camp, per afegir-la.",
+  "tagPlaced": "{tag} afegida a {cell}.",
+  "tagUnpicked": "{tag} deixada.",
+  "tagsHelp": "Arrossegueu una etiqueta a una cel·la de la rúbrica, o seleccioneu l'etiqueta i després la cel·la."
 }

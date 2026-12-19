@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "ನೀವು ಖಚಿತವಾಗಿ {siteName} ಅನ್ನು {operation} ಮಾಡಲು ಬಯಸುವಿರಾ?",
   "siteOperationSuccessful": "{siteName} {operation} ಯಶಸ್ವಿಯಾಗಿದೆ!",
-  "siteOperationFailed": "{siteName} {operation} ವಿಫಲವಾಗಿದೆ"
+  "siteOperationFailed": "{siteName} {operation} ವಿಫಲವಾಗಿದೆ",
+  "downloadPreparing": "{siteName} ಅನ್ನು ಡೌನ್‌ಲೋಡ್‌ಗೆ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ"
 }

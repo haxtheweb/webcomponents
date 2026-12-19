@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Oñeñomi peteĩ arapokõindy aja",
   "dismissed": "Oñemboyke",
   "undo": "Embojevy",
-  "open": "Eipe'a"
+  "open": "Eipe'a",
+  "jobSiteDownload": "Oñemboguejyhína peteĩ ñanduti renda",
+  "jobStepCollect": "Oñembosako'ihína ñanduti renda",
+  "jobStepZip": "Oñemboty'ohína ñanduti renda",
+  "jobSiteDownloadReady": "{name} oĩma",
+  "jobDownloadIt": "Emboguejy",
+  "jobSiteDownloadFailed": "Ñanduti renda ñemboguejy opyta",
+  "jobProgress": "{title}: jeku'e",
+  "nothingShownHidden": "Mba'eve nerehechaporãiva'erã ({count} kañymby)",
+  "onlyNews": "Mba'eve nerehechaporãiva'erã. Pyahu Mba'e pyahúpe: {count}"
 }

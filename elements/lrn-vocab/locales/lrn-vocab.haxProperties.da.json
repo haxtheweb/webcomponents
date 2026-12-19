@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "term",
-        "title": "Term",
+        "title": "Begreb",
         "description": "Ordet eller udtrykket, læserne klikker på for at se definitionen."
       },
       {

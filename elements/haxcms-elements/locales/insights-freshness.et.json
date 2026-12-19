@@ -80,8 +80,12 @@
   "historyFailedOne": "1 lehe ajalugu ei saanud lugeda.",
   "viewRevisions": "Vaata redaktsioone",
   "viewRevisionsOf": "Vaata redaktsioone: {title}",
+  "pageHistory": "Lehe ajalugu",
+  "pageHistoryOf": "Lehe ajalugu: {title}",
   "morePages": "+{n} veel",
   "remindersTitle": "Meeldetuletused",
   "remindersText": "Meeldetuletused lehtede kohta, mida pole {days} päeva puudutatud.",
-  "remindersTextYear": "Meeldetuletused lehtede kohta, mida pole aasta jooksul puudutatud."
+  "remindersTextYear": "Meeldetuletused lehtede kohta, mida pole aasta jooksul puudutatud.",
+  "timelineDatesHint": "Selle põhjal, millal iga leht loodi ja viimati muudeti",
+  "noDatedChanges": "Dateeritud muudatusi veel pole"
 }

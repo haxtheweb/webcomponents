@@ -107,6 +107,8 @@
   "lockedPage": "Ŝlosis {title}",
   "markedPage": "{title} estos forigita ĉe konservo",
   "markedPages": "{count} paĝoj estos forigitaj ĉe konservo",
+  "markedPageKeepsSubpage": "{title} estos forigita ĉe konservo. Ĝia subpaĝo restas kaj supreniras je unu nivelo",
+  "markedPageKeepsSubpages": "{title} estos forigita ĉe konservo. Ĝiaj {count} subpaĝoj restas kaj supreniras je unu nivelo",
   "moveCancelled": "Movo nuligita",
   "movePage": "Movi {title}",
   "movedDown": "Movis {title} malsupren",

@@ -34,5 +34,6 @@
   "complete": "Finalizat",
   "editorTools": "Instrumente de editor",
   "showTracked": "Arată ce se urmărește",
-  "showTrackedDetail": "Semnalează fiecare bloc de pe pagină: ce contează pentru progres, ce trimite date și ce nu a declarat nimeni. Doar persoanele care pot edita acest site văd asta."
+  "showTrackedDetail": "Semnalează fiecare bloc de pe pagină: ce contează pentru progres, ce trimite date și ce nu a declarat nimeni. Doar persoanele care pot edita acest site văd asta.",
+  "savedOnThisDeviceOnly": "Salvat doar pe acest dispozitiv. Nimeni altcineva nu îl poate vedea decât dacă acest site îl trimite către un depozit de înregistrări de învățare."
 }

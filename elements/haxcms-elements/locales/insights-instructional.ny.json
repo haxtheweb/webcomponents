@@ -61,5 +61,6 @@
   "thresholds": "Malire",
   "thresholdsTitle": "Malire ndi okhazikika pakadali pano.",
   "thresholdsInUse": "Khoma la mawu lili ndi ndime zoposa {perHeading} pa mutu uliwonse; tsamba lalitali lili ndi ndime {longPage} kapena kupitirira; tsamba lochepa lili ndi mawu ochepera {thinWords}.",
-  "thresholdsBody": "Adzasinthika pa webusayiti iliyonse."
+  "thresholdsBody": "Adzasinthika pa webusayiti iliyonse.",
+  "noWeeks": "Palibe magawo otchulidwa ngati masabata."
 }

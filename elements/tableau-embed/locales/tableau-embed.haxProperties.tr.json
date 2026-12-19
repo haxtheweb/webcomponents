@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "src",
-        "title": "Tableau URL",
+        "title": "Tableau URL'si",
         "description": "Tableau çalışma kitabının veya görünümünün URL'si."
       },
       {

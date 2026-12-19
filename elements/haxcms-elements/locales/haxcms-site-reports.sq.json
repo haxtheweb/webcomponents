@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min më parë",
   "scanFailed": "Skanimi nuk përfundoi.",
   "tryAgain": "Provo përsëri",
-  "noScreen": "Ky ekran ende nuk është i disponueshëm."
+  "noScreen": "Ky ekran ende nuk është i disponueshëm.",
+  "scannedKept": "U skanuan {pages} faqe në shfletuesin tuaj {when}. Ky raport nuk ruhet; karta e sajtit tuaj ruan kontrollin e faqeve.",
+  "scannedOneKept": "U skanua 1 faqe në shfletuesin tuaj {when}. Ky raport nuk ruhet; karta e sajtit tuaj ruan kontrollin e faqeve.",
+  "pageCheckTotals": "Kontrolli i këtyre faqeve, që numëron karta e sajtit tuaj: {fix} për t'u rregulluar, {check} për t'u shqyrtuar"
 }

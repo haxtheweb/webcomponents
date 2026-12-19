@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} {total}-gui jehupyty",
   "runResult": "Ejapo peteĩ jehupyty",
   "sayPickResult": "mokõiha",
-  "voiceNeedsConsent": "Ko kundaha ndaikatúi ontende ñe'ẽ ne mba'e'okuápe."
+  "voiceNeedsConsent": "Ko kundaha ndaikatúi ontende ñe'ẽ ne mba'e'okuápe.",
+  "pathSite": "Ñanduti renda",
+  "pathEditor": "Mbosako'iha",
+  "pathSettings": "Ñemboheko",
+  "pathYou": "Nde",
+  "pathGettingStarted": "Ñepyrũ"
 }

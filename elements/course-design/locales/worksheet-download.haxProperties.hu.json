@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Hivatkozás",
         "description": "A letöltés hivatkozása."
+      },
+      {
+        "property": "label",
+        "title": "Címke",
+        "description": "Mi ez a fájl az olvasóknak, a cím fölött jelenik meg (Olvasmány, Tanmenet, Segédanyag). Hagyja üresen a Munkalap megjelenítéséhez."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Fájlméret",
+        "description": "A fájl mérete bájtban, a típusa után jelenik meg."
       }
     ]
   }

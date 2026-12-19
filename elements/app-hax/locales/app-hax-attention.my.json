@@ -17,5 +17,14 @@
   "hiddenForAWeek": "တစ်ပတ်ကြာ ဝှက်ထားသည်",
   "dismissed": "ပယ်လိုက်သည်",
   "undo": "နောက်ပြန်ရန်",
-  "open": "ဖွင့်ရန်"
+  "open": "ဖွင့်ရန်",
+  "jobSiteDownload": "ဆိုက်ကို ဒေါင်းလုဒ်လုပ်နေသည်",
+  "jobStepCollect": "ဆိုက်ကို ပြင်ဆင်နေသည်",
+  "jobStepZip": "ဆိုက်ကို zip ချုံ့နေသည်",
+  "jobSiteDownloadReady": "{name} အဆင်သင့်ဖြစ်ပါပြီ",
+  "jobDownloadIt": "ဒေါင်းလုဒ်လုပ်ရန်",
+  "jobSiteDownloadFailed": "ဆိုက်ဒေါင်းလုဒ် ရပ်သွားပါသည်",
+  "jobProgress": "{title}: တိုးတက်မှု",
+  "nothingShownHidden": "သင့်အာရုံစိုက်ရန် ဘာမျှမလိုပါ ({count} ခု ဖျောက်ထားသည်)",
+  "onlyNews": "သင့်အာရုံစိုက်ရန် ဘာမျှမလိုပါ။ ဘာအသစ်ရှိလဲ တွင် အသစ်- {count}"
 }

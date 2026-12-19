@@ -9,5 +9,10 @@
   "loadingAddingUser": "Pridáva sa používateľ...",
   "grantAccessTo": "Udeliť prístup:",
   "networkErrorTryAgain": "Vyskytla sa chyba siete. Skúste to znova.",
-  "characterWillAppear": "Postava sa zobrazí, keď zadáte používateľské meno"
+  "characterWillAppear": "Postava sa zobrazí, keď zadáte používateľské meno",
+  "enterAUsername": "Zadajte používateľské meno osoby, ktorú chcete pridať.",
+  "whoHasAccess": "Kto má prístup",
+  "siteOwner": "{name} (vlastník)",
+  "onlyOwnerHasAccess": "Zatiaľ má prístup iba vlastník.",
+  "loadingWhoHasAccess": "Načítava sa, kto má prístup..."
 }

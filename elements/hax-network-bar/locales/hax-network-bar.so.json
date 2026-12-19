@@ -6,9 +6,9 @@
   "tryAbout": "Hadda HAX ku isticmaal tab-kan browser-ka. Waxba lama rakibayo.",
   "learn": "Baro",
   "learnAbout": "Casharro HAX bara hal hawl mar kasta.",
-  "lab": "Lab",
+  "lab": "Shaybaar",
   "labAbout": "HAX Lab: halka ardayda iyo horumarinta bilowga ahi ku bartaan iyagoo soo saaraya shaqo HAX oo dhab ah.",
-  "elements": "Web components",
+  "elements": "Qaybaha webka",
   "elementsAbout": "Element kasta oo HAX ah, oo leh bandhigyo toos ah iyo hagid.",
   "cloud": "PRAW",
   "cloudAbout": "Maskaxda nidaamka HAX: qof kasta, tiir iyo mashruuc, iyo sida ay isugu xiran yihiin.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Xiro muraayadaha adigoo wata Turjun, guji erayada khaldan ee luqaddaada oo bixi kuwa saxda ah. Gudbi wuxuu furaa arrin GitHub ah oo horay loo buuxiyey.",
   "installAll": "Rakib HAX: dhammaan siyaabaha loo helo",
   "installAllAbout": "Browser-ka, HAX CLI, Node.js, PHP, app-ka desktop ama prompt wakiilkaaga.",
-  "networkBar": "Barta shabakadda HAX"
+  "networkBar": "Barta shabakadda HAX",
+  "gogglesSuggestTemplate": "Bulshada: Soo jeedi qaab",
+  "gogglesSuggestTemplateAbout": "Xiro muraayadaha adigoo isticmaalaya Calan, guji qaybta aad jeclaan lahayd inaad dib u isticmaasho oo sheeg waxa ay u tahay. Gudbinta waxay furaysaa arrin GitHub ah oo leh HTML-keeda iyo sawir shaashadeed, si ay u noqoto qaab qof kastaa gelin karo."
 }

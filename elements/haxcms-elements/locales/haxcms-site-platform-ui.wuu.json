@@ -60,5 +60,6 @@
   "changed": "改过",
   "featureOff": "{label} 关",
   "featureOn": "{label} 开",
-  "featuresOnCount": "{total} 个当中开了 {on} 个"
+  "featuresOnCount": "{total} 个当中开了 {on} 个",
+  "cancel": "取消"
 }

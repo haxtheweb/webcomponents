@@ -9,5 +9,10 @@
   "loadingAddingUser": "Kwengezwa umsebenzisi...",
   "grantAccessTo": "Nikeza ukufinyelela ku:",
   "networkErrorTryAgain": "Kwenzeke iphutha lenethiwekhi. Sicela uzame futhi.",
-  "characterWillAppear": "Umlingiswa uzovela lapho ufaka igama lomsebenzisi"
+  "characterWillAppear": "Umlingiswa uzovela lapho ufaka igama lomsebenzisi",
+  "enterAUsername": "Faka igama lomsebenzisi lomuntu ozomengeza.",
+  "whoHasAccess": "Ubani onokufinyelela",
+  "siteOwner": "{name} (umnikazi)",
+  "onlyOwnerHasAccess": "Kuze kube manje umnikazi kuphela onokufinyelela.",
+  "loadingWhoHasAccess": "Kulayishwa ukuthi ubani onokufinyelela..."
 }

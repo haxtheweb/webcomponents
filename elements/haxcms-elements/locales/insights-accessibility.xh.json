@@ -102,5 +102,10 @@
   "saveDescriptions": "Gcina iinkcazelo",
   "noDescriptions": "Akukho zi-GIF zishukumayo okanye iinkcazelo ezinde kula maphepha.",
   "descMissing": "Ayikho",
-  "descSet": "Isetiwe"
+  "descSet": "Isetiwe",
+  "wcag22Title": "Ukuhlolwa kwe-WCAG 2.2 AA",
+  "wcagChecksHint": "Ukuhlolwa kwamaphepha agciniweyo neesetingi zesayithi",
+  "wcag22Caption": "Imigaqo yempumelelo ye-WCAG 2.2 AA",
+  "fileMissing": "Ifayile ilahlekile",
+  "fileMissingReason": "Ifayile yomfanekiso ayifumanekanga kule dilesi. Yinyuse kwiiFayile okanye ulungise idilesi ephepheni."
 }

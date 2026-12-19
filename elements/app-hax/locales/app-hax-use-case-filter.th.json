@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "นำเข้าเนื้อหาจากไซต์ HAXcms ที่มีอยู่",
   "haxcmsImportTooltip": "นำเข้า HAXcms",
   "haxcmsImportPrompt": "URL ของไซต์ HAXcms",
+  "haxcmsZipImportTitle": "ไซต์ HAXcms",
+  "haxcmsZipImportDescription": "นำเข้าไซต์ที่ดาวน์โหลดจาก HAX (ไฟล์ .zip ที่มี site.json) เป็นไซต์ HAX ใหม่ พร้อมธีม ไฟล์ และการตั้งค่า",
+  "haxcmsZipImportTooltip": "นำเข้าไซต์ HAXcms จากไฟล์ zip",
+  "siteZipImportOff": "เซิร์ฟเวอร์นี้ไม่รับไฟล์ zip ของไซต์ ผู้ดูแลสามารถเปิดการนำเข้า zip ได้",
   "notionImportDescription": "นำเข้า git repo ที่ส่งออกจาก Notion",
   "notionImportTooltip": "นำเข้า Notion",
   "notionImportPrompt": "URL ของ git repo ของ Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "การอภิปราย",
   "importKindQuiz": "แบบทดสอบ",
   "importKindLink": "ลิงก์",
-  "importKindFiles": "ไฟล์"
+  "importKindFiles": "ไฟล์",
+  "clearSearch": "ล้างการค้นหา",
+  "showAllKits": "แสดงชุดทั้งหมด",
+  "archivedSitesHeading": "ไซต์ที่เก็บถาวร",
+  "homePageTitle": "หน้าแรก",
+  "homePageContent": "แก้ไขหน้านี้เพื่อเริ่มต้นสร้างไซต์ HAX ของคุณ!",
+  "blankSiteDescriptionTheme": "ธีม Clean One และหน้าแรกว่างหนึ่งหน้า"
 }

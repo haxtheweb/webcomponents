@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "Descargar archivo del mapa",
+  "downloadEarth": "Descargar para Google Earth",
+  "noSource": "No se ha configurado ningún archivo de mapa.",
+  "previewSoon": "El mapa interactivo aún no está disponible aquí. Descarga el archivo para abrirlo en una aplicación de mapas.",
+  "loading": "Leyendo el archivo del mapa…",
+  "unreadable": "No se pudo leer este archivo de mapa aquí. Descárgalo para abrirlo en una aplicación de mapas.",
+  "places": "Lugares en este mapa",
+  "noPlaces": "Este archivo de mapa no tiene lugares que mostrar.",
+  "point": "Punto",
+  "path": "Ruta",
+  "area": "Área",
+  "earthOnly": "Este archivo también tiene contenido que solo Google Earth puede mostrar, como recorridos, modelos 3D o animaciones temporales. Descárgalo para verlo todo.",
+  "latLon": "{lat}, {lon}"
+}

@@ -57,5 +57,7 @@
   "noTitledMedia": "Engin myndbönd eða ívöf á þessum síðum.",
   "titleMissing": "Vantar",
   "titleGeneric": "Almennur",
-  "titleOk": "Lítur vel út"
+  "titleOk": "Lítur vel út",
+  "filesList": "Skráalisti vefsins",
+  "inFilesList": "Í skráalista vefsins"
 }

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "อีเมลผู้เขียน",
   "inPlaceFieldAuthorSocialLink": "ลิงก์โซเชียล",
   "inPlaceFieldAuthorSocialLink2": "ลิงก์โซเชียลที่สอง",
-  "inPlaceFieldPageTags": "แท็กของหน้า"
+  "inPlaceFieldPageTags": "แท็กของหน้า",
+  "revisionRestoredLatest": "กู้คืนแล้ว ตอนนี้เป็นเวอร์ชันล่าสุด เวอร์ชันที่ถูกแทนที่ยังอยู่ในประวัติหน้า",
+  "pageLocked": "ล็อกหน้าแล้ว",
+  "pageUnlocked": "ปลดล็อกหน้าแล้ว",
+  "pagePublished": "เผยแพร่หน้าแล้ว",
+  "pageUnpublished": "ยกเลิกการเผยแพร่หน้าแล้ว",
+  "pageHiddenInMenu": "ซ่อนหน้าจากเมนูแล้ว",
+  "pageShownInMenu": "แสดงหน้าในเมนูแล้ว",
+  "pageDetailsSaved": "บันทึกรายละเอียดหน้าแล้ว",
+  "siteDetailsSaved": "บันทึกรายละเอียดไซต์แล้ว",
+  "discardKeptEdits": "ละทิ้งการแก้ไข",
+  "keepKeptEdits": "เก็บไว้",
+  "discardKeptEditsTitle": "ละทิ้งการแก้ไขที่ยังไม่บันทึกหรือไม่",
+  "discardKeptEditsMessage": "การแก้ไขที่เบราว์เซอร์นี้เก็บไว้สำหรับ {title} จะถูกลบ หน้าที่บันทึกแล้วจะคงเดิม",
+  "keptEditsDiscarded": "ละทิ้งการแก้ไขที่ยังไม่บันทึกของ {title} แล้ว",
+  "pageNotSaved": "หน้านี้ไม่ได้บันทึก: เซิร์ฟเวอร์ไม่สามารถบันทึกได้ การแก้ไขของคุณถูกเก็บไว้ในเบราว์เซอร์นี้",
+  "pageNotSavedReason": "หน้านี้ไม่ได้บันทึก: {reason} การแก้ไขของคุณถูกเก็บไว้ในเบราว์เซอร์นี้"
 }

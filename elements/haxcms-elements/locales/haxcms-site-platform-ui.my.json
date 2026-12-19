@@ -60,5 +60,6 @@
   "changed": "ပြောင်းလဲထားသည်",
   "featureOff": "{label} ပိတ်ထားသည်",
   "featureOn": "{label} ဖွင့်ထားသည်",
-  "featuresOnCount": "{total} ခုအနက် {on} ခု ဖွင့်ထားသည်"
+  "featuresOnCount": "{total} ခုအနက် {on} ခု ဖွင့်ထားသည်",
+  "cancel": "မလုပ်တော့ပါ"
 }

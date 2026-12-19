@@ -25,6 +25,7 @@
   "showing": "{total} න් {from}–{to}",
   "perPage": "පිටුවකට",
   "selectRow": "පේළිය {n} තෝරන්න",
+  "rowNumber": "පේළිය {n}",
   "selectAll": "මෙම පිටුවේ සියල්ල තෝරන්න",
   "selectedCount": "{n} ක් තෝරා ඇත",
   "format": "ආකෘතිය",

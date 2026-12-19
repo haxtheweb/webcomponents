@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Tosaigh fillte",
         "description": "Nuair atá sé infhillte, tosaíonn sé mar shraith dúnta nach dtaispeánann ach an cheist agus a stádas."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Folaigh freagraí sa leathanach",
+        "description": "Le haghaidh cleachtaidh amháin. Sábháiltear gach freagra mar haiseáil ionas nach mbeidh sé i bhfoinse an leathanaigh. Is féidir le foghlaimeoirí freagraí a thomhas fós ó thacar beag, mar sin ná húsáid é seo riamh d'obair a ghrádaítear. Taispeántar freagraí sábháilte mar phoncanna san eagarthóir; clóscríobh freagra nua chun ceann a athsholáthar."
       }
     ]
   }

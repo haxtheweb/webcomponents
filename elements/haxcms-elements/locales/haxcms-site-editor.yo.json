@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Ímeèlì òǹkọ̀wé",
   "inPlaceFieldAuthorSocialLink": "Ìjápọ̀ ìkànnì àjọlò",
   "inPlaceFieldAuthorSocialLink2": "Ìjápọ̀ ìkànnì àjọlò kejì",
-  "inPlaceFieldPageTags": "Àwọn àmì ojú-ìwé"
+  "inPlaceFieldPageTags": "Àwọn àmì ojú-ìwé",
+  "revisionRestoredLatest": "A ti dá a padà. Òun ni ẹ̀yà tuntun jù báyìí; èyí tí ó rọ́pò wà nínú Ìtàn ojú-ìwé.",
+  "pageLocked": "A ti tì ojú-ìwé",
+  "pageUnlocked": "A ti ṣí ojú-ìwé",
+  "pagePublished": "A ti tẹ ojú-ìwé jáde",
+  "pageUnpublished": "A ti yọ ojú-ìwé kúrò ní ìtẹ̀jáde",
+  "pageHiddenInMenu": "A ti fi ojú-ìwé pamọ́ kúrò nínú àkójọ-àṣàyàn",
+  "pageShownInMenu": "A ti fi ojú-ìwé hàn nínú àkójọ-àṣàyàn",
+  "pageDetailsSaved": "A ti fi àlàyé ojú-ìwé pamọ́",
+  "siteDetailsSaved": "A ti fi àlàyé ojú-òpó pamọ́",
+  "discardKeptEdits": "Pa àwọn àtúnṣe tì",
+  "keepKeptEdits": "Pa wọ́n mọ́",
+  "discardKeptEditsTitle": "Pa àwọn àtúnṣe tí a kò fi pamọ́ tì?",
+  "discardKeptEditsMessage": "A ó yọ àwọn àtúnṣe tí aṣàwákiri yìí pa mọ́ fún {title} kúrò. Ojú-ìwé tí a fi pamọ́ yóò wà bí ó ti wà.",
+  "keptEditsDiscarded": "A ti pa àwọn àtúnṣe tí a kò fi pamọ́ sí {title} tì",
+  "pageNotSaved": "A kò fi ojú-ìwé yìí pamọ́: olùpèsè kò lè fi í pamọ́. A pa àwọn àtúnṣe rẹ mọ́ nínú aṣàwákiri yìí.",
+  "pageNotSavedReason": "A kò fi ojú-ìwé yìí pamọ́: {reason} A pa àwọn àtúnṣe rẹ mọ́ nínú aṣàwákiri yìí."
 }

@@ -1,5 +1,6 @@
 {
   "heading": "Layanan sing bisa dienggo situs iki",
+  "headingBrowser": "Layanan sing bisa dianggo HAX ing browser iki",
   "allowPrefix": "Idinake",
   "stateAllow": "Diidinake",
   "stateDeny": "Ora diidinake",
@@ -7,6 +8,7 @@
   "withdrawAll": "Batalake kabeh pilihan",
   "changedAllow": "Disimpen: {service} diidinake.",
   "changedDeny": "Disimpen: {service} ora diidinake.",
+  "changedAsk": "Disimpen: {service} bakal takon dhisik.",
   "withdrawn": "Kabeh pilihan wis dibatalake. Saben layanan bakal takon maneh.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

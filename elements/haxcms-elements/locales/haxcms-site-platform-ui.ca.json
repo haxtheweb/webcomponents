@@ -60,5 +60,6 @@
   "changed": "canviat",
   "featureOff": "{label} desactivat",
   "featureOn": "{label} activat",
-  "featuresOnCount": "{on} de {total} activats"
+  "featuresOnCount": "{on} de {total} activats",
+  "cancel": "Cancel·la"
 }

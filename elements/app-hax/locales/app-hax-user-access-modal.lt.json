@@ -9,5 +9,10 @@
   "loadingAddingUser": "Pridedamas naudotojas...",
   "grantAccessTo": "Suteikti prieigą:",
   "networkErrorTryAgain": "Įvyko tinklo klaida. Bandykite dar kartą.",
-  "characterWillAppear": "Veikėjas atsiras, kai įvesite naudotojo vardą"
+  "characterWillAppear": "Veikėjas atsiras, kai įvesite naudotojo vardą",
+  "enterAUsername": "Įveskite asmens, kurį norite pridėti, naudotojo vardą.",
+  "whoHasAccess": "Kas turi prieigą",
+  "siteOwner": "{name} (savininkas)",
+  "onlyOwnerHasAccess": "Kol kas prieigą turi tik savininkas.",
+  "loadingWhoHasAccess": "Įkeliama, kas turi prieigą..."
 }

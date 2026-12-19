@@ -1,0 +1,11 @@
+{
+  "designSystem": "නිර්මාණ පද්ධතිය",
+  "defaultChoice": "{name} (පෙරනිමි)",
+  "themeDefaultChoice": "{name} (තේමා පෙරනිමි)",
+  "by": "{maker}",
+  "official": "නිල පද්ධතිය",
+  "haxOriginal": "HAX විසින් සාදන ලදී",
+  "haxHomage": "HAX උපහාරය",
+  "seenIn": "{places} හි දක්නට ලැබේ",
+  "site": "{name} අඩවිය"
+}

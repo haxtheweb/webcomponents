@@ -151,5 +151,11 @@
   "sortName": "Nomo",
   "sortNewest": "Plej novaj unue",
   "sortOldest": "Plej malnovaj unue",
-  "uploading": "Alŝutante…"
+  "uploading": "Alŝutante…",
+  "renameFileTitle": "Renomi dosieron",
+  "uploadTypesAccepted": "Ĉi tiu retejo akceptas: {types}.",
+  "uploadTypesSetting": "Akceptataj dosiertipoj estas agordataj en Sistemaj agordoj, Aŭdvidaĵoj, Akceptataj dosierformatoj.",
+  "scaleSkippedOne": "Nenio estis skalita: la bildo jam estas {size} aŭ pli malgranda",
+  "scaleSkippedMany": "Nenio estis skalita: {count} bildoj jam estas {size} aŭ pli malgrandaj",
+  "scaleSkippedSome": "{count} jam {size} aŭ pli malgrandaj, lasitaj kiaj ili estis"
 }

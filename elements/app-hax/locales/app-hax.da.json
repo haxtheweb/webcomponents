@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Lås skjulte funktioner op",
   "showTerribleThemes": "Vis forfærdelige temaer",
   "showHiddenTemplates": "Vis skjulte skabeloner",
+  "cheatCodes": "Snydekoder (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Lås fjollede ekstraer op. Eller tast op op ned ned venstre højre venstre højre B A hvor som helst, også med søgningen åben.",
+  "cheatCodesUnlocked": "🎮 Snydekoder låst op! Se efter nye programmer i søgning og kommandoer.",
+  "failedToUnlockCheatCodes": "🎮 Snydekoderne kunne ikke låses op",
   "goToSite": "Gå til websted",
   "systemSettings": "Systemindstillinger",
   "gettingStartedTour": "Kom godt i gang-rundvisning",
@@ -174,5 +178,15 @@
   "you": "Dig",
   "yours": "Din organisation",
   "pluginsPanel": "Plugins",
-  "suppliersPanel": "Leverandører"
+  "suppliersPanel": "Leverandører",
+  "gogglesSuggestTemplate": "Fællesskab: Foreslå en skabelon",
+  "gogglesSuggestTemplateAbout": "Tag brillerne på med Flag, klik på den del, du gerne vil genbruge, og fortæl, hvad den skal bruges til. Indsend åbner et GitHub-issue med dens HTML og et skærmbillede, så den kan blive en skabelon, som alle kan indsætte.",
+  "activeTheme": "Aktiv",
+  "selectedTheme": "Valgt",
+  "activeAndSelected": "Aktiv nu og valgt",
+  "activeNow": "Aktiv nu",
+  "selectedOnSave": "Valgt, træder i kraft, når du gemmer",
+  "nothingAtAddressBefore": "Der er intet websted eller nogen side på",
+  "nothingAtAddressAfter": ". Adressen kan være stavet forkert, eller webstedet kan være arkiveret. Dine websteder står nedenfor.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

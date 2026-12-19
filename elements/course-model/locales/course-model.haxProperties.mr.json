@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "शीर्षक",
         "description": "कोर्स मॉडेलच्या वर दाखवलेले शीर्षक."
       },
       {

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} ka mid ah {total} natiijo",
   "runResult": "Fuli natiijo",
   "sayPickResult": "kan labaad",
-  "voiceNeedsConsent": "Biraawsarkani kuma fahmi karo hadalka qalabkaaga."
+  "voiceNeedsConsent": "Biraawsarkani kuma fahmi karo hadalka qalabkaaga.",
+  "pathSite": "Goob",
+  "pathEditor": "Tifaftire",
+  "pathSettings": "Dejinta",
+  "pathYou": "Adiga",
+  "pathGettingStarted": "Bilaabidda"
 }

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Mungon titulli",
   "closeLecturePlayer": "Mbyll luajtësin e leksionit",
-  "openLecturePlayer": "Hap luajtësin e leksionit"
+  "openLecturePlayer": "Hap luajtësin e leksionit",
+  "smallVideoSize": "Madhësi e vogël e videos",
+  "normalVideoSize": "Madhësi normale e videos",
+  "largeVideoSize": "Madhësi e madhe e videos",
+  "previousSlide": "Diapozitivi i mëparshëm",
+  "nextSlide": "Diapozitivi tjetër"
 }

@@ -102,5 +102,10 @@
   "saveDescriptions": "تشریحګانې خوندي کړئ",
   "noDescriptions": "په دې پاڼو کې هیڅ خوځنده GIF یا اوږده تشریح نشته.",
   "descMissing": "ورک",
-  "descSet": "ټاکل شوی"
+  "descSet": "ټاکل شوی",
+  "wcag22Title": "د WCAG 2.2 AA ازموینې",
+  "wcagChecksHint": "د خوندي شویو پاڼو او سایټ امستنو ازموینې",
+  "wcag22Caption": "د WCAG 2.2 AA د بریالیتوب معیارونه",
+  "fileMissing": "فایل نشته",
+  "fileMissingReason": "د انځور فایل په دې پته کې ونه موندل شو. په فایلونو کې یې پورته کړئ یا په پاڼه کې پته سمه کړئ."
 }

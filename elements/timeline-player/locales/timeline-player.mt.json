@@ -13,5 +13,7 @@
   "detail": "Dettall tal-kronoloġija",
   "eventOf": "Avveniment {n} minn {total}",
   "noEvents": "Żid lista ta' avvenimenti, kull wieħed b'data f'element time u intestatura.",
-  "bce": "QK"
+  "bce": "QK",
+  "enlargeImage": "Kabbar l-istampa",
+  "close": "Agħlaq"
 }

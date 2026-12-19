@@ -213,5 +213,8 @@
   "downloadReplay": "ດາວໂຫຼດການຫຼິ້ນຄືນ",
   "swappedCount": "ໄຟລ໌ສ່ວນຕົວທີ່ຖືກປ່ຽນເປັນໄຟລ໌ແທນ: {count}",
   "pathLabel": "ເສັ້ນທາງ",
-  "githubAccount": "ລາຍງານຈະໄປທີ່ GitHub; ທ່ານຕ້ອງມີບັນຊີ GitHub."
+  "githubAccount": "ລາຍງານຈະໄປທີ່ GitHub; ທ່ານຕ້ອງມີບັນຊີ GitHub.",
+  "suggestTemplate": "ເຮັດເປັນແມ່ແບບ",
+  "whatTemplateFor": "ມັນໃຊ້ເພື່ອຫຍັງ, ແລະ ຄົນຈະໃຊ້ມັນເມື່ອໃດ?",
+  "templateMarkupNote": "ບັນຫານີ້ມີ HTML ຂອງສ່ວນນີ້, ເພື່ອໃຫ້ມັນກາຍເປັນແມ່ແບບທີ່ທຸກຄົນສາມາດແຊກໄດ້. ຢ່າໃສ່ຂໍ້ມູນສ່ວນຕົວ."
 }

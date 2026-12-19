@@ -60,5 +60,6 @@
   "changed": "ተቀይሯል",
   "featureOff": "{label} ጠፍቷል",
   "featureOn": "{label} በርቷል",
-  "featuresOnCount": "ከ{total} {on} በርተዋል"
+  "featuresOnCount": "ከ{total} {on} በርተዋል",
+  "cancel": "ሰርዝ"
 }

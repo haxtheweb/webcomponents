@@ -27,5 +27,10 @@
   "themePreview": "Папярэдні прагляд тэмы",
   "save": "Захаваць",
   "accentNone": "Няма",
-  "changed": "зменена"
+  "changed": "зменена",
+  "themeSettings": "Налады {name}",
+  "themeSettingsUnnamed": "Налады тэмы",
+  "themeSettingsDescription": "Параметры, якія прапануе гэтая тэма. Кожная тэма захоўвае свае, таму пры пераключэнні тэм і вяртанні яны захоўваюцца.",
+  "themeSettingsNotSaved": "Налады тэмы не захаваны: {message}",
+  "paletteColorsDescription": "Колеры, якія выкарыстоўвае ўся тэма"
 }

@@ -10,8 +10,8 @@
         "title": "ပြသမှု မုဒ်",
         "description": "ပြခန်းတွင် ပုံများကို တင်ပြမည့် ပုံစံ။",
         "options": {
-          "grid": "Grid",
-          "masonry": "Masonry",
+          "grid": "ဇယားကွက်",
+          "masonry": "အုတ်စီပုံစံ",
           "gallery": "ပြခန်း"
         }
       }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Falið í viku",
   "dismissed": "Hunsað",
   "undo": "Afturkalla",
-  "open": "Opna"
+  "open": "Opna",
+  "jobSiteDownload": "Sæki vef",
+  "jobStepCollect": "Undirbý vefinn",
+  "jobStepZip": "Þjappa vefnum",
+  "jobSiteDownloadReady": "{name} er tilbúinn",
+  "jobDownloadIt": "Sækja",
+  "jobSiteDownloadFailed": "Niðurhal vefsins stöðvaðist",
+  "jobProgress": "{title}: framvinda",
+  "nothingShownHidden": "Ekkert þarfnast athygli þinnar ({count} falið)",
+  "onlyNews": "Ekkert þarfnast athygli þinnar. Nýtt í Hvað er nýtt: {count}"
 }

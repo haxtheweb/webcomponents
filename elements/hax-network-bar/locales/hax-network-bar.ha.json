@@ -6,9 +6,9 @@
   "tryAbout": "Yi amfani da HAX yanzu a wannan shafin burauza. Babu abin da za a shigar.",
   "learn": "Koyi",
   "learnAbout": "Darussan da ke koyar da HAX mataki-mataki.",
-  "lab": "Lab",
+  "lab": "Ɗakin gwaji",
   "labAbout": "HAX Lab: inda ɗalibai da ƙananan masu haɓakawa ke koyo ta hanyar isar da aikin HAX na gaske.",
-  "elements": "Web components",
+  "elements": "Kayan yanar gizo",
   "elementsAbout": "Kowane abin HAX, tare da nunin kai tsaye da jagora.",
   "cloud": "PRAW",
   "cloudAbout": "Kwakwalwar tsarin HAX: kowane mutum, ginshiƙi da aiki, da yadda suke haɗuwa.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Saka tabarau tare da Fassara, danna kalmomin da ba daidai ba a harshenka kuma ba da madaidaitan. Aika yana buɗe GitHub issue da aka riga aka cika.",
   "installAll": "Shigar da HAX: kowace hanya ta samun sa",
   "installAllAbout": "Burauza, HAX CLI, Node.js, PHP, manhajar kwamfuta ko umarni don wakilinka.",
-  "networkBar": "Sandar hanyar sadarwa ta HAX"
+  "networkBar": "Sandar hanyar sadarwa ta HAX",
+  "gogglesSuggestTemplate": "Al'umma: Ba da shawarar samfuri",
+  "gogglesSuggestTemplateAbout": "Sanya tabarau tare da Alama, danna ɓangaren da kake son sake amfani da shi kuma ka faɗi abin da yake yi. Aikawa yana buɗe GitHub issue mai HTML ɗinsa da hoton allo, don ya zama samfurin da kowa zai iya sakawa."
 }

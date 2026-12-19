@@ -11,5 +11,9 @@
   "withdrawDetail": "Babalik ang bawat serbisyo sa pagtatanong muna: magtatanong muli ang mga video, mapa at iba pang embed bago mag-load.",
   "withdrawAll": "Bawiin ang lahat ng pagpipilian",
   "privacyWithdrawn": "Nabawi ang mga pagpipilian sa privacy. Magtatanong muli ang bawat serbisyo.",
-  "settingsCleared": "Na-clear ang mga naka-save na setting. Bumalik ang HAX sa simulang anyo nito sa browser na ito."
+  "settingsCleared": "Na-clear ang mga naka-save na setting. Bumalik ang HAX sa simulang anyo nito sa browser na ito.",
+  "discardCharacterTitle": "Itapon ang mga pagbabago sa iyong character?",
+  "discardCharacterMessage": "May mga hindi naka-save na pagbabago ang iyong character. Kapag isinara ngayon, mananatili ito sa dati.",
+  "discardChanges": "Itapon ang mga pagbabago",
+  "keepEditing": "Ituloy ang pag-edit"
 }

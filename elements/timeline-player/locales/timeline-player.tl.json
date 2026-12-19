@@ -13,5 +13,7 @@
   "detail": "Detalye ng talaan ng panahon",
   "eventOf": "Pangyayari {n} sa {total}",
   "noEvents": "Magdagdag ng listahan ng mga pangyayari, bawat isa ay may petsa sa elementong time at isang pamagat.",
-  "bce": "BK"
+  "bce": "BK",
+  "enlargeImage": "Palakihin ang larawan",
+  "close": "Isara"
 }

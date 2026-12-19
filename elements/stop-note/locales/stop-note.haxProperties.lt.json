@@ -20,7 +20,7 @@
         "title": "Būsena",
         "description": "Nustačius būseną atitinkamai pasikeičia spalvos ir piktogramos",
         "options": {
-          "stop": "Stop",
+          "stop": "Stabdyti",
           "warning": "Įspėjimas",
           "success": "Patvirtinimas",
           "info": "Pranešimas",

@@ -6,7 +6,7 @@
   "tryAbout": "HAX dan aynan shu brauzer oynasida foydalaning. Hech narsa o‘rnatish shart emas.",
   "learn": "O‘rganish",
   "learnAbout": "HAX ni bitta jarayon bo‘yicha o‘rgatadigan qo‘llanmalar.",
-  "lab": "Lab",
+  "lab": "Laboratoriya",
   "labAbout": "HAX Lab: talabalar va yosh dasturchilar haqiqiy HAX ishini chiqarib o‘rganadigan joy.",
   "elements": "Veb-komponentlar",
   "elementsAbout": "Har bir HAX elementi, jonli demolar va qo‘llanmalar bilan.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "“Tarjima” bilan ko‘zoynakni taqing, tilingizda noto‘g‘ri bo‘lgan so‘zlarni bosing va to‘g‘rilarini kiriting. “Yuborish” oldindan to‘ldirilgan GitHub muammosini ochadi.",
   "installAll": "HAX ni o‘rnatish: uni olishning barcha usullari",
   "installAllAbout": "Brauzer, HAX CLI, Node.js, PHP, ish stoli ilovasi yoki agentingiz uchun so‘rov.",
-  "networkBar": "HAX tarmoq paneli"
+  "networkBar": "HAX tarmoq paneli",
+  "gogglesSuggestTemplate": "Hamjamiyat: shablon taklif qilish",
+  "gogglesSuggestTemplateAbout": "Bayroq bilan koʻzoynakni taqing, qayta ishlatmoqchi boʻlgan qismni bosing va u nima uchunligini ayting. Yuborish uning HTML kodi va skrinshoti bilan GitHub issue ochadi, shunda u har kim qoʻsha oladigan shablonga aylanishi mumkin."
 }

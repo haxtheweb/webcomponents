@@ -9,5 +9,10 @@
   "loadingAddingUser": "正在添加用户...",
   "grantAccessTo": "授予权限拨：",
   "networkErrorTryAgain": "网络出错了。请再试一趟。",
-  "characterWillAppear": "输入用户名以后角色会出来"
+  "characterWillAppear": "输入用户名以后角色会出来",
+  "enterAUsername": "输入要加个人个用户名。",
+  "whoHasAccess": "啥人有权限",
+  "siteOwner": "{name}（主人）",
+  "onlyOwnerHasAccess": "到现在只有主人有权限。",
+  "loadingWhoHasAccess": "辣载入啥人有权限..."
 }

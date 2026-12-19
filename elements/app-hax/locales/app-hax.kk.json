@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Жасырын мүмкіндіктерді ашу",
   "showTerribleThemes": "Сұмдық тақырыптарды көрсету",
   "showHiddenTemplates": "Жасырын үлгілерді көрсету",
+  "cheatCodes": "Чит-кодтар (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Күлкілі қосымшаларды ашыңыз. Немесе кез келген жерде, тіпті іздеу ашық болса да, жоғары жоғары төмен төмен солға оңға солға оңға B A деп теріңіз.",
+  "cheatCodesUnlocked": "🎮 Чит-кодтар ашылды! Жаңа бағдарламалар үшін іздеу мен командаларды қараңыз.",
+  "failedToUnlockCheatCodes": "🎮 Чит-кодтарды ашу сәтсіз аяқталды",
   "goToSite": "Сайтқа өту",
   "systemSettings": "Жүйе параметрлері",
   "gettingStartedTour": "Танысу турі",
@@ -174,5 +178,15 @@
   "you": "Сіз",
   "yours": "Сіздің ұйымыңыз",
   "pluginsPanel": "Плагиндер",
-  "suppliersPanel": "Жеткізушілер"
+  "suppliersPanel": "Жеткізушілер",
+  "gogglesSuggestTemplate": "Қауымдастық: үлгі ұсыну",
+  "gogglesSuggestTemplateAbout": "Flag көмегімен көзілдірікті киіп, қайта пайдаланғыңыз келетін бөлікті басып, оның не үшін екенін айтыңыз. Жіберу оның HTML коды мен скриншоты бар GitHub мәселесін ашады, сөйтіп ол кез келген адам кірістіре алатын үлгіге айнала алады.",
+  "activeTheme": "Белсенді",
+  "selectedTheme": "Таңдалған",
+  "activeAndSelected": "Қазір белсенді және таңдалған",
+  "activeNow": "Қазір белсенді",
+  "selectedOnSave": "Таңдалған, сақтаған кезде қолданылады",
+  "nothingAtAddressBefore": "Мына мекенжайда сайт немесе бет жоқ:",
+  "nothingAtAddressAfter": ". Қате терілген болуы немесе сайт мұрағатталған болуы мүмкін. Сайттарыңыз төменде.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

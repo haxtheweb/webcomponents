@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Kachkaq HAXcms tiyanamanta ukhunta haykuchiy",
   "haxcmsImportTooltip": "HAXcms haykuchiy",
   "haxcmsImportPrompt": "HAXcms tiyanap URL-nin",
+  "haxcmsZipImportTitle": "HAXcms kiti",
+  "haxcmsZipImportDescription": "HAX-manta uraqachisqa kitita (site.json-yuq .zip) musuq HAX kitiman apamuy, rikch'ayninwan, willañiqinkunawan churanankunawan",
+  "haxcmsZipImportTooltip": "HAXcms kiti zip apamuy",
+  "siteZipImportOff": "Kay serviduqa mana kiti zip-kunata chaskinchu. Kamachiqninqa kiti zip apamuyta hap'ichiyta atin.",
   "notionImportDescription": "Notionmanta lluqsichisqa git repota haykuchiy",
   "notionImportTooltip": "Notion haykuchiy",
   "notionImportPrompt": "Notion git repop URL-nin",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Rimanakuykuna",
   "importKindQuiz": "Tapukuykuna",
   "importKindLink": "T'inkikuna",
-  "importKindFiles": "Willañiqikuna"
+  "importKindFiles": "Willañiqikuna",
+  "clearSearch": "Maskayta pichay",
+  "showAllKits": "Llapan Kit-kunata rikuchiy",
+  "archivedSitesHeading": "Waqaychasqa kitikuna",
+  "homePageTitle": "Qallariy",
+  "homePageContent": "Kay p'anqata allichay HAX kitiykita qallarinaykipaq!",
+  "blankSiteDescriptionTheme": "Clean One rikch'ay, huk ch'usaq Qallariy p'anqapas"
 }

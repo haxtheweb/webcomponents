@@ -1,0 +1,11 @@
+{
+  "designSystem": "Mfumo wa usanifu",
+  "defaultChoice": "{name} (chaguo-msingi)",
+  "themeDefaultChoice": "{name} (chaguo-msingi la mandhari)",
+  "by": "{maker}",
+  "official": "Mfumo rasmi",
+  "haxOriginal": "Imetengenezwa na HAX",
+  "haxHomage": "Heshima ya HAX",
+  "seenIn": "Inaonekana katika {places}",
+  "site": "Tovuti ya {name}"
+}

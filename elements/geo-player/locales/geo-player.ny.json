@@ -1,0 +1,16 @@
+{
+  "map": "Mapu",
+  "download": "Tsitsani fayilo ya mapu",
+  "downloadEarth": "Tsitsani ya Google Earth",
+  "noSource": "Palibe fayilo ya mapu imene yaikidwa.",
+  "previewSoon": "Mapu ochita nawo zinthu sanapezeke pano. Tsitsani fayiloyo kuti muyitsegule mu pulogalamu ya mapu.",
+  "loading": "Ikuwerenga fayilo ya mapu…",
+  "unreadable": "Fayilo ya mapu iyi sinathe kuwerengedwa pano. Yitsitseni kuti muyitsegule mu pulogalamu ya mapu.",
+  "places": "Malo pa mapu awa",
+  "noPlaces": "Fayilo ya mapu iyi ilibe malo oti alembedwe.",
+  "point": "Malo",
+  "path": "Njira",
+  "area": "Dera",
+  "earthOnly": "Fayilo iyi ilinso ndi zinthu zimene Google Earth yokha ingaonetse, monga maulendo, zitsanzo za 3D kapena makanema a nthawi. Yitsitseni kuti muone zonse.",
+  "latLon": "{lat}, {lon}"
+}

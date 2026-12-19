@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importar contenido de un sitio HAXcms existente",
   "haxcmsImportTooltip": "Importación de HAXcms",
   "haxcmsImportPrompt": "URL del sitio HAXcms",
+  "haxcmsZipImportTitle": "Sitio HAXcms",
+  "haxcmsZipImportDescription": "Importa un sitio descargado de HAX (un .zip con site.json) en un nuevo sitio HAX, con su tema, archivos y ajustes",
+  "haxcmsZipImportTooltip": "Importación de zip de sitio HAXcms",
+  "siteZipImportOff": "Este servidor no acepta zips de sitios. Su operador puede activar la importación de zips de sitios.",
   "notionImportDescription": "Importar un repositorio git exportado de Notion",
   "notionImportTooltip": "Importación de Notion",
   "notionImportPrompt": "URL del repositorio git de Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Debates",
   "importKindQuiz": "Cuestionarios",
   "importKindLink": "Enlaces",
-  "importKindFiles": "Archivos"
+  "importKindFiles": "Archivos",
+  "clearSearch": "Borrar búsqueda",
+  "showAllKits": "Mostrar todos los Kits",
+  "archivedSitesHeading": "Sitios archivados",
+  "homePageTitle": "Inicio",
+  "homePageContent": "¡Edita esta página para empezar con tu sitio HAX!",
+  "blankSiteDescriptionTheme": "El tema Clean One y una página de Inicio en blanco"
 }

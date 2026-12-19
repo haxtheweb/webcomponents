@@ -57,5 +57,7 @@
   "noTitledMedia": "لا توجد مقاطع فيديو أو تضمينات في هذه الصفحات.",
   "titleMissing": "مفقود",
   "titleGeneric": "عام",
-  "titleOk": "يبدو جيدًا"
+  "titleOk": "يبدو جيدًا",
+  "filesList": "قائمة ملفات الموقع",
+  "inFilesList": "في قائمة ملفات الموقع"
 }

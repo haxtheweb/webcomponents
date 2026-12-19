@@ -9,5 +9,10 @@
   "loadingAddingUser": "Menambahkan pengguna...",
   "grantAccessTo": "Berikan akses kepada:",
   "networkErrorTryAgain": "Terjadi kesalahan jaringan. Silakan coba lagi.",
-  "characterWillAppear": "Karakter akan muncul saat Anda memasukkan nama pengguna"
+  "characterWillAppear": "Karakter akan muncul saat Anda memasukkan nama pengguna",
+  "enterAUsername": "Masukkan nama pengguna orang yang akan ditambahkan.",
+  "whoHasAccess": "Siapa yang memiliki akses",
+  "siteOwner": "{name} (pemilik)",
+  "onlyOwnerHasAccess": "Sejauh ini hanya pemilik yang memiliki akses.",
+  "loadingWhoHasAccess": "Memuat siapa yang memiliki akses..."
 }

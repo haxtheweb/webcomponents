@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Nadradená",
         "description": "Cesta nadradenej stránky."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Orez bannera",
+        "description": "Ako sa médium umiestni v banneri témy pri každej veľkosti obrazovky, v témach, ktoré ho zobrazujú ako banner."
       }
     ],
     "developer": [

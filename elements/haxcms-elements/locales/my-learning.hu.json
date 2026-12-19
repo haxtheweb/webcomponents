@@ -145,5 +145,6 @@
   "zoom": "Nagyítás",
   "zoomFit": "Teljes térkép megjelenítése",
   "zoomIn": "Nagyítás",
-  "zoomOut": "Kicsinyítés"
+  "zoomOut": "Kicsinyítés",
+  "savedOnThisDeviceOnly": "Csak ezen az eszközön mentve. Senki más nem látja, hacsak ez a webhely el nem küldi egy tanulási adattárba (LRS)."
 }

@@ -33,7 +33,7 @@
   "eraTerminal": "Terfynell",
   "eraCave": "Waliau ogof",
   "eraEgypt": "Yr Aifft",
-  "eraPhoenicia": "Phoenicia",
+  "eraPhoenicia": "Ffenicia",
   "eraRome": "Rhufain",
   "eraScribes": "Ysgrifwyr",
   "eraPress": "Gwasg",
@@ -213,5 +213,8 @@
   "downloadReplay": "Lawrlwytho'r ail-chwarae",
   "swappedCount": "Ffeiliau preifat wedi'u cyfnewid am ddalfannau: {count}",
   "pathLabel": "Llwybr",
-  "githubAccount": "Mae adroddiadau'n mynd i GitHub; mae angen cyfrif GitHub arnoch."
+  "githubAccount": "Mae adroddiadau'n mynd i GitHub; mae angen cyfrif GitHub arnoch.",
+  "suggestTemplate": "Ei wneud yn dempled",
+  "whatTemplateFor": "Beth yw ei bwrpas, a phryd y byddai rhywun yn ei ddefnyddio?",
+  "templateMarkupNote": "Mae'r issue yn cario HTML y darn hwn, fel y gall ddod yn dempled y gall unrhyw un ei fewnosod. Gadewch allan unrhyw beth preifat."
 }

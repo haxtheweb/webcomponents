@@ -34,5 +34,6 @@
   "complete": "Yatha",
   "editorTools": "Zida za wokonza",
   "showTracked": "Onetsani zomwe zikutsatidwa",
-  "showTrackedDetail": "Imalemba chigawo chilichonse patsamba: zomwe zimawerengedwa ku kupita patsogolo, zomwe zimatumiza deta ndi zomwe palibe amene walengeza. Anthu okhawo omwe angasinthe webusayiti iyi ndiwo amaziwona."
+  "showTrackedDetail": "Imalemba chigawo chilichonse patsamba: zomwe zimawerengedwa ku kupita patsogolo, zomwe zimatumiza deta ndi zomwe palibe amene walengeza. Anthu okhawo omwe angasinthe webusayiti iyi ndiwo amaziwona.",
+  "savedOnThisDeviceOnly": "Zasungidwa pa chipangizo ichi chokha. Palibe wina amene angaziwone pokhapokha webusayiti iyi itazitumiza ku malo osungira mbiri ya maphunziro."
 }

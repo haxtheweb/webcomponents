@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "기존 HAXcms 사이트에서 콘텐츠 가져오기",
   "haxcmsImportTooltip": "HAXcms 가져오기",
   "haxcmsImportPrompt": "HAXcms 사이트 URL",
+  "haxcmsZipImportTitle": "HAXcms 사이트",
+  "haxcmsZipImportDescription": "HAX에서 다운로드한 사이트(site.json이 포함된 .zip)를 테마, 파일, 설정과 함께 새 HAX 사이트로 가져옵니다",
+  "haxcmsZipImportTooltip": "HAXcms 사이트 zip 가져오기",
+  "siteZipImportOff": "이 서버는 사이트 zip을 받지 않습니다. 운영자가 사이트 zip 가져오기를 켤 수 있습니다.",
   "notionImportDescription": "Notion에서 내보낸 git 저장소 가져오기",
   "notionImportTooltip": "Notion 가져오기",
   "notionImportPrompt": "Notion git 저장소 URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "토론",
   "importKindQuiz": "퀴즈",
   "importKindLink": "링크",
-  "importKindFiles": "파일"
+  "importKindFiles": "파일",
+  "clearSearch": "검색 지우기",
+  "showAllKits": "모든 키트 보기",
+  "archivedSitesHeading": "보관된 사이트",
+  "homePageTitle": "홈",
+  "homePageContent": "이 페이지를 편집해 HAX 사이트를 시작하세요!",
+  "blankSiteDescriptionTheme": "Clean One 테마와 빈 홈 페이지 하나"
 }

@@ -1,0 +1,16 @@
+{
+  "map": "Kaart",
+  "download": "Laai kaartlêer af",
+  "downloadEarth": "Laai af vir Google Earth",
+  "noSource": "Geen kaartlêer is gestel nie.",
+  "previewSoon": "Die interaktiewe kaart is nog nie hier beskikbaar nie. Laai die lêer af om dit in 'n kaarttoep oop te maak.",
+  "loading": "Lees die kaartlêer…",
+  "unreadable": "Hierdie kaartlêer kon nie hier gelees word nie. Laai dit af om dit in 'n kaarttoep oop te maak.",
+  "places": "Plekke op hierdie kaart",
+  "noPlaces": "Hierdie kaartlêer het geen plekke om te lys nie.",
+  "point": "Punt",
+  "path": "Roete",
+  "area": "Gebied",
+  "earthOnly": "Hierdie lêer het ook inhoud wat net Google Earth kan wys, soos toere, 3D-modelle of tydanimasie. Laai dit af om alles te sien.",
+  "latLon": "{lat}, {lon}"
+}

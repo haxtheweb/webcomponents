@@ -132,7 +132,7 @@
   "page": "Faqja",
   "none": "asnjë",
   "theme": "Tema",
-  "viewport": "Viewport",
+  "viewport": "Pamja e ekranit",
   "source": "Burimi",
   "unknown": "i panjohur",
   "copyShotOpenIssue": "Kopjo pamjen e ekranit dhe hap çështjen",
@@ -213,5 +213,8 @@
   "downloadReplay": "Shkarko riprodhimin",
   "swappedCount": "Skedarë privatë të zëvendësuar me vendmbajtës: {count}",
   "pathLabel": "Shtegu",
-  "githubAccount": "Raportet shkojnë në GitHub; ju duhet një llogari GitHub."
+  "githubAccount": "Raportet shkojnë në GitHub; ju duhet një llogari GitHub.",
+  "suggestTemplate": "Bëje shabllon",
+  "whatTemplateFor": "Për çfarë shërben dhe kur do ta përdorte dikush?",
+  "templateMarkupNote": "Çështja mbart HTML-në e kësaj pjese, që të bëhet një shabllon që kushdo mund ta fusë. Lini jashtë çdo gjë private."
 }

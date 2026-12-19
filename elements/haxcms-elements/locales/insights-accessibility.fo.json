@@ -102,5 +102,10 @@
   "saveDescriptions": "Goym lýsingar",
   "noDescriptions": "Ongar livandi GIF-myndir ella langar lýsingar á hesum síðum.",
   "descMissing": "Manglar",
-  "descSet": "Ásett"
+  "descSet": "Ásett",
+  "wcag22Title": "WCAG 2.2 AA kanningar",
+  "wcagChecksHint": "Kanningar av goymdu síðunum og stillingunum á heimasíðuni",
+  "wcag22Caption": "WCAG 2.2 AA eydnukrøv",
+  "fileMissing": "Fíla vantar",
+  "fileMissingReason": "Myndafílan varð ikki funnin á hesi adressu. Legg hana upp í Fílur ella rætta adressuna á síðuni."
 }

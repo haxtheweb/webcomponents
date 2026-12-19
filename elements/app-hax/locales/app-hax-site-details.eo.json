@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ĉu vi certas, ke vi volas {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} sukcesis!",
-  "siteOperationFailed": "{siteName}: {operation} malsukcesis"
+  "siteOperationFailed": "{siteName}: {operation} malsukcesis",
+  "downloadPreparing": "Pretigado de {siteName} por elŝuto"
 }

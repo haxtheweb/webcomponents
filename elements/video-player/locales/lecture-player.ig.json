@@ -1,5 +1,10 @@
 {
   "missingTitle": "Aha efuola",
   "closeLecturePlayer": "Mechie ihe ọkpụkpọ nkuzi",
-  "openLecturePlayer": "Mepee ihe ọkpụkpọ nkuzi"
+  "openLecturePlayer": "Mepee ihe ọkpụkpọ nkuzi",
+  "smallVideoSize": "Obere nha vidiyo",
+  "normalVideoSize": "Nha vidiyo nkịtị",
+  "largeVideoSize": "Nnukwu nha vidiyo",
+  "previousSlide": "Slide gara aga",
+  "nextSlide": "Slide ọzọ"
 }

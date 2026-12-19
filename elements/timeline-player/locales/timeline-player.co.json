@@ -13,5 +13,7 @@
   "detail": "Dettagliu di a cronolugia",
   "eventOf": "Avvenimentu {n} di {total}",
   "noEvents": "Aghjunghjite una lista d'avvenimenti, ognunu cù una data in un elementu time è un titulu.",
-  "bce": "a.C."
+  "bce": "a.C.",
+  "enlargeImage": "Ingrandà l'imagine",
+  "close": "Chjode"
 }

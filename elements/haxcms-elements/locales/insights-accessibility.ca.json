@@ -102,5 +102,10 @@
   "saveDescriptions": "Desa les descripcions",
   "noDescriptions": "No hi ha GIF animats ni descripcions llargues en aquestes pàgines.",
   "descMissing": "Falta",
-  "descSet": "Definit"
+  "descSet": "Definit",
+  "wcag22Title": "Comprovacions WCAG 2.2 AA",
+  "wcagChecksHint": "Comprovacions de les pàgines desades i de la configuració del lloc",
+  "wcag22Caption": "Criteris d'èxit WCAG 2.2 AA",
+  "fileMissing": "Falta el fitxer",
+  "fileMissingReason": "No s'ha trobat el fitxer d'imatge en aquesta adreça. Pugeu-lo a Fitxers o corregiu l'adreça a la pàgina."
 }

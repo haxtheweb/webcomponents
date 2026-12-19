@@ -100,5 +100,6 @@
   "problemsCaption": "Diqqət tələb edən xarici keçidlər",
   "result": "Nəticə",
   "noProblems": "Yoxlanılan hər xarici keçid cavab verdi.",
-  "noOutsideToCheck": "Yoxlanılacaq xarici keçid yoxdur."
+  "noOutsideToCheck": "Yoxlanılacaq xarici keçid yoxdur.",
+  "linkFindingsHint": "Hər səhifədəki keçidlərdən və saytın səhifələrinin ünvanlarından"
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Začať zbalené",
         "description": "Ak je zbaliteľné, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
+      },
+      {
+        "property": "hashedAnswers",
+        "title": "Skryť odpovede na stránke",
+        "description": "Iba na precvičovanie. Každú odpoveď uloží ako hash, aby nebola v zdrojovom kóde stránky. Študenti môžu odpovede z malej množiny stále uhádnuť, preto to nikdy nepoužívajte na hodnotenú prácu. Uložené odpovede sa v editore zobrazujú ako bodky; zadaním novej odpovede ju nahradíte."
       }
     ]
   }

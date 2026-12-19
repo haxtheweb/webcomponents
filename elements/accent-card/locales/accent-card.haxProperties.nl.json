@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Afbeeldingsuitlijning",
         "description": "Horizontale uitlijning van afbeelding",
         "options": {
           "left": "links",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Verticale afbeeldingsuitlijning",
         "description": "Verticale uitlijning van afbeelding",
         "options": {
           "top": "boven",

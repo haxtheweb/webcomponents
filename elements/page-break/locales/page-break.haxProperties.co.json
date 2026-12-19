@@ -123,6 +123,11 @@
         "property": "parent",
         "title": "Parente",
         "description": "Percorsu di a pagina parente."
+      },
+      {
+        "property": "imageFraming",
+        "title": "Inquadratura di u banner",
+        "description": "Cumu u media si mette in u banner di u tema à ogni dimensione di screnu, in i temi chì u mostranu cum'è banner."
       }
     ],
     "developer": [
