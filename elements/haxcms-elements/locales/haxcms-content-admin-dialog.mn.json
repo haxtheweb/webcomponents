@@ -76,8 +76,6 @@
   "browseDocuments": "хайж олох",
   "cancel": "Цуцлах",
   "deleteChoose": "Устгах…",
-  "deleteManyConfirm": "Сонгосон {count} хуудсыг устгах уу? Үүнийг буцаах боломжгүй.",
-  "deleteOneConfirm": "“{title}”-г устгах уу? Үүнийг буцаах боломжгүй.",
   "deletedPages": "{count} хуудсыг устгалаа.",
   "deleting": "{count}-аас {done}-г устгаж байна…",
   "description": "Тайлбар",

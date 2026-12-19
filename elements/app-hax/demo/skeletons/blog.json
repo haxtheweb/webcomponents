@@ -8,7 +8,7 @@
     "type": "skeleton",
     "useCaseTitle": "Blog",
     "useCaseDescription": "A blog starter on the Clean One theme: posts, a journal, topic pages, about and contact, shown with a sample coffee blog.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-blog-thumb.jpg",
     "category": ["Website", "Blog"],
     "tags": ["blog", "journal", "writing"],
     "attributes": []
@@ -35,7 +35,7 @@
         "order": 0,
         "parent": null,
         "indent": 0,
-        "content": "<p data-text-align=\"center\" data-font-size=\"s\"><strong>Decoding the Bean.</strong></p><p data-text-align=\"center\">Exploring the science, the stories, and the perfect pours behind the world’s most popular fuel.</p><media-image source=\"https://prettybombcoffee.com/wp-content/uploads/2025/09/Best-Rated-Coffee-Beans.webp\" card citation=\"Freshly ground coffee beans\" alt=\"A pile of freshly roasted coffee beans\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Latest from the Journal</h2><ul><li><a href=\"the-journal/third-space\"><strong>Third Space:</strong></a> Why we build businesses in coffee shops</li><li><a href=\"the-journal/science-of-bloom\"><strong>Science of Bloom:</strong></a> Why your coffee needs to breathe</li><li><a href=\"the-journal/washed-vs-natural\"><strong>Washed vs. Natural:</strong></a> Finding your flavor identity</li></ul><p data-style-guide=\"calloutInfo\" data-accent=\"9\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\">New here? Start with <a href=\"coffee-compass\">The Coffee Compass</a> to find a bean that matches how you like your cup.</p>",
+        "content": "<p data-text-align=\"center\" data-font-size=\"s\"><strong>Decoding the Bean.</strong></p><p data-text-align=\"center\">Exploring the science, the stories, and the perfect pours behind the world’s most popular fuel.</p><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" card citation=\"Freshly ground coffee beans\" alt=\"Placeholder for a photo of freshly roasted coffee beans\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Latest from the Journal</h2><ul><li><a href=\"the-journal/third-space\"><strong>Third Space:</strong></a> Why we build businesses in coffee shops</li><li><a href=\"the-journal/science-of-bloom\"><strong>Science of Bloom:</strong></a> Why your coffee needs to breathe</li><li><a href=\"the-journal/washed-vs-natural\"><strong>Washed vs. Natural:</strong></a> Finding your flavor identity</li></ul><p data-style-guide=\"calloutInfo\" data-accent=\"9\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\">New here? Start with <a href=\"coffee-compass\">The Coffee Compass</a> to find a bean that matches how you like your cup.</p>",
         "metadata": {
           "published": true,
           "hideInMenu": false,

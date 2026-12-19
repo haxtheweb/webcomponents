@@ -100,3 +100,35 @@ describe("a11y-tabs DDD tab row", () => {
     expect(getComputedStyle(btn).borderLeftWidth).to.equal("3px");
   });
 });
+
+describe("a11y-tabs color scheme", () => {
+  // DDD sets the scheme on the page; the tabs inherit it instead of
+  // following the system, so a light site on a dark system stays light
+  const inScheme = (scheme) =>
+    fixture(html`
+      <div style="color-scheme: ${scheme}">
+        <a11y-tabs active-tab="one">
+          <a11y-tab id="one" label="One">1</a11y-tab>
+          <a11y-tab id="two" label="Two">2</a11y-tab>
+        </a11y-tabs>
+      </div>
+    `);
+
+  it("inherits only light from the page", async () => {
+    const el = (await inScheme("only light")).querySelector("a11y-tabs");
+    await el.updateComplete;
+    expect(getComputedStyle(el).colorScheme).to.equal("light only");
+    const label = el.shadowRoot.querySelector("#two-button .label");
+    // slateGray, the light unselected ink
+    expect(getComputedStyle(label).color).to.equal("rgb(49, 77, 100)");
+  });
+
+  it("inherits only dark from the page", async () => {
+    const el = (await inScheme("only dark")).querySelector("a11y-tabs");
+    await el.updateComplete;
+    expect(getComputedStyle(el).colorScheme).to.equal("dark only");
+    const label = el.shadowRoot.querySelector("#two-button .label");
+    // limestoneLight, the dark unselected ink
+    expect(getComputedStyle(label).color).to.equal("rgb(228, 229, 231)");
+  });
+});

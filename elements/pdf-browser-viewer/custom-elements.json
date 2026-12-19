@@ -13,6 +13,12 @@
           "members": [
             {
               "kind": "field",
+              "name": "_safeFileHref",
+              "description": "The file as a link target. security (JS-URL): javascript: and other\nscript schemes never reach an href; a PDF data url stays downloadable.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "_fileName",
               "description": "File name shown as the title when there is no heading; blob and data\nurls have no meaningful name so they get none",
               "readonly": true

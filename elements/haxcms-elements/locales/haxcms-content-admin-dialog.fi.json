@@ -76,8 +76,6 @@
   "browseDocuments": "selaa",
   "cancel": "Peruuta",
   "deleteChoose": "Poista…",
-  "deleteManyConfirm": "Poistetaanko {count} valittua sivua? Tätä ei voi kumota.",
-  "deleteOneConfirm": "Poistetaanko ”{title}”? Tätä ei voi kumota.",
   "deletedPages": "Poistettiin {count} sivua.",
   "deleting": "Poistetaan {done}/{count}…",
   "description": "Kuvaus",

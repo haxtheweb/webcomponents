@@ -474,7 +474,6 @@
   "keepTemplateIn": "Mālama ma loko o",
   "saveTemplate": "Mālama i ke anakuhi",
   "savingTemplate": "Ke mālama nei",
-  "templateSaved": "Ua mālama ʻia ʻo {title} i {where}",
   "templateSaveFailed": "ʻAʻole hiki ke mālama i ke anakuhi: {message}",
   "templateEmpty": "ʻAʻohe mea e mālama ai i kēia manawa",
   "loadingPreview": "Ke hoʻouka nei i ka nānā mua",

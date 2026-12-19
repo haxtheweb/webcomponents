@@ -8,7 +8,6 @@
   "deleteDisabled": "Бұл сайтта жою өшірілген",
   "unableToDeleteMissingId": "Бетті жою мүмкін емес: бет ID жоқ",
   "deleteItemEndpointUnavailable": "Элементті жою endpoint-і қолжетімсіз.",
-  "revisionRestored": "Нұсқа жаңа commit ретінде қалпына келтірілді.",
   "unableToSaveMissingSite": "Бетті сақтау мүмкін емес: сайт контексі жоқ",
   "pageSaveEndpointUnavailable": "Бетті сақтау endpoint-і қолжетімсіз.",
   "outlineOperationsDisabled": "Бұл сайтта құрылым әрекеттері өшірілген",

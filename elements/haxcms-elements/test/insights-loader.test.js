@@ -270,6 +270,11 @@ describe("insights-loader: loadInsights", () => {
     });
     const got = JSON.parse(JSON.stringify(results));
     delete got.engine;
+    // the page check the site card counts, for the report's footer
+    // (haxtheweb/issues#3542 G1)
+    expect(got.pageCheck).to.include({ pages: 18, scope: "site" });
+    expect(got.pageCheck.fix).to.be.a("number");
+    delete got.pageCheck;
     expect(got).to.deep.equal(JSON.parse(JSON.stringify(expected)));
     const phases = progress
       .map((p) => p.phase)
@@ -321,6 +326,29 @@ describe("insights-loader: loadInsights", () => {
     expect(fetches).to.deep.equal([0, 1, 2, 3, 4, 5]);
     // no-JS page is the first visible page in the branch
     expect(f.calls.public.map((c) => c.url)).to.include(`${BASE_URL}lesson-1`);
+  });
+
+  it("reads the page with the editor's sign-in when the site is behind one", async () => {
+    const f = fakeFetchers();
+    const seen = [];
+    const results = await loadInsights({
+      manifest: site.manifest,
+      spec,
+      baseUrl: BASE_URL,
+      fetchImpl: f.apiFetch,
+      // a signed-out visitor is refused; the editor's own request is not
+      publicFetch: async (url, init) => {
+        seen.push(init.credentials);
+        return init.credentials === "omit"
+          ? response(401, "")
+          : f.publicFetch(url, init);
+      },
+      now: NOW,
+      mode: "main",
+    });
+    const noJs = results.metadata.checks.find((c) => c.code === "noJs");
+    expect(noJs.state).to.not.equal("notChecked");
+    expect(seen).to.include("same-origin");
   });
 
   it("carries on when public files are missing", async () => {

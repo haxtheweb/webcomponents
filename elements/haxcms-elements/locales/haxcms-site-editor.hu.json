@@ -8,7 +8,6 @@
   "deleteDisabled": "A törlés le van tiltva ezen a webhelyen",
   "unableToDeleteMissingId": "Nem sikerült törölni az oldalt: hiányzik az oldalazonosító",
   "deleteItemEndpointUnavailable": "Az elemtörlési végpont nem érhető el.",
-  "revisionRestored": "Változat visszaállítva új commitként.",
   "unableToSaveMissingSite": "Nem sikerült menteni az oldalt: hiányzik a webhelykontextus",
   "pageSaveEndpointUnavailable": "Az oldalmentési végpont nem érhető el.",
   "outlineOperationsDisabled": "A vázlatműveletek le vannak tiltva ezen a webhelyen",

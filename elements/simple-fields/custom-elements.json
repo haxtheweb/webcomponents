@@ -1461,6 +1461,19 @@
             },
             {
               "kind": "method",
+              "name": "_verticalBounds",
+              "parameters": [
+                {
+                  "name": "anchorElement"
+                },
+                {
+                  "name": "viewportHeight"
+                }
+              ],
+              "description": "The top and bottom an anchored menu has to stay between: the viewport,\nor with boundary=\"scroll-parent\" the part of the trigger's nearest\nscrolling ancestor (across shadow roots) that is on screen"
+            },
+            {
+              "kind": "method",
               "name": "_isFocusableMenuNode",
               "parameters": [
                 {
@@ -1559,6 +1572,30 @@
             },
             {
               "kind": "method",
+              "name": "_menuTriggerAt",
+              "parameters": [
+                {
+                  "name": "x",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "y",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "The menu trigger (an element that opens a popup) under a point once\nthis menu's backdrop is gone, through open shadow roots; null when the\npoint is on anything else.",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "_pointOnAnchor",
               "parameters": [
                 {
@@ -1635,6 +1672,17 @@
               "description": "Offset from anchor element (in pixels)",
               "default": "4",
               "attribute": "offset"
+            },
+            {
+              "kind": "field",
+              "name": "boundary",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where an anchored menu has to fit: \"viewport\" (default) or\n\"scroll-parent\", the trigger's nearest scrolling area, so a menu in\na dialog's scrolling body never covers that dialog's header",
+              "default": "\"viewport\"",
+              "attribute": "boundary"
             },
             {
               "kind": "field",
@@ -1765,6 +1813,15 @@
               "description": "Offset from anchor element (in pixels)",
               "default": "4",
               "fieldName": "offset"
+            },
+            {
+              "name": "boundary",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where an anchored menu has to fit: \"viewport\" (default) or\n\"scroll-parent\", the trigger's nearest scrolling area, so a menu in\na dialog's scrolling body never covers that dialog's header",
+              "default": "\"viewport\"",
+              "fieldName": "boundary"
             },
             {
               "name": "keyboard",
@@ -17218,6 +17275,19 @@
                   "name": "e"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "addTag",
+              "parameters": [
+                {
+                  "name": "tag",
+                  "type": {
+                    "text": "object"
+                  }
+                }
+              ],
+              "description": "Add a tag ({ term, color, ... }) to the list, replacing one with the\nsame term. Dropping a dragged tag and placing a picked one (click or\nkeyboard, WCAG 2.5.7) both come through here."
             },
             {
               "kind": "method",

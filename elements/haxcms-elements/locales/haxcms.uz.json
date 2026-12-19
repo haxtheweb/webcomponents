@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Saqlanmagan oʻzgarishlar bekor qilinsinmi?",
   "thisPage": "Bu sahifa",
-  "deletePageConfirmMessage": "\"{title}\" tuzilmadan olib tashlanadi, lekin uning tarkibi fayl tizimida qoladi.",
-  "permanentlyDeleteThisPage": "Bu sahifa butunlay oʻchirilsinmi?",
   "enterTitleForDuplicatedPage": "Nusxa sahifa sarlavhasini kiriting:",
   "titleCopy": "{title} (nusxa)",
   "importLabel": "Import",

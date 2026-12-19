@@ -19,9 +19,7 @@
   "neverSaved": "Never saved",
   "noUpdatedDate": "no updated date",
   "timeline": "Timeline",
-  "timelineHint": "From created and updated dates in site.json",
   "today": "Today",
-  "noEvents": "No dated events in site.json yet",
   "ageTitle": "Time since each page was saved",
   "pagesCount": "{n} pages",
   "pagesCountOne": "1 page",
@@ -82,8 +80,12 @@
   "historyFailedOne": "History for 1 page could not be read.",
   "viewRevisions": "View revisions",
   "viewRevisionsOf": "View revisions of {title}",
+  "pageHistory": "Page history",
+  "pageHistoryOf": "Page history: {title}",
   "morePages": "+{n} more",
   "remindersTitle": "Reminders",
   "remindersText": "Reminders for pages not touched in {days} days.",
-  "remindersTextYear": "Reminders for pages not touched in a year."
+  "remindersTextYear": "Reminders for pages not touched in a year.",
+  "timelineDatesHint": "From when each page was made and last changed",
+  "noDatedChanges": "No dated changes yet"
 }

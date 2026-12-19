@@ -8,7 +8,6 @@
   "deleteDisabled": "Radering är inaktiverad för den här webbplatsen",
   "unableToDeleteMissingId": "Det gick inte att radera sidan: sid-ID saknas",
   "deleteItemEndpointUnavailable": "Slutpunkten för att radera objekt är inte tillgänglig.",
-  "revisionRestored": "Versionen återställdes som en ny commit.",
   "unableToSaveMissingSite": "Det gick inte att spara sidan: webbplatskontext saknas",
   "pageSaveEndpointUnavailable": "Slutpunkten för att spara sidor är inte tillgänglig.",
   "outlineOperationsDisabled": "Strukturåtgärder är inaktiverade för den här webbplatsen",

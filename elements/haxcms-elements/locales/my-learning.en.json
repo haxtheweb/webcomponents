@@ -109,7 +109,7 @@
   "attemptN": "attempt {count}",
   "untitled": "untitled",
   "preferencesHeading": "Preferences on this device",
-  "colorScheme": "Colour scheme",
+  "colorScheme": "Color scheme",
   "dark": "Dark",
   "light": "Light",
   "systemDefault": "System default",
@@ -118,13 +118,12 @@
   "off": "Off",
   "soundEffects": "Sound effects",
   "lastVisitLabel": "Last visit",
-  "savedOnDevice": "Saved on this device only. Your instructor can't see it unless your course connects a learning record store.",
   "confirmTitle": "Clear your learning data?",
   "confirmText": "This removes progress, answers and activity saved in this browser. It cannot be undone.",
   "clearThisSite": "Clear this site",
   "clearThisSiteDetail": "Only {site}",
   "clearDevice": "Clear everything on this device",
-  "clearDeviceDetail": "Every site, plus every setting on this browser, such as colour scheme and audio description",
+  "clearDeviceDetail": "Every site, plus every setting on this browser, such as color scheme and audio description",
   "changeInMySettings": "Change or clear these in My Settings.",
   "cancel": "Cancel",
   "clearedSite": "Your learning data for {site} was cleared.",
@@ -146,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Fit the whole map",
   "zoomIn": "Zoom in",
-  "zoomOut": "Zoom out"
+  "zoomOut": "Zoom out",
+  "savedOnThisDeviceOnly": "Saved on this device only. Nobody else can see it unless this site sends it to a learning record store."
 }

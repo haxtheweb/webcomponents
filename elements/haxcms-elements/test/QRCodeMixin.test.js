@@ -39,11 +39,17 @@ describe("QRCodeMixin", () => {
     );
     const btn = el.shadowRoot.querySelector("#qrcodebtn");
     expect(btn.getAttribute("part")).to.equal("qr-code-btn");
-    expect(btn.getAttribute("label")).to.equal("QR code for Current page");
+    expect(btn.getAttribute("label")).to.equal(
+      "Share this page with a QR code",
+    );
     expect(el.t.currentPage).to.equal("Current page");
     expect(el.showQRCode).to.equal(false);
     expect(panelOf(el).getAttribute("popover")).to.equal("auto");
     expect(isOpen(el)).to.equal(false);
+    // the tooltip sits below the button whichever way the panel grows, so
+    // it never covers the toolbar button beside it
+    const tip = el.shadowRoot.querySelector('simple-tooltip[for="qrcodebtn"]');
+    expect(tip.getAttribute("position")).to.equal("bottom");
   });
 
   it("opens a labelled panel with the code and the page title link", async () => {

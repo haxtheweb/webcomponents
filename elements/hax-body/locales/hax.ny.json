@@ -474,7 +474,6 @@
   "keepTemplateIn": "Sungani mu",
   "saveTemplate": "Sungani chitsanzo",
   "savingTemplate": "Ikusunga",
-  "templateSaved": "{title} yasungidwa mu {where}",
   "templateSaveFailed": "Sitinathe kusunga chitsanzo: {message}",
   "templateEmpty": "Palibe chosunga pakadali pano",
   "loadingPreview": "Ikutsegula chiwonetsero",

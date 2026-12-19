@@ -315,6 +315,13 @@ describe("LinkCardTheme behavior", () => {
       }),
     ).to.equal("https://trim.me");
     expect(element._resolveItemHref({ slug: " /slug " })).to.equal("/slug");
+    // a script link URL is never a link; the page's own address is used
+    expect(
+      element._resolveItemHref({
+        slug: "safe",
+        metadata: { linkUrl: " javascript:alert(1)" },
+      }),
+    ).to.equal("safe");
     expect(element._resolveItemHref({ location: "pages/index.html" })).to.equal(
       "pages/index.html",
     );

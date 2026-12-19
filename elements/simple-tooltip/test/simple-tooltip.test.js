@@ -1,4 +1,5 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { resetMouse, sendKeys, sendMouse } from "@web/test-runner-commands";
 
 import "../simple-tooltip.js";
 
@@ -213,6 +214,27 @@ describe("simple-tooltip positioning", () => {
     await tip.updateComplete;
     tip.show();
     expect(tip.style.top).to.not.equal("");
+  });
+
+  it("places an unknown position (auto) below its target, not over it", async () => {
+    const container = await fixture(html`
+      <div style="position: relative; width: 300px; height: 300px;">
+        <button
+          id="pos-auto"
+          style="position: absolute; top: 100px; left: 50px; width: 100px; height: 30px;"
+        >
+          B
+        </button>
+        <simple-tooltip for="pos-auto" position="auto">tip</simple-tooltip>
+      </div>
+    `);
+    const tip = container.querySelector("simple-tooltip");
+    const btn = container.querySelector("button");
+    await tip.updateComplete;
+    tip.show();
+    const tipRect = tip.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    expect(tipRect.top).to.be.at.least(btnRect.bottom);
   });
 
   it("positions left when position=left", async () => {
@@ -463,8 +485,7 @@ describe("simple-tooltip event wiring", () => {
     btn.dispatchEvent(new Event("mouseleave"));
     // a short grace period lets the pointer reach the tooltip (1.4.13)
     expect(tip._showing).to.be.true;
-    await new Promise((r) => setTimeout(r, 200));
-    expect(tip._showing).to.be.false;
+    await waitUntil(() => !tip._showing, "tooltip closes after the grace");
   });
 
   it("stays open while the pointer is over the tooltip itself", async () => {
@@ -480,12 +501,12 @@ describe("simple-tooltip event wiring", () => {
     btn.dispatchEvent(new Event("mouseenter"));
     btn.dispatchEvent(new Event("mouseleave"));
     tip.dispatchEvent(new Event("mouseenter"));
-    await new Promise((r) => setTimeout(r, 200));
+    // longer than the grace period: still open while hovered
+    await new Promise((r) => setTimeout(r, 400));
     expect(tip._showing).to.be.true;
     expect(tip.hasAttribute("data-showing")).to.be.true;
     tip.dispatchEvent(new Event("mouseleave"));
-    await new Promise((r) => setTimeout(r, 200));
-    expect(tip._showing).to.be.false;
+    await waitUntil(() => !tip._showing, "tooltip closes after leaving it");
   });
 
   it("shows on target focus and hides on blur", async () => {
@@ -498,10 +519,42 @@ describe("simple-tooltip event wiring", () => {
     const tip = container.querySelector("simple-tooltip");
     const btn = container.querySelector("#ew-focus");
     await tip.updateComplete;
-    btn.dispatchEvent(new Event("focus"));
+    // keyboard focus (:focus-visible) shows it
+    await sendKeys({ press: "Tab" });
+    btn.focus();
+    expect(btn.matches(":focus-visible")).to.be.true;
     expect(tip._showing).to.be.true;
-    btn.dispatchEvent(new Event("blur"));
+    btn.blur();
     expect(tip._showing).to.be.false;
+  });
+
+  // haxtheweb/issues#3542 E3: a dialog closed with a click puts focus back
+  // on the button that opened it; the tip must not come up and stay
+  it("does not show for focus put back after a click", async () => {
+    const container = await fixture(html`
+      <div>
+        <button id="ew-click">B</button>
+        <simple-tooltip for="ew-click">tip</simple-tooltip>
+        <button id="ew-close" style="width:80px;height:30px">Close</button>
+      </div>
+    `);
+    const tip = container.querySelector("simple-tooltip");
+    const btn = container.querySelector("#ew-click");
+    const close = container.querySelector("#ew-close");
+    await tip.updateComplete;
+    // the dialog's Close, pressed with the mouse
+    const r = close.getBoundingClientRect();
+    await sendMouse({
+      type: "click",
+      position: [Math.round(r.left + 40), Math.round(r.top + 15)],
+    });
+    expect(close.matches(":focus")).to.be.true;
+    // and focus goes back to the button that opened it
+    btn.focus();
+    expect(btn.matches(":focus-visible")).to.be.false;
+    expect(tip._showing).to.not.equal(true);
+    btn.blur();
+    await resetMouse();
   });
 });
 

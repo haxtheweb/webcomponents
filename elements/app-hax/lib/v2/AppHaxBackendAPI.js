@@ -156,6 +156,14 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     operationId: "saveLocalizationSettingsPatch",
     method: "PATCH",
   },
+  getPerformanceSettings: {
+    operationId: "getPerformanceSettings",
+    method: "GET",
+  },
+  savePerformanceSettings: {
+    operationId: "savePerformanceSettingsPatch",
+    method: "PATCH",
+  },
   systemBlocksList: {
     operationId: "systemBlocksGet",
     method: "GET",
@@ -227,6 +235,12 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     // operation) never set it, so supportsCall() below must also confirm
     // this signal is present before advertising the call as available.
     requiresAppSettingsFlag: "haxiamAddUserAccess",
+  },
+  // who can open a site: same HAXiam-only rule as haxiamAddUserAccess
+  haxiamListUserAccess: {
+    operationId: "haxiamListUserAccess",
+    method: "POST",
+    requiresAppSettingsFlag: "haxiamListUserAccess",
   },
   // Where a new site goes (haxtheweb/issues#3422): the Waypoints this
   // person, install and Kit allow, and the supplier jobs that set them up.
@@ -1143,8 +1157,11 @@ export class AppHaxBackendAPI extends LitElement {
     // after a reload the token lives only in memory, so there is none until
     // the startup connection test restores it from the refresh cookie. Wait
     // for that instead of sending the call without a token to collect a 401
-    // and a second refresh (haxtheweb/issues#3508)
-    if (!this._hasValidJWT(this.jwt) && this.__connectionTestPending) {
+    // and a second refresh (haxtheweb/issues#3508). A page can also start
+    // with a token the server no longer takes (one written into the page,
+    // or kept from before the session ended): the connection test answers
+    // with the current one, so calls made while it is out wait for it too
+    if (this.__connectionTestPending && call !== "connectionTest") {
       try {
         await this.__connectionTestPending;
       } catch {
@@ -1375,6 +1392,24 @@ export class AppHaxBackendAPI extends LitElement {
         files: useTrustedSkeleton ? null : itemFiles,
       },
     };
+    // a HAXcms site import: its own theme's code, site config, lineage and
+    // title (createSite reads them only for structure "import")
+    const importBuild = toJS(store.importBuild);
+    if (
+      site &&
+      site.structure === "import" &&
+      importBuild &&
+      typeof importBuild === "object"
+    ) {
+      ["siteFiles", "config", "lineage"].forEach((key) => {
+        if (importBuild[key]) {
+          buildData.build[key] = importBuild[key];
+        }
+      });
+      if (typeof importBuild.title === "string" && importBuild.title !== "") {
+        buildData.site.title = importBuild.title;
+      }
+    }
     const normalizedLicense = this._normalizeSiteLicense(site.license);
     if (normalizedLicense) {
       buildData.site.license = normalizedLicense;

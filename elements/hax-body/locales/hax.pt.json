@@ -474,7 +474,6 @@
   "keepTemplateIn": "Guardar em",
   "saveTemplate": "Salvar modelo",
   "savingTemplate": "Salvando",
-  "templateSaved": "{title} salvo em {where}",
   "templateSaveFailed": "Não foi possível salvar o modelo: {message}",
   "templateEmpty": "Ainda não há nada para salvar",
   "loadingPreview": "Carregando pré-visualização",

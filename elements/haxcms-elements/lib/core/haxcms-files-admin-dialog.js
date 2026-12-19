@@ -184,6 +184,14 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       imageTransformedSepia: "Image transformed to sepia",
       imageTransformedBlackAndWhite: "Image transformed to black and white",
       scaledTo: "Scaled to {size}",
+      uploadTypesAccepted: "This site accepts: {types}.",
+      uploadTypesSetting:
+        "Accepted file types are set in System Settings, Media, Accepted file formats.",
+      scaleSkippedOne:
+        "Nothing was scaled: the image is already {size} or smaller",
+      scaleSkippedMany:
+        "Nothing was scaled: {count} images are already {size} or smaller",
+      scaleSkippedSome: "{count} already {size} or smaller, left as they were",
       compressedLevel: "Compressed ({level})",
       fileDuplicated: "File duplicated",
       processingProgress: "Processing {current} of {total}…",
@@ -211,6 +219,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       deleteConfirm: "Delete {label}? This cannot be undone.",
       deleteFilesTitle: "Delete files",
       renameFilesTitle: "Rename files",
+      renameFileTitle: "Rename file",
       replaceOriginalsTitle: "Replace original files",
       newName: "New name",
       deleteAction: "Delete",
@@ -863,6 +872,14 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         .compact-bar {
           gap: var(--hax-ui-gap-md);
           padding-bottom: var(--hax-ui-gap-md);
+        }
+        /* the selects sit on the same line as the search and the
+           select-all: simple-fields' own bottom margin lifted them above
+           it at mid widths (haxtheweb/issues#3546) */
+        .bar simple-fields-field {
+          --simple-fields-margin: 0;
+          --simple-fields-margin-small: 0;
+          margin: 0;
         }
         .compact-bar .grow {
           flex: 1 1 160px;
@@ -1697,7 +1714,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     if (!this._canList) return;
     this.__listedSite = this.siteName;
     const cacheBustToken = this._nextCacheBustToken();
-    this.cacheBustToken = cacheBustToken;
+    // the new token goes on with the new rows, not before: the old rows
+    // drawn again with it asked for thumbnails of files just renamed or
+    // deleted (404s; haxtheweb/issues#3542 F4)
     this.loading = true;
     this.errorMessage = "";
     try {
@@ -1743,9 +1762,20 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         this.pageTotal = 0;
         return;
       }
+      // what the store takes: an upload over the size is refused before
+      // it is sent (the backends send this with the list)
+      HAXStore.setUploadLimits(this._readUploadLimits(response));
       this.pageTotal = this._readPageTotal(response);
+      this.cacheBustToken = cacheBustToken;
       this.rows = this._normPayload(response);
-      this.selectedRows = new Set();
+      // an action reloads the list: the files still in it stay selected
+      // (a file keeps its id through rotate, scale and rename), so a run
+      // of actions on the same files needs no reselecting
+      // (haxtheweb/issues#3546)
+      const listed = new Set(this.rows.map((r) => this._rowKey(r)));
+      this.selectedRows = new Set(
+        [...this.selectedRows].filter((key) => listed.has(key)),
+      );
     } catch {
       this.errorMessage = this.t.unableToLoadFiles;
       this.rows = [];
@@ -1796,6 +1826,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
 
   /** section contract: Browse opens the upload field's picker */
   browseFiles() {
+    this.errorMessage = "";
     this._browseToUpload();
   }
 
@@ -1816,6 +1847,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     if (!this._canUpload || this.busy || !detail) {
       return;
     }
+    // a new upload: the last one's refusal no longer applies
+    // (haxtheweb/issues#3542 F2)
+    this.errorMessage = "";
     const field = this._uploader();
     const queue =
       field && field.shadowRoot
@@ -1836,6 +1870,52 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
 
   _onUploadEnd() {
     this._uploading = Math.max(0, this._uploading - 1);
+  }
+
+  /** uploadLimits from a list response, wherever the envelope keeps it */
+  _readUploadLimits(response) {
+    const data = response && response.data ? response.data : null;
+    if (data && data.uploadLimits) {
+      return data.uploadLimits;
+    }
+    if (data && data.data && data.data.uploadLimits) {
+      return data.data.uploadLimits;
+    }
+    return null;
+  }
+
+  /** an upload that goes ahead clears the last one's failure */
+  _onUploadGoing() {
+    this.errorMessage = "";
+  }
+
+  /** a refused upload says which file and why in the status line */
+  _onUploadFailed(e) {
+    const message = e && e.detail ? e.detail.message : "";
+    if (message) {
+      this.errorMessage = this._withUploadTypeHint(message);
+    }
+  }
+
+  /**
+   * A file type the site turns away: say which types it takes (when the
+   * backend lists them with the file list) and where that is set
+   * (haxtheweb/issues#3542 F2).
+   */
+  _withUploadTypeHint(message) {
+    if (!/file type not allowed/i.test(message)) {
+      return message;
+    }
+    const limits = HAXStore && HAXStore.uploadLimits;
+    const types =
+      limits && Array.isArray(limits.acceptedExtensions)
+        ? limits.acceptedExtensions
+        : [];
+    const accepted = types.length
+      ? ` ${this.t.uploadTypesAccepted.replace("{types}", () => types.join(", "))}`
+      : "";
+    const end = /[.!?]$/.test(message.trim()) ? "" : ".";
+    return `${message.trim()}${end}${accepted} ${this.t.uploadTypesSetting}`;
   }
 
   _onHaxUploadValueChanged(e) {
@@ -2180,6 +2260,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         if (!silent) this._msg(this.errorMessage, true);
         return { ok: false, message: this.errorMessage };
       }
+      // a deleted file leaves the selection now, not when the list next
+      // says so; the files an action changed stay selected
+      if (op === "delete" && this.selectedRows.has(this._rowKey(row))) {
+        const next = new Set(this.selectedRows);
+        next.delete(this._rowKey(row));
+        this.selectedRows = next;
+      }
       let message = this.t.fileOperationComplete;
       if (op === "delete") message = this.t.fileDeleted;
       else if (op === "rename") message = this.t.fileRenamed;
@@ -2189,16 +2276,31 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       else if (op === "black-and-white")
         message = this.t.imageTransformedBlackAndWhite;
       else if (op === "scale" && options && options.size)
-        message = this.t.scaledTo.replace("{size}", () => options.size);
+        message = this.t.scaledTo.replace("{size}", () =>
+          this._scaleLabel(options.size),
+        );
       else if (op === "compress" && options && options.level)
         message = this.t.compressedLevel.replace(
           "{level}",
           () => options.level,
         );
       else if (op === "duplicate") message = this.t.fileDuplicated;
+      // an image already no larger than the size is left as it was; the
+      // backend says so (scaled 0, skipped 1), and so does the message
+      // (haxtheweb/issues#3542 F3)
+      const skipped =
+        op === "scale" &&
+        d &&
+        d.data &&
+        (d.data.skipped > 0 || d.data.scaled === 0);
+      if (skipped) {
+        message = this.t.scaleSkippedOne.replace("{size}", () =>
+          this._scaleLabel(options.size),
+        );
+      }
       if (!silent) this._msg(message);
       if (!skipRefresh) await this.refreshFiles();
-      return { ok: true, message };
+      return { ok: true, message, skipped: !!skipped };
     } catch {
       this.errorMessage = this.t.fileOperationFailed;
       if (!silent) this._msg(this.errorMessage, true);
@@ -2226,6 +2328,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     this.errorMessage = "";
     let okCount = 0;
     let failCount = 0;
+    let skipCount = 0;
     let lastError = "";
     try {
       for (let idx = 0; idx < rows.length; idx++) {
@@ -2238,7 +2341,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           );
         }
         const result = await opFn(row, idx);
-        if (result && result.ok) {
+        if (result && result.ok && result.skipped) {
+          // nothing to do for this one (an image already small enough)
+          skipCount++;
+        } else if (result && result.ok) {
           okCount++;
           if (
             refreshMedia &&
@@ -2257,12 +2363,21 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         }
       }
       await this.refreshFiles();
-      if (failCount === 0) {
-        this._msg(
-          (okCount === 1 ? this.t.bulkSummaryFile : this.t.bulkSummaryFiles)
-            .replace("{verb}", () => summaryVerb)
-            .replace("{count}", () => okCount),
-        );
+      const skippedText =
+        skipCount && typeof opts.skipped === "function"
+          ? opts.skipped(skipCount, okCount + failCount === 0)
+          : "";
+      if (failCount === 0 && okCount === 0 && skippedText) {
+        // nothing changed: say so, never "Scaled: 1 file"
+        // (haxtheweb/issues#3542 F3)
+        this._msg(skippedText);
+      } else if (failCount === 0) {
+        const summary = (
+          okCount === 1 ? this.t.bulkSummaryFile : this.t.bulkSummaryFiles
+        )
+          .replace("{verb}", () => summaryVerb)
+          .replace("{count}", () => okCount);
+        this._msg(skippedText ? `${summary}. ${skippedText}` : summary);
       } else if (okCount === 0) {
         this.errorMessage =
           lastError || this.t.bulkFailed.replace("{verb}", () => summaryVerb);
@@ -2309,6 +2424,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       danger: true,
     });
   }
+  /** a scale preset as people read it: "150px", not "xs" */
+  _scaleLabel(size) {
+    return SCALE_PRESETS[size] ? SCALE_PRESETS[size].label : String(size || "");
+  }
   async _onBulkScale(rows, size) {
     const normalizedSize = typeof size === "string" ? size.trim() : "";
     if (!normalizedSize || !SCALE_PRESETS[normalizedSize]) return;
@@ -2330,8 +2449,19 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           silent: true,
           skipRefresh: true,
         }),
-      this.t.scaledTo.replace("{size}", () => normalizedSize),
-      { refreshMedia: true },
+      this.t.scaledTo.replace("{size}", () => this._scaleLabel(normalizedSize)),
+      {
+        refreshMedia: true,
+        skipped: (count, all) =>
+          (all
+            ? count === 1
+              ? this.t.scaleSkippedOne
+              : this.t.scaleSkippedMany
+            : this.t.scaleSkippedSome
+          )
+            .replace("{count}", () => count)
+            .replace("{size}", () => this._scaleLabel(normalizedSize)),
+      },
     );
   }
   async _onBulkRotate(rows) {
@@ -2426,7 +2556,8 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         ? this._nameWithoutExt(rows[0].name || rows[0].path)
         : "";
     const requestedName = await adminPrompt({
-      title: this.t.renameFilesTitle,
+      title:
+        rows.length === 1 ? this.t.renameFileTitle : this.t.renameFilesTitle,
       message:
         rows.length === 1
           ? this.t.renamePromptSingle
@@ -2695,9 +2826,17 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   /** a preview that fails to load shows the file-type icon instead */
+  /**
+   * A thumbnail that failed to load is remembered by its address, not the
+   * file: a rename or rotate gives the file a new address (or cache-buster)
+   * that gets its own try, instead of a generic icon from then on.
+   */
+  _thumbKey(r) {
+    return r && r.publicUrl ? `${r.publicUrl}|${r.updated || ""}` : "";
+  }
   _onThumbError(r) {
     const next = new Set(this._brokenThumbs);
-    next.add(this._rowKey(r));
+    next.add(this._thumbKey(r));
     this._brokenThumbs = next;
   }
 
@@ -2728,7 +2867,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         const key = this._rowKey(r);
         const selected = this._isRowSelected(r);
         const thumb =
-          this._isImg(r) && r.publicUrl && !this._brokenThumbs.has(key);
+          this._isImg(r) &&
+          r.publicUrl &&
+          !this._brokenThumbs.has(this._thumbKey(r));
         const when = r.updated || r.dateCreated;
         const openLabel = this.t.openFile.replace("{name}", () => r.name);
         return html`<li
@@ -2846,24 +2987,21 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             @keydown="${(e) => this._onFilterKeydown(e, "filterNameContains")}"
           />
         </label>
-        <label class="field hax-ui-tool-field">
-          <span class="hax-ui-sr-only">${this.t.type}</span>
-          <select
-            name="filter-type"
-            ?disabled="${filtersDisabled}"
-            @change="${(e) => this._setFilterType(e.target.value)}"
-          >
-            ${typeItems.map(
-              (item) =>
-                html`<option
-                  value="${item.value}"
-                  ?selected="${this.filterType === item.value}"
-                >
-                  ${item.text}
-                </option>`,
-            )}
-          </select>
-        </label>
+        <simple-fields-field
+          class="hax-ui-simple-field compact"
+          name="filter-type"
+          type="select"
+          label="${this.t.type}"
+          .value="${this.filterType}"
+          .itemsList="${typeItems}"
+          ?disabled="${filtersDisabled}"
+          @value-changed="${(e) => {
+            const value = e.detail ? e.detail.value : null;
+            if (typeof value === "string" && value !== this.filterType) {
+              this._setFilterType(value);
+            }
+          }}"
+        ></simple-fields-field>
         <div class="row2">
           <label class="selall">
             <input
@@ -2878,25 +3016,23 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             />
             ${this.t.selectAll}
           </label>
-          <label class="field hax-ui-tool-field">
-            <span class="hax-ui-sr-only">${this.t.sortBy}</span>
-            <select
-              name="sort"
-              @change="${(e) => {
-                this._sort = e.target.value;
-              }}"
-            >
-              ${SORT_OPTIONS.map(
-                ([value, key]) =>
-                  html`<option
-                    value="${value}"
-                    ?selected="${this._sort === value}"
-                  >
-                    ${this.t[key]}
-                  </option>`,
-              )}
-            </select>
-          </label>
+          <simple-fields-field
+            class="hax-ui-simple-field compact"
+            name="sort"
+            type="select"
+            label="${this.t.sortBy}"
+            .value="${this._sort}"
+            .itemsList="${SORT_OPTIONS.map(([value, key]) => ({
+              value: value,
+              text: this.t[key],
+            }))}"
+            @value-changed="${(e) => {
+              const value = e.detail ? e.detail.value : null;
+              if (typeof value === "string" && value) {
+                this._sort = value;
+              }
+            }}"
+          ></simple-fields-field>
           <span class="sum"
             >${(this.pageTotal === 1
               ? this.t.fileCount
@@ -3093,8 +3229,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   _renderThumb(r, big) {
-    const key = this._rowKey(r);
-    const thumb = this._isImg(r) && r.publicUrl && !this._brokenThumbs.has(key);
+    const thumb =
+      this._isImg(r) &&
+      r.publicUrl &&
+      !this._brokenThumbs.has(this._thumbKey(r));
     return thumb
       ? html`<img
           src="${this._previewUrl(r)}"
@@ -3643,6 +3781,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           @value-changed="${this._onHaxUploadValueChanged}"
           @upload-before="${this._onUploadStart}"
           @upload-response="${this._onUploadEnd}"
+          @hax-upload-failed="${this._onUploadFailed}"
+          @hax-upload-start="${this._onUploadGoing}"
+          quiet-failures
         >
         </hax-upload-field>
         ${

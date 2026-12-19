@@ -8,7 +8,6 @@
   "deleteDisabled": "د دې سایټ لپاره ړنګول غیر فعال دي",
   "unableToDeleteMissingId": "پاڼه نه شي ړنګېدای: د پاڼې ID نشته",
   "deleteItemEndpointUnavailable": "د توکي ړنګولو پای ټکی شتون نه لري.",
-  "revisionRestored": "بیاکتنه د نوي کمیټ په توګه بېرته راوړل شوه.",
   "unableToSaveMissingSite": "پاڼه نه شي خوندي کېدای: د سایټ شرایط نشته",
   "pageSaveEndpointUnavailable": "د پاڼې خوندي کولو پای ټکی شتون نه لري.",
   "outlineOperationsDisabled": "د دې سایټ لپاره د خاکې عملیات غیر فعال دي",

@@ -251,6 +251,37 @@ describe("app-hax-site-login", () => {
     expect(toggle.toggled).to.equal(true);
   });
 
+  // Next put focus on the hidden username (for password managers), so it
+  // landed on the page body; "Not you?" did the same (WCAG 2.4.3, 2.5.8)
+  it("moves focus to the password, back to the username, and the show password target is 24px", async () => {
+    const savedApp = store.appEl;
+    store.appEl = { playSound() {}, reset() {} };
+    try {
+      const el = await fixture(html`<app-hax-site-login></app-hax-site-login>`);
+      const user = el.shadowRoot.querySelector("#username");
+      user.value = "btopro";
+      user.dispatchEvent(new Event("input"));
+      el.checkUsername();
+      await waitUntil(
+        () => el.shadowRoot.activeElement?.id === "password",
+        "focus reaches the password field",
+      );
+      const toggle = el.shadowRoot.querySelector(".visibility-icon");
+      const box = toggle.shadowRoot
+        .querySelector("button")
+        .getBoundingClientRect();
+      expect(box.width).to.be.at.least(24);
+      expect(box.height).to.be.at.least(24);
+      el.shadowRoot.querySelector(".notyou-button").click();
+      await waitUntil(
+        () => el.shadowRoot.activeElement?.id === "username",
+        "focus returns to the username field",
+      );
+    } finally {
+      store.appEl = savedApp;
+    }
+  });
+
   it("initializes with default properties", () => {
     const el = document.createElement("app-hax-site-login");
     expect(el.username).to.equal("");
@@ -615,5 +646,46 @@ describe("app-hax-confirmation-modal rendered", () => {
     expect(cancelled).to.equal(1);
     expect(el.open).to.be.false;
     el.remove();
+  });
+});
+
+describe("app-hax-site-creation-modal deep link name", () => {
+  let before;
+  beforeEach(async () => {
+    before = globalThis.location.href;
+    await import("../lib/v2/app-hax-site-creation-modal.js");
+  });
+  afterEach(() => {
+    globalThis.history.replaceState(globalThis.history.state, "", before);
+  });
+
+  it("keeps ?name= while closed, so openModal can fill it in", () => {
+    const url = new URL(globalThis.location.href);
+    url.searchParams.set("use-case", "portfolio");
+    url.searchParams.set("name", "My work");
+    globalThis.history.replaceState(
+      globalThis.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+    const el = document.createElement("app-hax-site-creation-modal");
+    // what the site name field reports as it first renders
+    el._handleSiteNameInput({ detail: { value: "" } });
+    expect(new URL(globalThis.location.href).searchParams.get("name")).to.equal(
+      "My work",
+    );
+    expect(el._getNameParamFromUrl()).to.equal("My work");
+  });
+
+  it("still drops name= that matches the default once open", () => {
+    const el = document.createElement("app-hax-site-creation-modal");
+    el.open = true;
+    el.__defaultSiteName = "Portfolio";
+    el.siteName = "Portfolio";
+    el._updateUrlQueryParam("name", "Portfolio");
+    el._syncUrlNameParam();
+    expect(new URL(globalThis.location.href).searchParams.get("name")).to.equal(
+      null,
+    );
   });
 });

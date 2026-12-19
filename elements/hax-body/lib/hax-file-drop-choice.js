@@ -70,6 +70,10 @@ class HaxFileDropChoice extends LitElement {
         :host {
           display: none;
           position: fixed;
+          /* placed from script; in the top layer (popover) when it can be,
+             so no block, label or toolbar on the page shows over it */
+          inset: auto;
+          margin: 0;
           z-index: 100000;
           width: min(460px, calc(100vw - var(--hax-ui-gap-lg) * 2));
           max-height: calc(100dvh - var(--hax-ui-gap-lg) * 2);
@@ -357,6 +361,14 @@ class HaxFileDropChoice extends LitElement {
     this.remember = false;
     this.__returnFocus = globalThis.document.activeElement;
     this.open = true;
+    if (typeof this.showPopover === "function") {
+      if (!this.hasAttribute("popover")) {
+        this.setAttribute("popover", "manual");
+      }
+      if (!this.matches(":popover-open")) {
+        this.showPopover();
+      }
+    }
     globalThis.addEventListener("scroll", this.__reposition, true);
     globalThis.addEventListener("resize", this.__reposition);
     this.updateComplete.then(() => {
@@ -428,6 +440,13 @@ class HaxFileDropChoice extends LitElement {
     const remember = choice !== "cancel" && this.remember;
     this.__resolve = null;
     this.open = false;
+    if (
+      typeof this.hidePopover === "function" &&
+      this.hasAttribute("popover") &&
+      this.matches(":popover-open")
+    ) {
+      this.hidePopover();
+    }
     this.__target = null;
     globalThis.removeEventListener("scroll", this.__reposition, true);
     globalThis.removeEventListener("resize", this.__reposition);

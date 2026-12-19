@@ -431,8 +431,6 @@
   "ok": "ઠીક છે",
   "discardUnsavedChanges": "ન સાચવેલા ફેરફારો કાઢી નાખવા છે?",
   "thisPage": "આ પેજ",
-  "deletePageConfirmMessage": "\"{title}\" રૂપરેખામાંથી દૂર થશે, પરંતુ તેની સામગ્રી ફાઇલ સિસ્ટમ પર રહેશે.",
-  "permanentlyDeleteThisPage": "આ પેજ કાયમ માટે કાઢી નાખવું છે?",
   "enterTitleForDuplicatedPage": "ડુપ્લિકેટ પેજ માટે શીર્ષક દાખલ કરો:",
   "titleCopy": "{title} (નકલ)",
   "importLabel": "આયાત",

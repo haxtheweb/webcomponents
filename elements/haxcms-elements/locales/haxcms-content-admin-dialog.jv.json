@@ -76,8 +76,6 @@
   "browseDocuments": "telusuri",
   "cancel": "Batal",
   "deleteChoose": "Busak…",
-  "deleteManyConfirm": "Busak {count} kaca sing dipilih? Iki ora bisa dibatalaké.",
-  "deleteOneConfirm": "Busak “{title}”? Iki ora bisa dibatalaké.",
   "deletedPages": "{count} kaca wis dibusak.",
   "deleting": "Mbusak {done} saka {count}…",
   "description": "Katrangan",

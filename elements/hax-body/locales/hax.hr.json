@@ -474,7 +474,6 @@
   "keepTemplateIn": "Spremi u",
   "saveTemplate": "Spremi predložak",
   "savingTemplate": "Spremanje",
-  "templateSaved": "{title} spremljeno u {where}",
   "templateSaveFailed": "Nije moguće spremiti predložak: {message}",
   "templateEmpty": "Još nema ničega za spremanje",
   "loadingPreview": "Učitavanje pregleda",

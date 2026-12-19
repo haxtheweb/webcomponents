@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Καμία",
   "bySection": "Ανά ενότητα",
-  "bySectionHint": "Φάκελοι ανώτατου επιπέδου στο site.json",
   "sectionsCaption": "Λέξεις, παράγραφοι και επικεφαλίδες ανά ενότητα",
   "section": "Ενότητα",
   "words": "Λέξεις",

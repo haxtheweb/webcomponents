@@ -16,7 +16,7 @@
     },
     "sharedStyles": []
   },
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "Self check question card that reveals an answer on demand",
   "repository": {
     "type": "git",
@@ -41,19 +41,19 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/d-d-d": "^26.12.0",
-    "@haxtheweb/i18n-manager": "^26.12.0",
-    "@haxtheweb/lazy-image-helpers": "^26.12.0",
-    "@haxtheweb/schema-behaviors": "^26.12.0",
-    "@haxtheweb/simple-colors": "^26.12.0",
-    "@haxtheweb/simple-icon": "^26.12.0",
-    "@haxtheweb/user-action": "^26.12.0",
-    "@haxtheweb/utils": "^26.12.0",
+    "@haxtheweb/d-d-d": "^26.12.1",
+    "@haxtheweb/i18n-manager": "^26.12.1",
+    "@haxtheweb/lazy-image-helpers": "^26.12.1",
+    "@haxtheweb/schema-behaviors": "^26.12.1",
+    "@haxtheweb/simple-colors": "^26.12.1",
+    "@haxtheweb/simple-icon": "^26.12.1",
+    "@haxtheweb/user-action": "^26.12.1",
+    "@haxtheweb/utils": "^26.12.1",
     "lit": "3.3.3"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
-    "@haxtheweb/deduping-fix": "^26.12.0",
+    "@haxtheweb/deduping-fix": "^26.12.1",
     "@open-wc/testing": "4.0.0",
     "@web/dev-server": "0.4.6",
     "concurrently": "9.2.5"
@@ -69,5 +69,5 @@
     "haxtheweb",
     "lit"
   ],
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c"
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe"
 }

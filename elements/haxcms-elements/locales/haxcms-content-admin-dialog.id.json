@@ -76,8 +76,6 @@
   "browseDocuments": "telusuri",
   "cancel": "Batal",
   "deleteChoose": "Hapus…",
-  "deleteManyConfirm": "Hapus {count} halaman yang dipilih? Tindakan ini tidak dapat dibatalkan.",
-  "deleteOneConfirm": "Hapus “{title}”? Tindakan ini tidak dapat dibatalkan.",
   "deletedPages": "{count} halaman dihapus.",
   "deleting": "Menghapus {done} dari {count}…",
   "description": "Deskripsi",

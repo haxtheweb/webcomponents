@@ -8,7 +8,6 @@
   "deleteDisabled": "Удаление отключено для этого сайта",
   "unableToDeleteMissingId": "Не удалось удалить страницу: отсутствует идентификатор страницы",
   "deleteItemEndpointUnavailable": "Адрес удаления элемента недоступен.",
-  "revisionRestored": "Версия восстановлена как новый коммит.",
   "unableToSaveMissingSite": "Не удалось сохранить страницу: отсутствует контекст сайта",
   "pageSaveEndpointUnavailable": "Адрес сохранения страницы недоступен.",
   "outlineOperationsDisabled": "Операции со структурой отключены для этого сайта",

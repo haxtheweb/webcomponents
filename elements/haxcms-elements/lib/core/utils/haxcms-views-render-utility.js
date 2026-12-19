@@ -9,6 +9,7 @@ import {
   sanitizeEmbeddableURL,
   isEventHandlerAttribute,
   isURLAttribute,
+  sanitizeURLValue,
 } from "@haxtheweb/utils/utils.js";
 import { urlHostMatches } from "./urlHost.js";
 
@@ -329,10 +330,13 @@ export const recordUrl = (record, options = {}) => {
   ];
   for (let i = 0; i < candidates.length; i++) {
     const value = safeString(valueAtPath(record, candidates[i])).trim();
-    if (!value) {
+    // Security (JS-URL): a record's link is never a javascript:, data: or
+    // vbscript: URL; the next candidate is tried instead
+    const safe = sanitizeURLValue(resolve(value), "");
+    if (!safe) {
       continue;
     }
-    return resolve(value);
+    return safe;
   }
   return "";
 };

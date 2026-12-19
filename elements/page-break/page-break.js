@@ -12,6 +12,8 @@ import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { pageBreakManager } from "./lib/page-break-manager.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
+import { mediaBannerFrames } from "@haxtheweb/haxcms-elements/lib/core/utils/media-banner-framing.js";
 
 // the editing band (styles + template) only matters while HAX is editing, so
 // it lives in its own module that is imported the first time any page-break
@@ -94,6 +96,10 @@ export class PageBreak extends IntersectionObserverMixin(
       editMedia: "Edit Media",
       editTags: "Edit tags",
       viewRevisions: "View revisions",
+      // haxtheweb/issues#3542 D14: sentence case, and the name the rest of
+      // the editor uses for revisions
+      editMediaLabel: "Edit media",
+      pageHistory: "Page history",
       savePageAsTemplate: "Save page as template",
       pageReport: "Page report",
       lock: "Lock",
@@ -150,6 +156,7 @@ export class PageBreak extends IntersectionObserverMixin(
     this.slug = "";
     this.published = false;
     this.image = null;
+    this.imageFraming = null;
     this.target = null;
     this.locked = false;
     this.overridePathauto = false;
@@ -302,6 +309,12 @@ export class PageBreak extends IntersectionObserverMixin(
       title: { type: String, reflect: true },
       slug: { type: String, reflect: true },
       image: { type: String },
+      /**
+       * How the page's media is framed at each screen size where a theme
+       * shows it as a banner (site-active-media-banner), custom sizes only:
+       * JSON of { sm|md|lg|xl: { x, y, w, h } } (haxtheweb/issues#2976)
+       */
+      imageFraming: { type: String, attribute: "image-framing" },
       parent: { type: String, reflect: true },
       published: { type: Boolean, reflect: true },
       locked: { type: Boolean, reflect: true },
@@ -327,6 +340,15 @@ export class PageBreak extends IntersectionObserverMixin(
       hidden: { type: Boolean, reflect: true },
       isLoggedIn: { type: Boolean, reflect: true, attribute: "is-logged-in" },
     };
+  }
+  /**
+   * The shapes the image-framing field frames the page's media for: the
+   * theme banner's (site-active-media-banner) at each screen size. Not
+   * framingFrames(): page-break can't draw the banner, so the framing dialog
+   * previews a plain box of each shape.
+   */
+  framingShapes() {
+    return mediaBannerFrames();
   }
   async _ensureEditingUI() {
     if (!this._editingUILoaded && store.platformAllows("pageBreak")) {
@@ -843,10 +865,15 @@ export class PageBreak extends IntersectionObserverMixin(
           height: 1px;
           overflow: hidden;
         }
+        /* no height of its own: only the actions row below (signed in,
+           not editing) takes room, so its buttons never sit on the text */
         :host {
           display: block;
           position: relative;
-          height: 0;
+          height: auto;
+        }
+        .actions-space {
+          height: calc(24px + var(--ddd-spacing-2, 8px));
         }
         /* Force page-break to always be hidden */
         :host([hidden]) {
@@ -871,25 +898,28 @@ export class PageBreak extends IntersectionObserverMixin(
            different actions side by side */
         haxcms-page-operations.outline-actions {
           position: absolute;
-          top: var(--page-break-menu-button-top, -8px);
+          top: var(--page-break-menu-button-top, 0px);
           inset-inline-end: calc(
             var(--page-break-menu-button-right, 0px) + var(--ddd-spacing-8)
           );
-          /* same size as the Page Actions pencil beside it */
+          /* same size as the Page Actions pencil beside it: 28px (WCAG 2.2
+             asks for at least 24px) */
           line-height: 0;
-          --haxcms-page-operations-ops-icon-size: 12px;
-          --haxcms-page-operations-ops-height: 16px;
-          --haxcms-page-operations-ops-width: 16px;
+          --haxcms-page-operations-ops-icon-size: 14px;
+          --haxcms-page-operations-ops-height: 28px;
+          --haxcms-page-operations-ops-width: 28px;
         }
         simple-toolbar-button.menu-button {
           position: absolute;
-          top: var(--page-break-menu-button-top, -8px);
+          top: var(--page-break-menu-button-top, 0px);
           inset-inline-end: var(--page-break-menu-button-right, 0);
           border: var(--ddd-border-xs);
           border-radius: var(--ddd-radius-circle);
           box-shadow: var(--ddd-boxShadow-sm);
-          --simple-toolbar-button-height: 12px;
-          --simple-toolbar-button-width: 12px;
+          /* 14px icon + the inner button's 1px padding and border + 4px
+             padding each side + border: a 28px target */
+          --simple-toolbar-button-height: 14px;
+          --simple-toolbar-button-width: 14px;
           color: var(--ddd-theme-default-white);
           background-color: var(--ddd-theme-default-skyBlue);
         }
@@ -979,7 +1009,7 @@ export class PageBreak extends IntersectionObserverMixin(
               </div>
               <a
                 class="link-url"
-                href="${this.linkUrl}"
+                href="${sanitizeURLValue(this.linkUrl, "")}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -998,6 +1028,7 @@ export class PageBreak extends IntersectionObserverMixin(
       ${
         this.isLoggedIn && !this._haxState
           ? html`
+              <div class="actions-space" aria-hidden="true"></div>
               <!-- before the pencil in tab order, as it is on screen -->
               ${
                 this._outlineActionsHere
@@ -1053,7 +1084,7 @@ export class PageBreak extends IntersectionObserverMixin(
                 <simple-toolbar-button
                   class="menu-item"
                   icon="image:photo-library"
-                  label="${this.t.editMedia}"
+                  label="${this.t.editMediaLabel}"
                   show-text-label
                   @click="${this._editMedia}"
                   ?disabled="${this.locked}"
@@ -1070,7 +1101,7 @@ export class PageBreak extends IntersectionObserverMixin(
                 <simple-toolbar-button
                   class="menu-item"
                   icon="icons:history"
-                  label="${this.t.viewRevisions}"
+                  label="${this.t.pageHistory}"
                   show-text-label
                   @click="${this._openRevisions}"
                 ></simple-toolbar-button>

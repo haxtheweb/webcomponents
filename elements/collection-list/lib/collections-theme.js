@@ -208,7 +208,13 @@ class CollectionsTheme extends HAXCMSOperationButtons(
           }
         }
         scroll-button {
-          --scroll-button-color: var(--bg-color);
+          /* the arrow on the orange (light) or navy (dark) button: dark on
+             orange, white on navy, so it reaches 3:1 both ways (WCAG
+             1.4.11); the page color was 2.2:1 and 1.2:1 */
+          --scroll-button-color: light-dark(
+            var(--ddd-theme-default-potentialMidnight, #000321),
+            var(--ddd-theme-default-white, #ffffff)
+          );
           --scroll-button-active-color: var(--nav-bg-color);
           --scroll-button-background-color: var(--nav-bg-color);
           --scroll-button-tooltip-background-color: var(--nav-link-color);

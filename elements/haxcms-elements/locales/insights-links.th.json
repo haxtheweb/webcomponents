@@ -27,7 +27,6 @@
   "brokenOutside": "ลิงก์ภายนอกที่เสีย",
   "comingSoon": "เร็ว ๆ นี้",
   "findings": "ผลการตรวจลิงก์",
-  "findingsHint": "จากลิงก์ใน HTML ของหน้าและที่อยู่ของหน้าใน site.json",
   "filterFindings": "กรองผลการตรวจ",
   "all": "ทั้งหมด",
   "errors": "ข้อผิดพลาด",

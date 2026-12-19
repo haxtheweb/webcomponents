@@ -83,11 +83,11 @@ class InsightsMedia extends I18NMixin(LitElement) {
       imagesN: "{n} images",
       imageOne: "1 image",
       noSections: "No media in any section yet.",
-      mediaIndex: "Media index in site.json",
+      filesList: "The site's list of files",
       mediaIndexHint: "Used by search, link previews and llms.txt",
       media: "Media",
       inHtml: "In page HTML",
-      inIndex: "In site.json index",
+      inFilesList: "In the site's list of files",
       gap: "Gap",
       missing: "{n} missing",
       inSync: "In sync",
@@ -546,15 +546,15 @@ class InsightsMedia extends I18NMixin(LitElement) {
     };
     return html`<section class="media-index">
       <h3 class="block">
-        ${this.t.mediaIndex}<span class="hint">${this.t.mediaIndexHint}</span>
+        ${this.t.filesList}<span class="hint">${this.t.mediaIndexHint}</span>
       </h3>
       <div class="tbl-wrap">
-        <table aria-label="${this.t.mediaIndex}">
+        <table aria-label="${this.t.filesList}">
           <thead>
             <tr>
               <th scope="col">${this.t.media}</th>
               <th scope="col" class="num">${this.t.inHtml}</th>
-              <th scope="col" class="num">${this.t.inIndex}</th>
+              <th scope="col" class="num">${this.t.inFilesList}</th>
               <th scope="col">${this.t.gap}</th>
             </tr>
           </thead>

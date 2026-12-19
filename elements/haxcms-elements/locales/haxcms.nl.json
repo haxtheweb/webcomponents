@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Niet-opgeslagen wijzigingen verwerpen?",
   "thisPage": "Deze pagina",
-  "deletePageConfirmMessage": "\"{title}\" wordt uit het overzicht verwijderd, maar de inhoud blijft op het bestandssysteem staan.",
-  "permanentlyDeleteThisPage": "Deze pagina definitief verwijderen?",
   "enterTitleForDuplicatedPage": "Voer een titel in voor de gedupliceerde pagina:",
   "titleCopy": "{title} (kopie)",
   "importLabel": "Importeren",

@@ -8,7 +8,6 @@
   "deleteDisabled": "此站点已禁用删除",
   "unableToDeleteMissingId": "无法删除页面：缺少页面 ID",
   "deleteItemEndpointUnavailable": "删除项目端点不可用。",
-  "revisionRestored": "修订版本已恢复为新的提交。",
   "unableToSaveMissingSite": "无法保存页面：缺少站点上下文",
   "pageSaveEndpointUnavailable": "页面保存端点不可用。",
   "outlineOperationsDisabled": "此站点已禁用大纲操作",

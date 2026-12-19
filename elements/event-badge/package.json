@@ -19,7 +19,7 @@
     "sharedProps": [],
     "sharedStyles": []
   },
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "a conference style badge",
   "repository": {
     "type": "git",
@@ -44,12 +44,12 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/simple-colors": "^26.12.0",
+    "@haxtheweb/simple-colors": "^26.12.1",
     "lit": "3.3.3"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
-    "@haxtheweb/deduping-fix": "^26.12.0",
+    "@haxtheweb/deduping-fix": "^26.12.1",
     "@open-wc/testing": "4.0.0",
     "@web/dev-server": "0.4.6",
     "concurrently": "9.2.5"
@@ -65,5 +65,5 @@
     "haxtheweb",
     "lit"
   ],
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c"
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe"
 }

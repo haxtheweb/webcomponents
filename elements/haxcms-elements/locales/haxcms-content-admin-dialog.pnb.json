@@ -76,8 +76,6 @@
   "browseDocuments": "براؤز کرو",
   "cancel": "منسوخ",
   "deleteChoose": "مٹاؤ…",
-  "deleteManyConfirm": "{count} چنے ہوئے صفحے مٹانے نیں؟ ایہ واپس نہیں ہو سکدا۔",
-  "deleteOneConfirm": "“{title}” مٹانا اے؟ ایہ واپس نہیں ہو سکدا۔",
   "deletedPages": "{count} صفحے مٹا دتے۔",
   "deleting": "{count} وچوں {done} مٹ رہے نیں…",
   "description": "تفصیل",

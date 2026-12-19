@@ -76,8 +76,6 @@
   "browseDocuments": "выберите",
   "cancel": "Отмена",
   "deleteChoose": "Удалить…",
-  "deleteManyConfirm": "Удалить выбранные страницы ({count})? Это действие нельзя отменить.",
-  "deleteOneConfirm": "Удалить «{title}»? Это действие нельзя отменить.",
   "deletedPages": "Удалено страниц: {count}.",
   "deleting": "Удаление: {done} из {count}…",
   "description": "Описание",

@@ -2,7 +2,7 @@
 
 A singular toast / message for conistency.
 
-- Package `@haxtheweb/simple-toast` 26.12.0
+- Package `@haxtheweb/simple-toast` 26.12.1
 
 ## Usage
 

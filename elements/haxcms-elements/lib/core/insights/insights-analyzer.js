@@ -24,7 +24,7 @@
  *     iframes: [{ src, host, hasTitle }],
  *     videos: [{ tag, source, host, youtube, hasTrack }],
  *     tables: { count, withoutHeaders },
- *     links: [{ href, name, hasName, viaImage }],
+ *     links: [{ href, name, hasName, viaImage, inPlayer }],
  *     tags: { tagName: count }, objectives: [text],
  *     termHits: [termMatch] (term words and dates in the body text) }
  *
@@ -227,6 +227,51 @@ function textOf(node, exclude) {
   };
   visit(node);
   return parts.join("");
+}
+
+const NAMED_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  rsquo: "\u2019",
+  lsquo: "\u2018",
+  rdquo: "\u201d",
+  ldquo: "\u201c",
+  mdash: "\u2014",
+  ndash: "\u2013",
+  hellip: "\u2026",
+};
+
+/** HTML character references in text, decoded (no DOM in a worker) */
+function decodeEntities(text) {
+  return String(text || "").replace(
+    /&(#x[0-9a-f]{1,6}|#[0-9]{1,7}|[a-z]{2,8});/gi,
+    (match, ref) => {
+      const lower = ref.toLowerCase();
+      if (lower.charAt(0) === "#") {
+        const code =
+          lower.charAt(1) === "x"
+            ? parseInt(lower.substring(2), 16)
+            : parseInt(lower.substring(1), 10);
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : match;
+      }
+      return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, lower)
+        ? NAMED_ENTITIES[lower]
+        : match;
+    },
+  );
+}
+
+/** lowercase letters and digits of a text, nothing else */
+function lettersOnly(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
 function squash(text) {
@@ -777,6 +822,10 @@ export function pageFacts(html, item, spec, options = {}) {
           name,
           hasName: name !== "" || labelledBy !== "",
           viaImage: !aria && !text && imgAlt !== "",
+          // a link inside a video player is its fallback (a pasted video
+          // address), which the player draws over: nobody reads it as
+          // link text (haxtheweb/issues#3546 G5)
+          inPlayer: !!closest(el, (n) => videoTags.has(n.tag)),
         });
       }
     }
@@ -1427,7 +1476,10 @@ export function siteResults(factsList, manifest, spec, options = {}) {
             "Link has no text; add text, or alt text on the linked image, naming the link target",
           ),
         );
-      } else if (/^(https?:\/\/|www\.)\S+$/i.test(link.name)) {
+      } else if (
+        !link.inPlayer &&
+        /^(https?:\/\/|www\.)\S+$/i.test(link.name)
+      ) {
         urlAsText++;
         linkRows.push(
           L(
@@ -1540,7 +1592,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
               "Page not found",
               link.href,
               f,
-              "No page in site.json has this address; relink to the current page",
+              "No page in this site has this address; relink to the current page",
             ),
           );
         } else {
@@ -1926,7 +1978,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       sharedTitles.length || genericTitles.length || untitled.length
         ? `${sharedTitlePages} pages share ${plural(sharedTitles.length, "title", "titles")}; ${genericTitles.length} generic; ${untitled.length} untitled.`
         : "Every page has its own title.",
-      "Duplicate, generic or empty titles in site.json",
+      "Pages with the same title, a generic one or none",
       {
         sharedTitles: sharedTitles.length,
         sharedTitlePages,
@@ -1955,7 +2007,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       "Language of page",
       lang ? "passes" : "fails",
       lang ? `Site language is ${lang}.` : "No site language set.",
-      "site.json metadata.site.settings.lang",
+      "The site's language, in Site settings",
       { lang },
     ),
     C(
@@ -2184,8 +2236,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     count: practice.filter((p) => p.section === g).length,
   }));
   const termRe = new RegExp(spec.instructional.termGroupPattern, "i");
-  const weeksWithoutPractice = practicePerSection
-    .filter((s) => termRe.test(s.name) && s.count === 0)
+  const weekSections = practicePerSection.filter((s) => termRe.test(s.name));
+  const weeksWithoutPractice = weekSections
+    .filter((s) => s.count === 0)
     .map((s) => s.name);
   const nativeTotal = countTags(tagTotals, nativeTags);
   const columns = spec.instructional.activityColumns;
@@ -2389,7 +2442,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       date: isoDay(siteCreated),
       at: siteCreated,
       title: "Site created",
-      detail: "site.json metadata.site.created",
+      detail: "When the site was made",
       tone: "accent",
     });
   }
@@ -2424,7 +2477,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       date: isoDay(lastEdit),
       at: lastEdit,
       title: "Last content edit",
-      detail: "Newest metadata.updated in site.json.",
+      detail: "The most recent change to any page.",
       tone: "accent",
     });
     events.push({
@@ -2564,14 +2617,28 @@ export function siteResults(factsList, manifest, spec, options = {}) {
           .join(" ")
           .toLowerCase()
       : "";
-    const plain = squash(
-      String(noJs.html || "")
-        .replace(/<(script|style|template)[\s\S]*?<\/\1\s*>/gi, " ")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&nbsp;/g, " "),
-    ).toLowerCase();
-    readableWithoutJs = sample !== "" && plain.indexOf(sample) !== -1;
-    if (readableWithoutJs) {
+    const plain = String(noJs.html || "")
+      .replace(/<(script|style|template)[\s\S]*?<\/\1\s*>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    // letters and digits only, entities decoded: the served page spells
+    // the same words with &#39;, &amp; or other spacing and punctuation,
+    // which failed sites whose pages do serve their text
+    // (haxtheweb/issues#3542 G2)
+    const served = lettersOnly(decodeEntities(plain));
+    const wanted = lettersOnly(sample);
+    // a page with no text has nothing to look for: that is not known,
+    // which is different from the text being missing (an empty home page
+    // was reported as needing JavaScript, haxtheweb/issues#3546)
+    readableWithoutJs = wanted === "" ? null : served.indexOf(wanted) !== -1;
+    if (readableWithoutJs === null) {
+      K(
+        "noJs",
+        "notChecked",
+        "Readable without JavaScript",
+        "The page that was fetched has no text to look for.",
+        { url: noJs.url },
+      );
+    } else if (readableWithoutJs) {
       K(
         "noJs",
         "passes",
@@ -2698,7 +2765,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       licenseInfo.family === "Creative Commons"
         ? "Open license declared"
         : "License declared",
-      `${licenseInfo.family} ${licenseInfo.short} in site.json.`,
+      `${licenseInfo.family} ${licenseInfo.short}, set in Site settings.`,
       { license: licenseKey },
     );
   } else {
@@ -2716,7 +2783,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     noDescription.length
       ? `${plural(noDescription.length, "page description", "page descriptions")} empty`
       : "Every page has a description",
-    "Empty or null description in site.json.",
+    "Pages with no description.",
     { count: noDescription.length },
   );
   K(
@@ -3128,7 +3195,13 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   const fixNext = findings.slice(0, spec.overview.fixNextLimit);
 
   // -------------------------------------------------------- site health
-  const regionCount = facts.filter((f) => regions[f.id]).length;
+  // pages with words to describe: an empty page (a new blank site's) is
+  // not scored for its description, so a site with nothing in it yet is
+  // not "0 / 100" (haxtheweb/issues#3542 G4)
+  const describable = facts.filter((f) => !regions[f.id] && f.words > 0);
+  const describableMissing = describable.filter(
+    (f) => f.description === "" || f.description === "null",
+  ).length;
   const healthChecks = [
     {
       id: "headingsOnLongPages",
@@ -3157,8 +3230,8 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     {
       id: "descriptions",
       label: "Page descriptions",
-      passed: facts.length - regionCount - noDescription.length,
-      total: facts.length - regionCount,
+      passed: describable.length - describableMissing,
+      total: describable.length,
       how: "pages",
       howOne: "page",
     },
@@ -3475,6 +3548,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       practice,
       practicePerSection,
       weeksWithoutPractice,
+      // how many sections are named as weeks (or terms): with none, there
+      // is nothing to say about practice per week
+      weekCount: weekSections.length,
       bloom,
       objectives: objectiveRows,
       walls,

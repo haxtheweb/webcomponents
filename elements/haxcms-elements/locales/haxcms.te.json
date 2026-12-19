@@ -431,8 +431,6 @@
   "ok": "సరే",
   "discardUnsavedChanges": "సేవ్ చేయని మార్పులను విస్మరించాలా?",
   "thisPage": "ఈ పేజీ",
-  "deletePageConfirmMessage": "\"{title}\" అవుట్‌లైన్ నుండి తీసివేయబడుతుంది, కానీ దాని కంటెంట్ ఫైల్ సిస్టమ్‌లోనే ఉంటుంది.",
-  "permanentlyDeleteThisPage": "ఈ పేజీని శాశ్వతంగా తొలగించాలా?",
   "enterTitleForDuplicatedPage": "నకిలీ పేజీకి శీర్షికను నమోదు చేయండి:",
   "titleCopy": "{title} (కాపీ)",
   "importLabel": "దిగుమతి",

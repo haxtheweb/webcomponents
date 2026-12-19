@@ -1153,6 +1153,30 @@ describe("SuperDaemon core behavior", () => {
     expect(element.programResults).to.deep.equal([]);
   });
 
+  it("Enter straight after typing runs the program for the text as it is", async () => {
+    // haxtheweb/issues#3542 A7: Modify page title saved the old title when
+    // Enter came before the typing debounce
+    const seen = [];
+    element.programName = "P";
+    element._programToRun = async (search) => {
+      seen.push(search);
+      return [{ title: "Save " + search }];
+    };
+    element._programValues = {};
+    await element.inputfilterChanged({ detail: { value: "Contact us" } });
+    const flush = { pending: null };
+    element._flushProgram({ detail: flush });
+    expect(flush.pending).to.not.equal(null);
+    await flush.pending;
+    expect(element.programResults[0].title).to.equal("Save Contact us");
+    expect(element._programDebounceTimeout).to.equal(null);
+    // nothing waiting: Enter takes the results already shown
+    const idle = { pending: null };
+    element._flushProgram({ detail: idle });
+    expect(idle.pending).to.equal(null);
+    expect(seen).to.deep.equal(["Contact us"]);
+  });
+
   it("inputfilterChanged outside a program refilters items", async () => {
     element.programName = null;
     element._programToRun = null;

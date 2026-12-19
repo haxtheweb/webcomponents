@@ -120,6 +120,15 @@ class OutlinePlayer extends I18NMixin(
           display: inline-block;
           word-break: break-word;
         }
+        /* the content column may shrink below its widest child (a code
+           sample, a wide table), which then scrolls in its own box, so the
+           page never runs past the window at 200% zoom (WCAG 1.4.4, 1.4.10) */
+        #content,
+        main {
+          min-width: 0;
+          max-width: 100%;
+          box-sizing: border-box;
+        }
         #content {
           padding: 8px 8px 8px 64px;
         }
@@ -134,7 +143,8 @@ class OutlinePlayer extends I18NMixin(
           padding-top: 32px;
         }
         #contentcontainer {
-          max-width: 840px;
+          max-width: min(840px, 100%);
+          box-sizing: border-box;
           display: block;
           margin: 40px;
           padding: 0 16px 16px 16px;

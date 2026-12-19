@@ -92,7 +92,8 @@ class InsightsLinks extends I18NMixin(LitElement) {
       brokenOutside: "Broken outside links",
       comingSoon: "Coming soon",
       findings: "Link findings",
-      findingsHint: "From links in page HTML and page addresses in site.json",
+      linkFindingsHint:
+        "From the links on each page and the addresses of the site's pages",
       filterFindings: "Filter findings",
       all: "All",
       errors: "Errors",
@@ -630,7 +631,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
     }
     return html`<section>
       <h3 class="block">
-        ${this.t.findings}<span class="hint">${this.t.findingsHint}</span>
+        ${this.t.findings}<span class="hint">${this.t.linkFindingsHint}</span>
       </h3>
       ${
         all.length

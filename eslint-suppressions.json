@@ -19,11 +19,6 @@
       "count": 1
     }
   },
-  "elements/a11y-menu-button/lib/a11y-menu-button-item.js": {
-    "haxtheweb-url/unsanitized-url-sink": {
-      "count": 1
-    }
-  },
   "elements/absolute-position-behavior/absolute-position-behavior.js": {
     "eqeqeq": {
       "count": 1
@@ -459,11 +454,6 @@
       "count": 1
     }
   },
-  "elements/github-preview/github-preview.js": {
-    "haxtheweb-url/unsanitized-url-sink": {
-      "count": 3
-    }
-  },
   "elements/glossy-portfolio-theme/glossy-portfolio-theme.js": {
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 1
@@ -511,7 +501,7 @@
       "count": 1
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 3
+      "count": 1
     }
   },
   "elements/grade-book/lib/grade-book-lite.js": {
@@ -533,7 +523,7 @@
       "count": 1
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
+      "count": 1
     }
   },
   "elements/grade-book/lib/letter-grade.js": {
@@ -831,7 +821,7 @@
       "count": 8
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 6
+      "count": 5
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-site-editor.js": {
@@ -861,7 +851,7 @@
       "count": 4
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 3
+      "count": 1
     }
   },
   "elements/haxcms-elements/lib/core/haxcms-toast.js": {
@@ -1495,7 +1485,7 @@
       "count": 1
     },
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
+      "count": 1
     }
   },
   "elements/page-contents-menu/page-contents-menu.js": {
@@ -1604,9 +1594,6 @@
     },
     "haxtheweb-leaks/disposer-without-disconnect": {
       "count": 1
-    },
-    "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
     }
   },
   "elements/retro-card/retro-card.js": {

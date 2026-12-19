@@ -12,6 +12,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-tit
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-button.js";
 import "@haxtheweb/scroll-button/scroll-button.js";
 import { autorun, toJS } from "mobx";
+import { TerribleReflowStyles } from "./terrible-reflow-styles.js";
 /**
  * @title Terrible hockey
  * `themes inspired by creations by btopro from his youth. legitimate, terrible websites.`
@@ -91,6 +92,9 @@ class TerribleBestThemes extends HAXCMSRememberRoute(
       styles,
       css`
         :host {
+          /* light-mode list markers keep 3:1 on the tinted page: palette markers
+             lighter than this are darkened to it, the rest keep their color */
+          --ddd-palette-marker-light-max: 0.61;
           display: block;
           color-scheme: light dark;
         }
@@ -163,6 +167,7 @@ class TerribleBestThemes extends HAXCMSRememberRoute(
           }
         }
       `,
+      TerribleReflowStyles,
     ];
   }
   /**

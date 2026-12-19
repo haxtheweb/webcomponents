@@ -66,11 +66,16 @@ import {
 import {
   HaxUiAdminTokens,
   HaxUiDarkChromeDeclarations,
+  HAX_UI_DARK_CHROME,
 } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import { HaxUiDialogFrame } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 // toggle store darkmode
 function darkToggle(e) {
+  // a saved light / dark choice wins over the device
+  if (readPreference("hax.darkMode", null) !== null) {
+    return;
+  }
   if (e.matches) {
     // dark mode
     store.darkMode = true;
@@ -78,6 +83,14 @@ function darkToggle(e) {
     // light mode
     store.darkMode = false;
   }
+}
+
+/** the device asks for dark */
+function deviceIsDark() {
+  return !!(
+    globalThis.matchMedia &&
+    globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+  );
 }
 
 function soundToggle() {
@@ -381,6 +394,13 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         "100000002",
       );
     }
+    // Search and commands wears the same dark chrome as the bar it opens
+    // from, here as in a site (haxcms-site-editor-ui _syncMerlinPopover)
+    if (SuperDaemonInstance && SuperDaemonInstance.style) {
+      Object.keys(HAX_UI_DARK_CHROME).forEach((name) => {
+        SuperDaemonInstance.style.setProperty(name, HAX_UI_DARK_CHROME[name]);
+      });
+    }
     globalThis
       .matchMedia("(prefers-color-scheme: dark)")
       .addEventListener("change", darkToggle, {
@@ -469,6 +489,12 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     globalThis.addEventListener(
       "super-daemon-row-selected",
       this._merlinRowSelectedWhileDocked.bind(this),
+      { signal: this.windowControllers.signal },
+    );
+    // typing the Konami code unlocks the cheat programs here as in a site
+    globalThis.addEventListener(
+      "super-daemon-konami-code",
+      this._konamiCodeActivated.bind(this),
       { signal: this.windowControllers.signal },
     );
     // a file dropped anywhere on the dashboard goes to Merlin. Capture
@@ -593,6 +619,12 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       unlockHiddenFeatures: "Unlock hidden features",
       showTerribleThemes: "Show terrible themes",
       showHiddenTemplates: "Show hidden Kits",
+      cheatCodes: "Cheat codes (↑↑↓↓←→←→ B A)",
+      cheatCodesDescription:
+        "Unlock silly extras. Or type up up down down left right left right B A anywhere, even with search open.",
+      cheatCodesUnlocked:
+        "🎮 Cheat codes unlocked! Check search and commands for new programs.",
+      failedToUnlockCheatCodes: "🎮 Failed to unlock cheat codes",
       goToSite: "Go to site",
       systemSettings: "System Settings",
       gettingStartedTour: "Getting started tour",
@@ -636,6 +668,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       pageMissBurns: "the page miss.. it burns!!!",
       scaredOfTheDark: "I'm ascared of the dark",
       sunnyDayItIs: "Sunny day it is",
+      haxFutureTraveler: "HAX Future Traveler",
       soundOffHello: "Sound off.. hey! HELLO!?!",
       canHearMeNow: "You can hear me now? Good.",
       terribleThemesUnlocked:
@@ -707,6 +740,9 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       letsBuildSomethingAwesome: "Let's build something awesome!",
       notFoundStatement: "it's not you.. it's me",
       notFoundTitle: "FoUr Oh FoUr",
+      nothingAtAddressBefore: "There is no site or page at",
+      nothingAtAddressAfter:
+        ". It may be mistyped, or the site may be archived. Your sites are below.",
     };
     this.registerLocalization({
       context: this,
@@ -773,6 +809,24 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       eventName: "super-daemon-element-method",
       path: ">developer/hax/showHiddenTemplates",
       context: [">"],
+    });
+    // the Konami code, as in a site: listed last with the developer
+    // commands so people know the silly extras exist on the workbench too
+    SuperDaemonInstance.defineOption({
+      i18n: { context: this, title: "cheatCodes" },
+      title: this.t.cheatCodes,
+      icon: "hardware:videogame-asset",
+      tags: ["Developer", "cheat", "konami", "secret", "fun", "silly"],
+      eventName: "super-daemon-element-method",
+      path: ">developer/cheat-codes",
+      context: [">"],
+      priority: 1000000,
+      more: html`<span>${this.t.cheatCodesDescription}</span>`,
+      value: {
+        target: this,
+        method: "_konamiCodeActivated",
+        args: [],
+      },
     });
     SuperDaemonInstance.defineOption({
       i18n: { context: this, title: "goToSite" },
@@ -1115,7 +1169,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       const _mobx_val_0 = toJS(store.darkMode);
       const _mobx_val_1 = toJS(store.darkMode);
       Promise.resolve().then(() => {
-        writePreference("hax.darkMode", _mobx_val_0);
+        // following the device is not a saved choice: only a mode that
+        // differs from the device, or a choice already saved, is written,
+        // so Saved on this browser lists dark mode only once the person
+        // picked it (haxtheweb/issues#3542 C12)
+        if (
+          readPreference("hax.darkMode", null) !== null ||
+          _mobx_val_0 !== deviceIsDark()
+        ) {
+          writePreference("hax.darkMode", _mobx_val_0);
+        }
         requestAnimationFrame(() => {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");
@@ -1248,6 +1311,32 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       SuperDaemonInstance.merlinSpeak(this.t.hiddenTemplatesRevealed);
     });
   }
+  /**
+   * The Konami code (typed, or the Cheat codes command): load the same
+   * cheat programs the site editor has into Search and commands, once
+   */
+  async _konamiCodeActivated() {
+    if (this.__cheatCodesLoaded) {
+      return;
+    }
+    this.__cheatCodesLoaded = true;
+    try {
+      const cheats =
+        await import("@haxtheweb/haxcms-elements/lib/core/haxcms-cheat-codes.js");
+      cheats.addCheatCodeMethods(this, SuperDaemonInstance);
+      cheats.defineCheatCodes(this, SuperDaemonInstance);
+      store.toast(this.t.cheatCodesUnlocked);
+      // reopen already filtered to the cheats, which live in the
+      // developer (>) commands
+      SuperDaemonInstance.close();
+      this._openDashboardMerlin("cheat", ">");
+    } catch (error) {
+      this.__cheatCodesLoaded = false;
+      console.error(error);
+      store.toast(this.t.failedToUnlockCheatCodes);
+    }
+  }
+
   fireUnlocked() {
     this.unlockComingSoon = true;
     store.appEl.playSound("coin").then(() => {
@@ -1325,6 +1414,27 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       super.styles,
       ...HaxUiAdminTokens,
       css`
+        /* an address with nothing at it: say so above the sites */
+        .not-found {
+          max-width: 1350px;
+          margin: var(--ddd-spacing-4, 16px) auto 0;
+          padding: var(--ddd-spacing-3, 12px) var(--ddd-spacing-4, 16px);
+          border: 1px solid var(--hax-ui-warning);
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-warning-soft);
+          color: var(--hax-ui-text);
+          font-size: var(--ddd-font-size-4xs, 16px);
+          line-height: 1.5;
+          overflow-wrap: anywhere;
+        }
+        .not-found code {
+          font-family: var(--ddd-font-secondary, monospace);
+        }
+        /* main takes focus only so focus is not lost when a dialog that
+           opened on its own closes; it is not a control */
+        main:focus {
+          outline: none;
+        }
         :host {
           overflow: visible;
           display: block;
@@ -1408,8 +1518,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           height: var(--ddd-control-height-sm, 40px);
           --super-daemon-search-width: min(520px, calc(100vw - 280px));
         }
-        /* phones: you on the left, Merlin takes what is left */
-        @media (max-width: 600px) {
+        /* narrower screens: the sides keep their own width (you, the
+           deployment's mark, the HAX mark) and Merlin takes what is left,
+           instead of a centered field that slides over the marks */
+        @media (max-width: 960px) {
           app-hax-top-bar::part(top-bar) {
             grid-template-columns: auto minmax(0, 1fr) auto;
           }
@@ -1420,6 +1532,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           super-daemon-search.merlin {
             --super-daemon-search-width: 100%;
           }
+        }
+        @media (max-width: 600px) {
           /* the deployment's own marks give Merlin the room on phones */
           slot[name="app-header-pre"],
           slot[name="app-header-post"] {
@@ -2619,13 +2733,23 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
 
   _getSystemSettingsInvokedBy() {
     if (this.shadowRoot) {
+      // focus goes back to the user menu button, as My Settings does: the
+      // System Settings item sits in the menu, which is closed by then, so
+      // focus on it fell to the page body (haxtheweb/issues#3542 C8)
+      const toggle = this.shadowRoot.querySelector("#tbchar");
+      const button =
+        toggle && toggle.shadowRoot
+          ? toggle.shadowRoot.querySelector("button")
+          : null;
+      if (button) {
+        return button;
+      }
+      if (toggle) {
+        return toggle;
+      }
       const trigger = this.shadowRoot.querySelector("#systemsettingsbutton");
       if (trigger) {
         return trigger;
-      }
-      const fallback = this.shadowRoot.querySelector("#tbchar");
-      if (fallback) {
-        return fallback;
       }
     }
     return null;
@@ -3205,17 +3329,37 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
               name="app-header-post"
               @slotchange="${this._syncHeaderPostSlot}"
             ></slot>
-            <!-- the HAX mark: decorative, it says you are in HAX. Click
+            <!-- the HAX mark: it says you are in HAX, so it is named as an
+                 image (haxtheweb/issues#3542 I10), never a tab stop. Click
                  him and he glitches into another era, and stays there -->
-            <span class="haxLogo" id="hlogo" aria-hidden="true">
+            <span
+              class="haxLogo"
+              id="hlogo"
+              role="img"
+              aria-label="${this.t.haxFutureTraveler}"
+            >
               <hax-future-traveler-mark></hax-future-traveler-mark>
             </span>
           </div>
         </app-hax-top-bar>
       </div>
-      <main @click="${this.closeMenu}" ?inert="${this.adminDocked}">
+      <main
+        tabindex="-1"
+        @click="${this.closeMenu}"
+        ?inert="${this.adminDocked}"
+      >
         <confetti-container id="confetti">
           <section class="content">
+            ${
+              this.appMode === "404"
+                ? html`<p class="not-found" role="status">
+                    ${this.t.nothingAtAddressBefore}
+                    <code>${globalThis.location.pathname}</code>${
+                      this.t.nothingAtAddressAfter
+                    }
+                  </p>`
+                : ""
+            }
             <div class="start-journey">
               <app-hax-use-case-filter></app-hax-use-case-filter>
             </div>

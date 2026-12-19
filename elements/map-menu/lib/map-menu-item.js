@@ -51,12 +51,11 @@ class MapMenuItem extends I18NMixin(LitElement) {
           text-transform: var(--map-menu-text-transform, none);
           font-size: var(--map-menu-font-size);
           font-weight: var(--map-menu-font-weight);
-          text-overflow: ellipsis;
           vertical-align: middle;
           width: auto;
-          white-space: nowrap;
-          overflow: hidden;
-          word-break: break-all;
+          /* long titles wrap rather than end in an ellipsis (WCAG 1.4.12) */
+          white-space: normal;
+          overflow-wrap: anywhere;
         }
         a,
         a:visited {
@@ -175,9 +174,11 @@ class MapMenuItem extends I18NMixin(LitElement) {
         .ops .op {
           --simple-icon-height: 16px;
           --simple-icon-width: 16px;
-          --haxcms-page-operations-ops-icon-size: 12px;
-          --haxcms-page-operations-ops-height: 16px;
-          --haxcms-page-operations-ops-width: 16px;
+          /* 28px across, the same as the Page Actions pencil (WCAG 2.2 asks
+             for at least 24px) */
+          --haxcms-page-operations-ops-icon-size: 14px;
+          --haxcms-page-operations-ops-height: 28px;
+          --haxcms-page-operations-ops-width: 28px;
           margin: 4px;
           color: var(--map-menu-item-a-active-color, currentColor);
         }

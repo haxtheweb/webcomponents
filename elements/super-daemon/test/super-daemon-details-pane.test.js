@@ -75,13 +75,15 @@ describe("super-daemon details pane and expand", () => {
     ).to.equal("Beta");
   });
 
-  it("keeps the inline details toggle on modal rows, marked as shown in the pane", async () => {
+  it("keeps the inline details on modal rows, marked as shown in the pane", async () => {
     const rows = element.shadowRoot.querySelectorAll("super-daemon-row");
     const beta = Array.from(rows).find((r) => r.title === "Beta");
     expect(beta.more).to.equal(true);
     expect(beta.hasAttribute("details-in-pane")).to.equal(true);
-    // the toggle and details still render, for screens without the pane
-    expect(beta.shadowRoot.querySelector("details")).to.exist;
+    // the details still render, for screens without the pane, as part of
+    // the option (no toggle inside it: haxtheweb/issues#3542 A11Y-12)
+    expect(beta.shadowRoot.querySelector(".details")).to.exist;
+    expect(beta.shadowRoot.querySelector("details")).to.be.null;
   });
 });
 

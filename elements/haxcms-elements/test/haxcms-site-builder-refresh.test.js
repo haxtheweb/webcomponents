@@ -23,6 +23,121 @@ describe("haxcms-site-builder refresh stamp", () => {
   });
 });
 
+// haxtheweb/issues#3542 J2: one page load asked for the same page body and
+// site.json more than once. A request asked for while the very same one is
+// on its way shares its answer; a save or refresh is always fetched.
+describe("haxcms-site-builder identical requests", () => {
+  const Builder = () => globalThis.customElements.get("haxcms-site-builder");
+  const pageStub = () => {
+    const B = Builder();
+    const stub = {
+      outlineLocation: "/site/",
+      activeItemLocation: "pages/one/index.html",
+      _timeStamp: 5,
+      loads: 0,
+      loadPageData() {
+        this.loads++;
+      },
+    };
+    ["_runPendingPageLoad", "_pageRequestKey", "_samePageRequest"].forEach(
+      (m) => (stub[m] = B.prototype[m]),
+    );
+    stub.__lastPageRequest = stub._pageRequestKey(null);
+    stub.__pendingPageLoad = true;
+    return stub;
+  };
+
+  it("does not ask again for the page body just fetched", () => {
+    const stub = pageStub();
+    stub._runPendingPageLoad("pages/one/index.html", null);
+    expect(stub.loads).to.equal(0);
+    expect(stub.__pendingPageLoad).to.equal(false);
+  });
+
+  it("asks again after a save or refresh, a new stamp or a newer site.json", () => {
+    const B = Builder();
+    // a node refresh (a save) while the body was on its way
+    let stub = pageStub();
+    B.prototype._triggerUpdatedNode.call(stub);
+    expect(stub.loads).to.equal(1);
+    stub.__pendingPageLoad = true;
+    stub._runPendingPageLoad("pages/one/index.html", null);
+    expect(stub.loads).to.equal(2);
+    // a new stamp (site data updated)
+    stub = pageStub();
+    stub._timeStamp = 6;
+    stub._runPendingPageLoad("pages/one/index.html", null);
+    expect(stub.loads).to.equal(1);
+    // revalidation found a newer site.json
+    stub = pageStub();
+    stub.__freshNextPage = true;
+    stub._runPendingPageLoad("pages/one/index.html", null);
+    expect(stub.loads).to.equal(1);
+    // another page
+    stub = pageStub();
+    stub.activeItemLocation = "pages/two/index.html";
+    stub._runPendingPageLoad("pages/one/index.html", null);
+    expect(stub.loads).to.equal(1);
+    // the last one failed
+    stub = pageStub();
+    stub.__lastPageRequest = null;
+    stub._runPendingPageLoad("pages/one/index.html", null);
+    expect(stub.loads).to.equal(1);
+  });
+
+  it("shares one site.json request between calls made while it loads", async () => {
+    const B = Builder();
+    const original = globalThis.fetch;
+    const asked = [];
+    let release;
+    globalThis.fetch = (url) => {
+      asked.push(String(url));
+      return new Promise((resolve) => {
+        release = () => resolve(new Response('{"items":[]}', { status: 200 }));
+      });
+    };
+    const applied = [];
+    const stub = {
+      file: "site.json",
+      outlineLocation: "/site/",
+      _timeStamp: 7,
+      _updateManifest(d) {
+        applied.push(d);
+      },
+      _scheduleManifestRevalidation() {},
+      _runPendingPageLoad() {},
+      lastErrorChanged() {},
+    };
+    try {
+      const a = B.prototype.loadJOSData.call(stub);
+      const b = B.prototype.loadJOSData.call(stub);
+      expect(asked).to.deep.equal(["/site/site.json?7"]);
+      release();
+      await Promise.all([a, b]);
+      expect(applied.length).to.equal(1);
+      // once it is in, a later call asks again (it may be newer)
+      const c = B.prototype.loadJOSData.call(stub);
+      expect(asked.length).to.equal(2);
+      release();
+      await c;
+      // and a new stamp is never shared with an older request
+      const d = B.prototype.loadJOSData.call(stub);
+      stub._timeStamp = 8;
+      const e = B.prototype.loadJOSData.call(stub);
+      expect(asked).to.deep.equal([
+        "/site/site.json?7",
+        "/site/site.json?7",
+        "/site/site.json?7",
+        "/site/site.json?8",
+      ]);
+      release();
+      await Promise.race([d, e]);
+    } finally {
+      globalThis.fetch = original;
+    }
+  });
+});
+
 // security: the 404 message interpolated the requested route into innerHTML
 describe("haxcms-site-builder display404Error", () => {
   let savedTheme;

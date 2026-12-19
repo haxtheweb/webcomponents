@@ -25,6 +25,7 @@
   "showing": "{from}–{to} of {total}",
   "perPage": "Per page",
   "selectRow": "Select row {n}",
+  "rowNumber": "row {n}",
   "selectAll": "Select all on this page",
   "selectedCount": "{n} selected",
   "format": "Format",

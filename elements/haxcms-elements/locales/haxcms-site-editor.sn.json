@@ -8,7 +8,6 @@
   "deleteDisabled": "Kudzima kwakadzimwa pasaiti iyi",
   "unableToDeleteMissingId": "Hazvigoneke kudzima peji: id yepeji haipo",
   "deleteItemEndpointUnavailable": "Endpoint yekudzima chinhu haiwanikwi.",
-  "revisionRestored": "Shanduro yadzoserwa secommit itsva.",
   "unableToSaveMissingSite": "Hazvigoneke kuchengetedza peji: mamiriro esaiti haapo",
   "pageSaveEndpointUnavailable": "Endpoint yekuchengetedza peji haiwanikwi.",
   "outlineOperationsDisabled": "Mabasa erondedzero akadzimwa pasaiti iyi",

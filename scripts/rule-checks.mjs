@@ -126,6 +126,16 @@
  *     that host in DEMO_MEDIA_EMBEDS with the reason. Element code also
  *     never builds media URLs on a placeholder service (PLACEHOLDER_HOSTS).
  *
+ *   node scripts/rule-checks.mjs color-scheme
+ *     An element inherits the page's color scheme: DDD sets it on the page
+ *     (light dark, or only light / only dark when the site picks one), so an
+ *     element that declares color-scheme: light dark on itself follows the
+ *     system instead of the site and its light-dark() colors land on the
+ *     wrong background (a light site on a dark system). Only a theme (a class
+ *     that reaches HAXCMSLitElementTheme) and :root / html rules may declare
+ *     it; admin UI follows HAX UI with
+ *     color-scheme: var(--hax-ui-color-scheme, inherit).
+ *
  *   Browser Support (non-Baseline APIs) is compared per changed file by
  *   scripts/baseline-apis-check.mjs, which needs ESLint, in the build workflow.
  *
@@ -369,6 +379,63 @@ export function themeFindings(themes, sources) {
       out.push(
         `${file}: theme ${tag} does not extend HAXCMSLitElementTheme (or HAXCMSLitElement)`,
       );
+  }
+  return out;
+}
+
+/* ---------- Elements inherit the page's color scheme ---------- */
+// files that define a class reaching HAXCMSLitElement(Theme) by its extends
+// chain: a theme may set its own color-scheme (DDD's page rule on
+// .haxcms-theme-element still wins when the site picks light or dark)
+export function themeClassFiles(sources) {
+  const parents = new Map();
+  const classes = new Map();
+  for (const [file, text] of Object.entries(sources)) {
+    for (const m of text.matchAll(
+      /(?:class\s+(\w+)|(?:const|let)\s+(\w+)\s*=\s*\([^)]*\)\s*=>\s*class)\s+extends\s+([^{]+?)\s*\{/g,
+    )) {
+      const name = m[1] || m[2];
+      if (!parents.has(name)) parents.set(name, m[3]);
+      if (!classes.has(file)) classes.set(file, []);
+      classes.get(file).push(m[3]);
+    }
+  }
+  const reaches = (expr, depth = 0) => {
+    if (/\bHAXCMSLitElement(Theme)?\b/.test(expr)) return true;
+    if (depth > 8) return false;
+    return [...expr.matchAll(/\b([A-Z]\w*)\b/g)].some(
+      ([, n]) => parents.has(n) && reaches(parents.get(n), depth + 1),
+    );
+  };
+  const out = new Set();
+  for (const [file, exprs] of classes)
+    if (exprs.some((e) => reaches(e))) out.add(file);
+  return out;
+}
+
+export function colorSchemeFindings(sources) {
+  const themes = themeClassFiles(sources);
+  const out = [];
+  for (const [file, text] of Object.entries(sources)) {
+    if (themes.has(file)) continue;
+    for (const m of text.matchAll(
+      /(^|[^\w-])color-scheme\s*:\s*(light\s+dark|dark\s+light)\s*[;}]/g,
+    )) {
+      const at = m.index + m[1].length;
+      // the selector of the rule this declaration sits in
+      const open = text.lastIndexOf("{", at);
+      const start = Math.max(
+        text.lastIndexOf("}", open),
+        text.lastIndexOf("`", open),
+      );
+      const selector = text.slice(start + 1, open);
+      if (/:root\b|(^|[\s,])html(\s*[,{]|\s*$)/.test(selector.trim()))
+        continue;
+      const line = text.slice(0, at).split("\n").length;
+      out.push(
+        `${file}:${line}: color-scheme: ${m[2]} on an element follows the system, not the site; leave it out so the page's scheme is inherited (admin UI: var(--hax-ui-color-scheme, inherit))`,
+      );
+    }
   }
   return out;
 }
@@ -1062,6 +1129,17 @@ function run(check, args, root = ROOT) {
     }
     return blockFindings(schemas, sources);
   }
+  if (check === "color-scheme") {
+    const sources = {};
+    for (const f of tracked(root, [
+      "elements/*/*.js",
+      "elements/*/lib/**/*.js",
+    ])) {
+      if (/\/test\/|\/demo\/|\.min\.js$/.test(f)) continue;
+      sources[f] = fs.readFileSync(path.join(root, f), "utf8");
+    }
+    return colorSchemeFindings(sources);
+  }
   if (check === "demo-media") {
     const items = [];
     for (const f of tracked(root, ["elements/*/lib/*.haxProperties.json"])) {
@@ -1194,12 +1272,13 @@ if (isMain) {
           "ddd-block",
           "test-ids",
           "demo-media",
+          "color-scheme",
           ...Object.keys(COUNTED),
         ]
       : [check];
   if (!check) {
     console.error(
-      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|test-ids|demo-media|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
+      `usage: node scripts/rule-checks.mjs <typescript|element-bundlers|node-version|package-names|themes|secrets|model-calls|wc-registry|whats-new|ddd-block|test-ids|demo-media|color-scheme|${Object.keys(COUNTED).join("|")}|all> [--base <ref>] [--update-baseline]`,
     );
     process.exit(2);
   }

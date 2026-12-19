@@ -76,8 +76,6 @@
   "browseDocuments": "tirotiro",
   "cancel": "Whakakore",
   "deleteChoose": "Muku…",
-  "deleteManyConfirm": "Muku i ngā whārangi {count} kua tīpakohia? Kāore e taea te wetewete.",
-  "deleteOneConfirm": "Muku i “{title}”? Kāore e taea te wetewete.",
   "deletedPages": "Kua mukua ngā whārangi {count}.",
   "deleting": "E muku ana i te {done} o te {count}…",
   "description": "Whakaahuatanga",

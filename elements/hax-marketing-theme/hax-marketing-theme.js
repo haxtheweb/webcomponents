@@ -15,7 +15,6 @@ import { HAXCMSThemeParts } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXC
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-title.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-region.js";
-import "@haxtheweb/hax-network-bar/hax-network-bar.js";
 import "@haxtheweb/scroll-button/scroll-button.js";
 import "@haxtheweb/hax-marketing-theme/lib/hax-story-link.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -31,6 +30,31 @@ import { siteGoggles } from "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-goggl
 import { applyFromStore } from "@haxtheweb/haxcms-elements/lib/core/utils/storeApply.js";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 
+// The HAX network bar sits above the theme (the network-bar plugin writes it
+// first in the body), outside this theme's styles, so the theme sets the
+// bar's gutter on the page itself to line its edges up with the content.
+const NETWORK_BAR_GUTTER =
+  ":root{--hax-network-bar-gutter:clamp(var(--ddd-spacing-4),4vw,var(--ddd-spacing-8));}";
+let networkBarGutterSheet = null;
+/**
+ * Add or take away this theme's network bar gutter on the page.
+ * @param {boolean} on
+ */
+function adoptNetworkBarGutter(on) {
+  const doc = globalThis.document;
+  if (!doc || !("adoptedStyleSheets" in doc) || !globalThis.CSSStyleSheet) {
+    return;
+  }
+  if (!networkBarGutterSheet) {
+    networkBarGutterSheet = new globalThis.CSSStyleSheet();
+    networkBarGutterSheet.replaceSync(NETWORK_BAR_GUTTER);
+  }
+  const others = doc.adoptedStyleSheets.filter(
+    (sheet) => sheet !== networkBarGutterSheet,
+  );
+  doc.adoptedStyleSheets = on ? [...others, networkBarGutterSheet] : others;
+}
+
 /**
  * `hax-marketing-theme`
  * Marketing theme, first built for the haxtheweb.org site.
@@ -43,7 +67,7 @@ import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
  * links, a back to top button, and a footer with every page. Band, buttons,
  * edges and shadows all follow the site's palette, and the chrome reads only
  * --ddd-* tokens, so any design system fits. What is particular to a site
- * (logo, art, network bar, button labels) comes from the site's theme
+ * (logo, art, button labels) comes from the site's theme
  * variables, not from this file; what a site writes is region content
  * (haxtheweb/issues#3408): `header` sits in the band above the page title
  * (haxtheweb.org's eyebrow line, on its home page), `contentTop` above the
@@ -64,14 +88,6 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
   static get tag() {
     return "hax-marketing-theme";
   }
-  /**
-   * Draws the HAX network bar in its own markup (theme variable network:
-   * "hax"), so the platform doesn't put another one above it.
-   */
-  static get drawsNetworkBar() {
-    return true;
-  }
-
   static get acceptsDesignSystems() {
     return true;
   }
@@ -192,6 +208,9 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
   }
   connectedCallback() {
     super.connectedCallback();
+    // a HAX network bar at the top of the page (the network-bar plugin,
+    // haxtheweb/issues#3535) lines up with this theme's gutter
+    adoptNetworkBarGutter(true);
     // the goggles: the network bar's "Contribute with the goggles", Merlin's
     // developer list and ?goggles= links put them on right here
     siteGoggles();
@@ -258,6 +277,7 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     if (this.__watch) {
       this.__watch.disconnect();
     }
+    adoptNetworkBarGutter(false);
     super.disconnectedCallback();
   }
 
@@ -351,7 +371,6 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
             4vw,
             var(--ddd-spacing-8)
           );
-          --hax-network-bar-gutter: var(--hax-marketing-gutter);
         }
         :host([edit-mode]) {
           margin: var(
@@ -1356,13 +1375,6 @@ class HaxMarketingTheme extends HAXCMSThemeParts(
     const stories = Array.isArray(v.remixStories) ? v.remixStories : [];
     return html`
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
-      ${
-        v.network === "hax"
-          ? html`<hax-network-bar
-              current="${v.networkCurrent || "web"}"
-            ></hax-network-bar>`
-          : ``
-      }
       <header>
         <div class="inner">
           <div class="brand">

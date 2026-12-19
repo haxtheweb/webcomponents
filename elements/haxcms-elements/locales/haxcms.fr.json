@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Abandonner les modifications non enregistrées ?",
   "thisPage": "Cette page",
-  "deletePageConfirmMessage": "« {title} » sera retirée du plan, mais son contenu reste sur le système de fichiers.",
-  "permanentlyDeleteThisPage": "Supprimer définitivement cette page ?",
   "enterTitleForDuplicatedPage": "Saisissez le titre de la page dupliquée :",
   "titleCopy": "{title} (copie)",
   "importLabel": "Importer",

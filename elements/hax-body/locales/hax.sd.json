@@ -474,7 +474,6 @@
   "keepTemplateIn": "ان ۾ رکو",
   "saveTemplate": "ٽيمپليٽ محفوظ ڪريو",
   "savingTemplate": "محفوظ ٿي رهيو آهي",
-  "templateSaved": "{title} کي {where} ۾ محفوظ ڪيو ويو",
   "templateSaveFailed": "ٽيمپليٽ محفوظ نه ٿي سگهيو: {message}",
   "templateEmpty": "اڃا محفوظ ڪرڻ لاءِ ڪجهه به ناهي",
   "loadingPreview": "پريويو لوڊ ٿي رهيو آهي",

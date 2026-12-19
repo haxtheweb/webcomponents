@@ -306,6 +306,27 @@ class Hal9000 extends LitElement {
     }
   }
   /**
+   * Start again when listening is wanted but the listener is not running:
+   * it waited for speech consent, the microphone prompt was answered after
+   * it stopped, or it gave up restarting. _syncListening only acts when
+   * what is wanted changes, so without this a second ask did nothing until
+   * the page reloaded. Call it for a person's own ask (a mic button), not on
+   * every change, so a blocked microphone is not asked again unprompted.
+   */
+  ensureListening() {
+    if (!this.__ready || !(this.enabled || voiceCommands.listening)) {
+      return;
+    }
+    if (this.listener.wanted && this.listener.state === "listening") {
+      return;
+    }
+    // start() does nothing more while a session is still being set up
+    const continuous = !!(this.auto || voiceCommands.listening);
+    this.__listenWant = true;
+    this.__listenContinuous = continuous;
+    this.listener.start({ continuous: continuous });
+  }
+  /**
    * And the word was good.
    */
   speak(text, alwaysvisible = false, awaitingInput = true) {

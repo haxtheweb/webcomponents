@@ -118,7 +118,6 @@
   "off": "Désactivée",
   "soundEffects": "Effets sonores",
   "lastVisitLabel": "Dernière visite",
-  "savedOnDevice": "Enregistré uniquement sur cet appareil. Votre enseignant ne peut pas le voir, sauf si votre cours est connecté à un entrepôt de données d’apprentissage.",
   "confirmTitle": "Effacer vos données d’apprentissage ?",
   "confirmText": "Cette action supprime la progression, les réponses et l’activité enregistrées dans ce navigateur. Elle est irréversible.",
   "clearThisSite": "Effacer ce site",

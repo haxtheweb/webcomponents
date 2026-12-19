@@ -184,6 +184,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       releasePicks: "No longer needed (optional)",
       releaseBecause: "only {list} needed it",
       turnOffPick: "Also turn off {title}",
+      keepOnPick: "Keep {title} on",
       unused: "Unused",
       cancel: "Cancel",
       confirmSave: "Save changes",
@@ -422,9 +423,12 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         .ref[data-kind="recommended"] {
           border-style: dashed;
         }
+        /* stuck to the bottom edge of the scrolling body, past its padding,
+           so no plugin row shows under the bar (haxtheweb/issues#3546) */
         .bar {
           position: sticky;
-          bottom: 0;
+          bottom: calc(-1 * var(--haxcms-admin-body-pad-bottom, 0px));
+          z-index: 1;
           display: flex;
           flex-wrap: wrap;
           align-items: center;
@@ -1981,8 +1985,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
           ? html`<h4>${this.t.releasePicks}</h4>
               <ul class="changes">
                 ${Object.keys(releasable).map((id) => {
+                  // the switch is the plugin: on keeps it on, off turns it
+                  // off with the rest (haxtheweb/issues#3542 H1). It starts
+                  // on: turning it off is the optional choice
                   const picked = !!(this._releasePicks || {})[id];
-                  const label = this.t.turnOffPick.replace("{title}", () =>
+                  const label = this.t.keepOnPick.replace("{title}", () =>
                     this._title(id),
                   );
                   return html`<li>
@@ -1991,7 +1998,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
                       class="hax-ui-switch"
                       role="switch"
                       data-testid="haxcms-system-extend-release-pick"
-                      aria-checked="${picked ? "true" : "false"}"
+                      aria-checked="${picked ? "false" : "true"}"
                       aria-label="${label}"
                       @click="${() => {
                         this._releasePicks = {

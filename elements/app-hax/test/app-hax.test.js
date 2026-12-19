@@ -90,6 +90,22 @@ describe("app-hax test", () => {
     await element.updateComplete;
   });
 
+  it("says when nothing is at the address, above the sites", async () => {
+    // haxtheweb/issues#3542 A12: a mistyped site address showed the
+    // workbench with no word about it
+    element.appMode = "404";
+    await element.updateComplete;
+    const note = element.shadowRoot.querySelector(".not-found");
+    expect(note).to.exist;
+    expect(note.getAttribute("role")).to.equal("status");
+    expect(note.querySelector("code").textContent).to.equal(
+      globalThis.location.pathname,
+    );
+    element.appMode = "home";
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".not-found")).to.equal(null);
+  });
+
   it("basic setup", async () => {
     expect(element).to.exist;
     expect(element.tagName.toLowerCase()).to.equal("app-hax");
@@ -641,5 +657,43 @@ describe("app-hax test", () => {
       testElement.disconnectedCallback();
       expect(abortCalled).to.be.true;
     });
+  });
+});
+
+describe("app-hax dark mode and dialog focus (haxtheweb/issues#3542)", () => {
+  let element;
+  let prefs;
+  beforeEach(async () => {
+    prefs = await import("@haxtheweb/utils/lib/user-preferences.js");
+    element = await fixture(html`<app-hax base-path="/test/"></app-hax>`);
+    await element.updateComplete;
+  });
+
+  it("C12: following the device is not saved; a different choice is", async () => {
+    const { waitUntil } = await import("@open-wc/testing");
+    const deviceDark = globalThis.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
+    prefs.writePreference("hax.darkMode", undefined);
+    store.darkMode = !deviceDark;
+    await waitUntil(
+      () => prefs.readPreference("hax.darkMode", null) === !deviceDark,
+      "a mode unlike the device is saved",
+    );
+    prefs.writePreference("hax.darkMode", undefined);
+    store.darkMode = deviceDark;
+    // give the autorun its turn, then nothing was written
+    await new Promise((r) => requestAnimationFrame(r));
+    await element.updateComplete;
+    expect(prefs.readPreference("hax.darkMode", null)).to.equal(null);
+  });
+
+  it("C8: System Settings gives focus back to the user menu button", async () => {
+    const target = element._getSystemSettingsInvokedBy();
+    const toggle = element.shadowRoot.querySelector("#tbchar");
+    expect(target).to.exist;
+    expect(target === toggle || toggle.shadowRoot.contains(target)).to.equal(
+      true,
+    );
   });
 });

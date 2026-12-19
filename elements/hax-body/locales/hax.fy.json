@@ -474,7 +474,6 @@
   "keepTemplateIn": "Bewarje yn",
   "saveTemplate": "Sjabloan bewarje",
   "savingTemplate": "Oan it bewarjen",
-  "templateSaved": "{title} bewarre yn {where}",
   "templateSaveFailed": "Koe it sjabloan net bewarje: {message}",
   "templateEmpty": "Der is noch neat om te bewarjen",
   "loadingPreview": "Foarbyld lade",

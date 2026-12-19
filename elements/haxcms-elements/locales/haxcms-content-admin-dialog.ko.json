@@ -76,8 +76,6 @@
   "browseDocuments": "찾아보기",
   "cancel": "취소",
   "deleteChoose": "삭제…",
-  "deleteManyConfirm": "선택한 페이지 {count}개를 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
-  "deleteOneConfirm": "“{title}”을(를) 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
   "deletedPages": "페이지 {count}개를 삭제했습니다.",
   "deleting": "{count}개 중 {done}개 삭제 중…",
   "description": "설명",

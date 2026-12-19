@@ -364,6 +364,8 @@ describe("Merlin page detail programs", () => {
         { name: "zzfiller", icons: filler },
       ]);
       const total = SimpleIconsetStore.iconlist.length;
+      // item-3 has no icon, so "No icon" is not offered
+      store.activeId = "item-3";
       const results = await createEditIconProgram({ t: {} })("");
       expect(results.length).to.equal(51);
       const hint = results[50];
@@ -376,6 +378,37 @@ describe("Merlin page detail programs", () => {
       expect(shown).to.deep.equal(
         [...SimpleIconsetStore.iconlist].sort().slice(0, 50),
       );
+    });
+    it("offers No icon first on a page with an icon, saving an empty icon", async () => {
+      store.activeId = "item-1";
+      const results = await createEditIconProgram({ t: {} })("");
+      expect(results[0].title).to.equal("No icon (remove the page icon)");
+      expectSaveResult(results[0], "CMS/edit/icon/none");
+      expect(runResult(results[0])).to.deep.equal([
+        {
+          id: "item-1",
+          idOrSlug: "item-1",
+          operation: "setIcon",
+          icon: "",
+        },
+      ]);
+      // 50 icons and the hint follow it
+      expect(results.length).to.equal(52);
+    });
+
+    it("finds No icon by searching none, remove or clear", async () => {
+      store.activeId = "item-1";
+      for (const word of ["none", "Remove", "clear", "no icon"]) {
+        const results = await createEditIconProgram({ t: {} })(word);
+        expect(results[0].icon).to.equal("icons:block");
+        expect(runResult(results[0])[0].icon).to.equal("");
+      }
+    });
+
+    it("does not offer No icon on a page without an icon", async () => {
+      store.activeId = "item-3";
+      const results = await createEditIconProgram({ t: {} })("none");
+      expect(results.map((r) => r.path)).to.not.include("CMS/edit/icon/none");
     });
   });
 

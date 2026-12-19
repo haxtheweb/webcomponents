@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "ఏదీ లేదు",
   "bySection": "విభాగం వారీగా",
-  "bySectionHint": "site.json లోని అగ్ర స్థాయి ఫోల్డర్‌లు",
   "sectionsCaption": "ప్రతి విభాగంలో పదాలు, పేరాలు మరియు శీర్షికలు",
   "section": "విభాగం",
   "words": "పదాలు",

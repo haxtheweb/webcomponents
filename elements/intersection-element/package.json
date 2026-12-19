@@ -1,6 +1,6 @@
 {
   "name": "@haxtheweb/intersection-element",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "VanillaJS Intersection element / capabilities to mix into other elements",
   "repository": {
     "type": "git",
@@ -28,5 +28,5 @@
     "haxtheweb",
     "lit"
   ],
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c"
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe"
 }

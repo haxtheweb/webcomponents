@@ -8,7 +8,7 @@
     "priority": 10,
     "useCaseTitle": "Landing Page",
     "useCaseDescription": "A landing page for a small business or product on the AstroWind theme: a home page that sells, services, pricing, about, contact and a privacy page, shown with a sample bike repair shop.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-astrowind-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-landing-page-thumb.jpg",
     "category": ["Website", "Landing page", "Organization"],
     "tags": ["landing", "business", "marketing", "services"],
     "attributes": []
@@ -158,7 +158,7 @@
     "files": []
   },
   "theme": {
-    "hexCode": "#1e88e5",
+    "hexCode": "#1976d2",
     "cssVariable": "--simple-colors-default-theme-blue-7",
     "icon": "icons:store",
     "image": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-astrowind-theme-thumb.jpg"

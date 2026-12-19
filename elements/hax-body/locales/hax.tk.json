@@ -474,7 +474,6 @@
   "keepTemplateIn": "Şu ýerde sakla",
   "saveTemplate": "Şablony sakla",
   "savingTemplate": "Saklanýar",
-  "templateSaved": "{title} {where} içinde saklandy",
   "templateSaveFailed": "Şablony saklap bolmady: {message}",
   "templateEmpty": "Entek saklamaga hiç zat ýok",
   "loadingPreview": "Deslapky syn ýüklenýär",

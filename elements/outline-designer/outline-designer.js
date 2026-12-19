@@ -738,8 +738,13 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         li.add-row:hover .plus {
           display: grid;
         }
-        /* the level's corner line closes it; the dot and words wait for hover */
+        /* the dot, the words and the level's corner wait for hover (or a
+           drop highlight), so an idle level ends at its last page */
         li.add-row .leaf {
+          visibility: hidden;
+        }
+        li.add-row:not(:hover) .ln.top:not(.hl),
+        li.add-row:not(:hover) .ln.tick:not(.hl) {
           visibility: hidden;
         }
         li.add-row:hover .ln.top,
@@ -803,7 +808,11 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         .footer {
           background-color: var(--hax-ui-surface);
         }
-        @media (min-height: 600px) {
+        /* the status bar stays in view while the outline scrolls, on screens
+           with room for it. On a phone width its hint wraps to three lines,
+           and pinned it would sit over the rows scrolling under it (WCAG
+           1.4.10), so there it stays at the end of the outline */
+        @media (min-height: 600px) and (min-width: 600px) {
           .footer {
             position: sticky;
             bottom: var(--outline-designer-sticky-bottom, 0);
@@ -1385,6 +1394,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     this._flashGroup = null;
     this._nudgeId = null;
     this._undo = null;
+    this._notice = null;
     this.addEventListener(
       "pointerdown",
       (e) => {
@@ -1869,16 +1879,22 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         }
       </div>
       <div class="footer">
-        <div class="drag-status ${this._drag || this._undo ? "live" : ""}">
+        <div
+          class="drag-status ${
+            this._drag || this._undo || this._notice ? "live" : ""
+          }"
+        >
           <span class="status-text" aria-hidden="true"
             >${
               this._drag
                 ? this._statusText
                 : this._undo
                   ? this._undo.message
-                  : this._coarsePointer()
-                    ? this.t.touchDragHint
-                    : this.t.dragHint
+                  : this._notice
+                    ? this._notice
+                    : this._coarsePointer()
+                      ? this.t.touchDragHint
+                      : this.t.dragHint
             }</span
           >
           ${
@@ -2143,12 +2159,17 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       entries.push({ kind: "add", depth: 0, parentId: null, anc: [] });
     }
     // which columns continue below each entry: a later entry sits at that
-    // depth before anything shallower closes the column
+    // depth before anything shallower closes the column. An add row shows
+    // nothing until it is hovered, so it carries no line on from the
+    // level's last page: that read as a stray line under the last child
+    // (haxtheweb/issues#3542 D10)
     const flag = [];
     for (let k = entries.length - 1; k >= 0; k--) {
       const D = entries[k].depth;
       entries[k].cont = flag.slice(0, D + 1);
-      flag[D] = true;
+      if (entries[k].kind !== "add") {
+        flag[D] = true;
+      }
       for (let d = D + 1; d < flag.length; d++) {
         flag[d] = false;
       }
@@ -2840,7 +2861,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
                 key-shortcuts="${shortcut ? shortcut.aria : nothing}"
                 ?disabled="${
                   (m.lockable !== false && locked) ||
-                  (m.value === "add-child" && this._atDeepestLevel(item.id))
+                  (m.value === "add-child" && this._atDeepestLevel(item.id)) ||
+                  (["up", "down", "in", "out"].includes(m.value) &&
+                    this._moveDoesNothing(index, m.value))
                 }"
                 icon="${pick(m.icon)}"
                 label="${this.t[pick(m.label)]}"
@@ -3396,6 +3419,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     target.setAttribute("aria-label", this.t.editTitle);
     target.classList.add("shown");
     target.innerText = e.target.innerText;
+    // what the field started with: leaving it unchanged changes nothing
+    target.__editStart = target.textContent;
     target.focus();
     // get the selection and select all
     if (this.shadowRoot.getSelection) {
@@ -3416,28 +3441,52 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
 
   monitorTitle(e) {
     if (e.key === "Enter") {
-      // capture the typed text FIRST, before any change to the editing
-      // host: Chromium rolls the focused host back to its pre-edit text
-      // once contenteditable comes off, and WebKit already reports the
-      // pre-edit text once the host is hidden. textContent equals what
-      // innerText returned here before (the host was already hidden)
-      let title = e.target.textContent;
-      e.target.classList.remove("shown");
-      e.target.previousElementSibling.classList.add("shown");
-      e.target.removeAttribute("contenteditable");
-      let itemId = e.target
-        .closest("[data-item-id]")
-        .getAttribute("data-item-id");
-      for (let index = 0; index < this.items.length; index++) {
-        if (this.items[index].id === itemId && title != "") {
-          if (!this.items[index].new) {
-            this.items[index].modified = true;
-          }
-          this.items[index].title = title;
-        }
-      }
-      this.requestUpdate();
+      this._commitTitleEdit(e.target, false);
     }
+  }
+
+  /**
+   * End a page title edit, keeping what was typed: Enter, or leaving the
+   * field (a click on Save, another row, anywhere). Only Escape cancels
+   * (monitorEsc). A title that is empty keeps the page's title; one that
+   * is unchanged marks nothing modified when it ends on blur.
+   * @param {HTMLElement} host the contenteditable title
+   * @param {boolean} onBlur the field was left rather than Entered
+   */
+  _commitTitleEdit(host, onBlur) {
+    // capture the typed text FIRST, before any change to the editing
+    // host: Chromium rolls the focused host back to its pre-edit text
+    // once contenteditable comes off, and WebKit already reports the
+    // pre-edit text once the host is hidden. textContent equals what
+    // innerText returned here before (the host was already hidden)
+    let title = host.textContent;
+    host.classList.remove("shown");
+    host.previousElementSibling.classList.add("shown");
+    host.removeAttribute("contenteditable");
+    let itemId = host.closest("[data-item-id]").getAttribute("data-item-id");
+    for (let index = 0; index < this.items.length; index++) {
+      if (this.items[index].id === itemId && title != "") {
+        // leaving the field without typing keeps the stored title exactly
+        if (
+          onBlur &&
+          (this.items[index].title === title || host.__editStart === title)
+        ) {
+          continue;
+        }
+        if (!this.items[index].new) {
+          this.items[index].modified = true;
+        }
+        this.items[index].title = title;
+      }
+    }
+    if (onBlur) {
+      // the label shows the stored title again (an empty field kept it)
+      const item = this.items.find((i) => i.id === itemId);
+      if (item) {
+        host.innerText = item.title;
+      }
+    }
+    this.requestUpdate();
   }
 
   monitorHeading(e) {
@@ -3521,10 +3570,22 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
   blurTitle(e) {
     if (!this._blurBlock) {
-      e.target.classList.remove("shown");
-      e.target.removeAttribute("contenteditable");
-      e.target.previousElementSibling.classList.add("shown");
-      e.target.innerText = e.target.previousElementSibling.innerText;
+      // leaving a page title that is still being edited keeps what was
+      // typed, the same as Enter: clicking Save (or anywhere) right after
+      // typing a new page's name used to throw the name away
+      // (haxtheweb/issues#3520). Escape takes contenteditable off before
+      // the blur, so a cancelled edit still reverts below.
+      if (
+        e.target.hasAttribute("contenteditable") &&
+        e.target.closest("[data-item-id]")
+      ) {
+        this._commitTitleEdit(e.target, true);
+      } else {
+        e.target.classList.remove("shown");
+        e.target.removeAttribute("contenteditable");
+        e.target.previousElementSibling.classList.add("shown");
+        e.target.innerText = e.target.previousElementSibling.innerText;
+      }
     }
     setTimeout(() => {
       this._blurBlock = false;
@@ -3693,9 +3754,18 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
 
   _sayLocked(index) {
-    this.announceAction(
-      this.t.isLocked.replace("{title}", () => this.items[index].title),
+    const message = this.t.isLocked.replace(
+      "{title}",
+      () => this.items[index].title,
     );
+    this.announceAction(message);
+    // and on screen: F2 on a locked row looked like it did nothing
+    // (haxtheweb/issues#3542 D9)
+    this._notice = message;
+    clearTimeout(this._noticeTimer);
+    this._noticeTimer = setTimeout(() => {
+      this._notice = null;
+    }, NUDGE_MS);
   }
 
   // the level a page sits at: 1 at the top level
@@ -3726,6 +3796,42 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       level.forEach((childId) => seen.add(childId));
     }
     return height;
+  }
+
+  /**
+   * Whether moving the page at index (up, down, in, out) can change
+   * nothing where it is: first or last of its level, no page above it at
+   * its level to go inside, already at the top level. Reads only; it
+   * mirrors the checks itemOp makes, so the menu can disable an entry
+   * that would only say why it did nothing (haxtheweb/issues#3542 D10).
+   * Refusals with their own reason (too deep, into a page being deleted)
+   * stay enabled so pressing them still says why.
+   */
+  _moveDoesNothing(index, action) {
+    const items = this.items || [];
+    const item = items[index];
+    if (!item) return true;
+    const key = parentKey(item.parent);
+    switch (action) {
+      case "up":
+      case "down": {
+        const siblings = items
+          .filter((thing) => parentKey(thing.parent) === key)
+          .sort((a, b) => (a.order < b.order ? -1 : a.order > b.order ? 1 : 0));
+        const at = siblings.findIndex((thing) => thing.id === item.id);
+        return action === "up" ? at <= 0 : at === siblings.length - 1;
+      }
+      case "in": {
+        for (let i = index - 1; i >= 0; i--) {
+          if (items[i].id === item.parent) return true;
+          if (parentKey(items[i].parent) === key) return false;
+        }
+        return true;
+      }
+      case "out":
+        return key === null;
+    }
+    return false;
   }
 
   // whether a page sits at the last level the outline allows (no sub-pages)
@@ -4639,6 +4745,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
           : 0;
         newItem.metadata.locked = false;
         newItem.new = true;
+        newItem.title = this.t.newPage;
         newItem.contents = `<p></p>`;
         let end = this.items.indexOf(parent) + 1;
         while (
@@ -5734,7 +5841,31 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       _flashGroup: { state: true },
       _nudgeId: { state: true },
       _undo: { state: true },
+      // a short visible notice in the footer, e.g. why a locked page
+      // cannot be renamed (the live region says it too)
+      _notice: { state: true },
     };
+  }
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    // a selection only ever names pages the outline holds: when the items
+    // are replaced (reload after Save, Discard) a checked page that is gone
+    // or renumbered drops out, so the shell never counts a page with no
+    // ticked box (haxtheweb/issues#3520). Selection only, the items and
+    // their save path are not touched.
+    if (
+      changedProperties.has("items") &&
+      Array.isArray(this.selectedPages) &&
+      this.selectedPages.length
+    ) {
+      const ids = new Set((this.items || []).map((item) => item.id));
+      const kept = this.selectedPages.filter((id) => ids.has(id));
+      if (kept.length !== this.selectedPages.length) {
+        this.selectedPages = kept;
+      }
+    }
   }
   updated(changedProperties) {
     super.updated(changedProperties);
@@ -6009,6 +6140,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       // reference to what called for this to be created
       newItem.duplicate = item.id;
     } else {
+      // the label the add buttons use, not the schema's "New item"
+      newItem.title = this.t.newPage;
       newItem.contents = `<p></p>`;
     }
     newItems.push(newItem);

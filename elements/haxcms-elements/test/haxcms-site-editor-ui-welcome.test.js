@@ -1,5 +1,5 @@
 // The getting started welcome (haxtheweb/issues#3435): it opens on its own on
-// an author's first visit to a site only, and gets out of the way when a top
+// a person's first visit only (on their first site), and gets out of the way when a top
 // bar menu opens.
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-editor-ui.js";
@@ -39,22 +39,155 @@ describe("haxcms-site-editor-ui welcome", () => {
     store.userData = saved.userData;
   });
 
-  it("remembers the first visit per site and per author", () => {
+  it("remembers the first visit per person, on any site", () => {
     const first = element._welcomeSeenKey();
     expect(first).to.contain("welcome-tester");
     expect(element._welcomeShouldAutoOpen(), "first visit").to.equal(true);
     UserScaffoldInstance.writeMemory(first, true, "long");
     expect(element._welcomeShouldAutoOpen(), "second visit").to.equal(false);
-    // another author on the same site still gets it once
+    // the same person on another site: they know it already
+    const savedManifest = store.manifest;
+    store.manifest = { ...(savedManifest || {}), id: "another-site" };
+    expect(element._welcomeSeenKey()).to.equal(first);
+    expect(element._welcomeShouldAutoOpen(), "another site").to.equal(false);
+    store.manifest = savedManifest;
+    // another person still gets it once
     store.userData = { userName: "someone-else" };
     expect(element._welcomeSeenKey()).to.not.equal(first);
-    expect(element._welcomeShouldAutoOpen(), "other author").to.equal(true);
+    expect(element._welcomeShouldAutoOpen(), "other person").to.equal(true);
+    UserScaffoldInstance.deleteMemory(first, "long");
+  });
+
+  // haxtheweb/issues#3542 D7: the record was once kept per site
+  it("honors the old per-site record of having seen it", () => {
+    const old = element._welcomeSeenKey() + ":some-site";
+    expect(element._welcomeShouldAutoOpen()).to.equal(true);
+    UserScaffoldInstance.writeMemory(old, true, "long");
+    try {
+      expect(element._welcomeShouldAutoOpen()).to.equal(false);
+      // another person's old record does not count
+      store.userData = { userName: "someone-else" };
+      expect(element._welcomeShouldAutoOpen()).to.equal(true);
+    } finally {
+      UserScaffoldInstance.deleteMemory(old, "long");
+    }
   });
 
   it("never opens on its own after Don't show this welcome again", () => {
     UserScaffoldInstance.writeMemory("hasSeenHaxWelcome", true, "long");
     expect(element._welcomeShouldAutoOpen()).to.equal(false);
     UserScaffoldInstance.deleteMemory("hasSeenHaxWelcome", "long");
+  });
+
+  // haxtheweb/issues#3520: on a slow load the welcome opened while the
+  // author was already typing and took the keyboard mid-word
+  describe("waits for an idle author", () => {
+    let savedTimeout;
+    let savedReady;
+    let pending;
+    // run checkAndTriggerWelcomeProgram with its timer captured, so the
+    // test decides when the welcome's delayed check runs
+    const schedule = () => {
+      pending = [];
+      const realTimeout = globalThis.setTimeout;
+      globalThis.setTimeout = (fn, ms) => {
+        pending.push(fn);
+        return 0;
+      };
+      try {
+        element.checkAndTriggerWelcomeProgram();
+      } finally {
+        globalThis.setTimeout = realTimeout;
+      }
+      expect(pending.length, "the welcome is scheduled").to.equal(1);
+      return pending[0];
+    };
+    beforeEach(() => {
+      savedTimeout = globalThis.setTimeout;
+      savedReady = store.appReady;
+      store.appReady = true;
+    });
+    afterEach(() => {
+      globalThis.setTimeout = savedTimeout;
+      store.appReady = savedReady;
+      element._stopWatchingAuthorInput();
+    });
+
+    it("stays shut, and unseen, once the author starts typing", async () => {
+      const run = schedule();
+      globalThis.document.body.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "T", bubbles: true }),
+      );
+      run();
+      expect(SuperDaemonInstance.opened).to.equal(false);
+      expect(
+        UserScaffoldInstance.readMemory(element._welcomeSeenKey()),
+        "still offered on a later visit",
+      ).to.not.equal(true);
+    });
+
+    it("stays shut once the author clicks", async () => {
+      const run = schedule();
+      globalThis.document.body.dispatchEvent(
+        new PointerEvent("pointerdown", { bubbles: true }),
+      );
+      run();
+      expect(SuperDaemonInstance.opened).to.equal(false);
+    });
+
+    // haxtheweb/issues#3542 D7: it opened over Site Settings or a report
+    it("waits for an open dialog or admin view to close", async () => {
+      // run a scheduled step, catching the step it schedules next
+      const step = (fn) => {
+        const next = [];
+        const realTimeout = globalThis.setTimeout;
+        globalThis.setTimeout = (f) => {
+          next.push(f);
+          return 0;
+        };
+        try {
+          fn();
+        } finally {
+          globalThis.setTimeout = realTimeout;
+        }
+        return next[0];
+      };
+      const savedAdmin = store.adminMode;
+      try {
+        store.adminMode = true;
+        let run = step(schedule());
+        expect(SuperDaemonInstance.opened, "not over the admin view").to.equal(
+          false,
+        );
+        expect(run, "tries again later").to.be.a("function");
+        // using the open view is not starting work on the page
+        globalThis.document.body.dispatchEvent(
+          new PointerEvent("pointerdown", { bubbles: true }),
+        );
+        run = step(run);
+        expect(run, "still waiting").to.be.a("function");
+        store.adminMode = false;
+        // closed: it gives the author a moment, then opens
+        run = step(run);
+        expect(SuperDaemonInstance.opened).to.equal(false);
+        step(run);
+        expect(
+          UserScaffoldInstance.readMemory(element._welcomeSeenKey()),
+          "opened once the view closed",
+        ).to.equal(true);
+      } finally {
+        store.adminMode = savedAdmin;
+      }
+    });
+
+    it("opens for an author who has not started yet", async () => {
+      const run = schedule();
+      run();
+      expect(
+        UserScaffoldInstance.readMemory(element._welcomeSeenKey()),
+        "opened and marked seen",
+      ).to.equal(true);
+    });
   });
 
   it("closes when the Site Settings menu or the user menu opens", async () => {
@@ -78,6 +211,36 @@ describe("haxcms-site-editor-ui welcome", () => {
       );
       element[menu] = false;
       await element.updateComplete;
+    }
+  });
+
+  it("does not interrupt an author who is already editing or typing", async () => {
+    const savedEdit = store.editMode;
+    try {
+      expect(element._authorIsBusy(), "idle").to.equal(false);
+      store.editMode = true;
+      expect(element._authorIsBusy(), "edit mode").to.equal(true);
+      store.editMode = false;
+      // focus in an editable block, here inside a shadow root
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const root = host.attachShadow({ mode: "open" });
+      const p = document.createElement("p");
+      p.contentEditable = "true";
+      p.textContent = "typing here";
+      root.appendChild(p);
+      p.focus();
+      expect(element._authorIsBusy(), "typing in a block").to.equal(true);
+      p.blur();
+      host.remove();
+      const input = document.createElement("input");
+      document.body.appendChild(input);
+      input.focus();
+      expect(element._authorIsBusy(), "typing in a field").to.equal(true);
+      input.remove();
+      expect(element._authorIsBusy(), "idle again").to.equal(false);
+    } finally {
+      store.editMode = savedEdit;
     }
   });
 

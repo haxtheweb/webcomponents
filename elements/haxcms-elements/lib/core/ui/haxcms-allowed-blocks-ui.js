@@ -22,6 +22,9 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import "@haxtheweb/hax-body/lib/hax-element-demo.js";
 
+// every block this page has listed, by tag (see connectedCallback)
+const SEEN_BLOCKS = new Map();
+
 /**
  * `haxcms-allowed-blocks-ui`
  * UI for selecting blocks in platform settings.
@@ -31,6 +34,7 @@ import "@haxtheweb/hax-body/lib/hax-element-demo.js";
  * `haxcms-admin-section-state`, and `save()` fires the same
  * `haxcms-save-allowed-blocks` event and payload as its Save button.
  */
+
 class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
   HAXCMSI18NMixin(DDD),
 ) {
@@ -622,6 +626,18 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
         ) {
           blocks = this._blocksFromAutoloaderInventory(autoloader);
         }
+        // the list of blocks to turn on or off never loses one: saving a
+        // choice re-reads the editor's blocks, and a block missing from that
+        // read (still registering, or reloaded) must not drop out of the
+        // list and the count (haxtheweb/issues#3540)
+        if (!shouldWaitForStableInventory) {
+          blocks.forEach((b) => {
+            if (b && b.tag) {
+              SEEN_BLOCKS.set(b.tag, b);
+            }
+          });
+          blocks = Array.from(SEEN_BLOCKS.values());
+        }
         this.haxBlocks = shouldWaitForStableInventory ? [] : blocks;
 
         const platformConfig = _mobx_val_3;
@@ -861,7 +877,7 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
               icon="${item.icon}"
               aria-hidden="true"
             ></simple-icon-lite>
-            <span class="name">${item.title}</span>
+            <span class="name">${this._blockName(item)}</span>
           </span>
           <span class="block-description" id="${rowId}-desc"
             >${description}</span
@@ -871,7 +887,9 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
           type="button"
           class="preview-button"
           data-tag="${item.tag}"
-          aria-label="${this.t.previewOf.replace("{title}", () => item.title)}"
+          aria-label="${this.t.previewOf.replace("{title}", () =>
+            this._blockName(item),
+          )}"
           title="${this.t.preview}"
           aria-haspopup="dialog"
           aria-expanded="${this.activePreview === item.tag ? "true" : "false"}"
@@ -1078,6 +1096,17 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
     return `allowed-block-${safeTag}`;
   }
 
+  /**
+   * A block's name in the list. Blocks that share a title (the six
+   * "Heading" tags) are told apart by their tag: "Heading (h2)".
+   */
+  _blockName(item) {
+    const title = (item && item.title) || (item && item.tag) || "";
+    const blocks = Array.isArray(this.haxBlocks) ? this.haxBlocks : [];
+    const shared =
+      blocks.filter((b) => b && b !== item && b.title === title).length > 0;
+    return shared && item.tag ? `${title} (${item.tag})` : title;
+  }
   _isConfigurableHiddenTag(tag) {
     return !!(tag && this.configurableHiddenTags.has(tag));
   }
@@ -1092,7 +1121,32 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
     return this.t.noDescription;
   }
 
+  /**
+   * The Blocks tray category of every authorable block, shipped as data.
+   * With no editor loaded (System Settings on the workbench) the blocks
+   * come from the autoloader, which knows tags and nothing else; this is
+   * what files them under the same categories as the tray instead of all
+   * under Other (haxtheweb/issues#3546).
+   */
+  async _loadBlockCategories() {
+    if (this.__blockCategories || this.__loadingBlockCategories) {
+      return;
+    }
+    this.__loadingBlockCategories = true;
+    try {
+      const response = await fetch(
+        new URL("../../hax-elements-categories.json", import.meta.url).href,
+      );
+      this.__blockCategories = response.ok ? await response.json() : {};
+    } catch {
+      this.__blockCategories = {};
+    }
+    this.__loadingBlockCategories = false;
+    this.requestUpdate();
+  }
+
   _blocksFromAutoloaderInventory(autoloader) {
+    this._loadBlockCategories();
     const fallback = [];
     const knownTags = new Set();
     if (!autoloader || typeof autoloader !== "object") {
@@ -1220,8 +1274,19 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
     if (item && item.meta && item.meta.inlineOnly) {
       return "Inline";
     }
-    if (Array.isArray(item.tags) && item.tags.length > 0) {
+    if (
+      Array.isArray(item.tags) &&
+      item.tags.length > 0 &&
+      item.tags[0] !== "Other"
+    ) {
       return item.tags[0];
+    }
+    // a block known only by its tag takes the category it ships with
+    const shipped = this.__blockCategories
+      ? this.__blockCategories[item.tag]
+      : null;
+    if (typeof shipped === "string" && shipped !== "") {
+      return shipped;
     }
     if (HAXStore.requiredPrimitives.has(item.tag)) {
       return "Text";

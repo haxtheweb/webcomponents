@@ -77,8 +77,6 @@ class A11yGifPlayer extends I18NMixin(
       css`
         :host {
           display: block;
-          /* let light-dark() resolve against the user color scheme */
-          color-scheme: light dark;
         }
         :host([hidden]) {
           display: none;

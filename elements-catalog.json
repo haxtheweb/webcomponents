@@ -66,7 +66,7 @@
     },
     {
       "tag": "a11y-collapse",
-      "title": "A11y Collapse",
+      "title": "Collapsible container",
       "description": "Single expandable and collapsible container.",
       "package": "@haxtheweb/a11y-collapse",
       "import": "@haxtheweb/a11y-collapse/a11y-collapse.js",
@@ -77,7 +77,7 @@
     },
     {
       "tag": "a11y-collapse-group",
-      "title": "A11y Collapse Group",
+      "title": "Collapse group",
       "description": "a group of a11y-collapse elements",
       "package": "@haxtheweb/a11y-collapse",
       "import": "@haxtheweb/a11y-collapse/lib/a11y-collapse-group.js",
@@ -98,7 +98,7 @@
     },
     {
       "tag": "a11y-details",
-      "title": "A11y Details",
+      "title": "Details",
       "description": "accessible progressive disclosure with detail and summary",
       "package": "@haxtheweb/a11y-details",
       "import": "@haxtheweb/a11y-details/a11y-details.js",
@@ -109,7 +109,7 @@
     },
     {
       "tag": "a11y-figure",
-      "title": "A11y Figure",
+      "title": "Descriptive figure",
       "description": "accessible progressive disclosure with detail and summary",
       "package": "@haxtheweb/a11y-figure",
       "import": "@haxtheweb/a11y-figure/a11y-figure.js",
@@ -128,7 +128,7 @@
     },
     {
       "tag": "a11y-footnote",
-      "title": "A11y Footnote",
+      "title": "Footnote",
       "description": "An accessible footnote written inline, where the note belongs. The note is the element's own content, so it stays in the saved HTML and still reads in place where the element never loads. Once loaded, the note becomes a numbered reference, and the numbered list of every note on the page assembles...",
       "package": "@haxtheweb/a11y-footnote",
       "import": "@haxtheweb/a11y-footnote/a11y-footnote.js",
@@ -148,7 +148,7 @@
     },
     {
       "tag": "a11y-gif-player",
-      "title": "A11y Gif Player",
+      "title": "GIF",
       "description": "plays gifs in an accessible way by having the user click to play their animation",
       "package": "@haxtheweb/a11y-gif-player",
       "import": "@haxtheweb/a11y-gif-player/a11y-gif-player.js",
@@ -249,7 +249,7 @@
     },
     {
       "tag": "a11y-tab",
-      "title": "A11y Tab",
+      "title": "Tab",
       "description": "a single tab within a11y-tabs",
       "package": "@haxtheweb/a11y-tabs",
       "import": "@haxtheweb/a11y-tabs/lib/a11y-tab.js",
@@ -259,7 +259,7 @@
     },
     {
       "tag": "a11y-tabs",
-      "title": "A11y Tabs",
+      "title": "Tabs",
       "description": "an accessible and responsive tabbed interface",
       "package": "@haxtheweb/a11y-tabs",
       "import": "@haxtheweb/a11y-tabs/a11y-tabs.js",
@@ -290,7 +290,7 @@
     },
     {
       "tag": "accent-card",
-      "title": "Accent Card",
+      "title": "Accent card",
       "description": "A card with optional accent styling.",
       "package": "@haxtheweb/accent-card",
       "import": "@haxtheweb/accent-card/accent-card.js",
@@ -311,7 +311,7 @@
     },
     {
       "tag": "activity-box",
-      "title": "Activity Box",
+      "title": "Activity box",
       "description": "Small styled heading block that sets up an activity A DDD block: the icon is the header chip, the tag is the header title under an \"Activity\" label and the slotted content is the body. Custom properties (kept from the original element): --activity-box-container-padding, --activity-box-container-p...",
       "package": "@haxtheweb/course-design",
       "import": "@haxtheweb/course-design/lib/activity-box.js",
@@ -321,7 +321,7 @@
     },
     {
       "tag": "aframe-player",
-      "title": "Aframe Player",
+      "title": "3D player",
       "description": "A wrapper to do data binding into aframe Privacy: the A-Frame library comes from aframe.io, so neither it nor the scene loads until the visitor allows the \"aframe\" service in HaxConsent; a hax-consent-gate panel stands in the scene's place until then.",
       "package": "@haxtheweb/aframe-player",
       "import": "@haxtheweb/aframe-player/aframe-player.js",
@@ -342,7 +342,7 @@
     },
     {
       "tag": "ai-usage-license",
-      "title": "Ai Usage License",
+      "title": "AI Usage License",
       "description": "A simple way of applying a semantically accurate AI usage license (AIUL) to work.",
       "package": "@haxtheweb/ai-usage-license",
       "import": "@haxtheweb/ai-usage-license/ai-usage-license.js",
@@ -665,7 +665,7 @@
     },
     {
       "tag": "arithmetic-drill",
-      "title": "Arithmetic Drill",
+      "title": "Arithmetic drill",
       "description": "A short run of generated arithmetic problems with instant feedback: a start screen, one problem at a time, then the score. Practice, not a test: nothing is authored but the settings, and every run is new. - Subtraction never goes below zero; division always has a whole number answer and never div...",
       "package": "@haxtheweb/arithmetic-drill",
       "import": "@haxtheweb/arithmetic-drill/arithmetic-drill.js",
@@ -722,7 +722,7 @@
     },
     {
       "tag": "audio-player",
-      "title": "Audio Player",
+      "title": "Audio",
       "description": "simple audio web component to match video",
       "package": "@haxtheweb/audio-player",
       "import": "@haxtheweb/audio-player/audio-player.js",
@@ -733,7 +733,7 @@
     },
     {
       "tag": "author-card",
-      "title": "Author Card",
+      "title": "Author card",
       "description": "Display author information with photo, bio, and social links.",
       "package": "@haxtheweb/author-card",
       "import": "@haxtheweb/author-card/author-card.js",
@@ -744,7 +744,7 @@
     },
     {
       "tag": "awesome-explosion",
-      "title": "Awesome Explosion",
+      "title": "Awesome explosion",
       "description": "An awesome, explosion.",
       "package": "@haxtheweb/awesome-explosion",
       "import": "@haxtheweb/awesome-explosion/awesome-explosion.js",
@@ -785,7 +785,7 @@
     },
     {
       "tag": "bibliography-builder",
-      "title": "Bibliography Builder",
+      "title": "Bibliography builder",
       "description": "A tool for creating and managing bibliographies",
       "package": "@haxtheweb/bibliography-builder",
       "import": "@haxtheweb/bibliography-builder/bibliography-builder.js",
@@ -806,7 +806,7 @@
     },
     {
       "tag": "block-quote",
-      "title": "Block Quote",
+      "title": "Block quote",
       "description": "Styled quote block.",
       "package": "@haxtheweb/course-design",
       "import": "@haxtheweb/course-design/lib/block-quote.js",
@@ -866,7 +866,7 @@
     },
     {
       "tag": "branching-scenario",
-      "title": "Branching Scenario",
+      "title": "Branching scenario",
       "description": "A story where each choice leads to a different scene and ending The scenes are branching-scene children. A choice is an ordinary link in a scene whose href is \"#\" plus the scene-id of another scene here. Without JavaScript every scene is on the page and those links are page anchors; once this ele...",
       "package": "@haxtheweb/branching-scenario",
       "import": "@haxtheweb/branching-scenario/branching-scenario.js",
@@ -885,7 +885,7 @@
     },
     {
       "tag": "branching-scene",
-      "title": "Branching Scene",
+      "title": "Scenario scene",
       "description": "One scene of a branching-scenario The scene content is whatever is slotted into it. A choice is an ordinary link in that content whose href is \"#\" plus the scene-id of another scene in the same scenario. A scene with an ending (good, mixed or poor) closes a path and carries the score for it.",
       "package": "@haxtheweb/branching-scenario",
       "import": "@haxtheweb/branching-scenario/lib/branching-scene.js",
@@ -895,7 +895,7 @@
     },
     {
       "tag": "bullet-check-list",
-      "title": "Bullet Check List",
+      "title": "Bullet check list",
       "description": "Bulleted or numbered list of checkboxes whose state is remembered on this machine",
       "package": "@haxtheweb/bullet-check-list",
       "import": "@haxtheweb/bullet-check-list/bullet-check-list.js",
@@ -924,7 +924,7 @@
     },
     {
       "tag": "career-org-item",
-      "title": "Career Org Item",
+      "title": "Career organization",
       "description": "An individual organization and its affiliated roles",
       "package": "@haxtheweb/career-timeline",
       "import": "@haxtheweb/career-timeline/lib/career-org-item.js",
@@ -934,7 +934,7 @@
     },
     {
       "tag": "career-role-item",
-      "title": "Career Role Item",
+      "title": "Career role",
       "description": "An individual role within an organization",
       "package": "@haxtheweb/career-timeline",
       "import": "@haxtheweb/career-timeline/lib/career-role-item.js",
@@ -944,7 +944,7 @@
     },
     {
       "tag": "career-timeline",
-      "title": "Career Timeline",
+      "title": "Career timeline",
       "description": "A career timeline containing organizations, roles, and other data",
       "package": "@haxtheweb/career-timeline",
       "import": "@haxtheweb/career-timeline/career-timeline.js",
@@ -1068,7 +1068,7 @@
     },
     {
       "tag": "code-sample",
-      "title": "Code Sample",
+      "title": "Code sample",
       "description": "<code-sample> uses [highlight.js](https://highlightjs.org/) for syntax highlighting.",
       "package": "@haxtheweb/code-sample",
       "import": "@haxtheweb/code-sample/code-sample.js",
@@ -1089,7 +1089,7 @@
     },
     {
       "tag": "collection-item",
-      "title": "Collection Item",
+      "title": "Collection item",
       "description": "Card-style item for use inside a collection list, with text, link, and optional media.",
       "package": "@haxtheweb/collection-list",
       "import": "@haxtheweb/collection-list/lib/collection-item.js",
@@ -1099,7 +1099,7 @@
     },
     {
       "tag": "collection-list",
-      "title": "Collection List",
+      "title": "Collection",
       "description": "listing and display elements for collections of items",
       "package": "@haxtheweb/collection-list",
       "import": "@haxtheweb/collection-list/collection-list.js",
@@ -1110,7 +1110,7 @@
     },
     {
       "tag": "collection-row",
-      "title": "Collection Row",
+      "title": "Collection row",
       "description": "Row-style item for use inside a collection list, with text, link, icon, tags, and optional image.",
       "package": "@haxtheweb/collection-list",
       "import": "@haxtheweb/collection-list/lib/collection-row.js",
@@ -1140,7 +1140,7 @@
     },
     {
       "tag": "command-step",
-      "title": "Command Step",
+      "title": "Command step",
       "description": "One setup step: a command to run, what you should see when it works, and what to do when it doesn't. The command and its output are plain text (shown with textContent, never as HTML); the fixes are the element's own content, so authors write them in place with any HAX blocks. - The command has a...",
       "package": "@haxtheweb/command-step",
       "import": "@haxtheweb/command-step/command-step.js",
@@ -1160,7 +1160,7 @@
     },
     {
       "tag": "concept-map-game",
-      "title": "Concept Map Game",
+      "title": "Concept map game",
       "description": "A short game for an interactive infographic. A character walks between the concepts on a map, each one explains itself on touch, and touching all of them pops confetti.",
       "package": "@haxtheweb/micro-game-base",
       "import": "@haxtheweb/micro-game-base/lib/concept-map-game.js",
@@ -1170,7 +1170,7 @@
     },
     {
       "tag": "concept-quest-game",
-      "title": "Concept Quest Game",
+      "title": "Concept quest game",
       "description": "An overworld you wander. Each concept has a house, and each house is locked until you defeat the concept by answering its question. Concepts also find you at random while you walk. Wrong answers cost a heart and you try again. The end recap shows how many tries it took and what to review. Built o...",
       "package": "@haxtheweb/micro-game-base",
       "import": "@haxtheweb/micro-game-base/lib/concept-quest-game.js",
@@ -1180,7 +1180,7 @@
     },
     {
       "tag": "concept-runner-game",
-      "title": "Concept Runner Game",
+      "title": "Concept runner game",
       "description": "A side scroller for about 20 seconds. The character runs on fire and never stops. Jump to grab the good concepts and over the bad ones. At the end the recap explains what was good and what was bad.",
       "package": "@haxtheweb/micro-game-base",
       "import": "@haxtheweb/micro-game-base/lib/concept-runner-game.js",
@@ -1190,7 +1190,7 @@
     },
     {
       "tag": "count-up",
-      "title": "Count Up",
+      "title": "Count up",
       "description": "count up js wrapper with minimal styling",
       "package": "@haxtheweb/count-up",
       "import": "@haxtheweb/count-up/count-up.js",
@@ -1252,7 +1252,7 @@
     },
     {
       "tag": "course-model",
-      "title": "3d Model",
+      "title": "Course model",
       "description": "view 3d models with multiple angel rotation for a course experience",
       "package": "@haxtheweb/course-model",
       "import": "@haxtheweb/course-model/course-model.js",
@@ -1263,7 +1263,7 @@
     },
     {
       "tag": "crossword-puzzle",
-      "title": "Crossword Puzzle",
+      "title": "Crossword",
       "description": "A crossword generated from a list of words and clues Words are light DOM inputs, one per word, with the clue beside it: <input value=\"HTML\" data-clue=\"Markup language of the web\" />. The grid is generated from them (lib/crossword-layout.js); nothing is hand placed.",
       "package": "@haxtheweb/crossword-puzzle",
       "import": "@haxtheweb/crossword-puzzle/crossword-puzzle.js",
@@ -1332,7 +1332,7 @@
     },
     {
       "tag": "date-card",
-      "title": "Date Card",
+      "title": "Date card",
       "description": "simple presentation of a date",
       "package": "@haxtheweb/date-card",
       "import": "@haxtheweb/date-card/date-card.js",
@@ -1373,7 +1373,7 @@
     },
     {
       "tag": "ddd-card",
-      "title": "Ddd Card",
+      "title": "Card",
       "description": "Card component styled with the DDD design system.",
       "package": "@haxtheweb/d-d-d",
       "import": "@haxtheweb/d-d-d/lib/ddd-card.js",
@@ -1383,7 +1383,7 @@
     },
     {
       "tag": "ddd-hero",
-      "title": "Ddd Hero",
+      "title": "Hero",
       "description": "A hero: the look of the HAXcms header banner (site-active-media-banner) as a block an author places in page content: an image, GIF or video with an optional heading and text over it, a fade under the text, and a focal point that keeps the subject in view however the hero is cropped. Works in any...",
       "package": "@haxtheweb/d-d-d",
       "import": "@haxtheweb/d-d-d/lib/ddd-hero.js",
@@ -1393,7 +1393,7 @@
     },
     {
       "tag": "ddd-steps-list",
-      "title": "Ddd Steps List",
+      "title": "Steps list",
       "description": "Numbered steps for completing a task.",
       "package": "@haxtheweb/d-d-d",
       "import": "@haxtheweb/d-d-d/lib/ddd-steps-list.js",
@@ -1403,7 +1403,7 @@
     },
     {
       "tag": "ddd-steps-list-item",
-      "title": "Ddd Steps List Item",
+      "title": "Steps item",
       "description": "A single step in a steps list.",
       "package": "@haxtheweb/d-d-d",
       "import": "@haxtheweb/d-d-d/lib/ddd-steps-list-item.js",
@@ -1433,7 +1433,7 @@
     },
     {
       "tag": "discord-embed",
-      "title": "Discord Embed",
+      "title": "Discord",
       "description": "widgetbot.io based embed widget for discord threads and channels",
       "package": "@haxtheweb/discord-embed",
       "import": "@haxtheweb/discord-embed/discord-embed.js",
@@ -1465,7 +1465,7 @@
     },
     {
       "tag": "documentation-player",
-      "title": "Documentation Player",
+      "title": "Documentation player",
       "description": "Living documentation for one web component: an animated walkthrough, a short video tutorial, the demo markup, generated documentation and the haxProperties schema, with copy buttons for HTML, JS import, npm install and CDN script, plus Try in CodePen and, inside the HAX editor, Insert. Data comes...",
       "package": "@haxtheweb/documentation-player",
       "import": "@haxtheweb/documentation-player/documentation-player.js",
@@ -1532,7 +1532,7 @@
     },
     {
       "tag": "ebook-button",
-      "title": "Ebook Button",
+      "title": "Ebook button",
       "description": "A button that links to an Ebook.",
       "package": "@haxtheweb/course-design",
       "import": "@haxtheweb/course-design/lib/ebook-button.js",
@@ -1552,7 +1552,7 @@
     },
     {
       "tag": "ecosystem-growth",
-      "title": "Ecosystem Growth",
+      "title": "Ecosystem growth",
       "description": "HAX growing, drawn as a crystal: themes, elements and platforms appear in the order they were made around what they share, and the cache view shows what that sharing saves a visitor. Reads the growth data layer PRAW publishes (haxtheweb/issues#3409) from src; nothing is baked in.",
       "package": "@haxtheweb/ecosystem-growth",
       "import": "@haxtheweb/ecosystem-growth/ecosystem-growth.js",
@@ -1570,7 +1570,7 @@
     {
       "tag": "ecosystem-theme",
       "title": "",
-      "description": "The hax.cloud theme: the HAX ecosystem as a website. Every page is a web, a tile or a tour from PRAW's ecosystem webs (its metadata.ecosystem says which), and every page shows the interactive <ecosystem-web> routed to it. Selecting a tile, opening a sub-web or picking a tour moves the site to tha...",
+      "description": "The hax.cloud theme: the HAX ecosystem as a website, and a plain sidebar theme anywhere else. Its places are regions (haxtheweb/issues#3408), so what is particular to a site is that site's region content, not the theme's: - header: under the network bar, before the breadcrumb - contentTop: above...",
       "package": "@haxtheweb/ecosystem-theme",
       "import": "@haxtheweb/ecosystem-theme/ecosystem-theme.js",
       "type": "element",
@@ -1579,8 +1579,8 @@
     },
     {
       "tag": "ecosystem-web",
-      "title": "Ecosystem Web",
-      "description": "The HAX ecosystem web: every part of HAX as a tile on concentric rings, the connections between them, sub-webs that open from a tile, and tours that walk through it a step at a time. Data comes from one JSON bundle built in PRAW (src); the web, tile, tour and step shown are attributes, so a page...",
+      "title": "Ecosystem web",
+      "description": "The HAX ecosystem web: tiles on rings, their connections, sub-webs and step-by-step tours, routable by attribute.",
       "package": "@haxtheweb/ecosystem-web",
       "import": "@haxtheweb/ecosystem-web/ecosystem-web.js",
       "type": "element",
@@ -1597,7 +1597,7 @@
     },
     {
       "tag": "editable-table",
-      "title": "Editable Table",
+      "title": "Table",
       "description": "An editor interface for tables that toggles between view mode.",
       "package": "@haxtheweb/editable-table",
       "import": "@haxtheweb/editable-table/editable-table.js",
@@ -1690,7 +1690,7 @@
     },
     {
       "tag": "event-badge",
-      "title": "Event Badge",
+      "title": "Event badge",
       "description": "a conference style badge",
       "package": "@haxtheweb/event-badge",
       "import": "@haxtheweb/event-badge/event-badge.js",
@@ -1721,7 +1721,7 @@
     },
     {
       "tag": "figure-label",
-      "title": "Figure Label",
+      "title": "Figure label",
       "description": "Figure label element to mark media assets within content.",
       "package": "@haxtheweb/figure-label",
       "import": "@haxtheweb/figure-label/figure-label.js",
@@ -1750,7 +1750,7 @@
     },
     {
       "tag": "fill-in-the-blanks",
-      "title": "Fill In The Blanks",
+      "title": "Fill in the blanks",
       "description": "Fill in the blanks question",
       "package": "@haxtheweb/fill-in-the-blanks",
       "import": "@haxtheweb/fill-in-the-blanks/fill-in-the-blanks.js",
@@ -1768,7 +1768,7 @@
     },
     {
       "tag": "flash-card",
-      "title": "Flash Card",
+      "title": "Flash card",
       "description": "self check for a card that has a definition on the back",
       "package": "@haxtheweb/flash-card",
       "import": "@haxtheweb/flash-card/flash-card.js",
@@ -1805,7 +1805,7 @@
     },
     {
       "tag": "flash-card-set",
-      "title": "Flash Card Set",
+      "title": "Flash card set",
       "description": "Practice concepts with a deck of front-and-back flash cards.",
       "package": "@haxtheweb/flash-card",
       "import": "@haxtheweb/flash-card/lib/flash-card-set.js",
@@ -1832,7 +1832,7 @@
     },
     {
       "tag": "full-width-image",
-      "title": "Full Width Image",
+      "title": "Image section",
       "description": "full width image that flows beyond boundaries",
       "package": "@haxtheweb/full-width-image",
       "import": "@haxtheweb/full-width-image/full-width-image.js",
@@ -1884,8 +1884,8 @@
     },
     {
       "tag": "geo-player",
-      "title": "Geo Player",
-      "description": "Plays map data files (KMZ, KML, later GeoJSON and GPX) from a site Placeholder release (haxtheweb/issues#3528): the attributes below are the element's lasting front-end API, so content written now (by authors or by migration scripts) keeps working when the map viewer lands. Until then it shows th...",
+      "title": "Map file",
+      "description": "Plays map data files (KMZ, KML, later GeoJSON and GPX) from a site The attributes below are the element's lasting front-end API (haxtheweb/issues#3528), so content written now (by authors or by migration scripts) keeps working when the map view lands. A KMZ or KML is read in the browser and its p...",
       "package": "@haxtheweb/geo-player",
       "import": "@haxtheweb/geo-player/geo-player.js",
       "type": "element",
@@ -1905,7 +1905,7 @@
     },
     {
       "tag": "github-preview",
-      "title": "Github Preview",
+      "title": "GitHub preview",
       "description": "A simple element that displays information about a github repository. A DDD block: GitHub chip, \"GitHub · Repository\" label, \"org / repo\" title and an open-on-GitHub header action; the description in the body (and the README in extended mode); language, stars and forks in the footer. Fluid up to...",
       "package": "@haxtheweb/github-preview",
       "import": "@haxtheweb/github-preview/github-preview.js",
@@ -1916,7 +1916,7 @@
     },
     {
       "tag": "github-rpg-contributors",
-      "title": "Github Rpg Contributors",
+      "title": "GitHub contributors list",
       "description": "A repository's contributors, each drawn as an rpg-character. Privacy: the contributor list comes from api.github.com, so nothing is requested until the visitor allows the \"github\" service in HaxConsent; a hax-consent-gate panel stands where the characters go until then.",
       "package": "@haxtheweb/github-preview",
       "import": "@haxtheweb/github-preview/lib/github-rpg-contributors.js",
@@ -2098,7 +2098,7 @@
     },
     {
       "tag": "h5p-element",
-      "title": "H5p Element",
+      "title": "H5P",
       "description": "Plays H5P interactive content from an uploaded .h5p file, with no H5P server needed",
       "package": "@haxtheweb/h5p-element",
       "import": "@haxtheweb/h5p-element/h5p-element.js",
@@ -2209,7 +2209,7 @@
     },
     {
       "tag": "hax-cast",
-      "title": "Hax Cast",
+      "title": "Cast",
       "description": "A grid for hax-cast-member cards",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-marketing-blocks.js",
@@ -2249,7 +2249,7 @@
     },
     {
       "tag": "hax-consent-gate",
-      "title": "Hax Consent Gate",
+      "title": "Consent gate",
       "description": "Asks a visitor before a third-party service is contacted, and stores the answer in HaxConsent (one store for every service). - variant=\"bar\": a bar fixed to the bottom of the page for site-wide services (Google Analytics). It stays until the visitor chooses; Allow and Don't allow carry the same w...",
       "package": "@haxtheweb/hax-consent-gate",
       "import": "@haxtheweb/hax-consent-gate/hax-consent-gate.js",
@@ -2289,7 +2289,7 @@
     },
     {
       "tag": "hax-contributors",
-      "title": "Hax Contributors",
+      "title": "Contributors",
       "description": "Everyone who built HAX, as the rpg-characters HAX gives every user Reads a JSON file made from the HAX Lab roster and the code contributor list. show picks the view: landed (people with a known next step), lab (the whole HAX Lab roster, newest first) or code (everyone with a commit). Hover or foc...",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-contributors.js",
@@ -2349,7 +2349,7 @@
     },
     {
       "tag": "hax-future-goggles",
-      "title": "Hax Future Goggles",
+      "title": "Future goggles",
       "description": "The Future Traveler floating with his goggles lit; click him to travel to another time Future is what HAX's search and commands answers to (\"Ok Future\"). This block shows the Future Traveler whose goggles you see it through: he floats, his lenses glow, and every click (or a pick from the row of e...",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-future-goggles.js",
@@ -2440,7 +2440,7 @@
     },
     {
       "tag": "hax-network-sites",
-      "title": "Hax Network Sites",
+      "title": "HAX network sites",
       "description": "Every site in the HAX network as a card, with the network bar's own icons and colors Draws each site from the network's record (the same one the network bar reads), so its name, address, purpose, icon and color always match the bar: the icon lights up in the site's color and moves on hover or foc...",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-network-sites.js",
@@ -2500,7 +2500,7 @@
     },
     {
       "tag": "hax-platform-compare",
-      "title": "Hax Platform Compare",
+      "title": "Platform compare",
       "description": "Head to head: pick any two platforms and see how they stack up Reads a JSON file of platforms and features. Every platform is its own column; none are grouped. Each cell shows a mark, the word for it and a short reason, so the meaning never rests on the mark or a color alone.",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-platform-compare.js",
@@ -2570,7 +2570,7 @@
     },
     {
       "tag": "hax-story-link",
-      "title": "Hax Story Link",
+      "title": "Story button",
       "description": "The one button that opens the story behind a claim, on hax.cloud Put it beside anything that makes a claim: a number, a pillar, a person, an element. story is the story's address on hax.cloud (stories/ee450a19, or a web's path such as hax-lab). The label and the mark never change, so people learn...",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-story-link.js",
@@ -2591,7 +2591,7 @@
     {
       "tag": "hax-template-manager",
       "title": "",
-      "description": "Rename and delete the templates people saved (haxtheweb/issues#3052), under the Templates tab. Only templates from the template provider (mine, this site) are listed: plugin and design-system ones can't be changed. Delete asks twice, like the outline's Delete selected.",
+      "description": "",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-template-manager.js",
       "type": "element",
@@ -2601,7 +2601,7 @@
     {
       "tag": "hax-template-preview",
       "title": "",
-      "description": "What a template looks like, shown when hovering it in the Templates tab (haxtheweb/issues#3052). It works from attributes only, because the hover popover copies it: a saved template is fetched by scope and id, and one from the app store is found by its index.",
+      "description": "",
       "package": "@haxtheweb/hax-body",
       "import": "@haxtheweb/hax-body/lib/hax-template-preview.js",
       "type": "element",
@@ -2770,7 +2770,7 @@
     },
     {
       "tag": "hax-use-case-picker",
-      "title": "Hax Use Case Picker",
+      "title": "Use case picker",
       "description": "Pick what a site is for and get a link that opens HAX in the browser with that skeleton, plus the matching CLI command. Reads a skeleton list in the shape app-hax reads ({ data: [ { title, description, machineName, priority } ] }).",
       "package": "@haxtheweb/hax-marketing-theme",
       "import": "@haxtheweb/hax-marketing-theme/lib/hax-use-case-picker.js",
@@ -3400,7 +3400,7 @@
     },
     {
       "tag": "haxcms-trace-player",
-      "title": "Haxcms Trace Player",
+      "title": "Trace player",
       "description": "Plays a HAXcms engine trace (haxcms-plugins spec/06, Traces): the request, every hook that fired and the plugins that ran it, the storage resolver, the site lock and store locks, each read, write and delete with its scope and relative path, and the response. Lanes with play, step, speed and a scr...",
       "package": "@haxtheweb/haxcms-trace-player",
       "import": "@haxtheweb/haxcms-trace-player/haxcms-trace-player.js",
@@ -3502,7 +3502,7 @@
     },
     {
       "tag": "html-block",
-      "title": "Html Block",
+      "title": "HTML block",
       "description": "A basic HTML block that provides HAXschema wiring",
       "package": "@haxtheweb/html-block",
       "import": "@haxtheweb/html-block/html-block.js",
@@ -3533,7 +3533,7 @@
     },
     {
       "tag": "ics-render",
-      "title": "Ics Render",
+      "title": "Calendar",
       "description": "Render a calendar file (.ics) in place, in the shape that suits the content: date cards, a timeline, a table or a list. It follows csv-render: point data-source at a file, it is fetched once the element is on screen, parsed client side and rendered. Parsing is local, so a calendar still renders w...",
       "package": "@haxtheweb/ics-render",
       "import": "@haxtheweb/ics-render/ics-render.js",
@@ -3544,7 +3544,7 @@
     },
     {
       "tag": "identify-hotspots",
-      "title": "Identify Hotspots",
+      "title": "Identify hotspots",
       "description": "The learner finds the right spots on an image: the assessed counterpart to an informational image map. Every answer is a named region (an ellipse inside a box given in percent of the image) that is either a hotspot to find or a named decoy. A click, tap or keyboard probe on a hotspot not found ye...",
       "package": "@haxtheweb/identify-hotspots",
       "import": "@haxtheweb/identify-hotspots/identify-hotspots.js",
@@ -3562,7 +3562,7 @@
     },
     {
       "tag": "iframe-loader",
-      "title": "Iframe Loader",
+      "title": "Iframe",
       "description": "Adds a loading indicator for iframes.",
       "package": "@haxtheweb/iframe-loader",
       "import": "@haxtheweb/iframe-loader/iframe-loader.js",
@@ -3573,7 +3573,7 @@
     },
     {
       "tag": "image-compare-slider",
-      "title": "Image Compare Slider",
+      "title": "Image compare",
       "description": "Slider that allows comparison of two images",
       "package": "@haxtheweb/image-compare-slider",
       "import": "@haxtheweb/image-compare-slider/image-compare-slider.js",
@@ -3591,7 +3591,7 @@
     },
     {
       "tag": "image-dropzone",
-      "title": "Image Dropzone",
+      "title": "Image dropzone",
       "description": "Learners place text labels onto zones laid over an image, then check. The answer key lives in light dom inputs like every QuestionElement: one input per label. A label with a zone is correct on that zone (<input value=\"header\" data-zone=\"Top band\" data-x=\"3\" data-y=\"12\" data-width=\"94\" data-heigh...",
       "package": "@haxtheweb/image-dropzone",
       "import": "@haxtheweb/image-dropzone/image-dropzone.js",
@@ -3619,7 +3619,7 @@
     },
     {
       "tag": "image-gallery",
-      "title": "Image Gallery",
+      "title": "Image gallery",
       "description": "An image gallery that accepts media-image and img tags in light DOM and presents them in grid, masonry, or gallery layouts.",
       "package": "@haxtheweb/image-gallery",
       "import": "@haxtheweb/image-gallery/image-gallery.js",
@@ -3683,7 +3683,7 @@
     },
     {
       "tag": "inline-audio",
-      "title": "Inline Audio",
+      "title": "Inline audio",
       "description": "A simple inline audio player to augment text",
       "package": "@haxtheweb/inline-audio",
       "import": "@haxtheweb/inline-audio/inline-audio.js",
@@ -3695,7 +3695,7 @@
     {
       "tag": "insights-accessibility",
       "title": "",
-      "description": "Accessibility screen of Reports (Insights): WCAG 2.0 AA checks a script can make from stored HTML, heading order, theme contrast and an alt text review table whose status updates as a person types. Save alt text writes the edits through the site's block operations API, one change per page and a c...",
+      "description": "Accessibility screen of Reports (Insights): WCAG 2.2 AA checks a script can make from stored HTML, heading order, theme contrast and an alt text review table whose status updates as a person types. Save alt text writes the edits through the site's block operations API, one change per page and a c...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/core/insights/sections/insights-accessibility.js",
       "type": "element",
@@ -3904,7 +3904,7 @@
     },
     {
       "tag": "la-tex",
-      "title": "La Tex",
+      "title": "LaTeX",
       "description": "render LaTeX formatted math and science content",
       "package": "@haxtheweb/la-tex",
       "import": "@haxtheweb/la-tex/la-tex.js",
@@ -3952,7 +3952,7 @@
     },
     {
       "tag": "lesson-end-cap",
-      "title": "Lesson End Cap",
+      "title": "Lesson end cap",
       "description": "Closes a lesson (haxtheweb/issues#1135): what was covered (the lesson's pages, from the site outline), the author's key points, a check-in (what the author puts inside, usually a self-reflective-nudge), and where to go next: the next lesson from the outline, a link the author sets, or back to the...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/lesson-overview/lesson-end-cap.js",
@@ -3962,7 +3962,7 @@
     },
     {
       "tag": "lesson-highlight",
-      "title": "Lesson Highlight",
+      "title": "Lesson highlight",
       "description": "Clean presentation of what to expect in an upcoming lesson of instruction",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/lesson-overview/lib/lesson-highlight.js",
@@ -3972,7 +3972,7 @@
     },
     {
       "tag": "lesson-overview",
-      "title": "Lesson Overview",
+      "title": "Lesson overview",
       "description": "Opens a lesson (haxtheweb/issues#1135): how long it takes in plain words (\"About 7 minutes\"), what the reader will meet (pages, things to try, video, audio, playlists, images), optional objectives and things to have ready, and a way in from the lesson's own page. Everything is counted in the brow...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/lesson-overview/lesson-overview.js",
@@ -4033,7 +4033,7 @@
     },
     {
       "tag": "linkedin-embed",
-      "title": "Linkedin Embed",
+      "title": "LinkedIn",
       "description": "Link to a LinkedIn profile LinkedIn no longer serves profile badges for embedding, so this element renders a plain link to the profile and loads nothing from LinkedIn. It stays defined so content that already uses it keeps working, and it is hidden from the HAX tray so no new content picks it up.",
       "package": "@haxtheweb/linkedin-embed",
       "import": "@haxtheweb/linkedin-embed/lib/linkedin-embed.js",
@@ -4074,7 +4074,7 @@
     },
     {
       "tag": "lrn-h5p",
-      "title": "Lrn H5p",
+      "title": "H5P Element",
       "description": "LRN H5P",
       "package": "@haxtheweb/course-design",
       "import": "@haxtheweb/course-design/lib/lrn-h5p.js",
@@ -4084,7 +4084,7 @@
     },
     {
       "tag": "lrn-math",
-      "title": "Lrn Math",
+      "title": "Math",
       "description": "lrn-math A mathjax wrapper tag in vanillaJS",
       "package": "@haxtheweb/lrn-math",
       "import": "@haxtheweb/lrn-math/lrn-math.js",
@@ -4102,7 +4102,7 @@
     },
     {
       "tag": "lrn-table",
-      "title": "Lrn Table",
+      "title": "CSV table",
       "description": "Accessibly render a HTML table from a csv file",
       "package": "@haxtheweb/lrn-table",
       "import": "@haxtheweb/lrn-table/lrn-table.js",
@@ -4123,7 +4123,7 @@
     },
     {
       "tag": "lrn-vocab",
-      "title": "Lrn Vocab",
+      "title": "Vocab",
       "description": "Vocabulary term with visual treatment and semantic meaning. Reads like vocab-term inside a sentence: a dotted underline (solid on hover, DDD focus ring) that opens the definition in a large modal headed by the same Vocabulary chip and label. --lrn-vocab-border still works: its width, style and co...",
       "package": "@haxtheweb/lrn-vocab",
       "import": "@haxtheweb/lrn-vocab/lrn-vocab.js",
@@ -4155,7 +4155,7 @@
     },
     {
       "tag": "lrndesign-imagemap",
-      "title": "Lrndesign Imagemap",
+      "title": "Image map",
       "description": "An accessible image map with interactive hotspots.",
       "package": "@haxtheweb/lrndesign-imagemap",
       "import": "@haxtheweb/lrndesign-imagemap/lrndesign-imagemap.js",
@@ -4196,7 +4196,7 @@
     },
     {
       "tag": "lrndesign-sidenote",
-      "title": "Lrndesign Sidenote",
+      "title": "Side note",
       "description": "A note set apart from the surrounding content: an optional icon and label in a tinted header bar above the slotted content. Content written for the original element keeps working: label, icon (with or without the icons: iconset prefix), accent-color, dark, and the --lrndesign-sidenote-container-p...",
       "package": "@haxtheweb/lrndesign-sidenote",
       "import": "@haxtheweb/lrndesign-sidenote/lrndesign-sidenote.js",
@@ -4207,7 +4207,7 @@
     },
     {
       "tag": "lrndesign-timeline",
-      "title": "Lrndesign Timeline",
+      "title": "Timeline",
       "description": "an element that displays events on a timeline",
       "package": "@haxtheweb/lrndesign-timeline",
       "import": "@haxtheweb/lrndesign-timeline/lrndesign-timeline.js",
@@ -4267,7 +4267,7 @@
     },
     {
       "tag": "lti-launch",
-      "title": "Lti Launch",
+      "title": "External tool launch",
       "description": "A block that opens an external learning tool: the tool's title and description with a launch button, in a new window or embedded. - Plain link: launch-url opens the tool. - LTI 1.3: with login-url, client-id and deployment-id set, the button posts the third-party-initiated login request (iss, tar...",
       "package": "@haxtheweb/lti-launch",
       "import": "@haxtheweb/lti-launch/lti-launch.js",
@@ -4366,7 +4366,7 @@
     },
     {
       "tag": "mark-the-words",
-      "title": "Mark The Words",
+      "title": "Mark the words",
       "description": "Mark desired words in a sentence",
       "package": "@haxtheweb/mark-the-words",
       "import": "@haxtheweb/mark-the-words/mark-the-words.js",
@@ -4383,7 +4383,7 @@
     },
     {
       "tag": "matching-question",
-      "title": "Matching Question",
+      "title": "Matching question",
       "description": "Match concepts question type",
       "package": "@haxtheweb/matching-question",
       "import": "@haxtheweb/matching-question/matching-question.js",
@@ -4404,7 +4404,7 @@
     },
     {
       "tag": "md-block",
-      "title": "Md Block",
+      "title": "Markdown",
       "description": "a markdown block",
       "package": "@haxtheweb/md-block",
       "import": "@haxtheweb/md-block/md-block.js",
@@ -4425,7 +4425,7 @@
     },
     {
       "tag": "media-image",
-      "title": "Media Image",
+      "title": "Enhanced image",
       "description": "A simple image presentaiton with minor documented options",
       "package": "@haxtheweb/media-image",
       "import": "@haxtheweb/media-image/media-image.js",
@@ -4474,7 +4474,7 @@
     },
     {
       "tag": "media-playlist",
-      "title": "Media Playlist",
+      "title": "Media playlist",
       "description": "A playlist that accepts video-player and audio-player in light DOM and presents them in a player + sidebar layout. Optional title and end cards (haxtheweb/issues#1135): a title card shows in the player before the first item (image, heading, text, what's in the playlist and its length where known,...",
       "package": "@haxtheweb/media-playlist",
       "import": "@haxtheweb/media-playlist/media-playlist.js",
@@ -4485,7 +4485,7 @@
     },
     {
       "tag": "media-quote",
-      "title": "Media Quote",
+      "title": "Media quote",
       "description": "A quote focused around a piece of media with citation and optional caption",
       "package": "@haxtheweb/media-quote",
       "import": "@haxtheweb/media-quote/media-quote.js",
@@ -4496,7 +4496,7 @@
     },
     {
       "tag": "meme-maker",
-      "title": "Meme Maker",
+      "title": "Meme",
       "description": "Meme all the things",
       "package": "@haxtheweb/meme-maker",
       "import": "@haxtheweb/meme-maker/meme-maker.js",
@@ -4507,7 +4507,7 @@
     },
     {
       "tag": "memory-match",
-      "title": "Memory Match",
+      "title": "Memory game",
       "description": "Turn over two cards at a time to find the pairs. A pair is a term and its meaning (so a match shows understanding), or two matching texts or images. Pairs are authored in light DOM as a description list, a dt and the dd after it for each pair, and are never changed by play. Cards are dealt in a n...",
       "package": "@haxtheweb/memory-match",
       "import": "@haxtheweb/memory-match/memory-match.js",
@@ -4524,7 +4524,7 @@
     },
     {
       "tag": "merit-badge",
-      "title": "Merit Badge",
+      "title": "Merit badge",
       "description": "visual badge to communicate obtaining a skill",
       "package": "@haxtheweb/merit-badge",
       "import": "@haxtheweb/merit-badge/merit-badge.js",
@@ -4535,7 +4535,7 @@
     },
     {
       "tag": "mermaid-diagram",
-      "title": "Mermaid Diagram",
+      "title": "Diagram from text",
       "description": "A diagram written as text (Mermaid), drawn in the page with a text alternative. The source is the element's own content: a <pre> in the light DOM, saved exactly as written, so without JavaScript, in a feed or under server side rendering the diagram is still readable text. Mermaid is loaded only w...",
       "package": "@haxtheweb/mermaid-diagram",
       "import": "@haxtheweb/mermaid-diagram/mermaid-diagram.js",
@@ -4575,7 +4575,7 @@
     },
     {
       "tag": "moar-sarcasm",
-      "title": "Moar Sarcasm",
+      "title": "Sarcasm",
       "description": "Provide a laugh and a good example of VanillaJS for demos",
       "package": "@haxtheweb/moar-sarcasm",
       "import": "@haxtheweb/moar-sarcasm/moar-sarcasm.js",
@@ -4616,7 +4616,7 @@
     },
     {
       "tag": "multiple-choice",
-      "title": "Multiple Choice",
+      "title": "Multiple choice",
       "description": "Ask the user a question from a set of possible answers.",
       "package": "@haxtheweb/multiple-choice",
       "import": "@haxtheweb/multiple-choice/multiple-choice.js",
@@ -4638,7 +4638,7 @@
     },
     {
       "tag": "music-player",
-      "title": "Music Player",
+      "title": "MIDI visualizer",
       "description": "Visualize different types of music and simple format player",
       "package": "@haxtheweb/music-player",
       "import": "@haxtheweb/music-player/music-player.js",
@@ -4666,7 +4666,7 @@
     },
     {
       "tag": "my-learning",
-      "title": "My Learning",
+      "title": "My learning",
       "description": "What the visitor has done on this site, from the learner profile on this device A dashboard of the learner profile kept by user-scaffold on this device (nothing is sent anywhere): summary tiles (pages done, activities done, first-try accuracy, visits); a radar card of what the content is about (C...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/progress/my-learning.js",
@@ -4713,7 +4713,7 @@
     },
     {
       "tag": "numeric-question",
-      "title": "Numeric Question",
+      "title": "Numeric question",
       "description": "A question answered with a number, correct within a tolerance. The answer is a fixed number or a formula worked out from variables, so it covers the Numerical and Formula question types of an LMS. The question text can show the variable values with {name} tokens. The key (answer or formula, and t...",
       "package": "@haxtheweb/numeric-question",
       "import": "@haxtheweb/numeric-question/numeric-question.js",
@@ -4762,7 +4762,7 @@
     },
     {
       "tag": "page-anchor",
-      "title": "Page Anchor",
+      "title": "Page anchor",
       "description": "Link to specific points in media on the page.",
       "package": "@haxtheweb/page-break",
       "import": "@haxtheweb/page-break/lib/page-anchor.js",
@@ -4772,7 +4772,7 @@
     },
     {
       "tag": "page-break",
-      "title": "Page Break",
+      "title": "Page details",
       "description": "a visual break but also helps manage hierarchy",
       "package": "@haxtheweb/page-break",
       "import": "@haxtheweb/page-break/page-break.js",
@@ -4803,7 +4803,7 @@
     },
     {
       "tag": "page-flag",
-      "title": "Page Flag",
+      "title": "Page flag",
       "description": "visual flag for notes about a piece of content",
       "package": "@haxtheweb/page-flag",
       "import": "@haxtheweb/page-flag/page-flag.js",
@@ -4834,7 +4834,7 @@
     },
     {
       "tag": "page-section",
-      "title": "Page Section",
+      "title": "Page section",
       "description": "A well designed section of a page with many options for marketing purposes",
       "package": "@haxtheweb/page-section",
       "import": "@haxtheweb/page-section/page-section.js",
@@ -4876,7 +4876,7 @@
     },
     {
       "tag": "parallax-image",
-      "title": "Parallax Image",
+      "title": "Parallax image",
       "description": "A full-width image that scrolls slower than the page, with a heading over it.",
       "package": "@haxtheweb/parallax-image",
       "import": "@haxtheweb/parallax-image/parallax-image.js",
@@ -4897,7 +4897,7 @@
     },
     {
       "tag": "pdf-browser-viewer",
-      "title": "Pdf Browser Viewer",
+      "title": "PDF viewer",
       "description": "Example: html <pdf-browser-viewer id=\"pdfViewer\" file=\"[[pdfUrl]]\" width=\"100%\"></pdf-browser-viewer> Data Bind with Blob example: js this.pdfUrl = URL.createObjectURL(blob); Clear PDF container example: js this.shadowRoot.querySelector('#pdfViewer').clear(); Message example: html <pdf-browser-vi...",
       "package": "@haxtheweb/pdf-browser-viewer",
       "import": "@haxtheweb/pdf-browser-viewer/pdf-browser-viewer.js",
@@ -4918,7 +4918,7 @@
     },
     {
       "tag": "person-testimonial",
-      "title": "Person Testimonial",
+      "title": "Testimonial",
       "description": "Stylized quote with an optional image.",
       "package": "@haxtheweb/person-testimonial",
       "import": "@haxtheweb/person-testimonial/person-testimonial.js",
@@ -4938,7 +4938,7 @@
     },
     {
       "tag": "place-holder",
-      "title": "Place Holder",
+      "title": "Placeholder",
       "description": "A place holder that can be converted into the media type that's been selected",
       "package": "@haxtheweb/place-holder",
       "import": "@haxtheweb/place-holder/place-holder.js",
@@ -4960,7 +4960,7 @@
     },
     {
       "tag": "play-list",
-      "title": "Play List",
+      "title": "Play list",
       "description": "scrollable component that accepts lightDom or data driven lists and generates a content player",
       "package": "@haxtheweb/play-list",
       "import": "@haxtheweb/play-list/play-list.js",
@@ -5010,7 +5010,7 @@
     },
     {
       "tag": "polaris-cta",
-      "title": "Polaris Cta",
+      "title": "Polaris CTA",
       "description": "Display a themed Polaris call-to-action button.",
       "package": "@haxtheweb/polaris-theme",
       "import": "@haxtheweb/polaris-theme/lib/polaris-cta.js",
@@ -5050,7 +5050,7 @@
     },
     {
       "tag": "polaris-mark",
-      "title": "Polaris Mark",
+      "title": "Polaris mark",
       "description": "Display the PSU identity mark with optional college name and destination URL.",
       "package": "@haxtheweb/polaris-theme",
       "import": "@haxtheweb/polaris-theme/lib/polaris-mark.js",
@@ -5060,7 +5060,7 @@
     },
     {
       "tag": "polaris-story-card",
-      "title": "Polaris Story Card",
+      "title": "Polaris story card",
       "description": "A polaris PSU based branding styled theme",
       "package": "@haxtheweb/polaris-theme",
       "import": "@haxtheweb/polaris-theme/lib/polaris-story-card.js",
@@ -5080,7 +5080,7 @@
     },
     {
       "tag": "polaris-tile",
-      "title": "Polaris Tile",
+      "title": "Polaris tile",
       "description": "Display a Polaris tile with title, optional supporting text, and optional link.",
       "package": "@haxtheweb/polaris-theme",
       "import": "@haxtheweb/polaris-theme/lib/polaris-tile.js",
@@ -5101,7 +5101,7 @@
     },
     {
       "tag": "post-card",
-      "title": "Post Card",
+      "title": "Post card",
       "description": "sending you mail from afar, or the browser.",
       "package": "@haxtheweb/post-card",
       "import": "@haxtheweb/post-card/post-card.js",
@@ -5161,7 +5161,7 @@
     },
     {
       "tag": "privacy-choices",
-      "title": "Privacy Choices",
+      "title": "Privacy choices",
       "description": "Every third-party service HaxConsent knows, with the visitor's choice for each. Ticking stores \"allow\", unticking stores \"deny\", and Withdraw all returns every service to \"ask me first\". Changes reach open players and gates without a reload, through hax-consent-changed. Choices made for other hos...",
       "package": "@haxtheweb/privacy-choices",
       "import": "@haxtheweb/privacy-choices/privacy-choices.js",
@@ -5171,7 +5171,7 @@
     },
     {
       "tag": "product-glance",
-      "title": "Product Glance",
+      "title": "Product glance",
       "description": "glance / overview of a product feature",
       "package": "@haxtheweb/product-glance",
       "import": "@haxtheweb/product-glance/product-glance.js",
@@ -5193,7 +5193,7 @@
     },
     {
       "tag": "progress-donut",
-      "title": "Progress Donut",
+      "title": "Progress donut",
       "description": "A donut chart showing progress toward a total.",
       "package": "@haxtheweb/progress-donut",
       "import": "@haxtheweb/progress-donut/progress-donut.js",
@@ -5225,7 +5225,7 @@
     },
     {
       "tag": "q-r",
-      "title": "Q R",
+      "title": "QR Code",
       "description": "wrapper for a qr code. The code sits on its own white tile (black on white in either colour scheme so phones can scan it) inside a small framed figure, with the title as a link to data under it. The figure is the \"frame\" part and the tile the \"tile\" part, so a surface that already frames it (a th...",
       "package": "@haxtheweb/q-r",
       "import": "@haxtheweb/q-r/q-r.js",
@@ -5255,7 +5255,7 @@
     },
     {
       "tag": "radar-chart",
-      "title": "Radar Chart",
+      "title": "Radar chart",
       "description": "A radar (spider) chart for maturity models, skill evaluations and facet scoring such as HEOSAT. Draws an SVG for sighted users and always provides the same data as a text description and a data table.",
       "package": "@haxtheweb/radar-chart",
       "import": "@haxtheweb/radar-chart/radar-chart.js",
@@ -5266,7 +5266,7 @@
     },
     {
       "tag": "reading-analysis",
-      "title": "Reading Analysis",
+      "title": "Reading analysis",
       "description": "Learners stick labelled flags beside the sentences, paragraphs or figures of an authored reading that are evidence for each label, or select the one passage that best answers a question. Authored content is the default slot (any HTML). The answer key lives in light dom inputs like every QuestionE...",
       "package": "@haxtheweb/reading-analysis",
       "import": "@haxtheweb/reading-analysis/reading-analysis.js",
@@ -5285,7 +5285,7 @@
     },
     {
       "tag": "relative-heading",
-      "title": "Relative Heading",
+      "title": "Relative heading",
       "description": "outputs the correct heading hierarchy based on parent heading",
       "package": "@haxtheweb/relative-heading",
       "import": "@haxtheweb/relative-heading/relative-heading.js",
@@ -5386,7 +5386,7 @@
     },
     {
       "tag": "retro-card",
-      "title": "Retro Card",
+      "title": "Retro card",
       "description": "Simple card in a cool retro design",
       "package": "@haxtheweb/retro-card",
       "import": "@haxtheweb/retro-card/retro-card.js",
@@ -5627,6 +5627,16 @@
       "tags": []
     },
     {
+      "tag": "rich-text-editor-language",
+      "title": "",
+      "description": "marks the selected text as written in another language: wraps it in a span with a lang attribute, so screen readers switch voice and the page meets WCAG 3.1.2 Language of Parts. Choosing no language removes the mark.",
+      "package": "@haxtheweb/rich-text-editor",
+      "import": "@haxtheweb/rich-text-editor/lib/buttons/rich-text-editor-language.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "rich-text-editor-link",
       "title": "",
       "description": "",
@@ -5748,7 +5758,7 @@
     },
     {
       "tag": "rpg-character",
-      "title": "Rpg Character",
+      "title": "RPG Character",
       "description": "Little RPG character that&#39;s remixable",
       "package": "@haxtheweb/rpg-character",
       "import": "@haxtheweb/rpg-character/rpg-character.js",
@@ -5801,7 +5811,7 @@
     },
     {
       "tag": "self-check",
-      "title": "Self Check",
+      "title": "Self check",
       "description": "A question with a hidden answer the learner reveals to check themselves.",
       "package": "@haxtheweb/self-check",
       "import": "@haxtheweb/self-check/self-check.js",
@@ -5820,7 +5830,7 @@
     },
     {
       "tag": "self-reflective-nudge",
-      "title": "Self Reflective Nudge",
+      "title": "Self-reflective nudge",
       "description": "Ask a student to reflect on how they are doing (a grade or a mood) and offer a self-corrective nudge based on their answer. Nudges are authored as light DOM children so the content stays portable and readable. Each child carries the range it applies to as data attributes: html <self-reflective-nu...",
       "package": "@haxtheweb/self-reflective-nudge",
       "import": "@haxtheweb/self-reflective-nudge/self-reflective-nudge.js",
@@ -5849,7 +5859,7 @@
     },
     {
       "tag": "sheet-music",
-      "title": "Sheet Music",
+      "title": "Sheet music",
       "description": "Renders and plays sheet music, guitar tabs, and score notation via alphaTab. alphaTab (MPL-2.0) + Bravura font (OFL-1.1) + sonivox soundfont (Apache-2.0) are vendored under ./lib/alphatab/ and loaded via dynamic import so they are never in the direct module chain. The alphaTab engine + API are on...",
       "package": "@haxtheweb/sheet-music",
       "import": "@haxtheweb/sheet-music/sheet-music.js",
@@ -5860,7 +5870,7 @@
     },
     {
       "tag": "short-answer-question",
-      "title": "Short Answer Question",
+      "title": "Short answer question",
       "description": "Ask the user a question from a set of possible answers.",
       "package": "@haxtheweb/multiple-choice",
       "import": "@haxtheweb/multiple-choice/lib/short-answer-question.js",
@@ -6011,7 +6021,7 @@
     },
     {
       "tag": "simple-cta",
-      "title": "Simple Cta",
+      "title": "Call to action",
       "description": "Simple call to action button",
       "package": "@haxtheweb/simple-cta",
       "import": "@haxtheweb/simple-cta/simple-cta.js",
@@ -6275,7 +6285,7 @@
     },
     {
       "tag": "simple-icon",
-      "title": "Simple Icon",
+      "title": "Icon",
       "description": "Render an SVG based icon",
       "package": "@haxtheweb/simple-icon",
       "import": "@haxtheweb/simple-icon/simple-icon.js",
@@ -6357,7 +6367,7 @@
     },
     {
       "tag": "simple-img",
-      "title": "Simple Img",
+      "title": "Simple image",
       "description": "simple image manipulation with a microservice",
       "package": "@haxtheweb/simple-img",
       "import": "@haxtheweb/simple-img/simple-img.js",
@@ -6526,7 +6536,7 @@
     },
     {
       "tag": "simple-tag",
-      "title": "Simple Tag",
+      "title": "Tag",
       "description": "A compact pill-shaped label with optional accent color, cancel button, or toggle.",
       "package": "@haxtheweb/simple-fields",
       "import": "@haxtheweb/simple-fields/lib/simple-tag.js",
@@ -6546,7 +6556,7 @@
     },
     {
       "tag": "simple-tags",
-      "title": "Simple Tags",
+      "title": "Tags",
       "description": "Simple tag list for display on the page.",
       "package": "@haxtheweb/simple-fields",
       "import": "@haxtheweb/simple-fields/lib/simple-tags.js",
@@ -6729,7 +6739,7 @@
     },
     {
       "tag": "site-children-block",
-      "title": "Site Children Block",
+      "title": "Child pages",
       "description": "Child pages of whatever is active",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/blocks/site-children-block.js",
@@ -6739,7 +6749,7 @@
     },
     {
       "tag": "site-citation",
-      "title": "Site Citation",
+      "title": "Cite this page",
       "description": "Generate a copyable APA, MLA, Chicago or BibTeX citation for the current page or whole site from site.json data Fields used (anything missing is left out of the citation, never invented): page / site title, author, license, created / updated dates and the site domain. See lib/site-citation-format...",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-citation.js",
@@ -6749,7 +6759,7 @@
     },
     {
       "tag": "site-collection-list",
-      "title": "Site Collection List",
+      "title": "Smart collection",
       "description": "Collection built from site manifest data.",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/magic/site-collection-list.js",
@@ -6939,7 +6949,7 @@
     },
     {
       "tag": "site-random-content",
-      "title": "Site Random Content",
+      "title": "Random page content",
       "description": "Display random content from pages within the HAXcms site",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-random-content.js",
@@ -6988,8 +6998,18 @@
       "tags": []
     },
     {
+      "tag": "site-remix-button",
+      "title": "",
+      "description": "\"Remix with HAX\": a link that opens a copy of this site in Make, HAX in the browser (browser.hax.cloud ?remix=<site address>), where the visitor confirms before anything is made (haxtheweb/issues#2743). The remix-button plugin places it in a footer region of each site it is turned on for. Invaria...",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-remix-button.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "site-remote-content",
-      "title": "Site Remote Content",
+      "title": "Remote content",
       "description": "Remote render of content given a site URL and UUID",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-remote-content.js",
@@ -7087,7 +7107,7 @@
     },
     {
       "tag": "site-uuid-link",
-      "title": "Site Uuid Link",
+      "title": "Page link",
       "description": "UUID to render an accurate link and title in the site",
       "package": "@haxtheweb/haxcms-elements",
       "import": "@haxtheweb/haxcms-elements/lib/ui-components/site/site-uuid-link.js",
@@ -7115,7 +7135,7 @@
     },
     {
       "tag": "slide-deck",
-      "title": "Slide Deck",
+      "title": "Slide deck",
       "description": "Presents a PPTX deck imported by HAXcms, from the deck.json manifest written to files/decks/<name>/. Content is layered. The manifest's per slide text and speaker notes always render and are what assistive technology and site search read. The original .pptx is painted over that by a renderer whic...",
       "package": "@haxtheweb/slide-deck",
       "import": "@haxtheweb/slide-deck/slide-deck.js",
@@ -7156,7 +7176,7 @@
     },
     {
       "tag": "sorting-question",
-      "title": "Sorting Question",
+      "title": "Sorting question",
       "description": "sorting questions to be in the right order when they are randomized.",
       "package": "@haxtheweb/sorting-question",
       "import": "@haxtheweb/sorting-question/sorting-question.js",
@@ -7194,7 +7214,7 @@
     },
     {
       "tag": "spotify-embed",
-      "title": "Spotify Embed",
+      "title": "Spotify",
       "description": "embed spotify playlists",
       "package": "@haxtheweb/spotify-embed",
       "import": "@haxtheweb/spotify-embed/spotify-embed.js",
@@ -7205,7 +7225,7 @@
     },
     {
       "tag": "star-rating",
-      "title": "Star Rating",
+      "title": "Star rating",
       "description": "Rating display widget or button to do rating",
       "package": "@haxtheweb/star-rating",
       "import": "@haxtheweb/star-rating/star-rating.js",
@@ -7223,7 +7243,7 @@
     },
     {
       "tag": "stat-tile",
-      "title": "Stat Tile",
+      "title": "Stat tile",
       "description": "One number that matters, with its label and how it changed: \"Enrolled, 1,284, up 6% this term\". Place several in a grid for a dashboard row.",
       "package": "@haxtheweb/stat-tile",
       "import": "@haxtheweb/stat-tile/stat-tile.js",
@@ -7241,7 +7261,7 @@
     },
     {
       "tag": "stop-note",
-      "title": "Stop Note",
+      "title": "Stop note",
       "description": "Callout note that directs people to an action at different warning levels",
       "package": "@haxtheweb/stop-note",
       "import": "@haxtheweb/stop-note/stop-note.js",
@@ -7329,7 +7349,7 @@
     },
     {
       "tag": "tableau-embed",
-      "title": "Tableau Embed",
+      "title": "Tableau",
       "description": "Wrapper for embedding Tableau visualizations via the Embedding API v3.",
       "package": "@haxtheweb/tableau-embed",
       "import": "@haxtheweb/tableau-embed/tableau-embed.js",
@@ -7340,7 +7360,7 @@
     },
     {
       "tag": "tagging-question",
-      "title": "Tagging Question",
+      "title": "Tagging question",
       "description": "Answer question by applying related tags",
       "package": "@haxtheweb/tagging-question",
       "import": "@haxtheweb/tagging-question/tagging-question.js",
@@ -7421,7 +7441,7 @@
     },
     {
       "tag": "timeline-player",
-      "title": "Timeline Player",
+      "title": "Timeline player",
       "description": "Events in time, three ways. The events are an ordinary list in the light DOM (each <li> with a <time> and a heading), so they read with no JavaScript, in the static build and in a screen reader. The element adds two views on top of that list, nodding to the two timeline libraries HAX content came...",
       "package": "@haxtheweb/timeline-player",
       "import": "@haxtheweb/timeline-player/timeline-player.js",
@@ -7459,7 +7479,7 @@
     },
     {
       "tag": "true-false-question",
-      "title": "True False Question",
+      "title": "True / false question",
       "description": "Ask the user a question from a set of possible answers.",
       "package": "@haxtheweb/multiple-choice",
       "import": "@haxtheweb/multiple-choice/lib/true-false-question.js",
@@ -7479,7 +7499,7 @@
     },
     {
       "tag": "twitter-embed",
-      "title": "Twitter Embed",
+      "title": "X (Twitter)",
       "description": "A simple way to embed tweets from twitter without their whole API, with LitElement",
       "package": "@haxtheweb/twitter-embed",
       "import": "@haxtheweb/twitter-embed/twitter-embed.js",
@@ -7500,7 +7520,7 @@
     },
     {
       "tag": "type-writer",
-      "title": "Type Writer",
+      "title": "Typewriter",
       "description": "typewritter effect based off of https://github.com/PolymerEl/type-writer",
       "package": "@haxtheweb/type-writer",
       "import": "@haxtheweb/type-writer/type-writer.js",
@@ -7511,7 +7531,7 @@
     },
     {
       "tag": "un-sdg",
-      "title": "Un Sdg",
+      "title": "UN Sustainable Development Goal",
       "description": "Webcomponent un-sdg following hax / open-wc recommendations",
       "package": "@haxtheweb/un-sdg",
       "import": "@haxtheweb/un-sdg/un-sdg.js",
@@ -7532,7 +7552,7 @@
     },
     {
       "tag": "unity-webgl",
-      "title": "Unity Webgl",
+      "title": "Unity player",
       "description": "Unity WebGL player",
       "package": "@haxtheweb/unity-webgl",
       "import": "@haxtheweb/unity-webgl/unity-webgl.js",
@@ -7574,7 +7594,7 @@
     },
     {
       "tag": "vcf-render",
-      "title": "Vcf Render",
+      "title": "Contacts",
       "description": "Render a contact file (.vcf) in place, in the shape that suits the content: person cards, quotes, a table or a list. It follows csv-render: point data-source at a file, it is fetched once the element is on screen, parsed client side and rendered. Parsing is local, so contact details are never sen...",
       "package": "@haxtheweb/vcf-render",
       "import": "@haxtheweb/vcf-render/vcf-render.js",
@@ -7645,7 +7665,7 @@
     },
     {
       "tag": "video-player",
-      "title": "Video Player",
+      "title": "Video",
       "description": "A simple responsive video player with ridiculously powerful backing",
       "package": "@haxtheweb/video-player",
       "import": "@haxtheweb/video-player/video-player.js",
@@ -7678,7 +7698,7 @@
     },
     {
       "tag": "vocab-term",
-      "title": "Vocab Term",
+      "title": "Vocab",
       "description": "a vocabulary term visualized in the page",
       "package": "@haxtheweb/vocab-term",
       "import": "@haxtheweb/vocab-term/vocab-term.js",
@@ -7731,7 +7751,7 @@
     {
       "tag": "wc-registry",
       "title": "",
-      "description": "optionally build the registry from the innerHTML of an element",
+      "description": "",
       "package": "@haxtheweb/wc-autoload",
       "import": "@haxtheweb/wc-autoload/wc-autoload.js",
       "type": "element",
@@ -7740,7 +7760,7 @@
     },
     {
       "tag": "web-baseline-status",
-      "title": "Web Baseline Status",
+      "title": "Baseline status",
       "description": "Displays the Baseline status (limited / newly available / widely available) of a web platform feature, using the baseline-status widget from web-platform-dx. Feature data is fetched by the widget at runtime from https://api.webstatus.dev. Privacy: <baseline-status> is not drawn, so webstatus.dev...",
       "package": "@haxtheweb/web-baseline-status",
       "import": "@haxtheweb/web-baseline-status/web-baseline-status.js",
@@ -7768,7 +7788,7 @@
     },
     {
       "tag": "wikipedia-query",
-      "title": "Wikipedia Query",
+      "title": "Wikipedia",
       "description": "Queries Wikipedia and presents the result with citation",
       "package": "@haxtheweb/wikipedia-query",
       "import": "@haxtheweb/wikipedia-query/wikipedia-query.js",
@@ -7799,7 +7819,7 @@
     },
     {
       "tag": "word-search",
-      "title": "Word Search",
+      "title": "Word search",
       "description": "A letter grid with hidden words. The learner taps the first letter of a word and then its last letter (or uses the arrow keys with Enter / Space). The words are authored as list items in light DOM and are never changed. The grid is generated from them with a seeded generator, so the same words al...",
       "package": "@haxtheweb/word-search",
       "import": "@haxtheweb/word-search/word-search.js",
@@ -7816,7 +7836,7 @@
     },
     {
       "tag": "worksheet-download",
-      "title": "Worksheet Download",
+      "title": "Worksheet download",
       "description": "A button for displaying files available for download.",
       "package": "@haxtheweb/course-design",
       "import": "@haxtheweb/course-design/lib/worksheet-download.js",

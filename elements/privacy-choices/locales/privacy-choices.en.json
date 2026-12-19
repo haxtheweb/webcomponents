@@ -1,5 +1,6 @@
 {
   "heading": "Services this site can use",
+  "headingBrowser": "Services HAX can use on this browser",
   "allowPrefix": "Allow",
   "stateAllow": "Allowed",
   "stateDeny": "Not allowed",
@@ -7,6 +8,7 @@
   "withdrawAll": "Withdraw all choices",
   "changedAllow": "Saved: {service} is allowed.",
   "changedDeny": "Saved: {service} is not allowed.",
+  "changedAsk": "Saved: {service} will ask first.",
   "withdrawn": "All choices withdrawn. Each service will ask again.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

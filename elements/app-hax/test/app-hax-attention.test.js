@@ -474,3 +474,94 @@ describe("app-hax-attention (haxtheweb/issues#3172)", () => {
     await waitUntil(() => rows(el).length === 1, "the job shows");
   });
 });
+
+describe("bell says what it lists (haxtheweb/issues#3542 C7, C8)", () => {
+  beforeEach(forget);
+  const summaryText = (el) => {
+    const s = el.shadowRoot.querySelector(".summary");
+    return s ? s.textContent.trim() : "";
+  };
+
+  it("a hidden site item is not called clear, and the panel heads its own list", async () => {
+    const el = await bell([FIX, WELCOME]);
+    el.sites = [site("a", { pageCheck: { state: "fix" } })];
+    await el.updateComplete;
+    el._dismiss(FIX);
+    await el.updateComplete;
+    // the badge still counts What's New
+    expect(el.summary()).to.equal("1 notification");
+    // the panel's heading says what the badge's 1 is: news, not a task
+    // (haxtheweb/issues#3546)
+    expect(summaryText(el)).to.equal(
+      "Nothing needs your attention. New in What's new: 1",
+    );
+    expect(el.overall).to.equal("");
+  });
+
+  it("with nothing counted and an item hidden, it does not say all clear", async () => {
+    const el = await bell([FIX, TIP]);
+    el.sites = [site("a", { pageCheck: { state: "clear" } })];
+    el._dismiss(FIX);
+    await el.updateComplete;
+    expect(el.summary()).to.equal("Nothing needs your attention (1 hidden)");
+    expect(el.shadowRoot.querySelector(".attention-status")).to.equal(null);
+  });
+
+  it("tells same-titled sites apart by their folder name", async () => {
+    const one = item("core.page-check/site.id-1", {
+      title: "Online course",
+      action: { type: "link", href: "/sites/online-course/" },
+    });
+    const two = item("core.page-check/site.id-2", {
+      title: "Online course",
+      action: { type: "link", href: "/sites/online-course-27/" },
+    });
+    const el = await bell([one, two]);
+    el.sites = [
+      { id: "id-1", title: "Online course", metadata: { site: {} } },
+      {
+        id: "id-2",
+        title: "Online course",
+        metadata: { site: { name: "online-course-27" } },
+      },
+    ];
+    await el.updateComplete;
+    const labels = rows(el).map((r) =>
+      r.querySelector("app-hax-user-menu-button").getAttribute("label"),
+    );
+    expect(labels).to.deep.equal([
+      "Online course (online-course)",
+      "Online course (online-course-27)",
+    ]);
+  });
+
+  it("What's New read to the end marks its welcome read", async () => {
+    const el = await bell([WELCOME, TIP]);
+    expect(el.visible.includes(WELCOME)).to.equal(true);
+    globalThis.dispatchEvent(new CustomEvent(notify.WHATS_NEW_READ_EVENT));
+    await waitUntil(() => !el.visible.includes(WELCOME), "welcome read");
+    // read is done, not hidden
+    expect(el.hiddenCount()).to.equal(0);
+  });
+
+  it("running an item puts focus on the bell first", async () => {
+    const el = await bell([REVIEW]);
+    el._run({ ...REVIEW, action: null });
+    expect(el.shadowRoot.activeElement).to.equal(
+      el.shadowRoot.querySelector("#attentionbutton"),
+    );
+  });
+
+  it("Escape closes the open bell panel and returns to the bell", async () => {
+    const el = await bell([REVIEW]);
+    el.shadowRoot.querySelector("#attentionbutton").click();
+    await el.updateComplete;
+    expect(el.isOpen).to.equal(true);
+    const menu = el.shadowRoot.querySelector("app-hax-user-menu");
+    await waitUntil(() => menu.isOpen, "menu open");
+    globalThis.document.body.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await waitUntil(() => !el.isOpen, "bell closed");
+  });
+});

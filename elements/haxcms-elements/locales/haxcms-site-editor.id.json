@@ -8,7 +8,6 @@
   "deleteDisabled": "Penghapusan dinonaktifkan untuk situs ini",
   "unableToDeleteMissingId": "Tidak dapat menghapus halaman: ID halaman tidak ada",
   "deleteItemEndpointUnavailable": "Endpoint penghapusan item tidak tersedia.",
-  "revisionRestored": "Revisi dipulihkan sebagai commit baru.",
   "unableToSaveMissingSite": "Tidak dapat menyimpan halaman: konteks situs tidak ada",
   "pageSaveEndpointUnavailable": "Endpoint penyimpanan halaman tidak tersedia.",
   "outlineOperationsDisabled": "Operasi kerangka dinonaktifkan untuk situs ini",

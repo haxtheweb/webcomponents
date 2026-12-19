@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ништо",
   "bySection": "По делови",
-  "bySectionHint": "Папки од највисоко ниво во site.json",
   "sectionsCaption": "Зборови, пасуси и наслови по дел",
   "section": "Дел",
   "words": "Зборови",

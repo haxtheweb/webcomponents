@@ -111,6 +111,49 @@ describe("simple-context-menu placement", () => {
     expect(rect.bottom).to.be.at.most(area.bottom + 1);
   });
 
+  // a row near the middle of a short scrolling area: the menu fits neither
+  // above nor below its trigger but fits the area, so it slides over the
+  // trigger instead of being clipped to scroll (haxtheweb/issues#3542 D10)
+  it("with boundary scroll-parent, a menu the area can hold is never clipped", async () => {
+    await emulateMedia({ reducedMotion: "reduce" });
+    const host = await fixture(
+      html`<div
+        style="position: fixed; top: 0; left: 0; right: 0; height: 100vh"
+      >
+        <div
+          id="body"
+          style="position: absolute; top: 40px; height: 420px; left: 0; right: 0; overflow-y: auto"
+        >
+          <div style="height: 200px"></div>
+          <button id="anchor" style="height: 24px">Open</button>
+          <div style="height: 600px"></div>
+          <simple-context-menu boundary="scroll-parent"
+            >${tallMenu(10)}</simple-context-menu
+          >
+        </div>
+      </div>`,
+    );
+    const body = host.querySelector("#body");
+    const anchor = host.querySelector("#anchor");
+    const el = host.querySelector("simple-context-menu");
+    el.openMenu(anchor);
+    const dialog = el.shadowRoot.querySelector("dialog");
+    await waitUntil(() => dialog.getBoundingClientRect().top > 1, "placed", {
+      timeout: 5000,
+    });
+    const rect = dialog.getBoundingClientRect();
+    const area = body.getBoundingClientRect();
+    const a = anchor.getBoundingClientRect();
+    const scrolls = dialog.scrollHeight > dialog.clientHeight + 1;
+    el.close();
+    // the case under test: no room on either side of the trigger
+    expect(rect.height).to.be.above(area.bottom - a.bottom);
+    expect(rect.height).to.be.above(a.top - area.top);
+    expect(rect.top).to.be.at.least(area.top - 1);
+    expect(rect.bottom).to.be.at.most(area.bottom + 1);
+    expect(scrolls).to.equal(false);
+  });
+
   it("a menu that fits neither side opens on the roomier side and scrolls", async () => {
     await emulateMedia({ reducedMotion: "reduce" });
     const host = await fixture(

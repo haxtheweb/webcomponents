@@ -8,7 +8,6 @@
   "deleteDisabled": "આ સાઇટ માટે કાઢી નાખવાનું અક્ષમ છે",
   "unableToDeleteMissingId": "પેજ કાઢી નાખી શકાયું નથી: પેજ id ખૂટે છે",
   "deleteItemEndpointUnavailable": "આઇટમ કાઢી નાખવાનો એન્ડપોઇન્ટ ઉપલબ્ધ નથી.",
-  "revisionRestored": "પુનરાવર્તન નવા કમિટ તરીકે પુનઃસ્થાપિત થયું.",
   "unableToSaveMissingSite": "પેજ સાચવી શકાયું નથી: સાઇટ સંદર્ભ ખૂટે છે",
   "pageSaveEndpointUnavailable": "પેજ સાચવવાનો એન્ડપોઇન્ટ ઉપલબ્ધ નથી.",
   "outlineOperationsDisabled": "આ સાઇટ માટે રૂપરેખા ઑપરેશન્સ અક્ષમ છે",

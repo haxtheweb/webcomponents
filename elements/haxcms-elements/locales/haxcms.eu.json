@@ -431,8 +431,6 @@
   "ok": "Ados",
   "discardUnsavedChanges": "Baztertu gorde gabeko aldaketak?",
   "thisPage": "Orri hau",
-  "deletePageConfirmMessage": "\"{title}\" eskematik kenduko da, baina haren edukia fitxategi-sisteman geratuko da.",
-  "permanentlyDeleteThisPage": "Ezabatu orri hau betiko?",
   "enterTitleForDuplicatedPage": "Idatzi bikoiztutako orriaren izenburua:",
   "titleCopy": "{title} (kopia)",
   "importLabel": "Inportatu",

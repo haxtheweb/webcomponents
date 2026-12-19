@@ -76,8 +76,6 @@
   "browseDocuments": "ընտրել",
   "cancel": "Չեղարկել",
   "deleteChoose": "Ջնջել…",
-  "deleteManyConfirm": "Ջնջե՞լ {count} ընտրված էջերը։ Սա հնարավոր չէ հետարկել։",
-  "deleteOneConfirm": "Ջնջե՞լ «{title}»-ը։ Սա հնարավոր չէ հետարկել։",
   "deletedPages": "Ջնջվեց {count} էջ։",
   "deleting": "Ջնջվում է {done}-ը {count}-ից…",
   "description": "Նկարագրություն",

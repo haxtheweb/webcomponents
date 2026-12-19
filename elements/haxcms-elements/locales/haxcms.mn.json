@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Хадгалаагүй өөрчлөлтүүдийг хаях уу?",
   "thisPage": "Энэ хуудас",
-  "deletePageConfirmMessage": "\"{title}\" бүтцээс хасагдах боловч агуулга нь файлын системд үлдэнэ.",
-  "permanentlyDeleteThisPage": "Энэ хуудсыг бүрмөсөн устгах уу?",
   "enterTitleForDuplicatedPage": "Хувилсан хуудасны гарчгийг оруулна уу:",
   "titleCopy": "{title} (хуулбар)",
   "importLabel": "Импорт",

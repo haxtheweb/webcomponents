@@ -134,6 +134,9 @@ export const HaxUiAdminControls = [
       background-image: none;
       box-shadow: none;
       border-color: var(--hax-ui-line-strong);
+      /* faded: a disabled Save at full strength read as a button that
+         works (haxtheweb/issues#3546 H2) */
+      opacity: 0.6;
     }
     .hax-ui-btn.hax-ui-btn.ghost:is([disabled], [aria-disabled="true"]),
     .hax-ui-btn.hax-ui-btn.ghost:is([disabled], [aria-disabled="true"]):hover {
@@ -242,8 +245,9 @@ export const HaxUiAdminControls = [
       cursor: pointer;
       position: relative;
       flex: none;
-      width: 36px;
-      height: 20px;
+      /* 24px tall: the WCAG 2.2 minimum target size (2.5.8) */
+      width: 44px;
+      height: 24px;
       border-radius: var(--hax-ui-radius-pill);
       /* off: text-muted, not line-strong; limestoneGray on white is about
          2.4:1, under the 3:1 non-text minimum (WCAG 1.4.11) */
@@ -264,8 +268,8 @@ export const HaxUiAdminControls = [
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       /* the thumb is the panel color, so it contrasts with the track in
          light and dark, on and off */
@@ -276,7 +280,7 @@ export const HaxUiAdminControls = [
       --hax-ui-switch-track: var(--hax-ui-accent-strong);
     }
     .hax-ui-switch[aria-checked="true"]::after {
-      left: 18px;
+      left: 22px;
     }
     .hax-ui-switch[disabled],
     .hax-ui-switch[aria-disabled="true"] {

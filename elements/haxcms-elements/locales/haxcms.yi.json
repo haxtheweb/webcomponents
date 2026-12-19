@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "וואַרפֿן אַוועק נישט־אויפֿגעהיטענע ענדערונגען?",
   "thisPage": "דער בלאַט",
-  "deletePageConfirmMessage": "\"{title}\" וועט אַוועקגענומען ווערן פֿונעם אָנריס, אָבער דער אינהאַלט בלײַבט אויף דער טעקע־סיסטעם.",
-  "permanentlyDeleteThisPage": "אויסמעקן דעם בלאַט אויף אייביק?",
   "enterTitleForDuplicatedPage": "גיב אַרײַן א טיטל פֿאַרן דופּליקירטן בלאַט:",
   "titleCopy": "{title} (קאָפּיע)",
   "importLabel": "אימפּאָרטירן",

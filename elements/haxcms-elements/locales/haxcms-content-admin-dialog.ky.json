@@ -76,8 +76,6 @@
   "browseDocuments": "карап чыгуу",
   "cancel": "Жокко чыгаруу",
   "deleteChoose": "Өчүрүү…",
-  "deleteManyConfirm": "Тандалган {count} баракты өчүрөсүзбү? Муну кайтаруу мүмкүн эмес.",
-  "deleteOneConfirm": "“{title}” өчүрөсүзбү? Муну кайтаруу мүмкүн эмес.",
   "deletedPages": "{count} барак өчүрүлдү.",
   "deleting": "{count} ичинен {done} өчүрүлүүдө…",
   "description": "Сыпаттама",

@@ -1,4 +1,4 @@
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 
 import { GithubPreview } from "../github-preview.js";
 // lib files imported directly so their own files count in coverage
@@ -189,6 +189,23 @@ describe("github-preview", () => {
         'simple-icon-lite[icon="communication:call-split"]',
       ),
     ).to.exist;
+  });
+
+  it("never writes a script address into the open link", async () => {
+    stubFetch(defaultHandler);
+    const element = await fixture(html`
+      <github-preview
+        org="haxtheweb"
+        repo="webcomponents"
+        url="javascript:alert(1)//"
+      ></github-preview>
+    `);
+    await element.updateComplete;
+    element.elementVisible = true;
+    await element.updateComplete;
+    await waitUntil(() => element.shadowRoot.querySelector("a.open-link"));
+    const link = element.shadowRoot.querySelector("a.open-link");
+    expect(link.getAttribute("href")).to.equal("");
   });
 
   it("fetches the readme and renders the extended card", async () => {

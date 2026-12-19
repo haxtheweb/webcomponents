@@ -276,9 +276,17 @@ describe("simple-fields-container", () => {
     expect(el.__delayedFocus).to.equal(false);
   });
 
-  it("_onFocusin sets error to false", () => {
+  it("_onFocusin keeps an error marked so it is read on arrival", () => {
     el.error = true;
     el._onFocusin();
+    expect(el.error).to.equal(true);
+  });
+
+  it("_handleFieldChange clears the error when the value changes", () => {
+    el.error = true;
+    el.autovalidate = false;
+    el._getFieldValue = () => "fixed";
+    el._handleFieldChange();
     expect(el.error).to.equal(false);
   });
 

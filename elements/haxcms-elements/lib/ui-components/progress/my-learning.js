@@ -1298,7 +1298,7 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
       attemptN: "attempt {count}",
       untitled: "untitled",
       preferencesHeading: "Preferences on this device",
-      colorScheme: "Colour scheme",
+      colorScheme: "Color scheme",
       dark: "Dark",
       light: "Light",
       systemDefault: "System default",
@@ -1307,8 +1307,8 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
       off: "Off",
       soundEffects: "Sound effects",
       lastVisitLabel: "Last visit",
-      savedOnDevice:
-        "Saved on this device only. Your instructor can't see it unless your course connects a learning record store.",
+      savedOnThisDeviceOnly:
+        "Saved on this device only. Nobody else can see it unless this site sends it to a learning record store.",
       confirmTitle: "Clear your learning data?",
       confirmText:
         "This removes progress, answers and activity saved in this browser. It cannot be undone.",
@@ -1316,7 +1316,7 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
       clearThisSiteDetail: "Only {site}",
       clearDevice: "Clear everything on this device",
       clearDeviceDetail:
-        "Every site, plus every setting on this browser, such as colour scheme and audio description",
+        "Every site, plus every setting on this browser, such as color scheme and audio description",
       changeInMySettings: "Change or clear these in My Settings.",
       cancel: "Cancel",
       clearedSite: "Your learning data for {site} was cleared.",
@@ -4817,7 +4817,7 @@ export class MyLearning extends I18NMixin(DDDSuper(LitElement)) {
         <dt>${this.t.lastVisitLabel}</dt>
         <dd>${last ? this._when(last) : this.t.noValue}</dd>
       </dl>
-      <p class="note">${this.t.savedOnDevice}</p>
+      <p class="note">${this.t.savedOnThisDeviceOnly}</p>
       <p class="note">${this.t.changeInMySettings}</p>
     </div>`;
   }

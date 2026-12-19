@@ -92,6 +92,44 @@ const HAXCMSThemeParts = function (SuperClass) {
         this.editMode = editMode;
       }
     }
+    /**
+     * A part dimmed for edit mode can't be clicked (pointer-events: none);
+     * make it inert too, so keyboard focus and assistive technology skip it
+     * the same way, and it reads as the inactive control it looks like
+     * (WCAG 1.4.11 does not apply to inactive controls). Only parts this
+     * mixin made inert are let go again.
+     */
+    updated(changedProperties) {
+      if (super.updated) {
+        super.updated(changedProperties);
+      }
+      const root = this.shadowRoot;
+      if (!root) {
+        return;
+      }
+      root.querySelectorAll('[part~="edit-mode-active"]').forEach((el) => {
+        // a theme that keeps a dimmed part clickable (setting
+        // --haxcms-theme-parts-edit-mode-active-pointer-events) keeps it usable
+        if (
+          !el.inert &&
+          globalThis.getComputedStyle(el).pointerEvents === "none"
+        ) {
+          el.inert = true;
+          el.__themePartsInert = true;
+        }
+      });
+      root.querySelectorAll("[inert]").forEach((el) => {
+        if (
+          el.__themePartsInert &&
+          !(el.getAttribute("part") || "")
+            .split(/\s+/)
+            .includes("edit-mode-active")
+        ) {
+          el.inert = false;
+          el.__themePartsInert = false;
+        }
+      });
+    }
     static get styles() {
       let styles = [];
       if (super.styles) {

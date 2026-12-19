@@ -49,6 +49,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       userAccess: "User Access",
       options: "Options",
       openOptions: "Open options",
+      optionsFor: "Options for {title}",
       lastUpdated: "Last updated",
       site: "site",
       openSite: "Open {title}",
@@ -58,8 +59,18 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       siteOperationConfirmTitle: "{operationName} {siteName}?",
       siteOperationConfirmMessage:
         "Are you sure you want to {operation} {siteName}?",
-      siteOperationSuccessful: "{siteName} {operation} successful!",
+      siteOperationSuccessful: "{siteName} {operation} successful",
       siteOperationFailed: "{siteName} {operation} failed",
+      copySiteTitle: "Copy {title}?",
+      copySiteMessage:
+        'Makes a new site with the same pages, files and settings, called "{title} (copy)". The original is not changed.',
+      copySiteConfirm: "Copy site",
+      archiveSiteTitle: "Archive {title}?",
+      archiveSiteMessage:
+        "{title} leaves your active sites. You can restore it or download it from Archived at any time.",
+      archiveSiteConfirm: "Archive site",
+      siteCopied: "Site copied: {title}",
+      siteArchived: "Site archived: {title}",
       downloadPreparing: "Getting {siteName} ready to download",
       createTemplateFrom: "Create a Kit from {siteName}?",
       createTemplateMessage:
@@ -67,10 +78,10 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       saveToTemplates: "Save to Kits",
       downloadSkeleton: "Download Kit",
       downloadSkeletonNotConfigured: "Download Kit endpoint is not configured.",
-      skeletonDownloaded: "{siteName} Kit downloaded!",
+      skeletonDownloaded: "Kit downloaded: {siteName}",
       unableToDownloadSkeleton: "Unable to download the site as a Kit.",
       saveTemplateNotConfigured: "Save Kit endpoint is not configured.",
-      savedToTemplates: "{siteName} saved to Kits!",
+      savedToTemplates: "Kit saved: {siteName}",
       unableToSaveTemplate: "Unable to save site as a Kit.",
       siteStatus: "Site status",
       pageCheckFix: "{count} to fix",
@@ -84,8 +95,11 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       runPageCheck: "Run page check",
       archived: "Archived",
       restore: "Restore",
-      siteRestored: "{siteName} restored",
+      siteRestored: "Site restored: {siteName}",
       siteRestoreFailed: "Unable to restore {siteName}",
+      restoreSiteTitle: "Restore {title}?",
+      restoreSiteMessage: "{title} goes back to your active sites.",
+      restoreSiteConfirm: "Restore site",
       siteDownloadFailed: "Unable to download {siteName}",
     };
     this.registerLocalization({
@@ -153,6 +167,14 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     }
   }
 
+  /** put focus on this card's options button */
+  focusOptions() {
+    const button =
+      this.shadowRoot &&
+      this.shadowRoot.querySelector(`#${this.moreOptionsId}`);
+    if (button) button.focus();
+  }
+
   // the site options also run from Merlin on a site bar that is never
   // put on the page (no shadow root, no menu to close)
   closeOptionsMenu() {
@@ -194,6 +216,38 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.siteOperation("archiveSite", this.t.archive, "icons:archive");
   }
   // translated verb for an operation such as copySite / archiveSite
+  /**
+   * A site as people know it: its title, with the folder name added when
+   * another of their sites has the same title.
+   */
+  _siteDisplayName(site) {
+    if (!site) {
+      return "";
+    }
+    const name =
+      site.metadata && site.metadata.site ? site.metadata.site.name : "";
+    const title = site.title || name;
+    const items =
+      store && store.manifest && Array.isArray(store.manifest.items)
+        ? store.manifest.items
+        : [];
+    const shared = items.some(
+      (other) => other && other.id !== site.id && other.title === title,
+    );
+    return shared && name && name !== title ? `${title} (${name})` : title;
+  }
+  /** the title this card shows (its heading), for names of its controls */
+  _cardTitle() {
+    if (this.title) {
+      return this.title;
+    }
+    const site = this.getSiteRecord ? this.getSiteRecord() : null;
+    if (site) {
+      return this._siteDisplayName(site);
+    }
+    const heading = this.querySelector('[slot="heading"]');
+    return heading ? heading.textContent.trim() : "";
+  }
   _operationVerb(op) {
     const verb = op.replace("Site", "");
     return this.t[`${verb}Operation`] || verb;
@@ -229,12 +283,14 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     );
     modal.message = this.t.createTemplateMessage;
     modal.confirmText = this.t.saveToTemplates;
-    modal.cancelText = this.t.downloadSkeleton;
+    // Cancel closes; downloading is its own choice with a download icon
+    modal.altText = this.t.downloadSkeleton;
+    modal.altIcon = HaxUiAdminIcons.download;
+    modal.altAction = this.downloadSiteSkeleton.bind(this, site);
     modal.modal = true;
     modal.cancelIsNeutral = true;
     modal.cancelActionOnPassiveClose = false;
     modal.confirmAction = this.saveSiteAsTemplate.bind(this, site);
-    modal.cancelAction = this.downloadSiteSkeleton.bind(this, site);
     document.body.appendChild(modal);
     modal.openModal();
     modal.addEventListener(
@@ -485,17 +541,28 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
 
     // Create and configure the confirmation modal
     const modal = document.createElement("app-hax-confirmation-modal");
-    modal.title = this.t.siteOperationConfirmTitle
-      .replace("{operationName}", () => opName)
-      .replace("{siteName}", () => site.metadata.site.name);
-    modal.message = this.t.siteOperationConfirmMessage
-      .replace("{operation}", () => this._operationVerb(op))
-      .replace("{siteName}", () => site.metadata.site.name);
-    modal.confirmText = this.t.confirm;
+    // people know a site by its title; the folder name is only shown when
+    // two sites share a title (as on its card)
+    const title = this._siteDisplayName(site);
+    if (op === "copySite" || op === "archiveSite") {
+      const key = op === "copySite" ? "copySite" : "archiveSite";
+      modal.title = this.t[`${key}Title`].replace("{title}", () => title);
+      modal.message = this.t[`${key}Message`].replace("{title}", () => title);
+      modal.confirmText = this.t[`${key}Confirm`];
+    } else {
+      modal.title = this.t.siteOperationConfirmTitle
+        .replace("{operationName}", () => opName)
+        .replace("{siteName}", () => title);
+      modal.message = this.t.siteOperationConfirmMessage
+        .replace("{operation}", () => this._operationVerb(op))
+        .replace("{siteName}", () => title);
+      modal.confirmText = this.t.confirm;
+    }
     modal.cancelText = this.t.cancel;
 
-    // Mark archive operations as dangerous for red styling
-    modal.dangerous = op === "archiveSite";
+    // archiving can be undone (Restore, or download from Archived), so it
+    // is not styled as a destructive action (haxtheweb/issues#3542 C9)
+    modal.dangerous = false;
 
     modal.confirmAction = this.confirmOperation.bind(this);
     modal.cancelAction = this.cancelOperation.bind(this);
@@ -589,15 +656,31 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       );
       store.toast(errMsg, 3000, { hat: "random" });
     } else {
-      store.toast(
-        this.t.siteOperationSuccessful
-          .replace("{siteName}", () => site.metadata.site.name)
-          .replace("{operation}", () => this._operationVerb(op)),
-        3000,
-        {
-          hat: "random",
-        },
-      );
+      const title = this._siteDisplayName(site);
+      const done =
+        op === "copySite"
+          ? this.t.siteCopied.replace("{title}", () => title)
+          : op === "archiveSite"
+            ? this.t.siteArchived.replace("{title}", () => title)
+            : this.t.siteOperationSuccessful
+                .replace("{siteName}", () => title)
+                .replace("{operation}", () => this._operationVerb(op));
+      store.toast(done, 3000, {
+        hat: "random",
+      });
+      // focus goes to the new copy's card once it is listed
+      // (haxtheweb/issues#3542 C14)
+      const cloneName =
+        op === "copySite" && opResponse && opResponse.data
+          ? opResponse.data.name
+          : "";
+      if (cloneName) {
+        globalThis.dispatchEvent(
+          new CustomEvent("app-hax-focus-site", {
+            detail: { name: cloneName },
+          }),
+        );
+      }
     }
   }
 
@@ -671,6 +754,10 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
           border: 1px solid var(--hax-ui-line);
           border-radius: var(--hax-ui-radius-lg);
           min-height: var(--app-hax-site-card-min-height);
+          /* a column, so the card can fill the height its list gives it */
+          display: flex;
+          flex-direction: column;
+          box-sizing: border-box;
           transition:
             border-color var(--hax-ui-duration) var(--hax-ui-easing),
             box-shadow var(--hax-ui-duration) var(--hax-ui-easing);
@@ -692,10 +779,21 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
         #mainCard {
           display: flex;
           flex-direction: column;
+          flex: 1 1 auto;
         }
 
+        /* the status lines sit at the bottom: cards in a row line up even
+           when one title wraps to two lines or one card has fewer lines */
         .cardContent {
           padding: var(--app-hax-site-card-content-padding);
+          flex: 1 1 auto;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .cardContent .status {
+          margin-top: auto;
+          padding-top: var(--hax-ui-gap);
         }
 
         .cardImage {
@@ -754,15 +852,19 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
           background-color: var(--hax-ui-hover);
         }
 
+        /* two lines before it is cut short: "Title (folder-name)" on sites
+           that share a title stays readable without a mouse */
         ::slotted([slot="heading"]) {
-          display: block;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
           font-size: var(--app-hax-site-title-font-size);
           font-weight: var(--ddd-font-weight-bold, 700);
           color: var(--hax-ui-text);
-          white-space: nowrap;
           overflow: hidden;
-          text-overflow: ellipsis;
-          line-height: var(--hax-ui-row-height);
+          overflow-wrap: anywhere;
+          line-height: var(--ddd-lh-120, 1.2);
           margin: 0;
         }
 
@@ -903,7 +1005,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
                     data-hax-preload="prerender"
                     aria-label="${this.t.openSite.replace(
                       "{title}",
-                      () => this.title || this.t.site,
+                      () => this._cardTitle() || this.t.site,
                     )}"
                     >${this._renderPreview()}</a
                   >
@@ -933,11 +1035,23 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
                 id="${this.moreOptionsId}"
                 icon="lrn:more-vert"
                 @click="${this.toggleOptionsMenu}"
-                aria-label="${this.t.openOptions}"
-                aria-haspopup="menu"
+                label="${this.t.optionsFor.replace(
+                  "{title}",
+                  () => this._cardTitle() || this.t.site,
+                )}"
+                button-haspopup="menu"
+                button-expanded="${this.showOptions ? "true" : "false"}"
                 title="${this.t.options}"
               ></simple-icon-button-lite>
-              <simple-context-menu title="${this.t.options}">
+              <simple-context-menu
+                title="${this.t.options}"
+                @simple-context-menu-opened="${() => {
+                  this.showOptions = true;
+                }}"
+                @simple-context-menu-closed="${() => {
+                  this.showOptions = false;
+                }}"
+              >
                 ${
                   this.archived
                     ? html`<simple-toolbar-button
@@ -1225,12 +1339,41 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.openDownloadLink(response.data.link, response.data.name);
   }
 
-  /** move an archived site back among the live ones */
-  async restoreSite() {
+  /**
+   * Restore asks first, like Archive (not styled as danger), and both name
+   * the site by its title, as its card does (haxtheweb/issues#3542 C6)
+   */
+  restoreSite() {
     // the card is reused for another site once the list changes, so a menu
     // left open moved onto that site (haxtheweb/issues#3508)
     this.closeOptionsMenu();
-    const name = this.title || this.archivedName;
+    if (!this.archivedName) {
+      return;
+    }
+    const title = this._cardTitle() || this.archivedName;
+    const modal = document.createElement("app-hax-confirmation-modal");
+    modal.title = this.t.restoreSiteTitle.replace("{title}", () => title);
+    modal.message = this.t.restoreSiteMessage.replace("{title}", () => title);
+    modal.confirmText = this.t.restoreSiteConfirm;
+    modal.cancelText = this.t.cancel;
+    modal.dangerous = false;
+    modal.confirmAction = () => this._restoreArchivedSite(title);
+    modal.cancelAction = () => {};
+    document.body.appendChild(modal);
+    modal.openModal();
+    modal.addEventListener(
+      "close",
+      () => {
+        if (modal.parentNode) modal.parentNode.removeChild(modal);
+      },
+      { once: true },
+    );
+    return modal;
+  }
+
+  /** move an archived site back among the live ones */
+  async _restoreArchivedSite(title) {
+    const name = title || this._cardTitle() || this.archivedName;
     const api = store.AppHaxAPI;
     if (!this.archivedName || !api || typeof api.makeCall !== "function") {
       return;

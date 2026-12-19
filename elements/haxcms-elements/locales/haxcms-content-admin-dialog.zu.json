@@ -76,8 +76,6 @@
   "browseDocuments": "phequlula",
   "cancel": "Khansela",
   "deleteChoose": "Susa…",
-  "deleteManyConfirm": "Susa amakhasi akhethiwe angu-{count}? Lokhu akukwazi ukuhlehliswa.",
-  "deleteOneConfirm": "Susa “{title}”? Lokhu akukwazi ukuhlehliswa.",
   "deletedPages": "Kususwe amakhasi angu-{count}.",
   "deleting": "Kususwa angu-{done} kwangu-{count}…",
   "description": "Incazelo",

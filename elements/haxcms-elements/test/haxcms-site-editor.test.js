@@ -10,7 +10,9 @@ import "@haxtheweb/hax-body/lib/hax-store.js";
 import {
   pageDraftKey,
   clearAllPageDrafts,
+  listSitePageDrafts,
 } from "../lib/core/utils/HAXCMSPageDrafts.js";
+import { answerAdminDialogs } from "./fixtures/admin-dialog-answers.js";
 import { saveUnsavedWork } from "@haxtheweb/utils/lib/data-loss-trap.js";
 
 function makeManifest() {
@@ -87,6 +89,39 @@ describe("haxcms-site-editor instantiation", () => {
 
   it("breaks the shadow root by design (createRenderRoot returns this)", () => {
     expect(element.createRenderRoot()).to.equal(element);
+  });
+});
+
+describe("haxcms-site-editor settings saves (haxtheweb/issues#3542 E2)", () => {
+  let element;
+  let saved = {};
+  let fired;
+  const record = () => fired++;
+
+  beforeEach(async () => {
+    saved = { manifest: store.manifest, appReady: store.appReady };
+    store.manifest = makeManifest();
+    store.appReady = true;
+    fired = 0;
+    element = await fixture(html`<haxcms-site-editor></haxcms-site-editor>`);
+    globalThis.addEventListener("haxcms-trigger-update", record);
+  });
+
+  afterEach(() => {
+    globalThis.removeEventListener("haxcms-trigger-update", record);
+    store.manifest = saved.manifest;
+    store.appReady = saved.appReady;
+  });
+
+  it("loads the site again in place, without reloading the page", async () => {
+    const response = { detail: { response: { status: 200, data: {} } } };
+    element._handleManifestResponse(response);
+    element._handleAppearanceSettingsResponse(response);
+    element._handleAllowedBlocksResponse(response);
+    element._handleEditorSettingsResponse(response);
+    element._handlePlatformSettingsResponse(response);
+    // each asks for site.json again; a page reload would end this run
+    expect(fired).to.equal(5);
   });
 });
 
@@ -1555,7 +1590,64 @@ describe("haxcms-site-editor pages with unsaved edits waiting", () => {
     const buttons = Array.from(toasts[0].slot.children);
     expect(buttons.map((button) => button.textContent)).to.deep.equal([
       "Resume editing",
+      "Discard edits",
     ]);
+  });
+
+  it("offers the kept edits back when a page save does not land", () => {
+    const jwt = element.jwt;
+    element.jwt = "a-token";
+    // a server failure: plain words, no status number, one button
+    element.__lastRequestError = {
+      status: 500,
+      statusText: "Operation failed",
+    };
+    expect(element._offerEditsAfterFailedSave("page-1")).to.equal(true);
+    expect(toasts[0].text).to.equal(
+      "This page was not saved: the server could not save it. Your edits are kept in this browser.",
+    );
+    expect(toasts[0].slot.textContent).to.equal("Resume editing");
+    // a refusal the backend explains keeps its reason
+    toasts.length = 0;
+    element.__lastRequestError = {
+      status: 423,
+      statusText: "Locked",
+      message: "Page is locked.",
+    };
+    element._offerEditsAfterFailedSave("page-1");
+    expect(toasts[0].text).to.equal(
+      "This page was not saved: Page is locked. Your edits are kept in this browser.",
+    );
+    // signed out: the sign-in screen is next, nothing to offer here
+    toasts.length = 0;
+    element.jwt = "";
+    expect(element._offerEditsAfterFailedSave("page-1")).to.equal(false);
+    expect(toasts).to.have.length(0);
+    element.jwt = jwt;
+  });
+
+  it("throws the kept edits away only after asking", async () => {
+    await keep("page-1");
+    await element._notePageDrafts();
+    const discard = toasts[0].slot.children[1];
+    // "Keep them" leaves the copy where it is
+    let restore = answerAdminDialogs({ confirm: () => false });
+    expect(
+      await element._discardKeptPageDraft("se-site", {
+        id: "page-1",
+        title: "Page One",
+      }),
+    ).to.equal(false);
+    restore();
+    expect(await listSitePageDrafts("se-site")).to.have.length(1);
+    // the button asks, and "Discard edits" removes the copy and says so
+    toasts.length = 0;
+    restore = answerAdminDialogs({ confirm: () => true });
+    discard.click();
+    await waitUntil(() => toasts.length > 0, "the discard is confirmed");
+    restore();
+    expect(toasts[0].text).to.equal("Discarded the unsaved edits to Page One");
+    expect(await listSitePageDrafts("se-site")).to.have.length(0);
   });
 
   it("offers every page when several are waiting", async () => {
@@ -1576,7 +1668,8 @@ describe("haxcms-site-editor pages with unsaved edits waiting", () => {
     toasts.length = 0;
     await element._notePageDrafts("page-1");
     expect(toasts[0].text).to.contain("Page Two");
-    expect(toasts[0].slot.children).to.have.length(1);
+    // one page left: resume it, or discard its kept edits
+    expect(toasts[0].slot.children).to.have.length(2);
   });
 
   it("opens the page for editing when its button is used", async () => {
@@ -1589,6 +1682,26 @@ describe("haxcms-site-editor pages with unsaved edits waiting", () => {
     expect(editRequests).to.equal(1);
     expect(element.__resumedDraftId).to.equal("page-1");
     expect(element.__autoEditDisposer).to.equal(null);
+  });
+
+  it("waits out a running import before putting kept edits back", async () => {
+    // hax-body skips an import that arrives while another runs, which
+    // dropped the kept edits on Resume editing (haxtheweb/issues#3540)
+    let importing = true;
+    const body = document.createElement("div");
+    body._contentState = {
+      getState: (name) => name === "importing" && importing,
+    };
+    let settled = false;
+    const wait = element._bodySettled(body).then(() => {
+      settled = true;
+    });
+    await waitUntil(() => body._contentState.getState("importing"));
+    expect(settled).to.equal(false);
+    importing = false;
+    body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+    await wait;
+    expect(settled).to.equal(true);
   });
 
   it("waits for the page's own content before editing it", async () => {

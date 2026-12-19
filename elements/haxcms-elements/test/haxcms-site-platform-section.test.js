@@ -84,7 +84,7 @@ describe("haxcms-site-platform-ui standalone", () => {
     expect(el.shadowRoot.querySelector("h2").textContent).to.contain(
       "Platform Features",
     );
-    const button = el.shadowRoot.querySelector(".actions button");
+    const button = el.shadowRoot.querySelector(".actions button:not(.cancel)");
     expect(button.textContent.trim()).to.equal("Save");
     let saved = null;
     el.addEventListener("haxcms-save-platform-settings", (e) => {
@@ -107,7 +107,7 @@ describe("haxcms-site-platform-ui standalone", () => {
     expect(el.shadowRoot.querySelector("h2")).to.exist;
     expect(el.shadowRoot.querySelector("simple-fields-field#audience")).to
       .exist;
-    const button = el.shadowRoot.querySelector(".actions button");
+    const button = el.shadowRoot.querySelector(".actions button:not(.cancel)");
     expect(button.textContent.trim()).to.equal("Download as a Kit");
     let saved = false;
     el.addEventListener("haxcms-save-platform-settings", () => {
@@ -120,7 +120,7 @@ describe("haxcms-site-platform-ui standalone", () => {
     };
     el.requestUpdate();
     await el.updateComplete;
-    el.shadowRoot.querySelector(".actions button").click();
+    el.shadowRoot.querySelector(".actions button:not(.cancel)").click();
     expect(downloaded).to.equal(true);
     expect(saved).to.equal(false);
     expect(el._platformConfigForExport()).to.deep.equal({

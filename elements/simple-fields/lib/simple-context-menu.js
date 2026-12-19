@@ -651,9 +651,11 @@ class SimpleContextMenu extends DDD {
     }
 
     if (this.positionStrategy === "anchor" && anchorElement) {
-      // below the trigger when it fits, above when that fits; otherwise on
-      // the roomier side, capped to that room so it scrolls instead of
-      // running over the trigger or out of its area
+      // below the trigger when it fits, above when that fits; then, when
+      // the area is tall enough for the whole menu, as near the trigger as
+      // it can be inside it (over the trigger), so it is not clipped to
+      // scroll (haxtheweb/issues#3542 D10); otherwise on the roomier
+      // side, capped to that room so it scrolls instead of leaving its area
       const rect = anchorElement.getBoundingClientRect();
       const area = this._verticalBounds(anchorElement, viewportHeight);
       const height = dialogRect.height;
@@ -664,6 +666,12 @@ class SimpleContextMenu extends DDD {
         top = below;
       } else if (height <= roomAbove) {
         top = rect.top - this.offset - height;
+      } else if (
+        // its whole height: the CSS cap can already be squeezing it
+        Math.max(height, dialog.scrollHeight) <=
+        area.bottom - area.top
+      ) {
+        top = Math.min(Math.max(area.top, below), area.bottom - height);
       } else if (roomBelow >= roomAbove) {
         top = below;
         dialog.style.maxHeight = `${Math.max(0, Math.floor(roomBelow))}px`;
@@ -691,7 +699,17 @@ class SimpleContextMenu extends DDD {
    * scrolling ancestor (across shadow roots) that is on screen
    */
   _verticalBounds(anchorElement, viewportHeight) {
-    const area = { top: 0, bottom: viewportHeight };
+    // a page's fixed bar (HAXcms sets --simple-context-menu-top-inset to
+    // its bottom edge) is not room for a menu: it never opens over it
+    const inset = parseFloat(
+      globalThis
+        .getComputedStyle(this)
+        .getPropertyValue("--simple-context-menu-top-inset"),
+    );
+    const area = {
+      top: inset > 0 && inset < viewportHeight / 2 ? inset : 0,
+      bottom: viewportHeight,
+    };
     if (this.boundary !== "scroll-parent" || !anchorElement) {
       return area;
     }
@@ -712,7 +730,7 @@ class SimpleContextMenu extends DDD {
       const overflowY = globalThis.getComputedStyle(node).overflowY;
       if (overflowY === "auto" || overflowY === "scroll") {
         const r = node.getBoundingClientRect();
-        area.top = Math.max(0, r.top);
+        area.top = Math.max(area.top, r.top);
         area.bottom = Math.min(viewportHeight, r.bottom);
         break;
       }
@@ -985,13 +1003,67 @@ class SimpleContextMenu extends DDD {
           this._hoverPin();
           return;
         }
+        const onOwnAnchor = this._pointOnAnchor(e.clientX, e.clientY);
         this.close();
+        // a click on another menu's trigger (the next card's options)
+        // opens that menu in the same click, not only this one's closing
+        if (!onOwnAnchor) {
+          const trigger = this._menuTriggerAt(e.clientX, e.clientY);
+          if (trigger) {
+            trigger.click();
+          }
+        }
         return;
       }
     }
     if (this._hoverOpened) {
       this._hoverPin();
     }
+  }
+
+  /**
+   * The menu trigger (an element that opens a popup) under a point once
+   * this menu's backdrop is gone, through open shadow roots; null when the
+   * point is on anything else.
+   * @param {number} x
+   * @param {number} y
+   * @returns {HTMLElement|null}
+   */
+  _menuTriggerAt(x, y) {
+    const doc = globalThis.document;
+    if (!doc || typeof doc.elementFromPoint !== "function") {
+      return null;
+    }
+    let el = doc.elementFromPoint(x, y);
+    while (el && el.shadowRoot && el.shadowRoot.elementFromPoint) {
+      const inner = el.shadowRoot.elementFromPoint(x, y);
+      if (!inner || inner === el) {
+        break;
+      }
+      el = inner;
+    }
+    const opensPopup = (node) => {
+      const popup =
+        node.getAttribute("aria-haspopup") ||
+        node.getAttribute("button-haspopup");
+      return !!popup && popup !== "false";
+    };
+    let node = el;
+    for (let i = 0; node && i < 12; i++) {
+      if (node.nodeType === 1 && opensPopup(node)) {
+        // the host of a button that opens a popup handles the click
+        const host =
+          node.getRootNode && node.getRootNode().host
+            ? node.getRootNode().host
+            : null;
+        return host && opensPopup(host) ? host : node;
+      }
+      node =
+        node.parentNode && node.parentNode.nodeType === 11
+          ? node.parentNode.host
+          : node.parentNode;
+    }
+    return null;
   }
 
   _pointOnAnchor(x, y) {

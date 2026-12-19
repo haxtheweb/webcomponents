@@ -177,8 +177,9 @@ export const HaxUiAdminShell = [
       height: 1px;
     }
     .rail-item.sub {
-      height: calc(var(--hax-ui-row-height) - 4px);
-      padding: 0 var(--hax-ui-gap-md);
+      height: auto;
+      min-height: calc(var(--hax-ui-row-height) - 4px);
+      padding: 2px var(--hax-ui-gap-md);
       font-size: var(--hax-ui-admin-font-size-xs);
     }
     .rail-item.sub simple-icon-lite {
@@ -186,12 +187,13 @@ export const HaxUiAdminShell = [
       --simple-icon-height: 14px;
       opacity: 0.8;
     }
+    /* a part name wraps rather than truncates: a count beside it
+       ("Content health" with a badge) used to cut the name off */
     .rail-item.sub .label {
       flex: 1;
       min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
     .rail-item[aria-current="true"] {
       font-weight: var(--ddd-font-weight-bold, 700);
@@ -444,7 +446,12 @@ export const HaxUiAdminShell = [
       margin: var(--hax-ui-gap) 0 0;
       color: var(--hax-ui-text-muted);
     }
+    /* relative: the body is the containing block of anything absolutely
+       placed inside it (visually hidden labels in a long list), so they
+       scroll and clip with it instead of stretching the whole dialog,
+       which gave tall panels a second scrollbar (haxtheweb/issues#3546) */
     .body {
+      position: relative;
       flex: 1;
       min-height: 0;
       overflow: auto;
@@ -474,8 +481,11 @@ export const HaxUiAdminShell = [
     /* the status keeps room to be read: when the selection's actions and
        Save leave less than this, it takes a row of its own instead of
        being squeezed until its words land on each other */
+    /* em, not rem: a site's root font size (DDD sets it per theme) made
+       14rem wide enough to push Save onto a line of its own beside room
+       to spare (haxtheweb/issues#3546) */
     .st {
-      flex: 1 1 14rem;
+      flex: 1 1 14em;
       min-width: 0;
       display: flex;
       flex-wrap: wrap;

@@ -452,6 +452,19 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
           width: auto;
           padding: 0;
         }
+        /* narrow (a phone, a side panel): the source buttons drop under
+           the URL, which keeps the full width instead of a few pixels */
+        :host([compact]) {
+          container: hax-upload-field / inline-size;
+        }
+        @container hax-upload-field (max-width: 420px) {
+          #fileupload > #upload {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            justify-self: start;
+            margin-top: var(--hax-ui-gap-md, var(--ddd-spacing-2, 8px));
+          }
+        }
         :host([compact]) .sources {
           display: flex;
           align-items: center;
@@ -628,6 +641,39 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       this.shadowRoot.querySelector("#fileupload").files = [];
       return;
     }
+    // a file over the site's size limit is refused here, before it is
+    // sent: the person would otherwise wait for the whole upload to fail
+    const tooLarge =
+      e && e.detail && e.detail.file
+        ? HAXStore.uploadRefusal(e.detail.file)
+        : "";
+    if (tooLarge) {
+      e.preventDefault();
+      e.stopPropagation();
+      this.__allowUpload = false;
+      const queue = this.shadowRoot
+        ? this.shadowRoot.querySelector("#fileupload")
+        : null;
+      if (queue) {
+        queue.files = [];
+      }
+      const message = this.t.uploadOfFileFailed
+        .replace("{name}", () => e.detail.file.name || "")
+        .replace("{reason}", () => tooLarge);
+      this.dispatchEvent(
+        new CustomEvent("hax-upload-failed", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: { file: e.detail.file, message, refused: true },
+        }),
+      );
+      // the Files page shows it in place; elsewhere (the editor) say it here
+      if (!this.hasAttribute("quiet-failures")) {
+        HAXStore.toast(message, 6000, { hat: "error" });
+      }
+      return;
+    }
     // uploadRequirements: validate the selected file BEFORE upload. When
     // the schema field declares extensions and/or types, a file that does
     // not match is blocked with a toast so the user re-selects.
@@ -678,6 +724,16 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       }
     } else {
       this.__allowUpload = false;
+      // this upload goes ahead: whoever shows its results can clear an
+      // earlier failure now
+      this.dispatchEvent(
+        new CustomEvent("hax-upload-start", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: { file: e && e.detail ? e.detail.file || null : null },
+        }),
+      );
       // Local HAXcms v1 uploads send nodeId as a multipart form field.
       // The target/headers/field-name were wired in _haxAppPickerSelection;
       // here (the "let it proceed" pass) the simple-file-upload FormData is
@@ -1032,7 +1088,44 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
         // clear the file upload field because it went through so no reason to keep it
         this.shadowRoot.querySelector("#fileupload").files = [];
       }
+    } else {
+      // refused (a type the site turns away, too large, ...): say which file
+      // and why, for whoever shows this field's results
+      this.dispatchEvent(
+        new CustomEvent("hax-upload-failed", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: {
+            file: e.detail.file || null,
+            message: this._uploadFailedMessage(e),
+          },
+        }),
+      );
     }
+  }
+  /**
+   * "Could not upload <name>: <reason>", the reason being the server's own
+   * message when it gave one.
+   */
+  _uploadFailedMessage(e) {
+    const file = e && e.detail ? e.detail.file : null;
+    const name = file && file.name ? file.name : "";
+    const queue = this.shadowRoot
+      ? this.shadowRoot.querySelector("#fileupload")
+      : null;
+    const xhr = e && e.detail ? e.detail.xhr : null;
+    let reason = "";
+    if (xhr && xhr.status === 0 && !e.detail.aborted) {
+      // the request never got an answer (wrong host or port, offline,
+      // blocked), so the server cannot have refused the file
+      reason = this.t.uploadServerUnreachable;
+    } else if (queue && typeof queue._responseMessage === "function") {
+      reason = queue._responseMessage(xhr);
+    }
+    return this.t.uploadOfFileFailed
+      .replace("{name}", () => name)
+      .replace("{reason}", () => reason || this.t.uploadFailedReason);
   }
   /**
    * Run the post-upload transform declared by `uploadTransform`. Calls

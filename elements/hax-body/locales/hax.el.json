@@ -474,7 +474,6 @@
   "keepTemplateIn": "Φύλαξη σε",
   "saveTemplate": "Αποθήκευση προτύπου",
   "savingTemplate": "Αποθήκευση…",
-  "templateSaved": "Το {title} αποθηκεύτηκε σε {where}",
   "templateSaveFailed": "Δεν ήταν δυνατή η αποθήκευση του προτύπου: {message}",
   "templateEmpty": "Δεν υπάρχει ακόμη τίποτα για αποθήκευση",
   "loadingPreview": "Φόρτωση προεπισκόπησης",

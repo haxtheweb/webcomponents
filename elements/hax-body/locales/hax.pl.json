@@ -474,7 +474,6 @@
   "keepTemplateIn": "Zachowaj w",
   "saveTemplate": "Zapisz szablon",
   "savingTemplate": "Zapisywanie",
-  "templateSaved": "Zapisano {title} w: {where}",
   "templateSaveFailed": "Nie udało się zapisać szablonu: {message}",
   "templateEmpty": "Nie ma jeszcze nic do zapisania",
   "loadingPreview": "Wczytywanie podglądu",

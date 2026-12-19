@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Mana waqaychasqa tikraykunata wikch'unkichu?",
   "thisPage": "Kay p'anqa",
-  "deletePageConfirmMessage": "\"{title}\" sayaymanta qullusqa kanqa, ichaqa ukhunqa willañiqi sistemapi qhipanqa.",
-  "permanentlyDeleteThisPage": "Kay p'anqata wiñaypaq qulluykunkichu?",
   "enterTitleForDuplicatedPage": "Iskaychasqa p'anqapaq sutita qillqay:",
   "titleCopy": "{title} (kikinchasqa)",
   "importLabel": "Haykuchiy",

@@ -1,6 +1,6 @@
 {
   "name": "@haxtheweb/utils",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "Helper functions to clean up web component data handling.",
   "repository": {
     "type": "git",
@@ -36,6 +36,6 @@
     "@web/dev-server": "0.4.6",
     "@web/test-runner": "^1.0.0"
   },
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c",
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe",
   "customElements": "custom-elements.json"
 }

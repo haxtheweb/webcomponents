@@ -76,8 +76,6 @@
   "browseDocuments": "لټول",
   "cancel": "لغوه",
   "deleteChoose": "ړنګول…",
-  "deleteManyConfirm": "{count} ټاکل شوې پاڼې ړنګې شي؟ دا بېرته نه شي کېدای.",
-  "deleteOneConfirm": "“{title}” ړنګه شي؟ دا بېرته نه شي کېدای.",
   "deletedPages": "{count} پاڼې ړنګې شوې.",
   "deleting": "له {count} څخه {done} ړنګېږي…",
   "description": "تشریح",

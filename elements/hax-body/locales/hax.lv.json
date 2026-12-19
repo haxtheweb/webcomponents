@@ -474,7 +474,6 @@
   "keepTemplateIn": "Glabāt",
   "saveTemplate": "Saglabāt veidni",
   "savingTemplate": "Saglabā",
-  "templateSaved": "{title} saglabāts: {where}",
   "templateSaveFailed": "Nevarēja saglabāt veidni: {message}",
   "templateEmpty": "Pagaidām nav ko saglabāt",
   "loadingPreview": "Ielādē priekšskatījumu",

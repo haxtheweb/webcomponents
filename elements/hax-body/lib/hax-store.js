@@ -390,6 +390,18 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       }
       preferExclusive = false;
     }
+    // an image's title becomes its alt text: a file name or address is not
+    // a description (the page check flags it), so leave alt empty for the
+    // author to write, the same as an image added to a gallery
+    if (
+      (type === "image" || type === "gif") &&
+      values &&
+      typeof values.title === "string" &&
+      (values.title === values.source ||
+        /[\\/]|\.[a-z0-9]{2,5}$/i.test(values.title))
+    ) {
+      values = { ...values, title: "" };
+    }
     let haxElements = this.guessGizmo(type, values, false, preferExclusive);
 
     // Auto-handle image drop scenarios without showing picker
@@ -553,6 +565,25 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
             detail: link,
           }),
         );
+      } else if (file && (type === "image" || type === "gif")) {
+        // an image dropped on the page goes in as an image: putting images
+        // in text is the everyday case and has to be one move, not a
+        // question (an image dropped on an image still asks above)
+        const shows = this._fileDropShowChoices(haxElements);
+        const image =
+          shows.find((el) => el.tag === "media-image") || shows[0] || null;
+        if (image) {
+          context.dispatchEvent(
+            new CustomEvent("hax-insert-content", {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+              detail: image,
+            }),
+          );
+        } else {
+          this._askFileDropChoice(haxElements, values, file, context);
+        }
       } else if (file) {
         // a dropped or uploaded file that more than one block fits: ask
         // right where it landed, or do what was chosen for its type before
@@ -735,6 +766,62 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   /**
    * Check if an element is an image element by tag name or schema metadata
    */
+  /**
+   * Record what the site's file store accepts, from the CMS (HAXcms sends
+   * uploadLimits with its file list). Anything that does not look like a
+   * limit clears it, so nothing is refused on a guess.
+   * @param {{maxUploadSizeMb: number}} [limits]
+   */
+  setUploadLimits(limits) {
+    const mb =
+      limits && typeof limits === "object"
+        ? Number(limits.maxUploadSizeMb)
+        : NaN;
+    // the file types the site takes, when the CMS lists them: a refused
+    // type can then be answered with what is accepted
+    const extensions =
+      limits && Array.isArray(limits.acceptedExtensions)
+        ? limits.acceptedExtensions
+            .filter((ext) => typeof ext === "string" && ext.trim() !== "")
+            .map((ext) => ext.trim().replace(/^\./, "").toLowerCase())
+        : null;
+    const hasSize = Number.isFinite(mb) && mb > 0;
+    this.uploadLimits =
+      hasSize || extensions
+        ? Object.assign(
+            hasSize ? { maxUploadSizeMb: mb } : {},
+            extensions ? { acceptedExtensions: extensions } : {},
+          )
+        : null;
+  }
+  /**
+   * Why a file can't go to the site's file store, before it is sent, or ""
+   * when it can (or when the limit is not known: the server decides then).
+   * @param {File|{name: string, size: number}} file
+   * @returns {string}
+   */
+  uploadRefusal(file) {
+    const limits = this.uploadLimits;
+    if (
+      !limits ||
+      !(limits.maxUploadSizeMb > 0) ||
+      !file ||
+      typeof file.size !== "number"
+    ) {
+      return "";
+    }
+    const maxBytes = limits.maxUploadSizeMb * 1024 * 1024;
+    if (file.size <= maxBytes) {
+      return "";
+    }
+    const mb = (bytes) => {
+      const value = bytes / (1024 * 1024);
+      return value >= 10 ? String(Math.round(value)) : value.toFixed(1);
+    };
+    return this.t.uploadTooLarge
+      .replace("{size}", () => mb(file.size))
+      .replace("{max}", () => String(limits.maxUploadSizeMb));
+  }
   /**
    * Is this app store entry the site's own file store? HAXcms backends mark
    * it with details.siteFiles; older backends only gave it the author
@@ -2889,6 +2976,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       e.detail.invokedBy ===
       this.haxTray.shadowRoot.querySelector("#haxcancelbutton")
     ) {
+      // the discarded block is not selected any more (#3542 D1)
+      this.activeNode = null;
       this.editMode = false;
       this.dispatchEvent(
         new CustomEvent("hax-cancel", {
@@ -2982,11 +3071,35 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     }
   }
   /**
+   * Whether the page being edited has changes: something on its undo
+   * history. Opening a page for editing and leaving it untouched must not
+   * ask "Leave site?" (an editor with no undo history to read still asks).
+   */
+  _hasUnsavedEdits() {
+    // whoever keeps the page's saved copy (HAXcms) knows best: its answer
+    // compares the content, which opening the page does not change
+    if (typeof this.hasUnsavedEditsCheck === "function") {
+      const answer = this.hasUnsavedEditsCheck();
+      if (typeof answer === "boolean") {
+        return answer;
+      }
+    }
+    const body = this.activeHaxBody;
+    if (
+      body &&
+      body.undoStack &&
+      typeof body.undoStack.canUndo === "function"
+    ) {
+      return body.undoStack.canUndo();
+    }
+    return true;
+  }
+  /**
    * Before the browser closes / changes paths, ask if they are sure they want to leave
    */
   _onBeforeUnload(_e) {
-    // ensure we don't leave DURING edit mode
-    if (!this.skipExitTrap && this.editMode) {
+    // ensure we don't leave DURING edit mode with changes
+    if (!this.skipExitTrap && this.editMode && this._hasUnsavedEdits()) {
       return "Are you sure you want to leave? Your work will not be saved!";
     }
   }
@@ -4043,6 +4156,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.t = {
       close: "Close",
       uploadSuccessful: "Upload successful!",
+      uploadTooLarge:
+        "the file is {size} MB, and this site takes files up to {max} MB",
       cantHandleLinkType:
         "Sorry, HAX doesn't know how to handle that type of link yet.",
       pickHowToPresent: "Pick how to present this {type}",
@@ -4579,7 +4694,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     };
     // prevent leaving if we are in editMode
     globalThis.onbeforeunload = (e) => {
-      if (!this.skipExitTrap && this.editMode) {
+      if (!this.skipExitTrap && this.editMode && this._hasUnsavedEdits()) {
         let saving = this.t.leaveWithoutSaving;
         e.returnValue = saving;
         return saving;
@@ -4671,6 +4786,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     this.globalPreferences = {};
     this.activeApp = {};
     this.connectionRewrites = {};
+    // what the site's file store takes, when the CMS says (setUploadLimits):
+    // a file over the size is refused before it is sent
+    this.uploadLimits = null;
     // change this in order to debug voice commands
     this.daemonCommands = {};
     // Markdown insertion shortcuts are registered into the shared
@@ -4957,10 +5075,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     autorun(() => {
       const _mobx_val_0 = toJS(this.recentGizmoList);
       Promise.resolve().then(() => {
-        const recentGizmoList = _mobx_val_0;
-        if (recentGizmoList.length > 6) {
-          recentGizmoList.length = 6;
-        }
+        // the newest are at the end: keep those (cutting the length kept
+        // the oldest six for good; haxtheweb/issues#3542 D2)
+        const recentGizmoList = _mobx_val_0.slice(-6);
         // prevent writing to memory while we are writing to memory
         // so that MobX doesn't loop on itself
         if (recentGizmoList.length > 0 && !this.__writingMemory) {
@@ -4975,6 +5092,21 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         }
       });
     });
+  }
+  /**
+   * Note a block as just used: it moves to the end of recentGizmoList
+   * (newest last, as everything reading it expects), once
+   * @param {Object} gizmo the block's gizmo (needs a tag)
+   */
+  addRecentGizmo(gizmo) {
+    if (!gizmo || !gizmo.tag) {
+      return;
+    }
+    const kept = toJS(this.recentGizmoList || []).filter(
+      (item) => item && item.tag !== gizmo.tag,
+    );
+    kept.push(gizmo);
+    this.recentGizmoList = kept.slice(-12);
   }
   pushWithLimit(array, element, limit) {
     array.push(element);
@@ -6819,6 +6951,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     delete propvals["data-hax-empty"];
     delete propvals["data-hax-auto"];
     delete propvals["schema-map"];
+    // "it has scrolled into view" is what the page looks like right now,
+    // not content: saved, it made a page that was only scrolled read as
+    // edited, so Cancel asked about changes nobody made
+    // (haxtheweb/issues#3546)
+    delete propvals["element-visible"];
     if (propvals.class == "") {
       delete propvals.class;
     }

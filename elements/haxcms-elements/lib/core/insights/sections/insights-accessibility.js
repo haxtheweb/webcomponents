@@ -23,7 +23,7 @@ const STATE_TONE = { fails: "danger", check: "warning", passes: "success" };
 
 /**
  * `insights-accessibility`
- * Accessibility screen of Reports (Insights): WCAG 2.0 AA checks a script
+ * Accessibility screen of Reports (Insights): WCAG 2.2 AA checks a script
  * can make from stored HTML, heading order, theme contrast and an alt text
  * review table whose status updates as a person types. Save alt text writes
  * the edits through the site's block operations API, one change per page and
@@ -80,8 +80,14 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
     this._progress = null;
     this._rowState = {};
     this._saveNote = null;
+    // image addresses that did not load here: a missing file, not an alt
+    // to review (haxtheweb/issues#3542 G5)
+    this._missingSrc = new Set();
     this.t = this.t || {};
     this.t = {
+      fileMissing: "File missing",
+      fileMissingReason:
+        "The image file was not found at this address. Upload it in Files or fix the address on the page.",
       ...this.t,
       keyNumbers: "Key numbers",
       errors: "Errors",
@@ -164,12 +170,12 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       noImages: "No images on these pages.",
       noImagesInFilter: "No images in this group.",
       statusChanged: "{file}: {status}, {reason}",
-      wcagTitle: "WCAG 2.0 AA checks",
-      wcagHint: "Static checks of the stored HTML and site.json",
+      wcag22Title: "WCAG 2.2 AA checks",
+      wcagChecksHint: "Checks of the saved pages and site settings",
       filterChecks: "Filter checks",
       fails: "Fails",
       passes: "Passes",
-      wcagCaption: "WCAG 2.0 AA success criteria",
+      wcag22Caption: "WCAG 2.2 AA success criteria",
       sc: "SC",
       criterion: "Criterion",
       result: "Result",
@@ -182,14 +188,14 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       noHeadingErrors:
         "No heading order errors: every page steps down in order.",
       contrastTitle: "Theme contrast",
-      contrastHint: "Theme colour against text; AA needs {n}:1",
+      contrastHint: "Theme color against text; AA needs {n}:1",
       white: "White",
       black: "Black",
       textOn: "{fg} text on {bg}",
-      themeWhite: "Theme colour with white text",
-      themeBlack: "The same colour with dark text",
-      dddWhite: "DDD default {name}, if the theme colour is dropped",
-      noTheme: "No theme colour set",
+      themeWhite: "Theme color with white text",
+      themeBlack: "The same color with dark text",
+      dddWhite: "DDD default {name}, if the theme color is dropped",
+      noTheme: "No theme color set",
       descHeading: "Titles and long descriptions",
       descHint:
         "Animated GIF titles and descriptions, and image longdesc links",
@@ -963,6 +969,13 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
     return nothing;
   }
 
+  _onThumbMissing(src) {
+    if (src && !this._missingSrc.has(src)) {
+      this._missingSrc = new Set(this._missingSrc).add(src);
+      this.requestUpdate();
+    }
+  }
+
   _renderAltRow(x) {
     const row = x.row;
     const value = x.alt === null || x.alt === undefined ? "" : x.alt;
@@ -983,7 +996,13 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       data-save="${this._rowState[x.i] ? this._rowState[x.i].state : ""}"
     >
       <td>
-        <img class="thumb" src="${row.src}" alt="" loading="lazy" />
+        <img
+          class="thumb"
+          src="${row.src}"
+          alt=""
+          loading="lazy"
+          @error="${() => this._onThumbMissing(row.src)}"
+        />
       </td>
       <td>
         <code class="file">${row.file}</code>
@@ -1018,10 +1037,21 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
         >
       </td>
       <td id="st-${x.i}">
-        <span class="hax-ui-pill alt-status" data-tone="${ALT_TONE[x.status]}"
-          >${this._altLabel(x.status)}</span
-        >
-        <span class="meta reason">${x.reason}</span>
+        ${
+          this._missingSrc.has(row.src)
+            ? html`<span
+                  class="hax-ui-pill alt-status file-missing"
+                  data-tone="danger"
+                  >${this.t.fileMissing}</span
+                >
+                <span class="meta reason">${this.t.fileMissingReason}</span>`
+            : html`<span
+                  class="hax-ui-pill alt-status"
+                  data-tone="${ALT_TONE[x.status]}"
+                  >${this._altLabel(x.status)}</span
+                >
+                <span class="meta reason">${x.reason}</span>`
+        }
         ${
           this._rowState[x.i]
             ? html`<span
@@ -1103,7 +1133,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
     );
     return html`<section aria-labelledby="wcag-title">
       <h3 class="block" id="wcag-title">
-        ${this.t.wcagTitle} <span class="hint">${this.t.wcagHint}</span>
+        ${this.t.wcag22Title} <span class="hint">${this.t.wcagChecksHint}</span>
       </h3>
       <div class="toolbar">
         <div
@@ -1132,7 +1162,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
           ? html`<div class="tbl-wrap">
               <table class="crit-table">
                 <caption class="sr-only">
-                  ${this.t.wcagCaption}
+                  ${this.t.wcag22Caption}
                 </caption>
                 <thead>
                   <tr>

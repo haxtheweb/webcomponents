@@ -7,7 +7,7 @@
     "type": "skeleton",
     "useCaseTitle": "Art Portfolio",
     "useCaseDescription": "An artist portfolio on the Clean Portfolio theme: artist statement, featured works, two series and a contact page for commissions.",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-portfolio-theme-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-art-portfolio-thumb.jpg",
     "category": ["Website", "Portfolio"],
     "tags": ["art", "gallery", "portfolio"],
     "attributes": []
@@ -53,7 +53,7 @@
         "order": 1,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Featured Works</h2><p>Four recent pieces that carry the studio’s central question: what does a person become under pressure? Each is available as a limited print.</p><grid-plate layout=\"1-1\" disable-responsive><media-image slot=\"col-1\" source=\"https://media.surrealismtoday.com/wp-content/uploads/2020/07/12183324/Iteration-29-Age-of-Enlightenment-2-vincent-fink.jpg\" card alt=\"Sacred Mind, featured work\" citation=\"Sacred Mind\" accent-color=\"grey\" size=\"wide\"></media-image><media-image slot=\"col-2\" source=\"https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL3BkbWlzYzctd2szODY1ODEyNS1pbWFnZV8xLmpwZw.jpg\" card alt=\"Formed / Shaped, featured work\" citation=\"Formed / Shaped\" accent-color=\"grey\" size=\"wide\"></media-image><media-image slot=\"col-1\" source=\"https://images.zenmuseum.com/page/generic/art-movements/49088374138_162d554940_c.jpg\" card alt=\"Simplicity, featured work\" citation=\"Simplicity\" accent-color=\"grey\" size=\"wide\"></media-image><media-image slot=\"col-2\" source=\"https://media.easy-peasy.ai/27feb2bb-aeb4-4a83-9fb6-8f3f2a15885e/bc4f430d-50d6-4c70-86be-f6b874604fa0.png\" card alt=\"Diluted, featured work\" citation=\"Diluted\" accent-color=\"grey\" size=\"wide\"></media-image></grid-plate>",
+        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Featured Works</h2><p>Four recent pieces that carry the studio’s central question: what does a person become under pressure? Each is available as a limited print.</p><grid-plate layout=\"1-1\" disable-responsive><media-image slot=\"col-1\" source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" card alt=\"Placeholder for Sacred Mind, a featured work\" citation=\"Sacred Mind\" accent-color=\"grey\" size=\"wide\"></media-image><media-image slot=\"col-2\" source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg\" card alt=\"Placeholder for Formed / Shaped, a featured work\" citation=\"Formed / Shaped\" accent-color=\"grey\" size=\"wide\"></media-image><media-image slot=\"col-1\" source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg\" card alt=\"Placeholder for Simplicity, a featured work\" citation=\"Simplicity\" accent-color=\"grey\" size=\"wide\"></media-image><media-image slot=\"col-2\" source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-1x1.svg\" card alt=\"Placeholder for Diluted, a featured work\" citation=\"Diluted\" accent-color=\"grey\" size=\"wide\"></media-image></grid-plate>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -67,7 +67,7 @@
         "order": 2,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Series One</h2><media-image source=\"https://www.galleryone.com/Merchant5/graphics/00000001/packard-pacan1_500x401.jpg\" card alt=\"Freedom, a still ocean scene\" citation=\"Freedom\" accent-color=\"grey\" size=\"wide\"></media-image><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Be Still</h3><p><em>Freedom</em> is a representation of stillness. The ocean mirrors life’s quiet truth: I am not merely a drop in the sea, but the sea within a single drop.</p>",
+        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Series One</h2><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg\" card alt=\"Placeholder for Freedom, a still ocean scene\" citation=\"Freedom\" accent-color=\"grey\" size=\"wide\"></media-image><h3 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Be Still</h3><p><em>Freedom</em> is a representation of stillness. The ocean mirrors life’s quiet truth: I am not merely a drop in the sea, but the sea within a single drop.</p>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -81,7 +81,7 @@
         "order": 3,
         "parent": null,
         "indent": 0,
-        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Series Two</h2><p>This work explores the world through a child’s eyes: first contact with color, imagination, and presence.</p><media-image source=\"https://d7hftxdivxxvm.cloudfront.net/?quality=80&resize_to=width&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2F4H7Xsg7mSdX7nn55b31JnQ%2Fnormalized.jpg&width=910\" card alt=\"Kolor, a bright abstract painting\" citation=\"Kolor\" accent-color=\"grey\" size=\"wide\"></media-image>",
+        "content": "<h2 data-style-guide=\"headline\" data-design-treatment=\"vert\" data-primary=\"8\" data-padding=\"xs\" data-border-radius=\"xs\">Series Two</h2><p>This work explores the world through a child’s eyes: first contact with color, imagination, and presence.</p><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x4.svg\" card alt=\"Placeholder for Kolor, a bright abstract painting\" citation=\"Kolor\" accent-color=\"grey\" size=\"wide\"></media-image>",
         "metadata": {
           "published": true,
           "hideInMenu": false,

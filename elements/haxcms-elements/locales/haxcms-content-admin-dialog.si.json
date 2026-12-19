@@ -76,8 +76,6 @@
   "browseDocuments": "පිරික්සන්න",
   "cancel": "අවලංගු කරන්න",
   "deleteChoose": "මකන්න…",
-  "deleteManyConfirm": "තෝරාගත් පිටු {count} මකන්නද? මෙය අහෝසි කළ නොහැක.",
-  "deleteOneConfirm": "“{title}” මකන්නද? මෙය අහෝසි කළ නොහැක.",
   "deletedPages": "පිටු {count} ක් මැකුවා.",
   "deleting": "{count} න් {done} මකමින්…",
   "description": "විස්තරය",

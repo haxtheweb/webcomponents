@@ -154,6 +154,9 @@ class TrainingTheme extends HAXCMSOperationButtons(
       DDDReadingSurface,
       css`
         :host {
+          /* light-mode list markers keep 3:1 on the cream page: palette markers
+             lighter than this are darkened to it, the rest keep their color */
+          --ddd-palette-marker-light-max: 0.61;
           display: block;
           color: light-dark(
             var(--ddd-theme-default-coalyGray, #262626),

@@ -422,8 +422,8 @@ export class MyLearningPanel extends I18NMixin(DDDSuper(LitElement)) {
       showTracked: "Show what's tracked",
       showTrackedDetail:
         "Flags every block on the page: what counts toward progress, what sends data and what nobody has declared. Only people who can edit this site see this.",
-      savedOnDevice:
-        "Saved on this device only. Your instructor can't see it unless your course connects a learning record store.",
+      savedOnThisDeviceOnly:
+        "Saved on this device only. Nobody else can see it unless this site sends it to a learning record store.",
       reading: "Reading",
       video: "Video",
       audio: "Audio",
@@ -1067,7 +1067,7 @@ export class MyLearningPanel extends I18NMixin(DDDSuper(LitElement)) {
       </div>
       ${this._editor ? this.renderEditorTools() : nothing}
       <div class="ddd-block-footer lp-foot">
-        <p>${t.savedOnDevice}</p>
+        <p>${t.savedOnThisDeviceOnly}</p>
         <button
           type="button"
           class="lp-open"

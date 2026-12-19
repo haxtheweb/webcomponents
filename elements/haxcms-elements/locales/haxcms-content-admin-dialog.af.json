@@ -76,8 +76,6 @@
   "browseDocuments": "blaai",
   "cancel": "Kanselleer",
   "deleteChoose": "Skrap…",
-  "deleteManyConfirm": "Skrap {count} gekose bladsye? Dit kan nie ontdoen word nie.",
-  "deleteOneConfirm": "Skrap “{title}”? Dit kan nie ontdoen word nie.",
   "deletedPages": "{count} bladsye geskrap.",
   "deleting": "Skrap {done} van {count}…",
   "description": "Beskrywing",

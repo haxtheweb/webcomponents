@@ -264,11 +264,16 @@ describe("hax-marketing-theme", function () {
     expect(root.querySelector(".hero hax-reel.sticker").index).to.equal(1);
   });
 
-  it("marks the property the site names in the network bar", async () => {
-    let root = await show("start", { network: "hax" });
-    expect(root.querySelector("hax-network-bar").current).to.equal("web");
-    root = await show("start", { network: "hax", networkCurrent: "learn" });
-    expect(root.querySelector("hax-network-bar").current).to.equal("learn");
+  // haxtheweb/issues#3535: the network-bar plugin puts the bar above the
+  // theme; the theme draws none of its own and lines the bar's gutter up
+  it("draws no network bar of its own and lines the page's up with its gutter", async () => {
+    const root = await show("start", { network: "hax" });
+    expect(root.querySelector("hax-network-bar")).to.equal(null);
+    expect(
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--hax-network-bar-gutter")
+        .trim(),
+    ).to.not.equal("");
   });
 
   it("lets a theme made from it replace the title band and add above the page", async () => {

@@ -474,7 +474,6 @@
   "keepTemplateIn": "Ei gadw yn",
   "saveTemplate": "Cadw templed",
   "savingTemplate": "Wrthi'n cadw",
-  "templateSaved": "Wedi cadw {title} yn {where}",
   "templateSaveFailed": "Methu cadw'r templed: {message}",
   "templateEmpty": "Does dim byd i'w gadw eto",
   "loadingPreview": "Wrthi'n llwytho rhagolwg",

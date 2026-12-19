@@ -562,12 +562,12 @@ class CleanTwo extends LTIResizingMixin(
             height: 0px;
           }
           site-active-title h1 {
+            /* a long title wraps onto more lines instead of being cut
+               off at a fixed height (WCAG 1.4.4) */
             width: 100%;
-            height: 48px;
+            min-height: 48px;
             margin: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            word-break: break-all;
+            overflow-wrap: anywhere;
             font-size: var(--ddd-font-size-xs);
           }
         }
@@ -940,12 +940,19 @@ class CleanTwo extends LTIResizingMixin(
               </div>
               <div class="footer" part="footer">
                 <div class="footer-left" part="footer-left">
-                  ${this.t.lastUpdated}
-                  <replace-tag with="simple-datetime" import-only></replace-tag>
-                  <simple-datetime
-                    unix
-                    .timestamp="${this.pageTimestamp}"
-                  ></simple-datetime>
+                  ${
+                    this.pageTimestamp
+                      ? html`${this.t.lastUpdated}
+                          <replace-tag
+                            with="simple-datetime"
+                            import-only
+                          ></replace-tag>
+                          <simple-datetime
+                            unix
+                            .timestamp="${this.pageTimestamp}"
+                          ></simple-datetime>`
+                      : ``
+                  }
                 </div>
                 <!-- no Edit page button here: the top bar has Edit, and a
                      second one in the footer only repeated it -->
@@ -1045,16 +1052,18 @@ class CleanTwo extends LTIResizingMixin(
 
     this.__disposer.push(
       autorun((_reaction) => {
-        if (
+        // no date (the lost page, a page never saved): no "Last updated"
+        // line, rather than the last page's date or an empty one
+        // (haxtheweb/issues#3542 I8)
+        const _mobx_val_0 =
           store.activeItem &&
           store.activeItem.metadata &&
           store.activeItem.metadata.updated
-        ) {
-          const _mobx_val_0 = toJS(store.activeItem.metadata.updated);
-          applyFromStore(_reaction, () => {
-            this.pageTimestamp = _mobx_val_0;
-          });
-        }
+            ? toJS(store.activeItem.metadata.updated)
+            : undefined;
+        applyFromStore(_reaction, () => {
+          this.pageTimestamp = _mobx_val_0;
+        });
       }),
     );
   }

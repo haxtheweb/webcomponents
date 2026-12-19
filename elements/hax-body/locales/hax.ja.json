@@ -474,7 +474,6 @@
   "keepTemplateIn": "保存先",
   "saveTemplate": "テンプレートを保存",
   "savingTemplate": "保存中",
-  "templateSaved": "{title} を {where} に保存しました",
   "templateSaveFailed": "テンプレートを保存できませんでした: {message}",
   "templateEmpty": "まだ保存するものがありません",
   "loadingPreview": "プレビューを読み込み中",

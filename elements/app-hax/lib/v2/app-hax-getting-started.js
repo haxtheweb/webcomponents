@@ -269,6 +269,36 @@ export class AppHaxGettingStarted extends I18NMixin(DDDSuper(LitElement)) {
       markGettingStarted(this._name, how);
     }
     this.open = false;
+    // closed for an action: that action decides where focus goes
+    if (how) {
+      this._keepFocus();
+    }
+  }
+
+  /**
+   * The tour opens on its own after sign in, with nothing focused, so the
+   * dialog had nothing to give focus back to and it fell to the page body
+   * (WCAG 2.4.3). When that happens, the workbench's main area takes it,
+   * so the next Tab starts at the Kits instead of the top of the page.
+   */
+  async _keepFocus() {
+    await this.updateComplete;
+    await new Promise((r) => globalThis.requestAnimationFrame(() => r()));
+    let active = globalThis.document.activeElement;
+    while (active && active.shadowRoot && active.shadowRoot.activeElement) {
+      active = active.shadowRoot.activeElement;
+    }
+    const doc = globalThis.document;
+    if (active && active !== doc.body && active !== doc.documentElement) {
+      return;
+    }
+    const main =
+      store.appEl && store.appEl.shadowRoot
+        ? store.appEl.shadowRoot.querySelector("main")
+        : null;
+    if (main && typeof main.focus === "function") {
+      main.focus({ preventScroll: true });
+    }
   }
 
   _sound(name) {

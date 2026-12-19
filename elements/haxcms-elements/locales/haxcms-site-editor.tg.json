@@ -8,7 +8,6 @@
   "deleteDisabled": "Нест кардан барои ин сомона ғайрифаъол аст",
   "unableToDeleteMissingId": "Нест кардани саҳифа имконнопазир аст: ID-и саҳифа мавҷуд нест",
   "deleteItemEndpointUnavailable": "Нуқтаи ниҳоии нест кардани унсур дастрас нест.",
-  "revisionRestored": "Таҳрир ҳамчун коммити нав барқарор карда шуд.",
   "unableToSaveMissingSite": "Нигоҳ доштани саҳифа имконнопазир аст: контексти сомона мавҷуд нест",
   "pageSaveEndpointUnavailable": "Нуқтаи ниҳоии нигоҳдории саҳифа дастрас нест.",
   "outlineOperationsDisabled": "Амалиёти нақша барои ин сомона ғайрифаъол аст",

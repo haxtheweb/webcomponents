@@ -355,6 +355,26 @@ class SimpleTooltip extends LitElement {
       clearTimeout(this.__hideTimer);
       this.show();
     };
+    // focus shows the tip when it is keyboard focus (:focus-visible). Focus
+    // put back on a button by a dialog that a click closed is not: the tip
+    // then stayed up over the page (haxtheweb/issues#3542 E3)
+    this.__boundFocusShow = (e) => {
+      let el = (e && e.target) || this._target;
+      // a component target (simple-icon-button-lite) focuses a control in
+      // its shadow root; only that innermost element matches :focus-visible
+      while (el && el.shadowRoot && el.shadowRoot.activeElement) {
+        el = el.shadowRoot.activeElement;
+      }
+      let visible = true;
+      try {
+        visible = !el || !el.matches || el.matches(":focus-visible");
+      } catch {
+        visible = true;
+      }
+      if (visible) {
+        this.__boundShow();
+      }
+    };
     this.__boundHide = this.hide.bind(this);
     this.__boundHideSoon = () => this._hideSoon();
     // Accessibility (WCAG 1.4.13): Escape dismisses a shown tooltip without
@@ -434,6 +454,8 @@ class SimpleTooltip extends LitElement {
    * @return {void}
    */
   show() {
+    // a pending grace-period hide from leaving the target is cancelled
+    clearTimeout(this.__hideTimer);
     // If the tooltip is already showing, there's nothing to do.
     if (this._showing) return;
     // Focus can reach the target before this tooltip first renders (a dialog
@@ -595,7 +617,48 @@ class SimpleTooltip extends LitElement {
     let targetLeft = targetRect.left - parentRect.left;
     let targetTop = targetRect.top - parentRect.top;
     let tooltipLeft, tooltipTop;
-    switch (this.position) {
+    // a tooltip above (or below) its target that would land outside the
+    // box that clips it, such as the top of a scrolling side menu, opens on
+    // the other side instead of drawing where nobody can see it
+    // an unknown position ("auto", a typo) has no spot of its own and left
+    // the tooltip drawn over its target, covering what you meant to click:
+    // it takes the default, below the target (flipped above if that clips)
+    let position = ["top", "bottom", "left", "right"].includes(this.position)
+      ? this.position
+      : "bottom";
+    if (position === "top" || position === "bottom") {
+      const clip = this._verticalClipBox();
+      if (
+        position === "top" &&
+        targetRect.top - offset - thisRect.height < clip.top &&
+        targetRect.bottom + offset + thisRect.height <= clip.bottom
+      ) {
+        position = "bottom";
+      } else if (
+        position === "bottom" &&
+        targetRect.bottom + offset + thisRect.height > clip.bottom &&
+        targetRect.top - offset - thisRect.height >= clip.top
+      ) {
+        position = "top";
+      }
+    } else if (position === "right" || position === "left") {
+      // the same for a tooltip beside its target near the window's edge
+      const right = globalThis.innerWidth;
+      if (
+        position === "right" &&
+        targetRect.right + offset + thisRect.width > right &&
+        targetRect.left - offset - thisRect.width >= 0
+      ) {
+        position = "left";
+      } else if (
+        position === "left" &&
+        targetRect.left - offset - thisRect.width < 0 &&
+        targetRect.right + offset + thisRect.width <= right
+      ) {
+        position = "right";
+      }
+    }
+    switch (position) {
       case "top":
         tooltipLeft = targetLeft + horizontalCenterOffset;
         tooltipTop = targetTop - thisRect.height - offset;
@@ -692,6 +755,32 @@ class SimpleTooltip extends LitElement {
     }
     return { left, right };
   }
+  /**
+   * the visible band the tooltip can draw in, top to bottom: the window,
+   * narrowed by every ancestor (across shadow roots) that clips vertically
+   *
+   * @returns {{top: number, bottom: number}}
+   */
+  _verticalClipBox() {
+    let top = 0;
+    let bottom = globalThis.innerHeight;
+    let node = this.parentNode;
+    while (node) {
+      if (node.nodeType === 11) {
+        node = node.host;
+        continue;
+      }
+      if (node.nodeType !== 1 || node === globalThis.document.body) break;
+      const style = globalThis.getComputedStyle(node);
+      if (style.overflowY !== "visible") {
+        const rect = node.getBoundingClientRect();
+        top = Math.max(top, rect.top);
+        bottom = Math.min(bottom, rect.bottom);
+      }
+      node = node.assignedSlot || node.parentNode;
+    }
+    return { top, bottom };
+  }
   _fitInsideClip() {
     const gap = 4;
     const box = this._visibleClipBox();
@@ -713,7 +802,7 @@ class SimpleTooltip extends LitElement {
   _addListeners() {
     if (this._target) {
       this._target.addEventListener("mouseenter", this.__boundShow);
-      this._target.addEventListener("focus", this.__boundShow);
+      this._target.addEventListener("focus", this.__boundFocusShow);
       this._target.addEventListener("mouseleave", this.__boundHideSoon);
       this._target.addEventListener("blur", this.__boundHide);
       this._target.addEventListener("tap", this.__boundHide);
@@ -732,7 +821,16 @@ class SimpleTooltip extends LitElement {
    */
   _hideSoon() {
     clearTimeout(this.__hideTimer);
-    this.__hideTimer = setTimeout(() => this.hide(), 150);
+    // long enough to cross the gap to the tooltip at an unhurried pace
+    this.__hideTimer = setTimeout(() => this.hide(), 300);
+  }
+  /**
+   * Hide after a short grace period, cancelled if the pointer moves onto
+   * the tooltip or back to its target. Manual-mode hosts call this on
+   * mouseleave so the tooltip stays hoverable (WCAG 1.4.13).
+   */
+  hideSoon() {
+    this._hideSoon();
   }
   /**
    * the text this tooltip announces
@@ -906,7 +1004,7 @@ class SimpleTooltip extends LitElement {
   _removeListeners() {
     if (this._target) {
       this._target.removeEventListener("mouseenter", this.__boundShow);
-      this._target.removeEventListener("focus", this.__boundShow);
+      this._target.removeEventListener("focus", this.__boundFocusShow);
       this._target.removeEventListener("mouseleave", this.__boundHideSoon);
       this._target.removeEventListener("blur", this.__boundHide);
       this._target.removeEventListener("tap", this.__boundHide);

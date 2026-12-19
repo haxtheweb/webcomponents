@@ -474,7 +474,6 @@
   "keepTemplateIn": "Tárolás helye",
   "saveTemplate": "Sablon mentése",
   "savingTemplate": "Mentés folyamatban",
-  "templateSaved": "{title} mentve ide: {where}",
   "templateSaveFailed": "Nem sikerült menteni a sablont: {message}",
   "templateEmpty": "Még nincs mit menteni",
   "loadingPreview": "Előnézet betöltése",

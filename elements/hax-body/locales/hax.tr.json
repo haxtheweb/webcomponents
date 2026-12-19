@@ -474,7 +474,6 @@
   "keepTemplateIn": "Şurada sakla",
   "saveTemplate": "Şablonu kaydet",
   "savingTemplate": "Kaydediliyor",
-  "templateSaved": "{title}, {where} konumuna kaydedildi",
   "templateSaveFailed": "Şablon kaydedilemedi: {message}",
   "templateEmpty": "Henüz kaydedilecek bir şey yok",
   "loadingPreview": "Önizleme yükleniyor",

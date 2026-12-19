@@ -77,6 +77,12 @@ He has collected the best ideas of every era, so the same icon can be drawn the 
 
 The bar loads that file, and adopts its styles, the first time the traveler is hovered, focused or clicked, so a page that never touches him never downloads it.
 
+## At the top of a site's pages
+
+A HAX site turns the bar on with the `network-bar` plugin ([haxtheweb/issues#3535](https://github.com/haxtheweb/issues/issues/3535)), which writes `<hax-network-bar pinned></hax-network-bar>` first in the body of every page, above the site's theme, live and in static publish. HAXcms itself has no network bar code; the autoloader loads the bar like any other tag.
+
+`pinned` keeps the bar at the top of the page as it scrolls, over a theme's pinned header, and keeps `--haxcms-top-offset` on the page at its height, so the HAXcms editor bar and themes' pinned headers sit under it. A theme can line the bar's edges up with its content by setting `--hax-network-bar-gutter` on the page (`:root`), as hax-marketing-theme and ecosystem-theme do.
+
 ## Over a full platform
 
 `<hax-network-bar compact>` is the bar for a platform with a top bar of its own (HAXcms in the browser): shorter, with no Merlin or Future Traveler because the editor under it has them, and with the `pre` slot in the middle for the platform's own status and functions. Below 1100px the `pre` slot takes its own row under the bar, at every width down to a phone.

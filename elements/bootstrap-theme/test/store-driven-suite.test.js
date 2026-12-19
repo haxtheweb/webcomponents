@@ -376,10 +376,11 @@ describe("bootstrap-theme reading settings", () => {
     expect(element.showReadingSettings).to.equal(false);
   });
 
-  it("Dark is the site's dark mode", async () => {
+  it("a page colour never changes the site's dark mode", async () => {
     element.setReadingSetting("page", "dark");
     await element.updateComplete;
-    expect(store.darkMode).to.equal(true);
+    expect(store.darkMode).to.equal(false);
+    expect(element.getAttribute("reading-page")).to.equal("dark");
     element.setReadingSetting("page", "paper");
     expect(store.darkMode).to.equal(false);
     expect(element.getAttribute("reading-page")).to.equal("paper");

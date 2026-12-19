@@ -4,7 +4,7 @@
     {
       "title": "Academic",
       "description": "A research group or scholar site on the al-folio theme: about, publications by year, projects, teaching, people and contact, shown with a sample coastal ecology lab.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-al-folio-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-academic-thumb.jpg",
       "priority": 10,
       "category": ["Website", "Research", "Portfolio"],
       "attributes": [],
@@ -19,7 +19,7 @@
     {
       "title": "Art Portfolio",
       "description": "An artist portfolio on the Clean Portfolio theme: artist statement, featured works, two series and a contact page for commissions.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-clean-portfolio-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-art-portfolio-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Portfolio"],
       "attributes": [],
@@ -34,7 +34,7 @@
     {
       "title": "Audio tour",
       "description": "A phone-first audio tour app on the Pocket theme: tours made of stops, a recording on every stop, and one playlist of every recording, shown with two sample walking tours.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-pocket-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-audio-tour-thumb.jpg",
       "priority": 10,
       "category": ["App"],
       "attributes": [],
@@ -49,7 +49,7 @@
     {
       "title": "Blog",
       "description": "A blog starter on the Clean One theme: posts, a journal, topic pages, about and contact, shown with a sample coffee blog.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-blog-thumb.jpg",
       "priority": -1,
       "category": ["Website", "Blog"],
       "attributes": [],
@@ -63,8 +63,8 @@
     },
     {
       "title": "Club Website",
-      "description": "A website for a student club or organization on the Polaris Flex theme: about, events, a blog and a way to join, shown with a sample book club.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-theme-thumb.jpg",
+      "description": "A website for a student club or organization on the Polaris Flex theme: about, leadership, highlights, partners, events, a blog, resources and a way to join, shown with a sample book club.",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-club-website-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Organization", "Blog"],
       "attributes": [],
@@ -74,12 +74,12 @@
       "demo-url": "#",
       "skeleton-url": "skeletons/club-website.json",
       "theme": "polaris-flex-theme",
-      "pageCount": 5
+      "pageCount": 11
     },
     {
       "title": "Department or Office",
       "description": "A website for a university department, office or center on the Polaris Flex Sidebar theme: about, services, people, news, contact and a privacy page, shown with a sample learning design office.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-polaris-flex-sidebar-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-department-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Organization"],
       "attributes": [],
@@ -94,7 +94,7 @@
     {
       "title": "Documentation",
       "description": "A documentation site on the HAXma theme, shown documenting the HAX command line tool (HAX create).",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-haxma-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-docs-thumb.jpg",
       "priority": 10,
       "category": ["Website", "Documentation"],
       "attributes": [],
@@ -109,7 +109,7 @@
     {
       "title": "ISC Graduate Portfolio",
       "description": "A graduate competency portfolio on the Clean Portfolio theme: About Me, Competencies, three domains, Specialization and Publications.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-clean-portfolio-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-isc-graduate-portfolio-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Portfolio", "Resume"],
       "attributes": [],
@@ -124,7 +124,7 @@
     {
       "title": "Landing Page",
       "description": "A landing page for a small business or product on the AstroWind theme: a home page that sells, services, pricing, about, contact and a privacy page, shown with a sample bike repair shop.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-astrowind-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-landing-page-thumb.jpg",
       "priority": 10,
       "category": ["Website", "Landing page", "Organization"],
       "attributes": [],
@@ -139,7 +139,7 @@
     {
       "title": "Online Course",
       "description": "An online course on the Clean One theme, shown as a short orientation lesson that teaches learners how to find their way around a HAX site and edit a page.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-online-course-thumb.jpg",
       "priority": -2,
       "category": ["Course"],
       "attributes": [],
@@ -200,7 +200,7 @@
     {
       "title": "Portfolio",
       "description": "A professional portfolio on the Glossy Portfolio theme: summary, projects, experience, education and certifications, and contact.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-glossy-portfolio-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-portfolio-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Portfolio", "Resume"],
       "attributes": [],
@@ -215,7 +215,7 @@
     {
       "title": "Resume Journey",
       "description": "A resume told as a journey on the Journey theme: education, experience, projects, skills and a way to reach out.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-journey-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-resume-journey-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Resume", "Portfolio"],
       "attributes": [],
@@ -230,7 +230,7 @@
     {
       "title": "Writing",
       "description": "Nothing but the writing: a home page of recent posts, plain post pages and an archive by year.",
-      "image": "/elements/haxcms-elements/lib/theme-screenshots/theme-writing-theme-thumb.jpg",
+      "image": "/elements/haxcms-elements/lib/kit-screenshots/kit-writing-thumb.jpg",
       "priority": 0,
       "category": ["Website", "Blog"],
       "attributes": [],

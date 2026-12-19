@@ -27,7 +27,6 @@
   "brokenOutside": "Rikkinäiset ulkoiset linkit",
   "comingSoon": "Tulossa pian",
   "findings": "Linkkihavainnot",
-  "findingsHint": "Sivujen HTML:n linkeistä ja site.json-tiedoston sivuosoitteista",
   "filterFindings": "Suodata havaintoja",
   "all": "Kaikki",
   "errors": "Virheet",

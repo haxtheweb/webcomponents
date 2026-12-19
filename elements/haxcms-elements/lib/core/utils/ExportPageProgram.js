@@ -16,8 +16,10 @@
  * - HAX schema JSON
  */
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
+import { toJS } from "mobx";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { PAGE_EXPORT_FORMATS } from "./import-export-options.js";
+import { exportFileName } from "./export-file-name.js";
 import { siteApiFetch } from "./site-api-auth-fetch.js";
 
 // English defaults for messages these helpers show. They run with `this`
@@ -78,7 +80,12 @@ export function createExportPageProgram(context) {
 // Export page method to be added to haxcms-site-editor-ui class
 export async function exportPageAs(format) {
   try {
-    const pageTitle = globalThis.document.title || "page";
+    // the page's own title, not the tab's "Site | Page", made safe for a
+    // file name (haxtheweb/issues#3542 E8)
+    const pageTitle = exportFileName(
+      toJS(store.activeTitle) || globalThis.document.title,
+      "page",
+    );
 
     switch (format) {
       case "html":

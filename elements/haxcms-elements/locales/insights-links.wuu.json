@@ -27,7 +27,6 @@
   "brokenOutside": "坏脱个外部链接",
   "comingSoon": "快来了",
   "findings": "链接发现",
-  "findingsHint": "来自页面 HTML 里个链接搭 site.json 里个页面地址",
   "filterFindings": "筛选发现",
   "all": "全部",
   "errors": "错误",

@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { ImageGallery } from "../image-gallery.js";
 import "../image-gallery.js";
 import "@haxtheweb/media-image/media-image.js";
@@ -1001,6 +1001,50 @@ describe("ImageGallery test", () => {
       element.mode = "gallery";
       await element.updateComplete;
       await expect(element).shadowDom.to.be.accessible();
+    });
+  });
+
+  // haxtheweb/issues#3542 D3: in its edit view the gallery shows its images
+  // as they are; one offset left or right floats, and the float hung out
+  // over the heading below the gallery
+  describe("edit view keeps its images inside", () => {
+    it("the block after the gallery starts below every image", async () => {
+      const wrap = await fixture(html`
+        <div style="width: 600px">
+          <image-gallery edit>
+            <media-image
+              offset="left"
+              size="small"
+              source="../../d-d-d/lib/demo-media/placeholder-4x3.svg"
+              alt="one"
+            ></media-image>
+            <media-image
+              offset="right"
+              size="small"
+              source="../../d-d-d/lib/demo-media/placeholder-3x4.svg"
+              alt="two"
+            ></media-image>
+          </image-gallery>
+          <h2 style="margin: 0">After the gallery</h2>
+        </div>
+      `);
+      const gallery = wrap.querySelector("image-gallery");
+      const heading = wrap.querySelector("h2");
+      const images = [...gallery.querySelectorAll("media-image")];
+      await gallery.updateComplete;
+      await waitUntil(
+        () => images.every((img) => img.getBoundingClientRect().height > 20),
+        "images drawn",
+      );
+      const g = gallery.getBoundingClientRect();
+      const h = heading.getBoundingClientRect();
+      images.forEach((img) => {
+        const r = img.getBoundingClientRect();
+        expect(r.bottom).to.be.at.most(g.bottom + 0.5);
+        expect(r.bottom).to.be.at.most(h.top + 0.5);
+      });
+      // the heading is not pushed aside by a float
+      expect(h.left).to.equal(wrap.getBoundingClientRect().left);
     });
   });
 });

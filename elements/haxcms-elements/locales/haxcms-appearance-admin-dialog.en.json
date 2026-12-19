@@ -1,6 +1,5 @@
 {
   "palette": "Palette",
-  "paletteDescription": "DDD palette applied at theme scope for color-token cascading",
   "theme": "Theme",
   "themeGroupDescription": "Choose the active theme for your site.",
   "themeFieldDescription": "Design and presentation layer for your site",
@@ -32,5 +31,6 @@
   "themeSettings": "{name} settings",
   "themeSettingsUnnamed": "Theme settings",
   "themeSettingsDescription": "Options this theme offers. Each theme keeps its own, so switching themes and back keeps them.",
-  "themeSettingsNotSaved": "Theme settings were not saved: {message}"
+  "themeSettingsNotSaved": "Theme settings were not saved: {message}",
+  "paletteColorsDescription": "The colors the whole theme uses"
 }

@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Відхилити незбережені зміни?",
   "thisPage": "Ця сторінка",
-  "deletePageConfirmMessage": "«{title}» буде вилучено зі структури, але її вміст залишиться у файловій системі.",
-  "permanentlyDeleteThisPage": "Остаточно видалити цю сторінку?",
   "enterTitleForDuplicatedPage": "Введіть назву для дубльованої сторінки:",
   "titleCopy": "{title} (копія)",
   "importLabel": "Імпорт",

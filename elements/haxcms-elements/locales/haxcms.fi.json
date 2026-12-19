@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Hylätäänkö tallentamattomat muutokset?",
   "thisPage": "Tämä sivu",
-  "deletePageConfirmMessage": "”{title}” poistetaan jäsennyksestä, mutta sen sisältö jää tiedostojärjestelmään.",
-  "permanentlyDeleteThisPage": "Poistetaanko tämä sivu pysyvästi?",
   "enterTitleForDuplicatedPage": "Anna monistetun sivun otsikko:",
   "titleCopy": "{title} (kopio)",
   "importLabel": "Tuo",

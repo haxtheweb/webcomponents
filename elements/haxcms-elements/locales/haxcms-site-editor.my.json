@@ -8,7 +8,6 @@
   "deleteDisabled": "ဤဆိုက်အတွက် ဖျက်ခြင်းကို ပိတ်ထားသည်",
   "unableToDeleteMissingId": "စာမျက်နှာ ဖျက်၍ မရပါ: စာမျက်နှာ id မရှိပါ",
   "deleteItemEndpointUnavailable": "အရာ ဖျက်ရန် endpoint မရနိုင်ပါ။",
-  "revisionRestored": "ပြင်ဆင်မှုမှတ်တမ်းကို commit အသစ်အဖြစ် ပြန်ယူပြီးပါပြီ။",
   "unableToSaveMissingSite": "စာမျက်နှာ သိမ်း၍ မရပါ: ဆိုက် context မရှိပါ",
   "pageSaveEndpointUnavailable": "စာမျက်နှာ သိမ်းရန် endpoint မရနိုင်ပါ။",
   "outlineOperationsDisabled": "ဤဆိုက်အတွက် အကြမ်းဖျင်း လုပ်ဆောင်မှုများကို ပိတ်ထားသည်",

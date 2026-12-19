@@ -76,8 +76,6 @@
   "browseDocuments": "ബ്രൗസ് ചെയ്യുക",
   "cancel": "റദ്ദാക്കുക",
   "deleteChoose": "ഇല്ലാതാക്കുക…",
-  "deleteManyConfirm": "തിരഞ്ഞെടുത്ത {count} പേജുകൾ ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.",
-  "deleteOneConfirm": "“{title}” ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.",
   "deletedPages": "{count} പേജുകൾ ഇല്ലാതാക്കി.",
   "deleting": "{count}-ൽ {done} ഇല്ലാതാക്കുന്നു…",
   "description": "വിവരണം",

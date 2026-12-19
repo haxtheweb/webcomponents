@@ -8,7 +8,6 @@
   "deleteDisabled": "Poistaminen on poistettu käytöstä tällä sivustolla",
   "unableToDeleteMissingId": "Sivua ei voitu poistaa: sivun tunnus puuttuu",
   "deleteItemEndpointUnavailable": "Kohteen poiston päätepiste ei ole käytettävissä.",
-  "revisionRestored": "Versio palautettu uutena committina.",
   "unableToSaveMissingSite": "Sivua ei voitu tallentaa: sivustokonteksti puuttuu",
   "pageSaveEndpointUnavailable": "Sivun tallennuksen päätepiste ei ole käytettävissä.",
   "outlineOperationsDisabled": "Jäsennystoiminnot on poistettu käytöstä tällä sivustolla",

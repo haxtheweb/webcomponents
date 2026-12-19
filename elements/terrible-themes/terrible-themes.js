@@ -12,6 +12,7 @@ import "@haxtheweb/haxcms-elements/lib/ui-components/active-item/site-active-tit
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-top-menu.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/layout/site-footer.js";
 import "@haxtheweb/haxcms-elements/lib/ui-components/navigation/site-menu-button.js";
+import { TerribleReflowStyles } from "./lib/terrible-reflow-styles.js";
 /**
  * @title Terrible 407
  * `themes inspired by creations by btopro from his youth. legitimate, terrible websites.`
@@ -74,6 +75,9 @@ class TerribleThemes extends HAXCMSRememberRoute(
       styles,
       css`
         :host {
+          /* light-mode list markers keep 3:1 on the tinted page: palette markers
+             lighter than this are darkened to it, the rest keep their color */
+          --ddd-palette-marker-light-max: 0.61;
           color: #242a31;
           color-scheme: light dark;
           width: 100%;
@@ -296,6 +300,7 @@ class TerribleThemes extends HAXCMSRememberRoute(
           }
         }
       `,
+      TerribleReflowStyles,
     ];
   }
   /**

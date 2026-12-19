@@ -474,7 +474,6 @@
   "keepTemplateIn": "Lưu trong",
   "saveTemplate": "Lưu mẫu",
   "savingTemplate": "Đang lưu",
-  "templateSaved": "Đã lưu {title} vào {where}",
   "templateSaveFailed": "Không thể lưu mẫu: {message}",
   "templateEmpty": "Chưa có gì để lưu",
   "loadingPreview": "Đang tải bản xem trước",

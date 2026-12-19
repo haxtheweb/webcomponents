@@ -2,7 +2,7 @@
 
 A block of markdown content directly or remote loaded.
 
-- Package `@haxtheweb/md-block` 26.12.0
+- Package `@haxtheweb/md-block` 26.12.1
 - HAX block "Markdown" (Other, md, markdown, content, text)
 
 ## Usage

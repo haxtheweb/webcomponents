@@ -8,7 +8,6 @@
   "deleteDisabled": "Pemadaman dilumpuhkan untuk laman ini",
   "unableToDeleteMissingId": "Tidak dapat memadam halaman: ID halaman tiada",
   "deleteItemEndpointUnavailable": "Titik akhir padam item tidak tersedia.",
-  "revisionRestored": "Semakan dipulihkan sebagai komit baharu.",
   "unableToSaveMissingSite": "Tidak dapat menyimpan halaman: konteks laman tiada",
   "pageSaveEndpointUnavailable": "Titik akhir simpan halaman tidak tersedia.",
   "outlineOperationsDisabled": "Operasi rangka dilumpuhkan untuk laman ini",

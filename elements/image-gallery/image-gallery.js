@@ -102,10 +102,17 @@ export class ImageGallery extends I18NMixin(DDD) {
           padding: var(--ddd-spacing-4);
           background-color: var(--ddd-theme-default-limestoneLight);
           box-sizing: border-box;
+          /* its images stay inside it: an image offset left or right floats,
+             and a float would hang out over the block below the gallery
+             (haxtheweb/issues#3542 D3) */
+          display: flow-root;
         }
         .edit-wrapper ::slotted(*) {
           display: block;
           width: 100%;
+          float: none;
+          margin-inline: 0;
+          padding-inline: 0;
           margin-bottom: var(--ddd-spacing-2);
         }
 

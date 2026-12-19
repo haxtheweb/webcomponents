@@ -269,3 +269,65 @@ describe("simple-context-menu", () => {
     expect(el.getAttribute("position-strategy")).to.equal(null);
   });
 });
+
+describe("simple-context-menu: a click on another menu's trigger", () => {
+  it("closes this menu and opens the other in the same click", async () => {
+    // haxtheweb/issues#3542 C3: the second card's options took two clicks
+    const page = await fixture(
+      html`<div style="padding:40px">
+        <button id="a" aria-haspopup="menu">A</button>
+        <button id="b" aria-haspopup="menu" style="margin-left:300px">B</button>
+        <simple-context-menu id="ma"><button>One</button></simple-context-menu>
+        <simple-context-menu id="mb"><button>Two</button></simple-context-menu>
+      </div>`,
+    );
+    const a = page.querySelector("#a");
+    const b = page.querySelector("#b");
+    const ma = page.querySelector("#ma");
+    const mb = page.querySelector("#mb");
+    a.addEventListener("click", () => ma.toggle(a));
+    b.addEventListener("click", () => mb.toggle(b));
+    a.click();
+    await ma.updateComplete;
+    expect(ma.open).to.equal(true);
+    const r = b.getBoundingClientRect();
+    const dialog = ma.shadowRoot.querySelector("#menu");
+    dialog.dispatchEvent(
+      new MouseEvent("click", {
+        bubbles: true,
+        composed: true,
+        clientX: r.left + r.width / 2,
+        clientY: r.top + r.height / 2,
+      }),
+    );
+    expect(ma.open).to.equal(false);
+    expect(mb.open).to.equal(true);
+    mb.close();
+  });
+
+  it("only closes when the click lands on anything else", async () => {
+    const page = await fixture(
+      html`<div style="padding:40px">
+        <button id="a" aria-haspopup="menu">A</button>
+        <p id="plain" style="margin-top:200px">Plain text</p>
+        <simple-context-menu id="ma"><button>One</button></simple-context-menu>
+      </div>`,
+    );
+    const a = page.querySelector("#a");
+    const ma = page.querySelector("#ma");
+    let clicked = 0;
+    page.querySelector("#plain").addEventListener("click", () => clicked++);
+    ma.toggle(a);
+    const r = page.querySelector("#plain").getBoundingClientRect();
+    ma.shadowRoot.querySelector("#menu").dispatchEvent(
+      new MouseEvent("click", {
+        bubbles: true,
+        composed: true,
+        clientX: r.left + 5,
+        clientY: r.top + 5,
+      }),
+    );
+    expect(ma.open).to.equal(false);
+    expect(clicked).to.equal(0);
+  });
+});

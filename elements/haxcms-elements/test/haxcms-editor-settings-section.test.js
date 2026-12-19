@@ -85,14 +85,25 @@ describe("haxcms-editor-settings-dialog-ui state", () => {
       ></haxcms-editor-settings-dialog-ui>`,
     );
     await waitUntil(() => el.__baseline === el.audience, "loaded");
-    const select = el.shadowRoot.querySelector("select#audience");
-    select.value = "novice";
-    select.dispatchEvent(new Event("change"));
+    // drawn like the editor tray's Configure form (haxtheweb/issues#3542 E4)
+    const pick = () => {
+      const form = el.shadowRoot.querySelector(
+        'simple-fields.hax-ui-side-panel[data-field="audience"]',
+      );
+      return form ? form.querySelector("simple-fields-field") : null;
+    };
+    await waitUntil(pick, "the experience level field is drawn");
+    expect(el.shadowRoot.querySelector("select")).to.equal(null);
+    pick().value = "novice";
+    await waitUntil(() => el.audience === "novice", "novice is staged");
     await el.updateComplete;
-    expect(el.audience).to.equal("novice");
-    const dot = el.shadowRoot.querySelector('label[for="audience"] .dot');
+    const dot = el.shadowRoot.querySelector(".fr[data-changed] .dot");
+    // the dot's row holds only the field, not the preview image (V14)
+    expect(
+      el.shadowRoot.querySelector(".fr[data-changed] .toolbar-preview"),
+    ).to.equal(null);
     expect(dot).to.not.equal(null);
-    expect(dot.getAttribute("aria-label")).to.equal("changed");
+    expect(dot.getAttribute("aria-label")).to.contain("changed");
     expect(el.shadowRoot.querySelector(".toolbar-preview").src).to.contain(
       "novice.png",
     );
@@ -144,17 +155,23 @@ describe("haxcms-editor-settings-dialog-ui discard after a select change", () =>
     );
     el.inShell = true;
     await el.updateComplete;
-    const select = el.shadowRoot.querySelector("#audience");
+    const pick = () => {
+      const form = el.shadowRoot.querySelector(
+        'simple-fields[data-field="audience"]',
+      );
+      return form ? form.querySelector("simple-fields-field") : null;
+    };
+    await waitUntil(pick, "the experience level field is drawn");
     const loaded = el.audience;
     const other = loaded === "novice" ? "expert" : "novice";
-    select.value = other;
-    select.dispatchEvent(new Event("change"));
-    await el.updateComplete;
-    expect(el.audience).to.equal(other);
+    pick().value = other;
+    await waitUntil(() => el.audience === other, "the change is staged");
     el.discard();
     await el.updateComplete;
-    await el.updateComplete;
     expect(el.audience).to.equal(loaded);
-    expect(select.value).to.equal(loaded);
+    await waitUntil(
+      () => pick() && pick().value === loaded,
+      "the field shows the loaded value again",
+    );
   });
 });

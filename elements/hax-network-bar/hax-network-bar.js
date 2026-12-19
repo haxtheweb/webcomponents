@@ -399,6 +399,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
     this.installMethod = "";
     this.menuOpen = false;
     this.demo = false;
+    this.pinned = false;
     this.appOpen = false;
     this.compact = false;
     this.hasPre = false;
@@ -621,6 +622,14 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
        * sits under it.
        */
       demo: { type: Boolean, reflect: true },
+      /**
+       * The bar at the top of a site's page, above its theme (the network-bar
+       * plugin writes <hax-network-bar pinned> first in the body,
+       * haxtheweb/issues#3535): it stays at the top as the page scrolls and
+       * keeps --haxcms-top-offset on the page at its height, so the editor
+       * bar and themes' pinned headers sit under it.
+       */
+      pinned: { type: Boolean, reflect: true },
       /**
        * At 1100px and under (where they would wrap to a second row) the
        * demo bar folds the page's own controls and the notice behind its
@@ -1687,6 +1696,17 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
           }
         }
 
+        /* ---------- pinned: at the top of a site's page ---------- */
+        /* the same place the network-bar plugin's page style holds for it
+           before this code loads, so nothing moves when it does: over a
+           theme's pinned header (--ddd-z-sticky) and its content */
+        :host([pinned]) {
+          display: flow-root;
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+        }
+
         /* ---------- demo: the mini bar, pinned above the editor ---------- */
         /* the frame is fixed over the page and the host holds its room in
            the flow (its height follows the frame), so it stays put as the
@@ -2313,20 +2333,27 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
    * much room as it is tall (taller where the page's own controls wrap to a
    * second row), so the host holds that room in the page and the page's
    * --haxcms-top-offset says the same, which moves the editor bar under it.
-   * Both go away with it.
+   * A pinned bar (at the top of a site's page) is in the page already, so
+   * only --haxcms-top-offset follows its height. Both go away with it.
    * @param {boolean} leaving the bar is being removed
    */
   _syncTopOffset(leaving = false) {
     const root = globalThis.document && globalThis.document.documentElement;
     if (!root) return;
     const frame = this.shadowRoot && this.shadowRoot.querySelector(".frame");
-    if (this.demo && !leaving && frame) {
+    if ((this.demo || this.pinned) && !leaving && frame) {
       const size = () => {
         const height = Math.ceil(frame.getBoundingClientRect().height);
         if (height > 0) {
-          this.style.height = `${height}px`;
+          if (this.demo) {
+            this.style.height = `${height}px`;
+          }
           root.style.setProperty("--haxcms-top-offset", `${height}px`);
           this._setOffset = true;
+        } else if (this._setOffset && !this.demo) {
+          // a pinned bar the page hides (an embed view) takes no room
+          root.style.removeProperty("--haxcms-top-offset");
+          this._setOffset = false;
         }
       };
       if (!this._frameObserver && globalThis.ResizeObserver) {
@@ -2356,7 +2383,7 @@ export class HaxNetworkBar extends DDDSuper(I18NMixin(LitElement)) {
 
   updated(changedProperties) {
     if (super.updated) super.updated(changedProperties);
-    if (changedProperties.has("demo")) {
+    if (changedProperties.has("demo") || changedProperties.has("pinned")) {
       this._syncTopOffset();
     }
     if (

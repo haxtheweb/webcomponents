@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Nijedna",
   "bySection": "Po odjeljcima",
-  "bySectionHint": "Mape najvišeg nivoa u site.json",
   "sectionsCaption": "Riječi, pasusi i naslovi po odjeljku",
   "section": "Odjeljak",
   "words": "Riječi",

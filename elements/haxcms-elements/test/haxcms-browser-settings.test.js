@@ -38,7 +38,7 @@ describe("haxcms-browser-settings", () => {
     );
     const list = rows(el).join("|");
     expect(list).to.contain("Dark mode On");
-    expect(list).to.contain("Page colour Sepia");
+    expect(list).to.contain("Page color Sepia");
     expect(list).to.contain("Text dimming 40%");
     expect(list).to.contain("List density Roomy");
     expect(
@@ -51,6 +51,18 @@ describe("haxcms-browser-settings", () => {
         .querySelector('button[data-key="hax.darkMode"]')
         .getAttribute("aria-label"),
     ).to.equal("Clear Dark mode");
+  });
+
+  it("names an era and a lens, never their ids (haxtheweb/issues#3546)", async () => {
+    writePreference("hax.travelerEra", "wartime");
+    writePreference("goggles.lens", { lens: "flag" });
+    const el = await fixture(
+      html`<haxcms-browser-settings></haxcms-browser-settings>`,
+    );
+    const list = rows(el).join("|");
+    expect(list).to.contain("Future Traveler's era 1940s home front");
+    expect(list).to.contain("Goggles lens Flag");
+    expect(list).to.not.contain("wartime");
   });
 
   it("clears one setting and says so", async () => {

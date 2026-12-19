@@ -431,8 +431,6 @@
   "ok": "ಸರಿ",
   "discardUnsavedChanges": "ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಬೇಕೇ?",
   "thisPage": "ಈ ಪುಟ",
-  "deletePageConfirmMessage": "\"{title}\" ಅನ್ನು ರೂಪರೇಖೆಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ ಆದರೆ ಅದರ ವಿಷಯ ಫೈಲ್ ಸಿಸ್ಟಮ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
-  "permanentlyDeleteThisPage": "ಈ ಪುಟವನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ?",
   "enterTitleForDuplicatedPage": "ನಕಲು ಮಾಡಿದ ಪುಟಕ್ಕೆ ಶೀರ್ಷಿಕೆ ನಮೂದಿಸಿ:",
   "titleCopy": "{title} (ನಕಲು)",
   "importLabel": "ಆಮದು",

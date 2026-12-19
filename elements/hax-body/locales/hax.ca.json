@@ -474,7 +474,6 @@
   "keepTemplateIn": "Desa-la a",
   "saveTemplate": "Desa la plantilla",
   "savingTemplate": "S'està desant",
-  "templateSaved": "S'ha desat {title} a {where}",
   "templateSaveFailed": "No s'ha pogut desar la plantilla: {message}",
   "templateEmpty": "Encara no hi ha res a desar",
   "loadingPreview": "S'està carregant la previsualització",

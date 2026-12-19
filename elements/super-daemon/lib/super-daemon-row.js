@@ -15,6 +15,10 @@ import {
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { MerlinDarkScheme } from "./super-daemon-hax-ui.js";
 
+// what can take focus in a row's details
+const FOCUSABLE =
+  "a[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable='true']";
+
 export class SuperDaemonRow extends I18NMixin(SimpleColors) {
   constructor() {
     super();
@@ -22,6 +26,11 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
       moreDetails: "More details",
       details: "Details",
       opensInNewWindow: "Opens in a new window",
+      pathSite: "Site",
+      pathEditor: "Editor",
+      pathSettings: "Settings",
+      pathYou: "You",
+      pathGettingStarted: "Getting started",
     };
     this.registerLocalization({
       context: this,
@@ -66,7 +75,8 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
       image: { type: String },
       textCharacter: { type: String, attribute: "text-character" },
       more: { type: Boolean },
-      showDetails: { type: Boolean },
+      // keep the details showing even when the row is not active
+      showDetails: { type: Boolean, reflect: true, attribute: "show-details" },
       eventName: { type: String, attribute: "event-name" },
       shortcut: { type: String },
       externalLink: { type: Boolean, attribute: "external-link" },
@@ -320,29 +330,26 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
             display: none;
           }
         }
-        .more {
-          flex: none;
-          --simple-icon-width: var(--hax-ui-icon);
-          --simple-icon-height: var(--hax-ui-icon);
-          width: var(--hax-ui-icon);
-          height: var(--hax-ui-icon);
-          display: block;
-          color: var(--hax-ui-text-muted);
-        }
-        div.more {
+        /* details are part of the option, not a control inside it
+           (haxtheweb/issues#3542 A11Y-12): they describe the option to
+           screen readers (aria-describedby) and show under the row it is
+           on, by keyboard or mouse */
+        .details,
+        .source {
           display: none;
+        }
+        :host([active]) .details,
+        :host(:hover) .details,
+        :host([show-details]) .details {
+          display: block;
         }
         /* in the modal the side pane shows details on wide screens, so the
-           inline toggle hides there; under 800px the pane is hidden and the
-           toggle comes back */
+           inline details hide there; under 800px the pane is hidden and
+           they come back */
         @media screen and (min-width: 801px) {
-          :host([details-in-pane]) .more,
-          :host([details-in-pane]) details {
+          :host([details-in-pane]) .details {
             display: none;
           }
-        }
-        summary {
-          display: none;
         }
         @keyframes details-show {
           from {
@@ -354,7 +361,9 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
             transform: var(--details-translate, translateY(0));
           }
         }
-        details[open] {
+        :host([active]) .details,
+        :host(:hover) .details,
+        :host([show-details]) .details {
           padding: 0 var(--hax-ui-gap-lg) var(--hax-ui-gap-lg)
             calc(32px + 2 * var(--hax-ui-gap-lg));
           animation: details-show 100ms ease-in-out;
@@ -366,8 +375,8 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
           .row {
             transition: none;
           }
-          details[open] {
-            animation: none;
+          .details {
+            animation: none !important;
           }
         }
       `,
@@ -442,9 +451,9 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
   }
 
   /**
-   * the row itself takes focus (it is the option). The details toggle is a
-   * pointer shortcut only: keyboard and screen reader users get the details
-   * as the option's description instead.
+   * the row itself takes focus (it is the option). Nothing inside it takes
+   * focus: its details are the option's description, read with it, and
+   * show under the row while it is active or hovered.
    */
   focus(options) {
     HTMLElement.prototype.focus.call(this, options);
@@ -452,21 +461,71 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
 
   updated(changedProperties) {
     if (super.updated) super.updated(changedProperties);
-    // the details are this row's light DOM children, in the same tree as
-    // the row, so they can describe the option directly
+    this._describe();
+  }
+
+  /**
+   * The details are this row's light DOM children, in the same tree as the
+   * row, so they describe the option directly (aria-describedby). They are
+   * slotted into a box that never renders: an option may not hold a
+   * control, and details can hold links (a project's links, a media
+   * source's terms). What shows under the row is a copy with every control
+   * turned into plain text; the modal's side pane keeps the working links.
+   */
+  _describe() {
+    const details = this.more ? [...this.children] : [];
+    const shown = this.shadowRoot && this.shadowRoot.querySelector(".details");
+    if (shown) {
+      shown.replaceChildren(...details.map((d) => this._plainCopy(d)));
+    }
     if ("ariaDescribedByElements" in this) {
-      const details = this.more ? [...this.children] : [];
       if (details.length > 0) {
         this.ariaDescribedByElements = details;
       } else if (this.hasAttribute("aria-describedby")) {
         this.removeAttribute("aria-describedby");
       }
+    } else if (details.length > 0) {
+      // no element reflection: point at the children by id
+      const base = this.id || "super-daemon-row";
+      details.forEach((d, n) => {
+        if (!d.id) d.id = `${base}-desc-${n}`;
+      });
+      this.setAttribute("aria-describedby", details.map((d) => d.id).join(" "));
+    } else if (this.hasAttribute("aria-describedby")) {
+      this.removeAttribute("aria-describedby");
     }
   }
 
   /**
-   * Option paths read as breadcrumbs: "CMS/action/add/page" becomes
-   * "CMS › action › add › page". Developer and slash prefixes drop.
+   * A copy of a details node to show, with nothing in it that takes focus
+   * or runs: links, buttons and fields become spans with their text, ids
+   * and tab stops are dropped
+   * @param {Node} node
+   * @returns {Node}
+   */
+  _plainCopy(node) {
+    const copy = node.cloneNode(true);
+    if (copy.nodeType !== 1) return copy;
+    const wrap = globalThis.document.createElement("div");
+    wrap.appendChild(copy);
+    wrap.querySelectorAll(FOCUSABLE).forEach((f) => {
+      const span = globalThis.document.createElement("span");
+      span.textContent = f.textContent;
+      f.replaceWith(span);
+    });
+    wrap.querySelectorAll("[id], [tabindex]").forEach((n) => {
+      n.removeAttribute("id");
+      n.removeAttribute("tabindex");
+    });
+    return wrap.firstChild;
+  }
+
+  /**
+   * Option paths read as breadcrumbs in words: "CMS/action/create/page/blank"
+   * becomes "Site › Create › Page › Blank", "report-issue" becomes
+   * "Report issue". The path is the option's internal address; the
+   * breadcrumb is what a person reads. Developer and slash prefixes drop,
+   * as does "action" (every option is one).
    * @param {string} path
    * @returns {string}
    */
@@ -474,10 +533,38 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
     if (!path || typeof path !== "string") {
       return "";
     }
+    // also called off the prototype (super-daemon-ui names a row for
+    // screen readers), where there is no t: the English words then
+    const t = (this && this.t) || {
+      pathSite: "Site",
+      pathEditor: "Editor",
+      pathSettings: "Settings",
+      pathYou: "You",
+      pathGettingStarted: "Getting started",
+    };
+    const named = {
+      cms: t.pathSite,
+      hax: t.pathEditor,
+      admin: t.pathSettings,
+      user: t.pathYou,
+      welcome: t.pathGettingStarted,
+    };
     return path
       .replace(/^[>/]+/, "")
       .split("/")
-      .filter((part) => part !== "")
+      .filter((part) => part !== "" && part.toLowerCase() !== "action")
+      .map((part) => {
+        const known = named[part.toLowerCase()];
+        if (known) {
+          return known;
+        }
+        const words = part
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/[-_]+/g, " ")
+          .trim()
+          .toLowerCase();
+        return words.charAt(0).toUpperCase() + words.slice(1);
+      })
       .join(" \u203a ");
   }
 
@@ -576,20 +663,6 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
               ></simple-icon-lite>`
             : ""
         }
-        ${
-          this.more
-            ? html`<simple-icon-button
-                class="more"
-                ?dark="${this.dark}"
-                accent-color="${this.accentColor}"
-                label="${this.t.moreDetails || "More details"}"
-                icon="${HaxUiAdminIcons.more}"
-                button-tabindex="-1"
-                aria-hidden="true"
-                @click="${this.toggleDetailsClick}"
-              ></simple-icon-button>`
-            : html`<div class="more"></div>`
-        }
         <simple-icon-lite
           icon="${HaxUiAdminIcons.enter}"
           class="enter-icon"
@@ -598,29 +671,18 @@ export class SuperDaemonRow extends I18NMixin(SimpleColors) {
       </div>
       ${
         this.more
-          ? html`<details
-              id="details"
-              ?open="${this.showDetails}"
-              @toggle="${this.openChanged}"
-            >
-              <summary>${this.t.details || "Details"}</summary>
-              <div>
-                <slot></slot>
+          ? html`<div class="source" hidden>
+                <slot @slotchange="${this._describe}"></slot>
               </div>
-            </details>`
+              <div
+                id="details"
+                class="details"
+                part="details"
+                aria-hidden="true"
+              ></div>`
           : ``
       }
     `;
-  }
-  // toggle on click but prevent the event from bubbling up
-  toggleDetailsClick(e) {
-    this.showDetails = !this.showDetails;
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-  }
-  openChanged(e) {
-    this.showDetails = e.target.open;
   }
 }
 

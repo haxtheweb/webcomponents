@@ -113,15 +113,17 @@ class SimpleFieldsUpload extends I18NMixin(
         }
         .info-toggle {
           --simple-fields-info-icon-size: var(--ddd-icon-4xs);
-          width: var(--simple-fields-info-icon-size);
-          height: var(--simple-fields-info-icon-size);
+          /* the icon stays small; the button around it is a 24px target
+             (WCAG 2.5.8) */
+          width: var(--ddd-target-min, 24px);
+          height: var(--ddd-target-min, 24px);
           --simple-icon-width: var(--simple-fields-info-icon-size);
           --simple-icon-height: var(--simple-fields-info-icon-size);
           color: var(
             --simple-fields-info-icon-color,
             var(--simple-fields-meta-color, currentColor)
           );
-          margin: -2px 8px 0 8px;
+          margin: -6px 4px -4px 4px;
           flex: initial;
         }
         fieldset {

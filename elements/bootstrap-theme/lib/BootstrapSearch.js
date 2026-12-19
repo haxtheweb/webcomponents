@@ -21,8 +21,8 @@ class BootstrapSearch extends I18NMixin(LitElement) {
     this.registerLocalization({
       context: this,
       localesPath:
-        new URL("../locales/bootstrap-breadcrumb.en.json", import.meta.url)
-          .href + "/../",
+        new URL("../locales/bootstrap-search.en.json", import.meta.url).href +
+        "/../",
     });
     this._bootstrapPath = this._resolveBootstrapStylesheetPath();
     this.searchText = "";
@@ -59,6 +59,12 @@ class BootstrapSearch extends I18NMixin(LitElement) {
         input:focus-visible {
           outline: 2px solid currentColor;
           outline-offset: 2px;
+        }
+        /* Bootstrap's field border (#dee2e6) is 1.2:1 on white; its
+           secondary gray keeps the field's edge at 3:1 or better in both
+           schemes (WCAG 1.4.11). :host outranks .form-control */
+        :host input {
+          border-color: light-dark(#6c757d, #adb5bd);
         }
         .visually-hidden {
           position: absolute !important;

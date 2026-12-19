@@ -1,4 +1,5 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
+import { setViewport } from "@web/test-runner-commands";
 
 globalThis.appSettings = {};
 
@@ -324,14 +325,13 @@ describe("AppHaxUserAccessModal pure logic", () => {
       el._handleKeydown({ key: "Enter" });
       expect(called).to.be.true;
     });
-    it("does not call _handleAddUser on Enter when username is empty", () => {
-      let called = false;
+    it("says a user name is needed on Enter when username is empty", async () => {
       el.username = "  ";
-      el._handleAddUser = () => {
-        called = true;
-      };
+      el._focusField = () => {};
       el._handleKeydown({ key: "Enter" });
-      expect(called).to.be.false;
+      await Promise.resolve();
+      // haxtheweb/issues#3540: empty Add User says why instead of nothing
+      expect(el.error).to.equal(el.t.enterAUsername);
     });
     it("does not call _handleAddUser on Enter when loading", () => {
       let called = false;
@@ -593,6 +593,56 @@ describe("AppHaxSearchResults render", () => {
     expect(el.shadowRoot.querySelector("#noResult")).to.not.exist;
   });
 
+  it("shows no arrows when every card is in view, and a new search starts at the first card", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results
+        style="display:block;width:2400px"
+      ></app-hax-search-results>`,
+    );
+    await setViewport({ width: 1400, height: 800 });
+    el.displayItems = displayItems;
+    el.totalItems = displayItems.length;
+    await el.updateComplete;
+    // measured here too: a test page in the background gets no resize
+    // callbacks until it draws
+    await waitUntil(() => {
+      el._measureFit();
+      return el._fits === true;
+    }, "two cards fit");
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("#scroll-left-btn").hidden).to.equal(
+      true,
+    );
+    expect(el.shadowRoot.querySelector("#scroll-right-btn").hidden).to.equal(
+      true,
+    );
+    // narrow, the same cards overflow and the arrows come back
+    el.style.width = "220px";
+    await waitUntil(() => {
+      el._measureFit();
+      return el._fits === false;
+    }, "cards overflow");
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("#scroll-right-btn").hidden).to.equal(
+      false,
+    );
+    const row = el.shadowRoot.querySelector("#results");
+    row.scrollLeft = 120;
+    el.searchTerm = "site";
+    await el.updateComplete;
+    // back at the start: the first card is whole (the row snaps to its
+    // edge, a few px in because of the row's padding)
+    await waitUntil(() => {
+      const first = row.querySelector("li");
+      return (
+        first &&
+        first.getBoundingClientRect().left >= row.getBoundingClientRect().left
+      );
+    }, "first card in view");
+    expect(el.currentIndex).to.equal(1);
+    await setViewport({ width: 800, height: 600 });
+  });
+
   it("renders no-results messaging with the search term", async () => {
     const el = await fixture(
       html`<app-hax-search-results></app-hax-search-results>`,
@@ -675,7 +725,8 @@ describe("AppHaxUserAccessModal render", () => {
       html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
     );
     await el.updateComplete;
-    expect(el.shadowRoot.querySelector("input")).to.exist;
+    expect(el.shadowRoot.querySelector("simple-fields-field#username")).to
+      .exist;
     expect(document.body.style.overflow).to.equal("hidden");
     // empty username shows the placeholder character block
     expect(el.shadowRoot.querySelector(".empty-character")).to.exist;
@@ -700,10 +751,11 @@ describe("AppHaxUserAccessModal render", () => {
       html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
     );
     await el.updateComplete;
-    const input = el.shadowRoot.querySelector("input");
-    const label = el.shadowRoot.querySelector(`label[for="${input.id}"]`);
-    expect(label).to.exist;
-    expect(input.classList.contains("hax-ui-input")).to.be.true;
+    // a simple-fields field with its own label (haxtheweb/issues#3540)
+    const field = el.shadowRoot.querySelector("simple-fields-field#username");
+    expect(field).to.exist;
+    expect(field.label).to.equal(el.t.enterUsername);
+    expect(field.classList.contains("hax-ui-simple-field")).to.be.true;
     const buttons = [...el.shadowRoot.querySelectorAll(".buttons button")];
     expect(buttons.map((b) => b.classList.contains("primary"))).to.deep.equal([
       false,
@@ -713,8 +765,39 @@ describe("AppHaxUserAccessModal render", () => {
     expect(el.shadowRoot.querySelector("h3")).to.equal(null);
     el.error = "User not found or unauthorized";
     await el.updateComplete;
-    expect(input.getAttribute("aria-invalid")).to.equal("true");
     expect(el.shadowRoot.querySelector('[role="alert"] .error')).to.exist;
+  });
+
+  // simple-modal asks focusInitial where focus starts: the field, not the
+  // close button (haxtheweb/issues#3542 C13)
+  it("starts focus in the username field when the dialog asks", async () => {
+    const el = await fixture(
+      html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
+    );
+    await el.updateComplete;
+    globalThis.document.body.focus();
+    el.focusInitial();
+    const field = el.shadowRoot.querySelector("#username");
+    await waitUntil(
+      () => el.shadowRoot.activeElement === field,
+      "username field focused",
+    );
+  });
+
+  it("draws every name in the access list the same size, the owner's too", async () => {
+    const el = await fixture(
+      html`<app-hax-user-access-modal></app-hax-user-access-modal>`,
+    );
+    el.access = { owner: "ada", users: ["grace"] };
+    await el.updateComplete;
+    const names = [...el.shadowRoot.querySelectorAll(".person-name")];
+    expect(names.length).to.equal(2);
+    expect(getComputedStyle(names[0]).fontSize).to.equal(
+      getComputedStyle(names[1]).fontSize,
+    );
+    expect(getComputedStyle(names[0]).fontWeight).to.equal(
+      getComputedStyle(names[1]).fontWeight,
+    );
   });
 
   it("sets siteTitle from the active site on first render", async () => {
@@ -729,5 +812,127 @@ describe("AppHaxUserAccessModal render", () => {
     expect(el.siteTitle).to.equal("Active Site Title");
     store.activeSiteId = savedActiveSiteId;
     store.manifest = savedManifest;
+  });
+});
+
+describe("AppHaxSearchResults card shape", () => {
+  it("gives every card in the row the same height when one title wraps", async () => {
+    // haxtheweb/issues#3542 C1: a card with a two-line title was taller
+    const item = (id, title) => ({
+      id,
+      title,
+      slug: `/${id}/`,
+      description: "",
+      metadata: { site: { name: id, created: 1, updated: 1 } },
+    });
+    const el = await fixture(
+      html`<app-hax-search-results
+        style="display:block;width:1200px"
+      ></app-hax-search-results>`,
+    );
+    el.displayItems = [
+      item("short", "Short"),
+      item(
+        "long",
+        "A much longer site title that wraps onto two or three lines here",
+      ),
+      item("mid", "Middle"),
+    ];
+    el.searchTerm = "";
+    await el.updateComplete;
+    const bars = Array.from(el.shadowRoot.querySelectorAll("app-hax-site-bar"));
+    expect(bars).to.have.length(3);
+    await Promise.all(bars.map((bar) => bar.updateComplete));
+    const heights = bars.map((bar) =>
+      Math.round(bar.getBoundingClientRect().height),
+    );
+    expect(heights[0]).to.be.above(0);
+    expect(new Set(heights).size).to.equal(1);
+  });
+});
+
+describe("AppHaxSearchResults search and focus (haxtheweb/issues#3542 C4, C14)", () => {
+  const sites = [
+    {
+      id: "s1",
+      title: "Alpha",
+      slug: "/sites/alpha",
+      metadata: { site: { name: "alpha", updated: 2 } },
+    },
+    {
+      id: "s2",
+      title: "Beta",
+      slug: "/sites/beta",
+      metadata: { site: { name: "beta", updated: 1 } },
+    },
+  ];
+
+  it("the empty message keeps a space and the term as typed, with no pager", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results></app-hax-search-results>`,
+    );
+    el.displayItems = [];
+    el.searchTerm = "phys 212";
+    el.displayTerm = "Phys 212";
+    await el.updateComplete;
+    const msg = el.shadowRoot.querySelector("#noResult").textContent;
+    expect(msg.replace(/\s+/g, " ").trim()).to.equal('No results "Phys 212"');
+    expect(el.shadowRoot.querySelector("#scroll-left-btn").hidden).to.equal(
+      true,
+    );
+    expect(el.shadowRoot.querySelector("#scroll-right-btn").hidden).to.equal(
+      true,
+    );
+  });
+
+  it("a card stays with its site when the list changes", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results></app-hax-search-results>`,
+    );
+    el.displayItems = [...sites];
+    await el.updateComplete;
+    const beta = el.shadowRoot.querySelector(
+      'app-hax-site-bar[data-site-name="beta"]',
+    );
+    el.displayItems = [
+      {
+        id: "s3",
+        title: "Alpha (copy)",
+        slug: "/sites/alpha-1",
+        metadata: { site: { name: "alpha-1", updated: 3 } },
+      },
+      ...sites,
+    ];
+    await el.updateComplete;
+    expect(
+      el.shadowRoot.querySelector('app-hax-site-bar[data-site-name="beta"]'),
+    ).to.equal(beta);
+  });
+
+  it("focuses the new copy's card once it is listed", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results></app-hax-search-results>`,
+    );
+    el.displayItems = [...sites];
+    await el.updateComplete;
+    globalThis.dispatchEvent(
+      new CustomEvent("app-hax-focus-site", { detail: { name: "alpha-1" } }),
+    );
+    el.displayItems = [
+      {
+        id: "s3",
+        title: "Alpha (copy)",
+        slug: "/sites/alpha-1",
+        metadata: { site: { name: "alpha-1", updated: 3 } },
+      },
+      ...sites,
+    ];
+    const card = () =>
+      el.shadowRoot.querySelector('app-hax-site-bar[data-site-name="alpha-1"]');
+    await waitUntil(
+      () => card() && card().shadowRoot.activeElement,
+      "focus on the new copy's card",
+    );
+    expect(card().shadowRoot.activeElement.id).to.equal(card().moreOptionsId);
   });
 });

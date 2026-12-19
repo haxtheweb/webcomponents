@@ -319,3 +319,66 @@ describe("HAXCMSLitElementTheme page-wide stylesheet and design systems", () => 
     expect(store.themeStyleElement.textContent).to.not.include("--mark: 4");
   });
 });
+
+// a click on a heading copies a link to it. Pointing at the heading must not
+// draw into it: an icon inserted on hover rewrapped long headings and made
+// the ones with a "horz" design treatment 36px taller, moving the page.
+describe("HAXCMSLitElementTheme heading anchor links", () => {
+  const hover = (node, type) =>
+    node.dispatchEvent(new PointerEvent(type, { bubbles: false }));
+
+  it("marks a hovered heading as a click target and unmarks it on leave", async () => {
+    const el = await fixture(
+      html`<test-haxcms-lit-theme
+        ><h2 id="h2-one">A heading</h2></test-haxcms-lit-theme
+      >`,
+    );
+    await el.updateComplete;
+    el.__refreshHeadingListeners();
+    const heading = el.querySelector("h2");
+    hover(heading, "pointerenter");
+    expect(heading.classList.contains("haxcms-copyable")).to.equal(true);
+    expect(getComputedStyle(heading).cursor).to.equal("pointer");
+    hover(heading, "pointerleave");
+    expect(heading.classList.contains("haxcms-copyable")).to.equal(false);
+  });
+
+  it("draws nothing into a hovered heading", async () => {
+    const el = await fixture(
+      html`<test-haxcms-lit-theme
+        ><h2 id="h2-two">A heading</h2></test-haxcms-lit-theme
+      >`,
+    );
+    await el.updateComplete;
+    expect(store.themeStyleElement.textContent).to.include(".haxcms-copyable");
+    expect(store.themeStyleElement.textContent).to.not.match(
+      /\.haxcms-copyable[^{,]*::(before|after)/,
+    );
+    el.__refreshHeadingListeners();
+    const heading = el.querySelector("h2");
+    hover(heading, "pointerenter");
+    expect(getComputedStyle(heading, "::after").content).to.equal("none");
+  });
+
+  it("keeps a long heading and the content after it where they were", async () => {
+    const el = await fixture(
+      html`<test-haxcms-lit-theme style="display:block;width:260px;"
+        ><h2 id="h2-three" style="font-size:32px;margin:0;">
+          Welcome to Getting Started with HAX
+        </h2>
+        <p>Next block</p></test-haxcms-lit-theme
+      >`,
+    );
+    await el.updateComplete;
+    el.__refreshHeadingListeners();
+    const heading = el.querySelector("h2");
+    const next = el.querySelector("p");
+    const before = {
+      height: heading.getBoundingClientRect().height,
+      next: next.getBoundingClientRect().top,
+    };
+    hover(heading, "pointerenter");
+    expect(heading.getBoundingClientRect().height).to.equal(before.height);
+    expect(next.getBoundingClientRect().top).to.equal(before.next);
+  });
+});

@@ -76,8 +76,6 @@
   "browseDocuments": "duyệt",
   "cancel": "Hủy",
   "deleteChoose": "Xóa…",
-  "deleteManyConfirm": "Xóa {count} trang đã chọn? Không thể hoàn tác.",
-  "deleteOneConfirm": "Xóa “{title}”? Không thể hoàn tác.",
   "deletedPages": "Đã xóa {count} trang.",
   "deleting": "Đang xóa {done} trên {count}…",
   "description": "Mô tả",

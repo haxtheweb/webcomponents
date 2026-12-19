@@ -76,8 +76,6 @@
   "browseDocuments": "procure",
   "cancel": "Cancelar",
   "deleteChoose": "Excluir…",
-  "deleteManyConfirm": "Excluir {count} páginas selecionadas? Isso não pode ser desfeito.",
-  "deleteOneConfirm": "Excluir “{title}”? Isso não pode ser desfeito.",
   "deletedPages": "{count} páginas excluídas.",
   "deleting": "Excluindo {done} de {count}…",
   "description": "Descrição",

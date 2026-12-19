@@ -16,7 +16,7 @@
     },
     "sharedStyles": []
   },
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "Single tag to transform authoring",
   "repository": {
     "type": "git",
@@ -41,14 +41,14 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/editable-table": "^26.12.0",
-    "@haxtheweb/hax-body": "^26.12.0",
-    "@haxtheweb/utils": "^26.12.0"
+    "@haxtheweb/editable-table": "^26.12.1",
+    "@haxtheweb/hax-body": "^26.12.1",
+    "@haxtheweb/utils": "^26.12.1"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
-    "@haxtheweb/deduping-fix": "^26.12.0",
-    "@haxtheweb/editable-table": "^26.12.0",
+    "@haxtheweb/deduping-fix": "^26.12.1",
+    "@haxtheweb/editable-table": "^26.12.1",
     "@open-wc/testing": "4.0.0",
     "@web/dev-server": "0.4.6",
     "concurrently": "9.2.5"
@@ -64,5 +64,5 @@
     "haxtheweb",
     "lit"
   ],
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c"
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe"
 }

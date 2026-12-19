@@ -146,16 +146,17 @@ describe("insights-analyzer: overview", () => {
     expect([byId.titledEmbeds.passed, byId.titledEmbeds.total]).to.deep.equal([
       2, 4,
     ]);
-    // the theme header region page is not checked for a description
+    // the theme header region page is not checked for a description, nor
+    // are the 3 pages with no words yet (haxtheweb/issues#3542 G4)
     expect([byId.descriptions.passed, byId.descriptions.total]).to.deep.equal([
-      13, 17,
+      13, 14,
     ]);
     expect([
       byId.practiceWithPractice.passed,
       byId.practiceWithPractice.total,
     ]).to.deep.equal([3, 4]);
-    // (50 + 11 + 50 + 76 + 75) / 5 = 52.4
-    expect(h.score).to.equal(52);
+    // (50 + 11 + 50 + 93 + 75) / 5 = 55.8
+    expect(h.score).to.equal(56);
   });
 
   it("leaves the health score null when no check has anything to measure", () => {
@@ -173,6 +174,18 @@ describe("insights-analyzer: overview", () => {
     r2.overview.health.checks.forEach((c) => {
       expect(c.score, c.id).to.equal(null);
     });
+  });
+
+  it("does not score a new blank site 0 / 100 (haxtheweb/issues#3542 G4)", () => {
+    const f = pageFacts("", { id: "a", title: "Welcome" }, spec);
+    const r = siteResults(
+      [f],
+      { items: [{ id: "a", title: "Welcome" }] },
+      spec,
+      RESULT_OPTIONS,
+    );
+    expect(r.overview.health.score).to.equal(null);
+    expect(r.instructional.weekCount).to.equal(0);
   });
 
   it("gives every finding a capped pageList of the pages it is about", () => {
@@ -434,6 +447,34 @@ describe("insights-analyzer: content", () => {
 });
 
 describe("insights-analyzer: links", () => {
+  it("does not call a video player's fallback link URL text (haxtheweb/issues#3546 G5)", () => {
+    const url = "https://www.youtube.com/watch?v=zmext_0e4xQ";
+    const f = pageFacts(
+      `<video-player source="${url}"><a href="${url}">${url}</a></video-player><p><a href="${url}">${url}</a></p>`,
+      { id: "v", title: "Video" },
+      spec,
+    );
+    expect(f.links.map((l) => l.inPlayer)).to.deep.equal([true, false]);
+    const r = siteResults(
+      [f],
+      {
+        items: [
+          {
+            id: "v",
+            title: "Video",
+            slug: "video",
+            location: "pages/v/index.html",
+          },
+        ],
+      },
+      spec,
+      RESULT_OPTIONS,
+    );
+    const rows = r.links.findings.filter((row) => row.code === "urlAsText");
+    // the paragraph's link is still reported, the player's is not
+    expect(rows.length).to.equal(1);
+  });
+
   it("resolves internal links against site.json and shape-checks outside links", () => {
     const rows = results.links.findings;
     const codes = rows.map((r) => `${r.code}:${r.href}`);
@@ -763,6 +804,40 @@ describe("insights-analyzer: metadata", () => {
       Object.assign({ extras }, RESULT_OPTIONS),
     );
     expect(r.metadata.kpis.readableWithoutJs).to.equal(true);
+  });
+
+  it("passes the no-JS check when the served text is spelled with entities (haxtheweb/issues#3542 G2)", async () => {
+    const extras = await loadExtras("syllabus");
+    extras.noJs.html =
+      "<html><body><p>The&#32;syllabus <b>lists</b> policies&nbsp;and&#x20;dates.</p><p>See <a>https://genchem.science.psu.edu/</a> and more</p></body></html>";
+    const r = analyzeSite(
+      site.pages,
+      site.manifest,
+      spec,
+      Object.assign({ extras }, RESULT_OPTIONS),
+    );
+    expect(r.metadata.kpis.readableWithoutJs).to.equal(true);
+  });
+
+  // haxtheweb/issues#3546: a blank page as the home page was reported as
+  // "Lesson text needs JavaScript to read"
+  it("does not fail the no-JS check on a page that has no text", async () => {
+    const extras = await loadExtras("syllabus");
+    const pages = site.pages.map((p) =>
+      p.item.id === "syllabus" ? { item: p.item, html: "" } : p,
+    );
+    const r = analyzeSite(
+      pages,
+      site.manifest,
+      spec,
+      Object.assign({ extras }, RESULT_OPTIONS),
+    );
+    const check = r.metadata.checks.find((c) => c.code === "noJs");
+    expect(check.state).to.equal("notChecked");
+    expect(r.metadata.kpis.readableWithoutJs).to.equal(null);
+    expect(r.overview.findings.some((f) => f.code === "needsJs")).to.equal(
+      false,
+    );
   });
 
   it("marks public-file checks not checked without loader extras", () => {

@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Renunți la modificările nesalvate?",
   "thisPage": "Această pagină",
-  "deletePageConfirmMessage": "„{title}” va fi eliminată din structură, dar conținutul ei rămâne în sistemul de fișiere.",
-  "permanentlyDeleteThisPage": "Ștergi definitiv această pagină?",
   "enterTitleForDuplicatedPage": "Introdu titlul paginii duplicate:",
   "titleCopy": "{title} (copie)",
   "importLabel": "Import",

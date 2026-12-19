@@ -976,7 +976,11 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         @media screen and (max-width: 768px) {
           :host([wand]) absolute-position-behavior {
             max-width: calc(100vw - 60px); /* Even less space on mobile */
-            left: var(--ddd-spacing-2);
+            /* the positioner writes an inline left beside the top bar field,
+               which can sit near the right edge; on a narrow window the
+               popover starts at the window's edge so all of it is on screen
+               (WCAG 1.4.10) */
+            left: var(--ddd-spacing-2) !important;
           }
         }
       `,
@@ -1630,6 +1634,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
                 program-placeholder="${this.programPlaceholder || ""}"
                 program-search="${this.programSearch}"
                 @value-changed="${this.inputfilterChanged}"
+                @super-daemon-program-flush="${this._flushProgram}"
                 @super-daemon-close="${this.close}"
                 @super-daemon-expand="${this.expand}"
                 @super-daemon-command-context-changed="${
@@ -1647,7 +1652,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
               center
               role="dialog"
               part="dialog"
-              aria-label="${this.t.superDaemon}"
+              aria-label="${this.t.merlin}"
               aria-modal="true"
               ?open="${this.opened}"
               @open="${this.open}"
@@ -1691,6 +1696,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
                 program-placeholder="${this.programPlaceholder || ""}"
                 program-search="${this.programSearch}"
                 @value-changed="${this.inputfilterChanged}"
+                @super-daemon-program-flush="${this._flushProgram}"
                 @super-daemon-close="${this.close}"
                 @super-daemon-command-context-changed="${
                   this.commandContextChanged
@@ -2065,6 +2071,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         this.loading = true;
       }
       this._programDebounceTimeout = setTimeout(async () => {
+        this._programDebounceTimeout = null;
         // the program can be closed or swapped during the debounce window
         const program = this._programToRun;
         if (typeof program !== "function") {
@@ -2083,6 +2090,33 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
       // we moved back out of a context, reset complete
       this.items = this.filterItems(this.allItems, this.context);
     }
+  }
+
+  /**
+   * Enter was pressed while a program's results still wait on the typing
+   * debounce: run the program now with the text as it is, and hand back
+   * the promise so the field takes the first fresh result.
+   * @param {CustomEvent} e detail.pending is set when there was a wait
+   */
+  _flushProgram(e) {
+    if (
+      !e ||
+      !e.detail ||
+      !this._programDebounceTimeout ||
+      typeof this._programToRun !== "function"
+    ) {
+      return;
+    }
+    clearTimeout(this._programDebounceTimeout);
+    this._programDebounceTimeout = null;
+    const program = this._programToRun;
+    const input = this.value;
+    e.detail.pending = (async () => {
+      this.loading = true;
+      this.programResults = await program(input, this._programValues);
+      this.loading = false;
+      await this.updateComplete;
+    })();
   }
 
   itemsForDisplay(items, programResults) {
@@ -2169,9 +2203,17 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
       this.setListeningStatus(true);
       return;
     }
-    return this.hal.speak(phrase, this.santaMode).then(() => {
+    return this.hal.speak(phrase, this.santaMode).then(async () => {
       this.playSound();
       this.setListeningStatus(true);
+      // listeningForInput reaches hal.enabled in updated(); when it was
+      // already true nothing changes there, so ask hal-9000 to start again
+      // if its listener stopped (it waited for consent or the mic prompt)
+      await this.updateComplete;
+      if (this.hal && typeof this.hal.ensureListening === "function") {
+        await this.hal.updateComplete;
+        this.hal.ensureListening();
+      }
     });
   }
 

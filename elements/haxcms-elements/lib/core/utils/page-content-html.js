@@ -52,6 +52,7 @@ function buildPageBreak(doc, activeItem, options = {}) {
   );
   setAttrIfValue(pageBreak, "related-items", metadata.relatedItems);
   setAttrIfValue(pageBreak, "image", metadata.image);
+  setAttrIfValue(pageBreak, "image-framing", metadata.imageFraming);
   setAttrIfValue(pageBreak, "icon", metadata.icon);
   setAttrIfValue(pageBreak, "accent-color", metadata.accentColor);
   if (metadata.theme && metadata.theme.key) {

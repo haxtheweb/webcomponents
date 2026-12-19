@@ -129,6 +129,7 @@
   "parityP": "Planned: will need parity",
   "paritySurface": "One of the surfaces the parity run compares: the same seeded operations go to each, and the sites they write are compared.",
   "parityPlanned": "Planned. When it lands it joins the parity run on every surface.",
+  "parityDots": ["API pair (Node.js and PHP)", "CLI", "Agent"],
   "parityMatch": "matches",
   "parityGap": "gap",
   "parityNone": "not measured",

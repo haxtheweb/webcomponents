@@ -1,6 +1,6 @@
 {
   "name": "@haxtheweb/unbundled-build",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "Unbundled, in-place build of HAX web components for the magic script and CDN: every file at its own path, only import specifiers rewritten, minified with esbuild per file.",
   "repository": {
     "type": "git",
@@ -43,5 +43,6 @@
   },
   "devDependencies": {
     "acorn": "^8.15.0"
-  }
+  },
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe"
 }

@@ -76,8 +76,6 @@
   "browseDocuments": "gennemse",
   "cancel": "Annullér",
   "deleteChoose": "Slet…",
-  "deleteManyConfirm": "Vil du slette {count} valgte sider? Dette kan ikke fortrydes.",
-  "deleteOneConfirm": "Vil du slette “{title}”? Dette kan ikke fortrydes.",
   "deletedPages": "{count} sider er slettet.",
   "deleting": "Sletter {done} af {count}…",
   "description": "Beskrivelse",

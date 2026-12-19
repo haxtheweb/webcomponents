@@ -258,7 +258,7 @@ describe("haxcms-site-admin launcher", () => {
 });
 
 describe("haxcms-site-details-dialog save payload", () => {
-  it("fires haxcms-save-site-data with the same payload shape as before", async () => {
+  it("fires haxcms-save-site-data with the payload both backends read", async () => {
     const el = document.createElement("haxcms-site-details-dialog");
     el.refreshFromManifest(JSON.parse(JSON.stringify(MANIFEST)));
     el._setValue("manifest-title", "  Introduction to Biology  ");
@@ -272,6 +272,7 @@ describe("haxcms-site-details-dialog save payload", () => {
       homePageId: "item-2",
       sw: false,
       forceUpgrade: false,
+      pageCache: true,
       manifest: {
         site: {
           "manifest-title": "Introduction to Biology",
@@ -280,9 +281,26 @@ describe("haxcms-site-details-dialog save payload", () => {
         seo: {
           "manifest-metadata-site-settings-sw": false,
           "manifest-metadata-site-settings-forceUpgrade": false,
+          "manifest-metadata-site-settings-pageCache": true,
         },
       },
     });
+  });
+
+  it("turns the page cache off for this site only when asked (on unless the site says no)", async () => {
+    const el = document.createElement("haxcms-site-details-dialog");
+    el.refreshFromManifest(JSON.parse(JSON.stringify(MANIFEST)));
+    expect(el.values["manifest-metadata-site-settings-pageCache"]).to.equal(
+      true,
+    );
+    el._setValue("manifest-metadata-site-settings-pageCache", false);
+    el.inShell = true;
+    setTimeout(() => el.save());
+    const e = await oneEvent(globalThis, "haxcms-save-site-data");
+    expect(e.detail.pageCache).to.equal(false);
+    expect(
+      e.detail.manifest.seo["manifest-metadata-site-settings-pageCache"],
+    ).to.equal(false);
   });
 
   it("will not save an empty title", () => {
@@ -701,7 +719,15 @@ describe("haxcms-site-admin hosting", () => {
     await shell.updateComplete;
     const move = bar().querySelector('[data-action="move"]');
     expect(move.disabled).to.equal(true);
-    expect(bar().querySelector(".clear")).to.equal(null);
+    // Clear keeps its place with nothing selected (haxtheweb/issues#3542 F1)
+    const idle = bar().querySelector(".clear");
+    expect(idle.disabled).to.equal(true);
+    expect(getComputedStyle(idle).visibility).to.equal("hidden");
+    const before = move.getBoundingClientRect().left;
+    section.emit({ selected: 3 });
+    await shell.updateComplete;
+    expect(move.getBoundingClientRect().left).to.equal(before);
+    expect(bar().querySelector(".clear").disabled).to.equal(false);
     section.emit({ selected: 3 });
     await shell.updateComplete;
     expect(bar().textContent).to.contain("3 selected");
@@ -972,6 +998,40 @@ describe("haxcms-site-admin collapsible rail", () => {
       .to.be.false;
     // open is the default: nothing is kept
     expect(readPreference("admin.railCollapsed")).to.equal(null);
+  });
+
+  it("closes on Escape from Collapse menu and from the page body", async () => {
+    // haxtheweb/issues#3542 E1: the rail toggle's aria-expanded kept Escape
+    const { shell, restore } = await fakeSectionShell("views");
+    restore();
+    shell._narrow = false;
+    shell._railCollapsed = false;
+    await shell.updateComplete;
+    let hides = 0;
+    const count = () => hides++;
+    globalThis.addEventListener("simple-modal-hide", count);
+    try {
+      const toggle = shell.shadowRoot.querySelector(".rail-collapse");
+      expect(toggle.getAttribute("aria-expanded")).to.equal("true");
+      toggle.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      expect(hides).to.equal(1);
+      globalThis.document.body.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Escape",
+          bubbles: true,
+          composed: true,
+        }),
+      );
+      expect(hides).to.equal(2);
+    } finally {
+      globalThis.removeEventListener("simple-modal-hide", count);
+    }
   });
 
   it("names an icon in a tooltip on hover and focus while collapsed", async () => {

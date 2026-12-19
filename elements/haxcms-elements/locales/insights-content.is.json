@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ekkert",
   "bySection": "Eftir hlutum",
-  "bySectionHint": "Efstu möppur í site.json",
   "sectionsCaption": "Orð, málsgreinar og fyrirsagnir í hverjum hluta",
   "section": "Hluti",
   "words": "Orð",

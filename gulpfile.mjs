@@ -7,6 +7,7 @@ import * as tmp3 from "fs";
 const fs = tmp3.default;
 import yargs from 'yargs'
 import { definedTags } from "./scripts/registry-tags.mjs";
+import { computeBuildId, DEMO_COPIES, fileDigest, stampBuildId } from "./scripts/lib/magic-script.mjs";
 import { hideBin } from 'yargs/helpers'
 
 // fake class
@@ -435,6 +436,9 @@ gulp.task("wc-autoloader", async () => {
     // backends to emit accurate, capped modulepreload hints; it is NOT
     // fetched by the browser, so zero added runtime cost.
     let importsByFile = {};
+    // [path, digest] of every built file, for the build ID stamped into
+    // build.js (scripts/magic-script/cache-check.js says why)
+    const buildDigests = [];
     // regex for static ESM import/export...from "x.js" and side-effect import "x.js"
     // (dynamic import("x") uses parens and does not match; import.meta has no quote)
     const staticImportRegex = /(?:from|import)\s*["']([^"']+\.js)["']/g;
@@ -444,6 +448,7 @@ gulp.task("wc-autoloader", async () => {
       if (fs.existsSync(file)) {
         let fLocation = file.replace("build/es6/node_modules/", "");
         const contents = fs.readFileSync(file, "utf8");
+        buildDigests.push([fLocation, fileDigest(contents)]);
         // collect static imports for the graph adjacency (same pass, no re-read)
         let importMatches = [];
         let im;
@@ -583,6 +588,14 @@ gulp.task("wc-autoloader", async () => {
       JSON.stringify(elements),
       {encoding:'utf8',flag:'w'}
     );
+    // stamp the build ID into build.js; ubiquity copies build.js with the
+    // build, so every CDN and backend serves the ID of the files it has
+    const buildId = computeBuildId(buildDigests);
+    const stampedBuild = stampBuildId(fs.readFileSync("./build.js", "utf8"), buildId);
+    // demos load the same magic script, byte for byte
+    ["./build.js", ...DEMO_COPIES.map((f) => "./" + f)].forEach((f) => {
+      fs.writeFileSync(f, stampedBuild, {encoding:'utf8',flag:'w'});
+    });
   }
 });
 

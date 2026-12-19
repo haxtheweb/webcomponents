@@ -76,8 +76,6 @@
   "browseDocuments": "bladeren",
   "cancel": "Annuleren",
   "deleteChoose": "Verwijderen…",
-  "deleteManyConfirm": "{count} geselecteerde pagina's verwijderen? Dit kan niet ongedaan worden gemaakt.",
-  "deleteOneConfirm": "“{title}” verwijderen? Dit kan niet ongedaan worden gemaakt.",
   "deletedPages": "{count} pagina's verwijderd.",
   "deleting": "{done} van {count} verwijderen…",
   "description": "Beschrijving",

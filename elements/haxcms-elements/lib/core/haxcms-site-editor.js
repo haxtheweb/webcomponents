@@ -28,6 +28,7 @@ import {
   startPageDraft,
   stopPageDraft,
   flushPageDraft,
+  pageDraftDiffers,
   markPageDraftSaved,
   readPageDraft,
   clearPageDraft,
@@ -111,7 +112,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       deleteDisabled: "Delete is disabled for this site",
       unableToDeleteMissingId: "Unable to delete page: missing page id",
       deleteItemEndpointUnavailable: "Delete item endpoint is not available.",
-      revisionRestored: "Revision restored as a new commit.",
+      revisionRestoredLatest:
+        "Restored. It is the latest version now; the one it replaced stays in Page history.",
       unableToSaveMissingSite: "Unable to save page: missing site context",
       pageSaveEndpointUnavailable: "Page save endpoint is not available.",
       outlineOperationsDisabled:
@@ -174,6 +176,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       unsavedEditsWaitingMany:
         "{count} pages have unsaved edits kept in this browser. Pick one to keep editing.",
       resumeEditing: "Resume editing",
+      discardKeptEdits: "Discard edits",
+      keepKeptEdits: "Keep them",
+      discardKeptEditsTitle: "Discard unsaved edits?",
+      discardKeptEditsMessage:
+        "The edits this browser kept for {title} will be removed. The saved page stays as it is.",
+      keptEditsDiscarded: "Discarded the unsaved edits to {title}",
       aPreviousPage: "a previous page",
       restoredUnsavedEdits: "Restored unsaved edits to {title}",
       thisPage: "this page",
@@ -186,15 +194,27 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       connectionLost:
         "Lost the connection to the server, so this was not saved. Your edits are kept in this browser.",
       reconnect: "Reconnect",
-      pageSaved: "Page saved!",
-      outlineSaved: "Outline saved!",
+      pageNotSaved:
+        "This page was not saved: the server could not save it. Your edits are kept in this browser.",
+      pageNotSavedReason:
+        "This page was not saved: {reason} Your edits are kept in this browser.",
+      pageSaved: "Page saved",
+      outlineSaved: "Outline saved",
       saveTimedOut:
         "Saving timed out: the server did not answer. Your changes are kept here, but the server may still finish saving them.",
-      operationCompleted: "Operation completed!",
+      operationCompleted: "Changes saved",
+      pageLocked: "Page locked",
+      pageUnlocked: "Page unlocked",
+      pagePublished: "Page published",
+      pageUnpublished: "Page unpublished",
+      pageHiddenInMenu: "Page hidden from the menu",
+      pageShownInMenu: "Page shown in the menu",
+      pageDetailsSaved: "Page details saved",
+      siteDetailsSaved: "Site details saved",
       unableToCompleteOperationStatus:
         "Unable to complete operation ({status})",
       normalizedPageSlugs: "Normalized {count} page slugs",
-      createdTitle: "Created {title}!",
+      createdTitle: "Page created: {title}",
       processing: "Processing",
     };
     this.registerLocalization({
@@ -294,6 +314,27 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.platformConfig);
         Promise.resolve().then(() => {
           HAXStore.platformConfig = _mobx_val_0;
+          // blocks are marked restricted when they register; a Blocks save
+          // now applies without a page reload (haxtheweb/issues#3542 E2),
+          // so mark them again against the saved list
+          const gizmos = Array.isArray(HAXStore.gizmoList)
+            ? HAXStore.gizmoList
+            : [];
+          gizmos.forEach((gizmo) => {
+            if (
+              !gizmo ||
+              !gizmo.tag ||
+              typeof HAXStore.platformAllows !== "function"
+            ) {
+              return;
+            }
+            gizmo.platformRestricted = !(
+              HAXStore.platformAllows(gizmo.tag) ||
+              (HAXStore.requiredPrimitives &&
+                HAXStore.requiredPrimitives.has(gizmo.tag)) ||
+              (gizmo.tag === "site-view" && HAXStore.platformAllows("views"))
+            );
+          });
         });
       }),
     );
@@ -998,6 +1039,29 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     const status = this._responseStatusCode(response);
     return status === 0 || (status >= 200 && status < 300);
   }
+  /**
+   * What a page detail change did, in words, when its caller didn't say:
+   * "Page unlocked" rather than "Operation completed!".
+   * @param {Object} detail the haxcms-save-node-details detail
+   */
+  _nodeDetailMessage(detail) {
+    const d = detail && typeof detail === "object" ? detail : {};
+    const value = (key) => (key in d ? d[key] : d.value);
+    switch (d.operation) {
+      case "setLocked":
+        return value("locked") ? this.t.pageLocked : this.t.pageUnlocked;
+      case "setPublished":
+        return value("published") === false
+          ? this.t.pageUnpublished
+          : this.t.pagePublished;
+      case "setHideInMenu":
+        return value("hideInMenu")
+          ? this.t.pageHiddenInMenu
+          : this.t.pageShownInMenu;
+      default:
+        return this.t.pageDetailsSaved;
+    }
+  }
   _siteName() {
     if (
       this.manifest &&
@@ -1057,6 +1121,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         value.message = parts.message;
       }
     }
+    // what the last failed request said, for a caller that follows up
+    // (saveNode offers the kept edits back)
+    this.__lastRequestError = value;
     this.lastErrorChanged({
       detail: {
         value,
@@ -2337,6 +2404,17 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       });
       actions.appendChild(resume);
     });
+    // one page waiting: the edits can also be thrown away from here, so
+    // the offer does not come back on every load until they are saved
+    if (waiting.length === 1) {
+      const discard = globalThis.document.createElement("button");
+      discard.type = "button";
+      discard.textContent = this.t.discardKeptEdits;
+      discard.addEventListener("click", () => {
+        this._discardKeptPageDraft(siteName, waiting[0]);
+      });
+      actions.appendChild(discard);
+    }
     const message =
       waiting.length === 1
         ? this.t.unsavedEditsWaiting.replace(
@@ -2352,6 +2430,41 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       tone: "info",
       slot: actions,
     });
+  }
+  /**
+   * Throw away the edits this browser kept for a page, after asking: they
+   * are the only copy.
+   * @param {string} siteName
+   * @param {{id: string, title: string}} page
+   */
+  async _discardKeptPageDraft(siteName, page) {
+    const title = page.title || this.t.aPreviousPage;
+    const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
+    const sure = await adminConfirm({
+      title: this.t.discardKeptEditsTitle,
+      message: this.t.discardKeptEditsMessage.replace("{title}", () => title),
+      confirmLabel: this.t.discardKeptEdits,
+      cancelLabel: this.t.keepKeptEdits,
+      danger: true,
+    });
+    if (!sure) {
+      return false;
+    }
+    await clearPageDraft(siteName, page.id);
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-toast-hide", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: false,
+      }),
+    );
+    store.toast(
+      this.t.keptEditsDiscarded.replace("{title}", () => title),
+      4000,
+      { tone: "info" },
+    );
+    return true;
   }
   /**
    * Go to a page with unsaved edits waiting and open it for editing; the
@@ -2380,6 +2493,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (item.metadata && item.metadata.locked) {
       return;
     }
+    // "Resume editing" already says what to do with the kept edits: put
+    // them back without asking a second time (_startPageDraft)
+    this.__resumeDraftId = String(item.id);
     this._enterEditModeOnPage(item.id, {
       done: () => {
         // say what else is waiting once this page is done with
@@ -2413,11 +2529,17 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       const timer = setTimeout(done, 3000);
       body.addEventListener("hax-body-content-ready", done);
     });
+    // the editor can import the page a second time right after the first:
+    // wait until the saved content is really in the body, so the copy kept
+    // from here starts from it (not from a body wiped mid-import)
+    await this._bodySettled(body);
     if (this.__draftKey !== key || !this.editMode) {
       return;
     }
     const draft = await readPageDraft(siteName, item.id);
     startPageDraft({ siteName, item, body });
+    // "Leave site?" asks only when the content differs from what was saved
+    HAXStore.hasUnsavedEditsCheck = pageDraftDiffers;
     if (
       !draft ||
       typeof draft.value !== "string" ||
@@ -2449,18 +2571,29 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     ) {
       message += ` ${this.t.restoreDraftNewer}`;
     }
-    const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
-    const restore = await adminConfirm({
-      title: this.t.restoreDraftTitle,
-      message,
-      confirmLabel: this.t.restoreDraftConfirm,
-      cancelLabel: this.t.restoreDraftCancel,
-    });
+    const asked = this.__resumeDraftId === String(item.id);
+    this.__resumeDraftId = null;
+    let restore = true;
+    if (!asked) {
+      const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
+      restore = await adminConfirm({
+        title: this.t.restoreDraftTitle,
+        message,
+        confirmLabel: this.t.restoreDraftConfirm,
+        cancelLabel: this.t.restoreDraftCancel,
+      });
+    }
     if (this.__draftKey !== key || !this.editMode) {
       return;
     }
     if (!restore) {
       clearPageDraft(siteName, item.id);
+      return;
+    }
+    // hax-body skips an import that arrives while another is running, which
+    // dropped the kept edits when "Resume editing" put them back at once
+    await this._bodySettled(body);
+    if (this.__draftKey !== key || !this.editMode) {
       return;
     }
     // an ordinary change: undo takes it back to the saved page, and the
@@ -2471,6 +2604,32 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       4000,
       { fire: true, hat: "edit", tone: "info" },
     );
+  }
+  /**
+   * Resolves once the body is not in the middle of importing content
+   * (a short pause first, for an import that is about to start).
+   * @param {HTMLElement} body the page's hax-body
+   */
+  async _bodySettled(body) {
+    const importing = () =>
+      !!(
+        body &&
+        body._contentState &&
+        typeof body._contentState.getState === "function" &&
+        body._contentState.getState("importing")
+      );
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    for (let i = 0; i < 40 && importing(); i++) {
+      await new Promise((resolve) => {
+        const done = () => {
+          clearTimeout(timer);
+          body.removeEventListener("hax-body-content-ready", done);
+          resolve();
+        };
+        const timer = setTimeout(done, 250);
+        body.addEventListener("hax-body-content-ready", done);
+      });
+    }
   }
   /**
    * The site API could not be reached for a save, even after trying again:
@@ -2580,6 +2739,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             "tags",
             "icon",
             "image",
+            "imageFraming",
             "relatedItems",
             "locked",
             "published",
@@ -2765,8 +2925,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     }, 300);
   }
 
-  _handleManifestResponse(_e) {
-    // trigger a refresh of the data in node
+  /**
+   * A site settings save (Details, SEO, Appearance, Blocks, Editor,
+   * Platform) went through: load site.json again so the store, the theme
+   * and the editor's platform settings pick it up in place. No page reload:
+   * that collapsed the settings menu, moved focus and could bring up the
+   * service worker's update notice (haxtheweb/issues#3542 E2). The theme
+   * swaps on store.manifest's theme, and HAXStore.platformConfig follows
+   * store.platformConfig.
+   */
+  _refreshAfterSettingsSave() {
     store.playSound("coin");
     this.dispatchEvent(
       new CustomEvent("haxcms-trigger-update", {
@@ -2776,25 +2944,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         detail: true,
       }),
     );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+  }
+
+  _handleManifestResponse(_e) {
+    this._refreshAfterSettingsSave();
   }
 
   _handlePlatformSettingsResponse(_e) {
-    // mirror the site manifest save UX
-    store.playSound("coin");
-    this.dispatchEvent(
-      new CustomEvent("haxcms-trigger-update", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: true,
-      }),
-    );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+    this._refreshAfterSettingsSave();
   }
   _handleAllowedBlocksResponse(e) {
     this._handlePlatformSettingsResponse(e);
@@ -2804,19 +2961,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   }
 
   _handleAppearanceSettingsResponse(_e) {
-    // mirror the platform + manifest save UX
-    store.playSound("coin");
-    this.dispatchEvent(
-      new CustomEvent("haxcms-trigger-update", {
-        bubbles: true,
-        composed: true,
-        cancelable: false,
-        detail: true,
-      }),
-    );
-    setTimeout(() => {
-      globalThis.location.reload();
-    }, 300);
+    this._refreshAfterSettingsSave();
   }
 
   _handleNodeDetailsResponse(e) {
@@ -2873,6 +3018,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             "tags",
             "icon",
             "image",
+            "imageFraming",
             "relatedItems",
             "locked",
             "published",
@@ -2919,7 +3065,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         globalThis.dispatchEvent(new PopStateEvent("popstate"));
       }
       store.toast(
-        (e.detail && e.detail.successMessage) || this.t.operationCompleted,
+        (e.detail && e.detail.successMessage) ||
+          this._nodeDetailMessage(e.detail),
         3000,
         {
           hat: "construction",
@@ -2989,7 +3136,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           detail: true,
         }),
       );
-      store.toast(this.t.revisionRestored, 4000, {
+      store.toast(this.t.revisionRestoredLatest, 4000, {
         hat: "construction",
         tone: "success",
       });
@@ -3377,7 +3524,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // if the save never lands, the edits are still in this browser
     await this._keepPageDraft();
     this.setProcessingVisual();
-    await this._requestJson({
+    this.__lastRequestError = null;
+    const saved = await this._requestJson({
       requestId: "nodeupdateajax",
       operationName: "@site/updateContentByIdOrSlug",
       payload: {
@@ -3407,6 +3555,43 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         );
       },
     });
+    // the connection-lost message has its own way back (Reconnect)
+    if (!saved && haxcmsSiteApiRegistryLastError() === "") {
+      this._offerEditsAfterFailedSave(itemId);
+    }
+  }
+  /**
+   * A page save that did not land: the editor has already closed and shows
+   * the saved page, so say in plain words that the edits are kept and offer
+   * them back with one button (the copy was taken before the request).
+   * Left alone when the person was signed out or is still editing.
+   * @param {string} itemId the page that was being saved
+   */
+  _offerEditsAfterFailedSave(itemId) {
+    if (!this.jwt || this.jwt === "null" || store.editMode) {
+      return false;
+    }
+    const failed = this.__lastRequestError || {};
+    const status = parseInt(failed.status, 10);
+    // a refusal the backend explains (a locked page) keeps its reason
+    const reason =
+      status >= 400 && status < 500 ? haxcmsApiMessage(failed, "") : "";
+    const message =
+      reason !== ""
+        ? this.t.pageNotSavedReason.replace("{reason}", () => reason)
+        : this.t.pageNotSaved;
+    const resume = globalThis.document.createElement("button");
+    resume.type = "button";
+    resume.textContent = this.t.resumeEditing;
+    resume.addEventListener("click", () => {
+      this._resumePageDraft(itemId);
+    });
+    store.toast(message, 0, {
+      fire: true,
+      tone: "danger",
+      slot: resume,
+    });
+    return true;
   }
   /**
    * Single-field site save: one of setTitle / setDescription / setIcon
@@ -3602,7 +3787,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           }
         }
         store.playSound("coin");
-        store.toast(successMessage || this.t.operationCompleted, 3000, {
+        store.toast(successMessage || this.t.siteDetailsSaved, 3000, {
           hat: "construction",
           tone: "success",
         });
@@ -3715,6 +3900,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       if (status === 0 || status === 200) {
         this._handleNodeDetailsResponse({
           detail: {
+            // what was asked for, so the toast can say what it did
+            // ("Page unlocked", not "Page details saved";
+            // haxtheweb/issues#3542 D9)
+            ...detail,
             response: response,
             successMessage: successMessage,
           },
@@ -4223,11 +4412,25 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       : manifestSite && Array.isArray(manifestSite.sameAs)
         ? manifestSite.sameAs.filter((link) => typeof link === "string")
         : [];
+    // the site's keywords and the MCP servers it lists for agents
+    // (haxtheweb/issues#3550), lists the backends normalize
+    const keywords = Array.isArray(detail.keywords)
+      ? detail.keywords.filter((word) => typeof word === "string")
+      : manifestSite && Array.isArray(manifestSite.keywords)
+        ? manifestSite.keywords.filter((word) => typeof word === "string")
+        : [];
+    const mcp = Array.isArray(detail.mcp)
+      ? detail.mcp.filter((link) => typeof link === "string")
+      : manifestSite && Array.isArray(manifestSite.mcp)
+        ? manifestSite.mcp.filter((link) => typeof link === "string")
+        : [];
     const seoValues = {
       description,
       logo,
       domain,
       sameAs,
+      keywords,
+      mcp,
       lang,
       gaID,
       private: privateSite,
@@ -4272,6 +4475,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           "manifest.metadata.site.logo": logo,
           "manifest.metadata.site.domain": domain,
           "manifest.metadata.site.sameAs": sameAs,
+          "manifest.metadata.site.keywords": keywords,
+          "manifest.metadata.site.mcp": mcp,
           "manifest.metadata.site.settings.lang": lang,
           "manifest.metadata.site.settings.gaID": gaID,
           "manifest.metadata.site.settings.private": privateSite,

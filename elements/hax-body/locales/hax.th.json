@@ -474,7 +474,6 @@
   "keepTemplateIn": "เก็บไว้ใน",
   "saveTemplate": "บันทึกเทมเพลต",
   "savingTemplate": "กำลังบันทึก",
-  "templateSaved": "บันทึก {title} ไปยัง {where} แล้ว",
   "templateSaveFailed": "บันทึกเทมเพลตไม่ได้: {message}",
   "templateEmpty": "ยังไม่มีอะไรให้บันทึก",
   "loadingPreview": "กำลังโหลดตัวอย่าง",

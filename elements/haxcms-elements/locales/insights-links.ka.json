@@ -27,7 +27,6 @@
   "brokenOutside": "გაფუჭებული გარე ბმულები",
   "comingSoon": "მალე",
   "findings": "ბმულების მიგნებები",
-  "findingsHint": "გვერდის HTML-ის ბმულებიდან და site.json-ის გვერდის მისამართებიდან",
   "filterFindings": "მიგნებების ფილტრაცია",
   "all": "ყველა",
   "errors": "შეცდომები",

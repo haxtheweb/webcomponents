@@ -76,8 +76,6 @@
   "browseDocuments": "sfoglia",
   "cancel": "Annulla",
   "deleteChoose": "Elimina…",
-  "deleteManyConfirm": "Eliminare {count} pagine selezionate? L'operazione non può essere annullata.",
-  "deleteOneConfirm": "Eliminare “{title}”? L'operazione non può essere annullata.",
   "deletedPages": "{count} pagine eliminate.",
   "deleting": "Eliminazione {done} di {count}…",
   "description": "Descrizione",

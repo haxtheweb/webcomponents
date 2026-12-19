@@ -28,7 +28,6 @@ class SimpleBlogFooter extends I18NMixin(SimpleColors) {
         :host {
           display: block;
           width: 100%;
-          color-scheme: light dark;
           position: relative;
           overflow: hidden;
           opacity: 1;

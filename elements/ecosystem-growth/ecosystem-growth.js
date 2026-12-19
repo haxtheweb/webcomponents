@@ -278,7 +278,6 @@ export class EcosystemGrowth extends DDDSuper(I18NMixin(LitElement)) {
         :host {
           display: block;
           container-type: inline-size;
-          color-scheme: light dark;
           --surface: light-dark(
             var(--ddd-theme-default-white),
             var(--ddd-theme-default-coalyGray)

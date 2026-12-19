@@ -474,7 +474,6 @@
   "keepTemplateIn": "የሚቀመጥበት",
   "saveTemplate": "አብነት አስቀምጥ",
   "savingTemplate": "በማስቀመጥ ላይ",
-  "templateSaved": "{title} በ{where} ተቀምጧል",
   "templateSaveFailed": "አብነቱን ማስቀመጥ አልተቻለም፦ {message}",
   "templateEmpty": "ገና የሚቀመጥ ምንም ነገር የለም",
   "loadingPreview": "ቅድመ እይታ በመጫን ላይ",

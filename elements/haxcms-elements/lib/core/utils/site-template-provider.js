@@ -111,6 +111,10 @@ function getParams(params, scope) {
 export function createSiteTemplateProvider(labels = {}, messages = {}) {
   const failed = messages.failed || "The site didn't answer";
   let scopesPromise = null;
+  // the list each scope gave while scopes() asked whether it is kept here;
+  // the first list() uses it instead of asking the same thing again
+  // (haxtheweb/issues#3542 J1: two requests per scope on every load)
+  let firstLists = {};
   const provider = {
     /**
      * Where a template can be kept here. My templates is offered only when
@@ -133,9 +137,9 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
               continue;
             }
             try {
-              await call(
+              firstLists[scope] = await call(
                 TEMPLATE_OPERATIONS.list,
-                getParams({ limit: 1 }, scope),
+                getParams({ limit: 500 }, scope),
                 scope,
                 failed,
               );
@@ -158,12 +162,16 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
       const scopes = await provider.scopes();
       const lists = await Promise.all(
         scopes.map(async ({ scope }) => {
-          const data = await call(
-            TEMPLATE_OPERATIONS.list,
-            getParams({ limit: 500 }, scope),
-            scope,
-            failed,
-          );
+          const kept = firstLists[scope];
+          delete firstLists[scope];
+          const data =
+            kept ||
+            (await call(
+              TEMPLATE_OPERATIONS.list,
+              getParams({ limit: 500 }, scope),
+              scope,
+              failed,
+            ));
           return (data.items || []).map((item) => ({
             id: item.id,
             scope,
@@ -186,6 +194,7 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
     },
     /** A new template; the backend names it and sanitizes its HTML */
     async save({ scope, title, metadata, content }) {
+      firstLists = {};
       return call(
         TEMPLATE_OPERATIONS.create,
         { type: TYPE, title, metadata: metadata || {}, content: content || "" },
@@ -195,6 +204,7 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
     },
     /** A new name; everything else is saved as it was */
     async rename(scope, id, title) {
+      firstLists = {};
       const record = await call(
         TEMPLATE_OPERATIONS.load,
         getParams({ key: id }, scope),
@@ -220,6 +230,7 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
      * details stay. The backend sanitizes the HTML.
      */
     async update(scope, id, { content, metadata } = {}) {
+      firstLists = {};
       const record = await call(
         TEMPLATE_OPERATIONS.load,
         getParams({ key: id }, scope),
@@ -241,6 +252,7 @@ export function createSiteTemplateProvider(labels = {}, messages = {}) {
       );
     },
     async remove(scope, id) {
+      firstLists = {};
       await call(
         TEMPLATE_OPERATIONS.remove,
         { type: TYPE, key: id },

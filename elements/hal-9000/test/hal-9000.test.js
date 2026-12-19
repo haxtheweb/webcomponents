@@ -228,6 +228,31 @@ describe("hal-9000 commands and listening", () => {
     expect(calls.start[1]).to.deep.equal({ continuous: true });
   });
 
+  it("starts again on ensureListening once the listener stopped on its own", async () => {
+    const el = await fixture(html`<hal-9000></hal-9000>`);
+    const calls = stubListener(el);
+    // not enabled: nothing to start
+    el.ensureListening();
+    expect(calls.start.length).to.equal(0);
+    el.enabled = true;
+    await settle(el);
+    expect(calls.start.length).to.equal(1);
+    // running: left alone
+    el.listener._wanted = true;
+    el.listener.state = "listening";
+    el.ensureListening();
+    expect(calls.start.length).to.equal(1);
+    // waited for speech consent, or the mic prompt ended the session:
+    // enabled is still true, so only ensureListening starts it again
+    el.listener.state = "consent";
+    el.ensureListening();
+    expect(calls.start.length).to.equal(2);
+    el.listener._wanted = false;
+    el.listener.state = "idle";
+    el.ensureListening();
+    expect(calls.start[2]).to.deep.equal({ continuous: false });
+  });
+
   it("forwards debug, language and phrases to the listener", async () => {
     const el = await fixture(html`<hal-9000></hal-9000>`);
     el.debug = true;

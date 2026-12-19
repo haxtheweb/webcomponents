@@ -107,6 +107,16 @@
             },
             {
               "kind": "method",
+              "name": "_verticalClipBox",
+              "description": "the visible band the tooltip can draw in, top to bottom: the window,\nnarrowed by every ancestor (across shadow roots) that clips vertically",
+              "return": {
+                "type": {
+                  "text": "{top: number, bottom: number}"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "_fitInsideClip"
             },
             {
@@ -121,6 +131,11 @@
               "kind": "method",
               "name": "_hideSoon",
               "description": "hide after a short grace period, so the pointer can reach the tooltip"
+            },
+            {
+              "kind": "method",
+              "name": "hideSoon",
+              "description": "Hide after a short grace period, cancelled if the pointer moves onto\nthe tooltip or back to its target. Manual-mode hosts call this on\nmouseleave so the tooltip stays hoverable (WCAG 1.4.13)."
             },
             {
               "kind": "method",
@@ -286,6 +301,10 @@
             {
               "kind": "field",
               "name": "__boundShow"
+            },
+            {
+              "kind": "field",
+              "name": "__boundFocusShow"
             },
             {
               "kind": "field",

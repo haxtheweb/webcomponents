@@ -76,8 +76,6 @@
   "browseDocuments": "ရှာဖွေပါ",
   "cancel": "မလုပ်တော့ပါ",
   "deleteChoose": "ဖျက်ရန်…",
-  "deleteManyConfirm": "ရွေးထားသော စာမျက်နှာ {count} ခုကို ဖျက်မလား? ၎င်းကို ပြန်ပြင်၍ မရပါ။",
-  "deleteOneConfirm": "“{title}” ကို ဖျက်မလား? ၎င်းကို ပြန်ပြင်၍ မရပါ။",
   "deletedPages": "စာမျက်နှာ {count} ခုကို ဖျက်ပြီးပါပြီ။",
   "deleting": "{count} ခုအနက် {done} ခုကို ဖျက်နေသည်…",
   "description": "ဖော်ပြချက်",

@@ -1,6 +1,6 @@
 {
   "name": "@haxtheweb/timeline-player",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "Events in time three ways: draggable bands, slides, or a plain list, all from one list in the light DOM",
   "license": "Apache-2.0",
   "author": {
@@ -27,15 +27,15 @@
     "test": "web-test-runner \"test/**/*.test.js\" --node-resolve --config=../../web-test-runner.config.mjs --playwright --browsers chromium"
   },
   "dependencies": {
-    "lit": "3.3.3",
-    "@haxtheweb/d-d-d": "^26.12.0",
-    "@haxtheweb/i18n-manager": "^26.12.0",
-    "@haxtheweb/simple-icon": "^26.12.0",
-    "@haxtheweb/hax-iconset": "^26.12.0"
+    "@haxtheweb/d-d-d": "^26.12.1",
+    "@haxtheweb/hax-iconset": "^26.12.1",
+    "@haxtheweb/i18n-manager": "^26.12.1",
+    "@haxtheweb/simple-icon": "^26.12.1",
+    "lit": "3.3.3"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
-    "@haxtheweb/deduping-fix": "^26.12.0",
+    "@haxtheweb/deduping-fix": "^26.12.1",
     "@web/dev-server": "0.4.6",
     "concurrently": "9.2.5"
   },
@@ -46,5 +46,6 @@
   "hax": {
     "cli": true
   },
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe"
 }

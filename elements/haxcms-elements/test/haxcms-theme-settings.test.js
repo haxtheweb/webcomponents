@@ -247,4 +247,30 @@ describe("theme settings", () => {
     await el.updateComplete;
     expect(el.groups.some((g) => g.key === "themeSettings")).to.equal(false);
   });
+  it("never asks for the settings of a shipped theme that has none (haxtheweb/issues#3542 E6)", async () => {
+    store.manifest = {
+      id: "theme-settings-site",
+      title: "Theme settings site",
+      metadata: {
+        site: { name: "theme-settings-site" },
+        theme: { element: "clean-portfolio-theme", variables: {} },
+      },
+      items: [],
+    };
+    MicroFrontendRegistry.has = (name) => name === "@site/getThemeSettings";
+    let asked = 0;
+    MicroFrontendRegistry.call = async () => {
+      asked += 1;
+      return { status: 404, data: null };
+    };
+    const el = await fixture(
+      html`<haxcms-appearance-admin-dialog
+        in-shell
+      ></haxcms-appearance-admin-dialog>`,
+    );
+    await waitUntil(() => el.groups.some((g) => g.key === "theme"));
+    await el._loadThemeSettingsGroup("clean-portfolio-theme");
+    expect(asked).to.equal(0);
+    expect(el.groups.some((g) => g.key === "themeSettings")).to.equal(false);
+  });
 });

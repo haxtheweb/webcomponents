@@ -431,8 +431,6 @@
   "ok": "ຕົກລົງ",
   "discardUnsavedChanges": "ຍົກເລີກການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກບໍ?",
   "thisPage": "ໜ້ານີ້",
-  "deletePageConfirmMessage": "\"{title}\" ຈະຖືກລຶບອອກຈາກໂຄງສ້າງ ແຕ່ເນື້ອຫາຍັງຄົງຢູ່ໃນລະບົບໄຟລ໌.",
-  "permanentlyDeleteThisPage": "ລຶບໜ້ານີ້ຖາວອນບໍ?",
   "enterTitleForDuplicatedPage": "ໃສ່ຊື່ສຳລັບໜ້າທີ່ສຳເນົາ:",
   "titleCopy": "{title} (ສຳເນົາ)",
   "importLabel": "ນຳເຂົ້າ",

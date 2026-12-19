@@ -174,9 +174,10 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       replaceInPages: "Replace in {count} checked pages",
       replaceInPage: "Replace in 1 checked page",
       cancel: "Cancel",
-      deleteOneConfirm: "Delete “{title}”? This cannot be undone.",
-      deleteManyConfirm:
-        "Delete {count} selected pages? This cannot be undone.",
+      deleteOneToTrash:
+        "“{title}” goes to the Trash. You can restore it from Site Settings, Content, Trash for 30 days.",
+      deleteManyToTrash:
+        "{count} selected pages go to the Trash. You can restore them from Site Settings, Content, Trash for 30 days.",
       deletePagesTitle: "Delete pages",
       deleteAction: "Delete",
       replaceTitle: "Replace in pages",
@@ -277,6 +278,9 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       actions: "Actions",
       viewRevisions: "View revisions",
       viewPageRevisions: "View page revisions",
+      // haxtheweb/issues#3542 D14: one name for revisions everywhere
+      pageHistory: "Page history",
+      pageHistoryOf: "Page history: {title}",
       dropDocuments: "Drop documents here or",
       browseDocuments: "browse",
       dropDocumentsHint:
@@ -1901,8 +1905,8 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     }
     const message =
       open.length === 1
-        ? this._fill(this.t.deleteOneConfirm, { title: open[0].title })
-        : this._fill(this.t.deleteManyConfirm, { count: open.length });
+        ? this._fill(this.t.deleteOneToTrash, { title: open[0].title })
+        : this._fill(this.t.deleteManyToTrash, { count: open.length });
     const confirmed = await adminConfirm({
       title: this.t.deletePagesTitle,
       message,
@@ -2785,7 +2789,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       },
       {
         id: "open-revisions",
-        label: this.t.viewPageRevisions,
+        label: this.t.pageHistory,
         icon: HaxUiAdminIcons.history,
         run: () => {
           const control = this._rowControl('[data-action="open-revisions"]');
@@ -3293,11 +3297,11 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
                   data-action="open-revisions"
                   data-node-id="${row.id}"
                   data-node-title="${row.title}"
-                  aria-label="${this.t.viewRevisionsOf.replace(
+                  aria-label="${this.t.pageHistoryOf.replace(
                     "{title}",
                     () => row.title,
                   )}"
-                  title="${this.t.viewPageRevisions}"
+                  title="${this.t.pageHistory}"
                   @click="${this._openRevisions}"
                 >
                   <simple-icon-lite
@@ -3410,7 +3414,7 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             icon="${HaxUiAdminIcons.history}"
             aria-hidden="true"
           ></simple-icon-lite>
-          ${this.t.viewPageRevisions}
+          ${this.t.pageHistory}
         </button>
       </div>
     </aside>`;

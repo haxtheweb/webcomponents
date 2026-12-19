@@ -6,7 +6,57 @@
  * (shadow roots included) with modern-screenshot (MIT). haxcms-goggles
  * imports this only when someone flags a piece, so nobody else pays for it.
  */
-import { domToCanvas } from "modern-screenshot";
+import { createContext, domToCanvas } from "modern-screenshot";
+
+// how long the clone may hold the page before it lets the page paint and
+// take input again (haxtheweb/issues#3546 D18)
+const SLICE_MS = 8;
+
+/**
+ * The frame modern-screenshot reads each tag's default style from. Left to
+ * itself the library gives its frame a srcdoc, so the blank document it
+ * reads from is replaced as soon as the page gets a turn, which the clone
+ * now gives it. A frame with no srcdoc keeps the same blank document the
+ * library has always read its defaults from.
+ * @param {Document} doc
+ * @returns {HTMLIFrameElement}
+ */
+function blankSandbox(doc) {
+  const frame = doc.createElement("iframe");
+  frame.setAttribute("aria-hidden", "true");
+  frame.tabIndex = -1;
+  frame.width = "0";
+  frame.height = "0";
+  frame.style.visibility = "hidden";
+  frame.style.position = "fixed";
+  doc.body.appendChild(frame);
+  return frame;
+}
+
+// the properties that place and paint a box, by name or family: a report's
+// screenshot needs to be read, not to be a perfect copy. The clone copies
+// each one on every element it keeps, so this list is the clone's cost:
+// all 480 the browser lists made flagging freeze the page
+// (haxtheweb/issues#3546 D18)
+const DRAWN =
+  /^(-webkit-)?(display|position|inset|top|right|bottom|left|z-index|float|clear|box-sizing|width|height|min-width|min-height|max-width|max-height|inline-size|block-size|aspect-ratio|margin|padding|border|outline|box-shadow|background|color|opacity|visibility|overflow|clip|mask|filter|backdrop-filter|mix-blend-mode|isolation|transform|translate|rotate|scale|perspective|font|line-height|letter-spacing|word-spacing|text-|white-space|word-break|overflow-wrap|tab-size|direction|unicode-bidi|writing-mode|vertical-align|list-style|counter-|content|quotes|flex|order|align-|justify-|place-|gap|row-gap|column-gap|grid|columns|column-|object-|image-rendering|fill|stroke|stop-|paint-order|dominant-baseline|baseline-shift|shape-rendering|color-scheme|line-clamp|box-orient|box-decoration-break|table-layout|border-collapse|empty-cells|caption-side|resize|appearance|accent-color|contain|content-visibility|container|zoom)/;
+
+/**
+ * The style properties worth copying into a clone: the real ones, without
+ * custom properties (their values are already resolved into the real ones)
+ * @param {CSSStyleDeclaration} computed
+ * @returns {string[]}
+ */
+export function realProperties(computed) {
+  const out = [];
+  for (let i = 0; i < computed.length; i++) {
+    const name = computed.item(i);
+    if (!name.startsWith("--") && DRAWN.test(name)) {
+      out.push(name);
+    }
+  }
+  return out;
+}
 
 /**
  * Draws the viewport as the visitor sees it.
@@ -36,6 +86,19 @@ export async function captureViewport(options) {
       return false;
     }
     const r = el.getBoundingClientRect();
+    // a box that starts below the fold (and is not taken out of the flow)
+    // holds nothing on screen: skip it and everything in it, which is most
+    // of a long page (a workbench of site cards) and most of the cost
+    if (
+      r.top > vh + 40 &&
+      r.height > 0 &&
+      cs.position !== "fixed" &&
+      cs.position !== "absolute" &&
+      cs.position !== "sticky" &&
+      cs.display !== "contents"
+    ) {
+      return false;
+    }
     if (cs.position === "sticky" && r.width > 0 && r.bottom > 0 && r.top < vh) {
       el.setAttribute(
         "data-hax-shot-pin",
@@ -61,14 +124,36 @@ export async function captureViewport(options) {
     }
     return any;
   };
+  // let the page paint what it says while this runs ("Developing...")
+  await new Promise((resolve) =>
+    globalThis.requestAnimationFrame(() => setTimeout(resolve, 0)),
+  );
   visit(doc.documentElement);
-  const scale = Math.min(globalThis.devicePixelRatio || 1, 2);
+  // one pixel per CSS pixel: a report needs to be read, not printed, and a
+  // 2x canvas is four times the drawing on the page's only thread
+  const scale = 1;
+  // every clone copies the computed style of its original. Left to itself
+  // that is every property the browser lists, and on a HAX page that is
+  // over a thousand: DDD's custom properties, all already resolved into the
+  // real ones. Copying only the real ones draws the same picture for a
+  // fraction of the work; scrollbars (nine more style reads per element)
+  // are left out too. That was most of the freeze when flagging
+  // (haxtheweb/issues#3542 D18).
+  const props = realProperties(
+    globalThis.getComputedStyle(doc.documentElement),
+  );
+  // made after the walk above, so it is never in `keep` and never drawn
+  const sandbox = blankSandbox(doc);
+  let last = globalThis.performance.now();
   try {
-    return await domToCanvas(doc.documentElement, {
+    const context = await createContext(doc.documentElement, {
+      autoDestruct: true,
       width: vw,
       height: vh,
       scale: scale,
       backgroundColor: globalThis.getComputedStyle(doc.body).backgroundColor,
+      includeStyleProperties: props,
+      features: { copyScrollbar: false },
       filter: (n) =>
         n.nodeType !== 1 ||
         keep.has(n) ||
@@ -76,7 +161,14 @@ export async function captureViewport(options) {
       onCloneNode: (root) => {
         root.style.marginTop = -y + "px";
       },
-      onCloneEachNode: (c) => {
+      // the clone awaits this after each node: hand the page back every
+      // few milliseconds so flagging no longer freezes it while the clone
+      // runs (one long task before)
+      onCloneEachNode: async (c) => {
+        if (globalThis.performance.now() - last > SLICE_MS) {
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          last = globalThis.performance.now();
+        }
         if (c.nodeType === 1 && c.hasAttribute("data-hax-shot-pin")) {
           const at = c.getAttribute("data-hax-shot-pin").split(" ");
           c.style.position = "fixed";
@@ -88,7 +180,11 @@ export async function captureViewport(options) {
         }
       },
     });
+    context.sandbox = sandbox;
+    return await domToCanvas(context);
   } finally {
     pinned.forEach((el) => el.removeAttribute("data-hax-shot-pin"));
+    // the library removes it when it is done; this covers a failed capture
+    sandbox.remove();
   }
 }

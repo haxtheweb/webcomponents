@@ -103,6 +103,33 @@ describe("gateIframes", () => {
     expect(host.querySelector("hax-consent-gate")).to.exist;
   });
 
+  it("loads a copy of a held frame on allow, as replace-tag makes when it swaps in the element", () => {
+    const frag = parse(
+      '<div><iframe src="https://example.com/x" title="x"></iframe></div>',
+    );
+    gateIframes(frag);
+    host.appendChild(frag);
+    // replace-tag puts cloneNode(true) copies of its children in the page
+    const original = host.firstElementChild;
+    const copy = original.cloneNode(true);
+    original.replaceWith(copy);
+    // the change event runs the release before set() returns
+    HaxConsent.set("embed:example.com", "allow");
+    const frame = host.querySelector("iframe");
+    expect(frame.getAttribute("src")).to.equal("https://example.com/x");
+    expect(frame.style.display).to.equal("");
+    expect(host.querySelector("hax-consent-gate")).to.not.exist;
+  });
+
+  it("never loads a copied address whose own service is not the one allowed", () => {
+    // a page can write both attributes: marked for an allowed service, the
+    // address of another host must stay unloaded
+    host.innerHTML =
+      '<iframe data-hax-consent-src="https://evil.example.net/x" data-hax-consent-service="embed:example.com" title="x"></iframe>';
+    HaxConsent.set("embed:example.com", "allow");
+    expect(host.querySelector("iframe").hasAttribute("src")).to.equal(false);
+  });
+
   it("only moves the src aside inside iframe-loader, which draws its own panel", () => {
     const frag = parse(
       '<iframe-loader><iframe src="https://example.com/y" title="y"></iframe></iframe-loader>',

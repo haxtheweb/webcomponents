@@ -76,8 +76,6 @@
   "browseDocuments": "blêdzje",
   "cancel": "Annulearje",
   "deleteChoose": "Wiskje…",
-  "deleteManyConfirm": "{count} selektearre siden wiskje? Dit kin net ûngedien makke wurde.",
-  "deleteOneConfirm": "“{title}” wiskje? Dit kin net ûngedien makke wurde.",
   "deletedPages": "{count} siden wiske.",
   "deleting": "{done} fan {count} wurde wiske…",
   "description": "Beskriuwing",

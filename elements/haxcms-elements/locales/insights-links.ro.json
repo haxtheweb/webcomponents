@@ -27,7 +27,6 @@
   "brokenOutside": "Legături externe defecte",
   "comingSoon": "În curând",
   "findings": "Constatări despre legături",
-  "findingsHint": "Din legăturile din HTML-ul paginilor și adresele paginilor din site.json",
   "filterFindings": "Filtrează constatările",
   "all": "Toate",
   "errors": "Erori",

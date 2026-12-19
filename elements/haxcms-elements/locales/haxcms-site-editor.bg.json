@@ -8,7 +8,6 @@
   "deleteDisabled": "Изтриването е изключено за този сайт",
   "unableToDeleteMissingId": "Страницата не може да бъде изтрита: липсва ID на страницата",
   "deleteItemEndpointUnavailable": "Крайната точка за изтриване на елемент не е налична.",
-  "revisionRestored": "Версията е възстановена като нов комит.",
   "unableToSaveMissingSite": "Страницата не може да бъде запазена: липсва контекст на сайта",
   "pageSaveEndpointUnavailable": "Крайната точка за запазване на страница не е налична.",
   "outlineOperationsDisabled": "Операциите със структурата са изключени за този сайт",

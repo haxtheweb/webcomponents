@@ -104,6 +104,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       below: { type: Boolean, reflect: true },
       // the drawn text value is empty: it keeps a spot to point at
       empty: { type: Boolean, reflect: true },
+      // a text value that reaches the screen's end edge: no room for the
+      // pencil past its end, so it sits inside the value's top end corner
+      atEdge: { type: Boolean, reflect: true, attribute: "at-edge" },
       _status: { type: String, attribute: false },
       _error: { type: Boolean, attribute: false },
       _saving: { type: Boolean, attribute: false },
@@ -319,10 +322,58 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       kind === "text" ? noText : kind === "field" && noText && noValue;
   }
 
+  /**
+   * A text value's pencil sits just past the value's end. A value that
+   * runs to the screen's edge (a full width banner or title) put it off
+   * screen, where it also made the whole page scroll sideways on a phone
+   * (WCAG 1.4.10, 2.4.11). There it moves inside the value's top end
+   * corner, where a picture's pencil already sits.
+   */
+  _checkEdge() {
+    if (!this.available || this.inset || !this.isConnected) {
+      if (this.atEdge) {
+        this.atEdge = false;
+      }
+      return;
+    }
+    const r = this.getBoundingClientRect();
+    if (!r.width && !r.height) {
+      return;
+    }
+    // the 6px gap and the 32px pencil
+    const room = 38;
+    const rtl = globalThis.getComputedStyle(this).direction === "rtl";
+    const width = globalThis.document.documentElement.clientWidth;
+    const atEdge = rtl ? r.left - room < 0 : r.right + room > width;
+    if (atEdge !== this.atEdge) {
+      this.atEdge = atEdge;
+    }
+  }
+
+  _watchEdge(on) {
+    if (on && !this.__edgeSize) {
+      this.__checkEdge = this.__checkEdge || (() => this._checkEdge());
+      if (globalThis.ResizeObserver) {
+        this.__edgeSize = new globalThis.ResizeObserver(this.__checkEdge);
+        this.__edgeSize.observe(this);
+      }
+      globalThis.addEventListener("resize", this.__checkEdge);
+      this._checkEdge();
+    } else if (!on && (this.__edgeSize || this.__checkEdge)) {
+      if (this.__edgeSize) {
+        this.__edgeSize.disconnect();
+        this.__edgeSize = null;
+      }
+      globalThis.removeEventListener("resize", this.__checkEdge);
+      this.atEdge = false;
+    }
+  }
+
   disconnectedCallback() {
     if (this.__observer) {
       this.__observer.disconnect();
     }
+    this._watchEdge(false);
     this._stopPlacing();
     this.__disposer.forEach((d) => d());
     this.__disposer = [];
@@ -358,6 +409,19 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         globalThis.addEventListener("resize", this._placePanel);
       }
       this._placePanel();
+      // its fields draw after it opens (a tags or select field): place it
+      // again as it takes its size, so it never sits where the top layer
+      // starts it, in the corner of the screen
+      if (globalThis.ResizeObserver) {
+        if (this.__panelSize) {
+          this.__panelSize.disconnect();
+        }
+        this.__panelSize = new globalThis.ResizeObserver(() =>
+          this._placePanel(),
+        );
+        this.__panelSize.observe(panel);
+      }
+      requestAnimationFrame(() => this._placePanel());
       return;
     }
     panel.style.transform = "";
@@ -395,11 +459,23 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     const width = globalThis.document.documentElement.clientWidth;
     const height = globalThis.innerHeight;
     const rtl = globalThis.getComputedStyle(this).direction === "rtl";
-    let left = rtl ? box.left : box.right - p.width;
+    // page tags sit under the page title, beside the menu: their editor
+    // opens under them and runs toward the content, so it covers neither
+    // (haxtheweb/issues#3542 D5). Other fields open above, at their end.
+    const under = this.below || !!(this._field && this._field.input === "tags");
+    let left = under
+      ? rtl
+        ? box.right - p.width
+        : box.left
+      : rtl
+        ? box.left
+        : box.right - p.width;
     left = Math.max(8, Math.min(left, width - 8 - p.width));
     const gap = 8;
-    let top = box.top - p.height - gap;
-    if (top < 8) {
+    let top = under ? box.bottom + gap : box.top - p.height - gap;
+    if (under && top + p.height > height - 8 && box.top - p.height - gap >= 8) {
+      top = box.top - p.height - gap;
+    } else if (!under && top < 8) {
       top = box.bottom + gap;
     }
     if (top + p.height > height - 8) {
@@ -581,6 +657,10 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
   }
 
   _stopPlacing() {
+    if (this.__panelSize) {
+      this.__panelSize.disconnect();
+      this.__panelSize = null;
+    }
     globalThis.removeEventListener("scroll", this._placePanel, true);
     globalThis.removeEventListener("resize", this._placePanel);
     this.__scrolledFor = false;
@@ -883,6 +963,9 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     if (this.open && (changed.has("_status") || changed.has("_error"))) {
       this._fitPanel();
     }
+    if (changed.has("available") || changed.has("inset")) {
+      this._watchEdge(this.available && !this.inset);
+    }
   }
 
   render() {
@@ -896,7 +979,10 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     return html`<span class="value" ?hidden="${hideValue}"
         ><slot></slot>${
           this.empty && !this.open
-            ? html`<span class="ghost" aria-hidden="true"
+            ? html`<span
+                class="ghost"
+                aria-hidden="true"
+                @click="${this._start}"
                 >${this.t.addField.replace("{field}", () =>
                   label.toLowerCase(),
                 )}</span
@@ -1006,6 +1092,36 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         :host([inset][available]:hover:not([open]):not([covered])),
         :host([inset][available]:focus-within:not([open]):not([covered])) {
           outline-offset: -6px;
+        }
+        /* a value drawn as text (a title, a tag): the pencil sits just past
+           its end, touching it, so it never covers the words it changes;
+           a picture's pencil (inset) stays inside its corner */
+        :host(:not([inset])) .chip {
+          inset-block-start: 50%;
+          inset-inline-end: auto;
+          inset-inline-start: 100%;
+          translate: 0 -50%;
+          margin-inline-start: 6px;
+        }
+        /* no room past the end (the value runs to the screen's edge):
+           inside the top end corner, as a picture's pencil sits */
+        :host([at-edge]:not([inset])) .chip {
+          inset-block-start: 4px;
+          inset-inline-start: auto;
+          inset-inline-end: 4px;
+          translate: none;
+          margin-inline-start: 0;
+        }
+        /* the gap to the pencil stays part of the value while pointing */
+        :host(:not([inset])) .chip::before {
+          content: "";
+          position: absolute;
+          inset-block: 0;
+          inset-inline-end: 100%;
+          width: 8px;
+        }
+        .ghost {
+          cursor: pointer;
         }
         /* over a value drawn on top of this one (a title over its image),
            that value's pencil is the one offered */

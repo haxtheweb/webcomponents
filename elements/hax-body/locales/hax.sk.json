@@ -474,7 +474,6 @@
   "keepTemplateIn": "Uložiť do",
   "saveTemplate": "Uložiť šablónu",
   "savingTemplate": "Ukladá sa",
-  "templateSaved": "{title} uložené do {where}",
   "templateSaveFailed": "Šablónu sa nepodarilo uložiť: {message}",
   "templateEmpty": "Zatiaľ nie je čo uložiť",
   "loadingPreview": "Načítava sa náhľad",

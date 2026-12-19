@@ -225,6 +225,20 @@ describe("page-break band: editing paths", () => {
     expect(editorCalls.length).to.equal(0);
   });
 
+  // haxtheweb/issues#3542 D6: "PAGE DETAILS · click to edit" did nothing;
+  // the frame let the click through to whatever was under its legend
+  it("takes a click on the Page details legend, like the band", async () => {
+    const el = await editingBreak();
+    const legend = el.shadowRoot.querySelector(".pd-legend");
+    expect(getComputedStyle(legend).pointerEvents).to.equal("auto");
+    const r = legend.getBoundingClientRect();
+    const hit = el.shadowRoot.elementFromPoint(
+      r.left + r.width / 2,
+      r.top + r.height / 2,
+    );
+    expect(legend.contains(hit)).to.equal(true);
+  });
+
   it("brings the page actions menu back when edit mode turns off", async () => {
     const el = await editingBreak();
     el.haxeditModeChanged(false);

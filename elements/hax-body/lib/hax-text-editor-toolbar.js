@@ -202,6 +202,9 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       markButton: "Highlight",
       kbdButton: "Keyboard key",
       abbrButton: "Abbreviation",
+      languageButton: "Language",
+      languageField: "Language of the selected text",
+      languageNotSet: "Not set (same as the page)",
       removeFormatButton: "Remove format",
       linkButton: "Link",
       unlinkButton: "Remove Link",
@@ -432,6 +435,22 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     };
   }
   /**
+   * default config for a language button: marks the selected text as
+   * written in another language, so screen readers switch voice
+   * (WCAG 3.1.2 Language of Parts)
+   *
+   * @readonly
+   */
+  get languageButton() {
+    return {
+      ...super.languageButton,
+      icon: "icons:translate",
+      label: this.t.languageButton,
+      fieldLabel: this.t.languageField,
+      noLanguageLabel: this.t.languageNotSet,
+    };
+  }
+  /**
    * default config for a remove format button
    *
    * @readonly
@@ -452,6 +471,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       this.strikethroughButton,
       this.markButton,
       this.abbrButton,
+      this.languageButton,
       this.codeButton,
       this.kbdButton,
       this.underlineButton,
@@ -824,6 +844,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
             this.strikethroughButton,
             this.markButton,
             this.abbrButton,
+            this.languageButton,
             this.codeButton,
             this.kbdButton,
             this.subscriptButton,

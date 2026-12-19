@@ -2,7 +2,7 @@
   "tag": "command-step",
   "folder": "command-step",
   "package": "@haxtheweb/command-step",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "Apache-2.0",
   "title": "Command step",
   "description": "A command to run, what you should see when it works, and what to do if it doesn't.",
@@ -141,11 +141,20 @@
     ]
   },
   "surfaceHash": "8a2782e2d76b",
-  "walkthroughs": [],
+  "walkthroughs": [
+    {
+      "id": "",
+      "title": "Overview",
+      "order": 0,
+      "src": "command-step.motion.json",
+      "file": "lib/command-step.motion.json",
+      "status": "awaiting"
+    }
+  ],
   "videos": [],
   "motion": {
-    "file": "",
-    "status": "none"
+    "file": "lib/command-step.motion.json",
+    "status": "awaiting"
   },
   "video": null,
   "source": {

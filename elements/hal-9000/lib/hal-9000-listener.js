@@ -229,6 +229,15 @@ export class Hal9000Listener {
     return true;
   }
 
+  /**
+   * Listening is still asked for. False once start() has not been called,
+   * after abort(), and when the listener stopped on its own (microphone
+   * blocked, speech unavailable, or it gave up restarting).
+   */
+  get wanted() {
+    return this._wanted;
+  }
+
   /** Stop listening and drop any session in progress. */
   abort() {
     this._wanted = false;

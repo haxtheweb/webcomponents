@@ -438,7 +438,6 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       css`
         :host {
           display: block;
-          color-scheme: light dark;
           --surface: light-dark(
             var(--ddd-theme-default-white),
             var(--ddd-theme-default-coalyGray)

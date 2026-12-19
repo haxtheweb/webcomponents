@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Buwang owah-owahan sing durung disimpen?",
   "thisPage": "Kaca iki",
-  "deletePageConfirmMessage": "\"{title}\" bakal dibusak saka garis gedhe nanging isine tetep ana ing sistem file.",
-  "permanentlyDeleteThisPage": "Busak kaca iki salawase?",
   "enterTitleForDuplicatedPage": "Lebokake judhul kanggo kaca duplikat:",
   "titleCopy": "{title} (salinan)",
   "importLabel": "Impor",

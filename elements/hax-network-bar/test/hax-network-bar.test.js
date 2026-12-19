@@ -642,7 +642,12 @@ describe("hax-network-bar", () => {
       }
       expect(o.value.method).to.equal("goggles");
       expect(o.value.args[0]).to.be.oneOf(["flag", "translate"]);
+      // the path is read out as a breadcrumb: no jargon (#3542 D14)
+      expect(o.path).to.not.match(/a11y/i);
     });
+    expect(opts.map((o) => o.path)).to.include(
+      "Community/report-an-accessibility-issue",
+    );
   });
 
   it("gives Merlin the network's places and install commands, and lets the page add its own", async () => {
@@ -827,6 +832,39 @@ describe("hax-network-bar", () => {
       await setViewport({ width: 1280, height: 800 });
       demo.remove();
     }
+  });
+
+  // haxtheweb/issues#3535: the network-bar plugin writes
+  // <hax-network-bar pinned> first in the body
+  it("pinned at the top of a page, stays there and keeps --haxcms-top-offset at its height", async () => {
+    const root = document.documentElement;
+    const bar = document.createElement("hax-network-bar");
+    bar.setAttribute("pinned", "");
+    document.body.prepend(bar);
+    try {
+      await bar.updateComplete;
+      const frame = bar.shadowRoot.querySelector(".frame");
+      const height = () =>
+        `${Math.ceil(frame.getBoundingClientRect().height)}px`;
+      await waitUntil(
+        () => root.style.getPropertyValue("--haxcms-top-offset") === height(),
+        "the offset is the bar's height",
+      );
+      const style = getComputedStyle(bar);
+      expect(style.position).to.equal("sticky");
+      expect(style.top).to.equal("0px");
+      // in the page, not fixed over it: the host holds no height of its own
+      expect(bar.style.height).to.equal("");
+      // hidden by the page (an embed view), it takes no room
+      bar.style.display = "none";
+      await waitUntil(
+        () => root.style.getPropertyValue("--haxcms-top-offset") === "",
+        "a hidden bar clears the offset",
+      );
+    } finally {
+      bar.remove();
+    }
+    expect(root.style.getPropertyValue("--haxcms-top-offset")).to.equal("");
   });
 
   it("keeps --haxcms-top-offset at the demo bar's height while it is on the page", async () => {

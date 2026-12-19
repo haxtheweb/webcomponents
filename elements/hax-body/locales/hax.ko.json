@@ -474,7 +474,6 @@
   "keepTemplateIn": "저장 위치",
   "saveTemplate": "템플릿 저장",
   "savingTemplate": "저장 중",
-  "templateSaved": "{title}을(를) {where}에 저장함",
   "templateSaveFailed": "템플릿을 저장할 수 없습니다: {message}",
   "templateEmpty": "아직 저장할 항목이 없습니다",
   "loadingPreview": "미리보기 불러오는 중",

@@ -2,7 +2,7 @@
   "tag": "hax-network-bar",
   "folder": "hax-network-bar",
   "package": "@haxtheweb/hax-network-bar",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "Apache-2.0",
   "title": "hax-network-bar",
   "description": "The top bar of every site in the HAX network: an icon for every property, your character, Merlin to jump anywhere, and Install HAX with every way to get it",
@@ -55,6 +55,14 @@
       "hax": null
     },
     {
+      "name": "pinned",
+      "property": "pinned",
+      "type": "boolean",
+      "default": "false",
+      "description": "The bar at the top of a site's page, above its theme (the network-bar plugin writes <hax-network-bar pinned> first in the body, haxtheweb/issues#3535): it stays at the top as the page scrolls and keeps --haxcms-top-offset on the page at its height, so the editor bar and themes' pinned headers sit under it.",
+      "hax": null
+    },
+    {
       "name": "app-open",
       "property": "appOpen",
       "type": "boolean",
@@ -96,7 +104,7 @@
     "hax-network-merlin"
   ],
   "hax": {},
-  "surfaceHash": "f6d0f37619f2",
+  "surfaceHash": "2900411b993c",
   "walkthroughs": [],
   "videos": [],
   "motion": {

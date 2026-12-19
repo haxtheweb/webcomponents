@@ -27,7 +27,6 @@
   "brokenOutside": "የተሰበሩ ውጫዊ አገናኞች",
   "comingSoon": "በቅርቡ ይመጣል",
   "findings": "የአገናኝ ግኝቶች",
-  "findingsHint": "በገጽ HTML ውስጥ ካሉ አገናኞችና በsite.json ውስጥ ካሉ የገጽ አድራሻዎች",
   "filterFindings": "ግኝቶችን አጣራ",
   "all": "ሁሉም",
   "errors": "ስህተቶች",

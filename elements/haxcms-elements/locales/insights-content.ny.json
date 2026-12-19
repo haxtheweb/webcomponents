@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Palibe",
   "bySection": "Malinga ndi gawo",
-  "bySectionHint": "Mafoda apamwamba mu site.json",
   "sectionsCaption": "Mawu, ndime ndi mitu pa gawo lililonse",
   "section": "Gawo",
   "words": "Mawu",

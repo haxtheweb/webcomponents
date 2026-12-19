@@ -76,8 +76,6 @@
   "browseDocuments": "bläddra",
   "cancel": "Avbryt",
   "deleteChoose": "Ta bort…",
-  "deleteManyConfirm": "Ta bort {count} markerade sidor? Det går inte att ångra.",
-  "deleteOneConfirm": "Ta bort ”{title}”? Det går inte att ångra.",
   "deletedPages": "Tog bort {count} sidor.",
   "deleting": "Tar bort {done} av {count}…",
   "description": "Beskrivning",

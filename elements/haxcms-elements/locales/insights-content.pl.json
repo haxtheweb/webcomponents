@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Brak",
   "bySection": "Według sekcji",
-  "bySectionHint": "Foldery najwyższego poziomu w site.json",
   "sectionsCaption": "Słowa, akapity i nagłówki na sekcję",
   "section": "Sekcja",
   "words": "Słowa",

@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Tiada",
   "bySection": "Mengikut bahagian",
-  "bySectionHint": "Folder aras teratas dalam site.json",
   "sectionsCaption": "Perkataan, perenggan dan tajuk bagi setiap bahagian",
   "section": "Bahagian",
   "words": "Perkataan",

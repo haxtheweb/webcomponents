@@ -474,7 +474,6 @@
   "keepTemplateIn": "Хадгалах газар",
   "saveTemplate": "Загвар хадгалах",
   "savingTemplate": "Хадгалж байна",
-  "templateSaved": "{title}-г {where}-д хадгаллаа",
   "templateSaveFailed": "Загварыг хадгалж чадсангүй: {message}",
   "templateEmpty": "Хадгалах зүйл одоогоор алга",
   "loadingPreview": "Урьдчилан харагдацыг ачаалж байна",

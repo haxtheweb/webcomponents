@@ -474,7 +474,6 @@
   "keepTemplateIn": "Lagre i",
   "saveTemplate": "Lagre mal",
   "savingTemplate": "Lagrer",
-  "templateSaved": "Lagret {title} i {where}",
   "templateSaveFailed": "Kunne ikke lagre malen: {message}",
   "templateEmpty": "Det er ingenting å lagre ennå",
   "loadingPreview": "Laster inn forhåndsvisning",

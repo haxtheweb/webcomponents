@@ -26,11 +26,6 @@ export class HAXCMSDarkmodeToggle extends I18NMixin(DarkmodeToggle) {
       const _mobx_val_0 = toJS(store.darkMode);
       Promise.resolve().then(() => {
         this.checked = _mobx_val_0;
-        if (globalThis.matchMedia("(prefers-color-scheme: dark)").matches) {
-          this.disabled = true;
-        } else {
-          this.disabled = false;
-        }
       });
     });
   }

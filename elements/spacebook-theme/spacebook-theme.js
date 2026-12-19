@@ -435,6 +435,12 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
           --site-modal-button-padding: 0.5rem;
           --site-modal-button-font-size: 0.875rem;
           --site-modal-button-color: var(--spacebook-theme-text-gray-300);
+          /* the search icon follows the page's light or dark scheme: left
+             to inherit, it stayed near-black on the dark page (WCAG 1.4.11) */
+          --site-modal-icon-color: light-dark(
+            var(--ddd-theme-default-coalyGray, #262626),
+            var(--ddd-theme-default-limestoneLight, #e4e5e7)
+          );
         }
 
         .search-button:hover {
@@ -484,6 +490,42 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
         }
         :host([dark-mode]) .reading-settings-btn {
           color: var(--spacebook-theme-text-gray-300);
+        }
+
+        /* the header floats over the reading page: with a reader's page
+           colour it takes that page's fill and ink, so its text never sits
+           on a page of the other lightness (haxtheweb/issues#3542 I2: Dark
+           no longer turns on the site's dark mode) */
+        :host([reading-page])
+          .site-header
+          :is(
+            .site-title-link,
+            .site-title,
+            .reading-settings-btn,
+            .mobile-menu-btn
+          ) {
+          color: var(--haxcms-reading-ink);
+        }
+        :host([reading-page]) .site-header .site-subtitle {
+          color: var(--haxcms-reading-muted-ink);
+        }
+        :host([reading-page]) .site-header .header-buttons {
+          background-color: var(--haxcms-reading-surface);
+        }
+        /* the header's own fill gives way to the page's in dark mode too */
+        :host([reading-page]) .site-header.haxcms-reading-chrome {
+          background-color: var(--haxcms-reading-bg);
+        }
+        /* the page title and previous / next sit on the reader's page:
+           they take its ink, not the site's light or dark greys */
+        :host([reading-page]) .main-content .article-header h1,
+        :host([reading-page]) .main-content .nav-link,
+        :host([reading-page]) .main-content .nav-title,
+        :host([reading-page]) .main-content .nav-link:hover .nav-title {
+          color: var(--haxcms-reading-ink);
+        }
+        :host([reading-page]) .main-content .nav-direction {
+          color: var(--haxcms-reading-link-ink);
         }
 
         /* Sidebar Navigation */
@@ -997,7 +1039,7 @@ export class SpacebookTheme extends HAXCMSReadingSettingsMixin(
         ></button>
 
         <!-- Fixed Header -->
-        <header class="site-header">
+        <header class="site-header haxcms-reading-chrome">
           <!-- skip link first, inside a landmark so nothing sits outside one -->
           <a class="skip-link" href="#main-content">${this.t.skipToContent}</a>
           <nav class="header-nav" aria-label="${this.t.main}">

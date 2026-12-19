@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Scartare le modifiche non salvate?",
   "thisPage": "Questa pagina",
-  "deletePageConfirmMessage": "\"{title}\" verrà rimossa dalla struttura, ma il suo contenuto resterà nel file system.",
-  "permanentlyDeleteThisPage": "Eliminare definitivamente questa pagina?",
   "enterTitleForDuplicatedPage": "Inserisci il titolo della pagina duplicata:",
   "titleCopy": "{title} (copia)",
   "importLabel": "Importa",

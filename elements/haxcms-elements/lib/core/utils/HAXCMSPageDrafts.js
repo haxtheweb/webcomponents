@@ -192,6 +192,24 @@ export function startPageDraft({ siteName, item, body, idleMs } = {}) {
 }
 
 /** Stop keeping the open page's draft (a copy already kept stays). */
+/**
+ * Whether the page being edited differs from what was saved, read from
+ * its content (editor-only attributes aside), or null when no page is
+ * being kept. The undo history can't answer this: opening a page records
+ * on it while the editor draws the content.
+ * @returns {boolean|null}
+ */
+export function pageDraftDiffers() {
+  if (!active) {
+    return null;
+  }
+  const content = active.body.innerHTML || "";
+  if (content.trim() === "") {
+    return false;
+  }
+  return comparablePageHTML(content) !== active.saved;
+}
+
 export function stopPageDraft() {
   if (!active) {
     return;
@@ -233,6 +251,21 @@ export function markPageDraftSaved(siteName, itemId) {
     active.saved = comparablePageHTML(active.body.innerHTML || "");
   }
   return clearUnsavedWork(key);
+}
+
+/**
+ * The person chose to throw away the open page's edits (Discard changes):
+ * stop copying it and drop the copy, so the discarded text is not offered
+ * again on the next visit.
+ */
+export async function discardPageDraft() {
+  if (!active) {
+    return false;
+  }
+  const { key } = active;
+  stopPageDraft();
+  await clearUnsavedWork(key);
+  return true;
 }
 
 /** The draft kept for a page, or null. */

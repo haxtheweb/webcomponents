@@ -474,7 +474,6 @@
   "keepTemplateIn": "Сактоо орду",
   "saveTemplate": "Шаблонду сактоо",
   "savingTemplate": "Сакталууда",
-  "templateSaved": "{title} {where} ичине сакталды",
   "templateSaveFailed": "Шаблонду сактоо мүмкүн болгон жок: {message}",
   "templateEmpty": "Азырынча сактай турган эч нерсе жок",
   "loadingPreview": "Алдын ала көрүү жүктөлүүдө",

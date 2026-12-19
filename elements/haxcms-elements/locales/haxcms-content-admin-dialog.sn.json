@@ -76,8 +76,6 @@
   "browseDocuments": "tsvaga",
   "cancel": "Kanzura",
   "deleteChoose": "Dzima…",
-  "deleteManyConfirm": "Dzima mapeji {count} akasarudzwa? Izvi hazvigoni kudzoserwa.",
-  "deleteOneConfirm": "Dzima “{title}”? Izvi hazvigoni kudzoserwa.",
   "deletedPages": "Mapeji {count} adzimwa.",
   "deleting": "Kudzima {done} pa{count}…",
   "description": "Tsananguro",

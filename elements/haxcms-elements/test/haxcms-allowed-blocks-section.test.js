@@ -390,3 +390,75 @@ describe("haxcms-allowed-blocks-ui rows and preview", () => {
     expect(el.shadowRoot.querySelector(".preview-panel")).to.equal(null);
   });
 });
+
+describe("haxcms-allowed-blocks-ui after a save (haxtheweb/issues#3542 E5)", () => {
+  it("turning a block off changes selected, never available", async () => {
+    const { HAXStore } = await import("@haxtheweb/hax-body/lib/hax-store.js");
+    const saved = {
+      gizmoList: HAXStore.gizmoList,
+      platformConfig: HAXStore.platformConfig,
+      appStoreLoaded: HAXStore.appStoreLoaded,
+    };
+    const gizmos = BLOCKS.filter((b) => b.tag !== "p").map((b) =>
+      Object.assign({}, b),
+    );
+    HAXStore.appStoreLoaded = true;
+    HAXStore.platformConfig = {};
+    HAXStore.gizmoList = gizmos;
+    const el = await fixture(
+      html`<haxcms-allowed-blocks-ui in-shell></haxcms-allowed-blocks-ui>`,
+    );
+    const note = () => el.shadowRoot.querySelector(".note").textContent;
+    try {
+      await waitUntil(
+        () => /3 selected \/ 3 available/.test(note()),
+        "every block on",
+      );
+      // the save applies in place: the editor's allowed list changes and,
+      // while blocks register again, one is briefly missing from its list
+      HAXStore.platformConfig = {
+        allowedBlocks: new Set(["video-player", "accent-card"]),
+      };
+      HAXStore.gizmoList = gizmos.filter((g) => g.tag !== "simple-cta");
+      await waitUntil(
+        () => /2 selected \/ 3 available/.test(note()),
+        "one off, all still available",
+      );
+    } finally {
+      HAXStore.gizmoList = saved.gizmoList;
+      HAXStore.platformConfig = saved.platformConfig;
+      HAXStore.appStoreLoaded = saved.appStoreLoaded;
+    }
+  });
+});
+
+// haxtheweb/issues#3546: System Settings > Blocks on the workbench has no
+// editor loaded, so every block was filed under Other
+describe("haxcms-allowed-blocks-ui with no editor loaded", () => {
+  it("files blocks known only by tag under their Blocks tray category", async () => {
+    const el = await fixture(
+      html`<haxcms-allowed-blocks-ui></haxcms-allowed-blocks-ui>`,
+    );
+    const blocks = el._blocksFromAutoloaderInventory({
+      "video-player": "@haxtheweb/video-player/video-player.js",
+      "multiple-choice": "@haxtheweb/multiple-choice/multiple-choice.js",
+      "not-a-shipped-block": "x.js",
+    });
+    await waitUntil(() => el.__blockCategories, "categories load");
+    const category = (tag) =>
+      el._blockCategory(blocks.find((b) => b.tag === tag));
+    expect(category("video-player")).to.equal("Media");
+    expect(category("multiple-choice")).to.equal("Instructional");
+    expect(category("not-a-shipped-block")).to.equal("Other");
+  });
+
+  it("keeps the category the editor gives when it has one", async () => {
+    const el = await fixture(
+      html`<haxcms-allowed-blocks-ui></haxcms-allowed-blocks-ui>`,
+    );
+    el.__blockCategories = { "video-player": "Media" };
+    expect(
+      el._blockCategory({ tag: "video-player", tags: ["Custom"], meta: {} }),
+    ).to.equal("Custom");
+  });
+});

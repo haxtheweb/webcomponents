@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Kasta osparade ändringar?",
   "thisPage": "Den här sidan",
-  "deletePageConfirmMessage": "\"{title}\" tas bort från strukturen men innehållet finns kvar i filsystemet.",
-  "permanentlyDeleteThisPage": "Radera den här sidan permanent?",
   "enterTitleForDuplicatedPage": "Ange titel för den duplicerade sidan:",
   "titleCopy": "{title} (kopia)",
   "importLabel": "Importera",

@@ -17,7 +17,9 @@
  *   - <name>/<name>.js -> tag fallback for packages without a manifest
  *
  * Output: elements-catalog.json at the repo root, consumed by
- * `hax wc --search <query>` in @haxtheweb/create.
+ * `hax wc --search <query>` in @haxtheweb/create, and
+ * elements/haxcms-elements/lib/hax-elements-categories.json (tag to Blocks
+ * tray category), read by the allowed blocks list.
  *
  * Node built-ins only. Run: node scripts/build-elements-catalog.mjs
  */
@@ -284,6 +286,24 @@ const catalog = {
   elements,
 };
 fs.writeFileSync(OUTPUT, JSON.stringify(catalog, null, 2) + "\n");
+
+// The category each authorable block is filed under in the editor's Blocks
+// tray (its first gizmo tag), shipped with haxcms-elements so a screen with
+// no editor on it (System Settings > Blocks on the workbench) can group
+// blocks the way the tray does (haxtheweb/issues#3546).
+const CATEGORIES_OUTPUT = path.join(
+  ELEMENTS,
+  "haxcms-elements",
+  "lib",
+  "hax-elements-categories.json",
+);
+const categories = {};
+elements
+  .filter((e) => e.haxCapable && Array.isArray(e.tags) && e.tags.length > 0)
+  .forEach((e) => {
+    categories[e.tag] = e.tags[0];
+  });
+fs.writeFileSync(CATEGORIES_OUTPUT, JSON.stringify(categories, null, 2) + "\n");
 const registryTotal = Object.keys(registryTitles).length;
 const haxCapable = elements.filter((e) => e.haxCapable).length;
 console.log(

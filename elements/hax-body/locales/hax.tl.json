@@ -474,7 +474,6 @@
   "keepTemplateIn": "Itago sa",
   "saveTemplate": "I-save ang template",
   "savingTemplate": "Sine-save",
-  "templateSaved": "Na-save ang {title} sa {where}",
   "templateSaveFailed": "Hindi ma-save ang template: {message}",
   "templateEmpty": "Wala pang mase-save",
   "loadingPreview": "Nilo-load ang preview",

@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Yoʻq",
   "bySection": "Boʻlimlar boʻyicha",
-  "bySectionHint": "site.json dagi yuqori darajali papkalar",
   "sectionsCaption": "Har bir boʻlimdagi soʻzlar, xatboshilar va sarlavhalar",
   "section": "Boʻlim",
   "words": "Soʻzlar",

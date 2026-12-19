@@ -172,7 +172,7 @@ describe("insights-freshness", () => {
     const el = await render(r);
     const root = el.shadowRoot;
     expect(root.textContent).to.contain("No pages look tied to one term");
-    expect(root.textContent).to.contain("No dated events");
+    expect(root.textContent).to.contain("No dated changes");
     expect(root.querySelectorAll("table.bulk tbody tr").length).to.equal(1);
     expect(root.querySelectorAll("table.pages tbody tr").length).to.equal(50);
     const more = root.querySelector(".show-all");

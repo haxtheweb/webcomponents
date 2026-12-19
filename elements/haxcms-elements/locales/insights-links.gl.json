@@ -27,7 +27,6 @@
   "brokenOutside": "Ligazóns externas rotas",
   "comingSoon": "Proximamente",
   "findings": "Resultados das ligazóns",
-  "findingsHint": "A partir das ligazóns no HTML das páxinas e dos enderezos das páxinas en site.json",
   "filterFindings": "Filtrar resultados",
   "all": "Todo",
   "errors": "Erros",

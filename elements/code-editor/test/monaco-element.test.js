@@ -1,13 +1,16 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
-import { MonacoElement } from "../lib/monaco-element/monaco-element.js";
+import {
+  MonacoElement,
+  safeMonacoLibPath,
+} from "../lib/monaco-element/monaco-element.js";
 
 const aTimeout = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// a lib-path that stays a valid data: URL once /loader.js is appended; its
-// payload evaluates as a no-op script so the loader script loads (firing
-// onload) without any network request. The monaco assets themselves are
-// never fetched in this suite.
-const DATA_LIB_PATH = "data:application/javascript,0//";
+// a same-origin lib-path whose loader.js is a no-op stub, so the loader
+// script loads (firing onload) without the real library. The monaco assets
+// themselves are never fetched in this suite. (A data: lib-path used to be
+// used here; the library may only load over http(s) from allowed origins.)
+const DATA_LIB_PATH = new URL("./fixtures/stub-vs", import.meta.url).href;
 
 // a lib-path that is guaranteed to 404 on the local test server, so the
 // loader script never loads and no bootstrap script or style is inserted
@@ -33,6 +36,81 @@ const bootstrapReady = async (el) => {
 };
 
 describe("monaco-element", () => {
+  describe("security", () => {
+    afterEach(() => {
+      delete globalThis.__monacoLibRan;
+      delete globalThis.__monacoRefRan;
+    });
+
+    it("never loads its library from a data: URL", async () => {
+      const el = await fixture(
+        html`<monaco-element
+          lib-path="data:application/javascript,parent.__monacoLibRan=1//"
+        ></monaco-element>`,
+      );
+      await iframeReady(el);
+      await waitUntil(() => el.__init, "the frame was set up");
+      expect(el.document.querySelectorAll("script").length).to.equal(0);
+      expect(globalThis.__monacoLibRan).to.equal(undefined);
+    });
+
+    it("refuses library paths on hosts it does not trust", () => {
+      expect(safeMonacoLibPath("https://evil.example/vs")).to.equal("");
+      expect(safeMonacoLibPath("javascript:alert(1)")).to.equal("");
+      expect(safeMonacoLibPath("blob:https://x/y")).to.equal("");
+      expect(safeMonacoLibPath("node_modules/monaco-editor/min/vs/")).to.equal(
+        new URL("node_modules/monaco-editor/min/vs", globalThis.location.href)
+          .href,
+      );
+      expect(
+        safeMonacoLibPath("https://cdn.hax.cloud/cdn/build/es6/node_modules/x"),
+      ).to.equal("https://cdn.hax.cloud/cdn/build/es6/node_modules/x");
+    });
+
+    it("keeps attribute values as data in the bootstrap script", async () => {
+      const el = await fixture(
+        html`<monaco-element
+          lib-path=${DATA_LIB_PATH}
+          editor-reference='x");parent.__monacoRefRan=1;("'
+          language="x' + (parent.__monacoRefRan = 1) + '"
+        ></monaco-element>`,
+      );
+      await bootstrapReady(el);
+      const bootstrap = el.document.querySelectorAll("script")[1].text;
+      expect(bootstrap).to.contain(
+        `new MonacoEditor(${JSON.stringify(el.editorReference)})`,
+      );
+      expect(globalThis.__monacoRefRan).to.equal(undefined);
+    });
+
+    it("ignores messages that do not come from its own frame", async () => {
+      const el = await fixture(
+        html`<monaco-element lib-path=${DATA_LIB_PATH}></monaco-element>`,
+      );
+      await iframeReady(el);
+      let changed = 0;
+      el.addEventListener("value-changed", () => changed++);
+      el.handleMessage({
+        source: globalThis,
+        data: {
+          event: "valueChanged",
+          payload: "spoofed",
+          editorReference: el.editorReference,
+        },
+      });
+      expect(changed).to.equal(0);
+      el.handleMessage({
+        source: el.iframe.contentWindow,
+        data: {
+          event: "valueChanged",
+          payload: "real",
+          editorReference: el.editorReference,
+        },
+      });
+      expect(changed).to.equal(1);
+    });
+  });
+
   it("registers the monaco-element custom element", () => {
     expect(globalThis.customElements.get("monaco-element")).to.exist;
   });
@@ -95,8 +173,9 @@ describe("monaco-element", () => {
         true,
       );
       const loader = el.document.querySelector("script");
+      // the library path resolves to an absolute address on this origin
       expect(loader.getAttribute("src")).to.equal(
-        "missing-monaco-lib/loader.js",
+        new URL("missing-monaco-lib/loader.js", globalThis.location.href).href,
       );
       // the loader script 404s on the local test server so onload never
       // fires; no bootstrap script or style is inserted yet
@@ -134,7 +213,7 @@ describe("monaco-element", () => {
       );
       await bootstrapReady(el);
       const bootstrap = el.document.querySelectorAll("script")[1].text;
-      expect(bootstrap).to.contain("language: 'html'");
+      expect(bootstrap).to.contain('language: "html"');
       expect(bootstrap).to.contain("lineNumbers: 'false',");
       expect(bootstrap).to.contain("fontSize: 24");
       expect(bootstrap).to.contain("wordWrap: true");
@@ -171,11 +250,15 @@ describe("monaco-element", () => {
   describe("message handling", () => {
     it("ignores messages from other editor references", () => {
       const el = globalThis.document.createElement("monaco-element");
+      // messages only count when they come from the element's own frame
+      const frame = {};
+      el.iframe = { contentWindow: frame };
       let fired = false;
       el.addEventListener("value-changed", () => {
         fired = true;
       });
       el.handleMessage({
+        source: el.iframe.contentWindow,
         data: {
           event: "valueChanged",
           payload: "x",
@@ -187,11 +270,15 @@ describe("monaco-element", () => {
 
     it("parses string payloads and dispatches value-changed", () => {
       const el = globalThis.document.createElement("monaco-element");
+      // messages only count when they come from the element's own frame
+      const frame = {};
+      el.iframe = { contentWindow: frame };
       let detail = null;
       el.addEventListener("value-changed", (e) => {
         detail = e.detail;
       });
       el.handleMessage({
+        source: el.iframe.contentWindow,
         data: JSON.stringify({
           event: "valueChanged",
           payload: "abc",
@@ -203,13 +290,16 @@ describe("monaco-element", () => {
 
     it("warns and bails on messages that are invalid JSON strings", () => {
       const el = globalThis.document.createElement("monaco-element");
+      // messages only count when they come from the element's own frame
+      const frame = {};
+      el.iframe = { contentWindow: frame };
       const origWarn = console.warn;
       let warned = false;
       console.warn = () => {
         warned = true;
       };
       try {
-        el.handleMessage({ data: "not json at all" });
+        el.handleMessage({ source: frame, data: "not json at all" });
         expect(warned).to.equal(true);
       } finally {
         console.warn = origWarn;
@@ -218,7 +308,7 @@ describe("monaco-element", () => {
 
     it("dispatches code-editor-focus and code-editor-blur events", async () => {
       const el = await fixture(html`<monaco-element></monaco-element>`);
-      await aTimeout(20);
+      await iframeReady(el);
       let focused = false;
       let blurred = false;
       el.addEventListener("code-editor-focus", () => {
@@ -228,10 +318,12 @@ describe("monaco-element", () => {
         blurred = true;
       });
       el.handleMessage({
+        source: el.iframe.contentWindow,
         data: { event: "focus", editorReference: el.editorReference },
       });
       expect(focused).to.equal(true);
       el.handleMessage({
+        source: el.iframe.contentWindow,
         data: { event: "blur", editorReference: el.editorReference },
       });
       expect(blurred).to.equal(true);
@@ -259,6 +351,7 @@ describe("monaco-element", () => {
         got = e;
       });
       el.handleMessage({
+        source: el.iframe.contentWindow,
         data: { event: "ready", editorReference: el.editorReference },
       });
       await aTimeout(30);

@@ -279,6 +279,24 @@ describe("saved templates", () => {
       expect(saved.content).to.not.include("page-break");
     });
 
+    // haxtheweb/issues#3542 D17: at the tray's width the label wrapped
+    it("keeps the Template name label on one line in a narrow tray", async () => {
+      HAXStore.registerTemplateProvider(fakeProvider(["user", "site"]));
+      el.style.display = "block";
+      el.style.width = "300px";
+      await el.openSaveTemplate("page");
+      await el.updateComplete;
+      const field = el.shadowRoot.querySelector("#templatename");
+      await field.updateComplete;
+      const label = field.shadowRoot.querySelector("label");
+      const lineHeight = parseFloat(getComputedStyle(label).lineHeight);
+      expect(label.getBoundingClientRect().height).to.be.below(
+        lineHeight * 1.5,
+      );
+      const input = field.shadowRoot.querySelector("input");
+      expect(input.getBoundingClientRect().width).to.be.above(100);
+    });
+
     it("offers Include the files it uses only where the backend keeps them, checked", async () => {
       HAXStore.registerTemplateProvider(fakeProvider(["site"]));
       await el.openSaveTemplate("page");
@@ -311,7 +329,9 @@ describe("saved templates", () => {
         "site",
         provider.records[0].id,
       ]);
-      expect(el.status).to.equal("Saved With a cat to This site with 1 files");
+      expect(el.status).to.equal(
+        'Template "With a cat" saved with 1 file (This site)',
+      );
     });
 
     it("unchecked: saves without copying files", async () => {
@@ -338,7 +358,7 @@ describe("saved templates", () => {
       expect(provider.records.length).to.equal(1);
       expect(el.__templateForm).to.equal(null);
       expect(el.status).to.equal(
-        "Saved Too many to This site, but not its files: A template carries at most 50 files",
+        'Template "Too many" saved (This site), but not its files: A template carries at most 50 files',
       );
     });
 
@@ -357,7 +377,9 @@ describe("saved templates", () => {
       el._setTemplateForm("target", "site|t-old");
       await el._saveTemplateSubmit(new Event("submit", { cancelable: true }));
       expect(provider.calls.map((c) => c[0])).to.include("carryFiles");
-      expect(el.status).to.equal("Saved Outcomes to This site with 1 files");
+      expect(el.status).to.equal(
+        'Template "Outcomes" saved with 1 file (This site)',
+      );
     });
 
     it("puts the checked blocks into a saved template, keeping its name", async () => {

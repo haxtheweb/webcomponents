@@ -2,13 +2,21 @@
   navigation: auto;
 }
 
+/* smooth in-page scrolling only for people who have not asked for less
+   motion, as DDD does; with it, Tab and skip links jump straight to their
+   target (haxtheweb/issues#3542 A11Y-14) */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
 :root {
   -webkit-font-smoothing: antialiased;
   -webkit-overflow-scrolling: touch;
   -webkit-tap-highlight-color: rgba(0,0,0,0);
   -webkit-text-size-adjust: none;
   -webkit-touch-callout: none;
-  scroll-behavior: smooth;
   --haxcms-system-bg: var(--simple-colors-default-theme-blue-grey-7, #37474f);
   --haxcms-system-action-color: var(--simple-colors-default-theme-light-blue-7, #007ffc);
   --haxcms-system-danger-color: var(--simple-colors-default-theme-red-7, #FF7777);

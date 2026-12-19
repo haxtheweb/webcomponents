@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Ninguna",
   "bySection": "Por sección",
-  "bySectionHint": "Carpetas de nivel superior en site.json",
   "sectionsCaption": "Palabras, párrafos y encabezados por sección",
   "section": "Sección",
   "words": "Palabras",

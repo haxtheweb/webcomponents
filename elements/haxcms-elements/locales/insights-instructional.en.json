@@ -61,5 +61,6 @@
   "thresholds": "Thresholds",
   "thresholdsTitle": "Thresholds are fixed for now.",
   "thresholdsInUse": "A wall of text has more than {perHeading} paragraphs per heading; a long page has {longPage} or more paragraphs; a thin page has under {thinWords} words.",
-  "thresholdsBody": "They will be adjustable per site."
+  "thresholdsBody": "They will be adjustable per site.",
+  "noWeeks": "No sections are named as weeks."
 }

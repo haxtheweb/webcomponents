@@ -214,10 +214,25 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
         .none {
           margin: var(--ddd-spacing-2, 8px) 0;
         }
+        .search .search-icon {
+          --simple-icon-width: var(--ddd-icon-3xs);
+          --simple-icon-height: var(--ddd-icon-3xs);
+          margin-inline-start: var(--ddd-spacing-2);
+          color: var(--hax-ui-text-muted);
+          flex: 0 0 auto;
+        }
         .search {
           display: block;
           max-width: 480px;
           margin: 0 0 var(--ddd-spacing-2, 8px);
+        }
+        /* like the other admin searches: icon, then the field, its label
+           as the placeholder (the input keeps it as its name) */
+        .search::part(label) {
+          display: none;
+        }
+        .search::part(field-main-inner) {
+          flex: 1 1 auto;
         }
         .search-status {
           margin: 0 0 var(--ddd-spacing-4, 16px);
@@ -374,7 +389,13 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
       });
     };
     walk(globalThis.document, 0);
-    return names.size > 0 ? names : null;
+    // a theme on screen that draws none of them draws none: "Add on the
+    // page" would close settings onto nothing (haxtheweb/issues#3542 A14).
+    // With no theme to look at (a test page, the dashboard) it is not known.
+    if (names.size === 0 && !store.themeElement) {
+      return null;
+    }
+    return names;
   }
 
   _label(name) {
@@ -710,10 +731,17 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
         class="hax-ui-simple-field search"
         type="search"
         label="${this.t.searchRegions}"
+        placeholder="${this.t.searchRegions}"
         autocomplete="off"
         .value="${this._search}"
         @value-changed="${(e) =>
           this._onSearch(e.detail ? e.detail.value : "")}"
+        ><simple-icon-lite
+          slot="prefix"
+          class="search-icon"
+          icon="${HaxUiAdminIcons.search}"
+          aria-hidden="true"
+        ></simple-icon-lite
       ></simple-fields-field>
       <p class="hax-ui-note search-status" role="status">${status}</p>`;
   }

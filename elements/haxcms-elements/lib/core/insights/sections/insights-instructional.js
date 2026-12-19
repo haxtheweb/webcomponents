@@ -77,6 +77,7 @@ class InsightsInstructional extends I18NMixin(LitElement) {
       none: "none",
       weeksList: "Weeks without practice",
       everyWeek: "Every week has at least one practice page.",
+      noWeeks: "No sections are named as weeks.",
       bloom: "Objective verbs",
       bloomHint: "{n} objectives matched to Bloom's verbs",
       bloomHintOne: "1 objective matched to Bloom's verbs",
@@ -330,7 +331,13 @@ class InsightsInstructional extends I18NMixin(LitElement) {
       ${this._kpi(
         this.t.weeksNoPractice,
         k.weeksWithoutPractice,
-        weeks.length ? weeks.join(", ") : this.t.allWeeksNote,
+        weeks.length
+          ? weeks.join(", ")
+          : // a site with no weeks has nothing to say about practice per
+            // week (haxtheweb/issues#3542 G4)
+            ins.weekCount === 0
+            ? this.t.noWeeks
+            : this.t.allWeeksNote,
         k.weeksWithoutPractice ? "warning" : "",
       )}
       ${this._kpi(
@@ -488,7 +495,9 @@ class InsightsInstructional extends I18NMixin(LitElement) {
                     </li>`,
                 )}
               </ul>`
-            : html`<div class="hax-ui-empty empty">${this.t.everyWeek}</div>`
+            : html`<div class="hax-ui-empty empty">
+                ${ins.weekCount === 0 ? this.t.noWeeks : this.t.everyWeek}
+              </div>`
         }
       </div>
     </section>`;

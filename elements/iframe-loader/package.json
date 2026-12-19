@@ -11,7 +11,7 @@
       "js": "src/iframe-loader.js"
     }
   },
-  "version": "26.12.0",
+  "version": "26.12.1",
   "description": "Adds a loading indicator for iframes.",
   "repository": {
     "type": "git",
@@ -36,8 +36,8 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/hax-consent-gate": "^26.12.0",
-    "@haxtheweb/utils": "^26.12.0",
+    "@haxtheweb/hax-consent-gate": "^26.12.1",
+    "@haxtheweb/utils": "^26.12.1",
     "lit": "3.3.3"
   },
   "devDependencies": {
@@ -57,5 +57,5 @@
     "haxtheweb",
     "lit"
   ],
-  "gitHead": "245e0cd5ba8ffa15c755a58abc4f60f74a2f876c"
+  "gitHead": "dcc184cbd8609277bda9e0881723a0b9b53bccfe"
 }

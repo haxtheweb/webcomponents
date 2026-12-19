@@ -76,8 +76,6 @@
   "browseDocuments": "ڳوليو",
   "cancel": "منسوخ ڪريو",
   "deleteChoose": "ڊليٽ ڪريو…",
-  "deleteManyConfirm": "{count} چونڊيل صفحا ڊليٽ ڪجن؟ هي واپس نٿو ٿي سگهي.",
-  "deleteOneConfirm": "“{title}” ڊليٽ ڪجي؟ هي واپس نٿو ٿي سگهي.",
   "deletedPages": "{count} صفحا ڊليٽ ڪيا ويا.",
   "deleting": "{count} مان {done} ڊليٽ ٿي رهيا آهن…",
   "description": "وضاحت",

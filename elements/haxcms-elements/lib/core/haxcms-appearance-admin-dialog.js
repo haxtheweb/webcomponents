@@ -6,13 +6,14 @@ import { resolveThemeThumbnail } from "./utils/haxcms-admin-helpers.js";
 import { HaxcmsAdminSectionMixin } from "./admin/HaxcmsAdminSectionMixin.js";
 import { html, css, nothing } from "lit";
 import { live } from "lit/directives/live.js";
-import { toJS } from "mobx";
+import { toJS, reaction } from "mobx";
 import {
   HaxUiAdminTokens,
   HaxUiAdminPrimitives,
   HaxUiAdminControls,
   HaxUiAdminIcons,
 } from "@haxtheweb/hax-body/lib/hax-ui-styles.js";
+import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { SimpleColorsSharedStylesGlobal } from "@haxtheweb/simple-colors-shared-styles/simple-colors-shared-styles.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -105,8 +106,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     this.t = {
       ...this.t,
       palette: "Palette",
-      paletteDescription:
-        "DDD palette applied at theme scope for color-token cascading",
+      paletteColorsDescription: "The colors the whole theme uses",
       theme: "Theme",
       themeGroupDescription: "Choose the active theme for your site.",
       themeFieldDescription: "Design and presentation layer for your site",
@@ -158,6 +158,24 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     super.connectedCallback();
     this.refreshFromManifest();
     this.__themesRegistryRequest = this._loadThemeRegistry();
+    // the manifest is what "saved" means here: when a save (from this
+    // section or anywhere else) changes the site's theme details, read
+    // them again so Active and the unsaved marks follow it
+    if (!this.__themeReaction) {
+      this.__themeReaction = reaction(
+        () => {
+          const manifest = toJS(store.manifest);
+          return JSON.stringify(
+            manifest && manifest.metadata && manifest.metadata.theme
+              ? manifest.metadata.theme
+              : null,
+          );
+        },
+        () => {
+          this._refreshKeepingStaged();
+        },
+      );
+    }
   }
 
   /**
@@ -177,6 +195,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       ...HaxUiAdminTokens,
       ...HaxUiAdminPrimitives,
       ...HaxUiAdminControls,
+      ...HaxUiAdminSidePanelFields,
       css`
         :host {
           display: block;
@@ -308,15 +327,24 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           line-height: 1.35;
           color: var(--hax-ui-text-muted);
         }
-        /* one row per field: changed marker, then simple-fields with its
-           own label (left) and control (right) */
+        /* one row per field: changed marker, then simple-fields drawn like
+           the editor tray's Configure form (label left, control right);
+           haxtheweb/issues#3542 E4 */
         .fr {
           display: grid;
-          grid-template-columns: 8px minmax(0, 1fr);
+          grid-template-columns: 8px minmax(0, 720px);
           gap: var(--hax-ui-gap-md);
           align-items: start;
-          padding: var(--hax-ui-gap-lg) var(--hax-ui-gap-md);
-          border-bottom: 1px solid var(--hax-ui-line);
+          padding: var(--hax-ui-gap-sm, 4px) var(--hax-ui-gap-md);
+        }
+        .fr simple-fields.hax-ui-side-panel {
+          --hax-ui-field-label-width-compact: 240px;
+        }
+        /* the theme browser is a gallery, not a form field: it takes the
+           width the panel has, so its cards fill the row instead of three
+           columns beside an empty third */
+        .fr[data-field="manifest-metadata-theme-element"] {
+          grid-template-columns: 8px minmax(0, 1fr);
         }
         .dot {
           display: block;
@@ -461,10 +489,11 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           --haxcms-theme-picker-preview-height: 88px;
           font-family: var(--hax-ui-admin-font-family);
         }
-        /* the theme browser fills the open Theme group, with its facets
-           and cards scrolling inside it */
+        /* the theme browser takes its own height and the section scrolls:
+           one scrollbar, not scrolling facets and cards inside a scrolling
+           section (haxtheweb/issues#3542 E6) */
         haxcms-theme-browser {
-          --haxcms-theme-browser-height: min(70vh, 720px);
+          --haxcms-theme-browser-height: auto;
         }
         /* status lines are the shared .hax-ui-message (danger tone for
            errors); only the spacing is local */
@@ -531,8 +560,12 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
             overflow: visible;
           }
           .fr {
+            grid-template-columns: 8px minmax(0, 1fr);
             padding-left: 0;
             padding-right: 0;
+          }
+          .fr simple-fields.hax-ui-side-panel {
+            --hax-ui-field-label-width-compact: var(--ddd-spacing-28, 112px);
           }
           .actions {
             padding-bottom: calc(
@@ -683,6 +716,16 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     );
     // rebuild with the registry's theme names and palettes, keeping any
     // edits staged while it loaded
+    this._refreshKeepingStaged();
+  }
+
+  /**
+   * Read the manifest again and put back any edit that is still unsaved.
+   * After a save the manifest holds what was staged, so nothing is left
+   * staged: the Active flag moves to the saved theme and the section reads
+   * as saved.
+   */
+  _refreshKeepingStaged() {
     const staged = {};
     if (this.groups.length > 0) {
       Object.keys(this.values).forEach((key) => {
@@ -933,9 +976,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       return;
     }
     this._applyThemeSettingsForm(null);
-    const form = themeElement
-      ? await loadThemeSettingsForm(themeElement)
-      : null;
+    const form =
+      themeElement && (await this._themeDeclaresSettings(themeElement))
+        ? await loadThemeSettingsForm(themeElement)
+        : null;
     // a newer pick or a closed dialog wins
     if (request !== this.__themeSettingsRequest || !this.isConnected) {
       return;
@@ -945,6 +989,41 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     }
     this.__themeSettingsForm = form;
     this._applyThemeSettingsForm(form);
+  }
+
+  /**
+   * Whether a theme has a settings form to ask the site for. A theme in the
+   * shipped themes.json has one only when its entry names a settings file;
+   * a site's own theme (site.json metadata.theme) only when it does. A
+   * theme neither knows (a plugin's) is asked, and the answer is kept.
+   * Themes without settings are then never asked, on any load
+   * (haxtheweb/issues#3542 E6).
+   */
+  async _themeDeclaresSettings(themeElement) {
+    const listed =
+      this.__themesRegistry && typeof this.__themesRegistry === "object"
+        ? this.__themesRegistry[themeElement]
+        : null;
+    if (
+      listed &&
+      typeof listed === "object" &&
+      Object.prototype.hasOwnProperty.call(listed, "settings")
+    ) {
+      return !!listed.settings;
+    }
+    const manifest = toJS(store.manifest);
+    const own =
+      manifest && manifest.metadata && manifest.metadata.theme
+        ? manifest.metadata.theme
+        : null;
+    if (own && own.element === themeElement && own.settings) {
+      return true;
+    }
+    const shipped = await loadShippedThemes();
+    if (shipped && shipped[themeElement]) {
+      return !!shipped[themeElement].settings;
+    }
+    return true;
   }
 
   /** put a theme's settings form (or none) into the groups and values */
@@ -1085,7 +1164,7 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
     const paletteField = {
       property: "manifest-metadata-theme-variables-palette",
       title: this.t.palette,
-      description: this.t.paletteDescription,
+      description: this.t.paletteColorsDescription,
       inputMethod: "hax-palette-picker",
       required: false,
     };
@@ -1276,6 +1355,10 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
       this._previewDesignSystem(
         this.__baseline["manifest-metadata-theme-designSystem"],
       );
+    }
+    if (this.__themeReaction) {
+      this.__themeReaction();
+      this.__themeReaction = null;
     }
     super.disconnectedCallback();
   }
@@ -1743,6 +1826,8 @@ class HAXCMSAppearanceAdminDialog extends HaxcmsAdminSectionMixin(
           : field.property === "manifest-metadata-theme-designSystem"
             ? this._renderDesignSystemField(field)
             : html`<simple-fields
+                class="hax-ui-side-panel"
+                .disableAutofocus="${true}"
                 data-group="${group.key}"
                 .fields="${this._fieldList(field)}"
                 .value="${this._fieldValue(field)}"

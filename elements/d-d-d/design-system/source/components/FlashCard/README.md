@@ -2,7 +2,7 @@
 
 Practice concepts with front-and-back flash cards.
 
-- Package `@haxtheweb/flash-card` 26.12.0
+- Package `@haxtheweb/flash-card` 26.12.1
 - HAX block "Flash card" (Instructional, self check, flash card, quiz, educational)
 
 ## Usage

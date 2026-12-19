@@ -27,7 +27,6 @@
   "brokenOutside": "Lidhje të jashtme të prishura",
   "comingSoon": "Së shpejti",
   "findings": "Gjetjet për lidhjet",
-  "findingsHint": "Nga lidhjet në HTML-në e faqeve dhe adresat e faqeve në site.json",
   "filterFindings": "Filtro gjetjet",
   "all": "Të gjitha",
   "errors": "Gabime",

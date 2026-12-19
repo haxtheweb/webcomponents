@@ -210,6 +210,61 @@
             },
             {
               "kind": "method",
+              "name": "_barRoomSheet",
+              "description": "Room for the block bar (haxtheweb/issues#3542 D3). The bar sits just\nabove the active block; where the gap above that block is smaller than\nthe bar it used to cover the text of the block before it. While a block\nis active the missing room is added above it, and the page scrolls by\nthe same amount in the same frame, so the block being clicked or typed\nin stays exactly where it was on screen; when it stops being active the\nroom goes the same way. The room is a rule in a stylesheet the editor\nadopts into the page (never a style or attribute on the content), so\nnothing of it is saved, and it only applies in edit mode."
+            },
+            {
+              "kind": "method",
+              "name": "_barRoomSelector",
+              "parameters": [
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "a selector that names `node` by its place under this hax-body"
+            },
+            {
+              "kind": "method",
+              "name": "_barRoomScroller",
+              "parameters": [
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "what scrolls the page `node` is on"
+            },
+            {
+              "kind": "method",
+              "name": "_barRoomNeeded",
+              "parameters": [
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "how much room `node` (laid out without any room of ours) is short of\nabove it for the bar to clear the text of the block before it"
+            },
+            {
+              "kind": "method",
+              "name": "_reserveBarRoom",
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "default": "this.activeNode"
+                },
+                {
+                  "name": "anchorTop",
+                  "default": "null"
+                }
+              ],
+              "description": "add, change or remove the room above the active block; `anchor` is the\nblock that must not move on screen (the one just clicked or reached)"
+            },
+            {
+              "kind": "method",
+              "name": "_clearBarRoom",
+              "description": "take the room away without moving anything back (leaving edit mode)"
+            },
+            {
+              "kind": "method",
               "name": "_motionBox",
               "parameters": [
                 {
@@ -1403,6 +1458,33 @@
                   "name": "haxRay"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "__slotAccepts",
+              "parameters": [
+                {
+                  "name": "container",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "tag",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "slotName",
+                  "default": "\"\"",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Whether a container's slot takes a block of this tag: its HAX schema can\nname the only tags a slot holds (allowedSlotWrappers, e.g. an image\ngallery's media-image / img). A slot that names none takes anything."
             },
             {
               "kind": "method",
@@ -5630,9 +5712,13 @@
                 },
                 {
                   "name": "labels"
+                },
+                {
+                  "name": "kind",
+                  "default": "\"image\""
                 }
               ],
-              "description": "Open beside `target` for `files` ([{ source, name }]) and resolve with\nthe choice. Opening again while open cancels the earlier question."
+              "description": "Open beside `target` for `files` ([{ source, name, type? }]) and resolve\nwith the choice. `kind` \"media\" asks about audio/video dropped on a\nplayer: the labels say so, and the third choice makes a playlist (it\nstill resolves \"gallery\", the collection choice). Opening again while open cancels the earlier question."
             },
             {
               "kind": "method",
@@ -5689,6 +5775,18 @@
             },
             {
               "kind": "field",
+              "name": "kind",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "\"image\" (an image dropped on an image) or \"media\" (audio/video on a player)",
+              "default": "\"image\"",
+              "attribute": "kind",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "__target",
               "type": {
                 "text": "null"
@@ -5740,6 +5838,15 @@
               },
               "default": "false",
               "fieldName": "open"
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "string"
+              },
+              "description": "\"image\" (an image dropped on an image) or \"media\" (audio/video on a player)",
+              "default": "\"image\"",
+              "fieldName": "kind"
             }
           ],
           "superclass": {
@@ -6408,6 +6515,147 @@
             },
             {
               "kind": "method",
+              "name": "_templateRow",
+              "parameters": [
+                {
+                  "name": "selected"
+                }
+              ],
+              "description": "The Save as template row: a button when a template provider is\nregistered, or the form once it is open"
+            },
+            {
+              "kind": "method",
+              "name": "_templateNodes",
+              "parameters": [
+                {
+                  "name": "selected"
+                }
+              ],
+              "description": "The blocks a template saves, in page order: a checked container brings\neverything inside it as laid out, so blocks inside a checked container\naren't saved a second time; list items only come with their list, and\nPage details never comes along"
+            },
+            {
+              "kind": "method",
+              "name": "openSaveTemplate",
+              "parameters": [
+                {
+                  "name": "templateType",
+                  "default": "\"area\"",
+                  "description": "\"area\" or \"page\"",
+                  "type": {
+                    "text": "String"
+                  }
+                }
+              ],
+              "description": "Open the Save as template form. \"area\" saves the checked blocks, \"page\"\nthe whole page. Public so the CMS can open it (page actions, Merlin)."
+            },
+            {
+              "kind": "method",
+              "name": "closeSaveTemplate"
+            },
+            {
+              "kind": "method",
+              "name": "_setTemplateForm",
+              "parameters": [
+                {
+                  "name": "key"
+                },
+                {
+                  "name": "value"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_setTemplateIncludeFiles",
+              "parameters": [
+                {
+                  "name": "value"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_templateFormKey",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_templateContent",
+              "parameters": [
+                {
+                  "name": "templateType"
+                }
+              ],
+              "description": "The HTML a template keeps: the checked blocks, or every block of the\npage but Page details"
+            },
+            {
+              "kind": "method",
+              "name": "_templateTarget",
+              "parameters": [
+                {
+                  "name": "form"
+                }
+              ],
+              "description": "The saved template this form replaces the blocks of, or null"
+            },
+            {
+              "kind": "method",
+              "name": "_saveTemplateSubmit",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_scopeLabel",
+              "parameters": [
+                {
+                  "name": "form"
+                },
+                {
+                  "name": "scope"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_carryTemplateFiles",
+              "parameters": [
+                {
+                  "name": "form"
+                },
+                {
+                  "name": "scope"
+                },
+                {
+                  "name": "id"
+                },
+                {
+                  "name": "title"
+                },
+                {
+                  "name": "where"
+                }
+              ],
+              "description": "Copy the files a saved template uses next to it, when asked and the\nbackend keeps them (haxtheweb/issues#3499). The template is kept either\nway; one that couldn't take its files says so."
+            },
+            {
+              "kind": "method",
+              "name": "_setTemplateBusy",
+              "parameters": [
+                {
+                  "name": "busy"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "clearSelection"
             },
             {
@@ -6794,6 +7042,14 @@
             },
             {
               "kind": "field",
+              "name": "__templateForm",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "__mapMutationObserver",
               "type": {
                 "text": "null"
@@ -6822,7 +7078,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ pageOutline: \"Page outline\", selectAll: \"Select all\", select: \"Select\", blockCount: \"{count} blocks\", blockCountOne: \"1 block\", selectedCount: \"{count} selected\", lockSelected: \"Lock selected\", unlockSelected: \"Unlock selected\", deleteSelected: \"Delete selected\", clearSelection: \"Clear selection\", lockedSkipsOne: \"1 locked: Delete skips it\", lockedSkips: \"{count} locked: Delete skips them\", lockUnlock: \"Lock / Unlock\", delete: \"Delete\", confirmDelete: \"Confirm delete\", confirmHint: \"Click again to remove, Escape to keep\", armedClick: \"Remove {what}? Click Confirm delete, or Escape to keep it\", armedKey: \"Remove {what}? Press Delete again, or Escape to keep it\", dragToReorder: \"Drag to reorder\", column: \"Column\", andOne: \"{name} and 1 block\", andMore: \"{name} and {count} blocks\", moveAbove: \"Move {what} above {target}\", moveBelow: \"Move {what} below {target}\", moveInto: \"Move {what} into {target}\", moveToEnd: \"Move {what} to the end of the page\", moved: \"Moved {what}\", deleted: \"Deleted {count} blocks\", deletedOne: \"Deleted 1 block\", noDropLocked: \"{target} is locked\", noDropSlot: \"{target} does not take {what}\", noDropSelf: \"A block cannot go inside itself\", noDropPage: \"Page details stays first\", noDropItem: \"List items move only within lists\", noDropBlock: \"{target} takes only list items\", deletedItem: \"Deleted 1 item\", deletedItems: \"Deleted {count} items\", cannotMove: \"{what} cannot move that way\", keyboardShortcuts: \"Keyboard shortcuts\", keyFocus: \"Move between rows\", keySelect: \"Check or uncheck\", keyRange: \"Check a range\", keySelectAll: \"Check all blocks\", keyMove: \"Move up or down\", keyInOut: \"Move into the layout above, or out of a layout\", keyDelete: \"Delete (press twice)\", keyLock: \"Lock or unlock\", keyGo: \"Go to it on the page\", keyClear: \"Clear checks\", }"
+              "default": "{ pageOutline: \"Page outline\", selectAll: \"Select all\", select: \"Select\", blockCount: \"{count} blocks\", blockCountOne: \"1 block\", selectedCount: \"{count} selected\", lockSelected: \"Lock selected\", unlockSelected: \"Unlock selected\", deleteSelected: \"Delete selected\", clearSelection: \"Clear selection\", lockedSkipsOne: \"1 locked: Delete skips it\", lockedSkips: \"{count} locked: Delete skips them\", lockUnlock: \"Lock / Unlock\", delete: \"Delete\", confirmDelete: \"Confirm delete\", confirmHint: \"Click again to remove, Escape to keep\", armedClick: \"Remove {what}? Click Confirm delete, or Escape to keep it\", armedKey: \"Remove {what}? Press Delete again, or Escape to keep it\", dragToReorder: \"Drag to reorder\", column: \"Column\", andOne: \"{name} and 1 block\", andMore: \"{name} and {count} blocks\", moveAbove: \"Move {what} above {target}\", moveBelow: \"Move {what} below {target}\", moveInto: \"Move {what} into {target}\", moveToEnd: \"Move {what} to the end of the page\", moved: \"Moved {what}\", deleted: \"Deleted {count} blocks\", deletedOne: \"Deleted 1 block\", noDropLocked: \"{target} is locked\", noDropSlot: \"{target} does not take {what}\", noDropSelf: \"A block cannot go inside itself\", noDropPage: \"Page details stays first\", noDropItem: \"List items move only within lists\", noDropBlock: \"{target} takes only list items\", deletedItem: \"Deleted 1 item\", deletedItems: \"Deleted {count} items\", cannotMove: \"{what} cannot move that way\", keyboardShortcuts: \"Keyboard shortcuts\", keyFocus: \"Move between rows\", keySelect: \"Check or uncheck\", keyRange: \"Check a range\", keySelectAll: \"Check all blocks\", keyMove: \"Move up or down\", keyInOut: \"Move into the layout above, or out of a layout\", keyDelete: \"Delete (press twice)\", keyLock: \"Lock or unlock\", keyGo: \"Go to it on the page\", keyClear: \"Clear checks\", saveAsTemplate: \"Save as template\", savePageAsTemplate: \"Save page as template\", saveSelectionTitle: \"Save {count} blocks as a template\", saveSelectionTitleOne: \"Save 1 block as a template\", savePageTitle: \"Save this page as a template\", templateName: \"Template name\", templateDescription: \"Description\", keepTemplateIn: \"Keep it in\", saveTemplate: \"Save template\", cancel: \"Cancel\", savingTemplate: \"Saving\", templateSavedIn: 'Template \"{title}\" saved ({where})', templateSaveFailed: \"Couldn't save the template: {message}\", templateEmpty: \"There's nothing to save yet\", includeTemplateFiles: \"Include the files it uses\", includeTemplateFilesDescription: \"Copies the images and documents it links to, so it works on another site too.\", templateSavedInWithOneFile: 'Template \"{title}\" saved with 1 file ({where})', templateSavedInWithFiles: 'Template \"{title}\" saved with {count} files ({where})', templateSavedInWithoutFiles: 'Template \"{title}\" saved ({where}), but not its files: {message}', saveTemplateTo: \"Save to\", newTemplate: \"A new template\", replaceTemplateBlocks: \"Replaces the blocks in {title}; its name stays\", templateUpdated: \"Updated the blocks in {title}\", }"
             },
             {
               "kind": "field",
@@ -8455,8 +8711,34 @@
           "members": [
             {
               "kind": "field",
-              "name": "filteredStaxList",
+              "name": "typedStaxList",
+              "description": "this browser's templates, before the Templates tab filter",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "filteredStaxList",
+              "description": "what shows: this browser's templates the Templates tab filter keeps",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_previewKey",
+              "parameters": [
+                {
+                  "name": "stax"
+                }
+              ],
+              "description": "one tile's preview key: a saved template by scope and id"
+            },
+            {
+              "kind": "method",
+              "name": "_hoverForPreviewChange",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
             },
             {
               "kind": "field",
@@ -8507,6 +8789,37 @@
               "default": "false",
               "attribute": "flat",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "filterText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "words a template's title, tags, description or source must hold",
+              "default": "\"\"",
+              "attribute": "filter-text"
+            },
+            {
+              "kind": "field",
+              "name": "filterSource",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "where a template must be kept; \"\" is everywhere",
+              "default": "\"\"",
+              "attribute": "filter-source"
+            },
+            {
+              "kind": "field",
+              "name": "activePreview",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
             }
           ],
           "attributes": [
@@ -8544,6 +8857,24 @@
               "description": "Render the templates without the collapse around them, for when\nthis is the only group of templates in the panel",
               "default": "false",
               "fieldName": "flat"
+            },
+            {
+              "name": "filter-text",
+              "type": {
+                "text": "string"
+              },
+              "description": "words a template's title, tags, description or source must hold",
+              "default": "\"\"",
+              "fieldName": "filterText"
+            },
+            {
+              "name": "filter-source",
+              "type": {
+                "text": "string"
+              },
+              "description": "where a template must be kept; \"\" is everywhere",
+              "default": "\"\"",
+              "fieldName": "filterSource"
             }
           ],
           "superclass": {
@@ -8552,6 +8883,24 @@
           },
           "tagName": "hax-stax-browser",
           "customElement": true
+        },
+        {
+          "kind": "function",
+          "name": "templateMatches",
+          "parameters": [
+            {
+              "name": "stax"
+            },
+            {
+              "name": "text",
+              "default": "\"\""
+            },
+            {
+              "name": "source",
+              "default": "\"\""
+            }
+          ],
+          "description": "Does a template match the Templates tab filter? Every word must appear in\nits title, tags, description or where it is kept; source names where it\nmust be kept (\"\" is anywhere, \"builtin\" is the ones HAX ships)."
         }
       ],
       "exports": [
@@ -8567,6 +8916,14 @@
           "name": "HaxStaxBrowser",
           "declaration": {
             "name": "HaxStaxBrowser",
+            "module": "lib/hax-stax-browser.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "templateMatches",
+          "declaration": {
+            "name": "templateMatches",
             "module": "lib/hax-stax-browser.js"
           }
         }
@@ -8803,6 +9160,38 @@
             },
             {
               "kind": "method",
+              "name": "setUploadLimits",
+              "parameters": [
+                {
+                  "name": "limits",
+                  "optional": true,
+                  "type": {
+                    "text": "{maxUploadSizeMb: number}"
+                  }
+                }
+              ],
+              "description": "Record what the site's file store accepts, from the CMS (HAXcms sends\nuploadLimits with its file list). Anything that does not look like a\nlimit clears it, so nothing is refused on a guess."
+            },
+            {
+              "kind": "method",
+              "name": "uploadRefusal",
+              "parameters": [
+                {
+                  "name": "file",
+                  "type": {
+                    "text": "File|{name: string, size: number}"
+                  }
+                }
+              ],
+              "description": "Why a file can't go to the site's file store, before it is sent, or \"\"\nwhen it can (or when the limit is not known: the server decides then).",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "isSiteFilesApp",
               "parameters": [
                 {
@@ -8957,6 +9346,58 @@
                 }
               ],
               "description": "Image file(s) landed on an existing image. Ask, right beside it, whether\nto replace it, add the new image(s) below it, or make a gallery of them.\n`files` is [{ source, name }]; replace is only offered for one file."
+            },
+            {
+              "kind": "method",
+              "name": "_isLonePlayer",
+              "parameters": [
+                {
+                  "name": "node"
+                }
+              ],
+              "description": "A video-player / audio-player that is not already inside a playlist"
+            },
+            {
+              "kind": "method",
+              "name": "_offerMediaDropChoice",
+              "parameters": [
+                {
+                  "name": "playerTarget"
+                },
+                {
+                  "name": "files"
+                }
+              ],
+              "description": "Audio/video file(s) landed on a player that is not in a playlist. Ask,\nright beside it, whether to replace it, add the new media below it, or\nmake a playlist of them. `files` is [{ source, name, type }]; replace\nis only offered for one file."
+            },
+            {
+              "kind": "method",
+              "name": "_mediaPlayerFor",
+              "parameters": [
+                {
+                  "name": "file"
+                }
+              ],
+              "description": "A video-player or audio-player for an uploaded file ({ source, name, type })"
+            },
+            {
+              "kind": "method",
+              "name": "_applyMediaDropChoice",
+              "parameters": [
+                {
+                  "name": "choice"
+                },
+                {
+                  "name": "playerTarget"
+                },
+                {
+                  "name": "files"
+                },
+                {
+                  "name": "placeHolder"
+                }
+              ],
+              "description": "Carry out what was picked in the media drop chooser."
             },
             {
               "kind": "method",
@@ -9378,6 +9819,24 @@
             },
             {
               "kind": "method",
+              "name": "isSameOriginURLImport",
+              "parameters": [
+                {
+                  "name": "string",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Is this an absolute URL on this page's own origin (a plugin's file\nserved by the site), rather than a path relative to the build?",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "isExternalURLImport",
               "parameters": [
                 {
@@ -9554,6 +10013,11 @@
             },
             {
               "kind": "method",
+              "name": "_hasUnsavedEdits",
+              "description": "Whether the page being edited has changes: something on its undo\nhistory. Opening a page for editing and leaving it untouched must not\nask \"Leave site?\" (an editor with no undo history to read still asks)."
+            },
+            {
+              "kind": "method",
               "name": "_onBeforeUnload",
               "parameters": [
                 {
@@ -9625,6 +10089,20 @@
               "kind": "method",
               "name": "__validGizmoTypes",
               "description": "Types that we deem as valid"
+            },
+            {
+              "kind": "method",
+              "name": "addRecentGizmo",
+              "parameters": [
+                {
+                  "name": "gizmo",
+                  "description": "the block's gizmo (needs a tag)",
+                  "type": {
+                    "text": "Object"
+                  }
+                }
+              ],
+              "description": "Note a block as just used: it moves to the end of recentGizmoList\n(newest last, as everything reading it expects), once"
             },
             {
               "kind": "method",
@@ -9923,13 +10401,46 @@
             },
             {
               "kind": "method",
+              "name": "registerTemplateProvider",
+              "parameters": [
+                {
+                  "name": "provider"
+                }
+              ],
+              "description": "Register where saved templates live (haxtheweb/issues#3052). HAX itself\nstores none: a CMS hands it an object that lists, loads, saves, renames\nand removes them, and the tray and outline call it. null takes it away.\n\nprovider = {\n  scopes(): Promise<[{ scope, label }]>   where a template can be kept\n  list(): Promise<[{ id, scope, title, metadata }]>  no HTML\n  load(scope, id): Promise<string>        one template's HTML\n  save({ scope, title, metadata, content }): Promise<record>\n  rename(scope, id, title): Promise<record>\n  remove(scope, id): Promise<void>\n  optional, for templates that carry the site files they use:\n  carriesFiles(): Boolean\n  carryFiles(scope, id): Promise<[{ path, size }]>\n  use(scope, id): Promise<{ content, files }>\n}\nEvery method rejects with an Error whose message can be shown."
+            },
+            {
+              "kind": "method",
+              "name": "templatesChanged",
+              "description": "Tell the tray (and anything else showing templates) to list them again"
+            },
+            {
+              "kind": "method",
+              "name": "templateToHaxElements",
+              "parameters": [
+                {
+                  "name": "ref",
+                  "description": "{ scope, id, files }",
+                  "type": {
+                    "text": "Object"
+                  }
+                }
+              ],
+              "description": "One saved template as HAX element objects, ready for\nhax-insert-content-array. Asks the provider for its HTML only now, so\na list of templates never carries their content.\nA template that carries files (ref.files > 0) is used rather than\nloaded, so its files are copied into this site and its references\npoint at them.",
+              "return": {
+                "type": {
+                  "text": "Promise<Array>"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "htmlToHaxElements",
               "parameters": [
                 {
                   "name": "html"
                 }
-              ],
-              "description": "Convert HTML into HAX Elements; if its valid HTML"
+              ]
             },
             {
               "kind": "method",
@@ -10151,6 +10662,14 @@
             },
             {
               "kind": "field",
+              "name": "__mediaDropTarget",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "toastShowEventName"
             },
             {
@@ -10159,7 +10678,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageReplacedCheckAlt: \"Image replaced. Check that its alternative text still fits.\", imagesDropped: \"{count} images dropped\", whatShouldHappenWithImage: \"What should happen with this image?\", replaceImage: \"Replace image\", replaceImageDesc: \"Keeps caption, citation and style\", addBelow: \"Add below\", addBelowDesc: \"A new image right after this one\", addThemBelow: \"Add them below\", addThemBelowDesc: \"Each as its own image after this one\", makeGallery: \"Make a gallery\", makeGalleryDesc: \"This image plus the new one\", makeGalleryManyDesc: \"This image plus the {count} new ones\", imageAddedBelow: \"Image added below. Give it alternative text.\", imagesAddedBelow: \"Images added below. Give each one alternative text.\", cancel: \"Cancel\", imageDropCancelled: \"The image was uploaded to your site files but not placed on the page.\", whatShouldFileBecome: \"What should this file become?\", showIt: \"Show it\", bringContentsIn: \"Bring the contents in\", alwaysDoThisForType: \"Always do this for .{ext} files\", changeInMySettings: \"You can change this in My Settings.\", fileDropCancelled: \"{name} was uploaded to your site files but not placed on the page.\", fileDropRemembered: \"Dropped .{ext} files will do this from now on. Change it in My Settings.\", fileImportFailed: \"The contents could not be brought in. The file is still in your site files.\", captionsAdded: \"Captions added. Set their language and label in Configure.\", captionsAlreadyOnPlayer: \"These captions are already on this player.\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop them // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
+              "default": "{ close: \"Close\", uploadSuccessful: \"Upload successful!\", uploadTooLarge: \"the file is {size} MB, and this site takes files up to {max} MB\", cantHandleLinkType: \"Sorry, HAX doesn't know how to handle that type of link yet.\", pickHowToPresent: \"Pick how to present this {type}\", transformFailedFileLink: \"Post-upload transform failed; inserted a file link.\", imageReplaced: \"Image replaced\", imageReplacedCheckAlt: \"Image replaced. Check that its alternative text still fits.\", imagesDropped: \"{count} images dropped\", whatShouldHappenWithImage: \"What should happen with this image?\", replaceImage: \"Replace image\", replaceImageDesc: \"Keeps caption, citation and style\", addBelow: \"Add below\", addBelowDesc: \"A new image right after this one\", addThemBelow: \"Add them below\", addThemBelowDesc: \"Each as its own image after this one\", makeGallery: \"Make a gallery\", makeGalleryDesc: \"This image plus the new one\", makeGalleryManyDesc: \"This image plus the {count} new ones\", imageAddedBelow: \"Image added below. Give it alternative text.\", imagesAddedBelow: \"Images added below. Give each one alternative text.\", cancel: \"Cancel\", imageDropCancelled: \"The image was uploaded to your site files but not placed on the page.\", whatShouldFileBecome: \"What should this file become?\", showIt: \"Show it\", bringContentsIn: \"Bring the contents in\", alwaysDoThisForType: \"Always do this for .{ext} files\", changeInMySettings: \"You can change this in My Settings.\", fileDropCancelled: \"{name} was uploaded to your site files but not placed on the page.\", fileDropRemembered: \"Dropped .{ext} files will do this from now on. Change it in My Settings.\", fileImportFailed: \"The contents could not be brought in. The file is still in your site files.\", captionsAdded: \"Captions added. Set their language and label in Configure.\", captionsAlreadyOnPlayer: \"These captions are already on this player.\", imageGalleryCreated: \"Image gallery created successfully!\", imageAddedToGallery: \"Image added to gallery successfully!\", mediaFilesDropped: \"{count} media files dropped\", whatShouldHappenWithMedia: \"What should happen with this media?\", replaceMedia: \"Replace it\", replaceMediaDesc: \"The new file plays here instead\", addMediaBelowDesc: \"A new player right after this one\", addMediaThemBelowDesc: \"Each as its own player after this one\", makePlaylist: \"Make a playlist\", makePlaylistDesc: \"This one plus the new one\", makePlaylistManyDesc: \"This one plus the {count} new ones\", mediaReplaced: \"Media replaced. Check its title and captions.\", mediaAddedBelow: \"Media added below.\", mediaAddedBelowMany: \"Media added below, each as its own player.\", mediaDropCancelled: \"The media was uploaded to your site files but not placed on the page.\", imagesAddedToGallery: \"{count} images added to the gallery\", mediaAddedToPlaylistMany: \"{count} files added to the playlist\", mediaPlaylistCreated: \"Media playlist created successfully!\", mediaAddedToPlaylist: \"Media added to playlist successfully!\", imageGalleryCreatedAddMore: \"Image gallery created! Add more images by editing the gallery.\", notAValidTag: \"{tag} is not a valid tag\", termsOfService: \"Terms of service:\", searchApp: \"Search {title}\", insertEmoji: \"Insert emoji\", insertEmojiInline: \"Insert emoji (inline token)\", searchForEmoji: \"Search for an emoji\", insertSymbol: \"Insert symbol\", insertSymbolInline: \"Insert symbol (inline token)\", searchForSymbol: \"Search for a symbol\", joinHaxCommunity: \"Join HAX community\", userTutorials: \"User Tutorials\", // no longer in Merlin; kept until the nightly translations drop them // from every locale (translated files may not have keys en lacks) haxTeachingExcellence: \"HAX Teaching Excellence\", reportAnIssueTogether: \"Report an issue together\", leaveWithoutSaving: \"Are you sure you want to leave? Your work will not be saved!\", letsLearnHax: \"Let's learn HAX\", }"
             },
             {
               "kind": "field",
@@ -10490,6 +11009,14 @@
             },
             {
               "kind": "field",
+              "name": "templateProvider",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "globalPreferences",
               "type": {
                 "text": "object"
@@ -10514,6 +11041,14 @@
               "description": "Support for deploy specific rewriting for things like JWTs",
               "default": "{}",
               "attribute": "connectionRewrites"
+            },
+            {
+              "kind": "field",
+              "name": "uploadLimits",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
             },
             {
               "kind": "field",
@@ -10861,6 +11396,421 @@
           "declaration": {
             "name": "HAXStore",
             "module": "lib/hax-store.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/hax-template-manager.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`hax-template-manager`",
+          "name": "HaxTemplateManager",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_key",
+              "parameters": [
+                {
+                  "name": "template"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_format",
+              "parameters": [
+                {
+                  "name": "text"
+                },
+                {
+                  "name": "values"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_row",
+              "parameters": [
+                {
+                  "name": "template"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_startEditing",
+              "parameters": [
+                {
+                  "name": "template"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_stopEditing"
+            },
+            {
+              "kind": "method",
+              "name": "_renameKey",
+              "parameters": [
+                {
+                  "name": "e"
+                },
+                {
+                  "name": "template"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_disarmKey",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_rename",
+              "parameters": [
+                {
+                  "name": "template"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_deleteClick",
+              "parameters": [
+                {
+                  "name": "template"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "templates",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "templates"
+            },
+            {
+              "kind": "field",
+              "name": "editing",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "draftTitle",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "armed",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ manageTemplates: \"Manage saved templates\", rename: \"Rename\", saveName: \"Save name\", cancel: \"Cancel\", delete: \"Delete\", confirmDelete: \"Confirm delete\", templateName: \"Template name\", renamed: \"Renamed to {title}\", deletedTemplate: \"Deleted {title}\", templateActionFailed: \"That didn't work: {message}\", }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "templates",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "templates"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "hax-template-manager",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "HaxTemplateManager",
+            "module": "lib/hax-template-manager.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HaxTemplateManager",
+          "declaration": {
+            "name": "HaxTemplateManager",
+            "module": "lib/hax-template-manager.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/hax-template-preview.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`hax-template-preview`",
+          "name": "HaxTemplatePreview",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_elements",
+              "description": "The template's elements: a saved one from its provider (once), one from\nthe app store from HAXStore.staxList"
+            },
+            {
+              "kind": "method",
+              "name": "_show"
+            },
+            {
+              "kind": "field",
+              "name": "templateScope",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "template-scope"
+            },
+            {
+              "kind": "field",
+              "name": "templateId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "template-id"
+            },
+            {
+              "kind": "field",
+              "name": "staxIndex",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "stax-index"
+            },
+            {
+              "kind": "field",
+              "name": "templateTitle",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "template-title"
+            },
+            {
+              "kind": "field",
+              "name": "templateDescription",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "template-description"
+            },
+            {
+              "kind": "field",
+              "name": "templateSource",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "template-source"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "failed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "failed"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ loadingPreview: \"Loading preview\", noPreview: \"No preview\", }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "template-scope",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "templateScope"
+            },
+            {
+              "name": "template-id",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "templateId"
+            },
+            {
+              "name": "stax-index",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "staxIndex"
+            },
+            {
+              "name": "template-title",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "templateTitle"
+            },
+            {
+              "name": "template-description",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "templateDescription"
+            },
+            {
+              "name": "template-source",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "templateSource"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "failed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "failed"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "hax-template-preview",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "HaxTemplatePreview",
+            "module": "lib/hax-template-preview.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "HaxTemplatePreview",
+          "declaration": {
+            "name": "HaxTemplatePreview",
+            "module": "lib/hax-template-preview.js"
           }
         }
       ]
@@ -11257,6 +12207,12 @@
               "kind": "field",
               "name": "abbrButton",
               "description": "default config for a <code></code> button",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "languageButton",
+              "description": "default config for a language button: marks the selected text as\nwritten in another language, so screen readers switch voice\n(WCAG 3.1.2 Language of Parts)",
               "readonly": true
             },
             {
@@ -11791,7 +12747,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ undoButton: \"Undo\", redoButton: \"Redo\", formatButton: \"Format\", blockP: \"Paragraph\", blockH1: \"Heading 1\", blockH2: \"Heading 2\", blockH3: \"Heading 3\", blockH4: \"Heading 4\", blockH5: \"Heading 5\", blockH6: \"Heading 6\", blockPre: \"Preformatted\", blockText: \"Text\", blockListItem: \"List item\", editingBlock: \"{block}, editing\", h1Button: \"Header 1\", h2Button: \"Header 2\", italicButton: \"Italic\", boldButton: \"Bold\", underlineButton: \"Underline\", strikethroughButton: \"Cross out\", codeButton: \"Code\", markButton: \"Highlight\", kbdButton: \"Keyboard key\", abbrButton: \"Abbreviation\", removeFormatButton: \"Remove format\", linkButton: \"Link\", unlinkButton: \"Remove Link\", cutButton: \"Cut\", copyButton: \"Copy\", pasteButton: \"Paste Clipboard\", subscriptButton: \"Subscript\", superscriptButton: \"Superscript\", symbolButton: \"Insert Symbol\", emojiButton: \"Insert Emoticon\", imageButton: \"Insert Image\", orderedListButton: \"Numbered list\", unorderedListButton: \"Bulleted list\", blockquoteButton: \"Blockquote\", indentButton: \"Indent\", outdentButton: \"Outdent\", alignmentPicker: \"Text alignment\", moreFormats: \"More formats\", fewerFormats: \"Fewer formats\", addLink: \"Add link\", editLink: \"Edit link\", applyLink: \"Apply link\", updateLink: \"Update link\", linkAddress: \"Link address\", linkPlaceholder: \"Paste or type a link\", cancel: \"Cancel\", }"
+              "default": "{ undoButton: \"Undo\", redoButton: \"Redo\", formatButton: \"Format\", blockP: \"Paragraph\", blockH1: \"Heading 1\", blockH2: \"Heading 2\", blockH3: \"Heading 3\", blockH4: \"Heading 4\", blockH5: \"Heading 5\", blockH6: \"Heading 6\", blockPre: \"Preformatted\", blockText: \"Text\", blockListItem: \"List item\", editingBlock: \"{block}, editing\", h1Button: \"Header 1\", h2Button: \"Header 2\", italicButton: \"Italic\", boldButton: \"Bold\", underlineButton: \"Underline\", strikethroughButton: \"Cross out\", codeButton: \"Code\", markButton: \"Highlight\", kbdButton: \"Keyboard key\", abbrButton: \"Abbreviation\", languageButton: \"Language\", languageField: \"Language of the selected text\", languageNotSet: \"Not set (same as the page)\", removeFormatButton: \"Remove format\", linkButton: \"Link\", unlinkButton: \"Remove Link\", cutButton: \"Cut\", copyButton: \"Copy\", pasteButton: \"Paste Clipboard\", subscriptButton: \"Subscript\", superscriptButton: \"Superscript\", symbolButton: \"Insert Symbol\", emojiButton: \"Insert Emoticon\", imageButton: \"Insert Image\", orderedListButton: \"Numbered list\", unorderedListButton: \"Bulleted list\", blockquoteButton: \"Blockquote\", indentButton: \"Indent\", outdentButton: \"Outdent\", alignmentPicker: \"Text alignment\", moreFormats: \"More formats\", fewerFormats: \"Fewer formats\", addLink: \"Add link\", editLink: \"Edit link\", applyLink: \"Apply link\", updateLink: \"Update link\", linkAddress: \"Link address\", linkPlaceholder: \"Paste or type a link\", cancel: \"Cancel\", }"
             },
             {
               "kind": "field",
@@ -14096,6 +15052,66 @@
             },
             {
               "kind": "method",
+              "name": "_resetMediaBatch",
+              "description": "Clear a finished (or abandoned) audio/video batch"
+            },
+            {
+              "kind": "method",
+              "name": "_batchKey",
+              "parameters": [
+                {
+                  "name": "file",
+                  "type": {
+                    "text": "File|Object"
+                  }
+                }
+              ],
+              "description": "What tells one dropped file from another: name and size (an upload\nitem may wrap the File it came from)",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_orderImageBatch",
+              "description": "put the uploaded batch back in the order its files were dropped in"
+            },
+            {
+              "kind": "method",
+              "name": "_addBatchToGallery",
+              "parameters": [
+                {
+                  "name": "gallery"
+                },
+                {
+                  "name": "placeHolder"
+                },
+                {
+                  "name": "batch"
+                }
+              ],
+              "description": "Several images dropped on an image-gallery: fill the drop's uploading\nplaceholder with the first and put the rest right after it, styled like\nthe gallery's other images, then let the gallery animate the last in."
+            },
+            {
+              "kind": "method",
+              "name": "_addBatchToPlaylist",
+              "parameters": [
+                {
+                  "name": "playlist"
+                },
+                {
+                  "name": "placeHolder"
+                },
+                {
+                  "name": "batch"
+                }
+              ],
+              "description": "Several audio/video files dropped on a media-playlist: the drop's\nuploading placeholder becomes the first and the rest follow it."
+            },
+            {
+              "kind": "method",
               "name": "_uploadOnlyResponse",
               "parameters": [
                 {
@@ -14238,6 +15254,22 @@
             },
             {
               "kind": "field",
+              "name": "__mediaBatchTarget",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__mediaBatchPlaylist",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "__imageBatchTotal",
               "type": {
                 "text": "number"
@@ -14263,6 +15295,14 @@
             {
               "kind": "field",
               "name": "__imageBatchTarget",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "__imageBatchGallery",
               "type": {
                 "text": "null"
               },
@@ -14387,6 +15427,20 @@
                 }
               ],
               "description": "Handle JWT token refresh",
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_uploadFailedMessage",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "\"Could not upload <name>: <reason>\", the reason being the server's own\nmessage when it gave one.",
               "inheritedFrom": {
                 "name": "HaxUploadField",
                 "module": "lib/hax-upload-field.js"
@@ -15186,6 +16240,26 @@
               }
             },
             {
+              "name": "hax-upload-failed",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
+              "name": "hax-upload-start",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "HaxUploadField",
+                "module": "lib/hax-upload-field.js"
+              }
+            },
+            {
               "name": "value-changed",
               "type": {
                 "text": "CustomEvent"
@@ -15293,9 +16367,15 @@
           "members": [
             {
               "kind": "field",
-              "name": "tag",
+              "name": "TEMPLATE_FILTER_AFTER",
               "static": true,
               "description": "Convention we use",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
               "readonly": true
             },
             {
@@ -15516,6 +16596,53 @@
             },
             {
               "kind": "method",
+              "name": "_loadSavedTemplates",
+              "description": "List the saved templates again (no HTML: a template's content is\nfetched when it is previewed or inserted)"
+            },
+            {
+              "kind": "method",
+              "name": "_insertSavedTemplate",
+              "parameters": [
+                {
+                  "name": "ref"
+                }
+              ],
+              "description": "Insert a saved template: ask for its HTML now, then insert it the way\nany other template is inserted"
+            },
+            {
+              "kind": "method",
+              "name": "_renderTemplateFilter",
+              "parameters": [
+                {
+                  "name": "hidden"
+                }
+              ],
+              "description": "The Templates tab filter: words, and where it's kept when templates\ncome from more than one place"
+            },
+            {
+              "kind": "method",
+              "name": "_templateFilterChanged",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_templateSourceChanged",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_countTemplateMatches"
+            },
+            {
+              "kind": "method",
               "name": "_refreshAddData"
             },
             {
@@ -15547,6 +16674,11 @@
               "kind": "method",
               "name": "_setupForm",
               "description": "When the preview node is updated, pull schema associated with it"
+            },
+            {
+              "kind": "method",
+              "name": "_clearActiveForm",
+              "description": "Empty the Configure form and forget the block it was for"
             },
             {
               "kind": "method",
@@ -15713,7 +16845,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move panel to the left side\", menuRight: \"Move panel to the right side\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", sections: \"Sections\", noTemplates: \"No templates yet. Templates you or your site add will show up here.\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
+              "default": "{ structure: \"Structure\", htmlSource: \"HTML Source\", markdownSource: \"Markdown Source\", sourceFormat: \"Source format\", html: \"HTML\", markdown: \"Markdown\", structureTip: \"View Page Structure\", edit: \"Edit\", save: \"Save\", saveAndEdit: \"Save and edit\", move: \"Move\", close: \"Close\", menuAlignment: \"Menu Alignment\", menuLeft: \"Move panel to the left side\", menuRight: \"Move panel to the right side\", menuPosition: \"Menu position\", changeSideVisually: \"Change which side of the screen the menu is affixed to visually.\", expand: \"Expand\", collapse: \"Collapse\", menuSize: \"Menu size\", menuSizeDescription: \"Expand or collapse the menu visually.\", merlin: \"Search\", summonMerlin: \"Open search and commands\", settings: \"Settings\", source: \"Source\", undo: \"Undo\", redo: \"Redo\", media: \"Media\", blocks: \"Blocks\", cancel: \"Cancel\", configure: \"Configure\", advanced: \"Advanced\", developer: \"Developer\", alignment: \"Alignment\", left: \"Left\", center: \"Center\", right: \"Right\", search: \"Search\", pages: \"Pages\", templates: \"Templates\", sections: \"Sections\", noTemplates: \"No templates yet. Templates you or your site add will show up here.\", saveTemplateHint: \"To save your own, select blocks in the Structure tab and choose Save as template.\", templateLoadFailed: \"Couldn't load that template: {message}\", filterTemplates: \"Filter templates\", templatesKeptIn: \"Where it's kept\", templatesEverywhere: \"Everywhere\", templatesBuiltIn: \"Built in\", noTemplatesMatch: \"No templates match that filter.\", files: \"Files\", width: \"Width\", content: \"Content\", linkHtmlContentDescription: \"HTML inside this link. Nested elements like images are preserved; edit carefully.\", }"
             },
             {
               "kind": "field",
@@ -15764,6 +16896,63 @@
                 "text": "number"
               },
               "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_templateCount",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_templateSources",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "_templateFilter",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "_templateSource",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "_templateMatches",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_savedTemplates",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "_onTemplatesChanged"
             },
             {
               "kind": "field",
@@ -16715,6 +17904,16 @@
             },
             {
               "kind": "method",
+              "name": "_uploadFailedMessage",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "\"Could not upload <name>: <reason>\", the reason being the server's own\nmessage when it gave one."
+            },
+            {
+              "kind": "method",
               "name": "_runUploadTransform",
               "parameters": [
                 {
@@ -17272,6 +18471,18 @@
             }
           ],
           "events": [
+            {
+              "name": "hax-upload-failed",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "hax-upload-start",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
             {
               "name": "value-changed",
               "type": {

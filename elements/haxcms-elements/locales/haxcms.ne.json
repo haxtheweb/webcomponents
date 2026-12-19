@@ -431,8 +431,6 @@
   "ok": "ठीक छ",
   "discardUnsavedChanges": "सेभ नगरिएका परिवर्तनहरू खारेज गर्ने?",
   "thisPage": "यो पेज",
-  "deletePageConfirmMessage": "\"{title}\" रूपरेखाबाट हटाइनेछ तर यसको सामग्री फाइल प्रणालीमा रहनेछ।",
-  "permanentlyDeleteThisPage": "यो पेज स्थायी रूपमा मेटाउने?",
   "enterTitleForDuplicatedPage": "नक्कल गरिएको पेजको शीर्षक प्रविष्ट गर्नुहोस्:",
   "titleCopy": "{title} (प्रतिलिपि)",
   "importLabel": "आयात",

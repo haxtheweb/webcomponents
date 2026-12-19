@@ -160,6 +160,53 @@ export function mediaName(el) {
   return name ? name.trim().replace(/\s+/g, " ") : "";
 }
 
+// the element a text node's line sits in, up to (and including) a piece's own
+// element: the nearest ancestor that is not drawn inline
+function lineBox(node, el) {
+  let at = node.parentElement;
+  while (at && at !== el) {
+    const display = globalThis.getComputedStyle(at).display;
+    if (display && !display.startsWith("inline") && display !== "contents") {
+      return at;
+    }
+    at = at.parentElement;
+  }
+  return el;
+}
+
+/**
+ * What goes between two text nodes of one piece read aloud: nothing when
+ * they run on in one line, a space after a <br>, and a sentence break between
+ * blocks so the voice pauses ("Week:" and "Is" in two blocks). Text that
+ * already ends in a space or punctuation only gets a space.
+ * @param {Element} el the piece
+ * @param {Text} prev
+ * @param {Text} next
+ * @param {string} text the piece's text so far
+ */
+export function partBreak(el, prev, next, text) {
+  const block = lineBox(prev, el) !== lineBox(next, el);
+  let br = false;
+  if (!block) {
+    for (const b of el.querySelectorAll("br")) {
+      if (
+        prev.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING &&
+        next.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_PRECEDING
+      ) {
+        br = true;
+        break;
+      }
+    }
+  }
+  if (!block && !br) {
+    return "";
+  }
+  if (block && /[\p{L}\p{N}]\s*$/u.test(text)) {
+    return ". ";
+  }
+  return /\s$/.test(text) || /^\s/.test(next.data) ? "" : " ";
+}
+
 /**
  * The pieces of some elements to read aloud, in order, each with its text and
  * where each part of that text sits, so a spoken word can be found again.
@@ -208,9 +255,18 @@ export function readAloudBlocks(roots, say) {
     for (const el of els) {
       const parts = [];
       let text = "";
+      let prev = null;
       for (const node of proseTextNodes([el])) {
+        // text on either side of a line break or a block boundary is not
+        // one word: "Topic of the Week:<br>Is" reads as two
+        // (haxtheweb/issues#3542 I3). The gap belongs to no part, so a
+        // spoken word still maps back to its own text node.
+        if (prev) {
+          text += partBreak(el, prev, node, text);
+        }
         parts.push([node, text.length]);
         text += node.data;
+        prev = node;
       }
       if (text.trim() && el.getClientRects().length) {
         blocks.push({ el, text, parts });

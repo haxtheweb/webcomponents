@@ -28,6 +28,7 @@ import {
   notificationText,
   NOTIFICATIONS_CHANGED_EVENT,
   NOTIFICATIONS_REFRESH_EVENT,
+  WHATS_NEW_READ_EVENT,
 } from "./app-hax-notifications.js";
 
 /** the event a notification's toast fires when it closes */
@@ -87,6 +88,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     this._onChanged = () => this.requestUpdate();
     this._onRefresh = () => this.refresh();
     this._onToastClosed = () => this._toastClosed();
+    this._onWhatsNewRead = () => this._whatsNewRead();
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -97,6 +99,8 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       notifications: "{count} notifications",
       allClear: "All your sites are clear",
       nothingYet: "Nothing needs your attention",
+      nothingShownHidden: "Nothing needs your attention ({count} hidden)",
+      onlyNews: "Nothing needs your attention. New in What's new: {count}",
       pageCheckFix: "Page check: {count} to fix",
       pageCheckReview: "Page check: {count} to review",
       releaseWelcome: "Welcome to HAX {version}",
@@ -157,6 +161,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     globalThis.addEventListener(NOTIFICATIONS_CHANGED_EVENT, this._onChanged);
     globalThis.addEventListener(NOTIFICATIONS_REFRESH_EVENT, this._onRefresh);
     globalThis.addEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
+    globalThis.addEventListener(WHATS_NEW_READ_EVENT, this._onWhatsNewRead);
   }
 
   disconnectedCallback() {
@@ -171,6 +176,7 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       this._onRefresh,
     );
     globalThis.removeEventListener(TOAST_CLOSED_EVENT, this._onToastClosed);
+    globalThis.removeEventListener(WHATS_NEW_READ_EVENT, this._onWhatsNewRead);
     super.disconnectedCallback();
   }
 
@@ -203,8 +209,29 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     return visibleNotifications(this.items, this._userName);
   }
 
-  /** "clear" when nothing counts and your sites have page check results */
+  /**
+   * items hidden for a while (snoozed) for this person right now; a read
+   * welcome or other item dismissed for good is done, not hidden
+   */
+  hiddenCount(visible = this.visible) {
+    return (this.items || []).filter(
+      (i) => i && i.dismiss === "snooze" && !visible.includes(i),
+    ).length;
+  }
+
+  /**
+   * "clear" when nothing counts and your sites have page check results.
+   * Not while a site's item is only hidden: hiding it doesn't make the
+   * site clear (haxtheweb/issues#3542 C7)
+   */
   get overall() {
+    const visible = this.visible;
+    const siteHidden = (this.items || []).some(
+      (i) => i && i.kind === "status" && !visible.includes(i),
+    );
+    if (siteHidden) {
+      return "";
+    }
     const known = (this.sites || []).some(
       (item) =>
         item &&
@@ -224,7 +251,118 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     if (count > 1) {
       return this.t.notifications.replace("{count}", () => String(count));
     }
+    return this._emptySummary(visible);
+  }
+
+  /** what the panel says when nothing is listed for you to act on */
+  _emptySummary(visible = this.visible) {
+    const hidden = this.hiddenCount(visible);
+    if (hidden > 0) {
+      return this.t.nothingShownHidden.replace("{count}", () => String(hidden));
+    }
     return this.overall ? this.t.allClear : this.t.nothingYet;
+  }
+
+  /**
+   * The panel's heading describes the list under it: news and tips have
+   * their own group, so a count of only What's New no longer heads an
+   * empty list (haxtheweb/issues#3542 C7)
+   */
+  panelSummary(visible = this.visible, attention = []) {
+    const { count } = notificationCount(attention);
+    if (count === 1) {
+      return this.t.oneNotification;
+    }
+    if (count > 1) {
+      return this.t.notifications.replace("{count}", () => String(count));
+    }
+    if (attention.length > 0) {
+      return "";
+    }
+    // the bell's badge counts news too: say what it is counting, so a
+    // badge of 1 never sits beside "Nothing needs your attention"
+    const news = notificationCount(
+      visible.filter((i) => i.kind === "announcement"),
+    ).count;
+    if (news > 0) {
+      return this.t.onlyNews.replace("{count}", () => String(news));
+    }
+    return this._emptySummary(visible);
+  }
+
+  /**
+   * Titles that tell sites apart: two sites made from the same Kit share a
+   * title, so their items add the site's folder name, as the site cards do
+   * (haxtheweb/issues#3542 C7)
+   */
+  _titles(visible) {
+    const counts = {};
+    const titles = new Map();
+    visible.forEach((item) => {
+      const { title } = notificationText(item, this.t);
+      titles.set(item, title);
+      const key = title.trim().toLowerCase();
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    const sites = Array.isArray(this.sites) ? this.sites : [];
+    visible.forEach((item) => {
+      const title = titles.get(item);
+      if (counts[title.trim().toLowerCase()] < 2) {
+        return;
+      }
+      // page check items are "<source>/site.<site id>"; the folder name
+      // comes from the site list, or else from the item's link
+      const id = String(item.id || "");
+      const at = id.lastIndexOf("/site.");
+      const siteId = at === -1 ? "" : id.slice(at + 6);
+      const site = siteId
+        ? sites.find((s) => s && String(s.id) === siteId)
+        : null;
+      let name =
+        site && site.metadata && site.metadata.site
+          ? site.metadata.site.name || ""
+          : "";
+      if (!name && item.action && item.action.type === "link") {
+        const parts = String(item.action.href || "")
+          .split("/")
+          .filter((p) => p);
+        name = parts.length ? parts[parts.length - 1] : "";
+      }
+      if (name && name.toLowerCase() !== title.toLowerCase()) {
+        titles.set(item, `${title} (${name})`);
+      }
+    });
+    return titles;
+  }
+
+  /** What's New was read to the end: its welcome item is done */
+  async _whatsNewRead() {
+    if (!this.items || !this.items.length) {
+      await this.refresh();
+    }
+    const welcome = this.visible.filter(
+      (i) =>
+        i &&
+        i.kind === "announcement" &&
+        i.action &&
+        i.action.type === "program" &&
+        i.action.program === "whatsNew",
+    );
+    welcome.forEach((item) =>
+      dismissNotification(item, this._userName, this.items),
+    );
+    if (welcome.length) {
+      this.requestUpdate();
+    }
+  }
+
+  _focusBell() {
+    const bell = this.shadowRoot
+      ? this.shadowRoot.querySelector("#attentionbutton")
+      : null;
+    if (bell) {
+      bell.focus();
+    }
   }
 
   _toggle() {
@@ -244,6 +382,9 @@ export class AppHaxAttention extends I18NMixin(DDD) {
 
   _run(item) {
     this.isOpen = false;
+    // the row is in the closing menu: a dialog it opens (What's New) gives
+    // focus back to the bell, not the page body (haxtheweb/issues#3542 C8)
+    this._focusBell();
     runNotificationAction(item);
   }
 
@@ -556,8 +697,10 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     ];
   }
 
-  _row(item, slot) {
-    const { title, description } = notificationText(item, this.t);
+  _row(item, slot, titles = null) {
+    const text = notificationText(item, this.t);
+    const description = text.description;
+    const title = titles && titles.has(item) ? titles.get(item) : text.title;
     const swipe =
       this._swipe && this._swipe.id === item.id && this._swipe.active
         ? this._swipe
@@ -641,6 +784,8 @@ export class AppHaxAttention extends I18NMixin(DDD) {
     );
     const news = visible.filter((i) => i.kind === "announcement");
     const tips = visible.filter((i) => i.kind === "tip");
+    const titles = this._titles(visible);
+    const panelSummary = this.panelSummary(visible, attention);
     return html`<app-hax-user-menu
       align="end"
       label="${this.t.needsAttention}"
@@ -685,9 +830,17 @@ export class AppHaxAttention extends I18NMixin(DDD) {
         ?hidden="${this.isOpen}"
         >${summary}</simple-tooltip
       >
-      <div slot="pre-menu" class="summary" data-status="${status || tone}">
-        ${summary}
-      </div>
+      ${
+        panelSummary
+          ? html`<div
+              slot="pre-menu"
+              class="summary"
+              data-status="${status || tone}"
+            >
+              ${panelSummary}
+            </div>`
+          : ""
+      }
       ${
         this._undo
           ? html`<div slot="pre-menu" class="undo" role="status">
@@ -704,14 +857,14 @@ export class AppHaxAttention extends I18NMixin(DDD) {
             </div>`
           : ""
       }
-      ${attention.map((i) => this._row(i, "main-menu"))}
+      ${attention.map((i) => this._row(i, "main-menu", titles))}
       ${
         news.length
           ? html`<div slot="post-menu" class="group">${this.t.whatsNew}</div>`
           : ""
       }
-      ${news.map((i) => this._row(i, "post-menu"))}
-      ${tips.map((i) => this._row(i, "post-menu"))}
+      ${news.map((i) => this._row(i, "post-menu", titles))}
+      ${tips.map((i) => this._row(i, "post-menu", titles))}
     </app-hax-user-menu>`;
   }
 }

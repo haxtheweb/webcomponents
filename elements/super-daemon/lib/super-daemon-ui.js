@@ -672,11 +672,12 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
     }
     // The inline details carry the option's description too, as the side
     // pane does, so a narrow screen loses nothing.
-    // Rows keep their inline details toggle wherever details can show:
-    // the wand popover (no pane) and the modal. In the modal the row hides
-    // the toggle while the side pane is showing (details-in-pane, wider
-    // than 800px); on narrow screens the pane is hidden, so the toggle is
-    // how details such as a media source's terms of service stay reachable.
+    // Rows keep their inline details wherever details can show: the wand
+    // popover (no pane) and the modal. In the modal the row hides them
+    // while the side pane is showing (details-in-pane, wider than 800px);
+    // on narrow screens the pane is hidden, so the row shows them while it
+    // is active or hovered, and they always describe the option, so
+    // details such as a media source's terms of service stay reachable.
     const inlineMore = !!item.more && (!this.mini || this.wand);
     return html`<super-daemon-row
       role="option"
@@ -1595,17 +1596,43 @@ export class SuperDaemonUI extends SimpleFilterMixin(I18NMixin(SimpleColors)) {
     }
     if (this.filtered.length > 0) {
       switch (e.key) {
-        case "Enter":
+        case "Enter": {
           e.preventDefault();
           // Stop the keydown from bubbling to window-level listeners (e.g.
           // hax-body's _onKeyDown) which would split the active paragraph.
           // selected() runs synchronously and calls close() before this
           // event would reach window, so a guard on `opened` there can't help.
           e.stopPropagation();
+          // a program's results are made from what was typed a moment ago
+          // (debounced): Enter pressed straight after typing would run the
+          // result for the old text ("Save title: Contact" while "Contact
+          // us" is typed). Ask for results from the text as it is now, then
+          // take the first one (haxtheweb/issues#3542 A7)
+          if (this.programName) {
+            const flush = { pending: null };
+            this.dispatchEvent(
+              new CustomEvent("super-daemon-program-flush", {
+                bubbles: true,
+                composed: true,
+                cancelable: false,
+                detail: flush,
+              }),
+            );
+            if (flush.pending) {
+              flush.pending.then(async () => {
+                await this.updateComplete;
+                if (this.filtered.length > 0) {
+                  this._selectAt(0);
+                }
+              });
+              break;
+            }
+          }
           // the highlighted result, else the first; by result index, so it
           // holds when the virtualizer has scrolled rows out of the DOM
           this._selectAt(this._selectedIndex >= 0 ? this._selectedIndex : 0);
           break;
+        }
         case "ArrowUp": {
           e.preventDefault();
           e.stopPropagation();

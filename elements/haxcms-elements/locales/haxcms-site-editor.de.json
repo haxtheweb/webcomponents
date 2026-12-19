@@ -8,7 +8,6 @@
   "deleteDisabled": "Löschen ist für diese Website deaktiviert",
   "unableToDeleteMissingId": "Seite kann nicht gelöscht werden: Seiten-ID fehlt",
   "deleteItemEndpointUnavailable": "Endpunkt zum Löschen von Elementen ist nicht verfügbar.",
-  "revisionRestored": "Version als neuer Commit wiederhergestellt.",
   "unableToSaveMissingSite": "Seite kann nicht gespeichert werden: Website-Kontext fehlt",
   "pageSaveEndpointUnavailable": "Endpunkt zum Speichern von Seiten ist nicht verfügbar.",
   "outlineOperationsDisabled": "Gliederungsoperationen sind für diese Website deaktiviert",

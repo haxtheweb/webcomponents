@@ -76,8 +76,6 @@
   "browseDocuments": "foliumi",
   "cancel": "Nuligi",
   "deleteChoose": "Forigi…",
-  "deleteManyConfirm": "Ĉu forigi {count} elektitajn paĝojn? Ĉi tio ne malfareblas.",
-  "deleteOneConfirm": "Ĉu forigi „{title}“? Ĉi tio ne malfareblas.",
   "deletedPages": "Forigis {count} paĝojn.",
   "deleting": "Forigante {done} el {count}…",
   "description": "Priskribo",

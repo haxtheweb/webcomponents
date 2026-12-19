@@ -7,6 +7,7 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { HaxUiAdminStyles } from "@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { dialogClosedSound } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
@@ -128,12 +129,8 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
           gap: var(--hax-ui-gap);
           margin-top: var(--hax-ui-gap-lg);
         }
-        .field label {
-          font-weight: var(--ddd-font-weight-medium, 500);
-        }
-        .field .hax-ui-input {
+        .field simple-fields-field {
           width: 100%;
-          box-sizing: border-box;
         }
         .acts {
           display: flex;
@@ -162,7 +159,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
         dialog.showModal();
         const first =
           this.mode === "prompt"
-            ? this.shadowRoot.querySelector("input")
+            ? this._input()
             : this.shadowRoot.querySelector(".cancel");
         if (first) {
           first.focus();
@@ -174,8 +171,12 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
     });
   }
 
+  /** the prompt's text input: simple-fields-field keeps it as .field */
   _input() {
-    return this.shadowRoot ? this.shadowRoot.querySelector("input") : null;
+    const field = this.shadowRoot
+      ? this.shadowRoot.querySelector("#answer")
+      : null;
+    return field ? field.field || field : null;
   }
 
   _canConfirm() {
@@ -229,7 +230,15 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
   }
 
   _onInput(e) {
-    this.value = e.target.value;
+    this.value =
+      e && e.detail && typeof e.detail.value === "string" ? e.detail.value : "";
+  }
+
+  // Enter in the field answers, as it did when the input sat in the form
+  _onFieldKeydown(e) {
+    if (e.key === "Enter" && !e.isComposing) {
+      this._confirm(e);
+    }
   }
 
   render() {
@@ -251,22 +260,19 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
           ${
             this.mode === "prompt"
               ? html`<div class="field">
-                  ${
-                    this.label
-                      ? html`<label for="answer">${this.label}</label>`
-                      : nothing
-                  }
-                  <input
+                  <simple-fields-field
                     id="answer"
-                    class="hax-ui-input"
+                    class="hax-ui-simple-field"
+                    stacked
                     type="text"
                     autocomplete="off"
-                    aria-label="${this.label ? nothing : this.title}"
-                    placeholder="${this.placeholder || nothing}"
+                    label="${this.label || this.title}"
+                    placeholder="${this.placeholder || ""}"
                     .value="${this.value}"
                     ?required="${this.required}"
-                    @input="${this._onInput}"
-                  />
+                    @value-changed="${this._onInput}"
+                    @keydown="${this._onFieldKeydown}"
+                  ></simple-fields-field>
                 </div>`
               : nothing
           }

@@ -1245,14 +1245,17 @@ export const DDDGlobalStyles = css`
     letter-spacing: normal;
   }
   /* a site's own light / dark choice wins over the system's, all the way
-     out to the window (the system can be dark while the site is light) */
+     out to the window (the system can be dark while the site is light).
+     A theme whose reader picked a page colour (Text settings) draws in that
+     page's scheme instead, so its own title and menu stay readable on it
+     (haxtheweb/issues#3542 I2) */
   :root:has(> body.dark-mode),
-  body.dark-mode .haxcms-theme-element,
+  body.dark-mode .haxcms-theme-element:not([reading-page]),
   body.dark-mode {
     color-scheme: only dark;
   }
   :root:has(> body.light-mode),
-  body.light-mode .haxcms-theme-element,
+  body.light-mode .haxcms-theme-element:not([reading-page]),
   body.light-mode {
     color-scheme: only light;
   }
@@ -1754,26 +1757,31 @@ const DDDDataAttributesEnd = css`
     [data-accent][data-padding="xs"],
     [data-padding="xs"] {
       padding: var(--ddd-spacing-2);
+      --ddd-instructional-pad-start: var(--ddd-spacing-2);
     }
     [data-design-treatment="bg"][data-padding="s"],
     [data-accent][data-padding="s"],
     [data-padding="s"] {
       padding: var(--ddd-spacing-4);
+      --ddd-instructional-pad-start: var(--ddd-spacing-4);
     }
     [data-design-treatment="bg"][data-padding="m"],
     [data-accent][data-padding="m"],
     [data-padding="m"] {
       padding: var(--ddd-spacing-8);
+      --ddd-instructional-pad-start: var(--ddd-spacing-8);
     }
     [data-design-treatment="bg"][data-padding="l"],
     [data-accent][data-padding="l"],
     [data-padding="l"] {
       padding: var(--ddd-spacing-12);
+      --ddd-instructional-pad-start: var(--ddd-spacing-12);
     }
     [data-design-treatment="bg"][data-padding="xl"],
     [data-accent][data-padding="xl"],
     [data-padding="xl"] {
       padding: var(--ddd-spacing-16);
+      --ddd-instructional-pad-start: var(--ddd-spacing-16);
     }
     /* margin spacing */
     [data-margin="center"] {
@@ -1794,6 +1802,29 @@ const DDDDataAttributesEnd = css`
     }
     [data-margin="xl"] {
       margin: var(--ddd-spacing-16);
+    }
+  }
+  /* on small screens a block that draws a box (a fill, an accent, a border
+     or a shadow), such as a callout, keeps a little of its padding, so its
+     text never touches the box (haxtheweb/issues#3542 I7) */
+  @media (max-width: 599.98px) {
+    [data-padding]:is(
+      [data-design-treatment="bg"],
+      [data-accent],
+      [data-border],
+      [data-box-shadow]
+    ) {
+      padding: var(--ddd-spacing-3);
+      --ddd-instructional-pad-start: var(--ddd-spacing-3);
+    }
+    [data-padding="xs"]:is(
+      [data-design-treatment="bg"],
+      [data-accent],
+      [data-border],
+      [data-box-shadow]
+    ) {
+      padding: var(--ddd-spacing-2);
+      --ddd-instructional-pad-start: var(--ddd-spacing-2);
     }
   }
 
@@ -1969,12 +2000,18 @@ const DDDResetStart = css`
     padding: var(--ddd-spacing-1);
   }
 
+  /* An accent is always a light surface, in light and dark mode alike, so
+     everything drawn on it (text, list markers, links, nested elements)
+     takes its light-mode colors: the box draws in the light scheme and its
+     text is the accent ink. Otherwise a dark page lends the box its
+     dark-mode colors, such as pale list numbers on a pale yellow box. */
   p[data-accent],
   blockquote[data-accent],
   ol[data-accent],
   ul[data-accent],
   div[data-accent] {
-    color: light-dark(currentcolor, var(--ddd-theme-colorContrast));
+    color-scheme: light;
+    color: var(--ddd-theme-colorContrast);
     border: var(--ddd-border-sm);
     border-color: var(--ddd-theme-primary);
     border-width: var(--ddd-theme-border-size);
@@ -2280,9 +2317,14 @@ export const DDDReadingList = css`
   }
 `;
 const DDDResetEnd = css`
-  /* embedded media never pushes past the content column */
+  /* embedded media never pushes past the content column. A frame keeps
+     the default (light) scheme: when a frame's scheme differs from the
+     page it embeds, browsers paint the empty part of the frame an opaque
+     page color, which on a dark site is a white band under most players
+     (YouTube, Kaltura, NPR) whose pages never declare a scheme. */
   iframe {
     max-width: 100%;
+    color-scheme: normal;
   }
   ul li,
   ol li {
@@ -2364,19 +2406,39 @@ const DDDResetEnd = css`
     padding-inline-start: var(--ddd-spacing-16);
   }
   /* markers: palette, then theme primary; a list that picks its own
-     data-primary keeps it. A theme whose page is not the plain DDD page
-     (a tinted or gray surface) sets --ddd-palette-marker-on-surface and
-     --ddd-palette-secondary-on-surface, usually the palette role mixed
-     toward currentColor, so markers keep 3:1 on that surface and still
-     follow the palette. */
+     data-primary keeps it. A theme whose light-mode page is not the plain
+     white DDD page (a tinted, cream or gray surface) sets
+     --ddd-palette-marker-light-max to the OKLCH lightness a marker may
+     reach there and keep 3:1: in light mode only the markers lighter than
+     that are darkened to it, so every other bullet keeps its palette color
+     and a list inside a block with its own data-palette keeps that
+     palette (unset, it is 1 and nothing changes). A theme that needs more
+     can set --ddd-palette-marker-on-surface and
+     --ddd-palette-secondary-on-surface, which win over both. A palette's
+     own marker and secondary roles never read a token something else
+     remaps: DDD colors are named by value (the hex with its name beside
+     it), not through --ddd-theme-default-*, which a design system bridge
+     remaps, and simple-colors through its fixed ramp, not the default one,
+     which a SimpleColors host with [dark] inverts. A palette stays the
+     same whatever the design system or theme. */
   ul li::marker {
     color: var(
       --lowContrast-override,
       var(
         --ddd-palette-marker-on-surface,
-        var(
-          --ddd-palette-marker,
-          var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        light-dark(
+          oklch(
+            from
+              var(
+                --ddd-palette-marker,
+                var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+              )
+              min(l, var(--ddd-palette-marker-light-max, 1)) c h
+          ),
+          var(
+            --ddd-palette-marker,
+            var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+          )
         )
       )
     );
@@ -2384,7 +2446,16 @@ const DDDResetEnd = css`
   ol li::marker {
     color: var(
       --lowContrast-override,
-      var(--ddd-palette-marker-on-surface, var(--ddd-palette-marker, inherit))
+      var(
+        --ddd-palette-marker-on-surface,
+        light-dark(
+          oklch(
+            from var(--ddd-palette-marker, currentColor)
+              min(l, var(--ddd-palette-marker-light-max, 1)) c h
+          ),
+          var(--ddd-palette-marker, currentColor)
+        )
+      )
     );
   }
   ul li li::marker,
@@ -2393,9 +2464,19 @@ const DDDResetEnd = css`
       --lowContrast-override,
       var(
         --ddd-palette-secondary-on-surface,
-        var(
-          --ddd-palette-secondary,
-          var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+        light-dark(
+          oklch(
+            from
+              var(
+                --ddd-palette-secondary,
+                var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+              )
+              min(l, var(--ddd-palette-marker-light-max, 1)) c h
+          ),
+          var(
+            --ddd-palette-secondary,
+            var(--ddd-theme-primary, var(--ddd-theme-default-skyBlue))
+          )
         )
       )
     );
@@ -2462,10 +2543,27 @@ const DDDResetEnd = css`
       --ddd-palette-accent,
       var(--ddd-theme-primary, var(--ddd-primary-0))
     );
+    /* dark mode: a primary drawn on the page (not behind text) is half
+       mixed with white, so even the darkest primary (navy, black) keeps
+       3:1 against a dark page; palette accents already carry their own
+       dark-mode colour */
+    --ddd-treatment-accent-dark: var(
+      --ddd-palette-accent,
+      color-mix(
+        in srgb,
+        var(--ddd-theme-primary, var(--ddd-primary-0)) 50%,
+        var(--ddd-theme-default-white)
+      )
+    );
   }
   [data-design-treatment][data-primary],
   [data-instructional-action][data-primary] {
     --ddd-treatment-accent: var(--ddd-theme-primary, var(--ddd-primary-0));
+    --ddd-treatment-accent-dark: color-mix(
+      in srgb,
+      var(--ddd-theme-primary, var(--ddd-primary-0)) 50%,
+      var(--ddd-theme-default-white)
+    );
   }
   /* the action icon: palette chip, then theme primary, then the colour of
      the action type */
@@ -2474,17 +2572,33 @@ const DDDResetEnd = css`
       --ddd-palette-chip,
       var(--ddd-theme-primary, var(--instructional-action-color, blue))
     );
+    --ddd-instructional-icon-dark: var(
+      --ddd-palette-chip,
+      color-mix(
+        in srgb,
+        var(--ddd-theme-primary, var(--instructional-action-color, blue)) 50%,
+        var(--ddd-theme-default-white)
+      )
+    );
   }
   [data-instructional-action][data-primary] {
     --ddd-instructional-icon: var(
       --ddd-theme-primary,
       var(--instructional-action-color, blue)
     );
+    --ddd-instructional-icon-dark: color-mix(
+      in srgb,
+      var(--ddd-theme-primary, var(--instructional-action-color, blue)) 50%,
+      var(--ddd-theme-default-white)
+    );
   }
   [data-design-treatment="vert"] {
     border-bottom: none;
     border-left: var(--ddd-theme-header-border-thickness) solid
-      var(--ddd-treatment-accent);
+      light-dark(
+        var(--ddd-treatment-accent),
+        var(--ddd-treatment-accent-dark, var(--ddd-treatment-accent))
+      );
     padding-left: var(--ddd-spacing-3);
   }
 
@@ -2529,21 +2643,23 @@ const DDDResetEnd = css`
     transition: width var(--ddd-duration-normal, 0.3s) ease-in-out;
     width: var(--ddd-theme-header-border-treatment);
     border-bottom: var(--ddd-theme-header-border-thickness) solid
-      var(--ddd-treatment-accent);
+      light-dark(
+        var(--ddd-treatment-accent),
+        var(--ddd-treatment-accent-dark, var(--ddd-treatment-accent))
+      );
     height: 0;
     display: block;
     padding-top: var(--ddd-spacing-2);
-  }
-  /** hack for compatibility with .haxcms-copyable */
-  .haxcms-copyable[data-design-treatment^="horz"]::after {
-    float: none;
   }
 
   [data-instructional-action][data-design-treatment^="horz"]::after {
     content: "";
     width: var(--ddd-theme-header-border-treatment);
     border-bottom: var(--ddd-theme-header-border-thickness) solid
-      var(--ddd-treatment-accent);
+      light-dark(
+        var(--ddd-treatment-accent),
+        var(--ddd-treatment-accent-dark, var(--ddd-treatment-accent))
+      );
     height: 0;
     display: block;
     position: relative;
@@ -2557,6 +2673,41 @@ const DDDResetEnd = css`
     color: var(--ddd-theme-bgContrast, var(--lowContrast-override, black));
     padding: var(--ddd-spacing-3);
   }
+  /* A numbered primary is the same color in light and dark mode, so a
+     block filled with it draws in the scheme of that fill, not the page:
+     light fills (black ink) in the light scheme, dark fills (white ink) in
+     the dark one. Links, buttons and markers inside then match the fill
+     whatever mode the page is in. */
+  [data-design-treatment="bg"][data-primary="0"],
+  [data-design-treatment="bg"][data-primary="5"],
+  [data-design-treatment="bg"][data-primary="7"],
+  [data-design-treatment="bg"][data-primary="8"],
+  [data-design-treatment="bg"][data-primary="9"],
+  [data-design-treatment="bg"][data-primary="10"],
+  [data-design-treatment="bg"][data-primary="12"],
+  [data-design-treatment="bg"][data-primary="14"],
+  [data-design-treatment="bg"][data-primary="15"],
+  [data-design-treatment="bg"][data-primary="16"],
+  [data-design-treatment="bg"][data-primary="17"],
+  [data-design-treatment="bg"][data-primary="18"],
+  [data-design-treatment="bg"][data-primary="21"] {
+    color-scheme: light;
+  }
+  [data-design-treatment="bg"][data-primary="1"],
+  [data-design-treatment="bg"][data-primary="2"],
+  [data-design-treatment="bg"][data-primary="3"],
+  [data-design-treatment="bg"][data-primary="4"],
+  [data-design-treatment="bg"][data-primary="6"],
+  [data-design-treatment="bg"][data-primary="11"],
+  [data-design-treatment="bg"][data-primary="13"],
+  [data-design-treatment="bg"][data-primary="19"],
+  [data-design-treatment="bg"][data-primary="20"],
+  [data-design-treatment="bg"][data-primary="22"],
+  [data-design-treatment="bg"][data-primary="23"],
+  [data-design-treatment="bg"][data-primary="24"],
+  [data-design-treatment="bg"][data-primary="25"] {
+    color-scheme: dark;
+  }
 
   [data-instructional-action][data-design-treatment="bg"] {
     padding: var(--ddd-spacing-2);
@@ -2566,6 +2717,53 @@ const DDDResetEnd = css`
     background-color: var(--ddd-theme-bgContrast, black);
     margin-right: var(--ddd-spacing-3);
     margin-left: var(--ddd-spacing-1);
+  }
+  /* A heading with an instructional icon hangs its wrapped lines after
+     the icon: the icon sits in the start padding, out of the text flow, so
+     a second line lines up with the first line's text instead of starting
+     under the icon, and the icon no longer makes the first line taller than
+     the rest. The doubled :is() outranks the data-padding rules, which set
+     the padding shorthand; their start padding comes back through
+     --ddd-instructional-pad-start. */
+  :is(h1, h2, h3, h4, h5, h6)[data-instructional-action]:is(
+      [data-design-treatment],
+      :not([data-design-treatment])
+    ) {
+    --ddd-instructional-icon-offset: 0px;
+    --ddd-instructional-hang: calc(var(--ddd-icon-sm) + 4px);
+    padding-inline-start: calc(
+      var(--ddd-instructional-pad-start, 0px) + var(--ddd-instructional-hang)
+    );
+  }
+  :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6
+    )[data-instructional-action][data-design-treatment="bg"] {
+    --ddd-instructional-pad-start: var(--ddd-spacing-2);
+    --ddd-instructional-icon-offset: var(--ddd-spacing-1);
+    --ddd-instructional-hang: calc(
+      var(--ddd-icon-sm) + var(--ddd-spacing-1) + var(--ddd-spacing-3)
+    );
+    padding-block: var(--ddd-spacing-3);
+    padding-inline-end: var(--ddd-spacing-3);
+  }
+  :is(h1, h2, h3, h4, h5, h6)[data-instructional-action]:is(
+      [data-design-treatment],
+      :not([data-design-treatment])
+    )::before {
+    /* no insets: it keeps its place at the start of the first line */
+    position: absolute;
+    z-index: auto;
+    padding: 0;
+    margin-block: calc((1lh - var(--ddd-icon-sm)) / 2) 0;
+    margin-inline: calc(
+        var(--ddd-instructional-icon-offset) - var(--ddd-instructional-hang)
+      )
+      0;
   }
 
   [data-instructional-action]::before {
@@ -2580,9 +2778,12 @@ const DDDResetEnd = css`
     padding: 12px 0 0;
     margin: 8px 4px 0 0;
     z-index: 2;
-    background-color: var(
-      --lowContrast-override,
-      var(--ddd-instructional-icon)
+    /* --lowContrast-override is the ink for text ON the primary; it suits
+       the icon on a light page, but on a dark page it is black on dark, so
+       dark mode uses the lightened primary instead */
+    background-color: light-dark(
+      var(--lowContrast-override, var(--ddd-instructional-icon)),
+      var(--ddd-instructional-icon-dark, var(--ddd-instructional-icon))
     );
     mask-repeat: no-repeat;
     mask-size: contain;
@@ -3243,11 +3444,11 @@ export const DDDPaletteStyles = css`
     );
     --ddd-palette-marker: light-dark(
       var(--ddd-palette-color-3),
-      var(--ddd-palette-color-4)
+      #99cc00 /* futureLime */
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-1),
-      var(--ddd-palette-color-6)
+      var(--simple-colors-fixed-theme-green-10),
+      #e98300 /* inventOrange */
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
@@ -3314,11 +3515,11 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
-    --ddd-palette-marker: var(--ddd-palette-color-3);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-deep-orange-7);
     /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
     --ddd-palette-secondary: light-dark(
       var(--ddd-palette-color-2),
-      var(--ddd-palette-color-4)
+      #f2665e /* discoveryCoral */
     );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
@@ -3392,7 +3593,7 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-color-4)
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
+      #3ea39e /* creekTeal */,
       var(--ddd-palette-color-2)
     );
     --ddd-palette-chip: light-dark(
@@ -3711,12 +3912,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-4)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-4)
+      #bc204b /* original87Pink */,
+      #f2665e /* discoveryCoral */
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
-      var(--ddd-palette-color-7)
+      var(--simple-colors-fixed-theme-lime-9),
+      var(--simple-colors-fixed-theme-lime-5)
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
@@ -3785,11 +3986,11 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
-    --ddd-palette-marker: var(--ddd-palette-color-3);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-light-blue-7);
     /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-7),
-      var(--ddd-palette-color-2)
+      var(--simple-colors-fixed-theme-pink-7),
+      var(--simple-colors-fixed-theme-blue-5)
     );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
@@ -3853,10 +4054,10 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-1);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-1);
-    --ddd-palette-marker: var(--ddd-palette-color-1);
+    --ddd-palette-marker: #009cde; /* skyBlue */
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-7)
+      #1e407c /* beaverBlue */,
+      #e98300 /* inventOrange */
     );
     --ddd-palette-chip: var(--ddd-palette-color-1);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-1);
@@ -3925,10 +4126,10 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-2),
-      var(--ddd-palette-color-3)
+      #491d70 /* wonderPurple */,
+      #ac8dce /* athertonViolet */
     );
-    --ddd-palette-secondary: var(--ddd-palette-color-6);
+    --ddd-palette-secondary: #b88965 /* shrineTan */;
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-2),
       var(--ddd-palette-color-3)
@@ -4002,12 +4203,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-2)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-2)
+      #6a3028 /* landgrantBrown */,
+      var(--simple-colors-fixed-theme-deep-orange-3)
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
-      var(--ddd-palette-color-1)
+      var(--simple-colors-fixed-theme-amber-11),
+      var(--simple-colors-fixed-theme-deep-orange-1)
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-3),
@@ -4083,12 +4284,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-2),
-      var(--ddd-palette-color-3)
+      #1e407c /* beaverBlue */,
+      #96bee6 /* pughBlue */
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-1),
-      var(--ddd-palette-color-7)
+      #001e44 /* nittanyNavy */,
+      #ffd100 /* keystoneYellow */
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-2),
@@ -4157,8 +4358,8 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-4);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-4);
-    --ddd-palette-marker: var(--ddd-palette-color-4);
-    --ddd-palette-secondary: var(--ddd-palette-color-7);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-cyan-7);
+    --ddd-palette-secondary: var(--simple-colors-fixed-theme-amber-7);
     --ddd-palette-chip: var(--ddd-palette-color-4);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-4);
     --ddd-palette-tint: light-dark(
@@ -4227,12 +4428,12 @@ export const DDDPaletteStyles = css`
       var(--ddd-palette-text-color-3)
     );
     --ddd-palette-marker: light-dark(
-      var(--ddd-palette-color-4),
-      var(--ddd-palette-color-3)
+      var(--simple-colors-fixed-theme-deep-purple-8),
+      var(--simple-colors-fixed-theme-indigo-6)
     );
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-3),
-      var(--ddd-palette-color-2)
+      var(--simple-colors-fixed-theme-indigo-6),
+      var(--simple-colors-fixed-theme-indigo-3)
     );
     --ddd-palette-chip: light-dark(
       var(--ddd-palette-color-4),
@@ -4301,11 +4502,11 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-3);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-3);
-    --ddd-palette-marker: var(--ddd-palette-color-3);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-light-green-7);
     /* nested list markers: the dark-mode color keeps 3:1 on a dark page */
     --ddd-palette-secondary: light-dark(
-      var(--ddd-palette-color-6),
-      var(--ddd-palette-color-2)
+      var(--simple-colors-fixed-theme-amber-8),
+      var(--simple-colors-fixed-theme-green-5)
     );
     --ddd-palette-chip: var(--ddd-palette-color-3);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-3);
@@ -4368,8 +4569,8 @@ export const DDDPaletteStyles = css`
     /* accent roles: decorative accents only, never meaning (status) colours */
     --ddd-palette-accent: var(--ddd-palette-color-6);
     --ddd-palette-accent-ink: var(--ddd-palette-text-color-6);
-    --ddd-palette-marker: var(--ddd-palette-color-6);
-    --ddd-palette-secondary: var(--ddd-palette-color-7);
+    --ddd-palette-marker: var(--simple-colors-fixed-theme-cyan-7);
+    --ddd-palette-secondary: var(--simple-colors-fixed-theme-amber-7);
     --ddd-palette-chip: var(--ddd-palette-color-6);
     --ddd-palette-chip-ink: var(--ddd-palette-text-color-6);
     --ddd-palette-tint: light-dark(

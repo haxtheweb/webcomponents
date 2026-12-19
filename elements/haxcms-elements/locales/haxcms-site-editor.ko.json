@@ -8,7 +8,6 @@
   "deleteDisabled": "이 사이트에서는 삭제가 비활성화되어 있습니다",
   "unableToDeleteMissingId": "페이지를 삭제할 수 없음: 페이지 ID가 없습니다",
   "deleteItemEndpointUnavailable": "항목 삭제 엔드포인트를 사용할 수 없습니다.",
-  "revisionRestored": "리비전이 새 커밋으로 복원되었습니다.",
   "unableToSaveMissingSite": "페이지를 저장할 수 없음: 사이트 컨텍스트가 없습니다",
   "pageSaveEndpointUnavailable": "페이지 저장 엔드포인트를 사용할 수 없습니다.",
   "outlineOperationsDisabled": "이 사이트에서는 개요 작업이 비활성화되어 있습니다",

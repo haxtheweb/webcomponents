@@ -431,8 +431,6 @@
   "ok": "சரி",
   "discardUnsavedChanges": "சேமிக்கப்படாத மாற்றங்களை நிராகரிக்கவா?",
   "thisPage": "இந்தப் பக்கம்",
-  "deletePageConfirmMessage": "\"{title}\" வெளிவரைவிலிருந்து அகற்றப்படும், ஆனால் அதன் உள்ளடக்கம் கோப்பு முறைமையில் இருக்கும்.",
-  "permanentlyDeleteThisPage": "இந்தப் பக்கத்தை நிரந்தரமாக நீக்கவா?",
   "enterTitleForDuplicatedPage": "நகலாக்கப்பட்ட பக்கத்திற்கான தலைப்பை உள்ளிடவும்:",
   "titleCopy": "{title} (நகல்)",
   "importLabel": "இறக்குமதி",

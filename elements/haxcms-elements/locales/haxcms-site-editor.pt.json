@@ -8,7 +8,6 @@
   "deleteDisabled": "A exclusão está desativada para este site",
   "unableToDeleteMissingId": "Não foi possível excluir a página: ID da página ausente",
   "deleteItemEndpointUnavailable": "O endpoint de exclusão de itens não está disponível.",
-  "revisionRestored": "Revisão restaurada como um novo commit.",
   "unableToSaveMissingSite": "Não foi possível salvar a página: contexto do site ausente",
   "pageSaveEndpointUnavailable": "O endpoint para salvar páginas não está disponível.",
   "outlineOperationsDisabled": "As operações no esboço estão desativadas para este site",

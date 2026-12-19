@@ -62,7 +62,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       creatingSiteEllipsis: "Creating Site...",
       siteCreatedExclaim: "Site Created!",
       closeModal: "Close modal",
-      siteNameRequired: "Site name is required",
+      siteNameRequired: "Enter a name for the site.",
       siteNameMinLength: "Site name must be at least 3 characters",
       siteNameMaxLength: "Site name must be less than 50 characters",
       siteNameInvalidCharacters:
@@ -80,6 +80,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       onePageHome: "One blank Home page, ready for your content",
       morePages: "+{count} more",
       pagesCount: "{count} pages",
+      blocksCount: "{count} blocks",
+      blockCount: "1 block",
       sampleImages:
         "{count} sample images linked from the web; replace them with your own",
       sampleImage:
@@ -158,6 +160,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._stopRemix = null;
     this.creationProgress = 0;
     this.errorMessage = "";
+    this._choiceErrorId = "";
     this.showConfetti = false;
     this.siteUrl = "";
     this.creationCancelled = false;
@@ -216,6 +219,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       skeletonData: { type: Object },
       choices: { type: Array },
       choiceAnswers: { type: Object, attribute: false },
+      // the Kit question an error is about, so that field (not the site
+      // name) is the one marked invalid (WCAG 3.3.1)
+      _choiceErrorId: { type: String, state: true },
       skeletonMachineName: { type: String },
       designItems: { type: Array },
       blockNames: { type: Object },
@@ -267,9 +273,18 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           gap: var(--hax-ui-gap-lg);
           align-items: start;
         }
+        /* nothing to show (the Blank Kit): the details take the width */
+        .template-info.no-visual {
+          grid-template-columns: 1fr;
+        }
         @media (max-width: 720px) {
           .template-info {
             grid-template-columns: 1fr;
+          }
+          /* stacked: the preview stays near the size it was drawn at
+             instead of being stretched (and blurred) to the full width */
+          .template-visual {
+            max-width: 360px;
           }
         }
         @media (max-width: 480px) {
@@ -413,6 +428,44 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           display: block;
           color: var(--hax-ui-text-muted);
         }
+        /* starter pages and blocks start collapsed so the site name
+           field stays in view; the count is the summary */
+        details.fact-disclosure summary {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ddd-spacing-1, 4px);
+          min-height: 24px;
+          cursor: pointer;
+          list-style: none;
+          color: var(--hax-ui-text);
+          border-radius: var(--hax-ui-radius);
+          --simple-icon-width: 16px;
+          --simple-icon-height: 16px;
+        }
+        details.fact-disclosure summary::-webkit-details-marker {
+          display: none;
+        }
+        details.fact-disclosure summary:hover {
+          text-decoration: underline;
+        }
+        details.fact-disclosure summary:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        details.fact-disclosure summary simple-icon-lite {
+          transition: transform 0.15s ease-in-out;
+        }
+        details.fact-disclosure[open] summary simple-icon-lite {
+          transform: rotate(90deg);
+        }
+        details.fact-disclosure[open] summary {
+          margin-bottom: var(--ddd-spacing-1, 4px);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          details.fact-disclosure summary simple-icon-lite {
+            transition: none;
+          }
+        }
 
         web-dialog::part(backdrop) {
           background: rgba(0, 0, 0, 0.6);
@@ -488,40 +541,6 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
         .form-input {
           width: 100%;
-          height: var(--hax-ui-field-height);
-          padding: 0 var(--hax-ui-gap-lg) 0 calc(var(--hax-ui-icon) + 20px);
-          border: 1px solid var(--hax-ui-line-strong);
-          border-radius: var(--hax-ui-radius);
-          font-size: var(--hax-ui-admin-font-size);
-          font-family: inherit;
-          box-sizing: border-box;
-          background-color: var(--hax-ui-surface);
-          color: var(--hax-ui-text);
-          transition: border-color var(--hax-ui-duration) var(--hax-ui-easing);
-        }
-
-        .form-icon {
-          position: absolute;
-          left: var(--hax-ui-gap-lg);
-          color: var(--hax-ui-text-muted);
-          pointer-events: none;
-          z-index: 1;
-          --simple-icon-width: var(--hax-ui-icon);
-          --simple-icon-height: var(--hax-ui-icon);
-        }
-
-        .form-input:hover {
-          border-color: var(--hax-ui-text-muted);
-        }
-
-        .form-input:focus {
-          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
-          outline-offset: 1px;
-          border-color: var(--hax-ui-accent-strong);
-        }
-
-        .form-input[aria-invalid="true"] {
-          border-color: var(--hax-ui-danger);
         }
 
         .kit-choices {
@@ -1224,6 +1243,13 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       this.siteName = current;
     }
 
+    // `name=` describes the open dialog. The site name field reports the
+    // value it renders with while the dialog is still closed, and that must
+    // not clear a deep link's ?name= before openModal reads it.
+    if (!this.open) {
+      return;
+    }
+
     // Only write `name=` when the user has changed it away from the default.
     if (!current || current === defaultName) {
       this._updateUrlQueryParam("name", "");
@@ -1233,9 +1259,24 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   _handleSiteNameInput(e) {
-    const value = e && e.target ? e.target.value : "";
+    const value =
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e && e.target && typeof e.target.value === "string"
+          ? e.target.value
+          : "";
     this.siteName = this._sanitizeNameForUrl(value);
-    this.validateSiteName();
+    // the field reports its empty starting value as it renders: "Site name
+    // is required" waits until something was typed (and then cleared), or
+    // Create is pressed
+    if (this.siteName !== "") {
+      this.__nameTyped = true;
+    }
+    if (this.siteName === "" && !this.__nameTyped) {
+      this.errorMessage = "";
+    } else {
+      this.validateSiteName();
+    }
     this._syncUrlNameParam();
   }
 
@@ -1326,12 +1367,14 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     if (this.currentStep !== 1 || this.__personActed) {
       return;
     }
-    const input =
+    const field =
       this.shadowRoot && this.shadowRoot.querySelector(".form-input");
-    if (input && this.shadowRoot.activeElement !== input) {
-      input.focus();
+    // simple-fields-field keeps its own input as .field once rendered
+    const input = field && field.field ? field.field : null;
+    if (field && this.shadowRoot.activeElement !== field) {
+      (input || field).focus();
       // Select the full value so it's easy to overwrite via keyboard
-      if (typeof input.select === "function") {
+      if (input && typeof input.select === "function") {
         input.select();
       }
     }
@@ -1362,6 +1405,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.currentStep = 1;
     this.siteName = "";
     this.__defaultSiteName = "";
+    this.__nameTyped = false;
     this.errorMessage = "";
     this.showConfetti = false;
     this.isCreating = false;
@@ -1403,6 +1447,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.currentStep = 1;
     this.siteName = "";
     this.__defaultSiteName = "";
+    this.__nameTyped = false;
     this.errorMessage = "";
     this.showConfetti = false;
     this.isCreating = false;
@@ -1453,6 +1498,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   }
 
   validateSiteName() {
+    this._choiceErrorId = "";
     const name = this.siteName.trim();
     if (!name) {
       this.errorMessage = this.t.siteNameRequired;
@@ -1472,6 +1518,29 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     }
     this.errorMessage = "";
     return true;
+  }
+
+  /**
+   * The siteFiles, config, lineage and title a HAXcms site import carries,
+   * or null when the build carries none of them
+   * @returns {Object|null}
+   */
+  _importBuild() {
+    const build = this.skeletonData && this.skeletonData.build;
+    const site = this.skeletonData && this.skeletonData.site;
+    if (!build || build.structure !== "import") {
+      return null;
+    }
+    const out = {};
+    ["siteFiles", "config", "lineage"].forEach((key) => {
+      if (build[key]) {
+        out[key] = build[key];
+      }
+    });
+    if (site && typeof site.title === "string" && site.title !== "") {
+      out.title = site.title;
+    }
+    return Object.keys(out).length > 0 ? out : null;
   }
 
   _extractSkeletonMachineName() {
@@ -1556,10 +1625,10 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
   _setChoiceAnswer(id, value) {
     this.choiceAnswers = { ...this.choiceAnswers, [id]: value };
-    if (this.errorMessage && this.__choiceError) {
+    if (this.errorMessage && this._choiceErrorId) {
       this.errorMessage = "";
-      this.__choiceError = false;
     }
+    this._choiceErrorId = "";
   }
 
   _togglePageAnswer(id, value, on) {
@@ -1664,8 +1733,13 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
               <simple-fields-field
                 class="hax-ui-simple-field"
                 type="select"
+                data-choice="${c.id}"
                 label="${label(c)}"
                 ?required=${c.required === true}
+                .error=${this._choiceErrorId === c.id}
+                .errorMessage=${
+                  this._choiceErrorId === c.id ? this.errorMessage : ""
+                }
                 .value=${typeof answers[c.id] === "string" ? answers[c.id] : ""}
                 .itemsList=${this._choiceOptions(c)}
                 @value-changed=${(e) =>
@@ -1678,9 +1752,14 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
             <simple-fields-field
               class="hax-ui-simple-field"
               type="text"
+              data-choice="${c.id}"
               label="${label(c)}"
               maxlength="500"
               ?required=${c.required === true}
+              .error=${this._choiceErrorId === c.id}
+              .errorMessage=${
+                this._choiceErrorId === c.id ? this.errorMessage : ""
+              }
               .value=${typeof answers[c.id] === "string" ? answers[c.id] : ""}
               @value-changed=${(e) =>
                 this._setChoiceAnswer(c.id, e.detail.value || "")}
@@ -2177,7 +2256,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         "{label}",
         () => unanswered.label || unanswered.id,
       );
-      this.__choiceError = true;
+      this._choiceErrorId = unanswered.id;
       return;
     }
 
@@ -2204,6 +2283,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       if (this.skeletonData.build.files) {
         store.itemFiles = this.skeletonData.build.files;
       }
+      // what a HAXcms site import carries beyond its pages
+      store.importBuild = this._importBuild();
       store.skeletonMachineName =
         this.skeletonMachineName || this._extractSkeletonMachineName();
       store.skeletonChoices = this._choicePayload();
@@ -2219,6 +2300,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       store.site.type = "own";
       store.items = null;
       store.itemFiles = null;
+      store.importBuild = null;
       store.skeletonMachineName = null;
       store.skeletonChoices = null;
     }
@@ -2659,41 +2741,46 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         : "",
     ].filter((x) => x);
     const themeDemo = f.theme ? f.theme.demoLink : "";
+    const hasVisual = !!(this.source || themeDemo);
     return html`
-      <div class="template-info">
-        <div class="template-visual">
-          ${
-            this.source
-              ? html`
-                  <div class="template-image">
-                    <img
-                      src="${this.source}"
-                      alt="${this.t.sitePreviewFor.replace(
-                        "{title}",
-                        () => this.title,
-                      )}"
-                      decoding="async"
-                    />
-                  </div>
-                `
-              : ""
-          }
-          ${
-            themeDemo
-              ? html`<a
-                  class="preview-link"
-                  href="${themeDemo}"
-                  target="_blank"
-                  rel="noopener"
-                  ><simple-icon-lite
-                    icon="icons:open-in-new"
-                    aria-hidden="true"
-                  ></simple-icon-lite
-                  >${this.t.previewTheme}</a
-                >`
-              : ""
-          }
-        </div>
+      <div class="template-info ${hasVisual ? "" : "no-visual"}">
+        ${
+          hasVisual
+            ? html`<div class="template-visual">
+                ${
+                  this.source
+                    ? html`
+                        <div class="template-image">
+                          <img
+                            src="${this.source}"
+                            alt="${this.t.sitePreviewFor.replace(
+                              "{title}",
+                              () => this.title,
+                            )}"
+                            decoding="async"
+                          />
+                        </div>
+                      `
+                    : ""
+                }
+                ${
+                  themeDemo
+                    ? html`<a
+                        class="preview-link"
+                        href="${themeDemo}"
+                        target="_blank"
+                        rel="noopener"
+                        ><simple-icon-lite
+                          icon="icons:open-in-new"
+                          aria-hidden="true"
+                        ></simple-icon-lite
+                        >${this.t.previewTheme}</a
+                      >`
+                    : ""
+                }
+              </div>`
+            : ""
+        }
         <div class="template-details">
           <h3 class="template-title">${this.title}</h3>
           <p class="template-description">${this.description}</p>
@@ -2722,30 +2809,36 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
               ${
                 isTheme || f.items.length <= 1
                   ? this.t.onePageHome
-                  : html`<span class="note"
-                        >${this.t.pagesCount.replace(
-                          "{count}",
-                          () => f.items.length,
-                        )}</span
-                      >
-                      <ol class="outline">
-                        ${outline.map(
-                          (i) =>
-                            html`<li style="--indent:${i.indent || 0}">
-                              ${i.title}
-                            </li>`,
-                        )}
-                        ${
-                          f.items.length > outline.length
-                            ? html`<li class="more">
-                                ${this.t.morePages.replace(
-                                  "{count}",
-                                  () => f.items.length - outline.length,
-                                )}
-                              </li>`
-                            : ""
-                        }
-                      </ol>
+                  : html`<details class="fact-disclosure">
+                        <summary>
+                          <simple-icon-lite
+                            icon="hardware:keyboard-arrow-right"
+                            aria-hidden="true"
+                          ></simple-icon-lite
+                          >${this.t.pagesCount.replace(
+                            "{count}",
+                            () => f.items.length,
+                          )}
+                        </summary>
+                        <ol class="outline">
+                          ${outline.map(
+                            (i) =>
+                              html`<li style="--indent:${i.indent || 0}">
+                                ${i.title}
+                              </li>`,
+                          )}
+                          ${
+                            f.items.length > outline.length
+                              ? html`<li class="more">
+                                  ${this.t.morePages.replace(
+                                    "{count}",
+                                    () => f.items.length - outline.length,
+                                  )}
+                                </li>`
+                              : ""
+                          }
+                        </ol>
+                      </details>
                       ${
                         f.images
                           ? html`<span class="note"
@@ -2772,12 +2865,30 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
                       >${this.t.blocksLabel}
                     </dt>
                     <dd>
-                      <div class="tags" role="list">
-                        ${f.blocks.map(
-                          (b) =>
-                            html`<span class="tag" role="listitem">${b}</span>`,
-                        )}
-                      </div>
+                      <details class="fact-disclosure">
+                        <summary>
+                          <simple-icon-lite
+                            icon="hardware:keyboard-arrow-right"
+                            aria-hidden="true"
+                          ></simple-icon-lite
+                          >${
+                            f.blocks.length === 1
+                              ? this.t.blockCount
+                              : this.t.blocksCount.replace(
+                                  "{count}",
+                                  () => f.blocks.length,
+                                )
+                          }
+                        </summary>
+                        <div class="tags" role="list">
+                          ${f.blocks.map(
+                            (b) =>
+                              html`<span class="tag" role="listitem"
+                                >${b}</span
+                              >`,
+                          )}
+                        </div>
+                      </details>
                     </dd>`
                 : ""
             }
@@ -2819,28 +2930,21 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
       ${this.renderChoices()}
       <div class="form-group">
-        <label class="form-label" for="siteName">${this.t.siteName}</label>
         <div class="form-field">
-          <simple-icon-lite
-            class="form-icon"
-            icon="icons:create"
-            aria-hidden="true"
-          ></simple-icon-lite>
-          <input
+          <simple-fields-field
             id="siteName"
-            class="form-input"
+            class="hax-ui-simple-field form-input"
+            stacked
             type="text"
+            label="${this.t.siteName}"
             .value="${this.siteName}"
-            @input="${(e) => {
-              this._handleSiteNameInput(e);
-            }}"
+            @value-changed="${this._handleSiteNameInput}"
             @keydown="${this.handleKeyDown}"
             placeholder="${this.t.enterSiteName}"
             maxlength="50"
             required
-            aria-invalid="${this.errorMessage ? "true" : "false"}"
-            aria-describedby="siteNameError"
-          />
+            ?error="${!!this.errorMessage && !this._choiceErrorId}"
+          ></simple-fields-field>
         </div>
         <div id="siteNameError" class="error-message" role="alert">
           ${this.errorMessage || ""}

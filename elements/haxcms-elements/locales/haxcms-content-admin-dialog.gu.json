@@ -76,8 +76,6 @@
   "browseDocuments": "બ્રાઉઝ કરો",
   "cancel": "રદ કરો",
   "deleteChoose": "કાઢી નાખો…",
-  "deleteManyConfirm": "પસંદ કરેલાં {count} પાનાં કાઢી નાખીએ? આ પૂર્વવત્ કરી શકાશે નહીં.",
-  "deleteOneConfirm": "“{title}” કાઢી નાખીએ? આ પૂર્વવત્ કરી શકાશે નહીં.",
   "deletedPages": "{count} પાનાં કાઢી નાખ્યાં.",
   "deleting": "{count} માંથી {done} કાઢી રહ્યાં છીએ…",
   "description": "વર્ણન",

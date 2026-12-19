@@ -48,6 +48,7 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
     this.__boundDocumentPointerDown =
       this._handleDocumentPointerDown.bind(this);
     this.__boundDocumentFocusIn = this._handleDocumentFocusIn.bind(this);
+    this.__boundDocumentKeydown = this._handleDocumentKeydown.bind(this);
     this.addEventListener("keydown", this.__boundKeydownHandler);
   }
 
@@ -61,9 +62,21 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
       "focusin",
       this.__boundDocumentFocusIn,
     );
+    // capture: a menu open over a dialog takes Escape before the dialog
+    // does, so one Escape closes the menu, not both (#3542 E3)
+    globalThis.document.addEventListener(
+      "keydown",
+      this.__boundDocumentKeydown,
+      true,
+    );
   }
 
   disconnectedCallback() {
+    globalThis.document.removeEventListener(
+      "keydown",
+      this.__boundDocumentKeydown,
+      true,
+    );
     globalThis.document.removeEventListener(
       "pointerdown",
       this.__boundDocumentPointerDown,
@@ -424,6 +437,25 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
     this.isOpen = false;
   }
 
+  /**
+   * Escape closes the open menu wherever focus is (a mouse can leave it on
+   * the page): haxtheweb/issues#3542 C8. Inside the menu _handleKeydown
+   * already answered it.
+   */
+  _handleDocumentKeydown(e) {
+    if (!this.isOpen || !e || e.key !== "Escape" || e.defaultPrevented) {
+      return;
+    }
+    const path = e.composedPath ? e.composedPath() : [];
+    if (path.indexOf(this) !== -1) {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    this._closeMenu();
+    this._focusToggle();
+  }
+
   _handleDocumentPointerDown(e) {
     if (!this.isOpen) {
       return;
@@ -449,33 +481,41 @@ export class AppHaxUserMenu extends I18NMixin(DDDSuper(LitElement)) {
    * Focus the menu toggle button
    */
   _focusToggle() {
+    // the toggle is usually a component (app-hax-user-menu-toggle) whose
+    // button is in its own shadow root; focus() on its host does nothing,
+    // and the menu going inert then drops focus on the page body, so reach
+    // the real control (WCAG 2.4.3 focus returns to what opened the menu)
+    const FOCUSABLE = 'button, a[href], [tabindex]:not([tabindex="-1"])';
+    // first focusable control in el, walking into shadow roots in order
+    const reach = (el) => {
+      if (!el) {
+        return null;
+      }
+      if (el.matches && el.matches(FOCUSABLE)) {
+        return el;
+      }
+      const kids = el.shadowRoot ? el.shadowRoot.children : el.children || [];
+      for (const kid of kids) {
+        const found = reach(kid);
+        if (found) {
+          return found;
+        }
+      }
+      return null;
+    };
     const menuButtonSlot =
       this.shadowRoot &&
       this.shadowRoot.querySelector('slot[name="menuButton"]');
+    let target = null;
     if (menuButtonSlot) {
-      const assignedElements = menuButtonSlot.assignedElements({
-        flatten: true,
-      });
-      if (assignedElements && assignedElements.length > 0) {
-        const firstAssigned = assignedElements[0];
-        if (firstAssigned && typeof firstAssigned.focus === "function") {
-          firstAssigned.focus();
-          return;
-        }
-        if (firstAssigned && firstAssigned.querySelector) {
-          const nestedFocusable = firstAssigned.querySelector(
-            'button, a, [tabindex]:not([tabindex="-1"])',
-          );
-          if (nestedFocusable && typeof nestedFocusable.focus === "function") {
-            nestedFocusable.focus();
-            return;
-          }
-        }
-      }
+      const assigned = menuButtonSlot.assignedElements({ flatten: true });
+      target = reach(assigned && assigned[0]);
     }
-    const toggle = this.shadowRoot.querySelector(".menuToggle");
-    if (toggle && typeof toggle.focus === "function") {
-      toggle.focus();
+    if (!target) {
+      target = this.shadowRoot.querySelector(".menuToggle");
+    }
+    if (target && typeof target.focus === "function") {
+      target.focus();
     }
   }
 

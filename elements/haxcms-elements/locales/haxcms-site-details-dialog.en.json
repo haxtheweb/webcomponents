@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Disable this if users should always see the latest server output immediately.",
   "forceBrowserUpgrade": "Force browser upgrade",
   "forceBrowserUpgradeDescription": "Require evergreen browsers before loading the site experience.",
+  "pageCache": "Page cache for visitors",
+  "pageCacheDescription": "Serve visitors' page loads from a stored copy of each page. Turn off for a site whose pages must render fresh on every visit.",
   "unableToLoadSiteDetails": "Unable to load site details.",
   "noSiteDetails": "No site details are available.",
   "save": "Save",

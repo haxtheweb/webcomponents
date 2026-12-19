@@ -4,6 +4,8 @@
  */
 import { HaxcmsAdminPanelStyles } from "../admin/HaxcmsAdminPanelStyles.js";
 import { HaxcmsAdminSectionMixin } from "../admin/HaxcmsAdminSectionMixin.js";
+import { renderAdminSchemaField } from "../admin/haxcms-admin-schema-field.js";
+import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { html, css, nothing } from "lit";
 import { autorun, toJS } from "mobx";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -91,6 +93,7 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
       ...HaxUiAdminTokens,
       ...HaxUiAdminPrimitives,
       ...HaxUiAdminControls,
+      ...HaxUiAdminSidePanelFields,
       HaxcmsAdminPanelStyles,
       css`
         :host([busy]) {
@@ -121,7 +124,13 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           display: block;
           width: 100%;
           max-width: 320px;
-          margin-top: var(--hax-ui-gap-lg);
+          /* lines up with the field column of the row above: row padding,
+             the 8px changed-dot column and its gap, then the field's own */
+          margin: var(--hax-ui-gap-lg) var(--hax-ui-gap-md) var(--hax-ui-gap-lg)
+            calc(
+              var(--hax-ui-gap-md) + 8px + var(--hax-ui-gap-md) +
+                var(--hax-ui-gap-lg)
+            );
           border: 1px solid var(--hax-ui-line);
           border-radius: var(--hax-ui-radius);
           background-color: var(--hax-ui-hover);
@@ -231,49 +240,48 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           ></simple-icon-lite>
           <h3>${this.t.experienceLevel}</h3>
         </summary>
-        <div class="fr">
+        <div class="fr fs" ?data-changed="${changed}">
+          ${
+            changed
+              ? html`<span
+                  class="dot"
+                  role="img"
+                  aria-label="${this.t.changed}: ${this.t.experienceLevel}"
+                ></span>`
+              : html`<span></span>`
+          }
           <div>
-            <label class="lab" for="audience" id="audience-label"
-              >${
-                changed
-                  ? html`<span
-                      class="dot"
-                      role="img"
-                      aria-label="${this.t.changed}"
-                    ></span>`
-                  : nothing
-              }${this.t.experienceLevel}</label
-            ><span class="help" id="audience-help"
-              >${this.t.experienceLevelDescription}</span
-            >
-          </div>
-          <div>
-            <select
-              id="audience"
-              name="audience"
-              aria-describedby="audience-help"
-              @change="${this._audienceChanged}"
-            >
-              ${AUDIENCES.map(
-                (value) =>
-                  html`<option
-                    value="${value}"
-                    ?selected="${this.audience === value}"
-                  >
-                    ${this.t[value]}
-                  </option>`,
-              )}
-            </select>
-            <img
-              class="toolbar-preview"
-              src="${toolbarImgPath}"
-              alt="${this.t.toolbarPreviewAlt.replace(
-                "{audience}",
-                () => this.audience,
-              )}"
-            />
+            ${renderAdminSchemaField(
+              this,
+              {
+                property: "audience",
+                title: this.t.experienceLevel,
+                description: this.t.experienceLevelDescription,
+                inputMethod: "select",
+                itemsList: AUDIENCES.map((value) => ({
+                  value,
+                  text: this.t[value],
+                })),
+              },
+              this.audience,
+              (prop, value) =>
+                this._audienceChanged({
+                  detail: { value: { audience: value } },
+                }),
+              changed,
+            )}
           </div>
         </div>
+        <!-- the preview sits below the row, so the changed dot stays by its
+             field's label (haxtheweb/issues#3542 E4) -->
+        <img
+          class="toolbar-preview"
+          src="${toolbarImgPath}"
+          alt="${this.t.toolbarPreviewAlt.replace(
+            "{audience}",
+            () => this.audience,
+          )}"
+        />
       </details>
       <details data-group="buttons">
         <summary>

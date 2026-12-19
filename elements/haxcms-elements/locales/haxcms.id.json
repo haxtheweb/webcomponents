@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Buang perubahan yang belum disimpan?",
   "thisPage": "Halaman ini",
-  "deletePageConfirmMessage": "\"{title}\" akan dihapus dari kerangka, tetapi kontennya tetap ada di sistem file.",
-  "permanentlyDeleteThisPage": "Hapus halaman ini secara permanen?",
   "enterTitleForDuplicatedPage": "Masukkan judul untuk halaman duplikat:",
   "titleCopy": "{title} (salinan)",
   "importLabel": "Impor",

@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Unlock hidden features",
   "showTerribleThemes": "Show terrible themes",
   "showHiddenTemplates": "Show hidden Kits",
+  "cheatCodes": "Cheat codes (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Unlock silly extras. Or type up up down down left right left right B A anywhere, even with search open.",
+  "cheatCodesUnlocked": "🎮 Cheat codes unlocked! Check search and commands for new programs.",
+  "failedToUnlockCheatCodes": "🎮 Failed to unlock cheat codes",
   "goToSite": "Go to site",
   "systemSettings": "System Settings",
   "gettingStartedTour": "Getting started tour",
@@ -181,5 +185,8 @@
   "selectedTheme": "Selected",
   "activeAndSelected": "Active now and selected",
   "activeNow": "Active now",
-  "selectedOnSave": "Selected, applies when you save"
+  "selectedOnSave": "Selected, applies when you save",
+  "nothingAtAddressBefore": "There is no site or page at",
+  "nothingAtAddressAfter": ". It may be mistyped, or the site may be archived. Your sites are below.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

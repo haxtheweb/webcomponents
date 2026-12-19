@@ -1063,6 +1063,29 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
   }
 
   /* ---------- looking at things ---------- */
+  /**
+   * Escape that belongs to something else open on the page: a dialog,
+   * a modal or Search and commands, which close on it themselves
+   */
+  _inOtherDialog(e) {
+    const path = e.composedPath ? e.composedPath() : [];
+    for (let i = 0; i < path.length; i++) {
+      const n = path[i];
+      if (n === this) {
+        return false;
+      }
+      if (
+        n.localName === "dialog" ||
+        n.localName === "super-daemon" ||
+        n.localName === "simple-modal" ||
+        (n.getAttribute && n.getAttribute("role") === "dialog") ||
+        (n.getAttribute && n.getAttribute("aria-modal") === "true")
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
   _own(e) {
     const path = e.composedPath ? e.composedPath() : [];
     for (let i = 0; i < path.length; i++) {
@@ -1252,6 +1275,11 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
         GogglesState.set({ lens: "makers" });
       } else if (this.lensOn) {
         GogglesState.set({ lensOn: false });
+      } else if (!this._inOtherDialog(e)) {
+        // nothing left to let go of: a second Escape takes them off, like
+        // the Take off button. Not while a dialog or Search and commands
+        // has the key; Escape closes that first.
+        GogglesState.set({ on: false });
       } else {
         return;
       }
@@ -5367,8 +5395,21 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             gap: var(--ddd-spacing-2, 8px);
           }
         }
-        /* five lenses and the switches fit a phone: the switches keep their
-           icon and their name for screen readers */
+        /* the lenses and the switches with every name showing need about
+           700px. Below that only the lens in use keeps its name; the rest
+           keep their icon and their name for screen readers, so Take off
+           is never pushed off the edge (haxtheweb/issues#3546) */
+        @media (max-width: 759px) {
+          .pod .lens:not([aria-pressed="true"]) > span:not(.count) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+          }
+        }
+        /* and on a phone they sit closer together */
         @media (max-width: 480px) {
           .pod {
             gap: 2px;
@@ -5378,14 +5419,6 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
             min-width: 32px;
             padding: 0 4px;
             font-size: 11px;
-          }
-          .pod .lens:not([aria-pressed="true"]) > span:not(.count) {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
           }
         }
         @media (prefers-reduced-motion: reduce) {

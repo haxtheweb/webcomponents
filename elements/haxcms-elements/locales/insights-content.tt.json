@@ -20,7 +20,6 @@
   "longestNote": "{title}, {words}",
   "none": "Юк",
   "bySection": "Бүлекләр буенча",
-  "bySectionHint": "site.json эчендәге иң өске дәрәҗә папкалар",
   "sectionsCaption": "Һәр бүлектәге сүзләр, абзацлар һәм башисемнәр",
   "section": "Бүлек",
   "words": "Сүзләр",

@@ -1,5 +1,56 @@
 import { LitElement, html, css } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+// hosts the monaco library may load from besides this page's own origin, the
+// host this element itself came from and WCGlobalBasePath / WCGlobalCDNPath
+const MONACO_LIB_HOSTS = ["cdn.hax.cloud", "cdn.webcomponents.psu.edu"];
+
+/**
+ * Where the monaco library loads from, or "" when it may not load there.
+ * Security (dynamic code): the library runs in a frame with this page's
+ * origin, so it only ever comes from this origin, the host this element was
+ * loaded from, WCGlobalBasePath / WCGlobalCDNPath or the HAX CDN, over
+ * http(s); never a data:, blob: or javascript: URL or another host.
+ * @param {string} libPath
+ * @returns {string} the absolute library folder, without a trailing slash
+ */
+export function safeMonacoLibPath(libPath) {
+  if (typeof libPath !== "string" || libPath.trim() === "") {
+    return "";
+  }
+  const base = globalThis.location ? globalThis.location.href : undefined;
+  let url;
+  try {
+    url = new URL(libPath.trim(), base);
+  } catch {
+    return "";
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    return "";
+  }
+  const out = url.href.replace(/\/+$/, "");
+  if (globalThis.location && url.origin === globalThis.location.origin) {
+    return out;
+  }
+  const origins = [new URL(import.meta.url).origin];
+  [globalThis.WCGlobalBasePath, globalThis.WCGlobalCDNPath].forEach((b) => {
+    if (typeof b === "string" && b !== "") {
+      try {
+        origins.push(new URL(b, base).origin);
+      } catch {
+        // not a URL: a same-origin path, already allowed
+      }
+    }
+  });
+  if (origins.includes(url.origin)) {
+    return out;
+  }
+  const host = url.hostname.toLowerCase();
+  return url.protocol === "https:" &&
+    MONACO_LIB_HOSTS.some((h) => host === h || host.endsWith("." + h))
+    ? out
+    : "";
+}
+
 /**
  * `monaco-element`
  * Webcomponent wrapper for the monaco editor.
@@ -210,6 +261,17 @@ class MonacoElement extends I18NMixin(LitElement) {
       const div = this.document.createElement("div");
       div.id = "container";
       this.document.body.appendChild(div);
+      const libPath = safeMonacoLibPath(this.libPath);
+      if (!libPath) {
+        console.warn("monaco-element: library path refused", this.libPath);
+        return;
+      }
+      // Security (JS-XSS): every value written into the bootstrap script is
+      // a JSON string, number or boolean, so an attribute can never end the
+      // string it sits in and become code
+      const js = (value) => JSON.stringify(String(value ?? ""));
+      const num = (value, fallback) =>
+        Number.isFinite(Number(value)) ? Number(value) : fallback;
       let iframeScript = `
   var eventTypes = {
     ready: 'ready',
@@ -231,22 +293,22 @@ class MonacoElement extends I18NMixin(LitElement) {
     }
 
     setupEditor() {
-      require.config({ paths: { vs: '${this.libPath}' } });
+      require.config({ paths: { vs: ${js(libPath)} } });
       require(['vs/editor/editor.main'], () => {
         this.editor = monaco.editor.create(globalThis.document.getElementById('container'), {
           value: this.value,
-          language: '${this.language}',
+          language: ${js(this.language)},
           scrollBeyondLastLine: false,
           automaticLayout: true,
           ${this.hideLineNumbers ? `lineNumbers: 'false',` : ``}
-          fontSize: ${this.fontSize},
-          wordWrap: ${this.wordWrap},
-          readOnly: ${this.readOnly},
+          fontSize: ${num(this.fontSize, 16)},
+          wordWrap: ${!!this.wordWrap},
+          readOnly: ${!!this.readOnly},
           automaticLayout: true,
           minimap: {
             enabled: true
           },
-          tabSize: ${this.tabSize},
+          tabSize: ${num(this.tabSize, 2)},
           autoIndent: true,
         });
         const model = this.editor.getModel();
@@ -261,7 +323,7 @@ class MonacoElement extends I18NMixin(LitElement) {
     ready() {
       setTimeout(root => {
         this.postMessage(eventTypes.ready, null);
-        if(${this.autofocus}) this.editor.focus();
+        if(${!!this.autofocus}) this.editor.focus();
         this.setupEventListener(
           eventTypes.valueChanged,
           this.onValueChanged.bind(this)
@@ -298,6 +360,10 @@ class MonacoElement extends I18NMixin(LitElement) {
     }
 
     handleMessage(message) {
+      // only the page that made this frame drives the editor
+      if (message.source !== globalThis.parent) {
+        return;
+      }
       try {
         let data = message.data;
         if (typeof message.data === "string") {
@@ -349,9 +415,9 @@ class MonacoElement extends I18NMixin(LitElement) {
     }
   }
 
-  new MonacoEditor("${this.editorReference}");`;
+  new MonacoEditor(${js(this.editorReference)});`;
       this.insertScriptElement({
-        src: `${this.libPath}/loader.js`,
+        src: `${libPath}/loader.js`,
         onload: () => {
           this.insertScriptElement({ text: iframeScript });
           this.insertStyle();
@@ -362,6 +428,14 @@ class MonacoElement extends I18NMixin(LitElement) {
   }
 
   handleMessage(message) {
+    // Security (JS-MSG): only this element's own editor frame speaks to it
+    if (
+      !message ||
+      !this.iframe ||
+      message.source !== this.iframe.contentWindow
+    ) {
+      return;
+    }
     try {
       let data = message.data;
       if (typeof message.data === "string") {

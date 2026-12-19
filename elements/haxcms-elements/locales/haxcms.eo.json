@@ -431,8 +431,6 @@
   "ok": "Bone",
   "discardUnsavedChanges": "Ĉu forĵeti nekonservitajn ŝanĝojn?",
   "thisPage": "Ĉi tiu paĝo",
-  "deletePageConfirmMessage": "\"{title}\" estos forigita el la skizo, sed ĝia enhavo restos en la dosiersistemo.",
-  "permanentlyDeleteThisPage": "Ĉu definitive forigi ĉi tiun paĝon?",
   "enterTitleForDuplicatedPage": "Enigu titolon por la duobligita paĝo:",
   "titleCopy": "{title} (kopio)",
   "importLabel": "Importi",

@@ -431,8 +431,6 @@
   "ok": "OK",
   "discardUnsavedChanges": "Kassér ikke-gemte ændringer?",
   "thisPage": "Denne side",
-  "deletePageConfirmMessage": "\"{title}\" fjernes fra dispositionen, men indholdet forbliver i filsystemet.",
-  "permanentlyDeleteThisPage": "Slet denne side permanent?",
   "enterTitleForDuplicatedPage": "Indtast titel for duplikeret side:",
   "titleCopy": "{title} (kopi)",
   "importLabel": "Importér",

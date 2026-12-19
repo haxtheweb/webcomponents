@@ -102,12 +102,16 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       supportedFileTypes:
         "Sites can be made from .docx, .odt, .pdf, .pptx, .odp, .xlsx, .ods, .md, .txt, .html or .htm",
       loadingTemplates: "Loading Kits...",
-      noTemplatesMatchResetFilters:
-        "No Kits match your current filters. Reset filters to see more options.",
+      noKitsMatchSearch: 'No Kits match "{term}".',
+      clearSearch: "Clear search",
+      showAllKits: "Show all Kits",
+      archivedSitesHeading: "Archived sites",
       noTemplatesAvailable:
         "No Kits available. You can still start from a blank Kit.",
       blankSite: "Blank Kit",
-      blankSiteDescription: "The clean-one theme and one blank Home page",
+      homePageTitle: "Home",
+      homePageContent: "Edit this page to get started on your HAX site!",
+      blankSiteDescriptionTheme: "The Clean One theme and one blank Home page",
       couldNotFindUseCase: "Could not find use-case: {useCase}",
       skeletonsEndpointNotConfigured: "Kits endpoint not configured",
       untitledTemplate: "Untitled Kit",
@@ -166,6 +170,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       haxcmsImportDescription: "Import content from an existing HAXcms site",
       haxcmsImportTooltip: "HAXcms import",
       haxcmsImportPrompt: "URL for the HAXcms site",
+      haxcmsZipImportTitle: "HAXcms site",
+      haxcmsZipImportDescription:
+        "Import a site downloaded from HAX (a .zip with site.json) into a new HAX site, with its theme, files and settings",
+      haxcmsZipImportTooltip: "HAXcms site zip import",
+      siteZipImportOff:
+        "This server does not take site zips. Its operator can turn on site zip import.",
       notionImportDescription: "Import a Notion-exported git repo",
       notionImportTooltip: "Notion import",
       notionImportPrompt: "URL for the Notion git repo",
@@ -207,6 +217,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     });
     this.windowControllers = new AbortController();
     this.searchTerm = "";
+    this.searchTermDisplay = "";
     this.disabled = false;
     this.showSearch = false;
     this.items = [];
@@ -343,6 +354,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   static get properties() {
     return {
       searchTerm: { type: String },
+      /** the search as typed, case kept, for messages */
+      searchTermDisplay: { type: String },
       showSearch: { type: Boolean, reflect: true, attribute: "show-search" },
       showFilter: { type: Boolean, reflect: true, attribute: "show-filter" },
       disabled: { type: Boolean, reflect: true },
@@ -785,6 +798,19 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           transition: background-color var(--hax-ui-duration)
             var(--hax-ui-easing);
         }
+        .sort-menu-item {
+          gap: var(--hax-ui-gap);
+        }
+        .sort-check {
+          --simple-icon-width: var(--hax-ui-icon);
+          --simple-icon-height: var(--hax-ui-icon);
+          width: var(--hax-ui-icon);
+          flex-shrink: 0;
+          color: var(--hax-ui-accent-strong);
+        }
+        .sort-menu-item[aria-checked="true"] {
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
         .sort-menu-item:hover {
           background: var(--hax-ui-hover);
         }
@@ -808,6 +834,17 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
         /* Loading and fallback messages */
         .loading-message,
+        .no-results-wrap {
+          grid-column: 1 / -1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: var(--ddd-spacing-3, 12px);
+          padding-bottom: var(--ddd-spacing-6, 24px);
+        }
+        .no-results-wrap .no-results {
+          padding-bottom: 0;
+        }
         .no-results {
           grid-column: 1 / -1;
           text-align: center;
@@ -1490,7 +1527,13 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                 class="sort-button"
                 @click=${(e) => {
                   e.stopPropagation();
-                  this.sortMenuOpen = !this.sortMenuOpen;
+                  this._toggleSortMenu(!this.sortMenuOpen);
+                }}
+                @keydown=${(e) => {
+                  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    this._toggleSortMenu(true);
+                  }
                 }}
                 aria-label="${this.t.sortOptions}"
                 aria-expanded=${this.sortMenuOpen}
@@ -1510,42 +1553,37 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                         class="sort-menu"
                         role="menu"
                         aria-label="${this.t.sortOptions}"
+                        @keydown=${this._sortMenuKeydown}
                       >
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("newest")}
-                        >
-                          ${this.t.recentlyUpdated}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("az")}
-                        >
-                          ${this.t.titleAZ}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("za")}
-                        >
-                          ${this.t.titleZA}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("oldest")}
-                        >
-                          ${this.t.leastRecentlyUpdated}
-                        </button>
-                        <button
-                          role="menuitem"
-                          class="sort-menu-item"
-                          @click=${() => this.handleSortChange("theme")}
-                        >
-                          ${this.t.themeName}
-                        </button>
+                        ${this._sortChoices().map(
+                          (choice) => html`
+                            <button
+                              role="menuitemradio"
+                              class="sort-menu-item"
+                              data-sort="${choice.value}"
+                              aria-checked="${
+                                this.sortOption === choice.value
+                                  ? "true"
+                                  : "false"
+                              }"
+                              tabindex="${
+                                this.sortOption === choice.value ? "0" : "-1"
+                              }"
+                              @click=${() => this.handleSortChange(choice.value)}
+                            >
+                              <simple-icon-lite
+                                class="sort-check"
+                                icon="${
+                                  this.sortOption === choice.value
+                                    ? "icons:check"
+                                    : ""
+                                }"
+                                aria-hidden="true"
+                              ></simple-icon-lite>
+                              ${choice.label}
+                            </button>
+                          `,
+                        )}
                       </div>
                     `
                   : ""
@@ -1566,7 +1604,13 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             aria-labelledby="return-to-heading"
           >
             <div class="returnTo-head">
-              <h2 id="return-to-heading">${this.t.returnTo}</h2>
+              <h2 id="return-to-heading">
+                ${
+                  this.siteView === "archived"
+                    ? this.t.archivedSitesHeading
+                    : this.t.returnTo
+                }
+              </h2>
               <div
                 class="hax-ui-seg"
                 role="group"
@@ -1610,6 +1654,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                 }
                 ?archived="${this.siteView === "archived"}"
                 .searchTerm=${this.searchTerm}
+                .displayTerm=${this.searchTermDisplay || ""}
                 .sortOption=${this.sortOption}
                 ?dark="${this.dark}"
               >
@@ -1785,13 +1830,37 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                       ${this.t.loadingTemplates}
                     </p>`
                   : this.items && this.items.length > 0
-                    ? html`<p
-                        role="status"
-                        class="no-results"
-                        aria-live="polite"
-                      >
-                        ${this.t.noTemplatesMatchResetFilters}
-                      </p>`
+                    ? html`<div class="no-results-wrap">
+                        <p role="status" class="no-results" aria-live="polite">
+                          ${
+                            this.searchTerm
+                              ? this.t.noKitsMatchSearch.replace(
+                                  "{term}",
+                                  () =>
+                                    this.searchTermDisplay || this.searchTerm,
+                                )
+                              : this.t.noTemplatesMatchFilters
+                          }
+                        </p>
+                        <button
+                          type="button"
+                          class="hax-ui-btn"
+                          @click="${() => {
+                            this.resetFilters();
+                            // the button goes away with the message: put
+                            // focus back in the search box (#3542 C4)
+                            const field =
+                              this.shadowRoot.querySelector("#searchField");
+                            if (field) field.focus();
+                          }}"
+                        >
+                          ${
+                            this.searchTerm
+                              ? this.t.clearSearch
+                              : this.t.showAllKits
+                          }
+                        </button>
+                      </div>`
                     : html`
                         <div class="fallback-message">
                           <p
@@ -1804,7 +1873,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                           <app-hax-use-case
                             .source=""
                             .title="${this.t.blankSite}"
-                            .description="${this.t.blankSiteDescription}"
+                            .description="${this.t.blankSiteDescriptionTheme}"
                             .iconImage=${[]}
                             .isSelected=${this.selectedCardIndex === -1}
                             .showContinue=${this.selectedCardIndex === -1}
@@ -2018,6 +2087,23 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           { icon: "icons:code", tooltip: this.t.htmlFileImportTooltip },
         ],
         useCaseTag: ["Import", "HTML"],
+        demoLink: "#",
+      },
+      {
+        // a site zip (what Download site gives): the same import as a
+        // HAXcms site's address, with its own theme, files and site config
+        dataType: "import",
+        importKind: "file",
+        importType: "haxcms",
+        callback: "@system/haxcmsToSite",
+        fileType: "zip",
+        useCaseTitle: this.t.haxcmsZipImportTitle,
+        useCaseImage: "",
+        useCaseDescription: this.t.haxcmsZipImportDescription,
+        useCaseIcon: [
+          { icon: "hax:hax2022", tooltip: this.t.haxcmsZipImportTooltip },
+        ],
+        useCaseTag: ["Import", "HAXcms"],
         demoLink: "#",
       },
       {
@@ -2458,6 +2544,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   }
 
   handleSearch(event) {
+    // matching ignores case; messages show the term as it was typed
+    // (haxtheweb/issues#3542 C4)
+    this.searchTermDisplay = event.target.value;
     const searchTerm = event.target.value.toLowerCase();
     this.searchTerm = searchTerm;
     // keep store in sync for other consumers like app-hax-search-results UI
@@ -2474,8 +2563,86 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           ? value.target.value
           : "newest";
     this.sortOption = sortValue;
+    const wasOpen = this.sortMenuOpen;
     this.sortMenuOpen = false;
     this.requestUpdate();
+    if (wasOpen) this._focusSortButton();
+  }
+
+  /** the sort choices, in menu order */
+  _sortChoices() {
+    return [
+      { value: "newest", label: this.t.recentlyUpdated },
+      { value: "az", label: this.t.titleAZ },
+      { value: "za", label: this.t.titleZA },
+      { value: "oldest", label: this.t.leastRecentlyUpdated },
+      { value: "theme", label: this.t.themeName },
+    ];
+  }
+
+  /**
+   * Open or close the sort menu. Opening puts focus on the active choice,
+   * the way a menu of radio items works (haxtheweb/issues#3542 C2).
+   */
+  async _toggleSortMenu(open) {
+    this.sortMenuOpen = open;
+    if (!open) return;
+    await this.updateComplete;
+    const items = this._sortMenuItems();
+    const active =
+      items.find((i) => i.getAttribute("aria-checked") === "true") || items[0];
+    if (active) active.focus();
+  }
+
+  _sortMenuItems() {
+    return this.shadowRoot
+      ? [...this.shadowRoot.querySelectorAll("#sort-menu .sort-menu-item")]
+      : [];
+  }
+
+  _focusSortButton() {
+    this.updateComplete.then(() => {
+      const button = this.shadowRoot?.querySelector(".sort-button");
+      if (button) button.focus();
+    });
+  }
+
+  /** arrow keys move between choices; Escape closes and returns to the button */
+  _sortMenuKeydown(e) {
+    const items = this._sortMenuItems();
+    if (!items.length) return;
+    const current = items.indexOf(this.shadowRoot.activeElement);
+    let next = -1;
+    switch (e.key) {
+      case "ArrowDown":
+        next = (current + 1) % items.length;
+        break;
+      case "ArrowUp":
+        next = (current - 1 + items.length) % items.length;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = items.length - 1;
+        break;
+      case "Escape":
+        e.preventDefault();
+        e.stopPropagation();
+        this.sortMenuOpen = false;
+        this._focusSortButton();
+        return;
+      case "Tab":
+        this.sortMenuOpen = false;
+        return;
+      default:
+        return;
+    }
+    e.preventDefault();
+    items.forEach((item, i) =>
+      item.setAttribute("tabindex", i === next ? "0" : "-1"),
+    );
+    items[next].focus();
   }
 
   toggleFilter(event) {
@@ -2587,6 +2754,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
 
   resetFilters() {
     this.searchTerm = "";
+    this.searchTermDisplay = "";
     store.searchTerm = "";
     this.activeFilters = [];
     // Show all options (templates, themes, and imports) and all sites
@@ -3042,7 +3210,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         : [];
       this.returningSites = [...siteItems];
       this.filters = Array.from(this.allFilters).sort(); // Set AFTER all items
-      this.filteredSites = [...siteItems];
+      // keep what is typed in the search box applied: after an archive or
+      // restore the list must still match the box (haxtheweb/issues#3542 C5)
+      this.applyFilters();
       // No sites is not an error: the results list shows its own empty state.
       // errorMessage is what the Kits area shows when no Kits load.
 
@@ -3102,7 +3272,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       this._updateUrlQueryParam("use-case", "blank-site");
 
       modal.title = this.t.blankSite;
-      modal.description = this.t.blankSiteDescription;
+      modal.description = this.t.blankSiteDescriptionTheme;
       modal.source = this._themeImage("clean-one");
       modal.template = "Blank Site";
       modal.themeElement = "clean-one";
@@ -3124,12 +3294,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           items: [
             {
               id: "item-home-clean-one",
-              title: "Home",
+              title: this.t.homePageTitle,
               slug: "home",
               order: 0,
               parent: null,
               indent: 0,
-              content: "<p>Edit this page to get started on your HAX site!</p>",
+              content: this._homePageContent(),
               metadata: {
                 published: true,
                 hideInMenu: false,
@@ -3188,7 +3358,51 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     }
   }
 
+  /**
+   * Open a Kit's dialog. The Kit file loads before the dialog can open; on
+   * a slow connection that took seconds with nothing on screen, so a card
+   * looked like it ignored clicks and each extra click started another load
+   * (haxtheweb/issues#3546 C15). Now a load past 300ms shows the processing
+   * notice, and clicks while one is loading are not stacked.
+   */
   async openTemplateModal(selectedTemplate) {
+    if (this.__openingTemplate) {
+      return;
+    }
+    this.__openingTemplate = true;
+    let showedBusy = false;
+    // a toast the load itself shows (could not load the Kit) replaces the
+    // notice and must stay up
+    let replaced = false;
+    const onToast = () => {
+      if (showedBusy) {
+        replaced = true;
+      }
+    };
+    const busy = setTimeout(() => {
+      if (store && typeof store.setProcessingVisual === "function") {
+        store.setProcessingVisual();
+        showedBusy = true;
+      }
+    }, 300);
+    globalThis.addEventListener("haxcms-toast-show", onToast);
+    try {
+      await this._openTemplateModal(selectedTemplate);
+    } finally {
+      clearTimeout(busy);
+      globalThis.removeEventListener("haxcms-toast-show", onToast);
+      if (
+        showedBusy &&
+        !replaced &&
+        typeof store.clearProcessingVisual === "function"
+      ) {
+        store.clearProcessingVisual();
+      }
+      this.__openingTemplate = false;
+    }
+  }
+
+  async _openTemplateModal(selectedTemplate) {
     const modal = this.shadowRoot.querySelector("#siteCreationModal");
     if (!modal || !selectedTemplate) {
       return;
@@ -3406,13 +3620,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
             items: [
               {
                 id: `item-home-${themeElement}`,
-                title: "Home",
+                title: this.t.homePageTitle,
                 slug: "home",
                 order: 0,
                 parent: null,
                 indent: 0,
-                content:
-                  "<p>Edit this page to get started on your HAX site!</p>",
+                content: this._homePageContent(),
                 metadata: {
                   published: true,
                   hideInMenu: false,
@@ -3589,6 +3802,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         "txt",
         "pdf",
         "html",
+        "haxcms",
       ],
     };
     const items = this.getImportItems().filter(
@@ -3761,8 +3975,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       return [];
     }
     const ext = parts.pop().toLowerCase();
-    // .htm is the HTML File importer too, .markdown the Markdown one
-    const aliases = { htm: "html", markdown: "md" };
+    // .htm is the HTML File importer too, .markdown the Markdown one, and a
+    // .zip may be a HAXcms site (what Download site gives)
+    const aliases = { htm: "html", markdown: "md", zip: "haxcms" };
     const out = [];
     const core = this.importItemFor("file", aliases[ext] || ext);
     if (core && !core.plugin) {
@@ -3811,6 +4026,16 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
    * @param {String} themeElement theme tag, like clean-one
    * @returns {String} image url, or "" when the theme has none
    */
+
+  // the starter Home page a blank site gets, in the person's language; the
+  // words are text, so they are escaped before they go into the page
+  _homePageContent() {
+    const words = String(this.t.homePageContent || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    return `<p>${words}</p>`;
+  }
   _themeImage(themeElement) {
     const items = Array.isArray(this.items) ? this.items : [];
     const match = items.find(
@@ -3951,6 +4176,11 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           },
           theme: {},
         };
+        // a HAXcms site (a zip or its address) brings its own theme's code,
+        // its site config and its lineage, and keeps its theme and title
+        if (selectedTemplate.importType === "haxcms") {
+          this._carryHaxcmsSite(modal, response.data);
+        }
         if (
           response.data.site &&
           typeof response.data.site === "object" &&
@@ -3972,7 +4202,12 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         }
         store.clearProcessingVisual();
         if (store && store.toast) {
-          store.toast(this.t.importInvalidStructure, 3000);
+          store.toast(
+            this._siteZipImportOff(response)
+              ? this.t.siteZipImportOff
+              : this.t.importInvalidStructure,
+            this._siteZipImportOff(response) ? 5000 : 3000,
+          );
         }
         console.warn("Import did not return a valid structure:", response);
       }
@@ -3990,6 +4225,52 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       // return or unhandled path left it showing.
       store.clearProcessingVisual();
     }
+  }
+
+  /**
+   * What a HAXcms site import brings beyond its pages: its own theme's
+   * code and settings form (siteFiles), its site config and lineage, its
+   * theme and its title. createSite checks each of them again.
+   * @param {Object} modal the site creation modal
+   * @param {Object} data the import answer's data
+   */
+  _carryHaxcmsSite(modal, data) {
+    const build = modal.skeletonData.build;
+    const isObject = (value) =>
+      !!value && typeof value === "object" && !Array.isArray(value);
+    if (isObject(data.siteFiles) && Object.keys(data.siteFiles).length > 0) {
+      build.siteFiles = data.siteFiles;
+    }
+    if (isObject(data.config)) {
+      build.config = data.config;
+    }
+    if (Array.isArray(data.lineage) && data.lineage.length > 0) {
+      build.lineage = data.lineage;
+    }
+    const site = isObject(data.site) ? data.site : {};
+    if (typeof site.theme === "string" && site.theme !== "") {
+      modal.themeElement = site.theme;
+      modal.skeletonData.site.theme = site.theme;
+    }
+    if (typeof site.title === "string" && site.title.trim() !== "") {
+      modal.skeletonData.site.title = site.title.trim();
+    }
+  }
+
+  /**
+   * True when the server refused a site zip because site zip import is off
+   * (403, reason DISABLED)
+   * @param {Object} response a MicroFrontendRegistry answer
+   * @returns {boolean}
+   */
+  _siteZipImportOff(response) {
+    return !!(
+      response &&
+      response.status === 403 &&
+      response.body &&
+      response.body.data &&
+      response.body.data.reason === "DISABLED"
+    );
   }
 
   /**
@@ -4060,6 +4341,34 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     });
   }
 
+  _ensureFocusAfterDialog() {
+    let active = globalThis.document.activeElement;
+    while (active && active.shadowRoot && active.shadowRoot.activeElement) {
+      active = active.shadowRoot.activeElement;
+    }
+    if (active && active !== globalThis.document.body) {
+      return;
+    }
+    const root = this.shadowRoot;
+    if (!root) {
+      return;
+    }
+    const results = root.querySelector("app-hax-search-results");
+    const firstSite =
+      results && results.shadowRoot
+        ? results.shadowRoot.querySelector("app-hax-site-bar")
+        : null;
+    const siteButton =
+      firstSite && firstSite.shadowRoot
+        ? firstSite.shadowRoot.querySelector("a, button")
+        : null;
+    const target =
+      siteButton || root.querySelector("simple-fields-field, input, button");
+    if (target && typeof target.focus === "function") {
+      target.focus({ preventScroll: true });
+    }
+  }
+
   handleModalClosed(event) {
     // the opener was re-rendered while the dialog was open: focus the card
     // the dialog was for instead (WCAG 2.4.3)
@@ -4085,6 +4394,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         ),
       );
     }
+    // whatever happened above, focus never ends up on the page itself: the
+    // newest site (a site was just made) or the search field takes it
+    setTimeout(() => this._ensureFocusAfterDialog(), 250);
     // the card stays marked only while its dialog is open, whether the
     // dialog was cancelled or the site was created and the person stayed
     if (

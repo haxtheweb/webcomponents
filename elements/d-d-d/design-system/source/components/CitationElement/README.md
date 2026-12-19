@@ -2,7 +2,7 @@
 
 Citation element with three presentation modes.
 
-- Package `@haxtheweb/citation-element` 26.12.0
+- Package `@haxtheweb/citation-element` 26.12.1
 - HAX block "Citation" (Text, content, citation, reference, cc0)
 
 ## Usage

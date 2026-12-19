@@ -76,8 +76,6 @@
   "browseDocuments": "براؤز کریں",
   "cancel": "منسوخ کریں",
   "deleteChoose": "حذف کریں…",
-  "deleteManyConfirm": "{count} منتخب صفحات حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
-  "deleteOneConfirm": "“{title}” حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
   "deletedPages": "{count} صفحات حذف ہو گئے۔",
   "deleting": "{count} میں سے {done} حذف ہو رہے ہیں…",
   "description": "وضاحت",

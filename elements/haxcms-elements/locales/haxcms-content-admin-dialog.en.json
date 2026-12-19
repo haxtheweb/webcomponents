@@ -55,6 +55,8 @@
   "actions": "Actions",
   "viewRevisions": "View revisions",
   "viewPageRevisions": "View page revisions",
+  "pageHistory": "Page history",
+  "pageHistoryOf": "Page history: {title}",
   "contentPagination": "Content pagination",
   "replaceSummary": "Updated {pageCount} {pageUnit} with {replacementCount} {replacementUnit}.",
   "pageUnit": "page",
@@ -76,8 +78,6 @@
   "browseDocuments": "browse",
   "cancel": "Cancel",
   "deleteChoose": "Delete…",
-  "deleteManyConfirm": "Delete {count} selected pages? This cannot be undone.",
-  "deleteOneConfirm": "Delete “{title}”? This cannot be undone.",
   "deletedPages": "Deleted {count} pages.",
   "deleting": "Deleting {done} of {count}…",
   "description": "Description",
@@ -153,5 +153,7 @@
   "unpublish": "Unpublish",
   "unpublishedPages": "Unpublished {count} pages.",
   "unpublishing": "Unpublishing {done} of {count}…",
-  "viewRevisionsOf": "View revisions of {title}"
+  "viewRevisionsOf": "View revisions of {title}",
+  "deleteOneToTrash": "“{title}” goes to the Trash. You can restore it from Site Settings, Content, Trash for 30 days.",
+  "deleteManyToTrash": "{count} selected pages go to the Trash. You can restore them from Site Settings, Content, Trash for 30 days."
 }

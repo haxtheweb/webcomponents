@@ -76,8 +76,6 @@
   "browseDocuments": "duerchsichen",
   "cancel": "Ofbriechen",
   "deleteChoose": "Läschen…",
-  "deleteManyConfirm": "{count} erausgesicht Säite läschen? Dat kann net réckgängeg gemaach ginn.",
-  "deleteOneConfirm": "„{title}“ läschen? Dat kann net réckgängeg gemaach ginn.",
   "deletedPages": "{count} Säite geläscht.",
   "deleting": "{done} vun {count} gëtt geläscht…",
   "description": "Beschreiwung",

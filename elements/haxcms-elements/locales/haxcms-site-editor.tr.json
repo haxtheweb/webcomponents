@@ -8,7 +8,6 @@
   "deleteDisabled": "Bu sitede silme devre dışı",
   "unableToDeleteMissingId": "Sayfa silinemiyor: sayfa kimliği eksik",
   "deleteItemEndpointUnavailable": "Öğe silme uç noktası kullanılamıyor.",
-  "revisionRestored": "Revizyon yeni bir commit olarak geri yüklendi.",
   "unableToSaveMissingSite": "Sayfa kaydedilemiyor: site bağlamı eksik",
   "pageSaveEndpointUnavailable": "Sayfa kaydetme uç noktası kullanılamıyor.",
   "outlineOperationsDisabled": "Bu sitede ana hat işlemleri devre dışı",

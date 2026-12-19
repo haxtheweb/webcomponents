@@ -474,7 +474,6 @@
   "keepTemplateIn": "Hou dit in",
   "saveTemplate": "Stoor sjabloon",
   "savingTemplate": "Stoor tans",
-  "templateSaved": "{title} in {where} gestoor",
   "templateSaveFailed": "Kon nie die sjabloon stoor nie: {message}",
   "templateEmpty": "Daar is nog niks om te stoor nie",
   "loadingPreview": "Laai voorskou",

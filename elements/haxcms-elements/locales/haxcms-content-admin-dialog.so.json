@@ -76,8 +76,6 @@
   "browseDocuments": "baadh",
   "cancel": "Jooji",
   "deleteChoose": "Tirtir…",
-  "deleteManyConfirm": "Ma tirtirtaa {count} bog oo la doortay? Tan lagama noqon karo.",
-  "deleteOneConfirm": "Ma tirtirtaa “{title}”? Tan lagama noqon karo.",
   "deletedPages": "{count} bog ayaa la tirtiray.",
   "deleting": "Waa la tirtirayaa {done} ka mid ah {count}…",
   "description": "Sharraxaad",

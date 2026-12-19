@@ -112,6 +112,16 @@ describe("insights-accessibility", () => {
     expect(ev.detail.slug).to.equal(results.accessibility.altRows[0].slug);
   });
 
+  it("names an image that does not load as a missing file (haxtheweb/issues#3542 G5)", async () => {
+    const el = await render(results);
+    const row = el.shadowRoot.querySelector(".alt-table tbody tr");
+    row.querySelector("img").dispatchEvent(new Event("error"));
+    await el.updateComplete;
+    const pill = row.querySelector(".alt-status");
+    expect(pill.textContent.trim()).to.equal("File missing");
+    expect(pill.getAttribute("data-tone")).to.equal("danger");
+  });
+
   it("updates status live as you type and Esc undoes", async () => {
     const el = await render(results);
     const i = results.accessibility.altRows.findIndex(

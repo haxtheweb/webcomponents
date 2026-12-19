@@ -219,8 +219,26 @@ describe("DDD palette link role", () => {
 // in light mode and coalyGray in dark mode
 describe("DDD palette list markers", () => {
   let host;
+  let ctx;
   const PAGES = { light: [1, 1, 1], dark: [38 / 255, 38 / 255, 38 / 255] };
+  // a marker can compute to a relative color (the light-mode lightness
+  // clamp), so it is read back through a canvas, which converts any CSS
+  // color to sRGB
+  const srgb = (value) => {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = "#000";
+    ctx.fillStyle = value;
+    ctx.fillRect(0, 0, 1, 1);
+    const d = ctx.getImageData(0, 0, 1, 1).data;
+    return [d[0] / 255, d[1] / 255, d[2] / 255];
+  };
+  const markerOf = (li) =>
+    srgb(globalThis.getComputedStyle(li, "::marker").color);
   before(() => {
+    const canvas = globalThis.document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    ctx = canvas.getContext("2d", { willReadFrequently: true });
     host = globalThis.document.createElement("div");
     globalThis.document.body.appendChild(host);
     const root = host.attachShadow({ mode: "open" });
@@ -244,17 +262,130 @@ describe("DDD palette list markers", () => {
         const box = host.shadowRoot.querySelector(
           `[data-palette="${key}"][data-scheme="${scheme}"]`,
         );
-        const marker = channels(
-          globalThis.getComputedStyle(box.querySelector("li"), "::marker")
-            .color,
-        );
-        const nested = channels(
-          globalThis.getComputedStyle(box.querySelector("li li"), "::marker")
-            .color,
-        );
+        const marker = markerOf(box.querySelector("li"));
+        const nested = markerOf(box.querySelector("li li"));
         expect(ratio(marker, PAGES[scheme]), "marker").to.be.at.least(3);
         expect(ratio(nested, PAGES[scheme]), "nested marker").to.be.at.least(3);
       });
+    });
+  });
+
+  // something outside a palette can remap the tokens its colors come from:
+  // a design system bridge (uswds, webawesome, patternfly, spectrum, ...)
+  // remaps DDD's named colors (--ddd-theme-default-*) and primary ramp
+  // (--ddd-primary-*), and a SimpleColors host with [dark] (app-hax-theme)
+  // inverts the simple-colors default ramps. A palette stays the same
+  // whatever the design system or theme, so its markers never read those
+  // tokens: with every one of them pointed at a color that all but
+  // vanishes on the page (the worst a remap could do), the markers still
+  // keep 3:1
+  const css = DDDAllStyles.map((s) => s.cssText).join("\n");
+  const REMAPPED = Array.from(
+    new Set([
+      ...css.match(/--ddd-(?:theme-default|primary)-[A-Za-z0-9-]+(?=\s*:)/g),
+      ...css.match(/--simple-colors-default-theme-[a-z0-9-]+/g),
+    ]),
+  );
+  const VANISHING = { light: "#fafafa", dark: "#2a2a2a" };
+  Object.keys(PAGES).forEach((scheme) => {
+    ALL_PALETTES.forEach((key) => {
+      it(`${key} (${scheme}): markers keep 3:1 whatever is remapped`, () => {
+        expect(REMAPPED.length).to.be.at.least(20);
+        const box = host.shadowRoot.querySelector(
+          `[data-palette="${key}"][data-scheme="${scheme}"]`,
+        );
+        REMAPPED.forEach((token) =>
+          box.style.setProperty(token, VANISHING[scheme]),
+        );
+        try {
+          const marker = markerOf(box.querySelector("li"));
+          const nested = markerOf(box.querySelector("li li"));
+          expect(ratio(marker, PAGES[scheme]), "marker").to.be.at.least(3);
+          expect(ratio(nested, PAGES[scheme]), "nested marker").to.be.at.least(
+            3,
+          );
+        } finally {
+          REMAPPED.forEach((token) => box.style.removeProperty(token));
+        }
+      });
+    });
+  });
+
+  // --ddd-palette-marker-light-max: a theme on a tinted light page caps how
+  // light a marker gets there; unset it changes nothing, and it never
+  // touches dark mode or a marker already darker than the cap
+  describe("marker lightness cap", () => {
+    const close = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 1 / 255);
+
+    Object.keys(PAGES).forEach((scheme) => {
+      ALL_PALETTES.forEach((key) => {
+        it(`${key} (${scheme}): unset, markers are the palette's own colors`, () => {
+          const box = host.shadowRoot.querySelector(
+            `[data-palette="${key}"][data-scheme="${scheme}"]`,
+          );
+          const probe = globalThis.document.createElement("div");
+          probe.style.colorScheme = `only ${scheme}`;
+          host.shadowRoot.appendChild(probe);
+          try {
+            probe.style.color = "var(--x)";
+            const marker = markerOf(box.querySelector("li"));
+            const nested = markerOf(box.querySelector("li li"));
+            // the roles may be light-dark(); resolve them in this scheme
+            const resolve = (role) => {
+              probe.style.setProperty(
+                "--x",
+                globalThis.getComputedStyle(box).getPropertyValue(role).trim(),
+              );
+              return srgb(globalThis.getComputedStyle(probe).color);
+            };
+            expect(
+              close(marker, resolve("--ddd-palette-marker")),
+              "marker",
+            ).to.equal(true);
+            expect(
+              close(nested, resolve("--ddd-palette-secondary")),
+              "nested marker",
+            ).to.equal(true);
+          } finally {
+            probe.remove();
+          }
+        });
+      });
+    });
+
+    it("set, it darkens only light-mode markers lighter than the cap", () => {
+      const light = host.shadowRoot.querySelector(
+        `[data-palette="polaris-invent"][data-scheme="light"]`,
+      );
+      const dark = host.shadowRoot.querySelector(
+        `[data-palette="polaris-invent"][data-scheme="dark"]`,
+      );
+      const before = {
+        light: markerOf(light.querySelector("li")),
+        lightNested: markerOf(light.querySelector("li li")),
+        dark: markerOf(dark.querySelector("li")),
+      };
+      [light, dark].forEach((box) =>
+        box.style.setProperty("--ddd-palette-marker-light-max", "0.55"),
+      );
+      try {
+        // sky blue (lightness about 0.65) comes down to the cap
+        const capped = markerOf(light.querySelector("li"));
+        expect(close(capped, before.light)).to.equal(false);
+        expect(luminance(capped)).to.be.below(luminance(before.light));
+        // beaver blue, the light-mode nested marker, is already darker
+        expect(
+          close(markerOf(light.querySelector("li li")), before.lightNested),
+        ).to.equal(true);
+        // dark mode is untouched
+        expect(close(markerOf(dark.querySelector("li")), before.dark)).to.equal(
+          true,
+        );
+      } finally {
+        [light, dark].forEach((box) =>
+          box.style.removeProperty("--ddd-palette-marker-light-max"),
+        );
+      }
     });
   });
 

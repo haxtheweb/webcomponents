@@ -62,6 +62,22 @@ const INSTALL_METHODS = [
 ];
 /** at or below this width (px) the rail holds its icons only */
 const NARROW_WIDTH = 760;
+/**
+ * Whether the rail holds its icons only, with some room either side of the
+ * line: a panel tall enough to bring a page scrollbar takes about 15px off
+ * the dialog, and near 760px that alone used to fold the rail on Plugins
+ * and Media and unfold it on Status and Kits, so targets jumped
+ * (haxtheweb/issues#3546). It folds below 736px and unfolds above 760px.
+ * @param {number} width the dialog's width
+ * @param {boolean} wasNarrow whether the rail is folded now
+ * @returns {boolean}
+ */
+export function railNarrowFor(width, wasNarrow) {
+  if (!(width > 0)) {
+    return wasNarrow;
+  }
+  return wasNarrow ? width <= NARROW_WIDTH : width <= NARROW_WIDTH - 24;
+}
 
 /**
  * Status rows grouped by area, by the keys both backends report
@@ -166,6 +182,18 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       mediaPolicy: "Media policy",
       configuration: "Configuration",
       localization: "Localization",
+      performance: "Performance",
+      pageCacheEnabled: "Page cache for visitors",
+      pageCacheEnabledDescription:
+        "Visitors' page loads come from a stored copy, so each page is rendered once instead of on every visit. Signed-in editors always get a fresh page. A site can turn it off in its own details (Advanced).",
+      pageCacheStorage: "Where cached pages are kept",
+      pageCacheStorageDescription:
+        "Automatic keeps them on disk on HAXiam and in memory (APCu) elsewhere.",
+      pageCacheStorageAuto: "Automatic",
+      pageCacheStorageMemory: "Memory (APCu)",
+      pageCacheStorageDisk: "Disk",
+      pageCacheEnvironmentOff:
+        "This server's HAXCMS_PAGE_CACHE setting keeps the page cache off, whatever is set here.",
       customCodePanel: "JS/CSS",
       runtimeAndUpdateStatus: "Runtime and update status",
       availableStarterStructures: "Available Kits",
@@ -196,7 +224,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       mediaPolicySectionDescription:
         "Media policy values are stored in system-level media settings.",
       configurationPanelIntro:
-        "Set the default language applied to newly created sites and other system-wide configuration defaults.",
+        "Set the default language for new sites and system-wide settings like the page cache.",
+      performanceSectionDescription:
+        "Performance settings are stored in the system config performance block.",
       localizationSectionDescription:
         "Localization defaults are stored in the system config localization block.",
       customCodePanelIntro:
@@ -228,6 +258,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "Saved media settings could not be loaded right now.",
       savedLocalizationSettingsLoadFailed:
         "Saved localization settings could not be loaded right now.",
+      savedPerformanceSettingsLoadFailed:
+        "Saved performance settings could not be loaded right now.",
       programmingLanguageRuntime: "Programming language runtime",
       serverVersion: "Server version",
       fileSystemAccess: "File system access",
@@ -309,7 +341,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "Which themes people can pick for a site on this install. Sites already using a theme you turn off keep it.",
       mediaIntro:
         "Image quality and upload limits for every site on this install.",
-      configurationIntro: "Defaults applied to sites created on this install.",
+      configurationIntro: "System-wide settings for this install.",
       integrationsIntro:
         "API keys for media providers and AI features. Keys are stored on the server.",
       systemSettingsSections: "System settings sections",
@@ -504,14 +536,25 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
-    this._loadPanelData(this.activePanel);
+    if (!this.__boundEscapeKeydown) {
+      this.__boundEscapeKeydown = this._onEscapeKeydown.bind(this);
+      this.addEventListener("keydown", this.__boundEscapeKeydown);
+    }
+    // once: the modal moving the dialog into place connects it again, and
+    // a panel the route already opened has asked for its data
+    // (haxtheweb/issues#3542 H2)
+    if (
+      this.__panelDataLoadedFor !== this._normalizePanelKey(this.activePanel)
+    ) {
+      this._loadPanelData(this.activePanel);
+    }
     // the rail shows how many status checks need attention on every panel
     this._loadStatusData();
     // at narrow widths the rail holds its icons only
     if (globalThis.ResizeObserver && !this.__resizeObserver) {
       this.__resizeObserver = new globalThis.ResizeObserver((entries) => {
         const width = entries[0] ? entries[0].contentRect.width : 0;
-        const narrow = width > 0 && width <= NARROW_WIDTH;
+        const narrow = railNarrowFor(width, this._narrow);
         if (narrow !== this._narrow) {
           this._narrow = narrow;
         }
@@ -684,6 +727,9 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         .body {
           padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px)
             var(--ddd-spacing-5, 20px);
+          /* how far a sticky save bar in a panel (Plugins) reaches past
+             the body's padding to sit on its bottom edge */
+          --haxcms-admin-body-pad-bottom: var(--ddd-spacing-5, 20px);
         }
         .group-title:first-child {
           margin-top: 0;
@@ -1168,6 +1214,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
           }
           .body {
             padding: var(--hax-ui-gap-lg);
+            --haxcms-admin-body-pad-bottom: var(--hax-ui-gap-lg);
           }
           .ftr {
             padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
@@ -1327,6 +1374,33 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
                 inputMethod: "haxcms-language-picker",
                 allowCustom: true,
                 default: "en-US",
+              },
+            ],
+          },
+          {
+            key: "performance",
+            label: this.t.performance,
+            icon: HaxUiAdminIcons.freshness,
+            description: this.t.performanceSectionDescription,
+            fields: [
+              {
+                property: "pageCacheEnabled",
+                title: this.t.pageCacheEnabled,
+                description: this.t.pageCacheEnabledDescription,
+                inputMethod: "boolean",
+                default: true,
+              },
+              {
+                property: "pageCacheStorage",
+                title: this.t.pageCacheStorage,
+                description: this.t.pageCacheStorageDescription,
+                inputMethod: "select",
+                options: {
+                  auto: this.t.pageCacheStorageAuto,
+                  memory: this.t.pageCacheStorageMemory,
+                  disk: this.t.pageCacheStorageDisk,
+                },
+                default: "auto",
               },
             ],
           },
@@ -1774,6 +1848,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
 
   _loadPanelData(panelKey = "status") {
     const normalized = this._normalizePanelKey(panelKey);
+    this.__panelDataLoadedFor = normalized;
     if (normalized === "skeletons") {
       this._loadSkeletonOptions();
     } else if (normalized === "themes") {
@@ -1786,6 +1861,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       this._loadStatusData();
     } else if (normalized === "configuration") {
       this._loadLocalizationSettingsData(true);
+      this._loadPerformanceSettingsData();
     } else if (normalized === "status") {
       this._loadStatusData();
     }
@@ -1957,7 +2033,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       return this._buildMediaSavePayload(values);
     }
     if (panelKey === "configuration") {
-      return this._buildLocalizationSavePayload(values);
+      return {
+        localization: this._buildLocalizationSavePayload(values),
+        performance: this._buildPerformanceSavePayload(values),
+      };
     }
     return values;
   }
@@ -2034,7 +2113,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
             this._panelLabel(panelKey).toLowerCase(),
           );
     } else if (panelKey === "configuration") {
-      saved = await this._saveLocalizationSettingsData(savePayload);
+      saved = await this._saveConfigurationData(savePayload);
       this.statusMessage = saved
         ? this.t.panelSaved.replace("{panel}", () => this._panelLabel(panelKey))
         : this.t.unableToSavePanel.replace("{panel}", () =>
@@ -2520,6 +2599,17 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (this.__mediaLoaded && !force) {
       return;
     }
+    // one request at a time: a second ask while one is out shares it
+    if (this.__mediaLoading) {
+      return this.__mediaLoading;
+    }
+    this.__mediaLoading = this._fetchMediaSettingsData().finally(() => {
+      this.__mediaLoading = null;
+    });
+    return this.__mediaLoading;
+  }
+
+  async _fetchMediaSettingsData() {
     const response = await this._callAppEndpoint(["getMediaSettings"]);
     if (response && response.data && typeof response.data === "object") {
       this._applyMediaSettingsRecord(response.data);
@@ -2603,11 +2693,105 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
   }
 
   _applyLocalizationSettingsRecord(record = {}) {
-    const normalized = this._normalizeLocalizationSettingsRecord(record);
+    this._mergeConfigurationValues(
+      this._normalizeLocalizationSettingsRecord(record),
+    );
+  }
+
+  /** Configuration holds two blocks (localization, performance): each load or save updates its own keys. */
+  _mergeConfigurationValues(values = {}) {
     const currentValues = this._cloneData(this.panelValues || {});
-    currentValues.configuration = normalized;
+    currentValues.configuration = Object.assign(
+      {},
+      currentValues.configuration || {},
+      values,
+    );
     this.panelValues = currentValues;
     this._snapshotPanel("configuration");
+  }
+
+  _normalizePerformanceSettingsRecord(source = {}) {
+    const data =
+      source && typeof source === "object" && !Array.isArray(source)
+        ? source
+        : {};
+    const pageCache =
+      data.pageCache && typeof data.pageCache === "object"
+        ? data.pageCache
+        : {};
+    return {
+      pageCacheEnabled: pageCache.enabled !== false,
+      pageCacheStorage: ["auto", "memory", "disk"].includes(pageCache.storage)
+        ? pageCache.storage
+        : "auto",
+    };
+  }
+
+  _applyPerformanceSettingsRecord(record = {}) {
+    this.__pageCacheEnvironmentOff = !!(
+      record &&
+      record.pageCache &&
+      record.pageCache.environmentOff === true
+    );
+    this._mergeConfigurationValues(
+      this._normalizePerformanceSettingsRecord(record),
+    );
+    if (this.__pageCacheEnvironmentOff) {
+      this.statusMessage = this.t.pageCacheEnvironmentOff;
+    }
+  }
+
+  _buildPerformanceSavePayload(values = {}) {
+    const normalized = this._normalizePerformanceSettingsRecord({
+      pageCache: {
+        enabled: values.pageCacheEnabled,
+        storage: values.pageCacheStorage,
+      },
+    });
+    return {
+      pageCache: {
+        enabled: normalized.pageCacheEnabled,
+        storage: normalized.pageCacheStorage,
+      },
+    };
+  }
+
+  async _loadPerformanceSettingsData() {
+    // a backend without the route (older releases) shows the defaults
+    if (!this._supportsCall("getPerformanceSettings")) {
+      return;
+    }
+    const response = await this._callAppEndpoint(["getPerformanceSettings"]);
+    if (response && response.data && typeof response.data === "object") {
+      this._applyPerformanceSettingsRecord(response.data);
+      return;
+    }
+    this.statusMessage = this.t.savedPerformanceSettingsLoadFailed;
+  }
+
+  async _savePerformanceSettingsData(performanceSettings = {}) {
+    if (!this._supportsCall("savePerformanceSettings")) {
+      return true;
+    }
+    const response = await this._callAppEndpointWithData(
+      ["savePerformanceSettings"],
+      { performanceSettings: performanceSettings },
+    );
+    if (response && response.data && typeof response.data === "object") {
+      this._applyPerformanceSettingsRecord(response.data);
+      return true;
+    }
+    return !!(response && response.status === 200);
+  }
+
+  async _saveConfigurationData(payload = {}) {
+    const localizationSaved = await this._saveLocalizationSettingsData(
+      payload.localization || {},
+    );
+    const performanceSaved = await this._savePerformanceSettingsData(
+      payload.performance || {},
+    );
+    return localizationSaved && performanceSaved;
   }
 
   _buildLocalizationSavePayload(values = {}) {
@@ -3893,6 +4077,54 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     } else if (next) {
       this._openPanel(next);
     }
+  }
+
+  /**
+   * Escape closes System Settings as Site Settings does: through the
+   * unsaved-changes prompt, unless something inside used it first (a
+   * field, a search box, an open menu or popup, the leave prompt). The
+   * dialog is opened as a modal, which turns off the dialog's own Escape.
+   * @param {KeyboardEvent} e
+   */
+  _onEscapeKeydown(e) {
+    if (!e || e.key !== "Escape" || e.defaultPrevented || this._pendingPanel) {
+      return;
+    }
+    const path = e.composedPath ? e.composedPath() : [];
+    for (const el of path) {
+      if (el === this) {
+        break;
+      }
+      if (!el || el.nodeType !== 1) {
+        continue;
+      }
+      const type = (el.getAttribute("type") || "").toLowerCase();
+      if (
+        (el.tagName === "INPUT" && type === "search") ||
+        el.tagName === "SELECT" ||
+        el.tagName === "TEXTAREA" ||
+        el.isContentEditable ||
+        (el.getAttribute("aria-expanded") === "true" &&
+          el.hasAttribute("aria-haspopup") &&
+          el.getAttribute("aria-haspopup") !== "false") ||
+        ["combobox", "menu", "listbox", "dialog", "alertdialog"].includes(
+          el.getAttribute("role"),
+        )
+      ) {
+        return;
+      }
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    this.requestLeave(() => {
+      globalThis.dispatchEvent(
+        new CustomEvent("simple-modal-hide", {
+          bubbles: true,
+          cancelable: true,
+          detail: {},
+        }),
+      );
+    });
   }
 
   _onLeaveKeydown(e) {

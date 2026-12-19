@@ -6,11 +6,15 @@ import { HaxcmsAdminSectionMixin } from "../admin/HaxcmsAdminSectionMixin.js";
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { store } from "../haxcms-site-store.js";
 import { toJS } from "mobx";
 import { InsightsStyles } from "./insights-styles.js";
-import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { INSIGHTS_SECTIONS } from "./insights-analyzer.js";
 import { loadInsights } from "./insights-loader.js";
@@ -69,6 +73,29 @@ const DENSITIES = ["compact", "default", "roomy"];
 const scanCache = { key: "", results: null, at: 0, promise: null };
 
 /**
+ * What a scan's results depend on in the outline: pages, where they sit,
+ * their addresses and whether they are published. A kept scan of an
+ * outline that has since changed is stale (missing pages, moved links) and
+ * is scanned again rather than shown (haxtheweb/issues#3542 G3).
+ * @param {Object} manifest
+ * @returns {string}
+ */
+export function outlineSignature(manifest) {
+  const items = manifest && Array.isArray(manifest.items) ? manifest.items : [];
+  return items
+    .map((item) =>
+      [
+        item.id,
+        item.parent || "",
+        item.order,
+        item.slug,
+        item.metadata && item.metadata.published === false ? 0 : 1,
+      ].join(":"),
+    )
+    .join("|");
+}
+
+/**
  * `haxcms-site-reports`
  * The Reports section of the one admin dialog (haxcms-site-admin): runs the
  * Insights analyzer in the browser over the site's pages and shows one of
@@ -122,6 +149,12 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         "Scanned {pages} pages in your browser {when} · results are not saved",
       scannedOne:
         "Scanned 1 page in your browser {when} · results are not saved",
+      scannedKept:
+        "Scanned {pages} pages in your browser {when}. This report is not kept; your site card keeps its page check.",
+      scannedOneKept:
+        "Scanned 1 page in your browser {when}. This report is not kept; your site card keeps its page check.",
+      pageCheckTotals:
+        "Page check of these pages, which your site card counts: {fix} to fix, {check} to review",
       justNow: "just now",
       minutesAgo: "{n} min ago",
       scanFailed: "The scan did not finish.",
@@ -192,9 +225,9 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
   }
 
   _cacheKey() {
-    return this._scope === "branch"
-      ? `branch:${this.selectedReportId}`
-      : "site";
+    const where =
+      this._scope === "branch" ? `branch:${this.selectedReportId}` : "site";
+    return `${where}|${outlineSignature(toJS(store.manifest))}`;
   }
 
   _isOwnScreen() {
@@ -309,7 +342,15 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
   }
 
   _setScope(e) {
-    const value = e && e.target ? e.target.value : "site";
+    const value =
+      e && e.detail && typeof e.detail.value === "string"
+        ? e.detail.value
+        : e && e.target && typeof e.target.value === "string"
+          ? e.target.value
+          : "site";
+    if (value === this._scope) {
+      return;
+    }
     if (value === "branch" && !this.selectedReportId) {
       const active = toJS(store.activeItem);
       this.selectedReportId = active && active.id ? `${active.id}` : "";
@@ -388,9 +429,19 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         this._results.totals && this._results.totals.pages
           ? this._results.totals.pages
           : 0;
-      return (pages === 1 ? this.t.scannedOne : this.t.scanned)
+      // the scan sends each page's page check to the site card, so "not
+      // saved" was not true of everything (haxtheweb/issues#3542 G1)
+      const line = (pages === 1 ? this.t.scannedOneKept : this.t.scannedKept)
         .replace("{pages}", () => pages)
         .replace("{when}", () => when);
+      const check = this._results.pageCheck;
+      // the card counts every page check finding; the sections count
+      // issues their own way, so the card's numbers are named here
+      return check && check.scope === "site"
+        ? `${line} ${this.t.pageCheckTotals
+            .replace("{fix}", () => check.fix)
+            .replace("{check}", () => check.check)}.`
+        : line;
     }
     return "";
   }
@@ -399,6 +450,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
     return [
       ...InsightsStyles,
       ...HaxUiAdminControls,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           display: flex;
@@ -492,19 +544,9 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
             gap: var(--hax-ui-gap);
             padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
           }
-          .scope > span {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
-            white-space: nowrap;
-          }
           .scope {
             flex: 1 1 auto;
-          }
-          .scope select {
-            flex: 1 1 auto;
+            min-width: 0;
           }
           .btn {
             padding: 0;
@@ -540,21 +582,18 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
     const busy = this._status === "loading";
     return html`
       <div class="ctl" role="toolbar" aria-label="${this.t.scope}">
-        <label class="hax-ui-tool-field scope">
-          <span>${this.t.scope}</span>
-          <select
-            id="scope"
-            .value="${this._scope}"
-            @change="${this._setScope}"
-          >
-            <option value="site" ?selected="${this._scope === "site"}">
-              ${this.t.wholeSite}
-            </option>
-            <option value="branch" ?selected="${this._scope === "branch"}">
-              ${this.t.thisPageAndBelow}
-            </option>
-          </select>
-        </label>
+        <simple-fields-field
+          id="scope"
+          class="hax-ui-simple-field compact scope"
+          type="select"
+          label="${this.t.scope}"
+          .value="${this._scope}"
+          .itemsList="${[
+            { value: "site", text: this.t.wholeSite },
+            { value: "branch", text: this.t.thisPageAndBelow },
+          ]}"
+          @value-changed="${this._setScope}"
+        ></simple-fields-field>
         <button
           type="button"
           class="btn rescan"

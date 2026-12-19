@@ -134,6 +134,9 @@ export const GOGGLES_SHORTCUTS = [
   },
   {
     id: "report-a11y",
+    // the breadcrumb reads the path in words; "a11y" is jargon
+    // (haxtheweb/issues#3542 D14)
+    path: "report-an-accessibility-issue",
     lens: "flag",
     kind: "a11y",
     title: "gogglesReportA11y",
@@ -188,7 +191,7 @@ export function gogglesShortcutOptions(host, opts) {
     // just after "Contribute with the goggles", in this order
     priority: (o.priority || 0) + (i + 1) / 100,
     tags: ["community", "report", "goggles", ...s.tags],
-    path: "Community/" + s.id,
+    path: "Community/" + (s.path || s.id),
     context: o.context || "*",
     more: html`<span>${say(s.about)}</span>`,
     value: { target: host, method: o.method, args: [s.lens, s.kind] },

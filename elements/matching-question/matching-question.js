@@ -171,6 +171,12 @@ class MatchingQuestion extends QuestionElement {
         :host([show-answer]) .tag-option {
           cursor: unset;
         }
+        /* a ring that switches with the color scheme and shows under
+           forced colors (outline, not a background change alone) */
+        .tag-option:focus-visible {
+          outline: var(--ddd-focus-ring, 2px solid CanvasText);
+          outline-offset: var(--ddd-focus-offset, 2px);
+        }
 
         :host(:not([show-answer])) .tag-option:hover,
         :host(:not([show-answer])) .tag-option:focus {

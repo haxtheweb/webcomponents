@@ -1,6 +1,5 @@
 {
   "palette": "调色板",
-  "paletteDescription": "在主题作用域应用 DDD 调色板，以实现颜色令牌级联",
   "theme": "主题",
   "themeGroupDescription": "为你的站点选择当前主题。",
   "themeFieldDescription": "站点的设计和呈现层",

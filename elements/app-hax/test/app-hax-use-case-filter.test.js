@@ -767,6 +767,8 @@ describe("AppHaxUseCaseFilter pure logic", () => {
       el.handleSearch({ target: { value: "Course" } });
       expect(el.searchTerm).to.equal("course");
       expect(store.searchTerm).to.equal("course");
+      // messages show what was typed (haxtheweb/issues#3542 C4)
+      expect(el.searchTermDisplay).to.equal("Course");
     });
   });
 
@@ -1740,19 +1742,105 @@ describe("AppHaxUseCaseFilter importer plugins", () => {
     el.pluginImporters = el._pluginChoices(contributions);
     expect(
       el.importItemsForFileName("site.zip").map((i) => i.importType),
-    ).to.deep.equal(["importer-hugo", "importer-jekyll"]);
+    ).to.deep.equal(["haxcms", "importer-hugo", "importer-jekyll"]);
     expect(
       el.importItemsForFileName("notes.docx").map((i) => i.importType),
     ).to.deep.equal(["docx"]);
     expect(el.importItemsForFileName("no-extension")).to.deep.equal([]);
-    expect(el.importItemForFileName("site.zip").importType).to.equal(
-      "importer-hugo",
-    );
+    expect(el.importItemForFileName("site.zip").importType).to.equal("haxcms");
   });
 
   it("with no importer plugins the list is core's alone", () => {
     const el = createFilter();
     expect(el.getImportItems().some((item) => item.plugin)).to.equal(false);
+  });
+});
+
+describe("a HAXcms site zip imports with its theme, files and site config", () => {
+  it("offers a HAXcms site file card on the HAXcms import service", () => {
+    enableServices(["haxcms"]);
+    const el = createFilter();
+    const card = el.importItemFor("file", "haxcms");
+    expect(card, "a HAXcms site zip card").to.exist;
+    expect(card.callback).to.equal("@system/haxcmsToSite");
+    expect(card.fileType).to.equal("zip");
+    expect(el._fileExtensionsLabel(card)).to.equal(".zip");
+    expect(MicroFrontendRegistry.get(card.callback).endpoint).to.equal(
+      "/system/api/v1/site/import/haxcms",
+    );
+    // with no importer plugins a .zip goes straight to it
+    expect(
+      el.importItemsForFileName("my-site.zip").map((i) => i.importType),
+    ).to.deep.equal(["haxcms"]);
+    expect(el._importKinds("file").pop().importType).to.equal("haxcms");
+  });
+
+  it("keeps the site's own theme, title, theme code, config and lineage", () => {
+    const el = createFilter();
+    const modal = {
+      themeElement: "clean-one",
+      skeletonData: {
+        build: { type: "haxcms", structure: "import", items: [], files: {} },
+        site: { name: "dmd", theme: "clean-one" },
+      },
+    };
+    const lineage = [{ title: "Source" }];
+    el._carryHaxcmsSite(modal, {
+      siteFiles: { "custom/build/custom.es6.js": "/staged/a.js" },
+      config: { regions: [] },
+      lineage: lineage,
+      site: { title: " Digital Multimedia Design ", theme: "custom-dmd-theme" },
+    });
+    expect(modal.themeElement).to.equal("custom-dmd-theme");
+    expect(modal.skeletonData.site.theme).to.equal("custom-dmd-theme");
+    expect(modal.skeletonData.site.title).to.equal("Digital Multimedia Design");
+    expect(modal.skeletonData.build.siteFiles).to.deep.equal({
+      "custom/build/custom.es6.js": "/staged/a.js",
+    });
+    expect(modal.skeletonData.build.config).to.deep.equal({ regions: [] });
+    expect(modal.skeletonData.build.lineage).to.equal(lineage);
+  });
+
+  it("adds nothing an import did not bring", () => {
+    const el = createFilter();
+    const modal = {
+      themeElement: "clean-one",
+      skeletonData: {
+        build: { type: "haxcms", structure: "import", items: [] },
+        site: { name: "plain", theme: "clean-one" },
+      },
+    };
+    el._carryHaxcmsSite(modal, {
+      siteFiles: {},
+      config: null,
+      lineage: null,
+      site: { title: "", theme: null },
+    });
+    expect(modal.themeElement).to.equal("clean-one");
+    expect(modal.skeletonData.build).to.deep.equal({
+      type: "haxcms",
+      structure: "import",
+      items: [],
+    });
+    expect(modal.skeletonData.site.title).to.be.undefined;
+  });
+
+  it("says so when the server does not take site zips", () => {
+    const el = createFilter();
+    expect(
+      el._siteZipImportOff({
+        status: 403,
+        body: { data: { reason: "DISABLED" } },
+      }),
+    ).to.equal(true);
+    expect(el._siteZipImportOff({ status: 403, body: null })).to.equal(false);
+    expect(
+      el._siteZipImportOff({
+        status: 400,
+        body: { data: { reason: "INVALID_SITE" } },
+      }),
+    ).to.equal(false);
+    expect(el._siteZipImportOff(null)).to.equal(false);
   });
 });
 
@@ -2003,5 +2091,176 @@ describe("AppHaxUseCaseFilter Kit list and session refresh", () => {
       store.AppHaxAPI = prev.AppHaxAPI;
       store.authTesting = prev.authTesting;
     }
+  });
+});
+
+describe("AppHaxUseCaseFilter search and sort (haxtheweb/issues#3542)", () => {
+  let el;
+  let savedManifest;
+  beforeEach(async () => {
+    savedManifest = store.manifest;
+    el = createFilter();
+    globalThis.document.body.appendChild(el);
+    await el.updateComplete;
+  });
+  afterEach(() => {
+    el.remove();
+    store.manifest = savedManifest;
+    store.searchTerm = "";
+  });
+  const sortItems = () => [
+    ...el.shadowRoot.querySelectorAll("#sort-menu .sort-menu-item"),
+  ];
+  const active = () => el.shadowRoot.activeElement;
+
+  it("C2: the sort menu marks the active sort and moves with arrows", async () => {
+    el.sortOption = "az";
+    await el._toggleSortMenu(true);
+    const items = sortItems();
+    expect(items.length).to.equal(5);
+    items.forEach((i) =>
+      expect(i.getAttribute("role")).to.equal("menuitemradio"),
+    );
+    const checked = items.filter(
+      (i) => i.getAttribute("aria-checked") === "true",
+    );
+    expect(checked.length).to.equal(1);
+    expect(checked[0].dataset.sort).to.equal("az");
+    // focus starts on the active choice; only it is in the tab order
+    expect(active()).to.equal(checked[0]);
+    expect(items.filter((i) => i.tabIndex === 0).length).to.equal(1);
+    const key = (k) =>
+      active().dispatchEvent(
+        new KeyboardEvent("keydown", { key: k, bubbles: true, composed: true }),
+      );
+    key("ArrowDown");
+    expect(active().dataset.sort).to.equal("za");
+    key("ArrowUp");
+    key("ArrowUp");
+    expect(active().dataset.sort).to.equal("newest");
+    // wraps around
+    key("ArrowUp");
+    expect(active().dataset.sort).to.equal("theme");
+    key("Home");
+    expect(active().dataset.sort).to.equal("newest");
+    key("End");
+    expect(active().dataset.sort).to.equal("theme");
+    key("Escape");
+    await el.updateComplete;
+    expect(el.sortMenuOpen).to.equal(false);
+    await waitUntil(
+      () => active() === el.shadowRoot.querySelector(".sort-button"),
+      "focus back on the sort button",
+    );
+  });
+
+  it("C2: choosing a sort closes the menu and returns to the button", async () => {
+    await el._toggleSortMenu(true);
+    sortItems()
+      .find((i) => i.dataset.sort === "oldest")
+      .click();
+    await el.updateComplete;
+    expect(el.sortOption).to.equal("oldest");
+    expect(el.sortMenuOpen).to.equal(false);
+    await waitUntil(
+      () => active() === el.shadowRoot.querySelector(".sort-button"),
+      "focus back on the sort button",
+    );
+  });
+
+  it("C4: the empty Kit search shows the term as typed; Clear search refocuses the box", async () => {
+    el.items = [
+      { dataType: "skeleton", useCaseTitle: "Course", useCaseTag: [] },
+    ];
+    await el.updateComplete;
+    const field = el.shadowRoot.querySelector("#searchField");
+    field.value = "Phys 212";
+    el.handleSearch({ target: field });
+    await el.updateComplete;
+    const message = el.shadowRoot.querySelector(".no-results");
+    expect(message.textContent).to.contain('"Phys 212"');
+    el.shadowRoot.querySelector(".no-results-wrap button").click();
+    await el.updateComplete;
+    expect(field.value).to.equal("");
+    expect(active()).to.equal(field);
+  });
+
+  it("C5: the site list stays filtered when the listing reloads", async () => {
+    store.manifest = {
+      items: [
+        { id: "a", title: "Physics", slug: "/a", metadata: { site: {} } },
+        { id: "b", title: "Chemistry", slug: "/b", metadata: { site: {} } },
+      ],
+    };
+    el.updateSiteResults();
+    el.handleSearch({ target: { value: "phys" } });
+    expect(el.filteredSites.map((s) => s.id)).to.deep.equal(["a"]);
+    // an archive refreshes the listing: the box still says "phys"
+    store.manifest = {
+      items: [
+        { id: "a", title: "Physics", slug: "/a", metadata: { site: {} } },
+        { id: "c", title: "Biology", slug: "/c", metadata: { site: {} } },
+      ],
+    };
+    el.updateSiteResults();
+    expect(el.filteredSites.map((s) => s.id)).to.deep.equal(["a"]);
+  });
+});
+
+describe("AppHaxUseCaseFilter opening a Kit (haxtheweb/issues#3546 C15)", () => {
+  let saved;
+  beforeEach(() => {
+    saved = {
+      set: store.setProcessingVisual,
+      clear: store.clearProcessingVisual,
+    };
+  });
+  afterEach(() => {
+    store.setProcessingVisual = saved.set;
+    store.clearProcessingVisual = saved.clear;
+  });
+
+  it("loads once however often the card is clicked, and shows progress on a slow load", async () => {
+    const el = createFilter();
+    const calls = { open: 0, busy: 0, cleared: 0 };
+    store.setProcessingVisual = () => calls.busy++;
+    store.clearProcessingVisual = () => calls.cleared++;
+    let finish;
+    el._openTemplateModal = () => {
+      calls.open++;
+      return new Promise((r) => {
+        finish = r;
+      });
+    };
+    const first = el.openTemplateModal({ dataType: "skeleton" });
+    el.openTemplateModal({ dataType: "skeleton" });
+    el.openTemplateModal({ dataType: "skeleton" });
+    expect(calls.open).to.equal(1);
+    await waitUntil(() => calls.busy === 1, "progress shown on a slow load");
+    finish();
+    await first;
+    expect(calls.cleared).to.equal(1);
+    // the next click loads again
+    el._openTemplateModal = async () => {
+      calls.open++;
+    };
+    await el.openTemplateModal({ dataType: "skeleton" });
+    expect(calls.open).to.equal(2);
+    // a quick load never flashes the notice
+    expect(calls.busy).to.equal(1);
+  });
+
+  it("leaves a failure toast up instead of clearing it with the notice", async () => {
+    const el = createFilter();
+    const calls = { cleared: 0, busy: 0 };
+    store.setProcessingVisual = () => calls.busy++;
+    store.clearProcessingVisual = () => calls.cleared++;
+    // a slow load: it fails once the progress notice is showing
+    el._openTemplateModal = async () => {
+      await waitUntil(() => calls.busy === 1, "progress shown on a slow load");
+      store.toast("Could not load the Kit");
+    };
+    await el.openTemplateModal({ dataType: "skeleton" });
+    expect(calls.cleared).to.equal(0);
   });
 });

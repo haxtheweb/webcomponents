@@ -474,7 +474,6 @@
   "keepTemplateIn": "ເກັບໄວ້ໃນ",
   "saveTemplate": "ບັນທຶກແມ່ແບບ",
   "savingTemplate": "ກຳລັງບັນທຶກ",
-  "templateSaved": "ບັນທຶກ {title} ໄວ້ໃນ {where} ແລ້ວ",
   "templateSaveFailed": "ບໍ່ສາມາດບັນທຶກແມ່ແບບໄດ້: {message}",
   "templateEmpty": "ຍັງບໍ່ມີຫຍັງໃຫ້ບັນທຶກ",
   "loadingPreview": "ກຳລັງໂຫຼດຕົວຢ່າງ",

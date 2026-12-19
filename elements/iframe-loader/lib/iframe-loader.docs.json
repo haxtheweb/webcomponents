@@ -2,7 +2,7 @@
   "tag": "iframe-loader",
   "folder": "iframe-loader",
   "package": "@haxtheweb/iframe-loader",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "Apache-2.0",
   "title": "Iframe",
   "description": "Embed external web content in an iframe.",
@@ -272,13 +272,13 @@
       "order": 0,
       "src": "iframe-loader.motion.json",
       "file": "lib/iframe-loader.motion.json",
-      "status": "stale"
+      "status": "awaiting"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/iframe-loader.motion.json",
-    "status": "stale"
+    "status": "awaiting"
   },
   "video": null,
   "source": {

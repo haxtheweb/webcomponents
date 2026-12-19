@@ -344,6 +344,9 @@ describe("clean-one mobile menu relocation", () => {
     const next = el.shadowRoot.querySelector('site-menu-button[type="next"]');
     expect(prev.hasAttribute("hide-label")).to.be.true;
     expect(next.hasAttribute("hide-label")).to.be.true;
+    // no Previous / Next caption under the compact mobile arrows
+    expect(prev.hasAttribute("direction-label")).to.be.false;
+    expect(next.hasAttribute("direction-label")).to.be.false;
   });
 
   it("shows nav arrow tooltips on desktop", async () => {
@@ -352,6 +355,24 @@ describe("clean-one mobile menu relocation", () => {
     await el.updateComplete;
     const prev = el.shadowRoot.querySelector('site-menu-button[type="prev"]');
     expect(prev.hasAttribute("hide-label")).to.be.false;
+  });
+
+  it("captions the nav arrows Previous / Next on desktop", async () => {
+    const el = await fixture(html`<clean-one></clean-one>`);
+    el.responsiveSize = "md";
+    await el.updateComplete;
+    const prev = el.shadowRoot.querySelector('site-menu-button[type="prev"]');
+    const next = el.shadowRoot.querySelector('site-menu-button[type="next"]');
+    expect(prev.hasAttribute("direction-label")).to.be.true;
+    expect(next.hasAttribute("direction-label")).to.be.true;
+    await prev.updateComplete;
+    await next.updateComplete;
+    expect(
+      prev.shadowRoot.querySelector(".direction").textContent.trim(),
+    ).to.equal("Previous");
+    expect(
+      next.shadowRoot.querySelector(".direction").textContent.trim(),
+    ).to.equal("Next");
   });
 });
 

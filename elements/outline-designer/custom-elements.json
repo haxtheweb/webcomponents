@@ -556,6 +556,27 @@
             },
             {
               "kind": "method",
+              "name": "_commitTitleEdit",
+              "parameters": [
+                {
+                  "name": "host",
+                  "description": "the contenteditable title",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "onBlur",
+                  "description": "the field was left rather than Entered",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "End a page title edit, keeping what was typed: Enter, or leaving the\nfield (a click on Save, another row, anywhere). Only Escape cancels\n(monitorEsc). A title that is empty keeps the page's title; one that\nis unchanged marks nothing modified when it ends on blur."
+            },
+            {
+              "kind": "method",
               "name": "monitorHeading",
               "parameters": [
                 {
@@ -644,6 +665,28 @@
             {
               "kind": "method",
               "name": "_branchHeight",
+              "parameters": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_moveDoesNothing",
+              "parameters": [
+                {
+                  "name": "index"
+                },
+                {
+                  "name": "action"
+                }
+              ],
+              "description": "Whether moving the page at index (up, down, in, out) can change\nnothing where it is: first or last of its level, no page above it at\nits level to go inside, already at the top level. Reads only; it\nmirrors the checks itemOp makes, so the menu can disable an entry\nthat would only say why it did nothing (haxtheweb/issues#3542 D10).\nRefusals with their own reason (too deep, into a page being deleted)\nstay enabled so pressing them still says why."
+            },
+            {
+              "kind": "method",
+              "name": "_atDeepestLevel",
               "parameters": [
                 {
                   "name": "id"
@@ -989,6 +1032,16 @@
                   "name": "index"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_markedMessage",
+              "parameters": [
+                {
+                  "name": "item"
+                }
+              ],
+              "description": "What marking one page for deletion says. Deleting a page keeps its\nsub-pages (they move up a level on save), so when it has any, say so."
             },
             {
               "kind": "method",
@@ -1747,6 +1800,16 @@
             },
             {
               "kind": "field",
+              "name": "_notice",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "_notice"
+            },
+            {
+              "kind": "field",
               "name": "__windowUp"
             },
             {
@@ -1833,7 +1896,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ selectTarget: \"Select target\", importContentUnderThisPage: \"Import content under this page\", importThisContent: \"Import this content\", thisPage: \"this page\", newPage: \"New page\", copyOf: \"Copy of\", pageActions: \"Page Actions\", editTitle: \"Edit title\", lock: \"Lock\", unlock: \"Unlock\", moveUp: \"Move up\", moveDown: \"Move down\", makeChild: \"Make child\", moveToParentLevel: \"Move to parent level\", addPage: \"Add page\", duplicate: \"Duplicate\", delete: \"Delete\", restore: \"Restore\", goToPage: \"Go to page\", collapseAll: \"Collapse all\", expandAll: \"Expand all\", deleteSelected: \"Delete Selected ({count})\", zoomIn: \"Zoom In\", zoomOut: \"Zoom Out\", hideDeleted: \"Hide Deleted\", showDeleted: \"Show Deleted\", outlineStructure: \"Outline structure of pages and content\", close: \"Close\", asChildrenOf: \"as children of\", above: \"Above\", below: \"Below\", modified: \"modified\", markedForDeletion: \"marked for deletion\", expandChildren: \"Expand children\", collapseChildren: \"Collapse children\", dragToReorder: \"Drag to reorder\", dragToReorderKeyboard: \"Drag to reorder or press Enter to activate keyboard controls\", contentStructure: \"Content structure\", indent: \"Indent\", outdent: \"Outdent\", addContentType: \"Add {title}\", contentOfPage: \"{content}, in {title}\", headingLabel: \"Heading\", clickToPreview: \"Click to preview\", increaseHeading: \"Increase heading\", decreaseHeading: \"Decrease Heading\", promoteToPage: \"Promote to page\", keyboardControlsDeactivated: \"Keyboard controls deactivated\", keyboardControlsActivated: \"Keyboard controls activated. Use arrow keys to move, Enter or Escape to deactivate\", movingItemUp: \"Moving item up\", movingItemDown: \"Moving item down\", indentingItem: \"Indenting item\", outdentingItem: \"Outdenting item\", titleEditingActivated: \"Title editing activated\", movedToNextItem: \"Moved to next item\", movedToPreviousItem: \"Moved to previous item\", expanded: \"Expanded\", collapsed: \"Collapsed\", movedToFirstChild: \"Moved to first child\", movedToParent: \"Moved to parent\", movedToFirstItem: \"Moved to first item\", movedToLastItem: \"Moved to last item\", itemMarkedForDeletion: \"Item marked for deletion\", itemDuplicated: \"Item duplicated\", dropAbove: \"Drop above {title}\", dropBelow: \"Drop below {title}\", dropAsChildOf: \"Drop as child of {title}\", dropAtEndOf: \"At the end of {title}\", dropAtEndOfTop: \"At the end of the top level\", dropLevelOnly: \"Change its level\", dropInPlace: \"Where it is\", dropTopLevel: \"top level\", dropLevelUnder: \"level {level} under {title}\", dropSideways: \"drag sideways for level {min} to {max}\", movingPage: \"Moving {title}\", withSubpages: \"with {count} sub-pages\", subpageCount: \"{count} sub-pages\", movedPage: \"Moved {title}\", moveCancelled: \"Move cancelled\", dragHint: \"Drag a page by its title. Its top or bottom edge places it before or after, the middle nests it, and dragging sideways changes its level.\", touchDragHint: \"Press and hold a page, or drag its grip, to move it. Drag sideways to change its level.\", foldedToMove: \"Folded {title}. Drag it now to move it with its sub-pages folded.\", addSubpage: \"Add sub-page\", addPageIn: \"Add page in {title}\", currentPage: \"Current page\", newBadge: \"New\", deletingBadge: \"Deleting\", locked: \"locked\", hiddenSubpages: \"{count} hidden sub-pages\", isLocked: \"{title} is locked. Unlock it to change it.\", insideDeleted: \"{title} will be deleted on save. Restore it first.\", alreadyFirst: \"{title} is already first in its group.\", alreadyLast: \"{title} is already last in its group.\", nothingAbove: \"There is no page above {title} at its level to put it inside.\", tooDeep: \"Pages can be nested at most {max} levels deep.\", alreadyTop: \"{title} is already at the top level.\", movedUp: \"Moved {title} up\", movedDown: \"Moved {title} down\", indentedUnder: \"{title} is now inside {parent}\", outdented: \"{title} moved out a level\", restored: \"Restored {title}\", selectedCount: \"{count} selected\", selectionCleared: \"Selection cleared\", selectPage: \"Select {title}\", selectAllPages: \"Select all shown pages\", density: \"Row density\", densityCompact: \"Compact\", densityDefault: \"Default\", densityRoomy: \"Roomy\", pageCount: \"{count} pages\", pending: \"Unsaved: {list}\", pendingNew: \"{count} new\", pendingChanged: \"{count} changed\", pendingDelete: \"{count} to delete\", keyboardHelp: \"Keyboard\", options: \"Options\", showKeyboardHelp: \"Show keyboard shortcuts\", hideKeyboardHelp: \"Hide keyboard shortcuts\", hintFocus: \"move focus\", hintFold: \"fold or open\", hintReorder: \"reorder\", hintIndent: \"outdent or indent\", hintRename: \"rename\", hintAddAfter: \"add page after\", hintSelect: \"select\", hintDelete: \"delete or restore\", hintActions: \"actions\", undo: \"Undo\", undoAction: \"Undo: {action}\", undone: \"Undid: {action}\", movePage: \"Move {title}\", nudgeDone: \"Done moving\", addedPage: \"Added a page\", addedSubpage: \"Added a sub-page under {title}\", lockedPage: \"Locked {title}\", unlockedPage: \"Unlocked {title}\", markedPage: \"{title} will be deleted on save\", markedPages: \"{count} pages will be deleted on save\", }"
+              "default": "{ selectTarget: \"Select target\", importContentUnderThisPage: \"Import content under this page\", importThisContent: \"Import this content\", thisPage: \"this page\", newPage: \"New page\", copyOf: \"Copy of\", pageActions: \"Page Actions\", editTitle: \"Edit title\", lock: \"Lock\", unlock: \"Unlock\", moveUp: \"Move up\", moveDown: \"Move down\", makeChild: \"Make child\", moveToParentLevel: \"Move to parent level\", addPage: \"Add page\", duplicate: \"Duplicate\", delete: \"Delete\", restore: \"Restore\", goToPage: \"Go to page\", collapseAll: \"Collapse all\", expandAll: \"Expand all\", deleteSelected: \"Delete Selected ({count})\", zoomIn: \"Zoom In\", zoomOut: \"Zoom Out\", hideDeleted: \"Hide Deleted\", showDeleted: \"Show Deleted\", outlineStructure: \"Outline structure of pages and content\", close: \"Close\", asChildrenOf: \"as children of\", above: \"Above\", below: \"Below\", modified: \"modified\", markedForDeletion: \"marked for deletion\", expandChildren: \"Expand children\", collapseChildren: \"Collapse children\", dragToReorder: \"Drag to reorder\", dragToReorderKeyboard: \"Drag to reorder or press Enter to activate keyboard controls\", contentStructure: \"Content structure\", indent: \"Indent\", outdent: \"Outdent\", addContentType: \"Add {title}\", contentOfPage: \"{content}, in {title}\", headingLabel: \"Heading\", clickToPreview: \"Click to preview\", increaseHeading: \"Increase heading\", decreaseHeading: \"Decrease Heading\", promoteToPage: \"Promote to page\", keyboardControlsDeactivated: \"Keyboard controls deactivated\", keyboardControlsActivated: \"Keyboard controls activated. Use arrow keys to move, Enter or Escape to deactivate\", movingItemUp: \"Moving item up\", movingItemDown: \"Moving item down\", indentingItem: \"Indenting item\", outdentingItem: \"Outdenting item\", titleEditingActivated: \"Title editing activated\", movedToNextItem: \"Moved to next item\", movedToPreviousItem: \"Moved to previous item\", expanded: \"Expanded\", collapsed: \"Collapsed\", movedToFirstChild: \"Moved to first child\", movedToParent: \"Moved to parent\", movedToFirstItem: \"Moved to first item\", movedToLastItem: \"Moved to last item\", itemMarkedForDeletion: \"Item marked for deletion\", itemDuplicated: \"Item duplicated\", dropAbove: \"Drop above {title}\", dropBelow: \"Drop below {title}\", dropAsChildOf: \"Drop as child of {title}\", dropAtEndOf: \"At the end of {title}\", dropAtEndOfTop: \"At the end of the top level\", dropLevelOnly: \"Change its level\", dropInPlace: \"Where it is\", dropTopLevel: \"top level\", dropLevelUnder: \"level {level} under {title}\", dropSideways: \"drag sideways for level {min} to {max}\", movingPage: \"Moving {title}\", withSubpages: \"with {count} sub-pages\", subpageCount: \"{count} sub-pages\", movedPage: \"Moved {title}\", moveCancelled: \"Move cancelled\", dragHint: \"Drag a page by its title. Its top or bottom edge places it before or after, the middle nests it, and dragging sideways changes its level.\", touchDragHint: \"Press and hold a page, or drag its grip, to move it. Drag sideways to change its level.\", foldedToMove: \"Folded {title}. Drag it now to move it with its sub-pages folded.\", addSubpage: \"Add sub-page\", addPageIn: \"Add page in {title}\", currentPage: \"Current page\", newBadge: \"New\", deletingBadge: \"Deleting\", locked: \"locked\", hiddenSubpages: \"{count} hidden sub-pages\", isLocked: \"{title} is locked. Unlock it to change it.\", insideDeleted: \"{title} will be deleted on save. Restore it first.\", alreadyFirst: \"{title} is already first in its group.\", alreadyLast: \"{title} is already last in its group.\", nothingAbove: \"There is no page above {title} at its level to put it inside.\", tooDeep: \"Pages can be nested at most {max} levels deep.\", alreadyTop: \"{title} is already at the top level.\", movedUp: \"Moved {title} up\", movedDown: \"Moved {title} down\", indentedUnder: \"{title} is now inside {parent}\", outdented: \"{title} moved out a level\", restored: \"Restored {title}\", selectedCount: \"{count} selected\", selectionCleared: \"Selection cleared\", selectPage: \"Select {title}\", selectAllPages: \"Select all shown pages\", density: \"Row density\", densityCompact: \"Compact\", densityDefault: \"Default\", densityRoomy: \"Roomy\", pageCount: \"{count} pages\", pending: \"Unsaved: {list}\", pendingNew: \"{count} new\", pendingChanged: \"{count} changed\", pendingDelete: \"{count} to delete\", keyboardHelp: \"Keyboard\", options: \"Options\", showKeyboardHelp: \"Show keyboard shortcuts\", hideKeyboardHelp: \"Hide keyboard shortcuts\", hintFocus: \"move focus\", hintFold: \"fold or open\", hintReorder: \"reorder\", hintIndent: \"outdent or indent\", hintRename: \"rename\", hintAddAfter: \"add page after\", hintSelect: \"select\", hintDelete: \"delete or restore\", hintActions: \"actions\", undo: \"Undo\", undoAction: \"Undo: {action}\", undone: \"Undid: {action}\", movePage: \"Move {title}\", nudgeDone: \"Done moving\", addedPage: \"Added a page\", addedSubpage: \"Added a sub-page under {title}\", lockedPage: \"Locked {title}\", unlockedPage: \"Unlocked {title}\", markedPage: \"{title} will be deleted on save\", markedPages: \"{count} pages will be deleted on save\", markedPageKeepsSubpage: \"{title} will be deleted on save. Its sub-page stays and moves up a level\", markedPageKeepsSubpages: \"{title} will be deleted on save. Its {count} sub-pages stay and move up a level\", }"
             },
             {
               "kind": "field",
@@ -2113,6 +2176,14 @@
               },
               "default": "null",
               "fieldName": "_undo"
+            },
+            {
+              "name": "_notice",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "_notice"
             }
           ],
           "mixins": [

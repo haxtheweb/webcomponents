@@ -20,6 +20,7 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import { waitForAppHAXSystemApiRegistryReady } from "@haxtheweb/app-hax/lib/v2/app-hax-system-api-registry.js";
 import { haxcmsApiMessage } from "./HAXCMSApiMessages.js";
 import { siteApiFetch } from "./site-api-auth-fetch.js";
+import { exportFileName } from "./export-file-name.js";
 import {
   fetchSiteExportFile,
   openDownloadLink,
@@ -91,7 +92,9 @@ function _fetchSiteBinary(context, url, formatLabel) {
 // the file itself
 function _deliverExport(context, result, filename) {
   if (result && result.link) {
-    openDownloadLink(result.link, result.name || filename);
+    // our name, not the server's: every format of a site export is named
+    // the same way (haxtheweb/issues#3542 E8)
+    openDownloadLink(result.link, filename || result.name);
   } else if (result && result.blob) {
     context._downloadBlob(result.blob, filename);
   }
@@ -159,7 +162,13 @@ export async function exportSiteAs(format, options = {}) {
       return;
     }
 
-    const siteTitle = manifest.title || "site";
+    // one safe file name for every format (haxtheweb/issues#3542 E8)
+    const siteTitle = exportFileName(
+      manifest.title,
+      manifest.metadata && manifest.metadata.site
+        ? manifest.metadata.site.name
+        : "site",
+    );
     const baseElement = globalThis.document.querySelector("base");
     const baseUrl =
       (baseElement && baseElement.href) || globalThis.location.origin;

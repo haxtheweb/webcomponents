@@ -298,13 +298,16 @@ describe("outline-designer item operations", () => {
     ).to.equal(true);
   });
 
-  it("blurs out of title editing without committing", () => {
+  it("blurring out of title editing keeps what was typed", () => {
+    // leaving the field commits like Enter; only Escape cancels
+    // (haxtheweb/issues#3520: a new page's typed name was lost on Save)
     const label = pageLi(element, "p1").querySelector(".label.shown");
     element.editTitle({ target: label });
     const labelEdit = pageLi(element, "p1").querySelector(".label-edit");
-    labelEdit.textContent = "Nope";
+    labelEdit.textContent = "Kept";
     element.blurTitle({ target: labelEdit });
-    expect(labelEdit.textContent).to.equal("Page One");
+    expect(element.items.find((i) => i.id === "p1").title).to.equal("Kept");
+    expect(labelEdit.hasAttribute("contenteditable")).to.equal(false);
     // a blocked blur (Enter armed) restores nothing until the block clears
     const label2 = pageLi(element, "p2").querySelector(".label.shown");
     element.editTitle({ target: label2 });
@@ -490,8 +493,8 @@ describe("outline-designer item operations", () => {
     element.addNewItem(0);
     expect(element.items.length).to.equal(1);
     expect(element.items[0].new).to.equal(true);
-    // JSONOutlineSchemaItem supplies the default title for a fresh page
-    expect(element.items[0].title).to.equal("New item");
+    // a fresh page gets the add buttons' label, not the schema default
+    expect(element.items[0].title).to.equal("New page");
   });
 
   it("requests navigation on goto without leaving the page when canceled", async () => {

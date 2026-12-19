@@ -40,11 +40,34 @@ export function pageCheckCounts(result) {
  * @param {"save"|"insights"} source what ran the check
  * @returns {Promise<boolean>} true when every batch was stored
  */
+// the last report sent: the same counts for the same pages within a few
+// seconds are not sent again (opening a report could post the same scan
+// twice: haxtheweb/issues#3542 G6)
+const REPEAT_WINDOW_MS = 5000;
+let lastReport = { key: "", at: 0, promise: null };
+
 export async function reportPageCheck(pages, source = "save") {
   const ids = Object.keys(pages || {});
   if (ids.length === 0) {
     return false;
   }
+  const key = `${source}|${JSON.stringify(
+    ids.sort().map((id) => [id, pages[id]]),
+  )}`;
+  const now = Date.now();
+  if (
+    lastReport.promise &&
+    lastReport.key === key &&
+    now - lastReport.at < REPEAT_WINDOW_MS
+  ) {
+    return lastReport.promise;
+  }
+  const promise = sendPageCheck(pages, ids, source);
+  lastReport = { key, at: now, promise };
+  return promise;
+}
+
+async function sendPageCheck(pages, ids, source) {
   try {
     await waitForHAXCMSSiteApiRegistryReady();
   } catch {
@@ -85,20 +108,19 @@ export async function reportPageCheck(pages, source = "save") {
 }
 
 /**
- * Run page check over saved page HTML and report it.
+ * Page check counts for saved page HTML, per page: { <itemId>: { fix, check } }
  * @param {Array<{id: string, html: string}>} entries
- * @param {"save"|"insights"} source
- * @returns {Promise<boolean>}
+ * @returns {Promise<Object|null>} null when page check can't run here
  */
-export async function reportPageCheckFromHtml(entries, source = "save") {
+export async function pageCheckFromHtml(entries) {
   if (typeof globalThis.DOMParser !== "function" || !Array.isArray(entries)) {
-    return false;
+    return null;
   }
   let rules = null;
   try {
     rules = await loadAuditRules();
   } catch {
-    return false;
+    return null;
   }
   // DOMParser builds an inert document: nothing in it runs or loads
   const parser = new globalThis.DOMParser();
@@ -110,5 +132,36 @@ export async function reportPageCheckFromHtml(entries, source = "save") {
     const doc = parser.parseFromString(String(entry.html || ""), "text/html");
     pages[String(entry.id)] = pageCheckCounts(auditPage(doc.body, rules));
   });
+  return pages;
+}
+
+/**
+ * The totals a site card shows for these page check counts
+ * @param {Object} pages { <itemId>: { fix, check } }
+ * @returns {{pages: number, fix: number, check: number}}
+ */
+export function pageCheckTotals(pages) {
+  const ids = Object.keys(pages || {});
+  return ids.reduce(
+    (sum, id) => {
+      sum.fix += (pages[id] && pages[id].fix) || 0;
+      sum.check += (pages[id] && pages[id].check) || 0;
+      return sum;
+    },
+    { pages: ids.length, fix: 0, check: 0 },
+  );
+}
+
+/**
+ * Run page check over saved page HTML and report it.
+ * @param {Array<{id: string, html: string}>} entries
+ * @param {"save"|"insights"} source
+ * @returns {Promise<boolean>}
+ */
+export async function reportPageCheckFromHtml(entries, source = "save") {
+  const pages = await pageCheckFromHtml(entries);
+  if (!pages) {
+    return false;
+  }
   return reportPageCheck(pages, source);
 }

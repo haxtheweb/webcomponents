@@ -318,6 +318,24 @@ describe("haxcms-files-admin-dialog section state", () => {
     expect(byId.delete.danger).to.equal(true);
   });
 
+  it("keeps the files still listed selected after an action reloads the list (haxtheweb/issues#3546)", async () => {
+    const el = await filesSection();
+    el._toggleSelectAll(true);
+    await el.updateComplete;
+    await el.runAction("rotate:rotate-90");
+    await waitUntil(() => !el.loading, "list reloaded");
+    await el.refreshFiles();
+    expect([...el.selectedRows].sort()).to.deep.equal(["u1", "u2", "u3"]);
+    // a file that is gone (deleted) drops out of the selection
+    const listed = FILES.slice(0, 2);
+    MicroFrontendRegistry.call = async () => ({
+      status: 200,
+      data: { files: listed, total: listed.length },
+    });
+    await el.refreshFiles();
+    expect([...el.selectedRows].sort()).to.deep.equal(["u1", "u2"]);
+  });
+
   it("clearSelection deselects and reports zero", async () => {
     const el = await filesSection();
     el._toggleSelectAll(true);
@@ -671,5 +689,107 @@ describe("haxcms-files-admin-dialog list kit", () => {
     await settled(el);
     expect(el.shadowRoot.querySelector(".admin-row-menu").open).to.equal(true);
     el.shadowRoot.querySelector(".admin-row-menu").close();
+  });
+});
+
+describe("haxcms-files-admin-dialog haxtheweb/issues#3542", () => {
+  let saved;
+  beforeEach(() => {
+    saved = {
+      has: MicroFrontendRegistry.has,
+      call: MicroFrontendRegistry.call,
+      limits: HAXStore.uploadLimits,
+    };
+    MicroFrontendRegistry.has = () => true;
+  });
+  afterEach(() => {
+    MicroFrontendRegistry.has = saved.has;
+    MicroFrontendRegistry.call = saved.call;
+    HAXStore.uploadLimits = saved.limits;
+  });
+
+  it("F3: says nothing was scaled when the image is already small enough", async () => {
+    MicroFrontendRegistry.call = async (name) =>
+      name === "@site/listFiles"
+        ? { status: 200, data: { files: FILES, total: FILES.length } }
+        : {
+            status: 200,
+            data: { scaled: 0, skipped: 1, skippedReason: "already-smaller" },
+          };
+    const el = await filesSection();
+    const said = [];
+    el._msg = (text) => said.push(text);
+    await el._onBulkScale([FILES[0]], "xs");
+    expect(said[said.length - 1]).to.equal(
+      "Nothing was scaled: the image is already 150px or smaller",
+    );
+    MicroFrontendRegistry.call = async (name, params) =>
+      name === "@site/listFiles"
+        ? { status: 200, data: { files: FILES, total: FILES.length } }
+        : params.fileUuid === "u1"
+          ? { status: 200, data: { scaled: 1, skipped: 0 } }
+          : { status: 200, data: { scaled: 0, skipped: 1 } };
+    await el._runBulkOp(
+      [FILES[0], FILES[1]],
+      (row) =>
+        el._op(row, "scale", { size: "xs", silent: true, skipRefresh: true }),
+      "Scaled to 150px",
+      {
+        skipped: (count) => `${count} already 150px or smaller`,
+      },
+    );
+    expect(said[said.length - 1]).to.equal(
+      "Scaled to 150px: 1 file. 1 already 150px or smaller",
+    );
+  });
+
+  it("F2: names the accepted types and the setting, and a new upload clears it", async () => {
+    MicroFrontendRegistry.call = async () => ({
+      status: 200,
+      data: {
+        files: FILES,
+        total: FILES.length,
+        uploadLimits: {
+          maxUploadSizeMb: 100,
+          acceptedExtensions: ["png", "jpg"],
+        },
+      },
+    });
+    const el = await filesSection();
+    el._onUploadFailed({
+      detail: { message: "Could not upload x.svg: File type not allowed" },
+    });
+    expect(el.errorMessage).to.equal(
+      "Could not upload x.svg: File type not allowed. This site accepts: png, jpg. Accepted file types are set in System Settings, Media, Accepted file formats.",
+    );
+    el.nodeId = "item-1";
+    el.addFiles({ files: [] });
+    expect(el.errorMessage).to.equal("");
+  });
+
+  it("F4: the list keeps the old thumbnail addresses until the new rows arrive", async () => {
+    let answer;
+    MicroFrontendRegistry.call = async () => {
+      if (answer) {
+        return answer;
+      }
+      return { status: 200, data: { files: FILES, total: FILES.length } };
+    };
+    const el = await filesSection();
+    const before = el.cacheBustToken;
+    let release;
+    answer = new Promise((resolve) => {
+      release = resolve;
+    });
+    const pending = el.refreshFiles();
+    // the old rows are not drawn again with a new address meanwhile
+    expect(el.cacheBustToken).to.equal(before);
+    release({
+      status: 200,
+      data: { files: FILES.slice(1), total: FILES.length - 1 },
+    });
+    await pending;
+    expect(el.cacheBustToken).to.not.equal(before);
+    expect(el.rows.length).to.equal(2);
   });
 });

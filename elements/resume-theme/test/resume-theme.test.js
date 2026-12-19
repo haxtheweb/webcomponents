@@ -125,6 +125,28 @@ describe("ResumeTheme behavior", () => {
     ).to.equal(false);
   });
 
+  it("never makes an author link a script link", async () => {
+    store.manifest = {
+      title: "Resume Site",
+      metadata: {
+        site: {},
+        author: {
+          name: "Jane Doe",
+          website2: "javascript:alert(2)",
+          socialLink: "javascript:alert(3)",
+          socialLink2: " JavaScript:alert(4)",
+        },
+      },
+      items: [],
+    };
+    await tick();
+    await element.updateComplete;
+    const hrefs = [...element.shadowRoot.querySelectorAll("a[href]")].map((a) =>
+      a.getAttribute("href"),
+    );
+    expect(hrefs.some((h) => /script:/i.test(h))).to.equal(false);
+  });
+
   it("reads site and author data from the manifest", async () => {
     store.manifest = {
       title: "Resume Site",

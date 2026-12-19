@@ -27,7 +27,6 @@
   "brokenOutside": "リンク切れの外部リンク",
   "comingSoon": "近日公開",
   "findings": "リンクの検出結果",
-  "findingsHint": "ページ HTML 内のリンクと site.json 内のページアドレスから",
   "filterFindings": "検出結果を絞り込む",
   "all": "すべて",
   "errors": "エラー",

@@ -76,8 +76,6 @@
   "browseDocuments": "fletta",
   "cancel": "Hætta við",
   "deleteChoose": "Eyða…",
-  "deleteManyConfirm": "Eyða {count} völdum síðum? Ekki er hægt að afturkalla þetta.",
-  "deleteOneConfirm": "Eyða „{title}“? Ekki er hægt að afturkalla þetta.",
   "deletedPages": "{count} síðum eytt.",
   "deleting": "Eyðir {done} af {count}…",
   "description": "Lýsing",

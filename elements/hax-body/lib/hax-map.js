@@ -121,6 +121,13 @@ class HaxMap extends I18NMixin(SimpleColors) {
         .template-form simple-fields-field[hidden] {
           display: none;
         }
+        /* a one-line field puts its label beside the input; in the tray's
+           width "Template name" wrapped onto two lines
+           (haxtheweb/issues#3542 D17) */
+        .template-form simple-fields-field::part(label) {
+          flex: 0 0 auto;
+          white-space: nowrap;
+        }
         .template-replace-note {
           margin: 0;
           color: var(--hax-ui-text-muted);
@@ -607,15 +614,18 @@ class HaxMap extends I18NMixin(SimpleColors) {
       saveTemplate: "Save template",
       cancel: "Cancel",
       savingTemplate: "Saving",
-      templateSaved: "Saved {title} to {where}",
+      templateSavedIn: 'Template "{title}" saved ({where})',
       templateSaveFailed: "Couldn't save the template: {message}",
       templateEmpty: "There's nothing to save yet",
       includeTemplateFiles: "Include the files it uses",
       includeTemplateFilesDescription:
         "Copies the images and documents it links to, so it works on another site too.",
-      templateSavedWithFiles: "Saved {title} to {where} with {count} files",
-      templateSavedWithoutFiles:
-        "Saved {title} to {where}, but not its files: {message}",
+      templateSavedInWithOneFile:
+        'Template "{title}" saved with 1 file ({where})',
+      templateSavedInWithFiles:
+        'Template "{title}" saved with {count} files ({where})',
+      templateSavedInWithoutFiles:
+        'Template "{title}" saved ({where}), but not its files: {message}',
       saveTemplateTo: "Save to",
       newTemplate: "A new template",
       replaceTemplateBlocks: "Replaces the blocks in {title}; its name stays",
@@ -1901,7 +1911,7 @@ class HaxMap extends I18NMixin(SimpleColors) {
         content,
       });
       const where = this._scopeLabel(form, form.scope);
-      this.status = this._format(this.t.templateSaved, { title, where });
+      this.status = this._format(this.t.templateSavedIn, { title, where });
       await this._carryTemplateFiles(
         form,
         form.scope,
@@ -1936,14 +1946,19 @@ class HaxMap extends I18NMixin(SimpleColors) {
     try {
       const files = await provider.carryFiles(scope, id);
       if (files.length > 0) {
-        this.status = this._format(this.t.templateSavedWithFiles, {
-          title,
-          where,
-          count: String(files.length),
-        });
+        this.status = this._format(
+          files.length === 1
+            ? this.t.templateSavedInWithOneFile
+            : this.t.templateSavedInWithFiles,
+          {
+            title,
+            where,
+            count: String(files.length),
+          },
+        );
       }
     } catch (err) {
-      this.status = this._format(this.t.templateSavedWithoutFiles, {
+      this.status = this._format(this.t.templateSavedInWithoutFiles, {
         title,
         where,
         message: err && err.message ? err.message : "",

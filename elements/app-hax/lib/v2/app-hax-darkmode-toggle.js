@@ -9,46 +9,15 @@ import { store } from "./AppHaxStore.js";
 export class AppHAXDarkmodeToggle extends DarkmodeToggle {
   constructor() {
     super();
-    // Create a media query to monitor platform color scheme changes
-    this.darkModeMediaQuery = globalThis.matchMedia
-      ? globalThis.matchMedia("(prefers-color-scheme: dark)")
-      : {
-          matches: false,
-          addEventListener() {},
-          removeEventListener() {},
-        };
-
-    // Function to handle both autorun updates and media query changes
-    this._updateToggleState = () => {
+    // the switch follows the stored choice; a dark device only sets the
+    // starting point (AppHaxStore), it never locks the switch
+    autorun(() => {
       this.checked = toJS(store.darkMode);
-      // Disable toggle when platform is in dark mode, preventing switch to light mode
-      if (this.darkModeMediaQuery.matches) {
-        this.disabled = true;
-      } else {
-        this.disabled = false;
-      }
-    };
-
-    // Set up autorun for store changes
-    autorun(this._updateToggleState);
-
-    // Listen for platform color scheme changes
-    this.darkModeMediaQuery.addEventListener("change", this._updateToggleState);
+    });
   }
 
   static get tag() {
     return "app-hax-darkmode-toggle";
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    // Clean up media query event listener
-    if (this.darkModeMediaQuery && this._updateToggleState) {
-      this.darkModeMediaQuery.removeEventListener(
-        "change",
-        this._updateToggleState,
-      );
-    }
   }
 
   updated(changedProperties) {

@@ -474,7 +474,6 @@
   "keepTemplateIn": "যেখানে রাখবেন",
   "saveTemplate": "টেমপ্লেট সংরক্ষণ করুন",
   "savingTemplate": "সংরক্ষণ করা হচ্ছে",
-  "templateSaved": "{title} {where}-এ সংরক্ষিত হয়েছে",
   "templateSaveFailed": "টেমপ্লেটটি সংরক্ষণ করা যায়নি: {message}",
   "templateEmpty": "এখনও সংরক্ষণ করার মতো কিছু নেই",
   "loadingPreview": "প্রিভিউ লোড হচ্ছে",

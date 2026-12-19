@@ -76,8 +76,6 @@
   "browseDocuments": "sfuglià",
   "cancel": "Annullà",
   "deleteChoose": "Sguassà…",
-  "deleteManyConfirm": "Sguassà e {count} pagine selezziunate? Ùn si pò micca annullà.",
-  "deleteOneConfirm": "Sguassà “{title}”? Ùn si pò micca annullà.",
   "deletedPages": "{count} pagine sguassate.",
   "deleting": "Sguassatura {done} nant'à {count}…",
   "description": "Descrizzione",

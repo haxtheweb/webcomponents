@@ -8,7 +8,6 @@
   "deleteDisabled": "ఈ సైట్‌కు తొలగింపు నిలిపివేయబడింది",
   "unableToDeleteMissingId": "పేజీని తొలగించడం సాధ్యపడలేదు: పేజీ ID లేదు",
   "deleteItemEndpointUnavailable": "అంశం తొలగింపు ఎండ్‌పాయింట్ అందుబాటులో లేదు.",
-  "revisionRestored": "పునర్విమర్శ కొత్త కమిట్‌గా పునరుద్ధరించబడింది.",
   "unableToSaveMissingSite": "పేజీని సేవ్ చేయడం సాధ్యపడలేదు: సైట్ సందర్భం లేదు",
   "pageSaveEndpointUnavailable": "పేజీ సేవ్ ఎండ్‌పాయింట్ అందుబాటులో లేదు.",
   "outlineOperationsDisabled": "ఈ సైట్‌కు అవుట్‌లైన్ కార్యకలాపాలు నిలిపివేయబడ్డాయి",

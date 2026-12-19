@@ -8,7 +8,6 @@
   "deleteDisabled": "Brisanje je za to spletno mesto onemogočeno",
   "unableToDeleteMissingId": "Strani ni mogoče izbrisati: manjka ID strani",
   "deleteItemEndpointUnavailable": "Končna točka za brisanje elementov ni na voljo.",
-  "revisionRestored": "Revizija je obnovljena kot nova potrditev.",
   "unableToSaveMissingSite": "Strani ni mogoče shraniti: manjka kontekst spletnega mesta",
   "pageSaveEndpointUnavailable": "Končna točka za shranjevanje strani ni na voljo.",
   "outlineOperationsDisabled": "Operacije orisa so za to spletno mesto onemogočene",

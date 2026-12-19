@@ -50,12 +50,15 @@ export class DarkmodeToggle extends LitElement {
   }
 
   render() {
-    const iconSrc = this.checked ? moon : sun;
+    // the switch shows the mode in use; a dark device only sets the
+    // starting point, the person can always change it here
+    const on = !!this.checked;
+    const iconSrc = on ? moon : sun;
     return html`
       <button
         class="darkmode-toggle-btn"
         ?disabled="${this.disabled}"
-        aria-pressed="${this.checked}"
+        aria-pressed="${on}"
         aria-label="${this.label}"
         @click="${this._toggle}"
         @keydown="${this._handleKeydown}"
@@ -121,6 +124,8 @@ export class DarkmodeToggle extends LitElement {
         .label {
           flex: 1;
           text-align: left;
+          display: flex;
+          flex-direction: column;
         }
         .switch {
           position: relative;

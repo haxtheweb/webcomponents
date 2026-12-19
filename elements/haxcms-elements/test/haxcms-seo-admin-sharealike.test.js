@@ -62,6 +62,18 @@ describe("haxcms-seo-admin-dialog and a ShareAlike lineage", () => {
     };
   };
 
+  // the attribution switch, drawn by simple-fields like the tray's fields
+  const attributionInput = async (el) => {
+    const pick = () => {
+      const form = el.shadowRoot.querySelector(
+        'simple-fields[data-field="manifest-metadata-site-settings-attribution"]',
+      );
+      return form ? form.querySelector("simple-fields-field") : null;
+    };
+    await waitUntil(pick, "the attribution switch is drawn");
+    return pick();
+  };
+
   it("adds the ShareAlike note to the license field", async () => {
     withLineage([ENTRY]);
     const el = await fixture(
@@ -81,11 +93,9 @@ describe("haxcms-seo-admin-dialog and a ShareAlike lineage", () => {
     // it holds a lineage, so attribution is locked on
     expect(attributionField(el).locked).to.equal(true);
     await el.updateComplete;
-    const toggle = el.shadowRoot.querySelector(
-      "#f-manifest-metadata-site-settings-attribution",
-    );
+    const toggle = await attributionInput(el);
     expect(toggle.disabled).to.equal(true);
-    expect(toggle.getAttribute("aria-checked")).to.equal("true");
+    expect(toggle.value).to.equal(true);
     expect(el._buildSavePayload().attribution).to.equal(true);
   });
 
@@ -98,14 +108,14 @@ describe("haxcms-seo-admin-dialog and a ShareAlike lineage", () => {
     await el.updateComplete;
     expect(asks).to.equal(0);
     expect(attributionField(el).locked).to.equal(false);
-    const toggle = el.shadowRoot.querySelector(
-      "#f-manifest-metadata-site-settings-attribution",
-    );
-    expect(toggle.getAttribute("aria-checked")).to.equal("false");
+    const toggle = await attributionInput(el);
+    expect(toggle.value).to.not.equal(true);
     expect(el._buildSavePayload().attribution).to.equal(false);
-    toggle.click();
-    await el.updateComplete;
-    expect(el._buildSavePayload().attribution).to.equal(true);
+    toggle.value = true;
+    await waitUntil(
+      () => el._buildSavePayload().attribution === true,
+      "switching attribution on is staged",
+    );
   });
 
   it("leaves the license field as it was for an opted-in site with no lineage", async () => {

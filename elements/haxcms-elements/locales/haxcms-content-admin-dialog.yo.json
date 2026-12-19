@@ -76,8 +76,6 @@
   "browseDocuments": "ṣàwárí",
   "cancel": "Fagilé",
   "deleteChoose": "Pa rẹ́…",
-  "deleteManyConfirm": "Ṣé kí a pa ojú-ìwé {count} tí a yàn rẹ́? A kò lè dá èyí padà.",
-  "deleteOneConfirm": "Ṣé kí a pa “{title}” rẹ́? A kò lè dá èyí padà.",
   "deletedPages": "A ti pa ojú-ìwé {count} rẹ́.",
   "deleting": "Ó ń pa {done} nínú {count} rẹ́…",
   "description": "Àpèjúwe",

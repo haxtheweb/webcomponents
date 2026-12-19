@@ -2,7 +2,7 @@
   "tag": "page-break",
   "folder": "page-break",
   "package": "@haxtheweb/page-break",
-  "version": "26.12.0",
+  "version": "26.12.1",
   "license": "Apache-2.0",
   "title": "Page details",
   "description": "Define a visual split between pages which CMSs can use to create pages.",
@@ -185,6 +185,18 @@
       }
     },
     {
+      "name": "image-framing",
+      "property": "imageFraming",
+      "type": "null",
+      "default": "null",
+      "description": "How the page's media is framed at each screen size where a theme shows it as a banner (site-active-media-banner), custom sizes only: JSON of { sm|md|lg|xl: { x, y, w, h } } (haxtheweb/issues#2976)",
+      "hax": {
+        "title": "Banner framing",
+        "input": "image-framing",
+        "options": null
+      }
+    },
+    {
       "name": "parent",
       "property": "parent",
       "type": "string",
@@ -360,6 +372,7 @@
     "hax-refresh-tray-form",
     "haxcms-open-page-revisions",
     "haxcms-save-node-details",
+    "haxcms-save-page-as-template",
     "page-break-change",
     "page-break-registration"
   ],
@@ -493,6 +506,13 @@
           "noVoiceRecord": true
         },
         {
+          "property": "imageFraming",
+          "title": "Banner framing",
+          "description": "How the media sits in the theme's banner at each screen size, in themes that show it as a banner.",
+          "inputMethod": "image-framing",
+          "sourceProperty": "image"
+        },
+        {
           "property": "hideTitle",
           "title": "Hide page title",
           "description": "The page title shows by default. Hide it when the page starts with its own heading, such as a hero.",
@@ -582,7 +602,7 @@
       }
     ]
   },
-  "surfaceHash": "383c3ca3e050",
+  "surfaceHash": "c000fadd40d4",
   "walkthroughs": [],
   "videos": [],
   "motion": {

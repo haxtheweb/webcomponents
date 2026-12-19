@@ -76,8 +76,6 @@
   "browseDocuments": "浏览",
   "cancel": "取消",
   "deleteChoose": "删除…",
-  "deleteManyConfirm": "删除所选的 {count} 个页面？此操作无法撤消。",
-  "deleteOneConfirm": "删除“{title}”？此操作无法撤消。",
   "deletedPages": "已删除 {count} 个页面。",
   "deleting": "正在删除 {done} / {count}…",
   "description": "描述",

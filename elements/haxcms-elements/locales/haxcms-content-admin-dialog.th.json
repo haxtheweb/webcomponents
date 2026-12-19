@@ -76,8 +76,6 @@
   "browseDocuments": "เรียกดู",
   "cancel": "ยกเลิก",
   "deleteChoose": "ลบ…",
-  "deleteManyConfirm": "ลบ {count} หน้าที่เลือกใช่ไหม? การดำเนินการนี้ไม่สามารถยกเลิกได้",
-  "deleteOneConfirm": "ลบ “{title}” ใช่ไหม? การดำเนินการนี้ไม่สามารถยกเลิกได้",
   "deletedPages": "ลบแล้ว {count} หน้า",
   "deleting": "กำลังลบ {done} จาก {count}…",
   "description": "คำอธิบาย",

@@ -27,7 +27,11 @@ import {
   SITE_API_STATE_KEY,
 } from "../utils/site-api-auth-fetch.js";
 import { runInsights } from "./insights-worker.js";
-import { reportPageCheckFromHtml } from "../utils/haxcms-page-check-report.js";
+import {
+  pageCheckFromHtml,
+  pageCheckTotals,
+  reportPageCheck,
+} from "../utils/haxcms-page-check-report.js";
 import {
   fetchRegionRecords,
   fetchRegionContent,
@@ -242,13 +246,51 @@ async function getText(fetchImpl, url, init) {
     if (!res.ok) {
       return { found: false, status: res.status, url };
     }
-    return { found: true, status: res.status, url, text: await res.text() };
+    // sent somewhere else (a sign-in page) is not the file asked for
+    let redirected = false;
+    try {
+      if (res.redirected && res.url) {
+        const asked = new URL(url, globalThis.location);
+        const got = new URL(res.url);
+        // a trailing slash added on the way is the same page
+        redirected =
+          got.origin !== asked.origin ||
+          !got.pathname.startsWith(asked.pathname.replace(/\/$/, ""));
+      }
+    } catch {
+      redirected = false;
+    }
+    return {
+      found: !redirected,
+      redirected,
+      status: res.status,
+      url,
+      text: redirected ? "" : await res.text(),
+    };
   } catch (e) {
     if (init && init.signal && init.signal.aborted) {
       throw e;
     }
     return { found: false, status: 0, url, error: e.message };
   }
+}
+
+/**
+ * A public file as a visitor gets it (no cookies). A site that sits behind
+ * sign-in (HAXiam) answers that with its sign-in page or a refusal, so then
+ * the editor's own same-origin request reads it: still a plain fetch of the
+ * HTML, no script runs, which is what the no-JavaScript check needs.
+ */
+async function getPublicText(fetchImpl, url, init) {
+  const first = await getText(fetchImpl, url, init);
+  if (first.found && !first.redirected) {
+    return first;
+  }
+  const again = await getText(fetchImpl, url, {
+    ...init,
+    credentials: "same-origin",
+  });
+  return again.found ? again : first;
 }
 
 async function mapLimit(list, limit, fn) {
@@ -497,10 +539,10 @@ export async function loadInsights(opts = {}) {
     opts.publicChecks === false
       ? Promise.resolve({})
       : Promise.all([
-          getText(publicFetch, `${urls.origin}/robots.txt`, publicInit),
-          getText(publicFetch, `${urls.siteBase}llms.txt`, publicInit),
+          getPublicText(publicFetch, `${urls.origin}/robots.txt`, publicInit),
+          getPublicText(publicFetch, `${urls.siteBase}llms.txt`, publicInit),
           firstVisible
-            ? getText(
+            ? getPublicText(
                 publicFetch,
                 new URL(firstVisible.slug, urls.siteBase).href,
                 publicInit,
@@ -531,11 +573,21 @@ export async function loadInsights(opts = {}) {
   const extras = await extrasPromise;
   // the workbench shows each site's page check: report every page this
   // scan read (haxtheweb/issues#3455); never in the way of the scan
+  // the same counts go on the results, so the report can show the
+  // numbers the card shows (haxtheweb/issues#3542 G1)
+  const pageCheckPromise = pageCheckFromHtml(
+    // fetchInsightsPages() gives { html, item }: the id is the item's
+    pages.map((page) => ({
+      id: page.item && page.item.id ? page.item.id : page.id,
+      html: page.html,
+    })),
+  ).catch(() => null);
   if (opts.reportPageCheck !== false) {
-    reportPageCheckFromHtml(
-      pages.map((page) => ({ id: page.id, html: page.html })),
-      "insights",
-    ).catch(() => {});
+    pageCheckPromise
+      .then((checked) =>
+        checked ? reportPageCheck(checked, "insights") : false,
+      )
+      .catch(() => {});
   }
   // region content shows across the site, so the whole-site scan checks it
   // too (not the page-check report above: a region is not a page)
@@ -568,5 +620,9 @@ export async function loadInsights(opts = {}) {
     total: pages.length,
     message: `Scanned ${pages.length} pages`,
   });
+  const checked = await pageCheckPromise;
+  if (results && typeof results === "object" && checked) {
+    results.pageCheck = Object.assign(pageCheckTotals(checked), { scope });
+  }
   return results;
 }
