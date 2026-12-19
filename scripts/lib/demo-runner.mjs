@@ -4,17 +4,28 @@
  * reduced motion gate, scripts/dark-motion-check.mjs).
  *
  * - demoElements(root): element folders that have demo/index.html.
+ * - demoPages(root): every demo page, as demo ids. An element's
+ *   demo/index.html is its folder name ("editable-table"); each other
+ *   standalone page under demo/ is "<folder>/<path under demo/>"
+ *   ("editable-table/numeric.html"). demoFolder(id) gives the folder back,
+ *   demoUrl(id) the path the local server answers.
  * - startServer(root, port): the repo's web-dev-server config
  *   (web-dev-server.config.mjs) serving the repo root over plain http on
  *   127.0.0.1, never a live site.
  * - launchChromium(executablePath): Playwright's Chromium, or the binary
  *   given (CONTRAST_CHROMIUM and friends).
- * - openDemo(context, origin, element, timeout, options): a page on the
- *   element's demo with every request that leaves the local server aborted,
+ * - openDemo(context, origin, id, timeout, options): a page on the demo
+ *   (an element folder or a demo id) with every request that leaves the
+ *   local server aborted,
  *   custom elements upgraded, the network idle, fonts loaded and a short
  *   settle, so results are the same offline, locally and in CI. With
  *   { settled: true } it also waits for a settled render (see
  *   waitForSettledRender), for checks that measure the page as it rests.
+ *   With { canvas: true } a page that paints no background of its own (html
+ *   and body transparent) gets background: Canvas on its root: the color
+ *   the browser already paints there, which axe cannot see and would take
+ *   for white, so dark mode text is measured against the dark canvas a
+ *   reader sees.
  * - openPage(context, origin, urlPath, timeout, options): the same for any
  *   page the local server serves, e.g. the component gallery (/index.html).
  * - waitForSettledRender(page): stop CSS animations and transitions at
@@ -50,6 +61,116 @@ export function demoElements(root) {
     )
     .map((d) => d.name)
     .sort();
+}
+
+// folders under demo/ that hold a demo site's content or config, not pages
+const DEMO_SKIP_DIRS = new Set([
+  "node_modules",
+  "pages",
+  "files",
+  "_config",
+  "content",
+  "assets",
+  "theme",
+]);
+// a standalone page has its own document; a fragment (site content, region
+// or template HTML) is rendered inside a theme and is measured there
+const STANDALONE = /<html[\s>]/i;
+// a page that only sends the reader elsewhere (a root stub, a 404 redirect):
+// its script reads location and its body shows no text of its own. This
+// only decides whether to measure a file of this repo; it is not a sanitizer.
+function isRedirect(text) {
+  if (!/\blocation\b/.test(text)) {
+    return false;
+  }
+  return bodyText(text) === "";
+}
+
+// the text a reader would see in a page's body: everything between tags,
+// skipping what script and style elements hold
+function bodyText(text) {
+  const lower = text.toLowerCase();
+  const open = lower.indexOf("<body");
+  if (open === -1) {
+    return "";
+  }
+  let i = lower.indexOf(">", open) + 1;
+  if (i === 0) {
+    return "";
+  }
+  let out = "";
+  const skipTo = (from, close) => {
+    const at = lower.indexOf(close, from);
+    const gt = at === -1 ? -1 : lower.indexOf(">", at);
+    return gt === -1 ? text.length : gt + 1;
+  };
+  while (i < text.length) {
+    if (lower.startsWith("<script", i)) {
+      i = skipTo(i, "</script");
+    } else if (lower.startsWith("<style", i)) {
+      i = skipTo(i, "</style");
+    } else if (text[i] === "<") {
+      const gt = text.indexOf(">", i);
+      i = gt === -1 ? text.length : gt + 1;
+    } else {
+      out += text[i];
+      i += 1;
+    }
+  }
+  return out.trim();
+}
+
+/**
+ * Invariant: every page a person can open under an element's demo/ is
+ * measured, not only demo/index.html. Returns demo ids (see header), index
+ * pages first per folder, then the folder's other standalone pages sorted.
+ */
+export function demoPages(root) {
+  const ids = [];
+  for (const folder of demoElements(root)) {
+    ids.push(folder);
+    const demo = path.join(root, "elements", folder, "demo");
+    const extra = [];
+    const walk = (dir) => {
+      for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, d.name);
+        if (d.isDirectory()) {
+          if (!DEMO_SKIP_DIRS.has(d.name)) {
+            walk(p);
+          }
+          continue;
+        }
+        const rel = path.relative(demo, p).split(path.sep).join("/");
+        if (!d.name.endsWith(".html") || rel === "index.html") {
+          continue;
+        }
+        const text = fs.readFileSync(p, "utf8");
+        if (!STANDALONE.test(text)) {
+          continue;
+        }
+        if (isRedirect(text)) {
+          continue;
+        }
+        extra.push(`${folder}/${rel}`);
+      }
+    };
+    walk(demo);
+    ids.push(...extra.sort());
+  }
+  return ids;
+}
+
+/** the element folder a demo id belongs to */
+export function demoFolder(id) {
+  return String(id).split("/")[0];
+}
+
+/** the path the local server answers for a demo id */
+export function demoUrl(id) {
+  const i = String(id).indexOf("/");
+  return i === -1
+    ? `/elements/${id}/demo/index.html`
+    : `/elements/${id.slice(0, i)}/demo/${id.slice(i + 1)}`;
 }
 
 export async function startServer(root, port) {
@@ -102,13 +223,7 @@ export async function openDemo(
   timeout,
   options = {},
 ) {
-  return openPage(
-    context,
-    origin,
-    `/elements/${element}/demo/index.html`,
-    timeout,
-    options,
-  );
+  return openPage(context, origin, demoUrl(element), timeout, options);
 }
 
 /**
@@ -145,6 +260,9 @@ export async function openPage(
     .catch(() => {});
   await page.evaluate(() => (document.fonts ? document.fonts.ready : null));
   await page.waitForTimeout(SETTLE_MS);
+  if (options.canvas) {
+    await page.evaluate(paintCanvas).catch(() => {});
+  }
   if (options.settled) {
     await waitForSettledRender(page);
   }
@@ -184,6 +302,25 @@ export async function waitForSettledRender(page) {
       }
       await page.waitForTimeout(POLL_MS);
     }
+  }
+}
+
+// runs in the page: when neither html nor body paints a background, give
+// the root the Canvas color the browser already shows there
+function paintCanvas() {
+  const clear = (el) => {
+    if (!el) {
+      return true;
+    }
+    const style = getComputedStyle(el);
+    if (style.backgroundImage && style.backgroundImage !== "none") {
+      return false;
+    }
+    const bg = style.backgroundColor;
+    return bg === "transparent" || /rgba\([^)]*,\s*0\)$/.test(bg);
+  };
+  if (clear(document.documentElement) && clear(document.body)) {
+    document.documentElement.style.setProperty("background-color", "Canvas");
   }
 }
 

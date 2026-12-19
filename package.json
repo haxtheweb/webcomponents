@@ -118,6 +118,7 @@
     "test:without-hax": "node scripts/without-hax-check.mjs",
     "test:a11y-modes": "node scripts/a11y-modes-check.mjs",
     "test:all-blocks-a11y": "node scripts/all-blocks-a11y-check.mjs",
+    "test:demo-a11y": "node scripts/demo-a11y-check.mjs",
     "test:focus-obscured": "node scripts/focus-obscured-check.mjs",
     "test:vpat-criteria": "node scripts/vpat-criteria-check.mjs",
     "api:snapshot": "node scripts/api-snapshot.mjs --write",

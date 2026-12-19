@@ -294,7 +294,6 @@ class ReplaceTag extends ReplaceTagSuper(HTMLElement) {
     <style>
     :host {
       display: block;
-      opacity: .2;
       transition: .3s var(--ddd-timing-linear, linear) opacity,.3s var(--ddd-timing-linear, linear) outline,.3s var(--ddd-timing-linear, linear) visibility,.3s var(--ddd-timing-linear, linear) display;
     }
     :host([import]) {

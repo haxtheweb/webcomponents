@@ -41,12 +41,16 @@ class simpleColorsSwatches extends SimpleColors {
           --simple-modal-titlebar-color: var(--simple-colors-swatch-contrast);
           --simple-modal-titlebar-background: var(--simple-colors-swatch-color);
         }
+        /* a row wraps on narrow screens so swatch labels never overlap
+           (WCAG 1.4.10 reflow) */
         :host .row {
           display: flex;
+          flex-wrap: wrap;
           align-items: stretch;
         }
         :host button {
           width: calc(8% - 6px);
+          min-width: 64px;
           height: 80px;
           margin: 3px;
           border: 1px solid black;

@@ -4,8 +4,9 @@ name: dark-motion
 # dark mode and respects reduced motion.
 #
 # For every element folder the pull request changes, the repo's
-# web-dev-server config serves elements/<name>/demo/index.html locally (never
-# a live site) and scripts/dark-motion-check.mjs opens it in Chromium with
+# web-dev-server config serves every page under elements/<name>/demo/
+# (demo/index.html and each other standalone page) locally (never a live
+# site) and scripts/dark-motion-check.mjs opens it in Chromium with
 # prefers-reduced-motion: reduce, once with prefers-color-scheme light and
 # once dark. dark-ignored: the element sets colors of its own and renders
 # them unchanged in dark mode, with no light-dark(), prefers-color-scheme or
@@ -36,7 +37,7 @@ jobs:
   dark-motion:
     name: Dark mode and reduced motion
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       # the PR merge commit with its base as first parent, so HEAD^1..HEAD is
       # exactly this pull request's change

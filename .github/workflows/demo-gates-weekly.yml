@@ -1,0 +1,61 @@
+name: demo-gates-weekly
+
+# Every element demo page, every week: the four demo gates with --all.
+#
+# The pull request jobs (contrast, a11y-modes, dark-motion, demo-a11y) only
+# measure the element folders a pull request changes, so a change in a shared
+# piece (DDD, simple-icon, a base class) can regress another element's demo
+# without any of them running. This runs each gate on every page under every
+# element's demo/ (scripts/lib/demo-runner.mjs demoPages) against master, so
+# drift is caught within a week. A finding missing from the gate's baseline
+# fails the job; the job summary lists what it found. Nothing is committed
+# or pushed: a failure is fixed in a pull request.
+#
+# Read-only token, no secrets.
+on:
+  schedule:
+    # Mondays 07:17 UTC
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    name: ${{ matrix.title }}, every demo page
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - script: contrast-check
+            title: Color contrast
+          - script: a11y-modes-check
+            title: Forced colors, focus, reflow and target size
+          - script: dark-motion-check
+            title: Dark mode and reduced motion
+          - script: demo-a11y-check
+            title: WCAG 2.2 A and AA
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Install Playwright Chromium
+        # the local path, not the $/ self-repository form: $/ downloads the
+        # whole repo as an action archive, and that extraction fails here
+        uses: ./.github/actions/setup-playwright # zizmor: ignore[self-repository]
+        timeout-minutes: 12
+        with:
+          fonts: "true"
+      - name: ${{ matrix.title }} on every demo page
+        env:
+          SCRIPT: ${{ matrix.script }}
+        run: node "scripts/${SCRIPT}.mjs" --all
