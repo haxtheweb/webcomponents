@@ -52,6 +52,15 @@ const ReplaceTagSuper = function (SuperClass) {
       this.runReplacement();
     }
     /**
+     * Enter or Space on the click to load prompt loads it, like a button
+     */
+    keyboardReplacement(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        this.performanceBasedReplacement();
+      }
+    }
+    /**
      * evaluate based on user device and other settings HOW to handle the replacement
      */
     async evaluateReplaceMethod() {
@@ -67,6 +76,10 @@ const ReplaceTagSuper = function (SuperClass) {
             this.importingText = "Click to load";
           }
           this.addEventListener("click", this.performanceBasedReplacement);
+          // the prompt is a control: reachable and usable from the keyboard
+          this.setAttribute("role", "button");
+          this.setAttribute("tabindex", "0");
+          this.addEventListener("keydown", this.keyboardReplacement);
         }
       }
       // if we don't have a poor device or another setting is used, then we are
@@ -309,6 +322,11 @@ class ReplaceTag extends ReplaceTagSuper(HTMLElement) {
       opacity: 1 !important;
       outline: 1px solid black;
       cursor: pointer;
+    }
+    :host(:focus-visible) {
+      opacity: 1 !important;
+      outline: var(--ddd-focus-ring, 2px solid currentColor);
+      outline-offset: var(--ddd-focus-offset, 2px);
     }
     :host([hidden]) {
       display: none;

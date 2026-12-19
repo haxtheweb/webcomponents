@@ -109,6 +109,11 @@
         stage.style.colorScheme = scheme.value;
         stage.classList.toggle("dark", scheme.value === "dark");
       });
+      // start on the reader's own color scheme
+      if (globalThis.matchMedia("(prefers-color-scheme: dark)").matches) {
+        scheme.value = "dark";
+        stage.classList.add("dark");
+      }
       theme.addEventListener("change", () => {
         if (theme.checked) {
           stage.parentNode.setAttribute("data-primary", "7");
@@ -208,8 +213,15 @@
       }
       /* the stage is the page surface a site would be */
       #stage {
-        background-color: var(--ddd-theme-default-white);
-        color: var(--ddd-theme-default-coalyGray);
+        /* follows the reader's color scheme until the Scheme picker sets one */
+        background-color: light-dark(
+          var(--ddd-theme-default-white),
+          var(--ddd-theme-default-potentialMidnight)
+        );
+        color: light-dark(
+          var(--ddd-theme-default-coalyGray),
+          var(--ddd-theme-default-white)
+        );
         border-radius: var(--ddd-radius-md);
         padding: var(--ddd-spacing-8);
       }

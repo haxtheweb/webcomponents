@@ -133,6 +133,10 @@ const LrndesignChart = function (SuperClass) {
             margin-top: var(--ddd-spacing-3);
             overflow-x: auto;
           }
+          .table:focus-visible {
+            outline: var(--ddd-focus-ring, 2px solid currentColor);
+            outline-offset: var(--ddd-focus-offset, 2px);
+          }
           /* the data table takes the shared DDD table look (DDDTable.js) */
 
           ul.legend {
@@ -401,9 +405,14 @@ const LrndesignChart = function (SuperClass) {
                 </ul>`
               : nothing
           }
+          <!-- a shown table can scroll sideways, so it takes focus and a
+               name to be scrolled from the keyboard (WCAG 2.1.1) -->
           <div
             id="${id}-table"
             class="${this.showTable ? "table" : "table sr-only"}"
+            tabindex="${this.showTable ? "0" : nothing}"
+            role="${this.showTable ? "region" : nothing}"
+            aria-label="${this.showTable ? this.t.dataTable : nothing}"
           >
             ${this.renderDataTable()}
           </div>
@@ -471,6 +480,7 @@ const LrndesignChart = function (SuperClass) {
         lineChartLabel: "line chart",
         pieChartLabel: "pie chart",
         showDataTable: "Show data table",
+        dataTable: "Data table",
         downloadData: "Download data (.csv)",
         series: "Series {n}",
       };

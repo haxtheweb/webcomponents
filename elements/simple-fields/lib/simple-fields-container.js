@@ -42,7 +42,9 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
               --simple-fields-info-icon-color,
               var(--simple-fields-meta-color, currentColor)
             );
-            margin: -6px 4px -4px 4px;
+            /* no negative bottom margin: the field below would cover the
+               lower edge of the 24px target */
+            margin: -6px 4px 0 4px;
             flex: initial;
           }
           .label-main {
