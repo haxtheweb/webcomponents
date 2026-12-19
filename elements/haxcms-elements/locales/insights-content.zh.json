@@ -62,5 +62,6 @@
   "noPages": "没有扫描任何页面。",
   "comingSoon": "即将推出",
   "trendsTitle": "趋势",
-  "trendsBody": "字词和页面随时间的变化，以及自上次扫描以来的更改。"
+  "trendsBody": "字词和页面随时间的变化，以及自上次扫描以来的更改。",
+  "byTopPageHint": "大纲顶层的页面及其下的所有内容"
 }

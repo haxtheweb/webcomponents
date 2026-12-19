@@ -9,5 +9,10 @@
   "loadingAddingUser": "Brûker tafoegje...",
   "grantAccessTo": "Tagong jaan oan:",
   "networkErrorTryAgain": "Der is in netwurkflater bard. Besykje it opnij.",
-  "characterWillAppear": "It personaazje ferskynt as jo in brûkersnamme ynfiere"
+  "characterWillAppear": "It personaazje ferskynt as jo in brûkersnamme ynfiere",
+  "enterAUsername": "Fier de brûkersnamme yn fan de persoan dy't jo tafoegje wolle.",
+  "whoHasAccess": "Wa hat tagong",
+  "siteOwner": "{name} (eigner)",
+  "onlyOwnerHasAccess": "Oant no ta hat allinnich de eigner tagong.",
+  "loadingWhoHasAccess": "Lade wa't tagong hat..."
 }

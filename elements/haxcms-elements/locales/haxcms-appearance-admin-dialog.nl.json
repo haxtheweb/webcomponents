@@ -27,5 +27,10 @@
   "themePreview": "Themavoorbeeld",
   "save": "Opslaan",
   "accentNone": "Geen",
-  "changed": "gewijzigd"
+  "changed": "gewijzigd",
+  "themeSettings": "Instellingen van {name}",
+  "themeSettingsUnnamed": "Thema-instellingen",
+  "themeSettingsDescription": "Opties die dit thema biedt. Elk thema bewaart zijn eigen opties, dus wisselen van thema en terug behoudt ze.",
+  "themeSettingsNotSaved": "Thema-instellingen zijn niet opgeslagen: {message}",
+  "paletteColorsDescription": "De kleuren die het hele thema gebruikt"
 }

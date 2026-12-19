@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Жашыруун функцияларды ачуу",
   "showTerribleThemes": "Начар темаларды көрсөтүү",
   "showHiddenTemplates": "Жашыруун шаблондорду көрсөтүү",
+  "cheatCodes": "Чит-коддор (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Күлкүлүү кошумчаларды ачыңыз. Же каалаган жерде, издөө ачык болсо да, өйдө өйдө ылдый ылдый солго оңго солго оңго B A териңиз.",
+  "cheatCodesUnlocked": "🎮 Чит-коддор ачылды! Жаңы программалар үчүн издөө жана буйруктарды караңыз.",
+  "failedToUnlockCheatCodes": "🎮 Чит-коддорду ачуу мүмкүн болбоду",
   "goToSite": "Сайтка өтүү",
   "systemSettings": "Тутум жөндөөлөрү",
   "gettingStartedTour": "Баштоо туру",
@@ -174,5 +178,15 @@
   "you": "Сиз",
   "yours": "Сиздин уюм",
   "pluginsPanel": "Плагиндер",
-  "suppliersPanel": "Жеткирүүчүлөр"
+  "suppliersPanel": "Жеткирүүчүлөр",
+  "gogglesSuggestTemplate": "Коомчулук: Шаблон сунуштоо",
+  "gogglesSuggestTemplateAbout": "Белгилөө менен көз айнекти тагыңыз, кайра колдонгуңуз келген бөлүктү басып, ал эмне үчүн экенин айтыңыз. Жөнөтүү анын HTML коду жана скриншоту менен GitHub issue ачат, ошентип ал ар ким киргизе ала турган шаблонго айланышы мүмкүн.",
+  "activeTheme": "Активдүү",
+  "selectedTheme": "Тандалган",
+  "activeAndSelected": "Азыр активдүү жана тандалган",
+  "activeNow": "Азыр активдүү",
+  "selectedOnSave": "Тандалган, сактаганда колдонулат",
+  "nothingAtAddressBefore": "Бул даректе сайт же бет жок:",
+  "nothingAtAddressAfter": ". Ал туура эмес терилген же сайт архивделген болушу мүмкүн. Сиздин сайттарыңыз төмөндө.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

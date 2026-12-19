@@ -55,6 +55,8 @@
   "actions": "Handlinger",
   "viewRevisions": "Se revisioner",
   "viewPageRevisions": "Vis siderevisioner",
+  "pageHistory": "Sidehistorik",
+  "pageHistoryOf": "Sidehistorik: {title}",
   "contentPagination": "Sideinddeling af indhold",
   "replaceSummary": "Opdaterede {pageCount} {pageUnit} med {replacementCount} {replacementUnit}.",
   "pageUnit": "side",
@@ -151,5 +153,7 @@
   "unpublish": "Afpublicér",
   "unpublishedPages": "{count} sider er afpubliceret.",
   "unpublishing": "Afpublicerer {done} af {count}…",
-  "viewRevisionsOf": "Vis versioner af {title}"
+  "viewRevisionsOf": "Vis versioner af {title}",
+  "deleteOneToTrash": "“{title}” flyttes til papirkurven. Du kan gendanne den under Webstedsindstillinger, Indhold, Papirkurv i 30 dage.",
+  "deleteManyToTrash": "{count} valgte sider flyttes til papirkurven. Du kan gendanne dem under Webstedsindstillinger, Indhold, Papirkurv i 30 dage."
 }

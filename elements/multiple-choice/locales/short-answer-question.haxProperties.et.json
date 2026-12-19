@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Alusta volditult",
         "description": "Voldutava puhul algab see suletud reana, mis näitab ainult küsimust ja selle olekut."
+      },
+      {
+        "property": "collapsed",
+        "title": "Alusta kokkuvolditult",
+        "description": "Kui on kokkuvolditav, alusta suletud reana, mis näitab ainult küsimust ja selle olekut."
       }
     ]
   }

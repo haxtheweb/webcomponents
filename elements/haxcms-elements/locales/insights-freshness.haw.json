@@ -80,8 +80,12 @@
   "historyFailedOne": "ʻAʻole hiki ke heluhelu i ka moʻolelo no 1 ʻaoʻao.",
   "viewRevisions": "Nānā i nā hoʻoponopono hou",
   "viewRevisionsOf": "Nānā i nā hoʻoponopono hou o {title}",
+  "pageHistory": "Moʻolelo ʻaoʻao",
+  "pageHistoryOf": "Moʻolelo ʻaoʻao: {title}",
   "morePages": "+{n} hou aku",
   "remindersTitle": "Nā hoʻomanaʻo",
   "remindersText": "Nā hoʻomanaʻo no nā ʻaoʻao i hoʻopā ʻole ʻia i loko o {days} lā.",
-  "remindersTextYear": "Nā hoʻomanaʻo no nā ʻaoʻao i hoʻopā ʻole ʻia i loko o hoʻokahi makahiki."
+  "remindersTextYear": "Nā hoʻomanaʻo no nā ʻaoʻao i hoʻopā ʻole ʻia i loko o hoʻokahi makahiki.",
+  "timelineDatesHint": "Mai ka manawa i hana ʻia ai a i loli hope ʻia ai kēlā me kēia ʻaoʻao",
+  "noDatedChanges": "ʻAʻohe loli me ka lā i kēia manawa"
 }

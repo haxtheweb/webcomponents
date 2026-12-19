@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "I-download ang file ng mapa",
+  "downloadEarth": "I-download para sa Google Earth",
+  "noSource": "Wala pang nakatakdang file ng mapa.",
+  "previewSoon": "Hindi pa available dito ang interactive na mapa. I-download ang file para buksan ito sa isang map app.",
+  "loading": "Binabasa ang file ng mapa…",
+  "unreadable": "Hindi mabasa dito ang file ng mapa na ito. I-download ito para buksan sa isang map app.",
+  "places": "Mga lugar sa mapang ito",
+  "noPlaces": "Walang lugar na maililista sa file ng mapa na ito.",
+  "point": "Punto",
+  "path": "Daan",
+  "area": "Lugar",
+  "earthOnly": "May nilalaman din ang file na ito na Google Earth lang ang makapagpapakita, gaya ng mga tour, 3D model o time animation. I-download ito para makita ang lahat.",
+  "latLon": "{lat}, {lon}"
+}

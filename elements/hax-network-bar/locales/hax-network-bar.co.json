@@ -6,7 +6,7 @@
   "tryAbout": "Aduprate HAX subitu in sta tabula di u navigatore. Nunda à installà.",
   "learn": "Amparà",
   "learnAbout": "Tutoriali chì insegnanu HAX un percorsu à a volta.",
-  "lab": "Lab",
+  "lab": "Laburatoriu",
   "labAbout": "HAX Lab: induve studienti è sviluppatori principianti amparanu publichendu veru travagliu HAX.",
   "elements": "Cumpunenti web",
   "elementsAbout": "Ogni elementu HAX, cù dimustrazioni in diretta è guide.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Mettite l'ucchjali cù Traduce, cliccate nantu à e parolle sbagliate in a vostra lingua è date quelle ghjuste. Mandà apre un ticket GitHub digià cumpletatu.",
   "installAll": "Installà HAX: tutti i modi d'avellu",
   "installAllAbout": "U navigatore, a HAX CLI, Node.js, PHP, l'appiecazione d'uffiziu o un prompt per u vostru agente.",
-  "networkBar": "Barra di a reta HAX"
+  "networkBar": "Barra di a reta HAX",
+  "gogglesSuggestTemplate": "Cumunità: Pruponite un mudellu",
+  "gogglesSuggestTemplateAbout": "Mettite l'ochjali cù Segnalà, cliccate u pezzu chì vulete riutilizà è dite à chì serve. Mandà apre una issue GitHub cù u so HTML è una catturata di screnu, cusì pò diventà un mudellu chì ognunu pò inserisce."
 }

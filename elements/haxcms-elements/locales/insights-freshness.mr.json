@@ -80,8 +80,12 @@
   "historyFailedOne": "1 पृष्ठाचा इतिहास वाचता आला नाही.",
   "viewRevisions": "आवृत्त्या पाहा",
   "viewRevisionsOf": "{title} च्या आवृत्त्या पाहा",
+  "pageHistory": "पृष्ठ इतिहास",
+  "pageHistoryOf": "पृष्ठ इतिहास: {title}",
   "morePages": "+{n} आणखी",
   "remindersTitle": "स्मरणपत्रे",
   "remindersText": "{days} दिवसांत हात न लावलेल्या पृष्ठांसाठी स्मरणपत्रे.",
-  "remindersTextYear": "एका वर्षात हात न लावलेल्या पृष्ठांसाठी स्मरणपत्रे."
+  "remindersTextYear": "एका वर्षात हात न लावलेल्या पृष्ठांसाठी स्मरणपत्रे.",
+  "timelineDatesHint": "प्रत्येक पृष्ठ कधी बनवले आणि शेवटचे कधी बदलले यावरून",
+  "noDatedChanges": "अद्याप तारीख असलेले बदल नाहीत"
 }

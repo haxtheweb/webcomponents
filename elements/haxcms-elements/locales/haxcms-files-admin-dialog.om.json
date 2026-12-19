@@ -151,5 +151,11 @@
   "sortName": "Maqaa",
   "sortNewest": "Kan haaraa dura",
   "sortOldest": "Kan durii dura",
-  "uploading": "Ol fe'aa jira…"
+  "uploading": "Ol fe'aa jira…",
+  "renameFileTitle": "Maqaa faayilii jijjiiri",
+  "uploadTypesAccepted": "Marsariitiin kun ni fudhata: {types}.",
+  "uploadTypesSetting": "Gosti faayilii fudhatamu Qindaa'ina Sirnaa, Miidiyaa, Bifa faayilii fudhatamu keessatti qindaa'a.",
+  "scaleSkippedOne": "Homtuu hin xiqqeessamne: suuraan duraanuu {size} ykn isaa gadi",
+  "scaleSkippedMany": "Homtuu hin xiqqeessamne: suuraawwan {count} duraanuu {size} ykn isaa gadi",
+  "scaleSkippedSome": "{count} duraanuu {size} ykn isaa gadi, akkuma turanitti dhiifaman"
 }

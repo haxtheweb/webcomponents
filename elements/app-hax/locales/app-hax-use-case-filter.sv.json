@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importera innehåll från en befintlig HAXcms-webbplats",
   "haxcmsImportTooltip": "HAXcms-import",
   "haxcmsImportPrompt": "URL till HAXcms-webbplatsen",
+  "haxcmsZipImportTitle": "HAXcms-webbplats",
+  "haxcmsZipImportDescription": "Importera en webbplats nedladdad från HAX (en .zip med site.json) till en ny HAX-webbplats, med dess tema, filer och inställningar",
+  "haxcmsZipImportTooltip": "Zip-import av HAXcms-webbplats",
+  "siteZipImportOff": "Den här servern tar inte emot webbplats-zip-filer. Dess administratör kan slå på zip-import.",
   "notionImportDescription": "Importera ett git-repo exporterat från Notion",
   "notionImportTooltip": "Notion-import",
   "notionImportPrompt": "URL till Notion-repot",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskussioner",
   "importKindQuiz": "Quiz",
   "importKindLink": "Länkar",
-  "importKindFiles": "Filer"
+  "importKindFiles": "Filer",
+  "clearSearch": "Rensa sökning",
+  "showAllKits": "Visa alla kit",
+  "archivedSitesHeading": "Arkiverade webbplatser",
+  "homePageTitle": "Start",
+  "homePageContent": "Redigera den här sidan för att komma igång med din HAX-webbplats!",
+  "blankSiteDescriptionTheme": "Temat Clean One och en tom startsida"
 }

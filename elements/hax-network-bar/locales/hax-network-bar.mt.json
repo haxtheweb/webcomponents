@@ -8,7 +8,7 @@
   "learnAbout": "Tutorials li jgħallmu HAX fluss wieħed kull darba.",
   "lab": "Lab",
   "labAbout": "HAX Lab: fejn studenti u żviluppaturi ġodda jitgħallmu billi jwasslu xogħol HAX veru.",
-  "elements": "Web components",
+  "elements": "Komponenti tal-web",
   "elementsAbout": "Kull element HAX, b'demos diretti u gwidi.",
   "cloud": "PRAW",
   "cloudAbout": "Il-moħħ tal-ekosistema HAX: kull persuna, pilastru u proġett, u kif huma konnessi.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Ilbes in-nuċċalijiet bi Ittraduċi, ikklikkja l-kliem li huwa żbaljat fil-lingwa tiegħek u agħti dawk it-tajba. Ibgħat jiftaħ kwistjoni fuq GitHub diġà mimlija.",
   "installAll": "Installa HAX: kull mod kif tikseb",
   "installAllAbout": "Il-browser, il-HAX CLI, Node.js, PHP, l-app tad-desktop jew prompt għall-aġent tiegħek.",
-  "networkBar": "Bar tan-netwerk HAX"
+  "networkBar": "Bar tan-netwerk HAX",
+  "gogglesSuggestTemplate": "Komunità: Ipproponi mudell",
+  "gogglesSuggestTemplateAbout": "Ilbes il-goggles b'Flag, ikklikkja l-biċċa li tixtieq terġa' tuża u għid għalxiex hi. Ibgħat jiftaħ issue fuq GitHub bl-HTML tagħha u screenshot, biex issir mudell li kulħadd jista' jdaħħal."
 }

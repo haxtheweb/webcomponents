@@ -35,6 +35,8 @@
   "morePages": "+{count} zaidi",
   "onePageHome": "Ukurasa mmoja tupu wa Nyumbani, tayari kwa maudhui yako",
   "pagesCount": "Kurasa {count}",
+  "blocksCount": "vizuizi {count}",
+  "blockCount": "kizuizi 1",
   "pagesLabel": "Kurasa za kuanzia",
   "palettes": "Paleti {count} za rangi",
   "previewTheme": "Hakiki mandhari hii",

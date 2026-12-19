@@ -100,5 +100,6 @@
   "problemsCaption": "Eʼtibor talab qiladigan tashqi havolalar",
   "result": "Natija",
   "noProblems": "Tekshirilgan har bir tashqi havola javob berdi.",
-  "noOutsideToCheck": "Tekshiriladigan tashqi havolalar yoʻq."
+  "noOutsideToCheck": "Tekshiriladigan tashqi havolalar yoʻq.",
+  "linkFindingsHint": "Har bir sahifadagi havolalar va sayt sahifalarining manzillaridan"
 }

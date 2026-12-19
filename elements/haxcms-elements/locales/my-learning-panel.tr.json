@@ -34,5 +34,6 @@
   "complete": "Tamamlandı",
   "editorTools": "Düzenleyici araçları",
   "showTracked": "İzlenenleri göster",
-  "showTrackedDetail": "Sayfadaki her bloğu işaretler: neyin ilerlemeye sayıldığını, neyin veri gönderdiğini ve neyi kimsenin bildirmediğini. Bunu yalnızca bu siteyi düzenleyebilen kişiler görür."
+  "showTrackedDetail": "Sayfadaki her bloğu işaretler: neyin ilerlemeye sayıldığını, neyin veri gönderdiğini ve neyi kimsenin bildirmediğini. Bunu yalnızca bu siteyi düzenleyebilen kişiler görür.",
+  "savedOnThisDeviceOnly": "Yalnızca bu cihaza kaydedildi. Bu site bir öğrenme kayıt deposuna göndermedikçe başka kimse göremez."
 }

@@ -1,0 +1,11 @@
+{
+  "designSystem": "ระบบการออกแบบ",
+  "defaultChoice": "{name} (ค่าเริ่มต้น)",
+  "themeDefaultChoice": "{name} (ค่าเริ่มต้นของธีม)",
+  "by": "{maker}",
+  "official": "ระบบอย่างเป็นทางการ",
+  "haxOriginal": "สร้างโดย HAX",
+  "haxHomage": "HAX แสดงความเคารพ",
+  "seenIn": "พบใน {places}",
+  "site": "ไซต์ {name}"
+}

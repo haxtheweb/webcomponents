@@ -13,5 +13,7 @@
   "detail": "Détail de la frise",
   "eventOf": "Événement {n} sur {total}",
   "noEvents": "Ajoutez une liste d'événements, chacun avec une date dans un élément time et un titre.",
-  "bce": "av. J.-C."
+  "bce": "av. J.-C.",
+  "enlargeImage": "Agrandir l’image",
+  "close": "Fermer"
 }

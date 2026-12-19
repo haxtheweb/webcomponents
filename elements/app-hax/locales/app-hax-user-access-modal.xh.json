@@ -9,5 +9,10 @@
   "loadingAddingUser": "Kongezwa umsebenzisi...",
   "grantAccessTo": "Nika ufikelelo ku:",
   "networkErrorTryAgain": "Kwenzeke impazamo yenethiwekhi. Nceda uzame kwakhona.",
-  "characterWillAppear": "Umlinganiswa uza kuvela xa ufaka igama lomsebenzisi"
+  "characterWillAppear": "Umlinganiswa uza kuvela xa ufaka igama lomsebenzisi",
+  "enterAUsername": "Faka igama lomsebenzisi lomntu ofuna ukumongeza.",
+  "whoHasAccess": "Ngubani onofikelelo",
+  "siteOwner": "{name} (umnini)",
+  "onlyOwnerHasAccess": "Okwangoku ngumnini kuphela onofikelelo.",
+  "loadingWhoHasAccess": "Ilayisha ukuba ngubani onofikelelo..."
 }

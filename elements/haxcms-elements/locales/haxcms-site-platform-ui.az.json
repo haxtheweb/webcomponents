@@ -60,5 +60,6 @@
   "changed": "dəyişib",
   "featureOff": "{label} söndürülüb",
   "featureOn": "{label} yandırılıb",
-  "featuresOnCount": "{total} funksiyadan {on} aktivdir"
+  "featuresOnCount": "{total} funksiyadan {on} aktivdir",
+  "cancel": "Ləğv et"
 }

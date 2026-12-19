@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sistem reka bentuk",
+  "defaultChoice": "{name} (lalai)",
+  "themeDefaultChoice": "{name} (lalai tema)",
+  "by": "{maker}",
+  "official": "Sistem rasmi",
+  "haxOriginal": "Dibuat oleh HAX",
+  "haxHomage": "Penghormatan HAX",
+  "seenIn": "Dilihat dalam {places}",
+  "site": "Laman {name}"
+}

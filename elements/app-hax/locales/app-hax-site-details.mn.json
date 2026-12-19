@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName}: {operationName}?",
   "siteOperationConfirmMessage": "Та {siteName}-ийг {operation} гэдэгтээ итгэлтэй байна уу?",
   "siteOperationSuccessful": "{siteName}: {operation} амжилттай!",
-  "siteOperationFailed": "{siteName}: {operation} амжилтгүй"
+  "siteOperationFailed": "{siteName}: {operation} амжилтгүй",
+  "downloadPreparing": "{siteName}-г татахад бэлдэж байна"
 }

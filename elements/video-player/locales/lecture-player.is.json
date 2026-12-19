@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titil vantar",
   "closeLecturePlayer": "Loka fyrirlestraspilara",
-  "openLecturePlayer": "Opna fyrirlestraspilara"
+  "openLecturePlayer": "Opna fyrirlestraspilara",
+  "smallVideoSize": "Lítil myndbandsstærð",
+  "normalVideoSize": "Venjuleg myndbandsstærð",
+  "largeVideoSize": "Stór myndbandsstærð",
+  "previousSlide": "Fyrri glæra",
+  "nextSlide": "Næsta glæra"
 }

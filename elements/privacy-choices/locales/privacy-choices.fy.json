@@ -1,5 +1,6 @@
 {
   "heading": "Tsjinsten dy't dizze side brûke kin",
+  "headingBrowser": "Tsjinsten dy't HAX yn dizze browser brûke kin",
   "allowPrefix": "Tastean:",
   "stateAllow": "Tastien",
   "stateDeny": "Net tastien",
@@ -7,6 +8,7 @@
   "withdrawAll": "Alle karren ynlûke",
   "changedAllow": "Bewarre: {service} is tastien.",
   "changedDeny": "Bewarre: {service} is net tastien.",
+  "changedAsk": "Bewarre: {service} freget earst.",
   "withdrawn": "Alle karren ynlutsen. Elke tsjinst sil it nochris freegje.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

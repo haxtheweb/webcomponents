@@ -18,7 +18,7 @@
   "remix": "Remiksaj HAX Future Traveler",
   "github": "GitHub",
   "discord": "Discord",
-  "issues": "Issues",
+  "issues": "Issueovi",
   "linkedin": "LinkedIn",
   "x": "X",
   "demoLabel": "O ovoj demonstraciji",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Stavite naočale s lećom Prevedi, kliknite riječi koje su pogrešne na vašem jeziku i navedite ispravne. Slanje otvara već ispunjen GitHub issue.",
   "installAll": "Instaliraj HAX: svi načini da ga nabavite",
   "installAllAbout": "Preglednik, HAX CLI, Node.js, PHP, aplikacija za računalo ili upit za vašeg agenta.",
-  "networkBar": "HAX mrežna traka"
+  "networkBar": "HAX mrežna traka",
+  "gogglesSuggestTemplate": "Zajednica: predložite predložak",
+  "gogglesSuggestTemplateAbout": "Stavite naočale s opcijom Označi, kliknite dio koji želite ponovno upotrijebiti i recite čemu služi. Slanje otvara GitHub issue s njegovim HTML-om i snimkom zaslona kako bi mogao postati predložak koji svatko može umetnuti."
 }

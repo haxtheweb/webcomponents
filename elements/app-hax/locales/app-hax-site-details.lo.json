@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການ{operation} {siteName}?",
   "siteOperationSuccessful": "{operation} {siteName} ສຳເລັດ!",
-  "siteOperationFailed": "{operation} {siteName} ບໍ່ສຳເລັດ"
+  "siteOperationFailed": "{operation} {siteName} ບໍ່ສຳເລັດ",
+  "downloadPreparing": "ກຳລັງກຽມ {siteName} ເພື່ອດາວໂຫຼດ"
 }

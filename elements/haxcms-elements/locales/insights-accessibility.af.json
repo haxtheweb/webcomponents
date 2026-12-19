@@ -76,7 +76,7 @@
   "filterChecks": "Filtreer kontroles",
   "fails": "Druip",
   "passes": "Slaag",
-  "sc": "SC",
+  "sc": "SK",
   "criterion": "Maatstaf",
   "result": "Resultaat",
   "found": "Wat ons gevind het",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Stoor beskrywings",
   "noDescriptions": "Geen geanimeerde GIF's of lang beskrywings op hierdie bladsye nie.",
   "descMissing": "Ontbreek",
-  "descSet": "Gestel"
+  "descSet": "Gestel",
+  "wcag22Title": "WCAG 2.2 AA-kontroles",
+  "wcagChecksHint": "Kontroles van die gestoorde bladsye en werfinstellings",
+  "wcag22Caption": "WCAG 2.2 AA-suksesmaatstawwe",
+  "fileMissing": "Lêer ontbreek",
+  "fileMissingReason": "Die beeldlêer is nie by hierdie adres gevind nie. Laai dit op in Lêers of herstel die adres op die bladsy."
 }

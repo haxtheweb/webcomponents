@@ -1,5 +1,6 @@
 {
   "heading": "Бу сайт куллана алган хезмәтләр",
+  "headingBrowser": "HAX бу браузерда куллана ала торган хезмәтләр",
   "allowPrefix": "Рөхсәт итү:",
   "stateAllow": "Рөхсәт ителгән",
   "stateDeny": "Рөхсәт ителмәгән",
@@ -7,6 +8,7 @@
   "withdrawAll": "Барлык сайлауларны кире алу",
   "changedAllow": "Сакланды: {service} рөхсәт ителде.",
   "changedDeny": "Сакланды: {service} рөхсәт ителмәде.",
+  "changedAsk": "Сакланды: {service} башта сорар.",
   "withdrawn": "Барлык сайлаулар кире алынды. Һәр хезмәт яңадан сораячак.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

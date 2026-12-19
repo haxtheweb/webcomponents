@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Adakah anda pasti mahu {operation} {siteName}?",
   "siteOperationSuccessful": "{operation} {siteName} berjaya!",
-  "siteOperationFailed": "{operation} {siteName} gagal"
+  "siteOperationFailed": "{operation} {siteName} gagal",
+  "downloadPreparing": "Menyediakan {siteName} untuk dimuat turun"
 }

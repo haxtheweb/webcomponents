@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} нәтиҗәнең {count}-е",
   "runResult": "Нәтиҗәне башкару",
   "sayPickResult": "икенче",
-  "voiceNeedsConsent": "Бу браузер сөйләмне җиһазыгызда аңлый алмый."
+  "voiceNeedsConsent": "Бу браузер сөйләмне җиһазыгызда аңлый алмый.",
+  "pathSite": "Сайт",
+  "pathEditor": "Мөхәррир",
+  "pathSettings": "Көйләүләр",
+  "pathYou": "Сез",
+  "pathGettingStarted": "Башлау"
 }

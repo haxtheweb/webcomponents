@@ -107,6 +107,8 @@
   "lockedPage": "{title} vergrendeld",
   "markedPage": "{title} wordt verwijderd bij opslaan",
   "markedPages": "{count} pagina's worden verwijderd bij opslaan",
+  "markedPageKeepsSubpage": "{title} wordt verwijderd bij opslaan. De subpagina blijft en gaat een niveau omhoog",
+  "markedPageKeepsSubpages": "{title} wordt verwijderd bij opslaan. De {count} subpagina's blijven en gaan een niveau omhoog",
   "moveCancelled": "Verplaatsen geannuleerd",
   "movePage": "{title} verplaatsen",
   "movedDown": "{title} omlaag verplaatst",

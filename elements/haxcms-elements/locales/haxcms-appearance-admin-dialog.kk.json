@@ -27,5 +27,10 @@
   "themePreview": "Тақырыпты алдын ала қарау",
   "save": "Сақтау",
   "accentNone": "Жоқ",
-  "changed": "өзгертілді"
+  "changed": "өзгертілді",
+  "themeSettings": "{name} параметрлері",
+  "themeSettingsUnnamed": "Тақырып параметрлері",
+  "themeSettingsDescription": "Бұл тақырып ұсынатын опциялар. Әр тақырып өз параметрлерін сақтайды, сондықтан тақырыпты ауыстырып, қайта оралсаңыз да олар сақталады.",
+  "themeSettingsNotSaved": "Тақырып параметрлері сақталмады: {message}",
+  "paletteColorsDescription": "Бүкіл тақырып пайдаланатын түстер"
 }

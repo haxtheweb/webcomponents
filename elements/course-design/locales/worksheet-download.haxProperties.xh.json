@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Ikhonkco",
         "description": "Ikhonkco lokukhuphela."
+      },
+      {
+        "property": "label",
+        "title": "Ileyibhile",
+        "description": "Le fayile iyintoni kubafundi, iboniswa ngaphezu kwesihloko (Ukufunda, Isilabhasi, Isinikezelo). Yishiye ingenanto ukuze kuboniswe Iphepha lokusebenza."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Ubungakanani befayile",
+        "description": "Ubungakanani befayile ngee-bytes, buboniswa emva kohlobo lwayo."
       }
     ]
   }

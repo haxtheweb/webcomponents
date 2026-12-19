@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Воридоти мундариҷа аз сомонаи мавҷудаи HAXcms",
   "haxcmsImportTooltip": "Воридоти HAXcms",
   "haxcmsImportPrompt": "URL-и сомонаи HAXcms",
+  "haxcmsZipImportTitle": "Сомонаи HAXcms",
+  "haxcmsZipImportDescription": "Сомонаи аз HAX боргиришударо (.zip бо site.json) бо мавзӯъ, файлҳо ва танзимоташ ба сомонаи нави HAX ворид кунед",
+  "haxcmsZipImportTooltip": "Воридоти zip-и сомонаи HAXcms",
+  "siteZipImportOff": "Ин сервер zip-и сомонаҳоро қабул намекунад. Оператори он метавонад воридоти zip-и сомонаро фаъол созад.",
   "notionImportDescription": "Воридоти анбори git-и аз Notion содиршуда",
   "notionImportTooltip": "Воридоти Notion",
   "notionImportPrompt": "URL-и анбори git-и Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Муҳокимаҳо",
   "importKindQuiz": "Санҷишҳо",
   "importKindLink": "Пайвандҳо",
-  "importKindFiles": "Файлҳо"
+  "importKindFiles": "Файлҳо",
+  "clearSearch": "Тоза кардани ҷустуҷӯ",
+  "showAllKits": "Нишон додани ҳамаи маҷмӯаҳо",
+  "archivedSitesHeading": "Сомонаҳои бойгонӣ",
+  "homePageTitle": "Асосӣ",
+  "homePageContent": "Барои оғози кор бо сомонаи HAX-и худ ин саҳифаро таҳрир кунед!",
+  "blankSiteDescriptionTheme": "Мавзӯи Clean One ва як саҳифаи асосии холӣ"
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "Leggur brúkara afturat...",
   "grantAccessTo": "Gev atgongd til:",
   "networkErrorTryAgain": "Netverksfeilur hendi. Vinarliga royn aftur.",
-  "characterWillAppear": "Persónurin sæst, tá ið tú skrivar eitt brúkaranavn"
+  "characterWillAppear": "Persónurin sæst, tá ið tú skrivar eitt brúkaranavn",
+  "enterAUsername": "Skriva brúkaranavnið á persóninum, sum skal leggjast afturat.",
+  "whoHasAccess": "Hvør hevur atgongd",
+  "siteOwner": "{name} (eigari)",
+  "onlyOwnerHasAccess": "Higartil hevur bert eigarin atgongd.",
+  "loadingWhoHasAccess": "Innlesi hvør hevur atgongd..."
 }

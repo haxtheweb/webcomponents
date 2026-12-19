@@ -62,5 +62,6 @@
   "noPages": "Hech bir sahifa skanerlanmadi.",
   "comingSoon": "Tez orada",
   "trendsTitle": "Tendensiyalar",
-  "trendsBody": "Vaqt oʻtishi bilan soʻzlar va sahifalar hamda oxirgi skanerlashdan beri nima oʻzgargani."
+  "trendsBody": "Vaqt oʻtishi bilan soʻzlar va sahifalar hamda oxirgi skanerlashdan beri nima oʻzgargani.",
+  "byTopPageHint": "Tuzilmaning yuqorisidagi sahifalar, ularning ostidagi hamma narsa bilan"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Приховано на тиждень",
   "dismissed": "Закрито",
   "undo": "Скасувати",
-  "open": "Відкрити"
+  "open": "Відкрити",
+  "jobSiteDownload": "Завантаження сайту",
+  "jobStepCollect": "Підготовка сайту",
+  "jobStepZip": "Архівування сайту",
+  "jobSiteDownloadReady": "{name} готовий",
+  "jobDownloadIt": "Завантажити",
+  "jobSiteDownloadFailed": "Завантаження сайту зупинилося",
+  "jobProgress": "{title}: перебіг",
+  "nothingShownHidden": "Ніщо не потребує вашої уваги ({count} приховано)",
+  "onlyNews": "Ніщо не потребує вашої уваги. Нового в розділі «Що нового»: {count}"
 }

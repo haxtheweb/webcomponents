@@ -213,5 +213,8 @@
   "downloadReplay": "Replay herunterladen",
   "swappedCount": "Durch Platzhalter ersetzte private Dateien: {count}",
   "pathLabel": "Pfad",
-  "githubAccount": "Berichte gehen an GitHub; du brauchst ein GitHub-Konto."
+  "githubAccount": "Berichte gehen an GitHub; du brauchst ein GitHub-Konto.",
+  "suggestTemplate": "Zur Vorlage machen",
+  "whatTemplateFor": "Wofür ist es gedacht, und wann würde man es verwenden?",
+  "templateMarkupNote": "Das Issue enthält das HTML dieses Elements, damit daraus eine Vorlage werden kann, die alle einfügen können. Lass alles Private weg."
 }

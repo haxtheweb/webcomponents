@@ -16,5 +16,8 @@
   "minutesAgo": "pirms {n} min",
   "scanFailed": "Skenēšana netika pabeigta.",
   "tryAgain": "Mēģināt vēlreiz",
-  "noScreen": "Šis ekrāns vēl nav pieejams."
+  "noScreen": "Šis ekrāns vēl nav pieejams.",
+  "scannedKept": "{when} jūsu pārlūkā skenētas {pages} lapas. Šis pārskats netiek saglabāts; jūsu vietnes kartīte patur savu lapu pārbaudi.",
+  "scannedOneKept": "{when} jūsu pārlūkā skenēta 1 lapa. Šis pārskats netiek saglabāts; jūsu vietnes kartīte patur savu lapu pārbaudi.",
+  "pageCheckTotals": "Šo lapu pārbaude, ko skaita jūsu vietnes kartīte: {fix} jālabo, {check} jāpārskata"
 }

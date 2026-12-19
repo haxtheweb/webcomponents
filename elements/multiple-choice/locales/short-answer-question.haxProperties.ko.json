@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "접은 상태로 시작",
         "description": "접을 수 있는 경우, 질문과 상태만 보여 주는 닫힌 행으로 시작합니다."
+      },
+      {
+        "property": "collapsed",
+        "title": "접힌 상태로 시작",
+        "description": "접을 수 있을 때 질문과 상태만 보이는 닫힌 행으로 시작합니다."
       }
     ]
   }

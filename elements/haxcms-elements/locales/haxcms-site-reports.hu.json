@@ -16,5 +16,8 @@
   "minutesAgo": "{n} perce",
   "scanFailed": "A vizsgálat nem fejeződött be.",
   "tryAgain": "Újra",
-  "noScreen": "Ez a képernyő még nem érhető el."
+  "noScreen": "Ez a képernyő még nem érhető el.",
+  "scannedKept": "{pages} oldal vizsgálva a böngészőjében {when}. Ez a jelentés nem marad meg; a webhelykártyája megőrzi az oldalellenőrzést.",
+  "scannedOneKept": "1 oldal vizsgálva a böngészőjében {when}. Ez a jelentés nem marad meg; a webhelykártyája megőrzi az oldalellenőrzést.",
+  "pageCheckTotals": "Ezen oldalak ellenőrzése, amelyet a webhelykártyája számol: {fix} javítandó, {check} átnézendő"
 }

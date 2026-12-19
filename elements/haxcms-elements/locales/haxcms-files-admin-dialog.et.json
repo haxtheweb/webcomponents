@@ -151,5 +151,11 @@
   "sortName": "Nimi",
   "sortNewest": "Uusimad enne",
   "sortOldest": "Vanimad enne",
-  "uploading": "Üleslaadimine…"
+  "uploading": "Üleslaadimine…",
+  "renameFileTitle": "Nimeta fail ümber",
+  "uploadTypesAccepted": "See sait võtab vastu: {types}.",
+  "uploadTypesSetting": "Lubatud failitüübid määratakse jaotises Süsteemi seaded, Meedia, Lubatud failivormingud.",
+  "scaleSkippedOne": "Midagi ei skaleeritud: pilt on juba {size} või väiksem",
+  "scaleSkippedMany": "Midagi ei skaleeritud: {count} pilti on juba {size} või väiksemad",
+  "scaleSkippedSome": "{count} on juba {size} või väiksemad, jäeti nii, nagu olid"
 }

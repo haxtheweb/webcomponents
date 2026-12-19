@@ -151,5 +151,11 @@
   "sortName": "नाम",
   "sortNewest": "सबसे नए पहले",
   "sortOldest": "सबसे पुराने पहले",
-  "uploading": "अपलोड हो रहा है…"
+  "uploading": "अपलोड हो रहा है…",
+  "renameFileTitle": "फ़ाइल का नाम बदलें",
+  "uploadTypesAccepted": "यह साइट स्वीकार करती है: {types}।",
+  "uploadTypesSetting": "स्वीकृत फ़ाइल प्रकार सिस्टम सेटिंग्स, मीडिया, स्वीकृत फ़ाइल फ़ॉर्मेट में सेट किए जाते हैं।",
+  "scaleSkippedOne": "कुछ भी स्केल नहीं हुआ: छवि पहले से {size} या उससे छोटी है",
+  "scaleSkippedMany": "कुछ भी स्केल नहीं हुआ: {count} छवियाँ पहले से {size} या उससे छोटी हैं",
+  "scaleSkippedSome": "{count} पहले से {size} या उससे छोटी, जैसी थीं वैसी छोड़ दी गईं"
 }

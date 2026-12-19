@@ -1,0 +1,11 @@
+{
+  "designSystem": "מערכת עיצוב",
+  "defaultChoice": "{name} (ברירת מחדל)",
+  "themeDefaultChoice": "{name} (ברירת המחדל של ערכת העיצוב)",
+  "by": "{maker}",
+  "official": "מערכת רשמית",
+  "haxOriginal": "נוצר על ידי HAX",
+  "haxHomage": "מחווה של HAX",
+  "seenIn": "נראה ב-{places}",
+  "site": "אתר {name}"
+}

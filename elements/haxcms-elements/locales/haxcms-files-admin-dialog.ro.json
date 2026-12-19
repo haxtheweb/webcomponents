@@ -151,5 +151,11 @@
   "sortName": "Nume",
   "sortNewest": "Cele mai noi întâi",
   "sortOldest": "Cele mai vechi întâi",
-  "uploading": "Se încarcă…"
+  "uploading": "Se încarcă…",
+  "renameFileTitle": "Redenumiți fișierul",
+  "uploadTypesAccepted": "Acest site acceptă: {types}.",
+  "uploadTypesSetting": "Tipurile de fișiere acceptate se setează în Setări sistem, Media, Formate de fișiere acceptate.",
+  "scaleSkippedOne": "Nu s-a redimensionat nimic: imaginea are deja {size} sau mai puțin",
+  "scaleSkippedMany": "Nu s-a redimensionat nimic: {count} imagini au deja {size} sau mai puțin",
+  "scaleSkippedSome": "{count} au deja {size} sau mai puțin, lăsate așa cum erau"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "د یوې اونۍ لپاره پټ",
   "dismissed": "لرې شو",
   "undo": "بېرته",
-  "open": "پرانیزئ"
+  "open": "پرانیزئ",
+  "jobSiteDownload": "یو سایټ ښکته کېږي",
+  "jobStepCollect": "سایټ چمتو کېږي",
+  "jobStepZip": "سایټ زیپ کېږي",
+  "jobSiteDownloadReady": "{name} چمتو دی",
+  "jobDownloadIt": "ښکته یې کړئ",
+  "jobSiteDownloadFailed": "د سایټ ښکته کول ودرېدل",
+  "jobProgress": "{title}: پرمختګ",
+  "nothingShownHidden": "هېڅ شی ستاسو پاملرنې ته اړتیا نه لري ({count} پټ)",
+  "onlyNews": "هېڅ شی ستاسو پاملرنې ته اړتیا نه لري. په نوي څه کې نوي: {count}"
 }

@@ -57,5 +57,7 @@
   "noTitledMedia": "Li ser van rûpelan vîdyo an bicihkirî tune ne.",
   "titleMissing": "Tune",
   "titleGeneric": "Giştî",
-  "titleOk": "Baş xuya dike"
+  "titleOk": "Baş xuya dike",
+  "filesList": "Lîsteya pelên malperê",
+  "inFilesList": "Di lîsteya pelên malperê de"
 }

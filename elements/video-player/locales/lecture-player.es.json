@@ -1,5 +1,10 @@
 {
   "missingTitle": "Falta el título",
   "closeLecturePlayer": "Cerrar reproductor de clases",
-  "openLecturePlayer": "Abrir reproductor de clases"
+  "openLecturePlayer": "Abrir reproductor de clases",
+  "smallVideoSize": "Tamaño de vídeo pequeño",
+  "normalVideoSize": "Tamaño de vídeo normal",
+  "largeVideoSize": "Tamaño de vídeo grande",
+  "previousSlide": "Diapositiva anterior",
+  "nextSlide": "Diapositiva siguiente"
 }

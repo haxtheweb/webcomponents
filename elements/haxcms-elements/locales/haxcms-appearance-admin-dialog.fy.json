@@ -27,5 +27,10 @@
   "themePreview": "Temafoarbyld",
   "save": "Bewarje",
   "accentNone": "Gjin",
-  "changed": "feroare"
+  "changed": "feroare",
+  "themeSettings": "Ynstellingen fan {name}",
+  "themeSettingsUnnamed": "Tema-ynstellingen",
+  "themeSettingsDescription": "Opsjes dy't dit tema biedt. Elk tema hâldt syn eigen, dus wikseljen fan tema en werom behâldt se.",
+  "themeSettingsNotSaved": "Tema-ynstellingen binne net bewarre: {message}",
+  "paletteColorsDescription": "De kleuren dy't it hiele tema brûkt"
 }

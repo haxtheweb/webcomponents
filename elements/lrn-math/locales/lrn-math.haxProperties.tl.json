@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "mathtext",
-        "title": "Math",
+        "title": "Matematika",
         "description": "Ilagay ang equation bilang LaTeX"
       }
     ]

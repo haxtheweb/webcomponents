@@ -60,5 +60,6 @@
   "changed": "an canza",
   "featureOff": "{label} a kashe",
   "featureOn": "{label} a kunne",
-  "featuresOnCount": "{on} daga {total} a kunne"
+  "featuresOnCount": "{on} daga {total} a kunne",
+  "cancel": "Soke"
 }

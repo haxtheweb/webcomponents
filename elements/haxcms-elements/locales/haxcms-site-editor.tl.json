@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email ng may-akda",
   "inPlaceFieldAuthorSocialLink": "Link sa social media",
   "inPlaceFieldAuthorSocialLink2": "Ikalawang link sa social media",
-  "inPlaceFieldPageTags": "Mga tag ng pahina"
+  "inPlaceFieldPageTags": "Mga tag ng pahina",
+  "revisionRestoredLatest": "Na-restore. Ito na ang pinakabagong bersyon; nananatili sa Kasaysayan ng pahina ang pinalitan nito.",
+  "pageLocked": "Naka-lock ang pahina",
+  "pageUnlocked": "Na-unlock ang pahina",
+  "pagePublished": "Na-publish ang pahina",
+  "pageUnpublished": "Na-unpublish ang pahina",
+  "pageHiddenInMenu": "Nakatago ang pahina sa menu",
+  "pageShownInMenu": "Ipinapakita ang pahina sa menu",
+  "pageDetailsSaved": "Na-save ang mga detalye ng pahina",
+  "siteDetailsSaved": "Na-save ang mga detalye ng site",
+  "discardKeptEdits": "Itapon ang mga edit",
+  "keepKeptEdits": "Panatilihin",
+  "discardKeptEditsTitle": "Itapon ang mga hindi naka-save na edit?",
+  "discardKeptEditsMessage": "Aalisin ang mga edit na itinago ng browser na ito para sa {title}. Mananatili sa dati ang naka-save na pahina.",
+  "keptEditsDiscarded": "Itinapon ang mga hindi naka-save na edit sa {title}",
+  "pageNotSaved": "Hindi na-save ang pahinang ito: hindi ito ma-save ng server. Nakatago sa browser na ito ang iyong mga edit.",
+  "pageNotSavedReason": "Hindi na-save ang pahinang ito: {reason} Nakatago sa browser na ito ang iyong mga edit."
 }

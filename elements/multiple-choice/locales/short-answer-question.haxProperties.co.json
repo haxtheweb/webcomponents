@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Principià piegatu",
         "description": "Quandu hè pieghevule, principia cum'è una riga chjusa chì mostra solu a dumanda è u so statu."
+      },
+      {
+        "property": "collapsed",
+        "title": "Principià chjosu",
+        "description": "Quandu hè pieghevule, principià cum'è una fila chjosa chì mostra solu a quistione è u so statu."
       }
     ]
   }

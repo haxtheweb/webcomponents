@@ -80,8 +80,12 @@
   "historyFailedOne": "1 oldal előzményei nem olvashatók be.",
   "viewRevisions": "Változatok megtekintése",
   "viewRevisionsOf": "{title} változatainak megtekintése",
+  "pageHistory": "Oldalelőzmények",
+  "pageHistoryOf": "Oldalelőzmények: {title}",
   "morePages": "+{n} további",
   "remindersTitle": "Emlékeztetők",
   "remindersText": "Emlékeztetők a(z) {days} napja nem érintett oldalakhoz.",
-  "remindersTextYear": "Emlékeztetők az egy éve nem érintett oldalakhoz."
+  "remindersTextYear": "Emlékeztetők az egy éve nem érintett oldalakhoz.",
+  "timelineDatesHint": "Az oldalak létrehozásának és utolsó módosításának időpontja alapján",
+  "noDatedChanges": "Még nincsenek dátummal ellátott módosítások"
 }

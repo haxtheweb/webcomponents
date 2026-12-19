@@ -1,0 +1,11 @@
+{
+  "designSystem": "Дизайн системасы",
+  "defaultChoice": "{name} (демейки)",
+  "themeDefaultChoice": "{name} (теманын демейкиси)",
+  "by": "{maker}",
+  "official": "Расмий система",
+  "haxOriginal": "HAX жасаган",
+  "haxHomage": "HAX урмат-сыйы",
+  "seenIn": "{places} ичинде көрүлгөн",
+  "site": "{name} сайты"
+}

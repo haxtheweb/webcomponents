@@ -1,5 +1,10 @@
 {
   "missingTitle": "عنوان موجود نیست",
   "closeLecturePlayer": "بستن پخش‌کننده درس",
-  "openLecturePlayer": "باز کردن پخش‌کننده درس"
+  "openLecturePlayer": "باز کردن پخش‌کننده درس",
+  "smallVideoSize": "اندازهٔ کوچک ویدیو",
+  "normalVideoSize": "اندازهٔ عادی ویدیو",
+  "largeVideoSize": "اندازهٔ بزرگ ویدیو",
+  "previousSlide": "اسلاید قبلی",
+  "nextSlide": "اسلاید بعدی"
 }

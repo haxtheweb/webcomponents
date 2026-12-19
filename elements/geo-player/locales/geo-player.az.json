@@ -1,0 +1,16 @@
+{
+  "map": "Xəritə",
+  "download": "Xəritə faylını endir",
+  "downloadEarth": "Google Earth üçün endir",
+  "noSource": "Xəritə faylı təyin edilməyib.",
+  "previewSoon": "İnteraktiv xəritə hələ burada mövcud deyil. Onu xəritə tətbiqində açmaq üçin faylı endirin.",
+  "loading": "Xəritə faylı oxunur…",
+  "unreadable": "Bu xəritə faylını burada oxumaq mümkün olmadı. Onu xəritə tətbiqində açmaq üçin endirin.",
+  "places": "Bu xəritədəki yerlər",
+  "noPlaces": "Bu xəritə faylında siyahıya alınacaq yer yoxdur.",
+  "point": "Nöqtə",
+  "path": "Yol",
+  "area": "Sahə",
+  "earthOnly": "Bu faylda yalnız Google Earth-ün göstərə biləcəyi məzmun da var, məsələn turlar, 3D modellər və ya zaman animasiyası. Hamısını görmək üçün onu endirin.",
+  "latLon": "{lat}, {lon}"
+}

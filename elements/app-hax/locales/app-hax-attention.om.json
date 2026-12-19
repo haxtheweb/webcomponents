@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Torban tokkoof dhokfame",
   "dismissed": "Gatame",
   "undo": "Deebisi",
-  "open": "Bani"
+  "open": "Bani",
+  "jobSiteDownload": "Marsariitii buusaa jira",
+  "jobStepCollect": "Marsariitii qopheessaa jira",
+  "jobStepZip": "Marsariitii zip gochaa jira",
+  "jobSiteDownloadReady": "{name} qophaa'eera",
+  "jobDownloadIt": "Buusi",
+  "jobSiteDownloadFailed": "Buusuun marsariitii dhaabbate",
+  "jobProgress": "{title}: adeemsa",
+  "nothingShownHidden": "Wanti xiyyeeffannaa kee barbaadu hin jiru ({count} dhokataa)",
+  "onlyNews": "Wanti xiyyeeffannaa kee barbaadu hin jiru. Haaraa keessatti haaraa: {count}"
 }

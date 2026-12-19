@@ -61,5 +61,6 @@
   "thresholds": "Drompelwearden",
   "thresholdsTitle": "Drompelwearden lizze foar no fêst.",
   "thresholdsInUse": "In muorre fan tekst hat mear as {perHeading} alinea's per kop; in lange side hat {longPage} of mear alinea's; in tinne side hat ûnder {thinWords} wurden.",
-  "thresholdsBody": "Se sille per webstek ynstelber wurde."
+  "thresholdsBody": "Se sille per webstek ynstelber wurde.",
+  "noWeeks": "Gjin seksjes binne as wiken neamd."
 }

@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}؟",
   "siteOperationConfirmMessage": "ایا ډاډه یاست چې غواړئ {siteName} {operation} کړئ؟",
   "siteOperationSuccessful": "د {siteName} {operation} بریالی و!",
-  "siteOperationFailed": "د {siteName} {operation} ناکام شو"
+  "siteOperationFailed": "د {siteName} {operation} ناکام شو",
+  "downloadPreparing": "{siteName} د ښکته کولو لپاره چمتو کېږي"
 }

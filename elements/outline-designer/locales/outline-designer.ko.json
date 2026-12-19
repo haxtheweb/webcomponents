@@ -107,6 +107,8 @@
   "lockedPage": "{title} 잠금",
   "markedPage": "{title}은(는) 저장 시 삭제됩니다",
   "markedPages": "페이지 {count}개가 저장 시 삭제됩니다",
+  "markedPageKeepsSubpage": "저장하면 {title}이(가) 삭제됩니다. 하위 페이지는 남아서 한 단계 위로 이동합니다",
+  "markedPageKeepsSubpages": "저장하면 {title}이(가) 삭제됩니다. 하위 페이지 {count}개는 남아서 한 단계 위로 이동합니다",
   "moveCancelled": "이동 취소됨",
   "movePage": "{title} 이동",
   "movedDown": "{title}을(를) 아래로 이동했습니다",

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Teitl ar goll",
   "closeLecturePlayer": "Cau'r chwaraewr darlithoedd",
-  "openLecturePlayer": "Agor y chwaraewr darlithoedd"
+  "openLecturePlayer": "Agor y chwaraewr darlithoedd",
+  "smallVideoSize": "Maint fideo bach",
+  "normalVideoSize": "Maint fideo arferol",
+  "largeVideoSize": "Maint fideo mawr",
+  "previousSlide": "Sleid flaenorol",
+  "nextSlide": "Sleid nesaf"
 }

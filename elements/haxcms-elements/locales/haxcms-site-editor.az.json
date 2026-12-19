@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Müəllifin e-poçtu",
   "inPlaceFieldAuthorSocialLink": "Sosial keçid",
   "inPlaceFieldAuthorSocialLink2": "İkinci sosial keçid",
-  "inPlaceFieldPageTags": "Səhifə etiketləri"
+  "inPlaceFieldPageTags": "Səhifə etiketləri",
+  "revisionRestoredLatest": "Bərpa edildi. İndi bu ən son versiyadır; əvəz etdiyi versiya Səhifə tarixçəsində qalır.",
+  "pageLocked": "Səhifə kilidləndi",
+  "pageUnlocked": "Səhifənin kilidi açıldı",
+  "pagePublished": "Səhifə dərc edildi",
+  "pageUnpublished": "Səhifə dərcdən çıxarıldı",
+  "pageHiddenInMenu": "Səhifə menyudan gizlədildi",
+  "pageShownInMenu": "Səhifə menyuda göstərildi",
+  "pageDetailsSaved": "Səhifə detalları yadda saxlanıldı",
+  "siteDetailsSaved": "Sayt detalları yadda saxlanıldı",
+  "discardKeptEdits": "Düzəlişləri ləğv et",
+  "keepKeptEdits": "Saxla",
+  "discardKeptEditsTitle": "Yadda saxlanmamış düzəlişlər ləğv edilsin?",
+  "discardKeptEditsMessage": "Bu brauzerin {title} üçün saxladığı düzəlişlər silinəcək. Yadda saxlanmış səhifə olduğu kimi qalır.",
+  "keptEditsDiscarded": "{title} üçün yadda saxlanmamış düzəlişlər ləğv edildi",
+  "pageNotSaved": "Bu səhifə yadda saxlanmadı: server onu yadda saxlaya bilmədi. Düzəlişləriniz bu brauzerdə saxlanılır.",
+  "pageNotSavedReason": "Bu səhifə yadda saxlanmadı: {reason} Düzəlişləriniz bu brauzerdə saxlanılır."
 }

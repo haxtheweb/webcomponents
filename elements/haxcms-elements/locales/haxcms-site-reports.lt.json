@@ -16,5 +16,8 @@
   "minutesAgo": "prieš {n} min.",
   "scanFailed": "Nuskaitymas nebaigtas.",
   "tryAgain": "Bandyti dar kartą",
-  "noScreen": "Šis ekranas dar nepasiekiamas."
+  "noScreen": "Šis ekranas dar nepasiekiamas.",
+  "scannedKept": "Jūsų naršyklėje {when} nuskaityta puslapių: {pages}. Ši ataskaita neišsaugoma; svetainės kortelė išlaiko savo puslapių patikrą.",
+  "scannedOneKept": "Jūsų naršyklėje {when} nuskaitytas 1 puslapis. Ši ataskaita neišsaugoma; svetainės kortelė išlaiko savo puslapių patikrą.",
+  "pageCheckTotals": "Šių puslapių patikra, kurią skaičiuoja svetainės kortelė: taisytina {fix}, peržiūrėtina {check}"
 }

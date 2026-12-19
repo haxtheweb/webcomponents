@@ -25,6 +25,7 @@
   "showing": "{from}–{to} له {total}",
   "perPage": "په هره پاڼه",
   "selectRow": "قطار {n} وټاکئ",
+  "rowNumber": "قطار {n}",
   "selectAll": "پدې پاڼه ټول وټاکئ",
   "selectedCount": "{n} ټاکل شوي",
   "format": "بڼه",

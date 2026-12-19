@@ -17,5 +17,14 @@
   "hiddenForAWeek": "এক সপ্তাহের জন্য লুকানো হয়েছে",
   "dismissed": "সরিয়ে দেওয়া হয়েছে",
   "undo": "পূর্বাবস্থায় ফেরান",
-  "open": "খুলুন"
+  "open": "খুলুন",
+  "jobSiteDownload": "একটি সাইট ডাউনলোড হচ্ছে",
+  "jobStepCollect": "সাইট প্রস্তুত করা হচ্ছে",
+  "jobStepZip": "সাইট জিপ করা হচ্ছে",
+  "jobSiteDownloadReady": "{name} প্রস্তুত",
+  "jobDownloadIt": "ডাউনলোড করুন",
+  "jobSiteDownloadFailed": "সাইট ডাউনলোড থেমে গেছে",
+  "jobProgress": "{title}: অগ্রগতি",
+  "nothingShownHidden": "আপনার মনোযোগ দরকার এমন কিছু নেই ({count}টি লুকানো)",
+  "onlyNews": "আপনার মনোযোগ দরকার এমন কিছু নেই। নতুন কী-তে নতুন: {count}"
 }

@@ -64,5 +64,9 @@
   "rosterCaption": "Elever: {students} · Oppgaver: {assignments}",
   "gridInstructions": "Piltastene flytter mellom karakterer, Enter åpner vurdering",
   "totalScore": "Total poengsum",
-  "lockTotalScore": "Lås total poengsum"
+  "lockTotalScore": "Lås total poengsum",
+  "tagPicked": "{tag} er valgt. Velg en rubrikkcelle, eller trykk Enter i feltet, for å legge den til.",
+  "tagPlaced": "{tag} lagt til i {cell}.",
+  "tagUnpicked": "{tag} lagt fra seg.",
+  "tagsHelp": "Dra en etikett til en rubrikkcelle, eller velg etiketten og deretter cellen."
 }

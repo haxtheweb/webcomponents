@@ -27,5 +27,10 @@
   "themePreview": "තේමා පෙරදසුන",
   "save": "සුරකින්න",
   "accentNone": "කිසිවක් නැත",
-  "changed": "වෙනස් විය"
+  "changed": "වෙනස් විය",
+  "themeSettings": "{name} සැකසුම්",
+  "themeSettingsUnnamed": "තේමා සැකසුම්",
+  "themeSettingsDescription": "මෙම තේමාව සපයන විකල්ප. සෑම තේමාවක්ම තමන්ගේම ඒවා තබා ගනී, එබැවින් තේමා මාරු කර ආපසු ආවද ඒවා රැඳේ.",
+  "themeSettingsNotSaved": "තේමා සැකසුම් සුරැකුණේ නැත: {message}",
+  "paletteColorsDescription": "මුළු තේමාවම භාවිත කරන වර්ණ"
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "Pievieno lietotāju...",
   "grantAccessTo": "Piešķirt piekļuvi:",
   "networkErrorTryAgain": "Radās tīkla kļūda. Lūdzu, mēģiniet vēlreiz.",
-  "characterWillAppear": "Tēls parādīsies, kad ievadīsiet lietotājvārdu"
+  "characterWillAppear": "Tēls parādīsies, kad ievadīsiet lietotājvārdu",
+  "enterAUsername": "Ievadiet pievienojamās personas lietotājvārdu.",
+  "whoHasAccess": "Kam ir piekļuve",
+  "siteOwner": "{name} (īpašnieks)",
+  "onlyOwnerHasAccess": "Pagaidām piekļuve ir tikai īpašniekam.",
+  "loadingWhoHasAccess": "Ielādē, kam ir piekļuve..."
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Démarrer replié",
         "description": "Si repliable, la question démarre sous forme de ligne fermée qui n'affiche que la question et son statut."
+      },
+      {
+        "property": "collapsed",
+        "title": "Commencer replié",
+        "description": "Si repliable, commencer comme une ligne fermée qui n’affiche que la question et son état."
       }
     ]
   }

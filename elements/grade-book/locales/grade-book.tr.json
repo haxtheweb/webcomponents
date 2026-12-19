@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "CSV URL'si",
   "points": "Puan",
   "criteria": "Ölçütler",
   "description": "Açıklama",
@@ -67,5 +67,9 @@
   "rosterCaption": "Öğrenciler: {students} · Ödevler: {assignments}",
   "gridInstructions": "Ok tuşları notlar arasında gezinir, Enter notlandırmayı açar",
   "totalScore": "Toplam puan",
-  "lockTotalScore": "Toplam puanı kilitle"
+  "lockTotalScore": "Toplam puanı kilitle",
+  "tagPicked": "{tag} seçildi. Eklemek için bir değerlendirme ölçeği hücresi seçin veya alanında Enter'a basın.",
+  "tagPlaced": "{tag}, {cell} hücresine eklendi.",
+  "tagUnpicked": "{tag} bırakıldı.",
+  "tagsHelp": "Bir etiketi değerlendirme ölçeği hücresine sürükleyin ya da önce etiketi, sonra hücreyi seçin."
 }

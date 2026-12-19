@@ -55,6 +55,8 @@
   "actions": "Accións",
   "viewRevisions": "Ver revisións",
   "viewPageRevisions": "Ver as revisións da páxina",
+  "pageHistory": "Historial da páxina",
+  "pageHistoryOf": "Historial da páxina: {title}",
   "contentPagination": "Paxinación do contido",
   "replaceSummary": "Actualizáronse {pageCount} {pageUnit} con {replacementCount} {replacementUnit}.",
   "pageUnit": "páxina",
@@ -151,5 +153,7 @@
   "unpublish": "Despublicar",
   "unpublishedPages": "Despublicáronse {count} páxinas.",
   "unpublishing": "Despublicando {done} de {count}…",
-  "viewRevisionsOf": "Ver as revisións de {title}"
+  "viewRevisionsOf": "Ver as revisións de {title}",
+  "deleteOneToTrash": "“{title}” vai ao Lixo. Podes restaurala desde Configuración do sitio, Contido, Lixo durante 30 días.",
+  "deleteManyToTrash": "{count} páxinas seleccionadas van ao Lixo. Podes restauralas desde Configuración do sitio, Contido, Lixo durante 30 días."
 }

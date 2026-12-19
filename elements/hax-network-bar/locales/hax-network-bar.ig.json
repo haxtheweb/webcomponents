@@ -6,9 +6,9 @@
   "tryAbout": "Jiri HAX ugbu a na taabụ brawụza a. Ọ dịghị ihe ị ga-awụnye.",
   "learn": "Mụta",
   "learnAbout": "Nkuzi na-akuzi HAX otu usoro n'otu oge.",
-  "lab": "Lab",
+  "lab": "Ụlọ nyocha",
   "labAbout": "HAX Lab: ebe ụmụ akwụkwọ na ndị mmepe ọhụrụ na-amụta site n'iwepụta ezigbo ọrụ HAX.",
-  "elements": "Web components",
+  "elements": "Akụrụngwa weebụ",
   "elementsAbout": "Ihe HAX ọ bụla, nwere ngosi ndụ na ntụziaka.",
   "cloud": "PRAW",
   "cloudAbout": "Ụbụrụ nke usoro HAX: onye ọ bụla, ogidi na ọrụ, na otu ha si jikọta.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Yiri ugogbe anya ahụ na Tụgharịa, pịa okwu ndị na-ezighi ezi n'asụsụ gị ma nye ndị ziri ezi. Zipu na-emepe okwu GitHub ejupụtalarị.",
   "installAll": "Wụnye HAX: ụzọ niile isi nweta ya",
   "installAllAbout": "Brawụza, HAX CLI, Node.js, PHP, ngwa desktọọpụ ma ọ bụ ntụziaka maka onye nnọchite AI gị.",
-  "networkBar": "Ogwe netwọk HAX"
+  "networkBar": "Ogwe netwọk HAX",
+  "gogglesSuggestTemplate": "Obodo: Tụọ aro ndebiri",
+  "gogglesSuggestTemplateAbout": "Yiri ugogbe anya ahụ na Flag, pịa akụkụ ị chọrọ iji ọzọ ma kwuo ihe ọ bụ maka ya. Zipu na-emepe okwu GitHub nwere HTML ya na foto ihuenyo, ka ọ wee bụrụ ndebiri onye ọ bụla nwere ike itinye."
 }

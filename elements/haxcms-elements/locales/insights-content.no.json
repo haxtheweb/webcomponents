@@ -62,5 +62,6 @@
   "noPages": "Ingen sider skannet.",
   "comingSoon": "Kommer snart",
   "trendsTitle": "Trender",
-  "trendsBody": "Ord og sider over tid, og hva som er endret siden forrige skanning."
+  "trendsBody": "Ord og sider over tid, og hva som er endret siden forrige skanning.",
+  "byTopPageHint": "Sider øverst i strukturen, med alt under dem"
 }

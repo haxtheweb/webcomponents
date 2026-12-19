@@ -80,8 +80,12 @@
   "historyFailedOne": "A kò lè ka ìtàn fún ojú-ìwé 1.",
   "viewRevisions": "Wo àwọn àtúnyẹ̀wò",
   "viewRevisionsOf": "Wo àwọn àtúnyẹ̀wò {title}",
+  "pageHistory": "Ìtàn ojú-ìwé",
+  "pageHistoryOf": "Ìtàn ojú-ìwé: {title}",
   "morePages": "+{n} sí i",
   "remindersTitle": "Àwọn ìránnilétí",
   "remindersText": "Àwọn ìránnilétí fún àwọn ojú-ìwé tí a kò fọwọ́ kàn ní ọjọ́ {days}.",
-  "remindersTextYear": "Àwọn ìránnilétí fún àwọn ojú-ìwé tí a kò fọwọ́ kàn ní ọdún kan."
+  "remindersTextYear": "Àwọn ìránnilétí fún àwọn ojú-ìwé tí a kò fọwọ́ kàn ní ọdún kan.",
+  "timelineDatesHint": "Láti ìgbà tí a ṣe ojú-ìwé kọ̀ọ̀kan àti ìgbà tí a yí i padà kẹ́yìn",
+  "noDatedChanges": "Kò tíì sí àyípadà oní-déètì"
 }

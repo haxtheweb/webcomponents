@@ -27,5 +27,10 @@
   "themePreview": "Gaiaren aurrebista",
   "save": "Gorde",
   "accentNone": "Bat ere ez",
-  "changed": "aldatuta"
+  "changed": "aldatuta",
+  "themeSettings": "{name} ezarpenak",
+  "themeSettingsUnnamed": "Gaiaren ezarpenak",
+  "themeSettingsDescription": "Gai honek eskaintzen dituen aukerak. Gai bakoitzak bereak gordetzen ditu; beraz, gaiz aldatu eta itzultzean mantendu egiten dira.",
+  "themeSettingsNotSaved": "Gaiaren ezarpenak ez dira gorde: {message}",
+  "paletteColorsDescription": "Gai osoak erabiltzen dituen koloreak"
 }

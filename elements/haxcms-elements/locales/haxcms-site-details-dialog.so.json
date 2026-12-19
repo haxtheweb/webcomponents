@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Dami tan haddii isticmaalayaashu had iyo jeer ay arkaan soo-saarka ugu dambeeyay ee server-ka isla markiiba.",
   "forceBrowserUpgrade": "Ku khasab cusboonaysiinta baadhaha",
   "forceBrowserUpgradeDescription": "U baahan baadhayaal casri ah ka hor inta aan la soo rarin waaya-aragnimada goobta.",
+  "pageCache": "Kaydka bogga ee booqdayaasha",
+  "pageCacheDescription": "U adeeg soo gelinta bogagga booqdayaasha nuqul la keydiyay oo bog kasta ah. Dami goob bogaggeedu ay tahay in mar kasta cusub la sameeyo.",
   "unableToLoadSiteDetails": "Faahfaahinta goobta lama soo rari karo.",
   "noSiteDetails": "Faahfaahin goob lama heli karo.",
   "save": "Kaydi",

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} ji {total}",
   "perPage": "Her rûpel",
   "selectRow": "Rêza {n} hilbijêre",
+  "rowNumber": "rêz {n}",
   "selectAll": "Hemûyan li vê rûpelê hilbijêre",
   "selectedCount": "{n} hatin hilbijartin",
   "format": "Format",

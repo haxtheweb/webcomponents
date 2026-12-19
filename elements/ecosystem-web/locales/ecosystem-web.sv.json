@@ -144,7 +144,7 @@
   "weightB": "Lägger till 10 till 40 KB",
   "weightC": "Lägger till över 40 KB",
   "weightText": "{package}: den egna filen är {gz}; den läser in {load} totalt, varav {adds} utöver den delade kärnan.",
-  "kb": "{n} KB",
+  "kb": "{n} kB",
   "yes": "ja",
   "no": "nej",
   "authorSource": "Nätets källa",

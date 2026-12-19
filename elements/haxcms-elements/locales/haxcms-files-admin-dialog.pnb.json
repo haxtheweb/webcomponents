@@ -151,5 +151,11 @@
   "sortName": "ناں",
   "sortNewest": "نویں پہلاں",
   "sortOldest": "پرانی پہلاں",
-  "uploading": "اپلوڈ ہو رہیا اے…"
+  "uploading": "اپلوڈ ہو رہیا اے…",
+  "renameFileTitle": "فائل دا ناں بدلو",
+  "uploadTypesAccepted": "ایہہ سائٹ قبول کردی اے: {types}۔",
+  "uploadTypesSetting": "منظور شدہ فائل قسماں سسٹم سیٹنگاں، میڈیا، منظور شدہ فائل فارمیٹ وچ سیٹ ہوندیاں نیں۔",
+  "scaleSkippedOne": "کجھ وی سکیل نہیں ہویا: تصویر پہلاں ای {size} یا ایس توں چھوٹی اے",
+  "scaleSkippedMany": "کجھ وی سکیل نہیں ہویا: {count} تصویراں پہلاں ای {size} یا ایس توں چھوٹیاں نیں",
+  "scaleSkippedSome": "{count} پہلاں ای {size} یا ایس توں چھوٹیاں، جویں سن اوویں چھڈ دتیاں"
 }

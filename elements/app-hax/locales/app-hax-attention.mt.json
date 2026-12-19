@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Moħbi għal ġimgħa",
   "dismissed": "Imwarrab",
   "undo": "Annulla",
-  "open": "Iftaħ"
+  "open": "Iftaħ",
+  "jobSiteDownload": "Qed jitniżżel sit",
+  "jobStepCollect": "Qed jitħejja s-sit",
+  "jobStepZip": "Qed jiġi kkompressat is-sit",
+  "jobSiteDownloadReady": "{name} lest",
+  "jobDownloadIt": "Niżżlu",
+  "jobSiteDownloadFailed": "It-tniżżil tas-sit waqaf",
+  "jobProgress": "{title}: progress",
+  "nothingShownHidden": "Xejn ma jeħtieġ l-attenzjoni tiegħek ({count} moħbija)",
+  "onlyNews": "Xejn ma jeħtieġ l-attenzjoni tiegħek. Ġodda f'X'hemm ġdid: {count}"
 }

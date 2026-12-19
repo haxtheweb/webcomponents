@@ -1,0 +1,11 @@
+{
+  "designSystem": "Ontwerpstelsel",
+  "defaultChoice": "{name} (verstek)",
+  "themeDefaultChoice": "{name} (tema-verstek)",
+  "by": "{maker}",
+  "official": "Amptelike stelsel",
+  "haxOriginal": "Deur HAX gemaak",
+  "haxHomage": "HAX-huldeblyk",
+  "seenIn": "Gesien in {places}",
+  "site": "{name}-werf"
+}

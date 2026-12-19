@@ -39,7 +39,7 @@
   "installIntro": "Alle manieren om HAX te krijen. Kies dejinge dy't past by hoe't jo wurkje; jo kinne letter wikselje, de siden binne itselde.",
   "installBack": "Alle manieren om HAX te ynstallearjen",
   "installClose": "Slute",
-  "installBeta": "Beta",
+  "installBeta": "Bèta",
   "installBestFor": "Bêst foar",
   "installSteps": "Stappen",
   "installMore": "Mear",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Set de bril op mei Oersette, klik op de wurden dy't ferkeard binne yn jo taal en jou de goede. Ferstjoere iepenet in GitHub-issue dat al ynfolle is.",
   "installAll": "HAX ynstallearje: alle manieren om it te krijen",
   "installAllAbout": "De browser, de HAX CLI, Node.js, PHP, de buroblêd-app of in prompt foar jo agint.",
-  "networkBar": "HAX-netwurkbalke"
+  "networkBar": "HAX-netwurkbalke",
+  "gogglesSuggestTemplate": "Mienskip: In sjabloan foarstelle",
+  "gogglesSuggestTemplateAbout": "Doch de bril op mei Flagge, klik op it stik dat jo opnij brûke wolle en sis wêr't it foar is. Ferstjoere iepenet in GitHub-issue mei de HTML en in skermôfbylding, sadat it in sjabloan wurde kin dat elkenien ynfoegje kin."
 }

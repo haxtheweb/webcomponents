@@ -27,5 +27,10 @@
   "themePreview": "תצוגה מקדימה של ערכת הנושא",
   "save": "שמירה",
   "accentNone": "ללא",
-  "changed": "השתנה"
+  "changed": "השתנה",
+  "themeSettings": "הגדרות {name}",
+  "themeSettingsUnnamed": "הגדרות ערכת העיצוב",
+  "themeSettingsDescription": "אפשרויות שערכת עיצוב זו מציעה. כל ערכה שומרת את שלה, כך שמעבר לערכה אחרת וחזרה שומר עליהן.",
+  "themeSettingsNotSaved": "הגדרות ערכת העיצוב לא נשמרו: {message}",
+  "paletteColorsDescription": "הצבעים שכל ערכת העיצוב משתמשת בהם"
 }

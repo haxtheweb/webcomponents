@@ -14,7 +14,7 @@
   "seconds": "masekondi",
   "bulkReplaceConfirm": "Kusintha kwakukuluku sikungabwezedwe. Pitirizani?",
   "emptyReplacementConfirm": "Mawu olowa m'malo alibe kanthu, kotero izi zichotsa zonse zofanana. Tsimikizaninso kuti mupitirize.",
-  "tag": "Tag",
+  "tag": "Chizindikiro",
   "parentPageTitle": "Mutu wa tsamba la kholo",
   "selectorPlaceholder": "Chosankha chosavuta (chitsanzo: h2, a[href], img[alt=\"\"])",
   "fullTextPlaceholder": "Mawu ofufuza m'mutu, ma tag, ndi zomwe zili mkati",
@@ -55,6 +55,8 @@
   "actions": "Zochita",
   "viewRevisions": "Onani zosintha zakale",
   "viewPageRevisions": "Onani zosintha za tsamba",
+  "pageHistory": "Mbiri ya tsamba",
+  "pageHistoryOf": "Mbiri ya tsamba: {title}",
   "contentPagination": "Masamba a zomwe zili mkati",
   "replaceSummary": "Tasintha {pageUnit} {pageCount} ndi {replacementUnit} {replacementCount}.",
   "pageUnit": "tsamba",
@@ -151,5 +153,7 @@
   "unpublish": "Chotsani kusindikiza",
   "unpublishedPages": "Masamba {count} achotsedwa kusindikiza.",
   "unpublishing": "Tikuchotsa kusindikiza {done} mwa {count}…",
-  "viewRevisionsOf": "Onani zosintha za {title}"
+  "viewRevisionsOf": "Onani zosintha za {title}",
+  "deleteOneToTrash": "“{title}” lipita ku Zinyalala. Mungathe kulibwezeretsa kuchokera ku Zokonda za Webusayiti, Zomwe zili mkati, Zinyalala kwa masiku 30.",
+  "deleteManyToTrash": "Masamba osankhidwa {count} apita ku Zinyalala. Mungathe kuwabwezeretsa kuchokera ku Zokonda za Webusayiti, Zomwe zili mkati, Zinyalala kwa masiku 30."
 }

@@ -61,5 +61,6 @@
   "thresholds": "Limiti",
   "thresholdsTitle": "Il-limiti huma fissi għalissa.",
   "thresholdsInUse": "Ħajt ta' test għandu aktar minn {perHeading} paragrafi għal kull intestatura; paġna twila għandha {longPage} paragrafi jew aktar; paġna rqiqa għandha inqas minn {thinWords} kliem.",
-  "thresholdsBody": "Se jkunu jistgħu jiġu aġġustati għal kull sit."
+  "thresholdsBody": "Se jkunu jistgħu jiġu aġġustati għal kull sit.",
+  "noWeeks": "L-ebda taqsima ma hija msemmija bħala ġimgħat."
 }

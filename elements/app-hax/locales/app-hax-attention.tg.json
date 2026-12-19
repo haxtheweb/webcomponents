@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Барои як ҳафта пинҳон шуд",
   "dismissed": "Рад шуд",
   "undo": "Баргардонидан",
-  "open": "Кушодан"
+  "open": "Кушодан",
+  "jobSiteDownload": "Боргирии сомона",
+  "jobStepCollect": "Омода кардани сомона",
+  "jobStepZip": "Бойгонӣ кардани сомона",
+  "jobSiteDownloadReady": "{name} омода аст",
+  "jobDownloadIt": "Боргирӣ кунед",
+  "jobSiteDownloadFailed": "Боргирии сомона қатъ шуд",
+  "jobProgress": "{title}: пешрафт",
+  "nothingShownHidden": "Ҳеҷ чиз диққати шуморо талаб намекунад ({count} пинҳон)",
+  "onlyNews": "Ҳеҷ чиз диққати шуморо талаб намекунад. Нав дар «Чӣ нав аст»: {count}"
 }

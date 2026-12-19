@@ -57,5 +57,7 @@
   "noTitledMedia": "Brak wideo lub osadzeń na tych stronach.",
   "titleMissing": "Brak",
   "titleGeneric": "Ogólny",
-  "titleOk": "Wygląda dobrze"
+  "titleOk": "Wygląda dobrze",
+  "filesList": "Lista plików witryny",
+  "inFilesList": "Na liście plików witryny"
 }

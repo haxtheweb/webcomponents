@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "ਲੇਖਕ ਦੀ ਈਮੇਲ",
   "inPlaceFieldAuthorSocialLink": "ਸੋਸ਼ਲ ਲਿੰਕ",
   "inPlaceFieldAuthorSocialLink2": "ਦੂਜਾ ਸੋਸ਼ਲ ਲਿੰਕ",
-  "inPlaceFieldPageTags": "ਪੰਨਾ ਟੈਗ"
+  "inPlaceFieldPageTags": "ਪੰਨਾ ਟੈਗ",
+  "revisionRestoredLatest": "ਬਹਾਲ ਕੀਤਾ। ਹੁਣ ਇਹ ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਹੈ; ਜਿਸਨੂੰ ਇਸਨੇ ਬਦਲਿਆ ਉਹ ਪੰਨੇ ਦੇ ਇਤਿਹਾਸ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।",
+  "pageLocked": "ਪੰਨਾ ਲੌਕ ਕੀਤਾ",
+  "pageUnlocked": "ਪੰਨਾ ਅਨਲੌਕ ਕੀਤਾ",
+  "pagePublished": "ਪੰਨਾ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤਾ",
+  "pageUnpublished": "ਪੰਨਾ ਅਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤਾ",
+  "pageHiddenInMenu": "ਪੰਨਾ ਮੀਨੂ ਤੋਂ ਲੁਕਾਇਆ",
+  "pageShownInMenu": "ਪੰਨਾ ਮੀਨੂ ਵਿੱਚ ਦਿਖਾਇਆ",
+  "pageDetailsSaved": "ਪੰਨੇ ਦੇ ਵੇਰਵੇ ਸੰਭਾਲੇ",
+  "siteDetailsSaved": "ਸਾਈਟ ਦੇ ਵੇਰਵੇ ਸੰਭਾਲੇ",
+  "discardKeptEdits": "ਸੰਪਾਦਨ ਰੱਦ ਕਰੋ",
+  "keepKeptEdits": "ਇਹਨਾਂ ਨੂੰ ਰੱਖੋ",
+  "discardKeptEditsTitle": "ਕੀ ਨਾ ਸੰਭਾਲੇ ਸੰਪਾਦਨ ਰੱਦ ਕਰਨੇ ਹਨ?",
+  "discardKeptEditsMessage": "ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵੱਲੋਂ {title} ਲਈ ਰੱਖੇ ਸੰਪਾਦਨ ਹਟਾ ਦਿੱਤੇ ਜਾਣਗੇ। ਸੰਭਾਲਿਆ ਪੰਨਾ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਰਹੇਗਾ।",
+  "keptEditsDiscarded": "{title} ਦੇ ਨਾ ਸੰਭਾਲੇ ਸੰਪਾਦਨ ਰੱਦ ਕੀਤੇ",
+  "pageNotSaved": "ਇਹ ਪੰਨਾ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ: ਸਰਵਰ ਇਸਨੂੰ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ। ਤੁਹਾਡੇ ਸੰਪਾਦਨ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰੱਖੇ ਗਏ ਹਨ।",
+  "pageNotSavedReason": "ਇਹ ਪੰਨਾ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ: {reason} ਤੁਹਾਡੇ ਸੰਪਾਦਨ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰੱਖੇ ਗਏ ਹਨ।"
 }

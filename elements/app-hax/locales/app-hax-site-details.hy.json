@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Վստա՞հ եք, որ ցանկանում եք {operation} {siteName}-ը?",
   "siteOperationSuccessful": "{siteName}. «{operation}» գործողությունը հաջողվեց!",
-  "siteOperationFailed": "{siteName}. «{operation}» գործողությունը ձախողվեց"
+  "siteOperationFailed": "{siteName}. «{operation}» գործողությունը ձախողվեց",
+  "downloadPreparing": "{siteName}-ը պատրաստվում է ներբեռնման"
 }

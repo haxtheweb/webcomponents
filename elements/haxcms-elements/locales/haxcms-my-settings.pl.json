@@ -11,5 +11,9 @@
   "withdrawDetail": "Każda usługa znów najpierw zapyta: filmy, mapy i inne osadzone treści ponownie zapytają przed załadowaniem.",
   "withdrawAll": "Wycofaj wszystkie wybory",
   "privacyWithdrawn": "Wybory dotyczące prywatności wycofane. Każda usługa zapyta ponownie.",
-  "settingsCleared": "Zapisane ustawienia wyczyszczone. HAX w tej przeglądarce wrócił do stanu początkowego."
+  "settingsCleared": "Zapisane ustawienia wyczyszczone. HAX w tej przeglądarce wrócił do stanu początkowego.",
+  "discardCharacterTitle": "Odrzucić zmiany postaci?",
+  "discardCharacterMessage": "Twoja postać ma niezapisane zmiany. Zamknięcie teraz pozostawi ją bez zmian.",
+  "discardChanges": "Odrzuć zmiany",
+  "keepEditing": "Kontynuuj edycję"
 }

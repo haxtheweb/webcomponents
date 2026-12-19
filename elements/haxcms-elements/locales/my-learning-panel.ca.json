@@ -34,5 +34,6 @@
   "complete": "Completat",
   "editorTools": "Eines de l'editor",
   "showTracked": "Mostra què es registra",
-  "showTrackedDetail": "Marca cada bloc de la pàgina: què compta per al progrés, què envia dades i què no ha declarat ningú. Només ho veuen les persones que poden editar aquest lloc."
+  "showTrackedDetail": "Marca cada bloc de la pàgina: què compta per al progrés, què envia dades i què no ha declarat ningú. Només ho veuen les persones que poden editar aquest lloc.",
+  "savedOnThisDeviceOnly": "Desat només en aquest dispositiu. Ningú més no ho pot veure tret que aquest lloc ho enviï a un magatzem de registres d'aprenentatge."
 }

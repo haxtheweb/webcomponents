@@ -102,5 +102,10 @@
   "saveDescriptions": "I-save ang mga paglalarawan",
   "noDescriptions": "Walang animated GIF o mahabang paglalarawan sa mga pahinang ito.",
   "descMissing": "Kulang",
-  "descSet": "Nakatakda"
+  "descSet": "Nakatakda",
+  "wcag22Title": "Mga pagsusuri ng WCAG 2.2 AA",
+  "wcagChecksHint": "Mga pagsusuri sa mga naka-save na pahina at setting ng site",
+  "wcag22Caption": "Mga success criteria ng WCAG 2.2 AA",
+  "fileMissing": "Nawawala ang file",
+  "fileMissingReason": "Hindi nakita ang file ng larawan sa address na ito. I-upload ito sa Mga File o ayusin ang address sa pahina."
 }

@@ -13,5 +13,7 @@
   "detail": "Tsatanetsatane wa ndandanda ya nthawi",
   "eventOf": "Chochitika {n} mwa {total}",
   "noEvents": "Onjezani mndandanda wa zochitika, chilichonse chili ndi tsiku mu time element ndi mutu.",
-  "bce": "Kristu asanabadwe"
+  "bce": "Kristu asanabadwe",
+  "enlargeImage": "Kulitsani chithunzi",
+  "close": "Tsekani"
 }

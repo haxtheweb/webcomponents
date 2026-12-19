@@ -151,5 +151,11 @@
   "sortName": "Igama",
   "sortNewest": "Okusha kuqala",
   "sortOldest": "Okudala kuqala",
-  "uploading": "Kuyalayishwa…"
+  "uploading": "Kuyalayishwa…",
+  "renameFileTitle": "Qamba kabusha ifayela",
+  "uploadTypesAccepted": "Leli sayithi lamukela: {types}.",
+  "uploadTypesSetting": "Izinhlobo zamafayela ezamukelekayo zisethwa kokuthi Izilungiselelo Zohlelo, Imidiya, Amafomethi amafayela amukelekayo.",
+  "scaleSkippedOne": "Akukho okuguqulwe usayizi: isithombe sesivele singu-{size} noma ngaphansi",
+  "scaleSkippedMany": "Akukho okuguqulwe usayizi: izithombe ezingu-{count} sezivele zingu-{size} noma ngaphansi",
+  "scaleSkippedSome": "{count} sezivele zingu-{size} noma ngaphansi, zishiywe zinjalo"
 }

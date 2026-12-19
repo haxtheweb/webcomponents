@@ -55,6 +55,8 @@
   "actions": "Дзеянні",
   "viewRevisions": "Праглядзець версіі",
   "viewPageRevisions": "Прагледзець рэвізіі старонкі",
+  "pageHistory": "Гісторыя старонкі",
+  "pageHistoryOf": "Гісторыя старонкі: {title}",
   "contentPagination": "Пагінацыя змесціва",
   "replaceSummary": "Абноўлена {pageCount} {pageUnit}, выканана {replacementCount} {replacementUnit}.",
   "pageUnit": "старонка",
@@ -151,5 +153,7 @@
   "unpublish": "Зняць з публікацыі",
   "unpublishedPages": "Знята з публікацыі старонак: {count}.",
   "unpublishing": "Зняцце з публікацыі {done} з {count}…",
-  "viewRevisionsOf": "Праглядзець рэдакцыі {title}"
+  "viewRevisionsOf": "Праглядзець рэдакцыі {title}",
+  "deleteOneToTrash": "«{title}» трапіць у Сметніцу. Вы можаце аднавіць яе на працягу 30 дзён у раздзеле Налады сайта, Змесціва, Сметніца.",
+  "deleteManyToTrash": "Выбраныя старонкі ({count}) трапяць у Сметніцу. Вы можаце аднавіць іх на працягу 30 дзён у раздзеле Налады сайта, Змесціва, Сметніца."
 }

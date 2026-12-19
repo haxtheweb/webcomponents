@@ -1,0 +1,16 @@
+{
+  "map": "Léarscáil",
+  "download": "Íoslódáil comhad léarscáile",
+  "downloadEarth": "Íoslódáil do Google Earth",
+  "noSource": "Níl comhad léarscáile socraithe.",
+  "previewSoon": "Níl an léarscáil idirghníomhach ar fáil anseo fós. Íoslódáil an comhad chun é a oscailt in aip léarscáile.",
+  "loading": "Comhad na léarscáile á léamh…",
+  "unreadable": "Níorbh fhéidir an comhad léarscáile seo a léamh anseo. Íoslódáil é chun é a oscailt in aip léarscáile.",
+  "places": "Áiteanna ar an léarscáil seo",
+  "noPlaces": "Níl aon áiteanna le liostú sa chomhad léarscáile seo.",
+  "point": "Pointe",
+  "path": "Conair",
+  "area": "Limistéar",
+  "earthOnly": "Tá ábhar sa chomhad seo freisin nach féidir ach le Google Earth a thaispeáint, mar thurais, samhlacha 3D nó beochan ama. Íoslódáil é chun gach rud a fheiceáil.",
+  "latLon": "{lat}, {lon}"
+}

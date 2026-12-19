@@ -16,5 +16,8 @@
   "minutesAgo": "vor {n} Min.",
   "scanFailed": "Die Prüfung wurde nicht abgeschlossen.",
   "tryAgain": "Erneut versuchen",
-  "noScreen": "Diese Ansicht ist noch nicht verfügbar."
+  "noScreen": "Diese Ansicht ist noch nicht verfügbar.",
+  "scannedKept": "{pages} Seiten {when} in deinem Browser gescannt. Dieser Bericht wird nicht gespeichert; deine Website-Karte behält ihre Seitenprüfung.",
+  "scannedOneKept": "1 Seite {when} in deinem Browser gescannt. Dieser Bericht wird nicht gespeichert; deine Website-Karte behält ihre Seitenprüfung.",
+  "pageCheckTotals": "Seitenprüfung dieser Seiten, die deine Website-Karte zählt: {fix} zu beheben, {check} zu überprüfen"
 }

@@ -67,5 +67,9 @@
   "rosterCaption": "Studenten: {students} · Opdrachten: {assignments}",
   "gridInstructions": "Met de pijltjestoetsen ga je tussen cijfers, Enter opent de beoordeling",
   "totalScore": "Totaalscore",
-  "lockTotalScore": "Totaalscore vergrendelen"
+  "lockTotalScore": "Totaalscore vergrendelen",
+  "tagPicked": "{tag} opgepakt. Selecteer een rubriekcel, of druk op Enter in het veld, om het toe te voegen.",
+  "tagPlaced": "{tag} toegevoegd aan {cell}.",
+  "tagUnpicked": "{tag} neergelegd.",
+  "tagsHelp": "Sleep een tag naar een rubriekcel, of selecteer de tag en daarna de cel."
 }

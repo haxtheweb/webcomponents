@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Impordi sisu olemasolevast HAXcms-i saidist",
   "haxcmsImportTooltip": "HAXcms-i import",
   "haxcmsImportPrompt": "HAXcms-i saidi URL",
+  "haxcmsZipImportTitle": "HAXcms sait",
+  "haxcmsZipImportDescription": "Impordi HAX-ist alla laaditud sait (.zip koos site.json-iga) uude HAX-saiti koos selle teema, failide ja seadetega",
+  "haxcmsZipImportTooltip": "HAXcms saidi zip-import",
+  "siteZipImportOff": "See server ei võta saidi zip-faile vastu. Selle haldaja saab saidi zip-impordi sisse lülitada.",
   "notionImportDescription": "Impordi Notionist eksporditud git-hoidla",
   "notionImportTooltip": "Notioni import",
   "notionImportPrompt": "Notioni git-hoidla URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Arutelud",
   "importKindQuiz": "Testid",
   "importKindLink": "Lingid",
-  "importKindFiles": "Failid"
+  "importKindFiles": "Failid",
+  "clearSearch": "Tühjenda otsing",
+  "showAllKits": "Näita kõiki komplekte",
+  "archivedSitesHeading": "Arhiveeritud saidid",
+  "homePageTitle": "Avaleht",
+  "homePageContent": "Muuda seda lehte, et alustada oma HAX-saidiga!",
+  "blankSiteDescriptionTheme": "Teema Clean One ja üks tühi avaleht"
 }

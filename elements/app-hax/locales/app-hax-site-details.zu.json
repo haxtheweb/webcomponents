@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Uqinisekile ukuthi ufuna uku-{operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} kuphumelele!",
-  "siteOperationFailed": "{siteName} {operation} kwehlulekile"
+  "siteOperationFailed": "{siteName} {operation} kwehlulekile",
+  "downloadPreparing": "Kulungiswa i-{siteName} ukuze ilandwe"
 }

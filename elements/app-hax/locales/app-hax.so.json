@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Fur astaamaha qarsoon",
   "showTerribleThemes": "Muuji naqshadaha xun",
   "showHiddenTemplates": "Muuji qaababka qarsoon",
+  "cheatCodes": "Koodhadhka khiyaanada (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Fur waxyaabo dheeraad ah oo madadaalo ah. Ama meel kasta ku qor kor kor hoos hoos bidix midig bidix midig B A, xitaa marka raadintu furan tahay.",
+  "cheatCodesUnlocked": "🎮 Koodhadhka khiyaanada waa la furay! Ka eeg raadinta iyo amarrada barnaamijyo cusub.",
+  "failedToUnlockCheatCodes": "🎮 Furitaanka koodhadhka khiyaanada wuu guuldareystay",
   "goToSite": "U gudub goobta",
   "systemSettings": "Dejimaha Nidaamka",
   "gettingStartedTour": "Socdaalka bilowga",
@@ -174,5 +178,15 @@
   "you": "Adiga",
   "yours": "Ururkaaga",
   "pluginsPanel": "Kaabayaal",
-  "suppliersPanel": "Alaab-qeybiyeyaal"
+  "suppliersPanel": "Alaab-qeybiyeyaal",
+  "gogglesSuggestTemplate": "Bulshada: Soo jeedi qaab",
+  "gogglesSuggestTemplateAbout": "Xiro muraayadaha adigoo isticmaalaya Calan, guji qaybta aad jeclaan lahayd inaad dib u isticmaasho oo sheeg waxa ay u tahay. Gudbinta waxay furaysaa arrin GitHub ah oo leh HTML-keeda iyo sawir shaashadeed, si ay u noqoto qaab qof kastaa gelin karo.",
+  "activeTheme": "Firfircoon",
+  "selectedTheme": "La doortay",
+  "activeAndSelected": "Hadda firfircoon oo la doortay",
+  "activeNow": "Hadda firfircoon",
+  "selectedOnSave": "La doortay, wuxuu dhaqan galayaa marka aad keydiso",
+  "nothingAtAddressBefore": "Ma jirto goob ama bog ku yaal",
+  "nothingAtAddressAfter": ". Waxaa laga yaabaa in si khaldan loo qoray, ama goobta waa la kaydiyay. Goobahaagu waa hoos.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

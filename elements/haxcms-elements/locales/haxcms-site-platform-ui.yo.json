@@ -60,5 +60,6 @@
   "changed": "ó ti yí padà",
   "featureOff": "{label} wà ní pípa",
   "featureOn": "{label} wà ní títàn",
-  "featuresOnCount": "{on} nínú {total} wà ní títàn"
+  "featuresOnCount": "{on} nínú {total} wà ní títàn",
+  "cancel": "Fagilé"
 }

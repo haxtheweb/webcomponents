@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Nonaktifkan ini jika pengguna harus selalu melihat keluaran server terbaru dengan segera.",
   "forceBrowserUpgrade": "Paksa pembaruan peramban",
   "forceBrowserUpgradeDescription": "Wajibkan peramban evergreen sebelum memuat pengalaman situs.",
+  "pageCache": "Cache halaman untuk pengunjung",
+  "pageCacheDescription": "Sajikan pemuatan halaman pengunjung dari salinan tersimpan setiap halaman. Matikan untuk situs yang halamannya harus dirender baru di setiap kunjungan.",
   "unableToLoadSiteDetails": "Tidak dapat memuat detail situs.",
   "noSiteDetails": "Tidak ada detail situs yang tersedia.",
   "save": "Simpan",

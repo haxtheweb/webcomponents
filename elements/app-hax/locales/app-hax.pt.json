@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Desbloquear recursos ocultos",
   "showTerribleThemes": "Mostrar temas terríveis",
   "showHiddenTemplates": "Mostrar modelos ocultos",
+  "cheatCodes": "Códigos secretos (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Desbloqueie extras divertidos. Ou digite cima cima baixo baixo esquerda direita esquerda direita B A em qualquer lugar, mesmo com a pesquisa aberta.",
+  "cheatCodesUnlocked": "🎮 Códigos secretos desbloqueados! Veja em pesquisa e comandos os novos programas.",
+  "failedToUnlockCheatCodes": "🎮 Falha ao desbloquear os códigos secretos",
   "goToSite": "Ir para o site",
   "systemSettings": "Configurações do sistema",
   "gettingStartedTour": "Tour de introdução",
@@ -174,5 +178,15 @@
   "you": "Você",
   "yours": "Sua organização",
   "pluginsPanel": "Plugins",
-  "suppliersPanel": "Fornecedores"
+  "suppliersPanel": "Fornecedores",
+  "gogglesSuggestTemplate": "Comunidade: sugerir um modelo",
+  "gogglesSuggestTemplateAbout": "Coloque os óculos com Sinalizar, clique na parte que você gostaria de reutilizar e diga para que serve. Enviar abre uma issue no GitHub com o HTML dela e uma captura de tela, para que possa virar um modelo que qualquer pessoa pode inserir.",
+  "activeTheme": "Ativo",
+  "selectedTheme": "Selecionado",
+  "activeAndSelected": "Ativo agora e selecionado",
+  "activeNow": "Ativo agora",
+  "selectedOnSave": "Selecionado, aplica-se ao salvar",
+  "nothingAtAddressBefore": "Não há site nem página em",
+  "nothingAtAddressAfter": ". Pode ter sido digitado errado, ou o site pode estar arquivado. Seus sites estão abaixo.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

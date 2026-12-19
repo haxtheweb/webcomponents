@@ -1,0 +1,16 @@
+{
+  "map": "Kaartaa",
+  "download": "Faayilii kaartaa buusi",
+  "downloadEarth": "Google Earth'f buusi",
+  "noSource": "Faayiliin kaartaa hin qindoofne.",
+  "previewSoon": "Kaartaan walqunnamtii as keessatti ammallee hin jiru. App kaartaa keessatti banuuf faayilicha buusi.",
+  "loading": "Faayilii kaartaa dubbisaa jira…",
+  "unreadable": "Faayiliin kaartaa kun as keessatti dubbifamuu hin dandeenye. App kaartaa keessatti banuuf buusi.",
+  "places": "Bakkeewwan kaartaa kana irra jiran",
+  "noPlaces": "Faayiliin kaartaa kun bakkeewwan tarreeffaman hin qabu.",
+  "point": "Tuqaa",
+  "path": "Daandii",
+  "area": "Naannoo",
+  "earthOnly": "Faayiliin kun qabiyyee Google Earth qofti agarsiisuu danda'u, kan akka imala, moodeelota 3D ykn sochii yeroo qaba. Hunda arguuf buusi.",
+  "latLon": "{lat}, {lon}"
+}

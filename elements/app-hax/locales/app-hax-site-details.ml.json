@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName} {operationName}?",
   "siteOperationConfirmMessage": "{siteName} {operation} എന്ന് ഉറപ്പാണോ?",
   "siteOperationSuccessful": "{siteName} {operation} വിജയിച്ചു!",
-  "siteOperationFailed": "{siteName} {operation} പരാജയപ്പെട്ടു"
+  "siteOperationFailed": "{siteName} {operation} പരാജയപ്പെട്ടു",
+  "downloadPreparing": "{siteName} ഡൗൺലോഡിനായി തയ്യാറാക്കുന്നു"
 }

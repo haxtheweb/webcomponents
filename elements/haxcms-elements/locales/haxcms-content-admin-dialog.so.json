@@ -55,6 +55,8 @@
   "actions": "Ficillo",
   "viewRevisions": "Eeg dib-u-eegisyada",
   "viewPageRevisions": "Eeg dib-u-eegisyada bogga",
+  "pageHistory": "Taariikhda bogga",
+  "pageHistoryOf": "Taariikhda bogga: {title}",
   "contentPagination": "Bog-u-kala-qaybinta waxyaabaha",
   "replaceSummary": "Waa la cusboonaysiiyay {pageCount} {pageUnit} iyadoo {replacementCount} {replacementUnit}.",
   "pageUnit": "bog",
@@ -151,5 +153,7 @@
   "unpublish": "Ka noqo daabacaadda",
   "unpublishedPages": "{count} bog ayaa laga noqday daabacaaddooda.",
   "unpublishing": "Waa laga noqonayaa daabacaadda {done} ka mid ah {count}…",
-  "viewRevisionsOf": "Eeg dib-u-eegisyada {title}"
+  "viewRevisionsOf": "Eeg dib-u-eegisyada {title}",
+  "deleteOneToTrash": "“{title}” wuxuu aadayaa Qashinka. Waxaad ka soo celin kartaa Dejinta Goobta, Nuxurka, Qashinka muddo 30 maalmood ah.",
+  "deleteManyToTrash": "{count} bog oo la doortay waxay aadayaan Qashinka. Waxaad ka soo celin kartaa Dejinta Goobta, Nuxurka, Qashinka muddo 30 maalmood ah."
 }

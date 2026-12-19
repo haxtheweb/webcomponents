@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titre manquant",
   "closeLecturePlayer": "Fermer le lecteur de cours",
-  "openLecturePlayer": "Ouvrir le lecteur de cours"
+  "openLecturePlayer": "Ouvrir le lecteur de cours",
+  "smallVideoSize": "Petite taille de vidéo",
+  "normalVideoSize": "Taille de vidéo normale",
+  "largeVideoSize": "Grande taille de vidéo",
+  "previousSlide": "Diapositive précédente",
+  "nextSlide": "Diapositive suivante"
 }

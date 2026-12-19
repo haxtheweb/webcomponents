@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Impurtà cuntenutu da un situ HAXcms esistente",
   "haxcmsImportTooltip": "Impurtazione HAXcms",
   "haxcmsImportPrompt": "URL di u situ HAXcms",
+  "haxcmsZipImportTitle": "Situ HAXcms",
+  "haxcmsZipImportDescription": "Impurtà un situ scaricatu da HAX (un .zip cù site.json) in un novu situ HAX, cù u so tema, i so schedarii è i so parametri",
+  "haxcmsZipImportTooltip": "Impurtazione di zip di situ HAXcms",
+  "siteZipImportOff": "Stu servitore ùn accetta micca zip di siti. U so operatore pò attivà l'impurtazione di zip di siti.",
   "notionImportDescription": "Impurtà un dipositu git espurtatu da Notion",
   "notionImportTooltip": "Impurtazione Notion",
   "notionImportPrompt": "URL di u dipositu git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Discussioni",
   "importKindQuiz": "Quiz",
   "importKindLink": "Liami",
-  "importKindFiles": "Schedarii"
+  "importKindFiles": "Schedarii",
+  "clearSearch": "Sguassà a ricerca",
+  "showAllKits": "Mustrà tutti i Kit",
+  "archivedSitesHeading": "Siti archiviati",
+  "homePageTitle": "Accolta",
+  "homePageContent": "Mudificate sta pagina per principià u vostru situ HAX!",
+  "blankSiteDescriptionTheme": "U tema Clean One è una pagina d'accolta biota"
 }

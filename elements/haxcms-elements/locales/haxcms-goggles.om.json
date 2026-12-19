@@ -1,5 +1,5 @@
 {
-  "lensXray": "X-ray",
+  "lensXray": "Raajii",
   "lensVoice": "Sagalee",
   "voiceOnSay": "Sagaleen banameera. Ajaja tokko jedhi, ykn sarara keessaa tokko tuqi.",
   "voiceOffSay": "Sagaleen cufameera.",
@@ -94,7 +94,7 @@
   "placedInside": "keessatti kaa'ame",
   "madeIn": "Keessatti hojjetame",
   "builtOn": "Irratti ijaarame",
-  "markup": "Markup",
+  "markup": "Maarkaappii",
   "propertiesNow": "Amaloota amma jiran ({count})",
   "slots": "Bakkeewwan",
   "inTheEditor": "Gulaalaa HAX keessatti",
@@ -213,5 +213,8 @@
   "downloadReplay": "Irra deebii buusi",
   "swappedCount": "Faayiloota dhuunfaa bakka buusotaan jijjiiraman: {count}",
   "pathLabel": "Karaa",
-  "githubAccount": "Gabaasni gara GitHub deema; herrega GitHub si barbaachisa."
+  "githubAccount": "Gabaasni gara GitHub deema; herrega GitHub si barbaachisa.",
+  "suggestTemplate": "Tempileetii godhi",
+  "whatTemplateFor": "Maaliif oola, yoomis namni itti fayyadama?",
+  "templateMarkupNote": "Issue'n HTML kutaa kanaa ni baata, akka tempileetii namni kamiyyuu galchuu danda'u ta'uuf. Waan dhuunfaa kamiyyuu hin galchin."
 }

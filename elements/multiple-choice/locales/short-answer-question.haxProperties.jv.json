@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Wiwiti kanthi diciutake",
         "description": "Yen bisa diciutake, diwiwiti minangka baris tertutup sing mung nuduhake pitakonan lan statuse."
+      },
+      {
+        "property": "collapsed",
+        "title": "Miwiti kanthi ditutup",
+        "description": "Yèn bisa ditutup, miwiti minangka baris sing ditutup sing mung nuduhaké pitakon lan statusé."
       }
     ]
   }

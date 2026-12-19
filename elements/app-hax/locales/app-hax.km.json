@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "ដោះសោមុខងារលាក់",
   "showTerribleThemes": "បង្ហាញរចនាប័ទ្មអាក្រក់",
   "showHiddenTemplates": "បង្ហាញគំរូដែលលាក់",
+  "cheatCodes": "កូដបោក (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "ដោះសោមុខងារបន្ថែមកំប្លែង។ ឬវាយ ឡើង ឡើង ចុះ ចុះ ឆ្វេង ស្ដាំ ឆ្វេង ស្ដាំ B A នៅកន្លែងណាក៏បាន សូម្បីតែពេលបើកការស្វែងរក។",
+  "cheatCodesUnlocked": "🎮 បានដោះសោកូដបោក! មើលការស្វែងរក និងពាក្យបញ្ជា សម្រាប់កម្មវិធីថ្មីៗ។",
+  "failedToUnlockCheatCodes": "🎮 មិនអាចដោះសោកូដបោកបានទេ",
   "goToSite": "ទៅកាន់គេហទំព័រ",
   "systemSettings": "ការកំណត់ប្រព័ន្ធ",
   "gettingStartedTour": "ដំណើរណែនាំការចាប់ផ្តើម",
@@ -174,5 +178,15 @@
   "you": "អ្នក",
   "yours": "ស្ថាប័នរបស់អ្នក",
   "pluginsPanel": "កម្មវិធីជំនួយ",
-  "suppliersPanel": "អ្នកផ្គត់ផ្គង់"
+  "suppliersPanel": "អ្នកផ្គត់ផ្គង់",
+  "gogglesSuggestTemplate": "សហគមន៍៖ ស្នើគំរូមួយ",
+  "gogglesSuggestTemplateAbout": "ពាក់វ៉ែនតាជាមួយ ដាក់ទង់ ចុចលើផ្នែកដែលអ្នកចង់ប្រើឡើងវិញ ហើយប្រាប់ថាវាសម្រាប់អ្វី។ ការដាក់ស្នើនឹងបើក issue មួយនៅ GitHub ជាមួយ HTML និងរូបថតអេក្រង់របស់វា ដើម្បីឲ្យវាក្លាយជាគំរូដែលអ្នកណាក៏អាចបញ្ចូលបាន។",
+  "activeTheme": "សកម្ម",
+  "selectedTheme": "បានជ្រើស",
+  "activeAndSelected": "សកម្មឥឡូវ និងបានជ្រើស",
+  "activeNow": "សកម្មឥឡូវ",
+  "selectedOnSave": "បានជ្រើស អនុវត្តនៅពេលអ្នករក្សាទុក",
+  "nothingAtAddressBefore": "គ្មានគេហទំព័រ ឬទំព័រណានៅ",
+  "nothingAtAddressAfter": "។ វាអាចវាយខុស ឬគេហទំព័រអាចត្រូវបានទុកក្នុងបណ្ណសារ។ គេហទំព័ររបស់អ្នកនៅខាងក្រោម។",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -107,6 +107,8 @@
   "lockedPage": "{title} kilitlendi",
   "markedPage": "{title} kaydedildiğinde silinecek",
   "markedPages": "{count} sayfa kaydedildiğinde silinecek",
+  "markedPageKeepsSubpage": "{title} kaydedildiğinde silinecek. Alt sayfası kalır ve bir seviye yukarı taşınır",
+  "markedPageKeepsSubpages": "{title} kaydedildiğinde silinecek. {count} alt sayfası kalır ve bir seviye yukarı taşınır",
   "moveCancelled": "Taşıma iptal edildi",
   "movePage": "{title} sayfasını taşı",
   "movedDown": "{title} aşağı taşındı",

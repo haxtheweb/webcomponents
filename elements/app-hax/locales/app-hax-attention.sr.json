@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Сакривено на недељу дана",
   "dismissed": "Одбачено",
   "undo": "Опозови",
-  "open": "Отвори"
+  "open": "Отвори",
+  "jobSiteDownload": "Преузимање сајта",
+  "jobStepCollect": "Припрема сајта",
+  "jobStepZip": "Паковање сајта у zip",
+  "jobSiteDownloadReady": "{name} је спреман",
+  "jobDownloadIt": "Преузми",
+  "jobSiteDownloadFailed": "Преузимање сајта је прекинуто",
+  "jobProgress": "{title}: напредак",
+  "nothingShownHidden": "Ништа не захтева вашу пажњу ({count} скривено)",
+  "onlyNews": "Ништа не захтева вашу пажњу. Ново у Новостима: {count}"
 }

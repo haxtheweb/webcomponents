@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "{siteName}ን {operation} እንደሚፈልጉ እርግጠኛ ነዎት?",
   "siteOperationSuccessful": "የ{siteName} {operation} ተሳክቷል!",
-  "siteOperationFailed": "የ{siteName} {operation} አልተሳካም"
+  "siteOperationFailed": "የ{siteName} {operation} አልተሳካም",
+  "downloadPreparing": "{siteName} ለማውረድ በመዘጋጀት ላይ"
 }

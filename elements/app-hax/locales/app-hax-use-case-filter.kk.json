@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Бар HAXcms сайтынан мазмұн импорттау",
   "haxcmsImportTooltip": "HAXcms импорты",
   "haxcmsImportPrompt": "HAXcms сайтының URL-і",
+  "haxcmsZipImportTitle": "HAXcms сайты",
+  "haxcmsZipImportDescription": "HAX-тан жүктеп алынған сайтты (site.json бар .zip) тақырыбымен, файлдарымен және параметрлерімен бірге жаңа HAX сайтына импорттау",
+  "haxcmsZipImportTooltip": "HAXcms сайтының zip импорты",
+  "siteZipImportOff": "Бұл сервер сайт zip файлдарын қабылдамайды. Оның операторы сайт zip импортын қоса алады.",
   "notionImportDescription": "Notion-нан экспортталған git репозиторийін импорттау",
   "notionImportTooltip": "Notion импорты",
   "notionImportPrompt": "Notion git репозиторийінің URL-і",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Талқылаулар",
   "importKindQuiz": "Тесттер",
   "importKindLink": "Сілтемелер",
-  "importKindFiles": "Файлдар"
+  "importKindFiles": "Файлдар",
+  "clearSearch": "Іздеуді тазалау",
+  "showAllKits": "Барлық жинақты көрсету",
+  "archivedSitesHeading": "Мұрағатталған сайттар",
+  "homePageTitle": "Басты бет",
+  "homePageContent": "HAX сайтыңызды бастау үшін осы бетті өңдеңіз!",
+  "blankSiteDescriptionTheme": "Clean One тақырыбы және бір бос Басты бет"
 }

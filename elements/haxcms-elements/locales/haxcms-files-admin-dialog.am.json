@@ -151,5 +151,11 @@
   "sortName": "ስም",
   "sortNewest": "አዲሱ መጀመሪያ",
   "sortOldest": "አሮጌው መጀመሪያ",
-  "uploading": "በመስቀል ላይ…"
+  "uploading": "በመስቀል ላይ…",
+  "renameFileTitle": "ፋይሉን እንደገና ሰይም",
+  "uploadTypesAccepted": "ይህ ድረ ገጽ የሚቀበለው፦ {types}።",
+  "uploadTypesSetting": "ተቀባይነት ያላቸው የፋይል አይነቶች በስርዓት ቅንብሮች፣ ሚዲያ፣ ተቀባይነት ያላቸው የፋይል ቅርጸቶች ውስጥ ይዘጋጃሉ።",
+  "scaleSkippedOne": "ምንም አልተመጠነም፦ ምስሉ አስቀድሞ {size} ወይም ከዚያ ያነሰ ነው",
+  "scaleSkippedMany": "ምንም አልተመጠነም፦ {count} ምስሎች አስቀድመው {size} ወይም ከዚያ ያነሱ ናቸው",
+  "scaleSkippedSome": "{count} አስቀድመው {size} ወይም ከዚያ ያነሱ፣ እንደነበሩ ተትተዋል"
 }

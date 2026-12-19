@@ -34,5 +34,6 @@
   "complete": "Osatuta",
   "editorTools": "Editorearen tresnak",
   "showTracked": "Erakutsi zer jarraitzen den",
-  "showTrackedDetail": "Orriko bloke guztiak markatzen ditu: zer zenbatzen den aurrerapenean, zerk bidaltzen dituen datuak eta zer ez duen inork adierazi. Gune hau edita dezaketenek bakarrik ikusten dute."
+  "showTrackedDetail": "Orriko bloke guztiak markatzen ditu: zer zenbatzen den aurrerapenean, zerk bidaltzen dituen datuak eta zer ez duen inork adierazi. Gune hau edita dezaketenek bakarrik ikusten dute.",
+  "savedOnThisDeviceOnly": "Gailu honetan bakarrik gordeta. Inork ezin du ikusi, gune honek ikaskuntza-erregistroen biltegi batera bidaltzen ez badu behintzat."
 }

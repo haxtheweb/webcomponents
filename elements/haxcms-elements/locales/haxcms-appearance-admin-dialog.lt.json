@@ -27,5 +27,10 @@
   "themePreview": "Temos peržiūra",
   "save": "Išsaugoti",
   "accentNone": "Nėra",
-  "changed": "pakeista"
+  "changed": "pakeista",
+  "themeSettings": "{name} nustatymai",
+  "themeSettingsUnnamed": "Temos nustatymai",
+  "themeSettingsDescription": "Šios temos siūlomos parinktys. Kiekviena tema išlaiko savo, todėl pakeitus temą ir grįžus jos išlieka.",
+  "themeSettingsNotSaved": "Temos nustatymai neišsaugoti: {message}",
+  "paletteColorsDescription": "Spalvos, kurias naudoja visa tema"
 }

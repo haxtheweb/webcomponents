@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Greamaigh JSON bailí anseo",
   "loadingFilePleaseWait": "Comhad á luchtú, fan le do thoil...",
   "fileSystem": "Córas comhad",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Críochphointe URL (JSON)",
   "jsonDataBlob": "Bloba sonraí JSON",
   "additionalCriteriaFeedback": "Aiseolas breise ar {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "Mic léinn: {students} · Tascanna: {assignments}",
   "gridInstructions": "Bogann na heochracha saigheada idir na gráid, osclaíonn Enter an grádú",
   "totalScore": "Scór iomlán",
-  "lockTotalScore": "Cuir glas ar an scór iomlán"
+  "lockTotalScore": "Cuir glas ar an scór iomlán",
+  "tagPicked": "{tag} roghnaithe. Roghnaigh cill rúibric, nó brúigh Enter ina réimse, chun é a chur leis.",
+  "tagPlaced": "Cuireadh {tag} le {cell}.",
+  "tagUnpicked": "Leagadh {tag} síos.",
+  "tagsHelp": "Tarraing clib ar chill rúibric, nó roghnaigh an chlib agus ansin an chill."
 }

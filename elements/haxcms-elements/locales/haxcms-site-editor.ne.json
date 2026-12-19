@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "लेखकको इमेल",
   "inPlaceFieldAuthorSocialLink": "सामाजिक लिंक",
   "inPlaceFieldAuthorSocialLink2": "दोस्रो सामाजिक लिंक",
-  "inPlaceFieldPageTags": "पृष्ठ ट्यागहरू"
+  "inPlaceFieldPageTags": "पृष्ठ ट्यागहरू",
+  "revisionRestoredLatest": "पुनर्स्थापना गरियो। अब यो नवीनतम संस्करण हो; यसले प्रतिस्थापन गरेको संस्करण पृष्ठ इतिहासमा रहन्छ।",
+  "pageLocked": "पृष्ठ लक गरियो",
+  "pageUnlocked": "पृष्ठ अनलक गरियो",
+  "pagePublished": "पृष्ठ प्रकाशित गरियो",
+  "pageUnpublished": "पृष्ठ अप्रकाशित गरियो",
+  "pageHiddenInMenu": "पृष्ठ मेनुबाट लुकाइयो",
+  "pageShownInMenu": "पृष्ठ मेनुमा देखाइयो",
+  "pageDetailsSaved": "पृष्ठ विवरण सुरक्षित गरियो",
+  "siteDetailsSaved": "साइट विवरण सुरक्षित गरियो",
+  "discardKeptEdits": "सम्पादनहरू खारेज गर्नुहोस्",
+  "keepKeptEdits": "राख्नुहोस्",
+  "discardKeptEditsTitle": "सुरक्षित नगरिएका सम्पादनहरू खारेज गर्ने?",
+  "discardKeptEditsMessage": "यो ब्राउजरले {title} का लागि राखेका सम्पादनहरू हटाइनेछन्। सुरक्षित पृष्ठ जस्ताको तस्तै रहन्छ।",
+  "keptEditsDiscarded": "{title} का सुरक्षित नगरिएका सम्पादनहरू खारेज गरियो",
+  "pageNotSaved": "यो पृष्ठ सुरक्षित भएन: सर्भरले सुरक्षित गर्न सकेन। तपाईंका सम्पादनहरू यो ब्राउजरमा राखिएका छन्।",
+  "pageNotSavedReason": "यो पृष्ठ सुरक्षित भएन: {reason} तपाईंका सम्पादनहरू यो ब्राउजरमा राखिएका छन्।"
 }

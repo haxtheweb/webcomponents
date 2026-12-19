@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Lowetsani zinthu kuchokera ku webusayiti ya HAXcms yomwe ilipo",
   "haxcmsImportTooltip": "Kulowetsa HAXcms",
   "haxcmsImportPrompt": "URL ya webusayiti ya HAXcms",
+  "haxcmsZipImportTitle": "Webusayiti ya HAXcms",
+  "haxcmsZipImportDescription": "Lowetsani webusayiti yotsitsidwa kuchokera ku HAX (.zip yokhala ndi site.json) mu webusayiti yatsopano ya HAX, pamodzi ndi maonekedwe ake, mafayilo ndi zokonda",
+  "haxcmsZipImportTooltip": "Kulowetsa zip ya webusayiti ya HAXcms",
+  "siteZipImportOff": "Seva iyi sivomereza ma zip a webusayiti. Woyiyendetsa angayatse kulowetsa ma zip a webusayiti.",
   "notionImportDescription": "Lowetsani repo ya git yotumizidwa kuchokera ku Notion",
   "notionImportTooltip": "Kulowetsa Notion",
   "notionImportPrompt": "URL ya repo ya git ya Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Zokambirana",
   "importKindQuiz": "Mafunso",
   "importKindLink": "Maulalo",
-  "importKindFiles": "Mafayilo"
+  "importKindFiles": "Mafayilo",
+  "clearSearch": "Chotsani kusaka",
+  "showAllKits": "Onetsani ma Kit onse",
+  "archivedSitesHeading": "Mawebusayiti osungidwa",
+  "homePageTitle": "Tsamba loyamba",
+  "homePageContent": "Sinthani tsamba ili kuti muyambe webusayiti yanu ya HAX!",
+  "blankSiteDescriptionTheme": "Maonekedwe a Clean One ndi tsamba loyamba limodzi lopanda kanthu"
 }

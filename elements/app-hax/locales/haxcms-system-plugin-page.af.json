@@ -25,6 +25,7 @@
   "showing": "{from}–{to} van {total}",
   "perPage": "Per bladsy",
   "selectRow": "Kies ry {n}",
+  "rowNumber": "ry {n}",
   "selectAll": "Kies alles op hierdie bladsy",
   "selectedCount": "{n} gekies",
   "format": "Formaat",

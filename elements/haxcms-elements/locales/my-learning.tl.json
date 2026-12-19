@@ -145,5 +145,6 @@
   "zoom": "Mag-zoom",
   "zoomFit": "Ipagkasya ang buong mapa",
   "zoomIn": "Mag-zoom in",
-  "zoomOut": "Mag-zoom out"
+  "zoomOut": "Mag-zoom out",
+  "savedOnThisDeviceOnly": "Naka-save sa device na ito lang. Walang ibang makakakita nito maliban kung ipadala ito ng site na ito sa isang learning record store."
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "વપરાશકર્તા ઉમેરી રહ્યા છીએ...",
   "grantAccessTo": "આને ઍક્સેસ આપો:",
   "networkErrorTryAgain": "નેટવર્ક ભૂલ આવી. કૃપા કરીને ફરી પ્રયાસ કરો.",
-  "characterWillAppear": "તમે વપરાશકર્તા નામ દાખલ કરશો ત્યારે પાત્ર દેખાશે"
+  "characterWillAppear": "તમે વપરાશકર્તા નામ દાખલ કરશો ત્યારે પાત્ર દેખાશે",
+  "enterAUsername": "ઉમેરવાની વ્યક્તિનું યુઝરનેમ દાખલ કરો.",
+  "whoHasAccess": "કોની પાસે ઍક્સેસ છે",
+  "siteOwner": "{name} (માલિક)",
+  "onlyOwnerHasAccess": "અત્યાર સુધી ફક્ત માલિક પાસે ઍક્સેસ છે.",
+  "loadingWhoHasAccess": "કોની પાસે ઍક્સેસ છે તે લોડ થઈ રહ્યું છે..."
 }

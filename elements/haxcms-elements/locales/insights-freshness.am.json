@@ -80,8 +80,12 @@
   "historyFailedOne": "የ1 ገጽ ታሪክ ሊነበብ አልቻለም።",
   "viewRevisions": "ክለሳዎችን አሳይ",
   "viewRevisionsOf": "የ{title} ክለሳዎችን አሳይ",
+  "pageHistory": "የገጽ ታሪክ",
+  "pageHistoryOf": "የገጽ ታሪክ፦ {title}",
   "morePages": "+{n} ተጨማሪ",
   "remindersTitle": "አስታዋሾች",
   "remindersText": "በ{days} ቀናት ውስጥ ላልተነኩ ገጾች አስታዋሾች።",
-  "remindersTextYear": "በአንድ ዓመት ውስጥ ላልተነኩ ገጾች አስታዋሾች።"
+  "remindersTextYear": "በአንድ ዓመት ውስጥ ላልተነኩ ገጾች አስታዋሾች።",
+  "timelineDatesHint": "እያንዳንዱ ገጽ ከተሰራበትና ለመጨረሻ ጊዜ ከተለወጠበት ጊዜ",
+  "noDatedChanges": "እስካሁን ቀን ያላቸው ለውጦች የሉም"
 }

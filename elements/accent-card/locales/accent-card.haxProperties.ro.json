@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Aliniere imagine",
         "description": "Alinierea orizontală a imaginii",
         "options": {
           "left": "stânga",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Aliniere verticală imagine",
         "description": "Alinierea verticală a imaginii",
         "options": {
           "top": "sus",

@@ -27,5 +27,10 @@
   "themePreview": "Previsualització del tema",
   "save": "Desa",
   "accentNone": "Cap",
-  "changed": "canviat"
+  "changed": "canviat",
+  "themeSettings": "Configuració de {name}",
+  "themeSettingsUnnamed": "Configuració del tema",
+  "themeSettingsDescription": "Opcions que ofereix aquest tema. Cada tema guarda les seves, de manera que canviar de tema i tornar-hi les conserva.",
+  "themeSettingsNotSaved": "No s'ha desat la configuració del tema: {message}",
+  "paletteColorsDescription": "Els colors que fa servir tot el tema"
 }

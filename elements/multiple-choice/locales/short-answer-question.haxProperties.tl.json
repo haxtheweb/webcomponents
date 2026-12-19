@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Magsimulang nakatiklop",
         "description": "Kapag natitiklop, magsimula bilang saradong hilera na nagpapakita lamang ng tanong at ng katayuan nito."
+      },
+      {
+        "property": "collapsed",
+        "title": "Magsimulang naka-collapse",
+        "description": "Kapag collapsible, magsimula bilang saradong hanay na nagpapakita lang ng tanong at status nito."
       }
     ]
   }

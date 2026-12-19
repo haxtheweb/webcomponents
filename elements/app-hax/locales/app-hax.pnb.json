@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "لُکیاں فیچراں کھولو",
   "showTerribleThemes": "بھیڑیاں تھیماں وکھاؤ",
   "showHiddenTemplates": "لُکے ٹیمپلیٹ وکھاؤ",
+  "cheatCodes": "چیٹ کوڈ (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "مزے دار وادھو چیزاں کھولو۔ یا کتے وی اُتے اُتے تھلے تھلے کھبے سجے کھبے سجے B A ٹائپ کرو، تلاش کھلی ہووے تاں وی۔",
+  "cheatCodesUnlocked": "🎮 چیٹ کوڈ کھل گئے! نویں پروگراماں لئی تلاش تے کمانڈاں ویکھو۔",
+  "failedToUnlockCheatCodes": "🎮 چیٹ کوڈ نہیں کھل سکے",
   "goToSite": "سائٹ تے جاؤ",
   "systemSettings": "سسٹم ترتیباں",
   "gettingStartedTour": "شروع کرن دا ٹور",
@@ -174,5 +178,15 @@
   "you": "تسیں",
   "yours": "تہاڈا ادارہ",
   "pluginsPanel": "پلگ ان",
-  "suppliersPanel": "سپلائر"
+  "suppliersPanel": "سپلائر",
+  "gogglesSuggestTemplate": "برادری: ٹیمپلیٹ دی صلاح دیو",
+  "gogglesSuggestTemplateAbout": "جھنڈا والیاں عینکاں لاؤ، جیہڑا حصہ دوبارہ ورتنا چاہندے او اوہدے اُتے کلک کرو تے دسو کہ ایہہ کس لئی اے۔ جمع کرواؤ نال اوہدے HTML تے سکرین شاٹ سمیت GitHub issue کھلدا اے، تاں جو ایہہ اجیہا ٹیمپلیٹ بݨ سکے جو ہر کوئی پا سکے۔",
+  "activeTheme": "چالو",
+  "selectedTheme": "چُݨیا ہویا",
+  "activeAndSelected": "ہُݨ چالو تے چُݨیا ہویا",
+  "activeNow": "ہُݨ چالو",
+  "selectedOnSave": "چُݨیا ہویا، محفوظ کرن تے لاگو ہووے گا",
+  "nothingAtAddressBefore": "کوئی سائٹ یا صفحہ موجود نہیں ایس پتے اُتے",
+  "nothingAtAddressAfter": ". ہو سکدا اے غلط ٹائپ ہویا ہووے، یا سائٹ آرکائیو ہووے۔ تہاڈیاں سائٹاں تھلے نیں۔",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

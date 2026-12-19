@@ -62,5 +62,6 @@
   "noPages": "Neboli naskenované žiadne stránky.",
   "comingSoon": "Už čoskoro",
   "trendsTitle": "Trendy",
-  "trendsBody": "Slová a stránky v čase a čo sa zmenilo od posledného skenovania."
+  "trendsBody": "Slová a stránky v čase a čo sa zmenilo od posledného skenovania.",
+  "byTopPageHint": "Stránky na najvyššej úrovni osnovy so všetkým pod nimi"
 }

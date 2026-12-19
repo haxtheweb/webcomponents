@@ -35,6 +35,8 @@
   "morePages": "+{count} dabalataa",
   "onePageHome": "Fuula Mana duwwaa tokko, qabiyyee keetiif qophaa'e",
   "pagesCount": "Fuulota {count}",
+  "blocksCount": "bulookii {count}",
+  "blockCount": "bulookii 1",
   "pagesLabel": "Fuulota jalqabaa",
   "palettes": "Paaleetii halluu {count}",
   "previewTheme": "Bifa kana dursii ilaali",

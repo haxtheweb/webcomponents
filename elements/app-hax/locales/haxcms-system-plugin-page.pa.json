@@ -25,6 +25,7 @@
   "showing": "{total} ਵਿੱਚੋਂ {from}–{to}",
   "perPage": "ਪ੍ਰਤੀ ਪੰਨਾ",
   "selectRow": "ਕਤਾਰ {n} ਚੁਣੋ",
+  "rowNumber": "ਕਤਾਰ {n}",
   "selectAll": "ਇਸ ਪੰਨੇ 'ਤੇ ਸਭ ਚੁਣੋ",
   "selectedCount": "{n} ਚੁਣੇ",
   "format": "ਫਾਰਮੈਟ",

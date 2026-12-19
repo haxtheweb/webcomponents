@@ -11,5 +11,9 @@
   "withdrawDetail": "Sapa servicio ñawpaqta tapuyta kutipan: videokuna, mapakuna, huk churasqakunapas manaraq cargakuspa yapamanta tapunqa.",
   "withdrawAll": "Llapan akllanakunata kutichiy",
   "privacyWithdrawn": "Pakasqa akllanakuna kutichisqa. Sapa servicio yapamanta tapunqa.",
-  "settingsCleared": "Waqaychasqa ajustekuna pichasqa. HAX kay navegadorpi qallariypi hina kutimun."
+  "settingsCleared": "Waqaychasqa ajustekuna pichasqa. HAX kay navegadorpi qallariypi hina kutimun.",
+  "discardCharacterTitle": "Runa rikch'ayniykipa tikraykunata wikch'uychu?",
+  "discardCharacterMessage": "Runa rikch'ayniykiqa mana waqaychasqa tikraykunayuqmi. Kunan wichq'aspaqa ñawpaq hinallatam saqinki.",
+  "discardChanges": "Tikraykunata wikch'uy",
+  "keepEditing": "Allichaspa qatiy"
 }

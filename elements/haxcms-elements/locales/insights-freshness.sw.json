@@ -80,8 +80,12 @@
   "historyFailedOne": "Historia ya ukurasa 1 haikuweza kusomwa.",
   "viewRevisions": "Tazama marekebisho",
   "viewRevisionsOf": "Tazama marekebisho ya {title}",
+  "pageHistory": "Historia ya ukurasa",
+  "pageHistoryOf": "Historia ya ukurasa: {title}",
   "morePages": "+{n} zaidi",
   "remindersTitle": "Vikumbusho",
   "remindersText": "Vikumbusho kwa kurasa ambazo hazijaguswa kwa siku {days}.",
-  "remindersTextYear": "Vikumbusho kwa kurasa ambazo hazijaguswa kwa mwaka mmoja."
+  "remindersTextYear": "Vikumbusho kwa kurasa ambazo hazijaguswa kwa mwaka mmoja.",
+  "timelineDatesHint": "Kutoka kila ukurasa ulipotengenezwa na kubadilishwa mara ya mwisho",
+  "noDatedChanges": "Bado hakuna mabadiliko yenye tarehe"
 }

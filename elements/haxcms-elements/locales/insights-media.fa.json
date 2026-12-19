@@ -57,5 +57,7 @@
   "noTitledMedia": "در این صفحه‌ها ویدیو یا جاسازی‌ای نیست.",
   "titleMissing": "ناموجود",
   "titleGeneric": "کلی",
-  "titleOk": "به نظر درست است"
+  "titleOk": "به نظر درست است",
+  "filesList": "فهرست فایل‌های سایت",
+  "inFilesList": "در فهرست فایل‌های سایت"
 }

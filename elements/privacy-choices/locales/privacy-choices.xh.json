@@ -1,5 +1,6 @@
 {
   "heading": "Iinkonzo le sayithi enokuzisebenzisa",
+  "headingBrowser": "Iinkonzo i-HAX enokuzisebenzisa kule bhrawuza",
   "allowPrefix": "Vumela",
   "stateAllow": "Ivunyelwe",
   "stateDeny": "Ayivunyelwanga",
@@ -7,6 +8,7 @@
   "withdrawAll": "Rhoxisa lonke ukhetho",
   "changedAllow": "Igciniwe: {service} ivunyelwe.",
   "changedDeny": "Igciniwe: {service} ayivunyelwanga.",
+  "changedAsk": "Igciniwe: {service} iza kubuza kuqala.",
   "withdrawn": "Lonke ukhetho lurhoxisiwe. Inkonzo nganye iya kubuza kwakhona.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

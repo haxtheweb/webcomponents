@@ -25,6 +25,7 @@
   "showing": "{from}–{to} sur {total}",
   "perPage": "Par page",
   "selectRow": "Sélectionner la ligne {n}",
+  "rowNumber": "ligne {n}",
   "selectAll": "Tout sélectionner sur cette page",
   "selectedCount": "{n} sélectionné(s)",
   "format": "Format",
@@ -33,7 +34,7 @@
   "done": "Terminé.",
   "actionFailed": "Cela n’a pas fonctionné.",
   "close": "Fermer",
-  "levelInfo": "Info",
+  "levelInfo": "Infos",
   "levelWarn": "Avertissement",
   "levelError": "Erreur"
 }

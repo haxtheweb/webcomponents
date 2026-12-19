@@ -80,8 +80,12 @@
   "historyFailedOne": "1 صفحے دی تریخ نہیں پڑھی جا سکی۔",
   "viewRevisions": "ورژن ویکھو",
   "viewRevisionsOf": "{title} دے ورژن ویکھو",
+  "pageHistory": "صفحے دی تاریخ",
+  "pageHistoryOf": "صفحے دی تاریخ: {title}",
   "morePages": "+{n} ہور",
   "remindersTitle": "یاد دہانیاں",
   "remindersText": "{days} دناں توں نہ چھوہے صفحیاں لئی یاد دہانیاں۔",
-  "remindersTextYear": "اک سال توں نہ چھوہے صفحیاں لئی یاد دہانیاں۔"
+  "remindersTextYear": "اک سال توں نہ چھوہے صفحیاں لئی یاد دہانیاں۔",
+  "timelineDatesHint": "ہر صفحہ کدوں بݨیا تے آخری وار کدوں بدلیا، اوہدے توں",
+  "noDatedChanges": "ہلے تک کوئی تاریخ والی تبدیلی نہیں"
 }

@@ -27,5 +27,10 @@
   "themePreview": "Motīva priekšskatījums",
   "save": "Saglabāt",
   "accentNone": "Nav",
-  "changed": "mainīts"
+  "changed": "mainīts",
+  "themeSettings": "{name} iestatījumi",
+  "themeSettingsUnnamed": "Motīva iestatījumi",
+  "themeSettingsDescription": "Šī motīva piedāvātās opcijas. Katrs motīvs patur savas, tāpēc, pārslēdzot motīvus un atgriežoties, tās saglabājas.",
+  "themeSettingsNotSaved": "Motīva iestatījumi netika saglabāti: {message}",
+  "paletteColorsDescription": "Krāsas, ko izmanto viss motīvs"
 }

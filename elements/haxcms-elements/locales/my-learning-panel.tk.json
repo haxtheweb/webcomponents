@@ -34,5 +34,6 @@
   "complete": "Tamamlandy",
   "editorTools": "Redaktor gurallary",
   "showTracked": "Näme yzarlanýandygyny görkez",
-  "showTrackedDetail": "Sahypadaky her bloky belleýär: näme ösüşe hasaplanýar, näme maglumat iberýär we nämäni hiç kim yglan etmedi. Muny diňe bu saýty redaktirläp bilýän adamlar görýär."
+  "showTrackedDetail": "Sahypadaky her bloky belleýär: näme ösüşe hasaplanýar, näme maglumat iberýär we nämäni hiç kim yglan etmedi. Muny diňe bu saýty redaktirläp bilýän adamlar görýär.",
+  "savedOnThisDeviceOnly": "Diňe şu enjamda saklandy. Bu saýt ony okuw ýazgylary ammaryna ibermese, ony başga hiç kim görüp bilmez."
 }

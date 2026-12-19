@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email tác giả",
   "inPlaceFieldAuthorSocialLink": "Liên kết mạng xã hội",
   "inPlaceFieldAuthorSocialLink2": "Liên kết mạng xã hội thứ hai",
-  "inPlaceFieldPageTags": "Thẻ trang"
+  "inPlaceFieldPageTags": "Thẻ trang",
+  "revisionRestoredLatest": "Đã khôi phục. Đây là phiên bản mới nhất; phiên bản bị thay thế vẫn ở trong Lịch sử trang.",
+  "pageLocked": "Đã khóa trang",
+  "pageUnlocked": "Đã mở khóa trang",
+  "pagePublished": "Đã xuất bản trang",
+  "pageUnpublished": "Đã hủy xuất bản trang",
+  "pageHiddenInMenu": "Đã ẩn trang khỏi menu",
+  "pageShownInMenu": "Đã hiện trang trong menu",
+  "pageDetailsSaved": "Đã lưu chi tiết trang",
+  "siteDetailsSaved": "Đã lưu chi tiết trang web",
+  "discardKeptEdits": "Hủy chỉnh sửa",
+  "keepKeptEdits": "Giữ lại",
+  "discardKeptEditsTitle": "Hủy các chỉnh sửa chưa lưu?",
+  "discardKeptEditsMessage": "Các chỉnh sửa trình duyệt này giữ cho {title} sẽ bị xóa. Trang đã lưu vẫn giữ nguyên.",
+  "keptEditsDiscarded": "Đã hủy các chỉnh sửa chưa lưu của {title}",
+  "pageNotSaved": "Trang này chưa được lưu: máy chủ không lưu được. Các chỉnh sửa của bạn được giữ trong trình duyệt này.",
+  "pageNotSavedReason": "Trang này chưa được lưu: {reason} Các chỉnh sửa của bạn được giữ trong trình duyệt này."
 }

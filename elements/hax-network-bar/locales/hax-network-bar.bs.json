@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Stavite naočale s opcijom Prevedi, kliknite riječi koje su pogrešne na vašem jeziku i navedite ispravne. Slanje otvara već popunjenu GitHub prijavu.",
   "installAll": "Instaliraj HAX: svi načini da ga nabavite",
   "installAllAbout": "Preglednik, HAX CLI, Node.js, PHP, desktop aplikacija ili upit za vašeg agenta.",
-  "networkBar": "HAX mrežna traka"
+  "networkBar": "HAX mrežna traka",
+  "gogglesSuggestTemplate": "Zajednica: predložite šablon",
+  "gogglesSuggestTemplateAbout": "Stavite naočale s Označi, kliknite dio koji želite ponovo koristiti i recite čemu služi. Slanje otvara GitHub issue s njegovim HTML-om i snimkom ekrana, kako bi postao šablon koji svako može umetnuti."
 }

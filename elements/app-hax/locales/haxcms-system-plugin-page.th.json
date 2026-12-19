@@ -25,6 +25,7 @@
   "showing": "{from}–{to} จาก {total}",
   "perPage": "ต่อหน้า",
   "selectRow": "เลือกแถว {n}",
+  "rowNumber": "แถว {n}",
   "selectAll": "เลือกทั้งหมดในหน้านี้",
   "selectedCount": "เลือกแล้ว {n} รายการ",
   "format": "รูปแบบ",

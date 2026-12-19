@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "De link voor de download."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Wat dit bestand voor lezers is, getoond boven de titel (Leesstof, Syllabus, Hand-out). Laat leeg om Werkblad te tonen."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Bestandsgrootte",
+        "description": "De grootte van het bestand in bytes, getoond na het type."
       }
     ]
   }

@@ -151,5 +151,11 @@
   "sortName": "Ingoa",
   "sortNewest": "Te hōu rawa i te tuatahi",
   "sortOldest": "Te tawhito rawa i te tuatahi",
-  "uploading": "E tukuake ana…"
+  "uploading": "E tukuake ana…",
+  "renameFileTitle": "Whakaingoa anō te kōnae",
+  "uploadTypesAccepted": "Ka whakaae tēnei pae ki: {types}.",
+  "uploadTypesSetting": "Ka tautuhia ngā momo kōnae ka whakaaetia i Ngā tautuhinga pūnaha, Pāpāho, Ngā hōputu kōnae ka whakaaetia.",
+  "scaleSkippedOne": "Kāore he mea i whakarahi: kua {size}, iti iho rānei te atahanga",
+  "scaleSkippedMany": "Kāore he mea i whakarahi: kua {size}, iti iho rānei ngā atahanga {count}",
+  "scaleSkippedSome": "{count} kua {size}, iti iho rānei, i waiho pērā i mua"
 }

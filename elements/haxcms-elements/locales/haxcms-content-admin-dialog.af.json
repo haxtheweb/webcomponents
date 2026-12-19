@@ -55,6 +55,8 @@
   "actions": "Aksies",
   "viewRevisions": "Bekyk hersienings",
   "viewPageRevisions": "Bekyk bladsyhersienings",
+  "pageHistory": "Bladsygeskiedenis",
+  "pageHistoryOf": "Bladsygeskiedenis: {title}",
   "contentPagination": "Inhoud-paginering",
   "replaceSummary": "{pageCount} {pageUnit} bygewerk met {replacementCount} {replacementUnit}.",
   "pageUnit": "bladsy",
@@ -151,5 +153,7 @@
   "unpublish": "Depubliseer",
   "unpublishedPages": "{count} bladsye gedepubliseer.",
   "unpublishing": "Depubliseer {done} van {count}…",
-  "viewRevisionsOf": "Bekyk hersienings van {title}"
+  "viewRevisionsOf": "Bekyk hersienings van {title}",
+  "deleteOneToTrash": "“{title}” gaan na die Asblik. Jy kan dit vir 30 dae herstel vanuit Werfinstellings, Inhoud, Asblik.",
+  "deleteManyToTrash": "{count} gekose bladsye gaan na die Asblik. Jy kan hulle vir 30 dae herstel vanuit Werfinstellings, Inhoud, Asblik."
 }

@@ -1,5 +1,10 @@
 {
   "missingTitle": "शीर्षक छैन",
   "closeLecturePlayer": "लेक्चर प्लेयर बन्द गर्नुहोस्",
-  "openLecturePlayer": "लेक्चर प्लेयर खोल्नुहोस्"
+  "openLecturePlayer": "लेक्चर प्लेयर खोल्नुहोस्",
+  "smallVideoSize": "सानो भिडियो आकार",
+  "normalVideoSize": "सामान्य भिडियो आकार",
+  "largeVideoSize": "ठूलो भिडियो आकार",
+  "previousSlide": "अघिल्लो स्लाइड",
+  "nextSlide": "अर्को स्लाइड"
 }

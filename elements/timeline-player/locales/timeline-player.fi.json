@@ -13,5 +13,7 @@
   "detail": "Aikajanan yksityiskohta",
   "eventOf": "Tapahtuma {n}/{total}",
   "noEvents": "Lisää luettelo tapahtumista, joissa jokaisessa on päivämäärä time-elementissä ja otsikko.",
-  "bce": "eaa."
+  "bce": "eaa.",
+  "enlargeImage": "Suurenna kuva",
+  "close": "Sulje"
 }

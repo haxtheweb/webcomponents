@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "தலைப்பு",
         "description": "பாட மாதிரிக்கு மேலே காட்டப்படும் தலைப்பு."
       },
       {

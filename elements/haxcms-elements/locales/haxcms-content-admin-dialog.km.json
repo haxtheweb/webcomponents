@@ -55,6 +55,8 @@
   "actions": "សកម្មភាព",
   "viewRevisions": "មើលការកែប្រែ",
   "viewPageRevisions": "មើលកំណែកែប្រែទំព័រ",
+  "pageHistory": "ប្រវត្តិទំព័រ",
+  "pageHistoryOf": "ប្រវត្តិទំព័រ៖ {title}",
   "contentPagination": "ការបែងចែកទំព័រមាតិកា",
   "replaceSummary": "បានធ្វើបច្ចុប្បន្នភាព {pageCount} {pageUnit} ជាមួយ {replacementCount} {replacementUnit}។",
   "pageUnit": "ទំព័រ",
@@ -151,5 +153,7 @@
   "unpublish": "ឈប់បោះផ្សាយ",
   "unpublishedPages": "បានឈប់បោះផ្សាយ {count} ទំព័រ។",
   "unpublishing": "កំពុងឈប់បោះផ្សាយ {done} ក្នុងចំណោម {count}…",
-  "viewRevisionsOf": "មើលកំណែកែប្រែនៃ {title}"
+  "viewRevisionsOf": "មើលកំណែកែប្រែនៃ {title}",
+  "deleteOneToTrash": "“{title}” ទៅធុងសំរាម។ អ្នកអាចស្ដារវាពី ការកំណត់គេហទំព័រ, ខ្លឹមសារ, ធុងសំរាម ក្នុងរយៈពេល 30 ថ្ងៃ។",
+  "deleteManyToTrash": "ទំព័រដែលបានជ្រើស {count} ទៅធុងសំរាម។ អ្នកអាចស្ដារពួកវាពី ការកំណត់គេហទំព័រ, ខ្លឹមសារ, ធុងសំរាម ក្នុងរយៈពេល 30 ថ្ងៃ។"
 }

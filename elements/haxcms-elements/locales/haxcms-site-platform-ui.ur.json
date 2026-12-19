@@ -60,5 +60,6 @@
   "changed": "تبدیل شدہ",
   "featureOff": "{label} بند",
   "featureOn": "{label} آن",
-  "featuresOnCount": "{total} میں سے {on} آن"
+  "featuresOnCount": "{total} میں سے {on} آن",
+  "cancel": "منسوخ کریں"
 }

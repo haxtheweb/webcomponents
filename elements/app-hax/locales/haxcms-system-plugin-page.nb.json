@@ -25,6 +25,7 @@
   "showing": "{from}–{to} av {total}",
   "perPage": "Per side",
   "selectRow": "Velg rad {n}",
+  "rowNumber": "rad {n}",
   "selectAll": "Velg alle på denne siden",
   "selectedCount": "{n} valgt",
   "format": "Format",

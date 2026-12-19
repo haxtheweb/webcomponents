@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} sonuçtan {count} tanesi",
   "runResult": "Bir sonucu çalıştır",
   "sayPickResult": "ikinci",
-  "voiceNeedsConsent": "Bu tarayıcı konuşmayı cihazınızda anlayamıyor."
+  "voiceNeedsConsent": "Bu tarayıcı konuşmayı cihazınızda anlayamıyor.",
+  "pathSite": "Site",
+  "pathEditor": "Düzenleyici",
+  "pathSettings": "Ayarlar",
+  "pathYou": "Siz",
+  "pathGettingStarted": "Başlarken"
 }

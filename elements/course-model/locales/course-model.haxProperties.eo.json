@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "titolo",
         "description": "Titolo montrata super la kursa modelo."
       },
       {

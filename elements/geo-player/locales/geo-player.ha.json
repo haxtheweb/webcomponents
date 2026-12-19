@@ -1,0 +1,16 @@
+{
+  "map": "Taswira",
+  "download": "Zazzage fayil ɗin taswira",
+  "downloadEarth": "Zazzage don Google Earth",
+  "noSource": "Ba a saita fayil ɗin taswira ba.",
+  "previewSoon": "Taswira mai mu'amala ba ta samu a nan ba tukuna. Zazzage fayil ɗin don buɗe shi a manhajar taswira.",
+  "loading": "Ana karanta fayil ɗin taswira…",
+  "unreadable": "Ba a iya karanta wannan fayil ɗin taswira a nan ba. Zazzage shi don buɗe shi a manhajar taswira.",
+  "places": "Wurare a wannan taswira",
+  "noPlaces": "Wannan fayil ɗin taswira ba shi da wuraren da za a jera.",
+  "point": "Wuri",
+  "path": "Hanya",
+  "area": "Yanki",
+  "earthOnly": "Wannan fayil ɗin yana da abun ciki da Google Earth kaɗai ke iya nunawa, kamar rangadi, samfuran 3D ko motsin lokaci. Zazzage shi don ganin komai.",
+  "latLon": "{lat}, {lon}"
+}

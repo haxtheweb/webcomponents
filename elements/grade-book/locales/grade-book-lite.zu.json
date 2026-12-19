@@ -64,5 +64,9 @@
   "rosterCaption": "Abafundi: {students} · Imisebenzi: {assignments}",
   "gridInstructions": "Okhiye bemicibisholo bahamba phakathi kwamaphuzu, i-Enter ivula ukuklelisa",
   "totalScore": "Isamba samaphuzu",
-  "lockTotalScore": "Khiya isamba samaphuzu"
+  "lockTotalScore": "Khiya isamba samaphuzu",
+  "tagPicked": "{tag} likhethiwe. Khetha iseli le-rubric, noma ucindezele u-Enter enkambini yalo, ukuze ulengeze.",
+  "tagPlaced": "{tag} lengezwe ku-{cell}.",
+  "tagUnpicked": "{tag} libekwe phansi.",
+  "tagsHelp": "Hudula ithegi uyiyise eselini le-rubric, noma ukhethe ithegi bese ukhetha iseli."
 }

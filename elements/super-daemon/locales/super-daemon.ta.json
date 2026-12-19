@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} முடிவுகளில் {count}",
   "runResult": "ஒரு முடிவை இயக்கு",
   "sayPickResult": "இரண்டாவது",
-  "voiceNeedsConsent": "இந்த உலாவியால் உங்கள் சாதனத்திலேயே பேச்சைப் புரிந்துகொள்ள முடியாது."
+  "voiceNeedsConsent": "இந்த உலாவியால் உங்கள் சாதனத்திலேயே பேச்சைப் புரிந்துகொள்ள முடியாது.",
+  "pathSite": "தளம்",
+  "pathEditor": "திருத்தி",
+  "pathSettings": "அமைப்புகள்",
+  "pathYou": "நீங்கள்",
+  "pathGettingStarted": "தொடங்குதல்"
 }

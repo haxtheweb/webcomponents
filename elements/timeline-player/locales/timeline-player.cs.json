@@ -13,5 +13,7 @@
   "detail": "Detail časové osy",
   "eventOf": "Událost {n} z {total}",
   "noEvents": "Přidejte seznam událostí, každou s datem v elementu time a nadpisem.",
-  "bce": "př. n. l."
+  "bce": "př. n. l.",
+  "enlargeImage": "Zvětšit obrázek",
+  "close": "Zavřít"
 }

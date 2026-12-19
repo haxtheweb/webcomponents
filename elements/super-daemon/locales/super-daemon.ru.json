@@ -102,5 +102,10 @@
   "resultsOfTotal": "Результатов: {count} из {total}",
   "runResult": "Запустить результат",
   "sayPickResult": "второй",
-  "voiceNeedsConsent": "Этот браузер не может распознавать речь на вашем устройстве."
+  "voiceNeedsConsent": "Этот браузер не может распознавать речь на вашем устройстве.",
+  "pathSite": "Сайт",
+  "pathEditor": "Редактор",
+  "pathSettings": "Настройки",
+  "pathYou": "Вы",
+  "pathGettingStarted": "Начало работы"
 }

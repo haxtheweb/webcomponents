@@ -107,6 +107,8 @@
   "lockedPage": "ລັອກ {title} ແລ້ວ",
   "markedPage": "{title} ຈະຖືກລຶບເມື່ອບັນທຶກ",
   "markedPages": "{count} ໜ້າຈະຖືກລຶບເມື່ອບັນທຶກ",
+  "markedPageKeepsSubpage": "{title} ຈະຖືກລຶບເມື່ອບັນທຶກ. ໜ້າຍ່ອຍຂອງມັນຍັງຢູ່ ແລະ ຍ້າຍຂຶ້ນໜຶ່ງລະດັບ",
+  "markedPageKeepsSubpages": "{title} ຈະຖືກລຶບເມື່ອບັນທຶກ. ໜ້າຍ່ອຍ {count} ໜ້າຂອງມັນຍັງຢູ່ ແລະ ຍ້າຍຂຶ້ນໜຶ່ງລະດັບ",
   "moveCancelled": "ຍົກເລີກການຍ້າຍແລ້ວ",
   "movePage": "ຍ້າຍ {title}",
   "movedDown": "ຍ້າຍ {title} ລົງແລ້ວ",

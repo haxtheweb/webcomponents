@@ -107,6 +107,8 @@
   "lockedPage": "锁牢了 {title}",
   "markedPage": "{title} 保存个辰光会删脱",
   "markedPages": "{count} 只页面保存个辰光会删脱",
+  "markedPageKeepsSubpage": "保存辰光 {title} 会删脱。伊个子页面留下来，往上移一级",
+  "markedPageKeepsSubpages": "保存辰光 {title} 会删脱。伊个 {count} 只子页面留下来，往上移一级",
   "moveCancelled": "移动取消了",
   "movePage": "移动 {title}",
   "movedDown": "拿 {title} 往下移了",

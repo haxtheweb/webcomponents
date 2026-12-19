@@ -16,5 +16,8 @@
   "minutesAgo": "{n} 分钟前",
   "scanFailed": "扫描未完成。",
   "tryAgain": "重试",
-  "noScreen": "此屏幕暂不可用。"
+  "noScreen": "此屏幕暂不可用。",
+  "scannedKept": "{when}在你的浏览器中扫描了 {pages} 个页面。此报告不会保留；你的站点卡片会保留其页面检查结果。",
+  "scannedOneKept": "{when}在你的浏览器中扫描了 1 个页面。此报告不会保留；你的站点卡片会保留其页面检查结果。",
+  "pageCheckTotals": "这些页面的页面检查（计入你的站点卡片）：{fix} 项待修复，{check} 项待审查"
 }

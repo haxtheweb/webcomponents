@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Daidaita hoto",
         "description": "Daidaita Hoto a Kwance",
         "options": {
           "left": "hagu",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Daidaita hoto a tsaye",
         "description": "Daidaita Hoto a Tsaye",
         "options": {
           "top": "sama",

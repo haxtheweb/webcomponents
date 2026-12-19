@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "এখানে বৈধ JSON পেস্ট করুন",
   "loadingFilePleaseWait": "ফাইল লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",
   "fileSystem": "ফাইল সিস্টেম",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL এন্ডপয়েন্ট (JSON)",
   "jsonDataBlob": "JSON ডেটা ব্লব",
   "additionalCriteriaFeedback": "অতিরিক্ত {criteria} ফিডব্যাক",
@@ -64,5 +64,9 @@
   "rosterCaption": "শিক্ষার্থী: {students} · অ্যাসাইনমেন্ট: {assignments}",
   "gridInstructions": "অ্যারো কী দিয়ে গ্রেডের মধ্যে যান, Enter চাপলে গ্রেডিং খুলবে",
   "totalScore": "মোট স্কোর",
-  "lockTotalScore": "মোট স্কোর লক করুন"
+  "lockTotalScore": "মোট স্কোর লক করুন",
+  "tagPicked": "{tag} বাছাই করা হয়েছে। যোগ করতে একটি রুব্রিক ঘর নির্বাচন করুন, বা তার ঘরে Enter চাপুন।",
+  "tagPlaced": "{tag} {cell}-এ যোগ করা হয়েছে।",
+  "tagUnpicked": "{tag} নামিয়ে রাখা হয়েছে।",
+  "tagsHelp": "একটি ট্যাগ টেনে রুব্রিক ঘরে আনুন, অথবা ট্যাগটি নির্বাচন করে তারপর ঘরটি নির্বাচন করুন।"
 }

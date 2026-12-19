@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Inaktivera detta om användarna alltid ska se serverns senaste utdata direkt.",
   "forceBrowserUpgrade": "Tvinga webbläsaruppgradering",
   "forceBrowserUpgradeDescription": "Kräv ständigt uppdaterade webbläsare innan webbplatsen läses in.",
+  "pageCache": "Sidcache för besökare",
+  "pageCacheDescription": "Leverera besökares sidladdningar från en lagrad kopia av varje sida. Stäng av för en webbplats vars sidor måste renderas på nytt vid varje besök.",
   "unableToLoadSiteDetails": "Det gick inte att läsa in webbplatsdetaljer.",
   "noSiteDetails": "Inga webbplatsdetaljer är tillgängliga.",
   "save": "Spara",

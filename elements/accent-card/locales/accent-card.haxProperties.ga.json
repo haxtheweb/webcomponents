@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Ailíniú íomhá",
         "description": "Ailíniú Cothrománach na hÍomhá",
         "options": {
           "left": "clé",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Ailíniú ingearach íomhá",
         "description": "Ailíniú Ingearach na hÍomhá",
         "options": {
           "top": "barr",

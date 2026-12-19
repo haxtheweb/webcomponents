@@ -9,5 +9,10 @@
   "loadingAddingUser": "Пайдаланушы қосылуда...",
   "grantAccessTo": "Қатынас беру:",
   "networkErrorTryAgain": "Желі қатесі орын алды. Қайталап көріңіз.",
-  "characterWillAppear": "Пайдаланушы атын енгізгенде кейіпкер пайда болады"
+  "characterWillAppear": "Пайдаланушы атын енгізгенде кейіпкер пайда болады",
+  "enterAUsername": "Қосылатын адамның пайдаланушы атын енгізіңіз.",
+  "whoHasAccess": "Кімде қолжетімділік бар",
+  "siteOwner": "{name} (иесі)",
+  "onlyOwnerHasAccess": "Әзірге қолжетімділік тек иесінде бар.",
+  "loadingWhoHasAccess": "Кімде қолжетімділік бар екені жүктелуде..."
 }

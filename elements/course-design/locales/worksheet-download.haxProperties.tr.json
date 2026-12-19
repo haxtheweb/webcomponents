@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Bağlantı",
         "description": "İndirme bağlantısı."
+      },
+      {
+        "property": "label",
+        "title": "Etiket",
+        "description": "Bu dosyanın okuyucular için ne olduğu; başlığın üstünde gösterilir (Okuma, Ders izlencesi, Ders notu). Çalışma kâğıdı göstermek için boş bırakın."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Dosya boyutu",
+        "description": "Dosyanın bayt cinsinden boyutu; türünden sonra gösterilir."
       }
     ]
   }

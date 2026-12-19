@@ -133,7 +133,7 @@
   "none": "wala",
   "theme": "Tema",
   "viewport": "Viewport",
-  "source": "Source",
+  "source": "Pinagmulan",
   "unknown": "hindi alam",
   "copyShotOpenIssue": "Kopyahin ang screenshot at buksan ang isyu",
   "openIssue": "Buksan ang isyu sa GitHub",
@@ -212,6 +212,9 @@
   "replayTooBig": "Masyadong malaki ang replay na ito para sa link. I-download ito at i-drag ang file sa isyu.",
   "downloadReplay": "I-download ang replay",
   "swappedCount": "Mga pribadong file na pinalitan ng placeholder: {count}",
-  "pathLabel": "Path",
-  "githubAccount": "Napupunta sa GitHub ang mga ulat; kailangan mo ng GitHub account."
+  "pathLabel": "Daan",
+  "githubAccount": "Napupunta sa GitHub ang mga ulat; kailangan mo ng GitHub account.",
+  "suggestTemplate": "Gawin itong template",
+  "whatTemplateFor": "Para saan ito, at kailan ito gagamitin ng isang tao?",
+  "templateMarkupNote": "Dala ng issue ang HTML ng bahaging ito, para maging template ito na maaaring ipasok ng sinuman. Huwag isama ang anumang pribado."
 }

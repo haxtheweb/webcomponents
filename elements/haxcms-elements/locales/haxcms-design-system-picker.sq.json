@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sistemi i dizajnit",
+  "defaultChoice": "{name} (parazgjedhje)",
+  "themeDefaultChoice": "{name} (parazgjedhja e temës)",
+  "by": "{maker}",
+  "official": "Sistem zyrtar",
+  "haxOriginal": "Krijuar nga HAX",
+  "haxHomage": "Homazh nga HAX",
+  "seenIn": "Parë në {places}",
+  "site": "Sajti {name}"
+}

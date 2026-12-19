@@ -23,7 +23,7 @@
   "relatedContentDescription": "Dette opretter et sammenklappet område til indhold relateret til dette spørgsmål og vises altid",
   "feedbackIncorrectHeading": "Feedback ved forkert svar",
   "feedbackCorrectHeading": "Feedback ved rigtigt svar",
-  "hint": "Hint",
+  "hint": "Tip",
   "hintDescription": "Dette vises, hvis brugeren svarer forkert",
   "evidenceDescription": "Dette vises, hvis brugeren svarer rigtigt",
   "addAnswer": "Tilføj svar",

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Tekijän sähköposti",
   "inPlaceFieldAuthorSocialLink": "Somelinkki",
   "inPlaceFieldAuthorSocialLink2": "Toinen somelinkki",
-  "inPlaceFieldPageTags": "Sivun tunnisteet"
+  "inPlaceFieldPageTags": "Sivun tunnisteet",
+  "revisionRestoredLatest": "Palautettu. Se on nyt uusin versio; korvattu versio säilyy sivun historiassa.",
+  "pageLocked": "Sivu lukittu",
+  "pageUnlocked": "Sivun lukitus avattu",
+  "pagePublished": "Sivu julkaistu",
+  "pageUnpublished": "Sivun julkaisu peruttu",
+  "pageHiddenInMenu": "Sivu piilotettu valikosta",
+  "pageShownInMenu": "Sivu näytetään valikossa",
+  "pageDetailsSaved": "Sivun tiedot tallennettu",
+  "siteDetailsSaved": "Sivuston tiedot tallennettu",
+  "discardKeptEdits": "Hylkää muokkaukset",
+  "keepKeptEdits": "Säilytä ne",
+  "discardKeptEditsTitle": "Hylätäänkö tallentamattomat muokkaukset?",
+  "discardKeptEditsMessage": "Tämän selaimen sivulle {title} säilyttämät muokkaukset poistetaan. Tallennettu sivu pysyy ennallaan.",
+  "keptEditsDiscarded": "Sivun {title} tallentamattomat muokkaukset hylätty",
+  "pageNotSaved": "Tätä sivua ei tallennettu: palvelin ei voinut tallentaa sitä. Muokkauksesi säilytetään tässä selaimessa.",
+  "pageNotSavedReason": "Tätä sivua ei tallennettu: {reason} Muokkauksesi säilytetään tässä selaimessa."
 }

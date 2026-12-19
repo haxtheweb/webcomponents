@@ -1,5 +1,10 @@
 {
   "missingTitle": "כותרת חסרה",
   "closeLecturePlayer": "סגירת נגן ההרצאות",
-  "openLecturePlayer": "פתיחת נגן ההרצאות"
+  "openLecturePlayer": "פתיחת נגן ההרצאות",
+  "smallVideoSize": "גודל וידאו קטן",
+  "normalVideoSize": "גודל וידאו רגיל",
+  "largeVideoSize": "גודל וידאו גדול",
+  "previousSlide": "השקופית הקודמת",
+  "nextSlide": "השקופית הבאה"
 }

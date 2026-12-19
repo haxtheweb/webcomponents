@@ -151,5 +151,11 @@
   "sortName": "Název",
   "sortNewest": "Nejnovější první",
   "sortOldest": "Nejstarší první",
-  "uploading": "Nahrávání…"
+  "uploading": "Nahrávání…",
+  "renameFileTitle": "Přejmenovat soubor",
+  "uploadTypesAccepted": "Tento web přijímá: {types}.",
+  "uploadTypesSetting": "Přijímané typy souborů se nastavují v Nastavení systému, Média, Přijímané formáty souborů.",
+  "scaleSkippedOne": "Nic nebylo zmenšeno: obrázek už má {size} nebo méně",
+  "scaleSkippedMany": "Nic nebylo zmenšeno: obrázky ({count}) už mají {size} nebo méně",
+  "scaleSkippedSome": "{count} již má {size} nebo méně, ponechány beze změny"
 }

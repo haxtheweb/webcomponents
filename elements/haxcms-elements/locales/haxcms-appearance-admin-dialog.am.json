@@ -27,5 +27,10 @@
   "themePreview": "የገጽታ ቅድመ እይታ",
   "save": "አስቀምጥ",
   "accentNone": "ምንም",
-  "changed": "ተቀይሯል"
+  "changed": "ተቀይሯል",
+  "themeSettings": "የ{name} ቅንብሮች",
+  "themeSettingsUnnamed": "የገጽታ ቅንብሮች",
+  "themeSettingsDescription": "ይህ ገጽታ የሚያቀርባቸው አማራጮች። እያንዳንዱ ገጽታ የራሱን ያቆያል፣ ስለዚህ ገጽታ ቀይረው ሲመለሱ ይቆያሉ።",
+  "themeSettingsNotSaved": "የገጽታ ቅንብሮች አልተቀመጡም፦ {message}",
+  "paletteColorsDescription": "መላው ገጽታ የሚጠቀማቸው ቀለሞች"
 }

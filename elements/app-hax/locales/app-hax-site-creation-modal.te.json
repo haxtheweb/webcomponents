@@ -35,6 +35,8 @@
   "morePages": "+{count} మరిన్ని",
   "onePageHome": "మీ కంటెంట్ కోసం సిద్ధంగా ఉన్న ఒక ఖాళీ హోమ్ పేజీ",
   "pagesCount": "{count} పేజీలు",
+  "blocksCount": "{count} బ్లాక్‌లు",
+  "blockCount": "1 బ్లాక్",
   "pagesLabel": "ప్రారంభ పేజీలు",
   "palettes": "{count} రంగుల పాలెట్‌లు",
   "previewTheme": "ఈ థీమ్‌ను ప్రివ్యూ చేయి",

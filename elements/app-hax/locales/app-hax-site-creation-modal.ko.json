@@ -35,6 +35,8 @@
   "morePages": "+{count}개 더",
   "onePageHome": "콘텐츠를 넣을 준비가 된 빈 홈 페이지 하나",
   "pagesCount": "{count}페이지",
+  "blocksCount": "블록 {count}개",
+  "blockCount": "블록 1개",
   "pagesLabel": "시작 페이지",
   "palettes": "색상 팔레트 {count}개",
   "previewTheme": "이 테마 미리 보기",

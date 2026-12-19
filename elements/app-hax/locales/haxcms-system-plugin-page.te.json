@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "ప్రతి పేజీకి",
   "selectRow": "వరుస {n}ను ఎంచుకో",
+  "rowNumber": "వరుస {n}",
   "selectAll": "ఈ పేజీలో అన్నీ ఎంచుకో",
   "selectedCount": "{n} ఎంచుకోబడ్డాయి",
   "format": "ఫార్మాట్",

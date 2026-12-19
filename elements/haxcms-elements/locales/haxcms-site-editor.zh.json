@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "作者电子邮件",
   "inPlaceFieldAuthorSocialLink": "社交链接",
   "inPlaceFieldAuthorSocialLink2": "第二个社交链接",
-  "inPlaceFieldPageTags": "页面标签"
+  "inPlaceFieldPageTags": "页面标签",
+  "revisionRestoredLatest": "已恢复。它现在是最新版本；被替换的版本保留在页面历史中。",
+  "pageLocked": "页面已锁定",
+  "pageUnlocked": "页面已解锁",
+  "pagePublished": "页面已发布",
+  "pageUnpublished": "页面已取消发布",
+  "pageHiddenInMenu": "页面已从菜单中隐藏",
+  "pageShownInMenu": "页面已在菜单中显示",
+  "pageDetailsSaved": "页面详细信息已保存",
+  "siteDetailsSaved": "站点详细信息已保存",
+  "discardKeptEdits": "放弃编辑",
+  "keepKeptEdits": "保留",
+  "discardKeptEditsTitle": "放弃未保存的编辑？",
+  "discardKeptEditsMessage": "此浏览器为 {title} 保留的编辑将被删除。已保存的页面保持不变。",
+  "keptEditsDiscarded": "已放弃对 {title} 的未保存编辑",
+  "pageNotSaved": "此页面未保存：服务器无法保存它。你的编辑已保留在此浏览器中。",
+  "pageNotSavedReason": "此页面未保存：{reason} 你的编辑已保留在此浏览器中。"
 }

@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Kuvan tasaus",
         "description": "Kuvan vaakasuuntainen tasaus",
         "options": {
           "left": "vasen",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Kuvan pystytasaus",
         "description": "Kuvan pystysuuntainen tasaus",
         "options": {
           "top": "ylä",

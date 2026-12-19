@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "izenburua",
         "description": "Ikastaroaren ereduaren gainean erakusten den izenburua."
       },
       {

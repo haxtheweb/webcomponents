@@ -60,5 +60,6 @@
   "changed": "geännert",
   "featureOff": "{label} aus",
   "featureOn": "{label} un",
-  "featuresOnCount": "{on} vun {total} un"
+  "featuresOnCount": "{on} vun {total} un",
+  "cancel": "Ofbriechen"
 }

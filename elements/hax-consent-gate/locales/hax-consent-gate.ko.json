@@ -14,7 +14,7 @@
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",
   "serviceLabel_vimeo": "Vimeo",
-  "serviceLabel_google_maps": "Google Maps",
+  "serviceLabel_google_maps": "Google 지도",
   "serviceLabel_speech": "음성 입력",
   "serviceNotice_youtube": "이 동영상은 YouTube에서 재생됩니다. Google이 IP 주소를 받고 쿠키를 설정할 수 있습니다.",
   "serviceNotice_vimeo": "이 동영상은 Vimeo에서 재생됩니다. Vimeo가 IP 주소를 받습니다.",

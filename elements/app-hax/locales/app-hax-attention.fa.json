@@ -17,5 +17,14 @@
   "hiddenForAWeek": "به مدت یک هفته پنهان شد",
   "dismissed": "رد شد",
   "undo": "واگرد",
-  "open": "باز کردن"
+  "open": "باز کردن",
+  "jobSiteDownload": "در حال بارگیری یک سایت",
+  "jobStepCollect": "در حال آماده‌سازی سایت",
+  "jobStepZip": "در حال فشرده‌سازی سایت",
+  "jobSiteDownloadReady": "{name} آماده است",
+  "jobDownloadIt": "بارگیری",
+  "jobSiteDownloadFailed": "بارگیری سایت متوقف شد",
+  "jobProgress": "{title}: پیشرفت",
+  "nothingShownHidden": "چیزی نیاز به توجه شما ندارد ({count} پنهان)",
+  "onlyNews": "چیزی نیاز به توجه شما ندارد. موارد جدید در «تازه‌ها»: {count}"
 }

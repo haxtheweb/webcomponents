@@ -213,5 +213,8 @@
   "downloadReplay": "Lataa replay",
   "swappedCount": "Paikkamerkeillä korvatut yksityiset tiedostot: {count}",
   "pathLabel": "Polku",
-  "githubAccount": "Raportit menevät GitHubiin; tarvitset GitHub-tilin."
+  "githubAccount": "Raportit menevät GitHubiin; tarvitset GitHub-tilin.",
+  "suggestTemplate": "Tee siitä mallipohja",
+  "whatTemplateFor": "Mihin se on tarkoitettu, ja milloin joku käyttäisi sitä?",
+  "templateMarkupNote": "Issue sisältää tämän osan HTML:n, jotta siitä voi tulla mallipohja, jonka kuka tahansa voi lisätä. Jätä pois kaikki yksityinen."
 }

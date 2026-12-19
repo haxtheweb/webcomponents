@@ -9,5 +9,10 @@
   "loadingAddingUser": "Kullanıcı ekleniyor...",
   "grantAccessTo": "Erişim verilecek kişi:",
   "networkErrorTryAgain": "Bir ağ hatası oluştu. Lütfen tekrar deneyin.",
-  "characterWillAppear": "Bir kullanıcı adı girdiğinizde karakter görünecek"
+  "characterWillAppear": "Bir kullanıcı adı girdiğinizde karakter görünecek",
+  "enterAUsername": "Eklenecek kişinin kullanıcı adını girin.",
+  "whoHasAccess": "Erişimi olanlar",
+  "siteOwner": "{name} (sahip)",
+  "onlyOwnerHasAccess": "Şimdilik yalnızca sahibin erişimi var.",
+  "loadingWhoHasAccess": "Erişimi olanlar yükleniyor..."
 }

@@ -14,7 +14,7 @@
   "seconds": "sekonden",
   "bulkReplaceConfirm": "Dizze bulkferfanging kin net ûngedien makke wurde. Trochgean?",
   "emptyReplacementConfirm": "De ferfangende tekst is leech, dus dit smyt alle oerienkomsten fuort. Befêstigje nochris om troch te gean.",
-  "tag": "Tag",
+  "tag": "Label",
   "parentPageTitle": "Titel fan boppelizzende side",
   "selectorPlaceholder": "Ienfâldige selektor (foarbyld: h2, a[href], img[alt=\"\"])",
   "fullTextPlaceholder": "Tekst om te sykjen yn titel, tags en ynhâld",
@@ -55,6 +55,8 @@
   "actions": "Aksjes",
   "viewRevisions": "Ferzjes besjen",
   "viewPageRevisions": "Sideferzjes besjen",
+  "pageHistory": "Sideskiednis",
+  "pageHistoryOf": "Sideskiednis: {title}",
   "contentPagination": "Paginearring fan ynhâld",
   "replaceSummary": "{pageCount} {pageUnit} bywurke mei {replacementCount} {replacementUnit}.",
   "pageUnit": "side",
@@ -151,5 +153,7 @@
   "unpublish": "Publikaasje ynlûke",
   "unpublishedPages": "Publikaasje fan {count} siden ynlutsen.",
   "unpublishing": "Publikaasje fan {done} fan {count} wurdt ynlutsen…",
-  "viewRevisionsOf": "Ferzjes fan {title} besjen"
+  "viewRevisionsOf": "Ferzjes fan {title} besjen",
+  "deleteOneToTrash": "“{title}” giet nei it Jiskefet. Jo kinne it 30 dagen lang weromsette fia Side-ynstellingen, Ynhâld, Jiskefet.",
+  "deleteManyToTrash": "{count} selektearre siden gean nei it Jiskefet. Jo kinne se 30 dagen lang weromsette fia Side-ynstellingen, Ynhâld, Jiskefet."
 }

@@ -60,5 +60,6 @@
   "changed": "wedi newid",
   "featureOff": "{label} i ffwrdd",
   "featureOn": "{label} ymlaen",
-  "featuresOnCount": "{on} o {total} ymlaen"
+  "featuresOnCount": "{on} o {total} ymlaen",
+  "cancel": "Canslo"
 }

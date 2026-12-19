@@ -25,6 +25,7 @@
   "showing": "{from}–{to} од {total}",
   "perPage": "По страници",
   "selectRow": "Изабери ред {n}",
+  "rowNumber": "ред {n}",
   "selectAll": "Изабери све на овој страници",
   "selectedCount": "Изабрано: {n}",
   "format": "Формат",

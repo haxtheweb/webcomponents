@@ -17,7 +17,7 @@
           "json": "JSON duomenys",
           "yaml": "YAML",
           "php": "PHP",
-          "bash": "Shell (Bash)",
+          "bash": "Apvalkalas (Bash)",
           "text": "Paprastas tekstas"
         }
       },

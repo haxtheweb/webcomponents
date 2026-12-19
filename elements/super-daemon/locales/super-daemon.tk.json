@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} netijäniň {count} sanysy",
   "runResult": "Netijäni işlet",
   "sayPickResult": "ikinji",
-  "voiceNeedsConsent": "Bu brauzer gürleýşi enjamyňyzda düşünip bilmeýär."
+  "voiceNeedsConsent": "Bu brauzer gürleýşi enjamyňyzda düşünip bilmeýär.",
+  "pathSite": "Saýt",
+  "pathEditor": "Redaktor",
+  "pathSettings": "Sazlamalar",
+  "pathYou": "Siz",
+  "pathGettingStarted": "Başlamak"
 }

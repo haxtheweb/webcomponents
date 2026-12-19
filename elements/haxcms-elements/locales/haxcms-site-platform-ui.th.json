@@ -60,5 +60,6 @@
   "changed": "เปลี่ยนแปลงแล้ว",
   "featureOff": "{label} ปิด",
   "featureOn": "{label} เปิด",
-  "featuresOnCount": "เปิด {on} จาก {total}"
+  "featuresOnCount": "เปิด {on} จาก {total}",
+  "cancel": "ยกเลิก"
 }

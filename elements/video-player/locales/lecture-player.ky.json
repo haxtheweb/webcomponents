@@ -1,5 +1,10 @@
 {
   "missingTitle": "Аталышы жок",
   "closeLecturePlayer": "Лекция ойноткучун жабуу",
-  "openLecturePlayer": "Лекция ойноткучун ачуу"
+  "openLecturePlayer": "Лекция ойноткучун ачуу",
+  "smallVideoSize": "Кичине видео өлчөмү",
+  "normalVideoSize": "Кадимки видео өлчөмү",
+  "largeVideoSize": "Чоң видео өлчөмү",
+  "previousSlide": "Мурунку слайд",
+  "nextSlide": "Кийинки слайд"
 }

@@ -60,5 +60,6 @@
   "changed": "aldatuta",
   "featureOff": "{label} desaktibatuta",
   "featureOn": "{label} aktibatuta",
-  "featuresOnCount": "{total}(e)tik {on} aktibatuta"
+  "featuresOnCount": "{total}(e)tik {on} aktibatuta",
+  "cancel": "Utzi"
 }

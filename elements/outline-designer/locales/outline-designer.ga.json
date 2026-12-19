@@ -107,6 +107,8 @@
   "lockedPage": "Cuireadh {title} faoi ghlas",
   "markedPage": "Scriosfar {title} ar shábháil",
   "markedPages": "Scriosfar {count} leathanach ar shábháil",
+  "markedPageKeepsSubpage": "Scriosfar {title} ar shábháil. Fanann a fho-leathanach agus bogann sé suas leibhéal",
+  "markedPageKeepsSubpages": "Scriosfar {title} ar shábháil. Fanann a {count} fho-leathanach agus bogann siad suas leibhéal",
   "moveCancelled": "Cealaíodh an bogadh",
   "movePage": "Bog {title}",
   "movedDown": "Bogadh {title} síos",

@@ -18,7 +18,7 @@
   "remix": "HAX Future Traveler-i remiks et",
   "github": "GitHub",
   "discord": "Discord",
-  "issues": "Issues",
+  "issues": "Məsələlər",
   "linkedin": "LinkedIn",
   "x": "X",
   "demoLabel": "Bu demo haqqında",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Tərcümə ilə eynəyi taxın, dilinizdə səhv olan sözlərə klikləyin və düzgünlərini yazın. Göndər düyməsi artıq doldurulmuş GitHub məsələsi açır.",
   "installAll": "HAX-ı quraşdır: onu əldə etməyin bütün yolları",
   "installAllAbout": "Brauzer, HAX CLI, Node.js, PHP, masaüstü tətbiq və ya agentiniz üçün prompt.",
-  "networkBar": "HAX şəbəkə paneli"
+  "networkBar": "HAX şəbəkə paneli",
+  "gogglesSuggestTemplate": "İcma: şablon təklif edin",
+  "gogglesSuggestTemplateAbout": "İşarə ilə eynəyi taxın, yenidən istifadə etmək istədiyiniz hissəyə klikləyin və nə üçün olduğunu deyin. Göndər onun HTML-i və ekran şəkli ilə GitHub məsələsi açır ki, o, hər kəsin daxil edə biləcəyi şablona çevrilsin."
 }

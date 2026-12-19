@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Katlanmış başla",
         "description": "Katlanabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başla."
+      },
+      {
+        "property": "collapsed",
+        "title": "Daraltılmış başlat",
+        "description": "Daraltılabilir olduğunda, yalnızca soruyu ve durumunu gösteren kapalı bir satır olarak başlat."
       }
     ]
   }

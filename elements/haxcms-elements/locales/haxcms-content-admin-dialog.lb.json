@@ -55,6 +55,8 @@
   "actions": "Aktiounen",
   "viewRevisions": "Versioune kucken",
   "viewPageRevisions": "Säiterevisiounen ukucken",
+  "pageHistory": "Säitegeschicht",
+  "pageHistoryOf": "Säitegeschicht: {title}",
   "contentPagination": "Paginatioun vum Inhalt",
   "replaceSummary": "{pageCount} {pageUnit} mat {replacementCount} {replacementUnit} aktualiséiert.",
   "pageUnit": "Säit",
@@ -151,5 +153,7 @@
   "unpublish": "Zréckzéien",
   "unpublishedPages": "{count} Säiten zréckgezunn.",
   "unpublishing": "{done} vun {count} gëtt zréckgezunn…",
-  "viewRevisionsOf": "Versioune vun {title} weisen"
+  "viewRevisionsOf": "Versioune vun {title} weisen",
+  "deleteOneToTrash": "„{title}“ kënnt an den Dreckskëscht. Dir kënnt et 30 Deeg laang a Site-Astellungen, Inhalt, Dreckskëscht erëmhierstellen.",
+  "deleteManyToTrash": "{count} ausgewielt Säite kommen an den Dreckskëscht. Dir kënnt se 30 Deeg laang a Site-Astellungen, Inhalt, Dreckskëscht erëmhierstellen."
 }

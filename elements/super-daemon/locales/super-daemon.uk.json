@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} із {total} результатів",
   "runResult": "Запустити результат",
   "sayPickResult": "другий",
-  "voiceNeedsConsent": "Цей браузер не може розпізнавати мовлення на вашому пристрої."
+  "voiceNeedsConsent": "Цей браузер не може розпізнавати мовлення на вашому пристрої.",
+  "pathSite": "Сайт",
+  "pathEditor": "Редактор",
+  "pathSettings": "Налаштування",
+  "pathYou": "Ви",
+  "pathGettingStarted": "Початок роботи"
 }

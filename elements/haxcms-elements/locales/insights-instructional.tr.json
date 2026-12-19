@@ -61,5 +61,6 @@
   "thresholds": "Eşikler",
   "thresholdsTitle": "Eşikler şimdilik sabit.",
   "thresholdsInUse": "Bir metin duvarında başlık başına {perHeading} paragraftan fazlası bulunur; uzun bir sayfada {longPage} veya daha fazla paragraf bulunur; zayıf bir sayfada {thinWords} sözcükten az bulunur.",
-  "thresholdsBody": "Site başına ayarlanabilir olacaklar."
+  "thresholdsBody": "Site başına ayarlanabilir olacaklar.",
+  "noWeeks": "Hiçbir bölüm hafta olarak adlandırılmamış."
 }

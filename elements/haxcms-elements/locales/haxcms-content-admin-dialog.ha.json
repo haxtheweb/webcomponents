@@ -55,6 +55,8 @@
   "actions": "Ayyuka",
   "viewRevisions": "Duba bita",
   "viewPageRevisions": "Duba bita-bitar shafi",
+  "pageHistory": "Tarihin shafi",
+  "pageHistoryOf": "Tarihin shafi: {title}",
   "contentPagination": "Rarraba shafukan abun ciki",
   "replaceSummary": "An sabunta {pageCount} {pageUnit} da {replacementCount} {replacementUnit}.",
   "pageUnit": "shafi",
@@ -151,5 +153,7 @@
   "unpublish": "Janye wallafa",
   "unpublishedPages": "An janye wallafar shafuka {count}.",
   "unpublishing": "Ana janye wallafar {done} daga {count}…",
-  "viewRevisionsOf": "Duba bita-bitar {title}"
+  "viewRevisionsOf": "Duba bita-bitar {title}",
+  "deleteOneToTrash": "“{title}” zai tafi Kwandon shara. Kana iya maido shi daga Saitunan Shafi, Abun ciki, Kwandon shara har kwana 30.",
+  "deleteManyToTrash": "Shafuka {count} da aka zaɓa za su tafi Kwandon shara. Kana iya maido su daga Saitunan Shafi, Abun ciki, Kwandon shara har kwana 30."
 }

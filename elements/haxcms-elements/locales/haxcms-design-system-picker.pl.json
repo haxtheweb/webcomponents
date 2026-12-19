@@ -1,0 +1,11 @@
+{
+  "designSystem": "System projektowania",
+  "defaultChoice": "{name} (domyślny)",
+  "themeDefaultChoice": "{name} (domyślny motywu)",
+  "by": "{maker}",
+  "official": "Oficjalny system",
+  "haxOriginal": "Stworzony przez HAX",
+  "haxHomage": "Hołd HAX",
+  "seenIn": "Widoczny w: {places}",
+  "site": "Witryna {name}"
+}

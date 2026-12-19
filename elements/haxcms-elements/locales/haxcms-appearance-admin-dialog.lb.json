@@ -27,5 +27,10 @@
   "themePreview": "Theme-Virschau",
   "save": "Späicheren",
   "accentNone": "Keng",
-  "changed": "geännert"
+  "changed": "geännert",
+  "themeSettings": "Astellunge vun {name}",
+  "themeSettingsUnnamed": "Themenastellungen",
+  "themeSettingsDescription": "Optiounen, déi dëst Thema ubitt. All Thema behält seng eegen, sou datt se bleiwen, wann Dir d'Thema wiesselt an zréckwiesselt.",
+  "themeSettingsNotSaved": "Themenastellunge goufen net gespäichert: {message}",
+  "paletteColorsDescription": "D'Faarwen, déi dat ganzt Thema benotzt"
 }

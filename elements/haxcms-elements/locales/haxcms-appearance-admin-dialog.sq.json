@@ -27,5 +27,10 @@
   "themePreview": "Pamje paraprake e temës",
   "save": "Ruaj",
   "accentNone": "Asnjë",
-  "changed": "ndryshuar"
+  "changed": "ndryshuar",
+  "themeSettings": "Cilësimet e {name}",
+  "themeSettingsUnnamed": "Cilësimet e temës",
+  "themeSettingsDescription": "Opsionet që ofron kjo temë. Çdo temë mban të vetat, ndaj ndërrimi i temave dhe kthimi prapa i ruan ato.",
+  "themeSettingsNotSaved": "Cilësimet e temës nuk u ruajtën: {message}",
+  "paletteColorsDescription": "Ngjyrat që përdor e gjithë tema"
 }

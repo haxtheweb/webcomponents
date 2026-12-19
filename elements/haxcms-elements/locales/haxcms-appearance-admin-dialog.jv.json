@@ -27,5 +27,10 @@
   "themePreview": "Pratinjau Tema",
   "save": "Simpen",
   "accentNone": "Ora ana",
-  "changed": "diowahi"
+  "changed": "diowahi",
+  "themeSettings": "Setelan {name}",
+  "themeSettingsUnnamed": "Setelan téma",
+  "themeSettingsDescription": "Pilihan sing ditawakaké téma iki. Saben téma nyimpen dhéwé, dadi ganti téma lan bali tetep njaga pilihané.",
+  "themeSettingsNotSaved": "Setelan téma ora disimpen: {message}",
+  "paletteColorsDescription": "Werna sing dianggo kabèh téma"
 }

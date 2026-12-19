@@ -25,6 +25,7 @@
   "showing": "{from}–{to} kokungu-{total}",
   "perPage": "Ngekhasi ngalinye",
   "selectRow": "Khetha umugqa {n}",
+  "rowNumber": "umugqa {n}",
   "selectAll": "Khetha konke kuleli khasi",
   "selectedCount": "Kukhethwe {n}",
   "format": "Ifomethi",

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} fan {total} resultaten",
   "runResult": "In resultaat útfiere",
   "sayPickResult": "de twadde",
-  "voiceNeedsConsent": "Dizze blêder kin spraak net op dyn apparaat ferstean."
+  "voiceNeedsConsent": "Dizze blêder kin spraak net op dyn apparaat ferstean.",
+  "pathSite": "Side",
+  "pathEditor": "Bewurker",
+  "pathSettings": "Ynstellingen",
+  "pathYou": "Jo",
+  "pathGettingStarted": "Begjinne"
 }

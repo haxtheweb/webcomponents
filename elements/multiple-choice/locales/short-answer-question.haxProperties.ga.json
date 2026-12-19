@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Tosaigh fillte",
         "description": "Nuair atá sé infhillte, tosaíonn sé mar shraith dúnta nach dtaispeánann ach an cheist agus a stádas."
+      },
+      {
+        "property": "collapsed",
+        "title": "Tosaigh laghdaithe",
+        "description": "Nuair is féidir é a laghdú, tosaigh mar ró dúnta nach dtaispeánann ach an cheist agus a stádas."
       }
     ]
   }

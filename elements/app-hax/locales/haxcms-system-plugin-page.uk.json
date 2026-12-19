@@ -25,6 +25,7 @@
   "showing": "{from}–{to} з {total}",
   "perPage": "На сторінці",
   "selectRow": "Вибрати рядок {n}",
+  "rowNumber": "рядок {n}",
   "selectAll": "Вибрати все на цій сторінці",
   "selectedCount": "Вибрано: {n}",
   "format": "Формат",

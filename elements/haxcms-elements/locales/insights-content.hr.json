@@ -62,5 +62,6 @@
   "noPages": "Nijedna stranica nije skenirana.",
   "comingSoon": "Uskoro",
   "trendsTitle": "Trendovi",
-  "trendsBody": "Riječi i stranice kroz vrijeme te što se promijenilo od zadnjeg skeniranja."
+  "trendsBody": "Riječi i stranice kroz vrijeme te što se promijenilo od zadnjeg skeniranja.",
+  "byTopPageHint": "Stranice na vrhu strukture, sa svime ispod njih"
 }

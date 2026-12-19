@@ -9,7 +9,7 @@
   "cssVariableLabelTitleCase": "CSS-variabel:",
   "availableBorders": "Tilgængelige kanter",
   "availableBreakpoints": "Tilgængelige breakpoints",
-  "breakpoint": "Breakpoint",
+  "breakpoint": "Brudpunkt",
   "size": "Størrelse",
   "breakpointSizesNote": "Størrelser er navngivet efter bredde, ikke enhed, så den samme skala beskriver viewporten (temaer) eller et elements egen bredde (grid-plate). CSS-variabler kan ikke bruges i media queries, så importér tallene:",
   "readableFromJsViaCssVariables": "Kan læses fra JS via css-variabler:",

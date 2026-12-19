@@ -1,5 +1,6 @@
 {
   "heading": "Хидматҳое, ки ин сайт метавонад истифода барад",
+  "headingBrowser": "Хидматҳое, ки HAX дар ин браузер истифода бурда метавонад",
   "allowPrefix": "Иҷозат додан:",
   "stateAllow": "Иҷозат дода шуд",
   "stateDeny": "Иҷозат дода нашуд",
@@ -7,6 +8,7 @@
   "withdrawAll": "Бекор кардани ҳамаи интихобҳо",
   "changedAllow": "Сабт шуд: ба {service} иҷозат дода шуд.",
   "changedDeny": "Сабт шуд: ба {service} иҷозат дода нашуд.",
+  "changedAsk": "Захира шуд: {service} аввал мепурсад.",
   "withdrawn": "Ҳамаи интихобҳо бекор шуданд. Ҳар хидмат боз мепурсад.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

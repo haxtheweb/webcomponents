@@ -13,5 +13,7 @@
   "detail": "Detail lini masa",
   "eventOf": "Peristiwa {n} dari {total}",
   "noEvents": "Tambahkan daftar peristiwa, masing-masing dengan tanggal dalam elemen time dan sebuah judul.",
-  "bce": "SM"
+  "bce": "SM",
+  "enlargeImage": "Perbesar gambar",
+  "close": "Tutup"
 }

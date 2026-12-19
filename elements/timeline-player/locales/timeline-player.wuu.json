@@ -13,5 +13,7 @@
   "detail": "时间线详情",
   "eventOf": "第 {n} 个事件，一共 {total} 个",
   "noEvents": "加一张事件列表，每个事件要有一个放辣 time 元素里个日脚搭一个标题。",
-  "bce": "公元前"
+  "bce": "公元前",
+  "enlargeImage": "放大图片",
+  "close": "关脱"
 }

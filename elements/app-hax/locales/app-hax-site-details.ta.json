@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{siteName}: {operationName}?",
   "siteOperationConfirmMessage": "{siteName} ஐ {operation} செய்ய விரும்புகிறீர்களா?",
   "siteOperationSuccessful": "{siteName} {operation} வெற்றிகரமாக முடிந்தது!",
-  "siteOperationFailed": "{siteName} {operation} தோல்வியடைந்தது"
+  "siteOperationFailed": "{siteName} {operation} தோல்வியடைந்தது",
+  "downloadPreparing": "{siteName} ஐப் பதிவிறக்கத் தயார் செய்கிறது"
 }

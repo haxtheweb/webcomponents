@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Lehe kohta",
   "selectRow": "Vali rida {n}",
+  "rowNumber": "rida {n}",
   "selectAll": "Vali kõik sellel lehel",
   "selectedCount": "{n} valitud",
   "format": "Vorming",

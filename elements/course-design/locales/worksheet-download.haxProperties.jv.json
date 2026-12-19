@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Pranala",
         "description": "Link kanggo undhuhan."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Berkas iki kanggo apa tumrap pamaca, dituduhaké ing ndhuwur judhul (Wacan, Silabus, Handout). Jarna kosong kanggo nuduhaké Lembar Kerja."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Ukuran berkas",
+        "description": "Ukuran berkas ing bita, dituduhaké sawisé jinisé."
       }
     ]
   }

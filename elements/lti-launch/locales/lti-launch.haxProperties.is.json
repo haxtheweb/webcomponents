@@ -32,11 +32,11 @@
         "description": "Aðeins LTI 1.3: slóð verkfærisins til að hefja innskráningu. Með henni, client ID og deployment ID sendir hnappurinn LTI-innskráningarbeiðni í stað þess að opna einfaldan tengil. Til að ljúka ræsingunni þarf LTI-þjónustu þessa vefs."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI biðlara-ID",
         "description": "Client ID sem verkfærið gaf þessum vef. Opinbert auðkenni, ekki leyndarmál: settu aldrei lykla eða leyndarmál hér."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI uppsetningar-ID",
         "description": "Deployment ID sem verkfærið gaf þessum vef. Opinbert auðkenni, ekki leyndarmál."
       },
       {

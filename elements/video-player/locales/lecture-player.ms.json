@@ -1,5 +1,10 @@
 {
   "missingTitle": "Tajuk Tiada",
   "closeLecturePlayer": "Tutup Pemain Kuliah",
-  "openLecturePlayer": "Buka Pemain Kuliah"
+  "openLecturePlayer": "Buka Pemain Kuliah",
+  "smallVideoSize": "Saiz video kecil",
+  "normalVideoSize": "Saiz video biasa",
+  "largeVideoSize": "Saiz video besar",
+  "previousSlide": "Slaid sebelumnya",
+  "nextSlide": "Slaid seterusnya"
 }

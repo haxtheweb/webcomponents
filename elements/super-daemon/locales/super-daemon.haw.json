@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} o {total} hopena",
   "runResult": "Holo i kekahi hopena",
   "sayPickResult": "ʻelua",
-  "voiceNeedsConsent": "ʻAʻole hiki i kēia polokalamu kele pūnaewele ke hoʻomaopopo i ka ʻōlelo ma kāu mea hana."
+  "voiceNeedsConsent": "ʻAʻole hiki i kēia polokalamu kele pūnaewele ke hoʻomaopopo i ka ʻōlelo ma kāu mea hana.",
+  "pathSite": "Kahua",
+  "pathEditor": "Mea hoʻoponopono",
+  "pathSettings": "Nā hoʻonohonoho",
+  "pathYou": "ʻOe",
+  "pathGettingStarted": "Ka hoʻomaka ʻana"
 }

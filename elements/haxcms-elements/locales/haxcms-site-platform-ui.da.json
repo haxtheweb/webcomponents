@@ -60,5 +60,6 @@
   "changed": "ændret",
   "featureOff": "{label} fra",
   "featureOn": "{label} til",
-  "featuresOnCount": "{on} af {total} slået til"
+  "featuresOnCount": "{on} af {total} slået til",
+  "cancel": "Annullér"
 }

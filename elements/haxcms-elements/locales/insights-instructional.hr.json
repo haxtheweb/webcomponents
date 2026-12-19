@@ -61,5 +61,6 @@
   "thresholds": "Pragovi",
   "thresholdsTitle": "Pragovi su zasad fiksni.",
   "thresholdsInUse": "Zid teksta ima više od {perHeading} odlomaka po naslovu; duga stranica ima {longPage} ili više odlomaka; oskudna stranica ima manje od {thinWords} riječi.",
-  "thresholdsBody": "Moći će se prilagoditi za svako web-mjesto."
+  "thresholdsBody": "Moći će se prilagoditi za svako web-mjesto.",
+  "noWeeks": "Nijedan odjeljak nije nazvan tjednom."
 }

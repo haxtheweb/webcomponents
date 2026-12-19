@@ -1,5 +1,6 @@
 {
   "heading": "Бул сайт колдоно ала турган кызматтар",
+  "headingBrowser": "HAX бул браузерде колдоно алган кызматтар",
   "allowPrefix": "Уруксат берүү:",
   "stateAllow": "Уруксат берилген",
   "stateDeny": "Уруксат берилген эмес",
@@ -7,6 +8,7 @@
   "withdrawAll": "Бардык тандоолорду кайтарып алуу",
   "changedAllow": "Сакталды: {service} уруксат берилди.",
   "changedDeny": "Сакталды: {service} уруксат берилген жок.",
+  "changedAsk": "Сакталды: {service} адегенде сурайт.",
   "withdrawn": "Бардык тандоолор кайтарылып алынды. Ар бир кызмат кайра сурайт.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

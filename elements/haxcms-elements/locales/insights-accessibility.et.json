@@ -102,5 +102,10 @@
   "saveDescriptions": "Salvesta kirjeldused",
   "noDescriptions": "Nendel lehtedel pole animeeritud GIF-e ega pikki kirjeldusi.",
   "descMissing": "Puudub",
-  "descSet": "Määratud"
+  "descSet": "Määratud",
+  "wcag22Title": "WCAG 2.2 AA kontrollid",
+  "wcagChecksHint": "Salvestatud lehtede ja saidi seadete kontrollid",
+  "wcag22Caption": "WCAG 2.2 AA edukriteeriumid",
+  "fileMissing": "Fail puudub",
+  "fileMissingReason": "Pildifaili sellelt aadressilt ei leitud. Laadi see üles jaotises Failid või paranda aadress lehel."
 }

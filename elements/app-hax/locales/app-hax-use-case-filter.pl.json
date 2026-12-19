@@ -6,7 +6,7 @@
   "fromScratch": "Od zera",
   "startFromBlankSiteWithTheme": "Zacznij od pustej witryny z wybranym motywem",
   "fromScratchTooltip": "Od zera",
-  "import": "Import",
+  "import": "Importuj",
   "importContentFromExistingSource": "Importuj treść z istniejącego źródła",
   "importContent": "Importuj treść",
   "quickCreateOptions": "Opcje szybkiego tworzenia",
@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importuj treść z istniejącej witryny HAXcms",
   "haxcmsImportTooltip": "Import HAXcms",
   "haxcmsImportPrompt": "URL witryny HAXcms",
+  "haxcmsZipImportTitle": "Witryna HAXcms",
+  "haxcmsZipImportDescription": "Zaimportuj witrynę pobraną z HAX (plik .zip z site.json) do nowej witryny HAX wraz z jej motywem, plikami i ustawieniami",
+  "haxcmsZipImportTooltip": "Import witryny HAXcms z pliku ZIP",
+  "siteZipImportOff": "Ten serwer nie przyjmuje witryn w plikach ZIP. Jego operator może włączyć import witryn z ZIP.",
   "notionImportDescription": "Importuj repozytorium git wyeksportowane z Notion",
   "notionImportTooltip": "Import z Notion",
   "notionImportPrompt": "URL repozytorium git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Dyskusje",
   "importKindQuiz": "Quizy",
   "importKindLink": "Linki",
-  "importKindFiles": "Pliki"
+  "importKindFiles": "Pliki",
+  "clearSearch": "Wyczyść wyszukiwanie",
+  "showAllKits": "Pokaż wszystkie zestawy",
+  "archivedSitesHeading": "Zarchiwizowane witryny",
+  "homePageTitle": "Strona główna",
+  "homePageContent": "Edytuj tę stronę, aby zacząć pracę nad swoją witryną HAX!",
+  "blankSiteDescriptionTheme": "Motyw Clean One i jedna pusta strona główna"
 }

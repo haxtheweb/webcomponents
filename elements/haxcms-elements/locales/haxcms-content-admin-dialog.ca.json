@@ -55,6 +55,8 @@
   "actions": "Accions",
   "viewRevisions": "Mostra les revisions",
   "viewPageRevisions": "Mostra les revisions de la pàgina",
+  "pageHistory": "Historial de la pàgina",
+  "pageHistoryOf": "Historial de la pàgina: {title}",
   "contentPagination": "Paginació del contingut",
   "replaceSummary": "S'han actualitzat {pageCount} {pageUnit} amb {replacementCount} {replacementUnit}.",
   "pageUnit": "pàgina",
@@ -151,5 +153,7 @@
   "unpublish": "Despublica",
   "unpublishedPages": "S'han despublicat {count} pàgines.",
   "unpublishing": "S'està despublicant {done} de {count}…",
-  "viewRevisionsOf": "Mostra les revisions de {title}"
+  "viewRevisionsOf": "Mostra les revisions de {title}",
+  "deleteOneToTrash": "«{title}» va a la paperera. La podeu restaurar des de Configuració del lloc, Contingut, Paperera durant 30 dies.",
+  "deleteManyToTrash": "{count} pàgines seleccionades van a la paperera. Les podeu restaurar des de Configuració del lloc, Contingut, Paperera durant 30 dies."
 }

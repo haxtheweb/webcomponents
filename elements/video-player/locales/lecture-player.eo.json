@@ -1,5 +1,10 @@
 {
   "missingTitle": "Mankas titolo",
   "closeLecturePlayer": "Fermi prelegan ludilon",
-  "openLecturePlayer": "Malfermi prelegan ludilon"
+  "openLecturePlayer": "Malfermi prelegan ludilon",
+  "smallVideoSize": "Malgranda videograndeco",
+  "normalVideoSize": "Normala videograndeco",
+  "largeVideoSize": "Granda videograndeco",
+  "previousSlide": "Antaŭa lumbildo",
+  "nextSlide": "Sekva lumbildo"
 }

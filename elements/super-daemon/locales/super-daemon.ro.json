@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} din {total} rezultate",
   "runResult": "Rulează un rezultat",
   "sayPickResult": "al doilea",
-  "voiceNeedsConsent": "Acest browser nu poate înțelege vorbirea pe dispozitivul tău."
+  "voiceNeedsConsent": "Acest browser nu poate înțelege vorbirea pe dispozitivul tău.",
+  "pathSite": "Site",
+  "pathEditor": "Editor",
+  "pathSettings": "Setări",
+  "pathYou": "Dvs.",
+  "pathGettingStarted": "Primii pași"
 }

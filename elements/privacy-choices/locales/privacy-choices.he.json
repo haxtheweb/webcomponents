@@ -1,5 +1,6 @@
 {
   "heading": "שירותים שהאתר הזה יכול להשתמש בהם",
+  "headingBrowser": "שירותים ש-HAX יכול להשתמש בהם בדפדפן זה",
   "allowPrefix": "לאפשר את",
   "stateAllow": "מאופשר",
   "stateDeny": "לא מאופשר",
@@ -7,6 +8,7 @@
   "withdrawAll": "לבטל את כל הבחירות",
   "changedAllow": "נשמר: {service} מאופשר.",
   "changedDeny": "נשמר: {service} לא מאופשר.",
+  "changedAsk": "נשמר: {service} ישאל קודם.",
   "withdrawn": "כל הבחירות בוטלו. כל שירות ישאל שוב.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

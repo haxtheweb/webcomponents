@@ -96,7 +96,7 @@
   "builtOn": "Lagu dhisay",
   "markup": "Markup",
   "propertiesNow": "Sifooyinka hadda ({count})",
-  "slots": "Slots",
+  "slots": "Booskayada",
   "inTheEditor": "Tifaftiraha HAX",
   "editable": "Wax laga beddeli karo",
   "editableAs": "Wax laga beddeli karo sida \"{name}\"",
@@ -131,8 +131,8 @@
   "whatDoYouWish": "Maxaad jeclaan lahayd inuu sameeyo?",
   "page": "Bog",
   "none": "midna",
-  "theme": "Theme",
-  "viewport": "Viewport",
+  "theme": "Muuqaal",
+  "viewport": "Daaqadda muuqaalka",
   "source": "Isha",
   "unknown": "lama yaqaan",
   "copyShotOpenIssue": "Koobiyee sawirka shaashadda oo fur arrinta",
@@ -213,5 +213,8 @@
   "downloadReplay": "Soo deji dib-u-ciyaarka",
   "swappedCount": "Faylasha gaarka ah ee lagu beddelay meel-hayeyaal: {count}",
   "pathLabel": "Waddada",
-  "githubAccount": "Warbixinnadu waxay aadaan GitHub; waxaad u baahan tahay akoon GitHub."
+  "githubAccount": "Warbixinnadu waxay aadaan GitHub; waxaad u baahan tahay akoon GitHub.",
+  "suggestTemplate": "Ka dhig qaab",
+  "whatTemplateFor": "Maxay u tahay, goormase qof isticmaali lahaa?",
+  "templateMarkupNote": "Arrintu waxay sidaysaa HTML-ka qaybtan, si ay u noqoto qaab qof kastaa gelin karo. Ka saar wax kasta oo gaar ah."
 }

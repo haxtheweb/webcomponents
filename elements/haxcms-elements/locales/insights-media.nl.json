@@ -3,7 +3,7 @@
   "videos": "Video's",
   "videosNote": "op {n} van {total} pagina's",
   "videosNoteOne": "op {n} van 1 pagina",
-  "embeds": "Embeds",
+  "embeds": "Insluitingen",
   "embedsNote": "iframes op {n} pagina's",
   "embedsNoteOne": "iframes op 1 pagina",
   "images": "Afbeeldingen",
@@ -34,8 +34,8 @@
   "sectionAria": "{name}: {v}, {e}, {i}",
   "videosN": "{n} video's",
   "videoOne": "1 video",
-  "embedsN": "{n} embeds",
-  "embedOne": "1 embed",
+  "embedsN": "{n} insluitingen",
+  "embedOne": "1 insluiting",
   "imagesN": "{n} afbeeldingen",
   "imageOne": "1 afbeelding",
   "noSections": "Nog geen media in een sectie.",
@@ -57,5 +57,7 @@
   "noTitledMedia": "Geen video's of embeds op deze pagina's.",
   "titleMissing": "Ontbreekt",
   "titleGeneric": "Algemeen",
-  "titleOk": "Ziet er goed uit"
+  "titleOk": "Ziet er goed uit",
+  "filesList": "De bestandslijst van de site",
+  "inFilesList": "In de bestandslijst van de site"
 }

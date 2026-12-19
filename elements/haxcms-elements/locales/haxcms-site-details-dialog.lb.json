@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Desaktivéiert dëst, wann d'Benotzer ëmmer direkt déi neisten Server-Ausgab gesi sollen.",
   "forceBrowserUpgrade": "Browser-Upgrade erzwéngen",
   "forceBrowserUpgradeDescription": "Aktuell Browser verlaangen, ier de Site gelueden gëtt.",
+  "pageCache": "Säitecache fir Besucher",
+  "pageCacheDescription": "Besucher d'Säite vun enger gespäicherter Kopie vun all Säit ginn. Ausschalte fir e Site, deem seng Säite bei all Besuch frësch generéiert musse ginn.",
   "unableToLoadSiteDetails": "Site-Detailer konnten net geluede ginn.",
   "noSiteDetails": "Et sinn keng Site-Detailer disponibel.",
   "save": "Späicheren",

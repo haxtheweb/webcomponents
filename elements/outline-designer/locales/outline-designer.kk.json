@@ -107,6 +107,8 @@
   "lockedPage": "{title} құлыпталды",
   "markedPage": "{title} сақтағанда жойылады",
   "markedPages": "{count} бет сақтағанда жойылады",
+  "markedPageKeepsSubpage": "{title} сақтаған кезде жойылады. Оның ішкі беті сақталып, бір деңгей жоғары көтеріледі",
+  "markedPageKeepsSubpages": "{title} сақтаған кезде жойылады. Оның {count} ішкі беті сақталып, бір деңгей жоғары көтеріледі",
   "moveCancelled": "Жылжыту тоқтатылды",
   "movePage": "{title} жылжыту",
   "movedDown": "{title} төмен жылжытылды",

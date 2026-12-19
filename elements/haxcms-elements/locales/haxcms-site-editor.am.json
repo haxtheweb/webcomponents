@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "የደራሲ ኢሜይል",
   "inPlaceFieldAuthorSocialLink": "የማኅበራዊ ሚዲያ አገናኝ",
   "inPlaceFieldAuthorSocialLink2": "ሁለተኛ የማኅበራዊ ሚዲያ አገናኝ",
-  "inPlaceFieldPageTags": "የገጽ መለያዎች"
+  "inPlaceFieldPageTags": "የገጽ መለያዎች",
+  "revisionRestoredLatest": "ተመልሷል። አሁን የቅርብ ጊዜው ስሪት ነው፤ የተካው በገጽ ታሪክ ውስጥ ይቆያል።",
+  "pageLocked": "ገጽ ተቆልፏል",
+  "pageUnlocked": "ገጽ ተከፍቷል",
+  "pagePublished": "ገጽ ታትሟል",
+  "pageUnpublished": "ገጽ ከህትመት ተነስቷል",
+  "pageHiddenInMenu": "ገጽ ከምናሌው ተደብቋል",
+  "pageShownInMenu": "ገጽ በምናሌው ውስጥ ይታያል",
+  "pageDetailsSaved": "የገጽ ዝርዝሮች ተቀምጠዋል",
+  "siteDetailsSaved": "የድረ ገጽ ዝርዝሮች ተቀምጠዋል",
+  "discardKeptEdits": "አርትዖቶችን ጣል",
+  "keepKeptEdits": "አቆያቸው",
+  "discardKeptEditsTitle": "ያልተቀመጡ አርትዖቶችን ይጣሉ?",
+  "discardKeptEditsMessage": "ይህ አሳሽ ለ{title} ያቆያቸው አርትዖቶች ይወገዳሉ። የተቀመጠው ገጽ እንዳለ ይቆያል።",
+  "keptEditsDiscarded": "የ{title} ያልተቀመጡ አርትዖቶች ተጥለዋል",
+  "pageNotSaved": "ይህ ገጽ አልተቀመጠም፦ አገልጋዩ ሊያስቀምጠው አልቻለም። አርትዖቶችዎ በዚህ አሳሽ ውስጥ ተቀምጠዋል።",
+  "pageNotSavedReason": "ይህ ገጽ አልተቀመጠም፦ {reason} አርትዖቶችዎ በዚህ አሳሽ ውስጥ ተቀምጠዋል።"
 }

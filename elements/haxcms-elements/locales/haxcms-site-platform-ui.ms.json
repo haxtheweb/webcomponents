@@ -60,5 +60,6 @@
   "changed": "berubah",
   "featureOff": "{label} dimatikan",
   "featureOn": "{label} dihidupkan",
-  "featuresOnCount": "{on} daripada {total} dihidupkan"
+  "featuresOnCount": "{on} daripada {total} dihidupkan",
+  "cancel": "Batal"
 }

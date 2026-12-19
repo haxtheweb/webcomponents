@@ -25,6 +25,7 @@
   "showing": "{total} ішінен {from}–{to}",
   "perPage": "Бір бетте",
   "selectRow": "{n}-жолды таңдау",
+  "rowNumber": "{n}-жол",
   "selectAll": "Осы беттегінің барлығын таңдау",
   "selectedCount": "{n} таңдалды",
   "format": "Пішім",

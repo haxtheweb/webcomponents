@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Gizlin mümkinçilikleri aç",
   "showTerribleThemes": "Erbet temalary görkez",
   "showHiddenTemplates": "Gizlin şablonlary görkez",
+  "cheatCodes": "Hile kodlary (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Gülkünç goşmaçalary açyň. Ýa-da islendik ýerde, hatda gözleg açyk bolsa-da, ýokary ýokary aşak aşak çep sag çep sag B A ýazyň.",
+  "cheatCodesUnlocked": "🎮 Hile kodlary açyldy! Täze programmalar üçin gözlegi we buýruklary barlaň.",
+  "failedToUnlockCheatCodes": "🎮 Hile kodlaryny açyp bolmady",
   "goToSite": "Saýta geç",
   "systemSettings": "Ulgam sazlamalary",
   "gettingStartedTour": "Başlangyç syýahaty",
@@ -174,5 +178,15 @@
   "you": "Siz",
   "yours": "Siziň guramaňyz",
   "pluginsPanel": "Pluginler",
-  "suppliersPanel": "Üpjünçiler"
+  "suppliersPanel": "Üpjünçiler",
+  "gogglesSuggestTemplate": "Jemgyýet: şablon teklip ediň",
+  "gogglesSuggestTemplateAbout": "Bellik bilen äýnegi geýiň, gaýtadan ulanmak isleýän bölegiňize basyň we onuň näme üçindigini aýdyň. Ibermek onuň HTML-i we ekran suraty bilen GitHub meselesini açýar, şeýlelikde ol islendik adamyň goýup biljek şablonyna öwrülip biler.",
+  "activeTheme": "Işjeň",
+  "selectedTheme": "Saýlandy",
+  "activeAndSelected": "Häzir işjeň we saýlandy",
+  "activeNow": "Häzir işjeň",
+  "selectedOnSave": "Saýlandy, ýatda saklanyňyzda ulanylýar",
+  "nothingAtAddressBefore": "Bu salgyda saýt ýa-da sahypa ýok:",
+  "nothingAtAddressAfter": ". Ol ýalňyş ýazylan bolup biler ýa-da saýt arhiwlenen bolup biler. Siziň saýtlaryňyz aşakda.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

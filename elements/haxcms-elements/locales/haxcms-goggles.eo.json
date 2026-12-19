@@ -213,5 +213,8 @@
   "downloadReplay": "Elŝuti reludon",
   "swappedCount": "Privataj dosieroj anstataŭigitaj per lokokupiloj: {count}",
   "pathLabel": "Vojo",
-  "githubAccount": "Raportoj iras al GitHub; vi bezonas GitHub-konton."
+  "githubAccount": "Raportoj iras al GitHub; vi bezonas GitHub-konton.",
+  "suggestTemplate": "Fari ĝin ŝablono",
+  "whatTemplateFor": "Por kio ĝi servas, kaj kiam iu uzus ĝin?",
+  "templateMarkupNote": "La issue enhavas la HTML de ĉi tiu peco, por ke ĝi fariĝu ŝablono, kiun ĉiu povas enmeti. Ellasu ĉion privatan."
 }

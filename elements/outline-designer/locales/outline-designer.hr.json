@@ -107,6 +107,8 @@
   "lockedPage": "Zaključano: {title}",
   "markedPage": "{title} bit će izbrisano pri spremanju",
   "markedPages": "Stranice koje će biti izbrisane pri spremanju: {count}",
+  "markedPageKeepsSubpage": "{title} bit će izbrisana pri spremanju. Njezina podstranica ostaje i pomiče se razinu više",
+  "markedPageKeepsSubpages": "{title} bit će izbrisana pri spremanju. Njezine podstranice ({count}) ostaju i pomiču se razinu više",
   "moveCancelled": "Premještanje je otkazano",
   "movePage": "Premjesti {title}",
   "movedDown": "{title} premješteno dolje",

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "بريد المؤلف الإلكتروني",
   "inPlaceFieldAuthorSocialLink": "رابط التواصل الاجتماعي",
   "inPlaceFieldAuthorSocialLink2": "رابط تواصل اجتماعي ثانٍ",
-  "inPlaceFieldPageTags": "وسوم الصفحة"
+  "inPlaceFieldPageTags": "وسوم الصفحة",
+  "revisionRestoredLatest": "تمت الاستعادة. إنه الإصدار الأحدث الآن؛ ويبقى الإصدار الذي استبدله في سجل الصفحة.",
+  "pageLocked": "تم قفل الصفحة",
+  "pageUnlocked": "تم فتح قفل الصفحة",
+  "pagePublished": "تم نشر الصفحة",
+  "pageUnpublished": "تم إلغاء نشر الصفحة",
+  "pageHiddenInMenu": "تم إخفاء الصفحة من القائمة",
+  "pageShownInMenu": "تم إظهار الصفحة في القائمة",
+  "pageDetailsSaved": "تم حفظ تفاصيل الصفحة",
+  "siteDetailsSaved": "تم حفظ تفاصيل الموقع",
+  "discardKeptEdits": "تجاهل التعديلات",
+  "keepKeptEdits": "الاحتفاظ بها",
+  "discardKeptEditsTitle": "تجاهل التعديلات غير المحفوظة؟",
+  "discardKeptEditsMessage": "ستُزال التعديلات التي احتفظ بها هذا المتصفح لـ {title}. تبقى الصفحة المحفوظة كما هي.",
+  "keptEditsDiscarded": "تم تجاهل التعديلات غير المحفوظة على {title}",
+  "pageNotSaved": "لم تُحفظ هذه الصفحة: تعذّر على الخادم حفظها. تعديلاتك محفوظة في هذا المتصفح.",
+  "pageNotSavedReason": "لم تُحفظ هذه الصفحة: {reason} تعديلاتك محفوظة في هذا المتصفح."
 }

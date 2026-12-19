@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Odkaz",
         "description": "Odkaz ke stažení."
+      },
+      {
+        "property": "label",
+        "title": "Popisek",
+        "description": "Čím je tento soubor pro čtenáře, zobrazeno nad názvem (Četba, Sylabus, Podklad). Ponechte prázdné pro zobrazení Pracovní list."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Velikost souboru",
+        "description": "Velikost souboru v bajtech, zobrazená za jeho typem."
       }
     ]
   }

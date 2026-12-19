@@ -55,6 +55,8 @@
   "actions": "പ്രവർത്തനങ്ങൾ",
   "viewRevisions": "പുനരവലോകനങ്ങൾ കാണുക",
   "viewPageRevisions": "പേജ് റിവിഷനുകൾ കാണുക",
+  "pageHistory": "പേജ് ചരിത്രം",
+  "pageHistoryOf": "പേജ് ചരിത്രം: {title}",
   "contentPagination": "ഉള്ളടക്ക പേജിനേഷൻ",
   "replaceSummary": "{replacementCount} {replacementUnit} ഉപയോഗിച്ച് {pageCount} {pageUnit} അപ്ഡേറ്റ് ചെയ്തു.",
   "pageUnit": "പേജ്",
@@ -151,5 +153,7 @@
   "unpublish": "പ്രസിദ്ധീകരണം പിൻവലിക്കുക",
   "unpublishedPages": "{count} പേജുകളുടെ പ്രസിദ്ധീകരണം പിൻവലിച്ചു.",
   "unpublishing": "{count}-ൽ {done} പ്രസിദ്ധീകരണം പിൻവലിക്കുന്നു…",
-  "viewRevisionsOf": "{title}-ന്റെ പുനരവലോകനങ്ങൾ കാണുക"
+  "viewRevisionsOf": "{title}-ന്റെ പുനരവലോകനങ്ങൾ കാണുക",
+  "deleteOneToTrash": "“{title}” ട്രാഷിലേക്ക് പോകും. 30 ദിവസത്തേക്ക് സൈറ്റ് ക്രമീകരണങ്ങൾ, ഉള്ളടക്കം, ട്രാഷ് എന്നതിൽ നിന്ന് ഇത് പുനഃസ്ഥാപിക്കാം.",
+  "deleteManyToTrash": "തിരഞ്ഞെടുത്ത {count} പേജുകൾ ട്രാഷിലേക്ക് പോകും. 30 ദിവസത്തേക്ക് സൈറ്റ് ക്രമീകരണങ്ങൾ, ഉള്ളടക്കം, ട്രാഷ് എന്നതിൽ നിന്ന് അവ പുനഃസ്ഥാപിക്കാം."
 }

@@ -57,5 +57,7 @@
   "noTitledMedia": "Ongar videoir ella innfellingar á hesum síðum.",
   "titleMissing": "Manglar",
   "titleGeneric": "Almenn",
-  "titleOk": "Sær í lagi út"
+  "titleOk": "Sær í lagi út",
+  "filesList": "Fílulistin á heimasíðuni",
+  "inFilesList": "Í fílulistanum á heimasíðuni"
 }

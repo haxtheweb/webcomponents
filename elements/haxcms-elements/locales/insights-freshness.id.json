@@ -80,8 +80,12 @@
   "historyFailedOne": "Riwayat untuk 1 halaman tidak dapat dibaca.",
   "viewRevisions": "Lihat revisi",
   "viewRevisionsOf": "Lihat revisi {title}",
+  "pageHistory": "Riwayat halaman",
+  "pageHistoryOf": "Riwayat halaman: {title}",
   "morePages": "+{n} lainnya",
   "remindersTitle": "Pengingat",
   "remindersText": "Pengingat untuk halaman yang tidak disentuh selama {days} hari.",
-  "remindersTextYear": "Pengingat untuk halaman yang tidak disentuh selama setahun."
+  "remindersTextYear": "Pengingat untuk halaman yang tidak disentuh selama setahun.",
+  "timelineDatesHint": "Dari kapan setiap halaman dibuat dan terakhir diubah",
+  "noDatedChanges": "Belum ada perubahan bertanggal"
 }

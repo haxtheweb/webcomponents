@@ -145,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Ajuster toute la carte",
   "zoomIn": "Zoom avant",
-  "zoomOut": "Zoom arrière"
+  "zoomOut": "Zoom arrière",
+  "savedOnThisDeviceOnly": "Enregistré sur cet appareil uniquement. Personne d’autre ne peut le voir, sauf si ce site l’envoie à un entrepôt d’enregistrements d’apprentissage (LRS)."
 }

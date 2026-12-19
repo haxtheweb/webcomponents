@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Kua hunaia mō te wiki kotahi",
   "dismissed": "Kua whakakorehia",
   "undo": "Wetekina",
-  "open": "Whakatuwhera"
+  "open": "Whakatuwhera",
+  "jobSiteDownload": "E tikiake ana i tētahi pae",
+  "jobStepCollect": "E whakarite ana i te pae",
+  "jobStepZip": "E kōpeke ana i te pae",
+  "jobSiteDownloadReady": "Kua rite a {name}",
+  "jobDownloadIt": "Tikiake",
+  "jobSiteDownloadFailed": "Kua mutu te tikiake i te pae",
+  "jobProgress": "{title}: ahunga whakamua",
+  "nothingShownHidden": "Kāore he mea e hiahia ana ki tō aro ({count} kua hunaia)",
+  "onlyNews": "Kāore he mea e hiahia ana ki tō aro. He hou i Ngā mea hou: {count}"
 }

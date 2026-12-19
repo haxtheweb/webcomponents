@@ -13,5 +13,7 @@
   "detail": "타임라인 세부 정보",
   "eventOf": "이벤트 {n}/{total}",
   "noEvents": "이벤트 목록을 추가하세요. 각 이벤트에는 time 요소로 된 날짜와 제목이 있어야 합니다.",
-  "bce": "기원전"
+  "bce": "기원전",
+  "enlargeImage": "이미지 확대",
+  "close": "닫기"
 }

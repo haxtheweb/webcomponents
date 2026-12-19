@@ -15,9 +15,9 @@
         "title": "Tausta suurus",
         "description": "Kuidas taustapilt kaardi täidab (CSS background-size).",
         "options": {
-          "cover": "cover",
-          "contain": "contain",
-          "auto": "auto",
+          "cover": "kata",
+          "contain": "mahuta",
+          "auto": "automaatne",
           "100% 100%": "100% 100%"
         }
       },
@@ -26,9 +26,9 @@
         "title": "Tausta kinnitus",
         "description": "Kuidas taustapilt kerimisel käitub (CSS background-attachment).",
         "options": {
-          "scroll": "scroll",
-          "fixed": "fixed",
-          "local": "local"
+          "scroll": "keri",
+          "fixed": "fikseeritud",
+          "local": "kohalik"
         }
       },
       {

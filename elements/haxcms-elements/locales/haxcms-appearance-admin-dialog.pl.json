@@ -27,5 +27,10 @@
   "themePreview": "Podgląd motywu",
   "save": "Zapisz",
   "accentNone": "Brak",
-  "changed": "zmieniono"
+  "changed": "zmieniono",
+  "themeSettings": "Ustawienia: {name}",
+  "themeSettingsUnnamed": "Ustawienia motywu",
+  "themeSettingsDescription": "Opcje oferowane przez ten motyw. Każdy motyw zachowuje własne, więc zmiana motywu i powrót do niego ich nie traci.",
+  "themeSettingsNotSaved": "Nie zapisano ustawień motywu: {message}",
+  "paletteColorsDescription": "Kolory używane przez cały motyw"
 }

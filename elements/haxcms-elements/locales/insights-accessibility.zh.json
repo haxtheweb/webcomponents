@@ -102,5 +102,10 @@
   "saveDescriptions": "保存描述",
   "noDescriptions": "这些页面上没有动态 GIF 或详细描述。",
   "descMissing": "缺失",
-  "descSet": "已设置"
+  "descSet": "已设置",
+  "wcag22Title": "WCAG 2.2 AA 检查",
+  "wcagChecksHint": "对已保存页面和站点设置的检查",
+  "wcag22Caption": "WCAG 2.2 AA 成功标准",
+  "fileMissing": "文件缺失",
+  "fileMissingReason": "在此地址找不到图片文件。请在“文件”中上传，或修正页面上的地址。"
 }

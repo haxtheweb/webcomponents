@@ -55,6 +55,8 @@
   "actions": "Azzioni",
   "viewRevisions": "Vede e revisioni",
   "viewPageRevisions": "Vede e revisioni di a pagina",
+  "pageHistory": "Storia di a pagina",
+  "pageHistoryOf": "Storia di a pagina: {title}",
   "contentPagination": "Paginazione di u cuntenutu",
   "replaceSummary": "Aghjurnatu {pageCount} {pageUnit} cù {replacementCount} {replacementUnit}.",
   "pageUnit": "pagina",
@@ -151,5 +153,7 @@
   "unpublish": "Dispublicà",
   "unpublishedPages": "{count} pagine dispublicate.",
   "unpublishing": "Dispublicazione {done} nant'à {count}…",
-  "viewRevisionsOf": "Vede e revisioni di {title}"
+  "viewRevisionsOf": "Vede e revisioni di {title}",
+  "deleteOneToTrash": "“{title}” va in a Rumenzula. A pudete ristabilisce da Parametri di u situ, Cuntenutu, Rumenzula durante 30 ghjorni.",
+  "deleteManyToTrash": "{count} pagine selezziunate vanu in a Rumenzula. E pudete ristabilisce da Parametri di u situ, Cuntenutu, Rumenzula durante 30 ghjorni."
 }

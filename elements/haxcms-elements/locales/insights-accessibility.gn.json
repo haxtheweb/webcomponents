@@ -55,7 +55,7 @@
   "altCaption": "Ta'ãnga ha ialt text",
   "preview": "Jehecha raẽ",
   "imageAndPage": "Ta'ãnga ha kuatiarogue",
-  "altText": "Alt text",
+  "altText": "Alt moñe'ẽrã",
   "status": "Rekotee",
   "actions": "Tembiapo",
   "altFor": "Alt text {file}-pe g̃uarã {page}-pe",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Ñongatu ñemombe'u",
   "noDescriptions": "Ndaipóri GIF oñemongu'éva térã ñemombe'u ipukúva ko'ã kuatiaroguépe.",
   "descMissing": "Ndaipóri",
-  "descSet": "Oñemoĩma"
+  "descSet": "Oñemoĩma",
+  "wcag22Title": "WCAG 2.2 AA ñehesa'ỹijo",
+  "wcagChecksHint": "Ñehesa'ỹijo kuatiarogue ñongatupyre ha ñanduti renda ñemboheko rehegua",
+  "wcag22Caption": "WCAG 2.2 AA jehupyty kuaapy",
+  "fileMissing": "Marandurenda ndaipóri",
+  "fileMissingReason": "Ta'ãnga marandurenda ndojejuhúi ko tendápe. Emyendy Marandurenda-pe térã emyatyrõ kuatiarogue tenda."
 }

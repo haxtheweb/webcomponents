@@ -14,7 +14,7 @@
   "seconds": "sekunder",
   "bulkReplaceConfirm": "Denne masseerstatningen kan ikke angres. Fortsette?",
   "emptyReplacementConfirm": "Erstatningsteksten er tom, så dette fjerner alle treff. Bekreft igjen for å fortsette.",
-  "tag": "Tag",
+  "tag": "Etikett",
   "parentPageTitle": "Tittel på overordnet side",
   "selectorPlaceholder": "Enkel selektor (eksempel: h2, a[href], img[alt=\"\"])",
   "fullTextPlaceholder": "Tekst som skal finnes i tittel, tagger og innhold",
@@ -55,6 +55,8 @@
   "actions": "Handlinger",
   "viewRevisions": "Vis revisjoner",
   "viewPageRevisions": "Vis siderevisjoner",
+  "pageHistory": "Sidehistorikk",
+  "pageHistoryOf": "Sidehistorikk: {title}",
   "contentPagination": "Sideinndeling for innhold",
   "replaceSummary": "Oppdaterte {pageCount} {pageUnit} med {replacementCount} {replacementUnit}.",
   "pageUnit": "side",
@@ -151,5 +153,7 @@
   "unpublish": "Avpubliser",
   "unpublishedPages": "Avpubliserte {count} sider.",
   "unpublishing": "Avpubliserer {done} av {count} …",
-  "viewRevisionsOf": "Vis revisjoner av {title}"
+  "viewRevisionsOf": "Vis revisjoner av {title}",
+  "deleteOneToTrash": "«{title}» flyttes til papirkurven. Du kan gjenopprette den fra Nettstedsinnstillinger, Innhold, Papirkurv i 30 dager.",
+  "deleteManyToTrash": "{count} valgte sider flyttes til papirkurven. Du kan gjenopprette dem fra Nettstedsinnstillinger, Innhold, Papirkurv i 30 dager."
 }

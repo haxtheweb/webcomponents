@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "ชื่อเรื่อง",
         "description": "หัวเรื่องที่แสดงเหนือโมเดลรายวิชา"
       },
       {

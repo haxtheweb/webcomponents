@@ -35,6 +35,8 @@
   "morePages": "+{count} أخرى",
   "onePageHome": "صفحة رئيسية فارغة واحدة جاهزة لمحتواك",
   "pagesCount": "{count} صفحات",
+  "blocksCount": "{count} كتل",
+  "blockCount": "كتلة واحدة",
   "pagesLabel": "الصفحات المبدئية",
   "palettes": "{count} لوحات ألوان",
   "previewTheme": "معاينة هذه السمة",

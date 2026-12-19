@@ -61,5 +61,6 @@
   "thresholds": "Progi",
   "thresholdsTitle": "Progi są na razie stałe.",
   "thresholdsInUse": "Ściana tekstu ma ponad {perHeading} akapitów na nagłówek; długa strona ma {longPage} lub więcej akapitów; uboga strona ma mniej niż {thinWords} słów.",
-  "thresholdsBody": "Będzie można je dostosować dla każdej witryny."
+  "thresholdsBody": "Będzie można je dostosować dla każdej witryny.",
+  "noWeeks": "Żadna sekcja nie jest nazwana jako tydzień."
 }

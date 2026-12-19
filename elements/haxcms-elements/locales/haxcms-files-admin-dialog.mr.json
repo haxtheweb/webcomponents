@@ -151,5 +151,11 @@
   "sortName": "नाव",
   "sortNewest": "सर्वात नवीन आधी",
   "sortOldest": "सर्वात जुने आधी",
-  "uploading": "अपलोड होत आहे…"
+  "uploading": "अपलोड होत आहे…",
+  "renameFileTitle": "फाइलचे नाव बदला",
+  "uploadTypesAccepted": "ही साइट स्वीकारते: {types}.",
+  "uploadTypesSetting": "स्वीकृत फाइल प्रकार सिस्टम सेटिंग्ज, मीडिया, स्वीकृत फाइल स्वरूप येथे सेट केले जातात.",
+  "scaleSkippedOne": "काहीही आकार बदलले नाही: प्रतिमा आधीच {size} किंवा त्याहून लहान आहे",
+  "scaleSkippedMany": "काहीही आकार बदलले नाही: {count} प्रतिमा आधीच {size} किंवा त्याहून लहान आहेत",
+  "scaleSkippedSome": "{count} आधीच {size} किंवा त्याहून लहान, जशा होत्या तशा ठेवल्या"
 }

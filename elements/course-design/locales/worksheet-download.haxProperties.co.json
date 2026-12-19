@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Ligame",
         "description": "U ligame di u scaricamentu."
+      },
+      {
+        "property": "label",
+        "title": "Etichetta",
+        "description": "Ciò chì stu schedariu hè per i lettori, mustratu sopra à u titulu (Lettura, Prugramma, Fogliu). Lasciate biotu per mustrà Fogliu di travagliu."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Dimensione di u schedariu",
+        "description": "A dimensione di u schedariu in byte, mustrata dopu à u so tipu."
       }
     ]
   }

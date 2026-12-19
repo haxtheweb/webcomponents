@@ -102,5 +102,10 @@
   "saveDescriptions": "Salvează descrierile",
   "noDescriptions": "Niciun GIF animat sau descriere lungă pe aceste pagini.",
   "descMissing": "Lipsește",
-  "descSet": "Setat"
+  "descSet": "Setat",
+  "wcag22Title": "Verificări WCAG 2.2 AA",
+  "wcagChecksHint": "Verificări ale paginilor salvate și ale setărilor site-ului",
+  "wcag22Caption": "Criterii de succes WCAG 2.2 AA",
+  "fileMissing": "Fișier lipsă",
+  "fileMissingReason": "Fișierul imaginii nu a fost găsit la această adresă. Încărcați-l în Fișiere sau corectați adresa din pagină."
 }

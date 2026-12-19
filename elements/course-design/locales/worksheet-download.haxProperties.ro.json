@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "Linkul pentru descărcare."
+      },
+      {
+        "property": "label",
+        "title": "Etichetă",
+        "description": "Ce reprezintă acest fișier pentru cititori, afișat deasupra titlului (Lectură, Programă, Fișă). Lăsați gol pentru a afișa Fișă de lucru."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Dimensiunea fișierului",
+        "description": "Dimensiunea fișierului în octeți, afișată după tipul lui."
       }
     ]
   }

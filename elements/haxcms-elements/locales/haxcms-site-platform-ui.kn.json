@@ -60,5 +60,6 @@
   "changed": "ಬದಲಾಗಿದೆ",
   "featureOff": "{label} ಆಫ್",
   "featureOn": "{label} ಆನ್",
-  "featuresOnCount": "{total} ರಲ್ಲಿ {on} ಆನ್"
+  "featuresOnCount": "{total} ರಲ್ಲಿ {on} ಆನ್",
+  "cancel": "ರದ್ದುಮಾಡಿ"
 }

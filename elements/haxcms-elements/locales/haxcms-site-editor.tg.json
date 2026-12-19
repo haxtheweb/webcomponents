@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Почтаи электронии муаллиф",
   "inPlaceFieldAuthorSocialLink": "Пайванди иҷтимоӣ",
   "inPlaceFieldAuthorSocialLink2": "Пайванди дуюми иҷтимоӣ",
-  "inPlaceFieldPageTags": "Тегҳои саҳифа"
+  "inPlaceFieldPageTags": "Тегҳои саҳифа",
+  "revisionRestoredLatest": "Барқарор шуд. Акнун ин версияи охирин аст; версияи ивазшуда дар Таърихи саҳифа мемонад.",
+  "pageLocked": "Саҳифа қулф шуд",
+  "pageUnlocked": "Саҳифа аз қулф кушода шуд",
+  "pagePublished": "Саҳифа нашр шуд",
+  "pageUnpublished": "Саҳифа аз нашр гирифта шуд",
+  "pageHiddenInMenu": "Саҳифа аз меню пинҳон шуд",
+  "pageShownInMenu": "Саҳифа дар меню нишон дода шуд",
+  "pageDetailsSaved": "Маълумоти саҳифа захира шуд",
+  "siteDetailsSaved": "Маълумоти сомона захира шуд",
+  "discardKeptEdits": "Бекор кардани таҳрирҳо",
+  "keepKeptEdits": "Нигоҳ доштан",
+  "discardKeptEditsTitle": "Таҳрирҳои захиранашуда бекор карда шаванд?",
+  "discardKeptEditsMessage": "Таҳрирҳое, ки ин браузер барои {title} нигоҳ дошт, нест карда мешаванд. Саҳифаи захирашуда бетағйир мемонад.",
+  "keptEditsDiscarded": "Таҳрирҳои захиранашудаи {title} бекор карда шуданд",
+  "pageNotSaved": "Ин саҳифа захира нашуд: сервер онро захира карда натавонист. Таҳрирҳои шумо дар ин браузер нигоҳ дошта мешаванд.",
+  "pageNotSavedReason": "Ин саҳифа захира нашуд: {reason} Таҳрирҳои шумо дар ин браузер нигоҳ дошта мешаванд."
 }

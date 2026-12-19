@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "تصویر کی سیدھ",
         "description": "تصویر کی افقی سیدھ",
         "options": {
           "left": "بائیں",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "تصویر کی عمودی سیدھ",
         "description": "تصویر کی عمودی سیدھ",
         "options": {
           "top": "اوپر",

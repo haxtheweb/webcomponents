@@ -55,6 +55,8 @@
   "actions": "کارروائیاں",
   "viewRevisions": "نظرثانیاں ویکھو",
   "viewPageRevisions": "صفحے دیاں نظرثانیاں ویکھو",
+  "pageHistory": "صفحے دی تاریخ",
+  "pageHistoryOf": "صفحے دی تاریخ: {title}",
   "contentPagination": "مواد دے صفحے",
   "replaceSummary": "{pageCount} {pageUnit} اپ ڈیٹ ہوئے، {replacementCount} {replacementUnit} نال۔",
   "pageUnit": "صفحہ",
@@ -151,5 +153,7 @@
   "unpublish": "غیر شائع کرو",
   "unpublishedPages": "{count} صفحے غیر شائع کیتے۔",
   "unpublishing": "{count} وچوں {done} غیر شائع ہو رہے نیں…",
-  "viewRevisionsOf": "{title} دے ورژن ویکھو"
+  "viewRevisionsOf": "{title} دے ورژن ویکھو",
+  "deleteOneToTrash": "“{title}” ردی وچ جاندا اے۔ تسیں 30 دناں تک سائٹ سیٹنگاں، مواد، ردی وچوں ایہنوں بحال کر سکدے او۔",
+  "deleteManyToTrash": "{count} چُݨے ہوئے صفحے ردی وچ جاندے نیں۔ تسیں 30 دناں تک سائٹ سیٹنگاں، مواد، ردی وچوں اوہناں نوں بحال کر سکدے او۔"
 }

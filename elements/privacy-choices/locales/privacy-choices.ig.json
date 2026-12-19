@@ -1,5 +1,6 @@
 {
   "heading": "Ọrụ ndị saịtị a nwere ike iji",
+  "headingBrowser": "Ọrụ HAX nwere ike iji na ihe nchọgharị a",
   "allowPrefix": "Kwere",
   "stateAllow": "Ekwere",
   "stateDeny": "Ekweghị",
@@ -7,6 +8,7 @@
   "withdrawAll": "Wepụ nhọrọ niile",
   "changedAllow": "Echekwara: a kwere {service}.",
   "changedDeny": "Echekwara: a kweghị {service}.",
+  "changedAsk": "Echekwara: {service} ga-ebu ụzọ jụọ.",
   "withdrawn": "Ewepụla nhọrọ niile. Ọrụ ọ bụla ga-ajụ ọzọ.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

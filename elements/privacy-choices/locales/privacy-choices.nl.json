@@ -1,5 +1,6 @@
 {
   "heading": "Diensten die deze site kan gebruiken",
+  "headingBrowser": "Diensten die HAX in deze browser mag gebruiken",
   "allowPrefix": "Toestaan",
   "stateAllow": "Toegestaan",
   "stateDeny": "Niet toegestaan",
@@ -7,6 +8,7 @@
   "withdrawAll": "Alle keuzes intrekken",
   "changedAllow": "Opgeslagen: {service} is toegestaan.",
   "changedDeny": "Opgeslagen: {service} is niet toegestaan.",
+  "changedAsk": "Opgeslagen: {service} vraagt het eerst.",
   "withdrawn": "Alle keuzes ingetrokken. Elke dienst vraagt het opnieuw.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

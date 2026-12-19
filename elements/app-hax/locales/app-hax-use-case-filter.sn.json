@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Pinza zvirimo kubva kusaiti yeHAXcms iripo",
   "haxcmsImportTooltip": "Kupinza HAXcms",
   "haxcmsImportPrompt": "URL yesaiti yeHAXcms",
+  "haxcmsZipImportTitle": "Saiti yeHAXcms",
+  "haxcmsZipImportDescription": "Pinza saiti yakadhaunirodhwa kubva kuHAX (.zip ine site.json) musaiti itsva yeHAX, pamwe neteme yayo, mafaira nezvirongwa",
+  "haxcmsZipImportTooltip": "Kupinza zip yesaiti yeHAXcms",
+  "siteZipImportOff": "Sevha iyi haigamuchiri mazip esaiti. Mutungamiri wayo anogona kubatidza kupinza zip yesaiti.",
   "notionImportDescription": "Pinza git repo yakabudiswa kubva kuNotion",
   "notionImportTooltip": "Kupinza Notion",
   "notionImportPrompt": "URL ye git repo yeNotion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Hurukuro",
   "importKindQuiz": "Mibvunzo",
   "importKindLink": "Zvinongedzo",
-  "importKindFiles": "Mafaira"
+  "importKindFiles": "Mafaira",
+  "clearSearch": "Bvisa kutsvaga",
+  "showAllKits": "Ratidza maKit ese",
+  "archivedSitesHeading": "Masaiti akachengetwa",
+  "homePageTitle": "Kumba",
+  "homePageContent": "Pepeta peji iyi kuti utange pasaiti yako yeHAX!",
+  "blankSiteDescriptionTheme": "Teme yeClean One nepeji imwe isina chinhu yeKumba"
 }

@@ -45,7 +45,7 @@
   "interests": "Інтереси",
   "profileImageFor": "Фото профілю:",
   "fileSystem": "Файлова система",
-  "googleDocs": "Google docs",
+  "googleDocs": "Документи Google",
   "urlEndpointJSON": "Кінцева точка URL (JSON)",
   "jsonDataBlob": "Блок даних JSON",
   "additionalCriteriaFeedback": "Додатковий відгук щодо критерію {criteria}",
@@ -67,5 +67,9 @@
   "rosterCaption": "Студенти: {students} · Завдання: {assignments}",
   "gridInstructions": "Клавіші зі стрілками переміщують між оцінками, Enter відкриває оцінювання",
   "totalScore": "Загальний бал",
-  "lockTotalScore": "Заблокувати загальний бал"
+  "lockTotalScore": "Заблокувати загальний бал",
+  "tagPicked": "Мітку {tag} вибрано. Виберіть клітинку рубрики або натисніть Enter у її полі, щоб додати її.",
+  "tagPlaced": "Мітку {tag} додано до {cell}.",
+  "tagUnpicked": "Мітку {tag} відкладено.",
+  "tagsHelp": "Перетягніть мітку на клітинку рубрики або виберіть мітку, а потім клітинку."
 }

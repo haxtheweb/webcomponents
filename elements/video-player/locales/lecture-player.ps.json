@@ -1,5 +1,10 @@
 {
   "missingTitle": "سرلیک نشته",
   "closeLecturePlayer": "د لکچر پلیر بند کړئ",
-  "openLecturePlayer": "د لکچر پلیر پرانیزئ"
+  "openLecturePlayer": "د لکچر پلیر پرانیزئ",
+  "smallVideoSize": "د ویډیو کوچنۍ اندازه",
+  "normalVideoSize": "د ویډیو عادي اندازه",
+  "largeVideoSize": "د ویډیو لویه اندازه",
+  "previousSlide": "مخکینۍ سلایډ",
+  "nextSlide": "بله سلایډ"
 }

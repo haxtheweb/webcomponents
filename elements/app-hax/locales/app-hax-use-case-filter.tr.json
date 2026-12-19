@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Mevcut bir HAXcms sitesinden içerik içe aktarın",
   "haxcmsImportTooltip": "HAXcms içe aktarma",
   "haxcmsImportPrompt": "HAXcms sitesinin URL'si",
+  "haxcmsZipImportTitle": "HAXcms sitesi",
+  "haxcmsZipImportDescription": "HAX'ten indirilmiş bir siteyi (site.json içeren bir .zip) teması, dosyaları ve ayarlarıyla birlikte yeni bir HAX sitesine aktarın",
+  "haxcmsZipImportTooltip": "HAXcms site zip içe aktarma",
+  "siteZipImportOff": "Bu sunucu site zip dosyalarını kabul etmiyor. Sunucu yöneticisi site zip içe aktarmayı açabilir.",
   "notionImportDescription": "Notion'dan dışa aktarılmış bir git deposunu içe aktarın",
   "notionImportTooltip": "Notion içe aktarma",
   "notionImportPrompt": "Notion git deposunun URL'si",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Tartışmalar",
   "importKindQuiz": "Sınavlar",
   "importKindLink": "Bağlantılar",
-  "importKindFiles": "Dosyalar"
+  "importKindFiles": "Dosyalar",
+  "clearSearch": "Aramayı temizle",
+  "showAllKits": "Tüm Kitleri göster",
+  "archivedSitesHeading": "Arşivlenmiş siteler",
+  "homePageTitle": "Ana sayfa",
+  "homePageContent": "HAX sitenize başlamak için bu sayfayı düzenleyin!",
+  "blankSiteDescriptionTheme": "Clean One teması ve boş bir Ana sayfa"
 }

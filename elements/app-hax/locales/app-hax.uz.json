@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Yashirin imkoniyatlarni ochish",
   "showTerribleThemes": "Dahshatli mavzularni koʻrsatish",
   "showHiddenTemplates": "Yashirin shablonlarni koʻrsatish",
+  "cheatCodes": "Chit-kodlar (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Kulgili qoʻshimchalarni oching. Yoki istalgan joyda, hatto qidiruv ochiq boʻlsa ham, yuqori yuqori past past chap oʻng chap oʻng B A ni tering.",
+  "cheatCodesUnlocked": "🎮 Chit-kodlar ochildi! Yangi dasturlar uchun qidiruv va buyruqlarni tekshiring.",
+  "failedToUnlockCheatCodes": "🎮 Chit-kodlarni ochib boʻlmadi",
   "goToSite": "Saytga oʻtish",
   "systemSettings": "Tizim sozlamalari",
   "gettingStartedTour": "Tanishuv sayohati",
@@ -174,5 +178,15 @@
   "you": "Siz",
   "yours": "Tashkilotingiz",
   "pluginsPanel": "Plaginlar",
-  "suppliersPanel": "Ta’minotchilar"
+  "suppliersPanel": "Ta’minotchilar",
+  "gogglesSuggestTemplate": "Hamjamiyat: shablon taklif qilish",
+  "gogglesSuggestTemplateAbout": "Bayroq bilan koʻzoynakni taqing, qayta ishlatmoqchi boʻlgan qismni bosing va u nima uchunligini ayting. Yuborish uning HTML kodi va skrinshoti bilan GitHub issue ochadi, shunda u har kim qoʻsha oladigan shablonga aylanishi mumkin.",
+  "activeTheme": "Faol",
+  "selectedTheme": "Tanlangan",
+  "activeAndSelected": "Hozir faol va tanlangan",
+  "activeNow": "Hozir faol",
+  "selectedOnSave": "Tanlangan, saqlaganingizda qoʻllaniladi",
+  "nothingAtAddressBefore": "Bu manzilda sayt yoki sahifa yoʻq:",
+  "nothingAtAddressAfter": ". U notoʻgʻri yozilgan yoki sayt arxivlangan boʻlishi mumkin. Saytlaringiz quyida.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -1,7 +1,7 @@
 {
   "failedToLoadThemes": "Échec du chargement des thèmes : {error}",
   "noThemesForView": "Aucun thème disponible pour cette vue.",
-  "active": "Active",
+  "active": "Actif",
   "themeIsActive": "Le thème {name} est actif",
   "applyTheme": "Appliquer le thème {name}",
   "apply": "Appliquer",

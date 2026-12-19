@@ -1,0 +1,11 @@
+{
+  "designSystem": "ডিজাইন সিস্টেম",
+  "defaultChoice": "{name} (ডিফল্ট)",
+  "themeDefaultChoice": "{name} (থিমের ডিফল্ট)",
+  "by": "{maker}",
+  "official": "অফিসিয়াল সিস্টেম",
+  "haxOriginal": "HAX-এর তৈরি",
+  "haxHomage": "HAX-এর শ্রদ্ধাঞ্জলি",
+  "seenIn": "{places}-এ দেখা যায়",
+  "site": "{name} সাইট"
+}

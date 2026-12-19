@@ -107,6 +107,8 @@
   "lockedPage": "{title} લૉક કર્યું",
   "markedPage": "સાચવતી વખતે {title} કાઢી નખાશે",
   "markedPages": "સાચવતી વખતે {count} પાનાં કાઢી નખાશે",
+  "markedPageKeepsSubpage": "સાચવતાં {title} કાઢી નાખવામાં આવશે. તેનું પેટા-પેજ રહેશે અને એક સ્તર ઉપર જશે",
+  "markedPageKeepsSubpages": "સાચવતાં {title} કાઢી નાખવામાં આવશે. તેનાં {count} પેટા-પેજ રહેશે અને એક સ્તર ઉપર જશે",
   "moveCancelled": "ખસેડવાનું રદ થયું",
   "movePage": "{title} ખસેડો",
   "movedDown": "{title} નીચે ખસેડ્યું",

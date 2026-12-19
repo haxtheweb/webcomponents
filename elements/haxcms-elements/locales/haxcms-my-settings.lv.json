@@ -11,5 +11,9 @@
   "withdrawDetail": "Katrs pakalpojums atkal vispirms jautās: video, kartes un citi iegultie elementi pirms ielādes jautās vēlreiz.",
   "withdrawAll": "Atsaukt visas izvēles",
   "privacyWithdrawn": "Privātuma izvēles atsauktas. Katrs pakalpojums jautās vēlreiz.",
-  "settingsCleared": "Saglabātie iestatījumi notīrīti. HAX šajā pārlūkā ir atgriezts sākuma stāvoklī."
+  "settingsCleared": "Saglabātie iestatījumi notīrīti. HAX šajā pārlūkā ir atgriezts sākuma stāvoklī.",
+  "discardCharacterTitle": "Atmest tēla izmaiņas?",
+  "discardCharacterMessage": "Jūsu tēlam ir nesaglabātas izmaiņas. Aizverot tagad, tas paliks tāds, kāds bija.",
+  "discardChanges": "Atmest izmaiņas",
+  "keepEditing": "Turpināt rediģēt"
 }

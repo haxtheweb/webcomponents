@@ -5,7 +5,7 @@
   "mainNavigation": "Hauptnavigation",
   "toggleMenu": "Menü umschalten",
   "changeTheme": "Theme wechseln",
-  "breadcrumb": "Breadcrumb",
+  "breadcrumb": "Brotkrumennavigation",
   "tagFilter": "Tag-Filter:",
   "all": "Alle",
   "pageNumberOfTotal": "Seitenzahl: {current} von {total}",

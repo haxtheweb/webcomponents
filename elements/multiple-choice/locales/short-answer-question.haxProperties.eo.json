@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Komenci faldita",
         "description": "Kiam faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton."
+      },
+      {
+        "property": "collapsed",
+        "title": "Komenci faldita",
+        "description": "Kiam faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton."
       }
     ]
   }

@@ -100,5 +100,6 @@
   "problemsCaption": "İlgi gerektiren dış bağlantılar",
   "result": "Sonuç",
   "noProblems": "Denetlenen her dış bağlantı yanıt verdi.",
-  "noOutsideToCheck": "Denetlenecek dış bağlantı yok."
+  "noOutsideToCheck": "Denetlenecek dış bağlantı yok.",
+  "linkFindingsHint": "Her sayfadaki bağlantılardan ve sitenin sayfa adreslerinden"
 }

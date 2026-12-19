@@ -1,0 +1,16 @@
+{
+  "map": "Imaphu",
+  "download": "Khuphela ifayile yemaphu",
+  "downloadEarth": "Khuphela ye-Google Earth",
+  "noSource": "Akukho fayile yemaphu isetiweyo.",
+  "previewSoon": "Imaphu esebenzisanayo ayikafumaneki apha. Khuphela ifayile ukuze uyivule kwi-app yemaphu.",
+  "loading": "Ifunda ifayile yemaphu…",
+  "unreadable": "Le fayile yemaphu ayikwazanga ukufundwa apha. Yikhuphele ukuze uyivule kwi-app yemaphu.",
+  "places": "Iindawo kule maphu",
+  "noPlaces": "Le fayile yemaphu ayinazindawo zokudweliswa.",
+  "point": "Inqaku",
+  "path": "Indlela",
+  "area": "Ummandla",
+  "earthOnly": "Le fayile ikwanomxholo onokuboniswa yi-Google Earth kuphela, njengohambo, iimodeli ze-3D okanye oopopayi bexesha. Yikhuphele ukuze ubone yonke into.",
+  "latLon": "{lat}, {lon}"
+}

@@ -61,5 +61,6 @@
   "thresholds": "ספים",
   "thresholdsTitle": "הספים קבועים כרגע.",
   "thresholdsInUse": "בחומת טקסט יש יותר מ-{perHeading} פסקאות לכל כותרת; בדף ארוך יש {longPage} פסקאות או יותר; בדף דל יש פחות מ-{thinWords} מילים.",
-  "thresholdsBody": "יהיה אפשר לכוונן אותם לכל אתר."
+  "thresholdsBody": "יהיה אפשר לכוונן אותם לכל אתר.",
+  "noWeeks": "אין מקטעים שנקראים כשבועות."
 }

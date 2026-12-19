@@ -151,5 +151,11 @@
   "sortName": "Izena",
   "sortNewest": "Berrienak lehenik",
   "sortOldest": "Zaharrenak lehenik",
-  "uploading": "Igotzen…"
+  "uploading": "Igotzen…",
+  "renameFileTitle": "Aldatu fitxategiaren izena",
+  "uploadTypesAccepted": "Gune honek onartzen ditu: {types}.",
+  "uploadTypesSetting": "Onartutako fitxategi motak Sistemaren ezarpenak, Multimedia, Onartutako fitxategi-formatuak atalean ezartzen dira.",
+  "scaleSkippedOne": "Ez da ezer eskalatu: irudiak dagoeneko {size} edo gutxiago ditu",
+  "scaleSkippedMany": "Ez da ezer eskalatu: {count} irudik dagoeneko {size} edo gutxiago dute",
+  "scaleSkippedSome": "{count} dagoeneko {size} edo txikiagoak, zeuden bezala utzita"
 }

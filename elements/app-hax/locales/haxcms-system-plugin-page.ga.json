@@ -25,6 +25,7 @@
   "showing": "{from}–{to} as {total}",
   "perPage": "In aghaidh an leathanaigh",
   "selectRow": "Roghnaigh ró {n}",
+  "rowNumber": "ró {n}",
   "selectAll": "Roghnaigh gach rud ar an leathanach seo",
   "selectedCount": "{n} roghnaithe",
   "format": "Formáid",

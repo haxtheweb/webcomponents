@@ -34,5 +34,6 @@
   "complete": "Završeno",
   "editorTools": "Alati uređivača",
   "showTracked": "Prikaži šta se prati",
-  "showTrackedDetail": "Označava svaki blok na stranici: šta se računa u napredak, šta šalje podatke i šta niko nije deklarisao. Ovo vide samo osobe koje mogu uređivati ovaj sajt."
+  "showTrackedDetail": "Označava svaki blok na stranici: šta se računa u napredak, šta šalje podatke i šta niko nije deklarisao. Ovo vide samo osobe koje mogu uređivati ovaj sajt.",
+  "savedOnThisDeviceOnly": "Sačuvano samo na ovom uređaju. Niko drugi to ne može vidjeti osim ako ova stranica to ne pošalje u skladište zapisa o učenju."
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Paslėpta savaitei",
   "dismissed": "Atmesta",
   "undo": "Anuliuoti",
-  "open": "Atidaryti"
+  "open": "Atidaryti",
+  "jobSiteDownload": "Atsisiunčiama svetainė",
+  "jobStepCollect": "Ruošiama svetainė",
+  "jobStepZip": "Svetainė glaudinama į ZIP",
+  "jobSiteDownloadReady": "{name} paruošta",
+  "jobDownloadIt": "Atsisiųsti",
+  "jobSiteDownloadFailed": "Svetainės atsisiuntimas sustojo",
+  "jobProgress": "{title}: eiga",
+  "nothingShownHidden": "Niekas nereikalauja jūsų dėmesio (paslėpta: {count})",
+  "onlyNews": "Niekas nereikalauja jūsų dėmesio. Nauja skiltyje „Kas naujo“: {count}"
 }

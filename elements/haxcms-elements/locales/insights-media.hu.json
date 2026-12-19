@@ -57,5 +57,7 @@
   "noTitledMedia": "Ezeken az oldalakon nincsenek videók vagy beágyazások.",
   "titleMissing": "Hiányzik",
   "titleGeneric": "Általános",
-  "titleOk": "Rendben lévőnek tűnik"
+  "titleOk": "Rendben lévőnek tűnik",
+  "filesList": "A webhely fájllistája",
+  "inFilesList": "A webhely fájllistájában"
 }

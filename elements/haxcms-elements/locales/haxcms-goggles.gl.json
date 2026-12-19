@@ -213,5 +213,8 @@
   "downloadReplay": "Descargar reprodución",
   "swappedCount": "Ficheiros privados substituídos por marcadores de posición: {count}",
   "pathLabel": "Ruta",
-  "githubAccount": "Os informes van a GitHub; necesitas unha conta de GitHub."
+  "githubAccount": "Os informes van a GitHub; necesitas unha conta de GitHub.",
+  "suggestTemplate": "Facelo modelo",
+  "whatTemplateFor": "Para que serve e cando o usaría alguén?",
+  "templateMarkupNote": "A incidencia leva o HTML desta peza, para que poida converterse nun modelo que calquera poida inserir. Deixa fóra calquera cousa privada."
 }

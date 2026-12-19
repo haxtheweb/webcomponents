@@ -60,5 +60,6 @@
   "changed": "тағйир ёфт",
   "featureOff": "{label} хомӯш",
   "featureOn": "{label} фаъол",
-  "featuresOnCount": "{on} аз {total} фаъол"
+  "featuresOnCount": "{on} аз {total} фаъол",
+  "cancel": "Бекор кардан"
 }

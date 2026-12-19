@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Ontsluit versteekte funksies",
   "showTerribleThemes": "Wys aaklige temas",
   "showHiddenTemplates": "Wys versteekte sjablone",
+  "cheatCodes": "Kulkodes (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Ontsluit lawwe ekstras. Of tik op op af af links regs links regs B A enige plek, selfs met soek oop.",
+  "cheatCodesUnlocked": "🎮 Kulkodes ontsluit! Kyk in soek en opdragte vir nuwe programme.",
+  "failedToUnlockCheatCodes": "🎮 Kon nie kulkodes ontsluit nie",
   "goToSite": "Gaan na webwerf",
   "systemSettings": "Stelselinstellings",
   "gettingStartedTour": "Aan die gang-toer",
@@ -174,5 +178,15 @@
   "you": "Jy",
   "yours": "Jou organisasie",
   "pluginsPanel": "Inproppe",
-  "suppliersPanel": "Verskaffers"
+  "suppliersPanel": "Verskaffers",
+  "gogglesSuggestTemplate": "Gemeenskap: Stel 'n sjabloon voor",
+  "gogglesSuggestTemplateAbout": "Sit die bril op met Vlag, klik op die stuk wat jy wil hergebruik en sê waarvoor dit is. Dien in maak 'n GitHub-kwessie oop met sy HTML en 'n skermskoot, sodat dit 'n sjabloon kan word wat enigiemand kan invoeg.",
+  "activeTheme": "Aktief",
+  "selectedTheme": "Gekies",
+  "activeAndSelected": "Nou aktief en gekies",
+  "activeNow": "Nou aktief",
+  "selectedOnSave": "Gekies, geld wanneer jy stoor",
+  "nothingAtAddressBefore": "Daar is geen werf of bladsy by",
+  "nothingAtAddressAfter": " nie. Dit is dalk verkeerd getik, of die werf is dalk geargiveer. Jou werwe is hieronder.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

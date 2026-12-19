@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "باز کردن قابلیت‌های پنهان",
   "showTerribleThemes": "نمایش پوسته‌های افتضاح",
   "showHiddenTemplates": "نمایش قالب‌های پنهان",
+  "cheatCodes": "کدهای تقلب (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "امکانات بامزه را باز کنید. یا هر جایی، حتی وقتی جست‌وجو باز است، بالا بالا پایین پایین چپ راست چپ راست B A را تایپ کنید.",
+  "cheatCodesUnlocked": "🎮 کدهای تقلب باز شد! برای برنامه‌های جدید، جست‌وجو و فرمان‌ها را ببینید.",
+  "failedToUnlockCheatCodes": "🎮 باز کردن کدهای تقلب ناموفق بود",
   "goToSite": "رفتن به سایت",
   "systemSettings": "تنظیمات سیستم",
   "gettingStartedTour": "تور شروع کار",
@@ -174,5 +178,15 @@
   "you": "شما",
   "yours": "سازمان شما",
   "pluginsPanel": "افزونه‌ها",
-  "suppliersPanel": "تأمین‌کنندگان"
+  "suppliersPanel": "تأمین‌کنندگان",
+  "gogglesSuggestTemplate": "جامعه: پیشنهاد یک قالب",
+  "gogglesSuggestTemplateAbout": "عینک را با «نشانه‌گذاری» بزنید، روی بخشی که می‌خواهید دوباره از آن استفاده کنید کلیک کنید و بگویید برای چیست. «ارسال» یک issue در GitHub با HTML و تصویری از صفحه باز می‌کند تا به قالبی تبدیل شود که همه بتوانند درج کنند.",
+  "activeTheme": "فعال",
+  "selectedTheme": "انتخاب‌شده",
+  "activeAndSelected": "اکنون فعال و انتخاب‌شده",
+  "activeNow": "اکنون فعال",
+  "selectedOnSave": "انتخاب‌شده، هنگام ذخیره اعمال می‌شود",
+  "nothingAtAddressBefore": "هیچ سایت یا صفحه‌ای وجود ندارد در",
+  "nothingAtAddressAfter": ". ممکن است اشتباه تایپ شده باشد یا سایت بایگانی شده باشد. سایت‌های شما در زیر هستند.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

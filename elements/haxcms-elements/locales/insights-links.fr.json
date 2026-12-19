@@ -34,7 +34,7 @@
   "info": "Infos",
   "error": "Erreur",
   "warning": "Avertissement",
-  "infoOne": "Info",
+  "infoOne": "Infos",
   "finding": "Constat",
   "link": "Lien",
   "where": "Où",
@@ -100,5 +100,6 @@
   "problemsCaption": "Liens externes qui requièrent votre attention",
   "result": "Résultat",
   "noProblems": "Tous les liens externes vérifiés ont répondu.",
-  "noOutsideToCheck": "Aucun lien externe à vérifier."
+  "noOutsideToCheck": "Aucun lien externe à vérifier.",
+  "linkFindingsHint": "D’après les liens de chaque page et les adresses des pages du site"
 }

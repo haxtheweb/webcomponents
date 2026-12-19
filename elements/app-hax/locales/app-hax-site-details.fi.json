@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Haluatko varmasti {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} onnistui!",
-  "siteOperationFailed": "{siteName}: {operation} epäonnistui"
+  "siteOperationFailed": "{siteName}: {operation} epäonnistui",
+  "downloadPreparing": "Valmistellaan sivustoa {siteName} ladattavaksi"
 }

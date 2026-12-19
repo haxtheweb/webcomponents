@@ -27,5 +27,10 @@
   "themePreview": "Թեմայի նախադիտում",
   "save": "Պահպանել",
   "accentNone": "Ոչ մեկը",
-  "changed": "փոփոխված"
+  "changed": "փոփոխված",
+  "themeSettings": "{name}-ի կարգավորումներ",
+  "themeSettingsUnnamed": "Թեմայի կարգավորումներ",
+  "themeSettingsDescription": "Այս թեմայի առաջարկած ընտրանքները։ Յուրաքանչյուր թեմա պահում է իրենը, ուստի թեման փոխելն ու վերադառնալը դրանք պահպանում է։",
+  "themeSettingsNotSaved": "Թեմայի կարգավորումները չպահպանվեցին՝ {message}",
+  "paletteColorsDescription": "Ամբողջ թեմայի օգտագործած գույները"
 }

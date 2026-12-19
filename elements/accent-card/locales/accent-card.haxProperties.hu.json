@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Kép igazítása",
         "description": "Kép vízszintes igazítása",
         "options": {
           "left": "balra",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Kép függőleges igazítása",
         "description": "Kép függőleges igazítása",
         "options": {
           "top": "fent",

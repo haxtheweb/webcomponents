@@ -60,5 +60,6 @@
   "changed": "kutshintshiwe",
   "featureOff": "{label} icinyiwe",
   "featureOn": "{label} ivuliwe",
-  "featuresOnCount": "{on} kwezingu-{total} zivuliwe"
+  "featuresOnCount": "{on} kwezingu-{total} zivuliwe",
+  "cancel": "Rhoxisa"
 }

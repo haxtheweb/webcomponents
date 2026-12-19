@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-pošta avtorja",
   "inPlaceFieldAuthorSocialLink": "Povezava na družbeno omrežje",
   "inPlaceFieldAuthorSocialLink2": "Druga povezava na družbeno omrežje",
-  "inPlaceFieldPageTags": "Oznake strani"
+  "inPlaceFieldPageTags": "Oznake strani",
+  "revisionRestoredLatest": "Obnovljeno. Zdaj je to najnovejša različica; tista, ki jo je zamenjala, ostane v Zgodovini strani.",
+  "pageLocked": "Stran zaklenjena",
+  "pageUnlocked": "Stran odklenjena",
+  "pagePublished": "Stran objavljena",
+  "pageUnpublished": "Objava strani preklicana",
+  "pageHiddenInMenu": "Stran skrita v meniju",
+  "pageShownInMenu": "Stran prikazana v meniju",
+  "pageDetailsSaved": "Podrobnosti strani shranjene",
+  "siteDetailsSaved": "Podrobnosti spletnega mesta shranjene",
+  "discardKeptEdits": "Zavrzi urejanja",
+  "keepKeptEdits": "Obdrži jih",
+  "discardKeptEditsTitle": "Zavržem neshranjena urejanja?",
+  "discardKeptEditsMessage": "Urejanja, ki jih je ta brskalnik hranil za {title}, bodo odstranjena. Shranjena stran ostane nespremenjena.",
+  "keptEditsDiscarded": "Neshranjena urejanja za {title} so zavržena",
+  "pageNotSaved": "Ta stran ni bila shranjena: strežnik je ni mogel shraniti. Vaša urejanja so ohranjena v tem brskalniku.",
+  "pageNotSavedReason": "Ta stran ni bila shranjena: {reason} Vaša urejanja so ohranjena v tem brskalniku."
 }

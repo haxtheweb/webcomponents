@@ -6,7 +6,7 @@
   "tryAbout": "Používajte HAX hneď v tejto karte prehliadača. Nič sa neinštaluje.",
   "learn": "Učiť sa",
   "learnAbout": "Návody, ktoré učia HAX jeden postup za druhým.",
-  "lab": "Lab",
+  "lab": "Laboratórium",
   "labAbout": "HAX Lab: miesto, kde sa študenti a začínajúci vývojári učia tým, že odovzdávajú skutočnú prácu na HAX.",
   "elements": "Webové komponenty",
   "elementsAbout": "Každý prvok HAX so živými ukážkami a návodmi.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Nasaďte si okuliare s režimom Preložiť, kliknite na slová, ktoré sú vo vašom jazyku nesprávne, a zadajte správne. Odoslanie otvorí vopred vyplnený GitHub issue.",
   "installAll": "Inštalovať HAX: všetky spôsoby, ako ho získať",
   "installAllAbout": "Prehliadač, HAX CLI, Node.js, PHP, desktopová aplikácia alebo prompt pre vášho agenta.",
-  "networkBar": "Sieťový panel HAX"
+  "networkBar": "Sieťový panel HAX",
+  "gogglesSuggestTemplate": "Komunita: Navrhnúť šablónu",
+  "gogglesSuggestTemplateAbout": "Nasaďte si okuliare s režimom Označiť, kliknite na časť, ktorú chcete znova použiť, a napíšte, na čo slúži. Odoslanie otvorí GitHub issue s jej HTML a snímkou obrazovky, aby sa z nej mohla stať šablóna, ktorú môže vložiť ktokoľvek."
 }

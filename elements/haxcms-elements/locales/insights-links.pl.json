@@ -100,5 +100,6 @@
   "problemsCaption": "Łącza zewnętrzne wymagające uwagi",
   "result": "Wynik",
   "noProblems": "Każde sprawdzone łącze zewnętrzne odpowiedziało.",
-  "noOutsideToCheck": "Brak łączy zewnętrznych do sprawdzenia."
+  "noOutsideToCheck": "Brak łączy zewnętrznych do sprawdzenia.",
+  "linkFindingsHint": "Na podstawie linków na każdej stronie i adresów stron witryny"
 }

@@ -61,5 +61,6 @@
   "thresholds": "Viwango vya kikomo",
   "thresholdsTitle": "Viwango vya kikomo vimewekwa kwa sasa.",
   "thresholdsInUse": "Ukuta wa maandishi una zaidi ya aya {perHeading} kwa kila kichwa; ukurasa mrefu una aya {longPage} au zaidi; ukurasa mwembamba una chini ya maneno {thinWords}.",
-  "thresholdsBody": "Vitaweza kurekebishwa kwa kila tovuti."
+  "thresholdsBody": "Vitaweza kurekebishwa kwa kila tovuti.",
+  "noWeeks": "Hakuna sehemu zilizopewa majina ya wiki."
 }

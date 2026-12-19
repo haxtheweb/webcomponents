@@ -9,5 +9,10 @@
   "loadingAddingUser": "Foydalanuvchi qo‘shilmoqda...",
   "grantAccessTo": "Ruxsat berish:",
   "networkErrorTryAgain": "Tarmoq xatosi yuz berdi. Qaytadan urinib koʻring.",
-  "characterWillAppear": "Foydalanuvchi nomini kiritganingizda personaj paydo boʻladi"
+  "characterWillAppear": "Foydalanuvchi nomini kiritganingizda personaj paydo boʻladi",
+  "enterAUsername": "Qoʻshiladigan shaxsning foydalanuvchi nomini kiriting.",
+  "whoHasAccess": "Kimda kirish huquqi bor",
+  "siteOwner": "{name} (egasi)",
+  "onlyOwnerHasAccess": "Hozircha faqat egasida kirish huquqi bor.",
+  "loadingWhoHasAccess": "Kirish huquqiga ega boʻlganlar yuklanmoqda..."
 }

@@ -60,5 +60,6 @@
   "changed": "verander",
   "featureOff": "{label} af",
   "featureOn": "{label} aan",
-  "featuresOnCount": "{on} van {total} aan"
+  "featuresOnCount": "{on} van {total} aan",
+  "cancel": "Kanselleer"
 }

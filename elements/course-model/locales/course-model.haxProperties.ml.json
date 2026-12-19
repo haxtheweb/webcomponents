@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "തലക്കെട്ട്",
         "description": "കോഴ്‌സ് മോഡലിന് മുകളിൽ കാണിക്കുന്ന തലക്കെട്ട്."
       },
       {

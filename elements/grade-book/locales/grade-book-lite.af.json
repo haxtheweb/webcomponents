@@ -64,5 +64,9 @@
   "rosterCaption": "Studente: {students} · Take: {assignments}",
   "gridInstructions": "Pyltoetse beweeg tussen punte, Enter maak gradering oop",
   "totalScore": "Totale telling",
-  "lockTotalScore": "Sluit totale telling"
+  "lockTotalScore": "Sluit totale telling",
+  "tagPicked": "{tag} gekies. Kies 'n rubieksel, of druk Enter in sy veld, om dit by te voeg.",
+  "tagPlaced": "{tag} by {cell} gevoeg.",
+  "tagUnpicked": "{tag} neergesit.",
+  "tagsHelp": "Sleep 'n etiket na 'n rubieksel, of kies die etiket en dan die sel."
 }

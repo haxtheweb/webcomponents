@@ -107,6 +107,8 @@
   "lockedPage": "{title} gespaart",
   "markedPage": "{title} gëtt beim Späicheren geläscht",
   "markedPages": "{count} Säite ginn beim Späicheren geläscht",
+  "markedPageKeepsSubpage": "{title} gëtt beim Späicheren geläscht. Seng Ënnersäit bleift a réckelt eng Stuf erop",
+  "markedPageKeepsSubpages": "{title} gëtt beim Späicheren geläscht. Seng {count} Ënnersäite bleiwen a réckelen eng Stuf erop",
   "moveCancelled": "Verréckelen ofgebrach",
   "movePage": "{title} verréckelen",
   "movedDown": "{title} no ënne verréckelt",

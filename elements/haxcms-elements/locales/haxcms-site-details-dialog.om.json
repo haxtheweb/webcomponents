@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Yoo fayyadamtoonni yeroo hunda bu'aa saarvarii haaraa battaluma arguu qaban kana dhorki.",
   "forceBrowserUpgrade": "Biraawuzara humnaan haaromsi",
   "forceBrowserUpgradeDescription": "Utuu muuxannoon marsariitii hin feeniin dura biraawuzaroota evergreen barbaadi.",
+  "pageCache": "Kuusaa fuulaa daawwattootaaf",
+  "pageCacheDescription": "Fe'insa fuula daawwattootaa garagalcha kuufame fuula tokkoon tokkoo irraa dhiyeessi. Marsariitii fuulonni isaa daawwannaa hunda irratti haaraa qophaa'uu qabaniif cufi.",
   "unableToLoadSiteDetails": "Bal'ina marsariitii fe'uu hin dandeenye.",
   "noSiteDetails": "Bal'inni marsariitii hin jiru.",
   "save": "Olkaa'i",

@@ -1,5 +1,6 @@
 {
   "heading": "Kay kiti llamk'achiyta atinan yanapakuykuna",
+  "headingBrowser": "HAX kay maskanapi llamk'achinan yanapakuykuna",
   "allowPrefix": "Hayñiy:",
   "stateAllow": "Hayñisqa",
   "stateDeny": "Mana hayñisqachu",
@@ -7,6 +8,7 @@
   "withdrawAll": "Llapan akllaykunata qechuy",
   "changedAllow": "Waqaychasqa: {service} hayñisqa kachkan.",
   "changedDeny": "Waqaychasqa: {service} mana hayñisqachu.",
+  "changedAsk": "Waqaychasqa: {service} ñawpaqta tapunqa.",
   "withdrawn": "Llapan akllaykuna qechusqa. Sapa yanapakuy watemanta tapunqa.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

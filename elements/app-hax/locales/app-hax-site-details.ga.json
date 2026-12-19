@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "An bhfuil tú cinnte gur mian leat {operation} a dhéanamh ar {siteName}?",
   "siteOperationSuccessful": "D'éirigh le {operation} {siteName}!",
-  "siteOperationFailed": "Theip ar {operation} {siteName}"
+  "siteOperationFailed": "Theip ar {operation} {siteName}",
+  "downloadPreparing": "{siteName} á ullmhú le híoslódáil"
 }

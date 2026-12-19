@@ -27,5 +27,10 @@
   "themePreview": "Arokite Kaupapa Āhua",
   "save": "Tiaki",
   "accentNone": "Kore",
-  "changed": "kua panonitia"
+  "changed": "kua panonitia",
+  "themeSettings": "Ngā tautuhinga {name}",
+  "themeSettingsUnnamed": "Ngā tautuhinga kaupapa",
+  "themeSettingsDescription": "Ngā kōwhiringa ka tukuna e tēnei kaupapa. Ka puritia e ia kaupapa ōna ake, nō reira ka mau tonu ina huri kaupapa ka hoki mai.",
+  "themeSettingsNotSaved": "Kāore i tiakina ngā tautuhinga kaupapa: {message}",
+  "paletteColorsDescription": "Ngā tae ka whakamahia e te kaupapa katoa"
 }

@@ -1,7 +1,7 @@
 {
   "imageMap": "Bildekart",
   "interactive": "Interaktiv",
-  "hotspot": "Hotspot",
+  "hotspot": "Aktivt punkt",
   "hotspotPosition": "{n} av {total}",
   "hotspotsExplored": "{n} av {total} hotspots utforsket",
   "explored": "Utforsket",

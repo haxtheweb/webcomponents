@@ -80,8 +80,12 @@
   "historyFailedOne": "1 sivun historiaa ei voitu lukea.",
   "viewRevisions": "Näytä versiot",
   "viewRevisionsOf": "Näytä versiot: {title}",
+  "pageHistory": "Sivun historia",
+  "pageHistoryOf": "Sivun historia: {title}",
   "morePages": "+{n} lisää",
   "remindersTitle": "Muistutukset",
   "remindersText": "Muistutukset sivuista, joihin ei ole koskettu {days} päivään.",
-  "remindersTextYear": "Muistutukset sivuista, joihin ei ole koskettu vuoteen."
+  "remindersTextYear": "Muistutukset sivuista, joihin ei ole koskettu vuoteen.",
+  "timelineDatesHint": "Sen perusteella, milloin kukin sivu luotiin ja muutettiin viimeksi",
+  "noDatedChanges": "Ei vielä päivättyjä muutoksia"
 }

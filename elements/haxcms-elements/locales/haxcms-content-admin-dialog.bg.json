@@ -55,6 +55,8 @@
   "actions": "Действия",
   "viewRevisions": "Преглед на версиите",
   "viewPageRevisions": "Преглед на версиите на страницата",
+  "pageHistory": "История на страницата",
+  "pageHistoryOf": "История на страницата: {title}",
   "contentPagination": "Страниране на съдържанието",
   "replaceSummary": "Обновени {pageCount} {pageUnit} с {replacementCount} {replacementUnit}.",
   "pageUnit": "страница",
@@ -151,5 +153,7 @@
   "unpublish": "Отмяна на публикуването",
   "unpublishedPages": "Отменено е публикуването на {count} страници.",
   "unpublishing": "Отмяна на публикуването на {done} от {count}…",
-  "viewRevisionsOf": "Преглед на версиите на {title}"
+  "viewRevisionsOf": "Преглед на версиите на {title}",
+  "deleteOneToTrash": "„{title}“ отива в Кошчето. Можете да я възстановите от Настройки на сайта, Съдържание, Кошче в продължение на 30 дни.",
+  "deleteManyToTrash": "{count} избрани страници отиват в Кошчето. Можете да ги възстановите от Настройки на сайта, Съдържание, Кошче в продължение на 30 дни."
 }

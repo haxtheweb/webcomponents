@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Kashe wannan idan ya kamata masu amfani su riƙa ganin sabon sakamakon sabar nan take.",
   "forceBrowserUpgrade": "Tilasta haɓaka burauza",
   "forceBrowserUpgradeDescription": "Buƙaci burauzoji masu sabuntawa koyaushe kafin a loda ƙwarewar gidan yanar gizo.",
+  "pageCache": "Ma'ajiyar shafuka ga baƙi",
+  "pageCacheDescription": "Ba wa baƙi shafuka daga kwafin da aka ajiye na kowane shafi. Kashe don shafin da dole shafukansa su gina sabo a kowace ziyara.",
   "unableToLoadSiteDetails": "Ba a iya loda cikakkun bayanan gidan yanar gizo ba.",
   "noSiteDetails": "Babu cikakkun bayanan gidan yanar gizo.",
   "save": "Ajiye",

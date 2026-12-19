@@ -80,8 +80,12 @@
   "historyFailedOne": "ບໍ່ສາມາດອ່ານປະຫວັດຂອງ 1 ໜ້າໄດ້.",
   "viewRevisions": "ເບິ່ງສະບັບແກ້ໄຂ",
   "viewRevisionsOf": "ເບິ່ງສະບັບແກ້ໄຂຂອງ {title}",
+  "pageHistory": "ປະຫວັດໜ້າ",
+  "pageHistoryOf": "ປະຫວັດໜ້າ: {title}",
   "morePages": "+{n} ເພີ່ມເຕີມ",
   "remindersTitle": "ການແຈ້ງເຕືອນ",
   "remindersText": "ການແຈ້ງເຕືອນສຳລັບໜ້າທີ່ບໍ່ໄດ້ແຕະຕ້ອງໃນ {days} ມື້.",
-  "remindersTextYear": "ການແຈ້ງເຕືອນສຳລັບໜ້າທີ່ບໍ່ໄດ້ແຕະຕ້ອງໃນໜຶ່ງປີ."
+  "remindersTextYear": "ການແຈ້ງເຕືອນສຳລັບໜ້າທີ່ບໍ່ໄດ້ແຕະຕ້ອງໃນໜຶ່ງປີ.",
+  "timelineDatesHint": "ຈາກເວລາທີ່ແຕ່ລະໜ້າຖືກສ້າງ ແລະ ປ່ຽນແປງຫຼ້າສຸດ",
+  "noDatedChanges": "ຍັງບໍ່ມີການປ່ຽນແປງທີ່ມີວັນທີ"
 }

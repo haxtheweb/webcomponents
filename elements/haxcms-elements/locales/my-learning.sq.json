@@ -145,5 +145,6 @@
   "zoom": "Zmadhimi",
   "zoomFit": "Përshtat të gjithë hartën",
   "zoomIn": "Zmadho",
-  "zoomOut": "Zvogëlo"
+  "zoomOut": "Zvogëlo",
+  "savedOnThisDeviceOnly": "Ruajtur vetëm në këtë pajisje. Askush tjetër nuk mund ta shohë, përveç nëse ky sajt e dërgon në një depo të regjistrave të të nxënit."
 }

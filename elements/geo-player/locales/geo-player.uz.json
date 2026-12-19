@@ -1,0 +1,16 @@
+{
+  "map": "Xarita",
+  "download": "Xarita faylini yuklab olish",
+  "downloadEarth": "Google Earth uchun yuklab olish",
+  "noSource": "Xarita fayli belgilanmagan.",
+  "previewSoon": "Interaktiv xarita bu yerda hali mavjud emas. Uni xarita ilovasida ochish uchun faylni yuklab oling.",
+  "loading": "Xarita fayli oʻqilmoqda…",
+  "unreadable": "Bu xarita faylini bu yerda oʻqib boʻlmadi. Uni xarita ilovasida ochish uchun yuklab oling.",
+  "places": "Bu xaritadagi joylar",
+  "noPlaces": "Bu xarita faylida roʻyxatga olinadigan joylar yoʻq.",
+  "point": "Nuqta",
+  "path": "Yoʻl",
+  "area": "Hudud",
+  "earthOnly": "Bu faylda faqat Google Earth koʻrsata oladigan kontent ham bor, masalan, turlar, 3D modellar yoki vaqt animatsiyasi. Hammasini koʻrish uchun uni yuklab oling.",
+  "latLon": "{lat}, {lon}"
+}

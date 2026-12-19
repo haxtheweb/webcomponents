@@ -60,5 +60,6 @@
   "changed": "تغيّر",
   "featureOff": "{label} متوقف",
   "featureOn": "{label} مفعّل",
-  "featuresOnCount": "{on} من {total} مفعّلة"
+  "featuresOnCount": "{on} من {total} مفعّلة",
+  "cancel": "إلغاء"
 }

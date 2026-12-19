@@ -25,6 +25,7 @@
   "showing": "{total} مان {from}–{to}",
   "perPage": "في صفحو",
   "selectRow": "قطار {n} چونڊيو",
+  "rowNumber": "قطار {n}",
   "selectAll": "هن صفحي تي سڀ چونڊيو",
   "selectedCount": "{n} چونڊيل",
   "format": "فارميٽ",

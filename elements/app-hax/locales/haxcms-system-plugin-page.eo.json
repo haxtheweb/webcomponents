@@ -25,6 +25,7 @@
   "showing": "{from}–{to} el {total}",
   "perPage": "Po paĝo",
   "selectRow": "Elekti vicon {n}",
+  "rowNumber": "vico {n}",
   "selectAll": "Elekti ĉiujn en ĉi tiu paĝo",
   "selectedCount": "{n} elektitaj",
   "format": "Formato",

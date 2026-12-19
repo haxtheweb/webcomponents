@@ -60,5 +60,6 @@
   "changed": "השתנה",
   "featureOff": "{label} כבוי",
   "featureOn": "{label} מופעל",
-  "featuresOnCount": "{on} מתוך {total} מופעלים"
+  "featuresOnCount": "{on} מתוך {total} מופעלים",
+  "cancel": "ביטול"
 }

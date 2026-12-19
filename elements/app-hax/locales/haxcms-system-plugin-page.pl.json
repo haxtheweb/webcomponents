@@ -25,6 +25,7 @@
   "showing": "{from}–{to} z {total}",
   "perPage": "Na stronę",
   "selectRow": "Zaznacz wiersz {n}",
+  "rowNumber": "wiersz {n}",
   "selectAll": "Zaznacz wszystko na tej stronie",
   "selectedCount": "Zaznaczono: {n}",
   "format": "Format",

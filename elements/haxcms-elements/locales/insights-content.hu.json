@@ -62,5 +62,6 @@
   "noPages": "Nincs megvizsgált oldal.",
   "comingSoon": "Hamarosan",
   "trendsTitle": "Trendek",
-  "trendsBody": "Szavak és oldalak az idő függvényében, és mi változott a legutóbbi vizsgálat óta."
+  "trendsBody": "Szavak és oldalak az idő függvényében, és mi változott a legutóbbi vizsgálat óta.",
+  "byTopPageHint": "A vázlat legfelső szintjén lévő oldalak, minden alattuk lévővel együtt"
 }

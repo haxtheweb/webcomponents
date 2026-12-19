@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL e CSV",
   "points": "Pikë",
   "criteria": "Kriteret",
   "description": "Përshkrimi",
@@ -67,5 +67,9 @@
   "rosterCaption": "Studentët: {students} · Detyrat: {assignments}",
   "gridInstructions": "Tastet me shigjeta lëvizin mes notave, Enter hap vlerësimin",
   "totalScore": "Pikët totale",
-  "lockTotalScore": "Blloko pikët totale"
+  "lockTotalScore": "Blloko pikët totale",
+  "tagPicked": "{tag} u zgjodh. Zgjidhni një qelizë të rubrikës ose shtypni Enter në fushën e saj për ta shtuar.",
+  "tagPlaced": "{tag} u shtua te {cell}.",
+  "tagUnpicked": "{tag} u lëshua.",
+  "tagsHelp": "Tërhiqni një etiketë mbi një qelizë të rubrikës, ose zgjidhni etiketën dhe pastaj qelizën."
 }

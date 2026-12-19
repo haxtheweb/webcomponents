@@ -35,6 +35,8 @@
   "morePages": "+{count} ևս",
   "onePageHome": "Մեկ դատարկ Գլխավոր էջ՝ պատրաստ ձեր բովանդակության համար",
   "pagesCount": "{count} էջ",
+  "blocksCount": "{count} բլոկ",
+  "blockCount": "1 բլոկ",
   "pagesLabel": "Մեկնարկային էջեր",
   "palettes": "{count} գունապնակ",
   "previewTheme": "Նախադիտել այս թեման",

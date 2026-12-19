@@ -25,6 +25,7 @@
   "showing": "{total} में से {from}–{to}",
   "perPage": "प्रति पेज",
   "selectRow": "पंक्ति {n} चुनें",
+  "rowNumber": "पंक्ति {n}",
   "selectAll": "इस पेज पर सभी चुनें",
   "selectedCount": "{n} चुने गए",
   "format": "फ़ॉर्मैट",

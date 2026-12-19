@@ -57,5 +57,7 @@
   "noTitledMedia": "אין סרטונים או הטמעות בדפים האלה.",
   "titleMissing": "חסרה",
   "titleGeneric": "כללית",
-  "titleOk": "נראה תקין"
+  "titleOk": "נראה תקין",
+  "filesList": "רשימת הקבצים של האתר",
+  "inFilesList": "ברשימת הקבצים של האתר"
 }

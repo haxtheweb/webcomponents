@@ -64,5 +64,9 @@
   "rosterCaption": "Næmingar: {students} · Uppgávur: {assignments}",
   "gridInstructions": "Pílalyklar flyta millum próvtøl, Enter letur upp meting",
   "totalScore": "Samlað stigatal",
-  "lockTotalScore": "Læs samlað stigatal"
+  "lockTotalScore": "Læs samlað stigatal",
+  "tagPicked": "{tag} valt. Vel eina rubrikk-cellu, ella trýst á Enter í teigi hennara, fyri at leggja hana afturat.",
+  "tagPlaced": "{tag} lagt afturat {cell}.",
+  "tagUnpicked": "{tag} sett niður.",
+  "tagsHelp": "Drag eitt merki á eina rubrikk-cellu, ella vel merkið og síðan celluna."
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "Idinadagdag ang user...",
   "grantAccessTo": "Bigyan ng access si:",
   "networkErrorTryAgain": "Nagkaroon ng error sa network. Pakisubukang muli.",
-  "characterWillAppear": "Lilitaw ang karakter kapag naglagay ka ng username"
+  "characterWillAppear": "Lilitaw ang karakter kapag naglagay ka ng username",
+  "enterAUsername": "Ilagay ang username ng taong idaragdag.",
+  "whoHasAccess": "Sino ang may access",
+  "siteOwner": "{name} (may-ari)",
+  "onlyOwnerHasAccess": "Ang may-ari lang ang may access sa ngayon.",
+  "loadingWhoHasAccess": "Nilo-load kung sino ang may access..."
 }

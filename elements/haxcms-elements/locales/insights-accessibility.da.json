@@ -102,5 +102,10 @@
   "saveDescriptions": "Gem beskrivelser",
   "noDescriptions": "Ingen animerede GIF'er eller lange beskrivelser på disse sider.",
   "descMissing": "Mangler",
-  "descSet": "Angivet"
+  "descSet": "Angivet",
+  "wcag22Title": "WCAG 2.2 AA-tjek",
+  "wcagChecksHint": "Tjek af de gemte sider og webstedsindstillinger",
+  "wcag22Caption": "WCAG 2.2 AA-succeskriterier",
+  "fileMissing": "Fil mangler",
+  "fileMissingReason": "Billedfilen blev ikke fundet på denne adresse. Upload den under Filer, eller ret adressen på siden."
 }

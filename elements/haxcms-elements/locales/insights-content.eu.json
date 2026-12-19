@@ -62,5 +62,6 @@
   "noPages": "Ez da orririk eskaneatu.",
   "comingSoon": "Laster",
   "trendsTitle": "Joerak",
-  "trendsBody": "Hitzak eta orriak denboran zehar, eta azken eskaneatzetik zer aldatu den."
+  "trendsBody": "Hitzak eta orriak denboran zehar, eta azken eskaneatzetik zer aldatu den.",
+  "byTopPageHint": "Eskemaren goialdeko orriak, beren azpiko guztiarekin"
 }

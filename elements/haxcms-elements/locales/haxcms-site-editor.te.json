@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "రచయిత ఇమెయిల్",
   "inPlaceFieldAuthorSocialLink": "సోషల్ లింక్",
   "inPlaceFieldAuthorSocialLink2": "రెండవ సోషల్ లింక్",
-  "inPlaceFieldPageTags": "పేజీ ట్యాగ్‌లు"
+  "inPlaceFieldPageTags": "పేజీ ట్యాగ్‌లు",
+  "revisionRestoredLatest": "పునరుద్ధరించబడింది. ఇది ఇప్పుడు తాజా వెర్షన్; ఇది భర్తీ చేసినది పేజీ చరిత్రలో ఉంటుంది.",
+  "pageLocked": "పేజీ లాక్ చేయబడింది",
+  "pageUnlocked": "పేజీ అన్‌లాక్ చేయబడింది",
+  "pagePublished": "పేజీ ప్రచురించబడింది",
+  "pageUnpublished": "పేజీ ప్రచురణ రద్దు చేయబడింది",
+  "pageHiddenInMenu": "పేజీ మెనూ నుండి దాచబడింది",
+  "pageShownInMenu": "పేజీ మెనూలో చూపబడింది",
+  "pageDetailsSaved": "పేజీ వివరాలు సేవ్ చేయబడ్డాయి",
+  "siteDetailsSaved": "సైట్ వివరాలు సేవ్ చేయబడ్డాయి",
+  "discardKeptEdits": "సవరణలను విస్మరించండి",
+  "keepKeptEdits": "వాటిని ఉంచండి",
+  "discardKeptEditsTitle": "సేవ్ చేయని సవరణలను విస్మరించాలా?",
+  "discardKeptEditsMessage": "{title} కోసం ఈ బ్రౌజర్ ఉంచిన సవరణలు తీసివేయబడతాయి. సేవ్ చేసిన పేజీ అలాగే ఉంటుంది.",
+  "keptEditsDiscarded": "{title}కి సేవ్ చేయని సవరణలు విస్మరించబడ్డాయి",
+  "pageNotSaved": "ఈ పేజీ సేవ్ కాలేదు: సర్వర్ దీన్ని సేవ్ చేయలేకపోయింది. మీ సవరణలు ఈ బ్రౌజర్‌లో ఉంచబడ్డాయి.",
+  "pageNotSavedReason": "ఈ పేజీ సేవ్ కాలేదు: {reason} మీ సవరణలు ఈ బ్రౌజర్‌లో ఉంచబడ్డాయి."
 }

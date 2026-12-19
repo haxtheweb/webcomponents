@@ -1,0 +1,11 @@
+{
+  "designSystem": "Diseinu-sistema",
+  "defaultChoice": "{name} (lehenetsia)",
+  "themeDefaultChoice": "{name} (gaiaren lehenetsia)",
+  "by": "{maker}",
+  "official": "Sistema ofiziala",
+  "haxOriginal": "HAXek egina",
+  "haxHomage": "HAXen omenaldia",
+  "seenIn": "Hemen ikusia: {places}",
+  "site": "{name} gunea"
+}

@@ -35,6 +35,8 @@
   "morePages": "+{count} veel",
   "onePageHome": "Üks tühi avaleht, valmis sinu sisu jaoks",
   "pagesCount": "{count} lehte",
+  "blocksCount": "{count} plokki",
+  "blockCount": "1 plokk",
   "pagesLabel": "Alguslehed",
   "palettes": "{count} värvipaletti",
   "previewTheme": "Vaata selle teema eelvaadet",

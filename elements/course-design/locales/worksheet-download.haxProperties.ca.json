@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Enllaç",
         "description": "L'enllaç de la baixada."
+      },
+      {
+        "property": "label",
+        "title": "Etiqueta",
+        "description": "Què és aquest fitxer per als lectors, es mostra sobre el títol (Lectura, Programa, Material). Deixeu-ho buit per mostrar Full de treball."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Mida del fitxer",
+        "description": "La mida del fitxer en bytes, es mostra després del tipus."
       }
     ]
   }

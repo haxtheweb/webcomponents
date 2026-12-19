@@ -34,5 +34,6 @@
   "complete": "Bajarildi",
   "editorTools": "Muharrir vositalari",
   "showTracked": "Nima kuzatilishini koʻrsatish",
-  "showTrackedDetail": "Sahifadagi har bir blokni belgilaydi: nima jarayonga hisoblanadi, nima maʼlumot yuboradi va nimani hech kim eʼlon qilmagan. Buni faqat bu saytni tahrirlay oladiganlar koʻradi."
+  "showTrackedDetail": "Sahifadagi har bir blokni belgilaydi: nima jarayonga hisoblanadi, nima maʼlumot yuboradi va nimani hech kim eʼlon qilmagan. Buni faqat bu saytni tahrirlay oladiganlar koʻradi.",
+  "savedOnThisDeviceOnly": "Faqat shu qurilmada saqlangan. Agar bu sayt uni taʼlim yozuvlari omboriga yubormasa, uni boshqa hech kim koʻra olmaydi."
 }

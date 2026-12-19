@@ -9,5 +9,10 @@
   "loadingAddingUser": "Kasutaja lisamine...",
   "grantAccessTo": "Anna juurdepääs:",
   "networkErrorTryAgain": "Tekkis võrguviga. Proovi uuesti.",
-  "characterWillAppear": "Tegelaskuju ilmub, kui sisestad kasutajanime"
+  "characterWillAppear": "Tegelaskuju ilmub, kui sisestad kasutajanime",
+  "enterAUsername": "Sisesta lisatava inimese kasutajanimi.",
+  "whoHasAccess": "Kellel on juurdepääs",
+  "siteOwner": "{name} (omanik)",
+  "onlyOwnerHasAccess": "Seni on juurdepääs ainult omanikul.",
+  "loadingWhoHasAccess": "Juurdepääsuga inimeste laadimine..."
 }

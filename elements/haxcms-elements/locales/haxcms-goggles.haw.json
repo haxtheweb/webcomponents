@@ -1,5 +1,5 @@
 {
-  "lensXray": "X-ray",
+  "lensXray": "Kukuna X",
   "lensVoice": "Leo",
   "voiceOnSay": "Ua hoʻā ʻia ka leo. E ʻōlelo i kekahi kauoha, a i ʻole e kaomi i kekahi ma ke kaola.",
   "voiceOffSay": "Ua hoʻopio ʻia ka leo.",
@@ -94,7 +94,7 @@
   "placedInside": "kau ʻia i loko",
   "madeIn": "Hana ʻia ma",
   "builtOn": "Kūkulu ʻia ma luna o",
-  "markup": "Markup",
+  "markup": "Kaha HTML",
   "propertiesNow": "Nā waiwai i kēia manawa ({count})",
   "slots": "Nā slot",
   "inTheEditor": "Ma ka mea hoʻoponopono HAX",
@@ -213,5 +213,8 @@
   "downloadReplay": "Hoʻoiho i ka pāʻani hou",
   "swappedCount": "Nā faila pilikino i hoʻololi ʻia me nā mea pani: {count}",
   "pathLabel": "Ala",
-  "githubAccount": "Hele nā hōʻike i GitHub; pono ʻoe i kahi moʻokāki GitHub."
+  "githubAccount": "Hele nā hōʻike i GitHub; pono ʻoe i kahi moʻokāki GitHub.",
+  "suggestTemplate": "E hoʻolilo iā ia i kumu hoʻohālike",
+  "whatTemplateFor": "He aha kona pono, a i ka manawa hea e hoʻohana ai kekahi iā ia?",
+  "templateMarkupNote": "Lawe ka issue i ka HTML o kēia hapa, i lilo ia i kumu hoʻohālike e hiki i nā mea a pau ke hoʻokomo. Mai hoʻokomo i nā mea pilikino."
 }

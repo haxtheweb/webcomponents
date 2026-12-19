@@ -80,8 +80,12 @@
   "historyFailedOne": "Skiednis foar 1 side koe net lêzen wurde.",
   "viewRevisions": "Ferzjes besjen",
   "viewRevisionsOf": "Ferzjes fan {title} besjen",
+  "pageHistory": "Sideskiednis",
+  "pageHistoryOf": "Sideskiednis: {title}",
   "morePages": "+{n} mear",
   "remindersTitle": "Herinneringen",
   "remindersText": "Herinneringen foar siden dy't yn {days} dagen net oanrekke binne.",
-  "remindersTextYear": "Herinneringen foar siden dy't yn in jier net oanrekke binne."
+  "remindersTextYear": "Herinneringen foar siden dy't yn in jier net oanrekke binne.",
+  "timelineDatesHint": "Fan wannear't elke side makke en foar it lêst feroare is",
+  "noDatedChanges": "Noch gjin datearre feroarings"
 }

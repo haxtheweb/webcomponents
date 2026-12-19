@@ -40,8 +40,8 @@
   "pasteValidJSONHere": "Dogry JSON-y şu ýere goýuň",
   "loadingFilePleaseWait": "Faýl ýüklenýär, garaşyň...",
   "fileSystem": "Faýl ulgamy",
-  "googleDocs": "Google docs",
-  "urlEndpointJSON": "URL endpoint (JSON)",
+  "googleDocs": "Google resminamalary",
+  "urlEndpointJSON": "URL nokady (JSON)",
   "jsonDataBlob": "JSON maglumat bloky",
   "additionalCriteriaFeedback": "Goşmaça {criteria} teswiri",
   "outOfPoints": "/ {points} bal",
@@ -64,5 +64,9 @@
   "rosterCaption": "Talyplar: {students} · Tabşyryklar: {assignments}",
   "gridInstructions": "Peýkam düwmeleri bahalar arasynda geçýär, Enter bahalandyrmany açýar",
   "totalScore": "Umumy bal",
-  "lockTotalScore": "Umumy baly gulpla"
+  "lockTotalScore": "Umumy baly gulpla",
+  "tagPicked": "{tag} saýlandy. Goşmak üçin rubrikanyň öýjügini saýlaň ýa-da onuň meýdançasynda Enter basyň.",
+  "tagPlaced": "{tag} {cell} öýjügine goşuldy.",
+  "tagUnpicked": "{tag} goýberildi.",
+  "tagsHelp": "Belligi rubrikanyň öýjügine süýräň ýa-da ilki belligi, soňra öýjügi saýlaň."
 }

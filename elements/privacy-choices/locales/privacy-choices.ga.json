@@ -1,5 +1,6 @@
 {
   "heading": "Seirbhísí is féidir leis an suíomh seo a úsáid",
+  "headingBrowser": "Seirbhísí ar féidir le HAX a úsáid sa bhrabhsálaí seo",
   "allowPrefix": "Ceadaigh",
   "stateAllow": "Ceadaithe",
   "stateDeny": "Gan cead",
@@ -7,6 +8,7 @@
   "withdrawAll": "Tarraing siar gach rogha",
   "changedAllow": "Sábháilte: tá {service} ceadaithe.",
   "changedDeny": "Sábháilte: níl {service} ceadaithe.",
+  "changedAsk": "Sábháilte: fiafróidh {service} ar dtús.",
   "withdrawn": "Tarraingíodh siar gach rogha. Fiafróidh gach seirbhís arís.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

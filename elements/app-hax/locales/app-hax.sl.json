@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Odkleni skrite funkcije",
   "showTerribleThemes": "Prikaži grozne teme",
   "showHiddenTemplates": "Prikaži skrite predloge",
+  "cheatCodes": "Goljufivke (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Odklenite smešne dodatke. Ali kjerkoli vtipkajte gor gor dol dol levo desno levo desno B A, tudi ko je iskanje odprto.",
+  "cheatCodesUnlocked": "🎮 Goljufivke odklenjene! V iskanju in ukazih poiščite nove programe.",
+  "failedToUnlockCheatCodes": "🎮 Goljufivk ni bilo mogoče odkleniti",
   "goToSite": "Pojdi na spletno mesto",
   "systemSettings": "Sistemske nastavitve",
   "gettingStartedTour": "Uvodni ogled",
@@ -174,5 +178,15 @@
   "you": "Vi",
   "yours": "Vaša organizacija",
   "pluginsPanel": "Vtičniki",
-  "suppliersPanel": "Dobavitelji"
+  "suppliersPanel": "Dobavitelji",
+  "gogglesSuggestTemplate": "Skupnost: predlagaj predlogo",
+  "gogglesSuggestTemplateAbout": "Nadenite si očala z Zastavico, kliknite del, ki bi ga radi ponovno uporabili, in povejte, čemu je namenjen. Oddaja odpre GitHub issue z njegovim HTML in posnetkom zaslona, da lahko postane predloga, ki jo lahko vstavi vsak.",
+  "activeTheme": "Aktivno",
+  "selectedTheme": "Izbrano",
+  "activeAndSelected": "Trenutno aktivno in izbrano",
+  "activeNow": "Trenutno aktivno",
+  "selectedOnSave": "Izbrano, uveljavi se ob shranjevanju",
+  "nothingAtAddressBefore": "Na naslovu ni spletnega mesta ali strani:",
+  "nothingAtAddressAfter": ". Morda je napačno vpisan ali pa je spletno mesto arhivirano. Vaša spletna mesta so spodaj.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

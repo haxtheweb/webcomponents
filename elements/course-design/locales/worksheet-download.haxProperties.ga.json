@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Nasc",
         "description": "Nasc na híoslódála."
+      },
+      {
+        "property": "label",
+        "title": "Lipéad",
+        "description": "Cad é an comhad seo do léitheoirí, taispeánta os cionn an teidil (Léitheoireacht, Siollabas, Bileog). Fág folamh é chun Bileog oibre a thaispeáint."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Méid an chomhaid",
+        "description": "Méid an chomhaid i mbearta, taispeánta i ndiaidh a chineáil."
       }
     ]
   }

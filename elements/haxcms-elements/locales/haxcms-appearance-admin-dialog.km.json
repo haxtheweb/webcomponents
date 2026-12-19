@@ -27,5 +27,10 @@
   "themePreview": "មើលរចនាប័ទ្មជាមុន",
   "save": "រក្សាទុក",
   "accentNone": "គ្មាន",
-  "changed": "បានផ្លាស់ប្តូរ"
+  "changed": "បានផ្លាស់ប្តូរ",
+  "themeSettings": "ការកំណត់ {name}",
+  "themeSettingsUnnamed": "ការកំណត់រចនាប័ទ្ម",
+  "themeSettingsDescription": "ជម្រើសដែលរចនាប័ទ្មនេះផ្ដល់។ រចនាប័ទ្មនីមួយៗរក្សាទុករបស់ខ្លួន ដូច្នេះការប្ដូររចនាប័ទ្ម ហើយប្ដូរត្រឡប់វិញ នៅតែរក្សាពួកវា។",
+  "themeSettingsNotSaved": "ការកំណត់រចនាប័ទ្មមិនត្រូវបានរក្សាទុកទេ៖ {message}",
+  "paletteColorsDescription": "ពណ៌ដែលរចនាប័ទ្មទាំងមូលប្រើ"
 }

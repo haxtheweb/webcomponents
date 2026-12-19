@@ -27,5 +27,10 @@
   "themePreview": "Previzualizare temă",
   "save": "Salvează",
   "accentNone": "Niciunul",
-  "changed": "modificat"
+  "changed": "modificat",
+  "themeSettings": "Setări {name}",
+  "themeSettingsUnnamed": "Setările temei",
+  "themeSettingsDescription": "Opțiunile oferite de această temă. Fiecare temă le păstrează pe ale ei, așa că schimbarea temei și revenirea le păstrează.",
+  "themeSettingsNotSaved": "Setările temei nu au fost salvate: {message}",
+  "paletteColorsDescription": "Culorile folosite de întreaga temă"
 }

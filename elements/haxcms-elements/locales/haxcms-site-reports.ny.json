@@ -16,5 +16,8 @@
   "minutesAgo": "mphindi {n} zapitazo",
   "scanFailed": "Kuyang'ana sikunathe.",
   "tryAgain": "Yesaninso",
-  "noScreen": "Sikirini iyi sikupezeka panobe."
+  "noScreen": "Sikirini iyi sikupezeka panobe.",
+  "scannedKept": "Masamba {pages} afufuzidwa pa msakatuli wanu {when}. Lipoti ili silisungidwa; khadi la webusayiti yanu limasunga kufufuza kwake kwa masamba.",
+  "scannedOneKept": "Tsamba 1 lafufuzidwa pa msakatuli wanu {when}. Lipoti ili silisungidwa; khadi la webusayiti yanu limasunga kufufuza kwake kwa masamba.",
+  "pageCheckTotals": "Kufufuza masamba awa, kumene khadi la webusayiti yanu limawerenga: {fix} zokonza, {check} zoyenera kuunika"
 }

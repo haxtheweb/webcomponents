@@ -80,8 +80,12 @@
   "historyFailedOne": "Taariikhda 1 bog lama akhriyi karin.",
   "viewRevisions": "Eeg dib-u-eegisyada",
   "viewRevisionsOf": "Eeg dib-u-eegisyada {title}",
+  "pageHistory": "Taariikhda bogga",
+  "pageHistoryOf": "Taariikhda bogga: {title}",
   "morePages": "+{n} kale",
   "remindersTitle": "Xasuusin",
   "remindersText": "Xasuusin bogagga aan la taaban {days} maalmood.",
-  "remindersTextYear": "Xasuusin bogagga aan la taaban sannad."
+  "remindersTextYear": "Xasuusin bogagga aan la taaban sannad.",
+  "timelineDatesHint": "Laga bilaabo markii bog kasta la sameeyay iyo markii ugu dambaysay ee la beddelay",
+  "noDatedChanges": "Weli ma jiraan isbeddello taariikh leh"
 }

@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL ya CSV",
   "points": "Pûan",
   "criteria": "Pîvan",
   "description": "Danasîn",
@@ -67,5 +67,9 @@
   "rosterCaption": "Xwendekar: {students} · Peywir: {assignments}",
   "gridInstructions": "Bişkojkên tîrê di navbera nirxan de digerin, Enter nirxandinê vedike",
   "totalScore": "Nirxa giştî",
-  "lockTotalScore": "Nirxa giştî qefl bike"
+  "lockTotalScore": "Nirxa giştî qefl bike",
+  "tagPicked": "{tag} hate hilbijartin. Ji bo lê zêdekirinê şaneyeke rûbrîkê hilbijêre, an di qada wê de Enter bitikîne.",
+  "tagPlaced": "{tag} li {cell} hate zêdekirin.",
+  "tagUnpicked": "{tag} hate danîn.",
+  "tagsHelp": "Etîketekê bikişîne ser şaneyeke rûbrîkê, an pêşî etîketê paşê şaneyê hilbijêre."
 }

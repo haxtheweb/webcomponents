@@ -86,7 +86,7 @@
       },
       {
         "property": "slug",
-        "title": "Path",
+        "title": "Dalan",
         "description": "Slug URL kanggo kaca iki."
       },
       {
@@ -96,7 +96,7 @@
       },
       {
         "property": "image",
-        "title": "Media",
+        "title": "Média",
         "description": "Media sing makili kaca, digunakake ing sawetara tema lan tampilan."
       },
       {

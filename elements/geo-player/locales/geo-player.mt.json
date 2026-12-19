@@ -1,0 +1,16 @@
+{
+  "map": "Mappa",
+  "download": "Niżżel il-fajl tal-mappa",
+  "downloadEarth": "Niżżel għal Google Earth",
+  "noSource": "Ma ġie stabbilit l-ebda fajl tal-mappa.",
+  "previewSoon": "Il-mappa interattiva għadha mhix disponibbli hawn. Niżżel il-fajl biex tiftħu f'app tal-mapep.",
+  "loading": "Qed jinqara l-fajl tal-mappa…",
+  "unreadable": "Dan il-fajl tal-mappa ma setax jinqara hawn. Niżżlu biex tiftħu f'app tal-mapep.",
+  "places": "Postijiet fuq din il-mappa",
+  "noPlaces": "Dan il-fajl tal-mappa m'għandux postijiet x'jelenka.",
+  "point": "Punt",
+  "path": "Rotta",
+  "area": "Żona",
+  "earthOnly": "Dan il-fajl għandu wkoll kontenut li jista' juri biss Google Earth, bħal tours, mudelli 3D jew animazzjoni tal-ħin. Niżżlu biex tara kollox.",
+  "latLon": "{lat}, {lon}"
+}

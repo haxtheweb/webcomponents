@@ -1,5 +1,10 @@
 {
   "missingTitle": "Hiányzó cím",
   "closeLecturePlayer": "Előadáslejátszó bezárása",
-  "openLecturePlayer": "Előadáslejátszó megnyitása"
+  "openLecturePlayer": "Előadáslejátszó megnyitása",
+  "smallVideoSize": "Kis videóméret",
+  "normalVideoSize": "Normál videóméret",
+  "largeVideoSize": "Nagy videóméret",
+  "previousSlide": "Előző dia",
+  "nextSlide": "Következő dia"
 }

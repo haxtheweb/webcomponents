@@ -151,5 +151,11 @@
   "sortName": "Naziv",
   "sortNewest": "Najnovije prvo",
   "sortOldest": "Najstarije prvo",
-  "uploading": "Prijenos…"
+  "uploading": "Prijenos…",
+  "renameFileTitle": "Preimenuj datoteku",
+  "uploadTypesAccepted": "Ovo web-mjesto prima: {types}.",
+  "uploadTypesSetting": "Prihvaćene vrste datoteka postavljaju se u Postavke sustava, Mediji, Prihvaćeni formati datoteka.",
+  "scaleSkippedOne": "Ništa nije skalirano: slika je već {size} ili manja",
+  "scaleSkippedMany": "Ništa nije skalirano: slike ({count}) su već {size} ili manje",
+  "scaleSkippedSome": "{count} već {size} ili manje, ostavljene kakve jesu"
 }

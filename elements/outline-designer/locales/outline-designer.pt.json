@@ -107,6 +107,8 @@
   "lockedPage": "{title} bloqueada",
   "markedPage": "{title} será excluída ao salvar",
   "markedPages": "{count} páginas serão excluídas ao salvar",
+  "markedPageKeepsSubpage": "{title} será excluída ao salvar. A subpágina dela fica e sobe um nível",
+  "markedPageKeepsSubpages": "{title} será excluída ao salvar. As {count} subpáginas dela ficam e sobem um nível",
   "moveCancelled": "Movimentação cancelada",
   "movePage": "Mover {title}",
   "movedDown": "{title} movida para baixo",

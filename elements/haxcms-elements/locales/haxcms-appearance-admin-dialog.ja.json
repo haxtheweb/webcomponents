@@ -27,5 +27,10 @@
   "themePreview": "テーマのプレビュー",
   "save": "保存",
   "accentNone": "なし",
-  "changed": "変更あり"
+  "changed": "変更あり",
+  "themeSettings": "{name} の設定",
+  "themeSettingsUnnamed": "テーマ設定",
+  "themeSettingsDescription": "このテーマが提供するオプションです。テーマごとに保持されるため、テーマを切り替えて戻しても残ります。",
+  "themeSettingsNotSaved": "テーマ設定は保存されませんでした: {message}",
+  "paletteColorsDescription": "テーマ全体で使う色"
 }

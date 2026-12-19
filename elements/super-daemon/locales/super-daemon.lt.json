@@ -102,5 +102,10 @@
   "resultsOfTotal": "Rezultatų: {count} iš {total}",
   "runResult": "Vykdyti rezultatą",
   "sayPickResult": "antras",
-  "voiceNeedsConsent": "Ši naršyklė negali atpažinti kalbos jūsų įrenginyje."
+  "voiceNeedsConsent": "Ši naršyklė negali atpažinti kalbos jūsų įrenginyje.",
+  "pathSite": "Svetainė",
+  "pathEditor": "Redaktorius",
+  "pathSettings": "Nustatymai",
+  "pathYou": "Jūs",
+  "pathGettingStarted": "Pradžia"
 }

@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "სათაური",
         "description": "კურსის მოდელის ზემოთ ნაჩვენები სათაური."
       },
       {

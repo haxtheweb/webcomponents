@@ -35,6 +35,8 @@
   "morePages": "+{count} مورد دیگر",
   "onePageHome": "یک صفحهٔ خانهٔ خالی، آماده برای محتوای شما",
   "pagesCount": "{count} صفحه",
+  "blocksCount": "{count} بلوک",
+  "blockCount": "1 بلوک",
   "pagesLabel": "صفحه‌های آغازین",
   "palettes": "{count} پالت رنگ",
   "previewTheme": "پیش‌نمایش این پوسته",

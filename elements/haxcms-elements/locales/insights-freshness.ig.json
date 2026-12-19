@@ -80,8 +80,12 @@
   "historyFailedOne": "Enweghị ike ịgụ akụkọ ihe mere eme maka ibe 1.",
   "viewRevisions": "Lelee ndegharị",
   "viewRevisionsOf": "Lelee ndegharị nke {title}",
+  "pageHistory": "Akụkọ ibe",
+  "pageHistoryOf": "Akụkọ ibe: {title}",
   "morePages": "+{n} ọzọ",
   "remindersTitle": "Ihe ncheta",
   "remindersText": "Ihe ncheta maka ibe a na-emetụbeghị aka n'ime ụbọchị {days}.",
-  "remindersTextYear": "Ihe ncheta maka ibe a na-emetụbeghị aka n'ime otu afọ."
+  "remindersTextYear": "Ihe ncheta maka ibe a na-emetụbeghị aka n'ime otu afọ.",
+  "timelineDatesHint": "Site n'oge e mere ibe ọ bụla na oge ikpeazụ a gbanwere ya",
+  "noDatedChanges": "Enweghị mgbanwe nwere ụbọchị ka"
 }

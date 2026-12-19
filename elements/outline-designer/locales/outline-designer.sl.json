@@ -107,6 +107,8 @@
   "lockedPage": "Zaklenjeno: {title}",
   "markedPage": "{title} bo ob shranjevanju izbrisana",
   "markedPages": "Strani, ki bodo ob shranjevanju izbrisane: {count}",
+  "markedPageKeepsSubpage": "{title} bo ob shranjevanju izbrisana. Njena podstran ostane in se premakne za eno raven višje",
+  "markedPageKeepsSubpages": "{title} bo ob shranjevanju izbrisana. Njene podstrani ({count}) ostanejo in se premaknejo za eno raven višje",
   "moveCancelled": "Premik je preklican",
   "movePage": "Premakni {title}",
   "movedDown": "{title} premaknjena navzdol",

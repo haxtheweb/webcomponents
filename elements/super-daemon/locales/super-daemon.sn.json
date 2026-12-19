@@ -102,5 +102,10 @@
   "resultsOfTotal": "Mhedzisiro {count} kubva pa{total}",
   "runResult": "Fambisa mhedzisiro",
   "sayPickResult": "yechipiri",
-  "voiceNeedsConsent": "Browser iyi haikwanise kunzwisisa kutaura pamudziyo wako."
+  "voiceNeedsConsent": "Browser iyi haikwanise kunzwisisa kutaura pamudziyo wako.",
+  "pathSite": "Saiti",
+  "pathEditor": "Mupepeti",
+  "pathSettings": "Zvirongwa",
+  "pathYou": "Iwe",
+  "pathGettingStarted": "Kutanga"
 }

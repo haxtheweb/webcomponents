@@ -102,5 +102,10 @@
   "saveDescriptions": "Danasînan tomar bike",
   "noDescriptions": "Li ser van rûpelan GIF ên livokî an danasînên dirêj tune ne.",
   "descMissing": "Tune",
-  "descSet": "Destnîşankirî"
+  "descSet": "Destnîşankirî",
+  "wcag22Title": "Kontrolên WCAG 2.2 AA",
+  "wcagChecksHint": "Kontrolên rûpelên tomarkirî û mîhengên malperê",
+  "wcag22Caption": "Pîvanên serkeftinê yên WCAG 2.2 AA",
+  "fileMissing": "Pel tune ye",
+  "fileMissingReason": "Pelê wêneyê li vê navnîşanê nehat dîtin. Di Pelan de wî bar bike an navnîşana li ser rûpelê rast bike."
 }

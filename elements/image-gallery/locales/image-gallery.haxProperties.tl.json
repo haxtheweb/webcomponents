@@ -7,12 +7,12 @@
     "configure": [
       {
         "property": "mode",
-        "title": "Display mode",
+        "title": "Mode ng pagpapakita",
         "description": "Paano ipapakita ang mga larawan sa gallery.",
         "options": {
           "grid": "Grid",
           "masonry": "Masonry",
-          "gallery": "Gallery"
+          "gallery": "Galeriya"
         }
       }
     ],

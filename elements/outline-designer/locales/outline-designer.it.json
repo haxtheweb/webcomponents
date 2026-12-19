@@ -107,6 +107,8 @@
   "lockedPage": "{title} bloccata",
   "markedPage": "{title} verrà eliminata al salvataggio",
   "markedPages": "{count} pagine verranno eliminate al salvataggio",
+  "markedPageKeepsSubpage": "{title} sarà eliminata al salvataggio. La sua sottopagina resta e sale di un livello",
+  "markedPageKeepsSubpages": "{title} sarà eliminata al salvataggio. Le sue {count} sottopagine restano e salgono di un livello",
   "moveCancelled": "Spostamento annullato",
   "movePage": "Sposta {title}",
   "movedDown": "{title} spostata in basso",

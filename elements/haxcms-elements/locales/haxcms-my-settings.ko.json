@@ -11,5 +11,9 @@
   "withdrawDetail": "모든 서비스가 다시 먼저 묻습니다. 동영상, 지도 및 기타 임베드가 로드되기 전에 다시 묻습니다.",
   "withdrawAll": "모든 선택 철회",
   "privacyWithdrawn": "개인정보 선택을 철회했습니다. 각 서비스가 다시 묻습니다.",
-  "settingsCleared": "저장된 설정을 지웠습니다. 이 브라우저에서 HAX가 처음 상태로 돌아갔습니다."
+  "settingsCleared": "저장된 설정을 지웠습니다. 이 브라우저에서 HAX가 처음 상태로 돌아갔습니다.",
+  "discardCharacterTitle": "캐릭터 변경 사항을 버릴까요?",
+  "discardCharacterMessage": "캐릭터에 저장되지 않은 변경 사항이 있습니다. 지금 닫으면 이전 상태로 유지됩니다.",
+  "discardChanges": "변경 사항 버리기",
+  "keepEditing": "계속 편집"
 }

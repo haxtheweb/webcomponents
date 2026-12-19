@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Tartalom importálása meglévő HAXcms webhelyről",
   "haxcmsImportTooltip": "HAXcms importálás",
   "haxcmsImportPrompt": "A HAXcms webhely URL-je",
+  "haxcmsZipImportTitle": "HAXcms-webhely",
+  "haxcmsZipImportDescription": "HAX-ból letöltött webhely (site.json-t tartalmazó .zip) importálása egy új HAX-webhelybe, a témájával, fájljaival és beállításaival együtt",
+  "haxcmsZipImportTooltip": "HAXcms-webhely zip importálása",
+  "siteZipImportOff": "Ez a szerver nem fogad webhely-zipeket. Az üzemeltetője bekapcsolhatja a zip importálását.",
   "notionImportDescription": "Notionből exportált git-tároló importálása",
   "notionImportTooltip": "Notion importálás",
   "notionImportPrompt": "A Notion git-tároló URL-je",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Megbeszélések",
   "importKindQuiz": "Kvízek",
   "importKindLink": "Hivatkozások",
-  "importKindFiles": "Fájlok"
+  "importKindFiles": "Fájlok",
+  "clearSearch": "Keresés törlése",
+  "showAllKits": "Összes készlet megjelenítése",
+  "archivedSitesHeading": "Archivált webhelyek",
+  "homePageTitle": "Kezdőlap",
+  "homePageContent": "Szerkessze ezt az oldalt, és kezdjen hozzá a HAX-webhelyéhez!",
+  "blankSiteDescriptionTheme": "A Clean One téma és egy üres Kezdőlap"
 }

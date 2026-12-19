@@ -213,5 +213,8 @@
   "downloadReplay": "ریپلې ښکته کړئ",
   "swappedCount": "شخصي فایلونه چې په ځای‌نیوونکو بدل شول: {count}",
   "pathLabel": "لار",
-  "githubAccount": "راپورونه GitHub ته ځي؛ تاسو د GitHub حساب ته اړتیا لرئ."
+  "githubAccount": "راپورونه GitHub ته ځي؛ تاسو د GitHub حساب ته اړتیا لرئ.",
+  "suggestTemplate": "کينډۍ یې کړئ",
+  "whatTemplateFor": "د څه لپاره دی، او یو څوک به یې کله وکاروي؟",
+  "templateMarkupNote": "دا issue د دې ټوټې HTML لري، ترڅو داسې کينډۍ شي چې هر څوک یې ورننویستلای شي. هر شخصي شی مه شاملوئ."
 }

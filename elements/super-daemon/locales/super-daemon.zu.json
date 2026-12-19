@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} kwemiphumela engu-{total}",
   "runResult": "Sebenzisa umphumela",
   "sayPickResult": "owesibili",
-  "voiceNeedsConsent": "Lesi siphequluli asikwazi ukuqonda inkulumo kudivayisi yakho."
+  "voiceNeedsConsent": "Lesi siphequluli asikwazi ukuqonda inkulumo kudivayisi yakho.",
+  "pathSite": "Isayithi",
+  "pathEditor": "Umhleli",
+  "pathSettings": "Izilungiselelo",
+  "pathYou": "Wena",
+  "pathGettingStarted": "Ukuqalisa"
 }

@@ -61,5 +61,6 @@
   "thresholds": "Seuils",
   "thresholdsTitle": "Les seuils sont fixes pour l'instant.",
   "thresholdsInUse": "Un mur de texte a plus de {perHeading} paragraphes par intertitre ; une page longue a {longPage} paragraphes ou plus ; une page mince a moins de {thinWords} mots.",
-  "thresholdsBody": "Ils seront réglables pour chaque site."
+  "thresholdsBody": "Ils seront réglables pour chaque site.",
+  "noWeeks": "Aucune section n’est nommée comme une semaine."
 }

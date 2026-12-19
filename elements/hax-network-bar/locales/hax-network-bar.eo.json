@@ -6,7 +6,7 @@
   "tryAbout": "Uzu HAX tuj en ĉi tiu retumila langeto. Nenio por instali.",
   "learn": "Lerni",
   "learnAbout": "Lerniloj, kiuj instruas HAX po unu fluo.",
-  "lab": "Lab",
+  "lab": "Laboratorio",
   "labAbout": "HAX Lab: kie studentoj kaj komencantaj programistoj lernas liverante veran HAX-laboron.",
   "elements": "Retkomponantoj",
   "elementsAbout": "Ĉiu HAX-elemento, kun vivaj demonstraĵoj kaj gvidiloj.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Surmetu la okulvitrojn kun Traduki, alklaku la vortojn kiuj estas malĝustaj en via lingvo kaj donu la ĝustajn. Sendi malfermas jam plenigitan GitHub-raporton.",
   "installAll": "Instali HAX: ĉiu maniero akiri ĝin",
   "installAllAbout": "La retumilo, la HAX CLI, Node.js, PHP, la labortabla aplikaĵo aŭ instrukcio por via agento.",
-  "networkBar": "Reta breto de HAX"
+  "networkBar": "Reta breto de HAX",
+  "gogglesSuggestTemplate": "Komunumo: Proponi ŝablonon",
+  "gogglesSuggestTemplateAbout": "Surmetu la okulvitrojn kun Marki, alklaku la pecon, kiun vi volas reuzi, kaj diru por kio ĝi servas. Sendi malfermas GitHub-an issue kun ĝia HTML kaj ekrankopio, por ke ĝi fariĝu ŝablono, kiun ĉiu povas enmeti."
 }

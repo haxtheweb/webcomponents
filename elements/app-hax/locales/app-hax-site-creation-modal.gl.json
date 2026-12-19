@@ -35,6 +35,8 @@
   "morePages": "+{count} máis",
   "onePageHome": "Unha páxina de inicio en branco, lista para o teu contido",
   "pagesCount": "{count} páxinas",
+  "blocksCount": "{count} bloques",
+  "blockCount": "1 bloque",
   "pagesLabel": "Páxinas iniciais",
   "palettes": "{count} paletas de cores",
   "previewTheme": "Previsualizar este tema",

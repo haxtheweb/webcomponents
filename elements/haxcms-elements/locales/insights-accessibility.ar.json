@@ -102,5 +102,10 @@
   "saveDescriptions": "حفظ الأوصاف",
   "noDescriptions": "لا توجد صور GIF متحركة أو أوصاف طويلة في هذه الصفحات.",
   "descMissing": "مفقود",
-  "descSet": "معيّن"
+  "descSet": "معيّن",
+  "wcag22Title": "فحوصات WCAG 2.2 AA",
+  "wcagChecksHint": "فحوصات الصفحات المحفوظة وإعدادات الموقع",
+  "wcag22Caption": "معايير النجاح في WCAG 2.2 AA",
+  "fileMissing": "الملف مفقود",
+  "fileMissingReason": "لم يُعثر على ملف الصورة في هذا العنوان. ارفعه في الملفات أو صحّح العنوان في الصفحة."
 }

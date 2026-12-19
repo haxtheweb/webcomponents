@@ -63,7 +63,7 @@
   "insertedSkipped": "Oñemoinge {count} marandurenda; oñepo'i {skipped} URL opavavetéva'ỹre.",
   "insertedIntoPage": "Oñemoinge {count} marandurenda kuatiaroguépe",
   "type": "Peteĩchagua",
-  "extension": "Extension",
+  "extension": "Extensión",
   "extensionPlaceholder": "techapyrã: png",
   "nameContains": "Téra oguereko",
   "nameContainsPlaceholder": "marandurenda réra…",
@@ -137,7 +137,7 @@
   "kindAudio": "Ñandu",
   "kindFile": "Marandurenda",
   "kindImage": "Ta'ãnga",
-  "kindVideo": "Video",
+  "kindVideo": "Ta'ãngaoku'e",
   "noneSelectedToInspect": "Eiporavo peteĩ marandurenda rehecha hag̃ua imba'emimi. Tembiapo oĩ barra guýpe.",
   "openFile": "Eipe'a {name}",
   "openFileInNewTab": "Eipe'a marandurenda",
@@ -151,5 +151,11 @@
   "sortName": "Téra",
   "sortNewest": "Ipyahuvéva raẽ",
   "sortOldest": "Itujavéva raẽ",
-  "uploading": "Ojehupi…"
+  "uploading": "Ojehupi…",
+  "renameFileTitle": "Emoambue marandurenda réra",
+  "uploadTypesAccepted": "Ko ñanduti renda omoneĩ: {types}.",
+  "uploadTypesSetting": "Marandurenda omoneĩmbyre oñemoĩ Sistema Ñemboheko, Ta'ãngaoku'e, Marandurenda omoneĩmbyre-pe.",
+  "scaleSkippedOne": "Mba'eve ndojemoambuéi: ta'ãnga ha'éma {size} térã michĩve",
+  "scaleSkippedMany": "Mba'eve ndojemoambuéi: {count} ta'ãnga ha'éma {size} térã michĩve",
+  "scaleSkippedSome": "{count} ha'éma {size} térã michĩve, opyta oĩháicha"
 }

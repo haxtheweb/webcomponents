@@ -1,5 +1,6 @@
 {
   "heading": "Услуги, които този сайт може да използва",
+  "headingBrowser": "Услуги, които HAX може да използва в този браузър",
   "allowPrefix": "Разрешаване на",
   "stateAllow": "Разрешено",
   "stateDeny": "Не е разрешено",
@@ -7,6 +8,7 @@
   "withdrawAll": "Оттегляне на всички избори",
   "changedAllow": "Запазено: {service} е разрешен.",
   "changedDeny": "Запазено: {service} не е разрешен.",
+  "changedAsk": "Запазено: {service} първо ще пита.",
   "withdrawn": "Всички избори са оттеглени. Всяка услуга ще пита отново.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

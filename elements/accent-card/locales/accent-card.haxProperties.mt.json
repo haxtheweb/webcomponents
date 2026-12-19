@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Allinjament tal-istampa",
         "description": "Allinjament Orizzontali tal-Immaġni",
         "options": {
           "left": "xellug",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Allinjament vertikali tal-istampa",
         "description": "Allinjament Vertikali tal-Immaġni",
         "options": {
           "top": "fuq",

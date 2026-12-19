@@ -61,5 +61,6 @@
   "thresholds": "Viðmiðunarmörk",
   "thresholdsTitle": "Viðmiðunarmörk eru föst í bili.",
   "thresholdsInUse": "Textaveggur hefur fleiri en {perHeading} málsgreinar á hverja fyrirsögn; löng síða hefur {longPage} eða fleiri málsgreinar; rýr síða hefur færri en {thinWords} orð.",
-  "thresholdsBody": "Hægt verður að stilla þau fyrir hvern vef."
+  "thresholdsBody": "Hægt verður að stilla þau fyrir hvern vef.",
+  "noWeeks": "Engir hlutar eru nefndir sem vikur."
 }

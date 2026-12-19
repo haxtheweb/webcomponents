@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "प्रति पृष्ठ",
   "selectRow": "पङ्क्ति {n} चयन गर्नुहोस्",
+  "rowNumber": "पङ्क्ति {n}",
   "selectAll": "यो पृष्ठमा सबै चयन गर्नुहोस्",
   "selectedCount": "{n} चयन गरियो",
   "format": "ढाँचा",

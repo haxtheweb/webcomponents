@@ -107,6 +107,8 @@
   "lockedPage": "{title} අගුළු දැමුවා",
   "markedPage": "{title} සුරැකීමේදී මැකේ",
   "markedPages": "පිටු {count} ක් සුරැකීමේදී මැකේ",
+  "markedPageKeepsSubpage": "සුරකින විට {title} මකා දැමේ. එහි උප පිටුව රැඳී එක් මට්ටමක් ඉහළට යයි",
+  "markedPageKeepsSubpages": "සුරකින විට {title} මකා දැමේ. එහි උප පිටු {count} රැඳී එක් මට්ටමක් ඉහළට යයි",
   "moveCancelled": "ගෙන යාම අවලංගු කළා",
   "movePage": "{title} ගෙන යන්න",
   "movedDown": "{title} පහළට ගෙන ගියා",

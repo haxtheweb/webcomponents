@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Disembunyikan selama seminggu",
   "dismissed": "Ditutup",
   "undo": "Urungkan",
-  "open": "Buka"
+  "open": "Buka",
+  "jobSiteDownload": "Mengunduh situs",
+  "jobStepCollect": "Menyiapkan situs",
+  "jobStepZip": "Membuat zip situs",
+  "jobSiteDownloadReady": "{name} sudah siap",
+  "jobDownloadIt": "Unduh",
+  "jobSiteDownloadFailed": "Unduhan situs berhenti",
+  "jobProgress": "{title}: kemajuan",
+  "nothingShownHidden": "Tidak ada yang perlu Anda perhatikan ({count} tersembunyi)",
+  "onlyNews": "Tidak ada yang perlu Anda perhatikan. Baru di Yang baru: {count}"
 }

@@ -61,5 +61,6 @@
   "thresholds": "Tröskelvärden",
   "thresholdsTitle": "Tröskelvärdena är fasta tills vidare.",
   "thresholdsInUse": "En textvägg har fler än {perHeading} stycken per rubrik; en lång sida har {longPage} stycken eller fler; en tunn sida har under {thinWords} ord.",
-  "thresholdsBody": "De kommer att kunna justeras per webbplats."
+  "thresholdsBody": "De kommer att kunna justeras per webbplats.",
+  "noWeeks": "Inga avsnitt är namngivna som veckor."
 }

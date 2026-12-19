@@ -60,5 +60,6 @@
   "changed": "diubah",
   "featureOff": "{label} nonaktif",
   "featureOn": "{label} aktif",
-  "featuresOnCount": "{on} dari {total} aktif"
+  "featuresOnCount": "{on} dari {total} aktif",
+  "cancel": "Batal"
 }

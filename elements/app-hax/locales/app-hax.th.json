@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "ปลดล็อกฟีเจอร์ลับ",
   "showTerribleThemes": "แสดงธีมสุดแย่",
   "showHiddenTemplates": "แสดงเทมเพลตที่ซ่อนอยู่",
+  "cheatCodes": "สูตรโกง (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "ปลดล็อกลูกเล่นสนุกๆ หรือพิมพ์ ขึ้น ขึ้น ลง ลง ซ้าย ขวา ซ้าย ขวา B A ที่ใดก็ได้ แม้ขณะเปิดการค้นหา",
+  "cheatCodesUnlocked": "🎮 ปลดล็อกสูตรโกงแล้ว! ดูโปรแกรมใหม่ในการค้นหาและคำสั่ง",
+  "failedToUnlockCheatCodes": "🎮 ปลดล็อกสูตรโกงไม่สำเร็จ",
   "goToSite": "ไปที่ไซต์",
   "systemSettings": "การตั้งค่าระบบ",
   "gettingStartedTour": "ทัวร์เริ่มต้นใช้งาน",
@@ -174,5 +178,15 @@
   "you": "คุณ",
   "yours": "องค์กรของคุณ",
   "pluginsPanel": "ปลั๊กอิน",
-  "suppliersPanel": "ผู้จัดหา"
+  "suppliersPanel": "ผู้จัดหา",
+  "gogglesSuggestTemplate": "ชุมชน: เสนอเทมเพลต",
+  "gogglesSuggestTemplateAbout": "สวมแว่นโหมดปักธง คลิกส่วนที่ต้องการนำกลับมาใช้ แล้วบอกว่าใช้ทำอะไร การส่งจะเปิด issue บน GitHub พร้อม HTML และภาพหน้าจอ เพื่อให้กลายเป็นเทมเพลตที่ทุกคนแทรกได้",
+  "activeTheme": "ใช้งานอยู่",
+  "selectedTheme": "เลือกแล้ว",
+  "activeAndSelected": "ใช้งานอยู่และเลือกแล้ว",
+  "activeNow": "ใช้งานอยู่ตอนนี้",
+  "selectedOnSave": "เลือกแล้ว มีผลเมื่อบันทึก",
+  "nothingAtAddressBefore": "ไม่มีไซต์หรือหน้าที่",
+  "nothingAtAddressAfter": ". อาจพิมพ์ผิด หรือไซต์อาจถูกเก็บถาวร ไซต์ของคุณอยู่ด้านล่าง",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

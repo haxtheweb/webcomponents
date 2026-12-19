@@ -107,6 +107,8 @@
   "lockedPage": "{title} lukustatud",
   "markedPage": "{title} kustutatakse salvestamisel",
   "markedPages": "{count} lehte kustutatakse salvestamisel",
+  "markedPageKeepsSubpage": "{title} kustutatakse salvestamisel. Selle alamleht jääb alles ja liigub taseme võrra üles",
+  "markedPageKeepsSubpages": "{title} kustutatakse salvestamisel. Selle {count} alamlehte jäävad alles ja liiguvad taseme võrra üles",
   "moveCancelled": "Teisaldamine tühistatud",
   "movePage": "Teisalda {title}",
   "movedDown": "{title} teisaldati alla",

@@ -55,6 +55,8 @@
   "actions": "Ngā mahi",
   "viewRevisions": "Tiro putanga",
   "viewPageRevisions": "Tirohia ngā putanga whārangi",
+  "pageHistory": "Hītori whārangi",
+  "pageHistoryOf": "Hītori whārangi: {title}",
   "contentPagination": "Whakawhārangi ihirangi",
   "replaceSummary": "Kua whakahoutia {pageCount} {pageUnit} me {replacementCount} {replacementUnit}.",
   "pageUnit": "whārangi",
@@ -151,5 +153,7 @@
   "unpublish": "Whakahoki whakaputanga",
   "unpublishedPages": "I whakahokia te whakaputanga o ngā whārangi {count}.",
   "unpublishing": "E whakahoki ana i te whakaputanga o te {done} o te {count}…",
-  "viewRevisionsOf": "Tirohia ngā putanga o {title}"
+  "viewRevisionsOf": "Tirohia ngā putanga o {title}",
+  "deleteOneToTrash": "Ka haere a “{title}” ki te Ipu para. Ka taea e koe te whakahoki mai i Ngā tautuhinga pae, Ihirangi, Ipu para mō ngā rā 30.",
+  "deleteManyToTrash": "Ka haere ngā whārangi kua kōwhiria {count} ki te Ipu para. Ka taea e koe te whakahoki mai i Ngā tautuhinga pae, Ihirangi, Ipu para mō ngā rā 30."
 }

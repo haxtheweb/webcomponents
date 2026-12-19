@@ -151,5 +151,11 @@
   "sortName": "Tên",
   "sortNewest": "Mới nhất trước",
   "sortOldest": "Cũ nhất trước",
-  "uploading": "Đang tải lên…"
+  "uploading": "Đang tải lên…",
+  "renameFileTitle": "Đổi tên tệp",
+  "uploadTypesAccepted": "Trang web này nhận: {types}.",
+  "uploadTypesSetting": "Các loại tệp được chấp nhận được đặt trong Cài đặt hệ thống, Phương tiện, Định dạng tệp được chấp nhận.",
+  "scaleSkippedOne": "Không có gì được thu nhỏ: hình ảnh đã ở mức {size} hoặc nhỏ hơn",
+  "scaleSkippedMany": "Không có gì được thu nhỏ: {count} hình ảnh đã ở mức {size} hoặc nhỏ hơn",
+  "scaleSkippedSome": "{count} đã ở mức {size} hoặc nhỏ hơn, được giữ nguyên"
 }

@@ -67,5 +67,9 @@
   "rosterCaption": "Talabalar: {students} · Topshiriqlar: {assignments}",
   "gridInstructions": "Strelka tugmalari baholar orasida o‘tadi, Enter baholashni ochadi",
   "totalScore": "Umumiy ball",
-  "lockTotalScore": "Umumiy ballni qulflash"
+  "lockTotalScore": "Umumiy ballni qulflash",
+  "tagPicked": "{tag} tanlandi. Qoʻshish uchun rubrika katagini tanlang yoki uning maydonida Enter tugmasini bosing.",
+  "tagPlaced": "{tag} {cell} ga qoʻshildi.",
+  "tagUnpicked": "{tag} qoʻyildi.",
+  "tagsHelp": "Tegni rubrika katagiga torting yoki avval tegni, soʻng katakni tanlang."
 }

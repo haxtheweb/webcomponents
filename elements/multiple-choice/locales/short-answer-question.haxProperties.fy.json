@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Ynklapt starte",
         "description": "As ynklapber, begjint it as in sletten rige dy't allinne de fraach en de status toant."
+      },
+      {
+        "property": "collapsed",
+        "title": "Ynklapt begjinne",
+        "description": "As it ynklapber is, begjin as in sletten rige dy't allinnich de fraach en de status sjen lit."
       }
     ]
   }

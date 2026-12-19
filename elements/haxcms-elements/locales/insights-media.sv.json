@@ -57,5 +57,7 @@
   "noTitledMedia": "Inga videor eller inbäddningar på de här sidorna.",
   "titleMissing": "Saknas",
   "titleGeneric": "Allmän",
-  "titleOk": "Ser bra ut"
+  "titleOk": "Ser bra ut",
+  "filesList": "Webbplatsens fillista",
+  "inFilesList": "I webbplatsens fillista"
 }

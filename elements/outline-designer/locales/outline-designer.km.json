@@ -107,6 +107,8 @@
   "lockedPage": "បានចាក់សោ {title}",
   "markedPage": "{title} នឹងត្រូវលុបនៅពេលរក្សាទុក",
   "markedPages": "{count} ទំព័រនឹងត្រូវលុបនៅពេលរក្សាទុក",
+  "markedPageKeepsSubpage": "{title} នឹងត្រូវលុបនៅពេលរក្សាទុក។ ទំព័ររងរបស់វានៅដដែល ហើយឡើងមួយកម្រិត",
+  "markedPageKeepsSubpages": "{title} នឹងត្រូវលុបនៅពេលរក្សាទុក។ ទំព័ររង {count} របស់វានៅដដែល ហើយឡើងមួយកម្រិត",
   "moveCancelled": "បានបោះបង់ការផ្លាស់ទី",
   "movePage": "ផ្លាស់ទី {title}",
   "movedDown": "បានផ្លាស់ទី {title} ចុះក្រោម",

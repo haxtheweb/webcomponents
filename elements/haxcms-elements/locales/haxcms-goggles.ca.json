@@ -96,7 +96,7 @@
   "builtOn": "Construït sobre",
   "markup": "Marcatge",
   "propertiesNow": "Propietats ara mateix ({count})",
-  "slots": "Slots",
+  "slots": "Ranures",
   "inTheEditor": "A l'editor HAX",
   "editable": "Editable",
   "editableAs": "Editable com a \"{name}\"",
@@ -213,5 +213,8 @@
   "downloadReplay": "Baixa la reproducció",
   "swappedCount": "Fitxers privats canviats per marcadors de posició: {count}",
   "pathLabel": "Camí",
-  "githubAccount": "Els informes van a GitHub; necessites un compte de GitHub."
+  "githubAccount": "Els informes van a GitHub; necessites un compte de GitHub.",
+  "suggestTemplate": "Converteix-ho en plantilla",
+  "whatTemplateFor": "Per a què serveix i quan ho faria servir algú?",
+  "templateMarkupNote": "La incidència porta l'HTML d'aquesta peça, perquè pugui esdevenir una plantilla que tothom pugui inserir. Deixeu fora qualsevol cosa privada."
 }

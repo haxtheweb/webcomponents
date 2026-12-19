@@ -27,5 +27,10 @@
   "themePreview": "Antaŭrigardo de etoso",
   "save": "Konservi",
   "accentNone": "Neniu",
-  "changed": "ŝanĝita"
+  "changed": "ŝanĝita",
+  "themeSettings": "Agordoj de {name}",
+  "themeSettingsUnnamed": "Etosaj agordoj",
+  "themeSettingsDescription": "Opcioj, kiujn ĉi tiu etoso proponas. Ĉiu etoso tenas siajn proprajn, do ŝanĝi etoson kaj reveni konservas ilin.",
+  "themeSettingsNotSaved": "Etosaj agordoj ne estis konservitaj: {message}",
+  "paletteColorsDescription": "La koloroj, kiujn la tuta etoso uzas"
 }

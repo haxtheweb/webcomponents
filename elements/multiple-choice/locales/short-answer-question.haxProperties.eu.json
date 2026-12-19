@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Hasi tolestuta",
         "description": "Tolesgarria denean, itxitako errenkada gisa hasten da, galdera eta haren egoera soilik erakutsiz."
+      },
+      {
+        "property": "collapsed",
+        "title": "Hasi tolestuta",
+        "description": "Tolesgarria denean, hasi galdera eta haren egoera soilik erakusten dituen errenkada itxi gisa."
       }
     ]
   }

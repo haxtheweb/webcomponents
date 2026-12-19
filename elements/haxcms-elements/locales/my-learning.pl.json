@@ -145,5 +145,6 @@
   "zoom": "Powiększenie",
   "zoomFit": "Dopasuj całą mapę",
   "zoomIn": "Powiększ",
-  "zoomOut": "Pomniejsz"
+  "zoomOut": "Pomniejsz",
+  "savedOnThisDeviceOnly": "Zapisano tylko na tym urządzeniu. Nikt inny tego nie zobaczy, chyba że ta witryna wyśle to do magazynu rekordów nauki (LRS)."
 }

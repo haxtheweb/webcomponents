@@ -1,5 +1,10 @@
 {
   "missingTitle": "Няма назвы",
   "closeLecturePlayer": "Закрыць прайгравальнік лекцый",
-  "openLecturePlayer": "Адкрыць прайгравальнік лекцый"
+  "openLecturePlayer": "Адкрыць прайгравальнік лекцый",
+  "smallVideoSize": "Малы памер відэа",
+  "normalVideoSize": "Звычайны памер відэа",
+  "largeVideoSize": "Вялікі памер відэа",
+  "previousSlide": "Папярэдні слайд",
+  "nextSlide": "Наступны слайд"
 }

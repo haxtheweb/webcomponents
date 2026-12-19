@@ -36,7 +36,7 @@
   "longestHint": "Petti; merkt, tá ið tey eru fleiri enn {n} fyri hvørja yvirskrift",
   "perHeading": "{n} fyri hvørja yvirskrift",
   "noHeadingsSub": "ongar yvirskriftir",
-  "tooLong": "Long",
+  "tooLong": "Langt",
   "tooLongLabel": "fleiri enn {n} petti fyri hvørja yvirskrift",
   "noLongest": "Eingin síða hevur petti enn.",
   "readTimePerPage": "Lesitíð fyri hvørja síðu",
@@ -62,5 +62,6 @@
   "noPages": "Ongar síður skannaðar.",
   "comingSoon": "Kemur skjótt",
   "trendsTitle": "Rák",
-  "trendsBody": "Orð og síður yvir tíð, og hvat er broytt síðan seinastu skanningina."
+  "trendsBody": "Orð og síður yvir tíð, og hvat er broytt síðan seinastu skanningina.",
+  "byTopPageHint": "Síður ovast í yvirlitinum, við øllum undir teimum"
 }

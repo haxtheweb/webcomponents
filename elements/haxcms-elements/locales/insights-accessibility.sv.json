@@ -102,5 +102,10 @@
   "saveDescriptions": "Spara beskrivningar",
   "noDescriptions": "Inga animerade GIF-bilder eller långa beskrivningar på de här sidorna.",
   "descMissing": "Saknas",
-  "descSet": "Angiven"
+  "descSet": "Angiven",
+  "wcag22Title": "WCAG 2.2 AA-kontroller",
+  "wcagChecksHint": "Kontroller av sparade sidor och webbplatsinställningar",
+  "wcag22Caption": "Framgångskriterier för WCAG 2.2 AA",
+  "fileMissing": "Fil saknas",
+  "fileMissingReason": "Bildfilen hittades inte på den här adressen. Ladda upp den i Filer eller rätta adressen på sidan."
 }

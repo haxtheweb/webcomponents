@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Hoʻokaulike kiʻi",
         "description": "Hoʻokaulike ākea o ke kiʻi",
         "options": {
           "left": "hema",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Hoʻokaulike kū pololei kiʻi",
         "description": "Hoʻokaulike kū o ke kiʻi",
         "options": {
           "top": "luna",

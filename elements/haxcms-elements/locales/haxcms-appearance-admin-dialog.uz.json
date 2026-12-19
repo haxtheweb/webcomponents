@@ -27,5 +27,10 @@
   "themePreview": "Mavzuni oldindan koʻrish",
   "save": "Saqlash",
   "accentNone": "Yoʻq",
-  "changed": "oʻzgartirildi"
+  "changed": "oʻzgartirildi",
+  "themeSettings": "{name} sozlamalari",
+  "themeSettingsUnnamed": "Mavzu sozlamalari",
+  "themeSettingsDescription": "Bu mavzu taklif qiladigan parametrlar. Har bir mavzu oʻzinikini saqlaydi, shuning uchun mavzuni almashtirib qaytsangiz ham ular saqlanadi.",
+  "themeSettingsNotSaved": "Mavzu sozlamalari saqlanmadi: {message}",
+  "paletteColorsDescription": "Butun mavzu foydalanadigan ranglar"
 }

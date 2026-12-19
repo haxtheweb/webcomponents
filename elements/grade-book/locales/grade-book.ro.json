@@ -67,5 +67,9 @@
   "rosterCaption": "Studenți: {students} · Teme: {assignments}",
   "gridInstructions": "Tastele săgeți se deplasează între note, Enter deschide notarea",
   "totalScore": "Scor total",
-  "lockTotalScore": "Blochează scorul total"
+  "lockTotalScore": "Blochează scorul total",
+  "tagPicked": "{tag} selectată. Selectați o celulă din grila de evaluare sau apăsați Enter în câmpul ei pentru a o adăuga.",
+  "tagPlaced": "{tag} adăugată la {cell}.",
+  "tagUnpicked": "{tag} lăsată jos.",
+  "tagsHelp": "Trageți o etichetă pe o celulă din grila de evaluare sau selectați eticheta și apoi celula."
 }

@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} iā {siteName}?",
   "siteOperationConfirmMessage": "Ua maopopo anei iā ʻoe e makemake ʻoe e {operation} iā {siteName}?",
   "siteOperationSuccessful": "Ua kūleʻa ka {operation} o {siteName}!",
-  "siteOperationFailed": "Ua hāʻule ka {operation} o {siteName}"
+  "siteOperationFailed": "Ua hāʻule ka {operation} o {siteName}",
+  "downloadPreparing": "Ke hoʻomākaukau nei iā {siteName} no ka hoʻoili iho"
 }

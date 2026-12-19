@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName}: {siteName}?",
   "siteOperationConfirmMessage": "Ziur {siteName} {operation} nahi duzula?",
   "siteOperationSuccessful": "{siteName}: {operation} eragiketa ondo egin da!",
-  "siteOperationFailed": "{siteName}: {operation} eragiketak huts egin du"
+  "siteOperationFailed": "{siteName}: {operation} eragiketak huts egin du",
+  "downloadPreparing": "{siteName} deskargatzeko prestatzen"
 }

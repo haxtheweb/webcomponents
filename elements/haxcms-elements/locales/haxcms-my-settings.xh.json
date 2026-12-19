@@ -11,5 +11,9 @@
   "withdrawDetail": "Yonke inkonzo ibuyela ekubuzeni kuqala: iividiyo, iimephu nezinye izinto ezifakiweyo ziyabuza kwakhona phambi kokuba zilayishe.",
   "withdrawAll": "Rhoxisa zonke iinketho",
   "privacyWithdrawn": "Iinketho zabucala zirhoxisiwe. Inkonzo nganye iza kubuza kwakhona.",
-  "settingsCleared": "Iisetingi ezigciniweyo zicinyiwe. I-HAX ibuyele kwindlela eqala ngayo kule bhrawuza."
+  "settingsCleared": "Iisetingi ezigciniweyo zicinyiwe. I-HAX ibuyele kwindlela eqala ngayo kule bhrawuza.",
+  "discardCharacterTitle": "Lahla utshintsho lomlinganiswa wakho?",
+  "discardCharacterMessage": "Umlinganiswa wakho unotshintsho olungagcinwanga. Ukuvala ngoku kumshiya enjengoko ebenjalo.",
+  "discardChanges": "Lahla utshintsho",
+  "keepEditing": "Qhubeka uhlela"
 }

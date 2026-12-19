@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "ფარული ფუნქციების განბლოკვა",
   "showTerribleThemes": "საშინელი თემების ჩვენება",
   "showHiddenTemplates": "ფარული შაბლონების ჩვენება",
+  "cheatCodes": "ჩიტ-კოდები (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "გახსენით სასაცილო დამატებები. ან აკრიფეთ ზემოთ ზემოთ ქვემოთ ქვემოთ მარცხნივ მარჯვნივ მარცხნივ მარჯვნივ B A ნებისმიერ ადგილას, ძიების გახსნისასაც.",
+  "cheatCodesUnlocked": "🎮 ჩიტ-კოდები გაიხსნა! ახალი პროგრამები ნახეთ ძიებასა და ბრძანებებში.",
+  "failedToUnlockCheatCodes": "🎮 ჩიტ-კოდების გახსნა ვერ მოხერხდა",
   "goToSite": "საიტზე გადასვლა",
   "systemSettings": "სისტემის პარამეტრები",
   "gettingStartedTour": "საწყისი ტური",
@@ -174,5 +178,15 @@
   "you": "თქვენ",
   "yours": "თქვენი ორგანიზაცია",
   "pluginsPanel": "პლაგინები",
-  "suppliersPanel": "მომწოდებლები"
+  "suppliersPanel": "მომწოდებლები",
+  "gogglesSuggestTemplate": "საზოგადოება: შაბლონის შეთავაზება",
+  "gogglesSuggestTemplateAbout": "გაიკეთეთ სათვალე Flag-ით, დააწკაპუნეთ ფრაგმენტზე, რომლის ხელახლა გამოყენებაც გსურთ, და მიუთითეთ, რისთვისაა. გაგზავნა ხსნის GitHub issue-ს მისი HTML-ით და ეკრანის ანაბეჭდით, რათა იგი გახდეს შაბლონი, რომლის ჩასმაც ნებისმიერს შეეძლება.",
+  "activeTheme": "აქტიური",
+  "selectedTheme": "არჩეული",
+  "activeAndSelected": "ახლა აქტიური და არჩეული",
+  "activeNow": "ახლა აქტიური",
+  "selectedOnSave": "არჩეულია, ამოქმედდება შენახვისას",
+  "nothingAtAddressBefore": "საიტი ან გვერდი არ არსებობს მისამართზე",
+  "nothingAtAddressAfter": ". შესაძლოა არასწორად არის აკრეფილი, ან საიტი დაარქივებულია. თქვენი საიტები ქვემოთაა.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

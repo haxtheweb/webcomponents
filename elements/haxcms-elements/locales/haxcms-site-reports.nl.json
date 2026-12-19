@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min geleden",
   "scanFailed": "De scan is niet voltooid.",
   "tryAgain": "Opnieuw proberen",
-  "noScreen": "Dit scherm is nog niet beschikbaar."
+  "noScreen": "Dit scherm is nog niet beschikbaar.",
+  "scannedKept": "{pages} pagina's gescand in je browser {when}. Dit rapport wordt niet bewaard; je sitekaart bewaart de paginacontrole.",
+  "scannedOneKept": "1 pagina gescand in je browser {when}. Dit rapport wordt niet bewaard; je sitekaart bewaart de paginacontrole.",
+  "pageCheckTotals": "Paginacontrole van deze pagina's, die je sitekaart meetelt: {fix} op te lossen, {check} te beoordelen"
 }

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} z {total} výsledků",
   "runResult": "Spustit výsledek",
   "sayPickResult": "druhý",
-  "voiceNeedsConsent": "Tento prohlížeč nedokáže rozpoznat řeč přímo ve vašem zařízení."
+  "voiceNeedsConsent": "Tento prohlížeč nedokáže rozpoznat řeč přímo ve vašem zařízení.",
+  "pathSite": "Web",
+  "pathEditor": "Editor",
+  "pathSettings": "Nastavení",
+  "pathYou": "Vy",
+  "pathGettingStarted": "Začínáme"
 }

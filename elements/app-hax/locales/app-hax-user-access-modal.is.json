@@ -9,5 +9,10 @@
   "loadingAddingUser": "Bætir við notanda...",
   "grantAccessTo": "Veita aðgang að:",
   "networkErrorTryAgain": "Netvilla kom upp. Reyndu aftur.",
-  "characterWillAppear": "Persóna birtist þegar þú slærð inn notandanafn"
+  "characterWillAppear": "Persóna birtist þegar þú slærð inn notandanafn",
+  "enterAUsername": "Sláðu inn notandanafn þess sem á að bæta við.",
+  "whoHasAccess": "Hverjir hafa aðgang",
+  "siteOwner": "{name} (eigandi)",
+  "onlyOwnerHasAccess": "Aðeins eigandinn hefur aðgang enn sem komið er.",
+  "loadingWhoHasAccess": "Hleð inn hverjir hafa aðgang..."
 }

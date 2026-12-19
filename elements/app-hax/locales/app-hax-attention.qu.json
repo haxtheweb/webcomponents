@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Huk simana pakasqa",
   "dismissed": "Qarqusqa",
   "undo": "Kutichiy",
-  "open": "Kichay"
+  "open": "Kichay",
+  "jobSiteDownload": "Huk kitita uraqachispa",
+  "jobStepCollect": "Kitita wakichispa",
+  "jobStepZip": "Kitita zip-man huñuspa",
+  "jobSiteDownloadReady": "{name} wakichisqañam",
+  "jobDownloadIt": "Uraqachiy",
+  "jobSiteDownloadFailed": "Kiti uraqachiyqa sayarqan",
+  "jobProgress": "{title}: ñawpariy",
+  "nothingShownHidden": "Manam imapas qhawarinaykita munanchu ({count} pakasqa)",
+  "onlyNews": "Manam imapas qhawarinaykita munanchu. Musuqkunapi musuq: {count}"
 }

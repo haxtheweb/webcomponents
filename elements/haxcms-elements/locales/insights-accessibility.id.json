@@ -102,5 +102,10 @@
   "saveDescriptions": "Simpan deskripsi",
   "noDescriptions": "Tidak ada GIF animasi atau deskripsi panjang di halaman-halaman ini.",
   "descMissing": "Tidak ada",
-  "descSet": "Diatur"
+  "descSet": "Diatur",
+  "wcag22Title": "Pemeriksaan WCAG 2.2 AA",
+  "wcagChecksHint": "Pemeriksaan halaman tersimpan dan pengaturan situs",
+  "wcag22Caption": "Kriteria keberhasilan WCAG 2.2 AA",
+  "fileMissing": "File tidak ada",
+  "fileMissingReason": "File gambar tidak ditemukan di alamat ini. Unggah di Files atau perbaiki alamat di halaman."
 }

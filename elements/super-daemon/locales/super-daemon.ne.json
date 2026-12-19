@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} मध्ये {count} नतिजा",
   "runResult": "नतिजा चलाउनुहोस्",
   "sayPickResult": "दोस्रो",
-  "voiceNeedsConsent": "यो ब्राउजरले तपाईंको उपकरणमै बोली बुझ्न सक्दैन।"
+  "voiceNeedsConsent": "यो ब्राउजरले तपाईंको उपकरणमै बोली बुझ्न सक्दैन।",
+  "pathSite": "साइट",
+  "pathEditor": "सम्पादक",
+  "pathSettings": "सेटिङहरू",
+  "pathYou": "तपाईं",
+  "pathGettingStarted": "सुरु गर्दै"
 }

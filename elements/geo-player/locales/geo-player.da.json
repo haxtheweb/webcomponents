@@ -1,0 +1,16 @@
+{
+  "map": "Kort",
+  "download": "Download kortfil",
+  "downloadEarth": "Download til Google Earth",
+  "noSource": "Der er ikke angivet en kortfil.",
+  "previewSoon": "Det interaktive kort er ikke tilgængeligt her endnu. Download filen for at åbne den i en kortapp.",
+  "loading": "Læser kortfilen…",
+  "unreadable": "Kortfilen kunne ikke læses her. Download den for at åbne den i en kortapp.",
+  "places": "Steder på dette kort",
+  "noPlaces": "Denne kortfil har ingen steder at vise.",
+  "point": "Punkt",
+  "path": "Rute",
+  "area": "Område",
+  "earthOnly": "Filen har også indhold, som kun Google Earth kan vise, f.eks. ture, 3D-modeller eller tidsanimation. Download den for at se det hele.",
+  "latLon": "{lat}, {lon}"
+}

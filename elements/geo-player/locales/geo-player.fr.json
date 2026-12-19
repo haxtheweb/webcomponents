@@ -1,0 +1,16 @@
+{
+  "map": "Carte",
+  "download": "Télécharger le fichier de carte",
+  "downloadEarth": "Télécharger pour Google Earth",
+  "noSource": "Aucun fichier de carte n’a été défini.",
+  "previewSoon": "La carte interactive n’est pas encore disponible ici. Téléchargez le fichier pour l’ouvrir dans une application de cartes.",
+  "loading": "Lecture du fichier de carte…",
+  "unreadable": "Ce fichier de carte n’a pas pu être lu ici. Téléchargez-le pour l’ouvrir dans une application de cartes.",
+  "places": "Lieux sur cette carte",
+  "noPlaces": "Ce fichier de carte ne contient aucun lieu à lister.",
+  "point": "Point",
+  "path": "Tracé",
+  "area": "Zone",
+  "earthOnly": "Ce fichier contient aussi du contenu que seul Google Earth peut afficher, comme des visites, des modèles 3D ou des animations temporelles. Téléchargez-le pour tout voir.",
+  "latLon": "{lat}, {lon}"
+}

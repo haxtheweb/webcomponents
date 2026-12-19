@@ -11,5 +11,9 @@
   "withdrawDetail": "Todos los servicios vuelven a preguntar primero: los videos, mapas y otros contenidos incrustados preguntan de nuevo antes de cargarse.",
   "withdrawAll": "Retirar todas las opciones",
   "privacyWithdrawn": "Opciones de privacidad retiradas. Cada servicio volverá a preguntar.",
-  "settingsCleared": "Configuración guardada borrada. HAX vuelve a su estado inicial en este navegador."
+  "settingsCleared": "Configuración guardada borrada. HAX vuelve a su estado inicial en este navegador.",
+  "discardCharacterTitle": "¿Descartar los cambios de tu personaje?",
+  "discardCharacterMessage": "Tu personaje tiene cambios sin guardar. Si cierras ahora, se quedará como estaba.",
+  "discardChanges": "Descartar cambios",
+  "keepEditing": "Seguir editando"
 }

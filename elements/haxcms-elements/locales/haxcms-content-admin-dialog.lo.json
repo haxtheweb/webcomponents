@@ -55,6 +55,8 @@
   "actions": "ການດຳເນີນການ",
   "viewRevisions": "ເບິ່ງສະບັບແກ້ໄຂ",
   "viewPageRevisions": "ເບິ່ງສະບັບປັບປຸງຂອງໜ້າ",
+  "pageHistory": "ປະຫວັດໜ້າ",
+  "pageHistoryOf": "ປະຫວັດໜ້າ: {title}",
   "contentPagination": "ການແບ່ງໜ້າເນື້ອຫາ",
   "replaceSummary": "ອັບເດດ {pageCount} {pageUnit} ດ້ວຍ {replacementCount} {replacementUnit}.",
   "pageUnit": "ໜ້າ",
@@ -151,5 +153,7 @@
   "unpublish": "ຍົກເລີກການເຜີຍແຜ່",
   "unpublishedPages": "ຍົກເລີກການເຜີຍແຜ່ {count} ໜ້າແລ້ວ.",
   "unpublishing": "ກຳລັງຍົກເລີກການເຜີຍແຜ່ {done} ຈາກ {count}…",
-  "viewRevisionsOf": "ເບິ່ງສະບັບແກ້ໄຂຂອງ {title}"
+  "viewRevisionsOf": "ເບິ່ງສະບັບແກ້ໄຂຂອງ {title}",
+  "deleteOneToTrash": "“{title}” ຈະໄປຢູ່ໃນຖັງຂີ້ເຫຍື້ອ. ທ່ານສາມາດກູ້ຄືນມັນໄດ້ຈາກ ການຕັ້ງຄ່າເວັບໄຊ, ເນື້ອຫາ, ຖັງຂີ້ເຫຍື້ອ ພາຍໃນ 30 ມື້.",
+  "deleteManyToTrash": "{count} ໜ້າທີ່ເລືອກຈະໄປຢູ່ໃນຖັງຂີ້ເຫຍື້ອ. ທ່ານສາມາດກູ້ຄືນພວກມັນໄດ້ຈາກ ການຕັ້ງຄ່າເວັບໄຊ, ເນື້ອຫາ, ຖັງຂີ້ເຫຍື້ອ ພາຍໃນ 30 ມື້."
 }

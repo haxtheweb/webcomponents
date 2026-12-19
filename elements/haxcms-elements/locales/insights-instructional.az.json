@@ -61,5 +61,6 @@
   "thresholds": "Hədlər",
   "thresholdsTitle": "Hədlər hələlik sabitdir.",
   "thresholdsInUse": "Mətn divarında hər başlığa {perHeading}-dən çox abzas olur; uzun səhifədə {longPage} və ya daha çox abzas olur; zəif səhifədə {thinWords} sözdən az olur.",
-  "thresholdsBody": "Onlar hər sayt üzrə tənzimlənə biləcək."
+  "thresholdsBody": "Onlar hər sayt üzrə tənzimlənə biləcək.",
+  "noWeeks": "Həftə kimi adlandırılmış bölmə yoxdur."
 }

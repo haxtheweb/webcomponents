@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Skrito za en teden",
   "dismissed": "Opuščeno",
   "undo": "Razveljavi",
-  "open": "Odpri"
+  "open": "Odpri",
+  "jobSiteDownload": "Prenašanje spletnega mesta",
+  "jobStepCollect": "Pripravljanje spletnega mesta",
+  "jobStepZip": "Stiskanje spletnega mesta",
+  "jobSiteDownloadReady": "{name} je pripravljeno",
+  "jobDownloadIt": "Prenesi",
+  "jobSiteDownloadFailed": "Prenos spletnega mesta se je ustavil",
+  "jobProgress": "{title}: napredek",
+  "nothingShownHidden": "Nič ne potrebuje vaše pozornosti (skritih: {count})",
+  "onlyNews": "Nič ne potrebuje vaše pozornosti. Novo v razdelku Novosti: {count}"
 }

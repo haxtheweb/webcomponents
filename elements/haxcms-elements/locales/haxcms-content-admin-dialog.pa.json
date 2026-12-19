@@ -55,6 +55,8 @@
   "actions": "ਕਾਰਵਾਈਆਂ",
   "viewRevisions": "ਸੰਸ਼ੋਧਨ ਵੇਖੋ",
   "viewPageRevisions": "ਪੰਨੇ ਦੇ ਸੰਸ਼ੋਧਨ ਦੇਖੋ",
+  "pageHistory": "ਪੰਨੇ ਦਾ ਇਤਿਹਾਸ",
+  "pageHistoryOf": "ਪੰਨੇ ਦਾ ਇਤਿਹਾਸ: {title}",
   "contentPagination": "ਸਮੱਗਰੀ ਪੰਨਾਬੰਦੀ",
   "replaceSummary": "{replacementCount} {replacementUnit} ਨਾਲ {pageCount} {pageUnit} ਅੱਪਡੇਟ ਕੀਤੇ।",
   "pageUnit": "ਪੰਨਾ",
@@ -151,5 +153,7 @@
   "unpublish": "ਅਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ",
   "unpublishedPages": "{count} ਪੰਨੇ ਅਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ।",
   "unpublishing": "{count} ਵਿੱਚੋਂ {done} ਅਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਹੇ ਹਨ…",
-  "viewRevisionsOf": "{title} ਦੇ ਸੰਸ਼ੋਧਨ ਦੇਖੋ"
+  "viewRevisionsOf": "{title} ਦੇ ਸੰਸ਼ੋਧਨ ਦੇਖੋ",
+  "deleteOneToTrash": "“{title}” ਰੱਦੀ ਵਿੱਚ ਜਾਂਦਾ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ 30 ਦਿਨਾਂ ਤੱਕ ਸਾਈਟ ਸੈਟਿੰਗਾਂ, ਸਮੱਗਰੀ, ਰੱਦੀ ਤੋਂ ਬਹਾਲ ਕਰ ਸਕਦੇ ਹੋ।",
+  "deleteManyToTrash": "{count} ਚੁਣੇ ਪੰਨੇ ਰੱਦੀ ਵਿੱਚ ਜਾਂਦੇ ਹਨ। ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ 30 ਦਿਨਾਂ ਤੱਕ ਸਾਈਟ ਸੈਟਿੰਗਾਂ, ਸਮੱਗਰੀ, ਰੱਦੀ ਤੋਂ ਬਹਾਲ ਕਰ ਸਕਦੇ ਹੋ।"
 }

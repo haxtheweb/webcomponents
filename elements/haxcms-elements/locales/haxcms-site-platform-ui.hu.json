@@ -60,5 +60,6 @@
   "changed": "módosítva",
   "featureOff": "{label} ki",
   "featureOn": "{label} be",
-  "featuresOnCount": "{on} / {total} bekapcsolva"
+  "featuresOnCount": "{on} / {total} bekapcsolva",
+  "cancel": "Mégse"
 }

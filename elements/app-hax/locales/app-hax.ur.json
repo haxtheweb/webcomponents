@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "پوشیدہ خصوصیات کھولیں",
   "showTerribleThemes": "بدترین تھیمز دکھائیں",
   "showHiddenTemplates": "پوشیدہ سانچے دکھائیں",
+  "cheatCodes": "چیٹ کوڈز (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "مزے دار اضافی چیزیں ان لاک کریں۔ یا کہیں بھی، تلاش کھلی ہونے پر بھی، اوپر اوپر نیچے نیچے بائیں دائیں بائیں دائیں B A ٹائپ کریں۔",
+  "cheatCodesUnlocked": "🎮 چیٹ کوڈز ان لاک ہو گئے! نئے پروگراموں کے لیے تلاش اور کمانڈز دیکھیں۔",
+  "failedToUnlockCheatCodes": "🎮 چیٹ کوڈز ان لاک نہیں ہو سکے",
   "goToSite": "سائٹ پر جائیں",
   "systemSettings": "سسٹم کی ترتیبات",
   "gettingStartedTour": "آغاز کا تعارفی دورہ",
@@ -174,5 +178,15 @@
   "you": "آپ",
   "yours": "آپ کی تنظیم",
   "pluginsPanel": "پلگ انز",
-  "suppliersPanel": "فراہم کنندگان"
+  "suppliersPanel": "فراہم کنندگان",
+  "gogglesSuggestTemplate": "کمیونٹی: ٹیمپلیٹ تجویز کریں",
+  "gogglesSuggestTemplateAbout": "فلیگ والی عینک لگائیں، جس حصے کو دوبارہ استعمال کرنا چاہتے ہیں اس پر کلک کریں اور بتائیں کہ یہ کس لیے ہے۔ جمع کرانے پر اس کے HTML اور اسکرین شاٹ کے ساتھ ایک GitHub ایشو کھلتا ہے، تاکہ یہ ایسا ٹیمپلیٹ بن سکے جسے کوئی بھی شامل کر سکے۔",
+  "activeTheme": "فعال",
+  "selectedTheme": "منتخب",
+  "activeAndSelected": "اب فعال اور منتخب",
+  "activeNow": "اب فعال",
+  "selectedOnSave": "منتخب، محفوظ کرنے پر لاگو ہو گا",
+  "nothingAtAddressBefore": "اس پتے پر کوئی سائٹ یا صفحہ نہیں:",
+  "nothingAtAddressAfter": "۔ ہو سکتا ہے یہ غلط لکھا گیا ہو، یا سائٹ آرکائیو ہو چکی ہو۔ آپ کی سائٹس نیچے ہیں۔",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

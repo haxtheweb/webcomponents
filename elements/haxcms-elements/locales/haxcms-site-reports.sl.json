@@ -16,5 +16,8 @@
   "minutesAgo": "pred {n} min",
   "scanFailed": "Pregled se ni dokončal.",
   "tryAgain": "Poskusi znova",
-  "noScreen": "Ta zaslon še ni na voljo."
+  "noScreen": "Ta zaslon še ni na voljo.",
+  "scannedKept": "V vašem brskalniku pregledanih strani: {pages}, {when}. To poročilo se ne shrani; kartica spletnega mesta ohrani svoje preverjanje strani.",
+  "scannedOneKept": "V vašem brskalniku pregledana 1 stran, {when}. To poročilo se ne shrani; kartica spletnega mesta ohrani svoje preverjanje strani.",
+  "pageCheckTotals": "Preverjanje teh strani, ki ga šteje kartica spletnega mesta: za popravilo {fix}, za pregled {check}"
 }

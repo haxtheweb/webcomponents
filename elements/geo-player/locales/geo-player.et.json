@@ -1,0 +1,16 @@
+{
+  "map": "Kaart",
+  "download": "Laadi kaardifail alla",
+  "downloadEarth": "Laadi alla Google Earthi jaoks",
+  "noSource": "Kaardifaili pole määratud.",
+  "previewSoon": "Interaktiivne kaart pole siin veel saadaval. Laadi fail alla, et avada see kaardirakenduses.",
+  "loading": "Kaardifaili lugemine…",
+  "unreadable": "Seda kaardifaili ei saanud siin lugeda. Laadi see alla, et avada kaardirakenduses.",
+  "places": "Kohad sellel kaardil",
+  "noPlaces": "Selles kaardifailis pole kohti, mida loetleda.",
+  "point": "Punkt",
+  "path": "Teekond",
+  "area": "Ala",
+  "earthOnly": "Selles failis on ka sisu, mida saab näidata ainult Google Earth, näiteks ringkäigud, 3D-mudelid või ajaanimatsioon. Laadi see alla, et kõike näha.",
+  "latLon": "{lat}, {lon}"
+}

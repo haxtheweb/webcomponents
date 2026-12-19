@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Vir 'n week versteek",
   "dismissed": "Toegemaak",
   "undo": "Ontdoen",
-  "open": "Maak oop"
+  "open": "Maak oop",
+  "jobSiteDownload": "Laai 'n werf af",
+  "jobStepCollect": "Maak die werf gereed",
+  "jobStepZip": "Pak die werf in 'n zip",
+  "jobSiteDownloadReady": "{name} is gereed",
+  "jobDownloadIt": "Laai dit af",
+  "jobSiteDownloadFailed": "Die werfaflaai het gestop",
+  "jobProgress": "{title}: vordering",
+  "nothingShownHidden": "Niks het jou aandag nodig nie ({count} versteek)",
+  "onlyNews": "Niks het jou aandag nodig nie. Nuut in Wat's nuut: {count}"
 }

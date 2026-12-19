@@ -27,5 +27,10 @@
   "themePreview": "Teeman esikatselu",
   "save": "Tallenna",
   "accentNone": "Ei mitään",
-  "changed": "muutettu"
+  "changed": "muutettu",
+  "themeSettings": "{name}: asetukset",
+  "themeSettingsUnnamed": "Teeman asetukset",
+  "themeSettingsDescription": "Tämän teeman tarjoamat vaihtoehdot. Kukin teema säilyttää omansa, joten teeman vaihtaminen ja takaisin palaaminen säilyttää ne.",
+  "themeSettingsNotSaved": "Teeman asetuksia ei tallennettu: {message}",
+  "paletteColorsDescription": "Koko teeman käyttämät värit"
 }

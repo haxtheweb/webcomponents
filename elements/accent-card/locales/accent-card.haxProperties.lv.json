@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Attēla līdzinājums",
         "description": "Attēla horizontālā līdzināšana",
         "options": {
           "left": "pa kreisi",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Attēla vertikālais līdzinājums",
         "description": "Attēla vertikālā līdzināšana",
         "options": {
           "top": "augšā",

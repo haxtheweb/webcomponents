@@ -1,0 +1,11 @@
+{
+  "designSystem": "Dizaino sistema",
+  "defaultChoice": "{name} (numatytoji)",
+  "themeDefaultChoice": "{name} (temos numatytoji)",
+  "by": "{maker}",
+  "official": "Oficiali sistema",
+  "haxOriginal": "Sukurta HAX",
+  "haxHomage": "HAX duoklė",
+  "seenIn": "Matoma: {places}",
+  "site": "{name} svetainė"
+}

@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Itfi dan jekk l-utenti għandhom dejjem jaraw l-aħħar output tas-server immedjatament.",
   "forceBrowserUpgrade": "Ġiegħel l-aġġornament tal-browser",
   "forceBrowserUpgradeDescription": "Irrikjedi browsers evergreen qabel ma titgħabba l-esperjenza tas-sit.",
+  "pageCache": "Cache tal-paġni għall-viżitaturi",
+  "pageCacheDescription": "Servi l-paġni lill-viżitaturi minn kopja maħżuna ta' kull paġna. Itfih għal sit li l-paġni tiegħu jridu jiġu rrenderjati friski f'kull żjara.",
   "unableToLoadSiteDetails": "Ma setgħux jitgħabbew id-dettalji tas-sit.",
   "noSiteDetails": "M'hemm l-ebda dettall tas-sit disponibbli.",
   "save": "Issejvja",

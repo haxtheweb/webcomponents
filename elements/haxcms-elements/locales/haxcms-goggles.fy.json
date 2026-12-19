@@ -213,5 +213,8 @@
   "downloadReplay": "Replay downloade",
   "swappedCount": "Privee bestannen ferfongen troch plakhâlders: {count}",
   "pathLabel": "Paad",
-  "githubAccount": "Rapporten geane nei GitHub; do hast in GitHub-account nedich."
+  "githubAccount": "Rapporten geane nei GitHub; do hast in GitHub-account nedich.",
+  "suggestTemplate": "Meitsje der in sjabloan fan",
+  "whatTemplateFor": "Wêr is it foar, en wannear soe ien it brûke?",
+  "templateMarkupNote": "It issue befettet de HTML fan dit stik, sadat it in sjabloan wurde kin dat elkenien ynfoegje kin. Lit alles wat privee is wei."
 }

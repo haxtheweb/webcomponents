@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "戴上护目镜并选择“翻译”，点击你的语言中翻译错误的文字并给出正确的译文。提交后会打开一个已填好内容的 GitHub issue。",
   "installAll": "安装 HAX：获取它的所有方式",
   "installAllAbout": "浏览器、HAX CLI、Node.js、PHP、桌面应用，或给智能体的一条提示词。",
-  "networkBar": "HAX 网络栏"
+  "networkBar": "HAX 网络栏",
+  "gogglesSuggestTemplate": "社区：建议模板",
+  "gogglesSuggestTemplateAbout": "戴上“标记”护目镜，点击你想复用的部分并说明它的用途。提交后会打开一个包含其 HTML 和截图的 GitHub issue，使其成为任何人都能插入的模板。"
 }

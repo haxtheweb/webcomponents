@@ -32,11 +32,11 @@
         "description": "Samo LTI 1.3: adresa alata za pokretanje prijave. Uz nju, client ID i deployment ID dugme šalje LTI zahtjev za prijavu umjesto otvaranja običnog linka. Za završetak pokretanja potrebna je LTI usluga ove stranice."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI ID klijenta",
         "description": "Client ID koji je alat dao ovoj stranici. Javni identifikator, ne tajna: nikad ovdje ne stavljajte ključeve ili tajne."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI ID postavljanja",
         "description": "Deployment ID koji je alat dao ovoj stranici. Javni identifikator, ne tajna."
       },
       {

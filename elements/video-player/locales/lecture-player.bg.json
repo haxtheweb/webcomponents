@@ -1,5 +1,10 @@
 {
   "missingTitle": "Липсва заглавие",
   "closeLecturePlayer": "Затваряне на плейъра за лекции",
-  "openLecturePlayer": "Отваряне на плейъра за лекции"
+  "openLecturePlayer": "Отваряне на плейъра за лекции",
+  "smallVideoSize": "Малък размер на видеото",
+  "normalVideoSize": "Нормален размер на видеото",
+  "largeVideoSize": "Голям размер на видеото",
+  "previousSlide": "Предишен слайд",
+  "nextSlide": "Следващ слайд"
 }

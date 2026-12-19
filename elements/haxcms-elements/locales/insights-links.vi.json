@@ -100,5 +100,6 @@
   "problemsCaption": "Liên kết bên ngoài cần chú ý",
   "result": "Kết quả",
   "noProblems": "Mọi liên kết bên ngoài đã kiểm tra đều phản hồi.",
-  "noOutsideToCheck": "Không có liên kết bên ngoài nào để kiểm tra."
+  "noOutsideToCheck": "Không có liên kết bên ngoài nào để kiểm tra.",
+  "linkFindingsHint": "Dựa trên các liên kết trên mỗi trang và địa chỉ các trang của trang web"
 }

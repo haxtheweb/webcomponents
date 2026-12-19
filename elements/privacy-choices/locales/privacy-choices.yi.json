@@ -1,5 +1,6 @@
 {
   "heading": "סערוויסן וואָס דאָס זײַטל קען ניצן",
+  "headingBrowser": "סערוויסן וואָס HAX קען ניצן אין דעם בלעטערער",
   "allowPrefix": "דערלויבן",
   "stateAllow": "דערלויבט",
   "stateDeny": "נישט דערלויבט",
@@ -7,6 +8,7 @@
   "withdrawAll": "צוריקציִען אַלע ברירות",
   "changedAllow": "געהיט: {service} איז דערלויבט.",
   "changedDeny": "געהיט: {service} איז נישט דערלויבט.",
+  "changedAsk": "געהיט: {service} וועט פֿריִער פֿרעגן.",
   "withdrawn": "אַלע ברירות צוריקגעצויגן. יעדער סערוויס וועט ווידער פֿרעגן.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -145,5 +145,6 @@
   "zoom": "Aðdráttur",
   "zoomFit": "Sýna allt kortið",
   "zoomIn": "Auka aðdrátt",
-  "zoomOut": "Minnka aðdrátt"
+  "zoomOut": "Minnka aðdrátt",
+  "savedOnThisDeviceOnly": "Aðeins vistað á þessu tæki. Enginn annar getur séð það nema þessi vefur sendi það í námsskráningargrunn."
 }

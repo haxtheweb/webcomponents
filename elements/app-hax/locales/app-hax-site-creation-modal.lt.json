@@ -35,6 +35,8 @@
   "morePages": "Dar +{count}",
   "onePageHome": "Vienas tuščias pradžios puslapis, paruoštas jūsų turiniui",
   "pagesCount": "Puslapių: {count}",
+  "blocksCount": "Blokų: {count}",
+  "blockCount": "1 blokas",
   "pagesLabel": "Pradiniai puslapiai",
   "palettes": "Spalvų paletės: {count}",
   "previewTheme": "Peržiūrėti šią temą",

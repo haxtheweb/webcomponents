@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Kaŝita dum semajno",
   "dismissed": "Forigita",
   "undo": "Malfari",
-  "open": "Malfermi"
+  "open": "Malfermi",
+  "jobSiteDownload": "Elŝutado de retejo",
+  "jobStepCollect": "Pretigado de la retejo",
+  "jobStepZip": "Densigado de la retejo",
+  "jobSiteDownloadReady": "{name} estas preta",
+  "jobDownloadIt": "Elŝuti ĝin",
+  "jobSiteDownloadFailed": "La elŝutado de la retejo haltis",
+  "jobProgress": "{title}: progreso",
+  "nothingShownHidden": "Nenio bezonas vian atenton ({count} kaŝitaj)",
+  "onlyNews": "Nenio bezonas vian atenton. Nove en Novaĵoj: {count}"
 }

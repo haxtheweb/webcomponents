@@ -61,5 +61,6 @@
   "thresholds": "Pragovi",
   "thresholdsTitle": "Pragovi su zasad fiksni.",
   "thresholdsInUse": "Zid teksta ima više od {perHeading} pasusa po naslovu; duga stranica ima {longPage} ili više pasusa; oskudna stranica ima manje od {thinWords} riječi.",
-  "thresholdsBody": "Moći će se podešavati za svaki sajt."
+  "thresholdsBody": "Moći će se podešavati za svaki sajt.",
+  "noWeeks": "Nijedna sekcija nije nazvana kao sedmica."
 }

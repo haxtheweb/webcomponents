@@ -213,5 +213,8 @@
   "downloadReplay": "ድጋሚ ማጫወቻ አውርድ",
   "swappedCount": "በቦታ ያዢዎች የተተኩ የግል ፋይሎች፦ {count}",
   "pathLabel": "ዱካ",
-  "githubAccount": "ሪፖርቶች ወደ GitHub ይሄዳሉ፤ የGitHub መለያ ያስፈልግዎታል።"
+  "githubAccount": "ሪፖርቶች ወደ GitHub ይሄዳሉ፤ የGitHub መለያ ያስፈልግዎታል።",
+  "suggestTemplate": "አብነት አድርገው",
+  "whatTemplateFor": "ለምንድነው፣ እና አንድ ሰው መቼ ይጠቀምበታል?",
+  "templateMarkupNote": "issueው የዚህን ክፍል HTML ይይዛል፣ ስለዚህ ማንም ሊያስገባው የሚችል አብነት ሊሆን ይችላል። ማንኛውንም የግል ነገር ይተዉ።"
 }

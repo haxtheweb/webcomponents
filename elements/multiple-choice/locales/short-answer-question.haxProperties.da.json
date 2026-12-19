@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Start sammenfoldet",
         "description": "Når det er sammenfoldeligt, starter det som en lukket række, der kun viser spørgsmålet og dets status."
+      },
+      {
+        "property": "collapsed",
+        "title": "Start sammenfoldet",
+        "description": "Når den kan foldes sammen, starter den som en lukket række, der kun viser spørgsmålet og dets status."
       }
     ]
   }

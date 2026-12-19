@@ -1,5 +1,6 @@
 {
   "heading": "Ntchito zomwe tsamba ili lingagwiritse ntchito",
+  "headingBrowser": "Mautumiki amene HAX ingagwiritse ntchito pa msakatuli uyu",
   "allowPrefix": "Lolani",
   "stateAllow": "Zololedwa",
   "stateDeny": "Zosaloledwa",
@@ -7,6 +8,7 @@
   "withdrawAll": "Chotsani zosankha zonse",
   "changedAllow": "Zasungidwa: {service} yaloledwa.",
   "changedDeny": "Zasungidwa: {service} siyaloledwa.",
+  "changedAsk": "Zasungidwa: {service} idzafunsa kaye.",
   "withdrawn": "Zosankha zonse zachotsedwa. Ntchito iliyonse idzafunsanso.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

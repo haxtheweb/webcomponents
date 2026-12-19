@@ -102,5 +102,10 @@
   "saveDescriptions": "Uložit popisy",
   "noDescriptions": "Na těchto stránkách nejsou žádné animované GIFy ani dlouhé popisy.",
   "descMissing": "Chybí",
-  "descSet": "Nastaveno"
+  "descSet": "Nastaveno",
+  "wcag22Title": "Kontroly WCAG 2.2 AA",
+  "wcagChecksHint": "Kontroly uložených stránek a nastavení webu",
+  "wcag22Caption": "Kritéria úspěšnosti WCAG 2.2 AA",
+  "fileMissing": "Chybí soubor",
+  "fileMissingReason": "Soubor obrázku nebyl na této adrese nalezen. Nahrajte jej v Souborech nebo opravte adresu na stránce."
 }

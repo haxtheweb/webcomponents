@@ -11,5 +11,9 @@
   "withdrawDetail": "Setiap layanan kembali meminta izin terlebih dahulu: video, peta, dan sematan lain akan bertanya lagi sebelum dimuat.",
   "withdrawAll": "Tarik semua pilihan",
   "privacyWithdrawn": "Pilihan privasi ditarik. Setiap layanan akan bertanya lagi.",
-  "settingsCleared": "Pengaturan tersimpan dihapus. HAX kembali ke kondisi awal di peramban ini."
+  "settingsCleared": "Pengaturan tersimpan dihapus. HAX kembali ke kondisi awal di peramban ini.",
+  "discardCharacterTitle": "Buang perubahan karakter Anda?",
+  "discardCharacterMessage": "Karakter Anda memiliki perubahan yang belum disimpan. Menutup sekarang akan membiarkannya seperti semula.",
+  "discardChanges": "Buang perubahan",
+  "keepEditing": "Lanjutkan mengedit"
 }

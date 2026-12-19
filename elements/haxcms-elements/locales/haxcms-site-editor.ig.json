@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email onye dere ya",
   "inPlaceFieldAuthorSocialLink": "Njikọ mgbasa ozi ọha",
   "inPlaceFieldAuthorSocialLink2": "Njikọ mgbasa ozi ọha nke abụọ",
-  "inPlaceFieldPageTags": "Mkpado ibe"
+  "inPlaceFieldPageTags": "Mkpado ibe",
+  "revisionRestoredLatest": "Eweghachila. Ọ bụ ụdị kachasị ọhụrụ ugbu a; nke o dochiri na-anọgide n'Akụkọ ibe.",
+  "pageLocked": "Ekpọchiri ibe",
+  "pageUnlocked": "Akpọghere ibe",
+  "pagePublished": "Ebipụtara ibe",
+  "pageUnpublished": "Ewepụrụ mbipụta ibe",
+  "pageHiddenInMenu": "Ezoro ibe na menu",
+  "pageShownInMenu": "Egosiri ibe na menu",
+  "pageDetailsSaved": "Echekwara nkọwa ibe",
+  "siteDetailsSaved": "Echekwara nkọwa saịtị",
+  "discardKeptEdits": "Tụfuo ndezi",
+  "keepKeptEdits": "Debe ha",
+  "discardKeptEditsTitle": "Tụfuo ndezi echekwaghị?",
+  "discardKeptEditsMessage": "A ga-ewepụ ndezi ihe nchọgharị a debere maka {title}. Ibe echekwara na-anọgide ka ọ dị.",
+  "keptEditsDiscarded": "Atụfuola ndezi echekwaghị nke {title}",
+  "pageNotSaved": "Echekwaghị ibe a: sava enweghị ike ichekwa ya. A na-edebe ndezi gị n'ihe nchọgharị a.",
+  "pageNotSavedReason": "Echekwaghị ibe a: {reason} A na-edebe ndezi gị n'ihe nchọgharị a."
 }

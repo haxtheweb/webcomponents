@@ -16,5 +16,8 @@
   "minutesAgo": "kwimizuzu engu-{n} edlulileyo",
   "scanFailed": "Ukuskena akugqitywanga.",
   "tryAgain": "Zama kwakhona",
-  "noScreen": "Esi sikrini asikafumaneki."
+  "noScreen": "Esi sikrini asikafumaneki.",
+  "scannedKept": "Kuskenwe amaphepha angama-{pages} kwibhrawuza yakho {when}. Le ngxelo ayigcinwa; ikhadi lesayithi yakho ligcina ukuhlolwa kwamaphepha.",
+  "scannedOneKept": "Kuskenwe iphepha eli-1 kwibhrawuza yakho {when}. Le ngxelo ayigcinwa; ikhadi lesayithi yakho ligcina ukuhlolwa kwamaphepha.",
+  "pageCheckTotals": "Ukuhlolwa kwala maphepha, okubalwa likhadi lesayithi yakho: {fix} okulungiswa, {check} okuphononongwa"
 }

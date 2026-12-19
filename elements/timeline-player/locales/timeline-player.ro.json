@@ -13,5 +13,7 @@
   "detail": "Detaliu cronologie",
   "eventOf": "Evenimentul {n} din {total}",
   "noEvents": "Adaugă o listă de evenimente, fiecare cu o dată într-un element time și un titlu.",
-  "bce": "î.Hr."
+  "bce": "î.Hr.",
+  "enlargeImage": "Măriți imaginea",
+  "close": "Închideți"
 }

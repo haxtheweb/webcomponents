@@ -102,5 +102,10 @@
   "saveDescriptions": "Mālama i nā wehewehe",
   "noDescriptions": "ʻAʻohe GIF neʻe a wehewehe lōʻihi paha ma kēia mau ʻaoʻao.",
   "descMissing": "Nele",
-  "descSet": "Hoʻonoho ʻia"
+  "descSet": "Hoʻonoho ʻia",
+  "wcag22Title": "Nā hōʻoia WCAG 2.2 AA",
+  "wcagChecksHint": "Nā hōʻoia o nā ʻaoʻao i mālama ʻia a me nā hoʻonohonoho kahua",
+  "wcag22Caption": "Nā kumu ana kūleʻa WCAG 2.2 AA",
+  "fileMissing": "Nalo ka waihona",
+  "fileMissingReason": "ʻAʻole i loaʻa ka waihona kiʻi ma kēia helu wahi. E hoʻouka iā ia ma Nā waihona a i ʻole e hoʻoponopono i ka helu wahi ma ka ʻaoʻao."
 }

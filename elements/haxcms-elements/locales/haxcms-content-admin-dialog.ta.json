@@ -55,6 +55,8 @@
   "actions": "செயல்கள்",
   "viewRevisions": "திருத்தங்களைக் காண்க",
   "viewPageRevisions": "பக்கத் திருத்தங்களைக் காண்",
+  "pageHistory": "பக்க வரலாறு",
+  "pageHistoryOf": "பக்க வரலாறு: {title}",
   "contentPagination": "உள்ளடக்கப் பக்கமாக்கல்",
   "replaceSummary": "{pageCount} {pageUnit} {replacementCount} {replacementUnit} உடன் புதுப்பிக்கப்பட்டது.",
   "pageUnit": "பக்கம்",
@@ -151,5 +153,7 @@
   "unpublish": "வெளியீட்டை நீக்கு",
   "unpublishedPages": "{count} பக்கங்களின் வெளியீடு நீக்கப்பட்டது.",
   "unpublishing": "{count} இல் {done} வெளியீடு நீக்கப்படுகிறது…",
-  "viewRevisionsOf": "{title} இன் திருத்தங்களைக் காண்க"
+  "viewRevisionsOf": "{title} இன் திருத்தங்களைக் காண்க",
+  "deleteOneToTrash": "“{title}” குப்பைக்குச் செல்லும். 30 நாட்கள் வரை தள அமைப்புகள், உள்ளடக்கம், குப்பை என்பதிலிருந்து அதை மீட்டெடுக்கலாம்.",
+  "deleteManyToTrash": "தேர்ந்தெடுத்த {count} பக்கங்கள் குப்பைக்குச் செல்லும். 30 நாட்கள் வரை தள அமைப்புகள், உள்ளடக்கம், குப்பை என்பதிலிருந்து அவற்றை மீட்டெடுக்கலாம்."
 }

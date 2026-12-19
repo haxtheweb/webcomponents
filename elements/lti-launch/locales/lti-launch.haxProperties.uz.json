@@ -32,11 +32,11 @@
         "description": "Faqat LTI 1.3: vositaning kirishni boshlash manzili. Bu, client ID va deployment ID bilan tugma oddiy havolani ochish o‘rniga LTI kirish so‘rovini yuboradi. Ishga tushirishni yakunlash uchun bu saytning LTI xizmati kerak."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI mijoz ID",
         "description": "Vosita bu saytga bergan client ID. Ommaviy identifikator, sir emas: bu yerga hech qachon kalit yoki sirlarni qo‘ymang."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI joylashtirish ID",
         "description": "Vosita bu saytga bergan deployment ID. Ommaviy identifikator, sir emas."
       },
       {

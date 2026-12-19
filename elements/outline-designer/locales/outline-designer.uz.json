@@ -107,6 +107,8 @@
   "lockedPage": "{title} qulflandi",
   "markedPage": "{title} saqlanganda oʻchiriladi",
   "markedPages": "{count} ta sahifa saqlanganda oʻchiriladi",
+  "markedPageKeepsSubpage": "{title} saqlanganda oʻchiriladi. Uning ichki sahifasi qoladi va bir daraja yuqoriga koʻtariladi",
+  "markedPageKeepsSubpages": "{title} saqlanganda oʻchiriladi. Uning {count} ta ichki sahifasi qoladi va bir daraja yuqoriga koʻtariladi",
   "moveCancelled": "Koʻchirish bekor qilindi",
   "movePage": "{title} ni koʻchirish",
   "movedDown": "{title} pastga koʻchirildi",

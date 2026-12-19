@@ -35,6 +35,8 @@
   "morePages": "+{count} дагы",
   "onePageHome": "Мазмунуңузга даяр бир бош Башкы барак",
   "pagesCount": "{count} барак",
+  "blocksCount": "{count} блок",
+  "blockCount": "1 блок",
   "pagesLabel": "Баштапкы барактар",
   "palettes": "{count} түс палитрасы",
   "previewTheme": "Бул теманы алдын ала көрүү",

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} kwiziphumo ezingama-{total}",
   "runResult": "Qhuba isiphumo",
   "sayPickResult": "owesibini",
-  "voiceNeedsConsent": "Le bhrawuza ayikwazi ukuqonda intetho kwisixhobo sakho."
+  "voiceNeedsConsent": "Le bhrawuza ayikwazi ukuqonda intetho kwisixhobo sakho.",
+  "pathSite": "Isayithi",
+  "pathEditor": "Umhleli",
+  "pathSettings": "Iisetingi",
+  "pathYou": "Wena",
+  "pathGettingStarted": "Ukuqalisa"
 }

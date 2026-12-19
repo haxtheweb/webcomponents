@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Una uhakika unataka {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} imefanikiwa!",
-  "siteOperationFailed": "{siteName} {operation} imeshindwa"
+  "siteOperationFailed": "{siteName} {operation} imeshindwa",
+  "downloadPreparing": "Inaandaa {siteName} kwa kupakuliwa"
 }

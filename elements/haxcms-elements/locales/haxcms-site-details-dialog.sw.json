@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Zima hii ikiwa watumiaji wanapaswa kuona matokeo ya hivi karibuni ya seva papo hapo kila wakati.",
   "forceBrowserUpgrade": "Lazimisha kusasisha kivinjari",
   "forceBrowserUpgradeDescription": "Hitaji vivinjari vinavyojisasisha kabla ya kupakia uzoefu wa tovuti.",
+  "pageCache": "Akiba ya kurasa kwa wageni",
+  "pageCacheDescription": "Wahudumie wageni kurasa kutoka nakala iliyohifadhiwa ya kila ukurasa. Zima kwa tovuti ambayo kurasa zake lazima zitengenezwe upya kila ziara.",
   "unableToLoadSiteDetails": "Imeshindwa kupakia maelezo ya tovuti.",
   "noSiteDetails": "Hakuna maelezo ya tovuti yanayopatikana.",
   "save": "Hifadhi",

@@ -64,5 +64,9 @@
   "rosterCaption": "Učenici: {students} · Zadaće: {assignments}",
   "gridInstructions": "Tipke sa strelicama kreću se između ocjena, Enter otvara ocjenjivanje",
   "totalScore": "Ukupan rezultat",
-  "lockTotalScore": "Zaključaj ukupan rezultat"
+  "lockTotalScore": "Zaključaj ukupan rezultat",
+  "tagPicked": "{tag} odabrano. Odaberite ćeliju rubrike ili pritisnite Enter u njenom polju da ga dodate.",
+  "tagPlaced": "{tag} dodano u {cell}.",
+  "tagUnpicked": "{tag} spušteno.",
+  "tagsHelp": "Prevucite oznaku na ćeliju rubrike ili odaberite oznaku, a zatim ćeliju."
 }

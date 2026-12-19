@@ -25,6 +25,7 @@
   "showing": "{from}–{to} af {total}",
   "perPage": "Á síðu",
   "selectRow": "Velja röð {n}",
+  "rowNumber": "röð {n}",
   "selectAll": "Velja allt á þessari síðu",
   "selectedCount": "{n} valin",
   "format": "Snið",

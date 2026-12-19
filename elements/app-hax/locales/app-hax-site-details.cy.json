@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ydych chi'n siŵr eich bod am {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} yn llwyddiannus!",
-  "siteOperationFailed": "{siteName}: methodd {operation}"
+  "siteOperationFailed": "{siteName}: methodd {operation}",
+  "downloadPreparing": "Yn paratoi {siteName} i'w llwytho i lawr"
 }

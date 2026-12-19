@@ -63,9 +63,13 @@
   "twoWindows": "Dwa okna",
   "notGraded": "Nieocenione",
   "gradeValue": "{score} z {points}",
-  "studentPosition": "Student {current} / {total}",
+  "studentPosition": "Uczeń {current} / {total}",
   "rosterCaption": "Studenci: {students} · Zadania: {assignments}",
   "gridInstructions": "Klawisze strzałek przechodzą między ocenami, Enter otwiera ocenianie",
   "totalScore": "Suma punktów",
-  "lockTotalScore": "Zablokuj sumę punktów"
+  "lockTotalScore": "Zablokuj sumę punktów",
+  "tagPicked": "Wybrano {tag}. Wybierz komórkę rubryki lub naciśnij Enter w jej polu, aby go dodać.",
+  "tagPlaced": "Dodano {tag} do {cell}.",
+  "tagUnpicked": "Odłożono {tag}.",
+  "tagsHelp": "Przeciągnij tag na komórkę rubryki albo wybierz tag, a potem komórkę."
 }

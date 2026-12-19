@@ -25,6 +25,7 @@
   "showing": "{from}–{to} ຈາກ {total}",
   "perPage": "ຕໍ່ໜ້າ",
   "selectRow": "ເລືອກແຖວ {n}",
+  "rowNumber": "ແຖວ {n}",
   "selectAll": "ເລືອກທັງໝົດໃນໜ້ານີ້",
   "selectedCount": "ເລືອກແລ້ວ {n}",
   "format": "ຮູບແບບ",

@@ -55,6 +55,8 @@
   "actions": "ක්‍රියා",
   "viewRevisions": "සංශෝධන බලන්න",
   "viewPageRevisions": "පිටු සංශෝධන බලන්න",
+  "pageHistory": "පිටු ඉතිහාසය",
+  "pageHistoryOf": "පිටු ඉතිහාසය: {title}",
   "contentPagination": "අන්තර්ගත පිටුකරණය",
   "replaceSummary": "{replacementCount} {replacementUnit} සමඟ {pageCount} {pageUnit} යාවත්කාලීන කරන ලදී.",
   "pageUnit": "පිටුව",
@@ -151,5 +153,7 @@
   "unpublish": "ප්‍රකාශනය ඉවත් කරන්න",
   "unpublishedPages": "පිටු {count} ක ප්‍රකාශනය ඉවත් කළා.",
   "unpublishing": "{count} න් {done} ප්‍රකාශනය ඉවත් කරමින්…",
-  "viewRevisionsOf": "{title} හි සංශෝධන බලන්න"
+  "viewRevisionsOf": "{title} හි සංශෝධන බලන්න",
+  "deleteOneToTrash": "“{title}” කුණු බඳුනට යයි. දින 30ක් ඇතුළත අඩවි සැකසුම්, අන්තර්ගතය, කුණු බඳුන වෙතින් ඔබට එය ප්‍රතිසාධනය කළ හැක.",
+  "deleteManyToTrash": "තෝරාගත් පිටු {count} කුණු බඳුනට යයි. දින 30ක් ඇතුළත අඩවි සැකසුම්, අන්තර්ගතය, කුණු බඳුන වෙතින් ඔබට ඒවා ප්‍රතිසාධනය කළ හැක."
 }

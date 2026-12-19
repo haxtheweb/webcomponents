@@ -62,5 +62,6 @@
   "noPages": "Asnjë faqe e skanuar.",
   "comingSoon": "Së shpejti",
   "trendsTitle": "Prirjet",
-  "trendsBody": "Fjalët dhe faqet me kalimin e kohës dhe çfarë ndryshoi që nga skanimi i fundit."
+  "trendsBody": "Fjalët dhe faqet me kalimin e kohës dhe çfarë ndryshoi që nga skanimi i fundit.",
+  "byTopPageHint": "Faqet në krye të strukturës, me gjithçka nën to"
 }

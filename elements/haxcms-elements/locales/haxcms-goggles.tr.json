@@ -213,5 +213,8 @@
   "downloadReplay": "Yeniden oynatmayı indir",
   "swappedCount": "Yer tutucularla değiştirilen özel dosyalar: {count}",
   "pathLabel": "Yol",
-  "githubAccount": "Raporlar GitHub'a gider; bir GitHub hesabınız olmalı."
+  "githubAccount": "Raporlar GitHub'a gider; bir GitHub hesabınız olmalı.",
+  "suggestTemplate": "Şablon yap",
+  "whatTemplateFor": "Ne için ve biri onu ne zaman kullanır?",
+  "templateMarkupNote": "Issue bu parçanın HTML'sini taşır; böylece herkesin ekleyebileceği bir şablona dönüşebilir. Özel olan hiçbir şeyi eklemeyin."
 }

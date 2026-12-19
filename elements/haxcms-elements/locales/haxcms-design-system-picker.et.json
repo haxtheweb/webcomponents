@@ -1,0 +1,11 @@
+{
+  "designSystem": "Disainisüsteem",
+  "defaultChoice": "{name} (vaikimisi)",
+  "themeDefaultChoice": "{name} (teema vaikimisi)",
+  "by": "{maker}",
+  "official": "Ametlik süsteem",
+  "haxOriginal": "HAX-i loodud",
+  "haxHomage": "HAX-i austusavaldus",
+  "seenIn": "Nähtud: {places}",
+  "site": "{name} sait"
+}

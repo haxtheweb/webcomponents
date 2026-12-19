@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Länk",
         "description": "Länken för nedladdningen."
+      },
+      {
+        "property": "label",
+        "title": "Etikett",
+        "description": "Vad filen är för läsarna, visas ovanför titeln (Läsning, Kursplan, Utdelningsmaterial). Lämna tomt för att visa Arbetsblad."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Filstorlek",
+        "description": "Filens storlek i byte, visas efter dess typ."
       }
     ]
   }

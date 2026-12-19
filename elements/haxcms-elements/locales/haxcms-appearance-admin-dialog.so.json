@@ -27,5 +27,10 @@
   "themePreview": "Hordhaca Naqshadda",
   "save": "Kaydi",
   "accentNone": "Midna",
-  "changed": "la beddelay"
+  "changed": "la beddelay",
+  "themeSettings": "Dejinta {name}",
+  "themeSettingsUnnamed": "Dejinta muuqaalka",
+  "themeSettingsDescription": "Doorashooyinka muuqaalkani bixiyo. Muuqaal kastaa wuxuu hayaa kuwiisa, sidaa darteed beddelidda muuqaallada iyo dib ugu noqoshadu way ilaalisaa.",
+  "themeSettingsNotSaved": "Dejinta muuqaalka lama keydin: {message}",
+  "paletteColorsDescription": "Midabbada uu isticmaalo muuqaalka oo dhan"
 }

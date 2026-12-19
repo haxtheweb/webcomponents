@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "CSV URLa",
   "points": "Puntuak",
   "criteria": "Irizpideak",
   "description": "Deskribapena",
@@ -67,5 +67,9 @@
   "rosterCaption": "Ikasleak: {students} · Zereginak: {assignments}",
   "gridInstructions": "Gezi-teklek kalifikazioen artean mugitzen dute, Sartu teklak kalifikazioa irekitzen du",
   "totalScore": "Puntuazio osoa",
-  "lockTotalScore": "Blokeatu puntuazio osoa"
+  "lockTotalScore": "Blokeatu puntuazio osoa",
+  "tagPicked": "{tag} hautatuta. Hautatu errubrikako gelaxka bat, edo sakatu Enter haren eremuan, gehitzeko.",
+  "tagPlaced": "{tag} gehituta: {cell}.",
+  "tagUnpicked": "{tag} utzita.",
+  "tagsHelp": "Arrastatu etiketa bat errubrikako gelaxka batera, edo hautatu etiketa eta gero gelaxka."
 }

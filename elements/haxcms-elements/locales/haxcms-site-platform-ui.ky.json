@@ -60,5 +60,6 @@
   "changed": "өзгөргөн",
   "featureOff": "{label} өчүк",
   "featureOn": "{label} күйүк",
-  "featuresOnCount": "{total} ичинен {on} күйүк"
+  "featuresOnCount": "{total} ичинен {on} күйүк",
+  "cancel": "Жокко чыгаруу"
 }

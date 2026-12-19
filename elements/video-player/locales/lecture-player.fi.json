@@ -1,5 +1,10 @@
 {
   "missingTitle": "Otsikko puuttuu",
   "closeLecturePlayer": "Sulje luentosoitin",
-  "openLecturePlayer": "Avaa luentosoitin"
+  "openLecturePlayer": "Avaa luentosoitin",
+  "smallVideoSize": "Pieni videokoko",
+  "normalVideoSize": "Normaali videokoko",
+  "largeVideoSize": "Suuri videokoko",
+  "previousSlide": "Edellinen dia",
+  "nextSlide": "Seuraava dia"
 }

@@ -100,5 +100,6 @@
   "problemsCaption": "Ligazóns externas que requiren atención",
   "result": "Resultado",
   "noProblems": "Todas as ligazóns externas comprobadas responderon.",
-  "noOutsideToCheck": "Non hai ligazóns externas que comprobar."
+  "noOutsideToCheck": "Non hai ligazóns externas que comprobar.",
+  "linkFindingsHint": "A partir das ligazóns de cada páxina e dos enderezos das páxinas do sitio"
 }

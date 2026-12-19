@@ -45,7 +45,7 @@
   "interests": "Zokonda",
   "profileImageFor": "Chithunzi cha mbiri ya",
   "fileSystem": "Fayilo sisitimu",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Malo a URL (JSON)",
   "jsonDataBlob": "Gulu la deta la JSON",
   "additionalCriteriaFeedback": "Ndemanga zowonjezera za {criteria}",
@@ -67,5 +67,9 @@
   "rosterCaption": "Ophunzira: {students} · Ntchito: {assignments}",
   "gridInstructions": "Mafungulo a mivi amasuntha pakati pa magiredi, Enter imatsegula kupereka giredi",
   "totalScore": "Mapointi onse",
-  "lockTotalScore": "Tsekani mapointi onse"
+  "lockTotalScore": "Tsekani mapointi onse",
+  "tagPicked": "{tag} yasankhidwa. Sankhani bokosi la rubric, kapena dinani Enter m'gawo lake, kuti muyiwonjezere.",
+  "tagPlaced": "{tag} yawonjezeredwa ku {cell}.",
+  "tagUnpicked": "{tag} yaikidwa pansi.",
+  "tagsHelp": "Kokani chizindikiro pa bokosi la rubric, kapena sankhani chizindikirocho kenako bokosilo."
 }

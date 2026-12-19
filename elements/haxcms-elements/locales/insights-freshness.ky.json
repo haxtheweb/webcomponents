@@ -80,8 +80,12 @@
   "historyFailedOne": "1 барактын тарыхын окуу мүмкүн болгон жок.",
   "viewRevisions": "Версияларды көрүү",
   "viewRevisionsOf": "Версияларды көрүү: {title}",
+  "pageHistory": "Беттин тарыхы",
+  "pageHistoryOf": "Беттин тарыхы: {title}",
   "morePages": "+{n} дагы",
   "remindersTitle": "Эскертмелер",
   "remindersText": "{days} күн тийилбеген барактар үчүн эскертмелер.",
-  "remindersTextYear": "Бир жыл тийилбеген барактар үчүн эскертмелер."
+  "remindersTextYear": "Бир жыл тийилбеген барактар үчүн эскертмелер.",
+  "timelineDatesHint": "Ар бир бет качан түзүлүп, акыркы жолу өзгөртүлгөнүнө жараша",
+  "noDatedChanges": "Азырынча даталуу өзгөртүүлөр жок"
 }

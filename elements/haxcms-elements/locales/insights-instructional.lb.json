@@ -61,5 +61,6 @@
   "thresholds": "Schwellwäerter",
   "thresholdsTitle": "D'Schwellwäerter sinn de Moment fix.",
   "thresholdsInUse": "Eng Textmauer huet méi wéi {perHeading} Paragraphen pro Iwwerschrëft; eng laang Säit huet {longPage} oder méi Paragraphen; eng dënn Säit huet ënner {thinWords} Wierder.",
-  "thresholdsBody": "Si wäerte pro Websäit astellbar sinn."
+  "thresholdsBody": "Si wäerte pro Websäit astellbar sinn.",
+  "noWeeks": "Keng Sektioune si wéi Wochen benannt."
 }

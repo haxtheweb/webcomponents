@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "解锁隐藏功能",
   "showTerribleThemes": "显示难看个主题",
   "showHiddenTemplates": "显示隐藏模板",
+  "cheatCodes": "秘籍（↑↑↓↓←→←→ B A）",
+  "cheatCodesDescription": "解锁好白相个额外花样。或者辣随便啥地方敲 上 上 下 下 左 右 左 右 B A，搜索开好也可以。",
+  "cheatCodesUnlocked": "🎮 秘籍解锁了！到搜索搭命令里看看新程序。",
+  "failedToUnlockCheatCodes": "🎮 秘籍解锁勿成功",
   "goToSite": "去网站",
   "systemSettings": "系统设置",
   "gettingStartedTour": "入门导览",
@@ -174,5 +178,15 @@
   "you": "侬",
   "yours": "侬个机构",
   "pluginsPanel": "插件",
-  "suppliersPanel": "供应方"
+  "suppliersPanel": "供应方",
+  "gogglesSuggestTemplate": "社区：推荐一只模板",
+  "gogglesSuggestTemplateAbout": "戴上 Flag 眼镜，点一记侬想重用个部分，讲讲伊派啥用场。提交会开一只 GitHub issue，带上伊个 HTML 搭截图，让伊变成大家侪好插进去个模板。",
+  "activeTheme": "启用中",
+  "selectedTheme": "已选",
+  "activeAndSelected": "现在启用，也已选",
+  "activeNow": "现在启用",
+  "selectedOnSave": "已选，保存辰光生效",
+  "nothingAtAddressBefore": "搿只地址浪呒没网站或者页面：",
+  "nothingAtAddressAfter": "。可能敲错了，或者网站已经归档。侬个网站辣下头。",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

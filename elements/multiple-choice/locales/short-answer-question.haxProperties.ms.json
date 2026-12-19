@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
         "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
+      },
+      {
+        "property": "collapsed",
+        "title": "Mula dalam keadaan dilipat",
+        "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
       }
     ]
   }

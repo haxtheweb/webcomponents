@@ -142,8 +142,9 @@
   "mapRelatedTo": "Relaterad till: {names}",
   "mapShowRelated": "Visa relaterade sidor",
   "tableRelated": "Relaterade sidor",
-  "zoom": "Zoom",
+  "zoom": "Zooma",
   "zoomFit": "Anpassa hela kartan",
   "zoomIn": "Zooma in",
-  "zoomOut": "Zooma ut"
+  "zoomOut": "Zooma ut",
+  "savedOnThisDeviceOnly": "Sparat endast på den här enheten. Ingen annan kan se det om inte webbplatsen skickar det till en learning record store."
 }

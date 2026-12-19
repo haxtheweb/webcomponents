@@ -1,5 +1,10 @@
 {
   "missingTitle": "Немає заголовка",
   "closeLecturePlayer": "Закрити програвач лекцій",
-  "openLecturePlayer": "Відкрити програвач лекцій"
+  "openLecturePlayer": "Відкрити програвач лекцій",
+  "smallVideoSize": "Малий розмір відео",
+  "normalVideoSize": "Звичайний розмір відео",
+  "largeVideoSize": "Великий розмір відео",
+  "previousSlide": "Попередній слайд",
+  "nextSlide": "Наступний слайд"
 }

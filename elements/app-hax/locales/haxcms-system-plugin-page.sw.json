@@ -25,6 +25,7 @@
   "showing": "{from}–{to} kati ya {total}",
   "perPage": "Kwa kila ukurasa",
   "selectRow": "Chagua safu {n}",
+  "rowNumber": "safu {n}",
   "selectAll": "Chagua zote kwenye ukurasa huu",
   "selectedCount": "{n} zimechaguliwa",
   "format": "Muundo",

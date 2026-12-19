@@ -102,5 +102,10 @@
   "saveDescriptions": "Təsvirləri saxla",
   "noDescriptions": "Bu səhifələrdə animasiyalı GIF və ya uzun təsvir yoxdur.",
   "descMissing": "Yoxdur",
-  "descSet": "Təyin olunub"
+  "descSet": "Təyin olunub",
+  "wcag22Title": "WCAG 2.2 AA yoxlamaları",
+  "wcagChecksHint": "Yadda saxlanmış səhifələrin və sayt parametrlərinin yoxlamaları",
+  "wcag22Caption": "WCAG 2.2 AA uğur meyarları",
+  "fileMissing": "Fayl yoxdur",
+  "fileMissingReason": "Şəkil faylı bu ünvanda tapılmadı. Onu Fayllar bölməsinə yükləyin və ya səhifədəki ünvanı düzəldin."
 }

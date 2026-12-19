@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ka tabbata kana son {operation} {siteName}?",
   "siteOperationSuccessful": "{operation} na {siteName} ya yi nasara!",
-  "siteOperationFailed": "{operation} na {siteName} ya gaza"
+  "siteOperationFailed": "{operation} na {siteName} ya gaza",
+  "downloadPreparing": "Ana shirya {siteName} don zazzagewa"
 }

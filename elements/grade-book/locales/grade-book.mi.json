@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL CSV",
   "points": "Ngā piro",
   "criteria": "Paearu",
   "description": "Whakaahuatanga",
@@ -45,7 +45,7 @@
   "interests": "Ngā Aronga",
   "profileImageFor": "Atahanga kōtaha mō",
   "fileSystem": "Pūnaha kōnae",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Pito URL (JSON)",
   "jsonDataBlob": "Pūranga raraunga JSON",
   "additionalCriteriaFeedback": "Urupare {criteria} atu",
@@ -67,5 +67,9 @@
   "rosterCaption": "Ngā ākonga: {students} · Ngā mahi: {assignments}",
   "gridInstructions": "Ka nuku ngā pātuhi pere ki waenga i ngā tohu, ka whakatuwhera a Enter i te whakatau tohu",
   "totalScore": "Tapeke tohu",
-  "lockTotalScore": "Raka i te tapeke tohu"
+  "lockTotalScore": "Raka i te tapeke tohu",
+  "tagPicked": "Kua kōwhiria a {tag}. Kōwhiria tētahi pūtau rūpiki, pēhia rānei a Enter i tōna āpure, hei tāpiri.",
+  "tagPlaced": "Kua tāpiritia a {tag} ki {cell}.",
+  "tagUnpicked": "Kua waiho iho a {tag}.",
+  "tagsHelp": "Tōia tētahi tūtohu ki runga i tētahi pūtau rūpiki, kōwhiria rānei te tūtohu kātahi ko te pūtau."
 }

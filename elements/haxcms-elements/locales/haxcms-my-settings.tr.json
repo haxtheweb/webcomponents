@@ -11,5 +11,9 @@
   "withdrawDetail": "Her hizmet yeniden önce sorar: videolar, haritalar ve diğer yerleştirmeler yüklenmeden önce yeniden izin ister.",
   "withdrawAll": "Tüm tercihleri geri çek",
   "privacyWithdrawn": "Gizlilik tercihleri geri çekildi. Her hizmet yeniden soracak.",
-  "settingsCleared": "Kaydedilen ayarlar temizlendi. HAX bu tarayıcıda başlangıçtaki haline döndü."
+  "settingsCleared": "Kaydedilen ayarlar temizlendi. HAX bu tarayıcıda başlangıçtaki haline döndü.",
+  "discardCharacterTitle": "Karakter değişiklikleriniz atılsın mı?",
+  "discardCharacterMessage": "Karakterinizde kaydedilmemiş değişiklikler var. Şimdi kapatırsanız olduğu gibi kalır.",
+  "discardChanges": "Değişiklikleri at",
+  "keepEditing": "Düzenlemeye devam et"
 }

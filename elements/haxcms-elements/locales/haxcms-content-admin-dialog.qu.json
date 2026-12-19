@@ -55,6 +55,8 @@
   "actions": "Ruraykuna",
   "viewRevisions": "Qhawapasqakunata qhaway",
   "viewPageRevisions": "P'anqap tikrasqankunata qhaway",
+  "pageHistory": "P'anqa willakuy",
+  "pageHistoryOf": "P'anqa willakuy: {title}",
   "contentPagination": "Ukhun p'anqachay",
   "replaceSummary": "{pageCount} {pageUnit} musuqchasqa {replacementCount} {replacementUnit}-wan.",
   "pageUnit": "p'anqa",
@@ -151,5 +153,7 @@
   "unpublish": "Pakay",
   "unpublishedPages": "{count} panqakuna pakasqa.",
   "unpublishing": "Pakachkan {done} {count} manta…",
-  "viewRevisionsOf": "{title} pa qhawapasqankunata qhaway"
+  "viewRevisionsOf": "{title} pa qhawapasqankunata qhaway",
+  "deleteOneToTrash": "“{title}” q'upa churanaman rin. 30 p'unchawkama Kiti Churanakuna, Ukhu, Q'upa churanamanta kutichiyta atinki.",
+  "deleteManyToTrash": "{count} akllasqa p'anqakuna q'upa churanaman rinku. 30 p'unchawkama Kiti Churanakuna, Ukhu, Q'upa churanamanta kutichiyta atinki."
 }

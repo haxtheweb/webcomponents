@@ -62,5 +62,6 @@
   "noPages": "Nebyly prohledány žádné stránky.",
   "comingSoon": "Již brzy",
   "trendsTitle": "Trendy",
-  "trendsBody": "Slova a stránky v čase a co se změnilo od posledního prohledání."
+  "trendsBody": "Slova a stránky v čase a co se změnilo od posledního prohledání.",
+  "byTopPageHint": "Stránky na nejvyšší úrovni osnovy se vším pod nimi"
 }

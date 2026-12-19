@@ -107,6 +107,8 @@
   "lockedPage": "{title} লক করা হয়েছে",
   "markedPage": "সংরক্ষণের সময় {title} মোছা হবে",
   "markedPages": "সংরক্ষণের সময় {count}টি পৃষ্ঠা মোছা হবে",
+  "markedPageKeepsSubpage": "সংরক্ষণ করলে {title} মুছে যাবে। এর উপ-পৃষ্ঠাটি থেকে যাবে এবং এক স্তর উপরে উঠবে",
+  "markedPageKeepsSubpages": "সংরক্ষণ করলে {title} মুছে যাবে। এর {count}টি উপ-পৃষ্ঠা থেকে যাবে এবং এক স্তর উপরে উঠবে",
   "moveCancelled": "সরানো বাতিল হয়েছে",
   "movePage": "{title} সরান",
   "movedDown": "{title} নিচে সরানো হয়েছে",

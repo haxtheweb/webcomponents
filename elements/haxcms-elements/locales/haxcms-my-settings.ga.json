@@ -11,5 +11,9 @@
   "withdrawDetail": "Fiafraíonn gach seirbhís arís ar dtús: iarrann físeáin, léarscáileanna agus leabuithe eile cead arís sula lódálann siad.",
   "withdrawAll": "Tarraing siar gach rogha",
   "privacyWithdrawn": "Roghanna príobháideachais tarraingthe siar. Fiafróidh gach seirbhís arís.",
-  "settingsCleared": "Glanadh na socruithe sábháilte. Tá HAX ar ais mar a thosaíonn sé ar an mbrabhsálaí seo."
+  "settingsCleared": "Glanadh na socruithe sábháilte. Tá HAX ar ais mar a thosaíonn sé ar an mbrabhsálaí seo.",
+  "discardCharacterTitle": "Cuileáil athruithe do charachtair?",
+  "discardCharacterMessage": "Tá athruithe gan sábháil ar do charachtar. Má dhúnann tú anois, fágfar é mar a bhí.",
+  "discardChanges": "Cuileáil athruithe",
+  "keepEditing": "Lean ort ag eagarthóireacht"
 }

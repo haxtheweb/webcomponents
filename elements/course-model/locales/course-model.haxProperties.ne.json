@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "शीर्षक",
         "description": "पाठ्यक्रम मोडेलमाथि देखाइने शीर्षक।"
       },
       {

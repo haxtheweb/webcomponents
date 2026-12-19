@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Tīmata ka hinga",
         "description": "Ina taea te hinga, tīmata hei rarangi kati e whakaatu ana i te pātai me tōna āhua anake."
+      },
+      {
+        "property": "collapsed",
+        "title": "Tīmata kua tiango",
+        "description": "Ina taea te tiango, tīmata hei rārangi kati e whakaatu ana i te pātai me tōna tūnga anake."
       }
     ]
   }

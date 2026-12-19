@@ -55,6 +55,8 @@
   "actions": "Zviito",
   "viewRevisions": "Ona shanduko",
   "viewPageRevisions": "Ona shanduro dzepeji",
+  "pageHistory": "Nhoroondo yepeji",
+  "pageHistoryOf": "Nhoroondo yepeji: {title}",
   "contentPagination": "Kupeta mapeji ezvirimo",
   "replaceSummary": "Zvagadziridzwa {pageCount} {pageUnit} ne{replacementCount} {replacementUnit}.",
   "pageUnit": "peji",
@@ -151,5 +153,7 @@
   "unpublish": "Dzosa kuburitswa",
   "unpublishedPages": "Mapeji {count} adzoserwa kubva pakuburitswa.",
   "unpublishing": "Kudzosa kuburitswa {done} pa{count}…",
-  "viewRevisionsOf": "Ona shanduro dze{title}"
+  "viewRevisionsOf": "Ona shanduro dze{title}",
+  "deleteOneToTrash": "“{title}” inoenda kuMarara. Unogona kuidzosa kubva muZvirongwa zveSaiti, Zvirimo, Marara kwemazuva 30.",
+  "deleteManyToTrash": "Mapeji {count} akasarudzwa anoenda kuMarara. Unogona kuadzosa kubva muZvirongwa zveSaiti, Zvirimo, Marara kwemazuva 30."
 }

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} од {total} резултати",
   "runResult": "Изврши резултат",
   "sayPickResult": "втор",
-  "voiceNeedsConsent": "Овој прелистувач не може да разбере говор на вашиот уред."
+  "voiceNeedsConsent": "Овој прелистувач не може да разбере говор на вашиот уред.",
+  "pathSite": "Сајт",
+  "pathEditor": "Уредник",
+  "pathSettings": "Поставки",
+  "pathYou": "Вие",
+  "pathGettingStarted": "Први чекори"
 }

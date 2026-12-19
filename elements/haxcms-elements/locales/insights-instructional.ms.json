@@ -61,5 +61,6 @@
   "thresholds": "Ambang",
   "thresholdsTitle": "Ambang ditetapkan buat masa ini.",
   "thresholdsInUse": "Dinding teks mempunyai lebih daripada {perHeading} perenggan bagi setiap tajuk; halaman panjang mempunyai {longPage} perenggan atau lebih; halaman nipis mempunyai kurang daripada {thinWords} perkataan.",
-  "thresholdsBody": "Ia akan boleh dilaraskan bagi setiap laman."
+  "thresholdsBody": "Ia akan boleh dilaraskan bagi setiap laman.",
+  "noWeeks": "Tiada bahagian yang dinamakan sebagai minggu."
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ለአንድ ሳምንት ተደብቋል",
   "dismissed": "ተሰናብቷል",
   "undo": "ቀልብስ",
-  "open": "ክፈት"
+  "open": "ክፈት",
+  "jobSiteDownload": "ድረ ገጽ በማውረድ ላይ",
+  "jobStepCollect": "ድረ ገጹን በማዘጋጀት ላይ",
+  "jobStepZip": "ድረ ገጹን በመጨመቅ ላይ",
+  "jobSiteDownloadReady": "{name} ዝግጁ ነው",
+  "jobDownloadIt": "አውርደው",
+  "jobSiteDownloadFailed": "የድረ ገጹ ማውረድ ቆሟል",
+  "jobProgress": "{title}፦ ሂደት",
+  "nothingShownHidden": "ትኩረትዎን የሚፈልግ ምንም የለም ({count} ተደብቀዋል)",
+  "onlyNews": "ትኩረትዎን የሚፈልግ ምንም የለም። በአዲስ ነገሮች ውስጥ አዲስ፦ {count}"
 }

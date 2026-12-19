@@ -9,5 +9,10 @@
   "loadingAddingUser": "Benutzer wird hinzugefügt...",
   "grantAccessTo": "Zugriff gewähren für:",
   "networkErrorTryAgain": "Ein Netzwerkfehler ist aufgetreten. Bitte versuche es erneut.",
-  "characterWillAppear": "Die Figur erscheint, wenn du einen Benutzernamen eingibst"
+  "characterWillAppear": "Die Figur erscheint, wenn du einen Benutzernamen eingibst",
+  "enterAUsername": "Gib den Benutzernamen der Person ein, die hinzugefügt werden soll.",
+  "whoHasAccess": "Wer hat Zugriff",
+  "siteOwner": "{name} (Eigentümer)",
+  "onlyOwnerHasAccess": "Bisher hat nur der Eigentümer Zugriff.",
+  "loadingWhoHasAccess": "Zugriffsberechtigte werden geladen..."
 }

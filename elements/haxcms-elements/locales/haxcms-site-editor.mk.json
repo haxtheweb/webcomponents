@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Е-пошта на авторот",
   "inPlaceFieldAuthorSocialLink": "Врска до социјална мрежа",
   "inPlaceFieldAuthorSocialLink2": "Втора врска до социјална мрежа",
-  "inPlaceFieldPageTags": "Ознаки на страницата"
+  "inPlaceFieldPageTags": "Ознаки на страницата",
+  "revisionRestoredLatest": "Вратено. Сега е најновата верзија; онаа што ја замени останува во Историјата на страницата.",
+  "pageLocked": "Страницата е заклучена",
+  "pageUnlocked": "Страницата е отклучена",
+  "pagePublished": "Страницата е објавена",
+  "pageUnpublished": "Објавувањето на страницата е повлечено",
+  "pageHiddenInMenu": "Страницата е скриена од менито",
+  "pageShownInMenu": "Страницата е прикажана во менито",
+  "pageDetailsSaved": "Деталите на страницата се зачувани",
+  "siteDetailsSaved": "Деталите на сајтот се зачувани",
+  "discardKeptEdits": "Отфрли измени",
+  "keepKeptEdits": "Задржи ги",
+  "discardKeptEditsTitle": "Да се отфрлат незачуваните измени?",
+  "discardKeptEditsMessage": "Измените што овој прелистувач ги чуваше за {title} ќе бидат отстранети. Зачуваната страница останува каква што е.",
+  "keptEditsDiscarded": "Незачуваните измени на {title} се отфрлени",
+  "pageNotSaved": "Оваа страница не е зачувана: серверот не можеше да ја зачува. Вашите измени се чуваат во овој прелистувач.",
+  "pageNotSavedReason": "Оваа страница не е зачувана: {reason} Вашите измени се чуваат во овој прелистувач."
 }

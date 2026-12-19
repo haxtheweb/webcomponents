@@ -9,5 +9,10 @@
   "loadingAddingUser": "Dodajanje uporabnika ...",
   "grantAccessTo": "Dodeli dostop:",
   "networkErrorTryAgain": "Prišlo je do omrežne napake. Poskusite znova.",
-  "characterWillAppear": "Lik se bo pojavil, ko vnesete uporabniško ime"
+  "characterWillAppear": "Lik se bo pojavil, ko vnesete uporabniško ime",
+  "enterAUsername": "Vnesite uporabniško ime osebe, ki jo želite dodati.",
+  "whoHasAccess": "Kdo ima dostop",
+  "siteOwner": "{name} (lastnik)",
+  "onlyOwnerHasAccess": "Zaenkrat ima dostop le lastnik.",
+  "loadingWhoHasAccess": "Nalaganje, kdo ima dostop ..."
 }

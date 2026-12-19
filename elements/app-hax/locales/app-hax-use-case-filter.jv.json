@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Impor isi saka situs HAXcms sing wis ana",
   "haxcmsImportTooltip": "Impor HAXcms",
   "haxcmsImportPrompt": "URL kanggo situs HAXcms",
+  "haxcmsZipImportTitle": "Situs HAXcms",
+  "haxcmsZipImportDescription": "Impor situs sing diundhuh saka HAX (.zip karo site.json) dadi situs HAX anyar, karo téma, berkas lan setelané",
+  "haxcmsZipImportTooltip": "Impor zip situs HAXcms",
+  "siteZipImportOff": "Server iki ora nampa zip situs. Operatoré bisa nguripaké impor zip situs.",
   "notionImportDescription": "Impor repo git sing diekspor saka Notion",
   "notionImportTooltip": "Impor Notion",
   "notionImportPrompt": "URL kanggo repo git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskusi",
   "importKindQuiz": "Kuis",
   "importKindLink": "Pranala",
-  "importKindFiles": "Berkas"
+  "importKindFiles": "Berkas",
+  "clearSearch": "Busak panelusuran",
+  "showAllKits": "Tuduhaké kabèh Kit",
+  "archivedSitesHeading": "Situs sing diarsipaké",
+  "homePageTitle": "Ngarep",
+  "homePageContent": "Owahi kaca iki kanggo miwiti situs HAX sampéyan!",
+  "blankSiteDescriptionTheme": "Téma Clean One lan siji kaca Ngarep kosong"
 }

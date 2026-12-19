@@ -107,6 +107,8 @@
   "lockedPage": "Na-lock ang {title}",
   "markedPage": "Buburahin ang {title} sa pag-save",
   "markedPages": "{count} pahina ang buburahin sa pag-save",
+  "markedPageKeepsSubpage": "Buburahin ang {title} sa pag-save. Mananatili ang sub-page nito at aakyat ng isang antas",
+  "markedPageKeepsSubpages": "Buburahin ang {title} sa pag-save. Mananatili ang {count} na sub-page nito at aakyat ng isang antas",
   "moveCancelled": "Kinansela ang paglipat",
   "movePage": "Ilipat ang {title}",
   "movedDown": "Inilipat pababa ang {title}",

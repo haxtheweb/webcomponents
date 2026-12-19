@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Whakakorea tēnei mēnā me kite tonu ngā kaiwhakamahi i te putanga tūmau hou rawa.",
   "forceBrowserUpgrade": "Me whakahou te pūtirotiro",
   "forceBrowserUpgradeDescription": "Me whai pūtirotiro hou i mua i te uta i te wheako pae.",
+  "pageCache": "Keteroki whārangi mō ngā manuhiri",
+  "pageCacheDescription": "Tukuna ngā whārangi ki ngā manuhiri mai i tētahi tārua kua tiakina o ia whārangi. Whakawetohia mō tētahi pae me tuhi hou ōna whārangi i ia toronga.",
   "unableToLoadSiteDetails": "Kāore e taea te uta i ngā taipitopito pae.",
   "noSiteDetails": "Kāore he taipitopito pae e wātea ana.",
   "save": "Tiaki",

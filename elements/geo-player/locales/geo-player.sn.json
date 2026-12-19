@@ -1,0 +1,16 @@
+{
+  "map": "Mepu",
+  "download": "Dhaunirodha faira remepu",
+  "downloadEarth": "Dhaunirodha yeGoogle Earth",
+  "noSource": "Hapana faira remepu raiswa.",
+  "previewSoon": "Mepu inoshanda haisati yawanikwa pano. Dhaunirodha faira kuti urivhure muapp yemepu.",
+  "loading": "Kuverenga faira remepu…",
+  "unreadable": "Faira remepu iri harina kukwanisa kuverengwa pano. Ridhaunirodhe kuti urivhure muapp yemepu.",
+  "places": "Nzvimbo dziri pamepu iyi",
+  "noPlaces": "Faira remepu iri harina nzvimbo dzekunyora.",
+  "point": "Pfundo",
+  "path": "Nzira",
+  "area": "Nharaunda",
+  "earthOnly": "Faira iri rinewo zvirimo zvinogona kuratidzwa neGoogle Earth chete, sematour, mamodheru e3D kana animation yenguva. Ridhaunirodhe kuti uone zvese.",
+  "latLon": "{lat}, {lon}"
+}

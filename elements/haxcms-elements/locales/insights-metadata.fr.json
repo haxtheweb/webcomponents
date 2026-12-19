@@ -21,7 +21,7 @@
   "statePasses": "Réussit",
   "stateFails": "Échoue",
   "stateWarning": "Avertissement",
-  "stateInfo": "Info",
+  "stateInfo": "Infos",
   "stateNotChecked": "Non vérifié",
   "noChecks": "Aucune vérification exécutée",
   "noDescTitle": "Pages sans description",

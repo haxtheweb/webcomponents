@@ -80,8 +80,12 @@
   "historyFailedOne": "1 ta sahifa tarixini oʻqib boʻlmadi.",
   "viewRevisions": "Tahrirlarni koʻrish",
   "viewRevisionsOf": "{title} tahrirlarini koʻrish",
+  "pageHistory": "Sahifa tarixi",
+  "pageHistoryOf": "Sahifa tarixi: {title}",
   "morePages": "+{n} ta yana",
   "remindersTitle": "Eslatmalar",
   "remindersText": "{days} kun davomida tegilmagan sahifalar uchun eslatmalar.",
-  "remindersTextYear": "Bir yil davomida tegilmagan sahifalar uchun eslatmalar."
+  "remindersTextYear": "Bir yil davomida tegilmagan sahifalar uchun eslatmalar.",
+  "timelineDatesHint": "Har bir sahifa qachon yaratilgani va oxirgi marta oʻzgartirilganidan",
+  "noDatedChanges": "Sanasi koʻrsatilgan oʻzgarishlar hali yoʻq"
 }

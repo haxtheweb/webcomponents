@@ -1,0 +1,16 @@
+{
+  "map": "Harita",
+  "download": "Harita dosyasını indir",
+  "downloadEarth": "Google Earth için indir",
+  "noSource": "Harita dosyası ayarlanmadı.",
+  "previewSoon": "Etkileşimli harita burada henüz kullanılamıyor. Bir harita uygulamasında açmak için dosyayı indirin.",
+  "loading": "Harita dosyası okunuyor…",
+  "unreadable": "Bu harita dosyası burada okunamadı. Bir harita uygulamasında açmak için indirin.",
+  "places": "Bu haritadaki yerler",
+  "noPlaces": "Bu harita dosyasında listelenecek yer yok.",
+  "point": "Nokta",
+  "path": "Yol",
+  "area": "Alan",
+  "earthOnly": "Bu dosyada turlar, 3B modeller veya zaman animasyonu gibi yalnızca Google Earth'ün gösterebileceği içerikler de var. Her şeyi görmek için indirin.",
+  "latLon": "{lat}, {lon}"
+}

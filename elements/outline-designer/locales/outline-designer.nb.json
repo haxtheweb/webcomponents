@@ -107,6 +107,8 @@
   "lockedPage": "Låste {title}",
   "markedPage": "{title} blir slettet ved lagring",
   "markedPages": "{count} sider blir slettet ved lagring",
+  "markedPageKeepsSubpage": "{title} slettes ved lagring. Undersiden blir værende og flyttes opp ett nivå",
+  "markedPageKeepsSubpages": "{title} slettes ved lagring. De {count} undersidene blir værende og flyttes opp ett nivå",
   "moveCancelled": "Flyttingen er avbrutt",
   "movePage": "Flytt {title}",
   "movedDown": "Flyttet {title} ned",

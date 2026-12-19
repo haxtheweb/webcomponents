@@ -76,7 +76,7 @@
   "filterChecks": "Lọc kiểm tra",
   "fails": "Không đạt",
   "passes": "Đạt",
-  "sc": "SC",
+  "sc": "TC",
   "criterion": "Tiêu chí",
   "result": "Kết quả",
   "found": "Những gì chúng tôi tìm thấy",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Lưu mô tả",
   "noDescriptions": "Không có GIF động hay mô tả dài nào trên các trang này.",
   "descMissing": "Thiếu",
-  "descSet": "Đã đặt"
+  "descSet": "Đã đặt",
+  "wcag22Title": "Kiểm tra WCAG 2.2 AA",
+  "wcagChecksHint": "Kiểm tra các trang đã lưu và cài đặt trang web",
+  "wcag22Caption": "Tiêu chí thành công WCAG 2.2 AA",
+  "fileMissing": "Thiếu tệp",
+  "fileMissingReason": "Không tìm thấy tệp hình ảnh tại địa chỉ này. Hãy tải lên trong Tệp hoặc sửa địa chỉ trên trang."
 }

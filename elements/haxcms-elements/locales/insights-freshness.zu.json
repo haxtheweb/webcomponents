@@ -80,8 +80,12 @@
   "historyFailedOne": "Umlando wekhasi eli-1 awukwazanga ukufundwa.",
   "viewRevisions": "Buka izibuyekezo",
   "viewRevisionsOf": "Buka izibuyekezo ze-{title}",
+  "pageHistory": "Umlando wekhasi",
+  "pageHistoryOf": "Umlando wekhasi: {title}",
   "morePages": "+{n} ngaphezulu",
   "remindersTitle": "Izikhumbuzo",
   "remindersText": "Izikhumbuzo zamakhasi angathintwanga ezinsukwini ezingu-{days}.",
-  "remindersTextYear": "Izikhumbuzo zamakhasi angathintwanga onyakeni."
+  "remindersTextYear": "Izikhumbuzo zamakhasi angathintwanga onyakeni.",
+  "timelineDatesHint": "Kusukela lapho ikhasi ngalinye lenziwa nalapho lagcina ukushintshwa",
+  "noDatedChanges": "Azikabikho izinguquko ezinosuku"
 }

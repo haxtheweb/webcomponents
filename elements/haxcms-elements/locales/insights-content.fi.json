@@ -62,5 +62,6 @@
   "noPages": "Sivuja ei tarkistettu.",
   "comingSoon": "Tulossa pian",
   "trendsTitle": "Trendit",
-  "trendsBody": "Sanat ja sivut ajan myötä sekä mitä on muuttunut edellisen tarkistuksen jälkeen."
+  "trendsBody": "Sanat ja sivut ajan myötä sekä mitä on muuttunut edellisen tarkistuksen jälkeen.",
+  "byTopPageHint": "Rungon ylimmän tason sivut ja kaikki niiden alla"
 }

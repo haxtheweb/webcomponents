@@ -16,5 +16,8 @@
   "minutesAgo": "{n} dəq əvvəl",
   "scanFailed": "Skan başa çatmadı.",
   "tryAgain": "Yenidən cəhd et",
-  "noScreen": "Bu ekran hələ əlçatan deyil."
+  "noScreen": "Bu ekran hələ əlçatan deyil.",
+  "scannedKept": "{when} brauzerinizdə {pages} səhifə skan edildi. Bu hesabat saxlanılmır; sayt kartınız öz səhifə yoxlamasını saxlayır.",
+  "scannedOneKept": "{when} brauzerinizdə 1 səhifə skan edildi. Bu hesabat saxlanılmır; sayt kartınız öz səhifə yoxlamasını saxlayır.",
+  "pageCheckTotals": "Sayt kartınızın saydığı bu səhifələrin yoxlaması: düzəldiləcək {fix}, nəzərdən keçiriləcək {check}"
 }

@@ -213,5 +213,8 @@
   "downloadReplay": "Atsisiųsti atkūrimą",
   "swappedCount": "Privatūs failai, pakeisti pakaitiniais: {count}",
   "pathLabel": "Kelias",
-  "githubAccount": "Pranešimai siunčiami į GitHub; jums reikia GitHub paskyros."
+  "githubAccount": "Pranešimai siunčiami į GitHub; jums reikia GitHub paskyros.",
+  "suggestTemplate": "Paversti šablonu",
+  "whatTemplateFor": "Kam tai skirta ir kada kas nors tai naudotų?",
+  "templateMarkupNote": "Problemoje yra šio fragmento HTML, kad jis taptų šablonu, kurį gali įterpti bet kas. Neįtraukite nieko asmeniško."
 }

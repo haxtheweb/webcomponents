@@ -64,5 +64,9 @@
   "rosterCaption": "વિદ્યાર્થીઓ: {students} · સોંપણીઓ: {assignments}",
   "gridInstructions": "એરો કી ગ્રેડ વચ્ચે ખસે છે, Enter ગ્રેડિંગ ખોલે છે",
   "totalScore": "કુલ સ્કોર",
-  "lockTotalScore": "કુલ સ્કોર લૉક કરો"
+  "lockTotalScore": "કુલ સ્કોર લૉક કરો",
+  "tagPicked": "{tag} પસંદ કર્યું. તેને ઉમેરવા માટે રુબ્રિક સેલ પસંદ કરો, અથવા તેના ફીલ્ડમાં Enter દબાવો.",
+  "tagPlaced": "{tag} {cell} માં ઉમેર્યું.",
+  "tagUnpicked": "{tag} નીચે મૂક્યું.",
+  "tagsHelp": "ટૅગને રુબ્રિક સેલ પર ખેંચો, અથવા ટૅગ પસંદ કરો અને પછી સેલ."
 }

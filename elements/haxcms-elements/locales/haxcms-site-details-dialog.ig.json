@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Gbanyụọ nke a ma ọ bụrụ na ndị ọrụ kwesịrị ịhụ mmepụta sava kachasị ọhụrụ ozugbo.",
   "forceBrowserUpgrade": "Manye nkwalite ihe nchọgharị",
   "forceBrowserUpgradeDescription": "Chọọ ihe nchọgharị evergreen tupu ebudata ahụmịhe saịtị.",
+  "pageCache": "Cache ibe maka ndị ọbịa",
+  "pageCacheDescription": "Nye ndị ọbịa ibe site na mbipụta echekwara nke ibe ọ bụla. Gbanyụọ ya maka saịtị nke ibe ya ga-emepụta ọhụrụ n'oge nleta ọ bụla.",
   "unableToLoadSiteDetails": "Enweghị ike ibudata nkọwa saịtị.",
   "noSiteDetails": "Enweghị nkọwa saịtị dị.",
   "save": "Chekwaa",

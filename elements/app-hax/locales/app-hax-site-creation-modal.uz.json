@@ -35,6 +35,8 @@
   "morePages": "+{count} ta yana",
   "onePageHome": "Kontentingiz uchun tayyor bitta boʻsh Bosh sahifa",
   "pagesCount": "{count} sahifa",
+  "blocksCount": "{count} ta blok",
+  "blockCount": "1 ta blok",
   "pagesLabel": "Boshlangʻich sahifalar",
   "palettes": "{count} ta rang palitrasi",
   "previewTheme": "Bu mavzuni oldindan koʻrish",

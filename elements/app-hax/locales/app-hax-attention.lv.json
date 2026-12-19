@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Paslēpts uz nedēļu",
   "dismissed": "Noraidīts",
   "undo": "Atsaukt",
-  "open": "Atvērt"
+  "open": "Atvērt",
+  "jobSiteDownload": "Vietnes lejupielāde",
+  "jobStepCollect": "Vietne tiek sagatavota",
+  "jobStepZip": "Vietne tiek saspiesta zip",
+  "jobSiteDownloadReady": "{name} ir gatavs",
+  "jobDownloadIt": "Lejupielādēt",
+  "jobSiteDownloadFailed": "Vietnes lejupielāde apstājās",
+  "jobProgress": "{title}: progress",
+  "nothingShownHidden": "Nekas neprasa jūsu uzmanību ({count} paslēpti)",
+  "onlyNews": "Nekas neprasa jūsu uzmanību. Jaunumos jauni: {count}"
 }

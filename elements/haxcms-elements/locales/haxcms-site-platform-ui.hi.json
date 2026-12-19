@@ -60,5 +60,6 @@
   "changed": "बदला गया",
   "featureOff": "{label} बंद",
   "featureOn": "{label} चालू",
-  "featuresOnCount": "{total} में से {on} चालू"
+  "featuresOnCount": "{total} में से {on} चालू",
+  "cancel": "रद्द करें"
 }

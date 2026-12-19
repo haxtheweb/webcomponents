@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "ایتھے درست JSON پیسٹ کرو",
   "loadingFilePleaseWait": "فائل لوڈ ہو رہی اے، مہربانی کر کے انتظار کرو...",
   "fileSystem": "فائل سسٹم",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google ڈاکس",
   "urlEndpointJSON": "URL ایںڈ پوائنٹ (JSON)",
   "jsonDataBlob": "JSON ڈیٹا بلاب",
   "additionalCriteriaFeedback": "{criteria} لئی ہور فیڈبیک",
@@ -64,5 +64,9 @@
   "rosterCaption": "طالب علم: {students} · اسائنمنٹس: {assignments}",
   "gridInstructions": "تیر والیاں کیاں گریڈاں وچ پھردیاں نیں، Enter گریڈنگ کھولدی اے",
   "totalScore": "کل سکور",
-  "lockTotalScore": "کل سکور لاک کرو"
+  "lockTotalScore": "کل سکور لاک کرو",
+  "tagPicked": "{tag} چُݨیا گیا۔ اینوں جوڑن لئی روبرک دا کوئی خانہ چُݨو، یا اوہدے خانے وچ Enter دباؤ۔",
+  "tagPlaced": "{tag} نوں {cell} وچ جوڑ دتا گیا۔",
+  "tagUnpicked": "{tag} تھلے رکھ دتا گیا۔",
+  "tagsHelp": "ٹیگ نوں روبرک دے خانے اُتے کھچ کے لیاؤ، یا پہلاں ٹیگ تے فیر خانہ چُݨو۔"
 }

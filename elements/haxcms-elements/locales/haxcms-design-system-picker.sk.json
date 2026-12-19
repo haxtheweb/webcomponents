@@ -1,0 +1,11 @@
+{
+  "designSystem": "Dizajnový systém",
+  "defaultChoice": "{name} (predvolené)",
+  "themeDefaultChoice": "{name} (predvolené témou)",
+  "by": "{maker}",
+  "official": "Oficiálny systém",
+  "haxOriginal": "Vytvorené v HAX",
+  "haxHomage": "Pocta od HAX",
+  "seenIn": "Použité v: {places}",
+  "site": "Stránka {name}"
+}

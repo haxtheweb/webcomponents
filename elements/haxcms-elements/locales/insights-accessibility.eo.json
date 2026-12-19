@@ -102,5 +102,10 @@
   "saveDescriptions": "Konservi priskribojn",
   "noDescriptions": "Neniuj animaciaj GIF-oj aŭ longaj priskriboj en ĉi tiuj paĝoj.",
   "descMissing": "Mankas",
-  "descSet": "Agordita"
+  "descSet": "Agordita",
+  "wcag22Title": "WCAG 2.2 AA kontroloj",
+  "wcagChecksHint": "Kontroloj de la konservitaj paĝoj kaj retejaj agordoj",
+  "wcag22Caption": "WCAG 2.2 AA sukceskriterioj",
+  "fileMissing": "Dosiero mankas",
+  "fileMissingReason": "La bilddosiero ne troviĝis ĉe ĉi tiu adreso. Alŝutu ĝin en Dosieroj aŭ korektu la adreson en la paĝo."
 }

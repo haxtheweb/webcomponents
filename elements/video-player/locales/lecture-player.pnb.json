@@ -1,5 +1,10 @@
 {
   "missingTitle": "سرخی موجود نہیں",
   "closeLecturePlayer": "لیکچر پلیئر بند کرو",
-  "openLecturePlayer": "لیکچر پلیئر کھولو"
+  "openLecturePlayer": "لیکچر پلیئر کھولو",
+  "smallVideoSize": "چھوٹا ویڈیو سائز",
+  "normalVideoSize": "عام ویڈیو سائز",
+  "largeVideoSize": "وڈا ویڈیو سائز",
+  "previousSlide": "پچھلی سلائیڈ",
+  "nextSlide": "اگلی سلائیڈ"
 }

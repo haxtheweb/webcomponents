@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Скриено за една недела",
   "dismissed": "Отфрлено",
   "undo": "Врати",
-  "open": "Отвори"
+  "open": "Отвори",
+  "jobSiteDownload": "Се презема сајт",
+  "jobStepCollect": "Се подготвува сајтот",
+  "jobStepZip": "Се компресира сајтот",
+  "jobSiteDownloadReady": "{name} е подготвен",
+  "jobDownloadIt": "Преземи го",
+  "jobSiteDownloadFailed": "Преземањето на сајтот запре",
+  "jobProgress": "{title}: напредок",
+  "nothingShownHidden": "Ништо не бара ваше внимание ({count} скриени)",
+  "onlyNews": "Ништо не бара ваше внимание. Ново во Што е ново: {count}"
 }

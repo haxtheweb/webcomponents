@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "කතුවරයාගේ විද්‍යුත් තැපෑල",
   "inPlaceFieldAuthorSocialLink": "සමාජ සබැඳිය",
   "inPlaceFieldAuthorSocialLink2": "දෙවන සමාජ සබැඳිය",
-  "inPlaceFieldPageTags": "පිටු ටැග්"
+  "inPlaceFieldPageTags": "පිටු ටැග්",
+  "revisionRestoredLatest": "ප්‍රතිසාධනය කරන ලදී. එය දැන් නවතම අනුවාදයයි; එය ප්‍රතිස්ථාපනය කළ අනුවාදය පිටු ඉතිහාසයේ රැඳේ.",
+  "pageLocked": "පිටුව අගුළු දමන ලදී",
+  "pageUnlocked": "පිටුව අගුළු හරින ලදී",
+  "pagePublished": "පිටුව ප්‍රකාශනය කරන ලදී",
+  "pageUnpublished": "පිටුව ප්‍රකාශනයෙන් ඉවත් කරන ලදී",
+  "pageHiddenInMenu": "පිටුව මෙනුවෙන් සඟවන ලදී",
+  "pageShownInMenu": "පිටුව මෙනුවේ පෙන්වයි",
+  "pageDetailsSaved": "පිටු විස්තර සුරකින ලදී",
+  "siteDetailsSaved": "අඩවි විස්තර සුරකින ලදී",
+  "discardKeptEdits": "සංස්කරණ ඉවත ලන්න",
+  "keepKeptEdits": "ඒවා තබා ගන්න",
+  "discardKeptEditsTitle": "නොසුරකින ලද සංස්කරණ ඉවත ලන්නද?",
+  "discardKeptEditsMessage": "මෙම බ්‍රව්සරය {title} සඳහා තබා ගත් සංස්කරණ ඉවත් කෙරේ. සුරකින ලද පිටුව එලෙසම පවතී.",
+  "keptEditsDiscarded": "{title} හි නොසුරකින ලද සංස්කරණ ඉවත ලන ලදී",
+  "pageNotSaved": "මෙම පිටුව සුරැකුණේ නැත: සේවාදායකයට එය සුරැකිය නොහැකි විය. ඔබේ සංස්කරණ මෙම බ්‍රව්සරයේ තබා ඇත.",
+  "pageNotSavedReason": "මෙම පිටුව සුරැකුණේ නැත: {reason} ඔබේ සංස්කරණ මෙම බ්‍රව්සරයේ තබා ඇත."
 }

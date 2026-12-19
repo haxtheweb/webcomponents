@@ -8,7 +8,7 @@
   "learnAbout": "HAX-ta huk ruraylla sapa kuti yachachiq yachachiykuna.",
   "lab": "Lab",
   "labAbout": "HAX Lab: chaypim yachaqkuna, musuq programadorkunapas cheqaq HAX llamk'aykunata hunt'aspa yachanku.",
-  "elements": "Web components",
+  "elements": "Web rakikuna",
   "elementsAbout": "Llapan HAX elementokuna, kawsaq rikuchiykunawan pusaykunawan.",
   "cloud": "PRAW",
   "cloudAbout": "HAX ecosistemap umachan: sapa runa, pilar, proyecto ima, imaynatam t'inkinakunku.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Anteojokunata T'ikraywan churakuy, simiykipi pantasqa simikunata ñit'iy hinaspa allinkunata quy. Apachiy huntasqa GitHub issue-ta kichan.",
   "installAll": "HAX churay: hap'inapaq llapan ñankuna",
   "installAllAbout": "Navegador, HAX CLI, Node.js, PHP, escritorio app utaq agenteykipaq huk prompt.",
-  "networkBar": "HAX llika barra"
+  "networkBar": "HAX llika barra",
+  "gogglesSuggestTemplate": "Ayllu: Huk plantillata yuyaychay",
+  "gogglesSuggestTemplateAbout": "Gafasta Flag-wan churakuy, kutichiy munasqayki rakita ñit'iy, imapaq kasqanta niy. Kachay GitHub issue-ta kicharin HTML-ninwan pantalla siq'iwanpas, chhaynapi pipas churanan plantilla kananpaq."
 }

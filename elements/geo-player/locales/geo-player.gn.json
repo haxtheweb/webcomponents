@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "Emboguejy mapa marandurenda",
+  "downloadEarth": "Emboguejy Google Earth-pe g̃uarã",
+  "noSource": "Ndojemoĩri gueteri mapa marandurenda.",
+  "previewSoon": "Mapa ojeporúva ndaipóri gueteri ko'ápe. Emboguejy marandurenda embojuruja hag̃ua mapa tembiporu'ípe.",
+  "loading": "Oñemoñe'ẽhína mapa marandurenda…",
+  "unreadable": "Ko mapa marandurenda ndaikatúi oñemoñe'ẽ ko'ápe. Emboguejy embojuruja hag̃ua mapa tembiporu'ípe.",
+  "places": "Tenda ko mapápe",
+  "noPlaces": "Ko mapa marandurenda ndorekói tenda ojehechaukava'erã.",
+  "point": "Kyta",
+  "path": "Tape",
+  "area": "Tendaguasu",
+  "earthOnly": "Ko marandurenda oguereko avei tetepy Google Earth añoite ohechaukakuaáva, ha'eháicha jeguata, 3D ta'ãnga térã aravo ñemomýi. Emboguejy rehecha hag̃ua opavavete.",
+  "latLon": "{lat}, {lon}"
+}

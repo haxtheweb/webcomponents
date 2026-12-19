@@ -100,5 +100,6 @@
   "problemsCaption": "Àwọn ìjápọ̀ òde tó nílò àfiyèsí",
   "result": "Àbájáde",
   "noProblems": "Gbogbo ìjápọ̀ òde tí a ṣàyẹ̀wò ló dáhùn.",
-  "noOutsideToCheck": "Kò sí ìjápọ̀ òde láti ṣàyẹ̀wò."
+  "noOutsideToCheck": "Kò sí ìjápọ̀ òde láti ṣàyẹ̀wò.",
+  "linkFindingsHint": "Láti àwọn ìtọ́kasí lórí ojú-ìwé kọ̀ọ̀kan àti àwọn àdírẹ́sì ojú-ìwé ojú-òpó náà"
 }

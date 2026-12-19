@@ -1,5 +1,10 @@
 {
   "missingTitle": "Mangler tittel",
   "closeLecturePlayer": "Lukk forelesningsspiller",
-  "openLecturePlayer": "Åpne forelesningsspiller"
+  "openLecturePlayer": "Åpne forelesningsspiller",
+  "smallVideoSize": "Liten videostørrelse",
+  "normalVideoSize": "Normal videostørrelse",
+  "largeVideoSize": "Stor videostørrelse",
+  "previousSlide": "Forrige lysbilde",
+  "nextSlide": "Neste lysbilde"
 }

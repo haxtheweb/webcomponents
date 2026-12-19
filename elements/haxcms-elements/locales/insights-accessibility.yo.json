@@ -102,5 +102,10 @@
   "saveDescriptions": "Fi àwọn àpèjúwe pamọ́",
   "noDescriptions": "Kò sí GIF onígbésẹ̀ tàbí àpèjúwe gígùn lórí àwọn ojú-ìwé wọ̀nyí.",
   "descMissing": "Kò sí",
-  "descSet": "A ti ṣètò"
+  "descSet": "A ti ṣètò",
+  "wcag22Title": "Àyẹ̀wò WCAG 2.2 AA",
+  "wcagChecksHint": "Àyẹ̀wò àwọn ojú-ìwé tí a fi pamọ́ àti ètò ojú-òpó",
+  "wcag22Caption": "Òṣùwọ̀n àṣeyọrí WCAG 2.2 AA",
+  "fileMissing": "Fáìlì sọnù",
+  "fileMissingReason": "A kò rí fáìlì àwòrán náà ní àdírẹ́sì yìí. Gbé e sókè nínú Àwọn fáìlì tàbí ṣàtúnṣe àdírẹ́sì náà lórí ojú-ìwé."
 }

@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Netfang höfundar",
   "inPlaceFieldAuthorSocialLink": "Tengill á samfélagsmiðil",
   "inPlaceFieldAuthorSocialLink2": "Annar tengill á samfélagsmiðil",
-  "inPlaceFieldPageTags": "Merki síðu"
+  "inPlaceFieldPageTags": "Merki síðu",
+  "revisionRestoredLatest": "Endurheimt. Þetta er nýjasta útgáfan núna; sú sem hún leysti af hólmi er áfram í Sögu síðu.",
+  "pageLocked": "Síða læst",
+  "pageUnlocked": "Síða opnuð",
+  "pagePublished": "Síða birt",
+  "pageUnpublished": "Síða tekin úr birtingu",
+  "pageHiddenInMenu": "Síða falin í valmyndinni",
+  "pageShownInMenu": "Síða sýnd í valmyndinni",
+  "pageDetailsSaved": "Upplýsingar síðu vistaðar",
+  "siteDetailsSaved": "Upplýsingar vefs vistaðar",
+  "discardKeptEdits": "Henda breytingum",
+  "keepKeptEdits": "Halda þeim",
+  "discardKeptEditsTitle": "Henda óvistuðum breytingum?",
+  "discardKeptEditsMessage": "Breytingunum sem þessi vafri geymdi fyrir {title} verður eytt. Vistaða síðan helst óbreytt.",
+  "keptEditsDiscarded": "Óvistuðum breytingum á {title} hent",
+  "pageNotSaved": "Þessi síða var ekki vistuð: þjónninn gat ekki vistað hana. Breytingarnar þínar eru geymdar í þessum vafra.",
+  "pageNotSavedReason": "Þessi síða var ekki vistuð: {reason} Breytingarnar þínar eru geymdar í þessum vafra."
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Hindi mabasa ang kasaysayan ng 1 pahina.",
   "viewRevisions": "Tingnan ang mga rebisyon",
   "viewRevisionsOf": "Tingnan ang mga rebisyon ng {title}",
+  "pageHistory": "Kasaysayan ng pahina",
+  "pageHistoryOf": "Kasaysayan ng pahina: {title}",
   "morePages": "+{n} pa",
   "remindersTitle": "Mga paalala",
   "remindersText": "Mga paalala para sa mga pahinang hindi nagalaw sa loob ng {days} araw.",
-  "remindersTextYear": "Mga paalala para sa mga pahinang hindi nagalaw sa loob ng isang taon."
+  "remindersTextYear": "Mga paalala para sa mga pahinang hindi nagalaw sa loob ng isang taon.",
+  "timelineDatesHint": "Mula sa kung kailan ginawa at huling binago ang bawat pahina",
+  "noDatedChanges": "Wala pang pagbabagong may petsa"
 }

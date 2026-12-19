@@ -1,5 +1,10 @@
 {
   "missingTitle": "ശീർഷകമില്ല",
   "closeLecturePlayer": "ലക്ചർ പ്ലെയർ അടയ്ക്കുക",
-  "openLecturePlayer": "ലക്ചർ പ്ലെയർ തുറക്കുക"
+  "openLecturePlayer": "ലക്ചർ പ്ലെയർ തുറക്കുക",
+  "smallVideoSize": "ചെറിയ വീഡിയോ വലുപ്പം",
+  "normalVideoSize": "സാധാരണ വീഡിയോ വലുപ്പം",
+  "largeVideoSize": "വലിയ വീഡിയോ വലുപ്പം",
+  "previousSlide": "മുമ്പത്തെ സ്ലൈഡ്",
+  "nextSlide": "അടുത്ത സ്ലൈഡ്"
 }

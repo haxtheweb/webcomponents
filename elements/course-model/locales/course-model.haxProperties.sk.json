@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "názov",
         "description": "Nadpis zobrazený nad modelom kurzu."
       },
       {

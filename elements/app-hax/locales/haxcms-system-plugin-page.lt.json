@@ -25,6 +25,7 @@
   "showing": "{from}–{to} iš {total}",
   "perPage": "Puslapyje",
   "selectRow": "Pasirinkti eilutę {n}",
+  "rowNumber": "eilutė {n}",
   "selectAll": "Pasirinkti visus šiame puslapyje",
   "selectedCount": "Pasirinkta: {n}",
   "format": "Formatas",

@@ -213,5 +213,8 @@
   "downloadReplay": "دانلود بازپخش",
   "swappedCount": "فایل‌های خصوصیِ جایگزین‌شده با جای‌نگهدار: {count}",
   "pathLabel": "مسیر",
-  "githubAccount": "گزارش‌ها به GitHub می‌روند؛ به یک حساب GitHub نیاز دارید."
+  "githubAccount": "گزارش‌ها به GitHub می‌روند؛ به یک حساب GitHub نیاز دارید.",
+  "suggestTemplate": "تبدیل به قالب",
+  "whatTemplateFor": "برای چیست و کسی چه زمانی از آن استفاده می‌کند؟",
+  "templateMarkupNote": "این issue شامل HTML این بخش است تا به قالبی تبدیل شود که همه بتوانند درج کنند. هر چیز خصوصی را کنار بگذارید."
 }

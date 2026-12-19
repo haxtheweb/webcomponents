@@ -1,7 +1,7 @@
 {
   "downloadingPdfPleaseWait": "Ana sauke PDF, da fatan a jira...",
   "downloadPdf": "Sauke PDF",
-  "csvURL": "CSV URL",
+  "csvURL": "URL na CSV",
   "points": "Maki",
   "criteria": "Ma'auni",
   "description": "Bayani",
@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Liƙa ingantaccen JSON a nan",
   "loadingFilePleaseWait": "Ana loda fayil, da fatan a jira...",
   "fileSystem": "Tsarin fayil",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Wurin URL (JSON)",
   "jsonDataBlob": "Tarin bayanan JSON",
   "additionalCriteriaFeedback": "Ƙarin martanin {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "Dalibai: {students} · Ayyuka: {assignments}",
   "gridInstructions": "Maɓallan kibiya suna motsawa tsakanin maki, Enter yana buɗe yin maki",
   "totalScore": "Jimillar maki",
-  "lockTotalScore": "Kulle jimillar maki"
+  "lockTotalScore": "Kulle jimillar maki",
+  "tagPicked": "An ɗauki {tag}. Zaɓi sel na rubric, ko danna Enter a filinsa, don ƙara shi.",
+  "tagPlaced": "An ƙara {tag} zuwa {cell}.",
+  "tagUnpicked": "An ajiye {tag}.",
+  "tagsHelp": "Ja alama zuwa sel na rubric, ko zaɓi alamar sannan sel ɗin."
 }

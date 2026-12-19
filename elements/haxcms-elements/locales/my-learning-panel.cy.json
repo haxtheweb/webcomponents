@@ -34,5 +34,6 @@
   "complete": "Wedi'i gwblhau",
   "editorTools": "Offer golygydd",
   "showTracked": "Dangos beth sy'n cael ei dracio",
-  "showTrackedDetail": "Yn nodi pob bloc ar y dudalen: beth sy'n cyfrif tuag at gynnydd, beth sy'n anfon data a beth nad oes neb wedi'i ddatgan. Dim ond pobl sy'n gallu golygu'r wefan hon sy'n gweld hyn."
+  "showTrackedDetail": "Yn nodi pob bloc ar y dudalen: beth sy'n cyfrif tuag at gynnydd, beth sy'n anfon data a beth nad oes neb wedi'i ddatgan. Dim ond pobl sy'n gallu golygu'r wefan hon sy'n gweld hyn.",
+  "savedOnThisDeviceOnly": "Wedi'i gadw ar y ddyfais hon yn unig. All neb arall ei weld oni bai fod y wefan hon yn ei anfon i storfa cofnodion dysgu."
 }

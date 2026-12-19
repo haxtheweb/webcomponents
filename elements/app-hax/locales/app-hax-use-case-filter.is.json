@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Flytja inn efni frá fyrirliggjandi HAXcms-vef",
   "haxcmsImportTooltip": "HAXcms-innflutningur",
   "haxcmsImportPrompt": "URL-slóð HAXcms-vefsins",
+  "haxcmsZipImportTitle": "HAXcms vefur",
+  "haxcmsZipImportDescription": "Flytja vef sem sóttur var úr HAX (.zip með site.json) inn í nýjan HAX vef, með þema, skrám og stillingum",
+  "haxcmsZipImportTooltip": "Innflutningur HAXcms vefs úr zip",
+  "siteZipImportOff": "Þessi þjónn tekur ekki við zip-skrám vefja. Rekstraraðili hans getur kveikt á innflutningi zip-skráa.",
   "notionImportDescription": "Flytja inn git-geymslu sem flutt var út úr Notion",
   "notionImportTooltip": "Notion-innflutningur",
   "notionImportPrompt": "URL-slóð Notion git-geymslunnar",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Umræður",
   "importKindQuiz": "Krossapróf",
   "importKindLink": "Tenglar",
-  "importKindFiles": "Skrár"
+  "importKindFiles": "Skrár",
+  "clearSearch": "Hreinsa leit",
+  "showAllKits": "Sýna öll Kit",
+  "archivedSitesHeading": "Vefir í geymslu",
+  "homePageTitle": "Forsíða",
+  "homePageContent": "Breyttu þessari síðu til að byrja á HAX vefnum þínum!",
+  "blankSiteDescriptionTheme": "Clean One þemað og ein auð forsíða"
 }

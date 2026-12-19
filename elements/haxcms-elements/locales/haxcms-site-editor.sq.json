@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Email-i i autorit",
   "inPlaceFieldAuthorSocialLink": "Lidhja sociale",
   "inPlaceFieldAuthorSocialLink2": "Lidhja e dytë sociale",
-  "inPlaceFieldPageTags": "Etiketat e faqes"
+  "inPlaceFieldPageTags": "Etiketat e faqes",
+  "revisionRestoredLatest": "U rikthye. Tani është versioni më i fundit; ai që zëvendësoi mbetet te Historiku i faqes.",
+  "pageLocked": "Faqja u kyç",
+  "pageUnlocked": "Faqja u shkyç",
+  "pagePublished": "Faqja u publikua",
+  "pageUnpublished": "Faqja u çpublikua",
+  "pageHiddenInMenu": "Faqja u fsheh nga menyja",
+  "pageShownInMenu": "Faqja u shfaq në meny",
+  "pageDetailsSaved": "Detajet e faqes u ruajtën",
+  "siteDetailsSaved": "Detajet e sajtit u ruajtën",
+  "discardKeptEdits": "Hidh poshtë redaktimet",
+  "keepKeptEdits": "Mbaji",
+  "discardKeptEditsTitle": "Të hidhen poshtë redaktimet e paruajtura?",
+  "discardKeptEditsMessage": "Redaktimet që ky shfletues mbajti për {title} do të hiqen. Faqja e ruajtur mbetet siç është.",
+  "keptEditsDiscarded": "U hodhën poshtë redaktimet e paruajtura të {title}",
+  "pageNotSaved": "Kjo faqe nuk u ruajt: serveri nuk mundi ta ruante. Redaktimet tuaja mbahen në këtë shfletues.",
+  "pageNotSavedReason": "Kjo faqe nuk u ruajt: {reason} Redaktimet tuaja mbahen në këtë shfletues."
 }

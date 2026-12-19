@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Onemogućite ovo ako korisnici uvijek trebaju odmah vidjeti najnoviji izlaz poslužitelja.",
   "forceBrowserUpgrade": "Prisili nadogradnju preglednika",
   "forceBrowserUpgradeDescription": "Zahtijevaj stalno ažurirane preglednike prije učitavanja mjesta.",
+  "pageCache": "Predmemorija stranica za posjetitelje",
+  "pageCacheDescription": "Poslužuje stranice posjetiteljima iz spremljene kopije svake stranice. Isključite za web-mjesto čije se stranice moraju iznova generirati pri svakom posjetu.",
   "unableToLoadSiteDetails": "Nije moguće učitati pojedinosti mjesta.",
   "noSiteDetails": "Nema dostupnih pojedinosti mjesta.",
   "save": "Spremi",

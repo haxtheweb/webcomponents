@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "I-imeyili yombhali",
   "inPlaceFieldAuthorSocialLink": "Isixhumanisi sezokuxhumana",
   "inPlaceFieldAuthorSocialLink2": "Isixhumanisi sesibili sezokuxhumana",
-  "inPlaceFieldPageTags": "Omaka bekhasi"
+  "inPlaceFieldPageTags": "Omaka bekhasi",
+  "revisionRestoredLatest": "Kubuyiselwe. Manje kuyinguqulo yakamuva; leyo ekuthathelwe indawo yayo ihlala kuMlando wekhasi.",
+  "pageLocked": "Ikhasi likhiyiwe",
+  "pageUnlocked": "Ikhasi livuliwe",
+  "pagePublished": "Ikhasi lishicilelwe",
+  "pageUnpublished": "Ikhasi lisusiwe ekushicilelweni",
+  "pageHiddenInMenu": "Ikhasi lifihliwe kumenyu",
+  "pageShownInMenu": "Ikhasi liboniswa kumenyu",
+  "pageDetailsSaved": "Imininingwane yekhasi ilondoloziwe",
+  "siteDetailsSaved": "Imininingwane yesayithi ilondoloziwe",
+  "discardKeptEdits": "Lahla ukuhlela",
+  "keepKeptEdits": "Kugcine",
+  "discardKeptEditsTitle": "Lahla ukuhlela okungalondoloziwe?",
+  "discardKeptEditsMessage": "Ukuhlela lesi siphequluli esikugcinele i-{title} kuzosuswa. Ikhasi elilondoloziwe lihlala linjalo.",
+  "keptEditsDiscarded": "Ukuhlela okungalondoloziwe kwe-{title} kulahliwe",
+  "pageNotSaved": "Leli khasi alilondolozwanga: iseva ayikwazanga ukulilondoloza. Ukuhlela kwakho kugcinwe kulesi siphequluli.",
+  "pageNotSavedReason": "Leli khasi alilondolozwanga: {reason} Ukuhlela kwakho kugcinwe kulesi siphequluli."
 }

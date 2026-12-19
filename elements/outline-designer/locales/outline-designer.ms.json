@@ -107,6 +107,8 @@
   "lockedPage": "{title} dikunci",
   "markedPage": "{title} akan dipadam semasa disimpan",
   "markedPages": "{count} halaman akan dipadam semasa disimpan",
+  "markedPageKeepsSubpage": "{title} akan dipadam apabila disimpan. Subhalamannya kekal dan naik satu tahap",
+  "markedPageKeepsSubpages": "{title} akan dipadam apabila disimpan. {count} subhalamannya kekal dan naik satu tahap",
   "moveCancelled": "Pengalihan dibatalkan",
   "movePage": "Alihkan {title}",
   "movedDown": "{title} dialihkan ke bawah",

@@ -9,5 +9,10 @@
   "loadingAddingUser": "Gebruiker toevoegen...",
   "grantAccessTo": "Toegang verlenen aan:",
   "networkErrorTryAgain": "Er is een netwerkfout opgetreden. Probeer het opnieuw.",
-  "characterWillAppear": "Het personage verschijnt wanneer je een gebruikersnaam invoert"
+  "characterWillAppear": "Het personage verschijnt wanneer je een gebruikersnaam invoert",
+  "enterAUsername": "Voer de gebruikersnaam in van de persoon die je wilt toevoegen.",
+  "whoHasAccess": "Wie heeft toegang",
+  "siteOwner": "{name} (eigenaar)",
+  "onlyOwnerHasAccess": "Tot nu toe heeft alleen de eigenaar toegang.",
+  "loadingWhoHasAccess": "Laden wie toegang heeft..."
 }

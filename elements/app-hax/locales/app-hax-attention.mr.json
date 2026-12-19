@@ -17,5 +17,14 @@
   "hiddenForAWeek": "एका आठवड्यासाठी लपवले",
   "dismissed": "बाजूला सारले",
   "undo": "पूर्ववत करा",
-  "open": "उघडा"
+  "open": "उघडा",
+  "jobSiteDownload": "साइट डाउनलोड होत आहे",
+  "jobStepCollect": "साइट तयार करत आहे",
+  "jobStepZip": "साइट झिप करत आहे",
+  "jobSiteDownloadReady": "{name} तयार आहे",
+  "jobDownloadIt": "डाउनलोड करा",
+  "jobSiteDownloadFailed": "साइट डाउनलोड थांबले",
+  "jobProgress": "{title}: प्रगती",
+  "nothingShownHidden": "कशाकडेही तुमचे लक्ष देण्याची गरज नाही ({count} लपवलेले)",
+  "onlyNews": "कशाकडेही तुमचे लक्ष देण्याची गरज नाही. «नवीन काय» मध्ये नवीन: {count}"
 }

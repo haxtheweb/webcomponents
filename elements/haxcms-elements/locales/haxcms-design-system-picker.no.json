@@ -1,0 +1,11 @@
+{
+  "designSystem": "Designsystem",
+  "defaultChoice": "{name} (standard)",
+  "themeDefaultChoice": "{name} (temastandard)",
+  "by": "{maker}",
+  "official": "Offisielt system",
+  "haxOriginal": "Laget av HAX",
+  "haxHomage": "HAX-hyllest",
+  "seenIn": "Sett i {places}",
+  "site": "{name}-nettsted"
+}

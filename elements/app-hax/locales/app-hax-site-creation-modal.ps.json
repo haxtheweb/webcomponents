@@ -35,6 +35,8 @@
   "morePages": "+{count} نور",
   "onePageHome": "یوه تشه کور پاڼه، ستاسو منځپانګې ته چمتو",
   "pagesCount": "{count} پاڼې",
+  "blocksCount": "{count} بلاکونه",
+  "blockCount": "۱ بلاک",
   "pagesLabel": "پیلنۍ پاڼې",
   "palettes": "{count} د رنګونو ټولګې",
   "previewTheme": "د دې بڼې مخکتنه",

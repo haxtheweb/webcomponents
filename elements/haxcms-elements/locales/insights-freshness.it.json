@@ -80,8 +80,12 @@
   "historyFailedOne": "Impossibile leggere la cronologia di 1 pagina.",
   "viewRevisions": "Visualizza revisioni",
   "viewRevisionsOf": "Visualizza le revisioni di {title}",
+  "pageHistory": "Cronologia della pagina",
+  "pageHistoryOf": "Cronologia della pagina: {title}",
   "morePages": "+{n} altre",
   "remindersTitle": "Promemoria",
   "remindersText": "Promemoria per le pagine non toccate da {days} giorni.",
-  "remindersTextYear": "Promemoria per le pagine non toccate da un anno."
+  "remindersTextYear": "Promemoria per le pagine non toccate da un anno.",
+  "timelineDatesHint": "Da quando ogni pagina è stata creata e modificata l'ultima volta",
+  "noDatedChanges": "Ancora nessuna modifica datata"
 }

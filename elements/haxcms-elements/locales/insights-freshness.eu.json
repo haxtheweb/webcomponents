@@ -80,8 +80,12 @@
   "historyFailedOne": "Ezin izan da orri 1en historia irakurri.",
   "viewRevisions": "Ikusi berrikuspenak",
   "viewRevisionsOf": "Ikusi {title}(r)en berrikuspenak",
+  "pageHistory": "Orriaren historia",
+  "pageHistoryOf": "Orriaren historia: {title}",
   "morePages": "+{n} gehiago",
   "remindersTitle": "Oroigarriak",
   "remindersText": "{days} egunetan ukitu gabeko orrien oroigarriak.",
-  "remindersTextYear": "Urtebetean ukitu gabeko orrien oroigarriak."
+  "remindersTextYear": "Urtebetean ukitu gabeko orrien oroigarriak.",
+  "timelineDatesHint": "Orri bakoitza noiz sortu eta azkenekoz aldatu zen kontuan hartuta",
+  "noDatedChanges": "Oraindik ez dago datadun aldaketarik"
 }

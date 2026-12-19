@@ -35,6 +35,8 @@
   "morePages": "+আরও {count}টি",
   "onePageHome": "একটি ফাঁকা হোম পৃষ্ঠা, আপনার কনটেন্টের জন্য প্রস্তুত",
   "pagesCount": "{count}টি পৃষ্ঠা",
+  "blocksCount": "{count}টি ব্লক",
+  "blockCount": "১টি ব্লক",
   "pagesLabel": "শুরুর পৃষ্ঠা",
   "palettes": "{count}টি রঙের প্যালেট",
   "previewTheme": "এই থিমের প্রিভিউ দেখুন",

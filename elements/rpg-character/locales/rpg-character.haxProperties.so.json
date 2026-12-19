@@ -51,7 +51,7 @@
           "goggles": "Muraayado ammaan",
           "chef": "Koofiyadda karraaniga",
           "straw": "Koofiyad cawsha",
-          "beret": "Beret",
+          "beret": "Koofiyad beret",
           "mail": "Koofiyadda boostada qaade",
           "pilot": "Koofiyadda duuliyaha",
           "astronaut": "Dubbaha hawada sare",
@@ -68,7 +68,7 @@
           "hood": "Go' koofiyad leh",
           "plumber-cap": "Koofiyadda tuubbiste",
           "trainer-cap": "Koofiyadda tababare",
-          "fedora": "Fedora",
+          "fedora": "Koofiyad fedora",
           "long-cap": "Koofiyad dheer oo fiiqan",
           "cowl": "Dabool madax oo dhego leh",
           "winged-helmet": "Koofiyad dagaal oo baalal leh",
@@ -124,8 +124,8 @@
           "dinosaur": "Dinosaur",
           "ninja": "Ninja",
           "witch": "Saaxirad",
-          "vampire": "Vampire",
-          "mummy": "Mummy",
+          "vampire": "Fanbaayar",
+          "mummy": "Mumiyo",
           "skeleton": "Lafo-laab",
           "ghost": "Jinni",
           "pumpkin": "Bambooyin",
@@ -164,7 +164,7 @@
           "future-traveler": "Future Traveler",
           "pilgrim-boy": "Xujaaj (wiil)",
           "pilgrim-girl": "Xujaaj (gabadh)",
-          "turkey": "Turkey"
+          "turkey": "Turkey (shimbir)"
         }
       },
       {
@@ -282,7 +282,7 @@
           "theater": "Masrax",
           "pumpkin": "Bambooyin",
           "ghost": "Jinni",
-          "mummy": "Mummy",
+          "mummy": "Mumiyo",
           "wrestler": "Waji-xidh legdan",
           "block-head": "Madax bloog",
           "web": "Waji-xidh shabakad",

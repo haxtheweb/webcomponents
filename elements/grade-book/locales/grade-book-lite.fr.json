@@ -64,5 +64,9 @@
   "rosterCaption": "Élèves : {students} · Devoirs : {assignments}",
   "gridInstructions": "Les touches fléchées permettent de passer d'une note à l'autre, Entrée ouvre la notation",
   "totalScore": "Note totale",
-  "lockTotalScore": "Verrouiller la note totale"
+  "lockTotalScore": "Verrouiller la note totale",
+  "tagPicked": "{tag} sélectionnée. Sélectionnez une cellule de la grille, ou appuyez sur Entrée dans son champ, pour l’ajouter.",
+  "tagPlaced": "{tag} ajoutée à {cell}.",
+  "tagUnpicked": "{tag} reposée.",
+  "tagsHelp": "Faites glisser une étiquette sur une cellule de la grille, ou sélectionnez l’étiquette puis la cellule."
 }

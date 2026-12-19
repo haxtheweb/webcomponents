@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "האימייל של המחבר",
   "inPlaceFieldAuthorSocialLink": "קישור לרשת חברתית",
   "inPlaceFieldAuthorSocialLink2": "קישור שני לרשת חברתית",
-  "inPlaceFieldPageTags": "תגיות הדף"
+  "inPlaceFieldPageTags": "תגיות הדף",
+  "revisionRestoredLatest": "שוחזר. זוהי כעת הגרסה העדכנית; הגרסה שהוחלפה נשארת בהיסטוריית הדף.",
+  "pageLocked": "הדף ננעל",
+  "pageUnlocked": "נעילת הדף בוטלה",
+  "pagePublished": "הדף פורסם",
+  "pageUnpublished": "פרסום הדף בוטל",
+  "pageHiddenInMenu": "הדף הוסתר מהתפריט",
+  "pageShownInMenu": "הדף מוצג בתפריט",
+  "pageDetailsSaved": "פרטי הדף נשמרו",
+  "siteDetailsSaved": "פרטי האתר נשמרו",
+  "discardKeptEdits": "ביטול העריכות",
+  "keepKeptEdits": "לשמור אותן",
+  "discardKeptEditsTitle": "לבטל עריכות שלא נשמרו?",
+  "discardKeptEditsMessage": "העריכות שדפדפן זה שמר עבור {title} יוסרו. הדף השמור נשאר כפי שהוא.",
+  "keptEditsDiscarded": "העריכות שלא נשמרו ב-{title} בוטלו",
+  "pageNotSaved": "דף זה לא נשמר: השרת לא הצליח לשמור אותו. העריכות שלך נשמרות בדפדפן זה.",
+  "pageNotSavedReason": "דף זה לא נשמר: {reason} העריכות שלך נשמרות בדפדפן זה."
 }

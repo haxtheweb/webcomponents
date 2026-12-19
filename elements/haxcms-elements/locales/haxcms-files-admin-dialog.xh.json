@@ -151,5 +151,11 @@
   "sortName": "Igama",
   "sortNewest": "Ezintsha kuqala",
   "sortOldest": "Ezindala kuqala",
-  "uploading": "Kuyalayishwa…"
+  "uploading": "Kuyalayishwa…",
+  "renameFileTitle": "Thiya kwakhona ifayile",
+  "uploadTypesAccepted": "Le sayithi yamkela: {types}.",
+  "uploadTypesSetting": "Iintlobo zeefayile ezamkelekileyo zisetwa kwiiSetingi zeNkqubo, iMidiya, Iifomathi zeefayile ezamkelekileyo.",
+  "scaleSkippedOne": "Akukho nto itshintshwe ubungakanani: umfanekiso sele ungu-{size} okanye mncinci",
+  "scaleSkippedMany": "Akukho nto itshintshwe ubungakanani: imifanekiso eyi-{count} sele ingu-{size} okanye mincinci",
+  "scaleSkippedSome": "{count} sele ingu-{size} okanye mincinci, ishiywe injalo"
 }

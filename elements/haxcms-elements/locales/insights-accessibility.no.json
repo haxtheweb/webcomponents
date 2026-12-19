@@ -76,7 +76,7 @@
   "filterChecks": "Filtrer sjekker",
   "fails": "Ikke bestått",
   "passes": "Bestått",
-  "sc": "SC",
+  "sc": "SK",
   "criterion": "Kriterium",
   "result": "Resultat",
   "found": "Dette fant vi",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Lagre beskrivelser",
   "noDescriptions": "Ingen animerte GIF-er eller lange beskrivelser på disse sidene.",
   "descMissing": "Mangler",
-  "descSet": "Angitt"
+  "descSet": "Angitt",
+  "wcag22Title": "WCAG 2.2 AA-kontroller",
+  "wcagChecksHint": "Kontroller av de lagrede sidene og nettstedsinnstillingene",
+  "wcag22Caption": "WCAG 2.2 AA-suksesskriterier",
+  "fileMissing": "Fil mangler",
+  "fileMissingReason": "Bildefilen ble ikke funnet på denne adressen. Last den opp i Filer eller rett adressen på siden."
 }

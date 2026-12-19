@@ -11,5 +11,9 @@
   "withdrawDetail": "Allar tænastur fara aftur at spyrja fyrst: sjónbond, kort og aðrar innfellingar spyrja aftur, áðrenn tær verða innlisnar.",
   "withdrawAll": "Tak aftur øll val",
   "privacyWithdrawn": "Privatlívsval tikin aftur. Hvør tænasta spyr aftur.",
-  "settingsCleared": "Goymdar stillingar strikaðar. HAX er aftur sum tað byrjar í hesum kaganum."
+  "settingsCleared": "Goymdar stillingar strikaðar. HAX er aftur sum tað byrjar í hesum kaganum.",
+  "discardCharacterTitle": "Kasta broytingarnar á tínum persóni?",
+  "discardCharacterMessage": "Persónurin hjá tær hevur broytingar, sum ikki eru goymdar. Um tú latur aftur nú, verður hann sum hann var.",
+  "discardChanges": "Kasta broytingar",
+  "keepEditing": "Halt fram at broyta"
 }

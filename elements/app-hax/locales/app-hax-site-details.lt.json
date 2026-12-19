@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ar tikrai norite {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} pavyko!",
-  "siteOperationFailed": "{siteName}: {operation} nepavyko"
+  "siteOperationFailed": "{siteName}: {operation} nepavyko",
+  "downloadPreparing": "{siteName} ruošiama atsisiuntimui"
 }

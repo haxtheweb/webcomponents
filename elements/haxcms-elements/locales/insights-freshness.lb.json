@@ -80,8 +80,12 @@
   "historyFailedOne": "D'Geschicht vun 1 Säit konnt net gelies ginn.",
   "viewRevisions": "Versioune weisen",
   "viewRevisionsOf": "Versioune vun {title} weisen",
+  "pageHistory": "Säitegeschicht",
+  "pageHistoryOf": "Säitegeschicht: {title}",
   "morePages": "+{n} méi",
   "remindersTitle": "Erënnerungen",
   "remindersText": "Erënnerunge fir Säiten, déi zënter {days} Deeg net beréiert goufen.",
-  "remindersTextYear": "Erënnerunge fir Säiten, déi zënter engem Joer net beréiert goufen."
+  "remindersTextYear": "Erënnerunge fir Säiten, déi zënter engem Joer net beréiert goufen.",
+  "timelineDatesHint": "Vun deem Moment, wou all Säit gemaach a fir d'lescht geännert gouf",
+  "noDatedChanges": "Nach keng datéiert Ännerungen"
 }

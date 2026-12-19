@@ -16,5 +16,8 @@
   "minutesAgo": "hace {n} min",
   "scanFailed": "El análisis no terminó.",
   "tryAgain": "Intentar de nuevo",
-  "noScreen": "Esta pantalla aún no está disponible."
+  "noScreen": "Esta pantalla aún no está disponible.",
+  "scannedKept": "Se analizaron {pages} páginas en tu navegador {when}. Este informe no se guarda; la tarjeta de tu sitio conserva su revisión de páginas.",
+  "scannedOneKept": "Se analizó 1 página en tu navegador {when}. Este informe no se guarda; la tarjeta de tu sitio conserva su revisión de páginas.",
+  "pageCheckTotals": "Revisión de estas páginas, que cuenta la tarjeta de tu sitio: {fix} por corregir, {check} por revisar"
 }

@@ -62,7 +62,7 @@
   "percentCorrect": "{percent}% bener ing percobaan pisanan",
   "showTable": "Tampilake data minangka tabel",
   "group": "Klompok",
-  "total": "Total",
+  "total": "Gunggung",
   "answered": "Kawangsulan",
   "correct": "Bener ing percobaan pisanan",
   "untagged": "Tanpa tag",
@@ -145,5 +145,6 @@
   "zoom": "Skala",
   "zoomFit": "Pas karo peta sakabèhé",
   "zoomIn": "Gedhèkaké",
-  "zoomOut": "Cilikaké"
+  "zoomOut": "Cilikaké",
+  "savedOnThisDeviceOnly": "Mung disimpen ing piranti iki. Ora ana wong liya sing bisa ndeleng kajaba situs iki ngirim menyang learning record store."
 }

@@ -60,5 +60,6 @@
   "changed": "jijjiirame",
   "featureOff": "{label} dhaameera",
   "featureOn": "{label} baneera",
-  "featuresOnCount": "{total} keessaa {on} banaa"
+  "featuresOnCount": "{total} keessaa {on} banaa",
+  "cancel": "Dhiisi"
 }

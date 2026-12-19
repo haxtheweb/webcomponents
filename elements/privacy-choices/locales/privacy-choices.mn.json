@@ -1,5 +1,6 @@
 {
   "heading": "Энэ сайтын ашиглаж болох үйлчилгээнүүд",
+  "headingBrowser": "Энэ хөтөч дээр HAX-ийн ашиглаж болох үйлчилгээнүүд",
   "allowPrefix": "Зөвшөөрөх:",
   "stateAllow": "Зөвшөөрсөн",
   "stateDeny": "Зөвшөөрөөгүй",
@@ -7,6 +8,7 @@
   "withdrawAll": "Бүх сонголтыг цуцлах",
   "changedAllow": "Хадгалсан: {service}-ийг зөвшөөрсөн.",
   "changedDeny": "Хадгалсан: {service}-ийг зөвшөөрөөгүй.",
+  "changedAsk": "Хадгалсан: {service} эхлээд асууна.",
   "withdrawn": "Бүх сонголтыг цуцаллаа. Үйлчилгээ бүр дахин асууна.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

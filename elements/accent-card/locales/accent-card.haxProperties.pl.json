@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Wyrównanie obrazu",
         "description": "Wyrównanie obrazu w poziomie",
         "options": {
           "left": "do lewej",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Wyrównanie pionowe obrazu",
         "description": "Wyrównanie obrazu w pionie",
         "options": {
           "top": "do góry",

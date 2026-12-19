@@ -9,5 +9,10 @@
   "loadingAddingUser": "Erabiltzailea gehitzen...",
   "grantAccessTo": "Eman sarbidea honi:",
   "networkErrorTryAgain": "Sareko errore bat gertatu da. Saiatu berriro.",
-  "characterWillAppear": "Pertsonaia erabiltzaile-izena idaztean agertuko da"
+  "characterWillAppear": "Pertsonaia erabiltzaile-izena idaztean agertuko da",
+  "enterAUsername": "Idatzi gehitu nahi duzun pertsonaren erabiltzaile-izena.",
+  "whoHasAccess": "Nork du sarbidea",
+  "siteOwner": "{name} (jabea)",
+  "onlyOwnerHasAccess": "Oraingoz jabeak bakarrik du sarbidea.",
+  "loadingWhoHasAccess": "Sarbidea dutenak kargatzen..."
 }

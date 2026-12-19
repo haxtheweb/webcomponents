@@ -34,5 +34,6 @@
   "complete": "Imekamilika",
   "editorTools": "Zana za mhariri",
   "showTracked": "Onyesha kinachofuatiliwa",
-  "showTrackedDetail": "Huweka alama kwenye kila kipande cha ukurasa: kinachohesabiwa katika maendeleo, kinachotuma data na kile ambacho hakuna aliyekitangaza. Watu wanaoweza kuhariri tovuti hii pekee ndio wanaoona hili."
+  "showTrackedDetail": "Huweka alama kwenye kila kipande cha ukurasa: kinachohesabiwa katika maendeleo, kinachotuma data na kile ambacho hakuna aliyekitangaza. Watu wanaoweza kuhariri tovuti hii pekee ndio wanaoona hili.",
+  "savedOnThisDeviceOnly": "Imehifadhiwa kwenye kifaa hiki pekee. Hakuna mwingine anayeweza kuiona isipokuwa tovuti hii itume kwenye hifadhi ya rekodi za kujifunza."
 }

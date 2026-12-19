@@ -9,5 +9,10 @@
   "loadingAddingUser": "Колдонуучу кошулууда...",
   "grantAccessTo": "Мүмкүндүк берүү:",
   "networkErrorTryAgain": "Тармак катасы кетти. Кайра аракет кылыңыз.",
-  "characterWillAppear": "Колдонуучу атын киргизгенде каарман пайда болот"
+  "characterWillAppear": "Колдонуучу атын киргизгенде каарман пайда болот",
+  "enterAUsername": "Кошула турган адамдын колдонуучу атын киргизиңиз.",
+  "whoHasAccess": "Кимдин кирүү укугу бар",
+  "siteOwner": "{name} (ээси)",
+  "onlyOwnerHasAccess": "Азырынча ээсинин гана кирүү укугу бар.",
+  "loadingWhoHasAccess": "Кирүү укугу бар адамдар жүктөлүүдө..."
 }

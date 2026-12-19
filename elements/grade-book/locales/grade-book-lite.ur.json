@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "درست JSON یہاں چسپاں کریں",
   "loadingFilePleaseWait": "فائل لوڈ ہو رہی ہے، براہ کرم انتظار کریں...",
   "fileSystem": "فائل سسٹم",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL اینڈپوائنٹ (JSON)",
   "jsonDataBlob": "JSON ڈیٹا بلاب",
   "additionalCriteriaFeedback": "اضافی {criteria} فیڈبیک",
@@ -64,5 +64,9 @@
   "rosterCaption": "طلبہ: {students} · اسائنمنٹس: {assignments}",
   "gridInstructions": "تیر والی کلیدیں گریڈز کے درمیان حرکت کرتی ہیں، Enter گریڈنگ کھولتی ہے",
   "totalScore": "کل اسکور",
-  "lockTotalScore": "کل اسکور مقفل کریں"
+  "lockTotalScore": "کل اسکور مقفل کریں",
+  "tagPicked": "{tag} منتخب ہو گیا۔ اسے شامل کرنے کے لیے روبرک کا کوئی خانہ منتخب کریں، یا اس کے فیلڈ میں Enter دبائیں۔",
+  "tagPlaced": "{tag} کو {cell} میں شامل کر دیا گیا۔",
+  "tagUnpicked": "{tag} رکھ دیا گیا۔",
+  "tagsHelp": "کسی ٹیگ کو روبرک کے خانے پر گھسیٹیں، یا پہلے ٹیگ اور پھر خانہ منتخب کریں۔"
 }

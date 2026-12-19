@@ -1,5 +1,6 @@
 {
   "heading": "આ સાઇટ જે સેવાઓનો ઉપયોગ કરી શકે છે",
+  "headingBrowser": "આ બ્રાઉઝર પર HAX વાપરી શકે તેવી સેવાઓ",
   "allowPrefix": "મંજૂરી:",
   "stateAllow": "મંજૂરી છે",
   "stateDeny": "મંજૂરી નથી",
@@ -7,6 +8,7 @@
   "withdrawAll": "બધી પસંદગીઓ પાછી ખેંચો",
   "changedAllow": "સાચવ્યું: {service} ને મંજૂરી છે.",
   "changedDeny": "સાચવ્યું: {service} ને મંજૂરી નથી.",
+  "changedAsk": "સાચવ્યું: {service} પહેલાં પૂછશે.",
   "withdrawn": "બધી પસંદગીઓ પાછી ખેંચી. દરેક સેવા ફરીથી પૂછશે.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL CSV",
   "points": "ពិន្ទុ",
   "criteria": "លក្ខណៈវិនិច្ឆ័យ",
   "description": "ការពិពណ៌នា",
@@ -45,7 +45,7 @@
   "interests": "ចំណាប់អារម្មណ៍",
   "profileImageFor": "រូបភាពប្រវត្តិរូបរបស់",
   "fileSystem": "ប្រព័ន្ធឯកសារ",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "ចំណុចបញ្ចប់ URL (JSON)",
   "jsonDataBlob": "ដុំទិន្នន័យ JSON",
   "additionalCriteriaFeedback": "មតិត្រឡប់បន្ថែមសម្រាប់ {criteria}",
@@ -67,5 +67,9 @@
   "rosterCaption": "សិស្ស: {students} · កិច្ចការ: {assignments}",
   "gridInstructions": "ប្រើគ្រាប់ចុចព្រួញដើម្បីផ្លាស់ទីរវាងពិន្ទុ ហើយចុច Enter ដើម្បីបើកការដាក់ពិន្ទុ",
   "totalScore": "ពិន្ទុសរុប",
-  "lockTotalScore": "ចាក់សោពិន្ទុសរុប"
+  "lockTotalScore": "ចាក់សោពិន្ទុសរុប",
+  "tagPicked": "បានជ្រើស {tag}។ ជ្រើសក្រឡារូប្រិច ឬចុច Enter ក្នុងវាលរបស់វា ដើម្បីបន្ថែមវា។",
+  "tagPlaced": "បានបន្ថែម {tag} ទៅ {cell}។",
+  "tagUnpicked": "បានដាក់ {tag} ចុះ។",
+  "tagsHelp": "អូសស្លាកមួយទៅលើក្រឡារូប្រិច ឬជ្រើសស្លាក រួចជ្រើសក្រឡា។"
 }

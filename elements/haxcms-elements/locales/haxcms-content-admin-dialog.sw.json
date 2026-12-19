@@ -55,6 +55,8 @@
   "actions": "Vitendo",
   "viewRevisions": "Tazama marekebisho",
   "viewPageRevisions": "Tazama marekebisho ya ukurasa",
+  "pageHistory": "Historia ya ukurasa",
+  "pageHistoryOf": "Historia ya ukurasa: {title}",
   "contentPagination": "Ukurasa wa maudhui",
   "replaceSummary": "Imesasisha {pageCount} {pageUnit} kwa {replacementCount} {replacementUnit}.",
   "pageUnit": "ukurasa",
@@ -151,5 +153,7 @@
   "unpublish": "Ondoa uchapishaji",
   "unpublishedPages": "Uchapishaji wa kurasa {count} umeondolewa.",
   "unpublishing": "Inaondoa uchapishaji {done} kati ya {count}…",
-  "viewRevisionsOf": "Tazama marekebisho ya {title}"
+  "viewRevisionsOf": "Tazama marekebisho ya {title}",
+  "deleteOneToTrash": "“{title}” inaenda kwenye Tupio. Unaweza kuirejesha kutoka Mipangilio ya Tovuti, Maudhui, Tupio kwa siku 30.",
+  "deleteManyToTrash": "Kurasa {count} zilizochaguliwa zinaenda kwenye Tupio. Unaweza kuzirejesha kutoka Mipangilio ya Tovuti, Maudhui, Tupio kwa siku 30."
 }

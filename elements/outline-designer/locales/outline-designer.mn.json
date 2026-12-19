@@ -107,6 +107,8 @@
   "lockedPage": "{title}-г түгжлээ",
   "markedPage": "{title} хадгалахад устгагдана",
   "markedPages": "{count} хуудас хадгалахад устгагдана",
+  "markedPageKeepsSubpage": "{title} хадгалахад устгагдана. Түүний дэд хуудас үлдэж, нэг түвшин дээш шилжинэ",
+  "markedPageKeepsSubpages": "{title} хадгалахад устгагдана. Түүний {count} дэд хуудас үлдэж, нэг түвшин дээш шилжинэ",
   "moveCancelled": "Зөөлтийг цуцаллаа",
   "movePage": "{title}-г зөөх",
   "movedDown": "{title}-г доош зөөлөө",

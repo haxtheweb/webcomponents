@@ -213,5 +213,8 @@
   "downloadReplay": "રિપ્લે ડાઉનલોડ કરો",
   "swappedCount": "પ્લેસહોલ્ડરથી બદલેલી ખાનગી ફાઇલો: {count}",
   "pathLabel": "પાથ",
-  "githubAccount": "રિપોર્ટ GitHub પર જાય છે; તમારે GitHub એકાઉન્ટની જરૂર છે."
+  "githubAccount": "રિપોર્ટ GitHub પર જાય છે; તમારે GitHub એકાઉન્ટની જરૂર છે.",
+  "suggestTemplate": "તેનું ટેમ્પ્લેટ બનાવો",
+  "whatTemplateFor": "તે શેના માટે છે, અને કોઈ તેને ક્યારે વાપરશે?",
+  "templateMarkupNote": "issue માં આ ભાગનું HTML હોય છે, જેથી તે કોઈપણ દાખલ કરી શકે તેવું ટેમ્પ્લેટ બની શકે. કંઈપણ ખાનગી હોય તે બાકાત રાખો."
 }

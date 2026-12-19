@@ -102,5 +102,10 @@
   "saveDescriptions": "Beskriuwings bewarje",
   "noDescriptions": "Gjin animearre GIF's of lange beskriuwings op dizze siden.",
   "descMissing": "Ûntbrekt",
-  "descSet": "Ynsteld"
+  "descSet": "Ynsteld",
+  "wcag22Title": "WCAG 2.2 AA-kontrôles",
+  "wcagChecksHint": "Kontrôles fan de bewarre siden en side-ynstellingen",
+  "wcag22Caption": "WCAG 2.2 AA-súkseskritearia",
+  "fileMissing": "Bestân ûntbrekt",
+  "fileMissingReason": "It ôfbyldingsbestân is net fûn op dit adres. Laad it op yn Bestannen of ferbetterje it adres op de side."
 }

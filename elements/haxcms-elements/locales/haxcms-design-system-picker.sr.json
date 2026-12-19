@@ -1,0 +1,11 @@
+{
+  "designSystem": "Систем дизајна",
+  "defaultChoice": "{name} (подразумевано)",
+  "themeDefaultChoice": "{name} (подразумевано за тему)",
+  "by": "{maker}",
+  "official": "Званични систем",
+  "haxOriginal": "Направио HAX",
+  "haxHomage": "HAX омаж",
+  "seenIn": "Виђено у: {places}",
+  "site": "Сајт {name}"
+}

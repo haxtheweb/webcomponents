@@ -60,5 +60,6 @@
   "changed": "zmenené",
   "featureOff": "{label} vypnuté",
   "featureOn": "{label} zapnuté",
-  "featuresOnCount": "Zapnuté: {on} z {total}"
+  "featuresOnCount": "Zapnuté: {on} z {total}",
+  "cancel": "Zrušiť"
 }

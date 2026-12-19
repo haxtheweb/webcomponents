@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Aste batez ezkutatuta",
   "dismissed": "Baztertuta",
   "undo": "Desegin",
-  "open": "Ireki"
+  "open": "Ireki",
+  "jobSiteDownload": "Gune bat deskargatzen",
+  "jobStepCollect": "Gunea prestatzen",
+  "jobStepZip": "Gunea konprimatzen",
+  "jobSiteDownloadReady": "{name} prest dago",
+  "jobDownloadIt": "Deskargatu",
+  "jobSiteDownloadFailed": "Gunearen deskarga gelditu egin da",
+  "jobProgress": "{title}: aurrerapena",
+  "nothingShownHidden": "Ez dago zure arreta behar duenik ({count} ezkutatuta)",
+  "onlyNews": "Ez dago zure arreta behar duenik. Berritasunak atalean berri: {count}"
 }

@@ -34,5 +34,6 @@
   "complete": "Ti parí",
   "editorTools": "Irinṣẹ́ olóòtú",
   "showTracked": "Fi ohun tí a ń tọpinpin hàn",
-  "showTrackedDetail": "Ó ń sàmì sí gbogbo búlọ́ọ̀kù lórí ojú-ìwé: ohun tó ń kà sí ìlọsíwájú, ohun tó ń fi dátà ránṣẹ́ àti ohun tí ẹnikẹ́ni kò kéde. Àwọn tó lè ṣàtúnṣe ojú-òpó yìí nìkan ló ń rí èyí."
+  "showTrackedDetail": "Ó ń sàmì sí gbogbo búlọ́ọ̀kù lórí ojú-ìwé: ohun tó ń kà sí ìlọsíwájú, ohun tó ń fi dátà ránṣẹ́ àti ohun tí ẹnikẹ́ni kò kéde. Àwọn tó lè ṣàtúnṣe ojú-òpó yìí nìkan ló ń rí èyí.",
+  "savedOnThisDeviceOnly": "A fi pamọ́ sórí ẹ̀rọ yìí nìkan. Kò sí ẹlòmíràn tí ó lè rí i àyàfi tí ojú-òpó yìí bá fi ránṣẹ́ sí ibi ìpamọ́ àkọsílẹ̀ ẹ̀kọ́."
 }

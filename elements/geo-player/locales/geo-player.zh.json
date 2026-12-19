@@ -1,0 +1,16 @@
+{
+  "map": "地图",
+  "download": "下载地图文件",
+  "downloadEarth": "下载用于 Google Earth",
+  "noSource": "尚未设置地图文件。",
+  "previewSoon": "此处暂不提供交互式地图。下载该文件以在地图应用中打开。",
+  "loading": "正在读取地图文件…",
+  "unreadable": "无法在此读取该地图文件。下载后可在地图应用中打开。",
+  "places": "此地图上的地点",
+  "noPlaces": "此地图文件中没有可列出的地点。",
+  "point": "点",
+  "path": "路径",
+  "area": "区域",
+  "earthOnly": "此文件还包含只有 Google Earth 才能显示的内容，例如游览、3D 模型或时间动画。下载后可查看全部内容。",
+  "latLon": "{lat}, {lon}"
+}

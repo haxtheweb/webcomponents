@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Imel ɗin marubuci",
   "inPlaceFieldAuthorSocialLink": "Hanyar haɗin sada zumunta",
   "inPlaceFieldAuthorSocialLink2": "Hanyar haɗin sada zumunta ta biyu",
-  "inPlaceFieldPageTags": "Alamomin shafi"
+  "inPlaceFieldPageTags": "Alamomin shafi",
+  "revisionRestoredLatest": "An maido. Ita ce sabuwar siga yanzu; wadda ta maye gurbinta tana nan a Tarihin shafi.",
+  "pageLocked": "An kulle shafi",
+  "pageUnlocked": "An buɗe shafi",
+  "pagePublished": "An wallafa shafi",
+  "pageUnpublished": "An janye wallafar shafi",
+  "pageHiddenInMenu": "An ɓoye shafi daga menu",
+  "pageShownInMenu": "Ana nuna shafi a menu",
+  "pageDetailsSaved": "An ajiye bayanan shafi",
+  "siteDetailsSaved": "An ajiye bayanan shafin yanar gizo",
+  "discardKeptEdits": "Watsar da gyare-gyare",
+  "keepKeptEdits": "Riƙe su",
+  "discardKeptEditsTitle": "Watsar da gyare-gyaren da ba a ajiye ba?",
+  "discardKeptEditsMessage": "Za a cire gyare-gyaren da wannan burauza ta riƙe don {title}. Shafin da aka ajiye zai zauna yadda yake.",
+  "keptEditsDiscarded": "An watsar da gyare-gyaren da ba a ajiye ba na {title}",
+  "pageNotSaved": "Ba a ajiye wannan shafi ba: sabar ta kasa ajiye shi. Gyare-gyarenka suna nan a wannan burauza.",
+  "pageNotSavedReason": "Ba a ajiye wannan shafi ba: {reason} Gyare-gyarenka suna nan a wannan burauza."
 }

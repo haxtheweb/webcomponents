@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Hūnā ʻia no hoʻokahi pule",
   "dismissed": "Hoʻokuʻu ʻia",
   "undo": "Hoʻihoʻi",
-  "open": "Wehe"
+  "open": "Wehe",
+  "jobSiteDownload": "Ke hoʻoili iho nei i kekahi kahua",
+  "jobStepCollect": "Ke hoʻomākaukau nei i ke kahua",
+  "jobStepZip": "Ke kāomi nei i ke kahua",
+  "jobSiteDownloadReady": "Ua mākaukau ʻo {name}",
+  "jobDownloadIt": "Hoʻoili iho",
+  "jobSiteDownloadFailed": "Ua kū ka hoʻoili iho ʻana o ke kahua",
+  "jobProgress": "{title}: holomua",
+  "nothingShownHidden": "ʻAʻohe mea e pono ai kou nānā ({count} i hūnā ʻia)",
+  "onlyNews": "ʻAʻohe mea e pono ai kou nānā. Hou ma Nā mea hou: {count}"
 }

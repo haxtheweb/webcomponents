@@ -1,5 +1,6 @@
 {
   "heading": "Xizmetên ku ev malper dikare bi kar bîne",
+  "headingBrowser": "Xizmetên ku HAX dikare di vê gerokê de bikar bîne",
   "allowPrefix": "Destûr bide",
   "stateAllow": "Destûr heye",
   "stateDeny": "Destûr tune",
@@ -7,6 +8,7 @@
   "withdrawAll": "Hemû hilbijartinan paşve bikişîne",
   "changedAllow": "Hat tomarkirin: destûr ji {service} re heye.",
   "changedDeny": "Hat tomarkirin: destûr ji {service} re tune.",
+  "changedAsk": "Hate tomarkirin: {service} dê pêşî bipirse.",
   "withdrawn": "Hemû hilbijartin hatin paşvekişandin. Her xizmet dê dîsa bipirse.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

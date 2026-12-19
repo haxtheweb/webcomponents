@@ -145,5 +145,6 @@
   "zoom": "Tālummaiņa",
   "zoomFit": "Ietilpināt visu karti",
   "zoomIn": "Tuvināt",
-  "zoomOut": "Tālināt"
+  "zoomOut": "Tālināt",
+  "savedOnThisDeviceOnly": "Saglabāts tikai šajā ierīcē. Neviens cits to nevar redzēt, ja vien šī vietne to nenosūta mācību ierakstu krātuvei."
 }

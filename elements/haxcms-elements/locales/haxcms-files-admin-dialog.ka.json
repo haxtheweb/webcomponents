@@ -151,5 +151,11 @@
   "sortName": "სახელი",
   "sortNewest": "ჯერ უახლესი",
   "sortOldest": "ჯერ უძველესი",
-  "uploading": "იტვირთება…"
+  "uploading": "იტვირთება…",
+  "renameFileTitle": "ფაილის გადარქმევა",
+  "uploadTypesAccepted": "ეს საიტი იღებს: {types}.",
+  "uploadTypesSetting": "მისაღები ფაილის ტიპები მიეთითება აქ: სისტემის პარამეტრები, მედია, მისაღები ფაილის ფორმატები.",
+  "scaleSkippedOne": "არაფერი შეცვლილა მასშტაბით: სურათი უკვე {size} ან უფრო მცირეა",
+  "scaleSkippedMany": "არაფერი შეცვლილა მასშტაბით: {count} სურათი უკვე {size} ან უფრო მცირეა",
+  "scaleSkippedSome": "{count} უკვე {size} ან უფრო მცირეა, დარჩა როგორც იყო"
 }

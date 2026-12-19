@@ -6,7 +6,7 @@
   "tryAbout": "Dùng HAX ngay trong tab trình duyệt này. Không cần cài đặt.",
   "learn": "Học",
   "learnAbout": "Các bài hướng dẫn dạy HAX từng quy trình một.",
-  "lab": "Lab",
+  "lab": "Phòng thí nghiệm",
   "labAbout": "HAX Lab: nơi sinh viên và lập trình viên mới vào nghề học bằng cách phát hành sản phẩm HAX thật.",
   "elements": "Web component",
   "elementsAbout": "Mọi phần tử HAX, kèm bản demo trực tiếp và hướng dẫn từng bước.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Đeo kính với chế độ “Dịch”, nhấp vào các từ sai trong ngôn ngữ của bạn và đưa ra từ đúng. “Gửi” sẽ mở một issue GitHub đã điền sẵn.",
   "installAll": "Cài đặt HAX: mọi cách để có nó",
   "installAllAbout": "Trình duyệt, HAX CLI, Node.js, PHP, ứng dụng máy tính hoặc một câu lệnh cho agent của bạn.",
-  "networkBar": "Thanh mạng lưới HAX"
+  "networkBar": "Thanh mạng lưới HAX",
+  "gogglesSuggestTemplate": "Cộng đồng: Đề xuất mẫu",
+  "gogglesSuggestTemplateAbout": "Đeo kính với chế độ Đánh dấu, nhấp vào phần bạn muốn dùng lại và cho biết nó dùng để làm gì. Gửi sẽ mở một issue trên GitHub kèm HTML và ảnh chụp màn hình, để nó có thể trở thành mẫu mà ai cũng chèn được."
 }

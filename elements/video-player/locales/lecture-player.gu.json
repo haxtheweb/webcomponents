@@ -1,5 +1,10 @@
 {
   "missingTitle": "શીર્ષક ખૂટે છે",
   "closeLecturePlayer": "લેક્ચર પ્લેયર બંધ કરો",
-  "openLecturePlayer": "લેક્ચર પ્લેયર ખોલો"
+  "openLecturePlayer": "લેક્ચર પ્લેયર ખોલો",
+  "smallVideoSize": "નાનું વિડિયો કદ",
+  "normalVideoSize": "સામાન્ય વિડિયો કદ",
+  "largeVideoSize": "મોટું વિડિયો કદ",
+  "previousSlide": "પાછલી સ્લાઇડ",
+  "nextSlide": "આગલી સ્લાઇડ"
 }

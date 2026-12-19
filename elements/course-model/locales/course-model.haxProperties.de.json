@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "Titel",
         "description": "Überschrift über dem Kursmodell."
       },
       {

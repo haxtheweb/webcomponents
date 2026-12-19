@@ -1,5 +1,6 @@
 {
   "heading": "Ծառայություններ, որոնք այս կայքը կարող է օգտագործել",
+  "headingBrowser": "Ծառայություններ, որոնք HAX-ը կարող է օգտագործել այս դիտարկիչում",
   "allowPrefix": "Թույլատրել",
   "stateAllow": "Թույլատրված է",
   "stateDeny": "Թույլատրված չէ",
@@ -7,6 +8,7 @@
   "withdrawAll": "Չեղարկել բոլոր ընտրությունները",
   "changedAllow": "Պահպանված է․ {service}-ը թույլատրված է։",
   "changedDeny": "Պահպանված է․ {service}-ը թույլատրված չէ։",
+  "changedAsk": "Պահպանված է՝ {service}-ը նախ կհարցնի։",
   "withdrawn": "Բոլոր ընտրությունները չեղարկված են։ Յուրաքանչյուր ծառայություն կրկին կհարցնի։",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

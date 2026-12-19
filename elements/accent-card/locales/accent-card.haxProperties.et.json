@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Pildi joondus",
         "description": "Pildi horisontaalne joondus",
         "options": {
           "left": "vasak",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Pildi vertikaalne joondus",
         "description": "Pildi vertikaalne joondus",
         "options": {
           "top": "üleval",

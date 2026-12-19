@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "محاذاة الصورة",
         "description": "المحاذاة الأفقية للصورة",
         "options": {
           "left": "يسار",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "المحاذاة العمودية للصورة",
         "description": "المحاذاة العمودية للصورة",
         "options": {
           "top": "أعلى",

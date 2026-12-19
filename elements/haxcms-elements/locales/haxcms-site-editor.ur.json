@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "مصنف کا ای میل",
   "inPlaceFieldAuthorSocialLink": "سوشل لنک",
   "inPlaceFieldAuthorSocialLink2": "دوسرا سوشل لنک",
-  "inPlaceFieldPageTags": "صفحے کے ٹیگز"
+  "inPlaceFieldPageTags": "صفحے کے ٹیگز",
+  "revisionRestoredLatest": "بحال ہو گیا۔ اب یہ تازہ ترین ورژن ہے؛ جس ورژن کی جگہ لی وہ صفحے کی تاریخ میں رہتا ہے۔",
+  "pageLocked": "صفحہ لاک ہو گیا",
+  "pageUnlocked": "صفحہ ان لاک ہو گیا",
+  "pagePublished": "صفحہ شائع ہو گیا",
+  "pageUnpublished": "صفحے کی اشاعت ختم ہو گئی",
+  "pageHiddenInMenu": "صفحہ مینو سے چھپا دیا گیا",
+  "pageShownInMenu": "صفحہ مینو میں دکھایا گیا",
+  "pageDetailsSaved": "صفحے کی تفصیلات محفوظ ہو گئیں",
+  "siteDetailsSaved": "سائٹ کی تفصیلات محفوظ ہو گئیں",
+  "discardKeptEdits": "ترامیم رد کریں",
+  "keepKeptEdits": "انہیں رکھیں",
+  "discardKeptEditsTitle": "غیر محفوظ ترامیم رد کریں؟",
+  "discardKeptEditsMessage": "اس براؤزر نے {title} کے لیے جو ترامیم رکھی تھیں وہ ہٹا دی جائیں گی۔ محفوظ شدہ صفحہ جوں کا توں رہے گا۔",
+  "keptEditsDiscarded": "{title} کی غیر محفوظ ترامیم رد کر دی گئیں",
+  "pageNotSaved": "یہ صفحہ محفوظ نہیں ہوا: سرور اسے محفوظ نہیں کر سکا۔ آپ کی ترامیم اس براؤزر میں محفوظ ہیں۔",
+  "pageNotSavedReason": "یہ صفحہ محفوظ نہیں ہوا: {reason} آپ کی ترامیم اس براؤزر میں محفوظ ہیں۔"
 }

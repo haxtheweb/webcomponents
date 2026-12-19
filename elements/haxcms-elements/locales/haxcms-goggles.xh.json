@@ -213,5 +213,8 @@
   "downloadReplay": "Khuphela uphinda-dlalo",
   "swappedCount": "Iifayile zabucala ezitshintshwe ngezibambeli-ndawo: {count}",
   "pathLabel": "Indlela",
-  "githubAccount": "Iingxelo ziya kuGitHub; udinga iakhawunti yeGitHub."
+  "githubAccount": "Iingxelo ziya kuGitHub; udinga iakhawunti yeGitHub.",
+  "suggestTemplate": "Yenze itemplate",
+  "whatTemplateFor": "Yenzelwe ntoni, kwaye umntu angayisebenzisa nini?",
+  "templateMarkupNote": "I-issue iphethe i-HTML yesi siqwenga, ukuze sibe yitemplate nabani na anokuyifaka. Shiya ngaphandle nantoni na eyimfihlo."
 }

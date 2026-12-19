@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Egilearen helbide elektronikoa",
   "inPlaceFieldAuthorSocialLink": "Sare sozialeko esteka",
   "inPlaceFieldAuthorSocialLink2": "Sare sozialeko bigarren esteka",
-  "inPlaceFieldPageTags": "Orriaren etiketak"
+  "inPlaceFieldPageTags": "Orriaren etiketak",
+  "revisionRestoredLatest": "Leheneratuta. Orain azken bertsioa da; ordeztu zuena Orriaren historian geratzen da.",
+  "pageLocked": "Orria blokeatuta",
+  "pageUnlocked": "Orria desblokeatuta",
+  "pagePublished": "Orria argitaratuta",
+  "pageUnpublished": "Orria argitaratu gabe utzita",
+  "pageHiddenInMenu": "Orria menutik ezkutatuta",
+  "pageShownInMenu": "Orria menuan erakutsita",
+  "pageDetailsSaved": "Orriaren xehetasunak gordeta",
+  "siteDetailsSaved": "Gunearen xehetasunak gordeta",
+  "discardKeptEdits": "Baztertu edizioak",
+  "keepKeptEdits": "Mantendu",
+  "discardKeptEditsTitle": "Gorde gabeko edizioak baztertu?",
+  "discardKeptEditsMessage": "Nabigatzaile honek {title} orrirako gorde dituen edizioak kenduko dira. Gordetako orria dagoen bezala geratuko da.",
+  "keptEditsDiscarded": "Baztertu dira gorde gabeko edizioak: {title}",
+  "pageNotSaved": "Orri hau ez da gorde: zerbitzariak ezin izan du gorde. Zure edizioak nabigatzaile honetan gordeta daude.",
+  "pageNotSavedReason": "Orri hau ez da gorde: {reason} Zure edizioak nabigatzaile honetan gordeta daude."
 }

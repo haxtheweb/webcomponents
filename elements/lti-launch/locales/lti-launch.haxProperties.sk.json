@@ -32,11 +32,11 @@
         "description": "Iba LTI 1.3: adresa iniciácie prihlásenia nástroja. S ňou, client ID a deployment ID tlačidlo namiesto otvorenia obyčajného odkazu odošle prihlasovaciu požiadavku LTI. Dokončenie spustenia vyžaduje službu LTI tejto stránky."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI ID klienta",
         "description": "Client ID, ktoré nástroj pridelil tejto stránke. Verejný identifikátor, nie tajomstvo: nikdy sem nedávajte kľúče ani tajomstvá."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI ID nasadenia",
         "description": "Deployment ID, ktoré nástroj pridelil tejto stránke. Verejný identifikátor, nie tajomstvo."
       },
       {

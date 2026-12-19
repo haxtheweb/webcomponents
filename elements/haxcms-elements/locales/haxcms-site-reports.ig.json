@@ -16,5 +16,8 @@
   "minutesAgo": "nkeji {n} gara aga",
   "scanFailed": "Nyocha ahụ emechaghị.",
   "tryAgain": "Nwaa ọzọ",
-  "noScreen": "Ihuenyo a adịbeghị."
+  "noScreen": "Ihuenyo a adịbeghị.",
+  "scannedKept": "Enyochara ibe {pages} n'ihe nchọgharị gị {when}. Edebeghị akụkọ a; kaadị saịtị gị na-edebe nlele ibe ya.",
+  "scannedOneKept": "Enyochara otu ibe n'ihe nchọgharị gị {when}. Edebeghị akụkọ a; kaadị saịtị gị na-edebe nlele ibe ya.",
+  "pageCheckTotals": "Nlele ibe nke ibe ndị a, nke kaadị saịtị gị na-agụ: {fix} ịdozi, {check} inyocha"
 }

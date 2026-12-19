@@ -151,5 +151,11 @@
   "sortName": "ਨਾਂ",
   "sortNewest": "ਸਭ ਤੋਂ ਨਵੀਆਂ ਪਹਿਲਾਂ",
   "sortOldest": "ਸਭ ਤੋਂ ਪੁਰਾਣੀਆਂ ਪਹਿਲਾਂ",
-  "uploading": "ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"
+  "uploading": "ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+  "renameFileTitle": "ਫ਼ਾਈਲ ਦਾ ਨਾਮ ਬਦਲੋ",
+  "uploadTypesAccepted": "ਇਹ ਸਾਈਟ ਸਵੀਕਾਰ ਕਰਦੀ ਹੈ: {types}।",
+  "uploadTypesSetting": "ਸਵੀਕਾਰ ਫ਼ਾਈਲ ਕਿਸਮਾਂ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ, ਮੀਡੀਆ, ਸਵੀਕਾਰ ਫ਼ਾਈਲ ਫਾਰਮੈਟ ਵਿੱਚ ਸੈੱਟ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
+  "scaleSkippedOne": "ਕੁਝ ਵੀ ਸਕੇਲ ਨਹੀਂ ਕੀਤਾ: ਚਿੱਤਰ ਪਹਿਲਾਂ ਹੀ {size} ਜਾਂ ਛੋਟਾ ਹੈ",
+  "scaleSkippedMany": "ਕੁਝ ਵੀ ਸਕੇਲ ਨਹੀਂ ਕੀਤਾ: {count} ਚਿੱਤਰ ਪਹਿਲਾਂ ਹੀ {size} ਜਾਂ ਛੋਟੇ ਹਨ",
+  "scaleSkippedSome": "{count} ਪਹਿਲਾਂ ਹੀ {size} ਜਾਂ ਛੋਟੇ ਹਨ, ਜਿਵੇਂ ਸਨ ਉਵੇਂ ਛੱਡ ਦਿੱਤੇ"
 }

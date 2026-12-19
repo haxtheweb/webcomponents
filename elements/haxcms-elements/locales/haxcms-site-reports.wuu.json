@@ -16,5 +16,8 @@
   "minutesAgo": "{n} 分钟前",
   "scanFailed": "扫描呒没做完。",
   "tryAgain": "再试一趟",
-  "noScreen": "搿个界面还用勿了。"
+  "noScreen": "搿个界面还用勿了。",
+  "scannedKept": "{when} 辣侬浏览器里扫了 {pages} 只页面。搿份报告勿保留；侬个网站卡片保留伊个页面检查。",
+  "scannedOneKept": "{when} 辣侬浏览器里扫了 1 只页面。搿份报告勿保留；侬个网站卡片保留伊个页面检查。",
+  "pageCheckTotals": "搿眼页面个检查，侬个网站卡片会算进去：{fix} 只要修，{check} 只要看"
 }

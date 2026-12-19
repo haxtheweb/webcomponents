@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Pradėti sutrauktą",
         "description": "Kai sutraukiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
+      },
+      {
+        "property": "collapsed",
+        "title": "Pradėti suskleistą",
+        "description": "Kai suskleidžiama, pradedama kaip uždara eilutė, rodanti tik klausimą ir jo būseną."
       }
     ]
   }

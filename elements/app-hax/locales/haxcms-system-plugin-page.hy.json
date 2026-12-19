@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Մեկ էջում",
   "selectRow": "Ընտրել {n} տողը",
+  "rowNumber": "տող {n}",
   "selectAll": "Ընտրել բոլորը այս էջում",
   "selectedCount": "Ընտրված է՝ {n}",
   "format": "Ձևաչափ",

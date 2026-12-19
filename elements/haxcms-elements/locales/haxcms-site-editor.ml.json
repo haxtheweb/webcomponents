@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "രചയിതാവിന്റെ ഇമെയിൽ",
   "inPlaceFieldAuthorSocialLink": "സോഷ്യൽ ലിങ്ക്",
   "inPlaceFieldAuthorSocialLink2": "രണ്ടാമത്തെ സോഷ്യൽ ലിങ്ക്",
-  "inPlaceFieldPageTags": "പേജ് ടാഗുകൾ"
+  "inPlaceFieldPageTags": "പേജ് ടാഗുകൾ",
+  "revisionRestoredLatest": "പുനഃസ്ഥാപിച്ചു. ഇപ്പോൾ ഇതാണ് ഏറ്റവും പുതിയ പതിപ്പ്; മാറ്റിസ്ഥാപിച്ചത് പേജ് ചരിത്രത്തിൽ നിലനിൽക്കും.",
+  "pageLocked": "പേജ് ലോക്ക് ചെയ്തു",
+  "pageUnlocked": "പേജ് അൺലോക്ക് ചെയ്തു",
+  "pagePublished": "പേജ് പ്രസിദ്ധീകരിച്ചു",
+  "pageUnpublished": "പേജ് പ്രസിദ്ധീകരണം പിൻവലിച്ചു",
+  "pageHiddenInMenu": "പേജ് മെനുവിൽ നിന്ന് മറച്ചു",
+  "pageShownInMenu": "പേജ് മെനുവിൽ കാണിക്കുന്നു",
+  "pageDetailsSaved": "പേജ് വിശദാംശങ്ങൾ സംരക്ഷിച്ചു",
+  "siteDetailsSaved": "സൈറ്റ് വിശദാംശങ്ങൾ സംരക്ഷിച്ചു",
+  "discardKeptEdits": "എഡിറ്റുകൾ ഉപേക്ഷിക്കുക",
+  "keepKeptEdits": "അവ നിലനിർത്തുക",
+  "discardKeptEditsTitle": "സംരക്ഷിക്കാത്ത എഡിറ്റുകൾ ഉപേക്ഷിക്കണോ?",
+  "discardKeptEditsMessage": "{title}-നായി ഈ ബ്രൗസർ സൂക്ഷിച്ച എഡിറ്റുകൾ നീക്കം ചെയ്യും. സംരക്ഷിച്ച പേജ് അതേപടി തുടരും.",
+  "keptEditsDiscarded": "{title}-ലെ സംരക്ഷിക്കാത്ത എഡിറ്റുകൾ ഉപേക്ഷിച്ചു",
+  "pageNotSaved": "ഈ പേജ് സംരക്ഷിച്ചില്ല: സെർവറിന് ഇത് സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ എഡിറ്റുകൾ ഈ ബ്രൗസറിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+  "pageNotSavedReason": "ഈ പേജ് സംരക്ഷിച്ചില്ല: {reason} നിങ്ങളുടെ എഡിറ്റുകൾ ഈ ബ്രൗസറിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
 }

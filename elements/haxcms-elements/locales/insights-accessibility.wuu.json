@@ -102,5 +102,10 @@
   "saveDescriptions": "保存描述",
   "noDescriptions": "搿眼页面浪呒没动态 GIF 或者长描述。",
   "descMissing": "缺",
-  "descSet": "设好了"
+  "descSet": "设好了",
+  "wcag22Title": "WCAG 2.2 AA 检查",
+  "wcagChecksHint": "对存好个页面搭网站设置个检查",
+  "wcag22Caption": "WCAG 2.2 AA 成功标准",
+  "fileMissing": "文件缺脱",
+  "fileMissingReason": "搿只地址浪寻勿着图片文件。辣文件里上传，或者改脱页面浪个地址。"
 }

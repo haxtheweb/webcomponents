@@ -55,6 +55,8 @@
   "actions": "Mga Aksyon",
   "viewRevisions": "Tingnan ang mga rebisyon",
   "viewPageRevisions": "Tingnan ang mga rebisyon ng pahina",
+  "pageHistory": "Kasaysayan ng pahina",
+  "pageHistoryOf": "Kasaysayan ng pahina: {title}",
   "contentPagination": "Pagination ng nilalaman",
   "replaceSummary": "Na-update ang {pageCount} {pageUnit} na may {replacementCount} {replacementUnit}.",
   "pageUnit": "pahina",
@@ -151,5 +153,7 @@
   "unpublish": "I-unpublish",
   "unpublishedPages": "Na-unpublish ang {count} pahina.",
   "unpublishing": "Ina-unpublish ang {done} sa {count}…",
-  "viewRevisionsOf": "Tingnan ang mga rebisyon ng {title}"
+  "viewRevisionsOf": "Tingnan ang mga rebisyon ng {title}",
+  "deleteOneToTrash": "Mapupunta sa Basurahan ang “{title}”. Maaari mo itong i-restore mula sa Mga Setting ng Site, Nilalaman, Basurahan sa loob ng 30 araw.",
+  "deleteManyToTrash": "Mapupunta sa Basurahan ang {count} napiling pahina. Maaari mo silang i-restore mula sa Mga Setting ng Site, Nilalaman, Basurahan sa loob ng 30 araw."
 }

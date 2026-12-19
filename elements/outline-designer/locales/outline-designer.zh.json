@@ -107,6 +107,8 @@
   "lockedPage": "已锁定 {title}",
   "markedPage": "{title} 将在保存时删除",
   "markedPages": "{count} 个页面将在保存时删除",
+  "markedPageKeepsSubpage": "{title} 将在保存时删除。其子页面会保留并上移一级",
+  "markedPageKeepsSubpages": "{title} 将在保存时删除。其 {count} 个子页面会保留并上移一级",
   "moveCancelled": "已取消移动",
   "movePage": "移动 {title}",
   "movedDown": "已将 {title} 下移",

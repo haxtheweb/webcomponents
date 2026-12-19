@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "tiêu đề",
         "description": "Tiêu đề hiển thị phía trên mô hình khóa học."
       },
       {

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Без названия",
   "closeLecturePlayer": "Закрыть проигрыватель лекций",
-  "openLecturePlayer": "Открыть проигрыватель лекций"
+  "openLecturePlayer": "Открыть проигрыватель лекций",
+  "smallVideoSize": "Маленький размер видео",
+  "normalVideoSize": "Обычный размер видео",
+  "largeVideoSize": "Большой размер видео",
+  "previousSlide": "Предыдущий слайд",
+  "nextSlide": "Следующий слайд"
 }

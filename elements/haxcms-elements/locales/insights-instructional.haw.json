@@ -61,5 +61,6 @@
   "thresholds": "Nā palena",
   "thresholdsTitle": "Paʻa nā palena i kēia manawa.",
   "thresholdsInUse": "He ʻoi aku ma mua o {perHeading} paukū no kēlā me kēia poʻo ko ka pā kikokikona; he {longPage} paukū a ʻoi aku ko ka ʻaoʻao lōʻihi; he ma lalo o {thinWords} hua ʻōlelo ko ka ʻaoʻao lahilahi.",
-  "thresholdsBody": "E hiki ana ke hoʻololi ʻia no kēlā me kēia pūnaewele."
+  "thresholdsBody": "E hiki ana ke hoʻololi ʻia no kēlā me kēia pūnaewele.",
+  "noWeeks": "ʻAʻohe māhele i kapa ʻia he mau pule."
 }

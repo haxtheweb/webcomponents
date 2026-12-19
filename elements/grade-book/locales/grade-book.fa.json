@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL فایل CSV",
   "points": "امتیاز",
   "criteria": "معیارها",
   "description": "توضیحات",
@@ -45,7 +45,7 @@
   "interests": "علاقه‌مندی‌ها",
   "profileImageFor": "تصویر نمایه",
   "fileSystem": "سیستم فایل",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "نقطه پایانی URL (JSON)",
   "jsonDataBlob": "داده JSON",
   "additionalCriteriaFeedback": "بازخورد بیشتر {criteria}",
@@ -67,5 +67,9 @@
   "rosterCaption": "دانشجویان: {students} · تکالیف: {assignments}",
   "gridInstructions": "کلیدهای جهت‌نما بین نمره‌ها جابه‌جا می‌شوند، Enter نمره‌دهی را باز می‌کند",
   "totalScore": "نمره کل",
-  "lockTotalScore": "قفل کردن نمره کل"
+  "lockTotalScore": "قفل کردن نمره کل",
+  "tagPicked": "{tag} انتخاب شد. برای افزودن آن، یک خانهٔ روبریک را انتخاب کنید یا در فیلد آن Enter را بزنید.",
+  "tagPlaced": "{tag} به {cell} افزوده شد.",
+  "tagUnpicked": "{tag} رها شد.",
+  "tagsHelp": "یک برچسب را روی خانهٔ روبریک بکشید، یا برچسب و سپس خانه را انتخاب کنید."
 }

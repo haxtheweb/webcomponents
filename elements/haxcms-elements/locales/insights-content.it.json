@@ -62,5 +62,6 @@
   "noPages": "Nessuna pagina analizzata.",
   "comingSoon": "Prossimamente",
   "trendsTitle": "Tendenze",
-  "trendsBody": "Parole e pagine nel tempo, e cosa è cambiato dall'ultima analisi."
+  "trendsBody": "Parole e pagine nel tempo, e cosa è cambiato dall'ultima analisi.",
+  "byTopPageHint": "Pagine al primo livello della struttura, con tutto ciò che contengono"
 }

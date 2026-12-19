@@ -27,5 +27,10 @@
   "themePreview": "تھیم دی جھلک",
   "save": "محفوظ کرو",
   "accentNone": "کوئی نہیں",
-  "changed": "بدلیا"
+  "changed": "بدلیا",
+  "themeSettings": "{name} سیٹنگاں",
+  "themeSettingsUnnamed": "تھیم سیٹنگاں",
+  "themeSettingsDescription": "اوہ آپشن جو ایہہ تھیم دیندا اے۔ ہر تھیم اپنے رکھدا اے، ایس لئی تھیم بدل کے واپس آؤݨ تے وی اوہ رہندے نیں۔",
+  "themeSettingsNotSaved": "تھیم سیٹنگاں محفوظ نہیں ہوئیاں: {message}",
+  "paletteColorsDescription": "اوہ رنگ جو سارا تھیم ورتدا اے"
 }

@@ -43,7 +43,7 @@
       },
       {
         "property": "aspectRatio",
-        "title": "Aspect Ratio",
+        "title": "Aspect ratio",
         "description": "Aspect ratio ng mga slide.",
         "options": {
           "16:9": "16:9",

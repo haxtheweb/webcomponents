@@ -102,5 +102,10 @@
   "saveDescriptions": "Arregistrà e descrizzioni",
   "noDescriptions": "Nisunu GIF animatu nè descrizzione longa nant'à ste pagine.",
   "descMissing": "Manca",
-  "descSet": "Definitu"
+  "descSet": "Definitu",
+  "wcag22Title": "Verificazioni WCAG 2.2 AA",
+  "wcagChecksHint": "Verificazioni di e pagine arregistrate è di i parametri di u situ",
+  "wcag22Caption": "Criterii di successu WCAG 2.2 AA",
+  "fileMissing": "Schedariu mancante",
+  "fileMissingReason": "U schedariu d'imagine ùn hè statu trovu à st'indirizzu. Caricatelu in Schedarii o currighjite l'indirizzu nant'à a pagina."
 }

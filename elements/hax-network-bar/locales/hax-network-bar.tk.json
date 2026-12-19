@@ -6,7 +6,7 @@
   "tryAbout": "HAX-y häzir şu brauzer goýmasynda ulanyň. Hiç zat gurnamak gerek däl.",
   "learn": "Öwren",
   "learnAbout": "HAX-y bir iş akymy boýunça öwredýän gollanmalar.",
-  "lab": "Lab",
+  "lab": "Laboratoriýa",
   "labAbout": "HAX Lab: talyplaryň we ýaş işläp düzüjileriň hakyky HAX işini çykaryp öwrenýän ýeri.",
   "elements": "Web komponentler",
   "elementsAbout": "Göni demolary we gollanmalary bilen ähli HAX elementleri.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Äýnegi Terjime bilen geýiň, diliňizdäki nädogry sözlere basyň we dogrularyny ýazyň. Iber düwmesi öňünden doldurylan GitHub meselesini açýar.",
   "installAll": "HAX gurna: ony almagyň ähli usullary",
   "installAllAbout": "Brauzer, HAX CLI, Node.js, PHP, iş stoly programmasy ýa-da agentiňiz üçin prompt.",
-  "networkBar": "HAX tor paneli"
+  "networkBar": "HAX tor paneli",
+  "gogglesSuggestTemplate": "Jemgyýet: şablon teklip ediň",
+  "gogglesSuggestTemplateAbout": "Bellik bilen äýnegi geýiň, gaýtadan ulanmak isleýän bölegiňize basyň we onuň näme üçindigini aýdyň. Ibermek onuň HTML-i we ekran suraty bilen GitHub meselesini açýar, şeýlelikde ol islendik adamyň goýup biljek şablonyna öwrülip biler."
 }

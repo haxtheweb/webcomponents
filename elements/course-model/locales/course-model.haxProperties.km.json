@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "ចំណងជើង",
         "description": "ចំណងជើងដែលបង្ហាញនៅខាងលើម៉ូដែលវគ្គសិក្សា។"
       },
       {

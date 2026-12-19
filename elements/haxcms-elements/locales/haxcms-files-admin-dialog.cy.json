@@ -151,5 +151,11 @@
   "sortName": "Enw",
   "sortNewest": "Y mwyaf newydd yn gyntaf",
   "sortOldest": "Yr hynaf yn gyntaf",
-  "uploading": "Yn uwchlwytho…"
+  "uploading": "Yn uwchlwytho…",
+  "renameFileTitle": "Ailenwi ffeil",
+  "uploadTypesAccepted": "Mae'r wefan hon yn derbyn: {types}.",
+  "uploadTypesSetting": "Caiff y mathau o ffeiliau a dderbynnir eu gosod yn Gosodiadau'r System, Cyfryngau, Fformatau ffeil a dderbynnir.",
+  "scaleSkippedOne": "Ni newidiwyd maint dim: mae'r ddelwedd eisoes yn {size} neu'n llai",
+  "scaleSkippedMany": "Ni newidiwyd maint dim: mae {count} delwedd eisoes yn {size} neu'n llai",
+  "scaleSkippedSome": "{count} eisoes yn {size} neu'n llai, wedi'u gadael fel yr oeddent"
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Riwayat kanggo 1 kaca ora bisa diwaca.",
   "viewRevisions": "Deleng révisi",
   "viewRevisionsOf": "Deleng révisi {title}",
+  "pageHistory": "Riwayat kaca",
+  "pageHistoryOf": "Riwayat kaca: {title}",
   "morePages": "+{n} liyané",
   "remindersTitle": "Pangéling",
   "remindersText": "Pangéling kanggo kaca sing ora disenggol sajroné {days} dina.",
-  "remindersTextYear": "Pangéling kanggo kaca sing ora disenggol sajroné setaun."
+  "remindersTextYear": "Pangéling kanggo kaca sing ora disenggol sajroné setaun.",
+  "timelineDatesHint": "Saka wektu saben kaca digawé lan pungkasan diowahi",
+  "noDatedChanges": "Durung ana owahan sing ana tanggalé"
 }

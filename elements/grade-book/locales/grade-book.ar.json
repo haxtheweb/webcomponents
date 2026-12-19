@@ -67,5 +67,9 @@
   "rosterCaption": "الطلاب: {students} · الواجبات: {assignments}",
   "gridInstructions": "تنقّل بين الدرجات بمفاتيح الأسهم، ومفتاح Enter يفتح التقييم",
   "totalScore": "الدرجة الإجمالية",
-  "lockTotalScore": "قفل الدرجة الإجمالية"
+  "lockTotalScore": "قفل الدرجة الإجمالية",
+  "tagPicked": "تم التقاط {tag}. اختر خلية في سلّم التقييم، أو اضغط Enter في حقلها، لإضافته.",
+  "tagPlaced": "أُضيف {tag} إلى {cell}.",
+  "tagUnpicked": "تم إفلات {tag}.",
+  "tagsHelp": "اسحب وسمًا إلى خلية في سلّم التقييم، أو اختر الوسم ثم الخلية."
 }

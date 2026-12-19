@@ -57,5 +57,7 @@
   "noTitledMedia": "Nuk ka video ose ngulitje në këto faqe.",
   "titleMissing": "Mungon",
   "titleGeneric": "I përgjithshëm",
-  "titleOk": "Duket në rregull"
+  "titleOk": "Duket në rregull",
+  "filesList": "Lista e skedarëve të sajtit",
+  "inFilesList": "Në listën e skedarëve të sajtit"
 }

@@ -16,5 +16,8 @@
   "minutesAgo": "prije {n} min",
   "scanFailed": "Skeniranje nije dovršeno.",
   "tryAgain": "Pokušaj ponovno",
-  "noScreen": "Ovaj zaslon još nije dostupan."
+  "noScreen": "Ovaj zaslon još nije dostupan.",
+  "scannedKept": "Skenirano stranica u vašem pregledniku: {pages}, {when}. Ovo se izvješće ne čuva; kartica vašeg web-mjesta zadržava svoju provjeru stranica.",
+  "scannedOneKept": "Skenirana 1 stranica u vašem pregledniku {when}. Ovo se izvješće ne čuva; kartica vašeg web-mjesta zadržava svoju provjeru stranica.",
+  "pageCheckTotals": "Provjera ovih stranica, koju broji kartica vašeg web-mjesta: za ispraviti {fix}, za pregledati {check}"
 }

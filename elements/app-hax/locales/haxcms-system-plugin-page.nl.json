@@ -25,6 +25,7 @@
   "showing": "{from}–{to} van {total}",
   "perPage": "Per pagina",
   "selectRow": "Rij {n} selecteren",
+  "rowNumber": "rij {n}",
   "selectAll": "Alles op deze pagina selecteren",
   "selectedCount": "{n} geselecteerd",
   "format": "Indeling",

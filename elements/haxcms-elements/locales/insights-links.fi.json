@@ -100,5 +100,6 @@
   "problemsCaption": "Huomiota vaativat ulkoiset linkit",
   "result": "Tulos",
   "noProblems": "Jokainen tarkistettu ulkoinen linkki vastasi.",
-  "noOutsideToCheck": "Ei tarkistettavia ulkoisia linkkejä."
+  "noOutsideToCheck": "Ei tarkistettavia ulkoisia linkkejä.",
+  "linkFindingsHint": "Kunkin sivun linkkien ja sivuston sivujen osoitteiden perusteella"
 }

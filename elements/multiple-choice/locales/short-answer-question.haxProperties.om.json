@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Maramee jalqabi",
         "description": "Yeroo maramuu danda'u, akka sarara cufamee gaaffii fi haala isaa qofa agarsiisu jalqabi."
+      },
+      {
+        "property": "collapsed",
+        "title": "Cufaa ta'ee jalqabi",
+        "description": "Yoo cufamuu danda'u, akka tarree cufaa gaaffii fi haala isaa qofa agarsiisutti jalqabi."
       }
     ]
   }

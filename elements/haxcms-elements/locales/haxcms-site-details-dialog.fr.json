@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Désactivez cette option si les utilisateurs doivent toujours voir immédiatement le dernier rendu du serveur.",
   "forceBrowserUpgrade": "Forcer la mise à jour du navigateur",
   "forceBrowserUpgradeDescription": "Exiger un navigateur à jour avant de charger le site.",
+  "pageCache": "Cache des pages pour les visiteurs",
+  "pageCacheDescription": "Servir les pages aux visiteurs à partir d’une copie stockée de chaque page. Désactivez pour un site dont les pages doivent être générées à chaque visite.",
   "unableToLoadSiteDetails": "Impossible de charger les détails du site.",
   "noSiteDetails": "Aucun détail du site n'est disponible.",
   "save": "Enregistrer",

@@ -144,7 +144,7 @@
   "weightB": "Legger til 10 til 40 KB",
   "weightC": "Legger til over 40 KB",
   "weightText": "{package}: egen fil er {gz}; den laster {load} totalt, hvorav {adds} utover den felles kjernen.",
-  "kb": "{n} KB",
+  "kb": "{n} kB",
   "yes": "ja",
   "no": "nei",
   "authorSource": "Kilde for nettet",

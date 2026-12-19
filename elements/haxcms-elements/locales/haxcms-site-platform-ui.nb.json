@@ -60,5 +60,6 @@
   "changed": "endret",
   "featureOff": "{label} av",
   "featureOn": "{label} på",
-  "featuresOnCount": "{on} av {total} på"
+  "featuresOnCount": "{on} av {total} på",
+  "cancel": "Avbryt"
 }

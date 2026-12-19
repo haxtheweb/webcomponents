@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName} ?",
   "siteOperationConfirmMessage": "Voulez-vous vraiment {operation} {siteName} ?",
   "siteOperationSuccessful": "{siteName} : opération « {operation} » réussie !",
-  "siteOperationFailed": "{siteName} : échec de l'opération « {operation} »"
+  "siteOperationFailed": "{siteName} : échec de l'opération « {operation} »",
+  "downloadPreparing": "Préparation du téléchargement de {siteName}"
 }

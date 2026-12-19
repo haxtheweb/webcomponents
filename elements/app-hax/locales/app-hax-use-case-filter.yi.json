@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "אימפּאָרטיר אינהאַלט פֿון אַן עקזיסטירנדיק HAXcms וועבזײַטל",
   "haxcmsImportTooltip": "HAXcms אימפּאָרט",
   "haxcmsImportPrompt": "URL פֿונעם HAXcms וועבזײַטל",
+  "haxcmsZipImportTitle": "HAXcms וועבזײַטל",
+  "haxcmsZipImportDescription": "אימפּאָרטירט אַ וועבזײַטל אַראָפּגעלאָדן פֿון HAX (אַ .zip מיט site.json) אין אַ נײַ HAX וועבזײַטל, מיט זײַן טעמע, טעקעס און באַשטימונגען",
+  "haxcmsZipImportTooltip": "HAXcms וועבזײַטל zip אימפּאָרט",
+  "siteZipImportOff": "דער סערווער נעמט נישט אָן וועבזײַטל־zip־טעקעס. זײַן אָפּעראַטאָר קען אָנצינדן zip אימפּאָרט.",
   "notionImportDescription": "אימפּאָרטיר אַ git רעפּאָ עקספּאָרטירט פֿון Notion",
   "notionImportTooltip": "Notion אימפּאָרט",
   "notionImportPrompt": "URL פֿונעם Notion git רעפּאָ",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "דיסקוסיעס",
   "importKindQuiz": "קוויזן",
   "importKindLink": "לינקען",
-  "importKindFiles": "טעקעס"
+  "importKindFiles": "טעקעס",
+  "clearSearch": "אויסמעקן זוכן",
+  "showAllKits": "ווײַזן אַלע זעצלעך",
+  "archivedSitesHeading": "אַרכיווירטע וועבזײַטלעך",
+  "homePageTitle": "היים",
+  "homePageContent": "רעדאַקטירט דעם בלאַט כּדי אָנצוהייבן אײַער HAX וועבזײַטל!",
+  "blankSiteDescriptionTheme": "די Clean One טעמע און איין ליידיקער היים־בלאַט"
 }

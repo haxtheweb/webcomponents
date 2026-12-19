@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "පවතින HAXcms අඩවියකින් අන්තර්ගතය ආයාත කරන්න",
   "haxcmsImportTooltip": "HAXcms ආයාතය",
   "haxcmsImportPrompt": "HAXcms අඩවිය සඳහා URL",
+  "haxcmsZipImportTitle": "HAXcms අඩවිය",
+  "haxcmsZipImportDescription": "HAX වෙතින් බාගත් අඩවියක් (site.json සහිත .zip එකක්) එහි තේමාව, ගොනු සහ සැකසුම් සමඟ නව HAX අඩවියකට ආයාත කරන්න",
+  "haxcmsZipImportTooltip": "HAXcms අඩවි zip ආයාතය",
+  "siteZipImportOff": "මෙම සේවාදායකය අඩවි zip භාර නොගනී. එහි ක්‍රියාකරුට අඩවි zip ආයාතය සක්‍රිය කළ හැක.",
   "notionImportDescription": "Notion වෙතින් අපනයනය කළ git ගබඩාවක් ආයාත කරන්න",
   "notionImportTooltip": "Notion ආයාතය",
   "notionImportPrompt": "Notion git ගබඩාව සඳහා URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "සාකච්ඡා",
   "importKindQuiz": "ප්‍රශ්නාවලි",
   "importKindLink": "සබැඳි",
-  "importKindFiles": "ගොනු"
+  "importKindFiles": "ගොනු",
+  "clearSearch": "සෙවුම හිස් කරන්න",
+  "showAllKits": "සියලු Kits පෙන්වන්න",
+  "archivedSitesHeading": "සංරක්ෂිත අඩවි",
+  "homePageTitle": "මුල් පිටුව",
+  "homePageContent": "ඔබේ HAX අඩවිය ආරම්භ කිරීමට මෙම පිටුව සංස්කරණය කරන්න!",
+  "blankSiteDescriptionTheme": "Clean One තේමාව සහ හිස් මුල් පිටුවක්"
 }

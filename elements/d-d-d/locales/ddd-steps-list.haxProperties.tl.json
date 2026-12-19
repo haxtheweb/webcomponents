@@ -6,7 +6,7 @@
   "settings": {
     "configure": [
       {
-        "title": "Step indicator",
+        "title": "Indicator ng hakbang",
         "description": "Ipakita ang mga hakbang bilang siksik na hanay ng mga pamagat na nagmamarka ng progreso. Hindi ipinapakita ang nilalaman ng hakbang sa layout na ito."
       },
       {

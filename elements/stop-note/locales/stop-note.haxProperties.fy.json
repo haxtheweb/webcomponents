@@ -20,7 +20,7 @@
         "title": "Status",
         "description": "De status feroaret de kleuren en ikoanen dêrop oan",
         "options": {
-          "stop": "Stop",
+          "stop": "Stopje",
           "warning": "Warskôging",
           "success": "Befêstiging",
           "info": "Meidieling",

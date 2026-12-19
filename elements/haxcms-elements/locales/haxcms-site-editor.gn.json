@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Apohára correo",
   "inPlaceFieldAuthorSocialLink": "Joaju tekoaty",
   "inPlaceFieldAuthorSocialLink2": "Joaju tekoaty mokõiha",
-  "inPlaceFieldPageTags": "Kuatiarogue techaukaha"
+  "inPlaceFieldPageTags": "Kuatiarogue techaukaha",
+  "revisionRestoredLatest": "Oñemyengovia. Ha'e ko'ág̃a versión pyahuvéva; omyengoviava'ekue opyta Kuatiarogue rembiasakue-pe.",
+  "pageLocked": "Kuatiarogue ojejoko",
+  "pageUnlocked": "Kuatiarogue ojepe'a",
+  "pagePublished": "Kuatiarogue oñemoherakuã",
+  "pageUnpublished": "Kuatiarogue ndojemoherakuãvéi",
+  "pageHiddenInMenu": "Kuatiarogue oñemokañy menú-gui",
+  "pageShownInMenu": "Kuatiarogue ojehechauka menú-pe",
+  "pageDetailsSaved": "Kuatiarogue mba'ekuaa oñeñongatu",
+  "siteDetailsSaved": "Ñanduti renda mba'ekuaa oñeñongatu",
+  "discardKeptEdits": "Emombo ñembosako'i",
+  "keepKeptEdits": "Eñongatu",
+  "discardKeptEditsTitle": "Remombo ñembosako'i ndojeñongatúiva?",
+  "discardKeptEditsMessage": "Ñembosako'i ko kundahára oñongatuva'ekue {title}-pe g̃uarã oñembogue. Kuatiarogue ñongatupyre opyta oĩháicha.",
+  "keptEditsDiscarded": "Ojemombo {title} ñembosako'i ndojeñongatúiva",
+  "pageNotSaved": "Ko kuatiarogue ndojeñongatúi: mohendaha ndaikatúi oñongatu. Nde ñembosako'i oñeñongatu ko kundahárape.",
+  "pageNotSavedReason": "Ko kuatiarogue ndojeñongatúi: {reason} Nde ñembosako'i oñeñongatu ko kundahárape."
 }

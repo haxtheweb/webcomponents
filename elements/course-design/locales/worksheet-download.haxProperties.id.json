@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Tautan",
         "description": "Tautan untuk unduhan."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Kegunaan file ini bagi pembaca, ditampilkan di atas judul (Bacaan, Silabus, Handout). Biarkan kosong untuk menampilkan Lembar Kerja."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Ukuran file",
+        "description": "Ukuran file dalam byte, ditampilkan setelah jenisnya."
       }
     ]
   }

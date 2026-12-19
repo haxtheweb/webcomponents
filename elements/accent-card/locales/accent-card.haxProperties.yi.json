@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "בילד־אויסגלײַכונג",
         "description": "האָריזאָנטאַלע בילד־אויסגלײַכונג",
         "options": {
           "left": "לינקס",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "בילד־ווערטיקאַלע אויסגלײַכונג",
         "description": "ווערטיקאַלע בילד־אויסגלײַכונג",
         "options": {
           "top": "אויבן",

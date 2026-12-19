@@ -25,6 +25,7 @@
   "showing": "{from}–{to} mwa {total}",
   "perPage": "Patsamba lililonse",
   "selectRow": "Sankhani mzere {n}",
+  "rowNumber": "mzere {n}",
   "selectAll": "Sankhani zonse patsamba lino",
   "selectedCount": "{n} zasankhidwa",
   "format": "Kalembedwe",

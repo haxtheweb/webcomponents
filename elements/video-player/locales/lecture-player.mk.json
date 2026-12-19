@@ -1,5 +1,10 @@
 {
   "missingTitle": "Недостасува наслов",
   "closeLecturePlayer": "Затвори плеер за предавања",
-  "openLecturePlayer": "Отвори плеер за предавања"
+  "openLecturePlayer": "Отвори плеер за предавања",
+  "smallVideoSize": "Мала големина на видео",
+  "normalVideoSize": "Нормална големина на видео",
+  "largeVideoSize": "Голема големина на видео",
+  "previousSlide": "Претходен слајд",
+  "nextSlide": "Следен слајд"
 }

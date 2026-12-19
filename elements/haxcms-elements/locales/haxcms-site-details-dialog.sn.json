@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Dzima izvi kana vashandisi vachifanira kugara vachiona zvazvino kwazvo zvinobva pasevha pakarepo.",
   "forceBrowserUpgrade": "Manikidza kuvandudza bhurawuza",
   "forceBrowserUpgradeDescription": "Da mabhurawuza anogara achivandudzwa usati warodha saiti.",
+  "pageCache": "Cache yemapeji yevashanyi",
+  "pageCacheDescription": "Ipa vashanyi mapeji kubva mukopi yakachengetwa yepeji imwe neimwe. Dzima kune saiti ine mapeji anofanira kugadzirwa patsva pakushanya kwese.",
   "unableToLoadSiteDetails": "Hazvigoneke kurodha ruzivo rwesaiti.",
   "noSiteDetails": "Hapana ruzivo rwesaiti rwuripo.",
   "save": "Chengeta",

@@ -34,5 +34,6 @@
   "complete": "Completato",
   "editorTools": "Strumenti dell'editor",
   "showTracked": "Mostra cosa viene tracciato",
-  "showTrackedDetail": "Segnala ogni blocco della pagina: cosa conta per l'avanzamento, cosa invia dati e cosa nessuno ha dichiarato. Lo vedono solo le persone che possono modificare questo sito."
+  "showTrackedDetail": "Segnala ogni blocco della pagina: cosa conta per l'avanzamento, cosa invia dati e cosa nessuno ha dichiarato. Lo vedono solo le persone che possono modificare questo sito.",
+  "savedOnThisDeviceOnly": "Salvato solo su questo dispositivo. Nessun altro può vederlo, a meno che questo sito non lo invii a un learning record store."
 }

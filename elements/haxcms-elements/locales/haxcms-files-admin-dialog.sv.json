@@ -151,5 +151,11 @@
   "sortName": "Namn",
   "sortNewest": "Nyaste först",
   "sortOldest": "Äldsta först",
-  "uploading": "Laddar upp…"
+  "uploading": "Laddar upp…",
+  "renameFileTitle": "Byt namn på fil",
+  "uploadTypesAccepted": "Den här webbplatsen tar emot: {types}.",
+  "uploadTypesSetting": "Tillåtna filtyper anges i Systeminställningar, Media, Tillåtna filformat.",
+  "scaleSkippedOne": "Inget skalades: bilden är redan {size} eller mindre",
+  "scaleSkippedMany": "Inget skalades: {count} bilder är redan {size} eller mindre",
+  "scaleSkippedSome": "{count} redan {size} eller mindre, lämnades som de var"
 }

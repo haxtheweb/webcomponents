@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Đã ẩn trong một tuần",
   "dismissed": "Đã bỏ qua",
   "undo": "Hoàn tác",
-  "open": "Mở"
+  "open": "Mở",
+  "jobSiteDownload": "Đang tải xuống trang web",
+  "jobStepCollect": "Đang chuẩn bị trang web",
+  "jobStepZip": "Đang nén trang web",
+  "jobSiteDownloadReady": "{name} đã sẵn sàng",
+  "jobDownloadIt": "Tải xuống",
+  "jobSiteDownloadFailed": "Việc tải trang web đã dừng",
+  "jobProgress": "{title}: tiến độ",
+  "nothingShownHidden": "Không có gì cần bạn chú ý ({count} đã ẩn)",
+  "onlyNews": "Không có gì cần bạn chú ý. Mới trong Có gì mới: {count}"
 }

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Mata-dureen hin jiru",
   "closeLecturePlayer": "Taphachiisaa barnootaa cufi",
-  "openLecturePlayer": "Taphachiisaa barnootaa bani"
+  "openLecturePlayer": "Taphachiisaa barnootaa bani",
+  "smallVideoSize": "Hamma viidiyoo xiqqaa",
+  "normalVideoSize": "Hamma viidiyoo idilee",
+  "largeVideoSize": "Hamma viidiyoo guddaa",
+  "previousSlide": "Islaayidii duraa",
+  "nextSlide": "Islaayidii itti aanu"
 }

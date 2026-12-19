@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Skjult i en uke",
   "dismissed": "Avvist",
   "undo": "Angre",
-  "open": "Åpne"
+  "open": "Åpne",
+  "jobSiteDownload": "Laster ned et nettsted",
+  "jobStepCollect": "Gjør nettstedet klart",
+  "jobStepZip": "Pakker nettstedet",
+  "jobSiteDownloadReady": "{name} er klar",
+  "jobDownloadIt": "Last det ned",
+  "jobSiteDownloadFailed": "Nedlastingen av nettstedet stoppet",
+  "jobProgress": "{title}: fremdrift",
+  "nothingShownHidden": "Ingenting trenger oppmerksomheten din ({count} skjult)",
+  "onlyNews": "Ingenting trenger oppmerksomheten din. Nytt i Hva er nytt: {count}"
 }

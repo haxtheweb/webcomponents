@@ -1,0 +1,16 @@
+{
+  "map": "Peta",
+  "download": "Muat turun fail peta",
+  "downloadEarth": "Muat turun untuk Google Earth",
+  "noSource": "Tiada fail peta ditetapkan.",
+  "previewSoon": "Peta interaktif belum tersedia di sini. Muat turun fail untuk membukanya dalam aplikasi peta.",
+  "loading": "Membaca fail peta…",
+  "unreadable": "Fail peta ini tidak dapat dibaca di sini. Muat turunnya untuk membukanya dalam aplikasi peta.",
+  "places": "Tempat pada peta ini",
+  "noPlaces": "Fail peta ini tiada tempat untuk disenaraikan.",
+  "point": "Titik",
+  "path": "Laluan",
+  "area": "Kawasan",
+  "earthOnly": "Fail ini juga mempunyai kandungan yang hanya boleh dipaparkan oleh Google Earth, seperti lawatan, model 3D atau animasi masa. Muat turunnya untuk melihat semuanya.",
+  "latLon": "{lat}, {lon}"
+}

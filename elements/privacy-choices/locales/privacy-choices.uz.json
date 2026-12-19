@@ -1,5 +1,6 @@
 {
   "heading": "Bu sayt foydalanishi mumkin boʻlgan xizmatlar",
+  "headingBrowser": "HAX bu brauzerda foydalana oladigan xizmatlar",
   "allowPrefix": "Ruxsat berish:",
   "stateAllow": "Ruxsat berilgan",
   "stateDeny": "Ruxsat berilmagan",
@@ -7,6 +8,7 @@
   "withdrawAll": "Barcha tanlovlarni bekor qilish",
   "changedAllow": "Saqlandi: {service} uchun ruxsat berildi.",
   "changedDeny": "Saqlandi: {service} uchun ruxsat berilmadi.",
+  "changedAsk": "Saqlandi: {service} avval soʻraydi.",
   "withdrawn": "Barcha tanlovlar bekor qilindi. Har bir xizmat yana soʻraydi.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

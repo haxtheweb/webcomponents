@@ -27,5 +27,10 @@
   "themePreview": "ಥೀಮ್ ಮುನ್ನೋಟ",
   "save": "ಉಳಿಸಿ",
   "accentNone": "ಯಾವುದೂ ಇಲ್ಲ",
-  "changed": "ಬದಲಾಗಿದೆ"
+  "changed": "ಬದಲಾಗಿದೆ",
+  "themeSettings": "{name} ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "themeSettingsUnnamed": "ಥೀಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "themeSettingsDescription": "ಈ ಥೀಮ್ ನೀಡುವ ಆಯ್ಕೆಗಳು. ಪ್ರತಿ ಥೀಮ್ ತನ್ನದೇ ಆದವನ್ನು ಇಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಥೀಮ್ ಬದಲಾಯಿಸಿ ಮರಳಿದರೂ ಅವು ಉಳಿಯುತ್ತವೆ.",
+  "themeSettingsNotSaved": "ಥೀಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ: {message}",
+  "paletteColorsDescription": "ಸಂಪೂರ್ಣ ಥೀಮ್ ಬಳಸುವ ಬಣ್ಣಗಳು"
 }

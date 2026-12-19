@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Kó àkóónú wọlé láti ojú òpó HAXcms tó wà tẹ́lẹ̀",
   "haxcmsImportTooltip": "Ìkówọlé HAXcms",
   "haxcmsImportPrompt": "URL fún ojú òpó HAXcms",
+  "haxcmsZipImportTitle": "Ojú-òpó HAXcms",
+  "haxcmsZipImportDescription": "Gbé ojú-òpó kan tí a gbà sílẹ̀ láti HAX wọlé (.zip kan pẹ̀lú site.json) sínú ojú-òpó HAX tuntun, pẹ̀lú àkòrí, fáìlì àti ètò rẹ̀",
+  "haxcmsZipImportTooltip": "Ìgbéwọlé zip ojú-òpó HAXcms",
+  "siteZipImportOff": "Olùpèsè yìí kò gba zip ojú-òpó. Alábòójútó rẹ̀ lè tan ìgbéwọlé zip ojú-òpó.",
   "notionImportDescription": "Kó ibi ìpamọ́ git tí a gbé jáde láti Notion wọlé",
   "notionImportTooltip": "Ìkówọlé Notion",
   "notionImportPrompt": "URL fún ibi ìpamọ́ git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Àwọn ìjíròrò",
   "importKindQuiz": "Àwọn ìdánwò kékeré",
   "importKindLink": "Àwọn ìjápọ̀",
-  "importKindFiles": "Àwọn fáìlì"
+  "importKindFiles": "Àwọn fáìlì",
+  "clearSearch": "Pa ìwádìí rẹ́",
+  "showAllKits": "Fi gbogbo Kit hàn",
+  "archivedSitesHeading": "Àwọn ojú-òpó tí a fi pamọ́ sí àkójọ",
+  "homePageTitle": "Ilé",
+  "homePageContent": "Ṣàtúnṣe ojú-ìwé yìí láti bẹ̀rẹ̀ ojú-òpó HAX rẹ!",
+  "blankSiteDescriptionTheme": "Àkòrí Clean One àti ojú-ìwé Ilé òfìfo kan"
 }

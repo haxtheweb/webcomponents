@@ -62,5 +62,6 @@
   "noPages": "검사한 페이지가 없습니다.",
   "comingSoon": "곧 제공 예정",
   "trendsTitle": "추세",
-  "trendsBody": "시간에 따른 단어 및 페이지 수와 마지막 검사 이후 변경 사항."
+  "trendsBody": "시간에 따른 단어 및 페이지 수와 마지막 검사 이후 변경 사항.",
+  "byTopPageHint": "개요 최상위 페이지와 그 아래의 모든 항목"
 }

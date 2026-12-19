@@ -34,5 +34,6 @@
   "complete": "Dokončano",
   "editorTools": "Orodja urejevalnika",
   "showTracked": "Pokaži, kaj se spremlja",
-  "showTrackedDetail": "Označi vsak blok na strani: kaj se šteje v napredek, kaj pošilja podatke in česa nihče ni deklariral. To vidijo samo ljudje, ki lahko urejajo to spletišče."
+  "showTrackedDetail": "Označi vsak blok na strani: kaj se šteje v napredek, kaj pošilja podatke in česa nihče ni deklariral. To vidijo samo ljudje, ki lahko urejajo to spletišče.",
+  "savedOnThisDeviceOnly": "Shranjeno samo v tej napravi. Nihče drug tega ne vidi, razen če to spletno mesto pošlje podatke v shrambo učnih zapisov."
 }

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Sayfa başına",
   "selectRow": "{n}. satırı seç",
+  "rowNumber": "satır {n}",
   "selectAll": "Bu sayfadakilerin tümünü seç",
   "selectedCount": "{n} seçildi",
   "format": "Biçim",

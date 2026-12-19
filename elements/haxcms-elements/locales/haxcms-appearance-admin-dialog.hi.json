@@ -27,5 +27,10 @@
   "themePreview": "थीम पूर्वावलोकन",
   "save": "सहेजें",
   "accentNone": "कोई नहीं",
-  "changed": "बदला गया"
+  "changed": "बदला गया",
+  "themeSettings": "{name} सेटिंग्स",
+  "themeSettingsUnnamed": "थीम सेटिंग्स",
+  "themeSettingsDescription": "इस थीम द्वारा दिए गए विकल्प। हर थीम अपने विकल्प रखती है, इसलिए थीम बदलकर वापस आने पर भी वे बने रहते हैं।",
+  "themeSettingsNotSaved": "थीम सेटिंग्स सहेजी नहीं गईं: {message}",
+  "paletteColorsDescription": "पूरी थीम द्वारा उपयोग किए जाने वाले रंग"
 }

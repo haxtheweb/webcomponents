@@ -60,5 +60,6 @@
   "changed": "αλλάχθηκε",
   "featureOff": "{label} απενεργοποιημένο",
   "featureOn": "{label} ενεργοποιημένο",
-  "featuresOnCount": "{on} από {total} ενεργά"
+  "featuresOnCount": "{on} από {total} ενεργά",
+  "cancel": "Ακύρωση"
 }

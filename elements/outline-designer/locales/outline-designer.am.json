@@ -107,6 +107,8 @@
   "lockedPage": "{title} ተቆልፏል",
   "markedPage": "{title} ሲቀመጥ ይሰረዛል",
   "markedPages": "{count} ገጾች ሲቀመጡ ይሰረዛሉ",
+  "markedPageKeepsSubpage": "{title} ሲቀመጥ ይሰረዛል። ንዑስ ገጹ ይቆያል እና አንድ ደረጃ ወደ ላይ ይወጣል",
+  "markedPageKeepsSubpages": "{title} ሲቀመጥ ይሰረዛል። {count} ንዑስ ገጾቹ ይቆያሉ እና አንድ ደረጃ ወደ ላይ ይወጣሉ",
   "moveCancelled": "ማንቀሳቀሱ ተሰርዟል",
   "movePage": "{title}ን አንቀሳቅስ",
   "movedDown": "{title} ወደ ታች ተንቀሳቅሷል",

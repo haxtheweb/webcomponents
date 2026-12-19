@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Ìtòlẹ́sẹẹsẹ àwòrán",
         "description": "Ìtò Àwòrán ní Ìbú",
         "options": {
           "left": "òsì",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Ìtòlẹ́sẹẹsẹ àwòrán ní inaro",
         "description": "Ìtò Àwòrán ní Ìdúró",
         "options": {
           "top": "òkè",

@@ -100,5 +100,6 @@
   "problemsCaption": "Qhawanata munaq hawa t'inkikuna",
   "result": "Tukusqa",
   "noProblems": "Sapa qhawarisqa hawa t'inki kutichirqan.",
-  "noOutsideToCheck": "Manam qhawarinapaq hawa t'inkikuna kanchu."
+  "noOutsideToCheck": "Manam qhawarinapaq hawa t'inkikuna kanchu.",
+  "linkFindingsHint": "Sapa p'anqapi t'inkikunamanta, kitipa p'anqankunapa tiyanankunamantapas"
 }

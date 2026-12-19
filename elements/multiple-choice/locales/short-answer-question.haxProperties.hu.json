@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Összecsukva induljon",
         "description": "Összecsukható esetén zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
+      },
+      {
+        "property": "collapsed",
+        "title": "Összecsukva induljon",
+        "description": "Összecsukható esetben zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
       }
     ]
   }

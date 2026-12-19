@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Zacznij zwinięte",
         "description": "Gdy pytanie jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego status."
+      },
+      {
+        "property": "collapsed",
+        "title": "Zacznij zwinięte",
+        "description": "Gdy element można zwinąć, zaczyna jako zamknięty wiersz pokazujący tylko pytanie i jego stan."
       }
     ]
   }

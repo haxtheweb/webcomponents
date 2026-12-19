@@ -1,0 +1,11 @@
+{
+  "designSystem": "Дизайн систем",
+  "defaultChoice": "{name} (үндсэн)",
+  "themeDefaultChoice": "{name} (загварын үндсэн)",
+  "by": "{maker}",
+  "official": "Албан ёсны систем",
+  "haxOriginal": "HAX бүтээсэн",
+  "haxHomage": "HAX-ийн хүндэтгэл",
+  "seenIn": "{places}-д харагдсан",
+  "site": "{name} сайт"
+}

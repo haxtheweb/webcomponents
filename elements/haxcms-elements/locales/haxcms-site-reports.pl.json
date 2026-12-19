@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min temu",
   "scanFailed": "Skanowanie nie zostało ukończone.",
   "tryAgain": "Spróbuj ponownie",
-  "noScreen": "Ten ekran nie jest jeszcze dostępny."
+  "noScreen": "Ten ekran nie jest jeszcze dostępny.",
+  "scannedKept": "Przeskanowano strony ({pages}) w przeglądarce {when}. Ten raport nie jest zachowywany; karta witryny zachowuje swoją kontrolę stron.",
+  "scannedOneKept": "Przeskanowano 1 stronę w przeglądarce {when}. Ten raport nie jest zachowywany; karta witryny zachowuje swoją kontrolę stron.",
+  "pageCheckTotals": "Kontrola tych stron uwzględniana na karcie witryny: do poprawy {fix}, do sprawdzenia {check}"
 }

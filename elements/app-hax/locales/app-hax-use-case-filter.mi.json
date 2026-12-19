@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Kawemai ihirangi mai i tētahi pae HAXcms o nāianei",
   "haxcmsImportTooltip": "Kawemai HAXcms",
   "haxcmsImportPrompt": "URL mō te pae HAXcms",
+  "haxcmsZipImportTitle": "Pae HAXcms",
+  "haxcmsZipImportDescription": "Kawemai i tētahi pae i tikiakehia mai i HAX (he .zip me te site.json) ki tētahi pae HAX hou, me tōna kaupapa, ōna kōnae me ōna tautuhinga",
+  "haxcmsZipImportTooltip": "Kawemai zip pae HAXcms",
+  "siteZipImportOff": "Kāore tēnei tūmau e whakaae ki ngā zip pae. Ka taea e tōna kaiwhakahaere te whakakā i te kawemai zip pae.",
   "notionImportDescription": "Kawemai i tētahi repo git i kaweaketia mai i Notion",
   "notionImportTooltip": "Kawemai Notion",
   "notionImportPrompt": "URL mō te repo git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Ngā matapakinga",
   "importKindQuiz": "Ngā pātaitai",
   "importKindLink": "Ngā hononga",
-  "importKindFiles": "Ngā kōnae"
+  "importKindFiles": "Ngā kōnae",
+  "clearSearch": "Ūkui rapunga",
+  "showAllKits": "Whakaaturia ngā Kete katoa",
+  "archivedSitesHeading": "Ngā pae kua pūrangatia",
+  "homePageTitle": "Kāinga",
+  "homePageContent": "Whakatikaina tēnei whārangi kia tīmata ai tō pae HAX!",
+  "blankSiteDescriptionTheme": "Te kaupapa Clean One me tētahi whārangi Kāinga wātea"
 }

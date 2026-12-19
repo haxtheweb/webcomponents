@@ -1,5 +1,5 @@
 {
-  "lensXray": "X-ray",
+  "lensXray": "Ìtànná X",
   "lensVoice": "Ohùn",
   "voiceOnSay": "Ohùn ti tàn. Sọ àṣẹ kan, tàbí tẹ ọ̀kan nínú ọ̀pá.",
   "voiceOffSay": "Ohùn ti pa.",
@@ -213,5 +213,8 @@
   "downloadReplay": "Ṣe ìgbàsílẹ̀ àtúnwò",
   "swappedCount": "Àwọn fáìlì àdáni tí a fi àrọ́pò rọ́pò: {count}",
   "pathLabel": "Ọ̀nà",
-  "githubAccount": "Àwọn ìròyìn ń lọ sí GitHub; o nílò àkọọ́lẹ̀ GitHub."
+  "githubAccount": "Àwọn ìròyìn ń lọ sí GitHub; o nílò àkọọ́lẹ̀ GitHub.",
+  "suggestTemplate": "Sọ ọ́ di àwòṣe",
+  "whatTemplateFor": "Kí ni ó wà fún, nígbà wo sì ni ẹnìkan yóò lò ó?",
+  "templateMarkupNote": "Issue náà gbé HTML apá yìí, kí ó lè di àwòṣe tí ẹnikẹ́ni lè fi sínú. Yọ ohunkóhun àṣírí kúrò."
 }

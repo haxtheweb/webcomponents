@@ -145,5 +145,6 @@
   "zoom": "확대/축소",
   "zoomFit": "전체 맵 맞추기",
   "zoomIn": "확대",
-  "zoomOut": "축소"
+  "zoomOut": "축소",
+  "savedOnThisDeviceOnly": "이 기기에만 저장됩니다. 이 사이트가 학습 기록 저장소(LRS)로 보내지 않는 한 다른 사람은 볼 수 없습니다."
 }

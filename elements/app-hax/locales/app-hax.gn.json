@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Embojuruja tembiapoite kañymbyre",
   "showTerribleThemes": "Ehechauka jeguakaha vaieterei",
   "showHiddenTemplates": "Ehechauka techapyrã kañymbyre",
+  "cheatCodes": "Ñe'ẽñemi ñembosarái (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Embojuruja mba'e'i vy'arã. Térã ehai yvate yvate guýpe guýpe asu akatúa asu akatúa B A oimeraẽ hendápe, jeheka ojepe'árõ jepe.",
+  "cheatCodesUnlocked": "🎮 Ñe'ẽñemi ñembosarái ojepe'áma! Ehecha jeheka ha ñe'ẽpoty rehecha hag̃ua programa pyahu.",
+  "failedToUnlockCheatCodes": "🎮 Ndaikatúi ojepe'a ñe'ẽñemi ñembosarái",
   "goToSite": "Eho tendápe",
   "systemSettings": "Apopyvusu ñemboheko",
   "gettingStartedTour": "Jehechauka ñepyrũrã",
@@ -174,5 +178,15 @@
   "you": "Nde",
   "yours": "Ne atyguasu",
   "pluginsPanel": "Tembipuru'i",
-  "suppliersPanel": "Me'ẽhára"
+  "suppliersPanel": "Me'ẽhára",
+  "gogglesSuggestTemplate": "Atyguasu: Ehechauka peteĩ tembiecharã",
+  "gogglesSuggestTemplateAbout": "Emoĩ tesa'ãngarupa Flag ndive, eñemboka pe pehẽngue reipurusejeyva'ekue ha ere mba'épa oservi. Mondo oipe'a peteĩ GitHub issue iHTML ha ta'ãnga ndive, ikatu hag̃uáicha oiko tembiecharã oimeraẽva omoinge hag̃ua.",
+  "activeTheme": "Oikóva",
+  "selectedTheme": "Jeiporavopyre",
+  "activeAndSelected": "Oikóva ko'ág̃a ha jeiporavopyre",
+  "activeNow": "Oikóva ko'ág̃a",
+  "selectedOnSave": "Jeiporavopyre, oikóta reñongatúvo",
+  "nothingAtAddressBefore": "Ndaipóri ñanduti renda térã kuatiarogue ko'ápe",
+  "nothingAtAddressAfter": ". Ikatu ojehaivai, térã ñanduti renda oñeñongatu. Nde ñanduti renda oĩ yvy gotyo.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

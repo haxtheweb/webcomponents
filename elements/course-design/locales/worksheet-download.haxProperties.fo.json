@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Leinki",
         "description": "Leinkið til niðurtøkuna."
+      },
+      {
+        "property": "label",
+        "title": "Spjaldur",
+        "description": "Hvat hendan fílan er fyri lesarar, víst omanfyri heitið (Lesnaður, Lærugongd, Útdeiling). Lat vera tómt fyri at vísa Arbeiðsark."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Fílustødd",
+        "description": "Stødd fíluna í bytum, víst aftaná slag hennara."
       }
     ]
   }

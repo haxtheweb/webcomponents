@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titlu lipsă",
   "closeLecturePlayer": "Închide playerul de prelegeri",
-  "openLecturePlayer": "Deschide playerul de prelegeri"
+  "openLecturePlayer": "Deschide playerul de prelegeri",
+  "smallVideoSize": "Dimensiune video mică",
+  "normalVideoSize": "Dimensiune video normală",
+  "largeVideoSize": "Dimensiune video mare",
+  "previousSlide": "Diapozitivul anterior",
+  "nextSlide": "Diapozitivul următor"
 }

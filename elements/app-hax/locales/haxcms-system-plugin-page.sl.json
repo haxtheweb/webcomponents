@@ -25,6 +25,7 @@
   "showing": "{from}–{to} od {total}",
   "perPage": "Na stran",
   "selectRow": "Izberi vrstico {n}",
+  "rowNumber": "vrstica {n}",
   "selectAll": "Izberi vse na tej strani",
   "selectedCount": "Izbrano: {n}",
   "format": "Oblika",

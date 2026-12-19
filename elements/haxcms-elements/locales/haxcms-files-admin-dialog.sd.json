@@ -151,5 +151,11 @@
   "sortName": "نالو",
   "sortNewest": "نيون پهرين",
   "sortOldest": "پراڻيون پهرين",
-  "uploading": "اپلوڊ ٿي رهيو آهي…"
+  "uploading": "اپلوڊ ٿي رهيو آهي…",
+  "renameFileTitle": "فائل جو نالو بدلايو",
+  "uploadTypesAccepted": "هيءَ سائيٽ قبول ڪري ٿي: {types}.",
+  "uploadTypesSetting": "قبول ٿيل فائل قسم سسٽم سيٽنگون، ميڊيا، قبول ٿيل فائل فارميٽ ۾ مقرر ڪيا وڃن ٿا.",
+  "scaleSkippedOne": "ڪجهه به اسڪيل نه ٿيو: تصوير اڳ ۾ ئي {size} يا ننڍي آهي",
+  "scaleSkippedMany": "ڪجهه به اسڪيل نه ٿيو: {count} تصويرون اڳ ۾ ئي {size} يا ننڍيون آهن",
+  "scaleSkippedSome": "{count} اڳ ۾ ئي {size} يا ننڍيون، جيئن هيون تيئن ڇڏيون ويون"
 }

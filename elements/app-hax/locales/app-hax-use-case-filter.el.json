@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Εισαγωγή περιεχομένου από υπάρχοντα ιστότοπο HAXcms",
   "haxcmsImportTooltip": "Εισαγωγή HAXcms",
   "haxcmsImportPrompt": "URL του ιστοτόπου HAXcms",
+  "haxcmsZipImportTitle": "Ιστότοπος HAXcms",
+  "haxcmsZipImportDescription": "Εισαγωγή ιστότοπου που έχει ληφθεί από το HAX (ένα .zip με site.json) σε νέο ιστότοπο HAX, με το θέμα, τα αρχεία και τις ρυθμίσεις του",
+  "haxcmsZipImportTooltip": "Εισαγωγή zip ιστότοπου HAXcms",
+  "siteZipImportOff": "Αυτός ο διακομιστής δεν δέχεται αρχεία zip ιστότοπων. Ο διαχειριστής του μπορεί να ενεργοποιήσει την εισαγωγή zip ιστότοπων.",
   "notionImportDescription": "Εισαγωγή αποθετηρίου git εξαγόμενου από το Notion",
   "notionImportTooltip": "Εισαγωγή Notion",
   "notionImportPrompt": "URL του αποθετηρίου git του Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Συζητήσεις",
   "importKindQuiz": "Κουίζ",
   "importKindLink": "Σύνδεσμοι",
-  "importKindFiles": "Αρχεία"
+  "importKindFiles": "Αρχεία",
+  "clearSearch": "Εκκαθάριση αναζήτησης",
+  "showAllKits": "Εμφάνιση όλων των κιτ",
+  "archivedSitesHeading": "Αρχειοθετημένοι ιστότοποι",
+  "homePageTitle": "Αρχική",
+  "homePageContent": "Επεξεργαστείτε αυτή τη σελίδα για να ξεκινήσετε τον ιστότοπό σας HAX!",
+  "blankSiteDescriptionTheme": "Το θέμα Clean One και μία κενή Αρχική σελίδα"
 }

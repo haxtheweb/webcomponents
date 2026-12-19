@@ -6,7 +6,7 @@
   "tryAbout": "Brúka HAX beinanvegin í hesum kagaskjalinum. Einki at leggja inn.",
   "learn": "Lær",
   "learnAbout": "Vegleiðingar, sum læra HAX eitt arbeiðsgongd í senn.",
-  "lab": "Lab",
+  "lab": "Verkstova",
   "labAbout": "HAX Lab: har lesandi og nýggir mennarar læra við at leggja veruligt HAX-arbeiði út.",
   "elements": "Vevlutir",
   "elementsAbout": "Hvør HAX-lutur, við beinleiðis framsýningum og gjøgnumgongdum.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Set brillurnar á við Týð, trýst á orðini, sum eru skeiv á tínum máli, og gev tey røttu. Send letur upp eitt GitHub issue, sum longu er útfylt.",
   "installAll": "Legg HAX inn: allir mátar at fáa tað",
   "installAllAbout": "Kagin, HAX CLI, Node.js, PHP, skriviborðsappurin ella ein boðtekstur til agentin hjá tær.",
-  "networkBar": "HAX-netverksstongin"
+  "networkBar": "HAX-netverksstongin",
+  "gogglesSuggestTemplate": "Felagsskapur: Skjót upp eina skabelón",
+  "gogglesSuggestTemplateAbout": "Set brillurnar á við Merk, trýst á partin, tú vilt nýta aftur, og sig, hvat hann er til. Send letur upp eitt GitHub issue við HTML og einari skíggjamynd, so hann kann gerast ein skabelón, sum øll kunnu seta inn."
 }

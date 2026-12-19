@@ -12,7 +12,7 @@
       },
       {
         "property": "theme",
-        "title": "Theme",
+        "title": "အပြင်အဆင်",
         "description": "ပလေယာအတွက် နောက်ခံ အရောင် theme။",
         "options": {
           "": "မူလ",

@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "Der Link für den Download."
+      },
+      {
+        "property": "label",
+        "title": "Beschriftung",
+        "description": "Was diese Datei für Leser ist, über dem Titel angezeigt (Lektüre, Lehrplan, Handout). Leer lassen, um „Arbeitsblatt“ anzuzeigen."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Dateigröße",
+        "description": "Die Dateigröße in Bytes, nach dem Dateityp angezeigt."
       }
     ]
   }

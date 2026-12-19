@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} માંથી {count} પરિણામો",
   "runResult": "પરિણામ ચલાવો",
   "sayPickResult": "બીજું",
-  "voiceNeedsConsent": "આ બ્રાઉઝર તમારા ઉપકરણ પર વાણી સમજી શકતું નથી."
+  "voiceNeedsConsent": "આ બ્રાઉઝર તમારા ઉપકરણ પર વાણી સમજી શકતું નથી.",
+  "pathSite": "સાઇટ",
+  "pathEditor": "એડિટર",
+  "pathSettings": "સેટિંગ્સ",
+  "pathYou": "તમે",
+  "pathGettingStarted": "શરૂઆત કરો"
 }

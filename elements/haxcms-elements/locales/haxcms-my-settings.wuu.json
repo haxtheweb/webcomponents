@@ -11,5 +11,9 @@
   "withdrawDetail": "每样服务侪退转去先问：视频、地图搭其他嵌入内容装进来之前会再问一趟。",
   "withdrawAll": "选择全部撤回",
   "privacyWithdrawn": "隐私选择撤回了。每样服务会再问一趟。",
-  "settingsCleared": "保存个设置清爽了。HAX 退转到辣搿只浏览器上刚开始个样子。"
+  "settingsCleared": "保存个设置清爽了。HAX 退转到辣搿只浏览器上刚开始个样子。",
+  "discardCharacterTitle": "放弃侬个角色改动？",
+  "discardCharacterMessage": "侬个角色有还呒没保存个改动。现在关脱，伊就保持原来个样子。",
+  "discardChanges": "放弃改动",
+  "keepEditing": "继续编辑"
 }

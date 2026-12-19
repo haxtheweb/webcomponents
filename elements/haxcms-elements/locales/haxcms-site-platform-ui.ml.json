@@ -60,5 +60,6 @@
   "changed": "മാറ്റി",
   "featureOff": "{label} ഓഫ്",
   "featureOn": "{label} ഓൺ",
-  "featuresOnCount": "{total}-ൽ {on} ഓൺ"
+  "featuresOnCount": "{total}-ൽ {on} ഓൺ",
+  "cancel": "റദ്ദാക്കുക"
 }

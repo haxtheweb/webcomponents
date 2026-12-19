@@ -1,0 +1,16 @@
+{
+  "map": "Mappa",
+  "download": "Scarica il file della mappa",
+  "downloadEarth": "Scarica per Google Earth",
+  "noSource": "Nessun file di mappa impostato.",
+  "previewSoon": "La mappa interattiva non è ancora disponibile qui. Scarica il file per aprirlo in un'app di mappe.",
+  "loading": "Lettura del file della mappa…",
+  "unreadable": "Impossibile leggere qui questo file di mappa. Scaricalo per aprirlo in un'app di mappe.",
+  "places": "Luoghi su questa mappa",
+  "noPlaces": "Questo file di mappa non ha luoghi da elencare.",
+  "point": "Punto",
+  "path": "Percorso",
+  "area": "Area",
+  "earthOnly": "Questo file contiene anche contenuti che solo Google Earth può mostrare, come tour, modelli 3D o animazioni temporali. Scaricalo per vedere tutto.",
+  "latLon": "{lat}, {lon}"
+}

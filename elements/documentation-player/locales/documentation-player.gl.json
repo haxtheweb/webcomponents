@@ -15,7 +15,7 @@
   "readAsText": "Ler este percorrido guiado como texto",
   "copy": "Copiar",
   "copyHtml": "HTML",
-  "copyImport": "JS import",
+  "copyImport": "Importación JS",
   "copyNpm": "npm install",
   "copyCdn": "Script CDN",
   "copySchema": "Copiar esquema JSON",

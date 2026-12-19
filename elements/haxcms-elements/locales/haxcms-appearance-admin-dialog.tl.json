@@ -27,5 +27,10 @@
   "themePreview": "Preview ng Tema",
   "save": "I-save",
   "accentNone": "Wala",
-  "changed": "binago"
+  "changed": "binago",
+  "themeSettings": "Mga setting ng {name}",
+  "themeSettingsUnnamed": "Mga setting ng tema",
+  "themeSettingsDescription": "Mga opsyong inaalok ng temang ito. May sariling setting ang bawat tema, kaya nananatili ang mga ito kapag nagpalit ng tema at bumalik.",
+  "themeSettingsNotSaved": "Hindi na-save ang mga setting ng tema: {message}",
+  "paletteColorsDescription": "Ang mga kulay na ginagamit ng buong tema"
 }

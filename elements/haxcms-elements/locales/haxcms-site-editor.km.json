@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "អ៊ីមែលអ្នកនិពន្ធ",
   "inPlaceFieldAuthorSocialLink": "តំណបណ្តាញសង្គម",
   "inPlaceFieldAuthorSocialLink2": "តំណបណ្តាញសង្គមទីពីរ",
-  "inPlaceFieldPageTags": "ស្លាកទំព័រ"
+  "inPlaceFieldPageTags": "ស្លាកទំព័រ",
+  "revisionRestoredLatest": "បានស្ដារ។ ឥឡូវវាជាកំណែចុងក្រោយ; កំណែដែលវាបានជំនួសនៅក្នុង ប្រវត្តិទំព័រ។",
+  "pageLocked": "បានចាក់សោទំព័រ",
+  "pageUnlocked": "បានដោះសោទំព័រ",
+  "pagePublished": "បានផ្សព្វផ្សាយទំព័រ",
+  "pageUnpublished": "បានឈប់ផ្សព្វផ្សាយទំព័រ",
+  "pageHiddenInMenu": "បានលាក់ទំព័រពីម៉ឺនុយ",
+  "pageShownInMenu": "បានបង្ហាញទំព័រក្នុងម៉ឺនុយ",
+  "pageDetailsSaved": "បានរក្សាទុកព័ត៌មានលម្អិតទំព័រ",
+  "siteDetailsSaved": "បានរក្សាទុកព័ត៌មានលម្អិតគេហទំព័រ",
+  "discardKeptEdits": "បោះបង់ការកែសម្រួល",
+  "keepKeptEdits": "រក្សាទុកពួកវា",
+  "discardKeptEditsTitle": "បោះបង់ការកែសម្រួលដែលមិនទាន់រក្សាទុក?",
+  "discardKeptEditsMessage": "ការកែសម្រួលដែលកម្មវិធីរុករកនេះបានរក្សាទុកសម្រាប់ {title} នឹងត្រូវដកចេញ។ ទំព័រដែលបានរក្សាទុកនៅដដែល។",
+  "keptEditsDiscarded": "បានបោះបង់ការកែសម្រួលដែលមិនទាន់រក្សាទុកនៃ {title}",
+  "pageNotSaved": "ទំព័រនេះមិនត្រូវបានរក្សាទុកទេ៖ ម៉ាស៊ីនមេមិនអាចរក្សាទុកវាបាន។ ការកែសម្រួលរបស់អ្នកត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។",
+  "pageNotSavedReason": "ទំព័រនេះមិនត្រូវបានរក្សាទុកទេ៖ {reason} ការកែសម្រួលរបស់អ្នកត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។"
 }

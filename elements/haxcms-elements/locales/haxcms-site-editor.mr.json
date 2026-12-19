@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "लेखकाचा ईमेल",
   "inPlaceFieldAuthorSocialLink": "सोशल दुवा",
   "inPlaceFieldAuthorSocialLink2": "दुसरा सोशल दुवा",
-  "inPlaceFieldPageTags": "पृष्ठ टॅग"
+  "inPlaceFieldPageTags": "पृष्ठ टॅग",
+  "revisionRestoredLatest": "पुनर्संचयित केले. आता ही नवीनतम आवृत्ती आहे; तिने बदललेली आवृत्ती पृष्ठ इतिहासात राहते.",
+  "pageLocked": "पृष्ठ लॉक केले",
+  "pageUnlocked": "पृष्ठ अनलॉक केले",
+  "pagePublished": "पृष्ठ प्रकाशित केले",
+  "pageUnpublished": "पृष्ठ अप्रकाशित केले",
+  "pageHiddenInMenu": "पृष्ठ मेनूमधून लपवले",
+  "pageShownInMenu": "पृष्ठ मेनूमध्ये दाखवले",
+  "pageDetailsSaved": "पृष्ठ तपशील जतन केले",
+  "siteDetailsSaved": "साइट तपशील जतन केले",
+  "discardKeptEdits": "संपादने रद्द करा",
+  "keepKeptEdits": "ठेवा",
+  "discardKeptEditsTitle": "जतन न केलेली संपादने रद्द करायची?",
+  "discardKeptEditsMessage": "या ब्राउझरने {title} साठी ठेवलेली संपादने काढली जातील. जतन केलेले पृष्ठ जसे आहे तसेच राहते.",
+  "keptEditsDiscarded": "{title} मधील जतन न केलेली संपादने रद्द केली",
+  "pageNotSaved": "हे पृष्ठ जतन झाले नाही: सर्व्हर ते जतन करू शकला नाही. तुमची संपादने या ब्राउझरमध्ये ठेवली आहेत.",
+  "pageNotSavedReason": "हे पृष्ठ जतन झाले नाही: {reason} तुमची संपादने या ब्राउझरमध्ये ठेवली आहेत."
 }

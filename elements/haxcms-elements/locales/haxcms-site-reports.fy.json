@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min lyn",
   "scanFailed": "De scan is net ôfrûn.",
   "tryAgain": "Besykje it opnij",
-  "noScreen": "Dit skerm is noch net beskikber."
+  "noScreen": "Dit skerm is noch net beskikber.",
+  "scannedKept": "{pages} siden skend yn jo browser {when}. Dit rapport wurdt net bewarre; jo sidekaart hâldt de sidekontrôle.",
+  "scannedOneKept": "1 side skend yn jo browser {when}. Dit rapport wurdt net bewarre; jo sidekaart hâldt de sidekontrôle.",
+  "pageCheckTotals": "Sidekontrôle fan dizze siden, dy't jo sidekaart telt: {fix} te reparearjen, {check} te besjen"
 }

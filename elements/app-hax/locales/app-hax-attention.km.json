@@ -17,5 +17,14 @@
   "hiddenForAWeek": "បានលាក់រយៈពេលមួយសប្តាហ៍",
   "dismissed": "បានច្រានចោល",
   "undo": "មិនធ្វើវិញ",
-  "open": "បើក"
+  "open": "បើក",
+  "jobSiteDownload": "កំពុងទាញយកគេហទំព័រ",
+  "jobStepCollect": "កំពុងរៀបចំគេហទំព័រ",
+  "jobStepZip": "កំពុងបង្ហាប់គេហទំព័រជា zip",
+  "jobSiteDownloadReady": "{name} រួចរាល់ហើយ",
+  "jobDownloadIt": "ទាញយកវា",
+  "jobSiteDownloadFailed": "ការទាញយកគេហទំព័របានឈប់",
+  "jobProgress": "{title}៖ វឌ្ឍនភាព",
+  "nothingShownHidden": "គ្មានអ្វីត្រូវការការយកចិត្តទុកដាក់របស់អ្នកទេ (លាក់ {count})",
+  "onlyNews": "គ្មានអ្វីត្រូវការការយកចិត្តទុកដាក់របស់អ្នកទេ។ ថ្មីក្នុង អ្វីដែលថ្មី៖ {count}"
 }

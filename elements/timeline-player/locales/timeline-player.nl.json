@@ -13,5 +13,7 @@
   "detail": "Tijdlijndetail",
   "eventOf": "Gebeurtenis {n} van {total}",
   "noEvents": "Voeg een lijst met gebeurtenissen toe, elk met een datum in een time-element en een kop.",
-  "bce": "v.Chr."
+  "bce": "v.Chr.",
+  "enlargeImage": "Afbeelding vergroten",
+  "close": "Sluiten"
 }

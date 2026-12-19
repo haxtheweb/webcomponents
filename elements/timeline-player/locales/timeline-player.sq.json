@@ -13,5 +13,7 @@
   "detail": "Detaji i kronologjisë",
   "eventOf": "Ngjarja {n} nga {total}",
   "noEvents": "Shtoni një listë ngjarjesh, secila me një datë në një element time dhe një titull.",
-  "bce": "p.e.s."
+  "bce": "p.e.s.",
+  "enlargeImage": "Zmadho imazhin",
+  "close": "Mbyll"
 }

@@ -107,6 +107,8 @@
   "lockedPage": "Kukhiywe i-{title}",
   "markedPage": "{title} kuzosuswa lapho kulondolozwa",
   "markedPages": "Amakhasi angu-{count} azosuswa lapho kulondolozwa",
+  "markedPageKeepsSubpage": "I-{title} izosuswa uma ulondoloza. Ikhasi layo elingaphansi lizohlala futhi likhuphukele izinga elilodwa",
+  "markedPageKeepsSubpages": "I-{title} izosuswa uma ulondoloza. Amakhasi ayo angaphansi angu-{count} azohlala futhi akhuphukele izinga elilodwa",
   "moveCancelled": "Ukuhambisa kukhanseliwe",
   "movePage": "Hambisa i-{title}",
   "movedDown": "Kuhanjiswe i-{title} phansi",

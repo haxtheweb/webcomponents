@@ -40,8 +40,8 @@
   "pasteValidJSONHere": "சரியான JSON-ஐ இங்கே ஒட்டவும்",
   "loadingFilePleaseWait": "கோப்பு ஏற்றப்படுகிறது, காத்திருக்கவும்...",
   "fileSystem": "கோப்பு முறைமை",
-  "googleDocs": "Google docs",
-  "urlEndpointJSON": "URL endpoint (JSON)",
+  "googleDocs": "Google Docs",
+  "urlEndpointJSON": "URL முனைப்புள்ளி (JSON)",
   "jsonDataBlob": "JSON தரவுத் தொகுப்பு",
   "additionalCriteriaFeedback": "கூடுதல் {criteria} பின்னூட்டம்",
   "outOfPoints": "/ {points} புள்ளிகள்",
@@ -64,5 +64,9 @@
   "rosterCaption": "மாணவர்கள்: {students} · பணிகள்: {assignments}",
   "gridInstructions": "அம்புக்குறி விசைகள் மதிப்பெண்களுக்கு இடையே நகரும், Enter தரப்படுத்தலைத் திறக்கும்",
   "totalScore": "மொத்த மதிப்பெண்",
-  "lockTotalScore": "மொத்த மதிப்பெண்ணைப் பூட்டு"
+  "lockTotalScore": "மொத்த மதிப்பெண்ணைப் பூட்டு",
+  "tagPicked": "{tag} தேர்ந்தெடுக்கப்பட்டது. அதைச் சேர்க்க ஒரு மதிப்பீட்டு அட்டவணைக் கலத்தைத் தேர்ந்தெடுக்கவும், அல்லது அதன் புலத்தில் Enter அழுத்தவும்.",
+  "tagPlaced": "{tag} {cell} இல் சேர்க்கப்பட்டது.",
+  "tagUnpicked": "{tag} கீழே வைக்கப்பட்டது.",
+  "tagsHelp": "ஒரு குறிச்சொல்லை மதிப்பீட்டு அட்டவணைக் கலத்தின் மீது இழுக்கவும், அல்லது குறிச்சொல்லையும் பின்னர் கலத்தையும் தேர்ந்தெடுக்கவும்."
 }

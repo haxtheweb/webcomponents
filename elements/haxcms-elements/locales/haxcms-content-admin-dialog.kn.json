@@ -55,6 +55,8 @@
   "actions": "ಕ್ರಿಯೆಗಳು",
   "viewRevisions": "ಪರಿಷ್ಕರಣೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
   "viewPageRevisions": "ಪುಟದ ಪರಿಷ್ಕರಣೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+  "pageHistory": "ಪುಟದ ಇತಿಹಾಸ",
+  "pageHistoryOf": "ಪುಟದ ಇತಿಹಾಸ: {title}",
   "contentPagination": "ವಿಷಯ ಪುಟ ವಿಭಜನೆ",
   "replaceSummary": "{replacementCount} {replacementUnit} ಜೊತೆ {pageCount} {pageUnit} ನವೀಕರಿಸಲಾಗಿದೆ.",
   "pageUnit": "ಪುಟ",
@@ -151,5 +153,7 @@
   "unpublish": "ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ",
   "unpublishedPages": "{count} ಪುಟಗಳ ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಲಾಗಿದೆ.",
   "unpublishing": "{count} ರಲ್ಲಿ {done} ರ ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಲಾಗುತ್ತಿದೆ…",
-  "viewRevisionsOf": "{title} ನ ಪರಿಷ್ಕರಣೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
+  "viewRevisionsOf": "{title} ನ ಪರಿಷ್ಕರಣೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+  "deleteOneToTrash": "“{title}” ಕಸದ ಬುಟ್ಟಿಗೆ ಹೋಗುತ್ತದೆ. 30 ದಿನಗಳವರೆಗೆ ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ವಿಷಯ, ಕಸದ ಬುಟ್ಟಿಯಿಂದ ಅದನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು.",
+  "deleteManyToTrash": "ಆಯ್ಕೆಮಾಡಿದ {count} ಪುಟಗಳು ಕಸದ ಬುಟ್ಟಿಗೆ ಹೋಗುತ್ತವೆ. 30 ದಿನಗಳವರೆಗೆ ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ವಿಷಯ, ಕಸದ ಬುಟ್ಟಿಯಿಂದ ಅವುಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಬಹುದು."
 }

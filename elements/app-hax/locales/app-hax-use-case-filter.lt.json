@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importuoti turinį iš esamos HAXcms svetainės",
   "haxcmsImportTooltip": "HAXcms importas",
   "haxcmsImportPrompt": "HAXcms svetainės URL",
+  "haxcmsZipImportTitle": "HAXcms svetainė",
+  "haxcmsZipImportDescription": "Importuokite iš HAX atsisiųstą svetainę (.zip su site.json) į naują HAX svetainę kartu su jos tema, failais ir nustatymais",
+  "haxcmsZipImportTooltip": "HAXcms svetainės ZIP importas",
+  "siteZipImportOff": "Šis serveris nepriima svetainių ZIP failų. Jo operatorius gali įjungti svetainių ZIP importą.",
   "notionImportDescription": "Importuoti iš Notion eksportuotą git saugyklą",
   "notionImportTooltip": "Notion importas",
   "notionImportPrompt": "Notion git saugyklos URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskusijos",
   "importKindQuiz": "Testai",
   "importKindLink": "Nuorodos",
-  "importKindFiles": "Failai"
+  "importKindFiles": "Failai",
+  "clearSearch": "Išvalyti paiešką",
+  "showAllKits": "Rodyti visus rinkinius",
+  "archivedSitesHeading": "Archyvuotos svetainės",
+  "homePageTitle": "Pagrindinis",
+  "homePageContent": "Redaguokite šį puslapį ir pradėkite kurti savo HAX svetainę!",
+  "blankSiteDescriptionTheme": "Tema Clean One ir vienas tuščias pagrindinis puslapis"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ఒక వారం దాచబడింది",
   "dismissed": "తీసివేయబడింది",
   "undo": "చర్యరద్దు",
-  "open": "తెరువు"
+  "open": "తెరువు",
+  "jobSiteDownload": "సైట్‌ను డౌన్‌లోడ్ చేస్తోంది",
+  "jobStepCollect": "సైట్‌ను సిద్ధం చేస్తోంది",
+  "jobStepZip": "సైట్‌ను జిప్ చేస్తోంది",
+  "jobSiteDownloadReady": "{name} సిద్ధంగా ఉంది",
+  "jobDownloadIt": "డౌన్‌లోడ్ చేయండి",
+  "jobSiteDownloadFailed": "సైట్ డౌన్‌లోడ్ ఆగిపోయింది",
+  "jobProgress": "{title}: పురోగతి",
+  "nothingShownHidden": "మీ దృష్టి అవసరమైనది ఏదీ లేదు ({count} దాచబడ్డాయి)",
+  "onlyNews": "మీ దృష్టి అవసరమైనది ఏదీ లేదు. కొత్తవిలో కొత్తవి: {count}"
 }

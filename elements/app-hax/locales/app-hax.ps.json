@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "پټې ځانګړنې خلاصې کړئ",
   "showTerribleThemes": "بدې بڼې وښایاست",
   "showHiddenTemplates": "پټې کينډۍ وښایاست",
+  "cheatCodes": "پټ کوډونه (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "خندوونکي اضافي شیان خلاص کړئ. یا هر چېرې پورته پورته ښکته ښکته کیڼ ښي کیڼ ښي B A ولیکئ، حتی کله چې لټون پرانیستی وي.",
+  "cheatCodesUnlocked": "🎮 پټ کوډونه خلاص شول! د نویو پروګرامونو لپاره لټون او قوماندې وګورئ.",
+  "failedToUnlockCheatCodes": "🎮 پټ کوډونه خلاص نه شول",
   "goToSite": "سایټ ته لاړ شئ",
   "systemSettings": "د سیسټم تنظیمات",
   "gettingStartedTour": "د پیل لارښود سفر",
@@ -174,5 +178,15 @@
   "you": "تاسو",
   "yours": "ستاسو اداره",
   "pluginsPanel": "پلگ انونه",
-  "suppliersPanel": "عرضه کوونکي"
+  "suppliersPanel": "عرضه کوونکي",
+  "gogglesSuggestTemplate": "ټولنه: یو کينډۍ وړاندیز کړئ",
+  "gogglesSuggestTemplateAbout": "عینکې د نښه کولو سره واغوندئ، هغه ټوټه کلیک کړئ چې غواړئ بیا یې وکاروئ او ووایاست چې د څه لپاره ده. سپارل یوه GitHub issue د هغې HTML او سکرین شاټ سره پرانیزي، ترڅو داسې کينډۍ شي چې هر څوک یې ورننویستلای شي.",
+  "activeTheme": "فعال",
+  "selectedTheme": "ټاکل شوی",
+  "activeAndSelected": "اوس فعال او ټاکل شوی",
+  "activeNow": "اوس فعال",
+  "selectedOnSave": "ټاکل شوی، د خوندي کولو پر مهال پلي کېږي",
+  "nothingAtAddressBefore": "هېڅ سایټ یا پاڼه نشته په",
+  "nothingAtAddressAfter": ". کېدای شي غلط لیکل شوی وي، یا سایټ آرشیف شوی وي. ستاسو سایټونه لاندې دي.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

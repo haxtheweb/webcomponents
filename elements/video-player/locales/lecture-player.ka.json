@@ -1,5 +1,10 @@
 {
   "missingTitle": "სათაური არ არის",
   "closeLecturePlayer": "ლექციის პლეერის დახურვა",
-  "openLecturePlayer": "ლექციის პლეერის გახსნა"
+  "openLecturePlayer": "ლექციის პლეერის გახსნა",
+  "smallVideoSize": "ვიდეოს მცირე ზომა",
+  "normalVideoSize": "ვიდეოს ჩვეულებრივი ზომა",
+  "largeVideoSize": "ვიდეოს დიდი ზომა",
+  "previousSlide": "წინა სლაიდი",
+  "nextSlide": "შემდეგი სლაიდი"
 }

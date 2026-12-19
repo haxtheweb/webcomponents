@@ -60,5 +60,6 @@
   "changed": "muutettu",
   "featureOff": "{label} pois",
   "featureOn": "{label} käytössä",
-  "featuresOnCount": "{on}/{total} käytössä"
+  "featuresOnCount": "{on}/{total} käytössä",
+  "cancel": "Peruuta"
 }

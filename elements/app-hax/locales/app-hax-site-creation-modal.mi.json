@@ -35,6 +35,8 @@
   "morePages": "+{count} anō",
   "onePageHome": "Kotahi whārangi Kāinga pātea, kua rite mō tō ihirangi",
   "pagesCount": "{count} whārangi",
+  "blocksCount": "{count} paraka",
+  "blockCount": "1 paraka",
   "pagesLabel": "Ngā whārangi tīmata",
   "palettes": "{count} papatae tae",
   "previewTheme": "Arokite i tēnei āhua",

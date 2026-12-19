@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Suratyň deňleşdirilişi",
         "description": "Suratyň keseligine deňleşdirilişi",
         "options": {
           "left": "çep",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Suratyň dik deňleşdirilişi",
         "description": "Suratyň dikligine deňleşdirilişi",
         "options": {
           "top": "ýokary",

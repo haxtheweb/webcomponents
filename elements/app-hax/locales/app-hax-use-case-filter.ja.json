@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "既存の HAXcms サイトからコンテンツをインポート",
   "haxcmsImportTooltip": "HAXcms インポート",
   "haxcmsImportPrompt": "HAXcms サイトの URL",
+  "haxcmsZipImportTitle": "HAXcms サイト",
+  "haxcmsZipImportDescription": "HAX からダウンロードしたサイト (site.json を含む .zip) を、テーマ、ファイル、設定ごと新しい HAX サイトにインポートします",
+  "haxcmsZipImportTooltip": "HAXcms サイトの zip インポート",
+  "siteZipImportOff": "このサーバーはサイトの zip を受け付けません。運用者がサイトの zip インポートを有効にできます。",
   "notionImportDescription": "Notion からエクスポートした git リポジトリをインポート",
   "notionImportTooltip": "Notion インポート",
   "notionImportPrompt": "Notion の git リポジトリの URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "ディスカッション",
   "importKindQuiz": "クイズ",
   "importKindLink": "リンク",
-  "importKindFiles": "ファイル"
+  "importKindFiles": "ファイル",
+  "clearSearch": "検索をクリア",
+  "showAllKits": "すべての Kit を表示",
+  "archivedSitesHeading": "アーカイブ済みのサイト",
+  "homePageTitle": "ホーム",
+  "homePageContent": "このページを編集して HAX サイトを始めましょう!",
+  "blankSiteDescriptionTheme": "Clean One テーマと空のホームページ 1 つ"
 }

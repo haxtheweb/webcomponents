@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "តើអ្នកប្រាកដថាចង់ {operation} {siteName} ឬ?",
   "siteOperationSuccessful": "{operation} {siteName} បានជោគជ័យ!",
-  "siteOperationFailed": "{operation} {siteName} បានបរាជ័យ"
+  "siteOperationFailed": "{operation} {siteName} បានបរាជ័យ",
+  "downloadPreparing": "កំពុងរៀបចំ {siteName} សម្រាប់ទាញយក"
 }

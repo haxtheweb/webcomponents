@@ -17,5 +17,14 @@
   "hiddenForAWeek": "已隐藏一周",
   "dismissed": "已关闭",
   "undo": "撤销",
-  "open": "打开"
+  "open": "打开",
+  "jobSiteDownload": "正在下载站点",
+  "jobStepCollect": "正在准备站点",
+  "jobStepZip": "正在压缩站点",
+  "jobSiteDownloadReady": "{name} 已就绪",
+  "jobDownloadIt": "下载",
+  "jobSiteDownloadFailed": "站点下载已停止",
+  "jobProgress": "{title}：进度",
+  "nothingShownHidden": "没有需要你处理的事项（已隐藏 {count} 项）",
+  "onlyNews": "没有需要你处理的事项。“新功能”中的新内容：{count}"
 }

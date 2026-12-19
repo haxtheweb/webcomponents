@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "ביסטו זיכער אַז דו ווילסט {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} הצלחהדיק!",
-  "siteOperationFailed": "{siteName} {operation} דורכגעפֿאַלן"
+  "siteOperationFailed": "{siteName} {operation} דורכגעפֿאַלן",
+  "downloadPreparing": "גרייט צו {siteName} צום אַראָפּלאָדן"
 }

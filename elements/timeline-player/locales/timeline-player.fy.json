@@ -13,5 +13,7 @@
   "detail": "Tiidlinedetail",
   "eventOf": "Barren {n} fan {total}",
   "noEvents": "Heakje in list mei barrens ta, elk mei in datum yn in time-elemint en in kop.",
-  "bce": "f.Kr."
+  "bce": "f.Kr.",
+  "enlargeImage": "Ofbylding fergrutsje",
+  "close": "Slute"
 }

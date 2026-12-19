@@ -1,5 +1,5 @@
 {
-  "starRating": "Star rating",
+  "starRating": "Rating na bituin",
   "rateValueOfAmount": "I-rate ng {value} sa {amount}",
   "ratingValueOutOfAmount": "{value} sa {amount} na bituin"
 }

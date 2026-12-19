@@ -13,5 +13,7 @@
   "detail": "Smálutir á tíðarlinjuni",
   "eventOf": "Hending {n} av {total}",
   "noEvents": "Legg afturat ein lista við hendingum, hvør við einum dagfesti í einum time-elementi og eini yvirskrift.",
-  "bce": "f.Kr."
+  "bce": "f.Kr.",
+  "enlargeImage": "Stórger myndina",
+  "close": "Lat aftur"
 }

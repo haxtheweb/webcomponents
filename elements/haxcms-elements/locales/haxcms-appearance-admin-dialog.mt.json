@@ -27,5 +27,10 @@
   "themePreview": "Preview tat-Tema",
   "save": "Issejvja",
   "accentNone": "Xejn",
-  "changed": "mibdul"
+  "changed": "mibdul",
+  "themeSettings": "Settings ta' {name}",
+  "themeSettingsUnnamed": "Settings tat-tema",
+  "themeSettingsDescription": "Għażliet li toffri din it-tema. Kull tema żżomm tagħha, għalhekk jekk taqleb it-tema u terġa' lura jinżammu.",
+  "themeSettingsNotSaved": "Is-settings tat-tema ma ġewx issejvjati: {message}",
+  "paletteColorsDescription": "Il-kuluri li tuża t-tema kollha"
 }

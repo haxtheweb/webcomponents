@@ -18,7 +18,7 @@
   "remix": "Рэміксаваць HAX Future Traveler",
   "github": "GitHub",
   "discord": "Discord",
-  "issues": "Issues",
+  "issues": "Задачы",
   "linkedin": "LinkedIn",
   "x": "X",
   "demoLabel": "Пра гэта дэма",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Надзеньце акуляры з Перакладам, націсніце на словы, якія няправільныя на вашай мове, і дайце правільныя. «Адправіць» адкрывае ўжо запоўнены запыт GitHub.",
   "installAll": "Усталяваць HAX: усе спосабы яго атрымаць",
   "installAllAbout": "Браўзер, HAX CLI, Node.js, PHP, настольная праграма або промпт для вашага агента.",
-  "networkBar": "Сеткавая панэль HAX"
+  "networkBar": "Сеткавая панэль HAX",
+  "gogglesSuggestTemplate": "Супольнасць: прапанаваць шаблон",
+  "gogglesSuggestTemplateAbout": "Надзеньце акуляры з Flag, націсніце на фрагмент, які хочаце выкарыстаць паўторна, і напішыце, для чаго ён. Адпраўка адкрывае GitHub issue з яго HTML і здымкам экрана, каб ён мог стаць шаблонам, які кожны можа ўставіць."
 }

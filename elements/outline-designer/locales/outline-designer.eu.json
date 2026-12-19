@@ -107,6 +107,8 @@
   "lockedPage": "{title} blokeatu da",
   "markedPage": "{title} gordetzean ezabatuko da",
   "markedPages": "{count} orri ezabatuko dira gordetzean",
+  "markedPageKeepsSubpage": "{title} gordetzean ezabatuko da. Bere azpiorria geratu egingo da eta maila bat igoko da",
+  "markedPageKeepsSubpages": "{title} gordetzean ezabatuko da. Bere {count} azpiorriak geratu egingo dira eta maila bat igoko dira",
   "moveCancelled": "Mugimendua bertan behera utzi da",
   "movePage": "Mugitu {title}",
   "movedDown": "{title} behera mugitu da",

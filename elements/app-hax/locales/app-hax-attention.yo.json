@@ -17,5 +17,14 @@
   "hiddenForAWeek": "A fi pamọ́ fún ọ̀sẹ̀ kan",
   "dismissed": "A ti yọ ọ́ kúrò",
   "undo": "Padà sẹ́yìn",
-  "open": "Ṣí"
+  "open": "Ṣí",
+  "jobSiteDownload": "À ń ṣe ìgbàsílẹ̀ ojú-òpó kan",
+  "jobStepCollect": "À ń pèsè ojú-òpó náà",
+  "jobStepZip": "À ń fún ojú-òpó náà pọ̀ sí zip",
+  "jobSiteDownloadReady": "{name} ti ṣetán",
+  "jobDownloadIt": "Ṣe ìgbàsílẹ̀ rẹ̀",
+  "jobSiteDownloadFailed": "Ìgbàsílẹ̀ ojú-òpó náà dúró",
+  "jobProgress": "{title}: ìlọsíwájú",
+  "nothingShownHidden": "Kò sí ohun tí ó nílò àfiyèsí rẹ ({count} ní ìpamọ́)",
+  "onlyNews": "Kò sí ohun tí ó nílò àfiyèsí rẹ. Tuntun nínú Kí ló jẹ́ tuntun: {count}"
 }

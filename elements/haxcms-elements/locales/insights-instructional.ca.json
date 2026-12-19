@@ -61,5 +61,6 @@
   "thresholds": "Llindars",
   "thresholdsTitle": "De moment els llindars són fixos.",
   "thresholdsInUse": "Un mur de text té més de {perHeading} paràgrafs per encapçalament; una pàgina llarga té {longPage} paràgrafs o més; una pàgina escassa té menys de {thinWords} paraules.",
-  "thresholdsBody": "Es podran ajustar per a cada lloc."
+  "thresholdsBody": "Es podran ajustar per a cada lloc.",
+  "noWeeks": "Cap secció no té nom de setmana."
 }

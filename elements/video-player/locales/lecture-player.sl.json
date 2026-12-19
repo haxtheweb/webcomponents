@@ -1,5 +1,10 @@
 {
   "missingTitle": "Manjka naslov",
   "closeLecturePlayer": "Zapri predvajalnik predavanj",
-  "openLecturePlayer": "Odpri predvajalnik predavanj"
+  "openLecturePlayer": "Odpri predvajalnik predavanj",
+  "smallVideoSize": "Majhna velikost videa",
+  "normalVideoSize": "Običajna velikost videa",
+  "largeVideoSize": "Velika velikost videa",
+  "previousSlide": "Prejšnji diapozitiv",
+  "nextSlide": "Naslednji diapozitiv"
 }

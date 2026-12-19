@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "Mapa willañiqita uraqachiy",
+  "downloadEarth": "Google Earth-paq uraqachiy",
+  "noSource": "Manaraq mapa willañiqi churasqachu.",
+  "previewSoon": "Kuyuq mapaqa manaraq kaypi kanchu. Willañiqita uraqachiy mapa app-pi kicharinaykipaq.",
+  "loading": "Mapa willañiqita ñawirispa…",
+  "unreadable": "Kay mapa willañiqita mana kaypi ñawiriyta atikurqanchu. Uraqachiy mapa app-pi kicharinaykipaq.",
+  "places": "Kay mapapi kitikuna",
+  "noPlaces": "Kay mapa willañiqiqa mana sinrichanapaq kitikunayuqchu.",
+  "point": "Chiku",
+  "path": "Ñan",
+  "area": "Suyu",
+  "earthOnly": "Kay willañiqiqa Google Earth sapalla rikuchiyta atinan kaqkunatapas hap'in, puriykuna, 3D rikch'akuna utaq pacha kuyuchiy hina. Uraqachiy llapanta rikunaykipaq.",
+  "latLon": "{lat}, {lon}"
+}

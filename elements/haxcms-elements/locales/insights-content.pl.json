@@ -62,5 +62,6 @@
   "noPages": "Nie przeskanowano stron.",
   "comingSoon": "Wkrótce",
   "trendsTitle": "Trendy",
-  "trendsBody": "Słowa i strony w czasie oraz zmiany od ostatniego skanowania."
+  "trendsBody": "Słowa i strony w czasie oraz zmiany od ostatniego skanowania.",
+  "byTopPageHint": "Strony najwyższego poziomu konspektu wraz ze wszystkim, co jest pod nimi"
 }

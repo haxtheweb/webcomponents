@@ -107,6 +107,8 @@
   "lockedPage": "{title} latsekedwa",
   "markedPage": "{title} lidzachotsedwa mukasunga",
   "markedPages": "Masamba {count} adzachotsedwa mukasunga",
+  "markedPageKeepsSubpage": "{title} lidzachotsedwa mukasunga. Tsamba lake laling'ono limatsala ndipo limakwera gawo limodzi",
+  "markedPageKeepsSubpages": "{title} lidzachotsedwa mukasunga. Masamba ake ang'onoang'ono {count} amatsala ndipo amakwera gawo limodzi",
   "moveCancelled": "Kusuntha kwalekedwa",
   "movePage": "Sunthani {title}",
   "movedDown": "{title} lasunthidwa pansi",

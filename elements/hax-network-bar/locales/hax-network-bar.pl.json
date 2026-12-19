@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Załóż gogle z Tłumaczeniem, kliknij błędne słowa w swoim języku i podaj poprawne. Wyślij otwiera wypełnione zgłoszenie w GitHub.",
   "installAll": "Zainstaluj HAX: wszystkie sposoby",
   "installAllAbout": "Przeglądarka, HAX CLI, Node.js, PHP, aplikacja na komputer lub prompt dla agenta.",
-  "networkBar": "Pasek sieci HAX"
+  "networkBar": "Pasek sieci HAX",
+  "gogglesSuggestTemplate": "Społeczność: zaproponuj szablon",
+  "gogglesSuggestTemplateAbout": "Załóż gogle z soczewką Flaga, kliknij fragment, którego chcesz użyć ponownie, i napisz, do czego służy. Wysłanie otwiera zgłoszenie na GitHub z jego HTML i zrzutem ekranu, aby mógł stać się szablonem, który każdy może wstawić."
 }

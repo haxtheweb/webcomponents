@@ -27,5 +27,10 @@
   "themePreview": "Rikch'aypa Qhawarichiynin",
   "save": "Waqaychay",
   "accentNone": "Mana ima",
-  "changed": "tikrasqa"
+  "changed": "tikrasqa",
+  "themeSettings": "{name} churanakuna",
+  "themeSettingsUnnamed": "Rikch'ay churanakuna",
+  "themeSettingsDescription": "Kay rikch'aypa quykusqan akllanakuna. Sapa rikch'aymi kikinkunata hap'in, chhaynapi rikch'ayta tikraspa kutimuspapas hap'isqa qhipakunku.",
+  "themeSettingsNotSaved": "Rikch'ay churanakunaqa mana waqaychasqachu: {message}",
+  "paletteColorsDescription": "Llapan rikch'aypa llamk'achisqan llimp'ikuna"
 }

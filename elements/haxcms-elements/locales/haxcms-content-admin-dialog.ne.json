@@ -55,6 +55,8 @@
   "actions": "कार्यहरू",
   "viewRevisions": "संशोधनहरू हेर्नुहोस्",
   "viewPageRevisions": "पेज संशोधनहरू हेर्नुहोस्",
+  "pageHistory": "पृष्ठ इतिहास",
+  "pageHistoryOf": "पृष्ठ इतिहास: {title}",
   "contentPagination": "सामग्री पृष्ठाङ्कन",
   "replaceSummary": "{pageCount} {pageUnit} मा {replacementCount} {replacementUnit} सहित अद्यावधिक गरियो।",
   "pageUnit": "पेज",
@@ -151,5 +153,7 @@
   "unpublish": "अप्रकाशित गर्नुहोस्",
   "unpublishedPages": "{count} पृष्ठ अप्रकाशित गरियो।",
   "unpublishing": "{count} मध्ये {done} अप्रकाशित गर्दै…",
-  "viewRevisionsOf": "{title} का संशोधनहरू हेर्नुहोस्"
+  "viewRevisionsOf": "{title} का संशोधनहरू हेर्नुहोस्",
+  "deleteOneToTrash": "“{title}” रद्दीटोकरीमा जान्छ। तपाईं ३० दिनसम्म साइट सेटिङहरू, सामग्री, रद्दीटोकरीबाट यसलाई पुनर्स्थापना गर्न सक्नुहुन्छ।",
+  "deleteManyToTrash": "छानिएका {count} पृष्ठहरू रद्दीटोकरीमा जान्छन्। तपाईं ३० दिनसम्म साइट सेटिङहरू, सामग्री, रद्दीटोकरीबाट तिनलाई पुनर्स्थापना गर्न सक्नुहुन्छ।"
 }

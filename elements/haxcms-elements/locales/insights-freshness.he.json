@@ -80,8 +80,12 @@
   "historyFailedOne": "לא ניתן היה לקרוא את ההיסטוריה של דף אחד.",
   "viewRevisions": "הצגת גרסאות",
   "viewRevisionsOf": "הצגת הגרסאות של {title}",
+  "pageHistory": "היסטוריית הדף",
+  "pageHistoryOf": "היסטוריית הדף: {title}",
   "morePages": "+{n} נוספים",
   "remindersTitle": "תזכורות",
   "remindersText": "תזכורות לדפים שלא נגעו בהם {days} ימים.",
-  "remindersTextYear": "תזכורות לדפים שלא נגעו בהם שנה."
+  "remindersTextYear": "תזכורות לדפים שלא נגעו בהם שנה.",
+  "timelineDatesHint": "לפי מועד יצירת כל דף ומועד השינוי האחרון בו",
+  "noDatedChanges": "עדיין אין שינויים עם תאריך"
 }

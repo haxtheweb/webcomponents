@@ -1,0 +1,16 @@
+{
+  "map": "Bản đồ",
+  "download": "Tải tệp bản đồ",
+  "downloadEarth": "Tải cho Google Earth",
+  "noSource": "Chưa đặt tệp bản đồ nào.",
+  "previewSoon": "Bản đồ tương tác chưa có ở đây. Tải tệp xuống để mở trong ứng dụng bản đồ.",
+  "loading": "Đang đọc tệp bản đồ…",
+  "unreadable": "Không thể đọc tệp bản đồ này ở đây. Tải xuống để mở trong ứng dụng bản đồ.",
+  "places": "Địa điểm trên bản đồ này",
+  "noPlaces": "Tệp bản đồ này không có địa điểm nào để liệt kê.",
+  "point": "Điểm",
+  "path": "Đường đi",
+  "area": "Vùng",
+  "earthOnly": "Tệp này còn có nội dung chỉ Google Earth hiển thị được, như chuyến tham quan, mô hình 3D hoặc hoạt ảnh theo thời gian. Tải xuống để xem toàn bộ.",
+  "latLon": "{lat}, {lon}"
+}

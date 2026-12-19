@@ -11,5 +11,9 @@
   "withdrawDetail": "Mọi dịch vụ quay lại hỏi trước: video, bản đồ và nội dung nhúng khác sẽ hỏi lại trước khi tải.",
   "withdrawAll": "Rút lại tất cả lựa chọn",
   "privacyWithdrawn": "Đã rút lại lựa chọn quyền riêng tư. Mỗi dịch vụ sẽ hỏi lại.",
-  "settingsCleared": "Đã xóa các cài đặt đã lưu. HAX trở lại trạng thái ban đầu trên trình duyệt này."
+  "settingsCleared": "Đã xóa các cài đặt đã lưu. HAX trở lại trạng thái ban đầu trên trình duyệt này.",
+  "discardCharacterTitle": "Hủy các thay đổi nhân vật?",
+  "discardCharacterMessage": "Nhân vật của bạn có thay đổi chưa lưu. Đóng bây giờ sẽ giữ nguyên như cũ.",
+  "discardChanges": "Hủy thay đổi",
+  "keepEditing": "Tiếp tục chỉnh sửa"
 }

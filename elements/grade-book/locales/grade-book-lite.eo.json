@@ -1,7 +1,7 @@
 {
   "downloadingPdfPleaseWait": "Elŝutante PDF, bonvolu atendi...",
   "downloadPdf": "Elŝuti PDF",
-  "csvURL": "CSV URL",
+  "csvURL": "CSV-URL",
   "points": "Poentoj",
   "criteria": "Kriterioj",
   "description": "Priskribo",
@@ -64,5 +64,9 @@
   "rosterCaption": "Studentoj: {students} · Taskoj: {assignments}",
   "gridInstructions": "Sagoklavoj movas inter notoj, Enter malfermas taksadon",
   "totalScore": "Totala poentaro",
-  "lockTotalScore": "Ŝlosi la totalan poentaron"
+  "lockTotalScore": "Ŝlosi la totalan poentaron",
+  "tagPicked": "{tag} prenita. Elektu ĉelon de la rubriko, aŭ premu Enter en ĝia kampo, por aldoni ĝin.",
+  "tagPlaced": "{tag} aldonita al {cell}.",
+  "tagUnpicked": "{tag} demetita.",
+  "tagsHelp": "Trenu etikedon sur ĉelon de la rubriko, aŭ elektu la etikedon kaj poste la ĉelon."
 }

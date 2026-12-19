@@ -1,0 +1,16 @@
+{
+  "map": "Karta",
+  "download": "Ladda ner kartfil",
+  "downloadEarth": "Ladda ner för Google Earth",
+  "noSource": "Ingen kartfil har angetts.",
+  "previewSoon": "Den interaktiva kartan finns inte här än. Ladda ner filen för att öppna den i en kartapp.",
+  "loading": "Läser kartfilen…",
+  "unreadable": "Kartfilen kunde inte läsas här. Ladda ner den för att öppna den i en kartapp.",
+  "places": "Platser på den här kartan",
+  "noPlaces": "Kartfilen har inga platser att lista.",
+  "point": "Punkt",
+  "path": "Sträcka",
+  "area": "Område",
+  "earthOnly": "Filen har också innehåll som bara Google Earth kan visa, till exempel turer, 3D-modeller eller tidsanimering. Ladda ner den för att se allt.",
+  "latLon": "{lat}, {lon}"
+}

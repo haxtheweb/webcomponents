@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Buɗe ɓoyayyun fasaloli",
   "showTerribleThemes": "Nuna munanan jigogi",
   "showHiddenTemplates": "Nuna ɓoyayyun samfura",
+  "cheatCodes": "Lambobin dabara (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Buɗe ƙarin abubuwan wasa. Ko ka rubuta sama sama ƙasa ƙasa hagu dama hagu dama B A a ko'ina, ko da bincike a buɗe yake.",
+  "cheatCodesUnlocked": "🎮 An buɗe lambobin dabara! Duba bincike da umarni don sababbin shirye-shirye.",
+  "failedToUnlockCheatCodes": "🎮 An kasa buɗe lambobin dabara",
   "goToSite": "Je zuwa gidan yanar gizo",
   "systemSettings": "Saitunan Tsarin",
   "gettingStartedTour": "Rangadin farawa",
@@ -174,5 +178,15 @@
   "you": "Kai",
   "yours": "Ƙungiyarka",
   "pluginsPanel": "Ƙarin kayan aiki",
-  "suppliersPanel": "Masu samarwa"
+  "suppliersPanel": "Masu samarwa",
+  "gogglesSuggestTemplate": "Al'umma: Ba da shawarar samfuri",
+  "gogglesSuggestTemplateAbout": "Sanya tabarau tare da Alama, danna ɓangaren da kake son sake amfani da shi kuma ka faɗi abin da yake yi. Aikawa yana buɗe GitHub issue mai HTML ɗinsa da hoton allo, don ya zama samfurin da kowa zai iya sakawa.",
+  "activeTheme": "Mai aiki",
+  "selectedTheme": "An zaɓa",
+  "activeAndSelected": "Yana aiki yanzu kuma an zaɓa",
+  "activeNow": "Yana aiki yanzu",
+  "selectedOnSave": "An zaɓa, zai yi aiki idan ka ajiye",
+  "nothingAtAddressBefore": "Babu shafin yanar gizo ko shafi a",
+  "nothingAtAddressAfter": ". Wataƙila an rubuta ba daidai ba, ko an adana shafin. Shafukanka suna ƙasa.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

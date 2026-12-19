@@ -9,7 +9,7 @@
   "hour": "valandą",
   "hours": "valandas",
   "minute": "minutę",
-  "minutes": "minutes",
+  "minutes": "minutės",
   "second": "sekundę",
   "seconds": "sekundes",
   "bulkReplaceConfirm": "Šio masinio pakeitimo negalima atšaukti. Tęsti?",
@@ -55,6 +55,8 @@
   "actions": "Veiksmai",
   "viewRevisions": "Peržiūrėti versijas",
   "viewPageRevisions": "Peržiūrėti puslapio versijas",
+  "pageHistory": "Puslapio istorija",
+  "pageHistoryOf": "Puslapio istorija: {title}",
   "contentPagination": "Turinio puslapiavimas",
   "replaceSummary": "Atnaujinta: {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "psl.",
@@ -151,5 +153,7 @@
   "unpublish": "Atšaukti paskelbimą",
   "unpublishedPages": "Atšauktas puslapių paskelbimas: {count}.",
   "unpublishing": "Atšaukiamas paskelbimas {done} iš {count}…",
-  "viewRevisionsOf": "Rodyti {title} versijas"
+  "viewRevisionsOf": "Rodyti {title} versijas",
+  "deleteOneToTrash": "„{title}“ perkeliamas į šiukšlinę. 30 dienų galite jį atkurti skiltyje Svetainės nustatymai, Turinys, Šiukšlinė.",
+  "deleteManyToTrash": "Pasirinkti puslapiai ({count}) perkeliami į šiukšlinę. 30 dienų galite juos atkurti skiltyje Svetainės nustatymai, Turinys, Šiukšlinė."
 }

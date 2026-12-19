@@ -64,5 +64,9 @@
   "rosterCaption": "学生数：{students} · 課題数：{assignments}",
   "gridInstructions": "矢印キーで成績間を移動し、Enter キーで採点を開きます",
   "totalScore": "合計点",
-  "lockTotalScore": "合計点をロック"
+  "lockTotalScore": "合計点をロック",
+  "tagPicked": "{tag} を選びました。追加するにはルーブリックのセルを選ぶか、そのフィールドで Enter を押してください。",
+  "tagPlaced": "{tag} を {cell} に追加しました。",
+  "tagUnpicked": "{tag} を置きました。",
+  "tagsHelp": "タグをルーブリックのセルにドラッグするか、タグを選んでからセルを選んでください。"
 }

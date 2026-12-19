@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Har sahifada",
   "selectRow": "{n}-qatorni tanlash",
+  "rowNumber": "{n}-qator",
   "selectAll": "Bu sahifadagi hammasini tanlash",
   "selectedCount": "{n} ta tanlandi",
   "format": "Format",

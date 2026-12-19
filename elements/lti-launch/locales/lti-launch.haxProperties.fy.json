@@ -32,11 +32,11 @@
         "description": "Allinnich LTI 1.3: it oanmeld-inisjearadres fan it ark. Hjirmei, in client ID en in deployment ID stjoert de knop in LTI-oanmeldfersyk ynstee fan in gewoane keppeling te iepenjen. Om de start ôf te meitsjen is de LTI-tsjinst fan dizze side nedich."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI-client-ID",
         "description": "De client ID dy't it ark oan dizze side jûn hat. In iepenbiere identifikaasje, gjin geheim: set hjir nea kaaien of geheimen."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI-deployment-ID",
         "description": "De deployment ID dy't it ark oan dizze side jûn hat. In iepenbiere identifikaasje, gjin geheim."
       },
       {

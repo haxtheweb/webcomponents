@@ -20,7 +20,7 @@
         "title": "Status",
         "description": "Het instellen van de status past kleuren en pictogrammen daarop aan",
         "options": {
-          "stop": "Stop",
+          "stop": "Stoppen",
           "warning": "Waarschuwing",
           "success": "Bevestiging",
           "info": "Mededeling",

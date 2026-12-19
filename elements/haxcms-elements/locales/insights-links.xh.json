@@ -100,5 +100,6 @@
   "problemsCaption": "Amakhonkco angaphandle afuna ingqwalasela",
   "result": "Isiphumo",
   "noProblems": "Ikhonkco langaphandle ngalinye elijongiweyo liphendule.",
-  "noOutsideToCheck": "Akukho makhonkco angaphandle okujongwa."
+  "noOutsideToCheck": "Akukho makhonkco angaphandle okujongwa.",
+  "linkFindingsHint": "Ukusuka kumakhonkco akwiphepha ngalinye nakwiidilesi zamaphepha esayithi"
 }

@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Ulanyjylar serweriň iň soňky çykyşyny derrew görmeli bolsa, muny öçüriň.",
   "forceBrowserUpgrade": "Brauzeri täzelemäge mejbur et",
   "forceBrowserUpgradeDescription": "Saýty ýüklemezden öň hemişe täzelenýän brauzerleri talap et.",
+  "pageCache": "Myhmanlar üçin sahypa keşi",
+  "pageCacheDescription": "Myhmanlaryň sahypa ýüklemelerini her sahypanyň saklanan nusgasyndan beriň. Sahypalary her gezek täzeden döredilmeli saýt üçin öçüriň.",
   "unableToLoadSiteDetails": "Saýtyň maglumatlaryny ýükläp bolmady.",
   "noSiteDetails": "Saýtyň maglumatlary ýok.",
   "save": "Ýatda saklamak",

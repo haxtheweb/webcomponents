@@ -49,13 +49,13 @@
   "urlEndpointJSON": "URL rape (JSON)",
   "jsonDataBlob": "JSON mba'ekuaarã ñembyaty",
   "additionalCriteriaFeedback": "{criteria} mbohovái ambue",
-  "outOfPoints": "/ {points} pts",
+  "outOfPoints": "/ {points} kyta",
   "feedbackReport": "Mbohovái marandu",
   "criteriaDetails": "Jehechakuaarã mba'emimi",
   "yourFeedback": "Nde mbohovái",
   "additionalCriteriaFeedbackHeading": "Jehechakuaarã mbohovái ambue",
   "yourTotalScore": "Nde papaha opavave",
-  "scoreOutOfPoints": "{score} / {points} pts",
+  "scoreOutOfPoints": "{score} / {points} kyta",
   "studentAssignment": "{student} rembiapo {assignment}",
   "downloadPDF": "Mboguejy PDF",
   "displayMode1": "Reko 1",
@@ -67,5 +67,9 @@
   "rosterCaption": "Temimbo’e: {students} · Tembiapo: {assignments}",
   "gridInstructions": "Flecha teclas ndive eguata notakuéra apytépe, Enter ombojuruja ñemoĩ",
   "totalScore": "Nota papapy",
-  "lockTotalScore": "Emboty nota papapy"
+  "lockTotalScore": "Emboty nota papapy",
+  "tagPicked": "{tag} jeiporavopyre. Eiporavo peteĩ rúbrica koty, térã ejopy Enter ijyvápe, embojuaju hag̃ua.",
+  "tagPlaced": "{tag} ojembojuaju {cell}-pe.",
+  "tagUnpicked": "{tag} oñemoĩ yvýpe.",
+  "tagsHelp": "Egueraha peteĩ marandu'i rúbrica koty ári, térã eiporavo marandu'i ha upéi koty."
 }

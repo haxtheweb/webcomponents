@@ -1,5 +1,6 @@
 {
   "heading": "Tænastur, sum henda síðan kann nýta",
+  "headingBrowser": "Tænastur, sum HAX kann brúka í hesum kaga",
   "allowPrefix": "Loyv",
   "stateAllow": "Loyvt",
   "stateDeny": "Ikki loyvt",
@@ -7,6 +8,7 @@
   "withdrawAll": "Tak øll val aftur",
   "changedAllow": "Goymt: {service} er loyvt.",
   "changedDeny": "Goymt: {service} er ikki loyvt.",
+  "changedAsk": "Goymt: {service} spyr fyrst.",
   "withdrawn": "Øll val eru tikin aftur. Hvør tænasta spyr aftur.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

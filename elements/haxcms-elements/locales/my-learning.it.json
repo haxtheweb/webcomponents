@@ -145,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Adatta l'intera mappa",
   "zoomIn": "Ingrandisci",
-  "zoomOut": "Riduci"
+  "zoomOut": "Riduci",
+  "savedOnThisDeviceOnly": "Salvato solo su questo dispositivo. Nessun altro può vederlo, a meno che questo sito non lo invii a un learning record store."
 }

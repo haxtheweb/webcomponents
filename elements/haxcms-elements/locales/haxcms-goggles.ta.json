@@ -96,7 +96,7 @@
   "builtOn": "அடிப்படை",
   "markup": "குறியீட்டு மொழி",
   "propertiesNow": "இப்போதைய பண்புகள் ({count})",
-  "slots": "Slots",
+  "slots": "ஸ்லாட்கள்",
   "inTheEditor": "HAX திருத்தியில்",
   "editable": "திருத்தக்கூடியது",
   "editableAs": "\"{name}\" ஆகத் திருத்தக்கூடியது",
@@ -146,8 +146,8 @@
   "lensesOff": "வில்லைகள் அணைக்கப்பட்டன",
   "lensesOn": "வில்லைகள் இயக்கத்தில்",
   "takeOff": "கழற்று",
-  "commitOne": "{count} commit",
-  "commitMany": "{count} commits",
+  "commitOne": "{count} கமிட்",
+  "commitMany": "{count} கமிட்கள்",
   "yearRange": "{from} முதல் {to} வரை",
   "lensTranslate": "மொழிபெயர்",
   "lensTranslateSay": "மொழிபெயர்ப்பு லென்ஸ். கோடிட்ட ஒவ்வொரு உரைப் பகுதியையும் மேம்படுத்தலாம். ஒன்றைத் தட்டுங்கள்.",
@@ -213,5 +213,8 @@
   "downloadReplay": "ரீப்ளேயைப் பதிவிறக்கு",
   "swappedCount": "மாற்றுப் பொருள்களால் மாற்றப்பட்ட தனிப்பட்ட கோப்புகள்: {count}",
   "pathLabel": "பாதை",
-  "githubAccount": "புகார்கள் GitHub-க்குச் செல்லும்; உங்களுக்கு GitHub கணக்கு தேவை."
+  "githubAccount": "புகார்கள் GitHub-க்குச் செல்லும்; உங்களுக்கு GitHub கணக்கு தேவை.",
+  "suggestTemplate": "வார்ப்புருவாக்கு",
+  "whatTemplateFor": "இது எதற்கானது, யாராவது எப்போது பயன்படுத்துவார்கள்?",
+  "templateMarkupNote": "இந்தச் சிக்கல் இந்தப் பகுதியின் HTML ஐக் கொண்டுள்ளது, எனவே இது யாரும் செருகக்கூடிய வார்ப்புருவாக மாறலாம். தனிப்பட்ட எதையும் சேர்க்காதீர்கள்."
 }

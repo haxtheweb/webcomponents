@@ -64,5 +64,9 @@
   "rosterCaption": "Estudiantes: {students} · Tareas: {assignments}",
   "gridInstructions": "Las teclas de flecha se mueven entre calificaciones, Intro abre la calificación",
   "totalScore": "Puntuación total",
-  "lockTotalScore": "Bloquear puntuación total"
+  "lockTotalScore": "Bloquear puntuación total",
+  "tagPicked": "{tag} seleccionada. Selecciona una celda de la rúbrica, o pulsa Enter en su campo, para añadirla.",
+  "tagPlaced": "{tag} añadida a {cell}.",
+  "tagUnpicked": "{tag} soltada.",
+  "tagsHelp": "Arrastra una etiqueta a una celda de la rúbrica, o selecciona la etiqueta y luego la celda."
 }

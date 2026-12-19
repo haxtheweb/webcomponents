@@ -80,8 +80,12 @@
   "historyFailedOne": "Ba a iya karanta tarihin shafi 1 ba.",
   "viewRevisions": "Duba bita-bita",
   "viewRevisionsOf": "Duba bita-bitar {title}",
+  "pageHistory": "Tarihin shafi",
+  "pageHistoryOf": "Tarihin shafi: {title}",
   "morePages": "+{n} ƙari",
   "remindersTitle": "Tunatarwa",
   "remindersText": "Tunatarwa don shafukan da ba a taɓa ba cikin kwanaki {days}.",
-  "remindersTextYear": "Tunatarwa don shafukan da ba a taɓa ba cikin shekara guda."
+  "remindersTextYear": "Tunatarwa don shafukan da ba a taɓa ba cikin shekara guda.",
+  "timelineDatesHint": "Daga lokacin da aka yi kowane shafi da lokacin da aka canza shi na ƙarshe",
+  "noDatedChanges": "Babu canje-canje masu kwanan wata tukuna"
 }

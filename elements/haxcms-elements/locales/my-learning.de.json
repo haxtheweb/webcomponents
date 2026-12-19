@@ -145,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Ganze Karte einpassen",
   "zoomIn": "Vergrößern",
-  "zoomOut": "Verkleinern"
+  "zoomOut": "Verkleinern",
+  "savedOnThisDeviceOnly": "Nur auf diesem Gerät gespeichert. Niemand sonst kann es sehen, es sei denn, diese Website sendet es an einen Learning Record Store."
 }

@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Deaktiveer dit as gebruikers altyd onmiddellik die nuutste bedieneruitset moet sien.",
   "forceBrowserUpgrade": "Dwing blaaieropgradering af",
   "forceBrowserUpgradeDescription": "Vereis immergroen blaaiers voordat die webwerfervaring gelaai word.",
+  "pageCache": "Bladsykas vir besoekers",
+  "pageCacheDescription": "Bedien besoekers se bladsylaaie uit 'n gestoorde kopie van elke bladsy. Skakel af vir 'n werf waarvan die bladsye by elke besoek vars gelewer moet word.",
   "unableToLoadSiteDetails": "Kan nie webwerfbesonderhede laai nie.",
   "noSiteDetails": "Geen webwerfbesonderhede is beskikbaar nie.",
   "save": "Stoor",

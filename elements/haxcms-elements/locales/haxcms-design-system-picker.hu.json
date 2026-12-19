@@ -1,0 +1,11 @@
+{
+  "designSystem": "Dizájnrendszer",
+  "defaultChoice": "{name} (alapértelmezett)",
+  "themeDefaultChoice": "{name} (téma alapértelmezése)",
+  "by": "{maker}",
+  "official": "Hivatalos rendszer",
+  "haxOriginal": "A HAX készítette",
+  "haxHomage": "HAX tisztelgés",
+  "seenIn": "Látható itt: {places}",
+  "site": "{name} webhely"
+}

@@ -80,8 +80,12 @@
   "historyFailedOne": "1 битнең тарихын укып булмады.",
   "viewRevisions": "Версияләрне карау",
   "viewRevisionsOf": "{title} версияләрен карау",
+  "pageHistory": "Бит тарихы",
+  "pageHistoryOf": "Бит тарихы: {title}",
   "morePages": "+{n} тагын",
   "remindersTitle": "Искә төшерүләр",
   "remindersText": "{days} көн кагылмаган битләр өчен искә төшерүләр.",
-  "remindersTextYear": "Бер ел кагылмаган битләр өчен искә төшерүләр."
+  "remindersTextYear": "Бер ел кагылмаган битләр өчен искә төшерүләр.",
+  "timelineDatesHint": "Һәр битнең кайчан ясалуы һәм соңгы тапкыр үзгәртелүе буенча",
+  "noDatedChanges": "Датасы булган үзгәрешләр әлегә юк"
 }

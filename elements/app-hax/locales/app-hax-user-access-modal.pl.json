@@ -9,5 +9,10 @@
   "loadingAddingUser": "Dodawanie użytkownika...",
   "grantAccessTo": "Przyznaj dostęp dla:",
   "networkErrorTryAgain": "Wystąpił błąd sieci. Spróbuj ponownie.",
-  "characterWillAppear": "Postać pojawi się po wpisaniu nazwy użytkownika"
+  "characterWillAppear": "Postać pojawi się po wpisaniu nazwy użytkownika",
+  "enterAUsername": "Wpisz nazwę użytkownika osoby, którą chcesz dodać.",
+  "whoHasAccess": "Kto ma dostęp",
+  "siteOwner": "{name} (właściciel)",
+  "onlyOwnerHasAccess": "Na razie dostęp ma tylko właściciel.",
+  "loadingWhoHasAccess": "Wczytywanie listy osób z dostępem..."
 }

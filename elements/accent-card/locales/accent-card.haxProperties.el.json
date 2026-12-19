@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Στοίχιση εικόνας",
         "description": "Οριζόντια στοίχιση εικόνας",
         "options": {
           "left": "αριστερά",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Κατακόρυφη στοίχιση εικόνας",
         "description": "Κάθετη στοίχιση εικόνας",
         "options": {
           "top": "πάνω",

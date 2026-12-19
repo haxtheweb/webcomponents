@@ -61,5 +61,6 @@
   "thresholds": "Soglie",
   "thresholdsTitle": "E soglie sò fisse per avà.",
   "thresholdsInUse": "Un muru di testu hà più di {perHeading} paragrafi per titulu; una pagina longa hà {longPage} paragrafi o più; una pagina magra hà menu di {thinWords} parolle.",
-  "thresholdsBody": "Seranu adattabili per ogni situ."
+  "thresholdsBody": "Seranu adattabili per ogni situ.",
+  "noWeeks": "Nisuna sezzione ùn hè chjamata cum'è settimana."
 }

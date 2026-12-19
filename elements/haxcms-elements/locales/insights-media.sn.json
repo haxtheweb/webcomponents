@@ -57,5 +57,7 @@
   "noTitledMedia": "Hapana mavhidhiyo kana zvakaiswa mukati pamapeji aya.",
   "titleMissing": "Hazvipo",
   "titleGeneric": "Zvakawandisa",
-  "titleOk": "Zvakanaka"
+  "titleOk": "Zvakanaka",
+  "filesList": "Rondedzero yemafaira esaiti",
+  "inFilesList": "Murondedzero yemafaira esaiti"
 }

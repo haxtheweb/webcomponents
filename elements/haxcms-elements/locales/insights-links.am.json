@@ -100,5 +100,6 @@
   "problemsCaption": "ትኩረት የሚያስፈልጋቸው ውጫዊ አገናኞች",
   "result": "ውጤት",
   "noProblems": "እያንዳንዱ የተፈተሸ ውጫዊ አገናኝ መልስ ሰጥቷል።",
-  "noOutsideToCheck": "የሚፈተሹ ውጫዊ አገናኞች የሉም።"
+  "noOutsideToCheck": "የሚፈተሹ ውጫዊ አገናኞች የሉም።",
+  "linkFindingsHint": "በእያንዳንዱ ገጽ ላይ ካሉ አገናኞችና ከድረ ገጹ ገጾች አድራሻዎች"
 }

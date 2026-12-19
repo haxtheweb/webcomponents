@@ -9,5 +9,10 @@
   "loadingAddingUser": "사용자 추가 중...",
   "grantAccessTo": "접근 권한 부여 대상:",
   "networkErrorTryAgain": "네트워크 오류가 발생했습니다. 다시 시도하세요.",
-  "characterWillAppear": "사용자 이름을 입력하면 캐릭터가 나타납니다"
+  "characterWillAppear": "사용자 이름을 입력하면 캐릭터가 나타납니다",
+  "enterAUsername": "추가할 사람의 사용자 이름을 입력하세요.",
+  "whoHasAccess": "액세스 권한이 있는 사람",
+  "siteOwner": "{name} (소유자)",
+  "onlyOwnerHasAccess": "아직 소유자만 액세스할 수 있습니다.",
+  "loadingWhoHasAccess": "액세스 권한이 있는 사람을 불러오는 중..."
 }

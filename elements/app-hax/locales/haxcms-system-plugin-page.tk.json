@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Sahypa başyna",
   "selectRow": "{n}-nji setiri saýla",
+  "rowNumber": "{n}-nji setir",
   "selectAll": "Bu sahypadaky hemmesini saýla",
   "selectedCount": "{n} saýlandy",
   "format": "Format",

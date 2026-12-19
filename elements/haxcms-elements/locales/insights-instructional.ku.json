@@ -61,5 +61,6 @@
   "thresholds": "Sînor",
   "thresholdsTitle": "Sînor niha sabit in.",
   "thresholdsInUse": "Dîwarekî nivîsê zêdetirî {perHeading} paragraf ji bo her sernivîsê heye; rûpeleke dirêj {longPage} an zêdetir paragraf heye; rûpeleke tenik di bin {thinWords} peyvan de ye.",
-  "thresholdsBody": "Ew ê ji bo her malperê bên mîhengkirin."
+  "thresholdsBody": "Ew ê ji bo her malperê bên mîhengkirin.",
+  "noWeeks": "Tu beş wek hefte nehatine binavkirin."
 }

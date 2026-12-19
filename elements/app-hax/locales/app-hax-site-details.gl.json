@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Seguro que queres {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} completado correctamente!",
-  "siteOperationFailed": "{siteName}: fallou {operation}"
+  "siteOperationFailed": "{siteName}: fallou {operation}",
+  "downloadPreparing": "Preparando {siteName} para descargar"
 }

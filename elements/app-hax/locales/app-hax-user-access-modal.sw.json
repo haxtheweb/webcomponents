@@ -9,5 +9,10 @@
   "loadingAddingUser": "Inaongeza mtumiaji...",
   "grantAccessTo": "Toa ufikiaji kwa:",
   "networkErrorTryAgain": "Hitilafu ya mtandao imetokea. Tafadhali jaribu tena.",
-  "characterWillAppear": "Mhusika ataonekana utakapoingiza jina la mtumiaji"
+  "characterWillAppear": "Mhusika ataonekana utakapoingiza jina la mtumiaji",
+  "enterAUsername": "Weka jina la mtumiaji la mtu wa kuongeza.",
+  "whoHasAccess": "Nani ana ufikiaji",
+  "siteOwner": "{name} (mmiliki)",
+  "onlyOwnerHasAccess": "Hadi sasa mmiliki pekee ndiye ana ufikiaji.",
+  "loadingWhoHasAccess": "Inapakia walio na ufikiaji..."
 }

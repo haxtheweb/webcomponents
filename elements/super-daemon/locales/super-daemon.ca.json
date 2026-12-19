@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} de {total} resultats",
   "runResult": "Executa un resultat",
   "sayPickResult": "el segon",
-  "voiceNeedsConsent": "Aquest navegador no pot entendre la veu al teu dispositiu."
+  "voiceNeedsConsent": "Aquest navegador no pot entendre la veu al teu dispositiu.",
+  "pathSite": "Lloc",
+  "pathEditor": "Editor",
+  "pathSettings": "Configuració",
+  "pathYou": "Vós",
+  "pathGettingStarted": "Primers passos"
 }

@@ -61,5 +61,6 @@
   "thresholds": "Chegaralar",
   "thresholdsTitle": "Hozircha chegaralar oʻzgarmas.",
   "thresholdsInUse": "Matn devorida har bir sarlavhaga {perHeading} tadan ortiq xatboshi bor; uzun sahifada {longPage} yoki undan ortiq xatboshi bor; yupqa sahifada {thinWords} soʻzdan kam.",
-  "thresholdsBody": "Ularni har bir sayt uchun sozlash mumkin boʻladi."
+  "thresholdsBody": "Ularni har bir sayt uchun sozlash mumkin boʻladi.",
+  "noWeeks": "Hech bir boʻlim hafta deb nomlanmagan."
 }

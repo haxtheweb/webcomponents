@@ -146,7 +146,7 @@
   "lensesOff": "Läätsed väljas",
   "lensesOn": "Läätsed sees",
   "takeOff": "Võta eest",
-  "commitOne": "{count} commit",
+  "commitOne": "{count} sissekanne",
   "commitMany": "{count} commiti",
   "yearRange": "{from}–{to}",
   "lensTranslate": "Tõlgi",
@@ -213,5 +213,8 @@
   "downloadReplay": "Laadi taasesitus alla",
   "swappedCount": "Kohatäidetega asendatud privaatfailid: {count}",
   "pathLabel": "Tee",
-  "githubAccount": "Aruanded lähevad GitHubi; sul on vaja GitHubi kontot."
+  "githubAccount": "Aruanded lähevad GitHubi; sul on vaja GitHubi kontot.",
+  "suggestTemplate": "Tee sellest mall",
+  "whatTemplateFor": "Milleks see on ja millal keegi seda kasutaks?",
+  "templateMarkupNote": "Probleem sisaldab selle osa HTML-i, et sellest saaks mall, mida igaüks saab lisada. Jäta välja kõik privaatne."
 }

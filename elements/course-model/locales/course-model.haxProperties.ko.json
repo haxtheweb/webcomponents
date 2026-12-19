@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "제목",
         "description": "코스 모델 위에 표시되는 제목입니다."
       },
       {

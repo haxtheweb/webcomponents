@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Sigur vrei să efectuezi operațiunea de {operation} pentru {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} reușită!",
-  "siteOperationFailed": "{siteName}: {operation} eșuată"
+  "siteOperationFailed": "{siteName}: {operation} eșuată",
+  "downloadPreparing": "Se pregătește {siteName} pentru descărcare"
 }

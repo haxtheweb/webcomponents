@@ -213,5 +213,8 @@
   "downloadReplay": "Niżżel ir-replay",
   "swappedCount": "Fajls privati mibdula b'placeholders: {count}",
   "pathLabel": "Mogħdija",
-  "githubAccount": "Ir-rapporti jmorru għal GitHub; għandek bżonn kont ta' GitHub."
+  "githubAccount": "Ir-rapporti jmorru għal GitHub; għandek bżonn kont ta' GitHub.",
+  "suggestTemplate": "Agħmlu mudell",
+  "whatTemplateFor": "Għalxiex inhu, u meta xi ħadd jużah?",
+  "templateMarkupNote": "L-issue iġġorr l-HTML ta' din il-biċċa, biex issir mudell li kulħadd jista' jdaħħal. Tinkludix xi ħaġa privata."
 }

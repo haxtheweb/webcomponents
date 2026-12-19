@@ -1,5 +1,6 @@
 {
   "heading": "Layanan yang dapat digunakan situs ini",
+  "headingBrowser": "Layanan yang dapat digunakan HAX di browser ini",
   "allowPrefix": "Izinkan",
   "stateAllow": "Diizinkan",
   "stateDeny": "Tidak diizinkan",
@@ -7,6 +8,7 @@
   "withdrawAll": "Tarik semua pilihan",
   "changedAllow": "Tersimpan: {service} diizinkan.",
   "changedDeny": "Tersimpan: {service} tidak diizinkan.",
+  "changedAsk": "Tersimpan: {service} akan bertanya dulu.",
   "withdrawn": "Semua pilihan ditarik. Setiap layanan akan bertanya lagi.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

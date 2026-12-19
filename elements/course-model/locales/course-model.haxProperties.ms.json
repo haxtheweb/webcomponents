@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "tajuk",
         "description": "Tajuk yang dipaparkan di atas model kursus."
       },
       {

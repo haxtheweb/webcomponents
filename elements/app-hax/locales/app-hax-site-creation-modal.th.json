@@ -35,6 +35,8 @@
   "morePages": "+อีก {count}",
   "onePageHome": "หน้าแรกว่างหนึ่งหน้า พร้อมสำหรับเนื้อหาของคุณ",
   "pagesCount": "{count} หน้า",
+  "blocksCount": "{count} บล็อก",
+  "blockCount": "1 บล็อก",
   "pagesLabel": "หน้าเริ่มต้น",
   "palettes": "{count} ชุดสี",
   "previewTheme": "ดูตัวอย่างธีมนี้",

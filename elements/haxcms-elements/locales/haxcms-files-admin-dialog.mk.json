@@ -151,5 +151,11 @@
   "sortName": "Име",
   "sortNewest": "Најновите прво",
   "sortOldest": "Најстарите прво",
-  "uploading": "Се прикачува…"
+  "uploading": "Се прикачува…",
+  "renameFileTitle": "Преименувај датотека",
+  "uploadTypesAccepted": "Овој сајт прима: {types}.",
+  "uploadTypesSetting": "Прифатените типови датотеки се поставуваат во Системски поставки, Медиуми, Прифатени формати на датотеки.",
+  "scaleSkippedOne": "Ништо не е скалирано: сликата е веќе {size} или помала",
+  "scaleSkippedMany": "Ништо не е скалирано: {count} слики се веќе {size} или помали",
+  "scaleSkippedSome": "{count} веќе се {size} или помали, оставени како што беа"
 }

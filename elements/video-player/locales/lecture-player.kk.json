@@ -1,5 +1,10 @@
 {
   "missingTitle": "Тақырып жоқ",
   "closeLecturePlayer": "Дәріс ойнатқышын жабу",
-  "openLecturePlayer": "Дәріс ойнатқышын ашу"
+  "openLecturePlayer": "Дәріс ойнатқышын ашу",
+  "smallVideoSize": "Кіші бейне өлшемі",
+  "normalVideoSize": "Қалыпты бейне өлшемі",
+  "largeVideoSize": "Үлкен бейне өлшемі",
+  "previousSlide": "Алдыңғы слайд",
+  "nextSlide": "Келесі слайд"
 }

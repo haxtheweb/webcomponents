@@ -145,5 +145,6 @@
   "zoom": "Priblíženie",
   "zoomFit": "Zobraziť celú mapu",
   "zoomIn": "Priblížiť",
-  "zoomOut": "Oddialiť"
+  "zoomOut": "Oddialiť",
+  "savedOnThisDeviceOnly": "Uložené iba v tomto zariadení. Nikto iný to nevidí, pokiaľ to táto stránka neodošle do úložiska záznamov o učení."
 }

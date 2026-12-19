@@ -1,5 +1,5 @@
 {
-  "lensXray": "X-ray",
+  "lensXray": "Eksirei",
   "lensVoice": "Sauti ya kuongea",
   "voiceOnSay": "Sauti imewashwa. Sema amri, au bonyeza moja kwenye upau.",
   "voiceOffSay": "Sauti imezimwa.",
@@ -213,5 +213,8 @@
   "downloadReplay": "Pakua marudio",
   "swappedCount": "Faili za faragha zilizobadilishwa kwa vishikilia nafasi: {count}",
   "pathLabel": "Njia",
-  "githubAccount": "Ripoti huenda GitHub; unahitaji akaunti ya GitHub."
+  "githubAccount": "Ripoti huenda GitHub; unahitaji akaunti ya GitHub.",
+  "suggestTemplate": "Kifanye kiolezo",
+  "whatTemplateFor": "Ni cha nini, na mtu angekitumia lini?",
+  "templateMarkupNote": "Issue hii ina HTML ya kipande hiki, ili kiwe kiolezo ambacho mtu yeyote anaweza kuingiza. Acha nje chochote cha faragha."
 }

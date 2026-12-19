@@ -151,5 +151,11 @@
   "sortName": "名称",
   "sortNewest": "最新的在前",
   "sortOldest": "最旧的在前",
-  "uploading": "正在上传…"
+  "uploading": "正在上传…",
+  "renameFileTitle": "重命名文件",
+  "uploadTypesAccepted": "此站点接受：{types}。",
+  "uploadTypesSetting": "可接受的文件类型在“系统设置 > 媒体 > 可接受的文件格式”中设置。",
+  "scaleSkippedOne": "未缩放任何内容：图片已为 {size} 或更小",
+  "scaleSkippedMany": "未缩放任何内容：{count} 张图片已为 {size} 或更小",
+  "scaleSkippedSome": "{count} 张已为 {size} 或更小，保持原样"
 }

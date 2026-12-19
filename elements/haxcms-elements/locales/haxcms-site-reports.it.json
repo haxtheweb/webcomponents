@@ -16,5 +16,8 @@
   "minutesAgo": "{n} min fa",
   "scanFailed": "L'analisi non è stata completata.",
   "tryAgain": "Riprova",
-  "noScreen": "Questa schermata non è ancora disponibile."
+  "noScreen": "Questa schermata non è ancora disponibile.",
+  "scannedKept": "Analizzate {pages} pagine nel tuo browser {when}. Questo report non viene conservato; la scheda del sito conserva il suo controllo delle pagine.",
+  "scannedOneKept": "Analizzata 1 pagina nel tuo browser {when}. Questo report non viene conservato; la scheda del sito conserva il suo controllo delle pagine.",
+  "pageCheckTotals": "Controllo di queste pagine, conteggiato dalla scheda del sito: {fix} da correggere, {check} da verificare"
 }

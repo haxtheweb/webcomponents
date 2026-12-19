@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Setze die Brille mit Übersetzen auf, klicke auf die Wörter, die in deiner Sprache falsch sind, und gib die richtigen an. Absenden öffnet ein bereits ausgefülltes GitHub-Issue.",
   "installAll": "HAX installieren: alle Wege, es zu bekommen",
   "installAllAbout": "Der Browser, die HAX CLI, Node.js, PHP, die Desktop-App oder ein Prompt für deinen Agenten.",
-  "networkBar": "HAX-Netzwerkleiste"
+  "networkBar": "HAX-Netzwerkleiste",
+  "gogglesSuggestTemplate": "Community: Vorlage vorschlagen",
+  "gogglesSuggestTemplateAbout": "Setze die Brille mit „Markieren“ auf, klicke auf das Element, das du wiederverwenden möchtest, und sag, wofür es gedacht ist. „Absenden“ öffnet ein GitHub-Issue mit dem HTML und einem Screenshot, damit daraus eine Vorlage werden kann, die alle einfügen können."
 }

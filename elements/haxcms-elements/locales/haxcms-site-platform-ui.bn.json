@@ -60,5 +60,6 @@
   "changed": "বদলেছে",
   "featureOff": "{label} বন্ধ",
   "featureOn": "{label} চালু",
-  "featuresOnCount": "{total}টির মধ্যে {on}টি চালু"
+  "featuresOnCount": "{total}টির মধ্যে {on}টি চালু",
+  "cancel": "বাতিল"
 }

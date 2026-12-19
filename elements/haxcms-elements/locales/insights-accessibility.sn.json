@@ -102,5 +102,10 @@
   "saveDescriptions": "Chengetedza tsananguro",
   "noDescriptions": "Hapana maGIF anofamba kana tsananguro refu pamapeji aya.",
   "descMissing": "Hazvipo",
-  "descSet": "Zvakaiswa"
+  "descSet": "Zvakaiswa",
+  "wcag22Title": "Kuongorora kweWCAG 2.2 AA",
+  "wcagChecksHint": "Kuongorora mapeji akachengetwa nezvirongwa zvesaiti",
+  "wcag22Caption": "Zvinodiwa zvekubudirira zveWCAG 2.2 AA",
+  "fileMissing": "Faira harisipo",
+  "fileMissingReason": "Faira remufananidzo harina kuwanikwa pakero iyi. Riise muMafaira kana gadzirisa kero iri papeji."
 }

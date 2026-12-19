@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "ஏற்கனவே உள்ள HAXcms தளத்திலிருந்து உள்ளடக்கத்தை இறக்குமதி செய்",
   "haxcmsImportTooltip": "HAXcms இறக்குமதி",
   "haxcmsImportPrompt": "HAXcms தளத்திற்கான URL",
+  "haxcmsZipImportTitle": "HAXcms தளம்",
+  "haxcmsZipImportDescription": "HAX இலிருந்து பதிவிறக்கிய ஒரு தளத்தை (site.json கொண்ட .zip) அதன் தீம், கோப்புகள் மற்றும் அமைப்புகளுடன் புதிய HAX தளத்தில் இறக்குமதி செய்யவும்",
+  "haxcmsZipImportTooltip": "HAXcms தள zip இறக்குமதி",
+  "siteZipImportOff": "இந்தச் சேவையகம் தள zip களை ஏற்காது. அதன் இயக்குநர் தள zip இறக்குமதியை இயக்கலாம்.",
   "notionImportDescription": "Notion இலிருந்து ஏற்றுமதி செய்யப்பட்ட git களஞ்சியத்தை இறக்குமதி செய்",
   "notionImportTooltip": "Notion இறக்குமதி",
   "notionImportPrompt": "Notion git களஞ்சியத்திற்கான URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "கலந்துரையாடல்கள்",
   "importKindQuiz": "வினாடி வினாக்கள்",
   "importKindLink": "இணைப்புகள்",
-  "importKindFiles": "கோப்புகள்"
+  "importKindFiles": "கோப்புகள்",
+  "clearSearch": "தேடலை அழி",
+  "showAllKits": "அனைத்து கிட்களையும் காட்டு",
+  "archivedSitesHeading": "காப்பகப்படுத்திய தளங்கள்",
+  "homePageTitle": "முகப்பு",
+  "homePageContent": "உங்கள் HAX தளத்தைத் தொடங்க இந்தப் பக்கத்தைத் திருத்துங்கள்!",
+  "blankSiteDescriptionTheme": "Clean One தீம் மற்றும் ஒரு வெற்று முகப்புப் பக்கம்"
 }

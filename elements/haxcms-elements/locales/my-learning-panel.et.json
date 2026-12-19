@@ -34,5 +34,6 @@
   "complete": "Valmis",
   "editorTools": "Redaktori tööriistad",
   "showTracked": "Näita, mida jälgitakse",
-  "showTrackedDetail": "Märgib iga lehe ploki: mis arvestatakse edenemise hulka, mis saadab andmeid ja mida keegi pole deklareerinud. Seda näevad ainult need, kes saavad seda saiti muuta."
+  "showTrackedDetail": "Märgib iga lehe ploki: mis arvestatakse edenemise hulka, mis saadab andmeid ja mida keegi pole deklareerinud. Seda näevad ainult need, kes saavad seda saiti muuta.",
+  "savedOnThisDeviceOnly": "Salvestatud ainult selles seadmes. Keegi teine ei näe seda, kui see sait ei saada seda õpikirjete hoidlasse."
 }

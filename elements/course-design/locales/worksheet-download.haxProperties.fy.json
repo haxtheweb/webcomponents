@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Keppeling",
         "description": "De keppeling foar de download."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Wat dit bestân foar lêzers is, te sjen boppe de titel (Lêsstof, Syllabus, Hand-out). Lit leech om Wurkblêd te sjen."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Bestânsgrutte",
+        "description": "De grutte fan it bestân yn bytes, te sjen nei it type."
       }
     ]
   }

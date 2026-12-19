@@ -34,5 +34,6 @@
   "complete": "Užbaigta",
   "editorTools": "Redaktoriaus įrankiai",
   "showTracked": "Rodyti, kas sekama",
-  "showTrackedDetail": "Pažymi kiekvieną puslapio bloką: kas įskaitoma į pažangą, kas siunčia duomenis ir ko niekas nedeklaravo. Tai mato tik žmonės, galintys redaguoti šią svetainę."
+  "showTrackedDetail": "Pažymi kiekvieną puslapio bloką: kas įskaitoma į pažangą, kas siunčia duomenis ir ko niekas nedeklaravo. Tai mato tik žmonės, galintys redaguoti šią svetainę.",
+  "savedOnThisDeviceOnly": "Išsaugota tik šiame įrenginyje. Niekas kitas to nemato, nebent ši svetainė išsiųs tai į mokymosi įrašų saugyklą."
 }

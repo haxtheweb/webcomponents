@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Yambani yopindidwa",
         "description": "Ikapindika, yambani ngati mzere wotsekedwa womwe umangowonetsa funso ndi momwe lilili."
+      },
+      {
+        "property": "collapsed",
+        "title": "Yambani motseka",
+        "description": "Ikatha kutsekedwa, imayamba ngati mzere wotsekedwa umene umaonetsa funso lokha ndi mkhalidwe wake."
       }
     ]
   }

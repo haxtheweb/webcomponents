@@ -57,5 +57,7 @@
   "noTitledMedia": "Awekho amavidiyo noma okushumekiwe kulawa makhasi.",
   "titleMissing": "Akukho",
   "titleGeneric": "Kujwayelekile",
-  "titleOk": "Kubukeka kulungile"
+  "titleOk": "Kubukeka kulungile",
+  "filesList": "Uhlu lwamafayela esayithi",
+  "inFilesList": "Ohlwini lwamafayela esayithi"
 }

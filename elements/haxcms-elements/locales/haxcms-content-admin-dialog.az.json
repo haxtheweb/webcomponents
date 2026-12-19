@@ -55,6 +55,8 @@
   "actions": "Əməliyyatlar",
   "viewRevisions": "Versiyalara bax",
   "viewPageRevisions": "Səhifə versiyalarına bax",
+  "pageHistory": "Səhifə tarixçəsi",
+  "pageHistoryOf": "Səhifə tarixçəsi: {title}",
   "contentPagination": "Məzmun səhifələməsi",
   "replaceSummary": "{replacementCount} {replacementUnit} ilə {pageCount} {pageUnit} yeniləndi.",
   "pageUnit": "səhifə",
@@ -151,5 +153,7 @@
   "unpublish": "Dərcdən çıxar",
   "unpublishedPages": "{count} səhifə dərcdən çıxarıldı.",
   "unpublishing": "{count} səhifədən {done} dərcdən çıxarılır…",
-  "viewRevisionsOf": "{title} versiyalarına bax"
+  "viewRevisionsOf": "{title} versiyalarına bax",
+  "deleteOneToTrash": "“{title}” Zibil qutusuna göndərilir. Onu 30 gün ərzində Sayt parametrləri, Məzmun, Zibil qutusu bölməsindən bərpa edə bilərsiniz.",
+  "deleteManyToTrash": "Seçilmiş {count} səhifə Zibil qutusuna göndərilir. Onları 30 gün ərzində Sayt parametrləri, Məzmun, Zibil qutusu bölməsindən bərpa edə bilərsiniz."
 }

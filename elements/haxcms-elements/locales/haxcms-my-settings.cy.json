@@ -11,5 +11,9 @@
   "withdrawDetail": "Mae pob gwasanaeth yn mynd yn ôl i ofyn yn gyntaf: bydd fideos, mapiau a phethau mewnosodedig eraill yn gofyn eto cyn llwytho.",
   "withdrawAll": "Tynnu pob dewis yn ôl",
   "privacyWithdrawn": "Dewisiadau preifatrwydd wedi'u tynnu'n ôl. Bydd pob gwasanaeth yn gofyn eto.",
-  "settingsCleared": "Gosodiadau wedi'u cadw wedi'u clirio. Mae HAX yn ôl fel y mae'n dechrau ar y porwr hwn."
+  "settingsCleared": "Gosodiadau wedi'u cadw wedi'u clirio. Mae HAX yn ôl fel y mae'n dechrau ar y porwr hwn.",
+  "discardCharacterTitle": "Taflu newidiadau eich cymeriad?",
+  "discardCharacterMessage": "Mae gan eich cymeriad newidiadau heb eu cadw. Bydd cau nawr yn ei adael fel yr oedd.",
+  "discardChanges": "Taflu newidiadau",
+  "keepEditing": "Parhau i olygu"
 }

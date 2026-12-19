@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Pautan",
         "description": "Pautan untuk muat turun."
+      },
+      {
+        "property": "label",
+        "title": "Label",
+        "description": "Apa fail ini bagi pembaca, dipaparkan di atas tajuk (Bacaan, Sukatan Pelajaran, Edaran). Biarkan kosong untuk memaparkan Lembaran Kerja."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Saiz fail",
+        "description": "Saiz fail dalam bait, dipaparkan selepas jenisnya."
       }
     ]
   }

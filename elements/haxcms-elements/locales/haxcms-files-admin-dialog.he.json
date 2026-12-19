@@ -151,5 +151,11 @@
   "sortName": "שם",
   "sortNewest": "החדשים תחילה",
   "sortOldest": "הישנים תחילה",
-  "uploading": "מעלה…"
+  "uploading": "מעלה…",
+  "renameFileTitle": "שינוי שם הקובץ",
+  "uploadTypesAccepted": "אתר זה מקבל: {types}.",
+  "uploadTypesSetting": "סוגי הקבצים המותרים מוגדרים בהגדרות המערכת, מדיה, פורמטי קבצים מותרים.",
+  "scaleSkippedOne": "שום דבר לא שונה בגודלו: התמונה כבר {size} או קטנה יותר",
+  "scaleSkippedMany": "שום דבר לא שונה בגודלו: {count} תמונות כבר {size} או קטנות יותר",
+  "scaleSkippedSome": "{count} כבר {size} או קטנות יותר, נשארו כפי שהיו"
 }

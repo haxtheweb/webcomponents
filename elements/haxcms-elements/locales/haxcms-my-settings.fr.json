@@ -11,5 +11,9 @@
   "withdrawDetail": "Chaque service recommence à demander d'abord : les vidéos, cartes et autres contenus intégrés redemandent avant de se charger.",
   "withdrawAll": "Retirer tous les choix",
   "privacyWithdrawn": "Choix de confidentialité retirés. Chaque service redemandera.",
-  "settingsCleared": "Paramètres enregistrés effacés. HAX est revenu à son état de départ dans ce navigateur."
+  "settingsCleared": "Paramètres enregistrés effacés. HAX est revenu à son état de départ dans ce navigateur.",
+  "discardCharacterTitle": "Abandonner les modifications de votre personnage ?",
+  "discardCharacterMessage": "Votre personnage a des modifications non enregistrées. Fermer maintenant le laisse tel qu’il était.",
+  "discardChanges": "Abandonner les modifications",
+  "keepEditing": "Continuer à modifier"
 }

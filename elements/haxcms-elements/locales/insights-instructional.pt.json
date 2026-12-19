@@ -61,5 +61,6 @@
   "thresholds": "Limites",
   "thresholdsTitle": "Os limites são fixos por enquanto.",
   "thresholdsInUse": "Uma parede de texto tem mais de {perHeading} parágrafos por título; uma página longa tem {longPage} parágrafos ou mais; uma página rala tem menos de {thinWords} palavras.",
-  "thresholdsBody": "Eles poderão ser ajustados por site."
+  "thresholdsBody": "Eles poderão ser ajustados por site.",
+  "noWeeks": "Nenhuma seção tem nome de semana."
 }

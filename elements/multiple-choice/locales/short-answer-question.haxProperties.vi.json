@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Bắt đầu ở trạng thái thu gọn",
         "description": "Khi có thể thu gọn, bắt đầu dưới dạng hàng đóng chỉ hiển thị câu hỏi và trạng thái của nó."
+      },
+      {
+        "property": "collapsed",
+        "title": "Bắt đầu ở dạng thu gọn",
+        "description": "Khi có thể thu gọn, bắt đầu dưới dạng hàng đóng chỉ hiện câu hỏi và trạng thái của nó."
       }
     ]
   }

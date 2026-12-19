@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "האם אתם בטוחים שברצונכם לבצע {operation} של {siteName}?",
   "siteOperationSuccessful": "{operation} של {siteName} הצליחה!",
-  "siteOperationFailed": "{operation} של {siteName} נכשלה"
+  "siteOperationFailed": "{operation} של {siteName} נכשלה",
+  "downloadPreparing": "מכין את {siteName} להורדה"
 }

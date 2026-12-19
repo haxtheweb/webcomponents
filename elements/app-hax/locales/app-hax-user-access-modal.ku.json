@@ -9,5 +9,10 @@
   "loadingAddingUser": "Bikarhêner tê zêdekirin...",
   "grantAccessTo": "Gihîştinê bide:",
   "networkErrorTryAgain": "Çewtiya torê çêbû. Ji kerema xwe dîsa biceribîne.",
-  "characterWillAppear": "Dema ku navê bikarhêner binivîsî karakter dê xuya bibe"
+  "characterWillAppear": "Dema ku navê bikarhêner binivîsî karakter dê xuya bibe",
+  "enterAUsername": "Navê bikarhênerê kesê ku tê zêdekirin binivîse.",
+  "whoHasAccess": "Kê gihîştin heye",
+  "siteOwner": "{name} (xwedî)",
+  "onlyOwnerHasAccess": "Heta niha tenê xwedî gihîştin heye.",
+  "loadingWhoHasAccess": "Kê gihîştin heye tê barkirin..."
 }

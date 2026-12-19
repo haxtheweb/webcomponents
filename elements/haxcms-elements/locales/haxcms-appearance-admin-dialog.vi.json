@@ -27,5 +27,10 @@
   "themePreview": "Xem trước giao diện",
   "save": "Lưu",
   "accentNone": "Không",
-  "changed": "đã thay đổi"
+  "changed": "đã thay đổi",
+  "themeSettings": "Cài đặt {name}",
+  "themeSettingsUnnamed": "Cài đặt giao diện",
+  "themeSettingsDescription": "Các tùy chọn giao diện này cung cấp. Mỗi giao diện giữ tùy chọn riêng, nên đổi giao diện rồi quay lại vẫn giữ nguyên.",
+  "themeSettingsNotSaved": "Chưa lưu được cài đặt giao diện: {message}",
+  "paletteColorsDescription": "Các màu mà toàn bộ giao diện sử dụng"
 }

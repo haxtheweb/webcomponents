@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "ಶೀರ್ಷಿಕೆ",
         "description": "ಕೋರ್ಸ್ ಮಾದರಿಯ ಮೇಲೆ ತೋರಿಸುವ ಶೀರ್ಷಿಕೆ."
       },
       {

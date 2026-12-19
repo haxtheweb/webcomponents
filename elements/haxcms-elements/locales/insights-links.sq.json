@@ -100,5 +100,6 @@
   "problemsCaption": "Lidhje të jashtme që kërkojnë vëmendje",
   "result": "Rezultati",
   "noProblems": "Çdo lidhje e jashtme e kontrolluar u përgjigj.",
-  "noOutsideToCheck": "Nuk ka lidhje të jashtme për t'u kontrolluar."
+  "noOutsideToCheck": "Nuk ka lidhje të jashtme për t'u kontrolluar.",
+  "linkFindingsHint": "Nga lidhjet në çdo faqe dhe adresat e faqeve të sajtit"
 }

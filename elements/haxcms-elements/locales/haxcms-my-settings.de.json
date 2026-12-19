@@ -11,5 +11,9 @@
   "withdrawDetail": "Jeder Dienst fragt wieder zuerst: Videos, Karten und andere Einbettungen fragen erneut, bevor sie laden.",
   "withdrawAll": "Alle Entscheidungen widerrufen",
   "privacyWithdrawn": "Datenschutzentscheidungen widerrufen. Jeder Dienst fragt erneut.",
-  "settingsCleared": "Gespeicherte Einstellungen gelöscht. HAX ist in diesem Browser wieder im Ausgangszustand."
+  "settingsCleared": "Gespeicherte Einstellungen gelöscht. HAX ist in diesem Browser wieder im Ausgangszustand.",
+  "discardCharacterTitle": "Änderungen an deinem Charakter verwerfen?",
+  "discardCharacterMessage": "Dein Charakter hat ungespeicherte Änderungen. Wenn du jetzt schließt, bleibt er, wie er war.",
+  "discardChanges": "Änderungen verwerfen",
+  "keepEditing": "Weiter bearbeiten"
 }

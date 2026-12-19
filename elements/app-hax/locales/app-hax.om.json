@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Amaloota dhokatan bani",
   "showTerribleThemes": "Teemiiwwan fokkisaa agarsiisi",
   "showHiddenTemplates": "Moodelota dhokatan agarsiisi",
+  "cheatCodes": "Koodii dhokataa (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Dabalata qoosaa bani. Ykn bakka kamittuu, barbaachi banaa ta'us, ol ol gad gad bitaa mirga bitaa mirga B A barreessi.",
+  "cheatCodesUnlocked": "🎮 Koodiin dhokataa banameera! Sagantaalee haaraaf barbaachaa fi ajajoota ilaali.",
+  "failedToUnlockCheatCodes": "🎮 Koodii dhokataa banuun hin danda'amne",
   "goToSite": "Gara marsariitiitti deemi",
   "systemSettings": "Qindaa'ina Sirnaa",
   "gettingStartedTour": "Daawwannaa jalqabaa",
@@ -174,5 +178,15 @@
   "you": "Ati",
   "yours": "Dhaabbata kee",
   "pluginsPanel": "Pilagiinota",
-  "suppliersPanel": "Dhiyeessitoota"
+  "suppliersPanel": "Dhiyeessitoota",
+  "gogglesSuggestTemplate": "Hawaasa: Tempileetii yaadi",
+  "gogglesSuggestTemplateAbout": "Gaggalchaa Flag waliin uffadhu, kutaa irra deebiin fayyadamuu barbaaddu tuqiitii maaliif akka ta'e ibsi. Ergi GitHub issue HTML isaa fi suuraa iskiriinii waliin bana, akka tempileetii namni kamiyyuu galchuu danda'u ta'uuf.",
+  "activeTheme": "Hojii irra",
+  "selectedTheme": "Filatame",
+  "activeAndSelected": "Amma hojii irra fi filatame",
+  "activeNow": "Amma hojii irra",
+  "selectedOnSave": "Filatame, yeroo olkaa'attu hojiirra oola",
+  "nothingAtAddressBefore": "Marsariitiin ykn fuulli hin jiru:",
+  "nothingAtAddressAfter": ". Dogoggoraan barreeffamee ta'uu danda'a, ykn marsariitiin kuufamee ta'uu danda'a. Marsariitiiwwan kee armaan gaditti argamu.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

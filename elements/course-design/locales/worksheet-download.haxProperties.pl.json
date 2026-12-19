@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "Link do pobrania."
+      },
+      {
+        "property": "label",
+        "title": "Etykieta",
+        "description": "Czym ten plik jest dla czytelników, wyświetlane nad tytułem (Lektura, Sylabus, Materiały). Pozostaw puste, aby wyświetlić Karta pracy."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Rozmiar pliku",
+        "description": "Rozmiar pliku w bajtach, wyświetlany po jego typie."
       }
     ]
   }

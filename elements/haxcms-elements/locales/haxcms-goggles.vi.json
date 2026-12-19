@@ -213,5 +213,8 @@
   "downloadReplay": "Tải bản phát lại",
   "swappedCount": "Tệp riêng tư được thay bằng phần giữ chỗ: {count}",
   "pathLabel": "Đường dẫn",
-  "githubAccount": "Báo cáo được gửi lên GitHub; bạn cần có tài khoản GitHub."
+  "githubAccount": "Báo cáo được gửi lên GitHub; bạn cần có tài khoản GitHub.",
+  "suggestTemplate": "Tạo thành mẫu",
+  "whatTemplateFor": "Nó dùng để làm gì, và khi nào người ta sẽ dùng nó?",
+  "templateMarkupNote": "Issue sẽ chứa HTML của phần này, để nó có thể trở thành mẫu mà ai cũng chèn được. Hãy bỏ đi mọi thông tin riêng tư."
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Byrja saman fellað",
         "description": "Tá spurningurin er fellandi, byrjar hann sum ein afturlatin røð, ið bert vísir spurningin og støðu hansara."
+      },
+      {
+        "property": "collapsed",
+        "title": "Byrja samanfalda",
+        "description": "Tá ið tað kann faldast saman, byrja sum ein afturlatin røð, sum bert vísir spurningin og støðu hansara."
       }
     ]
   }

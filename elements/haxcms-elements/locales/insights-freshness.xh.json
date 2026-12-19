@@ -80,8 +80,12 @@
   "historyFailedOne": "Imbali yephepha eli-1 ayikwazanga ukufundwa.",
   "viewRevisions": "Jonga iinguqulelo",
   "viewRevisionsOf": "Jonga iinguqulelo ze-{title}",
+  "pageHistory": "Imbali yephepha",
+  "pageHistoryOf": "Imbali yephepha: {title}",
   "morePages": "+{n} ngaphezulu",
   "remindersTitle": "Izikhumbuzo",
   "remindersText": "Izikhumbuzo zamaphepha angachukunyiswanga kwiintsuku ezingu-{days}.",
-  "remindersTextYear": "Izikhumbuzo zamaphepha angachukunyiswanga kunyaka."
+  "remindersTextYear": "Izikhumbuzo zamaphepha angachukunyiswanga kunyaka.",
+  "timelineDatesHint": "Ukusuka xa iphepha ngalinye lenziwa nalapho latshintshwa okokugqibela",
+  "noDatedChanges": "Akukabikho tshintsho lunomhla"
 }

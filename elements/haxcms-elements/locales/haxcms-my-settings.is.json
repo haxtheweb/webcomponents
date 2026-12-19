@@ -11,5 +11,9 @@
   "withdrawDetail": "Hver þjónusta spyr aftur fyrst: myndbönd, kort og annað ívafið efni spyrja aftur áður en það hleðst.",
   "withdrawAll": "Afturkalla öll val",
   "privacyWithdrawn": "Persónuverndarval afturkölluð. Hver þjónusta mun spyrja aftur.",
-  "settingsCleared": "Vistaðar stillingar hreinsaðar. HAX er aftur eins og í upphafi í þessum vafra."
+  "settingsCleared": "Vistaðar stillingar hreinsaðar. HAX er aftur eins og í upphafi í þessum vafra.",
+  "discardCharacterTitle": "Henda breytingum á persónunni þinni?",
+  "discardCharacterMessage": "Persónan þín hefur óvistaðar breytingar. Ef þú lokar núna verður hún eins og hún var.",
+  "discardChanges": "Henda breytingum",
+  "keepEditing": "Halda áfram að breyta"
 }

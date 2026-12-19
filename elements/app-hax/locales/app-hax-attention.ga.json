@@ -17,5 +17,14 @@
   "hiddenForAWeek": "I bhfolach ar feadh seachtaine",
   "dismissed": "Ruaigthe",
   "undo": "Cealaigh",
-  "open": "Oscail"
+  "open": "Oscail",
+  "jobSiteDownload": "Suíomh á íoslódáil",
+  "jobStepCollect": "An suíomh á ullmhú",
+  "jobStepZip": "An suíomh á zipeáil",
+  "jobSiteDownloadReady": "Tá {name} réidh",
+  "jobDownloadIt": "Íoslódáil é",
+  "jobSiteDownloadFailed": "Stopadh íoslódáil an tsuímh",
+  "jobProgress": "{title}: dul chun cinn",
+  "nothingShownHidden": "Níl aon rud ag teastáil uait ({count} i bhfolach)",
+  "onlyNews": "Níl aon rud ag teastáil uait. Nua in Cad atá nua: {count}"
 }

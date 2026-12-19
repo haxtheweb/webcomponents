@@ -11,5 +11,9 @@
   "withdrawDetail": "Çdo shërbim kthehet te pyetja paraprake: videot, hartat dhe përmbajtjet e tjera të ngulitura pyesin përsëri para se të ngarkohen.",
   "withdrawAll": "Tërhiq të gjitha zgjedhjet",
   "privacyWithdrawn": "Zgjedhjet e privatësisë u tërhoqën. Çdo shërbim do të pyesë përsëri.",
-  "settingsCleared": "Cilësimet e ruajtura u pastruan. HAX është përsëri si në fillim në këtë shfletues."
+  "settingsCleared": "Cilësimet e ruajtura u pastruan. HAX është përsëri si në fillim në këtë shfletues.",
+  "discardCharacterTitle": "Të hidhen poshtë ndryshimet e personazhit?",
+  "discardCharacterMessage": "Personazhi juaj ka ndryshime që nuk janë ruajtur. Mbyllja tani e lë siç ishte.",
+  "discardChanges": "Hidh poshtë ndryshimet",
+  "keepEditing": "Vazhdo redaktimin"
 }

@@ -1,0 +1,16 @@
+{
+  "map": "Mahere",
+  "download": "Tikiake i te kōnae mahere",
+  "downloadEarth": "Tikiake mō Google Earth",
+  "noSource": "Kāore anō kia tautuhia he kōnae mahere.",
+  "previewSoon": "Kāore anō te mahere pāhekoheko i konei. Tikiake i te kōnae hei whakatuwhera i tētahi taupānga mahere.",
+  "loading": "E pānui ana i te kōnae mahere…",
+  "unreadable": "Kāore i taea te pānui i tēnei kōnae mahere i konei. Tikiake hei whakatuwhera i tētahi taupānga mahere.",
+  "places": "Ngā wāhi kei tēnei mahere",
+  "noPlaces": "Kāore he wāhi hei rārangi i tēnei kōnae mahere.",
+  "point": "Pūwāhi",
+  "path": "Ara",
+  "area": "Rohe",
+  "earthOnly": "He ihirangi anō kei tēnei kōnae ka taea anake e Google Earth te whakaatu, pērā i ngā haerenga, ngā tauira 3D, ngā hākoritanga wā rānei. Tikiake kia kitea te katoa.",
+  "latLon": "{lat}, {lon}"
+}

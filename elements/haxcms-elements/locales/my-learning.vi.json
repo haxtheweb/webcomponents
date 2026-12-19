@@ -145,5 +145,6 @@
   "zoom": "Thu phóng",
   "zoomFit": "Vừa toàn bộ bản đồ",
   "zoomIn": "Phóng to",
-  "zoomOut": "Thu nhỏ"
+  "zoomOut": "Thu nhỏ",
+  "savedOnThisDeviceOnly": "Chỉ lưu trên thiết bị này. Không ai khác thấy được trừ khi trang web này gửi đến kho lưu hồ sơ học tập."
 }

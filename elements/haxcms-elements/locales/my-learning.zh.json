@@ -145,5 +145,6 @@
   "zoom": "缩放",
   "zoomFit": "显示完整地图",
   "zoomIn": "放大",
-  "zoomOut": "缩小"
+  "zoomOut": "缩小",
+  "savedOnThisDeviceOnly": "仅保存在此设备上。除非此站点将其发送到学习记录存储，否则其他人无法看到。"
 }

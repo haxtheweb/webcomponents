@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} av {total} úrslitum",
   "runResult": "Keyr eitt úrslit",
   "sayPickResult": "annað",
-  "voiceNeedsConsent": "Hesin kagin kann ikki skilja tos á tínum tóli."
+  "voiceNeedsConsent": "Hesin kagin kann ikki skilja tos á tínum tóli.",
+  "pathSite": "Heimasíða",
+  "pathEditor": "Ritstjóri",
+  "pathSettings": "Stillingar",
+  "pathYou": "Tú",
+  "pathGettingStarted": "Kom í gongd"
 }

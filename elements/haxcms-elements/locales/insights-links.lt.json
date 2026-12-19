@@ -100,5 +100,6 @@
   "problemsCaption": "Išorinės nuorodos, kurioms reikia dėmesio",
   "result": "Rezultatas",
   "noProblems": "Atsakė kiekviena patikrinta išorinė nuoroda.",
-  "noOutsideToCheck": "Nėra išorinių nuorodų, kurias reikėtų patikrinti."
+  "noOutsideToCheck": "Nėra išorinių nuorodų, kurias reikėtų patikrinti.",
+  "linkFindingsHint": "Pagal kiekvieno puslapio nuorodas ir svetainės puslapių adresus"
 }

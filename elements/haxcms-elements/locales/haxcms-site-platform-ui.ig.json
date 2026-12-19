@@ -60,5 +60,6 @@
   "changed": "gbanwere",
   "featureOff": "{label} agbanyụọ",
   "featureOn": "{label} agbanye",
-  "featuresOnCount": "{on} n'ime {total} agbanye"
+  "featuresOnCount": "{on} n'ime {total} agbanye",
+  "cancel": "Kagbuo"
 }

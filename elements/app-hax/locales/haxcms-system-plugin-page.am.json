@@ -25,6 +25,7 @@
   "showing": "{from}–{to} ከ{total}",
   "perPage": "በገጽ",
   "selectRow": "ረድፍ {n}ን ምረጥ",
+  "rowNumber": "ረድፍ {n}",
   "selectAll": "በዚህ ገጽ ላይ ሁሉንም ምረጥ",
   "selectedCount": "{n} ተመርጠዋል",
   "format": "ቅርጸት",

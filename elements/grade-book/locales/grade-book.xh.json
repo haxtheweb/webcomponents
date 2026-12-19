@@ -45,7 +45,7 @@
   "interests": "Izinto anomdla kuzo",
   "profileImageFor": "Umfanekiso weprofayile ka",
   "fileSystem": "Inkqubo yeefayile",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Indawo ye-URL (JSON)",
   "jsonDataBlob": "Iqhekeza ledatha le-JSON",
   "additionalCriteriaFeedback": "Ingxelo eyongezelelweyo ye-{criteria}",
@@ -67,5 +67,9 @@
   "rosterCaption": "Abafundi: {students} · Imisebenzi: {assignments}",
   "gridInstructions": "Amaqhosha asemvi ashenxisa phakathi kwamabakala, Enter ivula ukuvelisa amanqaku",
   "totalScore": "Amanqaku apheleleyo",
-  "lockTotalScore": "Vala amanqaku apheleleyo"
+  "lockTotalScore": "Vala amanqaku apheleleyo",
+  "tagPicked": "{tag} ikhethiwe. Khetha iseli yerubhrikhi, okanye cofa u-Enter kwindawo yayo, ukuyongeza.",
+  "tagPlaced": "{tag} yongezwe ku-{cell}.",
+  "tagUnpicked": "{tag} ibekwe phantsi.",
+  "tagsHelp": "Rhuqa ithegi uyise kwiseli yerubhrikhi, okanye ukhethe ithegi uze ukhethe iseli."
 }

@@ -23,7 +23,7 @@
   "stateNone": "Geen oefening",
   "stateWorksheet": "Werkblad",
   "stateNative": "Ingebouwde controle",
-  "stateEmbed": "Embed",
+  "stateEmbed": "Insluiting",
   "empty": "leeg",
   "practicePerSection": "Oefening per sectie",
   "practicePerSectionHint": "Oefenpagina's",
@@ -61,5 +61,6 @@
   "thresholds": "Drempels",
   "thresholdsTitle": "Drempels liggen voorlopig vast.",
   "thresholdsInUse": "Een tekstmuur heeft meer dan {perHeading} alinea's per kop; een lange pagina heeft {longPage} of meer alinea's; een dunne pagina heeft minder dan {thinWords} woorden.",
-  "thresholdsBody": "Ze worden per site instelbaar."
+  "thresholdsBody": "Ze worden per site instelbaar.",
+  "noWeeks": "Geen secties hebben een weeknaam."
 }

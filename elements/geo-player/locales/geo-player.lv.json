@@ -1,0 +1,16 @@
+{
+  "map": "Karte",
+  "download": "Lejupielādēt kartes failu",
+  "downloadEarth": "Lejupielādēt Google Earth",
+  "noSource": "Kartes fails nav iestatīts.",
+  "previewSoon": "Interaktīvā karte šeit vēl nav pieejama. Lejupielādējiet failu, lai to atvērtu karšu lietotnē.",
+  "loading": "Nolasa kartes failu…",
+  "unreadable": "Šo kartes failu šeit nevarēja nolasīt. Lejupielādējiet to, lai atvērtu karšu lietotnē.",
+  "places": "Vietas šajā kartē",
+  "noPlaces": "Šajā kartes failā nav vietu, ko uzskaitīt.",
+  "point": "Punkts",
+  "path": "Ceļš",
+  "area": "Apgabals",
+  "earthOnly": "Šajā failā ir arī saturs, ko var parādīt tikai Google Earth, piemēram, ekskursijas, 3D modeļi vai laika animācija. Lejupielādējiet to, lai redzētu visu.",
+  "latLon": "{lat}, {lon}"
+}

@@ -107,6 +107,8 @@
   "lockedPage": "{title} लक गरियो",
   "markedPage": "सुरक्षित गर्दा {title} मेटाइनेछ",
   "markedPages": "सुरक्षित गर्दा {count} पृष्ठ मेटाइनेछन्",
+  "markedPageKeepsSubpage": "सुरक्षित गर्दा {title} मेटिनेछ। यसको उप-पृष्ठ रहन्छ र एक तह माथि सर्छ",
+  "markedPageKeepsSubpages": "सुरक्षित गर्दा {title} मेटिनेछ। यसका {count} उप-पृष्ठहरू रहन्छन् र एक तह माथि सर्छन्",
   "moveCancelled": "सार्ने काम रद्द भयो",
   "movePage": "{title} सार्नुहोस्",
   "movedDown": "{title} तल सारियो",

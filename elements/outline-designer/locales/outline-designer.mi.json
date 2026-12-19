@@ -107,6 +107,8 @@
   "lockedPage": "Kua rakaina a {title}",
   "markedPage": "Ka mukua a {title} ina tiakina",
   "markedPages": "Ka mukua ngā whārangi {count} ina tiakina",
+  "markedPageKeepsSubpage": "Ka mukua a {title} ina tiakina. Ka noho tonu tōna whārangi-iti, ka nuku ake kotahi taumata",
+  "markedPageKeepsSubpages": "Ka mukua a {title} ina tiakina. Ka noho tonu ōna whārangi-iti {count}, ka nuku ake kotahi taumata",
   "moveCancelled": "Kua whakakorehia te neke",
   "movePage": "Nekehia a {title}",
   "movedDown": "I nekehia a {title} ki raro",

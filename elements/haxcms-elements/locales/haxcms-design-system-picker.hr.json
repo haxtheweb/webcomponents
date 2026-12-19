@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sustav dizajna",
+  "defaultChoice": "{name} (zadano)",
+  "themeDefaultChoice": "{name} (zadano za temu)",
+  "by": "{maker}",
+  "official": "Službeni sustav",
+  "haxOriginal": "Izradio HAX",
+  "haxHomage": "HAX-ov omaž",
+  "seenIn": "Viđeno u: {places}",
+  "site": "Web-mjesto {name}"
+}

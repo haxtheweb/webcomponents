@@ -27,5 +27,10 @@
   "themePreview": "主题预览",
   "save": "保存",
   "accentNone": "无",
-  "changed": "已更改"
+  "changed": "已更改",
+  "themeSettings": "{name} 设置",
+  "themeSettingsUnnamed": "主题设置",
+  "themeSettingsDescription": "此主题提供的选项。每个主题各自保留其设置，因此切换主题再切回时设置仍会保留。",
+  "themeSettingsNotSaved": "主题设置未保存：{message}",
+  "paletteColorsDescription": "整个主题使用的颜色"
 }

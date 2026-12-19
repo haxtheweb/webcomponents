@@ -27,5 +27,10 @@
   "themePreview": "Загварын урьдчилсан харагдац",
   "save": "Хадгалах",
   "accentNone": "Байхгүй",
-  "changed": "өөрчлөгдсөн"
+  "changed": "өөрчлөгдсөн",
+  "themeSettings": "{name} тохиргоо",
+  "themeSettingsUnnamed": "Загварын тохиргоо",
+  "themeSettingsDescription": "Энэ загварын санал болгодог сонголтууд. Загвар бүр өөрийнхөө тохиргоог хадгалдаг тул загвар сольж буцаахад хэвээр үлдэнэ.",
+  "themeSettingsNotSaved": "Загварын тохиргоо хадгалагдсангүй: {message}",
+  "paletteColorsDescription": "Бүх загварын ашигладаг өнгөнүүд"
 }

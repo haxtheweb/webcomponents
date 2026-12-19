@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Sapa p'anqapi",
   "selectRow": "Siqi {n} akllay",
+  "rowNumber": "siqi {n}",
   "selectAll": "Kay p'anqapi llapanta akllay",
   "selectedCount": "{n} akllasqa",
   "format": "Formato",

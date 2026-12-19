@@ -27,5 +27,10 @@
   "themePreview": "Преглед на темата",
   "save": "Запазване",
   "accentNone": "Няма",
-  "changed": "променено"
+  "changed": "променено",
+  "themeSettings": "Настройки на {name}",
+  "themeSettingsUnnamed": "Настройки на темата",
+  "themeSettingsDescription": "Опции, които предлага тази тема. Всяка тема пази своите, така че смяната на темата и връщането обратно ги запазва.",
+  "themeSettingsNotSaved": "Настройките на темата не са запазени: {message}",
+  "paletteColorsDescription": "Цветовете, които използва цялата тема"
 }

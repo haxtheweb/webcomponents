@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Imeelii barreessaa",
   "inPlaceFieldAuthorSocialLink": "Liinkii miidiyaa hawaasaa",
   "inPlaceFieldAuthorSocialLink2": "Liinkii miidiyaa hawaasaa lammaffaa",
-  "inPlaceFieldPageTags": "Mallattoolee fuulaa"
+  "inPlaceFieldPageTags": "Mallattoolee fuulaa",
+  "revisionRestoredLatest": "Deebi'eera. Amma vershinii dhumaa ti; kan inni bakka bu'e Seenaa fuulaa keessatti hafa.",
+  "pageLocked": "Fuulli cufame",
+  "pageUnlocked": "Fuulli banname",
+  "pagePublished": "Fuulli maxxanfame",
+  "pageUnpublished": "Fuulli maxxansa irraa ka'e",
+  "pageHiddenInMenu": "Fuulli baafata irraa dhokfame",
+  "pageShownInMenu": "Fuulli baafata keessatti agarsiifame",
+  "pageDetailsSaved": "Bal'inni fuulaa olkaa'ame",
+  "siteDetailsSaved": "Bal'inni marsariitii olkaa'ame",
+  "discardKeptEdits": "Gulaallii gati",
+  "keepKeptEdits": "Tursi",
+  "discardKeptEditsTitle": "Gulaallii hin olkaa'amne gatuu?",
+  "discardKeptEditsMessage": "Gulaalliin biraawzarri kun {title}f kuuse ni haqama. Fuulli olkaa'ame akkuma jirutti hafa.",
+  "keptEditsDiscarded": "Gulaalliin {title} hin olkaa'amne gatame",
+  "pageNotSaved": "Fuulli kun hin olkaa'amne: saarvarri olkaa'uu hin dandeenye. Gulaalliin kee biraawzara kana keessatti kuufameera.",
+  "pageNotSavedReason": "Fuulli kun hin olkaa'amne: {reason} Gulaalliin kee biraawzara kana keessatti kuufameera."
 }

@@ -35,6 +35,8 @@
   "morePages": "+{count} ďalších",
   "onePageHome": "Jedna prázdna domovská stránka pripravená na váš obsah",
   "pagesCount": "Stránky: {count}",
+  "blocksCount": "Bloky: {count}",
+  "blockCount": "1 blok",
   "pagesLabel": "Úvodné stránky",
   "palettes": "Farebné palety: {count}",
   "previewTheme": "Ukážka tejto témy",

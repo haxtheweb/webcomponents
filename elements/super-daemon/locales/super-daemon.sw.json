@@ -102,5 +102,10 @@
   "resultsOfTotal": "Matokeo {count} kati ya {total}",
   "runResult": "Endesha tokeo",
   "sayPickResult": "la pili",
-  "voiceNeedsConsent": "Kivinjari hiki hakiwezi kuelewa usemi kwenye kifaa chako."
+  "voiceNeedsConsent": "Kivinjari hiki hakiwezi kuelewa usemi kwenye kifaa chako.",
+  "pathSite": "Tovuti",
+  "pathEditor": "Kihariri",
+  "pathSettings": "Mipangilio",
+  "pathYou": "Wewe",
+  "pathGettingStarted": "Kuanza"
 }

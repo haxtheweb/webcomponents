@@ -35,6 +35,8 @@
   "morePages": "+{count} ọzọ",
   "onePageHome": "Otu ibe Ụlọ efu, dị njikere maka ọdịnaya gị",
   "pagesCount": "Ibe {count}",
+  "blocksCount": "ngọngọ {count}",
+  "blockCount": "ngọngọ 1",
   "pagesLabel": "Ibe mmalite",
   "palettes": "Ụcha {count} dị iche iche",
   "previewTheme": "Lelee isiokwu a",

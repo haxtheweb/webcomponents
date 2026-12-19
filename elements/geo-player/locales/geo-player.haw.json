@@ -1,0 +1,16 @@
+{
+  "map": "Palapala ʻāina",
+  "download": "Hoʻoili iho i ka waihona palapala ʻāina",
+  "downloadEarth": "Hoʻoili iho no Google Earth",
+  "noSource": "ʻAʻohe waihona palapala ʻāina i hoʻonohonoho ʻia.",
+  "previewSoon": "ʻAʻole i loaʻa ka palapala ʻāina launa ma ʻaneʻi i kēia manawa. E hoʻoili iho i ka waihona no ka wehe ʻana ma kekahi polokalamu palapala ʻāina.",
+  "loading": "Ke heluhelu nei i ka waihona palapala ʻāina…",
+  "unreadable": "ʻAʻole hiki ke heluhelu ʻia kēia waihona palapala ʻāina ma ʻaneʻi. E hoʻoili iho iā ia no ka wehe ʻana ma kekahi polokalamu palapala ʻāina.",
+  "places": "Nā wahi ma kēia palapala ʻāina",
+  "noPlaces": "ʻAʻohe wahi o kēia waihona palapala ʻāina e helu ai.",
+  "point": "Kiko",
+  "path": "Ala",
+  "area": "Ākea",
+  "earthOnly": "Aia nō i loko o kēia waihona nā mea hiki iā Google Earth wale nō ke hōʻike, e like me nā huakaʻi, nā kumu hoʻohālike 3D a me ka hoʻoneʻe manawa. E hoʻoili iho iā ia no ka ʻike ʻana i nā mea a pau.",
+  "latLon": "{lat}, {lon}"
+}

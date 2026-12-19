@@ -107,6 +107,8 @@
   "lockedPage": "Đã khóa {title}",
   "markedPage": "{title} sẽ bị xóa khi lưu",
   "markedPages": "{count} trang sẽ bị xóa khi lưu",
+  "markedPageKeepsSubpage": "{title} sẽ bị xóa khi lưu. Trang con của nó được giữ lại và lên một cấp",
+  "markedPageKeepsSubpages": "{title} sẽ bị xóa khi lưu. {count} trang con của nó được giữ lại và lên một cấp",
   "moveCancelled": "Đã hủy di chuyển",
   "movePage": "Di chuyển {title}",
   "movedDown": "Đã chuyển {title} xuống",

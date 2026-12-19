@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Dechrau wedi'i blygu",
         "description": "Pan fydd yn blygadwy, dechrau fel rhes gaeedig sy'n dangos y cwestiwn a'i statws yn unig."
+      },
+      {
+        "property": "collapsed",
+        "title": "Dechrau wedi'i gau",
+        "description": "Pan fydd modd ei gau, dechrau fel rhes gaeedig sy'n dangos y cwestiwn a'i statws yn unig."
       }
     ]
   }

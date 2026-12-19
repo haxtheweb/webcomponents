@@ -145,5 +145,6 @@
   "zoom": "Zumiranje",
   "zoomFit": "Prilagodi cijelu mapu",
   "zoomIn": "Uvećaj",
-  "zoomOut": "Umanji"
+  "zoomOut": "Umanji",
+  "savedOnThisDeviceOnly": "Sačuvano samo na ovom uređaju. Niko drugi to ne može vidjeti osim ako ova stranica to ne pošalje u skladište zapisa o učenju."
 }

@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "රූප පෙළගැස්ම",
         "description": "රූපයේ තිරස් පෙළගැස්ම",
         "options": {
           "left": "වම",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "රූප සිරස් පෙළගැස්ම",
         "description": "රූපයේ සිරස් පෙළගැස්ම",
         "options": {
           "top": "ඉහළ",

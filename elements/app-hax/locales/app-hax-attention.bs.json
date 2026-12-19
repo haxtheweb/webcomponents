@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Sakriveno na sedmicu",
   "dismissed": "Odbačeno",
   "undo": "Poništi",
-  "open": "Otvori"
+  "open": "Otvori",
+  "jobSiteDownload": "Preuzimanje stranice",
+  "jobStepCollect": "Priprema stranice",
+  "jobStepZip": "Pakovanje stranice u zip",
+  "jobSiteDownloadReady": "{name} je spremno",
+  "jobDownloadIt": "Preuzmi",
+  "jobSiteDownloadFailed": "Preuzimanje stranice je zaustavljeno",
+  "jobProgress": "{title}: napredak",
+  "nothingShownHidden": "Ništa ne traži vašu pažnju ({count} skriveno)",
+  "onlyNews": "Ništa ne traži vašu pažnju. Novo u Šta je novo: {count}"
 }

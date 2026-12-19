@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} z {total} wyników",
   "runResult": "Uruchom wynik",
   "sayPickResult": "drugi",
-  "voiceNeedsConsent": "Ta przeglądarka nie potrafi rozpoznać mowy na Twoim urządzeniu."
+  "voiceNeedsConsent": "Ta przeglądarka nie potrafi rozpoznać mowy na Twoim urządzeniu.",
+  "pathSite": "Witryna",
+  "pathEditor": "Edytor",
+  "pathSettings": "Ustawienia",
+  "pathYou": "Ty",
+  "pathGettingStarted": "Pierwsze kroki"
 }

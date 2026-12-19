@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Żgur li trid {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} b'suċċess!",
-  "siteOperationFailed": "{siteName} {operation} falla"
+  "siteOperationFailed": "{siteName} {operation} falla",
+  "downloadPreparing": "Qed jitħejja {siteName} għat-tniżżil"
 }

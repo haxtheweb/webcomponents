@@ -12,7 +12,7 @@
       },
       {
         "attribute": "data-theme",
-        "title": "Theme",
+        "title": "အပြင်အဆင်",
         "description": "X tweet များအတွက် အလင်း သို့မဟုတ် အမှောင် theme။",
         "options": {
           "light": "အလင်း",

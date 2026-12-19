@@ -1,5 +1,6 @@
 {
   "heading": "Servizii chì stu situ pò aduprà",
+  "headingBrowser": "Servizii chì HAX pò aduprà nant'à stu navigatore",
   "allowPrefix": "Permette",
   "stateAllow": "Permessu",
   "stateDeny": "Micca permessu",
@@ -7,6 +8,7 @@
   "withdrawAll": "Ritirà tutte e scelte",
   "changedAllow": "Arregistratu: {service} hè permessu.",
   "changedDeny": "Arregistratu: {service} ùn hè micca permessu.",
+  "changedAsk": "Arregistratu: {service} dumanderà prima.",
   "withdrawn": "Tutte e scelte sò ritirate. Ogni serviziu dumanderà torna.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

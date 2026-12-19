@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "Stiahnuť súbor mapy",
+  "downloadEarth": "Stiahnuť pre Google Earth",
+  "noSource": "Nie je nastavený žiadny súbor mapy.",
+  "previewSoon": "Interaktívna mapa tu zatiaľ nie je dostupná. Stiahnite si súbor a otvorte ho v mapovej aplikácii.",
+  "loading": "Načítava sa súbor mapy…",
+  "unreadable": "Tento súbor mapy sa tu nepodarilo načítať. Stiahnite si ho a otvorte v mapovej aplikácii.",
+  "places": "Miesta na tejto mape",
+  "noPlaces": "Tento súbor mapy neobsahuje žiadne miesta na zobrazenie.",
+  "point": "Bod",
+  "path": "Trasa",
+  "area": "Oblasť",
+  "earthOnly": "Tento súbor obsahuje aj obsah, ktorý dokáže zobraziť iba Google Earth, napríklad prehliadky, 3D modely alebo časovú animáciu. Stiahnite si ho, aby ste videli všetko.",
+  "latLon": "{lat}, {lon}"
+}

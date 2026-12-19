@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "ليکڪ جي اي ميل",
   "inPlaceFieldAuthorSocialLink": "سوشل لنڪ",
   "inPlaceFieldAuthorSocialLink2": "ٻي سوشل لنڪ",
-  "inPlaceFieldPageTags": "صفحي جا ٽيگ"
+  "inPlaceFieldPageTags": "صفحي جا ٽيگ",
+  "revisionRestoredLatest": "بحال ٿيو. هاڻي اهو تازو نسخو آهي؛ جنهن کي ان مٽايو، اهو صفحي جي تاريخ ۾ رهي ٿو.",
+  "pageLocked": "صفحو بند ٿيو",
+  "pageUnlocked": "صفحو کليو",
+  "pagePublished": "صفحو شايع ٿيو",
+  "pageUnpublished": "صفحو غير شايع ٿيو",
+  "pageHiddenInMenu": "صفحو مينيو مان لڪايو ويو",
+  "pageShownInMenu": "صفحو مينيو ۾ ڏيکاريو ويو",
+  "pageDetailsSaved": "صفحي جا تفصيل محفوظ ٿيا",
+  "siteDetailsSaved": "سائيٽ جا تفصيل محفوظ ٿيا",
+  "discardKeptEdits": "تبديليون رد ڪريو",
+  "keepKeptEdits": "رکو",
+  "discardKeptEditsTitle": "غير محفوظ تبديليون رد ڪجن؟",
+  "discardKeptEditsMessage": "هن برائوزر {title} لاءِ جيڪي تبديليون رکيون هيون، اهي هٽايون وينديون. محفوظ ڪيل صفحو جيئن آهي تيئن رهندو.",
+  "keptEditsDiscarded": "{title} جون غير محفوظ تبديليون رد ڪيون ويون",
+  "pageNotSaved": "هي صفحو محفوظ نه ٿيو: سرور ان کي محفوظ نه ڪري سگهيو. توهان جون تبديليون هن برائوزر ۾ رکيل آهن.",
+  "pageNotSavedReason": "هي صفحو محفوظ نه ٿيو: {reason} توهان جون تبديليون هن برائوزر ۾ رکيل آهن."
 }

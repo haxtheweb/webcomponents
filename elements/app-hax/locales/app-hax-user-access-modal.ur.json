@@ -9,5 +9,10 @@
   "loadingAddingUser": "صارف شامل کیا جا رہا ہے...",
   "grantAccessTo": "رسائی دیں:",
   "networkErrorTryAgain": "نیٹ ورک کی خرابی پیش آئی۔ براہ کرم دوبارہ کوشش کریں۔",
-  "characterWillAppear": "صارف نام درج کرنے پر کردار ظاہر ہوگا"
+  "characterWillAppear": "صارف نام درج کرنے پر کردار ظاہر ہوگا",
+  "enterAUsername": "شامل کیے جانے والے شخص کا صارف نام درج کریں۔",
+  "whoHasAccess": "کس کو رسائی ہے",
+  "siteOwner": "{name} (مالک)",
+  "onlyOwnerHasAccess": "ابھی تک صرف مالک کو رسائی ہے۔",
+  "loadingWhoHasAccess": "رسائی رکھنے والے لوڈ ہو رہے ہیں..."
 }

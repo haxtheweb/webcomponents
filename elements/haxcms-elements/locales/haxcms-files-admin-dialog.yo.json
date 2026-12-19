@@ -151,5 +151,11 @@
   "sortName": "Orúkọ",
   "sortNewest": "Èyí tó tuntun jù lákọ̀ọ́kọ́",
   "sortOldest": "Èyí tó pẹ́ jù lákọ̀ọ́kọ́",
-  "uploading": "Ó ń gbé e sókè…"
+  "uploading": "Ó ń gbé e sókè…",
+  "renameFileTitle": "Yí orúkọ fáìlì padà",
+  "uploadTypesAccepted": "Ojú-òpó yìí ń gba: {types}.",
+  "uploadTypesSetting": "A ń ṣètò àwọn irú fáìlì tí a gbà nínú Ètò ètò, Mídíà, Àwọn ọ̀nà fáìlì tí a gbà.",
+  "scaleSkippedOne": "A kò yí ìwọ̀n ohunkóhun padà: àwòrán náà ti jẹ́ {size} tàbí kéré sí i",
+  "scaleSkippedMany": "A kò yí ìwọ̀n ohunkóhun padà: àwòrán {count} ti jẹ́ {size} tàbí kéré sí i",
+  "scaleSkippedSome": "{count} ti jẹ́ {size} tàbí kéré sí i, a fi wọ́n sílẹ̀ bí wọ́n ti wà"
 }

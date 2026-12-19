@@ -8,7 +8,7 @@
   "learnAbout": "Maphunziro omwe amaphunzitsa HAX kayendedwe kamodzi pa nthawi.",
   "lab": "Lab",
   "labAbout": "HAX Lab: kumene ophunzira ndi opanga mapulogalamu oyamba amaphunzira potumiza ntchito yeniyeni ya HAX.",
-  "elements": "Web components",
+  "elements": "Zigawo za webusayiti",
   "elementsAbout": "Chinthu chilichonse cha HAX, ndi ziwonetsero zamoyo ndi malangizo.",
   "cloud": "PRAW",
   "cloudAbout": "Ubongo wa chilengedwe cha HAX: munthu aliyense, mzati uliwonse ndi pulojekiti iliyonse, ndi momwe zimalumikizirana.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Valani magalasi ndi Masulirani, dinani mawu omwe ali olakwika m'chinenero chanu ndipo perekani olondola. Tumizani imatsegula nkhani ya GitHub yodzazidwa kale.",
   "installAll": "Ikani HAX: njira zonse zoipezera",
   "installAllAbout": "Msakatuli, HAX CLI, Node.js, PHP, pulogalamu ya pakompyuta kapena funso la wothandizira wanu.",
-  "networkBar": "Bala ya netiweki ya HAX"
+  "networkBar": "Bala ya netiweki ya HAX",
+  "gogglesSuggestTemplate": "Gulu: Perekani template",
+  "gogglesSuggestTemplateAbout": "Valani magalasi ndi Mbendera, dinani gawo limene mukufuna kugwiritsanso ntchito ndipo nenani cholinga chake. Kutumiza kumatsegula nkhani ya GitHub ndi HTML yake komanso chithunzi cha sikirini, kuti likhale template imene aliyense angalowetse."
 }

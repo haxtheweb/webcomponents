@@ -61,5 +61,6 @@
   "thresholds": "Drempels",
   "thresholdsTitle": "Drempels is vir eers vas.",
   "thresholdsInUse": "'n Teksmuur het meer as {perHeading} paragrawe per opskrif; 'n lang bladsy het {longPage} of meer paragrawe; 'n dun bladsy het minder as {thinWords} woorde.",
-  "thresholdsBody": "Hulle sal per werf verstelbaar wees."
+  "thresholdsBody": "Hulle sal per werf verstelbaar wees.",
+  "noWeeks": "Geen afdelings is as weke benoem nie."
 }

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Səhifə başına",
   "selectRow": "{n} sətrini seç",
+  "rowNumber": "sətir {n}",
   "selectAll": "Bu səhifədə hamısını seç",
   "selectedCount": "{n} seçildi",
   "format": "Format",

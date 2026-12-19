@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Skryto na týden",
   "dismissed": "Zavřeno",
   "undo": "Zpět",
-  "open": "Otevřít"
+  "open": "Otevřít",
+  "jobSiteDownload": "Stahování webu",
+  "jobStepCollect": "Příprava webu",
+  "jobStepZip": "Komprimace webu do ZIP",
+  "jobSiteDownloadReady": "{name} je připraven",
+  "jobDownloadIt": "Stáhnout",
+  "jobSiteDownloadFailed": "Stahování webu se zastavilo",
+  "jobProgress": "{title}: průběh",
+  "nothingShownHidden": "Nic nevyžaduje vaši pozornost (skryto: {count})",
+  "onlyNews": "Nic nevyžaduje vaši pozornost. Nové v Novinkách: {count}"
 }

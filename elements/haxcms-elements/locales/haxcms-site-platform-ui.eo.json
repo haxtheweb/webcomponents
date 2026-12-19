@@ -60,5 +60,6 @@
   "changed": "ŝanĝita",
   "featureOff": "{label} malŝaltita",
   "featureOn": "{label} ŝaltita",
-  "featuresOnCount": "{on} el {total} ŝaltitaj"
+  "featuresOnCount": "{on} el {total} ŝaltitaj",
+  "cancel": "Nuligi"
 }

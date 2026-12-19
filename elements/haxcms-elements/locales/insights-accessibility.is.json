@@ -102,5 +102,10 @@
   "saveDescriptions": "Vista lýsingar",
   "noDescriptions": "Engar hreyfimyndir (GIF) eða langar lýsingar á þessum síðum.",
   "descMissing": "Vantar",
-  "descSet": "Stillt"
+  "descSet": "Stillt",
+  "wcag22Title": "WCAG 2.2 AA athuganir",
+  "wcagChecksHint": "Athuganir á vistuðum síðum og stillingum vefsins",
+  "wcag22Caption": "WCAG 2.2 AA árangursviðmið",
+  "fileMissing": "Skrá vantar",
+  "fileMissingReason": "Myndskráin fannst ekki á þessu vistfangi. Hladdu henni upp í Skrár eða lagaðu vistfangið á síðunni."
 }

@@ -11,5 +11,9 @@
   "withdrawDetail": "Hoʻi nā lawelawe a pau i ka nīnau mua: nīnau hou nā wikiō, nā palapala ʻāina a me nā mea hoʻokomo ʻē aʻe ma mua o ka hoʻouka ʻana.",
   "withdrawAll": "E hoʻihoʻi i nā koho a pau",
   "privacyWithdrawn": "Ua hoʻihoʻi ʻia nā koho pilikino. E nīnau hou ana kēlā me kēia lawelawe.",
-  "settingsCleared": "Ua holoi ʻia nā hoʻonohonoho i mālama ʻia. Ua hoʻi ʻo HAX i kona ʻano hoʻomaka ma kēia polokalamu kele pūnaewele."
+  "settingsCleared": "Ua holoi ʻia nā hoʻonohonoho i mālama ʻia. Ua hoʻi ʻo HAX i kona ʻano hoʻomaka ma kēia polokalamu kele pūnaewele.",
+  "discardCharacterTitle": "Kiola i nā loli o kou kanaka?",
+  "discardCharacterMessage": "He mau loli ʻaʻole i mālama ʻia ko kou kanaka. Inā pani ʻoe i kēia manawa, noho ʻo ia e like me ma mua.",
+  "discardChanges": "Kiola i nā loli",
+  "keepEditing": "Hoʻomau i ka hoʻoponopono"
 }

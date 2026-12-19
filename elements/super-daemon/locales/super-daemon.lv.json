@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} no {total} rezultātiem",
   "runResult": "Palaist rezultātu",
   "sayPickResult": "otrais",
-  "voiceNeedsConsent": "Šis pārlūks nevar atpazīt runu jūsu ierīcē."
+  "voiceNeedsConsent": "Šis pārlūks nevar atpazīt runu jūsu ierīcē.",
+  "pathSite": "Vietne",
+  "pathEditor": "Redaktors",
+  "pathSettings": "Iestatījumi",
+  "pathYou": "Jūs",
+  "pathGettingStarted": "Darba sākšana"
 }

@@ -102,5 +102,10 @@
   "resultsOfTotal": "ရလဒ် {total} ခုအနက် {count}",
   "runResult": "ရလဒ်တစ်ခုကို လုပ်ဆောင်ရန်",
   "sayPickResult": "ဒုတိယတစ်ခု",
-  "voiceNeedsConsent": "ဤဘရောက်ဇာသည် သင့်စက်ပေါ်တွင် စကားပြောကို နားမလည်နိုင်ပါ။"
+  "voiceNeedsConsent": "ဤဘရောက်ဇာသည် သင့်စက်ပေါ်တွင် စကားပြောကို နားမလည်နိုင်ပါ။",
+  "pathSite": "ဆိုက်",
+  "pathEditor": "တည်းဖြတ်ကိရိယာ",
+  "pathSettings": "ဆက်တင်များ",
+  "pathYou": "သင်",
+  "pathGettingStarted": "စတင်ခြင်း"
 }

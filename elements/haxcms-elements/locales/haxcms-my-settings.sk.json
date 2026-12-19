@@ -11,5 +11,9 @@
   "withdrawDetail": "Každá služba sa bude opäť najprv pýtať: videá, mapy a iný vložený obsah sa pred načítaním znova opýtajú.",
   "withdrawAll": "Odvolať všetky voľby",
   "privacyWithdrawn": "Voľby ochrany súkromia boli odvolané. Každá služba sa opýta znova.",
-  "settingsCleared": "Uložené nastavenia boli vymazané. HAX je v tomto prehliadači späť v pôvodnom stave."
+  "settingsCleared": "Uložené nastavenia boli vymazané. HAX je v tomto prehliadači späť v pôvodnom stave.",
+  "discardCharacterTitle": "Zahodiť zmeny postavy?",
+  "discardCharacterMessage": "Vaša postava má neuložené zmeny. Ak teraz zatvoríte, zostane taká, aká bola.",
+  "discardChanges": "Zahodiť zmeny",
+  "keepEditing": "Pokračovať v úpravách"
 }

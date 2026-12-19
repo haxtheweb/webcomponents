@@ -27,5 +27,10 @@
   "themePreview": "Forskoðun þema",
   "save": "Vista",
   "accentNone": "Ekkert",
-  "changed": "breytt"
+  "changed": "breytt",
+  "themeSettings": "Stillingar {name}",
+  "themeSettingsUnnamed": "Þemastillingar",
+  "themeSettingsDescription": "Valkostir sem þetta þema býður. Hvert þema geymir sína eigin, svo þeir haldast þó skipt sé um þema og aftur til baka.",
+  "themeSettingsNotSaved": "Þemastillingar voru ekki vistaðar: {message}",
+  "paletteColorsDescription": "Litirnir sem allt þemað notar"
 }

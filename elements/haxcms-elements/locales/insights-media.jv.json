@@ -40,7 +40,7 @@
   "imageOne": "1 gambar",
   "noSections": "Durung ana media ing bagéan apa waé.",
   "mediaIndexHint": "Dienggo panggolèkan, pratinjau pranala lan llms.txt",
-  "media": "Media",
+  "media": "Média",
   "inHtml": "Ing HTML kaca",
   "gap": "Celah",
   "missing": "{n} ora ana",
@@ -57,5 +57,7 @@
   "noTitledMedia": "Ora ana video utawa sematan ing kaca-kaca iki.",
   "titleMissing": "Ora ana",
   "titleGeneric": "Umum",
-  "titleOk": "Katon apik"
+  "titleOk": "Katon apik",
+  "filesList": "Daftar berkas situs",
+  "inFilesList": "Ing daftar berkas situs"
 }

@@ -1,5 +1,10 @@
 {
   "missingTitle": "Ndaipóri téra",
   "closeLecturePlayer": "Mboty mbo'epy mboguataha",
-  "openLecturePlayer": "Embojuruja mbo'epy mboguataha"
+  "openLecturePlayer": "Embojuruja mbo'epy mboguataha",
+  "smallVideoSize": "Ta'ãngaoku'e michĩ",
+  "normalVideoSize": "Ta'ãngaoku'e tuichakue jepiguáva",
+  "largeVideoSize": "Ta'ãngaoku'e tuicha",
+  "previousSlide": "Ta'ãngarupa mboyvegua",
+  "nextSlide": "Ta'ãngarupa upeigua"
 }

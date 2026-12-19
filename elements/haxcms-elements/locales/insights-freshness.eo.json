@@ -80,8 +80,12 @@
   "historyFailedOne": "Ne eblis legi la historion por 1 paĝo.",
   "viewRevisions": "Vidi reviziojn",
   "viewRevisionsOf": "Vidi reviziojn de {title}",
+  "pageHistory": "Paĝa historio",
+  "pageHistoryOf": "Paĝa historio: {title}",
   "morePages": "+{n} pliaj",
   "remindersTitle": "Memorigiloj",
   "remindersText": "Memorigiloj por paĝoj ne tuŝitaj dum {days} tagoj.",
-  "remindersTextYear": "Memorigiloj por paĝoj ne tuŝitaj dum unu jaro."
+  "remindersTextYear": "Memorigiloj por paĝoj ne tuŝitaj dum unu jaro.",
+  "timelineDatesHint": "Laŭ kiam ĉiu paĝo estis kreita kaj laste ŝanĝita",
+  "noDatedChanges": "Ankoraŭ neniuj datitaj ŝanĝoj"
 }

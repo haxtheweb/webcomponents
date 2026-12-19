@@ -1,5 +1,10 @@
 {
   "missingTitle": "Sutichay mana kanchu",
   "closeLecturePlayer": "Yachachiy purichiqta wichqay",
-  "openLecturePlayer": "Yachachiy purichiqta kichay"
+  "openLecturePlayer": "Yachachiy purichiqta kichay",
+  "smallVideoSize": "Huch'uy video sayay",
+  "normalVideoSize": "Sapsi video sayay",
+  "largeVideoSize": "Hatun video sayay",
+  "previousSlide": "Ñawpaq diapositiva",
+  "nextSlide": "Qatiq diapositiva"
 }

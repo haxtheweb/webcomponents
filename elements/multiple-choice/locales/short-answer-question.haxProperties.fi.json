@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Aloita kutistettuna",
         "description": "Kun kutistettava, kysymys alkaa suljettuna rivinä, jossa näkyy vain kysymys ja sen tila."
+      },
+      {
+        "property": "collapsed",
+        "title": "Aloita pienennettynä",
+        "description": "Kun pienennettävissä, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja sen tilan."
       }
     ]
   }

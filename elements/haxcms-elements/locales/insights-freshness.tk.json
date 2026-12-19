@@ -80,8 +80,12 @@
   "historyFailedOne": "1 sahypanyň taryhyny okap bolmady.",
   "viewRevisions": "Wersiýalary gör",
   "viewRevisionsOf": "{title} wersiýalaryny gör",
+  "pageHistory": "Sahypanyň taryhy",
+  "pageHistoryOf": "Sahypanyň taryhy: {title}",
   "morePages": "+{n} sany ýene",
   "remindersTitle": "Ýatlatmalar",
   "remindersText": "{days} günüň dowamynda degilmedik sahypalar üçin ýatlatmalar.",
-  "remindersTextYear": "Bir ýylyň dowamynda degilmedik sahypalar üçin ýatlatmalar."
+  "remindersTextYear": "Bir ýylyň dowamynda degilmedik sahypalar üçin ýatlatmalar.",
+  "timelineDatesHint": "Her sahypanyň haçan döredilendigi we soňky gezek üýtgedilendigi boýunça",
+  "noDatedChanges": "Senesi bolan üýtgeşme entek ýok"
 }

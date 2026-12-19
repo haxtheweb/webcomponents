@@ -55,7 +55,7 @@
   "altCaption": "Sawirrada iyo alt text-kooda",
   "preview": "Horudhac",
   "imageAndPage": "Sawir iyo bog",
-  "altText": "Alt text",
+  "altText": "Qoraalka alt",
   "status": "Xaalad",
   "actions": "Ficillo",
   "altFor": "Alt text ee {file} ee {page}",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Kaydi sharraxaadyada",
   "noDescriptions": "Ma jiraan GIF-yo dhaqaaqa ama sharraxaadyo dhaadheer bogaggan.",
   "descMissing": "Maqan",
-  "descSet": "La dejiyay"
+  "descSet": "La dejiyay",
+  "wcag22Title": "Hubinta WCAG 2.2 AA",
+  "wcagChecksHint": "Hubinta bogagga la keydiyay iyo dejinta goobta",
+  "wcag22Caption": "Shuruudaha guusha WCAG 2.2 AA",
+  "fileMissing": "Faylku wuu maqan yahay",
+  "fileMissingReason": "Faylka sawirka lagama helin cinwaankan. Ku soo rar Faylasha ama sax cinwaanka bogga."
 }

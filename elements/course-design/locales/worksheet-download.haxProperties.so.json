@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Xiriiriye",
         "description": "Xiriirka soo dejinta."
+      },
+      {
+        "property": "label",
+        "title": "Calaamad",
+        "description": "Waxa faylkani u yahay akhristayaasha, oo lagu muujiyo cinwaanka korkiisa (Akhris, Manhajka, Waraaqda). Bannaan u daa si loo muujiyo Xaashida shaqada."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Cabbirka faylka",
+        "description": "Cabbirka faylka oo bytes ah, oo lagu muujiyo noociisa kadib."
       }
     ]
   }

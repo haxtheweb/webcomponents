@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Fjalt í eina viku",
   "dismissed": "Vrakað",
   "undo": "Angra",
-  "open": "Lat upp"
+  "open": "Lat upp",
+  "jobSiteDownload": "Tekur eina heimasíðu niður",
+  "jobStepCollect": "Ger heimasíðuna klára",
+  "jobStepZip": "Pakkar heimasíðuna",
+  "jobSiteDownloadReady": "{name} er klár",
+  "jobDownloadIt": "Tak hana niður",
+  "jobSiteDownloadFailed": "Niðurtøkan av heimasíðuni steðgaði",
+  "jobProgress": "{title}: framgongd",
+  "nothingShownHidden": "Einki krevur tína ans ({count} fjald)",
+  "onlyNews": "Einki krevur tína ans. Nýtt í Hvat er nýtt: {count}"
 }

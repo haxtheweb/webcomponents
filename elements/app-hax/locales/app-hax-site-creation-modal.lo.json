@@ -35,6 +35,8 @@
   "morePages": "+{count} ເພີ່ມເຕີມ",
   "onePageHome": "ໜ້າຫຼັກເປົ່າໜຶ່ງໜ້າ, ພ້ອມສຳລັບເນື້ອຫາຂອງທ່ານ",
   "pagesCount": "{count} ໜ້າ",
+  "blocksCount": "{count} ບລັອກ",
+  "blockCount": "1 ບລັອກ",
   "pagesLabel": "ໜ້າເລີ່ມຕົ້ນ",
   "palettes": "{count} ຊຸດສີ",
   "previewTheme": "ເບິ່ງຕົວຢ່າງຮູບແບບນີ້",

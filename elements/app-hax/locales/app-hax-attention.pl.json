@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Ukryte na tydzień",
   "dismissed": "Odrzucono",
   "undo": "Cofnij",
-  "open": "Otwórz"
+  "open": "Otwórz",
+  "jobSiteDownload": "Pobieranie witryny",
+  "jobStepCollect": "Przygotowywanie witryny",
+  "jobStepZip": "Pakowanie witryny do ZIP",
+  "jobSiteDownloadReady": "{name} jest gotowa",
+  "jobDownloadIt": "Pobierz",
+  "jobSiteDownloadFailed": "Pobieranie witryny zostało przerwane",
+  "jobProgress": "{title}: postęp",
+  "nothingShownHidden": "Nic nie wymaga Twojej uwagi (ukryte: {count})",
+  "onlyNews": "Nic nie wymaga Twojej uwagi. Nowe w sekcji Co nowego: {count}"
 }

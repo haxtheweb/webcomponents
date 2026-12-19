@@ -15,7 +15,7 @@
   "readAsText": "Bu tanıtımı metin olarak oku",
   "copy": "Kopyala",
   "copyHtml": "HTML",
-  "copyImport": "JS import",
+  "copyImport": "JS içe aktarma",
   "copyNpm": "npm install",
   "copyCdn": "CDN betiği",
   "copySchema": "Şema JSON'unu kopyala",

@@ -1,5 +1,10 @@
 {
   "missingTitle": "ಶೀರ್ಷಿಕೆ ಕಾಣೆಯಾಗಿದೆ",
   "closeLecturePlayer": "ಉಪನ್ಯಾಸ ಪ್ಲೇಯರ್ ಮುಚ್ಚಿ",
-  "openLecturePlayer": "ಉಪನ್ಯಾಸ ಪ್ಲೇಯರ್ ತೆರೆಯಿರಿ"
+  "openLecturePlayer": "ಉಪನ್ಯಾಸ ಪ್ಲೇಯರ್ ತೆರೆಯಿರಿ",
+  "smallVideoSize": "ಸಣ್ಣ ವೀಡಿಯೊ ಗಾತ್ರ",
+  "normalVideoSize": "ಸಾಮಾನ್ಯ ವೀಡಿಯೊ ಗಾತ್ರ",
+  "largeVideoSize": "ದೊಡ್ಡ ವೀಡಿಯೊ ಗಾತ್ರ",
+  "previousSlide": "ಹಿಂದಿನ ಸ್ಲೈಡ್",
+  "nextSlide": "ಮುಂದಿನ ಸ್ಲೈಡ್"
 }

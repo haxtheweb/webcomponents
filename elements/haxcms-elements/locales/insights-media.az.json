@@ -57,5 +57,7 @@
   "noTitledMedia": "Bu səhifələrdə video və ya daxil edilmə yoxdur.",
   "titleMissing": "Yoxdur",
   "titleGeneric": "Ümumi",
-  "titleOk": "Qaydasındadır"
+  "titleOk": "Qaydasındadır",
+  "filesList": "Saytın fayl siyahısı",
+  "inFilesList": "Saytın fayl siyahısında"
 }

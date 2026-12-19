@@ -1,5 +1,10 @@
 {
   "missingTitle": "Исем юк",
   "closeLecturePlayer": "Лекция плеерын ябу",
-  "openLecturePlayer": "Лекция плеерын ачу"
+  "openLecturePlayer": "Лекция плеерын ачу",
+  "smallVideoSize": "Кечкенә видео зурлыгы",
+  "normalVideoSize": "Гадәти видео зурлыгы",
+  "largeVideoSize": "Зур видео зурлыгы",
+  "previousSlide": "Алдагы слайд",
+  "nextSlide": "Киләсе слайд"
 }

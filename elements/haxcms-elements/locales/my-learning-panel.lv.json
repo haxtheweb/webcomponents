@@ -34,5 +34,6 @@
   "complete": "Pabeigts",
   "editorTools": "Redaktora rīki",
   "showTracked": "Rādīt, kas tiek izsekots",
-  "showTrackedDetail": "Atzīmē katru lapas bloku: kas ieskaitās progresā, kas sūta datus un ko neviens nav deklarējis. To redz tikai cilvēki, kuri var rediģēt šo vietni."
+  "showTrackedDetail": "Atzīmē katru lapas bloku: kas ieskaitās progresā, kas sūta datus un ko neviens nav deklarējis. To redz tikai cilvēki, kuri var rediģēt šo vietni.",
+  "savedOnThisDeviceOnly": "Saglabāts tikai šajā ierīcē. Neviens cits to nevar redzēt, ja vien šī vietne to nenosūta mācību ierakstu krātuvei."
 }

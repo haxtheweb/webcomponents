@@ -55,6 +55,8 @@
   "actions": "Darbības",
   "viewRevisions": "Skatīt versijas",
   "viewPageRevisions": "Skatīt lapas versijas",
+  "pageHistory": "Lapas vēsture",
+  "pageHistoryOf": "Lapas vēsture: {title}",
   "contentPagination": "Satura lappušu numerācija",
   "replaceSummary": "Atjaunināts: {pageCount} {pageUnit}, {replacementCount} {replacementUnit}.",
   "pageUnit": "lapa",
@@ -151,5 +153,7 @@
   "unpublish": "Atcelt publicēšanu",
   "unpublishedPages": "Atcelta lapu publicēšana: {count}.",
   "unpublishing": "Atceļ publicēšanu {done} no {count}…",
-  "viewRevisionsOf": "Skatīt {title} versijas"
+  "viewRevisionsOf": "Skatīt {title} versijas",
+  "deleteOneToTrash": "“{title}” tiek pārvietota uz Atkritni. To var atjaunot 30 dienu laikā sadaļā Vietnes iestatījumi, Saturs, Atkritne.",
+  "deleteManyToTrash": "{count} atlasītās lapas tiek pārvietotas uz Atkritni. Tās var atjaunot 30 dienu laikā sadaļā Vietnes iestatījumi, Saturs, Atkritne."
 }

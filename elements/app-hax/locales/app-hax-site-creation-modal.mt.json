@@ -35,6 +35,8 @@
   "morePages": "+{count} oħra",
   "onePageHome": "Paġna Home waħda vojta, lesta għall-kontenut tiegħek",
   "pagesCount": "{count} paġni",
+  "blocksCount": "{count} blokki",
+  "blockCount": "Blokk wieħed",
   "pagesLabel": "Paġni tal-bidu",
   "palettes": "{count} paletti tal-kuluri",
   "previewTheme": "Ara din it-tema",

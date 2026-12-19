@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Ava peidetud funktsioonid",
   "showTerribleThemes": "Näita kohutavaid teemasid",
   "showHiddenTemplates": "Näita peidetud malle",
+  "cheatCodes": "Petukoodid (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Ava naljakad lisad. Või sisesta kus tahes üles üles alla alla vasakule paremale vasakule paremale B A, isegi kui otsing on avatud.",
+  "cheatCodesUnlocked": "🎮 Petukoodid avatud! Vaata otsingust ja käskudest uusi programme.",
+  "failedToUnlockCheatCodes": "🎮 Petukoodide avamine ebaõnnestus",
   "goToSite": "Mine saidile",
   "systemSettings": "Süsteemi seaded",
   "gettingStartedTour": "Alustamise ringkäik",
@@ -174,5 +178,15 @@
   "you": "Sina",
   "yours": "Sinu organisatsioon",
   "pluginsPanel": "Pluginad",
-  "suppliersPanel": "Tarnijad"
+  "suppliersPanel": "Tarnijad",
+  "gogglesSuggestTemplate": "Kogukond: soovita malli",
+  "gogglesSuggestTemplateAbout": "Pane ette prillid läätsega Märgi, klõpsa osal, mida soovid taaskasutada, ja ütle, milleks see on. Saatmine avab GitHubi probleemi selle HTML-i ja ekraanipildiga, et sellest saaks mall, mida igaüks saab lisada.",
+  "activeTheme": "Aktiivne",
+  "selectedTheme": "Valitud",
+  "activeAndSelected": "Praegu aktiivne ja valitud",
+  "activeNow": "Praegu aktiivne",
+  "selectedOnSave": "Valitud, rakendub salvestamisel",
+  "nothingAtAddressBefore": "Sellel aadressil pole saiti ega lehte:",
+  "nothingAtAddressAfter": ". See võib olla valesti sisestatud või sait võib olla arhiveeritud. Sinu saidid on allpool.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

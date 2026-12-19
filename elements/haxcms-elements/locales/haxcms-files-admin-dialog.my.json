@@ -63,7 +63,7 @@
   "insertedSkipped": "ဖိုင် {count} ခု ထည့်ပြီး; အများသုံး URL မရှိသော {skipped} ခုကို ကျော်ခဲ့သည်။",
   "insertedIntoPage": "ဖိုင် {count} ခုကို စာမျက်နှာတွင် ထည့်ပြီး",
   "type": "အမျိုးအစား",
-  "extension": "Extension",
+  "extension": "ဖိုင်နောက်ဆက်",
   "extensionPlaceholder": "ဥပမာ png",
   "nameContains": "အမည်တွင် ပါဝင်သည်",
   "nameContainsPlaceholder": "ဖိုင်အမည်…",
@@ -151,5 +151,11 @@
   "sortName": "အမည်",
   "sortNewest": "အသစ်ဆုံး အရင်",
   "sortOldest": "အဟောင်းဆုံး အရင်",
-  "uploading": "တင်နေသည်…"
+  "uploading": "တင်နေသည်…",
+  "renameFileTitle": "ဖိုင်အမည်ပြောင်းရန်",
+  "uploadTypesAccepted": "ဤဆိုက်က လက်ခံသည်- {types}။",
+  "uploadTypesSetting": "လက်ခံသော ဖိုင်အမျိုးအစားများကို စနစ်ဆက်တင်များ၊ မီဒီယာ၊ လက်ခံသော ဖိုင်ပုံစံများ တွင် သတ်မှတ်ပါသည်။",
+  "scaleSkippedOne": "ဘာမျှ အရွယ်မပြောင်းခဲ့ပါ- ပုံသည် {size} သို့မဟုတ် ထိုထက်သေးပြီးသား ဖြစ်သည်",
+  "scaleSkippedMany": "ဘာမျှ အရွယ်မပြောင်းခဲ့ပါ- ပုံ {count} ပုံသည် {size} သို့မဟုတ် ထိုထက်သေးပြီးသား ဖြစ်သည်",
+  "scaleSkippedSome": "{count} ခုသည် {size} သို့မဟုတ် ထိုထက်သေးပြီးသားဖြစ်၍ မူလအတိုင်း ထားခဲ့သည်"
 }

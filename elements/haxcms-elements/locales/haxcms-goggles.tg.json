@@ -96,7 +96,7 @@
   "builtOn": "Сохта шуда дар асоси",
   "markup": "Нишонагузорӣ",
   "propertiesNow": "Хосиятҳои ҳозира ({count})",
-  "slots": "Slots",
+  "slots": "Слотҳо",
   "inTheEditor": "Дар муҳаррири HAX",
   "editable": "Таҳриршаванда",
   "editableAs": "Ҳамчун \"{name}\" таҳриршаванда",
@@ -146,8 +146,8 @@
   "lensesOff": "Линзаҳо хомӯш",
   "lensesOn": "Линзаҳо фаъол",
   "takeOff": "Кашидан",
-  "commitOne": "{count} commit",
-  "commitMany": "{count} commits",
+  "commitOne": "{count} коммит",
+  "commitMany": "{count} коммит",
   "yearRange": "аз {from} то {to}",
   "lensTranslate": "Тарҷума",
   "lensTranslateSay": "Линзаи тарҷума. Ҳар порчаи матни ҳошиядор метавонад беҳтар шавад. Яке аз онҳоро пахш кунед.",
@@ -213,5 +213,8 @@
   "downloadReplay": "Боргирии такрорнамоиш",
   "swappedCount": "Файлҳои шахсие, ки бо ҷойнишинҳо иваз шуданд: {count}",
   "pathLabel": "Роҳ",
-  "githubAccount": "Гузоришҳо ба GitHub мераванд; ба шумо ҳисоби GitHub лозим аст."
+  "githubAccount": "Гузоришҳо ба GitHub мераванд; ба шумо ҳисоби GitHub лозим аст.",
+  "suggestTemplate": "Қолаб сохтан",
+  "whatTemplateFor": "Ин барои чист ва кай касе онро истифода мебарад?",
+  "templateMarkupNote": "Issue HTML-и ин қисмро дар бар мегирад, то он қолабе шавад, ки ҳар кас гузошта тавонад. Ҳеҷ чизи шахсиро дохил накунед."
 }

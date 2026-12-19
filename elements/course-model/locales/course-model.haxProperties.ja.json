@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "タイトル",
         "description": "コースモデルの上に表示される見出し。"
       },
       {

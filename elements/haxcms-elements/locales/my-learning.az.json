@@ -145,5 +145,6 @@
   "zoom": "Miqyas",
   "zoomFit": "Bütün xəritəni sığdır",
   "zoomIn": "Böyüt",
-  "zoomOut": "Kiçilt"
+  "zoomOut": "Kiçilt",
+  "savedOnThisDeviceOnly": "Yalnız bu cihazda saxlanıb. Bu sayt onu təlim qeydləri anbarına göndərməsə, onu başqa heç kim görə bilməz."
 }

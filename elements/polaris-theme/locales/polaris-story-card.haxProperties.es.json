@@ -15,8 +15,8 @@
         "title": "Tamaño del fondo",
         "description": "Cómo rellena la imagen de fondo la tarjeta (background-size de CSS).",
         "options": {
-          "cover": "cover",
-          "contain": "contain",
+          "cover": "cubrir",
+          "contain": "contener",
           "auto": "auto",
           "100% 100%": "100% 100%"
         }
@@ -26,8 +26,8 @@
         "title": "Fijación del fondo",
         "description": "Cómo se comporta la imagen de fondo al desplazarse (background-attachment de CSS).",
         "options": {
-          "scroll": "scroll",
-          "fixed": "fixed",
+          "scroll": "desplazar",
+          "fixed": "fijo",
           "local": "local"
         }
       },

@@ -107,6 +107,8 @@
   "lockedPage": "{title}-ը կողպվեց",
   "markedPage": "{title}-ը կջնջվի պահպանելիս",
   "markedPages": "{count} էջ կջնջվի պահպանելիս",
+  "markedPageKeepsSubpage": "{title}-ը կջնջվի պահպանելիս։ Դրա ենթաէջը մնում է և բարձրանում է մեկ մակարդակ",
+  "markedPageKeepsSubpages": "{title}-ը կջնջվի պահպանելիս։ Դրա {count} ենթաէջերը մնում են և բարձրանում են մեկ մակարդակ",
   "moveCancelled": "Տեղափոխումը չեղարկվեց",
   "movePage": "Տեղափոխել {title}-ը",
   "movedDown": "{title}-ը տեղափոխվեց ներքև",

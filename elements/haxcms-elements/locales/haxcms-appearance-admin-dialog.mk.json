@@ -27,5 +27,10 @@
   "themePreview": "Преглед на темата",
   "save": "Зачувај",
   "accentNone": "Ништо",
-  "changed": "променето"
+  "changed": "променето",
+  "themeSettings": "Поставки за {name}",
+  "themeSettingsUnnamed": "Поставки на темата",
+  "themeSettingsDescription": "Опции што ги нуди оваа тема. Секоја тема ги чува своите, па менувањето на темите и враќањето ги задржува.",
+  "themeSettingsNotSaved": "Поставките на темата не се зачувани: {message}",
+  "paletteColorsDescription": "Боите што ги користи целата тема"
 }

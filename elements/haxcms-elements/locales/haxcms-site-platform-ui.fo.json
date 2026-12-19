@@ -60,5 +60,6 @@
   "changed": "broytt",
   "featureOff": "{label} sløkt",
   "featureOn": "{label} tendrað",
-  "featuresOnCount": "{on} av {total} tendrað"
+  "featuresOnCount": "{on} av {total} tendrað",
+  "cancel": "Angra"
 }

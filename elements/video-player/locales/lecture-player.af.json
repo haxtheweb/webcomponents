@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titel ontbreek",
   "closeLecturePlayer": "Maak lesingspeler toe",
-  "openLecturePlayer": "Maak lesingspeler oop"
+  "openLecturePlayer": "Maak lesingspeler oop",
+  "smallVideoSize": "Klein videogrootte",
+  "normalVideoSize": "Normale videogrootte",
+  "largeVideoSize": "Groot videogrootte",
+  "previousSlide": "Vorige skyfie",
+  "nextSlide": "Volgende skyfie"
 }

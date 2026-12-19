@@ -27,5 +27,10 @@
   "themePreview": "თემის გადახედვა",
   "save": "შენახვა",
   "accentNone": "არცერთი",
-  "changed": "შეცვლილია"
+  "changed": "შეცვლილია",
+  "themeSettings": "{name}-ის პარამეტრები",
+  "themeSettingsUnnamed": "თემის პარამეტრები",
+  "themeSettingsDescription": "ამ თემის მიერ შემოთავაზებული ოფციები. თითოეული თემა საკუთარს ინახავს, ამიტომ თემის შეცვლისა და დაბრუნებისას ისინი შენარჩუნდება.",
+  "themeSettingsNotSaved": "თემის პარამეტრები არ შეინახა: {message}",
+  "paletteColorsDescription": "ფერები, რომლებსაც მთელი თემა იყენებს"
 }

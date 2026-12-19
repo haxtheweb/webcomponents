@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Börja hopfälld",
         "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
+      },
+      {
+        "property": "collapsed",
+        "title": "Börja hopfälld",
+        "description": "När den är hopfällbar, börja som en stängd rad som bara visar frågan och dess status."
       }
     ]
   }

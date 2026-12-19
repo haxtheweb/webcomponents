@@ -57,5 +57,7 @@
   "noTitledMedia": "Niciun videoclip sau încorporare pe aceste pagini.",
   "titleMissing": "Lipsește",
   "titleGeneric": "Generic",
-  "titleOk": "Pare în regulă"
+  "titleOk": "Pare în regulă",
+  "filesList": "Lista de fișiere a site-ului",
+  "inFilesList": "În lista de fișiere a site-ului"
 }

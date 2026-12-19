@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "Επικολλήστε έγκυρο JSON εδώ",
   "loadingFilePleaseWait": "Φόρτωση αρχείου, παρακαλώ περιμένετε...",
   "fileSystem": "Σύστημα αρχείων",
-  "googleDocs": "Google docs",
+  "googleDocs": "Έγγραφα Google",
   "urlEndpointJSON": "Τελικό σημείο URL (JSON)",
   "jsonDataBlob": "Μπλοκ δεδομένων JSON",
   "additionalCriteriaFeedback": "Πρόσθετη ανατροφοδότηση για {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "Μαθητές: {students} · Εργασίες: {assignments}",
   "gridInstructions": "Τα πλήκτρα βέλους μετακινούνται ανάμεσα στους βαθμούς, το Enter ανοίγει τη βαθμολόγηση",
   "totalScore": "Συνολική βαθμολογία",
-  "lockTotalScore": "Κλείδωμα συνολικής βαθμολογίας"
+  "lockTotalScore": "Κλείδωμα συνολικής βαθμολογίας",
+  "tagPicked": "Επιλέχθηκε η ετικέτα {tag}. Επιλέξτε ένα κελί ρουμπρίκας ή πατήστε Enter στο πεδίο του για να την προσθέσετε.",
+  "tagPlaced": "Η ετικέτα {tag} προστέθηκε στο {cell}.",
+  "tagUnpicked": "Η ετικέτα {tag} αφέθηκε.",
+  "tagsHelp": "Σύρετε μια ετικέτα σε ένα κελί ρουμπρίκας ή επιλέξτε την ετικέτα και μετά το κελί."
 }

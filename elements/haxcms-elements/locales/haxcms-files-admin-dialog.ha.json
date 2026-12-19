@@ -151,5 +151,11 @@
   "sortName": "Suna",
   "sortNewest": "Mafi sabo da farko",
   "sortOldest": "Mafi tsufa da farko",
-  "uploading": "Ana ɗorawa…"
+  "uploading": "Ana ɗorawa…",
+  "renameFileTitle": "Sake sunan fayil",
+  "uploadTypesAccepted": "Wannan shafi yana karɓar: {types}.",
+  "uploadTypesSetting": "Ana saita nau'ikan fayilolin da ake karɓa a Saitunan Tsari, Kafofin watsa labarai, Tsarin fayilolin da ake karɓa.",
+  "scaleSkippedOne": "Ba a canza girman komai ba: hoton ya riga ya kai {size} ko ƙasa da haka",
+  "scaleSkippedMany": "Ba a canza girman komai ba: hotuna {count} sun riga sun kai {size} ko ƙasa da haka",
+  "scaleSkippedSome": "{count} sun riga sun kai {size} ko ƙasa, an bar su yadda suke"
 }

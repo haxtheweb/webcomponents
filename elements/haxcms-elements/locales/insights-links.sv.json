@@ -100,5 +100,6 @@
   "problemsCaption": "Externa länkar som kräver uppmärksamhet",
   "result": "Resultat",
   "noProblems": "Alla kontrollerade externa länkar svarade.",
-  "noOutsideToCheck": "Inga externa länkar att kontrollera."
+  "noOutsideToCheck": "Inga externa länkar att kontrollera.",
+  "linkFindingsHint": "Utifrån länkarna på varje sida och adresserna till webbplatsens sidor"
 }

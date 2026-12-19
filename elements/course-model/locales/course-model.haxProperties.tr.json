@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "başlık",
         "description": "Ders modelinin üzerinde gösterilen başlık."
       },
       {

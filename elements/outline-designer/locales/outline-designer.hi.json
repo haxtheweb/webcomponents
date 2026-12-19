@@ -107,6 +107,8 @@
   "lockedPage": "{title} लॉक किया गया",
   "markedPage": "{title} सहेजने पर हट जाएगा",
   "markedPages": "{count} पेज सहेजने पर हट जाएँगे",
+  "markedPageKeepsSubpage": "सहेजने पर {title} हटा दिया जाएगा। इसका उप-पेज बना रहेगा और एक स्तर ऊपर चला जाएगा",
+  "markedPageKeepsSubpages": "सहेजने पर {title} हटा दिया जाएगा। इसके {count} उप-पेज बने रहेंगे और एक स्तर ऊपर चले जाएँगे",
   "moveCancelled": "स्थानांतरण रद्द किया गया",
   "movePage": "{title} ले जाएँ",
   "movedDown": "{title} नीचे ले जाया गया",

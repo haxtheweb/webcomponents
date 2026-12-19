@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Fara a naɗe",
         "description": "Idan mai naɗewa ne, zai fara a matsayin layi rufaffe da ke nuna tambayar da matsayinta kawai."
+      },
+      {
+        "property": "collapsed",
+        "title": "Fara a naɗe",
+        "description": "Idan ana iya naɗewa, fara a matsayin layi a rufe da ke nuna tambayar da matsayinta kawai."
       }
     ]
   }

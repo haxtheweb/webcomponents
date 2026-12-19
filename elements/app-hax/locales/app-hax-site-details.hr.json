@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Jeste li sigurni da želite {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: {operation} uspješno!",
-  "siteOperationFailed": "{siteName}: {operation} nije uspjelo"
+  "siteOperationFailed": "{siteName}: {operation} nije uspjelo",
+  "downloadPreparing": "Priprema {siteName} za preuzimanje"
 }

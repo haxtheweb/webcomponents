@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
         "description": "Inapokunjika, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
+      },
+      {
+        "property": "collapsed",
+        "title": "Anza ikiwa imekunjwa",
+        "description": "Inapoweza kukunjwa, anza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
       }
     ]
   }

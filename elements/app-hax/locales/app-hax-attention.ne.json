@@ -17,5 +17,14 @@
   "hiddenForAWeek": "एक हप्ताका लागि लुकाइयो",
   "dismissed": "हटाइयो",
   "undo": "पूर्ववत् गर्नुहोस्",
-  "open": "खोल्नुहोस्"
+  "open": "खोल्नुहोस्",
+  "jobSiteDownload": "साइट डाउनलोड गर्दै",
+  "jobStepCollect": "साइट तयार गर्दै",
+  "jobStepZip": "साइट zip गर्दै",
+  "jobSiteDownloadReady": "{name} तयार छ",
+  "jobDownloadIt": "डाउनलोड गर्नुहोस्",
+  "jobSiteDownloadFailed": "साइट डाउनलोड रोकियो",
+  "jobProgress": "{title}: प्रगति",
+  "nothingShownHidden": "कुनै कुरामा तपाईंको ध्यान आवश्यक छैन ({count} लुकाइएको)",
+  "onlyNews": "कुनै कुरामा तपाईंको ध्यान आवश्यक छैन। नयाँ के छ मा नयाँ: {count}"
 }

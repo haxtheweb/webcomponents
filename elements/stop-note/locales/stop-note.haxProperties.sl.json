@@ -20,7 +20,7 @@
         "title": "Stanje",
         "description": "Nastavitev stanja ustrezno spremeni barve in ikone",
         "options": {
-          "stop": "Stop",
+          "stop": "Ustavi",
           "warning": "Opozorilo",
           "success": "Potrditev",
           "info": "Obvestilo",

@@ -13,5 +13,7 @@
   "detail": "Pojedinosti vremenske crte",
   "eventOf": "Događaj {n} od {total}",
   "noEvents": "Dodajte popis događaja, svaki s datumom u elementu time i naslovom.",
-  "bce": "pr. Kr."
+  "bce": "pr. Kr.",
+  "enlargeImage": "Povećaj sliku",
+  "close": "Zatvori"
 }

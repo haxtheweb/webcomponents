@@ -60,5 +60,6 @@
   "changed": "ndryshuar",
   "featureOff": "{label} joaktiv",
   "featureOn": "{label} aktiv",
-  "featuresOnCount": "{on} nga {total} aktive"
+  "featuresOnCount": "{on} nga {total} aktive",
+  "cancel": "Anulo"
 }

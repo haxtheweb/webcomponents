@@ -55,6 +55,8 @@
   "actions": "Аракеттер",
   "viewRevisions": "Версияларды көрүү",
   "viewPageRevisions": "Барактын версияларын көрүү",
+  "pageHistory": "Беттин тарыхы",
+  "pageHistoryOf": "Беттин тарыхы: {title}",
   "contentPagination": "Мазмундун беттери",
   "replaceSummary": "{pageCount} {pageUnit} жаңыртылды, {replacementCount} {replacementUnit}.",
   "pageUnit": "барак",
@@ -151,5 +153,7 @@
   "unpublish": "Жарыялоодон алуу",
   "unpublishedPages": "{count} барак жарыялоодон алынды.",
   "unpublishing": "{count} ичинен {done} жарыялоодон алынууда…",
-  "viewRevisionsOf": "Версияларды көрүү: {title}"
+  "viewRevisionsOf": "Версияларды көрүү: {title}",
+  "deleteOneToTrash": "«{title}» Себетке жөнөтүлөт. Аны 30 күн ичинде Сайт жөндөөлөрү, Мазмун, Себет бөлүмүнөн калыбына келтире аласыз.",
+  "deleteManyToTrash": "Тандалган {count} бет Себетке жөнөтүлөт. Аларды 30 күн ичинде Сайт жөндөөлөрү, Мазмун, Себет бөлүмүнөн калыбына келтире аласыз."
 }

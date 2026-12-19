@@ -67,5 +67,9 @@
   "rosterCaption": "ශිෂ්‍යයෝ: {students} · පැවරුම්: {assignments}",
   "gridInstructions": "ඊතල යතුරු ශ්‍රේණි අතර ගමන් කරයි, Enter ශ්‍රේණිගත කිරීම විවෘත කරයි",
   "totalScore": "මුළු ලකුණු",
-  "lockTotalScore": "මුළු ලකුණු අගුළු දමන්න"
+  "lockTotalScore": "මුළු ලකුණු අගුළු දමන්න",
+  "tagPicked": "{tag} තෝරා ගන්නා ලදී. එය එක් කිරීමට rubric කොටුවක් තෝරන්න, නැතහොත් එහි ක්ෂේත්‍රයේ Enter ඔබන්න.",
+  "tagPlaced": "{tag} {cell} වෙත එක් කරන ලදී.",
+  "tagUnpicked": "{tag} පහත තබන ලදී.",
+  "tagsHelp": "ටැගයක් rubric කොටුවකට ඇදගෙන යන්න, නැතහොත් ටැගය තෝරා පසුව කොටුව තෝරන්න."
 }

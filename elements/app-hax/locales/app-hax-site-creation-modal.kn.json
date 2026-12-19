@@ -35,6 +35,8 @@
   "morePages": "+{count} ಇನ್ನಷ್ಟು",
   "onePageHome": "ನಿಮ್ಮ ವಿಷಯಕ್ಕೆ ಸಿದ್ಧವಾಗಿರುವ ಒಂದು ಖಾಲಿ ಮುಖಪುಟ",
   "pagesCount": "{count} ಪುಟಗಳು",
+  "blocksCount": "{count} ಬ್ಲಾಕ್‌ಗಳು",
+  "blockCount": "1 ಬ್ಲಾಕ್",
   "pagesLabel": "ಆರಂಭಿಕ ಪುಟಗಳು",
   "palettes": "{count} ಬಣ್ಣದ ಪ್ಯಾಲೆಟ್‌ಗಳು",
   "previewTheme": "ಈ ಥೀಮ್ ಅನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಿ",

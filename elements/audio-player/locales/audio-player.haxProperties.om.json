@@ -64,7 +64,7 @@
         "title": "Crossorigin",
         "description": "CORS fayyadamuu fi dhiisuu agarsiisa.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "maqaa malee",
           "use-credentials": "use-credentials"
         }
       },

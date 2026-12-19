@@ -55,6 +55,8 @@
   "actions": "Àwọn ìṣe",
   "viewRevisions": "Wo àwọn àtúnyẹ̀wò",
   "viewPageRevisions": "Wo àwọn àtúnyẹ̀wò ojú-ìwé",
+  "pageHistory": "Ìtàn ojú-ìwé",
+  "pageHistoryOf": "Ìtàn ojú-ìwé: {title}",
   "contentPagination": "Ìpín-ojú-ìwé àkóónú",
   "replaceSummary": "A ṣe ìmúdójúìwọ̀n {pageUnit} {pageCount} pẹ̀lú {replacementUnit} {replacementCount}.",
   "pageUnit": "ojú-ìwé",
@@ -151,5 +153,7 @@
   "unpublish": "Yọ ìtẹ̀jáde",
   "unpublishedPages": "A ti yọ ìtẹ̀jáde ojú-ìwé {count}.",
   "unpublishing": "Ó ń yọ ìtẹ̀jáde {done} nínú {count}…",
-  "viewRevisionsOf": "Wo àwọn àtúnyẹ̀wò {title}"
+  "viewRevisionsOf": "Wo àwọn àtúnyẹ̀wò {title}",
+  "deleteOneToTrash": "“{title}” yóò lọ sínú Ààtàn. O lè dá a padà láti Ètò ojú-òpó, Àkóónú, Ààtàn fún ọjọ́ 30.",
+  "deleteManyToTrash": "Ojú-ìwé {count} tí a yàn yóò lọ sínú Ààtàn. O lè dá wọn padà láti Ètò ojú-òpó, Àkóónú, Ààtàn fún ọjọ́ 30."
 }

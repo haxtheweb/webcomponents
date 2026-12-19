@@ -80,8 +80,12 @@
   "historyFailedOne": "ไม่สามารถอ่านประวัติของ 1 หน้าได้",
   "viewRevisions": "ดูการแก้ไข",
   "viewRevisionsOf": "ดูการแก้ไขของ {title}",
+  "pageHistory": "ประวัติหน้า",
+  "pageHistoryOf": "ประวัติหน้า: {title}",
   "morePages": "+อีก {n}",
   "remindersTitle": "การแจ้งเตือน",
   "remindersText": "การแจ้งเตือนสำหรับหน้าที่ไม่ได้แตะต้องมา {days} วัน",
-  "remindersTextYear": "การแจ้งเตือนสำหรับหน้าที่ไม่ได้แตะต้องมาหนึ่งปี"
+  "remindersTextYear": "การแจ้งเตือนสำหรับหน้าที่ไม่ได้แตะต้องมาหนึ่งปี",
+  "timelineDatesHint": "จากวันที่สร้างและแก้ไขล่าสุดของแต่ละหน้า",
+  "noDatedChanges": "ยังไม่มีการเปลี่ยนแปลงที่ระบุวันที่"
 }

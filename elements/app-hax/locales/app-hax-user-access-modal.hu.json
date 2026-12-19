@@ -9,5 +9,10 @@
   "loadingAddingUser": "Felhasználó hozzáadása...",
   "grantAccessTo": "Hozzáférés megadása neki:",
   "networkErrorTryAgain": "Hálózati hiba történt. Próbáld újra.",
-  "characterWillAppear": "A karakter megjelenik, amikor megadsz egy felhasználónevet"
+  "characterWillAppear": "A karakter megjelenik, amikor megadsz egy felhasználónevet",
+  "enterAUsername": "Adja meg a hozzáadandó személy felhasználónevét.",
+  "whoHasAccess": "Kinek van hozzáférése",
+  "siteOwner": "{name} (tulajdonos)",
+  "onlyOwnerHasAccess": "Eddig csak a tulajdonosnak van hozzáférése.",
+  "loadingWhoHasAccess": "Hozzáférők betöltése..."
 }

@@ -102,5 +102,10 @@
   "saveDescriptions": "Hifadhi maelezo",
   "noDescriptions": "Hakuna GIF zinazosonga wala maelezo marefu kwenye kurasa hizi.",
   "descMissing": "Haipo",
-  "descSet": "Imewekwa"
+  "descSet": "Imewekwa",
+  "wcag22Title": "Ukaguzi wa WCAG 2.2 AA",
+  "wcagChecksHint": "Ukaguzi wa kurasa zilizohifadhiwa na mipangilio ya tovuti",
+  "wcag22Caption": "Vigezo vya mafanikio vya WCAG 2.2 AA",
+  "fileMissing": "Faili halipo",
+  "fileMissingReason": "Faili la picha halikupatikana kwenye anwani hii. Lipakie katika Faili au rekebisha anwani kwenye ukurasa."
 }

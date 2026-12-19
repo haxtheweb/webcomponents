@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Desgaitu hau erabiltzaileek zerbitzariaren azken irteera berehala ikusi behar badute beti.",
   "forceBrowserUpgrade": "Behartu nabigatzailearen bertsio-berritzea",
   "forceBrowserUpgradeDescription": "Eskatu beti eguneratutako nabigatzaileak gunearen esperientzia kargatu aurretik.",
+  "pageCache": "Orri-cachea bisitarientzat",
+  "pageCacheDescription": "Zerbitzatu bisitarien orri-kargak orri bakoitzaren gordetako kopia batetik. Desaktibatu orriak bisita bakoitzean berriro errendatu behar dituen gune baterako.",
   "unableToLoadSiteDetails": "Ezin dira gunearen xehetasunak kargatu.",
   "noSiteDetails": "Ez dago gunearen xehetasunik erabilgarri.",
   "save": "Gorde",

@@ -151,5 +151,11 @@
   "sortName": "Nama",
   "sortNewest": "Terbaru dulu",
   "sortOldest": "Terlama dulu",
-  "uploading": "Mengunggah…"
+  "uploading": "Mengunggah…",
+  "renameFileTitle": "Ganti nama file",
+  "uploadTypesAccepted": "Situs ini menerima: {types}.",
+  "uploadTypesSetting": "Jenis file yang diterima diatur di Pengaturan Sistem, Media, Format file yang diterima.",
+  "scaleSkippedOne": "Tidak ada yang diubah ukurannya: gambar sudah {size} atau lebih kecil",
+  "scaleSkippedMany": "Tidak ada yang diubah ukurannya: {count} gambar sudah {size} atau lebih kecil",
+  "scaleSkippedSome": "{count} sudah {size} atau lebih kecil, dibiarkan seperti semula"
 }

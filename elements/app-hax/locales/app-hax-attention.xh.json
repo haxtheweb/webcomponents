@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Kufihliwe iveki enye",
   "dismissed": "Kugxothiwe",
   "undo": "Rhoxisa",
-  "open": "Vula"
+  "open": "Vula",
+  "jobSiteDownload": "Ikhuphela isayithi",
+  "jobStepCollect": "Ilungisa isayithi",
+  "jobStepZip": "Icinezela isayithi ibe yi-zip",
+  "jobSiteDownloadReady": "{name} ilungile",
+  "jobDownloadIt": "Yikhuphele",
+  "jobSiteDownloadFailed": "Ukukhuphela isayithi kuyekile",
+  "jobProgress": "{title}: inkqubela",
+  "nothingShownHidden": "Akukho nto ifuna ingqwalasela yakho ({count} ifihliwe)",
+  "onlyNews": "Akukho nto ifuna ingqwalasela yakho. Okutsha kwi-Yintoni entsha: {count}"
 }

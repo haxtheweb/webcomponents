@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "I-unlock ang mga nakatagong feature",
   "showTerribleThemes": "Ipakita ang mga pangit na tema",
   "showHiddenTemplates": "Ipakita ang mga nakatagong template",
+  "cheatCodes": "Mga cheat code (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Mag-unlock ng mga nakakatuwang extra. O i-type ang taas taas baba baba kaliwa kanan kaliwa kanan B A kahit saan, kahit bukas ang paghahanap.",
+  "cheatCodesUnlocked": "🎮 Na-unlock ang mga cheat code! Tingnan ang paghahanap at mga command para sa mga bagong program.",
+  "failedToUnlockCheatCodes": "🎮 Hindi na-unlock ang mga cheat code",
   "goToSite": "Pumunta sa site",
   "systemSettings": "Mga Setting ng System",
   "gettingStartedTour": "Paglilibot sa pagsisimula",
@@ -174,5 +178,15 @@
   "you": "Ikaw",
   "yours": "Ang iyong organisasyon",
   "pluginsPanel": "Mga plugin",
-  "suppliersPanel": "Mga supplier"
+  "suppliersPanel": "Mga supplier",
+  "gogglesSuggestTemplate": "Komunidad: Magmungkahi ng template",
+  "gogglesSuggestTemplateAbout": "Isuot ang goggles na may Flag, i-click ang bahaging gusto mong gamitin muli at sabihin kung para saan ito. Ang Isumite ay magbubukas ng GitHub issue na may HTML at screenshot nito, para maging template ito na maaaring ipasok ng sinuman.",
+  "activeTheme": "Aktibo",
+  "selectedTheme": "Napili",
+  "activeAndSelected": "Aktibo ngayon at napili",
+  "activeNow": "Aktibo ngayon",
+  "selectedOnSave": "Napili, ilalapat kapag nag-save ka",
+  "nothingAtAddressBefore": "Walang site o pahina sa",
+  "nothingAtAddressAfter": ". Maaaring mali ang pagkaka-type, o maaaring naka-archive ang site. Nasa ibaba ang iyong mga site.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

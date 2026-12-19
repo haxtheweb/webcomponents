@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Скрито за седмица",
   "dismissed": "Отхвърлено",
   "undo": "Отмяна",
-  "open": "Отваряне"
+  "open": "Отваряне",
+  "jobSiteDownload": "Изтегляне на сайт",
+  "jobStepCollect": "Подготвяне на сайта",
+  "jobStepZip": "Архивиране на сайта",
+  "jobSiteDownloadReady": "{name} е готов",
+  "jobDownloadIt": "Изтеглете го",
+  "jobSiteDownloadFailed": "Изтеглянето на сайта спря",
+  "jobProgress": "{title}: напредък",
+  "nothingShownHidden": "Нищо не изисква вниманието ви ({count} скрити)",
+  "onlyNews": "Нищо не изисква вниманието ви. Нови в Какво ново: {count}"
 }

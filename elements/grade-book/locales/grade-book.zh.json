@@ -67,5 +67,9 @@
   "rosterCaption": "学生：{students} · 作业：{assignments}",
   "gridInstructions": "方向键在成绩之间移动,Enter 键打开评分",
   "totalScore": "总分",
-  "lockTotalScore": "锁定总分"
+  "lockTotalScore": "锁定总分",
+  "tagPicked": "已选取 {tag}。选择一个评分量规单元格，或在其字段中按 Enter，即可添加。",
+  "tagPlaced": "{tag} 已添加到 {cell}。",
+  "tagUnpicked": "已放下 {tag}。",
+  "tagsHelp": "将标签拖到评分量规单元格上，或先选择标签再选择单元格。"
 }

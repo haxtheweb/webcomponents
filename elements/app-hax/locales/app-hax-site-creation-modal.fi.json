@@ -35,6 +35,8 @@
   "morePages": "+{count} lisää",
   "onePageHome": "Yksi tyhjä Etusivu valmiina sisällöllesi",
   "pagesCount": "{count} sivua",
+  "blocksCount": "{count} lohkoa",
+  "blockCount": "1 lohko",
   "pagesLabel": "Aloitussivut",
   "palettes": "{count} väripalettia",
   "previewTheme": "Esikatsele tätä teemaa",

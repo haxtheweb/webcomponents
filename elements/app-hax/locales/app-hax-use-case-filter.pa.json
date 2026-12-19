@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "ਮੌਜੂਦਾ HAXcms ਸਾਈਟ ਤੋਂ ਸਮੱਗਰੀ ਆਯਾਤ ਕਰੋ",
   "haxcmsImportTooltip": "HAXcms ਆਯਾਤ",
   "haxcmsImportPrompt": "HAXcms ਸਾਈਟ ਦਾ URL",
+  "haxcmsZipImportTitle": "HAXcms ਸਾਈਟ",
+  "haxcmsZipImportDescription": "HAX ਤੋਂ ਡਾਊਨਲੋਡ ਕੀਤੀ ਸਾਈਟ (site.json ਵਾਲੀ .zip) ਨੂੰ ਉਸਦੀ ਥੀਮ, ਫ਼ਾਈਲਾਂ ਅਤੇ ਸੈਟਿੰਗਾਂ ਸਮੇਤ ਨਵੀਂ HAX ਸਾਈਟ ਵਿੱਚ ਇੰਪੋਰਟ ਕਰੋ",
+  "haxcmsZipImportTooltip": "HAXcms ਸਾਈਟ zip ਇੰਪੋਰਟ",
+  "siteZipImportOff": "ਇਹ ਸਰਵਰ ਸਾਈਟ zip ਸਵੀਕਾਰ ਨਹੀਂ ਕਰਦਾ। ਇਸਦਾ ਸੰਚਾਲਕ ਸਾਈਟ zip ਇੰਪੋਰਟ ਚਾਲੂ ਕਰ ਸਕਦਾ ਹੈ।",
   "notionImportDescription": "Notion ਤੋਂ ਨਿਰਯਾਤ ਕੀਤਾ git ਰਿਪੋ ਆਯਾਤ ਕਰੋ",
   "notionImportTooltip": "Notion ਆਯਾਤ",
   "notionImportPrompt": "Notion git ਰਿਪੋ ਦਾ URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "ਚਰਚਾਵਾਂ",
   "importKindQuiz": "ਕੁਇਜ਼",
   "importKindLink": "ਲਿੰਕ",
-  "importKindFiles": "ਫ਼ਾਈਲਾਂ"
+  "importKindFiles": "ਫ਼ਾਈਲਾਂ",
+  "clearSearch": "ਖੋਜ ਸਾਫ਼ ਕਰੋ",
+  "showAllKits": "ਸਾਰੀਆਂ ਕਿੱਟਾਂ ਦਿਖਾਓ",
+  "archivedSitesHeading": "ਪੁਰਾਲੇਖ ਕੀਤੀਆਂ ਸਾਈਟਾਂ",
+  "homePageTitle": "ਮੁੱਖ ਪੰਨਾ",
+  "homePageContent": "ਆਪਣੀ HAX ਸਾਈਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇਸ ਪੰਨੇ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰੋ!",
+  "blankSiteDescriptionTheme": "Clean One ਥੀਮ ਅਤੇ ਇੱਕ ਖਾਲੀ ਮੁੱਖ ਪੰਨਾ"
 }

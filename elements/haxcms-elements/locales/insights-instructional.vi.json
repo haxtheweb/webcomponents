@@ -61,5 +61,6 @@
   "thresholds": "Ngưỡng",
   "thresholdsTitle": "Hiện tại các ngưỡng là cố định.",
   "thresholdsInUse": "Khối chữ dày đặc có hơn {perHeading} đoạn văn mỗi tiêu đề; trang dài có từ {longPage} đoạn văn trở lên; trang ít nội dung có dưới {thinWords} từ.",
-  "thresholdsBody": "Sau này có thể điều chỉnh theo từng trang web."
+  "thresholdsBody": "Sau này có thể điều chỉnh theo từng trang web.",
+  "noWeeks": "Không có phần nào được đặt tên theo tuần."
 }

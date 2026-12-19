@@ -61,5 +61,6 @@
   "thresholds": "Pragovi",
   "thresholdsTitle": "Pragovi so zaenkrat fiksni.",
   "thresholdsInUse": "Zid besedila ima več kot {perHeading} odstavkov na naslov; dolga stran ima {longPage} ali več odstavkov; skopa stran ima manj kot {thinWords} besed.",
-  "thresholdsBody": "Nastavljivi bodo za vsako spletišče posebej."
+  "thresholdsBody": "Nastavljivi bodo za vsako spletišče posebej.",
+  "noWeeks": "Noben razdelek ni poimenovan kot teden."
 }

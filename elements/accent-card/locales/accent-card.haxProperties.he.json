@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "יישור תמונה",
         "description": "יישור אופקי של התמונה",
         "options": {
           "left": "שמאל",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "יישור אנכי של תמונה",
         "description": "יישור אנכי של התמונה",
         "options": {
           "top": "למעלה",

@@ -213,5 +213,8 @@
   "downloadReplay": "Budata replay",
   "swappedCount": "Faịlụ nzuzo e ji ihe nnọchi dochie: {count}",
   "pathLabel": "Ụzọ",
-  "githubAccount": "Akụkọ na-aga na GitHub; ị chọrọ akaụntụ GitHub."
+  "githubAccount": "Akụkọ na-aga na GitHub; ị chọrọ akaụntụ GitHub.",
+  "suggestTemplate": "Mee ya ndebiri",
+  "whatTemplateFor": "Gịnị ka ọ bụ maka ya, oleekwa mgbe mmadụ ga-eji ya?",
+  "templateMarkupNote": "Okwu ahụ na-ebu HTML nke akụkụ a, ka ọ wee bụrụ ndebiri onye ọ bụla nwere ike itinye. Hapụ ihe ọ bụla nzuzo."
 }

@@ -107,6 +107,8 @@
   "lockedPage": "{title} ਲਾਕ ਕੀਤਾ",
   "markedPage": "{title} ਸੰਭਾਲਣ 'ਤੇ ਮਿਟ ਜਾਵੇਗਾ",
   "markedPages": "{count} ਪੰਨੇ ਸੰਭਾਲਣ 'ਤੇ ਮਿਟ ਜਾਣਗੇ",
+  "markedPageKeepsSubpage": "ਸੰਭਾਲਣ ਉੱਤੇ {title} ਮਿਟਾਇਆ ਜਾਵੇਗਾ। ਇਸਦਾ ਉਪ-ਪੰਨਾ ਰਹੇਗਾ ਅਤੇ ਇੱਕ ਪੱਧਰ ਉੱਪਰ ਚਲਾ ਜਾਵੇਗਾ",
+  "markedPageKeepsSubpages": "ਸੰਭਾਲਣ ਉੱਤੇ {title} ਮਿਟਾਇਆ ਜਾਵੇਗਾ। ਇਸਦੇ {count} ਉਪ-ਪੰਨੇ ਰਹਿਣਗੇ ਅਤੇ ਇੱਕ ਪੱਧਰ ਉੱਪਰ ਚਲੇ ਜਾਣਗੇ",
   "moveCancelled": "ਹਿਲਾਉਣਾ ਰੱਦ ਹੋਇਆ",
   "movePage": "{title} ਹਿਲਾਓ",
   "movedDown": "{title} ਹੇਠਾਂ ਹਿਲਾਇਆ",

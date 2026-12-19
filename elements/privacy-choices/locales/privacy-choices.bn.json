@@ -1,5 +1,6 @@
 {
   "heading": "এই সাইট যে পরিষেবাগুলো ব্যবহার করতে পারে",
+  "headingBrowser": "এই ব্রাউজারে HAX যেসব সেবা ব্যবহার করতে পারে",
   "allowPrefix": "অনুমতি দিন:",
   "stateAllow": "অনুমোদিত",
   "stateDeny": "অনুমোদিত নয়",
@@ -7,6 +8,7 @@
   "withdrawAll": "সব পছন্দ প্রত্যাহার করুন",
   "changedAllow": "সংরক্ষিত: {service} অনুমোদিত।",
   "changedDeny": "সংরক্ষিত: {service} অনুমোদিত নয়।",
+  "changedAsk": "সংরক্ষিত: {service} আগে জিজ্ঞাসা করবে।",
   "withdrawn": "সব পছন্দ প্রত্যাহার করা হয়েছে। প্রতিটি পরিষেবা আবার জিজ্ঞেস করবে।",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

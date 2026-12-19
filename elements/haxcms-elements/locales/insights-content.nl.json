@@ -27,7 +27,7 @@
   "headings": "Koppen",
   "readMin": "Leesmin.",
   "videos": "Video's",
-  "embeds": "Embeds",
+  "embeds": "Insluitingen",
   "images": "Afbeeldingen",
   "noHeadingsFlag": "{n}, geen",
   "noHeadingsFlagLabel": "meer dan {n} alinea's en geen koppen",
@@ -62,5 +62,6 @@
   "noPages": "Geen pagina's gescand.",
   "comingSoon": "Binnenkort",
   "trendsTitle": "Trends",
-  "trendsBody": "Woorden en pagina's door de tijd, en wat er sinds de laatste scan is veranderd."
+  "trendsBody": "Woorden en pagina's door de tijd, en wat er sinds de laatste scan is veranderd.",
+  "byTopPageHint": "Pagina's bovenaan de structuur, met alles eronder"
 }

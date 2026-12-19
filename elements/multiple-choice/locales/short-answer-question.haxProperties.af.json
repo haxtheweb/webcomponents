@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Begin ingevou",
         "description": "Wanneer opvouubaar, begin as 'n toe ry wat net die vraag en sy status wys."
+      },
+      {
+        "property": "collapsed",
+        "title": "Begin ingevou",
+        "description": "Wanneer invoubaar, begin as 'n toe ry wat net die vraag en sy status wys."
       }
     ]
   }

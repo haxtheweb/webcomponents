@@ -27,5 +27,10 @@
   "themePreview": "Téma előnézete",
   "save": "Mentés",
   "accentNone": "Nincs",
-  "changed": "módosítva"
+  "changed": "módosítva",
+  "themeSettings": "{name} beállításai",
+  "themeSettingsUnnamed": "Téma beállításai",
+  "themeSettingsDescription": "A téma által kínált beállítások. Minden téma megőrzi a sajátjait, így témaváltás és visszaváltás után is megmaradnak.",
+  "themeSettingsNotSaved": "A téma beállításai nem lettek mentve: {message}",
+  "paletteColorsDescription": "Az egész téma által használt színek"
 }

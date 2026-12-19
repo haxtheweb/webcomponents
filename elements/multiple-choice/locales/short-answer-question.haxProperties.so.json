@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Ku bilow isku laaban",
         "description": "Marka la isku laaban karo, ku bilow saf xiran oo muujinaya su'aasha iyo xaaladeeda oo keliya."
+      },
+      {
+        "property": "collapsed",
+        "title": "Ku bilow isku duuban",
+        "description": "Marka la duubi karo, ku bilow saf xiran oo muujinaya oo keliya su'aasha iyo xaaladdeeda."
       }
     ]
   }

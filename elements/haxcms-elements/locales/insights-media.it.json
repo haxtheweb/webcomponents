@@ -57,5 +57,7 @@
   "noTitledMedia": "Nessun video o incorporamento in queste pagine.",
   "titleMissing": "Mancante",
   "titleGeneric": "Generico",
-  "titleOk": "Sembra a posto"
+  "titleOk": "Sembra a posto",
+  "filesList": "L'elenco dei file del sito",
+  "inFilesList": "Nell'elenco dei file del sito"
 }

@@ -1,0 +1,11 @@
+{
+  "designSystem": "نظام التصميم",
+  "defaultChoice": "{name} (افتراضي)",
+  "themeDefaultChoice": "{name} (افتراضي السمة)",
+  "by": "{maker}",
+  "official": "نظام رسمي",
+  "haxOriginal": "من صنع HAX",
+  "haxHomage": "تحية من HAX",
+  "seenIn": "يُرى في {places}",
+  "site": "موقع {name}"
+}

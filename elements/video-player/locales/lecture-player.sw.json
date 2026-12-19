@@ -1,5 +1,10 @@
 {
   "missingTitle": "Kichwa hakipo",
   "closeLecturePlayer": "Funga kicheza mihadhara",
-  "openLecturePlayer": "Fungua kicheza mihadhara"
+  "openLecturePlayer": "Fungua kicheza mihadhara",
+  "smallVideoSize": "Ukubwa mdogo wa video",
+  "normalVideoSize": "Ukubwa wa kawaida wa video",
+  "largeVideoSize": "Ukubwa mkubwa wa video",
+  "previousSlide": "Slaidi iliyotangulia",
+  "nextSlide": "Slaidi inayofuata"
 }

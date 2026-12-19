@@ -1,5 +1,6 @@
 {
   "heading": "Àwọn iṣẹ́ tí ojú-òpó yìí lè lò",
+  "headingBrowser": "Àwọn iṣẹ́ tí HAX lè lò lórí aṣàwákiri yìí",
   "allowPrefix": "Gba láàyè:",
   "stateAllow": "A ti gbà á láàyè",
   "stateDeny": "A kò gbà á láàyè",
@@ -7,6 +8,7 @@
   "withdrawAll": "Fagilé gbogbo àṣàyàn",
   "changedAllow": "A ti fi pamọ́: a ti gba {service} láàyè.",
   "changedDeny": "A ti fi pamọ́: a kò gba {service} láàyè.",
+  "changedAsk": "A ti fi pamọ́: {service} yóò kọ́kọ́ béèrè.",
   "withdrawn": "A ti fagilé gbogbo àṣàyàn. Iṣẹ́ kọ̀ọ̀kan yóò tún béèrè.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

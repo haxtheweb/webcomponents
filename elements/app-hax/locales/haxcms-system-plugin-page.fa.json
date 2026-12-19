@@ -25,6 +25,7 @@
   "showing": "{from}–{to} از {total}",
   "perPage": "در هر صفحه",
   "selectRow": "انتخاب ردیف {n}",
+  "rowNumber": "ردیف {n}",
   "selectAll": "انتخاب همه در این صفحه",
   "selectedCount": "{n} انتخاب شد",
   "format": "قالب",

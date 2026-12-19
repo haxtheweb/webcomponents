@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Ascuns timp de o săptămână",
   "dismissed": "Închis",
   "undo": "Anulează",
-  "open": "Deschide"
+  "open": "Deschide",
+  "jobSiteDownload": "Se descarcă un site",
+  "jobStepCollect": "Se pregătește site-ul",
+  "jobStepZip": "Se arhivează site-ul",
+  "jobSiteDownloadReady": "{name} este gata",
+  "jobDownloadIt": "Descărcați-l",
+  "jobSiteDownloadFailed": "Descărcarea site-ului s-a oprit",
+  "jobProgress": "{title}: progres",
+  "nothingShownHidden": "Nimic nu necesită atenția dvs. ({count} ascunse)",
+  "onlyNews": "Nimic nu necesită atenția dvs. Noutăți în Ce e nou: {count}"
 }

@@ -145,5 +145,6 @@
   "zoom": "Zoom",
   "zoomFit": "Ajusta tot el mapa",
   "zoomIn": "Amplia",
-  "zoomOut": "Redueix"
+  "zoomOut": "Redueix",
+  "savedOnThisDeviceOnly": "Desat només en aquest dispositiu. Ningú més no ho pot veure tret que aquest lloc ho enviï a un magatzem de registres d'aprenentatge."
 }

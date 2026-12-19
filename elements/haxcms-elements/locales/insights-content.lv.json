@@ -62,5 +62,6 @@
   "noPages": "Nav skenēta neviena lapa.",
   "comingSoon": "Drīzumā",
   "trendsTitle": "Tendences",
-  "trendsBody": "Vārdi un lapas laika gaitā un kas mainījies kopš pēdējās skenēšanas."
+  "trendsBody": "Vārdi un lapas laika gaitā un kas mainījies kopš pēdējās skenēšanas.",
+  "byTopPageHint": "Lapas struktūras augšējā līmenī ar visu, kas zem tām"
 }

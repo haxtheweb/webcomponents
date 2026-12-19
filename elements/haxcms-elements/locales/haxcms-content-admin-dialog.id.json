@@ -55,6 +55,8 @@
   "actions": "Tindakan",
   "viewRevisions": "Lihat revisi",
   "viewPageRevisions": "Lihat revisi halaman",
+  "pageHistory": "Riwayat halaman",
+  "pageHistoryOf": "Riwayat halaman: {title}",
   "contentPagination": "Paginasi konten",
   "replaceSummary": "Memperbarui {pageCount} {pageUnit} dengan {replacementCount} {replacementUnit}.",
   "pageUnit": "halaman",
@@ -151,5 +153,7 @@
   "unpublish": "Batalkan penerbitan",
   "unpublishedPages": "Penerbitan {count} halaman dibatalkan.",
   "unpublishing": "Membatalkan penerbitan {done} dari {count}…",
-  "viewRevisionsOf": "Lihat revisi {title}"
+  "viewRevisionsOf": "Lihat revisi {title}",
+  "deleteOneToTrash": "“{title}” masuk ke Sampah. Anda dapat memulihkannya dari Pengaturan Situs, Konten, Sampah selama 30 hari.",
+  "deleteManyToTrash": "{count} halaman terpilih masuk ke Sampah. Anda dapat memulihkannya dari Pengaturan Situs, Konten, Sampah selama 30 hari."
 }

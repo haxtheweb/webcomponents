@@ -1,0 +1,16 @@
+{
+  "map": "Térkép",
+  "download": "Térképfájl letöltése",
+  "downloadEarth": "Letöltés Google Earth-höz",
+  "noSource": "Nincs megadva térképfájl.",
+  "previewSoon": "Az interaktív térkép itt még nem érhető el. Töltse le a fájlt, és nyissa meg egy térképalkalmazásban.",
+  "loading": "Térképfájl beolvasása…",
+  "unreadable": "Ez a térképfájl itt nem olvasható. Töltse le, és nyissa meg egy térképalkalmazásban.",
+  "places": "Helyek ezen a térképen",
+  "noPlaces": "Ebben a térképfájlban nincsenek listázható helyek.",
+  "point": "Pont",
+  "path": "Útvonal",
+  "area": "Terület",
+  "earthOnly": "Ez a fájl olyan tartalmat is tartalmaz, amelyet csak a Google Earth tud megjeleníteni, például túrákat, 3D modelleket vagy időbeli animációt. Töltse le, hogy mindent lásson.",
+  "latLon": "{lat}, {lon}"
+}

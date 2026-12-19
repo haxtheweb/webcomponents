@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Díghlasáil gnéithe ceilte",
   "showTerribleThemes": "Taispeáin téamaí uafásacha",
   "showHiddenTemplates": "Taispeáin teimpléid cheilte",
+  "cheatCodes": "Cóid cheilge (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Díghlasáil breiseáin áiféiseacha. Nó clóscríobh suas suas síos síos clé deas clé deas B A áit ar bith, fiú agus an cuardach oscailte.",
+  "cheatCodesUnlocked": "🎮 Cóid cheilge díghlasáilte! Féach i gcuardach agus orduithe le haghaidh clár nua.",
+  "failedToUnlockCheatCodes": "🎮 Theip ar chóid cheilge a dhíghlasáil",
   "goToSite": "Téigh chuig an suíomh",
   "systemSettings": "Socruithe an Chórais",
   "gettingStartedTour": "Turas tosaithe",
@@ -174,5 +178,15 @@
   "you": "Tusa",
   "yours": "D'eagraíocht",
   "pluginsPanel": "Breiseáin",
-  "suppliersPanel": "Soláthraithe"
+  "suppliersPanel": "Soláthraithe",
+  "gogglesSuggestTemplate": "Pobal: Mol teimpléad",
+  "gogglesSuggestTemplateAbout": "Cuir na gloiní cosanta ort le Bratach, cliceáil ar an bpíosa ar mhaith leat é a athúsáid agus abair cad chuige é. Osclaíonn Seol saincheist GitHub lena HTML agus gabháil scáileáin, ionas gur féidir teimpléad a dhéanamh de ar féidir le duine ar bith a chur isteach.",
+  "activeTheme": "Gníomhach",
+  "selectedTheme": "Roghnaithe",
+  "activeAndSelected": "Gníomhach anois agus roghnaithe",
+  "activeNow": "Gníomhach anois",
+  "selectedOnSave": "Roghnaithe, cuirfear i bhfeidhm é nuair a shábhálann tú",
+  "nothingAtAddressBefore": "Níl suíomh ná leathanach ag",
+  "nothingAtAddressAfter": ". B’fhéidir go bhfuil sé mílitrithe, nó go bhfuil an suíomh cartlannaithe. Tá do shuíomhanna thíos.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

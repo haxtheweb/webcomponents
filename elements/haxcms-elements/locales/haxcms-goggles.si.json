@@ -213,5 +213,8 @@
   "downloadReplay": "නැවත ධාවනය බාගන්න",
   "swappedCount": "ආදේශක සමඟ මාරු කළ පෞද්ගලික ගොනු: {count}",
   "pathLabel": "මාර්ගය",
-  "githubAccount": "වාර්තා GitHub වෙත යයි; ඔබට GitHub ගිණුමක් අවශ්‍යයි."
+  "githubAccount": "වාර්තා GitHub වෙත යයි; ඔබට GitHub ගිණුමක් අවශ්‍යයි.",
+  "suggestTemplate": "එය සැකිල්ලක් කරන්න",
+  "whatTemplateFor": "එය කුමක් සඳහාද, කවුරුන් හෝ එය භාවිත කරන්නේ කවදාද?",
+  "templateMarkupNote": "issue එකේ මෙම කොටසේ HTML ඇත, එවිට එය ඕනෑම කෙනෙකුට ඇතුළු කළ හැකි සැකිල්ලක් විය හැක. පෞද්ගලික කිසිවක් ඇතුළත් නොකරන්න."
 }

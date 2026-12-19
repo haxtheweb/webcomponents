@@ -80,8 +80,12 @@
   "historyFailedOne": "Istoricul pentru 1 pagină nu a putut fi citit.",
   "viewRevisions": "Vezi reviziile",
   "viewRevisionsOf": "Vezi reviziile pentru {title}",
+  "pageHistory": "Istoricul paginii",
+  "pageHistoryOf": "Istoricul paginii: {title}",
   "morePages": "+{n} în plus",
   "remindersTitle": "Mementouri",
   "remindersText": "Mementouri pentru paginile neatinse de {days} zile.",
-  "remindersTextYear": "Mementouri pentru paginile neatinse de un an."
+  "remindersTextYear": "Mementouri pentru paginile neatinse de un an.",
+  "timelineDatesHint": "Din momentul creării și ultimei modificări a fiecărei pagini",
+  "noDatedChanges": "Încă nu există modificări datate"
 }

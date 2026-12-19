@@ -61,5 +61,6 @@
   "thresholds": "Tairseacha",
   "thresholdsTitle": "Tá na tairseacha socraithe faoi láthair.",
   "thresholdsInUse": "Tá níos mó ná {perHeading} alt in aghaidh an cheannteidil i mballa téacs; tá {longPage} alt nó níos mó i leathanach fada; tá níos lú ná {thinWords} focal i leathanach tanaí.",
-  "thresholdsBody": "Beidh siad inathraithe in aghaidh an tsuímh."
+  "thresholdsBody": "Beidh siad inathraithe in aghaidh an tsuímh.",
+  "noWeeks": "Níl aon chodanna ainmnithe mar sheachtainí."
 }

@@ -36,7 +36,7 @@
   "target": "Target",
   "match": "Itugma",
   "selectAllDirections": "Piliin ang lahat ng naaangkop. Kapag tapos ka na, pindutin ang {checkAnswer}. Makakatanggap ka ng feedback na nagsasabi kung tama ang iyong sagot at kung paano magpatuloy.",
-  "quiz": "Quiz",
+  "quiz": "Pagsusulit",
   "practice": "Pagsasanay",
   "questionType": "Pagtutugma",
   "attemptsUsed": "Pagsubok {used} sa {max}",

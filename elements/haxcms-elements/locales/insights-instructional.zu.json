@@ -61,5 +61,6 @@
   "thresholds": "Imikhawulo",
   "thresholdsTitle": "Imikhawulo imisiwe okwamanje.",
   "thresholdsInUse": "Udonga lombhalo lunezigatshana ezingaphezu kuka-{perHeading} esihlokweni ngasinye; ikhasi elide linezigatshana ezingu-{longPage} noma ngaphezulu; ikhasi elincane linamagama angaphansi kuka-{thinWords}.",
-  "thresholdsBody": "Izokwazi ukulungiswa ngesayithi ngalinye."
+  "thresholdsBody": "Izokwazi ukulungiswa ngesayithi ngalinye.",
+  "noWeeks": "Azikho izigaba eziqanjwe njengamaviki."
 }

@@ -102,5 +102,10 @@
   "resultsOfTotal": "Bu'aalee {total} keessaa {count}",
   "runResult": "Bu'aa hojjechiisi",
   "sayPickResult": "inni lammaffaa",
-  "voiceNeedsConsent": "Barbaadduun kun meeshaa kee irratti dubbii hubachuu hin danda'u."
+  "voiceNeedsConsent": "Barbaadduun kun meeshaa kee irratti dubbii hubachuu hin danda'u.",
+  "pathSite": "Marsariitii",
+  "pathEditor": "Gulaalaa",
+  "pathSettings": "Qindaa'ina",
+  "pathYou": "Ati",
+  "pathGettingStarted": "Jalqabuu"
 }

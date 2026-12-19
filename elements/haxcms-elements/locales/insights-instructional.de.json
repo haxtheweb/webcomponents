@@ -61,5 +61,6 @@
   "thresholds": "Schwellenwerte",
   "thresholdsTitle": "Die Schwellenwerte sind vorerst fest.",
   "thresholdsInUse": "Eine Textwand hat mehr als {perHeading} Absätze pro Überschrift; eine lange Seite hat {longPage} oder mehr Absätze; eine dünne Seite hat unter {thinWords} Wörter.",
-  "thresholdsBody": "Sie werden pro Website anpassbar sein."
+  "thresholdsBody": "Sie werden pro Website anpassbar sein.",
+  "noWeeks": "Keine Abschnitte sind als Wochen benannt."
 }

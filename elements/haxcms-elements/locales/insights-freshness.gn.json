@@ -80,8 +80,12 @@
   "historyFailedOne": "1 kuatiarogue rembiasakue ndaikatúi oñemoñe'ẽ.",
   "viewRevisions": "Ehecha ñemoambuekuéra",
   "viewRevisionsOf": "Ehecha {title} ñemoambuekuéra",
+  "pageHistory": "Kuatiarogue rembiasakue",
+  "pageHistoryOf": "Kuatiarogue rembiasakue: {title}",
   "morePages": "+{n} ambue",
   "remindersTitle": "Ñemomandu'a",
   "remindersText": "Ñemomandu'a kuatiarogue ndojepokóiva {days} ára aja.",
-  "remindersTextYear": "Ñemomandu'a kuatiarogue ndojepokóiva peteĩ ary aja."
+  "remindersTextYear": "Ñemomandu'a kuatiarogue ndojepokóiva peteĩ ary aja.",
+  "timelineDatesHint": "Araka'épa ojejapo ha oñemoambue paha peteĩteĩ kuatiarogue",
+  "noDatedChanges": "Ndaipóri gueteri ñemoambue ára reheguáva"
 }

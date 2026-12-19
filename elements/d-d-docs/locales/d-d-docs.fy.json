@@ -9,7 +9,7 @@
   "cssVariableLabelTitleCase": "CSS-fariabele:",
   "availableBorders": "Beskikbere rânen",
   "availableBreakpoints": "Beskikbere breakpoints",
-  "breakpoint": "Breakpoint",
+  "breakpoint": "Brekpunt",
   "size": "Grutte",
   "breakpointSizesNote": "Grutten binne neamd nei breedte, net nei apparaat, sadat deselde skaal de viewport (tema's) of de eigen breedte fan in elemint (grid-plate) beskriuwt. CSS-fariabelen kinne net brûkt wurde yn media queries, dus ymportearje de getallen:",
   "readableFromJsViaCssVariables": "Lêsber út JS fia css-fariabelen:",

@@ -61,5 +61,6 @@
   "thresholds": "Mga threshold",
   "thresholdsTitle": "Nakapirmi muna ang mga threshold sa ngayon.",
   "thresholdsInUse": "Ang pader ng teksto ay may higit {perHeading} talata bawat pamuhatan; ang mahabang pahina ay may {longPage} o higit pang talata; ang manipis na pahina ay may wala pang {thinWords} salita.",
-  "thresholdsBody": "Maaayos ang mga ito bawat site."
+  "thresholdsBody": "Maaayos ang mga ito bawat site.",
+  "noWeeks": "Walang seksyong pinangalanang linggo."
 }

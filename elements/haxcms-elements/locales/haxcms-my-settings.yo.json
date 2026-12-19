@@ -11,5 +11,9 @@
   "withdrawDetail": "Gbogbo iṣẹ́ padà sí bíbéèrè ní àkọ́kọ́: àwọn fídíò, máàpù àti àwọn ohun ìfibọ̀ mìíràn tún béèrè kí wọ́n tó ṣí.",
   "withdrawAll": "Fa gbogbo àṣàyàn padà",
   "privacyWithdrawn": "A ti fa àwọn àṣàyàn ìpamọ́ padà. Iṣẹ́ kọ̀ọ̀kan yóò tún béèrè.",
-  "settingsCleared": "A ti pa àwọn ètò tí a fipamọ́ rẹ́. HAX ti padà sí bí ó ṣe bẹ̀rẹ̀ lórí aṣàwákiri yìí."
+  "settingsCleared": "A ti pa àwọn ètò tí a fipamọ́ rẹ́. HAX ti padà sí bí ó ṣe bẹ̀rẹ̀ lórí aṣàwákiri yìí.",
+  "discardCharacterTitle": "Pa àwọn àyípadà ẹ̀dá-ìtàn rẹ tì?",
+  "discardCharacterMessage": "Ẹ̀dá-ìtàn rẹ ní àwọn àyípadà tí a kò fi pamọ́. Pípa á dé báyìí yóò fi í sílẹ̀ bí ó ti wà.",
+  "discardChanges": "Pa àwọn àyípadà tì",
+  "keepEditing": "Máa ṣàtúnṣe lọ"
 }

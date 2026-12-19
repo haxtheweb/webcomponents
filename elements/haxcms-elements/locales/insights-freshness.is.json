@@ -80,8 +80,12 @@
   "historyFailedOne": "Ekki tókst að lesa sögu 1 síðu.",
   "viewRevisions": "Skoða útgáfur",
   "viewRevisionsOf": "Skoða útgáfur af {title}",
+  "pageHistory": "Saga síðu",
+  "pageHistoryOf": "Saga síðu: {title}",
   "morePages": "+{n} í viðbót",
   "remindersTitle": "Áminningar",
   "remindersText": "Áminningar fyrir síður sem ekki hefur verið snert við í {days} daga.",
-  "remindersTextYear": "Áminningar fyrir síður sem ekki hefur verið snert við í ár."
+  "remindersTextYear": "Áminningar fyrir síður sem ekki hefur verið snert við í ár.",
+  "timelineDatesHint": "Frá því hver síða var búin til og síðast breytt",
+  "noDatedChanges": "Engar dagsettar breytingar enn"
 }

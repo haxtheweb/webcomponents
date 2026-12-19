@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "O link do download."
+      },
+      {
+        "property": "label",
+        "title": "Rótulo",
+        "description": "O que este arquivo é para os leitores, mostrado acima do título (Leitura, Plano de ensino, Apostila). Deixe vazio para mostrar Folha de atividades."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Tamanho do arquivo",
+        "description": "O tamanho do arquivo em bytes, mostrado depois do tipo."
       }
     ]
   }

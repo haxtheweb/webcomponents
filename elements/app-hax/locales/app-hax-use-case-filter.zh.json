@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "从现有 HAXcms 站点导入内容",
   "haxcmsImportTooltip": "HAXcms 导入",
   "haxcmsImportPrompt": "HAXcms 站点的 URL",
+  "haxcmsZipImportTitle": "HAXcms 站点",
+  "haxcmsZipImportDescription": "将从 HAX 下载的站点（包含 site.json 的 .zip）连同其主题、文件和设置导入为新的 HAX 站点",
+  "haxcmsZipImportTooltip": "HAXcms 站点 zip 导入",
+  "siteZipImportOff": "此服务器不接受站点 zip。服务器管理员可以开启站点 zip 导入。",
   "notionImportDescription": "导入从 Notion 导出的 git 仓库",
   "notionImportTooltip": "Notion 导入",
   "notionImportPrompt": "Notion git 仓库的 URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "讨论",
   "importKindQuiz": "测验",
   "importKindLink": "链接",
-  "importKindFiles": "文件"
+  "importKindFiles": "文件",
+  "clearSearch": "清除搜索",
+  "showAllKits": "显示所有套件",
+  "archivedSitesHeading": "已归档的站点",
+  "homePageTitle": "首页",
+  "homePageContent": "编辑此页面，开始打造你的 HAX 站点！",
+  "blankSiteDescriptionTheme": "Clean One 主题和一个空白首页"
 }

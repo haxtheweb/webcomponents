@@ -151,5 +151,11 @@
   "sortName": "ຊື່",
   "sortNewest": "ໃໝ່ທີ່ສຸດກ່ອນ",
   "sortOldest": "ເກົ່າທີ່ສຸດກ່ອນ",
-  "uploading": "ກຳລັງອັບໂຫຼດ…"
+  "uploading": "ກຳລັງອັບໂຫຼດ…",
+  "renameFileTitle": "ປ່ຽນຊື່ໄຟລ໌",
+  "uploadTypesAccepted": "ເວັບໄຊນີ້ຮັບ: {types}.",
+  "uploadTypesSetting": "ປະເພດໄຟລ໌ທີ່ຮັບໄດ້ຖືກຕັ້ງໄວ້ໃນ ການຕັ້ງຄ່າລະບົບ, ສື່, ຮູບແບບໄຟລ໌ທີ່ຮັບໄດ້.",
+  "scaleSkippedOne": "ບໍ່ມີຫຍັງຖືກປັບຂະໜາດ: ຮູບພາບມີຂະໜາດ {size} ຫຼື ນ້ອຍກວ່າແລ້ວ",
+  "scaleSkippedMany": "ບໍ່ມີຫຍັງຖືກປັບຂະໜາດ: ຮູບພາບ {count} ຮູບມີຂະໜາດ {size} ຫຼື ນ້ອຍກວ່າແລ້ວ",
+  "scaleSkippedSome": "{count} ມີຂະໜາດ {size} ຫຼື ນ້ອຍກວ່າແລ້ວ, ປະໄວ້ຄືເກົ່າ"
 }

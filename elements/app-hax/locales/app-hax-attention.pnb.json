@@ -17,5 +17,14 @@
   "hiddenForAWeek": "اک ہفتے لئی لکایا",
   "dismissed": "ہٹا دتا",
   "undo": "واپس کرو",
-  "open": "کھولو"
+  "open": "کھولو",
+  "jobSiteDownload": "سائٹ ڈاؤن لوڈ ہو رہی اے",
+  "jobStepCollect": "سائٹ تیار کیتی جا رہی اے",
+  "jobStepZip": "سائٹ زِپ کیتی جا رہی اے",
+  "jobSiteDownloadReady": "{name} تیار اے",
+  "jobDownloadIt": "ڈاؤن لوڈ کرو",
+  "jobSiteDownloadFailed": "سائٹ دا ڈاؤن لوڈ رُک گیا",
+  "jobProgress": "{title}: پیش رفت",
+  "nothingShownHidden": "کسے شے نوں تہاڈے دھیان دی لوڑ نہیں ({count} لُکے ہوئے)",
+  "onlyNews": "کسے شے نوں تہاڈے دھیان دی لوڑ نہیں۔ نواں کیہ اے وچ نویاں: {count}"
 }

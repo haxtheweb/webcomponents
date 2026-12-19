@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "আপনি কি নিশ্চিত যে {siteName} {operation} করতে চান?",
   "siteOperationSuccessful": "{siteName} {operation} সফল হয়েছে!",
-  "siteOperationFailed": "{siteName} {operation} ব্যর্থ হয়েছে"
+  "siteOperationFailed": "{siteName} {operation} ব্যর্থ হয়েছে",
+  "downloadPreparing": "{siteName} ডাউনলোডের জন্য প্রস্তুত করা হচ্ছে"
 }

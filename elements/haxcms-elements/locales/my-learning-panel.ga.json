@@ -34,5 +34,6 @@
   "complete": "Críochnaithe",
   "editorTools": "Uirlisí eagarthóra",
   "showTracked": "Taispeáin cad a rianaítear",
-  "showTrackedDetail": "Cuireann sé bratach ar gach bloc ar an leathanach: cad a áirítear i dtreo dul chun cinn, cad a sheolann sonraí agus cad nár fhógair aon duine. Ní fheiceann ach daoine atá in ann an suíomh seo a chur in eagar é seo."
+  "showTrackedDetail": "Cuireann sé bratach ar gach bloc ar an leathanach: cad a áirítear i dtreo dul chun cinn, cad a sheolann sonraí agus cad nár fhógair aon duine. Ní fheiceann ach daoine atá in ann an suíomh seo a chur in eagar é seo.",
+  "savedOnThisDeviceOnly": "Sábháilte ar an ngléas seo amháin. Ní féidir le duine ar bith eile é a fheiceáil mura seolann an suíomh seo chuig stór taifead foghlama é."
 }

@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Inhoud importeren uit een bestaande HAXcms-site",
   "haxcmsImportTooltip": "HAXcms-import",
   "haxcmsImportPrompt": "URL van de HAXcms-site",
+  "haxcmsZipImportTitle": "HAXcms-site",
+  "haxcmsZipImportDescription": "Importeer een site die uit HAX is gedownload (een .zip met site.json) in een nieuwe HAX-site, met thema, bestanden en instellingen",
+  "haxcmsZipImportTooltip": "HAXcms-site-zip importeren",
+  "siteZipImportOff": "Deze server accepteert geen site-zips. De beheerder kan het importeren van site-zips inschakelen.",
   "notionImportDescription": "Een vanuit Notion geëxporteerde git-repo importeren",
   "notionImportTooltip": "Notion-import",
   "notionImportPrompt": "URL van de Notion-git-repo",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Discussies",
   "importKindQuiz": "Quizzen",
   "importKindLink": "Links",
-  "importKindFiles": "Bestanden"
+  "importKindFiles": "Bestanden",
+  "clearSearch": "Zoekopdracht wissen",
+  "showAllKits": "Alle kits tonen",
+  "archivedSitesHeading": "Gearchiveerde sites",
+  "homePageTitle": "Home",
+  "homePageContent": "Bewerk deze pagina om aan de slag te gaan met je HAX-site!",
+  "blankSiteDescriptionTheme": "Het thema Clean One en één lege startpagina"
 }

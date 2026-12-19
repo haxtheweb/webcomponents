@@ -32,15 +32,15 @@
         "description": "Vetëm LTI 1.3: adresa e nisjes së hyrjes së mjetit. Me këtë, një client ID dhe një deployment ID, butoni dërgon kërkesë hyrjeje LTI në vend që të hapë një lidhje të thjeshtë. Përfundimi i hapjes kërkon shërbimin LTI të këtij sajti."
       },
       {
-        "title": "LTI client ID",
+        "title": "ID e klientit LTI",
         "description": "Client ID që mjeti i dha këtij sajti. Identifikues publik, jo sekret: mos vendos kurrë çelësa ose sekrete këtu."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "ID e vendosjes LTI",
         "description": "Deployment ID që mjeti i dha këtij sajti. Identifikues publik, jo sekret."
       },
       {
-        "title": "LTI issuer",
+        "title": "Lëshuesi LTI",
         "description": "Adresa që e identifikon këtë sajt te mjeti. Lëre bosh për të përdorur adresën e sajtit ku ndodhet faqja."
       },
       {

@@ -1,5 +1,5 @@
 {
-  "tabXOfY": "Tab {xOfY}",
+  "tabXOfY": "Yorliq {xOfY}",
   "xOfY": "{total} tadan {order}",
   "endOfTab": "{xOfY} tabining oxiri. {tabs} ga qaytish.",
   "tabs": "tablar"

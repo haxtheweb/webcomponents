@@ -16,5 +16,8 @@
   "minutesAgo": "{n} phút trước",
   "scanFailed": "Quá trình quét chưa hoàn tất.",
   "tryAgain": "Thử lại",
-  "noScreen": "Màn hình này chưa khả dụng."
+  "noScreen": "Màn hình này chưa khả dụng.",
+  "scannedKept": "Đã quét {pages} trang trong trình duyệt của bạn {when}. Báo cáo này không được lưu; thẻ trang web vẫn giữ kết quả kiểm tra trang.",
+  "scannedOneKept": "Đã quét 1 trang trong trình duyệt của bạn {when}. Báo cáo này không được lưu; thẻ trang web vẫn giữ kết quả kiểm tra trang.",
+  "pageCheckTotals": "Kiểm tra các trang này, được tính trên thẻ trang web: {fix} cần sửa, {check} cần xem lại"
 }

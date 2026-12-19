@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Qillqaqpa correon",
   "inPlaceFieldAuthorSocialLink": "Llika t'inki",
   "inPlaceFieldAuthorSocialLink2": "Iskay ñiqi llika t'inki",
-  "inPlaceFieldPageTags": "Panqapa unanchankuna"
+  "inPlaceFieldPageTags": "Panqapa unanchankuna",
+  "revisionRestoredLatest": "Kutichisqa. Kunanqa qhipa versiónmi; rantisqanqa P'anqa willakuypi qhipakun.",
+  "pageLocked": "P'anqa wichq'asqa",
+  "pageUnlocked": "P'anqa kichasqa",
+  "pagePublished": "P'anqa uyarichisqa",
+  "pageUnpublished": "P'anqa mana uyarichisqa",
+  "pageHiddenInMenu": "P'anqa menúmanta pakasqa",
+  "pageShownInMenu": "P'anqa menúpi rikuchisqa",
+  "pageDetailsSaved": "P'anqa willakuyninkuna waqaychasqa",
+  "siteDetailsSaved": "Kiti willakuyninkuna waqaychasqa",
+  "discardKeptEdits": "Allichaykunata wikch'uy",
+  "keepKeptEdits": "Hap'iy",
+  "discardKeptEditsTitle": "Mana waqaychasqa allichaykunata wikch'uychu?",
+  "discardKeptEditsMessage": "Kay maskana {title}-paq hap'isqan allichaykunaqa qichusqa kanqa. Waqaychasqa p'anqaqa kasqan hinallam qhipakun.",
+  "keptEditsDiscarded": "{title}-pa mana waqaychasqa allichayninkuna wikch'usqa",
+  "pageNotSaved": "Kay p'anqaqa mana waqaychasqachu: serviduqa mana waqaychayta atirqanchu. Allichayniykikunaqa kay maskanapi hap'isqa kachkan.",
+  "pageNotSavedReason": "Kay p'anqaqa mana waqaychasqachu: {reason} Allichayniykikunaqa kay maskanapi hap'isqa kachkan."
 }

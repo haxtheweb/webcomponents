@@ -15,7 +15,7 @@
   "readAsText": "Diesen Rundgang als Text lesen",
   "copy": "Kopieren",
   "copyHtml": "HTML",
-  "copyImport": "JS import",
+  "copyImport": "JS-Import",
   "copyNpm": "npm install",
   "copyCdn": "CDN-Skript",
   "copySchema": "JSON-Schema kopieren",

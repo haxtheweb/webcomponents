@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Correo electrónico do autor",
   "inPlaceFieldAuthorSocialLink": "Ligazón social",
   "inPlaceFieldAuthorSocialLink2": "Segunda ligazón social",
-  "inPlaceFieldPageTags": "Etiquetas da páxina"
+  "inPlaceFieldPageTags": "Etiquetas da páxina",
+  "revisionRestoredLatest": "Restaurada. Agora é a versión máis recente; a que substituíu queda no Historial da páxina.",
+  "pageLocked": "Páxina bloqueada",
+  "pageUnlocked": "Páxina desbloqueada",
+  "pagePublished": "Páxina publicada",
+  "pageUnpublished": "Páxina despublicada",
+  "pageHiddenInMenu": "Páxina agochada do menú",
+  "pageShownInMenu": "Páxina mostrada no menú",
+  "pageDetailsSaved": "Detalles da páxina gardados",
+  "siteDetailsSaved": "Detalles do sitio gardados",
+  "discardKeptEdits": "Descartar as edicións",
+  "keepKeptEdits": "Mantelas",
+  "discardKeptEditsTitle": "Descartar as edicións sen gardar?",
+  "discardKeptEditsMessage": "Eliminaranse as edicións que este navegador gardou para {title}. A páxina gardada queda como está.",
+  "keptEditsDiscarded": "Descartáronse as edicións sen gardar de {title}",
+  "pageNotSaved": "Esta páxina non se gardou: o servidor non puido gardala. As túas edicións consérvanse neste navegador.",
+  "pageNotSavedReason": "Esta páxina non se gardou: {reason} As túas edicións consérvanse neste navegador."
 }

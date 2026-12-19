@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "解锁隐藏功能",
   "showTerribleThemes": "显示糟糕的主题",
   "showHiddenTemplates": "显示隐藏模板",
+  "cheatCodes": "秘籍（↑↑↓↓←→←→ B A）",
+  "cheatCodesDescription": "解锁好玩的额外功能。也可以在任意位置输入 上 上 下 下 左 右 左 右 B A，即使搜索已打开也可以。",
+  "cheatCodesUnlocked": "🎮 秘籍已解锁！去搜索和命令中看看新程序吧。",
+  "failedToUnlockCheatCodes": "🎮 解锁秘籍失败",
   "goToSite": "前往站点",
   "systemSettings": "系统设置",
   "gettingStartedTour": "入门导览",
@@ -174,5 +178,15 @@
   "you": "你",
   "yours": "你的组织",
   "pluginsPanel": "插件",
-  "suppliersPanel": "供应方"
+  "suppliersPanel": "供应方",
+  "gogglesSuggestTemplate": "社区：建议模板",
+  "gogglesSuggestTemplateAbout": "戴上“标记”护目镜，点击你想复用的部分并说明它的用途。提交后会打开一个包含其 HTML 和截图的 GitHub issue，使其成为任何人都能插入的模板。",
+  "activeTheme": "使用中",
+  "selectedTheme": "已选择",
+  "activeAndSelected": "正在使用且已选择",
+  "activeNow": "正在使用",
+  "selectedOnSave": "已选择，保存后生效",
+  "nothingAtAddressBefore": "此地址没有站点或页面：",
+  "nothingAtAddressAfter": "。可能输入有误，或该站点已归档。你的站点列在下方。",
+  "haxFutureTraveler": "HAX 未来旅行者"
 }

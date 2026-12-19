@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Tuo sisältöä olemassa olevalta HAXcms-sivustolta",
   "haxcmsImportTooltip": "HAXcms-tuonti",
   "haxcmsImportPrompt": "HAXcms-sivuston URL",
+  "haxcmsZipImportTitle": "HAXcms-sivusto",
+  "haxcmsZipImportDescription": "Tuo HAXista ladattu sivusto (.zip, jossa on site.json) uudeksi HAX-sivustoksi teemoineen, tiedostoineen ja asetuksineen",
+  "haxcmsZipImportTooltip": "HAXcms-sivuston zip-tuonti",
+  "siteZipImportOff": "Tämä palvelin ei ota vastaan sivustojen zip-tiedostoja. Sen ylläpitäjä voi ottaa sivuston zip-tuonnin käyttöön.",
   "notionImportDescription": "Tuo Notionista viety git-repositorio",
   "notionImportTooltip": "Notion-tuonti",
   "notionImportPrompt": "Notionin git-repositorion URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Keskustelut",
   "importKindQuiz": "Tietovisat",
   "importKindLink": "Linkit",
-  "importKindFiles": "Tiedostot"
+  "importKindFiles": "Tiedostot",
+  "clearSearch": "Tyhjennä haku",
+  "showAllKits": "Näytä kaikki Kitit",
+  "archivedSitesHeading": "Arkistoidut sivustot",
+  "homePageTitle": "Etusivu",
+  "homePageContent": "Muokkaa tätä sivua aloittaaksesi HAX-sivustosi!",
+  "blankSiteDescriptionTheme": "Clean One -teema ja yksi tyhjä Etusivu"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Nakatago nang isang linggo",
   "dismissed": "Na-dismiss",
   "undo": "I-undo",
-  "open": "Buksan"
+  "open": "Buksan",
+  "jobSiteDownload": "Nagda-download ng site",
+  "jobStepCollect": "Inihahanda ang site",
+  "jobStepZip": "Ini-zip ang site",
+  "jobSiteDownloadReady": "Handa na ang {name}",
+  "jobDownloadIt": "I-download ito",
+  "jobSiteDownloadFailed": "Huminto ang pag-download ng site",
+  "jobProgress": "{title}: progreso",
+  "nothingShownHidden": "Walang kailangang pansinin ({count} nakatago)",
+  "onlyNews": "Walang kailangang pansinin. Bago sa Ano ang bago: {count}"
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Yığılmış başla",
         "description": "Yığıla bildikdə, yalnız sualı və statusunu göstərən bağlı sıra kimi başlayır."
+      },
+      {
+        "property": "collapsed",
+        "title": "Yığılmış başlat",
+        "description": "Yığıla bilən olduqda, yalnız sualı və onun statusunu göstərən bağlı sətir kimi başlat."
       }
     ]
   }

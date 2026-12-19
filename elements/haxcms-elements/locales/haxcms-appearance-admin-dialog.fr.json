@@ -27,5 +27,10 @@
   "themePreview": "Aperçu du thème",
   "save": "Enregistrer",
   "accentNone": "Aucune",
-  "changed": "modifié"
+  "changed": "modifié",
+  "themeSettings": "Paramètres de {name}",
+  "themeSettingsUnnamed": "Paramètres du thème",
+  "themeSettingsDescription": "Options proposées par ce thème. Chaque thème conserve les siennes : changer de thème puis revenir les conserve.",
+  "themeSettingsNotSaved": "Les paramètres du thème n’ont pas été enregistrés : {message}",
+  "paletteColorsDescription": "Les couleurs utilisées par tout le thème"
 }

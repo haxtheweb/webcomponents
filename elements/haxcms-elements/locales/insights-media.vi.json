@@ -57,5 +57,7 @@
   "noTitledMedia": "Không có video hay nội dung nhúng nào trên các trang này.",
   "titleMissing": "Thiếu",
   "titleGeneric": "Chung chung",
-  "titleOk": "Có vẻ ổn"
+  "titleOk": "Có vẻ ổn",
+  "filesList": "Danh sách tệp của trang web",
+  "inFilesList": "Trong danh sách tệp của trang web"
 }

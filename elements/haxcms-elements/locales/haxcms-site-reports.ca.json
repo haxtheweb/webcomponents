@@ -16,5 +16,8 @@
   "minutesAgo": "fa {n} min",
   "scanFailed": "L'anàlisi no ha acabat.",
   "tryAgain": "Torna-ho a provar",
-  "noScreen": "Aquesta pantalla encara no està disponible."
+  "noScreen": "Aquesta pantalla encara no està disponible.",
+  "scannedKept": "S'han analitzat {pages} pàgines al vostre navegador {when}. Aquest informe no es guarda; la targeta del lloc conserva la seva comprovació de pàgines.",
+  "scannedOneKept": "S'ha analitzat 1 pàgina al vostre navegador {when}. Aquest informe no es guarda; la targeta del lloc conserva la seva comprovació de pàgines.",
+  "pageCheckTotals": "Comprovació d'aquestes pàgines, que compta la targeta del lloc: {fix} per corregir, {check} per revisar"
 }

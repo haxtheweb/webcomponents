@@ -25,6 +25,7 @@
   "showing": "{from}–{to} no {total}",
   "perPage": "Lapā",
   "selectRow": "Atlasīt rindu {n}",
+  "rowNumber": "rinda {n}",
   "selectAll": "Atlasīt visu šajā lapā",
   "selectedCount": "Atlasīti: {n}",
   "format": "Formāts",

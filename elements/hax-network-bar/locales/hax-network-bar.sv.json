@@ -6,7 +6,7 @@
   "tryAbout": "Använd HAX direkt i den här webbläsarfliken. Inget att installera.",
   "learn": "Lär",
   "learnAbout": "Handledningar som lär ut HAX ett flöde i taget.",
-  "lab": "Lab",
+  "lab": "Labb",
   "labAbout": "HAX Lab: där studenter och juniora utvecklare lär sig genom att leverera riktigt HAX-arbete.",
   "elements": "Webbkomponenter",
   "elementsAbout": "Varje HAX-element, med livedemor och genomgångar.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Ta på dig glasögonen med Översätt, klicka på orden som är fel på ditt språk och ange de rätta. Skicka öppnar ett GitHub-ärende som redan är ifyllt.",
   "installAll": "Installera HAX: alla sätt att skaffa det",
   "installAllAbout": "Webbläsaren, HAX CLI, Node.js, PHP, skrivbordsappen eller en prompt till din agent.",
-  "networkBar": "HAX nätverksfält"
+  "networkBar": "HAX nätverksfält",
+  "gogglesSuggestTemplate": "Gemenskap: Föreslå en mall",
+  "gogglesSuggestTemplateAbout": "Ta på glasögonen med Flagga, klicka på delen du vill återanvända och berätta vad den är till för. Skicka öppnar ett GitHub-ärende med dess HTML och en skärmbild, så att den kan bli en mall som alla kan infoga."
 }

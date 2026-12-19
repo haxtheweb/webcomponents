@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "一开始折叠",
         "description": "可以折叠个辰光,一开始是合拢个一行,只显示题目搭伊个状态。"
+      },
+      {
+        "property": "collapsed",
+        "title": "开始辰光折牢",
+        "description": "好折叠个辰光，一开始是一行关牢个，只显示问题搭伊个状态。"
       }
     ]
   }

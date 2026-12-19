@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Zesummegeklappt starten",
         "description": "Wann zesummeklappbar, fänkt et als zougemaachten Zeil un, déi nëmmen d'Fro an hire Status weist."
+      },
+      {
+        "property": "collapsed",
+        "title": "Zougeklappt starten",
+        "description": "Wann et zouklappbar ass, als zou Rei starten, déi nëmmen d'Fro an hire Status weist."
       }
     ]
   }

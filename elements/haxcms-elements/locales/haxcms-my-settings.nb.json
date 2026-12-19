@@ -11,5 +11,9 @@
   "withdrawDetail": "Alle tjenester går tilbake til å spørre først: videoer, kart og andre innbygginger spør igjen før de lastes inn.",
   "withdrawAll": "Trekk tilbake alle valg",
   "privacyWithdrawn": "Personvernvalg trukket tilbake. Hver tjeneste vil spørre igjen.",
-  "settingsCleared": "Lagrede innstillinger fjernet. HAX er tilbake slik det starter i denne nettleseren."
+  "settingsCleared": "Lagrede innstillinger fjernet. HAX er tilbake slik det starter i denne nettleseren.",
+  "discardCharacterTitle": "Forkaste endringene i karakteren din?",
+  "discardCharacterMessage": "Karakteren din har endringer som ikke er lagret. Lukker du nå, blir den som den var.",
+  "discardChanges": "Forkast endringer",
+  "keepEditing": "Fortsett å redigere"
 }

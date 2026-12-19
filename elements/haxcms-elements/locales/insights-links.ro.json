@@ -100,5 +100,6 @@
   "problemsCaption": "Legături externe care necesită atenție",
   "result": "Rezultat",
   "noProblems": "Toate legăturile externe verificate au răspuns.",
-  "noOutsideToCheck": "Nicio legătură externă de verificat."
+  "noOutsideToCheck": "Nicio legătură externă de verificat.",
+  "linkFindingsHint": "Din linkurile de pe fiecare pagină și adresele paginilor site-ului"
 }

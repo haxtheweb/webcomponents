@@ -16,5 +16,8 @@
   "minutesAgo": "dakika {n} zilizopita",
   "scanFailed": "Uchanganuzi haukukamilika.",
   "tryAgain": "Jaribu tena",
-  "noScreen": "Skrini hii bado haipatikani."
+  "noScreen": "Skrini hii bado haipatikani.",
+  "scannedKept": "Kurasa {pages} zimechanganuliwa kwenye kivinjari chako {when}. Ripoti hii haihifadhiwi; kadi ya tovuti yako inahifadhi ukaguzi wake wa kurasa.",
+  "scannedOneKept": "Ukurasa 1 umechanganuliwa kwenye kivinjari chako {when}. Ripoti hii haihifadhiwi; kadi ya tovuti yako inahifadhi ukaguzi wake wa kurasa.",
+  "pageCheckTotals": "Ukaguzi wa kurasa hizi, unaohesabiwa na kadi ya tovuti yako: {fix} za kurekebisha, {check} za kukagua"
 }

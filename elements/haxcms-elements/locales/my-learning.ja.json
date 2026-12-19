@@ -145,5 +145,6 @@
   "zoom": "ズーム",
   "zoomFit": "マップ全体を表示",
   "zoomIn": "拡大",
-  "zoomOut": "縮小"
+  "zoomOut": "縮小",
+  "savedOnThisDeviceOnly": "このデバイスにのみ保存されます。このサイトが学習記録ストアに送信しない限り、他の人は見られません。"
 }

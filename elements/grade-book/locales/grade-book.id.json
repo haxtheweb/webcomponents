@@ -67,5 +67,9 @@
   "rosterCaption": "Siswa: {students} · Tugas: {assignments}",
   "gridInstructions": "Tombol panah berpindah antar nilai, Enter membuka penilaian",
   "totalScore": "Total skor",
-  "lockTotalScore": "Kunci total skor"
+  "lockTotalScore": "Kunci total skor",
+  "tagPicked": "{tag} dipilih. Pilih sel rubrik, atau tekan Enter di kolomnya, untuk menambahkannya.",
+  "tagPlaced": "{tag} ditambahkan ke {cell}.",
+  "tagUnpicked": "{tag} dilepas.",
+  "tagsHelp": "Seret tag ke sel rubrik, atau pilih tag lalu selnya."
 }

@@ -11,5 +11,9 @@
   "withdrawDetail": "Ka hoki ia ratonga ki te pātai tuatahi: ka pātai anō ngā ataata, ngā mahere me ētahi atu tāmau i mua i te utanga.",
   "withdrawAll": "Unuhia ngā kōwhiringa katoa",
   "privacyWithdrawn": "Kua unuhia ngā kōwhiringa tūmataiti. Ka pātai anō ia ratonga.",
-  "settingsCleared": "Kua ūkuia ngā tautuhinga kua tiakina. Kua hoki a HAX ki tōna āhua tīmatanga i tēnei pūtirotiro."
+  "settingsCleared": "Kua ūkuia ngā tautuhinga kua tiakina. Kua hoki a HAX ki tōna āhua tīmatanga i tēnei pūtirotiro.",
+  "discardCharacterTitle": "Whakarere i ngā panonitanga ki tō kiripuaki?",
+  "discardCharacterMessage": "He panonitanga kāore anō kia tiakina kei tō kiripuaki. Mēnā ka kati ināianei, ka noho ia pērā i mua.",
+  "discardChanges": "Whakarere panonitanga",
+  "keepEditing": "Whakatika tonu"
 }

@@ -55,6 +55,8 @@
   "actions": "Izenzo",
   "viewRevisions": "Jonga uhlaziyo",
   "viewPageRevisions": "Jonga uhlaziyo lwephepha",
+  "pageHistory": "Imbali yephepha",
+  "pageHistoryOf": "Imbali yephepha: {title}",
   "contentPagination": "Amaphepha omxholo",
   "replaceSummary": "Kuhlaziywe {pageCount} {pageUnit} ngo-{replacementCount} {replacementUnit}.",
   "pageUnit": "iphepha",
@@ -151,5 +153,7 @@
   "unpublish": "Rhoxisa ukupapasha",
   "unpublishedPages": "Kurhoxiswe ukupapashwa kwamaphepha angu-{count}.",
   "unpublishing": "Kurhoxiswa ukupapashwa {done} kwangu-{count}…",
-  "viewRevisionsOf": "Jonga iinguqulelo ze-{title}"
+  "viewRevisionsOf": "Jonga iinguqulelo ze-{title}",
+  "deleteOneToTrash": "“{title}” iya kwiNkunkuma. Ungayibuyisela kwiiSetingi zeSayithi, Umxholo, iNkunkuma iintsuku ezingama-30.",
+  "deleteManyToTrash": "Amaphepha akhethiweyo angama-{count} aya kwiNkunkuma. Ungawabuyisela kwiiSetingi zeSayithi, Umxholo, iNkunkuma iintsuku ezingama-30."
 }

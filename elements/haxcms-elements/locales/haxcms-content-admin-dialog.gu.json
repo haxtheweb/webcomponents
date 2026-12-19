@@ -55,6 +55,8 @@
   "actions": "ક્રિયાઓ",
   "viewRevisions": "સંશોધનો જુઓ",
   "viewPageRevisions": "પેજ પુનરાવર્તનો જુઓ",
+  "pageHistory": "પેજ ઇતિહાસ",
+  "pageHistoryOf": "પેજ ઇતિહાસ: {title}",
   "contentPagination": "સામગ્રી પૃષ્ઠાંકન",
   "replaceSummary": "{replacementCount} {replacementUnit} સાથે {pageCount} {pageUnit} અપડેટ કર્યાં.",
   "pageUnit": "પેજ",
@@ -151,5 +153,7 @@
   "unpublish": "અપ્રકાશિત કરો",
   "unpublishedPages": "{count} પાનાં અપ્રકાશિત કર્યાં.",
   "unpublishing": "{count} માંથી {done} અપ્રકાશિત કરી રહ્યાં છીએ…",
-  "viewRevisionsOf": "{title} નાં સંસ્કરણો જુઓ"
+  "viewRevisionsOf": "{title} નાં સંસ્કરણો જુઓ",
+  "deleteOneToTrash": "“{title}” કચરાપેટીમાં જશે. તમે 30 દિવસ સુધી સાઇટ સેટિંગ્સ, સામગ્રી, કચરાપેટીમાંથી તેને પુનઃસ્થાપિત કરી શકો છો.",
+  "deleteManyToTrash": "{count} પસંદ કરેલાં પેજ કચરાપેટીમાં જશે. તમે 30 દિવસ સુધી સાઇટ સેટિંગ્સ, સામગ્રી, કચરાપેટીમાંથી તેમને પુનઃસ્થાપિત કરી શકો છો."
 }

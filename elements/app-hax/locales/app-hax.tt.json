@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Яшерен мөмкинлекләрне ачу",
   "showTerribleThemes": "Начар темаларны күрсәтү",
   "showHiddenTemplates": "Яшерен шаблоннарны күрсәтү",
+  "cheatCodes": "Чит-кодлар (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Күңелле өстәмәләрне ачыгыз. Яки теләсә кайда, хәтта эзләү ачык булганда да, өскә өскә аска аска сулга уңга сулга уңга B A языгыз.",
+  "cheatCodesUnlocked": "🎮 Чит-кодлар ачылды! Яңа программалар өчен эзләү һәм командаларны карагыз.",
+  "failedToUnlockCheatCodes": "🎮 Чит-кодларны ачып булмады",
   "goToSite": "Сайтка күчү",
   "systemSettings": "Система көйләүләре",
   "gettingStartedTour": "Танышу сәяхәте",
@@ -174,5 +178,15 @@
   "you": "Сез",
   "yours": "Сезнең оешма",
   "pluginsPanel": "Плагиннар",
-  "suppliersPanel": "Тәэмин итүчеләр"
+  "suppliersPanel": "Тәэмин итүчеләр",
+  "gogglesSuggestTemplate": "Җәмгыять: Шаблон тәкъдим итү",
+  "gogglesSuggestTemplateAbout": "Flag белән күзлекне киегез, кабат кулланырга теләгән өлешкә басыгыз һәм аның нәрсә өчен икәнен әйтегез. Җибәрү аның HTML коды һәм скриншоты белән GitHub issue ача, шулай итеп ул теләсә кем кертә алырлык шаблонга әверелә ала.",
+  "activeTheme": "Актив",
+  "selectedTheme": "Сайланган",
+  "activeAndSelected": "Хәзер актив һәм сайланган",
+  "activeNow": "Хәзер актив",
+  "selectedOnSave": "Сайланган, саклагач кулланыла",
+  "nothingAtAddressBefore": "Бу адреста сайт яки бит юк:",
+  "nothingAtAddressAfter": ". Бәлки ул хаталы язылгандыр яки сайт архивлангандыр. Сайтларыгыз түбәндә.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

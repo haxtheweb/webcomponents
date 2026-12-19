@@ -9,5 +9,10 @@
   "loadingAddingUser": "Kuwedzera mushandisi...",
   "grantAccessTo": "Pa mvumo ku:",
   "networkErrorTryAgain": "Chikanganiso chenetiweki chaitika. Ndapota edza zvakare.",
-  "characterWillAppear": "Mutambi achaonekwa kana waisa zita remushandisi"
+  "characterWillAppear": "Mutambi achaonekwa kana waisa zita remushandisi",
+  "enterAUsername": "Nyora zita remushandisi remunhu wekuwedzera.",
+  "whoHasAccess": "Vane mvumo",
+  "siteOwner": "{name} (muridzi)",
+  "onlyOwnerHasAccess": "Muridzi chete ndiye ane mvumo parizvino.",
+  "loadingWhoHasAccess": "Kurodha vane mvumo..."
 }

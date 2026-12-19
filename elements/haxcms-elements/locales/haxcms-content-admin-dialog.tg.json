@@ -55,6 +55,8 @@
   "actions": "Амалҳо",
   "viewRevisions": "Дидани таҳрирҳо",
   "viewPageRevisions": "Дидани таҳрирҳои саҳифа",
+  "pageHistory": "Таърихи саҳифа",
+  "pageHistoryOf": "Таърихи саҳифа: {title}",
   "contentPagination": "Саҳифабандии мундариҷа",
   "replaceSummary": "{pageCount} {pageUnit} бо {replacementCount} {replacementUnit} навсозӣ шуд.",
   "pageUnit": "саҳифа",
@@ -151,5 +153,7 @@
   "unpublish": "Бекор кардани нашр",
   "unpublishedPages": "Нашри {count} саҳифа бекор карда шуд.",
   "unpublishing": "Бекор кардани нашри {done} аз {count}…",
-  "viewRevisionsOf": "Дидани таҳрирҳои {title}"
+  "viewRevisionsOf": "Дидани таҳрирҳои {title}",
+  "deleteOneToTrash": "«{title}» ба Сабад меравад. Шумо метавонед онро дар давоми 30 рӯз аз Танзимоти сомона, Мундариҷа, Сабад барқарор кунед.",
+  "deleteManyToTrash": "{count} саҳифаи интихобшуда ба Сабад мераванд. Шумо метавонед онҳоро дар давоми 30 рӯз аз Танзимоти сомона, Мундариҷа, Сабад барқарор кунед."
 }

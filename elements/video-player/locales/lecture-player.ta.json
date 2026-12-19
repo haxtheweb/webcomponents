@@ -1,5 +1,10 @@
 {
   "missingTitle": "தலைப்பு இல்லை",
   "closeLecturePlayer": "விரிவுரை இயக்கியை மூடு",
-  "openLecturePlayer": "விரிவுரை இயக்கியைத் திற"
+  "openLecturePlayer": "விரிவுரை இயக்கியைத் திற",
+  "smallVideoSize": "சிறிய வீடியோ அளவு",
+  "normalVideoSize": "இயல்பான வீடியோ அளவு",
+  "largeVideoSize": "பெரிய வீடியோ அளவு",
+  "previousSlide": "முந்தைய ஸ்லைடு",
+  "nextSlide": "அடுத்த ஸ்லைடு"
 }

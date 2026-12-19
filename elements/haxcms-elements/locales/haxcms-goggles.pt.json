@@ -213,5 +213,8 @@
   "downloadReplay": "Baixar replay",
   "swappedCount": "Arquivos privados trocados por substitutos: {count}",
   "pathLabel": "Caminho",
-  "githubAccount": "Os relatórios vão para o GitHub; você precisa de uma conta no GitHub."
+  "githubAccount": "Os relatórios vão para o GitHub; você precisa de uma conta no GitHub.",
+  "suggestTemplate": "Transformar em modelo",
+  "whatTemplateFor": "Para que serve e quando alguém o usaria?",
+  "templateMarkupNote": "A issue leva o HTML desta parte, para que possa virar um modelo que qualquer pessoa pode inserir. Deixe de fora qualquer coisa privada."
 }

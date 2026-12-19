@@ -55,6 +55,8 @@
   "actions": "اقدامات",
   "viewRevisions": "مشاهده نسخه‌ها",
   "viewPageRevisions": "مشاهده نسخه‌های صفحه",
+  "pageHistory": "تاریخچهٔ صفحه",
+  "pageHistoryOf": "تاریخچهٔ صفحه: {title}",
   "contentPagination": "صفحه‌بندی محتوا",
   "replaceSummary": "{pageCount} {pageUnit} با {replacementCount} {replacementUnit} به‌روزرسانی شد.",
   "pageUnit": "صفحه",
@@ -151,5 +153,7 @@
   "unpublish": "لغو انتشار",
   "unpublishedPages": "انتشار {count} صفحه لغو شد.",
   "unpublishing": "در حال لغو انتشار {done} از {count}…",
-  "viewRevisionsOf": "مشاهدهٔ نسخه‌های {title}"
+  "viewRevisionsOf": "مشاهدهٔ نسخه‌های {title}",
+  "deleteOneToTrash": "«{title}» به سطل زباله می‌رود. تا 30 روز می‌توانید آن را از «تنظیمات سایت، محتوا، سطل زباله» بازیابی کنید.",
+  "deleteManyToTrash": "{count} صفحهٔ انتخاب‌شده به سطل زباله می‌روند. تا 30 روز می‌توانید آن‌ها را از «تنظیمات سایت، محتوا، سطل زباله» بازیابی کنید."
 }

@@ -6,7 +6,7 @@
   "tryAbout": "Tumia HAX sasa hivi kwenye kichupo hiki cha kivinjari. Hakuna cha kusakinisha.",
   "learn": "Jifunze",
   "learnAbout": "Mafunzo yanayofundisha HAX mtiririko mmoja kwa wakati.",
-  "lab": "Lab",
+  "lab": "Maabara",
   "labAbout": "HAX Lab: mahali wanafunzi na wasanidi wachanga hujifunza kwa kutoa kazi halisi ya HAX.",
   "elements": "Vijenzi vya wavuti",
   "elementsAbout": "Kila kipengele cha HAX, pamoja na maonyesho ya moja kwa moja na maelekezo.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Vaa miwani ukiwa na Tafsiri, bofya maneno yaliyo makosa katika lugha yako na utoe yaliyo sahihi. Wasilisha hufungua suala la GitHub lililojazwa tayari.",
   "installAll": "Sakinisha HAX: kila njia ya kuipata",
   "installAllAbout": "Kivinjari, HAX CLI, Node.js, PHP, programu ya kompyuta au maagizo kwa wakala wako.",
-  "networkBar": "Upau wa mtandao wa HAX"
+  "networkBar": "Upau wa mtandao wa HAX",
+  "gogglesSuggestTemplate": "Jumuiya: Pendekeza kiolezo",
+  "gogglesSuggestTemplateAbout": "Vaa miwani ukiwa na Alama, bofya kipande unachotaka kutumia tena na useme ni cha nini. Kutuma kunafungua issue ya GitHub yenye HTML yake na picha ya skrini, ili kiwe kiolezo ambacho mtu yeyote anaweza kuingiza."
 }

@@ -102,5 +102,10 @@
   "saveDescriptions": "שמירת התיאורים",
   "noDescriptions": "אין קובצי GIF מונפשים או תיאורים ארוכים בדפים האלה.",
   "descMissing": "חסר",
-  "descSet": "מוגדר"
+  "descSet": "מוגדר",
+  "wcag22Title": "בדיקות WCAG 2.2 AA",
+  "wcagChecksHint": "בדיקות של הדפים השמורים והגדרות האתר",
+  "wcag22Caption": "קריטריוני הצלחה של WCAG 2.2 AA",
+  "fileMissing": "הקובץ חסר",
+  "fileMissingReason": "קובץ התמונה לא נמצא בכתובת זו. יש להעלות אותו ב„קבצים” או לתקן את הכתובת בדף."
 }

@@ -45,7 +45,7 @@
   "interests": "रुचिहरू",
   "profileImageFor": "प्रोफाइल तस्बिर:",
   "fileSystem": "फाइल प्रणाली",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL endpoint (JSON)",
   "jsonDataBlob": "JSON डेटा ब्लब",
   "additionalCriteriaFeedback": "थप {criteria} प्रतिक्रिया",
@@ -67,5 +67,9 @@
   "rosterCaption": "विद्यार्थीहरू: {students} · असाइनमेन्टहरू: {assignments}",
   "gridInstructions": "एरो कुञ्जीहरूले ग्रेडहरूबीच सर्छन्, Enter ले ग्रेडिङ खोल्छ",
   "totalScore": "कुल अंक",
-  "lockTotalScore": "कुल अंक लक गर्नुहोस्"
+  "lockTotalScore": "कुल अंक लक गर्नुहोस्",
+  "tagPicked": "{tag} छानियो। थप्न रुब्रिक सेल छान्नुहोस्, वा त्यसको फिल्डमा Enter थिच्नुहोस्।",
+  "tagPlaced": "{tag} {cell} मा थपियो।",
+  "tagUnpicked": "{tag} राखियो।",
+  "tagsHelp": "ट्यागलाई रुब्रिक सेलमा तान्नुहोस्, वा पहिले ट्याग र त्यसपछि सेल छान्नुहोस्।"
 }

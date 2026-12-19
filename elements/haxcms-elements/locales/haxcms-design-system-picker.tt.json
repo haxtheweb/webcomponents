@@ -1,0 +1,11 @@
+{
+  "designSystem": "Дизайн-система",
+  "defaultChoice": "{name} (килешү буенча)",
+  "themeDefaultChoice": "{name} (тема буенча)",
+  "by": "{maker}",
+  "official": "Рәсми система",
+  "haxOriginal": "HAX ясаган",
+  "haxHomage": "HAX хөрмәте",
+  "seenIn": "{places} урыннарында күренгән",
+  "site": "{name} сайты"
+}

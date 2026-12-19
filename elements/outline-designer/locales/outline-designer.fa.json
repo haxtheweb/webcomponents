@@ -107,6 +107,8 @@
   "lockedPage": "{title} قفل شد",
   "markedPage": "{title} هنگام ذخیره حذف می‌شود",
   "markedPages": "{count} صفحه هنگام ذخیره حذف می‌شوند",
+  "markedPageKeepsSubpage": "{title} هنگام ذخیره حذف می‌شود. زیرصفحهٔ آن می‌ماند و یک سطح بالا می‌رود",
+  "markedPageKeepsSubpages": "{title} هنگام ذخیره حذف می‌شود. {count} زیرصفحهٔ آن می‌مانند و یک سطح بالا می‌روند",
   "moveCancelled": "جابه‌جایی لغو شد",
   "movePage": "جابه‌جایی {title}",
   "movedDown": "{title} به پایین منتقل شد",

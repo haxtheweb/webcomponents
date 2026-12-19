@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "要是用户应该一直马上看到服务器最新个输出,就拿搿个停用。",
   "forceBrowserUpgrade": "强制升级浏览器",
   "forceBrowserUpgradeDescription": "载入网站之前要求用常新版浏览器。",
+  "pageCache": "访客页面缓存",
+  "pageCacheDescription": "用每只页面存好个副本拨访客看。要是网站页面每趟访问侪要重新渲染，就关脱。",
   "unableToLoadSiteDetails": "网站详情载勿进来。",
   "noSiteDetails": "呒没可用个网站详情。",
   "save": "保存",

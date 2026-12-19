@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Vala lokhu uma abasebenzisi kufanele bahlale bebona okukhishwa kwakamuva kweseva ngokushesha.",
   "forceBrowserUpgrade": "Phoqa ukuthuthukiswa kwesiphequluli",
   "forceBrowserUpgradeDescription": "Dinga iziphequluli ezihlala zibuyekezwa ngaphambi kokulayisha okuhlangenwe nakho kwesayithi.",
+  "pageCache": "Inqolobane yamakhasi yezivakashi",
+  "pageCacheDescription": "Nikeza izivakashi amakhasi kusuka kukhophi egciniwe yekhasi ngalinye. Vala kusayithi okumele amakhasi alo akhiwe kabusha kukho konke ukuvakasha.",
   "unableToLoadSiteDetails": "Ayikwazi ukulayisha imininingwane yesayithi.",
   "noSiteDetails": "Ayikho imininingwane yesayithi etholakalayo.",
   "save": "Londoloza",

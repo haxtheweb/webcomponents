@@ -151,5 +151,11 @@
   "sortName": "الاسم",
   "sortNewest": "الأحدث أولًا",
   "sortOldest": "الأقدم أولًا",
-  "uploading": "جارٍ الرفع…"
+  "uploading": "جارٍ الرفع…",
+  "renameFileTitle": "إعادة تسمية الملف",
+  "uploadTypesAccepted": "يقبل هذا الموقع: {types}.",
+  "uploadTypesSetting": "تُضبط أنواع الملفات المقبولة في إعدادات النظام، الوسائط، تنسيقات الملفات المقبولة.",
+  "scaleSkippedOne": "لم يُغيَّر حجم أي شيء: الصورة بالفعل {size} أو أصغر",
+  "scaleSkippedMany": "لم يُغيَّر حجم أي شيء: {count} صور بالفعل {size} أو أصغر",
+  "scaleSkippedSome": "{count} بالفعل {size} أو أصغر، تُركت كما هي"
 }

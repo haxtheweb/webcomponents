@@ -151,5 +151,11 @@
   "sortName": "Jina",
   "sortNewest": "Mpya zaidi kwanza",
   "sortOldest": "Ya zamani zaidi kwanza",
-  "uploading": "Inapakia…"
+  "uploading": "Inapakia…",
+  "renameFileTitle": "Badilisha jina la faili",
+  "uploadTypesAccepted": "Tovuti hii inapokea: {types}.",
+  "uploadTypesSetting": "Aina za faili zinazokubalika huwekwa katika Mipangilio ya Mfumo, Midia, Miundo ya faili inayokubalika.",
+  "scaleSkippedOne": "Hakuna kilichopunguzwa: picha tayari ni {size} au ndogo zaidi",
+  "scaleSkippedMany": "Hakuna kilichopunguzwa: picha {count} tayari ni {size} au ndogo zaidi",
+  "scaleSkippedSome": "{count} tayari ni {size} au ndogo zaidi, zimeachwa kama zilivyokuwa"
 }

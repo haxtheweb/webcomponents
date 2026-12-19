@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Epilen başla",
         "description": "Epilýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaň."
+      },
+      {
+        "property": "collapsed",
+        "title": "Ýygnalan ýagdaýda başla",
+        "description": "Ýygnalýan bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başla."
       }
     ]
   }

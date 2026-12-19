@@ -107,6 +107,8 @@
   "lockedPage": "{title} zamčena",
   "markedPage": "{title} bude při uložení smazána",
   "markedPages": "Stránky smazané při uložení: {count}",
+  "markedPageKeepsSubpage": "{title} bude při uložení smazána. Její podstránka zůstane a posune se o úroveň výš",
+  "markedPageKeepsSubpages": "{title} bude při uložení smazána. Její podstránky ({count}) zůstanou a posunou se o úroveň výš",
   "moveCancelled": "Přesun zrušen",
   "movePage": "Přesunout {title}",
   "movedDown": "{title} přesunuta dolů",

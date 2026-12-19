@@ -1,5 +1,6 @@
 {
   "heading": "ບໍລິການທີ່ເວັບໄຊນີ້ສາມາດໃຊ້ໄດ້",
+  "headingBrowser": "ບໍລິການທີ່ HAX ສາມາດໃຊ້ໃນບຣາວເຊີນີ້",
   "allowPrefix": "ອະນຸຍາດ",
   "stateAllow": "ອະນຸຍາດແລ້ວ",
   "stateDeny": "ບໍ່ອະນຸຍາດ",
@@ -7,6 +8,7 @@
   "withdrawAll": "ຖອນທາງເລືອກທັງໝົດ",
   "changedAllow": "ບັນທຶກແລ້ວ: ອະນຸຍາດ {service} ແລ້ວ.",
   "changedDeny": "ບັນທຶກແລ້ວ: ບໍ່ອະນຸຍາດ {service}.",
+  "changedAsk": "ບັນທຶກແລ້ວ: {service} ຈະຖາມກ່ອນ.",
   "withdrawn": "ຖອນທາງເລືອກທັງໝົດແລ້ວ. ແຕ່ລະບໍລິການຈະຖາມອີກຄັ້ງ.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

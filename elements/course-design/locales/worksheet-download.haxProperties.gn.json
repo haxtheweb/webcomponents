@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Joajuha",
         "description": "Ñemboguejy joajuha."
+      },
+      {
+        "property": "label",
+        "title": "Téra'i",
+        "description": "Mba'épa ko marandurenda moñe'ẽhára-pe g̃uarã, ojehechauka téra ári (Moñe'ẽrã, Syllabus, Kuatia). Eheja nandi ojehechauka hag̃ua Tembiapo kuatia."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Marandurenda tuichakue",
+        "description": "Marandurenda tuichakue bytes-pe, ojehechauka iñemohenda rire."
       }
     ]
   }

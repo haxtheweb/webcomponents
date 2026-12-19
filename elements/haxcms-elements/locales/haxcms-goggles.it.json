@@ -213,5 +213,8 @@
   "downloadReplay": "Scarica il replay",
   "swappedCount": "File privati sostituiti con segnaposto: {count}",
   "pathLabel": "Percorso",
-  "githubAccount": "Le segnalazioni vanno su GitHub; ti serve un account GitHub."
+  "githubAccount": "Le segnalazioni vanno su GitHub; ti serve un account GitHub.",
+  "suggestTemplate": "Rendilo un modello",
+  "whatTemplateFor": "A cosa serve e quando lo userebbe qualcuno?",
+  "templateMarkupNote": "La issue contiene l'HTML di questo pezzo, così può diventare un modello che chiunque può inserire. Escludi qualsiasi cosa privata."
 }

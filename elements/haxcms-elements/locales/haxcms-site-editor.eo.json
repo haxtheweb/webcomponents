@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Retpoŝtadreso de aŭtoro",
   "inPlaceFieldAuthorSocialLink": "Socia ligilo",
   "inPlaceFieldAuthorSocialLink2": "Dua socia ligilo",
-  "inPlaceFieldPageTags": "Etikedoj de paĝo"
+  "inPlaceFieldPageTags": "Etikedoj de paĝo",
+  "revisionRestoredLatest": "Restarigita. Ĝi nun estas la plej nova versio; tiu, kiun ĝi anstataŭigis, restas en Paĝa historio.",
+  "pageLocked": "Paĝo ŝlosita",
+  "pageUnlocked": "Paĝo malŝlosita",
+  "pagePublished": "Paĝo publikigita",
+  "pageUnpublished": "Paĝo malpublikigita",
+  "pageHiddenInMenu": "Paĝo kaŝita el la menuo",
+  "pageShownInMenu": "Paĝo montrata en la menuo",
+  "pageDetailsSaved": "Paĝaj detaloj konservitaj",
+  "siteDetailsSaved": "Retejaj detaloj konservitaj",
+  "discardKeptEdits": "Forĵeti redaktojn",
+  "keepKeptEdits": "Konservi ilin",
+  "discardKeptEditsTitle": "Ĉu forĵeti nekonservitajn redaktojn?",
+  "discardKeptEditsMessage": "La redaktoj, kiujn ĉi tiu retumilo tenis por {title}, estos forigitaj. La konservita paĝo restas kia ĝi estas.",
+  "keptEditsDiscarded": "Forĵetis la nekonservitajn redaktojn de {title}",
+  "pageNotSaved": "Ĉi tiu paĝo ne estis konservita: la servilo ne povis konservi ĝin. Viaj redaktoj estas tenataj en ĉi tiu retumilo.",
+  "pageNotSavedReason": "Ĉi tiu paĝo ne estis konservita: {reason} Viaj redaktoj estas tenataj en ĉi tiu retumilo."
 }

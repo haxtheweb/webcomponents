@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mail fan de auteur",
   "inPlaceFieldAuthorSocialLink": "Sosjale keppeling",
   "inPlaceFieldAuthorSocialLink2": "Twadde sosjale keppeling",
-  "inPlaceFieldPageTags": "Sidelabels"
+  "inPlaceFieldPageTags": "Sidelabels",
+  "revisionRestoredLatest": "Weromset. It is no de lêste ferzje; dy't it ferfong bliuwt yn Sideskiednis.",
+  "pageLocked": "Side beskoattele",
+  "pageUnlocked": "Side ûntskoattele",
+  "pagePublished": "Side publisearre",
+  "pageUnpublished": "Side net mear publisearre",
+  "pageHiddenInMenu": "Side ferburgen yn it menu",
+  "pageShownInMenu": "Side te sjen yn it menu",
+  "pageDetailsSaved": "Sidedetails bewarre",
+  "siteDetailsSaved": "Sidedetails bewarre",
+  "discardKeptEdits": "Bewurkings fuortsmite",
+  "keepKeptEdits": "Hâlde",
+  "discardKeptEditsTitle": "Net-bewarre bewurkings fuortsmite?",
+  "discardKeptEditsMessage": "De bewurkings dy't dizze browser foar {title} bewarre hat, wurde fuorthelle. De bewarre side bliuwt sa't se is.",
+  "keptEditsDiscarded": "De net-bewarre bewurkings oan {title} fuortsmiten",
+  "pageNotSaved": "Dizze side is net bewarre: de server koe it net bewarje. Jo bewurkings wurde yn dizze browser bewarre.",
+  "pageNotSavedReason": "Dizze side is net bewarre: {reason} Jo bewurkings wurde yn dizze browser bewarre."
 }

@@ -32,11 +32,11 @@
         "description": "LTI 1.3 nisqallapaq: llamk'anap yaykuy qallariy tiyanan. Kaywan, huk client ID-wan huk deployment ID-wan ñit'inaqa ch'uya t'inkita kichanan rantinpi LTI yaykuy mañakuyta kachan. Qallariyta tukuchinapaqqa kay kitip LTI servicionta munan."
       },
       {
-        "title": "LTI client ID",
+        "title": "LTI cliente ID",
         "description": "Llamk'anap kay kitiman qusqan client ID. Llapanpaq riqsichiq, mana pakasqachu: ama hayk'appas kaypi llavekunata pakasqakunatapas churaychu."
       },
       {
-        "title": "LTI deployment ID",
+        "title": "LTI despliegue ID",
         "description": "Llamk'anap kay kitiman qusqan deployment ID. Llapanpaq riqsichiq, mana pakasqachu."
       },
       {

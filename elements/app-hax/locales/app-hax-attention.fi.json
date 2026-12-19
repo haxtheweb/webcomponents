@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Piilotettu viikoksi",
   "dismissed": "Ohitettu",
   "undo": "Kumoa",
-  "open": "Avaa"
+  "open": "Avaa",
+  "jobSiteDownload": "Ladataan sivustoa",
+  "jobStepCollect": "Valmistellaan sivustoa",
+  "jobStepZip": "Pakataan sivustoa",
+  "jobSiteDownloadReady": "{name} on valmis",
+  "jobDownloadIt": "Lataa",
+  "jobSiteDownloadFailed": "Sivuston lataus keskeytyi",
+  "jobProgress": "{title}: edistyminen",
+  "nothingShownHidden": "Mikään ei vaadi huomiotasi ({count} piilotettu)",
+  "onlyNews": "Mikään ei vaadi huomiotasi. Uutta kohdassa Mitä uutta: {count}"
 }

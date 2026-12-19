@@ -6,7 +6,7 @@
   "tryAbout": "E hoʻohana iā HAX i kēia manawa ma kēia lepa polokalamu kele. ʻAʻohe mea e hoʻokomo ai.",
   "learn": "Aʻo",
   "learnAbout": "Nā haʻawina e aʻo ana iā HAX hoʻokahi kahe i ka manawa.",
-  "lab": "Lab",
+  "lab": "Keʻena hoʻokolohua",
   "labAbout": "HAX Lab: kahi e aʻo ai nā haumāna a me nā mea hoʻomohala hou ma ka hoʻopuka ʻana i nā hana HAX maoli.",
   "elements": "Nā web component",
   "elementsAbout": "Nā mea HAX a pau, me nā hōʻikeʻike ola a me nā alakaʻi.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "E kau i nā makaaniani me Unuhi, kaomi i nā hua ʻōlelo hewa ma kāu ʻōlelo a hāʻawi i nā mea pololei. Na Hoʻouna e wehe i kekahi GitHub issue i hoʻopiha mua ʻia.",
   "installAll": "Hoʻokomo iā HAX: nā ala a pau e loaʻa ai",
   "installAllAbout": "Ka polokalamu kele, ka HAX CLI, Node.js, PHP, ka polokalamu pākaukau a i ʻole kauoha no kāu ʻelele.",
-  "networkBar": "Pahu pūnaewele HAX"
+  "networkBar": "Pahu pūnaewele HAX",
+  "gogglesSuggestTemplate": "Kaiāulu: Paipai i kumu hoʻohālike",
+  "gogglesSuggestTemplateAbout": "E kau i nā makaaniani me Hōʻailona, e kaomi i ka hapa āu e makemake ai e hoʻohana hou, a e haʻi i kona pono. Na ka Hoʻouna e wehe i kekahi GitHub issue me kona HTML a me kekahi kiʻi pākaukau, i lilo ia i kumu hoʻohālike e hiki i nā mea a pau ke hoʻokomo."
 }

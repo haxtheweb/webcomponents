@@ -100,5 +100,6 @@
   "problemsCaption": "Ligami esterni chì richiedenu attenzione",
   "result": "Risultatu",
   "noProblems": "Ogni ligame esternu verificatu hà rispostu.",
-  "noOutsideToCheck": "Nisunu ligame esternu à verificà."
+  "noOutsideToCheck": "Nisunu ligame esternu à verificà.",
+  "linkFindingsHint": "Da i liami di ogni pagina è l'indirizzi di e pagine di u situ"
 }

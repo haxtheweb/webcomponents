@@ -107,6 +107,8 @@
   "lockedPage": "{title} قلف شوه",
   "markedPage": "{title} به په خوندي کولو ړنګه شي",
   "markedPages": "{count} پاڼې به په خوندي کولو ړنګې شي",
+  "markedPageKeepsSubpage": "{title} به د خوندي کولو پر مهال ړنګ شي. د هغې فرعي پاڼه پاتې کېږي او یوه کچه پورته ځي",
+  "markedPageKeepsSubpages": "{title} به د خوندي کولو پر مهال ړنګ شي. د هغې {count} فرعي پاڼې پاتې کېږي او یوه کچه پورته ځي",
   "moveCancelled": "لېږدول لغوه شو",
   "movePage": "{title} ولېږدوئ",
   "movedDown": "{title} ښکته ولېږدول شوه",

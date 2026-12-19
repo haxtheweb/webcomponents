@@ -35,6 +35,8 @@
   "morePages": "+{count} meer",
   "onePageHome": "Eén lege startpagina, klaar voor je inhoud",
   "pagesCount": "{count} pagina's",
+  "blocksCount": "{count} blokken",
+  "blockCount": "1 blok",
   "pagesLabel": "Startpagina's",
   "palettes": "{count} kleurenpaletten",
   "previewTheme": "Voorbeeld van dit thema",

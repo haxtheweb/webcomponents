@@ -25,6 +25,7 @@
   "showing": "{from}–{to} daripada {total}",
   "perPage": "Setiap halaman",
   "selectRow": "Pilih baris {n}",
+  "rowNumber": "baris {n}",
   "selectAll": "Pilih semua di halaman ini",
   "selectedCount": "{n} dipilih",
   "format": "Format",

@@ -1,0 +1,16 @@
+{
+  "map": "Karta",
+  "download": "Karta faýlyny ýükläp al",
+  "downloadEarth": "Google Earth üçin ýükläp al",
+  "noSource": "Karta faýly bellenmedi.",
+  "previewSoon": "Interaktiw karta entek bu ýerde elýeterli däl. Ony karta programmasynda açmak üçin faýly ýükläp alyň.",
+  "loading": "Karta faýly okalýar…",
+  "unreadable": "Bu karta faýlyny bu ýerde okap bolmady. Ony karta programmasynda açmak üçin ýükläp alyň.",
+  "places": "Bu kartadaky ýerler",
+  "noPlaces": "Bu karta faýlynda sanawa goşar ýaly ýer ýok.",
+  "point": "Nokat",
+  "path": "Ýol",
+  "area": "Meýdan",
+  "earthOnly": "Bu faýlda diňe Google Earth-iň görkezip bilýän mazmuny hem bar, meselem, syýahatlar, 3D modeller ýa-da wagt animasiýasy. Hemmesini görmek üçin ony ýükläp alyň.",
+  "latLon": "{lat}, {lon}"
+}

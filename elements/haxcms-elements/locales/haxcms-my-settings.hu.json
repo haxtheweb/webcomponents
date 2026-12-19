@@ -11,5 +11,9 @@
   "withdrawDetail": "Minden szolgáltatás újra előbb engedélyt kér: a videók, térképek és más beágyazások betöltés előtt újra rákérdeznek.",
   "withdrawAll": "Összes döntés visszavonása",
   "privacyWithdrawn": "Adatvédelmi döntések visszavonva. Minden szolgáltatás újra rákérdez.",
-  "settingsCleared": "Mentett beállítások törölve. A HAX ebben a böngészőben visszaállt a kezdeti állapotba."
+  "settingsCleared": "Mentett beállítások törölve. A HAX ebben a böngészőben visszaállt a kezdeti állapotba.",
+  "discardCharacterTitle": "Elveti a karakter módosításait?",
+  "discardCharacterMessage": "A karakterén nem mentett módosítások vannak. Ha most bezárja, a korábbi állapotában marad.",
+  "discardChanges": "Módosítások elvetése",
+  "keepEditing": "Szerkesztés folytatása"
 }

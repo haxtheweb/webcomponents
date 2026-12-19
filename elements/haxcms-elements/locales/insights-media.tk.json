@@ -57,5 +57,7 @@
   "noTitledMedia": "Bu sahypalarda wideo ýa-da goýlan mazmun ýok.",
   "titleMissing": "Ýok",
   "titleGeneric": "Umumy",
-  "titleOk": "Kadaly görünýär"
+  "titleOk": "Kadaly görünýär",
+  "filesList": "Saýtyň faýllar sanawy",
+  "inFilesList": "Saýtyň faýllar sanawynda"
 }

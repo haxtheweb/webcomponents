@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "تراز تصویر",
         "description": "تراز افقی تصویر",
         "options": {
           "left": "چپ",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "تراز عمودی تصویر",
         "description": "تراز عمودی تصویر",
         "options": {
           "top": "بالا",

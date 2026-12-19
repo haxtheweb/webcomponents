@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "ユーザーに常に最新のサーバー出力をすぐに表示したい場合は、これを無効にしてください。",
   "forceBrowserUpgrade": "ブラウザーのアップグレードを強制",
   "forceBrowserUpgradeDescription": "サイトを読み込む前にエバーグリーンブラウザーを必須にします。",
+  "pageCache": "訪問者向けページキャッシュ",
+  "pageCacheDescription": "訪問者には各ページの保存済みコピーを配信します。訪問のたびに最新の状態でレンダリングする必要があるサイトではオフにしてください。",
   "unableToLoadSiteDetails": "サイトの詳細を読み込めません。",
   "noSiteDetails": "利用できるサイトの詳細はありません。",
   "save": "保存",

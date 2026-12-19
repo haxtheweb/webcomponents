@@ -57,5 +57,7 @@
   "noTitledMedia": "Šiuose puslapiuose nėra vaizdo įrašų ar įterpinių.",
   "titleMissing": "Trūksta",
   "titleGeneric": "Bendrinis",
-  "titleOk": "Atrodo gerai"
+  "titleOk": "Atrodo gerai",
+  "filesList": "Svetainės failų sąrašas",
+  "inFilesList": "Svetainės failų sąraše"
 }

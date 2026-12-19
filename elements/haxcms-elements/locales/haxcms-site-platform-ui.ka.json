@@ -60,5 +60,6 @@
   "changed": "შეცვლილია",
   "featureOff": "{label} გამორთულია",
   "featureOn": "{label} ჩართულია",
-  "featuresOnCount": "ჩართულია {on} / {total}"
+  "featuresOnCount": "ჩართულია {on} / {total}",
+  "cancel": "გაუქმება"
 }

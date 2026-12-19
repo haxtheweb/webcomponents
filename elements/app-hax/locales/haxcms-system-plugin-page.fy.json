@@ -25,6 +25,7 @@
   "showing": "{from}–{to} fan {total}",
   "perPage": "Per side",
   "selectRow": "Rige {n} selektearje",
+  "rowNumber": "rige {n}",
   "selectAll": "Alles op dizze side selektearje",
   "selectedCount": "{n} selektearre",
   "format": "Formaat",

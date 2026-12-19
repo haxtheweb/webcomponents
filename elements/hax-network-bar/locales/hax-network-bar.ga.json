@@ -6,7 +6,7 @@
   "tryAbout": "Úsáid HAX anois sa chluaisín brabhsálaí seo. Níl aon rud le suiteáil.",
   "learn": "Foghlaim",
   "learnAbout": "Ranganna teagaisc a mhúineann HAX sreabhadh amháin ag an am.",
-  "lab": "Lab",
+  "lab": "Saotharlann",
   "labAbout": "HAX Lab: áit a bhfoghlaimíonn mic léinn agus forbróirí sóisearacha trí fhíorobair HAX a sheachadadh.",
   "elements": "Comhpháirteanna gréasáin",
   "elementsAbout": "Gach eilimint HAX, le taispeántais bheo agus siúlóidí tríd.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Cuir ort na gloiní cosanta le hAistrigh, cliceáil ar na focail atá mícheart i do theanga agus tabhair na cinn chearta. Osclaíonn Seol saincheist GitHub atá líonta cheana.",
   "installAll": "Suiteáil HAX: gach bealach chun é a fháil",
   "installAllAbout": "An brabhsálaí, an HAX CLI, Node.js, PHP, an aip deisce nó leid do do ghníomhaire.",
-  "networkBar": "Barra líonra HAX"
+  "networkBar": "Barra líonra HAX",
+  "gogglesSuggestTemplate": "Pobal: Mol teimpléad",
+  "gogglesSuggestTemplateAbout": "Cuir na gloiní cosanta ort le Bratach, cliceáil ar an bpíosa ar mhaith leat é a athúsáid agus abair cad chuige é. Osclaíonn Seol saincheist GitHub lena HTML agus gabháil scáileáin, ionas gur féidir teimpléad a dhéanamh de ar féidir le duine ar bith a chur isteach."
 }

@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Ma hubtaa inaad {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} waa lagu guulaystay!",
-  "siteOperationFailed": "{siteName} {operation} way fashilantay"
+  "siteOperationFailed": "{siteName} {operation} way fashilantay",
+  "downloadPreparing": "{siteName} waa la diyaarinayaa si loo soo dejiyo"
 }

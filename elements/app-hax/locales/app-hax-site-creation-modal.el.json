@@ -35,6 +35,8 @@
   "morePages": "+{count} ακόμη",
   "onePageHome": "Μία κενή αρχική σελίδα, έτοιμη για το περιεχόμενό σας",
   "pagesCount": "{count} σελίδες",
+  "blocksCount": "{count} μπλοκ",
+  "blockCount": "1 μπλοκ",
   "pagesLabel": "Αρχικές σελίδες",
   "palettes": "{count} χρωματικές παλέτες",
   "previewTheme": "Προεπισκόπηση αυτού του θέματος",

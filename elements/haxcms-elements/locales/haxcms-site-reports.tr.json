@@ -16,5 +16,8 @@
   "minutesAgo": "{n} dk önce",
   "scanFailed": "Tarama tamamlanmadı.",
   "tryAgain": "Yeniden dene",
-  "noScreen": "Bu ekran henüz kullanılamıyor."
+  "noScreen": "Bu ekran henüz kullanılamıyor.",
+  "scannedKept": "Tarayıcınızda {when} {pages} sayfa tarandı. Bu rapor saklanmaz; site kartınız sayfa denetimini tutar.",
+  "scannedOneKept": "Tarayıcınızda {when} 1 sayfa tarandı. Bu rapor saklanmaz; site kartınız sayfa denetimini tutar.",
+  "pageCheckTotals": "Site kartınızın saydığı bu sayfaların denetimi: {fix} düzeltilecek, {check} gözden geçirilecek"
 }

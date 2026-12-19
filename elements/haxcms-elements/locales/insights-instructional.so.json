@@ -23,7 +23,7 @@
   "stateNone": "Tababar ma jiro",
   "stateWorksheet": "Warqad shaqo",
   "stateNative": "Hubin gudaha ah",
-  "stateEmbed": "Embed",
+  "stateEmbed": "Gelin",
   "empty": "bannaan",
   "practicePerSection": "Tababarka qayb kasta",
   "practicePerSectionHint": "Bogagga tababarka",
@@ -61,5 +61,6 @@
   "thresholds": "Xadadka",
   "thresholdsTitle": "Xadadku hadda waa go'an yihiin.",
   "thresholdsInUse": "Darbi qoraal ah wuxuu leeyahay in ka badan {perHeading} baaragaraaf cinwaan kasta; bog dheer wuxuu leeyahay {longPage} baaragaraaf ama ka badan; bog khafiif ah wuxuu leeyahay wax ka yar {thinWords} eray.",
-  "thresholdsBody": "Waxaa lagu hagaajin karaa goob kasta."
+  "thresholdsBody": "Waxaa lagu hagaajin karaa goob kasta.",
+  "noWeeks": "Qaybo looma magacaabin toddobaadyo."
 }

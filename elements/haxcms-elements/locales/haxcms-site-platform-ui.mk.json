@@ -60,5 +60,6 @@
   "changed": "променето",
   "featureOff": "{label} исклучено",
   "featureOn": "{label} вклучено",
-  "featuresOnCount": "{on} од {total} вклучени"
+  "featuresOnCount": "{on} од {total} вклучени",
+  "cancel": "Откажи"
 }

@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Keela see, kui kasutajad peaksid alati kohe nägema serveri uusimat väljundit.",
   "forceBrowserUpgrade": "Sunni brauseri uuendamist",
   "forceBrowserUpgradeDescription": "Nõua enne saidi laadimist pidevalt uuenevat brauserit.",
+  "pageCache": "Lehtede vahemälu külastajatele",
+  "pageCacheDescription": "Esita külastajatele lehti iga lehe salvestatud koopiast. Lülita välja saidil, mille lehed peavad igal külastusel värskelt renderduma.",
   "unableToLoadSiteDetails": "Saidi üksikasju ei õnnestunud laadida.",
   "noSiteDetails": "Saidi üksikasju pole saadaval.",
   "save": "Salvesta",

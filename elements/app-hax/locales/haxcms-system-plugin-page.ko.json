@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "페이지당",
   "selectRow": "{n}행 선택",
+  "rowNumber": "{n}행",
   "selectAll": "이 페이지 모두 선택",
   "selectedCount": "{n}개 선택됨",
   "format": "형식",

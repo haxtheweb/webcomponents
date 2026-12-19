@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Naverokê ji malpereke HAXcms ya heyî hawirde bike",
   "haxcmsImportTooltip": "Hawirdekirina HAXcms",
   "haxcmsImportPrompt": "URL-ya malpera HAXcms",
+  "haxcmsZipImportTitle": "Malpera HAXcms",
+  "haxcmsZipImportDescription": "Malpereke ji HAX hatî daxistin (.zip bi site.json) bi tema, pel û mîhengên wê re têxe malpereke HAX ya nû",
+  "haxcmsZipImportTooltip": "Anîna zipa malpera HAXcms",
+  "siteZipImportOff": "Ev server zipên malperan qebûl nake. Operatorê wê dikare anîna zipê veke.",
   "notionImportDescription": "Depoyeke git a ji Notion hinardekirî hawirde bike",
   "notionImportTooltip": "Hawirdekirina Notion",
   "notionImportPrompt": "URL-ya depoya git a Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Gotûbêj",
   "importKindQuiz": "Ezmûnên kurt",
   "importKindLink": "Girêdan",
-  "importKindFiles": "Pel"
+  "importKindFiles": "Pel",
+  "clearSearch": "Lêgerînê paqij bike",
+  "showAllKits": "Hemû Kitan nîşan bide",
+  "archivedSitesHeading": "Malperên arşîvkirî",
+  "homePageTitle": "Destpêk",
+  "homePageContent": "Ji bo destpêkirina malpera xwe ya HAX vê rûpelê biguherîne!",
+  "blankSiteDescriptionTheme": "Tema Clean One û rûpeleke Destpêkê ya vala"
 }

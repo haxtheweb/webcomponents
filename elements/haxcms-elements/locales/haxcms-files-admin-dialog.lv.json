@@ -151,5 +151,11 @@
   "sortName": "Nosaukums",
   "sortNewest": "Vispirms jaunākie",
   "sortOldest": "Vispirms vecākie",
-  "uploading": "Augšupielādē…"
+  "uploading": "Augšupielādē…",
+  "renameFileTitle": "Pārdēvēt failu",
+  "uploadTypesAccepted": "Šī vietne pieņem: {types}.",
+  "uploadTypesSetting": "Pieņemtie failu tipi tiek iestatīti sadaļā Sistēmas iestatījumi, Multivide, Pieņemtie failu formāti.",
+  "scaleSkippedOne": "Nekas netika mērogots: attēls jau ir {size} vai mazāks",
+  "scaleSkippedMany": "Nekas netika mērogots: {count} attēli jau ir {size} vai mazāki",
+  "scaleSkippedSome": "{count} jau {size} vai mazāki, atstāti kā bija"
 }

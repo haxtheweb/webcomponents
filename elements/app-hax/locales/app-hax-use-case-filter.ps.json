@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "له موجود HAXcms سایټ څخه منځپانګه وارده کړئ",
   "haxcmsImportTooltip": "د HAXcms واردول",
   "haxcmsImportPrompt": "د HAXcms سایټ لپاره URL",
+  "haxcmsZipImportTitle": "HAXcms سایټ",
+  "haxcmsZipImportDescription": "له HAX څخه ښکته شوی سایټ (یو .zip د site.json سره) په یو نوي HAX سایټ کې د هغه د تیم، فایلونو او امستنو سره وارد کړئ",
+  "haxcmsZipImportTooltip": "د HAXcms سایټ زیپ واردول",
+  "siteZipImportOff": "دا سرور د سایټ زیپونه نه مني. د هغه چلوونکی کولای شي د سایټ زیپ واردول فعال کړي.",
   "notionImportDescription": "له Notion څخه صادر شوی git ریپو وارد کړئ",
   "notionImportTooltip": "د Notion واردول",
   "notionImportPrompt": "د Notion git ریپو لپاره URL",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "بحثونه",
   "importKindQuiz": "ازموینې",
   "importKindLink": "لینکونه",
-  "importKindFiles": "دوتنې"
+  "importKindFiles": "دوتنې",
+  "clearSearch": "لټون پاک کړئ",
+  "showAllKits": "ټول کټونه وښایاست",
+  "archivedSitesHeading": "آرشیف شوي سایټونه",
+  "homePageTitle": "کور",
+  "homePageContent": "دا پاڼه سمه کړئ چې خپل HAX سایټ پیل کړئ!",
+  "blankSiteDescriptionTheme": "د Clean One تیم او یوه تشه کور پاڼه"
 }

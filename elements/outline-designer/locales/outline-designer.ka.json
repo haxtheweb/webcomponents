@@ -107,6 +107,8 @@
   "lockedPage": "{title} დაიბლოკა",
   "markedPage": "{title} შენახვისას წაიშლება",
   "markedPages": "შენახვისას წაიშლება {count} გვერდი",
+  "markedPageKeepsSubpage": "{title} წაიშლება შენახვისას. მისი ქვეგვერდი დარჩება და ერთი დონით ზემოთ გადავა",
+  "markedPageKeepsSubpages": "{title} წაიშლება შენახვისას. მისი {count} ქვეგვერდი დარჩება და ერთი დონით ზემოთ გადავა",
   "moveCancelled": "გადატანა გაუქმდა",
   "movePage": "{title}-ის გადატანა",
   "movedDown": "{title} ჩამოიწია",

@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} արդյունքից {count}-ը",
   "runResult": "Գործարկել արդյունքը",
   "sayPickResult": "երկրորդը",
-  "voiceNeedsConsent": "Այս դիտարկիչը չի կարող ճանաչել խոսքը ձեր սարքում։"
+  "voiceNeedsConsent": "Այս դիտարկիչը չի կարող ճանաչել խոսքը ձեր սարքում։",
+  "pathSite": "Կայք",
+  "pathEditor": "Խմբագրիչ",
+  "pathSettings": "Կարգավորումներ",
+  "pathYou": "Դուք",
+  "pathGettingStarted": "Սկսել"
 }

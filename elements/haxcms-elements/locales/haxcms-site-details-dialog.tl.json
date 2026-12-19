@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "I-disable ito kung dapat palaging makita agad ng mga user ang pinakabagong output ng server.",
   "forceBrowserUpgrade": "Pilitin ang pag-upgrade ng browser",
   "forceBrowserUpgradeDescription": "Mangailangan ng mga evergreen na browser bago i-load ang karanasan sa site.",
+  "pageCache": "Page cache para sa mga bisita",
+  "pageCacheDescription": "Ihain sa mga bisita ang nakaimbak na kopya ng bawat pahina. I-off para sa site na ang mga pahina ay dapat bagong nire-render sa bawat pagbisita.",
   "unableToLoadSiteDetails": "Hindi ma-load ang mga detalye ng site.",
   "noSiteDetails": "Walang available na detalye ng site.",
   "save": "I-save",

@@ -60,5 +60,6 @@
   "changed": "breytt",
   "featureOff": "Slökkt á {label}",
   "featureOn": "Kveikt á {label}",
-  "featuresOnCount": "{on} af {total} virkir"
+  "featuresOnCount": "{on} af {total} virkir",
+  "cancel": "Hætta við"
 }

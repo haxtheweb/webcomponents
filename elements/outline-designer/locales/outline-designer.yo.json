@@ -107,6 +107,8 @@
   "lockedPage": "A ti ti {title} pa",
   "markedPage": "A ó pa {title} rẹ́ nígbà ìfipamọ́",
   "markedPages": "A ó pa ojú-ìwé {count} rẹ́ nígbà ìfipamọ́",
+  "markedPageKeepsSubpage": "A ó pa {title} rẹ́ nígbà ìfipamọ́. Ojú-ìwé abẹ́ rẹ̀ yóò wà, yóò sì gòkè ní ìpele kan",
+  "markedPageKeepsSubpages": "A ó pa {title} rẹ́ nígbà ìfipamọ́. Àwọn ojú-ìwé abẹ́ rẹ̀ {count} yóò wà, wọn yóò sì gòkè ní ìpele kan",
   "moveCancelled": "A ti fagilé ìgbékúrò",
   "movePage": "Gbé {title}",
   "movedDown": "A ti gbé {title} sísàlẹ̀",

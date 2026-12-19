@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mail autora",
   "inPlaceFieldAuthorSocialLink": "Odkaz na sociální síť",
   "inPlaceFieldAuthorSocialLink2": "Druhý odkaz na sociální síť",
-  "inPlaceFieldPageTags": "Štítky stránky"
+  "inPlaceFieldPageTags": "Štítky stránky",
+  "revisionRestoredLatest": "Obnoveno. Nyní je to nejnovější verze; ta, kterou nahradila, zůstává v Historii stránky.",
+  "pageLocked": "Stránka uzamčena",
+  "pageUnlocked": "Stránka odemčena",
+  "pagePublished": "Stránka zveřejněna",
+  "pageUnpublished": "Zveřejnění stránky zrušeno",
+  "pageHiddenInMenu": "Stránka skryta v nabídce",
+  "pageShownInMenu": "Stránka zobrazena v nabídce",
+  "pageDetailsSaved": "Údaje stránky uloženy",
+  "siteDetailsSaved": "Údaje webu uloženy",
+  "discardKeptEdits": "Zahodit úpravy",
+  "keepKeptEdits": "Ponechat",
+  "discardKeptEditsTitle": "Zahodit neuložené úpravy?",
+  "discardKeptEditsMessage": "Úpravy, které si tento prohlížeč uchoval pro {title}, budou odstraněny. Uložená stránka zůstane beze změny.",
+  "keptEditsDiscarded": "Neuložené úpravy {title} byly zahozeny",
+  "pageNotSaved": "Tato stránka nebyla uložena: server ji nemohl uložit. Vaše úpravy zůstávají v tomto prohlížeči.",
+  "pageNotSavedReason": "Tato stránka nebyla uložena: {reason} Vaše úpravy zůstávají v tomto prohlížeči."
 }

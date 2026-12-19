@@ -17,7 +17,7 @@
           "json": "JSON-data",
           "yaml": "YAML",
           "php": "PHP",
-          "bash": "Shell (Bash)",
+          "bash": "Skall (Bash)",
           "text": "Ren tekst"
         }
       },

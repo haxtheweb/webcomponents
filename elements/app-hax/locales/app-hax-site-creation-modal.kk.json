@@ -35,6 +35,8 @@
   "morePages": "+{count} тағы",
   "onePageHome": "Мазмұныңызға дайын бір бос Басты бет",
   "pagesCount": "{count} бет",
+  "blocksCount": "{count} блок",
+  "blockCount": "1 блок",
   "pagesLabel": "Бастапқы беттер",
   "palettes": "{count} түс палитрасы",
   "previewTheme": "Бұл тақырыпты алдын ала қарау",

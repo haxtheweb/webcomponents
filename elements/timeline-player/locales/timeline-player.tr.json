@@ -13,5 +13,7 @@
   "detail": "Zaman çizelgesi ayrıntısı",
   "eventOf": "Olay {n} / {total}",
   "noEvents": "Her biri time öğesinde bir tarih ve bir başlık içeren olaylardan oluşan bir liste ekleyin.",
-  "bce": "MÖ"
+  "bce": "MÖ",
+  "enlargeImage": "Görseli büyüt",
+  "close": "Kapat"
 }

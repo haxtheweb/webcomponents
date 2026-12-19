@@ -55,6 +55,8 @@
   "actions": "እርምጃዎች",
   "viewRevisions": "ክለሳዎችን ይመልከቱ",
   "viewPageRevisions": "የገጽ ክለሳዎችን ተመልከት",
+  "pageHistory": "የገጽ ታሪክ",
+  "pageHistoryOf": "የገጽ ታሪክ፦ {title}",
   "contentPagination": "የይዘት ገጽ መከፋፈያ",
   "replaceSummary": "{pageCount} {pageUnit} በ{replacementCount} {replacementUnit} ተዘምኗል።",
   "pageUnit": "ገጽ",
@@ -151,5 +153,7 @@
   "unpublish": "ከሕትመት አውጣ",
   "unpublishedPages": "{count} ገጾች ከሕትመት ወጥተዋል።",
   "unpublishing": "ከ{count} {done} ከሕትመት በማውጣት ላይ…",
-  "viewRevisionsOf": "የ{title} ክለሳዎችን አሳይ"
+  "viewRevisionsOf": "የ{title} ክለሳዎችን አሳይ",
+  "deleteOneToTrash": "“{title}” ወደ መጣያ ይሄዳል። ለ30 ቀናት ከድረ ገጽ ቅንብሮች፣ ይዘት፣ መጣያ መመለስ ይችላሉ።",
+  "deleteManyToTrash": "{count} የተመረጡ ገጾች ወደ መጣያ ይሄዳሉ። ለ30 ቀናት ከድረ ገጽ ቅንብሮች፣ ይዘት፣ መጣያ መመለስ ይችላሉ።"
 }

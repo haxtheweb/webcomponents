@@ -57,5 +57,7 @@
   "noTitledMedia": "Akukho vidiyo okanye zifakelwa kula maphepha.",
   "titleMissing": "Ayikho",
   "titleGeneric": "Iqhelekile",
-  "titleOk": "Kubonakala kulungile"
+  "titleOk": "Kubonakala kulungile",
+  "filesList": "Uluhlu lweefayile zesayithi",
+  "inFilesList": "Kuluhlu lweefayile zesayithi"
 }

@@ -80,8 +80,12 @@
   "historyFailedOne": "Geschiedenis voor 1 pagina kon niet worden gelezen.",
   "viewRevisions": "Revisies bekijken",
   "viewRevisionsOf": "Revisies van {title} bekijken",
+  "pageHistory": "Paginageschiedenis",
+  "pageHistoryOf": "Paginageschiedenis: {title}",
   "morePages": "+{n} meer",
   "remindersTitle": "Herinneringen",
   "remindersText": "Herinneringen voor pagina's die in {days} dagen niet zijn aangeraakt.",
-  "remindersTextYear": "Herinneringen voor pagina's die in een jaar niet zijn aangeraakt."
+  "remindersTextYear": "Herinneringen voor pagina's die in een jaar niet zijn aangeraakt.",
+  "timelineDatesHint": "Op basis van wanneer elke pagina is gemaakt en voor het laatst gewijzigd",
+  "noDatedChanges": "Nog geen gedateerde wijzigingen"
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "Aghjunta di l'utilizatore...",
   "grantAccessTo": "Dà l'accessu à:",
   "networkErrorTryAgain": "Hè accaduta un errore di reta. Pruvate torna.",
-  "characterWillAppear": "U persunagiu apparisce quandu scrivite un nome d'utilizatore"
+  "characterWillAppear": "U persunagiu apparisce quandu scrivite un nome d'utilizatore",
+  "enterAUsername": "Scrivite u nome d'utilizatore di a persona da aghjunghje.",
+  "whoHasAccess": "Quale hà l'accessu",
+  "siteOwner": "{name} (prupietariu)",
+  "onlyOwnerHasAccess": "Per avà solu u prupietariu hà l'accessu.",
+  "loadingWhoHasAccess": "Caricamentu di quale hà l'accessu..."
 }

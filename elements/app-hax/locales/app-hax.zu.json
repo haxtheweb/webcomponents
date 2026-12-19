@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Vula izici ezifihliwe",
   "showTerribleThemes": "Bonisa amathimu amabi kakhulu",
   "showHiddenTemplates": "Bonisa izifanekiso ezifihliwe",
+  "cheatCodes": "Amakhodi okukopela (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Vula okwengeziwe okuhlekisayo. Noma uthayiphe phezulu phezulu phansi phansi kwesobunxele kwesokudla kwesobunxele kwesokudla B A noma kuphi, ngisho usesho luvuliwe.",
+  "cheatCodesUnlocked": "🎮 Amakhodi okukopela avuliwe! Bheka usesho nemiyalo ukuthola izinhlelo ezintsha.",
+  "failedToUnlockCheatCodes": "🎮 Kwehlulekile ukuvula amakhodi okukopela",
   "goToSite": "Iya kusayithi",
   "systemSettings": "Izilungiselelo Zesistimu",
   "gettingStartedTour": "Uhambo lokuqalisa",
@@ -174,5 +178,15 @@
   "you": "Wena",
   "yours": "Inhlangano yakho",
   "pluginsPanel": "Ama-plugin",
-  "suppliersPanel": "Abahlinzeki"
+  "suppliersPanel": "Abahlinzeki",
+  "gogglesSuggestTemplate": "Umphakathi: Phakamisa ithempulethi",
+  "gogglesSuggestTemplateAbout": "Faka izibuko ngefulegi, chofoza ingxenye ongathanda ukuyisebenzisa futhi bese usho ukuthi eyani. Thumela kuvula udaba lwe-GitHub olune-HTML yayo nesithombe-skrini, ukuze ibe yithempulethi noma ubani angayifaka.",
+  "activeTheme": "Kuyasebenza",
+  "selectedTheme": "Kukhethiwe",
+  "activeAndSelected": "Kuyasebenza manje futhi kukhethiwe",
+  "activeNow": "Kuyasebenza manje",
+  "selectedOnSave": "Kukhethiwe, kuzosebenza uma ulondoloza",
+  "nothingAtAddressBefore": "Alikho isayithi noma ikhasi ku-",
+  "nothingAtAddressAfter": ". Kungenzeka kuthayiphwe kabi, noma isayithi ligciniwe. Amasayithi akho angezansi.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

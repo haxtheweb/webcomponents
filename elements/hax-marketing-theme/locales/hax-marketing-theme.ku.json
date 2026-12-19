@@ -5,7 +5,7 @@
   "anotherPicture": "Wêneyekî din nîşan bide",
   "anotherTheme": "Temayeke din nîşan bide",
   "switcherHeading": "Heman malper, bijartina te. Zindî biguherîne:",
-  "remix": "Remix",
+  "remix": "Remîks",
   "remixRandom": "Vê malperê remix bike: dîmeneke bi tesadufî hatî bijartin",
   "remixOptions": "Hemû awayên remixkirina vê malperê nîşan bide",
   "pagesUnder": "Rûpelên di bin {name} de",
@@ -13,5 +13,6 @@
   "next": "Pêş",
   "pages": "Rûpela berê û pêş",
   "footerLinks": "Bêtir",
-  "pageIntro": "Destpêka rûpelê"
+  "pageIntro": "Destpêka rûpelê",
+  "eraLogo": "HAX: Future Traveler di {era} de. Wî bişîne serdema pêş"
 }

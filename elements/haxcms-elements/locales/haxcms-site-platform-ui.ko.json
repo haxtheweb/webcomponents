@@ -60,5 +60,6 @@
   "changed": "변경됨",
   "featureOff": "{label} 꺼짐",
   "featureOn": "{label} 켜짐",
-  "featuresOnCount": "{total}개 중 {on}개 켜짐"
+  "featuresOnCount": "{total}개 중 {on}개 켜짐",
+  "cancel": "취소"
 }

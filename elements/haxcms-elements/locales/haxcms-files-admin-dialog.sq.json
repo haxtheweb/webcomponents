@@ -151,5 +151,11 @@
   "sortName": "Emri",
   "sortNewest": "Më të rinjtë së pari",
   "sortOldest": "Më të vjetrit së pari",
-  "uploading": "Po ngarkohet…"
+  "uploading": "Po ngarkohet…",
+  "renameFileTitle": "Riemërto skedarin",
+  "uploadTypesAccepted": "Ky sajt pranon: {types}.",
+  "uploadTypesSetting": "Llojet e pranuara të skedarëve caktohen te Cilësimet e sistemit, Media, Formatet e pranuara të skedarëve.",
+  "scaleSkippedOne": "Asgjë nuk u shkallëzua: imazhi është tashmë {size} ose më i vogël",
+  "scaleSkippedMany": "Asgjë nuk u shkallëzua: {count} imazhe janë tashmë {size} ose më të vogla",
+  "scaleSkippedSome": "{count} tashmë {size} ose më të vogla, u lanë siç ishin"
 }

@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "'번역' 모드로 고글을 쓰고, 사용하는 언어에서 잘못된 단어를 클릭한 뒤 올바른 단어를 알려 주세요. 제출하면 미리 채워진 GitHub 이슈가 열립니다.",
   "installAll": "HAX 설치: HAX를 얻는 모든 방법",
   "installAllAbout": "브라우저, HAX CLI, Node.js, PHP, 데스크톱 앱 또는 에이전트용 프롬프트.",
-  "networkBar": "HAX 네트워크 바"
+  "networkBar": "HAX 네트워크 바",
+  "gogglesSuggestTemplate": "커뮤니티: 템플릿 제안",
+  "gogglesSuggestTemplateAbout": "깃발 고글을 쓰고 재사용하려는 부분을 클릭한 뒤 용도를 적어 주세요. 제출하면 HTML과 스크린샷이 담긴 GitHub 이슈가 열려, 누구나 삽입할 수 있는 템플릿이 될 수 있습니다."
 }

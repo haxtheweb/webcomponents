@@ -1,5 +1,6 @@
 {
   "heading": "Сэрвісы, якія можа выкарыстоўваць гэты сайт",
+  "headingBrowser": "Сэрвісы, якія HAX можа выкарыстоўваць у гэтым браўзеры",
   "allowPrefix": "Дазволіць",
   "stateAllow": "Дазволена",
   "stateDeny": "Не дазволена",
@@ -7,6 +8,7 @@
   "withdrawAll": "Адклікаць усе выбары",
   "changedAllow": "Захавана: {service} дазволены.",
   "changedDeny": "Захавана: {service} не дазволены.",
+  "changedAsk": "Захавана: {service} спачатку спытае.",
   "withdrawn": "Усе выбары адкліканы. Кожны сэрвіс спытае зноў.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

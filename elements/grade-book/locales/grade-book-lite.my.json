@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "မှန်ကန်သော JSON ကို ဤနေရာတွင် ကူးထည့်ပါ",
   "loadingFilePleaseWait": "ဖိုင်ကို ဖွင့်နေသည်၊ ခေတ္တစောင့်ပါ...",
   "fileSystem": "ဖိုင်စနစ်",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "URL endpoint (JSON)",
   "jsonDataBlob": "JSON ဒေတာ blob",
   "additionalCriteriaFeedback": "နောက်ထပ် {criteria} တုံ့ပြန်ချက်",
@@ -64,5 +64,9 @@
   "rosterCaption": "ကျောင်းသားများ- {students} · အလုပ်များ- {assignments}",
   "gridInstructions": "မြှားခလုတ်များဖြင့် အဆင့်များအကြား ရွှေ့ပြီး Enter ဖြင့် အဆင့်သတ်မှတ်ခြင်းကို ဖွင့်ပါ",
   "totalScore": "စုစုပေါင်းရမှတ်",
-  "lockTotalScore": "စုစုပေါင်းရမှတ်ကို လော့ခ်ချပါ"
+  "lockTotalScore": "စုစုပေါင်းရမှတ်ကို လော့ခ်ချပါ",
+  "tagPicked": "{tag} ကို ရွေးပြီးပါပြီ။ ထည့်ရန် အမှတ်ပေးဇယားကွက်တစ်ကွက်ကို ရွေးပါ သို့မဟုတ် ၎င်း၏အကွက်တွင် Enter နှိပ်ပါ။",
+  "tagPlaced": "{tag} ကို {cell} တွင် ထည့်ပြီးပါပြီ။",
+  "tagUnpicked": "{tag} ကို ချထားလိုက်ပါပြီ။",
+  "tagsHelp": "တက်ဂ်ကို အမှတ်ပေးဇယားကွက်ပေါ်သို့ ဆွဲတင်ပါ သို့မဟုတ် တက်ဂ်ကိုရွေးပြီးမှ အကွက်ကို ရွေးပါ။"
 }

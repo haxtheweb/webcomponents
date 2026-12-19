@@ -34,5 +34,6 @@
   "complete": "E përfunduar",
   "editorTools": "Mjetet e redaktorit",
   "showTracked": "Shfaq çfarë gjurmohet",
-  "showTrackedDetail": "Sinjalizon çdo bllok në faqe: çfarë llogaritet për progresin, çfarë dërgon të dhëna dhe çfarë nuk e ka deklaruar askush. Këtë e shohin vetëm ata që mund ta redaktojnë këtë sajt."
+  "showTrackedDetail": "Sinjalizon çdo bllok në faqe: çfarë llogaritet për progresin, çfarë dërgon të dhëna dhe çfarë nuk e ka deklaruar askush. Këtë e shohin vetëm ata që mund ta redaktojnë këtë sajt.",
+  "savedOnThisDeviceOnly": "Ruajtur vetëm në këtë pajisje. Askush tjetër nuk mund ta shohë, përveç nëse ky sajt e dërgon në një depo të regjistrave të të nxënit."
 }

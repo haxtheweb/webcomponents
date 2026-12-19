@@ -55,6 +55,8 @@
   "actions": "Tindakan",
   "viewRevisions": "Lihat semakan",
   "viewPageRevisions": "Lihat semakan halaman",
+  "pageHistory": "Sejarah halaman",
+  "pageHistoryOf": "Sejarah halaman: {title}",
   "contentPagination": "Penomboran kandungan",
   "replaceSummary": "Mengemas kini {pageCount} {pageUnit} dengan {replacementCount} {replacementUnit}.",
   "pageUnit": "halaman",
@@ -151,5 +153,7 @@
   "unpublish": "Nyahterbit",
   "unpublishedPages": "{count} halaman dinyahterbitkan.",
   "unpublishing": "Menyahterbitkan {done} daripada {count}…",
-  "viewRevisionsOf": "Lihat semakan {title}"
+  "viewRevisionsOf": "Lihat semakan {title}",
+  "deleteOneToTrash": "“{title}” dipindahkan ke Tong Sampah. Anda boleh memulihkannya dari Tetapan Laman, Kandungan, Tong Sampah selama 30 hari.",
+  "deleteManyToTrash": "{count} halaman yang dipilih dipindahkan ke Tong Sampah. Anda boleh memulihkannya dari Tetapan Laman, Kandungan, Tong Sampah selama 30 hari."
 }

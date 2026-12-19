@@ -60,5 +60,6 @@
   "changed": "oñemoambue",
   "featureOff": "{label} oñembogue",
   "featureOn": "{label} oñemyandy",
-  "featuresOnCount": "{on} {total} apytégui oñemyandy"
+  "featuresOnCount": "{on} {total} apytégui oñemyandy",
+  "cancel": "Ejoko"
 }

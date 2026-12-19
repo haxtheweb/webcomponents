@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Otključaj skrivene značajke",
   "showTerribleThemes": "Prikaži užasne teme",
   "showHiddenTemplates": "Prikaži skrivene predloške",
+  "cheatCodes": "Šifre za varanje (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Otključajte zabavne dodatke. Ili bilo gdje upišite gore gore dolje dolje lijevo desno lijevo desno B A, čak i dok je pretraživanje otvoreno.",
+  "cheatCodesUnlocked": "🎮 Šifre za varanje otključane! Potražite nove programe u pretraživanju i naredbama.",
+  "failedToUnlockCheatCodes": "🎮 Otključavanje šifri za varanje nije uspjelo",
   "goToSite": "Idi na stranicu",
   "systemSettings": "Postavke sustava",
   "gettingStartedTour": "Uvodni obilazak",
@@ -174,5 +178,15 @@
   "you": "Vi",
   "yours": "Vaša organizacija",
   "pluginsPanel": "Dodaci",
-  "suppliersPanel": "Dobavljači"
+  "suppliersPanel": "Dobavljači",
+  "gogglesSuggestTemplate": "Zajednica: predložite predložak",
+  "gogglesSuggestTemplateAbout": "Stavite naočale s opcijom Označi, kliknite dio koji želite ponovno upotrijebiti i recite čemu služi. Slanje otvara GitHub issue s njegovim HTML-om i snimkom zaslona kako bi mogao postati predložak koji svatko može umetnuti.",
+  "activeTheme": "Aktivna",
+  "selectedTheme": "Odabrana",
+  "activeAndSelected": "Trenutačno aktivna i odabrana",
+  "activeNow": "Trenutačno aktivna",
+  "selectedOnSave": "Odabrana, primjenjuje se pri spremanju",
+  "nothingAtAddressBefore": "Ne postoji web-mjesto ni stranica na adresi",
+  "nothingAtAddressAfter": ". Možda je pogrešno upisana ili je web-mjesto arhivirano. Vaša web-mjesta nalaze se u nastavku.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

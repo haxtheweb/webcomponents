@@ -213,5 +213,8 @@
   "downloadReplay": "Descarcă reluarea",
   "swappedCount": "Fișiere private înlocuite cu substituenți: {count}",
   "pathLabel": "Cale",
-  "githubAccount": "Rapoartele ajung pe GitHub; ai nevoie de un cont GitHub."
+  "githubAccount": "Rapoartele ajung pe GitHub; ai nevoie de un cont GitHub.",
+  "suggestTemplate": "Faceți-l șablon",
+  "whatTemplateFor": "La ce servește și când l-ar folosi cineva?",
+  "templateMarkupNote": "Issue-ul conține HTML-ul acestei bucăți, ca să devină un șablon pe care oricine îl poate insera. Omiteți orice este privat."
 }

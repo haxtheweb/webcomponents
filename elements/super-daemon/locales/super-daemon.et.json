@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} tulemust {total}-st",
   "runResult": "Käivita tulemus",
   "sayPickResult": "teine",
-  "voiceNeedsConsent": "See brauser ei suuda kõnet sinu seadmes ära tunda."
+  "voiceNeedsConsent": "See brauser ei suuda kõnet sinu seadmes ära tunda.",
+  "pathSite": "Sait",
+  "pathEditor": "Redaktor",
+  "pathSettings": "Seaded",
+  "pathYou": "Sina",
+  "pathGettingStarted": "Alustamine"
 }

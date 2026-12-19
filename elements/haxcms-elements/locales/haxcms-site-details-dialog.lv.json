@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Atspējojiet šo, ja lietotājiem vienmēr nekavējoties jāredz jaunākā servera izvade.",
   "forceBrowserUpgrade": "Piespiedu pārlūka jaunināšana",
   "forceBrowserUpgradeDescription": "Pieprasīt pastāvīgi atjauninātus pārlūkus pirms vietnes ielādes.",
+  "pageCache": "Lapu kešatmiņa apmeklētājiem",
+  "pageCacheDescription": "Apmeklētājiem pasniegt lapas no katras lapas saglabātās kopijas. Izslēdziet vietnei, kuras lapām jābūt svaigi renderētām katrā apmeklējumā.",
   "unableToLoadSiteDetails": "Nevar ielādēt vietnes detaļas.",
   "noSiteDetails": "Nav pieejamu vietnes detaļu.",
   "save": "Saglabāt",

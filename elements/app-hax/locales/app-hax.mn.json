@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Нуугдсан боломжуудыг нээх",
   "showTerribleThemes": "Аймаар загваруудыг харуулах",
   "showHiddenTemplates": "Нуугдсан бэлдэцүүдийг харуулах",
+  "cheatCodes": "Нууц код (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Хөгжилтэй нэмэлтүүдийг нээх. Эсвэл хайлт нээлттэй байсан ч хаана ч хамаагүй дээш дээш доош доош зүүн баруун зүүн баруун B A гэж бичнэ үү.",
+  "cheatCodesUnlocked": "🎮 Нууц кодууд нээгдлээ! Шинэ програмуудыг хайлт ба тушаалуудаас шалгаарай.",
+  "failedToUnlockCheatCodes": "🎮 Нууц кодуудыг нээж чадсангүй",
   "goToSite": "Сайт руу очих",
   "systemSettings": "Системийн тохиргоо",
   "gettingStartedTour": "Танилцуулах аялал",
@@ -174,5 +178,15 @@
   "you": "Та",
   "yours": "Таны байгууллага",
   "pluginsPanel": "Залгаасууд",
-  "suppliersPanel": "Нийлүүлэгчид"
+  "suppliersPanel": "Нийлүүлэгчид",
+  "gogglesSuggestTemplate": "Нийгэмлэг: Загвар санал болгох",
+  "gogglesSuggestTemplateAbout": "Flag-тай нүдний шилээ зүүгээд, дахин ашиглахыг хүссэн хэсгээ дарж, юунд зориулсныг бичнэ үү. Илгээх нь HTML болон дэлгэцийн зурагтай нь GitHub issue нээдэг тул хэн ч оруулж болох загвар болж чадна.",
+  "activeTheme": "Идэвхтэй",
+  "selectedTheme": "Сонгосон",
+  "activeAndSelected": "Одоо идэвхтэй бөгөөд сонгосон",
+  "activeNow": "Одоо идэвхтэй",
+  "selectedOnSave": "Сонгосон, хадгалахад хэрэгжинэ",
+  "nothingAtAddressBefore": "Энд сайт эсвэл хуудас алга:",
+  "nothingAtAddressAfter": ". Буруу бичигдсэн эсвэл сайт архивлагдсан байж магадгүй. Таны сайтууд доор байна.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

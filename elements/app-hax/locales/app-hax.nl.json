@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Verborgen functies ontgrendelen",
   "showTerribleThemes": "Vreselijke thema's tonen",
   "showHiddenTemplates": "Verborgen sjablonen tonen",
+  "cheatCodes": "Cheatcodes (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Ontgrendel gekke extra's. Of typ ergens omhoog omhoog omlaag omlaag links rechts links rechts B A, zelfs met zoeken open.",
+  "cheatCodesUnlocked": "🎮 Cheatcodes ontgrendeld! Kijk bij zoeken en opdrachten voor nieuwe programma's.",
+  "failedToUnlockCheatCodes": "🎮 Cheatcodes ontgrendelen mislukt",
   "goToSite": "Ga naar site",
   "systemSettings": "Systeeminstellingen",
   "gettingStartedTour": "Rondleiding om te beginnen",
@@ -174,5 +178,15 @@
   "you": "Jij",
   "yours": "Jouw organisatie",
   "pluginsPanel": "Plug-ins",
-  "suppliersPanel": "Leveranciers"
+  "suppliersPanel": "Leveranciers",
+  "gogglesSuggestTemplate": "Community: stel een sjabloon voor",
+  "gogglesSuggestTemplateAbout": "Zet de bril op met Markeren, klik op het onderdeel dat je wilt hergebruiken en zeg waarvoor het is. Verzenden opent een GitHub-issue met de HTML en een schermafbeelding, zodat het een sjabloon kan worden dat iedereen kan invoegen.",
+  "activeTheme": "Actief",
+  "selectedTheme": "Geselecteerd",
+  "activeAndSelected": "Nu actief en geselecteerd",
+  "activeNow": "Nu actief",
+  "selectedOnSave": "Geselecteerd, wordt toegepast bij opslaan",
+  "nothingAtAddressBefore": "Er is geen site of pagina op",
+  "nothingAtAddressAfter": ". Misschien is het verkeerd getypt, of is de site gearchiveerd. Je sites staan hieronder.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

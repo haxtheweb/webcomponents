@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "છુપાયેલી સુવિધાઓ અનલૉક કરો",
   "showTerribleThemes": "ભયંકર થીમ્સ બતાવો",
   "showHiddenTemplates": "છુપાયેલા ટેમ્પલેટ્સ બતાવો",
+  "cheatCodes": "ચીટ કોડ (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "મજેદાર વધારાની સુવિધાઓ અનલૉક કરો. અથવા ક્યાંય પણ, શોધ ખુલ્લી હોય ત્યારે પણ, ઉપર ઉપર નીચે નીચે ડાબે જમણે ડાબે જમણે B A ટાઇપ કરો.",
+  "cheatCodesUnlocked": "🎮 ચીટ કોડ અનલૉક થયા! નવા પ્રોગ્રામ માટે શોધ અને આદેશો તપાસો.",
+  "failedToUnlockCheatCodes": "🎮 ચીટ કોડ અનલૉક કરવામાં નિષ્ફળ",
   "goToSite": "સાઇટ પર જાઓ",
   "systemSettings": "સિસ્ટમ સેટિંગ્સ",
   "gettingStartedTour": "શરૂઆતની ટૂર",
@@ -174,5 +178,15 @@
   "you": "તમે",
   "yours": "તમારી સંસ્થા",
   "pluginsPanel": "પ્લગઇન્સ",
-  "suppliersPanel": "સપ્લાયર્સ"
+  "suppliersPanel": "સપ્લાયર્સ",
+  "gogglesSuggestTemplate": "સમુદાય: ટેમ્પ્લેટ સૂચવો",
+  "gogglesSuggestTemplateAbout": "ફ્લેગ સાથે ગોગલ્સ પહેરો, જે ભાગ ફરી વાપરવો હોય તેના પર ક્લિક કરો અને કહો કે તે શેના માટે છે. સબમિટ કરવાથી તેના HTML અને સ્ક્રીનશૉટ સાથે GitHub issue ખુલે છે, જેથી તે કોઈપણ દાખલ કરી શકે તેવું ટેમ્પ્લેટ બની શકે.",
+  "activeTheme": "સક્રિય",
+  "selectedTheme": "પસંદ કરેલ",
+  "activeAndSelected": "હમણાં સક્રિય અને પસંદ કરેલ",
+  "activeNow": "હમણાં સક્રિય",
+  "selectedOnSave": "પસંદ કરેલ, સાચવો ત્યારે લાગુ થશે",
+  "nothingAtAddressBefore": "અહીં કોઈ સાઇટ કે પેજ નથી:",
+  "nothingAtAddressAfter": ". કદાચ ખોટું ટાઇપ થયું છે, અથવા સાઇટ આર્કાઇવ થઈ હોઈ શકે. તમારી સાઇટો નીચે છે.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

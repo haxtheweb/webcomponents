@@ -100,5 +100,6 @@
   "problemsCaption": "Dolenni allanol sydd angen sylw",
   "result": "Canlyniad",
   "noProblems": "Atebodd pob dolen allanol a wiriwyd.",
-  "noOutsideToCheck": "Dim dolenni allanol i'w gwirio."
+  "noOutsideToCheck": "Dim dolenni allanol i'w gwirio.",
+  "linkFindingsHint": "O'r dolenni ar bob tudalen a chyfeiriadau tudalennau'r wefan"
 }

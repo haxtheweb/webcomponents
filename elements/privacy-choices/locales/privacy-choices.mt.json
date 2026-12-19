@@ -1,5 +1,6 @@
 {
   "heading": "Servizzi li dan is-sit jista' juża",
+  "headingBrowser": "Servizzi li HAX jista' juża f'dan il-browser",
   "allowPrefix": "Ippermetti",
   "stateAllow": "Permess",
   "stateDeny": "Mhux permess",
@@ -7,6 +8,7 @@
   "withdrawAll": "Irtira l-għażliet kollha",
   "changedAllow": "Issejvjat: {service} huwa permess.",
   "changedDeny": "Issejvjat: {service} mhuwiex permess.",
+  "changedAsk": "Issejvjat: {service} se jistaqsi l-ewwel.",
   "withdrawn": "L-għażliet kollha ġew irtirati. Kull servizz se jerġa' jistaqsi.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

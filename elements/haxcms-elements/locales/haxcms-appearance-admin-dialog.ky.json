@@ -27,5 +27,10 @@
   "themePreview": "Теманы алдын ала көрүү",
   "save": "Сактоо",
   "accentNone": "Жок",
-  "changed": "өзгөргөн"
+  "changed": "өзгөргөн",
+  "themeSettings": "{name} жөндөөлөрү",
+  "themeSettingsUnnamed": "Тема жөндөөлөрү",
+  "themeSettingsDescription": "Бул тема сунуштаган параметрлер. Ар бир тема өзүнүкүн сактайт, ошондуктан теманы алмаштырып, кайра кайтканда алар сакталат.",
+  "themeSettingsNotSaved": "Тема жөндөөлөрү сакталган жок: {message}",
+  "paletteColorsDescription": "Бүт тема колдонгон түстөр"
 }

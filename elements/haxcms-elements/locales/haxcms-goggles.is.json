@@ -213,5 +213,8 @@
   "downloadReplay": "Sækja endurspilun",
   "swappedCount": "Einkaskrám skipt út fyrir staðgengla: {count}",
   "pathLabel": "Slóð",
-  "githubAccount": "Skýrslur fara á GitHub; þú þarft GitHub-aðgang."
+  "githubAccount": "Skýrslur fara á GitHub; þú þarft GitHub-aðgang.",
+  "suggestTemplate": "Gera að sniðmáti",
+  "whatTemplateFor": "Til hvers er það, og hvenær myndi einhver nota það?",
+  "templateMarkupNote": "Issue-ið ber HTML þessa hluta, svo hann geti orðið sniðmát sem hver sem er getur sett inn. Slepptu öllu persónulegu."
 }

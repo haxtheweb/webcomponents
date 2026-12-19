@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-Mail des Autors",
   "inPlaceFieldAuthorSocialLink": "Social-Media-Link",
   "inPlaceFieldAuthorSocialLink2": "Zweiter Social-Media-Link",
-  "inPlaceFieldPageTags": "Seiten-Tags"
+  "inPlaceFieldPageTags": "Seiten-Tags",
+  "revisionRestoredLatest": "Wiederhergestellt. Sie ist jetzt die neueste Version; die ersetzte bleibt im Seitenverlauf.",
+  "pageLocked": "Seite gesperrt",
+  "pageUnlocked": "Seite entsperrt",
+  "pagePublished": "Seite veröffentlicht",
+  "pageUnpublished": "Veröffentlichung der Seite aufgehoben",
+  "pageHiddenInMenu": "Seite im Menü ausgeblendet",
+  "pageShownInMenu": "Seite im Menü angezeigt",
+  "pageDetailsSaved": "Seitendetails gespeichert",
+  "siteDetailsSaved": "Website-Details gespeichert",
+  "discardKeptEdits": "Änderungen verwerfen",
+  "keepKeptEdits": "Behalten",
+  "discardKeptEditsTitle": "Ungespeicherte Änderungen verwerfen?",
+  "discardKeptEditsMessage": "Die Änderungen, die dieser Browser für {title} aufbewahrt hat, werden entfernt. Die gespeicherte Seite bleibt unverändert.",
+  "keptEditsDiscarded": "Ungespeicherte Änderungen an {title} verworfen",
+  "pageNotSaved": "Diese Seite wurde nicht gespeichert: Der Server konnte sie nicht speichern. Deine Änderungen bleiben in diesem Browser erhalten.",
+  "pageNotSavedReason": "Diese Seite wurde nicht gespeichert: {reason} Deine Änderungen bleiben in diesem Browser erhalten."
 }

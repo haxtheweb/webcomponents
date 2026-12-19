@@ -17,5 +17,14 @@
   "hiddenForAWeek": "E fshehur për një javë",
   "dismissed": "E hequr",
   "undo": "Zhbëj",
-  "open": "Hap"
+  "open": "Hap",
+  "jobSiteDownload": "Po shkarkohet një sajt",
+  "jobStepCollect": "Po përgatitet sajti",
+  "jobStepZip": "Po ngjeshet sajti",
+  "jobSiteDownloadReady": "{name} është gati",
+  "jobDownloadIt": "Shkarkojeni",
+  "jobSiteDownloadFailed": "Shkarkimi i sajtit u ndal",
+  "jobProgress": "{title}: ecuria",
+  "nothingShownHidden": "Asgjë nuk kërkon vëmendjen tuaj ({count} të fshehura)",
+  "onlyNews": "Asgjë nuk kërkon vëmendjen tuaj. Të reja te Çfarë ka të re: {count}"
 }

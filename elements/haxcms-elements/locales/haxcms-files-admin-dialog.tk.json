@@ -151,5 +151,11 @@
   "sortName": "Ady",
   "sortNewest": "Iň täzesi ilki",
   "sortOldest": "Iň könesi ilki",
-  "uploading": "Ýüklenýär…"
+  "uploading": "Ýüklenýär…",
+  "renameFileTitle": "Faýlyň adyny üýtget",
+  "uploadTypesAccepted": "Bu saýt kabul edýär: {types}.",
+  "uploadTypesSetting": "Kabul edilýän faýl görnüşleri Ulgam sazlamalary, Media, Kabul edilýän faýl formatlary bölüminde bellenýär.",
+  "scaleSkippedOne": "Hiç zat ölçeglenmedi: surat eýýäm {size} ýa-da ondan kiçi",
+  "scaleSkippedMany": "Hiç zat ölçeglenmedi: {count} surat eýýäm {size} ýa-da ondan kiçi",
+  "scaleSkippedSome": "{count} eýýäm {size} ýa-da ondan kiçi, öňküsi ýaly galdyryldy"
 }

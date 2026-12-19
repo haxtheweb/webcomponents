@@ -107,6 +107,8 @@
   "lockedPage": "{title} бикләнде",
   "markedPage": "{title} саклаганда бетереләчәк",
   "markedPages": "{count} бит саклаганда бетереләчәк",
+  "markedPageKeepsSubpage": "Саклаганда {title} бетереләчәк. Аның эчке бите кала һәм бер дәрәҗә өскә күчә",
+  "markedPageKeepsSubpages": "Саклаганда {title} бетереләчәк. Аның {count} эчке бите кала һәм бер дәрәҗә өскә күчә",
   "moveCancelled": "Күчерү туктатылды",
   "movePage": "{title} күчерү",
   "movedDown": "{title} аска күчерелде",

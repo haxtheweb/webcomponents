@@ -17,5 +17,14 @@
   "hiddenForAWeek": "An ɓoye na mako ɗaya",
   "dismissed": "An watsar",
   "undo": "Mayar",
-  "open": "Buɗe"
+  "open": "Buɗe",
+  "jobSiteDownload": "Ana zazzage shafin yanar gizo",
+  "jobStepCollect": "Ana shirya shafin yanar gizo",
+  "jobStepZip": "Ana matse shafin yanar gizo zuwa zip",
+  "jobSiteDownloadReady": "{name} ya shirya",
+  "jobDownloadIt": "Zazzage shi",
+  "jobSiteDownloadFailed": "Zazzage shafin yanar gizo ya tsaya",
+  "jobProgress": "{title}: ci gaba",
+  "nothingShownHidden": "Babu abin da ke buƙatar hankalinka (an ɓoye {count})",
+  "onlyNews": "Babu abin da ke buƙatar hankalinka. Sababbi a Abin da ke sabo: {count}"
 }

@@ -60,5 +60,6 @@
   "changed": "mainīts",
   "featureOff": "{label} izslēgts",
   "featureOn": "{label} ieslēgts",
-  "featuresOnCount": "Ieslēgti {on} no {total}"
+  "featuresOnCount": "Ieslēgti {on} no {total}",
+  "cancel": "Atcelt"
 }

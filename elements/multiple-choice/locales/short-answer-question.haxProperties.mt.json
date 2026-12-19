@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Ibda mitwi",
         "description": "Meta jista' jintwi, ibda bħala ringiela magħluqa li turi biss il-mistoqsija u l-istatus tagħha."
+      },
+      {
+        "property": "collapsed",
+        "title": "Ibda magħluq",
+        "description": "Meta jista' jingħalaq, ibda bħala ringiela magħluqa li turi biss il-mistoqsija u l-istatus tagħha."
       }
     ]
   }

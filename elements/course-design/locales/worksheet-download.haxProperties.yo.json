@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Ìjápọ̀",
         "description": "Ìjápọ̀ fún ìgbàsílẹ̀."
+      },
+      {
+        "property": "label",
+        "title": "Àmì-orúkọ",
+        "description": "Ohun tí fáìlì yìí jẹ́ fún àwọn òǹkàwé, tí a fi hàn lókè àkọlé (Kíkà, Ètò-ẹ̀kọ́, Ìwé-ìpínfúnni). Fi sílẹ̀ ní òfìfo láti fi Ìwé-iṣẹ́ hàn."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Ìwọ̀n fáìlì",
+        "description": "Ìwọ̀n fáìlì náà ní báìtì, tí a fi hàn lẹ́yìn irú rẹ̀."
       }
     ]
   }

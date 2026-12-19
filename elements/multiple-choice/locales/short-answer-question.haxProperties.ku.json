@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Civandî dest pê bike",
         "description": "Dema ku civandinê be, wekî rêzeyeke girtî dest pê dike ku tenê pirs û rewşa wê nîşan dide."
+      },
+      {
+        "property": "collapsed",
+        "title": "Girtî dest pê bike",
+        "description": "Dema ku dikare bê girtin, wek rêzeke girtî dest pê bike ku tenê pirs û rewşa wê nîşan dide."
       }
     ]
   }

@@ -16,5 +16,8 @@
   "minutesAgo": "minti {n} da suka wuce",
   "scanFailed": "Dubawar ba ta ƙare ba.",
   "tryAgain": "Sake gwadawa",
-  "noScreen": "Wannan allon ba ya samuwa tukuna."
+  "noScreen": "Wannan allon ba ya samuwa tukuna.",
+  "scannedKept": "An bincika shafuka {pages} a burauzarka {when}. Ba a ajiye wannan rahoto ba; katin shafinka yana riƙe binciken shafinsa.",
+  "scannedOneKept": "An bincika shafi 1 a burauzarka {when}. Ba a ajiye wannan rahoto ba; katin shafinka yana riƙe binciken shafinsa.",
+  "pageCheckTotals": "Binciken waɗannan shafuka, wanda katin shafinka ke ƙirgawa: {fix} don gyarawa, {check} don dubawa"
 }

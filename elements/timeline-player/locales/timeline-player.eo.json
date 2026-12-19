@@ -13,5 +13,7 @@
   "detail": "Templiniaj detaloj",
   "eventOf": "Evento {n} el {total}",
   "noEvents": "Aldonu liston de eventoj, ĉiu kun dato en elemento time kaj titolo.",
-  "bce": "a.K."
+  "bce": "a.K.",
+  "enlargeImage": "Pligrandigi bildon",
+  "close": "Fermi"
 }

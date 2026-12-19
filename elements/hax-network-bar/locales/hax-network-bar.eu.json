@@ -6,7 +6,7 @@
   "tryAbout": "Erabili HAX orain bertan arakatzailearen fitxa honetan. Ez dago ezer instalatu beharrik.",
   "learn": "Ikasi",
   "learnAbout": "HAX fluxu bat aldi berean irakasten duten tutorialak.",
-  "lab": "Lab",
+  "lab": "Laborategia",
   "labAbout": "HAX Lab: ikasleek eta garatzaile hasiberriek HAX lan erreala argitaratuz ikasten duten lekua.",
   "elements": "Web osagaiak",
   "elementsAbout": "HAX elementu guztiak, zuzeneko demoekin eta gidekin.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Jantzi betaurrekoak Itzuli moduan, egin klik zure hizkuntzan oker dauden hitzetan eta eman zuzenak. Bidali sakatzean GitHub issue bat irekiko da, dagoeneko beteta.",
   "installAll": "Instalatu HAX: hura lortzeko modu guztiak",
   "installAllAbout": "Arakatzailea, HAX CLI, Node.js, PHP, mahaigaineko aplikazioa edo zure agentearentzako gonbit bat.",
-  "networkBar": "HAX sarearen barra"
+  "networkBar": "HAX sarearen barra",
+  "gogglesSuggestTemplate": "Komunitatea: proposatu txantiloi bat",
+  "gogglesSuggestTemplateAbout": "Jarri betaurrekoak Markatu lentearekin, egin klik berrerabili nahi duzun zatian eta esan zertarako den. Bidaltzean GitHub issue bat irekitzen da haren HTMLarekin eta pantaila-argazki batekin, edonork txerta dezakeen txantiloi bihur dadin."
 }

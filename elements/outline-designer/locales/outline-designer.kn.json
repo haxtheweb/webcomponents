@@ -107,6 +107,8 @@
   "lockedPage": "{title} ಲಾಕ್ ಮಾಡಲಾಗಿದೆ",
   "markedPage": "ಉಳಿಸಿದಾಗ {title} ಅಳಿಸಲಾಗುತ್ತದೆ",
   "markedPages": "ಉಳಿಸಿದಾಗ {count} ಪುಟಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ",
+  "markedPageKeepsSubpage": "ಉಳಿಸಿದಾಗ {title} ಅಳಿಸಲಾಗುತ್ತದೆ. ಅದರ ಉಪಪುಟ ಉಳಿಯುತ್ತದೆ ಮತ್ತು ಒಂದು ಹಂತ ಮೇಲೆ ಸರಿಯುತ್ತದೆ",
+  "markedPageKeepsSubpages": "ಉಳಿಸಿದಾಗ {title} ಅಳಿಸಲಾಗುತ್ತದೆ. ಅದರ {count} ಉಪಪುಟಗಳು ಉಳಿಯುತ್ತವೆ ಮತ್ತು ಒಂದು ಹಂತ ಮೇಲೆ ಸರಿಯುತ್ತವೆ",
   "moveCancelled": "ಸರಿಸುವಿಕೆ ರದ್ದಾಗಿದೆ",
   "movePage": "{title} ಸರಿಸಿ",
   "movedDown": "{title} ಕೆಳಗೆ ಸರಿಸಲಾಗಿದೆ",

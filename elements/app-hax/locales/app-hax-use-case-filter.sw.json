@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Ingiza maudhui kutoka tovuti iliyopo ya HAXcms",
   "haxcmsImportTooltip": "Uingizaji wa HAXcms",
   "haxcmsImportPrompt": "URL ya tovuti ya HAXcms",
+  "haxcmsZipImportTitle": "Tovuti ya HAXcms",
+  "haxcmsZipImportDescription": "Leta tovuti iliyopakuliwa kutoka HAX (.zip yenye site.json) kwenye tovuti mpya ya HAX, pamoja na mandhari, faili na mipangilio yake",
+  "haxcmsZipImportTooltip": "Kuleta zip ya tovuti ya HAXcms",
+  "siteZipImportOff": "Seva hii haipokei zip za tovuti. Mwendeshaji wake anaweza kuwasha uletaji wa zip za tovuti.",
   "notionImportDescription": "Ingiza hazina ya git iliyohamishwa kutoka Notion",
   "notionImportTooltip": "Uingizaji wa Notion",
   "notionImportPrompt": "URL ya hazina ya git ya Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Majadiliano",
   "importKindQuiz": "Maswali mafupi",
   "importKindLink": "Viungo",
-  "importKindFiles": "Faili"
+  "importKindFiles": "Faili",
+  "clearSearch": "Futa utafutaji",
+  "showAllKits": "Onyesha Kit zote",
+  "archivedSitesHeading": "Tovuti zilizohifadhiwa kwenye kumbukumbu",
+  "homePageTitle": "Nyumbani",
+  "homePageContent": "Hariri ukurasa huu ili kuanza tovuti yako ya HAX!",
+  "blankSiteDescriptionTheme": "Mandhari ya Clean One na ukurasa mmoja tupu wa Nyumbani"
 }

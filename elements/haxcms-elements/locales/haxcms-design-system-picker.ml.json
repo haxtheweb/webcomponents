@@ -1,0 +1,11 @@
+{
+  "designSystem": "ഡിസൈൻ സിസ്റ്റം",
+  "defaultChoice": "{name} (ഡിഫോൾട്ട്)",
+  "themeDefaultChoice": "{name} (തീം ഡിഫോൾട്ട്)",
+  "by": "{maker}",
+  "official": "ഔദ്യോഗിക സിസ്റ്റം",
+  "haxOriginal": "HAX നിർമ്മിച്ചത്",
+  "haxHomage": "HAX ആദരം",
+  "seenIn": "{places}-ൽ കാണാം",
+  "site": "{name} സൈറ്റ്"
+}

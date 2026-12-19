@@ -213,5 +213,8 @@
   "downloadReplay": "Laai herspeling af",
   "swappedCount": "Privaat lêers met plekhouers vervang: {count}",
   "pathLabel": "Pad",
-  "githubAccount": "Verslae gaan na GitHub; jy het 'n GitHub-rekening nodig."
+  "githubAccount": "Verslae gaan na GitHub; jy het 'n GitHub-rekening nodig.",
+  "suggestTemplate": "Maak dit 'n sjabloon",
+  "whatTemplateFor": "Waarvoor is dit, en wanneer sou iemand dit gebruik?",
+  "templateMarkupNote": "Die kwessie dra hierdie stuk se HTML, sodat dit 'n sjabloon kan word wat enigiemand kan invoeg. Laat enigiets privaat uit."
 }

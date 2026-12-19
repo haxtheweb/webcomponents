@@ -107,6 +107,8 @@
   "lockedPage": "{title} læst",
   "markedPage": "{title} verður eytt við vistun",
   "markedPages": "{count} síðum verður eytt við vistun",
+  "markedPageKeepsSubpage": "{title} verður eytt við vistun. Undirsíða hennar verður eftir og færist upp um stig",
+  "markedPageKeepsSubpages": "{title} verður eytt við vistun. {count} undirsíður hennar verða eftir og færast upp um stig",
   "moveCancelled": "Hætt við flutning",
   "movePage": "Færa {title}",
   "movedDown": "{title} færð niður",

@@ -9,5 +9,10 @@
   "loadingAddingUser": "Хэрэглэгч нэмж байна...",
   "grantAccessTo": "Эрх олгох:",
   "networkErrorTryAgain": "Сүлжээний алдаа гарлаа. Дахин оролдоно уу.",
-  "characterWillAppear": "Хэрэглэгчийн нэр оруулахад дүр гарч ирнэ"
+  "characterWillAppear": "Хэрэглэгчийн нэр оруулахад дүр гарч ирнэ",
+  "enterAUsername": "Нэмэх хүний хэрэглэгчийн нэрийг оруулна уу.",
+  "whoHasAccess": "Хандах эрхтэй хүмүүс",
+  "siteOwner": "{name} (эзэмшигч)",
+  "onlyOwnerHasAccess": "Одоогоор зөвхөн эзэмшигч хандах эрхтэй.",
+  "loadingWhoHasAccess": "Хандах эрхтэй хүмүүсийг ачаалж байна..."
 }

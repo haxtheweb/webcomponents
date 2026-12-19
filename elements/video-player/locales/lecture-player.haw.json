@@ -1,5 +1,10 @@
 {
   "missingTitle": "Nalo ke poʻo inoa",
   "closeLecturePlayer": "Pani i ka mea hoʻokani haʻiʻōlelo",
-  "openLecturePlayer": "Wehe i ka mea hoʻokani haʻiʻōlelo"
+  "openLecturePlayer": "Wehe i ka mea hoʻokani haʻiʻōlelo",
+  "smallVideoSize": "Nui wikiō liʻiliʻi",
+  "normalVideoSize": "Nui wikiō maʻamau",
+  "largeVideoSize": "Nui wikiō nui",
+  "previousSlide": "Paheʻe ma mua",
+  "nextSlide": "Paheʻe aʻe"
 }

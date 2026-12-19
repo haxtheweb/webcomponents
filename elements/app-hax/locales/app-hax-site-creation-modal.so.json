@@ -35,6 +35,8 @@
   "morePages": "+{count} kale",
   "onePageHome": "Hal bog Hoyga oo bannaan, diyaar u ah nuxurkaaga",
   "pagesCount": "{count} bog",
+  "blocksCount": "{count} baloog",
+  "blockCount": "1 baloog",
   "pagesLabel": "Bogagga bilowga",
   "palettes": "{count} baalal midab",
   "previewTheme": "Horudhac naqshaddan",

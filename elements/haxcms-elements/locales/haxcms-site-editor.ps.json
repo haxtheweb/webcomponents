@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "د لیکوال برېښنالیک",
   "inPlaceFieldAuthorSocialLink": "ټولنیز لینک",
   "inPlaceFieldAuthorSocialLink2": "دویم ټولنیز لینک",
-  "inPlaceFieldPageTags": "د پاڼې ټګونه"
+  "inPlaceFieldPageTags": "د پاڼې ټګونه",
+  "revisionRestoredLatest": "بېرته راوګرځول شو. اوس وروستۍ نسخه ده؛ هغه چې ځای یې ونیو د پاڼې په تاریخچه کې پاتې کېږي.",
+  "pageLocked": "پاڼه قلف شوه",
+  "pageUnlocked": "پاڼه خلاصه شوه",
+  "pagePublished": "پاڼه خپره شوه",
+  "pageUnpublished": "د پاڼې خپرېدل بند شول",
+  "pageHiddenInMenu": "پاڼه له مینو پټه شوه",
+  "pageShownInMenu": "پاڼه په مینو کې ښودل کېږي",
+  "pageDetailsSaved": "د پاڼې جزیات خوندي شول",
+  "siteDetailsSaved": "د سایټ جزیات خوندي شول",
+  "discardKeptEdits": "سمونونه پرېږدئ",
+  "keepKeptEdits": "وې ساتئ",
+  "discardKeptEditsTitle": "ناخوندي سمونونه پرېږدئ؟",
+  "discardKeptEditsMessage": "هغه سمونونه چې دې براوزر د {title} لپاره ساتلي وو لرې کېږي. خوندي شوې پاڼه هماغسې پاتې کېږي.",
+  "keptEditsDiscarded": "د {title} ناخوندي سمونونه پرېښودل شول",
+  "pageNotSaved": "دا پاڼه خوندي نه شوه: سرور ونه شو کولای خوندي یې کړي. ستاسو سمونونه په دې براوزر کې ساتل شوي.",
+  "pageNotSavedReason": "دا پاڼه خوندي نه شوه: {reason} ستاسو سمونونه په دې براوزر کې ساتل شوي."
 }

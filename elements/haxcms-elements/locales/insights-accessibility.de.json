@@ -102,5 +102,10 @@
   "saveDescriptions": "Beschreibungen speichern",
   "noDescriptions": "Keine animierten GIFs oder langen Beschreibungen auf diesen Seiten.",
   "descMissing": "Fehlt",
-  "descSet": "Festgelegt"
+  "descSet": "Festgelegt",
+  "wcag22Title": "WCAG-2.2-AA-Prüfungen",
+  "wcagChecksHint": "Prüfungen der gespeicherten Seiten und Website-Einstellungen",
+  "wcag22Caption": "WCAG-2.2-AA-Erfolgskriterien",
+  "fileMissing": "Datei fehlt",
+  "fileMissingReason": "Die Bilddatei wurde unter dieser Adresse nicht gefunden. Lade sie unter „Dateien“ hoch oder korrigiere die Adresse auf der Seite."
 }

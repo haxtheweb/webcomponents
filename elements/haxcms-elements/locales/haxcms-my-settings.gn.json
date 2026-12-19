@@ -11,5 +11,9 @@
   "withdrawDetail": "Opaite servicio oporandu jey raẽ: video, mapa ha ambue mba'e oñemoingéva oporandu jey ojehupyty mboyve.",
   "withdrawAll": "Embogue opaite jeporavo",
   "privacyWithdrawn": "Jeporavo ñemigua oñemboguéma. Peteĩteĩ servicio oporandu jeýta.",
-  "settingsCleared": "Ñemboheko ñongatupyre oñemopotĩma. HAX oĩ jey oñepyrũháicha ko kundahára-pe."
+  "settingsCleared": "Ñemboheko ñongatupyre oñemopotĩma. HAX oĩ jey oñepyrũháicha ko kundahára-pe.",
+  "discardCharacterTitle": "Remombo nde ta'ãnga'i ñemoambue?",
+  "discardCharacterMessage": "Nde ta'ãnga'i oguereko ñemoambue ndojeñongatúiva. Remboty ramo ko'ág̃a opyta ojeikoháicha.",
+  "discardChanges": "Emombo ñemoambue",
+  "keepEditing": "Embosako'i jey"
 }

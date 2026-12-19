@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Kufihlwe isonto elilodwa",
   "dismissed": "Kuchithiwe",
   "undo": "Hlehlisa",
-  "open": "Vula"
+  "open": "Vula",
+  "jobSiteDownload": "Kulandwa isayithi",
+  "jobStepCollect": "Kulungiswa isayithi",
+  "jobStepZip": "Kucindezelwa isayithi ku-zip",
+  "jobSiteDownloadReady": "{name} isilungile",
+  "jobDownloadIt": "Yilande",
+  "jobSiteDownloadFailed": "Ukulandwa kwesayithi kumile",
+  "jobProgress": "{title}: inqubekela phambili",
+  "nothingShownHidden": "Akukho okudinga ukunaka kwakho ({count} kufihliwe)",
+  "onlyNews": "Akukho okudinga ukunaka kwakho. Okusha kokuthi Yini entsha: {count}"
 }

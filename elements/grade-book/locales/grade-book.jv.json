@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "URL CSV",
   "points": "Poin",
   "criteria": "Kritéria",
   "description": "Katrangan",
@@ -45,7 +45,7 @@
   "interests": "Kasenengan",
   "profileImageFor": "Gambar profil kanggo",
   "fileSystem": "Sistem berkas",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Endpoint URL (JSON)",
   "jsonDataBlob": "Blob data JSON",
   "additionalCriteriaFeedback": "Umpan balik {criteria} tambahan",
@@ -67,5 +67,9 @@
   "rosterCaption": "Siswa: {students} · Tugas: {assignments}",
   "gridInstructions": "Tombol panah pindhah antarane nilai, Enter mbukak penilaian",
   "totalScore": "Skor total",
-  "lockTotalScore": "Kunci skor total"
+  "lockTotalScore": "Kunci skor total",
+  "tagPicked": "{tag} dipilih. Pilih sel rubrik, utawa pencet Enter ing kolomé, kanggo nambahaké.",
+  "tagPlaced": "{tag} ditambahaké menyang {cell}.",
+  "tagUnpicked": "{tag} diselehaké.",
+  "tagsHelp": "Seret tag menyang sel rubrik, utawa pilih tag banjur selé."
 }

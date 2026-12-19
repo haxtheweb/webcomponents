@@ -11,5 +11,9 @@
   "withdrawDetail": "Saben layanan bali takon dhisik: video, peta lan sematan liyane takon maneh sadurunge dimuat.",
   "withdrawAll": "Batalake kabeh pilihan",
   "privacyWithdrawn": "Pilihan privasi wis dibatalake. Saben layanan bakal takon maneh.",
-  "settingsCleared": "Setelan sing disimpen wis dibusak. HAX bali kaya wiwitane ing browser iki."
+  "settingsCleared": "Setelan sing disimpen wis dibusak. HAX bali kaya wiwitane ing browser iki.",
+  "discardCharacterTitle": "Buang owahan karakter sampéyan?",
+  "discardCharacterMessage": "Karakter sampéyan duwé owahan sing durung disimpen. Yèn ditutup saiki, tetep kaya sadurungé.",
+  "discardChanges": "Buang owahan",
+  "keepEditing": "Terusaké ngowahi"
 }

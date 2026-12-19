@@ -1,5 +1,6 @@
 {
   "heading": "ही साइट वापरू शकणाऱ्या सेवा",
+  "headingBrowser": "HAX या ब्राउझरवर वापरू शकेल अशा सेवा",
   "allowPrefix": "अनुमती द्या:",
   "stateAllow": "अनुमती आहे",
   "stateDeny": "अनुमती नाही",
@@ -7,6 +8,7 @@
   "withdrawAll": "सर्व निवडी मागे घ्या",
   "changedAllow": "जतन केले: {service} ला अनुमती आहे.",
   "changedDeny": "जतन केले: {service} ला अनुमती नाही.",
+  "changedAsk": "जतन केले: {service} आधी विचारेल.",
   "withdrawn": "सर्व निवडी मागे घेतल्या. प्रत्येक सेवा पुन्हा विचारेल.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

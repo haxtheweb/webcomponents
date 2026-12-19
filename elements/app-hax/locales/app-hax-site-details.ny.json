@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Mukutsimikiza kuti mukufuna {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName} {operation} kwatheka!",
-  "siteOperationFailed": "{siteName} {operation} kwalephera"
+  "siteOperationFailed": "{siteName} {operation} kwalephera",
+  "downloadPreparing": "Ikukonza {siteName} kuti itsitsidwe"
 }

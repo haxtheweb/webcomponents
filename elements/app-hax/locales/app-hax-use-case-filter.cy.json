@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Mewnforio cynnwys o wefan HAXcms sy'n bodoli",
   "haxcmsImportTooltip": "Mewnforio HAXcms",
   "haxcmsImportPrompt": "URL y wefan HAXcms",
+  "haxcmsZipImportTitle": "Gwefan HAXcms",
+  "haxcmsZipImportDescription": "Mewnforio gwefan a lwythwyd i lawr o HAX (.zip gyda site.json) i wefan HAX newydd, gyda'i thema, ei ffeiliau a'i gosodiadau",
+  "haxcmsZipImportTooltip": "Mewnforio zip gwefan HAXcms",
+  "siteZipImportOff": "Dydy'r gweinydd hwn ddim yn derbyn zips gwefan. Gall ei weithredwr droi mewnforio zip gwefan ymlaen.",
   "notionImportDescription": "Mewnforio ystorfa git a allforiwyd o Notion",
   "notionImportTooltip": "Mewnforio Notion",
   "notionImportPrompt": "URL ystorfa git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Trafodaethau",
   "importKindQuiz": "Cwisiau",
   "importKindLink": "Dolenni",
-  "importKindFiles": "Ffeiliau"
+  "importKindFiles": "Ffeiliau",
+  "clearSearch": "Clirio'r chwilio",
+  "showAllKits": "Dangos pob Kit",
+  "archivedSitesHeading": "Gwefannau wedi'u harchifo",
+  "homePageTitle": "Hafan",
+  "homePageContent": "Golygwch y dudalen hon i ddechrau ar eich gwefan HAX!",
+  "blankSiteDescriptionTheme": "Thema Clean One ac un dudalen Hafan wag"
 }

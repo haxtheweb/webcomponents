@@ -9,5 +9,10 @@
   "loadingAddingUser": "Úsáideoir á chur leis...",
   "grantAccessTo": "Tabhair rochtain do:",
   "networkErrorTryAgain": "Tharla earráid líonra. Bain triail eile as.",
-  "characterWillAppear": "Feicfear an carachtar nuair a chuireann tú ainm úsáideora isteach"
+  "characterWillAppear": "Feicfear an carachtar nuair a chuireann tú ainm úsáideora isteach",
+  "enterAUsername": "Cuir isteach ainm úsáideora an duine le cur leis.",
+  "whoHasAccess": "Cé a bhfuil rochtain aige",
+  "siteOwner": "{name} (úinéir)",
+  "onlyOwnerHasAccess": "Níl rochtain ag aon duine go fóill ach ag an úinéir.",
+  "loadingWhoHasAccess": "Liosta rochtana á lódáil..."
 }

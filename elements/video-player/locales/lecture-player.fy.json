@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titel ûntbrekt",
   "closeLecturePlayer": "Kolleezjespiler slute",
-  "openLecturePlayer": "Kolleezjespiler iepenje"
+  "openLecturePlayer": "Kolleezjespiler iepenje",
+  "smallVideoSize": "Lytse fideogrutte",
+  "normalVideoSize": "Normale fideogrutte",
+  "largeVideoSize": "Grutte fideogrutte",
+  "previousSlide": "Foarige dia",
+  "nextSlide": "Folgjende dia"
 }

@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Import kandungan daripada laman HAXcms sedia ada",
   "haxcmsImportTooltip": "Import HAXcms",
   "haxcmsImportPrompt": "URL untuk laman HAXcms",
+  "haxcmsZipImportTitle": "Laman HAXcms",
+  "haxcmsZipImportDescription": "Import laman yang dimuat turun dari HAX (.zip dengan site.json) ke dalam laman HAX baharu, bersama tema, fail dan tetapannya",
+  "haxcmsZipImportTooltip": "Import zip laman HAXcms",
+  "siteZipImportOff": "Pelayan ini tidak menerima zip laman. Pengendalinya boleh menghidupkan import zip laman.",
   "notionImportDescription": "Import repo git yang dieksport dari Notion",
   "notionImportTooltip": "Import Notion",
   "notionImportPrompt": "URL untuk repo git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Perbincangan",
   "importKindQuiz": "Kuiz",
   "importKindLink": "Pautan",
-  "importKindFiles": "Fail"
+  "importKindFiles": "Fail",
+  "clearSearch": "Kosongkan carian",
+  "showAllKits": "Tunjukkan semua Kit",
+  "archivedSitesHeading": "Laman yang diarkibkan",
+  "homePageTitle": "Utama",
+  "homePageContent": "Sunting halaman ini untuk mula membina laman HAX anda!",
+  "blankSiteDescriptionTheme": "Tema Clean One dan satu halaman Utama kosong"
 }

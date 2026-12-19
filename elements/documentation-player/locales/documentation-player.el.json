@@ -27,7 +27,7 @@
   "description": "Περιγραφή",
   "haxControl": "Στοιχείο ελέγχου HAX",
   "attributes": "Χαρακτηριστικά και ιδιότητες",
-  "slots": "Slots",
+  "slots": "Υποδοχές",
   "events": "Συμβάντα",
   "none": "Κανένα",
   "demoMarkup": "Σήμανση επίδειξης",

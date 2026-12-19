@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Поравнање слике",
         "description": "Хоризонтално поравнање слике",
         "options": {
           "left": "лево",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Вертикално поравнање слике",
         "description": "Вертикално поравнање слике",
         "options": {
           "top": "врх",

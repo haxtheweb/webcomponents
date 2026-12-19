@@ -25,6 +25,7 @@
   "showing": "{total} وچوں {from}–{to}",
   "perPage": "فی صفحہ",
   "selectRow": "قطار {n} چنو",
+  "rowNumber": "قطار {n}",
   "selectAll": "ایس صفحے تے سارے چنو",
   "selectedCount": "{n} چنے",
   "format": "فارمیٹ",

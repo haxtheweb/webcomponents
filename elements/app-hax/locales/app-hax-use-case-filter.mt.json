@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Importa kontenut minn sit HAXcms eżistenti",
   "haxcmsImportTooltip": "Importazzjoni HAXcms",
   "haxcmsImportPrompt": "URL għas-sit HAXcms",
+  "haxcmsZipImportTitle": "Sit HAXcms",
+  "haxcmsZipImportDescription": "Importa sit imniżżel minn HAX (.zip b'site.json) f'sit HAX ġdid, bit-tema, il-fajls u s-settings tiegħu",
+  "haxcmsZipImportTooltip": "Importazzjoni ta' zip ta' sit HAXcms",
+  "siteZipImportOff": "Dan is-server ma jaċċettax zips ta' siti. L-operatur tiegħu jista' jixgħel l-importazzjoni ta' zips ta' siti.",
   "notionImportDescription": "Importa repo git esportat minn Notion",
   "notionImportTooltip": "Importazzjoni Notion",
   "notionImportPrompt": "URL għar-repo git ta' Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Diskussjonijiet",
   "importKindQuiz": "Kwizzijiet",
   "importKindLink": "Ħoloq",
-  "importKindFiles": "Fajls"
+  "importKindFiles": "Fajls",
+  "clearSearch": "Ħassar it-tfittxija",
+  "showAllKits": "Uri l-Kits kollha",
+  "archivedSitesHeading": "Siti arkivjati",
+  "homePageTitle": "Paġna ewlenija",
+  "homePageContent": "Editja din il-paġna biex tibda s-sit HAX tiegħek!",
+  "blankSiteDescriptionTheme": "It-tema Clean One u paġna ewlenija vojta"
 }

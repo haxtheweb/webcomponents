@@ -35,6 +35,8 @@
   "morePages": "+{count} të tjera",
   "onePageHome": "Një faqe Kryesore bosh, gati për përmbajtjen tuaj",
   "pagesCount": "{count} faqe",
+  "blocksCount": "{count} blloqe",
+  "blockCount": "1 bllok",
   "pagesLabel": "Faqet fillestare",
   "palettes": "{count} paleta ngjyrash",
   "previewTheme": "Shiko paraprakisht këtë temë",

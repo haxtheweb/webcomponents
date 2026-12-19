@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titel ontbreekt",
   "closeLecturePlayer": "Collegespeler sluiten",
-  "openLecturePlayer": "Collegespeler openen"
+  "openLecturePlayer": "Collegespeler openen",
+  "smallVideoSize": "Kleine videogrootte",
+  "normalVideoSize": "Normale videogrootte",
+  "largeVideoSize": "Grote videogrootte",
+  "previousSlide": "Vorige dia",
+  "nextSlide": "Volgende dia"
 }

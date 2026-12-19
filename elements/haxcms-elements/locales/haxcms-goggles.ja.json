@@ -213,5 +213,8 @@
   "downloadReplay": "リプレイをダウンロード",
   "swappedCount": "プレースホルダーに置き換えた非公開ファイル: {count}",
   "pathLabel": "パス",
-  "githubAccount": "レポートは GitHub に送られます。GitHub アカウントが必要です。"
+  "githubAccount": "レポートは GitHub に送られます。GitHub アカウントが必要です。",
+  "suggestTemplate": "テンプレートにする",
+  "whatTemplateFor": "何のためのもので、どんなときに使いますか?",
+  "templateMarkupNote": "issue にはこの部分の HTML が含まれるので、誰でも挿入できるテンプレートになれます。個人的な情報は含めないでください。"
 }

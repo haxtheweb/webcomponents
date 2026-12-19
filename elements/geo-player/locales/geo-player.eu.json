@@ -1,0 +1,16 @@
+{
+  "map": "Mapa",
+  "download": "Deskargatu mapa-fitxategia",
+  "downloadEarth": "Deskargatu Google Earth-erako",
+  "noSource": "Ez da mapa-fitxategirik ezarri.",
+  "previewSoon": "Mapa interaktiboa ez dago oraindik erabilgarri hemen. Deskargatu fitxategia mapa-aplikazio batean irekitzeko.",
+  "loading": "Mapa-fitxategia irakurtzen…",
+  "unreadable": "Ezin izan da mapa-fitxategi hau hemen irakurri. Deskargatu mapa-aplikazio batean irekitzeko.",
+  "places": "Mapa honetako lekuak",
+  "noPlaces": "Mapa-fitxategi honek ez du zerrendatzeko lekurik.",
+  "point": "Puntua",
+  "path": "Ibilbidea",
+  "area": "Eremua",
+  "earthOnly": "Fitxategi honek Google Earth-ek bakarrik erakuts dezakeen edukia ere badu, hala nola bisitak, 3D ereduak edo denbora-animazioa. Deskargatu dena ikusteko.",
+  "latLon": "{lat}, {lon}"
+}

@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Desbloquear funciones ocultas",
   "showTerribleThemes": "Mostrar temas terribles",
   "showHiddenTemplates": "Mostrar plantillas ocultas",
+  "cheatCodes": "Trucos (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Desbloquea extras divertidos. O escribe arriba arriba abajo abajo izquierda derecha izquierda derecha B A en cualquier lugar, incluso con la búsqueda abierta.",
+  "cheatCodesUnlocked": "🎮 ¡Trucos desbloqueados! Mira en búsqueda y comandos los nuevos programas.",
+  "failedToUnlockCheatCodes": "🎮 No se pudieron desbloquear los trucos",
   "goToSite": "Ir al sitio",
   "systemSettings": "Configuración del sistema",
   "gettingStartedTour": "Recorrido de introducción",
@@ -174,5 +178,15 @@
   "you": "Tú",
   "yours": "Tu organización",
   "pluginsPanel": "Complementos",
-  "suppliersPanel": "Proveedores"
+  "suppliersPanel": "Proveedores",
+  "gogglesSuggestTemplate": "Comunidad: Sugerir una plantilla",
+  "gogglesSuggestTemplateAbout": "Ponte las gafas con Marcar, haz clic en la pieza que quieras reutilizar y di para qué sirve. Al enviar se abre un issue de GitHub con su HTML y una captura de pantalla, para que pueda convertirse en una plantilla que cualquiera pueda insertar.",
+  "activeTheme": "Activo",
+  "selectedTheme": "Seleccionado",
+  "activeAndSelected": "Activo ahora y seleccionado",
+  "activeNow": "Activo ahora",
+  "selectedOnSave": "Seleccionado, se aplica al guardar",
+  "nothingAtAddressBefore": "No hay ningún sitio ni página en",
+  "nothingAtAddressAfter": ". Puede que esté mal escrito o que el sitio esté archivado. Tus sitios están abajo.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

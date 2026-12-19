@@ -1,0 +1,11 @@
+{
+  "designSystem": "Hönnunarkerfi",
+  "defaultChoice": "{name} (sjálfgefið)",
+  "themeDefaultChoice": "{name} (sjálfgefið í þema)",
+  "by": "{maker}",
+  "official": "Opinbert kerfi",
+  "haxOriginal": "Gert af HAX",
+  "haxHomage": "HAX virðingarvottur",
+  "seenIn": "Sést í {places}",
+  "site": "{name} vefur"
+}

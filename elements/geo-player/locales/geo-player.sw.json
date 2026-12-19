@@ -1,0 +1,16 @@
+{
+  "map": "Ramani",
+  "download": "Pakua faili la ramani",
+  "downloadEarth": "Pakua kwa Google Earth",
+  "noSource": "Hakuna faili la ramani lililowekwa.",
+  "previewSoon": "Ramani shirikishi bado haipatikani hapa. Pakua faili ili kuifungua katika programu ya ramani.",
+  "loading": "Inasoma faili la ramani…",
+  "unreadable": "Faili hili la ramani halikuweza kusomwa hapa. Lipakue ili kulifungua katika programu ya ramani.",
+  "places": "Maeneo kwenye ramani hii",
+  "noPlaces": "Faili hili la ramani halina maeneo ya kuorodhesha.",
+  "point": "Nukta",
+  "path": "Njia",
+  "area": "Eneo",
+  "earthOnly": "Faili hili pia lina maudhui ambayo Google Earth pekee inaweza kuonyesha, kama ziara, miundo ya 3D au uhuishaji wa wakati. Lipakue ili kuona kila kitu.",
+  "latLon": "{lat}, {lon}"
+}

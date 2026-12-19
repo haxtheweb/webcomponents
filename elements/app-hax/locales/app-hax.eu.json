@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Desblokeatu ezkutuko eginbideak",
   "showTerribleThemes": "Erakutsi gai izugarriak",
   "showHiddenTemplates": "Erakutsi ezkutuko txantiloiak",
+  "cheatCodes": "Tranpa-kodeak (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Desblokeatu estra barregarriak. Edo idatzi gora gora behera behera ezker eskuin ezker eskuin B A edonon, bilaketa irekita egonda ere.",
+  "cheatCodesUnlocked": "🎮 Tranpa-kodeak desblokeatuta! Begiratu bilaketan eta komandoetan programa berriak.",
+  "failedToUnlockCheatCodes": "🎮 Ezin izan dira tranpa-kodeak desblokeatu",
   "goToSite": "Joan gunera",
   "systemSettings": "Sistemaren ezarpenak",
   "gettingStartedTour": "Hasierako bisita gidatua",
@@ -174,5 +178,15 @@
   "you": "Zu",
   "yours": "Zure erakundea",
   "pluginsPanel": "Pluginak",
-  "suppliersPanel": "Hornitzaileak"
+  "suppliersPanel": "Hornitzaileak",
+  "gogglesSuggestTemplate": "Komunitatea: proposatu txantiloi bat",
+  "gogglesSuggestTemplateAbout": "Jarri betaurrekoak Markatu lentearekin, egin klik berrerabili nahi duzun zatian eta esan zertarako den. Bidaltzean GitHub issue bat irekitzen da haren HTMLarekin eta pantaila-argazki batekin, edonork txerta dezakeen txantiloi bihur dadin.",
+  "activeTheme": "Aktibo",
+  "selectedTheme": "Hautatuta",
+  "activeAndSelected": "Orain aktibo eta hautatuta",
+  "activeNow": "Orain aktibo",
+  "selectedOnSave": "Hautatuta, gordetzean aplikatzen da",
+  "nothingAtAddressBefore": "Ez dago gunerik edo orririk helbide honetan:",
+  "nothingAtAddressAfter": ". Gaizki idatzita egon daiteke, edo gunea artxibatuta egon daiteke. Zure guneak behean daude.",
+  "haxFutureTraveler": "HAX Etorkizuneko Bidaiaria"
 }

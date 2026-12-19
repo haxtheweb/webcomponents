@@ -25,6 +25,7 @@
   "showing": "{from}–{to} vun {total}",
   "perPage": "Pro Säit",
   "selectRow": "Rei {n} auswielen",
+  "rowNumber": "Rei {n}",
   "selectAll": "All op dëser Säit auswielen",
   "selectedCount": "{n} ausgewielt",
   "format": "Format",

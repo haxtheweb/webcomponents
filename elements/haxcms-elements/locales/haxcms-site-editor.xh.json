@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "I-imeyile yombhali",
   "inPlaceFieldAuthorSocialLink": "Ikhonkco lentlalo",
   "inPlaceFieldAuthorSocialLink2": "Ikhonkco lentlalo lesibini",
-  "inPlaceFieldPageTags": "Iithegi zephepha"
+  "inPlaceFieldPageTags": "Iithegi zephepha",
+  "revisionRestoredLatest": "Ibuyiselwe. Ngoku yinguqulelo yamva nje; leyo ithathe indawo yayo ihlala kwiMbali yephepha.",
+  "pageLocked": "Iphepha litshixiwe",
+  "pageUnlocked": "Iphepha livuliwe",
+  "pagePublished": "Iphepha lipapashiwe",
+  "pageUnpublished": "Iphepha alisapapashwanga",
+  "pageHiddenInMenu": "Iphepha lifihliwe kwimenyu",
+  "pageShownInMenu": "Iphepha liboniswa kwimenyu",
+  "pageDetailsSaved": "Iinkcukacha zephepha zigciniwe",
+  "siteDetailsSaved": "Iinkcukacha zesayithi zigciniwe",
+  "discardKeptEdits": "Lahla uhlelo",
+  "keepKeptEdits": "Zigcine",
+  "discardKeptEditsTitle": "Lahla uhlelo olungagcinwanga?",
+  "discardKeptEditsMessage": "Uhlelo le bhrawuza eyalugcinela {title} luya kususwa. Iphepha eligciniweyo lihlala linjalo.",
+  "keptEditsDiscarded": "Uhlelo olungagcinwanga ku-{title} lulahliwe",
+  "pageNotSaved": "Eli phepha aligcinwanga: iseva ayikwazanga ukuligcina. Uhlelo lwakho lugcinwe kule bhrawuza.",
+  "pageNotSavedReason": "Eli phepha aligcinwanga: {reason} Uhlelo lwakho lugcinwe kule bhrawuza."
 }

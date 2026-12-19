@@ -11,5 +11,9 @@
   "withdrawDetail": "Iga teenus küsib taas esmalt: videod, kaardid ja muud manused küsivad uuesti enne laadimist.",
   "withdrawAll": "Võta kõik valikud tagasi",
   "privacyWithdrawn": "Privaatsusvalikud tagasi võetud. Iga teenus küsib uuesti.",
-  "settingsCleared": "Salvestatud seaded tühjendatud. HAX on selles brauseris taas algseisus."
+  "settingsCleared": "Salvestatud seaded tühjendatud. HAX on selles brauseris taas algseisus.",
+  "discardCharacterTitle": "Kas loobuda tegelase muudatustest?",
+  "discardCharacterMessage": "Sinu tegelasel on salvestamata muudatusi. Kui praegu sulged, jääb see endiseks.",
+  "discardChanges": "Loobu muudatustest",
+  "keepEditing": "Jätka muutmist"
 }

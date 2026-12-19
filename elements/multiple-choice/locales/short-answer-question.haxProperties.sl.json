@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Začni zloženo",
         "description": "Če je zložljivo, začni kot zaprto vrstico, ki prikazuje samo vprašanje in njegovo stanje."
+      },
+      {
+        "property": "collapsed",
+        "title": "Začni strnjeno",
+        "description": "Če je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje."
       }
     ]
   }

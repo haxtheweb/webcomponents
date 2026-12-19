@@ -35,6 +35,8 @@
   "morePages": "+{count} tane daha",
   "onePageHome": "İçeriğinize hazır tek bir boş Ana Sayfa",
   "pagesCount": "{count} sayfa",
+  "blocksCount": "{count} blok",
+  "blockCount": "1 blok",
   "pagesLabel": "Başlangıç sayfaları",
   "palettes": "{count} renk paleti",
   "previewTheme": "Bu temayı önizle",

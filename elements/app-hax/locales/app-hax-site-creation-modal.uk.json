@@ -35,6 +35,8 @@
   "morePages": "Ще +{count}",
   "onePageHome": "Одна порожня головна сторінка, готова до вашого вмісту",
   "pagesCount": "Сторінок: {count}",
+  "blocksCount": "Блоків: {count}",
+  "blockCount": "1 блок",
   "pagesLabel": "Початкові сторінки",
   "palettes": "Палітр кольорів: {count}",
   "previewTheme": "Попередній перегляд теми",

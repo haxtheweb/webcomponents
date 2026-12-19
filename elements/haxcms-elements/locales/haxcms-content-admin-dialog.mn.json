@@ -55,6 +55,8 @@
   "actions": "Үйлдлүүд",
   "viewRevisions": "Хувилбаруудыг харах",
   "viewPageRevisions": "Хуудасны хувилбаруудыг харах",
+  "pageHistory": "Хуудасны түүх",
+  "pageHistoryOf": "Хуудасны түүх: {title}",
   "contentPagination": "Агуулгын хуудаслалт",
   "replaceSummary": "{pageCount} {pageUnit}-д {replacementCount} {replacementUnit} хийж шинэчиллээ.",
   "pageUnit": "хуудас",
@@ -151,5 +153,7 @@
   "unpublish": "Нийтлэлээс хасах",
   "unpublishedPages": "{count} хуудсыг нийтлэлээс хаслаа.",
   "unpublishing": "{count}-аас {done}-г нийтлэлээс хасаж байна…",
-  "viewRevisionsOf": "{title}-ийн засваруудыг харах"
+  "viewRevisionsOf": "{title}-ийн засваруудыг харах",
+  "deleteOneToTrash": "“{title}” Хогийн сав руу орно. Та үүнийг 30 хоногийн турш Сайтын тохиргоо, Агуулга, Хогийн сав хэсгээс сэргээж болно.",
+  "deleteManyToTrash": "Сонгосон {count} хуудас Хогийн сав руу орно. Та тэдгээрийг 30 хоногийн турш Сайтын тохиргоо, Агуулга, Хогийн сав хэсгээс сэргээж болно."
 }

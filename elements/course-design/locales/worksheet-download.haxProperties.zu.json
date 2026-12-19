@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Isixhumanisi",
         "description": "Isixhumanisi sokulandwayo."
+      },
+      {
+        "property": "label",
+        "title": "Ilebula",
+        "description": "Ukuthi leli fayela liyini kubafundi, kuboniswa ngenhla kwesihloko (Ukufunda, Uhlelo Lwezifundo, Isabelo). Kushiye kungenalutho ukuze kuboniswe ishidi Lokusebenza."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Usayizi wefayela",
+        "description": "Usayizi wefayela ngamabhayithi, uboniswa ngemuva kohlobo lwalo."
       }
     ]
   }

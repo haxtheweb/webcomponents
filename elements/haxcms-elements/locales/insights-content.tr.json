@@ -62,5 +62,6 @@
   "noPages": "Taranan sayfa yok.",
   "comingSoon": "Yakında",
   "trendsTitle": "Eğilimler",
-  "trendsBody": "Zaman içindeki sözcükler ve sayfalar ile son taramadan bu yana değişenler."
+  "trendsBody": "Zaman içindeki sözcükler ve sayfalar ile son taramadan bu yana değişenler.",
+  "byTopPageHint": "Ana hattın en üstündeki sayfalar ve altlarındaki her şey"
 }

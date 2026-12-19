@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "pealkiri",
         "description": "Kursuse mudeli kohal kuvatav pealkiri."
       },
       {

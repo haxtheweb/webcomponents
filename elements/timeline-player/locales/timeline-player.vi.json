@@ -13,5 +13,7 @@
   "detail": "Chi tiết dòng thời gian",
   "eventOf": "Sự kiện {n}/{total}",
   "noEvents": "Thêm danh sách sự kiện, mỗi sự kiện có ngày trong phần tử time và một tiêu đề.",
-  "bce": "TCN"
+  "bce": "TCN",
+  "enlargeImage": "Phóng to hình ảnh",
+  "close": "Đóng"
 }

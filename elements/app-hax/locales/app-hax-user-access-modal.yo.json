@@ -9,5 +9,10 @@
   "loadingAddingUser": "Ó ń ṣàfikún olùmúlò...",
   "grantAccessTo": "Fún ní ààyè:",
   "networkErrorTryAgain": "Àṣìṣe nẹ́tíwọ́ọ̀kì ṣẹlẹ̀. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
-  "characterWillAppear": "Ẹ̀dá-ìtàn yóò fara hàn nígbà tí o bá tẹ orúkọ olùlò"
+  "characterWillAppear": "Ẹ̀dá-ìtàn yóò fara hàn nígbà tí o bá tẹ orúkọ olùlò",
+  "enterAUsername": "Tẹ orúkọ olùmúlò ẹni tí o fẹ́ fi kún.",
+  "whoHasAccess": "Àwọn tí ó ní ààyè",
+  "siteOwner": "{name} (olóhun)",
+  "onlyOwnerHasAccess": "Olóhun nìkan ló ní ààyè títí di báyìí.",
+  "loadingWhoHasAccess": "À ń ṣí àwọn tí ó ní ààyè..."
 }

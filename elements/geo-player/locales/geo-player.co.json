@@ -1,0 +1,16 @@
+{
+  "map": "Carta",
+  "download": "Scaricà u schedariu di a carta",
+  "downloadEarth": "Scaricà per Google Earth",
+  "noSource": "Nisun schedariu di carta hè statu definitu.",
+  "previewSoon": "A carta interattiva ùn hè ancu dispunibule quì. Scaricate u schedariu per apriculu in un'appiecazione di carte.",
+  "loading": "Lettura di u schedariu di a carta…",
+  "unreadable": "Stu schedariu di carta ùn hà micca pussutu esse lettu quì. Scaricatelu per apriculu in un'appiecazione di carte.",
+  "places": "Lochi nant'à sta carta",
+  "noPlaces": "Stu schedariu di carta ùn hà nisun locu da elencà.",
+  "point": "Puntu",
+  "path": "Percorsu",
+  "area": "Zona",
+  "earthOnly": "Stu schedariu hà dinù cuntenutu chì solu Google Earth pò mustrà, cum'è giri, mudelli 3D o animazione tempurale. Scaricatelu per vede tuttu.",
+  "latLon": "{lat}, {lon}"
+}

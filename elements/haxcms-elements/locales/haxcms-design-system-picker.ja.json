@@ -1,0 +1,11 @@
+{
+  "designSystem": "デザインシステム",
+  "defaultChoice": "{name} (既定)",
+  "themeDefaultChoice": "{name} (テーマの既定)",
+  "by": "{maker}",
+  "official": "公式システム",
+  "haxOriginal": "HAX 製",
+  "haxHomage": "HAX オマージュ",
+  "seenIn": "{places} で使用",
+  "site": "{name} サイト"
+}

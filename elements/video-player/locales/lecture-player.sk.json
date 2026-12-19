@@ -1,5 +1,10 @@
 {
   "missingTitle": "Chýba názov",
   "closeLecturePlayer": "Zavrieť prehrávač prednášok",
-  "openLecturePlayer": "Otvoriť prehrávač prednášok"
+  "openLecturePlayer": "Otvoriť prehrávač prednášok",
+  "smallVideoSize": "Malá veľkosť videa",
+  "normalVideoSize": "Normálna veľkosť videa",
+  "largeVideoSize": "Veľká veľkosť videa",
+  "previousSlide": "Predchádzajúca snímka",
+  "nextSlide": "Nasledujúca snímka"
 }

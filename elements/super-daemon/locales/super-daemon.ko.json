@@ -102,5 +102,10 @@
   "resultsOfTotal": "결과 {total}개 중 {count}개",
   "runResult": "결과 실행",
   "sayPickResult": "두 번째",
-  "voiceNeedsConsent": "이 브라우저는 기기에서 음성을 인식할 수 없습니다."
+  "voiceNeedsConsent": "이 브라우저는 기기에서 음성을 인식할 수 없습니다.",
+  "pathSite": "사이트",
+  "pathEditor": "편집기",
+  "pathSettings": "설정",
+  "pathYou": "나",
+  "pathGettingStarted": "시작하기"
 }

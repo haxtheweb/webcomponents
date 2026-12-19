@@ -11,5 +11,9 @@
   "withdrawDetail": "Kila huduma inarudi kuuliza kwanza: video, ramani na maudhui mengine yaliyopachikwa yanauliza tena kabla ya kupakia.",
   "withdrawAll": "Ondoa chaguo zote",
   "privacyWithdrawn": "Chaguo za faragha zimeondolewa. Kila huduma itauliza tena.",
-  "settingsCleared": "Mipangilio iliyohifadhiwa imefutwa. HAX imerudi jinsi inavyoanza kwenye kivinjari hiki."
+  "settingsCleared": "Mipangilio iliyohifadhiwa imefutwa. HAX imerudi jinsi inavyoanza kwenye kivinjari hiki.",
+  "discardCharacterTitle": "Tupa mabadiliko ya mhusika wako?",
+  "discardCharacterMessage": "Mhusika wako ana mabadiliko ambayo hayajahifadhiwa. Ukifunga sasa atabaki kama alivyokuwa.",
+  "discardChanges": "Tupa mabadiliko",
+  "keepEditing": "Endelea kuhariri"
 }

@@ -151,5 +151,11 @@
   "sortName": "Pangalan",
   "sortNewest": "Pinakabago muna",
   "sortOldest": "Pinakaluma muna",
-  "uploading": "Ina-upload…"
+  "uploading": "Ina-upload…",
+  "renameFileTitle": "Palitan ang pangalan ng file",
+  "uploadTypesAccepted": "Tumatanggap ang site na ito ng: {types}.",
+  "uploadTypesSetting": "Itinatakda ang mga tinatanggap na uri ng file sa Mga Setting ng System, Media, Mga tinatanggap na format ng file.",
+  "scaleSkippedOne": "Walang na-scale: {size} o mas maliit na ang larawan",
+  "scaleSkippedMany": "Walang na-scale: {size} o mas maliit na ang {count} larawan",
+  "scaleSkippedSome": "{count} ay {size} o mas maliit na, iniwan sa dati"
 }

@@ -34,5 +34,6 @@
   "complete": "Kua oti",
   "editorTools": "Ngā utauta ētita",
   "showTracked": "Whakaaturia ngā mea e aroturukihia ana",
-  "showTrackedDetail": "Ka tohu i ia paraka i te whārangi: ngā mea ka tatauria ki te kokenga, ngā mea ka tuku raraunga me ngā mea kāore anō tētahi kia whakapuaki. Ko te hunga anake ka taea te whakatika i tēnei pae ka kite i tēnei."
+  "showTrackedDetail": "Ka tohu i ia paraka i te whārangi: ngā mea ka tatauria ki te kokenga, ngā mea ka tuku raraunga me ngā mea kāore anō tētahi kia whakapuaki. Ko te hunga anake ka taea te whakatika i tēnei pae ka kite i tēnei.",
+  "savedOnThisDeviceOnly": "Kua tiakina ki tēnei pūrere anake. Kāore he tangata kē e kite, ki te kore tēnei pae e tuku ki tētahi pātaka pūkete ako."
 }

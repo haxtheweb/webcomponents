@@ -11,5 +11,9 @@
   "withdrawDetail": "All Service freet erëm fir d'éischt: Videoen, Kaarten an aner Abettunge froen nach eng Kéier, ier se lueden.",
   "withdrawAll": "All Choixen zréckzéien",
   "privacyWithdrawn": "Dateschutz-Choixen zréckgezunn. All Service freet nach eng Kéier.",
-  "settingsCleared": "Gespäichert Astellunge geläscht. HAX ass erëm sou, wéi et an dësem Browser ufänkt."
+  "settingsCleared": "Gespäichert Astellunge geläscht. HAX ass erëm sou, wéi et an dësem Browser ufänkt.",
+  "discardCharacterTitle": "Är Ännerunge vum Charakter verwerfen?",
+  "discardCharacterMessage": "Äre Charakter huet Ännerungen, déi net gespäichert sinn. Wann Dir elo zoumaacht, bleift en wéi e war.",
+  "discardChanges": "Ännerunge verwerfen",
+  "keepEditing": "Weider änneren"
 }

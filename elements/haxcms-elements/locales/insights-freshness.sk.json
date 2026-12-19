@@ -80,8 +80,12 @@
   "historyFailedOne": "Históriu 1 stránky sa nepodarilo prečítať.",
   "viewRevisions": "Zobraziť revízie",
   "viewRevisionsOf": "Zobraziť revízie: {title}",
+  "pageHistory": "História stránky",
+  "pageHistoryOf": "História stránky: {title}",
   "morePages": "+{n} ďalších",
   "remindersTitle": "Pripomienky",
   "remindersText": "Pripomienky pre stránky, ktorých sa nikto nedotkol {days} dní.",
-  "remindersTextYear": "Pripomienky pre stránky, ktorých sa nikto nedotkol rok."
+  "remindersTextYear": "Pripomienky pre stránky, ktorých sa nikto nedotkol rok.",
+  "timelineDatesHint": "Podľa toho, kedy bola každá stránka vytvorená a naposledy zmenená",
+  "noDatedChanges": "Zatiaľ žiadne datované zmeny"
 }

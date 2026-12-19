@@ -57,5 +57,7 @@
   "noTitledMedia": "Neniuj videoj aŭ enkorpigoj en ĉi tiuj paĝoj.",
   "titleMissing": "Mankas",
   "titleGeneric": "Ĝenerala",
-  "titleOk": "Aspektas en ordo"
+  "titleOk": "Aspektas en ordo",
+  "filesList": "La dosierlisto de la retejo",
+  "inFilesList": "En la dosierlisto de la retejo"
 }

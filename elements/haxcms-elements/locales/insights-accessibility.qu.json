@@ -55,7 +55,7 @@
   "altCaption": "Rikch'akuna alt textninkunapas",
   "preview": "Ñawpaq qhawariy",
   "imageAndPage": "Rikch'a panqapas",
-  "altText": "Alt text",
+  "altText": "Alt qillqa",
   "status": "Kaynin",
   "actions": "Ruwaykuna",
   "altFor": "{file} pa alt textnin {page} pi",
@@ -102,5 +102,10 @@
   "saveDescriptions": "Willakuykunata waqaychay",
   "noDescriptions": "Kay panqakunapi manam kuyuq GIFkuna nitaq hatun willakuykuna kanchu.",
   "descMissing": "Mana kanchu",
-  "descSet": "Churasqa"
+  "descSet": "Churasqa",
+  "wcag22Title": "WCAG 2.2 AA qhawariykuna",
+  "wcagChecksHint": "Waqaychasqa p'anqakunapa kiti churanakunapa qhawariynin",
+  "wcag22Caption": "WCAG 2.2 AA atipay kamachikuna",
+  "fileMissing": "Willañiqi chinkasqa",
+  "fileMissingReason": "Siq'i willañiqiqa kay tiyanapi mana tarikurqanchu. Willañiqikunapi wichachiy utaq p'anqapi tiyanata allichay."
 }

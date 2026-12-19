@@ -27,5 +27,10 @@
   "themePreview": "Pratonton Tema",
   "save": "Simpan",
   "accentNone": "Tiada",
-  "changed": "berubah"
+  "changed": "berubah",
+  "themeSettings": "Tetapan {name}",
+  "themeSettingsUnnamed": "Tetapan tema",
+  "themeSettingsDescription": "Pilihan yang ditawarkan tema ini. Setiap tema menyimpan pilihannya sendiri, jadi menukar tema dan kembali semula akan mengekalkannya.",
+  "themeSettingsNotSaved": "Tetapan tema tidak disimpan: {message}",
+  "paletteColorsDescription": "Warna yang digunakan oleh keseluruhan tema"
 }

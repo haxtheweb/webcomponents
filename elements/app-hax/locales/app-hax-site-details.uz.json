@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "{siteName} saytini {operation}ni xohlaysizmi?",
   "siteOperationSuccessful": "{siteName}: {operation} muvaffaqiyatli!",
-  "siteOperationFailed": "{siteName}: {operation} muvaffaqiyatsiz"
+  "siteOperationFailed": "{siteName}: {operation} muvaffaqiyatsiz",
+  "downloadPreparing": "{siteName} yuklab olishga tayyorlanmoqda"
 }

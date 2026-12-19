@@ -6,7 +6,7 @@
   "tryAbout": "Používejte HAX hned v této kartě prohlížeče. Nic se neinstaluje.",
   "learn": "Učit se",
   "learnAbout": "Návody, které učí HAX jeden postup po druhém.",
-  "lab": "Lab",
+  "lab": "Laboratoř",
   "labAbout": "HAX Lab: místo, kde se studenti a začínající vývojáři učí tím, že dodávají skutečnou práci pro HAX.",
   "elements": "Webové komponenty",
   "elementsAbout": "Každý prvek HAX s živými ukázkami a průvodci.",
@@ -18,7 +18,7 @@
   "remix": "Remixujte HAX Future Traveler",
   "github": "GitHub",
   "discord": "Discord",
-  "issues": "Issues",
+  "issues": "Problémy",
   "linkedin": "LinkedIn",
   "x": "X",
   "demoLabel": "O této ukázce",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Nasaďte si brýle s režimem Přeložit, klikněte na slova, která jsou ve vašem jazyce špatně, a zadejte správná. Odeslání otevře předvyplněné GitHub issue.",
   "installAll": "Instalace HAX: všechny způsoby, jak ho získat",
   "installAllAbout": "Prohlížeč, HAX CLI, Node.js, PHP, desktopová aplikace nebo prompt pro vašeho agenta.",
-  "networkBar": "Síťová lišta HAX"
+  "networkBar": "Síťová lišta HAX",
+  "gogglesSuggestTemplate": "Komunita: Navrhnout šablonu",
+  "gogglesSuggestTemplateAbout": "Nasaďte si brýle s režimem Označit, klikněte na část, kterou chcete znovu použít, a napište, k čemu slouží. Odesláním se otevře GitHub issue s jejím HTML a snímkem obrazovky, aby se z ní mohla stát šablona, kterou může vložit kdokoli."
 }

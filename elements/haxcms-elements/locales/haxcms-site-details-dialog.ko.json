@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "사용자가 항상 최신 서버 출력을 즉시 보아야 한다면 이 옵션을 끄세요.",
   "forceBrowserUpgrade": "브라우저 업그레이드 강제",
   "forceBrowserUpgradeDescription": "사이트를 불러오기 전에 최신(에버그린) 브라우저를 요구합니다.",
+  "pageCache": "방문자용 페이지 캐시",
+  "pageCacheDescription": "방문자에게 각 페이지의 저장된 사본을 제공합니다. 방문할 때마다 페이지를 새로 렌더링해야 하는 사이트라면 끄세요.",
   "unableToLoadSiteDetails": "사이트 세부 정보를 불러올 수 없습니다.",
   "noSiteDetails": "사용 가능한 사이트 세부 정보가 없습니다.",
   "save": "저장",

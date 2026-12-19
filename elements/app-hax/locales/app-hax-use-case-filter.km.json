@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "នាំចូលមាតិកាពីគេហទំព័រ HAXcms ដែលមានស្រាប់",
   "haxcmsImportTooltip": "នាំចូល HAXcms",
   "haxcmsImportPrompt": "URL សម្រាប់គេហទំព័រ HAXcms",
+  "haxcmsZipImportTitle": "គេហទំព័រ HAXcms",
+  "haxcmsZipImportDescription": "នាំចូលគេហទំព័រដែលបានទាញយកពី HAX (.zip ដែលមាន site.json) ទៅក្នុងគេហទំព័រ HAX ថ្មី ជាមួយរចនាប័ទ្ម ឯកសារ និងការកំណត់របស់វា",
+  "haxcmsZipImportTooltip": "ការនាំចូល zip គេហទំព័រ HAXcms",
+  "siteZipImportOff": "ម៉ាស៊ីនមេនេះមិនទទួល zip គេហទំព័រទេ។ អ្នកគ្រប់គ្រងរបស់វាអាចបើកការនាំចូល zip គេហទំព័របាន។",
   "notionImportDescription": "នាំចូលឃ្លាំង git ដែលនាំចេញពី Notion",
   "notionImportTooltip": "នាំចូល Notion",
   "notionImportPrompt": "URL សម្រាប់ឃ្លាំង git របស់ Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "ការពិភាក្សា",
   "importKindQuiz": "កម្រងសំណួរ",
   "importKindLink": "តំណ",
-  "importKindFiles": "ឯកសារ"
+  "importKindFiles": "ឯកសារ",
+  "clearSearch": "សម្អាតការស្វែងរក",
+  "showAllKits": "បង្ហាញ Kit ទាំងអស់",
+  "archivedSitesHeading": "គេហទំព័រដែលបានទុកក្នុងបណ្ណសារ",
+  "homePageTitle": "ទំព័រដើម",
+  "homePageContent": "កែសម្រួលទំព័រនេះ ដើម្បីចាប់ផ្ដើមគេហទំព័រ HAX របស់អ្នក!",
+  "blankSiteDescriptionTheme": "រចនាប័ទ្ម Clean One និងទំព័រដើមទទេមួយ"
 }

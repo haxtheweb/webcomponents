@@ -1,5 +1,10 @@
 {
   "missingTitle": "Cinwaan ma jiro",
   "closeLecturePlayer": "Xir ciyaariyaha casharka",
-  "openLecturePlayer": "Fur ciyaariyaha casharka"
+  "openLecturePlayer": "Fur ciyaariyaha casharka",
+  "smallVideoSize": "Cabbirka fiidiyowga yar",
+  "normalVideoSize": "Cabbirka fiidiyowga caadiga",
+  "largeVideoSize": "Cabbirka fiidiyowga weyn",
+  "previousSlide": "Bogga hore ee bandhigga",
+  "nextSlide": "Bogga xiga ee bandhigga"
 }

@@ -9,5 +9,10 @@
   "loadingAddingUser": "ユーザーを追加中...",
   "grantAccessTo": "アクセスを許可する相手:",
   "networkErrorTryAgain": "ネットワークエラーが発生しました。もう一度お試しください。",
-  "characterWillAppear": "ユーザー名を入力するとキャラクターが表示されます"
+  "characterWillAppear": "ユーザー名を入力するとキャラクターが表示されます",
+  "enterAUsername": "追加する人のユーザー名を入力してください。",
+  "whoHasAccess": "アクセスできる人",
+  "siteOwner": "{name} (所有者)",
+  "onlyOwnerHasAccess": "今のところ所有者だけがアクセスできます。",
+  "loadingWhoHasAccess": "アクセスできる人を読み込み中..."
 }

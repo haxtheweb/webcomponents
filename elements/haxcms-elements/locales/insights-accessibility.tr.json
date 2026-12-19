@@ -102,5 +102,10 @@
   "saveDescriptions": "Açıklamaları kaydet",
   "noDescriptions": "Bu sayfalarda hareketli GIF veya uzun açıklama yok.",
   "descMissing": "Eksik",
-  "descSet": "Ayarlı"
+  "descSet": "Ayarlı",
+  "wcag22Title": "WCAG 2.2 AA denetimleri",
+  "wcagChecksHint": "Kaydedilmiş sayfaların ve site ayarlarının denetimleri",
+  "wcag22Caption": "WCAG 2.2 AA başarı kriterleri",
+  "fileMissing": "Dosya eksik",
+  "fileMissingReason": "Görsel dosyası bu adreste bulunamadı. Dosyalar'dan yükleyin veya sayfadaki adresi düzeltin."
 }

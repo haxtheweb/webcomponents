@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "লুকানো ফিচার আনলক করুন",
   "showTerribleThemes": "বাজে থিমগুলো দেখান",
   "showHiddenTemplates": "লুকানো টেমপ্লেট দেখান",
+  "cheatCodes": "চিট কোড (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "মজার অতিরিক্ত জিনিস আনলক করুন। অথবা যেকোনো জায়গায় উপর উপর নিচ নিচ বাম ডান বাম ডান B A টাইপ করুন, এমনকি অনুসন্ধান খোলা থাকলেও।",
+  "cheatCodesUnlocked": "🎮 চিট কোড আনলক হয়েছে! নতুন প্রোগ্রামের জন্য অনুসন্ধান ও কমান্ড দেখুন।",
+  "failedToUnlockCheatCodes": "🎮 চিট কোড আনলক করা যায়নি",
   "goToSite": "সাইটে যান",
   "systemSettings": "সিস্টেম সেটিংস",
   "gettingStartedTour": "শুরু করার ট্যুর",
@@ -174,5 +178,15 @@
   "you": "আপনি",
   "yours": "আপনার প্রতিষ্ঠান",
   "pluginsPanel": "প্লাগইন",
-  "suppliersPanel": "সরবরাহকারী"
+  "suppliersPanel": "সরবরাহকারী",
+  "gogglesSuggestTemplate": "কমিউনিটি: একটি টেমপ্লেট প্রস্তাব করুন",
+  "gogglesSuggestTemplateAbout": "Flag সহ গগলস পরুন, যে অংশটি আবার ব্যবহার করতে চান তাতে ক্লিক করুন এবং সেটি কীসের জন্য তা লিখুন। জমা দিলে এর HTML ও একটি স্ক্রিনশটসহ একটি GitHub issue খোলে, যাতে এটি এমন টেমপ্লেট হতে পারে যা যে কেউ যোগ করতে পারে।",
+  "activeTheme": "সক্রিয়",
+  "selectedTheme": "নির্বাচিত",
+  "activeAndSelected": "এখন সক্রিয় এবং নির্বাচিত",
+  "activeNow": "এখন সক্রিয়",
+  "selectedOnSave": "নির্বাচিত, সংরক্ষণ করলে প্রযোজ্য হবে",
+  "nothingAtAddressBefore": "এখানে কোনো সাইট বা পৃষ্ঠা নেই:",
+  "nothingAtAddressAfter": "। এটি ভুল টাইপ হতে পারে, অথবা সাইটটি আর্কাইভ করা হতে পারে। আপনার সাইটগুলো নিচে আছে।",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

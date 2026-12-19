@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} מתוך {total} תוצאות",
   "runResult": "הפעל תוצאה",
   "sayPickResult": "השני",
-  "voiceNeedsConsent": "הדפדפן הזה לא יכול לזהות דיבור במכשיר שלכם."
+  "voiceNeedsConsent": "הדפדפן הזה לא יכול לזהות דיבור במכשיר שלכם.",
+  "pathSite": "אתר",
+  "pathEditor": "עורך",
+  "pathSettings": "הגדרות",
+  "pathYou": "את/ה",
+  "pathGettingStarted": "צעדים ראשונים"
 }

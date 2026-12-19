@@ -60,5 +60,6 @@
   "changed": "өөрчлөгдсөн",
   "featureOff": "{label} унтраастай",
   "featureOn": "{label} асаастай",
-  "featuresOnCount": "{total}-аас {on} асаастай"
+  "featuresOnCount": "{total}-аас {on} асаастай",
+  "cancel": "Цуцлах"
 }

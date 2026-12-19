@@ -61,5 +61,6 @@
   "thresholds": "Patakuna",
   "thresholdsTitle": "Kunanqa patakuna mana tikraqmi.",
   "thresholdsInUse": "Qillqa pirqaqa sapa umalliqpi {perHeading} parrafokunamanta aswanniyuq; suni panqaqa {longPage} utaq aswan parrafoyuq; pisi panqaqa {thinWords} simikunamanta pisiyuq.",
-  "thresholdsBody": "Sapa kitipaq tikrachiyta atikunqa."
+  "thresholdsBody": "Sapa kitipaq tikrachiyta atikunqa.",
+  "noWeeks": "Manam ima t'aqapas semanakuna hina sutichasqachu."
 }

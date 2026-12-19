@@ -35,6 +35,8 @@
   "morePages": "+{count} lainnya",
   "onePageHome": "Satu halaman Beranda kosong, siap untuk konten Anda",
   "pagesCount": "{count} halaman",
+  "blocksCount": "{count} blok",
+  "blockCount": "1 blok",
   "pagesLabel": "Halaman awal",
   "palettes": "{count} palet warna",
   "previewTheme": "Pratinjau tema ini",

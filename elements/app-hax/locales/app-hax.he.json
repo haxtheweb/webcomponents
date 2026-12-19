@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "פתיחת תכונות נסתרות",
   "showTerribleThemes": "הצגת ערכות נושא איומות",
   "showHiddenTemplates": "הצגת תבניות נסתרות",
+  "cheatCodes": "קודי צ׳יט (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "פתחו תוספות שטותיות. או הקלידו למעלה למעלה למטה למטה שמאלה ימינה שמאלה ימינה B A בכל מקום, גם כשהחיפוש פתוח.",
+  "cheatCodesUnlocked": "🎮 קודי הצ׳יט נפתחו! חפשו תוכניות חדשות ב„חיפוש ופקודות”.",
+  "failedToUnlockCheatCodes": "🎮 פתיחת קודי הצ׳יט נכשלה",
   "goToSite": "מעבר לאתר",
   "systemSettings": "הגדרות מערכת",
   "gettingStartedTour": "סיור היכרות",
@@ -174,5 +178,15 @@
   "you": "את/ה",
   "yours": "הארגון שלך",
   "pluginsPanel": "תוספים",
-  "suppliersPanel": "ספקים"
+  "suppliersPanel": "ספקים",
+  "gogglesSuggestTemplate": "קהילה: הצעת תבנית",
+  "gogglesSuggestTemplateAbout": "יש להרכיב את המשקפיים עם „סימון”, ללחוץ על הרכיב שברצונך לשמש בו שוב ולציין למה הוא מיועד. „שליחה” פותחת issue ב-GitHub עם ה-HTML שלו וצילום מסך, כדי שיוכל להפוך לתבנית שכל אחד יכול להוסיף.",
+  "activeTheme": "פעיל",
+  "selectedTheme": "נבחר",
+  "activeAndSelected": "פעיל כעת ונבחר",
+  "activeNow": "פעיל כעת",
+  "selectedOnSave": "נבחר, ייכנס לתוקף בשמירה",
+  "nothingAtAddressBefore": "אין אתר או דף בכתובת",
+  "nothingAtAddressAfter": ". ייתכן שהכתובת שגויה, או שהאתר הועבר לארכיון. האתרים שלך מופיעים למטה.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

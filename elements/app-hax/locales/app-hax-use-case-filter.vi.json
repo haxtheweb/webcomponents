@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Nhập nội dung từ một trang HAXcms có sẵn",
   "haxcmsImportTooltip": "Nhập HAXcms",
   "haxcmsImportPrompt": "URL của trang HAXcms",
+  "haxcmsZipImportTitle": "Trang HAXcms",
+  "haxcmsZipImportDescription": "Nhập một trang đã tải từ HAX (tệp .zip có site.json) vào trang HAX mới, kèm giao diện, tệp và cài đặt của nó",
+  "haxcmsZipImportTooltip": "Nhập tệp zip trang HAXcms",
+  "siteZipImportOff": "Máy chủ này không nhận tệp zip trang web. Người vận hành có thể bật tính năng nhập zip trang web.",
   "notionImportDescription": "Nhập kho git được xuất từ Notion",
   "notionImportTooltip": "Nhập Notion",
   "notionImportPrompt": "URL của kho git Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Thảo luận",
   "importKindQuiz": "Bài kiểm tra",
   "importKindLink": "Liên kết",
-  "importKindFiles": "Tệp"
+  "importKindFiles": "Tệp",
+  "clearSearch": "Xóa tìm kiếm",
+  "showAllKits": "Hiện tất cả Kit",
+  "archivedSitesHeading": "Trang đã lưu trữ",
+  "homePageTitle": "Trang chủ",
+  "homePageContent": "Chỉnh sửa trang này để bắt đầu với trang HAX của bạn!",
+  "blankSiteDescriptionTheme": "Giao diện Clean One và một trang chủ trống"
 }

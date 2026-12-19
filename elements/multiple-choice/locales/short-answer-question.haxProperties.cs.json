@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Začít sbalené",
         "description": "Pokud je sbalitelné, začne jako zavřený řádek zobrazující pouze otázku a její stav."
+      },
+      {
+        "property": "collapsed",
+        "title": "Začít sbaleně",
+        "description": "Pokud je sbalitelná, začne jako zavřený řádek, který ukazuje jen otázku a její stav."
       }
     ]
   }

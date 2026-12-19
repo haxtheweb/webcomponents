@@ -61,5 +61,6 @@
   "thresholds": "Sliekšņi",
   "thresholdsTitle": "Pagaidām sliekšņi ir fiksēti.",
   "thresholdsInUse": "Teksta sienā uz vienu virsrakstu ir vairāk nekā {perHeading} rindkopas; garā lapā ir {longPage} vai vairāk rindkopu; saturā nabadzīgā lapā ir mazāk par {thinWords} vārdiem.",
-  "thresholdsBody": "Tos varēs pielāgot katrai vietnei."
+  "thresholdsBody": "Tos varēs pielāgot katrai vietnei.",
+  "noWeeks": "Neviena sadaļa nav nosaukta kā nedēļa."
 }

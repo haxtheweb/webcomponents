@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Muallif elektron pochtasi",
   "inPlaceFieldAuthorSocialLink": "Ijtimoiy tarmoq havolasi",
   "inPlaceFieldAuthorSocialLink2": "Ikkinchi ijtimoiy tarmoq havolasi",
-  "inPlaceFieldPageTags": "Sahifa teglari"
+  "inPlaceFieldPageTags": "Sahifa teglari",
+  "revisionRestoredLatest": "Tiklandi. U endi eng soʻnggi versiya; u almashtirgan versiya Sahifa tarixida qoladi.",
+  "pageLocked": "Sahifa qulflandi",
+  "pageUnlocked": "Sahifa qulfdan chiqarildi",
+  "pagePublished": "Sahifa nashr etildi",
+  "pageUnpublished": "Sahifa nashrdan olindi",
+  "pageHiddenInMenu": "Sahifa menyudan yashirildi",
+  "pageShownInMenu": "Sahifa menyuda koʻrsatildi",
+  "pageDetailsSaved": "Sahifa tafsilotlari saqlandi",
+  "siteDetailsSaved": "Sayt tafsilotlari saqlandi",
+  "discardKeptEdits": "Tahrirlarni bekor qilish",
+  "keepKeptEdits": "Saqlab qolish",
+  "discardKeptEditsTitle": "Saqlanmagan tahrirlar bekor qilinsinmi?",
+  "discardKeptEditsMessage": "Bu brauzer {title} uchun saqlagan tahrirlar olib tashlanadi. Saqlangan sahifa oʻz holicha qoladi.",
+  "keptEditsDiscarded": "{title} dagi saqlanmagan tahrirlar bekor qilindi",
+  "pageNotSaved": "Bu sahifa saqlanmadi: server uni saqlay olmadi. Tahrirlaringiz bu brauzerda saqlanadi.",
+  "pageNotSavedReason": "Bu sahifa saqlanmadi: {reason} Tahrirlaringiz bu brauzerda saqlanadi."
 }

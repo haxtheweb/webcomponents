@@ -43,7 +43,7 @@
         "description": "Tsarin na'ura da za a nuna.",
         "options": {
           "desktop": "Kwamfutar tebur",
-          "tablet": "Tablet",
+          "tablet": "Kwamfutar hannu",
           "phone": "Waya"
         }
       }

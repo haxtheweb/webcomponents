@@ -25,6 +25,7 @@
   "showing": "{from}–{to} из {total}",
   "perPage": "На странице",
   "selectRow": "Выбрать строку {n}",
+  "rowNumber": "строка {n}",
   "selectAll": "Выбрать всё на этой странице",
   "selectedCount": "Выбрано: {n}",
   "format": "Формат",

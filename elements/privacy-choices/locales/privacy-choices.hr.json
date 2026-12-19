@@ -1,5 +1,6 @@
 {
   "heading": "Usluge koje ova stranica može koristiti",
+  "headingBrowser": "Usluge koje HAX može koristiti u ovom pregledniku",
   "allowPrefix": "Dopusti",
   "stateAllow": "Dopušteno",
   "stateDeny": "Nije dopušteno",
@@ -7,6 +8,7 @@
   "withdrawAll": "Povuci sve izbore",
   "changedAllow": "Spremljeno: {service} je dopušten.",
   "changedDeny": "Spremljeno: {service} nije dopušten.",
+  "changedAsk": "Spremljeno: {service} će prvo pitati.",
   "withdrawn": "Svi su izbori povučeni. Svaka će usluga ponovno pitati.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

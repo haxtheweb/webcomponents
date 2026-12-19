@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Hidhoo",
         "description": "Liinkii buufannaa."
+      },
+      {
+        "property": "label",
+        "title": "Mallattoo",
+        "description": "Faayiliin kun dubbistootaaf maal akka ta'e, mata duree gubbaatti agarsiifama (Dubbisa, Sagantaa barnootaa, Qabiyyee raabsamu). Waraqaa hojii agarsiisuuf duwwaa dhiisi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Hamma faayilii",
+        "description": "Hamma faayilichaa baayitiidhaan, gosa isaa booda agarsiifama."
       }
     ]
   }

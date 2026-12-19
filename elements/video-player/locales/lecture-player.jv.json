@@ -1,5 +1,10 @@
 {
   "missingTitle": "Judhul Ora Ana",
   "closeLecturePlayer": "Tutup Pamuter Kuliah",
-  "openLecturePlayer": "Bukak Pamuter Kuliah"
+  "openLecturePlayer": "Bukak Pamuter Kuliah",
+  "smallVideoSize": "Ukuran video cilik",
+  "normalVideoSize": "Ukuran video normal",
+  "largeVideoSize": "Ukuran video gedhé",
+  "previousSlide": "Slide sadurungé",
+  "nextSlide": "Slide sabanjuré"
 }

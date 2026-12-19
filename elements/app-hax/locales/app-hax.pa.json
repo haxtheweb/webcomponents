@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "ਲੁਕੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਅਨਲੌਕ ਕਰੋ",
   "showTerribleThemes": "ਭਿਆਨਕ ਥੀਮਾਂ ਦਿਖਾਓ",
   "showHiddenTemplates": "ਲੁਕੇ ਟੈਂਪਲੇਟ ਦਿਖਾਓ",
+  "cheatCodes": "ਚੀਟ ਕੋਡ (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "ਮਜ਼ੇਦਾਰ ਵਾਧੂ ਚੀਜ਼ਾਂ ਅਨਲੌਕ ਕਰੋ। ਜਾਂ ਕਿਤੇ ਵੀ ਉੱਪਰ ਉੱਪਰ ਹੇਠਾਂ ਹੇਠਾਂ ਖੱਬੇ ਸੱਜੇ ਖੱਬੇ ਸੱਜੇ B A ਟਾਈਪ ਕਰੋ, ਖੋਜ ਖੁੱਲ੍ਹੀ ਹੋਣ ਉੱਤੇ ਵੀ।",
+  "cheatCodesUnlocked": "🎮 ਚੀਟ ਕੋਡ ਅਨਲੌਕ ਹੋ ਗਏ! ਨਵੇਂ ਪ੍ਰੋਗਰਾਮਾਂ ਲਈ ਖੋਜ ਅਤੇ ਕਮਾਂਡਾਂ ਦੇਖੋ।",
+  "failedToUnlockCheatCodes": "🎮 ਚੀਟ ਕੋਡ ਅਨਲੌਕ ਕਰਨ ਵਿੱਚ ਅਸਫਲ",
   "goToSite": "ਸਾਈਟ 'ਤੇ ਜਾਓ",
   "systemSettings": "ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ",
   "gettingStartedTour": "ਸ਼ੁਰੂਆਤੀ ਟੂਰ",
@@ -174,5 +178,15 @@
   "you": "ਤੁਸੀਂ",
   "yours": "ਤੁਹਾਡੀ ਸੰਸਥਾ",
   "pluginsPanel": "ਪਲੱਗਇਨ",
-  "suppliersPanel": "ਸਪਲਾਇਰ"
+  "suppliersPanel": "ਸਪਲਾਇਰ",
+  "gogglesSuggestTemplate": "ਭਾਈਚਾਰਾ: ਟੈਮਪਲੇਟ ਸੁਝਾਓ",
+  "gogglesSuggestTemplateAbout": "ਫਲੈਗ ਨਾਲ ਚਸ਼ਮੇ ਲਗਾਓ, ਉਸ ਹਿੱਸੇ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ ਜਿਸਨੂੰ ਤੁਸੀਂ ਦੁਬਾਰਾ ਵਰਤਣਾ ਚਾਹੁੰਦੇ ਹੋ ਅਤੇ ਦੱਸੋ ਕਿ ਇਹ ਕਿਸ ਲਈ ਹੈ। ਭੇਜਣ ਨਾਲ ਇਸਦੇ HTML ਅਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਸਮੇਤ ਇੱਕ GitHub issue ਖੁੱਲ੍ਹਦਾ ਹੈ, ਤਾਂ ਜੋ ਇਹ ਇੱਕ ਟੈਮਪਲੇਟ ਬਣ ਸਕੇ ਜਿਸਨੂੰ ਕੋਈ ਵੀ ਪਾ ਸਕੇ।",
+  "activeTheme": "ਸਰਗਰਮ",
+  "selectedTheme": "ਚੁਣਿਆ ਗਿਆ",
+  "activeAndSelected": "ਹੁਣ ਸਰਗਰਮ ਅਤੇ ਚੁਣਿਆ ਗਿਆ",
+  "activeNow": "ਹੁਣ ਸਰਗਰਮ",
+  "selectedOnSave": "ਚੁਣਿਆ ਗਿਆ, ਸੰਭਾਲਣ ਉੱਤੇ ਲਾਗੂ ਹੋਵੇਗਾ",
+  "nothingAtAddressBefore": "ਇਸ ਪਤੇ ਉੱਤੇ ਕੋਈ ਸਾਈਟ ਜਾਂ ਪੰਨਾ ਨਹੀਂ ਹੈ:",
+  "nothingAtAddressAfter": "। ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਗਲਤ ਟਾਈਪ ਹੋਇਆ ਹੋਵੇ, ਜਾਂ ਸਾਈਟ ਪੁਰਾਲੇਖ ਕੀਤੀ ਗਈ ਹੋਵੇ। ਤੁਹਾਡੀਆਂ ਸਾਈਟਾਂ ਹੇਠਾਂ ਹਨ।",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

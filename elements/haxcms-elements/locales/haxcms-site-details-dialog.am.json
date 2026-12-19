@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "ተጠቃሚዎች የቅርብ ጊዜውን የአገልጋይ ውጤት ሁልጊዜ ወዲያውኑ ማየት ካለባቸው ይህን ያሰናክሉ።",
   "forceBrowserUpgrade": "የአሳሽ ማሻሻያን አስገድድ",
   "forceBrowserUpgradeDescription": "የድረ-ገጹን ተሞክሮ ከመጫንዎ በፊት ዘወትር የሚዘምኑ አሳሾችን ይጠይቁ።",
+  "pageCache": "ለጎብኚዎች የገጽ መሸጎጫ",
+  "pageCacheDescription": "ለጎብኚዎች ገጾችን ከእያንዳንዱ ገጽ የተቀመጠ ቅጂ አቅርብ። ገጾቹ በእያንዳንዱ ጉብኝት አዲስ መሰራት ለሚኖርባቸው ድረ ገጽ ያጥፉት።",
   "unableToLoadSiteDetails": "የድረ-ገጽ ዝርዝሮችን መጫን አልተቻለም።",
   "noSiteDetails": "ምንም የድረ-ገጽ ዝርዝሮች የሉም።",
   "save": "አስቀምጥ",

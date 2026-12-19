@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "מחבר־בליצפּאָסט",
   "inPlaceFieldAuthorSocialLink": "סאָציאַלער לינק",
   "inPlaceFieldAuthorSocialLink2": "צווייטער סאָציאַלער לינק",
-  "inPlaceFieldPageTags": "בלאַט־טעגן"
+  "inPlaceFieldPageTags": "בלאַט־טעגן",
+  "revisionRestoredLatest": "צוריקגעשטעלט. עס איז איצט די לעצטע ווערסיע; די וואָס עס האָט פֿאַרביטן בלײַבט אין בלאַט־היסטאָריע.",
+  "pageLocked": "בלאַט פֿאַרשלאָסן",
+  "pageUnlocked": "בלאַט אויפֿגעשלאָסן",
+  "pagePublished": "בלאַט פֿאַרעפֿנטלעכט",
+  "pageUnpublished": "בלאַט אָפּגעפֿאַרעפֿנטלעכט",
+  "pageHiddenInMenu": "בלאַט באַהאַלטן פֿונעם מעניו",
+  "pageShownInMenu": "בלאַט געוויזן אינעם מעניו",
+  "pageDetailsSaved": "בלאַט־פּרטים געהיט",
+  "siteDetailsSaved": "וועבזײַטל־פּרטים געהיט",
+  "discardKeptEdits": "אַוועקוואַרפֿן רעדאַקטירונגען",
+  "keepKeptEdits": "האַלטן זיי",
+  "discardKeptEditsTitle": "אַוועקוואַרפֿן נישט־געהיטע רעדאַקטירונגען?",
+  "discardKeptEditsMessage": "די רעדאַקטירונגען וואָס דער בלעטערער האָט געהאַלטן פֿאַר {title} וועלן ווערן אַוועקגענומען. דער געהיטער בלאַט בלײַבט ווי ער איז.",
+  "keptEditsDiscarded": "אַוועקגעוואָרפֿן די נישט־געהיטע רעדאַקטירונגען אין {title}",
+  "pageNotSaved": "דער בלאַט איז נישט געהיט געוואָרן: דער סערווער האָט אים נישט געקענט היטן. אײַערע רעדאַקטירונגען ווערן געהאַלטן אין דעם בלעטערער.",
+  "pageNotSavedReason": "דער בלאַט איז נישט געהיט געוואָרן: {reason} אײַערע רעדאַקטירונגען ווערן געהאַלטן אין דעם בלעטערער."
 }

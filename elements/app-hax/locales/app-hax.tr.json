@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Gizli özelliklerin kilidini aç",
   "showTerribleThemes": "Berbat temaları göster",
   "showHiddenTemplates": "Gizli şablonları göster",
+  "cheatCodes": "Hile kodları (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Eğlenceli ekstraların kilidini açın. Ya da arama açıkken bile her yerde yukarı yukarı aşağı aşağı sol sağ sol sağ B A yazın.",
+  "cheatCodesUnlocked": "🎮 Hile kodlarının kilidi açıldı! Yeni programlar için arama ve komutlara göz atın.",
+  "failedToUnlockCheatCodes": "🎮 Hile kodlarının kilidi açılamadı",
   "goToSite": "Siteye git",
   "systemSettings": "Sistem Ayarları",
   "gettingStartedTour": "Başlangıç turu",
@@ -174,5 +178,15 @@
   "you": "Siz",
   "yours": "Kuruluşunuz",
   "pluginsPanel": "Eklentiler",
-  "suppliersPanel": "Sağlayıcılar"
+  "suppliersPanel": "Sağlayıcılar",
+  "gogglesSuggestTemplate": "Topluluk: Şablon öner",
+  "gogglesSuggestTemplateAbout": "Gözlüğü İşaretle ile takın, yeniden kullanmak istediğiniz parçaya tıklayın ve ne için olduğunu söyleyin. Gönder, HTML'si ve bir ekran görüntüsüyle bir GitHub issue'su açar; böylece herkesin ekleyebileceği bir şablona dönüşebilir.",
+  "activeTheme": "Etkin",
+  "selectedTheme": "Seçili",
+  "activeAndSelected": "Şu an etkin ve seçili",
+  "activeNow": "Şu an etkin",
+  "selectedOnSave": "Seçili, kaydettiğinizde uygulanır",
+  "nothingAtAddressBefore": "Şu adreste site veya sayfa yok:",
+  "nothingAtAddressAfter": ". Yanlış yazılmış olabilir ya da site arşivlenmiş olabilir. Siteleriniz aşağıda.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

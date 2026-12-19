@@ -16,7 +16,7 @@
       },
       {
         "property": "subtitle",
-        "title": "Sub-title",
+        "title": "Subtitulo",
         "description": "Subtitle ng card."
       },
       {
@@ -26,7 +26,7 @@
       },
       {
         "property": "mediaSource",
-        "title": "Media source",
+        "title": "Pinagmulan ng media",
         "description": "Pangunahing media source."
       },
       {

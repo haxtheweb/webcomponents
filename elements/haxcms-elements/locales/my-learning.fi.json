@@ -145,5 +145,6 @@
   "zoom": "Zoomaus",
   "zoomFit": "Sovita koko kartta",
   "zoomIn": "Lähennä",
-  "zoomOut": "Loitonna"
+  "zoomOut": "Loitonna",
+  "savedOnThisDeviceOnly": "Tallennettu vain tälle laitteelle. Kukaan muu ei näe sitä, ellei tämä sivusto lähetä sitä oppimistietovarastoon."
 }

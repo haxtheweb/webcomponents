@@ -1,9 +1,9 @@
 {
   "audio": "เสียง",
   "openOnSpotify": "เปิดบน Spotify ในแท็บใหม่",
-  "embedTitle": "Spotify Embed",
-  "trackEmbedTitle": "Spotify Track Embed",
-  "albumEmbedTitle": "Spotify Album Embed",
-  "playlistEmbedTitle": "Spotify Playlist Embed",
-  "artistEmbedTitle": "Spotify Artist Embed"
+  "embedTitle": "ฝัง Spotify",
+  "trackEmbedTitle": "ฝังเพลง Spotify",
+  "albumEmbedTitle": "ฝังอัลบั้ม Spotify",
+  "playlistEmbedTitle": "ฝังเพลย์ลิสต์ Spotify",
+  "artistEmbedTitle": "ฝังศิลปิน Spotify"
 }

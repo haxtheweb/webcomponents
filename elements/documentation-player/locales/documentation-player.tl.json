@@ -34,7 +34,7 @@
   "runLive": "Patakbuhin ang live na demo rito",
   "openDemoSource": "Buksan ang source ng demo",
   "openDocs": "Buksan ang buong dokumentasyon",
-  "source": "Source",
+  "source": "Pinagmulan",
   "liveNote": "Nilo-load ang element at ipinapakita ang markup sa itaas. Ang mga pahinang humaharang sa mga panlabas na script ay magpapakita ng mensahe.",
   "liveOk": "Naipakita ang live na element.",
   "liveFail": "Hindi ma-load rito ang live na demo. Buksan ang source ng demo o i-paste ang HTML sa isang pahina.",

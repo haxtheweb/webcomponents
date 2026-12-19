@@ -62,5 +62,6 @@
   "noPages": "Lehti ei skannitud.",
   "comingSoon": "Tulekul",
   "trendsTitle": "Trendid",
-  "trendsBody": "Sõnad ja lehed aja jooksul ning mis on pärast viimast skannimist muutunud."
+  "trendsBody": "Sõnad ja lehed aja jooksul ning mis on pärast viimast skannimist muutunud.",
+  "byTopPageHint": "Struktuuri ülemise taseme lehed koos kõigega nende all"
 }

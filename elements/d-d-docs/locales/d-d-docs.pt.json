@@ -9,7 +9,7 @@
   "cssVariableLabelTitleCase": "Variável CSS:",
   "availableBorders": "Bordas disponíveis",
   "availableBreakpoints": "Breakpoints disponíveis",
-  "breakpoint": "Breakpoint",
+  "breakpoint": "Ponto de quebra",
   "size": "Tamanho",
   "breakpointSizesNote": "Os tamanhos são nomeados pela largura, não pelo dispositivo, então a mesma escala descreve a janela de visualização (temas) ou a própria largura de um elemento (grid-plate). Variáveis CSS não podem ser usadas dentro de media queries, então importe os números:",
   "readableFromJsViaCssVariables": "Legíveis a partir do JS via variáveis CSS:",

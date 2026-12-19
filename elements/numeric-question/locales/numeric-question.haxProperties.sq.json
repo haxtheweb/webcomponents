@@ -35,7 +35,7 @@
         "title": "Lloji i tolerancës",
         "description": "Absolute: plus ose minus tolerancën. Përqindje: plus ose minus atë përqindje të përgjigjes së saktë.",
         "options": {
-          "absolute": "Absolute",
+          "absolute": "Absolut",
           "percent": "Përqindje"
         }
       },

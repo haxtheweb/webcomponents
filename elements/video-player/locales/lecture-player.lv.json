@@ -1,5 +1,10 @@
 {
   "missingTitle": "Trūkst virsraksta",
   "closeLecturePlayer": "Aizvērt lekciju atskaņotāju",
-  "openLecturePlayer": "Atvērt lekciju atskaņotāju"
+  "openLecturePlayer": "Atvērt lekciju atskaņotāju",
+  "smallVideoSize": "Mazs video izmērs",
+  "normalVideoSize": "Parasts video izmērs",
+  "largeVideoSize": "Liels video izmērs",
+  "previousSlide": "Iepriekšējais slaids",
+  "nextSlide": "Nākamais slaids"
 }

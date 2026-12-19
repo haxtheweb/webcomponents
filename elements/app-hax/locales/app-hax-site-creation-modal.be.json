@@ -35,6 +35,8 @@
   "morePages": "+{count} яшчэ",
   "onePageHome": "Адна пустая галоўная старонка, гатовая для вашага змесціва",
   "pagesCount": "Старонак: {count}",
+  "blocksCount": "Блокаў: {count}",
+  "blockCount": "1 блок",
   "pagesLabel": "Стартавыя старонкі",
   "palettes": "Каляровых палітр: {count}",
   "previewTheme": "Праглядзець гэту тэму",

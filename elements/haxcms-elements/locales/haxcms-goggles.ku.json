@@ -132,7 +132,7 @@
   "page": "Rûpel",
   "none": "tune",
   "theme": "Tema",
-  "viewport": "Viewport",
+  "viewport": "Qada dîtinê",
   "source": "Çavkanî",
   "unknown": "nenas",
   "copyShotOpenIssue": "Dîmena ekranê kopî bike û pirsgirêkê veke",
@@ -213,5 +213,8 @@
   "downloadReplay": "Dubarekirinê dakêşe",
   "swappedCount": "Pelên taybet ên bi cihgiran hatine guhertin: {count}",
   "pathLabel": "Rê",
-  "githubAccount": "Rapor diçin GitHub; hesabekî GitHub ji te re pêwîst e."
+  "githubAccount": "Rapor diçin GitHub; hesabekî GitHub ji te re pêwîst e.",
+  "suggestTemplate": "Bike şablon",
+  "whatTemplateFor": "Ji bo çi ye, û kesek kengî wê bikar bîne?",
+  "templateMarkupNote": "Issue HTML ya vê beşê dihewîne, da ku bibe şablonek ku her kes dikare têxe. Tiştên taybet tê de nehêle."
 }

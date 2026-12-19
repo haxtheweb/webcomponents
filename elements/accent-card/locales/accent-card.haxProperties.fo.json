@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Myndaskipan",
         "description": "Vatnrøtt uppstilling av mynd",
         "options": {
           "left": "vinstra",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Lodrøtt myndaskipan",
         "description": "Lodrøtt uppstilling av mynd",
         "options": {
           "top": "ovast",

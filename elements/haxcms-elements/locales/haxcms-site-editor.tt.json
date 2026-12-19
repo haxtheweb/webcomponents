@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Автор эл. почтасы",
   "inPlaceFieldAuthorSocialLink": "Социаль челтәр сылтамасы",
   "inPlaceFieldAuthorSocialLink2": "Икенче социаль челтәр сылтамасы",
-  "inPlaceFieldPageTags": "Бит тэглары"
+  "inPlaceFieldPageTags": "Бит тэглары",
+  "revisionRestoredLatest": "Торгызылды. Хәзер бу — иң соңгы версия; ул алыштырганы Бит тарихында кала.",
+  "pageLocked": "Бит бикләнде",
+  "pageUnlocked": "Бит ачылды",
+  "pagePublished": "Бит бастырылды",
+  "pageUnpublished": "Бит бастырудан алынды",
+  "pageHiddenInMenu": "Бит менюдан яшерелде",
+  "pageShownInMenu": "Бит менюда күрсәтелә",
+  "pageDetailsSaved": "Бит мәгълүматлары сакланды",
+  "siteDetailsSaved": "Сайт мәгълүматлары сакланды",
+  "discardKeptEdits": "Үзгәртүләрне ташлау",
+  "keepKeptEdits": "Калдыру",
+  "discardKeptEditsTitle": "Сакланмаган үзгәртүләр ташлансынмы?",
+  "discardKeptEditsMessage": "Бу браузер {title} өчен саклаган үзгәртүләр бетереләчәк. Сакланган бит ничек бар, шулай кала.",
+  "keptEditsDiscarded": "{title} битендәге сакланмаган үзгәртүләр ташланды",
+  "pageNotSaved": "Бу бит сакланмады: сервер аны саклый алмады. Үзгәртүләрегез бу браузерда саклана.",
+  "pageNotSavedReason": "Бу бит сакланмады: {reason} Үзгәртүләрегез бу браузерда саклана."
 }

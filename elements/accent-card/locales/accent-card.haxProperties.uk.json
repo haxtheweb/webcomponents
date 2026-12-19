@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Вирівнювання зображення",
         "description": "Горизонтальне вирівнювання зображення",
         "options": {
           "left": "ліворуч",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Вертикальне вирівнювання зображення",
         "description": "Вертикальне вирівнювання зображення",
         "options": {
           "top": "вгорі",

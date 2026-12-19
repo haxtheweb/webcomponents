@@ -25,6 +25,7 @@
   "showing": "{from}–{to} o {total}",
   "perPage": "I kēlā me kēia ʻaoʻao",
   "selectRow": "Koho i ka lālani {n}",
+  "rowNumber": "lālani {n}",
   "selectAll": "Koho i nā mea a pau ma kēia ʻaoʻao",
   "selectedCount": "{n} i koho ʻia",
   "format": "Hōʻano",

@@ -55,6 +55,8 @@
   "actions": "Azzjonijiet",
   "viewRevisions": "Ara r-reviżjonijiet",
   "viewPageRevisions": "Ara r-reviżjonijiet tal-paġna",
+  "pageHistory": "Storja tal-paġna",
+  "pageHistoryOf": "Storja tal-paġna: {title}",
   "contentPagination": "Paġnazzjoni tal-kontenut",
   "replaceSummary": "Ġew aġġornati {pageCount} {pageUnit} b'{replacementCount} {replacementUnit}.",
   "pageUnit": "paġna",
@@ -151,5 +153,7 @@
   "unpublish": "Neħħi l-pubblikazzjoni",
   "unpublishedPages": "Tneħħiet il-pubblikazzjoni ta' {count} paġni.",
   "unpublishing": "Qed titneħħa l-pubblikazzjoni ta' {done} minn {count}…",
-  "viewRevisionsOf": "Ara r-reviżjonijiet ta' {title}"
+  "viewRevisionsOf": "Ara r-reviżjonijiet ta' {title}",
+  "deleteOneToTrash": "“{title}” imur fil-Barmil. Tista' tirrestawrah minn Settings tas-Sit, Kontenut, Barmil għal 30 jum.",
+  "deleteManyToTrash": "{count} paġni magħżula jmorru fil-Barmil. Tista' tirrestawrahom minn Settings tas-Sit, Kontenut, Barmil għal 30 jum."
 }

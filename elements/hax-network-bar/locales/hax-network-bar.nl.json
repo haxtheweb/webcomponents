@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Zet de bril op met Vertalen, klik op de woorden die fout zijn in jouw taal en geef de juiste. Verzenden opent een vooraf ingevuld GitHub-issue.",
   "installAll": "HAX installeren: alle manieren om het te krijgen",
   "installAllAbout": "De browser, de HAX CLI, Node.js, PHP, de desktopapp of een prompt voor je agent.",
-  "networkBar": "HAX-netwerkbalk"
+  "networkBar": "HAX-netwerkbalk",
+  "gogglesSuggestTemplate": "Community: stel een sjabloon voor",
+  "gogglesSuggestTemplateAbout": "Zet de bril op met Markeren, klik op het onderdeel dat je wilt hergebruiken en zeg waarvoor het is. Verzenden opent een GitHub-issue met de HTML en een schermafbeelding, zodat het een sjabloon kan worden dat iedereen kan invoegen."
 }

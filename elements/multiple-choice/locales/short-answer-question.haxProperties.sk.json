@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Začať zbalené",
         "description": "Ak je zbaliteľné, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
+      },
+      {
+        "property": "collapsed",
+        "title": "Začať zbalené",
+        "description": "Ak je zbaliteľné, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
       }
     ]
   }

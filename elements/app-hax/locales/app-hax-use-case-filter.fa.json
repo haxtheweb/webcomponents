@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "واردسازی محتوا از یک سایت HAXcms موجود",
   "haxcmsImportTooltip": "واردسازی HAXcms",
   "haxcmsImportPrompt": "URL سایت HAXcms",
+  "haxcmsZipImportTitle": "سایت HAXcms",
+  "haxcmsZipImportDescription": "وارد کردن سایتی که از HAX بارگیری شده (یک ‎.zip با site.json) در یک سایت جدید HAX، همراه با پوسته، فایل‌ها و تنظیمات آن",
+  "haxcmsZipImportTooltip": "وارد کردن zip سایت HAXcms",
+  "siteZipImportOff": "این سرور zip سایت نمی‌پذیرد. گردانندهٔ آن می‌تواند وارد کردن zip سایت را روشن کند.",
   "notionImportDescription": "واردسازی مخزن git خروجی‌گرفته‌شده از Notion",
   "notionImportTooltip": "واردسازی Notion",
   "notionImportPrompt": "URL مخزن git مربوط به Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "گفت‌وگوها",
   "importKindQuiz": "آزمونک‌ها",
   "importKindLink": "پیوندها",
-  "importKindFiles": "فایل‌ها"
+  "importKindFiles": "فایل‌ها",
+  "clearSearch": "پاک کردن جست‌وجو",
+  "showAllKits": "نمایش همهٔ کیت‌ها",
+  "archivedSitesHeading": "سایت‌های بایگانی‌شده",
+  "homePageTitle": "خانه",
+  "homePageContent": "برای شروع کار روی سایت HAX خود این صفحه را ویرایش کنید!",
+  "blankSiteDescriptionTheme": "پوستهٔ Clean One و یک صفحهٔ خانهٔ خالی"
 }

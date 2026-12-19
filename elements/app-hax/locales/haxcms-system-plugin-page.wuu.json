@@ -25,6 +25,7 @@
   "showing": "{from}–{to}，一共 {total}",
   "perPage": "每页",
   "selectRow": "选第 {n} 行",
+  "rowNumber": "第 {n} 行",
   "selectAll": "选搿页全部",
   "selectedCount": "选了 {n} 个",
   "format": "格式",

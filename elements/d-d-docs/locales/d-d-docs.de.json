@@ -14,7 +14,7 @@
   "breakpointSizesNote": "Größen sind nach Breite benannt, nicht nach Gerät, sodass dieselbe Skala den Viewport (Themes) oder die eigene Breite eines Elements (grid-plate) beschreibt. CSS-Variablen können nicht in Media Queries verwendet werden, also importiere die Zahlen:",
   "readableFromJsViaCssVariables": "Per JS über CSS-Variablen auslesbar:",
   "layoutWidths": "Layoutbreiten",
-  "region": "Region",
+  "region": "Bereich",
   "width": "Breite",
   "cssVariable": "CSS-Variable",
   "layoutWidthAliasesNote": "Themes beschreiben ihre Bereiche mit den Aliasen {contentWidth}, {sidebarWidth}, {containerWidth} und {layoutGutter}. Rasterelemente verwenden {gridGap} und {gridItemSpacing}.",

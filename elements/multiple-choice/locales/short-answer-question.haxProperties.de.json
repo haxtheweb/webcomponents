@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Eingeklappt starten",
         "description": "Wenn einklappbar, wird zunächst eine geschlossene Zeile angezeigt, die nur die Frage und ihren Status enthält."
+      },
+      {
+        "property": "collapsed",
+        "title": "Eingeklappt starten",
+        "description": "Wenn einklappbar, als geschlossene Zeile starten, die nur die Frage und ihren Status zeigt."
       }
     ]
   }

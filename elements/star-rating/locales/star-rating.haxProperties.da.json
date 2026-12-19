@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "score",
-        "title": "Score",
+        "title": "Point",
         "description": "Aktuel scoreværdi."
       },
       {

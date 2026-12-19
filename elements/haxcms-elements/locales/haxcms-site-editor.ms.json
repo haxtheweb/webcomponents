@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mel pengarang",
   "inPlaceFieldAuthorSocialLink": "Pautan sosial",
   "inPlaceFieldAuthorSocialLink2": "Pautan sosial kedua",
-  "inPlaceFieldPageTags": "Teg halaman"
+  "inPlaceFieldPageTags": "Teg halaman",
+  "revisionRestoredLatest": "Dipulihkan. Ia kini versi terkini; versi yang digantikannya kekal dalam Sejarah halaman.",
+  "pageLocked": "Halaman dikunci",
+  "pageUnlocked": "Halaman dibuka kunci",
+  "pagePublished": "Halaman diterbitkan",
+  "pageUnpublished": "Halaman dinyahterbit",
+  "pageHiddenInMenu": "Halaman disembunyikan daripada menu",
+  "pageShownInMenu": "Halaman ditunjukkan dalam menu",
+  "pageDetailsSaved": "Butiran halaman disimpan",
+  "siteDetailsSaved": "Butiran laman disimpan",
+  "discardKeptEdits": "Buang suntingan",
+  "keepKeptEdits": "Simpan",
+  "discardKeptEditsTitle": "Buang suntingan yang belum disimpan?",
+  "discardKeptEditsMessage": "Suntingan yang disimpan pelayar ini untuk {title} akan dibuang. Halaman yang disimpan kekal seperti sedia ada.",
+  "keptEditsDiscarded": "Suntingan yang belum disimpan pada {title} telah dibuang",
+  "pageNotSaved": "Halaman ini tidak disimpan: pelayan tidak dapat menyimpannya. Suntingan anda disimpan dalam pelayar ini.",
+  "pageNotSavedReason": "Halaman ini tidak disimpan: {reason} Suntingan anda disimpan dalam pelayar ini."
 }

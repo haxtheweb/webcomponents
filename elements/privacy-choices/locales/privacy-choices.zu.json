@@ -1,5 +1,6 @@
 {
   "heading": "Amasevisi le sayithi engawasebenzisa",
+  "headingBrowser": "Amasevisi i-HAX engawasebenzisa kulesi siphequluli",
   "allowPrefix": "Vumela",
   "stateAllow": "Kuvunyelwe",
   "stateDeny": "Akuvunyelwe",
@@ -7,6 +8,7 @@
   "withdrawAll": "Hoxisa zonke izinketho",
   "changedAllow": "Kulondoloziwe: {service} ivunyelwe.",
   "changedDeny": "Kulondoloziwe: {service} ayivunyelwe.",
+  "changedAsk": "Kulondoloziwe: {service} izobuza kuqala.",
   "withdrawn": "Zonke izinketho zihoxisiwe. Isevisi ngayinye izophinda ibuze.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

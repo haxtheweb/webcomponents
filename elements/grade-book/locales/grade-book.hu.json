@@ -67,5 +67,9 @@
   "rosterCaption": "Hallgatók: {students} · Feladatok: {assignments}",
   "gridInstructions": "A nyílbillentyűkkel lehet lépkedni az osztályzatok között, az Enter megnyitja az értékelést",
   "totalScore": "Összpontszám",
-  "lockTotalScore": "Összpontszám zárolása"
+  "lockTotalScore": "Összpontszám zárolása",
+  "tagPicked": "{tag} kiválasztva. A hozzáadáshoz jelöljön ki egy értékelési cellát, vagy nyomja meg az Enter billentyűt a mezőjében.",
+  "tagPlaced": "{tag} hozzáadva ehhez: {cell}.",
+  "tagUnpicked": "{tag} letéve.",
+  "tagsHelp": "Húzzon egy címkét egy értékelési cellára, vagy jelölje ki a címkét, majd a cellát."
 }

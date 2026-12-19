@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Billedjustering",
         "description": "Vandret justering af billede",
         "options": {
           "left": "venstre",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Lodret billedjustering",
         "description": "Lodret justering af billede",
         "options": {
           "top": "top",

@@ -16,5 +16,8 @@
   "minutesAgo": "{n} daqiiqo ka hor",
   "scanFailed": "Baadhitaanku ma dhammaan.",
   "tryAgain": "Mar kale isku day",
-  "noScreen": "Shaashaddan weli lama heli karo."
+  "noScreen": "Shaashaddan weli lama heli karo.",
+  "scannedKept": "Waxaa la baaray {pages} bog browser-kaaga {when}. Warbixintan lama hayo; kaarka goobtaadu wuxuu hayaa hubintiisa bogga.",
+  "scannedOneKept": "Waxaa la baaray 1 bog browser-kaaga {when}. Warbixintan lama hayo; kaarka goobtaadu wuxuu hayaa hubintiisa bogga.",
+  "pageCheckTotals": "Hubinta bogagga ee bogaggan, oo kaarka goobtaadu tiriyo: {fix} in la saxo, {check} in dib loo eego"
 }

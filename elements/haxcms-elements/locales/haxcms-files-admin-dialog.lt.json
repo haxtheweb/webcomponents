@@ -11,7 +11,7 @@
   "hour": "valandą",
   "hours": "valandas",
   "minute": "minutę",
-  "minutes": "minutes",
+  "minutes": "minutės",
   "second": "sekundę",
   "seconds": "sekundes",
   "unableToLoadFiles": "Nepavyko įkelti failų",
@@ -151,5 +151,11 @@
   "sortName": "Pavadinimas",
   "sortNewest": "Pirmiausia naujausi",
   "sortOldest": "Pirmiausia seniausi",
-  "uploading": "Įkeliama…"
+  "uploading": "Įkeliama…",
+  "renameFileTitle": "Pervardyti failą",
+  "uploadTypesAccepted": "Ši svetainė priima: {types}.",
+  "uploadTypesSetting": "Priimami failų tipai nustatomi skiltyje Sistemos nustatymai, Medija, Priimami failų formatai.",
+  "scaleSkippedOne": "Niekas nebuvo pakeista: paveikslėlis jau yra {size} ar mažesnis",
+  "scaleSkippedMany": "Niekas nebuvo pakeista: paveikslėliai ({count}) jau yra {size} ar mažesni",
+  "scaleSkippedSome": "{count} jau yra {size} ar mažesni, palikti kaip buvo"
 }

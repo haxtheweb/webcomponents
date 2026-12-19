@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} ከ{total} ውጤቶች",
   "runResult": "ውጤት አሂድ",
   "sayPickResult": "ሁለተኛው",
-  "voiceNeedsConsent": "ይህ አሳሽ በመሣሪያዎ ላይ ንግግርን መረዳት አይችልም።"
+  "voiceNeedsConsent": "ይህ አሳሽ በመሣሪያዎ ላይ ንግግርን መረዳት አይችልም።",
+  "pathSite": "ድረ ገጽ",
+  "pathEditor": "አርታዒ",
+  "pathSettings": "ቅንብሮች",
+  "pathYou": "እርስዎ",
+  "pathGettingStarted": "መጀመር"
 }

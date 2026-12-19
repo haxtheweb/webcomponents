@@ -35,6 +35,8 @@
   "morePages": "+{count} eile",
   "onePageHome": "Leathanach Baile bán amháin, réidh do d'ábhar",
   "pagesCount": "{count} leathanach",
+  "blocksCount": "{count} bloc",
+  "blockCount": "1 bhloc",
   "pagesLabel": "Leathanaigh tosaigh",
   "palettes": "{count} pailéad dathanna",
   "previewTheme": "Réamhamharc ar an téama seo",

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Бир жумага жашырылды",
   "dismissed": "Жабылды",
   "undo": "Жокко чыгаруу",
-  "open": "Ачуу"
+  "open": "Ачуу",
+  "jobSiteDownload": "Сайт жүктөлүүдө",
+  "jobStepCollect": "Сайт даярдалууда",
+  "jobStepZip": "Сайт архивделүүдө",
+  "jobSiteDownloadReady": "{name} даяр",
+  "jobDownloadIt": "Жүктөп алуу",
+  "jobSiteDownloadFailed": "Сайтты жүктөө токтоду",
+  "jobProgress": "{title}: жүрүшү",
+  "nothingShownHidden": "Көңүл бура турган эч нерсе жок ({count} жашырылган)",
+  "onlyNews": "Көңүл бура турган эч нерсе жок. Жаңылыктарда жаңы: {count}"
 }

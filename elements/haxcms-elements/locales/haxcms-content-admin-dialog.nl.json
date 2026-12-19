@@ -55,6 +55,8 @@
   "actions": "Acties",
   "viewRevisions": "Revisies bekijken",
   "viewPageRevisions": "Paginarevisies bekijken",
+  "pageHistory": "Paginageschiedenis",
+  "pageHistoryOf": "Paginageschiedenis: {title}",
   "contentPagination": "Paginering van inhoud",
   "replaceSummary": "{pageCount} {pageUnit} bijgewerkt met {replacementCount} {replacementUnit}.",
   "pageUnit": "pagina",
@@ -151,5 +153,7 @@
   "unpublish": "Depubliceren",
   "unpublishedPages": "{count} pagina's gedepubliceerd.",
   "unpublishing": "{done} van {count} depubliceren…",
-  "viewRevisionsOf": "Revisies van {title} bekijken"
+  "viewRevisionsOf": "Revisies van {title} bekijken",
+  "deleteOneToTrash": "“{title}” gaat naar de prullenbak. Je kunt het 30 dagen lang herstellen via Site-instellingen, Inhoud, Prullenbak.",
+  "deleteManyToTrash": "{count} geselecteerde pagina's gaan naar de prullenbak. Je kunt ze 30 dagen lang herstellen via Site-instellingen, Inhoud, Prullenbak."
 }

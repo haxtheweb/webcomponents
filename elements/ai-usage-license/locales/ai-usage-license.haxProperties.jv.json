@@ -20,7 +20,7 @@
       },
       {
         "property": "uri",
-        "title": "AIUL URI (OER Schema)",
+        "title": "URI AIUL (OER Schema)",
         "description": "OER Schema: URI kanggo kaca referensi Lisènsi Panggunaan AI. Diisi otomatis saka pranala lisènsi yèn durung disetel."
       }
     ]

@@ -80,8 +80,12 @@
   "historyFailedOne": "1 పేజీ చరిత్రను చదవలేకపోయాము.",
   "viewRevisions": "సవరణలను చూడు",
   "viewRevisionsOf": "{title} సవరణలను చూడు",
+  "pageHistory": "పేజీ చరిత్ర",
+  "pageHistoryOf": "పేజీ చరిత్ర: {title}",
   "morePages": "+{n} మరిన్ని",
   "remindersTitle": "రిమైండర్‌లు",
   "remindersText": "{days} రోజులుగా తాకని పేజీల కోసం రిమైండర్‌లు.",
-  "remindersTextYear": "ఒక సంవత్సరంగా తాకని పేజీల కోసం రిమైండర్‌లు."
+  "remindersTextYear": "ఒక సంవత్సరంగా తాకని పేజీల కోసం రిమైండర్‌లు.",
+  "timelineDatesHint": "ప్రతి పేజీ ఎప్పుడు తయారైంది మరియు చివరిగా ఎప్పుడు మార్చబడింది అనే దాని నుండి",
+  "noDatedChanges": "తేదీ ఉన్న మార్పులు ఇంకా లేవు"
 }

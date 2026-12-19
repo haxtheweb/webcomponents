@@ -27,5 +27,10 @@
   "themePreview": "Rhagolwg Thema",
   "save": "Cadw",
   "accentNone": "Dim",
-  "changed": "wedi newid"
+  "changed": "wedi newid",
+  "themeSettings": "Gosodiadau {name}",
+  "themeSettingsUnnamed": "Gosodiadau thema",
+  "themeSettingsDescription": "Opsiynau y mae'r thema hon yn eu cynnig. Mae pob thema'n cadw ei rhai ei hun, felly mae newid thema ac yn ôl yn eu cadw.",
+  "themeSettingsNotSaved": "Ni chadwyd gosodiadau'r thema: {message}",
+  "paletteColorsDescription": "Y lliwiau y mae'r thema gyfan yn eu defnyddio"
 }

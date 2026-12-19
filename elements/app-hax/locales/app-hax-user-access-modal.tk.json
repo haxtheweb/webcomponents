@@ -9,5 +9,10 @@
   "loadingAddingUser": "Ulanyjy goşulýar...",
   "grantAccessTo": "Elýeterlilik bermek:",
   "networkErrorTryAgain": "Tor ýalňyşlygy ýüze çykdy. Gaýtadan synanyşyň.",
-  "characterWillAppear": "Ulanyjy adyny girizeniňizde keşp peýda bolar"
+  "characterWillAppear": "Ulanyjy adyny girizeniňizde keşp peýda bolar",
+  "enterAUsername": "Goşmaly adamyň ulanyjy adyny giriziň.",
+  "whoHasAccess": "Kimiň elýeterliligi bar",
+  "siteOwner": "{name} (eýesi)",
+  "onlyOwnerHasAccess": "Häzirlikçe diňe eýesiniň elýeterliligi bar.",
+  "loadingWhoHasAccess": "Kimiň elýeterliligi barlygy ýüklenýär..."
 }

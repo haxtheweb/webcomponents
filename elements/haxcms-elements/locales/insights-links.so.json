@@ -49,7 +49,7 @@
   "leanOnHint": "Kuwa lagu dhex daray iyo muuqaallada bog kasta",
   "noLeanOn": "Ma jiraan bogag ku tiirsan kuwa lagu dhex daray ama muuqaallo dibadda ah.",
   "embedCount": "{n} embed",
-  "embedOne": "1 embed",
+  "embedOne": "1 gelin",
   "videoCount": "{n} muuqaal",
   "videoOne": "1 muuqaal",
   "worksheet": "warqad shaqo",
@@ -100,5 +100,6 @@
   "problemsCaption": "Xiriiriyeyaasha dibadda ee u baahan dareen",
   "result": "Natiijo",
   "noProblems": "Xiriiriye kasta oo dibadda ah oo la hubiyay wuu jawaabay.",
-  "noOutsideToCheck": "Ma jiraan xiriiriyeyaal dibadda ah oo la hubiyo."
+  "noOutsideToCheck": "Ma jiraan xiriiriyeyaal dibadda ah oo la hubiyo.",
+  "linkFindingsHint": "Laga soo qaatay xiriiriyeyaasha bog kasta iyo cinwaannada bogagga goobta"
 }

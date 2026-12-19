@@ -55,6 +55,8 @@
   "actions": "Izenzo",
   "viewRevisions": "Buka ukubuyekezwa",
   "viewPageRevisions": "Buka izinguqulo zekhasi",
+  "pageHistory": "Umlando wekhasi",
+  "pageHistoryOf": "Umlando wekhasi: {title}",
   "contentPagination": "Ukwehlukaniswa kwamakhasi kokuqukethwe",
   "replaceSummary": "Kubuyekeziwe {pageUnit}: {pageCount}, {replacementUnit}: {replacementCount}.",
   "pageUnit": "ikhasi",
@@ -151,5 +153,7 @@
   "unpublish": "Yeka ukushicilela",
   "unpublishedPages": "Kuyekwe ukushicilelwa kwamakhasi angu-{count}.",
   "unpublishing": "Kuyekwa ukushicilela angu-{done} kwangu-{count}…",
-  "viewRevisionsOf": "Buka izibuyekezo ze-{title}"
+  "viewRevisionsOf": "Buka izibuyekezo ze-{title}",
+  "deleteOneToTrash": "“{title}” iya kudoti. Ungayibuyisela kokuthi Izilungiselelo Zesayithi, Okuqukethwe, Udoti izinsuku ezingu-30.",
+  "deleteManyToTrash": "Amakhasi akhethiwe angu-{count} aya kudoti. Ungawabuyisela kokuthi Izilungiselelo Zesayithi, Okuqukethwe, Udoti izinsuku ezingu-30."
 }

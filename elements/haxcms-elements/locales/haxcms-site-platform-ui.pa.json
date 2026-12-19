@@ -60,5 +60,6 @@
   "changed": "ਬਦਲਿਆ",
   "featureOff": "{label} ਬੰਦ",
   "featureOn": "{label} ਚਾਲੂ",
-  "featuresOnCount": "{total} ਵਿੱਚੋਂ {on} ਚਾਲੂ"
+  "featuresOnCount": "{total} ਵਿੱਚੋਂ {on} ਚਾਲੂ",
+  "cancel": "ਰੱਦ ਕਰੋ"
 }

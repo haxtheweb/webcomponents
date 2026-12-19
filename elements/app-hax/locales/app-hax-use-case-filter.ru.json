@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Импортировать содержимое из существующего сайта HAXcms",
   "haxcmsImportTooltip": "Импорт HAXcms",
   "haxcmsImportPrompt": "URL сайта HAXcms",
+  "haxcmsZipImportTitle": "Сайт HAXcms",
+  "haxcmsZipImportDescription": "Импортировать сайт, скачанный из HAX (.zip с site.json), в новый сайт HAX вместе с его темой, файлами и настройками",
+  "haxcmsZipImportTooltip": "Импорт zip-архива сайта HAXcms",
+  "siteZipImportOff": "Этот сервер не принимает zip-архивы сайтов. Его администратор может включить импорт zip-архивов сайтов.",
   "notionImportDescription": "Импортировать git-репозиторий, экспортированный из Notion",
   "notionImportTooltip": "Импорт Notion",
   "notionImportPrompt": "URL git-репозитория Notion",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Обсуждения",
   "importKindQuiz": "Тесты",
   "importKindLink": "Ссылки",
-  "importKindFiles": "Файлы"
+  "importKindFiles": "Файлы",
+  "clearSearch": "Очистить поиск",
+  "showAllKits": "Показать все наборы",
+  "archivedSitesHeading": "Архивные сайты",
+  "homePageTitle": "Главная",
+  "homePageContent": "Отредактируйте эту страницу, чтобы начать работу над сайтом HAX!",
+  "blankSiteDescriptionTheme": "Тема Clean One и одна пустая главная страница"
 }

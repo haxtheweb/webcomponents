@@ -80,8 +80,12 @@
   "historyFailedOne": "Не ўдалося прачытаць гісторыю 1 старонкі.",
   "viewRevisions": "Праглядзець рэдакцыі",
   "viewRevisionsOf": "Праглядзець рэдакцыі {title}",
+  "pageHistory": "Гісторыя старонкі",
+  "pageHistoryOf": "Гісторыя старонкі: {title}",
   "morePages": "+{n} яшчэ",
   "remindersTitle": "Напаміны",
   "remindersText": "Напаміны пра старонкі, якіх не кранулі {days} дзён.",
-  "remindersTextYear": "Напаміны пра старонкі, якіх не кранулі год."
+  "remindersTextYear": "Напаміны пра старонкі, якіх не кранулі год.",
+  "timelineDatesHint": "Паводле таго, калі кожная старонка была створана і апошні раз зменена",
+  "noDatedChanges": "Пакуль няма змен з датамі"
 }

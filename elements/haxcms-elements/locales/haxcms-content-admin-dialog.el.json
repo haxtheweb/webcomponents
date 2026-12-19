@@ -55,6 +55,8 @@
   "actions": "Ενέργειες",
   "viewRevisions": "Προβολή αναθεωρήσεων",
   "viewPageRevisions": "Προβολή αναθεωρήσεων σελίδας",
+  "pageHistory": "Ιστορικό σελίδας",
+  "pageHistoryOf": "Ιστορικό σελίδας: {title}",
   "contentPagination": "Σελιδοποίηση περιεχομένου",
   "replaceSummary": "Ενημερώθηκαν {pageCount} {pageUnit} με {replacementCount} {replacementUnit}.",
   "pageUnit": "σελίδα",
@@ -151,5 +153,7 @@
   "unpublish": "Κατάργηση δημοσίευσης",
   "unpublishedPages": "Καταργήθηκε η δημοσίευση {count} σελίδων.",
   "unpublishing": "Κατάργηση δημοσίευσης {done} από {count}…",
-  "viewRevisionsOf": "Προβολή αναθεωρήσεων του {title}"
+  "viewRevisionsOf": "Προβολή αναθεωρήσεων του {title}",
+  "deleteOneToTrash": "Το «{title}» μεταφέρεται στον Κάδο. Μπορείτε να το επαναφέρετε από τις Ρυθμίσεις ιστότοπου, Περιεχόμενο, Κάδος για 30 ημέρες.",
+  "deleteManyToTrash": "{count} επιλεγμένες σελίδες μεταφέρονται στον Κάδο. Μπορείτε να τις επαναφέρετε από τις Ρυθμίσεις ιστότοπου, Περιεχόμενο, Κάδος για 30 ημέρες."
 }

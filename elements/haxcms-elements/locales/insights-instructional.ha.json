@@ -61,5 +61,6 @@
   "thresholds": "Iyakoki",
   "thresholdsTitle": "An ƙayyade iyakoki a yanzu.",
   "thresholdsInUse": "Bangon rubutu yana da fiye da sakin layi {perHeading} kowane kanun labari; dogon shafi yana da sakin layi {longPage} ko fiye; siraran shafi yana da ƙasa da kalmomi {thinWords}.",
-  "thresholdsBody": "Za a iya daidaita su kowane gidan yanar gizo."
+  "thresholdsBody": "Za a iya daidaita su kowane gidan yanar gizo.",
+  "noWeeks": "Babu sashen da aka sanya wa suna a matsayin mako."
 }

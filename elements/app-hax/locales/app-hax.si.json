@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "සැඟවුණු විශේෂාංග අගුළු හරින්න",
   "showTerribleThemes": "භයානක තේමා පෙන්වන්න",
   "showHiddenTemplates": "සැඟවුණු අච්චු පෙන්වන්න",
+  "cheatCodes": "වංචා කේත (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "විහිළු අමතර දේ අගුළු හරින්න. නැතහොත් සෙවුම විවෘතව තිබියදීත් ඕනෑම තැනක ඉහළ ඉහළ පහළ පහළ වම දකුණ වම දකුණ B A ටයිප් කරන්න.",
+  "cheatCodesUnlocked": "🎮 වංචා කේත අගුළු හරින ලදී! නව වැඩසටහන් සඳහා සෙවුම සහ විධාන බලන්න.",
+  "failedToUnlockCheatCodes": "🎮 වංචා කේත අගුළු හැරීමට අසමත් විය",
   "goToSite": "අඩවියට යන්න",
   "systemSettings": "පද්ධති සැකසුම්",
   "gettingStartedTour": "ආරම්භක චාරිකාව",
@@ -174,5 +178,15 @@
   "you": "ඔබ",
   "yours": "ඔබේ ආයතනය",
   "pluginsPanel": "ප්ලගින",
-  "suppliersPanel": "සැපයුම්කරුවන්"
+  "suppliersPanel": "සැපයුම්කරුවන්",
+  "gogglesSuggestTemplate": "ප්‍රජාව: සැකිල්ලක් යෝජනා කරන්න",
+  "gogglesSuggestTemplateAbout": "ධජය සමඟ කණ්ණාඩි පළඳින්න, නැවත භාවිත කිරීමට කැමති කොටස ක්ලික් කර එය කුමක් සඳහාදැයි කියන්න. ඉදිරිපත් කිරීමෙන් එහි HTML සහ තිර රුවක් සහිත GitHub issue එකක් විවෘත වේ, එවිට එය ඕනෑම කෙනෙකුට ඇතුළු කළ හැකි සැකිල්ලක් බවට පත් විය හැක.",
+  "activeTheme": "සක්‍රිය",
+  "selectedTheme": "තෝරා ඇත",
+  "activeAndSelected": "දැන් සක්‍රිය සහ තෝරා ඇත",
+  "activeNow": "දැන් සක්‍රිය",
+  "selectedOnSave": "තෝරා ඇත, ඔබ සුරකින විට යෙදේ",
+  "nothingAtAddressBefore": "මෙහි අඩවියක් හෝ පිටුවක් නැත:",
+  "nothingAtAddressAfter": ". එය වැරදියට ටයිප් කර තිබිය හැක, නැතහොත් අඩවිය සංරක්ෂණය කර තිබිය හැක. ඔබේ අඩවි පහතින් ඇත.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

@@ -61,7 +61,7 @@
   "audioDescriptionLabel": "Zvučni opis",
   "audioDescriptionTitle": "Zapis zvučnog opisa",
   "audioDescriptionDescription": "URL zapisa zvučnog opisa (MP3 datoteka) koji pripovijeda vizualne elemente.",
-  "video": "Video",
+  "video": "Videozapis",
   "audio": "Zvuk",
   "interactive": "interaktivno"
 }

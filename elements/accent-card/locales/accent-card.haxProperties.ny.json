@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Kalunzanitsidwe ka chithunzi",
         "description": "Kayikidwe Kopingasa ka Chithunzi",
         "options": {
           "left": "kumanzere",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Kalunzanitsidwe koyimirira ka chithunzi",
         "description": "Kayikidwe Koima ka Chithunzi",
         "options": {
           "top": "pamwamba",

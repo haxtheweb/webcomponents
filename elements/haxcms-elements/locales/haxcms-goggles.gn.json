@@ -213,5 +213,8 @@
   "downloadReplay": "Emboguejy ñembohetãjey",
   "swappedCount": "Marandurenda ñemi oñemoambuéva moĩha rehe: {count}",
   "pathLabel": "Tape",
-  "githubAccount": "Marandu oho GitHub-pe; eikotevẽ peteĩ GitHub mba'ete."
+  "githubAccount": "Marandu oho GitHub-pe; eikotevẽ peteĩ GitHub mba'ete.",
+  "suggestTemplate": "Ejapo tembiecharã",
+  "whatTemplateFor": "Mba'épa oservi, ha araka'épa peteĩ tapicha oipurúta?",
+  "templateMarkupNote": "Issue ogueraha ko pehẽngue HTML, ikatu hag̃uáicha oiko tembiecharã oimeraẽva omoinge hag̃ua. Ani emoinge mba'eve ñemiguáva."
 }

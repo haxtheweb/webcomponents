@@ -107,6 +107,8 @@
   "lockedPage": "Låste {title}",
   "markedPage": "{title} slettes ved gemning",
   "markedPages": "{count} sider slettes ved gemning",
+  "markedPageKeepsSubpage": "{title} slettes, når du gemmer. Dens underside bliver og flyttes et niveau op",
+  "markedPageKeepsSubpages": "{title} slettes, når du gemmer. Dens {count} undersider bliver og flyttes et niveau op",
   "moveCancelled": "Flytning annulleret",
   "movePage": "Flyt {title}",
   "movedDown": "Flyttede {title} ned",

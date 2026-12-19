@@ -100,5 +100,6 @@
   "problemsCaption": "Nā loulou o waho e pono ai ka nānā",
   "result": "Hopena",
   "noProblems": "Ua pane kēlā me kēia loulou o waho i nānā ʻia.",
-  "noOutsideToCheck": "ʻAʻohe loulou o waho e nānā ai."
+  "noOutsideToCheck": "ʻAʻohe loulou o waho e nānā ai.",
+  "linkFindingsHint": "Mai nā loulou ma kēlā me kēia ʻaoʻao a me nā helu wahi o nā ʻaoʻao o ke kahua"
 }

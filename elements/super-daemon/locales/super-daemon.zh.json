@@ -102,5 +102,10 @@
   "resultsOfTotal": "{count} / {total} 个结果",
   "runResult": "运行某个结果",
   "sayPickResult": "第二个",
-  "voiceNeedsConsent": "此浏览器无法在你的设备上识别语音。"
+  "voiceNeedsConsent": "此浏览器无法在你的设备上识别语音。",
+  "pathSite": "站点",
+  "pathEditor": "编辑器",
+  "pathSettings": "设置",
+  "pathYou": "你",
+  "pathGettingStarted": "入门"
 }

@@ -14,7 +14,7 @@
   "seconds": "segundos",
   "bulkReplaceConfirm": "Esta substituição em massa não pode ser desfeita. Continuar?",
   "emptyReplacementConfirm": "O texto de substituição está vazio, então isto removerá todas as correspondências. Confirme novamente para continuar.",
-  "tag": "Tag",
+  "tag": "Etiqueta",
   "parentPageTitle": "Título da página pai",
   "selectorPlaceholder": "Seletor simples (exemplo: h2, a[href], img[alt=\"\"])",
   "fullTextPlaceholder": "Texto a encontrar no título, nas tags e no conteúdo",
@@ -23,7 +23,7 @@
   "filterBy": "Filtrar por",
   "searchContent": "Pesquisar conteúdo",
   "visibility": "Visibilidade",
-  "tags": "Tags",
+  "tags": "Etiquetas",
   "parentPage": "Página pai",
   "value": "Valor",
   "any": "Qualquer",
@@ -55,6 +55,8 @@
   "actions": "Ações",
   "viewRevisions": "Ver revisões",
   "viewPageRevisions": "Ver revisões da página",
+  "pageHistory": "Histórico da página",
+  "pageHistoryOf": "Histórico da página: {title}",
   "contentPagination": "Paginação do conteúdo",
   "replaceSummary": "Atualização: {pageCount} {pageUnit} com {replacementCount} {replacementUnit}.",
   "pageUnit": "página",
@@ -151,5 +153,7 @@
   "unpublish": "Despublicar",
   "unpublishedPages": "{count} páginas despublicadas.",
   "unpublishing": "Despublicando {done} de {count}…",
-  "viewRevisionsOf": "Ver revisões de {title}"
+  "viewRevisionsOf": "Ver revisões de {title}",
+  "deleteOneToTrash": "“{title}” vai para a Lixeira. Você pode restaurá-la em Configurações do site, Conteúdo, Lixeira por 30 dias.",
+  "deleteManyToTrash": "{count} páginas selecionadas vão para a Lixeira. Você pode restaurá-las em Configurações do site, Conteúdo, Lixeira por 30 dias."
 }

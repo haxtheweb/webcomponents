@@ -17,5 +17,14 @@
   "hiddenForAWeek": "ഒരാഴ്ചത്തേക്ക് മറച്ചു",
   "dismissed": "ഒഴിവാക്കി",
   "undo": "പഴയപടിയാക്കുക",
-  "open": "തുറക്കുക"
+  "open": "തുറക്കുക",
+  "jobSiteDownload": "ഒരു സൈറ്റ് ഡൗൺലോഡ് ചെയ്യുന്നു",
+  "jobStepCollect": "സൈറ്റ് തയ്യാറാക്കുന്നു",
+  "jobStepZip": "സൈറ്റ് zip ചെയ്യുന്നു",
+  "jobSiteDownloadReady": "{name} തയ്യാറാണ്",
+  "jobDownloadIt": "ഡൗൺലോഡ് ചെയ്യുക",
+  "jobSiteDownloadFailed": "സൈറ്റ് ഡൗൺലോഡ് നിലച്ചു",
+  "jobProgress": "{title}: പുരോഗതി",
+  "nothingShownHidden": "ഒന്നിനും നിങ്ങളുടെ ശ്രദ്ധ ആവശ്യമില്ല ({count} മറച്ചു)",
+  "onlyNews": "ഒന്നിനും നിങ്ങളുടെ ശ്രദ്ധ ആവശ്യമില്ല. പുതിയതെന്ത് എന്നതിൽ പുതിയത്: {count}"
 }

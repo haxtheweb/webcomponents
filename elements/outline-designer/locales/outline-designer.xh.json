@@ -107,6 +107,8 @@
   "lockedPage": "Kutshixwe {title}",
   "markedPage": "{title} liya kucinywa xa kugcinwa",
   "markedPages": "Amaphepha angu-{count} aya kucinywa xa kugcinwa",
+  "markedPageKeepsSubpage": "{title} iza kucinywa xa kugcinwa. Iphepha layo elingaphantsi liyahlala lize linyuke inqanaba elinye",
+  "markedPageKeepsSubpages": "{title} iza kucinywa xa kugcinwa. Amaphepha ayo angaphantsi angama-{count} ayahlala aze anyuke inqanaba elinye",
   "moveCancelled": "Ukuhambisa kurhoxisiwe",
   "movePage": "Hambisa {title}",
   "movedDown": "{title} lihanjiswe ezantsi",

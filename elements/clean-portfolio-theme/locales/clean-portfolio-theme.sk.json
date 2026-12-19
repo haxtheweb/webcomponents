@@ -10,7 +10,7 @@
   "all": "Všetko",
   "pageNumberOfTotal": "Číslo stránky: {current} z {total}",
   "siteGenerated": "Web vygenerovaný: {date}",
-  "copyright": "Copyright: {year} {author}",
+  "copyright": "Autorské práva: {year} {author}",
   "viewContentByTag": "Zobraziť obsah podľa značky",
   "licenseGraphic": "Grafika {license}"
 }

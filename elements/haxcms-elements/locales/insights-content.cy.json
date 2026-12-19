@@ -62,5 +62,6 @@
   "noPages": "Dim tudalennau wedi'u sganio.",
   "comingSoon": "Ar ddod",
   "trendsTitle": "Tueddiadau",
-  "trendsBody": "Geiriau a thudalennau dros amser, a beth sydd wedi newid ers y sgan diwethaf."
+  "trendsBody": "Geiriau a thudalennau dros amser, a beth sydd wedi newid ers y sgan diwethaf.",
+  "byTopPageHint": "Tudalennau ar frig yr amlinelliad, gyda phopeth oddi tanynt"
 }

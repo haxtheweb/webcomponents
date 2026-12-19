@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Skakel",
         "description": "Die skakel vir die aflaai."
+      },
+      {
+        "property": "label",
+        "title": "Etiket",
+        "description": "Wat hierdie lêer vir lesers is, bo die titel gewys (Leesstuk, Sillabus, Uitdeelstuk). Laat leeg om Werkblad te wys."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Lêergrootte",
+        "description": "Die lêer se grootte in grepe, na sy tipe gewys."
       }
     ]
   }

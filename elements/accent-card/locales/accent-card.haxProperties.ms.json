@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Penjajaran imej",
         "description": "Penjajaran Mendatar Imej",
         "options": {
           "left": "kiri",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Penjajaran menegak imej",
         "description": "Penjajaran Menegak Imej",
         "options": {
           "top": "atas",

@@ -25,6 +25,7 @@
   "showing": "{from}–{to} od {total}",
   "perPage": "Po stranici",
   "selectRow": "Odaberi red {n}",
+  "rowNumber": "red {n}",
   "selectAll": "Odaberi sve na ovoj stranici",
   "selectedCount": "Odabrano: {n}",
   "format": "Format",

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Oculto por uma semana",
   "dismissed": "Dispensado",
   "undo": "Desfazer",
-  "open": "Abrir"
+  "open": "Abrir",
+  "jobSiteDownload": "Baixando um site",
+  "jobStepCollect": "Preparando o site",
+  "jobStepZip": "Compactando o site",
+  "jobSiteDownloadReady": "{name} está pronto",
+  "jobDownloadIt": "Baixar",
+  "jobSiteDownloadFailed": "O download do site parou",
+  "jobProgress": "{title}: progresso",
+  "nothingShownHidden": "Nada precisa da sua atenção ({count} ocultos)",
+  "onlyNews": "Nada precisa da sua atenção. Novos em Novidades: {count}"
 }

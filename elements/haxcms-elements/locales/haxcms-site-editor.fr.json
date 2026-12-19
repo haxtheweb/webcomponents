@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "E-mail de l'auteur",
   "inPlaceFieldAuthorSocialLink": "Lien social",
   "inPlaceFieldAuthorSocialLink2": "Deuxième lien social",
-  "inPlaceFieldPageTags": "Étiquettes de la page"
+  "inPlaceFieldPageTags": "Étiquettes de la page",
+  "revisionRestoredLatest": "Restaurée. C’est maintenant la dernière version ; celle qu’elle remplace reste dans l’historique de la page.",
+  "pageLocked": "Page verrouillée",
+  "pageUnlocked": "Page déverrouillée",
+  "pagePublished": "Page publiée",
+  "pageUnpublished": "Page dépubliée",
+  "pageHiddenInMenu": "Page masquée du menu",
+  "pageShownInMenu": "Page affichée dans le menu",
+  "pageDetailsSaved": "Détails de la page enregistrés",
+  "siteDetailsSaved": "Détails du site enregistrés",
+  "discardKeptEdits": "Abandonner les modifications",
+  "keepKeptEdits": "Les conserver",
+  "discardKeptEditsTitle": "Abandonner les modifications non enregistrées ?",
+  "discardKeptEditsMessage": "Les modifications conservées par ce navigateur pour {title} seront supprimées. La page enregistrée reste telle quelle.",
+  "keptEditsDiscarded": "Modifications non enregistrées de {title} abandonnées",
+  "pageNotSaved": "Cette page n’a pas été enregistrée : le serveur n’a pas pu l’enregistrer. Vos modifications sont conservées dans ce navigateur.",
+  "pageNotSavedReason": "Cette page n’a pas été enregistrée : {reason} Vos modifications sont conservées dans ce navigateur."
 }

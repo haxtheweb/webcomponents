@@ -1,5 +1,10 @@
 {
   "missingTitle": "ਸਿਰਲੇਖ ਮੌਜੂਦ ਨਹੀਂ",
   "closeLecturePlayer": "ਲੈਕਚਰ ਪਲੇਅਰ ਬੰਦ ਕਰੋ",
-  "openLecturePlayer": "ਲੈਕਚਰ ਪਲੇਅਰ ਖੋਲ੍ਹੋ"
+  "openLecturePlayer": "ਲੈਕਚਰ ਪਲੇਅਰ ਖੋਲ੍ਹੋ",
+  "smallVideoSize": "ਛੋਟਾ ਵੀਡੀਓ ਆਕਾਰ",
+  "normalVideoSize": "ਆਮ ਵੀਡੀਓ ਆਕਾਰ",
+  "largeVideoSize": "ਵੱਡਾ ਵੀਡੀਓ ਆਕਾਰ",
+  "previousSlide": "ਪਿਛਲੀ ਸਲਾਈਡ",
+  "nextSlide": "ਅਗਲੀ ਸਲਾਈਡ"
 }

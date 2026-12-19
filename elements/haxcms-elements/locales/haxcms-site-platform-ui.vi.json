@@ -60,5 +60,6 @@
   "changed": "đã thay đổi",
   "featureOff": "{label} tắt",
   "featureOn": "{label} bật",
-  "featuresOnCount": "{on} trên {total} đang bật"
+  "featuresOnCount": "{on} trên {total} đang bật",
+  "cancel": "Hủy"
 }

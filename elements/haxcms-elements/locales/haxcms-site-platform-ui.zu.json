@@ -60,5 +60,6 @@
   "changed": "kushintshiwe",
   "featureOff": "{label} kuvaliwe",
   "featureOn": "{label} kuvuliwe",
-  "featuresOnCount": "Angu-{on} kwangu-{total} avuliwe"
+  "featuresOnCount": "Angu-{on} kwangu-{total} avuliwe",
+  "cancel": "Khansela"
 }

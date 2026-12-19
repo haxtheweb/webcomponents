@@ -25,6 +25,7 @@
   "showing": "{from}–{to} nga {total}",
   "perPage": "Për faqe",
   "selectRow": "Zgjidh rreshtin {n}",
+  "rowNumber": "rreshti {n}",
   "selectAll": "Zgjidh të gjitha në këtë faqe",
   "selectedCount": "{n} të zgjedhura",
   "format": "Formati",

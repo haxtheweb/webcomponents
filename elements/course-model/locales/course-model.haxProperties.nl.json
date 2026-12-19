@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "titel",
         "description": "Kop die boven het cursusmodel wordt getoond."
       },
       {

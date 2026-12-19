@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Forfatterens e-mail",
   "inPlaceFieldAuthorSocialLink": "Link til socialt medie",
   "inPlaceFieldAuthorSocialLink2": "Andet link til socialt medie",
-  "inPlaceFieldPageTags": "Sidens mærker"
+  "inPlaceFieldPageTags": "Sidens mærker",
+  "revisionRestoredLatest": "Gendannet. Den er nu den nyeste version; den, den erstattede, forbliver i sidehistorikken.",
+  "pageLocked": "Side låst",
+  "pageUnlocked": "Side låst op",
+  "pagePublished": "Side udgivet",
+  "pageUnpublished": "Side afpubliceret",
+  "pageHiddenInMenu": "Side skjult i menuen",
+  "pageShownInMenu": "Side vist i menuen",
+  "pageDetailsSaved": "Sidedetaljer gemt",
+  "siteDetailsSaved": "Webstedsdetaljer gemt",
+  "discardKeptEdits": "Kassér ændringer",
+  "keepKeptEdits": "Behold dem",
+  "discardKeptEditsTitle": "Kassér ikke-gemte ændringer?",
+  "discardKeptEditsMessage": "De ændringer, denne browser har gemt for {title}, fjernes. Den gemte side forbliver, som den er.",
+  "keptEditsDiscarded": "De ikke-gemte ændringer af {title} er kasseret",
+  "pageNotSaved": "Siden blev ikke gemt: serveren kunne ikke gemme den. Dine ændringer opbevares i denne browser.",
+  "pageNotSavedReason": "Siden blev ikke gemt: {reason} Dine ændringer opbevares i denne browser."
 }

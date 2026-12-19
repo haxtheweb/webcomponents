@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Onemogućite ovo ako korisnici uvijek trebaju odmah vidjeti najnoviji izlaz servera.",
   "forceBrowserUpgrade": "Prisili nadogradnju preglednika",
   "forceBrowserUpgradeDescription": "Zahtijevaj stalno ažurirane preglednike prije učitavanja sajta.",
+  "pageCache": "Keš stranica za posjetioce",
+  "pageCacheDescription": "Posjetiocima prikazuj sačuvanu kopiju svake stranice. Isključite za stranicu čije se stranice moraju svježe generisati pri svakoj posjeti.",
   "unableToLoadSiteDetails": "Nije moguće učitati detalje sajta.",
   "noSiteDetails": "Nema dostupnih detalja sajta.",
   "save": "Sačuvaj",

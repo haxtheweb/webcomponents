@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Bildejustering",
         "description": "Vannrett justering av bilde",
         "options": {
           "left": "venstre",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Vertikal bildejustering",
         "description": "Loddrett justering av bilde",
         "options": {
           "top": "topp",

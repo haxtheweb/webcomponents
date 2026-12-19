@@ -45,7 +45,7 @@
   "interests": "Minat",
   "profileImageFor": "Imej profil untuk",
   "fileSystem": "Sistem fail",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Titik akhir URL (JSON)",
   "jsonDataBlob": "Gumpalan data JSON",
   "additionalCriteriaFeedback": "Maklum balas {criteria} tambahan",
@@ -67,5 +67,9 @@
   "rosterCaption": "Pelajar: {students} · Tugasan: {assignments}",
   "gridInstructions": "Kekunci anak panah bergerak antara gred, Enter membuka penggredan",
   "totalScore": "Jumlah skor",
-  "lockTotalScore": "Kunci jumlah skor"
+  "lockTotalScore": "Kunci jumlah skor",
+  "tagPicked": "{tag} dipilih. Pilih sel rubrik, atau tekan Enter dalam medannya, untuk menambahkannya.",
+  "tagPlaced": "{tag} ditambah ke {cell}.",
+  "tagUnpicked": "{tag} dilepaskan.",
+  "tagsHelp": "Seret tag ke sel rubrik, atau pilih tag dan kemudian sel itu."
 }

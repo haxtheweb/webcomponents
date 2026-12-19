@@ -1,5 +1,10 @@
 {
   "missingTitle": "טיטל פֿעלט",
   "closeLecturePlayer": "פֿאַרמאַכן לעקציע־שפּילער",
-  "openLecturePlayer": "עפֿענען לעקציע־שפּילער"
+  "openLecturePlayer": "עפֿענען לעקציע־שפּילער",
+  "smallVideoSize": "קליינע ווידעאָ־גרייס",
+  "normalVideoSize": "נאָרמאַלע ווידעאָ־גרייס",
+  "largeVideoSize": "גרויסע ווידעאָ־גרייס",
+  "previousSlide": "פֿריִערדיקער סלײַד",
+  "nextSlide": "קומענדיקער סלײַד"
 }

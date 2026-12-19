@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Otključaj skrivene funkcije",
   "showTerribleThemes": "Prikaži užasne teme",
   "showHiddenTemplates": "Prikaži skrivene šablone",
+  "cheatCodes": "Šifre za varanje (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Otključajte šašave dodatke. Ili bilo gdje otkucajte gore gore dolje dolje lijevo desno lijevo desno B A, čak i dok je pretraga otvorena.",
+  "cheatCodesUnlocked": "🎮 Šifre za varanje otključane! Pogledajte pretragu i komande za nove programe.",
+  "failedToUnlockCheatCodes": "🎮 Otključavanje šifri za varanje nije uspjelo",
   "goToSite": "Idi na sajt",
   "systemSettings": "Postavke sistema",
   "gettingStartedTour": "Uvodni obilazak",
@@ -174,5 +178,15 @@
   "you": "Vi",
   "yours": "Vaša organizacija",
   "pluginsPanel": "Dodaci",
-  "suppliersPanel": "Dobavljači"
+  "suppliersPanel": "Dobavljači",
+  "gogglesSuggestTemplate": "Zajednica: predložite šablon",
+  "gogglesSuggestTemplateAbout": "Stavite naočale s Označi, kliknite dio koji želite ponovo koristiti i recite čemu služi. Slanje otvara GitHub issue s njegovim HTML-om i snimkom ekrana, kako bi postao šablon koji svako može umetnuti.",
+  "activeTheme": "Aktivno",
+  "selectedTheme": "Odabrano",
+  "activeAndSelected": "Sada aktivno i odabrano",
+  "activeNow": "Sada aktivno",
+  "selectedOnSave": "Odabrano, primjenjuje se kad sačuvate",
+  "nothingAtAddressBefore": "Nema stranice na adresi",
+  "nothingAtAddressAfter": ". Možda je pogrešno upisana ili je stranica arhivirana. Vaše stranice su ispod.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

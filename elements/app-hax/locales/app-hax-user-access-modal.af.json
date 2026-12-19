@@ -9,5 +9,10 @@
   "loadingAddingUser": "Voeg tans gebruiker by...",
   "grantAccessTo": "Verleen toegang aan:",
   "networkErrorTryAgain": "Netwerkfout het voorgekom. Probeer asseblief weer.",
-  "characterWillAppear": "Karakter sal verskyn wanneer jy 'n gebruikersnaam invoer"
+  "characterWillAppear": "Karakter sal verskyn wanneer jy 'n gebruikersnaam invoer",
+  "enterAUsername": "Voer die gebruikersnaam in van die persoon om by te voeg.",
+  "whoHasAccess": "Wie het toegang",
+  "siteOwner": "{name} (eienaar)",
+  "onlyOwnerHasAccess": "Net die eienaar het tot dusver toegang.",
+  "loadingWhoHasAccess": "Laai wie toegang het..."
 }

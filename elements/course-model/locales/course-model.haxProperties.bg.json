@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "заглавие",
         "description": "Заглавие, показано над модела на курса."
       },
       {

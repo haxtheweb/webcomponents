@@ -213,5 +213,8 @@
   "downloadReplay": "下载回放",
   "swappedCount": "已替换为占位文件的私有文件：{count}",
   "pathLabel": "路径",
-  "githubAccount": "报告会发送到 GitHub；你需要一个 GitHub 账号。"
+  "githubAccount": "报告会发送到 GitHub；你需要一个 GitHub 账号。",
+  "suggestTemplate": "做成模板",
+  "whatTemplateFor": "它有什么用途？别人会在什么时候使用它？",
+  "templateMarkupNote": "该 issue 会附带这部分的 HTML，使其成为任何人都能插入的模板。请勿包含任何私密内容。"
 }

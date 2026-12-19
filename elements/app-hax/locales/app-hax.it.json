@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Sblocca funzionalità nascoste",
   "showTerribleThemes": "Mostra temi terribili",
   "showHiddenTemplates": "Mostra modelli nascosti",
+  "cheatCodes": "Trucchi (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Sblocca extra buffi. Oppure digita su su giù giù sinistra destra sinistra destra B A ovunque, anche con la ricerca aperta.",
+  "cheatCodesUnlocked": "🎮 Trucchi sbloccati! Guarda in ricerca e comandi per i nuovi programmi.",
+  "failedToUnlockCheatCodes": "🎮 Impossibile sbloccare i trucchi",
   "goToSite": "Vai al sito",
   "systemSettings": "Impostazioni di sistema",
   "gettingStartedTour": "Tour introduttivo",
@@ -174,5 +178,15 @@
   "you": "Tu",
   "yours": "La tua organizzazione",
   "pluginsPanel": "Plugin",
-  "suppliersPanel": "Fornitori"
+  "suppliersPanel": "Fornitori",
+  "gogglesSuggestTemplate": "Community: suggerisci un modello",
+  "gogglesSuggestTemplateAbout": "Indossa gli occhiali con Segnala, fai clic sul pezzo che vuoi riutilizzare e spiega a cosa serve. Invia apre una issue su GitHub con il suo HTML e uno screenshot, così può diventare un modello che chiunque può inserire.",
+  "activeTheme": "Attivo",
+  "selectedTheme": "Selezionato",
+  "activeAndSelected": "Attivo ora e selezionato",
+  "activeNow": "Attivo ora",
+  "selectedOnSave": "Selezionato, si applica al salvataggio",
+  "nothingAtAddressBefore": "Non c'è nessun sito o pagina all'indirizzo",
+  "nothingAtAddressAfter": ". Potrebbe essere scritto male, oppure il sito potrebbe essere archiviato. I tuoi siti sono qui sotto.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

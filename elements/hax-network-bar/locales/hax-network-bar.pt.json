@@ -8,7 +8,7 @@
   "learnAbout": "Tutoriais que ensinam o HAX um fluxo de cada vez.",
   "lab": "Lab",
   "labAbout": "HAX Lab: onde estudantes e desenvolvedores iniciantes aprendem entregando trabalho real no HAX.",
-  "elements": "Web components",
+  "elements": "Componentes web",
   "elementsAbout": "Todos os elementos HAX, com demonstrações ao vivo e tutoriais.",
   "cloud": "PRAW",
   "cloudAbout": "O cérebro do ecossistema HAX: cada pessoa, pilar e projeto, e como se conectam.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Coloque os óculos com Traduzir, clique nas palavras erradas no seu idioma e informe as corretas. Enviar abre uma issue no GitHub já preenchida.",
   "installAll": "Instalar o HAX: todas as formas de obtê-lo",
   "installAllAbout": "O navegador, a HAX CLI, Node.js, PHP, o aplicativo para desktop ou um prompt para o seu agente.",
-  "networkBar": "Barra da rede HAX"
+  "networkBar": "Barra da rede HAX",
+  "gogglesSuggestTemplate": "Comunidade: sugerir um modelo",
+  "gogglesSuggestTemplateAbout": "Coloque os óculos com Sinalizar, clique na parte que você gostaria de reutilizar e diga para que serve. Enviar abre uma issue no GitHub com o HTML dela e uma captura de tela, para que possa virar um modelo que qualquer pessoa pode inserir."
 }

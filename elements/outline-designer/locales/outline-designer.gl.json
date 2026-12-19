@@ -107,6 +107,8 @@
   "lockedPage": "{title} bloqueada",
   "markedPage": "{title} eliminarase ao gardar",
   "markedPages": "{count} páxinas eliminaranse ao gardar",
+  "markedPageKeepsSubpage": "{title} eliminarase ao gardar. A súa subpáxina mantense e sobe un nivel",
+  "markedPageKeepsSubpages": "{title} eliminarase ao gardar. As súas {count} subpáxinas mantéñense e soben un nivel",
   "moveCancelled": "Movemento cancelado",
   "movePage": "Mover {title}",
   "movedDown": "{title} movida abaixo",

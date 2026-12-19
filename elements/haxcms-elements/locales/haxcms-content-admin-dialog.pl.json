@@ -48,13 +48,15 @@
   "matchCountPlural": "Dopasowania: {count}",
   "noMatchingContent": "Nie znaleziono pasującej treści.",
   "title": "Tytuł",
-  "status": "Status",
+  "status": "Stan",
   "updated": "Zaktualizowano",
   "parent": "Strona nadrzędna",
   "slug": "Slug",
   "actions": "Akcje",
   "viewRevisions": "Wyświetl wersje",
   "viewPageRevisions": "Wyświetl wersje strony",
+  "pageHistory": "Historia strony",
+  "pageHistoryOf": "Historia strony: {title}",
   "contentPagination": "Paginacja treści",
   "replaceSummary": "Zaktualizowano {pageCount} {pageUnit}, wykonano {replacementCount} {replacementUnit}.",
   "pageUnit": "stronę",
@@ -151,5 +153,7 @@
   "unpublish": "Cofnij publikację",
   "unpublishedPages": "Cofnięto publikację stron: {count}.",
   "unpublishing": "Cofanie publikacji {done} z {count}…",
-  "viewRevisionsOf": "Wyświetl wersje: {title}"
+  "viewRevisionsOf": "Wyświetl wersje: {title}",
+  "deleteOneToTrash": "„{title}” trafi do Kosza. Przez 30 dni możesz ją przywrócić w Ustawieniach witryny, Treść, Kosz.",
+  "deleteManyToTrash": "Wybrane strony ({count}) trafią do Kosza. Przez 30 dni możesz je przywrócić w Ustawieniach witryny, Treść, Kosz."
 }

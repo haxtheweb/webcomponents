@@ -151,5 +151,11 @@
   "sortName": "Name",
   "sortNewest": "Neueste zuerst",
   "sortOldest": "Älteste zuerst",
-  "uploading": "Wird hochgeladen…"
+  "uploading": "Wird hochgeladen…",
+  "renameFileTitle": "Datei umbenennen",
+  "uploadTypesAccepted": "Diese Website akzeptiert: {types}.",
+  "uploadTypesSetting": "Akzeptierte Dateitypen werden unter Systemeinstellungen, Medien, Akzeptierte Dateiformate festgelegt.",
+  "scaleSkippedOne": "Nichts wurde skaliert: Das Bild ist bereits {size} oder kleiner",
+  "scaleSkippedMany": "Nichts wurde skaliert: {count} Bilder sind bereits {size} oder kleiner",
+  "scaleSkippedSome": "{count} bereits {size} oder kleiner, unverändert gelassen"
 }

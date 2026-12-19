@@ -34,5 +34,6 @@
   "complete": "Fullført",
   "editorTools": "Redigeringsverktøy",
   "showTracked": "Vis hva som spores",
-  "showTrackedDetail": "Flagger hver blokk på siden: hva som teller for fremdriften, hva som sender data og hva ingen har deklarert. Bare personer som kan redigere dette nettstedet, ser dette."
+  "showTrackedDetail": "Flagger hver blokk på siden: hva som teller for fremdriften, hva som sender data og hva ingen har deklarert. Bare personer som kan redigere dette nettstedet, ser dette.",
+  "savedOnThisDeviceOnly": "Bare lagret på denne enheten. Ingen andre kan se det med mindre dette nettstedet sender det til et læringsregister (LRS)."
 }

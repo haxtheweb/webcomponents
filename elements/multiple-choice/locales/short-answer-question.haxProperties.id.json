@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Mulai dalam keadaan diciutkan",
         "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
+      },
+      {
+        "property": "collapsed",
+        "title": "Mulai tertutup",
+        "description": "Saat dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
       }
     ]
   }

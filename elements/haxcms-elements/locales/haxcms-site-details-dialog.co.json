@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Disattivate questu s'è l'utilizatori devenu sempre vede subitu l'ultimu risultatu di u servitore.",
   "forceBrowserUpgrade": "Furzà l'aghjurnamentu di u navigatore",
   "forceBrowserUpgradeDescription": "Esige navigatori sempre à ghjornu nanzu di caricà u situ.",
+  "pageCache": "Cache di pagine per i visitori",
+  "pageCacheDescription": "Furnisce i caricamenti di pagina di i visitori da una copia cunservata di ogni pagina. Disattivate per un situ chì e so pagine devenu esse generate fresche ad ogni visita.",
   "unableToLoadSiteDetails": "Impussibule di caricà i dettagli di u situ.",
   "noSiteDetails": "Nisunu dettagliu di u situ hè dispunibule.",
   "save": "Salvà",

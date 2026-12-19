@@ -1,0 +1,11 @@
+{
+  "designSystem": "Sistema di cuncepimentu",
+  "defaultChoice": "{name} (predefinitu)",
+  "themeDefaultChoice": "{name} (predefinitu di u tema)",
+  "by": "{maker}",
+  "official": "Sistema ufficiale",
+  "haxOriginal": "Fattu da HAX",
+  "haxHomage": "Umagiu HAX",
+  "seenIn": "Vistu in {places}",
+  "site": "Situ {name}"
+}

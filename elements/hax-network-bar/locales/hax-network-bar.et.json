@@ -6,7 +6,7 @@
   "tryAbout": "Kasuta HAX-i kohe selles brauseri vahekaardis. Midagi pole vaja paigaldada.",
   "learn": "Õpi",
   "learnAbout": "Õpetused, mis õpetavad HAX-i üks töövoog korraga.",
-  "lab": "Lab",
+  "lab": "Labor",
   "labAbout": "HAX Lab: koht, kus üliõpilased ja nooremarendajad õpivad päris HAX-i tööd valmis tehes.",
   "elements": "Veebikomponendid",
   "elementsAbout": "Iga HAX-i element koos reaalajas demode ja juhenditega.",
@@ -137,5 +137,7 @@
   "gogglesReportTranslationAbout": "Pane prillid ette valikuga Tõlgi, klõpsa sõnadel, mis on sinu keeles valed, ja anna õiged. Saada avab juba täidetud GitHubi probleemi.",
   "installAll": "Paigalda HAX: kõik viisid selle hankimiseks",
   "installAllAbout": "Brauser, HAX CLI, Node.js, PHP, töölauarakendus või viip sinu agendile.",
-  "networkBar": "HAX-i võrguriba"
+  "networkBar": "HAX-i võrguriba",
+  "gogglesSuggestTemplate": "Kogukond: soovita malli",
+  "gogglesSuggestTemplateAbout": "Pane ette prillid läätsega Märgi, klõpsa osal, mida soovid taaskasutada, ja ütle, milleks see on. Saatmine avab GitHubi probleemi selle HTML-i ja ekraanipildiga, et sellest saaks mall, mida igaüks saab lisada."
 }

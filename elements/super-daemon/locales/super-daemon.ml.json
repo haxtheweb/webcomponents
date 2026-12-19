@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} ഫലങ്ങളിൽ {count}",
   "runResult": "ഒരു ഫലം പ്രവർത്തിപ്പിക്കുക",
   "sayPickResult": "രണ്ടാമത്തേത്",
-  "voiceNeedsConsent": "ഈ ബ്രൗസറിന് നിങ്ങളുടെ ഉപകരണത്തിൽ സംഭാഷണം മനസ്സിലാക്കാൻ കഴിയില്ല."
+  "voiceNeedsConsent": "ഈ ബ്രൗസറിന് നിങ്ങളുടെ ഉപകരണത്തിൽ സംഭാഷണം മനസ്സിലാക്കാൻ കഴിയില്ല.",
+  "pathSite": "സൈറ്റ്",
+  "pathEditor": "എഡിറ്റർ",
+  "pathSettings": "ക്രമീകരണങ്ങൾ",
+  "pathYou": "നിങ്ങൾ",
+  "pathGettingStarted": "ആരംഭിക്കുന്നു"
 }

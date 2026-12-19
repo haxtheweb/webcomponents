@@ -55,6 +55,8 @@
   "actions": "Omume",
   "viewRevisions": "Lelee ndozigharị",
   "viewPageRevisions": "Lee mmezigharị peeji",
+  "pageHistory": "Akụkọ ibe",
+  "pageHistoryOf": "Akụkọ ibe: {title}",
   "contentPagination": "Ikewa ibe ọdịnaya",
   "replaceSummary": "Emelitela {pageCount} {pageUnit} na {replacementCount} {replacementUnit}.",
   "pageUnit": "ibe",
@@ -151,5 +153,7 @@
   "unpublish": "Wepụ mbipụta",
   "unpublishedPages": "E wepụrụ mbipụta ibe {count}.",
   "unpublishing": "Na-ewepụ mbipụta {done} n'ime {count}…",
-  "viewRevisionsOf": "Lelee ndegharị nke {title}"
+  "viewRevisionsOf": "Lelee ndegharị nke {title}",
+  "deleteOneToTrash": "“{title}” na-aga n'Ihe mkpofu. Ị nwere ike iweghachi ya site na Ntọala Saịtị, Ọdịnaya, Ihe mkpofu ruo ụbọchị 30.",
+  "deleteManyToTrash": "Ibe {count} ahọrọ na-aga n'Ihe mkpofu. Ị nwere ike iweghachi ha site na Ntọala Saịtị, Ọdịnaya, Ihe mkpofu ruo ụbọchị 30."
 }

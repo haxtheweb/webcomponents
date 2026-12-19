@@ -18,7 +18,7 @@
           "": "-- wala --",
           "content": "Nilalaman",
           "assessment": "Pagtatasa",
-          "quiz": "Quiz",
+          "quiz": "Pagsusulit",
           "submission": "Pagpapasa",
           "lesson": "Aralin",
           "module": "Module",
@@ -86,7 +86,7 @@
       },
       {
         "property": "slug",
-        "title": "Path",
+        "title": "Daan",
         "description": "URL slug para sa pahinang ito."
       },
       {

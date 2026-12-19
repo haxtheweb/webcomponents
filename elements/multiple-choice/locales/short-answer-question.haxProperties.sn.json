@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Tanga yakapetwa",
         "description": "Painopeteka, tanga semutsetse wakavharwa unongoratidza mubvunzo nemamiriro awo."
+      },
+      {
+        "property": "collapsed",
+        "title": "Tanga yakapetwa",
+        "description": "Kana ichipetika, tanga semutsara wakavharwa unoratidza mubvunzo chete nemamiriro awo."
       }
     ]
   }

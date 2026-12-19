@@ -1,5 +1,6 @@
 {
   "heading": "Shërbimet që kjo faqe mund të përdorë",
+  "headingBrowser": "Shërbimet që HAX mund të përdorë në këtë shfletues",
   "allowPrefix": "Lejo",
   "stateAllow": "Lejohet",
   "stateDeny": "Nuk lejohet",
@@ -7,6 +8,7 @@
   "withdrawAll": "Tërhiq të gjitha zgjedhjet",
   "changedAllow": "U ruajt: {service} lejohet.",
   "changedDeny": "U ruajt: {service} nuk lejohet.",
+  "changedAsk": "U ruajt: {service} do të pyesë më parë.",
   "withdrawn": "Të gjitha zgjedhjet u tërhoqën. Çdo shërbim do të pyesë përsëri.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

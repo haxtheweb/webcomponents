@@ -1,5 +1,5 @@
 {
-  "csvURL": "CSV URL",
+  "csvURL": "CSV-URL",
   "points": "Pisteet",
   "criteria": "Kriteerit",
   "description": "Kuvaus",
@@ -67,5 +67,9 @@
   "rosterCaption": "Opiskelijat: {students} · Tehtävät: {assignments}",
   "gridInstructions": "Nuolinäppäimet siirtyvät arvosanojen välillä, Enter avaa arvioinnin",
   "totalScore": "Kokonaispistemäärä",
-  "lockTotalScore": "Lukitse kokonaispistemäärä"
+  "lockTotalScore": "Lukitse kokonaispistemäärä",
+  "tagPicked": "{tag} valittu. Valitse arviointimatriisin solu tai paina Enter sen kentässä lisätäksesi sen.",
+  "tagPlaced": "{tag} lisätty kohteeseen {cell}.",
+  "tagUnpicked": "{tag} laskettu.",
+  "tagsHelp": "Vedä tunniste arviointimatriisin soluun tai valitse ensin tunniste ja sitten solu."
 }

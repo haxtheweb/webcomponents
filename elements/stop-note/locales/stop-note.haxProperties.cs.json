@@ -20,7 +20,7 @@
         "title": "Stav",
         "description": "Nastavení stavu změní barvy a ikony tak, aby odpovídaly",
         "options": {
-          "stop": "Stop",
+          "stop": "Zastavit",
           "warning": "Varování",
           "success": "Potvrzení",
           "info": "Upozornění",

@@ -80,8 +80,12 @@
   "historyFailedOne": "१ पृष्ठको इतिहास पढ्न सकिएन।",
   "viewRevisions": "संशोधनहरू हेर्नुहोस्",
   "viewRevisionsOf": "{title} का संशोधनहरू हेर्नुहोस्",
+  "pageHistory": "पृष्ठ इतिहास",
+  "pageHistoryOf": "पृष्ठ इतिहास: {title}",
   "morePages": "+{n} थप",
   "remindersTitle": "रिमाइन्डरहरू",
   "remindersText": "{days} दिनदेखि नछोइएका पृष्ठहरूका लागि रिमाइन्डर।",
-  "remindersTextYear": "एक वर्षदेखि नछोइएका पृष्ठहरूका लागि रिमाइन्डर।"
+  "remindersTextYear": "एक वर्षदेखि नछोइएका पृष्ठहरूका लागि रिमाइन्डर।",
+  "timelineDatesHint": "हरेक पृष्ठ बनाइएको र अन्तिम पटक परिवर्तन गरिएको समयबाट",
+  "noDatedChanges": "अहिलेसम्म मिति भएका परिवर्तनहरू छैनन्"
 }

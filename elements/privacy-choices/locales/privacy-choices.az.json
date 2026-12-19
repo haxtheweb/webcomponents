@@ -1,5 +1,6 @@
 {
   "heading": "Bu saytın istifadə edə biləcəyi xidmətlər",
+  "headingBrowser": "HAX-ın bu brauzerdə istifadə edə biləcəyi xidmətlər",
   "allowPrefix": "İcazə ver:",
   "stateAllow": "İcazə verilib",
   "stateDeny": "İcazə verilməyib",
@@ -7,6 +8,7 @@
   "withdrawAll": "Bütün seçimləri geri götür",
   "changedAllow": "Yadda saxlanıldı: {service} xidmətinə icazə verildi.",
   "changedDeny": "Yadda saxlanıldı: {service} xidmətinə icazə verilmədi.",
+  "changedAsk": "Yadda saxlandı: {service} əvvəlcə soruşacaq.",
   "withdrawn": "Bütün seçimlər geri götürüldü. Hər xidmət yenidən soruşacaq.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

@@ -60,5 +60,6 @@
   "changed": "بدل شوی",
   "featureOff": "{label} بند",
   "featureOn": "{label} فعال",
-  "featuresOnCount": "له {total} څخه {on} فعال"
+  "featuresOnCount": "له {total} څخه {on} فعال",
+  "cancel": "لغوه کړئ"
 }

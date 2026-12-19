@@ -1,0 +1,11 @@
+{
+  "designSystem": "ລະບົບອອກແບບ",
+  "defaultChoice": "{name} (ຄ່າເລີ່ມຕົ້ນ)",
+  "themeDefaultChoice": "{name} (ຄ່າເລີ່ມຕົ້ນຂອງທີມ)",
+  "by": "{maker}",
+  "official": "ລະບົບທາງການ",
+  "haxOriginal": "ສ້າງໂດຍ HAX",
+  "haxHomage": "ການຍົກຍ້ອງໂດຍ HAX",
+  "seenIn": "ເຫັນໃນ {places}",
+  "site": "ເວັບໄຊ {name}"
+}

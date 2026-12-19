@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Comença plegat",
         "description": "Quan és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat."
+      },
+      {
+        "property": "collapsed",
+        "title": "Comença plegat",
+        "description": "Quan es pot plegar, comença com una fila tancada que només mostra la pregunta i el seu estat."
       }
     ]
   }

@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Opravdu chcete {operation} {siteName}?",
   "siteOperationSuccessful": "{siteName}: akce {operation} proběhla úspěšně!",
-  "siteOperationFailed": "{siteName}: akce {operation} se nezdařila"
+  "siteOperationFailed": "{siteName}: akce {operation} se nezdařila",
+  "downloadPreparing": "Příprava {siteName} ke stažení"
 }

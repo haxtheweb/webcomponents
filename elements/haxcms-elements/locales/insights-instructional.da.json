@@ -61,5 +61,6 @@
   "thresholds": "Tærskler",
   "thresholdsTitle": "Tærsklerne er faste indtil videre.",
   "thresholdsInUse": "En tekstvæg har mere end {perHeading} afsnit pr. overskrift; en lang side har {longPage} eller flere afsnit; en tynd side har under {thinWords} ord.",
-  "thresholdsBody": "De vil kunne justeres pr. websted."
+  "thresholdsBody": "De vil kunne justeres pr. websted.",
+  "noWeeks": "Ingen afsnit er navngivet som uger."
 }

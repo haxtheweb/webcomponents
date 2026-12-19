@@ -35,6 +35,8 @@
   "morePages": "+{count} ទៀត",
   "onePageHome": "ទំព័រដើមទទេមួយ រួចរាល់សម្រាប់ខ្លឹមសាររបស់អ្នក",
   "pagesCount": "{count} ទំព័រ",
+  "blocksCount": "{count} ប្លុក",
+  "blockCount": "1 ប្លុក",
   "pagesLabel": "ទំព័រចាប់ផ្តើម",
   "palettes": "ក្ដារពណ៌ {count}",
   "previewTheme": "មើលរចនាប័ទ្មនេះជាមុន",

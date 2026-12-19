@@ -80,8 +80,12 @@
   "historyFailedOne": "Não foi possível ler o histórico de 1 página.",
   "viewRevisions": "Ver revisões",
   "viewRevisionsOf": "Ver revisões de {title}",
+  "pageHistory": "Histórico da página",
+  "pageHistoryOf": "Histórico da página: {title}",
   "morePages": "+{n} a mais",
   "remindersTitle": "Lembretes",
   "remindersText": "Lembretes para páginas não mexidas em {days} dias.",
-  "remindersTextYear": "Lembretes para páginas não mexidas em um ano."
+  "remindersTextYear": "Lembretes para páginas não mexidas em um ano.",
+  "timelineDatesHint": "A partir de quando cada página foi criada e alterada pela última vez",
+  "noDatedChanges": "Ainda não há alterações com data"
 }

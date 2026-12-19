@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Iniciar plegado",
         "description": "Si es plegable, comienza como una fila cerrada que solo muestra la pregunta y su estado."
+      },
+      {
+        "property": "collapsed",
+        "title": "Empezar contraído",
+        "description": "Si es contraíble, empieza como una fila cerrada que muestra solo la pregunta y su estado."
       }
     ]
   }

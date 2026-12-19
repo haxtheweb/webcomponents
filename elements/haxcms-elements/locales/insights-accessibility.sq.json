@@ -102,5 +102,10 @@
   "saveDescriptions": "Ruaj përshkrimet",
   "noDescriptions": "Nuk ka GIF-e të animuara ose përshkrime të gjata në këto faqe.",
   "descMissing": "Mungon",
-  "descSet": "I caktuar"
+  "descSet": "I caktuar",
+  "wcag22Title": "Kontrollet WCAG 2.2 AA",
+  "wcagChecksHint": "Kontrolle të faqeve të ruajtura dhe cilësimeve të sajtit",
+  "wcag22Caption": "Kriteret e suksesit WCAG 2.2 AA",
+  "fileMissing": "Skedari mungon",
+  "fileMissingReason": "Skedari i imazhit nuk u gjet në këtë adresë. Ngarkojeni te Skedarët ose korrigjoni adresën në faqe."
 }

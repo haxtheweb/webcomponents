@@ -145,5 +145,6 @@
   "zoom": "Mastelis",
   "zoomFit": "Talpinti visą žemėlapį",
   "zoomIn": "Priartinti",
-  "zoomOut": "Nutolinti"
+  "zoomOut": "Nutolinti",
+  "savedOnThisDeviceOnly": "Išsaugota tik šiame įrenginyje. Niekas kitas to nemato, nebent ši svetainė išsiųs tai į mokymosi įrašų saugyklą."
 }

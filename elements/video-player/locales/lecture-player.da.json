@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titel mangler",
   "closeLecturePlayer": "Luk forelæsningsafspiller",
-  "openLecturePlayer": "Åbn forelæsningsafspiller"
+  "openLecturePlayer": "Åbn forelæsningsafspiller",
+  "smallVideoSize": "Lille videostørrelse",
+  "normalVideoSize": "Normal videostørrelse",
+  "largeVideoSize": "Stor videostørrelse",
+  "previousSlide": "Forrige dias",
+  "nextSlide": "Næste dias"
 }

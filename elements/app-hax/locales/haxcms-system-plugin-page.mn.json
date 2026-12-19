@@ -25,6 +25,7 @@
   "showing": "{total}-с {from}–{to}",
   "perPage": "Нэг хуудсанд",
   "selectRow": "{n}-р мөрийг сонгох",
+  "rowNumber": "мөр {n}",
   "selectAll": "Энэ хуудсан дээрх бүгдийг сонгох",
   "selectedCount": "{n} сонгосон",
   "format": "Формат",

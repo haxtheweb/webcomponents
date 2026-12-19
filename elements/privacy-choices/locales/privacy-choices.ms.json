@@ -1,5 +1,6 @@
 {
   "heading": "Perkhidmatan yang boleh digunakan oleh laman ini",
+  "headingBrowser": "Perkhidmatan yang boleh digunakan HAX pada pelayar ini",
   "allowPrefix": "Benarkan",
   "stateAllow": "Dibenarkan",
   "stateDeny": "Tidak dibenarkan",
@@ -7,6 +8,7 @@
   "withdrawAll": "Tarik balik semua pilihan",
   "changedAllow": "Disimpan: {service} dibenarkan.",
   "changedDeny": "Disimpan: {service} tidak dibenarkan.",
+  "changedAsk": "Disimpan: {service} akan bertanya dahulu.",
   "withdrawn": "Semua pilihan ditarik balik. Setiap perkhidmatan akan bertanya semula.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

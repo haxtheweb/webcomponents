@@ -145,5 +145,6 @@
   "zoom": "Suum",
   "zoomFit": "Mahuta kogu kaart",
   "zoomIn": "Suurenda",
-  "zoomOut": "Vähenda"
+  "zoomOut": "Vähenda",
+  "savedOnThisDeviceOnly": "Salvestatud ainult selles seadmes. Keegi teine ei näe seda, kui see sait ei saada seda õpikirjete hoidlasse."
 }

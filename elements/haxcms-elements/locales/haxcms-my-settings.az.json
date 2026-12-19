@@ -11,5 +11,9 @@
   "withdrawDetail": "Hər xidmət yenidən əvvəlcə soruşmağa qayıdır: videolar, xəritələr və digər yerləşdirmələr yüklənməzdən əvvəl yenidən soruşur.",
   "withdrawAll": "Bütün seçimləri geri götür",
   "privacyWithdrawn": "Məxfilik seçimləri geri götürüldü. Hər xidmət yenidən soruşacaq.",
-  "settingsCleared": "Saxlanılmış ayarlar təmizləndi. HAX bu brauzerdə başlanğıc vəziyyətinə qayıtdı."
+  "settingsCleared": "Saxlanılmış ayarlar təmizləndi. HAX bu brauzerdə başlanğıc vəziyyətinə qayıtdı.",
+  "discardCharacterTitle": "Personajınızdakı dəyişikliklər ləğv edilsin?",
+  "discardCharacterMessage": "Personajınızda yadda saxlanmamış dəyişikliklər var. İndi bağlamaq onu əvvəlki kimi saxlayır.",
+  "discardChanges": "Dəyişiklikləri ləğv et",
+  "keepEditing": "Redaktəyə davam et"
 }

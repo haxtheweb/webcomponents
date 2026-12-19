@@ -67,5 +67,9 @@
   "rosterCaption": "Barattoota: {students} · Hojiiwwan: {assignments}",
   "gridInstructions": "Furtuuwwan xiyyaa qabxii gidduu ni socho'u, Enter madaallii ni bana",
   "totalScore": "Ida'ama qabxii",
-  "lockTotalScore": "Ida'ama qabxii cufi"
+  "lockTotalScore": "Ida'ama qabxii cufi",
+  "tagPicked": "{tag} filatame. Itti dabaluuf seelii rubrikii filadhu, ykn dirree isaa keessatti Enter tuqi.",
+  "tagPlaced": "{tag} {cell} irratti dabalame.",
+  "tagUnpicked": "{tag} kaa'ame.",
+  "tagsHelp": "Mallattoo gara seelii rubrikii harkisi, ykn mallattoo filadhuutii itti aansee seelii filadhu."
 }

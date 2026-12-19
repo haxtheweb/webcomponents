@@ -20,7 +20,7 @@
         "title": "Állapot",
         "description": "Az állapot beállítása ennek megfelelően módosítja a színeket és az ikonokat",
         "options": {
-          "stop": "Stop",
+          "stop": "Leállítás",
           "warning": "Figyelmeztetés",
           "success": "Megerősítés",
           "info": "Közlemény",

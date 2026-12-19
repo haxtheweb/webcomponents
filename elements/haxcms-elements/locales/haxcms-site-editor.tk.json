@@ -75,5 +75,21 @@
   "inPlaceFieldAuthorEmail": "Awtoryň e-poçtasy",
   "inPlaceFieldAuthorSocialLink": "Sosial baglanyşyk",
   "inPlaceFieldAuthorSocialLink2": "Ikinji sosial baglanyşyk",
-  "inPlaceFieldPageTags": "Sahypanyň bellikleri"
+  "inPlaceFieldPageTags": "Sahypanyň bellikleri",
+  "revisionRestoredLatest": "Dikeldildi. Ol indi iň soňky wersiýa; çalşan wersiýasy Sahypanyň taryhynda galýar.",
+  "pageLocked": "Sahypa gulplandy",
+  "pageUnlocked": "Sahypanyň gulpy açyldy",
+  "pagePublished": "Sahypa çap edildi",
+  "pageUnpublished": "Sahypa çapdan aýryldy",
+  "pageHiddenInMenu": "Sahypa menýudan gizlendi",
+  "pageShownInMenu": "Sahypa menýuda görkezildi",
+  "pageDetailsSaved": "Sahypanyň maglumatlary ýatda saklandy",
+  "siteDetailsSaved": "Saýtyň maglumatlary ýatda saklandy",
+  "discardKeptEdits": "Düzedişleri taşla",
+  "keepKeptEdits": "Olary sakla",
+  "discardKeptEditsTitle": "Ýatda saklanmadyk düzedişler taşlansynmy?",
+  "discardKeptEditsMessage": "Bu brauzeriň {title} üçin saklan düzedişleri aýrylar. Ýatda saklanan sahypa öňküsi ýaly galýar.",
+  "keptEditsDiscarded": "{title} üçin ýatda saklanmadyk düzedişler taşlandy",
+  "pageNotSaved": "Bu sahypa ýatda saklanmady: serwer ony ýatda saklap bilmedi. Düzedişleriňiz bu brauzerde saklanýar.",
+  "pageNotSavedReason": "Bu sahypa ýatda saklanmady: {reason} Düzedişleriňiz bu brauzerde saklanýar."
 }

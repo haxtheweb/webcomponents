@@ -151,5 +151,11 @@
   "sortName": "Nafn",
   "sortNewest": "Nýjast fyrst",
   "sortOldest": "Elst fyrst",
-  "uploading": "Hleður upp…"
+  "uploading": "Hleður upp…",
+  "renameFileTitle": "Endurnefna skrá",
+  "uploadTypesAccepted": "Þessi vefur tekur við: {types}.",
+  "uploadTypesSetting": "Leyfðar skráartegundir eru stilltar í Kerfisstillingar, Miðlar, Leyfð skráarsnið.",
+  "scaleSkippedOne": "Ekkert var skalað: myndin er nú þegar {size} eða minni",
+  "scaleSkippedMany": "Ekkert var skalað: {count} myndir eru nú þegar {size} eða minni",
+  "scaleSkippedSome": "{count} nú þegar {size} eða minni, látnar óbreyttar"
 }

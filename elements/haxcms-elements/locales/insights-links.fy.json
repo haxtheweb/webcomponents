@@ -100,5 +100,6 @@
   "problemsCaption": "Eksterne keppelings dy't omtinken nedich hawwe",
   "result": "Resultaat",
   "noProblems": "Elke kontrolearre eksterne keppeling joech antwurd.",
-  "noOutsideToCheck": "Gjin eksterne keppelings om te kontrolearjen."
+  "noOutsideToCheck": "Gjin eksterne keppelings om te kontrolearjen.",
+  "linkFindingsHint": "Ut de keppelings op elke side en de adressen fan de siden fan de side"
 }

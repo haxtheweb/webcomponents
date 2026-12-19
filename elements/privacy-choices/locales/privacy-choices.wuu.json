@@ -1,5 +1,6 @@
 {
   "heading": "搿只网站可以用个服务",
+  "headingBrowser": "HAX 辣搿只浏览器里好用个服务",
   "allowPrefix": "允许",
   "stateAllow": "允许了",
   "stateDeny": "勿允许",
@@ -7,6 +8,7 @@
   "withdrawAll": "撤回所有选择",
   "changedAllow": "存好了：{service} 允许了。",
   "changedDeny": "存好了：{service} 勿允许。",
+  "changedAsk": "保存好了：{service} 会先问一声。",
   "withdrawn": "所有选择侪撤回了。每只服务会再问一趟。",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

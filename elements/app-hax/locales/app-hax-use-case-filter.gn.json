@@ -102,6 +102,10 @@
   "haxcmsImportDescription": "Egueru tetepy peteĩ tenda HAXcms oĩmavagui",
   "haxcmsImportTooltip": "HAXcms gueru",
   "haxcmsImportPrompt": "URL tenda HAXcms peg̃uarã",
+  "haxcmsZipImportTitle": "HAXcms ñanduti renda",
+  "haxcmsZipImportDescription": "Emoinge peteĩ ñanduti renda oñemboguejýva HAX-gui (peteĩ .zip site.json ndive) peteĩ HAX ñanduti renda pyahúpe, itema, imarandurenda ha iñemboheko ndive",
+  "haxcmsZipImportTooltip": "HAXcms ñanduti renda zip ñemoinge",
+  "siteZipImportOff": "Ko mohendaha ndoguerahái ñanduti renda zip. Isãmbyhyhára ikatu omyandy zip ñemoinge.",
   "notionImportDescription": "Egueru peteĩ git ñongatuha Notion-gui oñemondova'ekue",
   "notionImportTooltip": "Notion gueru",
   "notionImportPrompt": "URL Notion git ñongatuhápe g̃uarã",
@@ -147,5 +151,11 @@
   "importKindDiscussion": "Ñomongeta",
   "importKindQuiz": "Porandu'i",
   "importKindLink": "Juaju",
-  "importKindFiles": "Marandurenda"
+  "importKindFiles": "Marandurenda",
+  "clearSearch": "Emopotĩ jeheka",
+  "showAllKits": "Ehechauka opaite Kit",
+  "archivedSitesHeading": "Ñanduti renda ñongatupyre",
+  "homePageTitle": "Ñepyrũ",
+  "homePageContent": "Embosako'i ko kuatiarogue eñepyrũ hag̃ua nde HAX ñanduti rendápe!",
+  "blankSiteDescriptionTheme": "Tema Clean One ha peteĩ kuatiarogue Ñepyrũ nandi"
 }

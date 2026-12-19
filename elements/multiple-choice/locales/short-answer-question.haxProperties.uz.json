@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
         "description": "Yig‘iladigan bo‘lsa, faqat savol va uning holatini ko‘rsatadigan yopiq qator sifatida boshlansin."
+      },
+      {
+        "property": "collapsed",
+        "title": "Yigʻilgan holda boshlash",
+        "description": "Yigʻiladigan boʻlsa, faqat savol va uning holatini koʻrsatadigan yopiq qator sifatida boshlash."
       }
     ]
   }

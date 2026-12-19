@@ -9,5 +9,10 @@
   "loadingAddingUser": "Se adaugă utilizatorul...",
   "grantAccessTo": "Acordă acces pentru:",
   "networkErrorTryAgain": "A apărut o eroare de rețea. Încearcă din nou.",
-  "characterWillAppear": "Personajul va apărea când introduci un nume de utilizator"
+  "characterWillAppear": "Personajul va apărea când introduci un nume de utilizator",
+  "enterAUsername": "Introduceți numele de utilizator al persoanei de adăugat.",
+  "whoHasAccess": "Cine are acces",
+  "siteOwner": "{name} (proprietar)",
+  "onlyOwnerHasAccess": "Deocamdată doar proprietarul are acces.",
+  "loadingWhoHasAccess": "Se încarcă cine are acces..."
 }

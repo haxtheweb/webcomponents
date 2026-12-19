@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Buka fitur tersembunyi",
   "showTerribleThemes": "Tampilkan tema buruk",
   "showHiddenTemplates": "Tampilkan templat tersembunyi",
+  "cheatCodes": "Kode curang (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Buka ekstra lucu. Atau ketik atas atas bawah bawah kiri kanan kiri kanan B A di mana saja, bahkan saat pencarian terbuka.",
+  "cheatCodesUnlocked": "🎮 Kode curang terbuka! Periksa pencarian dan perintah untuk program baru.",
+  "failedToUnlockCheatCodes": "🎮 Gagal membuka kode curang",
   "goToSite": "Buka situs",
   "systemSettings": "Pengaturan Sistem",
   "gettingStartedTour": "Tur memulai",
@@ -174,5 +178,15 @@
   "you": "Anda",
   "yours": "Organisasi Anda",
   "pluginsPanel": "Plugin",
-  "suppliersPanel": "Pemasok"
+  "suppliersPanel": "Pemasok",
+  "gogglesSuggestTemplate": "Komunitas: Sarankan templat",
+  "gogglesSuggestTemplateAbout": "Pakai kacamata dengan Flag, klik bagian yang ingin Anda gunakan ulang dan jelaskan kegunaannya. Kirim akan membuka isu GitHub berisi HTML dan tangkapan layarnya, sehingga bisa menjadi templat yang dapat disisipkan siapa saja.",
+  "activeTheme": "Aktif",
+  "selectedTheme": "Dipilih",
+  "activeAndSelected": "Aktif sekarang dan dipilih",
+  "activeNow": "Aktif sekarang",
+  "selectedOnSave": "Dipilih, berlaku saat Anda menyimpan",
+  "nothingAtAddressBefore": "Tidak ada situs atau halaman di",
+  "nothingAtAddressAfter": ". Mungkin salah ketik, atau situsnya diarsipkan. Situs Anda ada di bawah.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

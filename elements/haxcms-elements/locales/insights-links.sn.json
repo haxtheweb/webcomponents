@@ -100,5 +100,6 @@
   "problemsCaption": "Zvinongedzo zvekunze zvinoda kutariswa",
   "result": "Zvabuda",
   "noProblems": "Chinongedzo chimwe nechimwe chekunze chakatariswa chakapindura.",
-  "noOutsideToCheck": "Hapana zvinongedzo zvekunze zvekutarisa."
+  "noOutsideToCheck": "Hapana zvinongedzo zvekunze zvekutarisa.",
+  "linkFindingsHint": "Kubva kumalink ari papeji imwe neimwe nemakero emapeji esaiti"
 }

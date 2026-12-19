@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Peidetud nädalaks",
   "dismissed": "Suletud",
   "undo": "Võta tagasi",
-  "open": "Ava"
+  "open": "Ava",
+  "jobSiteDownload": "Saidi allalaadimine",
+  "jobStepCollect": "Saidi ettevalmistamine",
+  "jobStepZip": "Saidi pakkimine",
+  "jobSiteDownloadReady": "{name} on valmis",
+  "jobDownloadIt": "Laadi alla",
+  "jobSiteDownloadFailed": "Saidi allalaadimine katkes",
+  "jobProgress": "{title}: edenemine",
+  "nothingShownHidden": "Miski ei vaja sinu tähelepanu ({count} peidetud)",
+  "onlyNews": "Miski ei vaja sinu tähelepanu. Uut jaotises Mis on uut: {count}"
 }

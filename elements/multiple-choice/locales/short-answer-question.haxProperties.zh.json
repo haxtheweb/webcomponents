@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "默认折叠",
         "description": "可折叠时,默认显示为仅包含问题及其状态的收起行。"
+      },
+      {
+        "property": "collapsed",
+        "title": "初始折叠",
+        "description": "可折叠时，初始为只显示问题及其状态的收起行。"
       }
     ]
   }

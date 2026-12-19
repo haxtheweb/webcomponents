@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Dold i en vecka",
   "dismissed": "Avfärdad",
   "undo": "Ångra",
-  "open": "Öppna"
+  "open": "Öppna",
+  "jobSiteDownload": "Laddar ner en webbplats",
+  "jobStepCollect": "Förbereder webbplatsen",
+  "jobStepZip": "Packar webbplatsen",
+  "jobSiteDownloadReady": "{name} är klar",
+  "jobDownloadIt": "Ladda ner den",
+  "jobSiteDownloadFailed": "Nedladdningen av webbplatsen avbröts",
+  "jobProgress": "{title}: förlopp",
+  "nothingShownHidden": "Inget behöver din uppmärksamhet ({count} dolda)",
+  "onlyNews": "Inget behöver din uppmärksamhet. Nytt i Nyheter: {count}"
 }

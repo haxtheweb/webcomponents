@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Malŝaltu ĉi tion, se uzantoj ĉiam devas tuj vidi la plej novan servilan eligon.",
   "forceBrowserUpgrade": "Devigi retumilan ĝisdatigon",
   "forceBrowserUpgradeDescription": "Postuli ĉiam-ĝisdatajn retumilojn antaŭ ŝargi la retejan sperton.",
+  "pageCache": "Paĝa kaŝmemoro por vizitantoj",
+  "pageCacheDescription": "Servu la paĝojn al vizitantoj el konservita kopio de ĉiu paĝo. Malŝaltu por retejo, kies paĝoj devas esti freŝe generitaj ĉe ĉiu vizito.",
   "unableToLoadSiteDetails": "Ne eblas ŝargi retejajn detalojn.",
   "noSiteDetails": "Neniuj retejaj detaloj disponeblas.",
   "save": "Konservi",

@@ -27,5 +27,10 @@
   "themePreview": "Onyesho la Kukagua Mandhari",
   "save": "Hifadhi",
   "accentNone": "Hakuna",
-  "changed": "imebadilishwa"
+  "changed": "imebadilishwa",
+  "themeSettings": "Mipangilio ya {name}",
+  "themeSettingsUnnamed": "Mipangilio ya mandhari",
+  "themeSettingsDescription": "Chaguo ambazo mandhari haya hutoa. Kila mandhari huhifadhi zake, kwa hiyo kubadilisha mandhari na kurudi huzidumisha.",
+  "themeSettingsNotSaved": "Mipangilio ya mandhari haikuhifadhiwa: {message}",
+  "paletteColorsDescription": "Rangi ambazo mandhari yote hutumia"
 }

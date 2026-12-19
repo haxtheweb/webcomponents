@@ -34,5 +34,6 @@
   "complete": "Ukończono",
   "editorTools": "Narzędzia edytora",
   "showTracked": "Pokaż, co jest śledzone",
-  "showTrackedDetail": "Oznacza każdy blok na stronie: co wlicza się do postępu, co wysyła dane i czego nikt nie zadeklarował. Widzą to tylko osoby, które mogą edytować tę witrynę."
+  "showTrackedDetail": "Oznacza każdy blok na stronie: co wlicza się do postępu, co wysyła dane i czego nikt nie zadeklarował. Widzą to tylko osoby, które mogą edytować tę witrynę.",
+  "savedOnThisDeviceOnly": "Zapisano tylko na tym urządzeniu. Nikt inny tego nie zobaczy, chyba że ta witryna wyśle to do magazynu rekordów nauki (LRS)."
 }

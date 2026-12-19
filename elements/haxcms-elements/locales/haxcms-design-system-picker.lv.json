@@ -1,0 +1,11 @@
+{
+  "designSystem": "Dizaina sistēma",
+  "defaultChoice": "{name} (noklusējums)",
+  "themeDefaultChoice": "{name} (motīva noklusējums)",
+  "by": "{maker}",
+  "official": "Oficiālā sistēma",
+  "haxOriginal": "Izveidojis HAX",
+  "haxHomage": "HAX veltījums",
+  "seenIn": "Redzams: {places}",
+  "site": "{name} vietne"
+}

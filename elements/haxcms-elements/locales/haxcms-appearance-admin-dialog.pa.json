@@ -27,5 +27,10 @@
   "themePreview": "ਥੀਮ ਪ੍ਰੀਵਿਊ",
   "save": "ਸੰਭਾਲੋ",
   "accentNone": "ਕੋਈ ਨਹੀਂ",
-  "changed": "ਬਦਲਿਆ"
+  "changed": "ਬਦਲਿਆ",
+  "themeSettings": "{name} ਸੈਟਿੰਗਾਂ",
+  "themeSettingsUnnamed": "ਥੀਮ ਸੈਟਿੰਗਾਂ",
+  "themeSettingsDescription": "ਇਹ ਥੀਮ ਜੋ ਵਿਕਲਪ ਦਿੰਦੀ ਹੈ। ਹਰ ਥੀਮ ਆਪਣੇ ਰੱਖਦੀ ਹੈ, ਇਸ ਲਈ ਥੀਮ ਬਦਲ ਕੇ ਵਾਪਸ ਆਉਣ ਉੱਤੇ ਵੀ ਇਹ ਰਹਿੰਦੇ ਹਨ।",
+  "themeSettingsNotSaved": "ਥੀਮ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਗਈਆਂ: {message}",
+  "paletteColorsDescription": "ਪੂਰੀ ਥੀਮ ਦੁਆਰਾ ਵਰਤੇ ਜਾਂਦੇ ਰੰਗ"
 }

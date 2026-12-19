@@ -80,8 +80,12 @@
   "historyFailedOne": "Историјата за 1 страница не можеше да се прочита.",
   "viewRevisions": "Прикажи ревизии",
   "viewRevisionsOf": "Прикажи ги ревизиите на {title}",
+  "pageHistory": "Историја на страницата",
+  "pageHistoryOf": "Историја на страницата: {title}",
   "morePages": "+{n} уште",
   "remindersTitle": "Потсетници",
   "remindersText": "Потсетници за страници недопрени {days} дена.",
-  "remindersTextYear": "Потсетници за страници недопрени една година."
+  "remindersTextYear": "Потсетници за страници недопрени една година.",
+  "timelineDatesHint": "Според тоа кога секоја страница е создадена и последно променета",
+  "noDatedChanges": "Сè уште нема датирани промени"
 }

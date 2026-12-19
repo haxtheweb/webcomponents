@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "画像の配置",
         "description": "画像の水平方向の配置",
         "options": {
           "left": "左",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "画像の縦位置",
         "description": "画像の垂直方向の配置",
         "options": {
           "top": "上",

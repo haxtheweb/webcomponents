@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Desbloqueja funcions ocultes",
   "showTerribleThemes": "Mostra temes horribles",
   "showHiddenTemplates": "Mostra plantilles ocultes",
+  "cheatCodes": "Trucs (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Desbloqueja extres divertits. O escriviu amunt amunt avall avall esquerra dreta esquerra dreta B A a qualsevol lloc, fins i tot amb la cerca oberta.",
+  "cheatCodesUnlocked": "🎮 Trucs desbloquejats! Mireu la cerca i les ordres per trobar programes nous.",
+  "failedToUnlockCheatCodes": "🎮 No s'han pogut desbloquejar els trucs",
   "goToSite": "Ves al lloc",
   "systemSettings": "Configuració del sistema",
   "gettingStartedTour": "Visita de primers passos",
@@ -174,5 +178,15 @@
   "you": "Tu",
   "yours": "La teva organització",
   "pluginsPanel": "Connectors",
-  "suppliersPanel": "Proveïdors"
+  "suppliersPanel": "Proveïdors",
+  "gogglesSuggestTemplate": "Comunitat: suggeriu una plantilla",
+  "gogglesSuggestTemplateAbout": "Poseu-vos les ulleres amb Marca, feu clic a la peça que voleu reutilitzar i digueu per a què serveix. Enviar obre una incidència a GitHub amb el seu HTML i una captura de pantalla, perquè pugui esdevenir una plantilla que tothom pugui inserir.",
+  "activeTheme": "Actiu",
+  "selectedTheme": "Seleccionat",
+  "activeAndSelected": "Actiu ara i seleccionat",
+  "activeNow": "Actiu ara",
+  "selectedOnSave": "Seleccionat, s'aplica quan deseu",
+  "nothingAtAddressBefore": "No hi ha cap lloc ni pàgina a",
+  "nothingAtAddressAfter": ". Potser està mal escrit, o el lloc pot estar arxivat. Els vostres llocs són a continuació.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

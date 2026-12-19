@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Fillo e palosur",
         "description": "Kur është i palosshëm, fillo si rresht i mbyllur që tregon vetëm pyetjen dhe statusin e saj."
+      },
+      {
+        "property": "collapsed",
+        "title": "Fillo i palosur",
+        "description": "Kur është i palosshëm, fillon si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin e saj."
       }
     ]
   }

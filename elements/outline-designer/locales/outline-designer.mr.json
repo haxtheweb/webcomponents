@@ -107,6 +107,8 @@
   "lockedPage": "{title} लॉक केले",
   "markedPage": "{title} जतन केल्यावर हटवले जाईल",
   "markedPages": "{count} पृष्ठे जतन केल्यावर हटवली जातील",
+  "markedPageKeepsSubpage": "जतन केल्यावर {title} हटवले जाईल. त्याचे उप-पृष्ठ राहते आणि एक स्तर वर जाते",
+  "markedPageKeepsSubpages": "जतन केल्यावर {title} हटवले जाईल. त्याची {count} उप-पृष्ठे राहतात आणि एक स्तर वर जातात",
   "moveCancelled": "हलवणे रद्द केले",
   "movePage": "{title} हलवा",
   "movedDown": "{title} खाली हलवले",

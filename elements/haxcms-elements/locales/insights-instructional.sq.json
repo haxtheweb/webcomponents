@@ -61,5 +61,6 @@
   "thresholds": "Pragjet",
   "thresholdsTitle": "Pragjet janë të fiksuara tani për tani.",
   "thresholdsInUse": "Një mur teksti ka më shumë se {perHeading} paragrafë për titull seksioni; një faqe e gjatë ka {longPage} ose më shumë paragrafë; një faqe e hollë ka nën {thinWords} fjalë.",
-  "thresholdsBody": "Do të mund të rregullohen për çdo sajt."
+  "thresholdsBody": "Do të mund të rregullohen për çdo sajt.",
+  "noWeeks": "Asnjë seksion nuk është emërtuar si javë."
 }

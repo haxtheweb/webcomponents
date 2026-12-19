@@ -62,5 +62,6 @@
   "noPages": "Nenhuma página verificada.",
   "comingSoon": "Em breve",
   "trendsTitle": "Tendências",
-  "trendsBody": "Palavras e páginas ao longo do tempo, e o que mudou desde a última verificação."
+  "trendsBody": "Palavras e páginas ao longo do tempo, e o que mudou desde a última verificação.",
+  "byTopPageHint": "Páginas no topo da estrutura, com tudo abaixo delas"
 }

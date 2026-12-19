@@ -25,6 +25,7 @@
   "showing": "{total}-এর মধ্যে {from}–{to}",
   "perPage": "প্রতি পৃষ্ঠায়",
   "selectRow": "সারি {n} নির্বাচন করুন",
+  "rowNumber": "সারি {n}",
   "selectAll": "এই পৃষ্ঠার সব নির্বাচন করুন",
   "selectedCount": "{n}টি নির্বাচিত",
   "format": "ফরম্যাট",

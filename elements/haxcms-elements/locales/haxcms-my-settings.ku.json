@@ -11,5 +11,9 @@
   "withdrawDetail": "Her xizmet dîsa pêşî dipirse: vîdyo, nexşe û bicihkirinên din berî barkirinê dîsa dipirsin.",
   "withdrawAll": "Hemû hilbijartinan vegerîne",
   "privacyWithdrawn": "Hilbijartinên nepeniyê hatin vegerandin. Her xizmet dê dîsa bipirse.",
-  "settingsCleared": "Mîhengên tomarkirî hatin paqijkirin. HAX li vê gerokê vegeriya rewşa xwe ya destpêkê."
+  "settingsCleared": "Mîhengên tomarkirî hatin paqijkirin. HAX li vê gerokê vegeriya rewşa xwe ya destpêkê.",
+  "discardCharacterTitle": "Guhertinên karaktera xwe bavêjî?",
+  "discardCharacterMessage": "Karaktera te guhertinên netomarkirî hene. Ger niha bigirî, wek berê dimîne.",
+  "discardChanges": "Guhertinan bavêje",
+  "keepEditing": "Berdewam biguherîne"
 }

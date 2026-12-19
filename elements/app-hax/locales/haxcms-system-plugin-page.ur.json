@@ -25,6 +25,7 @@
   "showing": "{total} میں سے {from}–{to}",
   "perPage": "فی صفحہ",
   "selectRow": "قطار {n} منتخب کریں",
+  "rowNumber": "قطار {n}",
   "selectAll": "اس صفحے پر سب منتخب کریں",
   "selectedCount": "{n} منتخب",
   "format": "فارمیٹ",

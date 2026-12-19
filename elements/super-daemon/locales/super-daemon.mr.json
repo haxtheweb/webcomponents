@@ -102,5 +102,10 @@
   "resultsOfTotal": "{total} पैकी {count} निकाल",
   "runResult": "निकाल चालवा",
   "sayPickResult": "दुसरा",
-  "voiceNeedsConsent": "हा ब्राउझर तुमच्या डिव्हाइसवर भाषण समजू शकत नाही."
+  "voiceNeedsConsent": "हा ब्राउझर तुमच्या डिव्हाइसवर भाषण समजू शकत नाही.",
+  "pathSite": "साइट",
+  "pathEditor": "संपादक",
+  "pathSettings": "सेटिंग्ज",
+  "pathYou": "तुम्ही",
+  "pathGettingStarted": "सुरुवात"
 }

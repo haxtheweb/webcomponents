@@ -1,5 +1,10 @@
 {
   "missingTitle": "Titlu Nieqes",
   "closeLecturePlayer": "Agħlaq il-Player tal-Lezzjoni",
-  "openLecturePlayer": "Iftaħ il-Player tal-Lezzjoni"
+  "openLecturePlayer": "Iftaħ il-Player tal-Lezzjoni",
+  "smallVideoSize": "Daqs żgħir tal-vidjo",
+  "normalVideoSize": "Daqs normali tal-vidjo",
+  "largeVideoSize": "Daqs kbir tal-vidjo",
+  "previousSlide": "Slide preċedenti",
+  "nextSlide": "Slide li jmiss"
 }

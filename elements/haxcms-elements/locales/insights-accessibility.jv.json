@@ -102,5 +102,10 @@
   "saveDescriptions": "Simpen katrangan",
   "noDescriptions": "Ora ana GIF animasi utawa katrangan dawa ing kaca-kaca iki.",
   "descMissing": "Ora ana",
-  "descSet": "Disetel"
+  "descSet": "Disetel",
+  "wcag22Title": "Pamriksan WCAG 2.2 AA",
+  "wcagChecksHint": "Pamriksan kaca sing disimpen lan setelan situs",
+  "wcag22Caption": "Kritéria sukses WCAG 2.2 AA",
+  "fileMissing": "Berkas ilang",
+  "fileMissingReason": "Berkas gambar ora ditemokaké ing alamat iki. Unggahen ing Berkas utawa benakna alamat ing kaca."
 }

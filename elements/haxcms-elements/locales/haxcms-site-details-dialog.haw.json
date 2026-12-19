@@ -10,6 +10,8 @@
   "serviceWorkerDescription": "Hoʻopio i kēia inā pono nā mea hoʻohana e ʻike koke mau i ka hua kikowaena hou loa.",
   "forceBrowserUpgrade": "Koi i ka hoʻokiʻekiʻe polokalamu mākaʻikaʻi",
   "forceBrowserUpgradeDescription": "Koi i nā polokalamu mākaʻikaʻi hou mau ma mua o ka hoʻouka ʻana i ka pūnaewele.",
+  "pageCache": "Hūnāhuna ʻaoʻao no nā malihini",
+  "pageCacheDescription": "E hāʻawi i nā ʻaoʻao i nā malihini mai kekahi kope i mālama ʻia o kēlā me kēia ʻaoʻao. E hoʻopio no kekahi kahua e pono ai kona mau ʻaoʻao ke hana hou ʻia i kēlā me kēia kipa ʻana.",
   "unableToLoadSiteDetails": "ʻAʻole hiki ke hoʻouka i nā kikoʻī pūnaewele.",
   "noSiteDetails": "ʻAʻohe kikoʻī pūnaewele i loaʻa.",
   "save": "Mālama",

@@ -7,7 +7,7 @@
     "configure": [
       {
         "property": "title",
-        "title": "title",
+        "title": "শিরোনাম",
         "description": "কোর্স মডেলের উপরে দেখানো শিরোনাম।"
       },
       {

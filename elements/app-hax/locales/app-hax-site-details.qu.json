@@ -14,5 +14,6 @@
   "siteOperationConfirmTitle": "{operationName} {siteName}?",
   "siteOperationConfirmMessage": "Chiqapchu {siteName}-ta {operation} munanki?",
   "siteOperationSuccessful": "{siteName} {operation} allinta tukusqa!",
-  "siteOperationFailed": "{siteName} {operation} pantarqan"
+  "siteOperationFailed": "{siteName} {operation} pantarqan",
+  "downloadPreparing": "{siteName}-ta uraqachinapaq wakichispa"
 }

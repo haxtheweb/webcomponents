@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Comezar pregado",
         "description": "Cando é despregable, comeza como unha fila pechada que só amosa a pregunta e o seu estado."
+      },
+      {
+        "property": "collapsed",
+        "title": "Comezar contraído",
+        "description": "Cando sexa contraíble, comezar como unha fila pechada que mostra só a pregunta e o seu estado."
       }
     ]
   }

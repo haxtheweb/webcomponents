@@ -18,7 +18,7 @@
   "pagesHint": "{n} kuatiarogue",
   "pagesHintOne": "1 kuatiarogue",
   "videosPerPageLabel": "{label} video",
-  "videoPerPageOne": "1 video",
+  "videoPerPageOne": "1 ta'ãngaoku'e",
   "bucketText": "{label}: {n} kuatiarogue",
   "bucketTextOne": "{label}: 1 kuatiarogue",
   "pagesWithoutMedia": "Kuatiarogue ñandu'ỹre",
@@ -33,7 +33,7 @@
   "total": "Opavave",
   "sectionAria": "{name}: {v}, {e}, {i}",
   "videosN": "{n} video",
-  "videoOne": "1 video",
+  "videoOne": "1 ta'ãngaoku'e",
   "embedsN": "{n} oñemoingéva",
   "embedOne": "1 oñemoingéva",
   "imagesN": "{n} ta'ãnga",
@@ -57,5 +57,7 @@
   "noTitledMedia": "Ndaipóri video térã oñemoingéva ko'ã kuatiaroguépe.",
   "titleMissing": "Ndaipóri",
   "titleGeneric": "Jepiguáva",
-  "titleOk": "Oĩ porã"
+  "titleOk": "Oĩ porã",
+  "filesList": "Ñanduti renda marandurenda lista",
+  "inFilesList": "Ñanduti renda marandurenda listápe"
 }

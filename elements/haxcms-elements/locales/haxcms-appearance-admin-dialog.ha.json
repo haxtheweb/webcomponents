@@ -27,5 +27,10 @@
   "themePreview": "Samfotin Jigo",
   "save": "Ajiye",
   "accentNone": "Babu",
-  "changed": "an canza"
+  "changed": "an canza",
+  "themeSettings": "Saitunan {name}",
+  "themeSettingsUnnamed": "Saitunan jigo",
+  "themeSettingsDescription": "Zaɓuɓɓukan da wannan jigo ke bayarwa. Kowane jigo yana riƙe nasa, don haka canza jigo da komawa yana riƙe su.",
+  "themeSettingsNotSaved": "Ba a ajiye saitunan jigo ba: {message}",
+  "paletteColorsDescription": "Launukan da dukkan jigon ke amfani da su"
 }

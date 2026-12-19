@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Sākt salocītu",
         "description": "Kad ir salokāms, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss."
+      },
+      {
+        "property": "collapsed",
+        "title": "Sākt sakļautu",
+        "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu."
       }
     ]
   }

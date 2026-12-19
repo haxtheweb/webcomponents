@@ -9,5 +9,10 @@
   "loadingAddingUser": "מוסיף משתמש...",
   "grantAccessTo": "הענקת גישה ל:",
   "networkErrorTryAgain": "אירעה שגיאת רשת. נסו שוב.",
-  "characterWillAppear": "הדמות תופיע כשתזינו שם משתמש"
+  "characterWillAppear": "הדמות תופיע כשתזינו שם משתמש",
+  "enterAUsername": "יש להזין את שם המשתמש של האדם שברצונך להוסיף.",
+  "whoHasAccess": "למי יש גישה",
+  "siteOwner": "{name} (בעלים)",
+  "onlyOwnerHasAccess": "עד כה רק לבעלים יש גישה.",
+  "loadingWhoHasAccess": "טוען את רשימת בעלי הגישה..."
 }

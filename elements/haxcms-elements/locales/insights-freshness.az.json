@@ -80,8 +80,12 @@
   "historyFailedOne": "1 səhifənin tarixçəsi oxuna bilmədi.",
   "viewRevisions": "Versiyalara bax",
   "viewRevisionsOf": "{title} versiyalarına bax",
+  "pageHistory": "Səhifə tarixçəsi",
+  "pageHistoryOf": "Səhifə tarixçəsi: {title}",
   "morePages": "+{n} daha",
   "remindersTitle": "Xatırlatmalar",
   "remindersText": "{days} gündür toxunulmamış səhifələr üçün xatırlatmalar.",
-  "remindersTextYear": "Bir ildir toxunulmamış səhifələr üçün xatırlatmalar."
+  "remindersTextYear": "Bir ildir toxunulmamış səhifələr üçün xatırlatmalar.",
+  "timelineDatesHint": "Hər səhifənin nə vaxt yaradıldığı və sonuncu dəfə dəyişdirildiyinə görə",
+  "noDatedChanges": "Hələ tarixli dəyişiklik yoxdur"
 }

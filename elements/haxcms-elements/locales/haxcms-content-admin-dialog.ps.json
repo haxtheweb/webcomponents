@@ -55,6 +55,8 @@
   "actions": "کړنې",
   "viewRevisions": "بیاکتنې وګورئ",
   "viewPageRevisions": "د پاڼې بیاکتنې وګورئ",
+  "pageHistory": "د پاڼې تاریخچه",
+  "pageHistoryOf": "د پاڼې تاریخچه: {title}",
   "contentPagination": "د منځپانګې پاڼه بندي",
   "replaceSummary": "{pageCount} {pageUnit} د {replacementCount} {replacementUnit} سره تازه شوې.",
   "pageUnit": "پاڼه",
@@ -151,5 +153,7 @@
   "unpublish": "ناخپرول",
   "unpublishedPages": "{count} پاڼې ناخپرې شوې.",
   "unpublishing": "له {count} څخه {done} ناخپرېږي…",
-  "viewRevisionsOf": "د {title} نسخې وګورئ"
+  "viewRevisionsOf": "د {title} نسخې وګورئ",
+  "deleteOneToTrash": "“{title}” کثافاتو ته ځي. تاسو کولای شئ تر ۳۰ ورځو پورې یې د سایټ امستنو، منځپانګې، کثافاتو څخه بېرته راوګرځوئ.",
+  "deleteManyToTrash": "{count} ټاکل شوې پاڼې کثافاتو ته ځي. تاسو کولای شئ تر ۳۰ ورځو پورې یې د سایټ امستنو، منځپانګې، کثافاتو څخه بېرته راوګرځوئ."
 }

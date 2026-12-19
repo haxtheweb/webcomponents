@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Whakatuwhera i ngā āhuatanga huna",
   "showTerribleThemes": "Whakaatu i ngā kaupapa āhua kino rawa",
   "showHiddenTemplates": "Whakaatu i ngā tauira huna",
+  "cheatCodes": "Waehere tinihanga (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Whakatuwherahia ngā āpitihanga pōrewarewa. Patohia rānei te runga runga raro raro mauī matau mauī matau B A ki hea rā, ahakoa e tuwhera ana te rapunga.",
+  "cheatCodesUnlocked": "🎮 Kua whakatuwherahia ngā waehere tinihanga! Tirohia te rapunga me ngā tohutohu mō ngā hōtaka hou.",
+  "failedToUnlockCheatCodes": "🎮 Kāore i taea te whakatuwhera i ngā waehere tinihanga",
   "goToSite": "Haere ki te pae",
   "systemSettings": "Tautuhinga Pūnaha",
   "gettingStartedTour": "Haerenga tīmatanga",
@@ -174,5 +178,15 @@
   "you": "Koe",
   "yours": "Tō whakahaere",
   "pluginsPanel": "Ngā mono",
-  "suppliersPanel": "Ngā kaiwhakarato"
+  "suppliersPanel": "Ngā kaiwhakarato",
+  "gogglesSuggestTemplate": "Hapori: Tūtohua he tauira",
+  "gogglesSuggestTemplateAbout": "Whakakāhia ngā mōwhiti me te Haki, pāwhiritia te wāhanga e hiahia ana koe ki te whakamahi anō, ka kī he aha tōna take. Ka whakatuwhera a Tuku i tētahi take GitHub me tōna HTML me tētahi whakaahua mata, kia taea ai e te katoa te kōkuhu hei tauira.",
+  "activeTheme": "Hohe",
+  "selectedTheme": "Kua kōwhiria",
+  "activeAndSelected": "Hohe ināianei, kua kōwhiria hoki",
+  "activeNow": "Hohe ināianei",
+  "selectedOnSave": "Kua kōwhiria, ka whai mana ina tiaki koe",
+  "nothingAtAddressBefore": "Kāore he pae, he whārangi rānei kei",
+  "nothingAtAddressAfter": ". Tērā pea kua hē te pato, kua pūrangatia rānei te pae. Kei raro iho ō pae.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

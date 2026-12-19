@@ -27,5 +27,10 @@
   "themePreview": "Jeguakaha Jehecha Ypy",
   "save": "Ñongatu",
   "accentNone": "Mba'eve",
-  "changed": "oñemoambue"
+  "changed": "oñemoambue",
+  "themeSettings": "{name} ñemboheko",
+  "themeSettingsUnnamed": "Tema ñemboheko",
+  "themeSettingsDescription": "Jeiporavorã ko tema ome'ẽva. Peteĩteĩ tema oñongatu imba'e, upévare remoambuéramo tema ha rejevy, opyta.",
+  "themeSettingsNotSaved": "Tema ñemboheko ndojeñongatúi: {message}",
+  "paletteColorsDescription": "Sa'y tema oipurúva"
 }

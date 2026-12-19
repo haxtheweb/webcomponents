@@ -64,7 +64,7 @@
         "title": "Crossorigin",
         "description": "Gefur til kynna hvort nota eigi CORS.",
         "options": {
-          "anonymous": "anonymous",
+          "anonymous": "nafnlaust",
           "use-credentials": "use-credentials"
         }
       },

@@ -213,5 +213,8 @@
   "downloadReplay": "Gaýtalamany ýükle",
   "swappedCount": "Orunbasarlar bilen çalşyrylan şahsy faýllar: {count}",
   "pathLabel": "Ýol",
-  "githubAccount": "Hasabatlar GitHub-a gidýär; size GitHub hasaby gerek."
+  "githubAccount": "Hasabatlar GitHub-a gidýär; size GitHub hasaby gerek.",
+  "suggestTemplate": "Ony şablon et",
+  "whatTemplateFor": "Ol näme üçin we kim ony haçan ulanar?",
+  "templateMarkupNote": "Mesele bu bölegiň HTML-ini öz içine alýar, şeýlelikde ol islendik adamyň goýup biljek şablonyna öwrülip biler. Şahsy zatlary goşmaň."
 }

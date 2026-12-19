@@ -1,7 +1,7 @@
 {
   "downloadingPdfPleaseWait": "PDF боргирӣ шуда истодааст, лутфан интизор шавед...",
   "downloadPdf": "Боргирии PDF",
-  "csvURL": "CSV URL",
+  "csvURL": "URL-и CSV",
   "points": "Холҳо",
   "criteria": "Меъёрҳо",
   "description": "Тавсиф",
@@ -40,7 +40,7 @@
   "pasteValidJSONHere": "JSON-и дурустро ин ҷо гузоред",
   "loadingFilePleaseWait": "Файл бор шуда истодааст, лутфан интизор шавед...",
   "fileSystem": "Системаи файлҳо",
-  "googleDocs": "Google docs",
+  "googleDocs": "Google Docs",
   "urlEndpointJSON": "Нуқтаи ниҳоии URL (JSON)",
   "jsonDataBlob": "Блоки маълумоти JSON",
   "additionalCriteriaFeedback": "Посухи иловагӣ барои {criteria}",
@@ -64,5 +64,9 @@
   "rosterCaption": "Донишҷӯён: {students} · Супоришҳо: {assignments}",
   "gridInstructions": "Тугмаҳои тирча байни баҳоҳо ҳаракат мекунанд, Enter баҳогузориро мекушояд",
   "totalScore": "Холи умумӣ",
-  "lockTotalScore": "Қулф кардани холи умумӣ"
+  "lockTotalScore": "Қулф кардани холи умумӣ",
+  "tagPicked": "{tag} интихоб шуд. Барои илова кардан катакчаи рубрикаро интихоб кунед ё дар майдони он Enter-ро пахш кунед.",
+  "tagPlaced": "{tag} ба {cell} илова шуд.",
+  "tagUnpicked": "{tag} гузошта шуд.",
+  "tagsHelp": "Барчаспро ба катакчаи рубрика кашед ё аввал барчасп ва баъд катакчаро интихоб кунед."
 }

@@ -21,7 +21,7 @@
   "firstName": "Nome",
   "surname": "Casata",
   "photo": "Fotografia",
-  "email": "Email",
+  "email": "E-mail",
   "previous": "Precedente",
   "next": "Seguente",
   "previousStudent": "Studiente precedente",
@@ -64,5 +64,9 @@
   "rosterCaption": "Studenti: {students} · Cumpiti: {assignments}",
   "gridInstructions": "I tasti freccia si spostanu trà i voti, Enter apre a valutazione",
   "totalScore": "Puntu tutale",
-  "lockTotalScore": "Bluccà u puntu tutale"
+  "lockTotalScore": "Bluccà u puntu tutale",
+  "tagPicked": "{tag} sceltu. Selezziunate una cellula di a rubrica, o appughjate Enter in u so campu, per aghjunghjelu.",
+  "tagPlaced": "{tag} aghjuntu à {cell}.",
+  "tagUnpicked": "{tag} pusatu.",
+  "tagsHelp": "Trascinate un tag nant'à una cellula di a rubrica, o selezziunate u tag è dopu a cellula."
 }

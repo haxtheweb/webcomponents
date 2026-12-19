@@ -35,6 +35,8 @@
   "morePages": "+{count} ਹੋਰ",
   "onePageHome": "ਇੱਕ ਖਾਲੀ ਮੁੱਖ ਪੰਨਾ, ਤੁਹਾਡੀ ਸਮੱਗਰੀ ਲਈ ਤਿਆਰ",
   "pagesCount": "{count} ਪੰਨੇ",
+  "blocksCount": "{count} ਬਲਾਕ",
+  "blockCount": "1 ਬਲਾਕ",
   "pagesLabel": "ਸ਼ੁਰੂਆਤੀ ਪੰਨੇ",
   "palettes": "{count} ਰੰਗ ਪੈਲੇਟ",
   "previewTheme": "ਇਸ ਥੀਮ ਦੀ ਝਲਕ ਦੇਖੋ",

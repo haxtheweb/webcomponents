@@ -57,5 +57,7 @@
   "noTitledMedia": "Não há vídeos nem incorporações nestas páginas.",
   "titleMissing": "Ausente",
   "titleGeneric": "Genérico",
-  "titleOk": "Parece OK"
+  "titleOk": "Parece OK",
+  "filesList": "A lista de arquivos do site",
+  "inFilesList": "Na lista de arquivos do site"
 }

@@ -55,6 +55,8 @@
   "actions": "Gerðir",
   "viewRevisions": "Vís útgávur",
   "viewPageRevisions": "Vís síðuútgávur",
+  "pageHistory": "Søga síðunnar",
+  "pageHistoryOf": "Søga síðunnar: {title}",
   "contentPagination": "Síðubýti í innihaldi",
   "replaceSummary": "Dagførdi {pageCount} {pageUnit} við {replacementCount} {replacementUnit}.",
   "pageUnit": "síðu",
@@ -151,5 +153,7 @@
   "unpublish": "Tak aftur útgávu",
   "unpublishedPages": "Tók útgávuna aftur av {count} síðum.",
   "unpublishing": "Tekur útgávu aftur {done} av {count}…",
-  "viewRevisionsOf": "Vís útgávur av {title}"
+  "viewRevisionsOf": "Vís útgávur av {title}",
+  "deleteOneToTrash": "„{title}“ fer í ruskspannina. Tú kanst endurstovna hana úr Stillingar fyri heimasíðu, Innihald, Ruskspann í 30 dagar.",
+  "deleteManyToTrash": "{count} valdar síður fara í ruskspannina. Tú kanst endurstovna tær úr Stillingar fyri heimasíðu, Innihald, Ruskspann í 30 dagar."
 }

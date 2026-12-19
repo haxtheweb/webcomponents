@@ -1,5 +1,10 @@
 {
   "missingTitle": "Isihloko asikho",
   "closeLecturePlayer": "Vala isidlali sezifundo",
-  "openLecturePlayer": "Vula isidlali sezifundo"
+  "openLecturePlayer": "Vula isidlali sezifundo",
+  "smallVideoSize": "Usayizi omncane wevidiyo",
+  "normalVideoSize": "Usayizi ojwayelekile wevidiyo",
+  "largeVideoSize": "Usayizi omkhulu wevidiyo",
+  "previousSlide": "Isilayidi esandulele",
+  "nextSlide": "Isilayidi esilandelayo"
 }

@@ -213,5 +213,8 @@
   "downloadReplay": "הורדת השחזור",
   "swappedCount": "קבצים פרטיים שהוחלפו במצייני מקום: {count}",
   "pathLabel": "נתיב",
-  "githubAccount": "הדיווחים נשלחים ל-GitHub; צריך חשבון GitHub."
+  "githubAccount": "הדיווחים נשלחים ל-GitHub; צריך חשבון GitHub.",
+  "suggestTemplate": "הפיכה לתבנית",
+  "whatTemplateFor": "למה זה מיועד, ומתי מישהו ישתמש בזה?",
+  "templateMarkupNote": "ה-issue כולל את ה-HTML של רכיב זה, כדי שיוכל להפוך לתבנית שכל אחד יכול להוסיף. אין לכלול שום דבר פרטי."
 }

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Byrja samanfellt",
         "description": "Þegar það er fellanlegt byrjar það sem lokuð lína sem sýnir aðeins spurninguna og stöðu hennar."
+      },
+      {
+        "property": "collapsed",
+        "title": "Byrja samanfellt",
+        "description": "Þegar hægt er að fella saman, byrja sem lokuð röð sem sýnir aðeins spurninguna og stöðu hennar."
       }
     ]
   }

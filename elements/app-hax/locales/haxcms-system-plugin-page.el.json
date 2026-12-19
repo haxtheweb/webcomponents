@@ -25,6 +25,7 @@
   "showing": "{from}–{to} από {total}",
   "perPage": "Ανά σελίδα",
   "selectRow": "Επιλογή γραμμής {n}",
+  "rowNumber": "γραμμή {n}",
   "selectAll": "Επιλογή όλων σε αυτή τη σελίδα",
   "selectedCount": "{n} επιλεγμένα",
   "format": "Μορφή",

@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Počni sklopljeno",
         "description": "Kada je sklopivo, počinje kao zatvoren red koji prikazuje samo pitanje i njegov status."
+      },
+      {
+        "property": "collapsed",
+        "title": "Počni skupljeno",
+        "description": "Kada je sklopivo, počni kao zatvoren red koji prikazuje samo pitanje i njegov status."
       }
     ]
   }

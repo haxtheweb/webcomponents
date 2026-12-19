@@ -1,0 +1,11 @@
+{
+  "designSystem": "디자인 시스템",
+  "defaultChoice": "{name} (기본값)",
+  "themeDefaultChoice": "{name} (테마 기본값)",
+  "by": "{maker}",
+  "official": "공식 시스템",
+  "haxOriginal": "HAX 제작",
+  "haxHomage": "HAX 오마주",
+  "seenIn": "{places}에서 사용됨",
+  "site": "{name} 사이트"
+}

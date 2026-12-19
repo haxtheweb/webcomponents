@@ -57,5 +57,7 @@
   "noTitledMedia": "Walang video o embed sa mga pahinang ito.",
   "titleMissing": "Kulang",
   "titleGeneric": "Pangkalahatan",
-  "titleOk": "Mukhang maayos"
+  "titleOk": "Mukhang maayos",
+  "filesList": "Listahan ng mga file ng site",
+  "inFilesList": "Nasa listahan ng mga file ng site"
 }

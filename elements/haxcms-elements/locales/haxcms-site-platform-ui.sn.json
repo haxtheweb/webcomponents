@@ -60,5 +60,6 @@
   "changed": "zvachinjwa",
   "featureOff": "{label} yakadzimwa",
   "featureOn": "{label} yakabatidzwa",
-  "featuresOnCount": "{on} pa{total} zvakabatidzwa"
+  "featuresOnCount": "{on} pa{total} zvakabatidzwa",
+  "cancel": "Kanzura"
 }

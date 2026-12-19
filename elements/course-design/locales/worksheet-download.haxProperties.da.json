@@ -14,6 +14,18 @@
         "property": "link",
         "title": "Link",
         "description": "Linket til downloaden."
+      },
+      {
+        "property": "label",
+        "title": "Etiket",
+        "description": "Hvad filen er for læserne, vist over titlen (Læsning, Pensum, Uddeling). Lad feltet stå tomt for at vise Arbejdsark."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "fileSize",
+        "title": "Filstørrelse",
+        "description": "Filens størrelse i bytes, vist efter dens type."
       }
     ]
   }

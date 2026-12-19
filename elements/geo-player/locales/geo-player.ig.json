@@ -1,0 +1,16 @@
+{
+  "map": "Maapụ",
+  "download": "Budata faịlụ maapụ",
+  "downloadEarth": "Budata maka Google Earth",
+  "noSource": "Edobeghị faịlụ maapụ ọ bụla.",
+  "previewSoon": "Maapụ mmekọrịta adịbeghị ebe a. Budata faịlụ ahụ iji mepee ya n'ngwa maapụ.",
+  "loading": "Na-agụ faịlụ maapụ…",
+  "unreadable": "Enweghị ike ịgụ faịlụ maapụ a ebe a. Budata ya iji mepee ya n'ngwa maapụ.",
+  "places": "Ebe dị na maapụ a",
+  "noPlaces": "Faịlụ maapụ a enweghị ebe ọ bụla a ga-edepụta.",
+  "point": "Ntụpọ",
+  "path": "Ụzọ",
+  "area": "Mpaghara",
+  "earthOnly": "Faịlụ a nwekwara ọdịnaya naanị Google Earth nwere ike igosi, dịka njem nlegharị anya, ụdị 3D ma ọ bụ ihe nkiri oge. Budata ya iji hụ ihe niile.",
+  "latLon": "{lat}, {lon}"
+}

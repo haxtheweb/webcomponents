@@ -25,6 +25,7 @@
   "showing": "{from}–{to} di {total}",
   "perPage": "Per pagina",
   "selectRow": "Selezziunà a fila {n}",
+  "rowNumber": "fila {n}",
   "selectAll": "Selezziunà tuttu in sta pagina",
   "selectedCount": "{n} selezziunati",
   "format": "Furmatu",

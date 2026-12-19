@@ -25,6 +25,7 @@
   "showing": "{from}–{to} аз {total}",
   "perPage": "Дар як саҳифа",
   "selectRow": "Интихоби сатри {n}",
+  "rowNumber": "сатри {n}",
   "selectAll": "Интихоби ҳама дар ин саҳифа",
   "selectedCount": "{n} интихоб шуд",
   "format": "Формат",

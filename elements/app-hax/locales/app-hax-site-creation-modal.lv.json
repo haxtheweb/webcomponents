@@ -35,6 +35,8 @@
   "morePages": "Vēl +{count}",
   "onePageHome": "Viena tukša sākumlapa, gatava jūsu saturam",
   "pagesCount": "Lapas: {count}",
+  "blocksCount": "{count} bloki",
+  "blockCount": "1 bloks",
   "pagesLabel": "Sākuma lapas",
   "palettes": "Krāsu paletes: {count}",
   "previewTheme": "Priekšskatīt šo motīvu",

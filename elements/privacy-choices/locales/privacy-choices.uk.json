@@ -1,5 +1,6 @@
 {
   "heading": "Сервіси, які може використовувати цей сайт",
+  "headingBrowser": "Сервіси, які HAX може використовувати в цьому браузері",
   "allowPrefix": "Дозволити",
   "stateAllow": "Дозволено",
   "stateDeny": "Не дозволено",
@@ -7,6 +8,7 @@
   "withdrawAll": "Відкликати всі рішення",
   "changedAllow": "Збережено: {service} дозволено.",
   "changedDeny": "Збережено: {service} не дозволено.",
+  "changedAsk": "Збережено: {service} спершу питатиме.",
   "withdrawn": "Усі рішення відкликано. Кожен сервіс запитає знову.",
   "serviceLabel_google_analytics": "Google Analytics",
   "serviceLabel_youtube": "YouTube",

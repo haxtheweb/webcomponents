@@ -107,6 +107,8 @@
   "lockedPage": "Låste {title}",
   "markedPage": "{title} tas bort när du sparar",
   "markedPages": "{count} sidor tas bort när du sparar",
+  "markedPageKeepsSubpage": "{title} tas bort när du sparar. Dess undersida finns kvar och flyttas upp en nivå",
+  "markedPageKeepsSubpages": "{title} tas bort när du sparar. Dess {count} undersidor finns kvar och flyttas upp en nivå",
   "moveCancelled": "Flytten avbröts",
   "movePage": "Flytta {title}",
   "movedDown": "Flyttade ner {title}",

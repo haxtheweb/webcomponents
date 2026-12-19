@@ -58,7 +58,7 @@
   "embedHosts": "Ma host a zoyikidwa mkati",
   "embedHostsHint": "Komwe ma iframe amatsegukira",
   "noEmbedHosts": "Palibe zoyikidwa mkati zomwe zimatseguka kuchokera ku mawebusayiti ena.",
-  "host": "Host",
+  "host": "Seva",
   "count": "Chiwerengero",
   "outsideList": "Maulalo akunja malinga ndi host",
   "outsideListHint": "Maulalo {n} amatuluka mu webusayiti",
@@ -100,5 +100,6 @@
   "problemsCaption": "Maulalo akunja omwe akufunika chidwi",
   "result": "Zotsatira",
   "noProblems": "Ulalo uliwonse wakunja woyang'anidwa wayankha.",
-  "noOutsideToCheck": "Palibe maulalo akunja oti muyang'ane."
+  "noOutsideToCheck": "Palibe maulalo akunja oti muyang'ane.",
+  "linkFindingsHint": "Kuchokera ku maulalo a tsamba lililonse ndi ma adilesi a masamba a webusayiti"
 }

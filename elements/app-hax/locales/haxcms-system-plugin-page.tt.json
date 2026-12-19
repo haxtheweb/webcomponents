@@ -25,6 +25,7 @@
   "showing": "{from}–{to} / {total}",
   "perPage": "Биткә",
   "selectRow": "{n} юлны сайлау",
+  "rowNumber": "{n} юл",
   "selectAll": "Бу биттәге барысын сайлау",
   "selectedCount": "{n} сайланган",
   "format": "Формат",

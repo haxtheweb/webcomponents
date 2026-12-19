@@ -151,5 +151,11 @@
   "sortName": "Namme",
   "sortNewest": "Nijste earst",
   "sortOldest": "Âldste earst",
-  "uploading": "Wurdt opladen…"
+  "uploading": "Wurdt opladen…",
+  "renameFileTitle": "Bestân omneame",
+  "uploadTypesAccepted": "Dizze side akseptearret: {types}.",
+  "uploadTypesSetting": "Akseptearre bestânstypen wurde ynsteld yn Systeemynstellingen, Media, Akseptearre bestânsformaten.",
+  "scaleSkippedOne": "Neat skalearre: de ôfbylding is al {size} of lytser",
+  "scaleSkippedMany": "Neat skalearre: {count} ôfbyldings binne al {size} of lytser",
+  "scaleSkippedSome": "{count} al {size} of lytser, litten sa't se wiene"
 }

@@ -213,5 +213,8 @@
   "downloadReplay": "Last ned replay",
   "swappedCount": "Private filer byttet ut med plassholdere: {count}",
   "pathLabel": "Sti",
-  "githubAccount": "Rapporter går til GitHub; du trenger en GitHub-konto."
+  "githubAccount": "Rapporter går til GitHub; du trenger en GitHub-konto.",
+  "suggestTemplate": "Gjør det til en mal",
+  "whatTemplateFor": "Hva er den til, og når ville noen brukt den?",
+  "templateMarkupNote": "Saken inneholder HTML-en til denne delen, slik at den kan bli en mal alle kan sette inn. Utelat alt som er privat."
 }

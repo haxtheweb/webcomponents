@@ -32,6 +32,11 @@
         "property": "collapsed",
         "title": "Malite ka ọ daba",
         "description": "Mgbe ọ nwere ike ịdaba, ọ na-amalite dị ka ahịrị emechiri nke na-egosi naanị ajụjụ na ọnọdụ ya."
+      },
+      {
+        "property": "collapsed",
+        "title": "Malite na-agbakọ",
+        "description": "Mgbe enwere ike ịgbakọ ya, malite dị ka ahịrị mechiri emechi nke na-egosi naanị ajụjụ ahụ na ọnọdụ ya."
       }
     ]
   }

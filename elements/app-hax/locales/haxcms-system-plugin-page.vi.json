@@ -25,6 +25,7 @@
   "showing": "{from}–{to} trong {total}",
   "perPage": "Mỗi trang",
   "selectRow": "Chọn hàng {n}",
+  "rowNumber": "hàng {n}",
   "selectAll": "Chọn tất cả trên trang này",
   "selectedCount": "Đã chọn {n}",
   "format": "Định dạng",

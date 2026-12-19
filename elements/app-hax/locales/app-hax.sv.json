@@ -48,6 +48,10 @@
   "unlockHiddenFeatures": "Lås upp dolda funktioner",
   "showTerribleThemes": "Visa hemska teman",
   "showHiddenTemplates": "Visa dolda mallar",
+  "cheatCodes": "Fuskkoder (↑↑↓↓←→←→ B A)",
+  "cheatCodesDescription": "Lås upp fåniga extrafunktioner. Eller skriv upp upp ner ner vänster höger vänster höger B A var som helst, även med sökningen öppen.",
+  "cheatCodesUnlocked": "🎮 Fuskkoder upplåsta! Titta i sök och kommandon efter nya program.",
+  "failedToUnlockCheatCodes": "🎮 Det gick inte att låsa upp fuskkoderna",
   "goToSite": "Gå till webbplatsen",
   "systemSettings": "Systeminställningar",
   "gettingStartedTour": "Kom igång-guide",
@@ -174,5 +178,15 @@
   "you": "Du",
   "yours": "Din organisation",
   "pluginsPanel": "Tillägg",
-  "suppliersPanel": "Leverantörer"
+  "suppliersPanel": "Leverantörer",
+  "gogglesSuggestTemplate": "Gemenskap: Föreslå en mall",
+  "gogglesSuggestTemplateAbout": "Ta på glasögonen med Flagga, klicka på delen du vill återanvända och berätta vad den är till för. Skicka öppnar ett GitHub-ärende med dess HTML och en skärmbild, så att den kan bli en mall som alla kan infoga.",
+  "activeTheme": "Aktivt",
+  "selectedTheme": "Valt",
+  "activeAndSelected": "Aktivt nu och valt",
+  "activeNow": "Aktivt nu",
+  "selectedOnSave": "Valt, gäller när du sparar",
+  "nothingAtAddressBefore": "Det finns ingen webbplats eller sida på",
+  "nothingAtAddressAfter": ". Adressen kan vara felskriven, eller så är webbplatsen arkiverad. Dina webbplatser finns nedan.",
+  "haxFutureTraveler": "HAX Future Traveler"
 }

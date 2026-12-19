@@ -37,7 +37,7 @@
       },
       {
         "property": "imageAlign",
-        "title": "imageAlign",
+        "title": "Zarovnání obrázku",
         "description": "Vodorovné zarovnání obrázku",
         "options": {
           "left": "vlevo",
@@ -47,7 +47,7 @@
       },
       {
         "property": "imageValign",
-        "title": "imageValign",
+        "title": "Svislé zarovnání obrázku",
         "description": "Svislé zarovnání obrázku",
         "options": {
           "top": "nahoře",

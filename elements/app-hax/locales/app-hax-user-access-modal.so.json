@@ -9,5 +9,10 @@
   "loadingAddingUser": "Isticmaalaha waa la darayaa...",
   "grantAccessTo": "Sii gelitaan:",
   "networkErrorTryAgain": "Khalad shabakadeed ayaa dhacay. Fadlan mar kale isku day.",
-  "characterWillAppear": "Jilaa ayaa soo muuqan doona marka aad geliso magaca isticmaalaha"
+  "characterWillAppear": "Jilaa ayaa soo muuqan doona marka aad geliso magaca isticmaalaha",
+  "enterAUsername": "Geli magaca isticmaalaha qofka la darayo.",
+  "whoHasAccess": "Cidda helitaanka leh",
+  "siteOwner": "{name} (milkiilaha)",
+  "onlyOwnerHasAccess": "Ilaa hadda milkiilaha oo keliya ayaa helitaan leh.",
+  "loadingWhoHasAccess": "Waxaa la soo gelinayaa cidda helitaanka leh..."
 }

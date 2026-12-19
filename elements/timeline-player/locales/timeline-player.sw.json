@@ -13,5 +13,7 @@
   "detail": "Undani wa ratiba ya matukio",
   "eventOf": "Tukio {n} kati ya {total}",
   "noEvents": "Ongeza orodha ya matukio, kila moja likiwa na tarehe katika kipengele cha time na kichwa.",
-  "bce": "KK"
+  "bce": "KK",
+  "enlargeImage": "Kuza picha",
+  "close": "Funga"
 }

@@ -100,5 +100,6 @@
   "problemsCaption": "Eksterne skakels wat aandag nodig het",
   "result": "Resultaat",
   "noProblems": "Elke gekontroleerde eksterne skakel het geantwoord.",
-  "noOutsideToCheck": "Geen eksterne skakels om te kontroleer nie."
+  "noOutsideToCheck": "Geen eksterne skakels om te kontroleer nie.",
+  "linkFindingsHint": "Uit die skakels op elke bladsy en die adresse van die werf se bladsye"
 }

@@ -107,6 +107,8 @@
   "lockedPage": "{title} をロックしました",
   "markedPage": "{title} は保存時に削除されます",
   "markedPages": "{count} ページが保存時に削除されます",
+  "markedPageKeepsSubpage": "{title} は保存時に削除されます。サブページは残り、1 階層上に移動します",
+  "markedPageKeepsSubpages": "{title} は保存時に削除されます。{count} 件のサブページは残り、1 階層上に移動します",
   "moveCancelled": "移動をキャンセルしました",
   "movePage": "{title} を移動",
   "movedDown": "{title} を下に移動しました",

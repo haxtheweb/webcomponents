@@ -60,5 +60,6 @@
   "changed": "oʻzgartirildi",
   "featureOff": "{label} oʻchiq",
   "featureOn": "{label} yoqilgan",
-  "featuresOnCount": "{total} tadan {on} tasi yoqilgan"
+  "featuresOnCount": "{total} tadan {on} tasi yoqilgan",
+  "cancel": "Bekor qilish"
 }

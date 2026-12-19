@@ -40,8 +40,8 @@
   "pasteValidJSONHere": "ჩასვით სწორი JSON აქ",
   "loadingFilePleaseWait": "ფაილი იტვირთება, გთხოვთ, მოიცადოთ...",
   "fileSystem": "ფაილური სისტემა",
-  "googleDocs": "Google docs",
-  "urlEndpointJSON": "URL endpoint (JSON)",
+  "googleDocs": "Google Docs",
+  "urlEndpointJSON": "URL ბოლოწერტილი (JSON)",
   "jsonDataBlob": "JSON მონაცემთა ბლოკი",
   "additionalCriteriaFeedback": "დამატებითი უკუკავშირი: {criteria}",
   "outOfPoints": "/ {points} ქულა",
@@ -64,5 +64,9 @@
   "rosterCaption": "სტუდენტები: {students} · დავალებები: {assignments}",
   "gridInstructions": "ისრიანი ღილაკებით გადაადგილდებით შეფასებებს შორის, Enter ხსნის შეფასებას",
   "totalScore": "საერთო ქულა",
-  "lockTotalScore": "საერთო ქულის დაბლოკვა"
+  "lockTotalScore": "საერთო ქულის დაბლოკვა",
+  "tagPicked": "{tag} არჩეულია. დასამატებლად აირჩიეთ რუბრიკის უჯრა ან დააჭირეთ Enter-ს მის ველში.",
+  "tagPlaced": "{tag} დაემატა {cell}-ს.",
+  "tagUnpicked": "{tag} დადებულია.",
+  "tagsHelp": "გადაიტანეთ ტეგი რუბრიკის უჯრაზე, ან აირჩიეთ ტეგი და შემდეგ უჯრა."
 }

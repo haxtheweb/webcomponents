@@ -13,5 +13,7 @@
   "detail": "Zeitleistendetail",
   "eventOf": "Ereignis {n} von {total}",
   "noEvents": "Füge eine Liste von Ereignissen hinzu, jedes mit einem Datum in einem time-Element und einer Überschrift.",
-  "bce": "v. Chr."
+  "bce": "v. Chr.",
+  "enlargeImage": "Bild vergrößern",
+  "close": "Schließen"
 }

@@ -17,5 +17,14 @@
   "hiddenForAWeek": "Скрыто на неделю",
   "dismissed": "Скрыто",
   "undo": "Отменить",
-  "open": "Открыть"
+  "open": "Открыть",
+  "jobSiteDownload": "Скачивание сайта",
+  "jobStepCollect": "Подготовка сайта",
+  "jobStepZip": "Архивация сайта",
+  "jobSiteDownloadReady": "{name} готов",
+  "jobDownloadIt": "Скачать",
+  "jobSiteDownloadFailed": "Скачивание сайта остановлено",
+  "jobProgress": "{title}: ход выполнения",
+  "nothingShownHidden": "Ничто не требует вашего внимания (скрыто: {count})",
+  "onlyNews": "Ничто не требует вашего внимания. Новое в «Что нового»: {count}"
 }
