@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { CmsHax } from "../cms-hax.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 
@@ -26,6 +26,7 @@ describe("cms-hax deep behavior", () => {
   let originalHaxTray;
   let originalActiveHaxBody;
   let originalFetch;
+  let originalAppStoreLoaded;
   let importCalls;
 
   beforeEach(async () => {
@@ -37,7 +38,10 @@ describe("cms-hax deep behavior", () => {
     originalHaxTray = HAXStore.haxTray;
     originalActiveHaxBody = HAXStore.activeHaxBody;
     originalFetch = globalThis.fetch;
+    originalAppStoreLoaded = HAXStore.appStoreLoaded;
     importCalls = [];
+    // content imports wait for the app store (h-a-x imports its own slot then)
+    HAXStore.appStoreLoaded = true;
     HAXStore.editMode = false;
     HAXStore.skipExitTrap = false;
     HAXStore.ready = false;
@@ -63,6 +67,7 @@ describe("cms-hax deep behavior", () => {
     HAXStore.haxTray = originalHaxTray;
     HAXStore.activeHaxBody = originalActiveHaxBody;
     globalThis.fetch = originalFetch;
+    HAXStore.appStoreLoaded = originalAppStoreLoaded;
   });
 
   it("_computeRedirectOnSave only redirects with a location", () => {
@@ -97,6 +102,35 @@ describe("cms-hax deep behavior", () => {
     // the import only ever happens once per element
     withTemplate._activeHaxBodyUpdated(true);
     expect(importCalls.length).to.equal(1);
+  });
+
+  it("imports its content only after the app store loads and no import is running", async () => {
+    // h-a-x imports its own (empty) slot when the app store loads and
+    // hax-body skips an import while one runs: importing earlier lost the
+    // content and Save sent an empty body to the host system
+    let importing = true;
+    HAXStore.appStoreLoaded = false;
+    HAXStore.activeHaxBody = {
+      _contentState: { getState: (key) => key === "importing" && importing },
+      importContent(content) {
+        importCalls.push(content);
+      },
+    };
+    const waiting = await fixture(
+      html`<test-cms-hax><template>NODE-BODY</template></test-cms-hax>`,
+    );
+    waiting._activeHaxBodyUpdated(true);
+    await new Promise((r) => globalThis.requestAnimationFrame(r));
+    expect(importCalls.length).to.equal(0);
+    HAXStore.appStoreLoaded = true;
+    await new Promise((r) => globalThis.requestAnimationFrame(r));
+    expect(importCalls.length).to.equal(0);
+    importing = false;
+    await waitUntil(
+      () => importCalls.length === 1,
+      "content imported once idle",
+    );
+    expect(importCalls[0]).to.equal("NODE-BODY");
   });
 
   it("openDefault waits for the import then flips editMode", async function () {

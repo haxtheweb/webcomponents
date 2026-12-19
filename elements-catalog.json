@@ -1667,17 +1667,6 @@
       "tags": []
     },
     {
-      "tag": "elmsln-loading",
-      "title": "",
-      "description": "A spinner to tell the user that something is loading. This is just the spinner though and doesn't provide any text or anything else.",
-      "package": "@haxtheweb/elmsln-loading",
-      "import": "@haxtheweb/elmsln-loading/elmsln-loading.js",
-      "type": "element",
-      "haxCapable": false,
-      "tags": [],
-      "walkthrough": true
-    },
-    {
       "tag": "enhanced-text",
       "title": "",
       "description": "take text and process it with various enhancements",

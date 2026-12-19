@@ -1,7 +1,6 @@
 import "@haxtheweb/h-a-x/h-a-x.js";
 import "@haxtheweb/cms-hax/cms-hax.js";
 import "@haxtheweb/wysiwyg-hax/wysiwyg-hax.js";
-import "@haxtheweb/elmsln-loading/elmsln-loading.js";
 import "@haxtheweb/a11y-gif-player/a11y-gif-player.js";
 import "@haxtheweb/citation-element/citation-element.js";
 import "@haxtheweb/image-compare-slider/image-compare-slider.js";

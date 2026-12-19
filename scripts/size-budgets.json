@@ -561,10 +561,6 @@
       "raw": 55000,
       "gzip": 13800
     },
-    "elements/elmsln-loading/elmsln-loading.js": {
-      "raw": 7600,
-      "gzip": 2700
-    },
     "elements/enhanced-text/enhanced-text.js": {
       "raw": 20900,
       "gzip": 4400

@@ -140,7 +140,6 @@ No action needed.
 - `disqus-embed`
 - `documentation-player`
 - `editable-table`
-- `elmsln-loading`
 - `enhanced-text`
 - `event-badge`
 - `example-hax-element`

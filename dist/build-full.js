@@ -4,8 +4,6 @@ import "./app.js";
 import "./build-home.js";
 import "./build-install.js";
 import "./build-haxcms.js";
-// we build elmsln dependency trees from here since there's so much overlap.
-import "./build-elmsln.js";
 // important in smaller builds
 window.process = { env: { NODE_ENV: 'production' } };
 // just make it work
