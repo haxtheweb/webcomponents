@@ -2924,7 +2924,10 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         const shouldAutoExpandConfigure =
           !isLocked &&
           propName === "configure" &&
-          (isGrid || !HAXStore.isTextElement(activeNode));
+          (isGrid ||
+            // a link is only selected on purpose, from its Link options
+            activeNode.tagName === "A" ||
+            !HAXStore.isTextElement(activeNode));
         // If the menu is advanced or developer, check the current platform audience. Else default to visible.
         const isExpertSetting =
           propName === "advanced" || propName === "developer"

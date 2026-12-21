@@ -1,4 +1,4 @@
-import { expect } from "@open-wc/testing";
+import { expect, fixture, html, waitUntil } from "@open-wc/testing";
 import { HAXStore } from "../lib/hax-store.js";
 import { HaxTextEditorToolbar } from "../lib/hax-text-editor-toolbar.js";
 
@@ -221,5 +221,202 @@ describe("hax-text-editor-toolbar compact bar", () => {
     const config = toolbar.updateToolbarElements();
     expect(findSubtype(config, "hax-selection-bubble")).to.not.exist;
     expect(findSubtype(config, "basic-formatting-group")).to.exist;
+  });
+});
+
+// haxtheweb/issues#3558
+describe("hax-text-editor-toolbar links in the bubble", () => {
+  let wrap;
+  let block;
+  let toolbar;
+  let originalActiveNode;
+  let originalTray;
+
+  const form = () => toolbar.querySelector(".hax-link-form");
+  const card = () => toolbar.querySelector(".hax-link-card");
+  const checkbox = () => form().querySelector("simple-fields-field");
+  const link = (id) => block.querySelector(`#${id}`);
+  const select = (node, collapse = false) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    if (collapse) range.collapse(true);
+    const sel = globalThis.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toolbar.range = range;
+  };
+  const openForm = async (existing) => {
+    toolbar._startLinkEdit(existing);
+    await waitUntil(
+      () =>
+        checkbox() &&
+        checkbox().shadowRoot &&
+        checkbox().shadowRoot.querySelector("input"),
+      "the checkbox renders",
+    );
+    await checkbox().updateComplete;
+  };
+  const check = async (value) => {
+    checkbox().value = value;
+    await waitUntil(
+      () => toolbar.__linkEdit.newWindow === value,
+      "the form hears the checkbox",
+    );
+  };
+  const submit = (href) => {
+    if (href) {
+      const input = form().querySelector("input");
+      input.value = href;
+      input.dispatchEvent(new Event("input"));
+    }
+    form().requestSubmit();
+  };
+
+  beforeEach(async () => {
+    originalActiveNode = HAXStore.activeNode;
+    originalTray = HAXStore.haxTray;
+    wrap = await fixture(
+      html`<div>
+        <p contenteditable="true">
+          <a id="plain" href="https://a.example">plain</a>
+          <a id="blank" href="https://b.example" target="_blank">blank</a>
+          <a id="top" href="https://c.example" target="_top">top</a>
+          <span id="words">words</span>
+        </p>
+      </div>`,
+    );
+    block = wrap.querySelector("p");
+    toolbar = new HaxTextEditorToolbar();
+    toolbar.barSize = "compact";
+    wrap.appendChild(toolbar);
+    await toolbar.updateComplete;
+    if (!toolbar.selectionBubble) {
+      const bubble = document.createElement("div");
+      bubble.className = "hax-selection-bubble";
+      toolbar.appendChild(bubble);
+    }
+    toolbar.target = block;
+  });
+
+  afterEach(() => {
+    toolbar._endLinkEdit(false);
+    HAXStore.haxTray = originalTray;
+    HAXStore.activeNode = originalActiveNode;
+  });
+
+  it("starts unchecked for a new link, and leaves it in the same window", async () => {
+    select(link("words"));
+    await openForm();
+    expect(checkbox().label).to.equal("Open in new window");
+    expect(checkbox().value).to.equal(false);
+    submit("https://new.example");
+    const made = block.querySelector('a[href="https://new.example"]');
+    expect(made).to.exist;
+    expect(made.hasAttribute("target")).to.equal(false);
+  });
+
+  it("opens a new link in a new window when checked", async () => {
+    select(link("words"));
+    await openForm();
+    await check(true);
+    submit("https://new.example");
+    expect(
+      block
+        .querySelector('a[href="https://new.example"]')
+        .getAttribute("target"),
+    ).to.equal("_blank");
+  });
+
+  it("sets the target on a link made without execCommand (WebKit)", async () => {
+    const original = document.execCommand;
+    document.execCommand = () => false;
+    try {
+      select(link("words"));
+      await openForm();
+      await check(true);
+      submit("https://new.example");
+    } finally {
+      document.execCommand = original;
+    }
+    expect(
+      block
+        .querySelector('a[href="https://new.example"]')
+        .getAttribute("target"),
+    ).to.equal("_blank");
+  });
+
+  it("shows an existing link's state and removes the target when unchecked", async () => {
+    select(link("blank"));
+    await openForm(link("blank"));
+    expect(checkbox().value).to.equal(true);
+    await check(false);
+    submit();
+    expect(link("blank").hasAttribute("target")).to.equal(false);
+  });
+
+  it("keeps another target when only the address changes", async () => {
+    select(link("top"));
+    await openForm(link("top"));
+    expect(checkbox().value).to.equal(false);
+    submit("https://changed.example");
+    expect(link("top").getAttribute("href")).to.equal(
+      "https://changed.example",
+    );
+    expect(link("top").getAttribute("target")).to.equal("_top");
+  });
+
+  it("changes nothing on Escape", async () => {
+    select(link("plain"));
+    await openForm(link("plain"));
+    await check(true);
+    form().dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", cancelable: true }),
+    );
+    expect(form()).to.not.exist;
+    expect(link("plain").hasAttribute("target")).to.equal(false);
+  });
+
+  it("passes accessibility checks", async () => {
+    select(link("plain"));
+    await openForm(link("plain"));
+    await expect(form()).to.be.accessible();
+  });
+
+  it("marks a link that opens in a new window on its card", () => {
+    toolbar._showLinkCard(toolbar.selectionBubble, link("plain"));
+    expect(card().querySelector(".hax-link-new-window")).to.not.exist;
+    // changed from the side panel while the card is up
+    link("plain").setAttribute("target", "_blank");
+    toolbar._showLinkCard(toolbar.selectionBubble, link("plain"));
+    expect(
+      card().querySelector(".hax-link-new-window").getAttribute("aria-label"),
+    ).to.equal("Opens in new window");
+  });
+
+  it("Link options selects the link and opens its settings", () => {
+    const tray = { trayDetail: "content-map", collapsed: true, focused: 0 };
+    tray.focusTrayDetail = () => tray.focused++;
+    HAXStore.haxTray = tray;
+    toolbar._showLinkCard(toolbar.selectionBubble, link("plain"));
+    const button = [...card().querySelectorAll("button")].find(
+      (b) => b.textContent.trim() === "Link options",
+    );
+    button.click();
+    expect(HAXStore.activeNode).to.equal(link("plain"));
+    expect(tray.trayDetail).to.equal("content-edit");
+    expect(tray.collapsed).to.equal(false);
+    expect(tray.focused).to.equal(1);
+  });
+
+  it("keeps the toolbar's highlight element out of the link and the page", async () => {
+    select(link("plain"));
+    await openForm(link("plain"));
+    toolbar._addHighlight();
+    expect(wrap.querySelector("rich-text-editor-highlight")).to.not.exist;
+    toolbar._endLinkEdit(false);
+    toolbar._showLinkCard(toolbar.selectionBubble, link("plain"));
+    toolbar._addHighlight();
+    expect(wrap.querySelector("rich-text-editor-highlight")).to.not.exist;
+    expect(link("plain").innerHTML).to.equal("plain");
   });
 });

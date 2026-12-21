@@ -26,6 +26,7 @@ import {
 } from "@haxtheweb/utils/utils.js";
 import { HaxUiBaseStyles } from "./lib/hax-ui-styles.js";
 import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/absolute-position-behavior/absolute-position-behavior.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
@@ -207,6 +208,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
     return [
       super.styles,
       ...HaxUiAdminTokens,
+      ...HaxUiAdminSimpleFields,
       // inlined sr-only helper (the same rule ships in DDDReset) so the
       // undo status region stays visually hidden without a styles-package
       // import for this single selector
@@ -496,6 +498,42 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
           font-family: var(--hax-ui-admin-font-family);
           font-size: var(--hax-ui-admin-font-size);
         }
+        /* on a phone a long address and Link options take two rows */
+        #textcontextmenu .hax-link-card {
+          flex-wrap: wrap;
+          max-width: calc(100vw - 24px);
+          box-sizing: border-box;
+        }
+        /* the address row, then Open in new window on its own row */
+        #textcontextmenu .hax-link-form {
+          display: grid;
+          grid-template-columns: auto 1fr auto auto;
+        }
+        #textcontextmenu .hax-link-form .hax-link-target {
+          grid-column: 1 / -1;
+          min-height: var(--hax-ui-row-height);
+          padding: 0 var(--hax-ui-gap);
+          border-color: transparent;
+          background-color: transparent;
+        }
+        /* the box, then its words */
+        #textcontextmenu .hax-link-target::part(field-main) {
+          justify-content: flex-start;
+          align-items: center;
+        }
+        #textcontextmenu .hax-link-target::part(field-main-inner) {
+          order: -1;
+          flex: 0 0 auto;
+          width: auto;
+          margin-inline-end: var(--hax-ui-gap-md);
+        }
+        #textcontextmenu .hax-link-new-window {
+          display: inline-flex;
+          padding: 0 6px;
+          color: var(--hax-ui-text-muted);
+          --simple-icon-width: var(--hax-ui-icon);
+          --simple-icon-height: var(--hax-ui-icon);
+        }
         #textcontextmenu .hax-link-form > simple-icon-lite {
           --simple-icon-width: var(--hax-ui-icon);
           --simple-icon-height: var(--hax-ui-icon);
@@ -549,6 +587,11 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
           cursor: pointer;
           --simple-icon-width: var(--hax-ui-icon);
           --simple-icon-height: var(--hax-ui-icon);
+        }
+        #textcontextmenu .hax-bubble-btn.labeled {
+          gap: 6px;
+          font: inherit;
+          white-space: nowrap;
         }
         #textcontextmenu .hax-bubble-btn:hover:not(:disabled) {
           background-color: var(--hax-ui-hover);
@@ -3498,6 +3541,24 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         }
         if (sel.anchorNode != null) {
           switch (e.key) {
+            case "K":
+            case "k":
+              // the caret is in a block but this body holds the focus, so
+              // the toolbar's own listener on the block never hears the key
+              if (
+                (e.ctrlKey || e.metaKey) &&
+                !e.defaultPrevented &&
+                this.contextMenus.text &&
+                this.contextMenus.text.usesBubble &&
+                this._isFocusInEditableContent(e)
+              ) {
+                // typing hides the menus; the link field needs to be on
+                // screen before it can take focus
+                this.revealMenuIfHidden();
+                this._showContextMenu(this.contextMenus.text);
+                this.contextMenus.text._handleShortcutKeys(e);
+              }
+              break;
             case "A":
             case "a":
               // select all stays inside the text block being edited. The
