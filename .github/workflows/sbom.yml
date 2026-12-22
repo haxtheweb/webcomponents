@@ -3,8 +3,9 @@ name: sbom
 # CycloneDX SBOM generated from yarn.lock (haxtheweb/issues#3092).
 #
 # cdxgen parses the lockfile directly (`--no-install-deps`), so no `yarn install`
-# and no network lookups are needed, and only the manifests are checked out
-# rather than the full 40k+ file tree. The SBOM is uploaded as a workflow
+# is needed and only the manifests are checked out rather than the full 40k+
+# file tree. yarn.lock has no licenses, so FETCH_LICENSE looks each one up on the
+# npm registry (about 3 minutes). The SBOM is uploaded as a workflow
 # artifact named webcomponents-sbom.cdx.json (same naming as the sibling
 # haxcms-php / haxcms-nodejs workflows).
 #
@@ -45,17 +46,29 @@ jobs:
         with:
           node-version: 24
       - name: Generate CycloneDX SBOM
+        env:
+          FETCH_LICENSE: "true"
         run: >-
           npx --yes @cyclonedx/cdxgen@12.8.5
           -t js --no-recurse --no-install-deps --no-babel
           --project-name webcomponents
           -o "$RUNNER_TEMP/webcomponents-sbom.cdx.json" .
-      - name: Check SBOM is non-empty
+      - name: Check components and licenses
+        # A few old packages, and our own elements not on npm yet, have no
+        # license on the registry; those are listed. Fewer than 9 in 10 with a
+        # license means the lookup did not work.
+        env:
+          SBOM: ${{ runner.temp }}/webcomponents-sbom.cdx.json
         run: |
-          count=$(jq '.components | length' "$RUNNER_TEMP/webcomponents-sbom.cdx.json")
-          echo "SBOM components: $count"
-          echo "### SBOM: $count components (CycloneDX, from yarn.lock)" >> "$GITHUB_STEP_SUMMARY"
-          test "$count" -gt 0
+          total=$(jq '.components | length' "$SBOM")
+          missing=$(jq -r '.components[] | select((.licenses // []) | length == 0) | "- \(if .group then .group + "/" else "" end)\(.name)@\(.version)"' "$SBOM")
+          licensed=$(jq '[.components[] | select((.licenses // []) | length > 0)] | length' "$SBOM")
+          {
+            echo "### SBOM: $total components (CycloneDX, from yarn.lock), $licensed with a license"
+            if [ -n "$missing" ]; then printf 'No license recorded:\n%s\n' "$missing"; fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$total" -gt 0
+          test $((licensed * 10)) -ge $((total * 9))
       - name: Upload SBOM
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
