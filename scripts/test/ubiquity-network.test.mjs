@@ -308,8 +308,22 @@ function runHelpers(body, stubs) {
   return { status: r.status, out: r.stdout + r.stderr };
 }
 
-test("npm_publish: a version npm already has counts as published", () => {
-  const { status, out } = runHelpers("npm_publish", {
+test("npm_publish: by default the repo's publish workflow does it, and a failure stops the release", () => {
+  const ok = runHelpers("npm_publish", {
+    npm: 'echo "NPM CALLED"',
+    node: 'echo "node $*"',
+  });
+  assert.equal(ok.status, 0);
+  assert.match(ok.out, /release-dispatch\.mjs kit-schema --version 26\.12\.0/);
+  assert.doesNotMatch(ok.out, /NPM CALLED/);
+  const failed = runHelpers("npm_publish", { node: "exit 1" });
+  assert.equal(failed.status, 1);
+  assert.match(failed.out, /UBIQUITY_RESUME=kit-schema/);
+  assert.doesNotMatch(failed.out, /RETURNED/);
+});
+
+test("npm_publish from this machine: a version npm already has counts as published", () => {
+  const { status, out } = runHelpers("UBIQUITY_NPM=local npm_publish", {
     npm: 'echo "npm error 403 You cannot publish over the previously published versions: 26.12.0." >&2; exit 1',
   });
   assert.equal(status, 0);
@@ -317,14 +331,14 @@ test("npm_publish: a version npm already has counts as published", () => {
   assert.match(out, /RETURNED/);
 });
 
-test("npm_publish: retries a network error, stops on a login error with the fix", () => {
-  const flaky = runHelpers("npm_publish", {
+test("npm_publish from this machine: retries a network error, stops on a login error with the fix", () => {
+  const flaky = runHelpers("UBIQUITY_NPM=local npm_publish", {
     npm: 'c=$(cat "$COUNT" 2>/dev/null || echo 0); echo $((c+1)) > "$COUNT"; [ "$c" -ge 1 ] && exit 0; echo "npm error code ECONNRESET" >&2; exit 1',
   });
   assert.equal(flaky.status, 0);
   assert.match(flaky.out, /retrying in 30s/);
 
-  const otp = runHelpers("npm_publish", {
+  const otp = runHelpers("UBIQUITY_NPM=local npm_publish", {
     npm: 'echo "npm error code EOTP" >&2; exit 1',
   });
   assert.equal(otp.status, 1);
@@ -339,7 +353,7 @@ test("npm_publish: retries a network error, stops on a login error with the fix"
   );
   assert.doesNotMatch(otp.out, /RETURNED/);
 
-  const login = runHelpers("npm_publish", {
+  const login = runHelpers("UBIQUITY_NPM=local npm_publish", {
     npm: 'echo "npm error code ENEEDAUTH" >&2; exit 1',
   });
   assert.match(login.out, /npm is not logged in/);

@@ -78,8 +78,19 @@ push() {
 # npm_publish: publish this repo's package. A version npm already has counts
 # as published (a rerun, or a publish that went out but answered late);
 # network and server errors are retried; anything else stops with the fix.
+# By default the repo's own publish.yml does it with npm trusted publishing
+# (haxtheweb/issues#3543): this starts that workflow for the tag just pushed,
+# prints the link to approve it, and waits. UBIQUITY_NPM=local publishes from
+# this machine with your npm login instead.
 npm_publish() {
   local log attempt rc why fix
+  if [ "${UBIQUITY_NPM:-ci}" != "local" ]; then
+    node ~/haxtheweb/webcomponents/scripts/release-dispatch.mjs "$(basename "$PWD")" --version "$version" ||
+      stop "the publish workflow for $(basename "$PWD") $version did not finish; its error is above" \
+        "open the run linked above and fix what it reports" \
+        "or publish from this machine: npm login, then cd $PWD && npm publish"
+    return 0
+  fi
   log=$(mktemp)
   for attempt in 1 2 3; do
     npm publish 2>&1 | tee "$log"
@@ -133,8 +144,13 @@ check_access() {
           "ssh-add, then ssh -T git@github.com until it greets you" ;;
       esac ;;
   esac
-  npm whoami >/dev/null 2>&1 ||
-    stop "npm is not logged in; every npm publish below would fail" "npm login"
+  if [ "${UBIQUITY_NPM:-ci}" = "local" ]; then
+    npm whoami >/dev/null 2>&1 ||
+      stop "npm is not logged in; every npm publish below would fail" "npm login"
+  else
+    gh auth status >/dev/null 2>&1 ||
+      stop "gh is not logged in; it starts the npm publish workflows" "gh auth login"
+  fi
   gh auth status >/dev/null 2>&1 ||
     echo "WARNING: gh is not logged in; the GitHub Releases below will need finishing by hand (gh auth login)"
 }
@@ -211,7 +227,8 @@ check_access
 # Versioning and publishing the elements happen before this script, as two
 # steps a release can redo on their own:
 #   yarn run release-version <x.y.z>   one version everywhere, commit, tag, push
-#   yarn run release-publish           publish what is missing; re-run until done
+#   yarn run release-publish-ci        its publish workflow publishes what is
+#                                      missing (release-publish does it from here)
 # Stop here, before anything is built or committed, unless every element is
 # on npm at lerna.json's version: the backends, CLI and satellites below all
 # point at it.
@@ -569,7 +586,7 @@ done
 node ~/haxtheweb/webcomponents/scripts/ubiquity-network.mjs landed --version "$version" --package @haxtheweb/haxcms-nodejs --timeout 1800 --interval 20 ||
   stop "npm still does not serve @haxtheweb/haxcms-nodejs@$version after 30 minutes" \
     "check: npm view @haxtheweb/haxcms-nodejs@$version version" \
-    "if it is missing, publish it: cd ~/haxtheweb/haxcms-nodejs && npm publish"
+    "if it is missing, publish it: node ~/haxtheweb/webcomponents/scripts/release-dispatch.mjs haxcms-nodejs --version $version"
 
 # haxcms-desktop (renamed from desktop): Electron wrapper around the
 # haxcms-nodejs release published above
@@ -641,7 +658,7 @@ enter ~/haxtheweb/webcomponents
 UBIQUITY_AT=satellites
 node scripts/ubiquity-network.mjs landed --version "$version" ||
   stop "not everything this release published is served yet (listed above)" \
-    "a package npm lacks: publish it from its repo (cd ~/haxtheweb/<repo> && npm publish)" \
+    "a package npm lacks: node scripts/release-dispatch.mjs <repo> --version $version" \
     "a brand-new package can take a while to appear; wait, then resume"
 node scripts/ubiquity-network.mjs satellites --version "$version" || exit 1
 

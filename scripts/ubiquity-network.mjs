@@ -195,7 +195,7 @@ export function cmdVersions() {
     console.log(
       `WARNING: release version ${release} (.version) is ${strict ? "not past" : "behind"} ${ahead.join(", ")}; ` +
         "releasing now would re-tag or tag backwards and npm publish would fail. " +
-        "Run `yarn run release-version <x.y.z>` past these first (releases are year.month, e.g. `yarn run release-version 26.11.0`), then `yarn run release-publish`, and re-run.",
+        "Run `yarn run release-version <x.y.z>` past these first (releases are year.month, e.g. `yarn run release-version 26.11.0`), then `yarn run release-publish-ci`, and re-run.",
     );
     return strict ? 1 : 0;
   }
@@ -352,7 +352,11 @@ function cmdPreflight() {
       }
     }
   }
-  if (NETWORK.repos.some((e) => e.publish)) {
+  // npm publishes run in each repo's publish workflow unless UBIQUITY_NPM=local
+  if (
+    process.env.UBIQUITY_NPM === "local" &&
+    NETWORK.repos.some((e) => e.publish)
+  ) {
     try {
       execFileSync("npm", ["whoami"], { stdio: "ignore" });
     } catch (e) {
@@ -860,7 +864,7 @@ export function cmdReady() {
     },
     {
       done: published,
-      cmd: "yarn run release-publish",
+      cmd: "yarn run release-publish-ci",
       state: publishState,
       again: "re-run until it reports nothing left",
     },
