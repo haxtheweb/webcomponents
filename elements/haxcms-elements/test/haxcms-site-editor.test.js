@@ -11,6 +11,8 @@ import {
   pageDraftKey,
   clearAllPageDrafts,
   listSitePageDrafts,
+  pageDraftDiffers,
+  stopPageDraft,
 } from "../lib/core/utils/HAXCMSPageDrafts.js";
 import { answerAdminDialogs } from "./fixtures/admin-dialog-answers.js";
 import { saveUnsavedWork } from "@haxtheweb/utils/lib/data-loss-trap.js";
@@ -1702,6 +1704,90 @@ describe("haxcms-site-editor pages with unsaved edits waiting", () => {
     body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
     await wait;
     expect(settled).to.equal(true);
+  });
+
+  // Edit was just pressed and the page has not settled yet: nothing has said
+  // its content is ready, so the draft is not being kept yet
+  async function openUnsettled() {
+    store.activeId = "page-1";
+    element.editMode = true;
+    const body = document.createElement("div");
+    // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- static test markup
+    body.innerHTML = "<p>saved</p>";
+    document.body.appendChild(body);
+    const type = (text) => {
+      const p = body.querySelector("p");
+      p.dispatchEvent(
+        new InputEvent("beforeinput", {
+          bubbles: true,
+          composed: true,
+          data: text,
+        }),
+      );
+      p.append(text);
+    };
+    const started = element._startPageDraft(body);
+    const close = async () => {
+      element.editMode = false;
+      element.__draftKey = null;
+      body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+      await started;
+      stopPageDraft();
+      body.remove();
+    };
+    return { body, type, started, close };
+  }
+
+  it("keeps what was typed before the page settled when a save never lands", async () => {
+    const { type, close } = await openUnsettled();
+    type(" and typed");
+    // the copy taken as the save goes out
+    expect(await element._keepPageDraft()).to.equal(true);
+    const drafts = await listSitePageDrafts("se-site");
+    expect(drafts.map((d) => d.value)).to.deep.equal([
+      "<p>saved and typed</p>",
+    ]);
+    await close();
+  });
+
+  it("never takes what was typed early for the saved page", async () => {
+    const { body, type, started, close } = await openUnsettled();
+    type(" and typed");
+    body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+    await started;
+    expect(pageDraftDiffers()).to.equal(true);
+    expect(await element._keepPageDraft()).to.equal(true);
+    expect(await listSitePageDrafts("se-site")).to.have.length(1);
+    await close();
+  });
+
+  it("starts from the settled page when nothing was typed early", async () => {
+    const { body, started, close } = await openUnsettled();
+    // a block finishes drawing itself while the page settles
+    body.querySelector("p").setAttribute("resource", "#drawn");
+    body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+    await started;
+    expect(pageDraftDiffers()).to.equal(false);
+    await close();
+  });
+
+  it("still offers edits kept earlier when typing starts right away", async () => {
+    await keep("page-1");
+    const { body, type, started, close } = await openUnsettled();
+    type(" and typed");
+    await element._keepPageDraft();
+    let asked = "";
+    const restore = answerAdminDialogs({
+      confirm: () => {
+        asked = "yes";
+        return false;
+      },
+    });
+    body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+    await started;
+    restore();
+    expect(asked).to.equal("yes");
+    await close();
   });
 
   it("waits for the page's own content before editing it", async () => {

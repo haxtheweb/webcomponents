@@ -168,6 +168,8 @@ class HAXCMSDemoSitePlugins {
       dependencies: p.dependencies || [],
       dependents,
       suggests: p.suggests || [],
+      enableScopes: p.enableScopes || ["site", "system"],
+      offered: true,
       scope: p.enabled ? p.scope : null,
       sites: [],
     };

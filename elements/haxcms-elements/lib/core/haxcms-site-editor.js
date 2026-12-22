@@ -2520,6 +2520,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       return;
     }
     this.__draftKey = key;
+    // read before anything new can be kept over it
+    const kept = readPageDraft(siteName, item.id);
+    const early = this._watchEarlyTyping({ key, siteName, item, body });
     await new Promise((resolve) => {
       const done = () => {
         clearTimeout(timer);
@@ -2533,11 +2536,15 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // wait until the saved content is really in the body, so the copy kept
     // from here starts from it (not from a body wiped mid-import)
     await this._bodySettled(body);
+    const draft = await kept;
+    // from here to the start below nothing waits, so no typing falls between
+    early.stop();
     if (this.__draftKey !== key || !this.editMode) {
       return;
     }
-    const draft = await readPageDraft(siteName, item.id);
-    startPageDraft({ siteName, item, body });
+    if (!early.started()) {
+      startPageDraft({ siteName, item, body });
+    }
     // "Leave site?" asks only when the content differs from what was saved
     HAXStore.hasUnsavedEditsCheck = pageDraftDiffers;
     if (
@@ -2606,18 +2613,50 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     );
   }
   /**
+   * Typing can start before the page has settled (up to a few seconds after
+   * Edit on a slow connection). Start keeping the page on the first typed
+   * character, from the page as it was just before it: otherwise a save
+   * sent in that time has no copy to fall back on, and what was typed is
+   * taken for the saved page.
+   * @returns {{started: Function, stop: Function}}
+   */
+  _watchEarlyTyping({ key, siteName, item, body }) {
+    let started = false;
+    const onInput = () => {
+      // an import still running is about to replace what is in the body
+      if (
+        this.__draftKey !== key ||
+        !this.editMode ||
+        this._bodyImporting(body)
+      ) {
+        return;
+      }
+      started = true;
+      stop();
+      startPageDraft({ siteName, item, body });
+      HAXStore.hasUnsavedEditsCheck = pageDraftDiffers;
+    };
+    const stop = () => body.removeEventListener("beforeinput", onInput, true);
+    // beforeinput fires before the character is in the page
+    body.addEventListener("beforeinput", onInput, true);
+    return { started: () => started, stop };
+  }
+  /** Whether the body is in the middle of importing content. */
+  _bodyImporting(body) {
+    return !!(
+      body &&
+      body._contentState &&
+      typeof body._contentState.getState === "function" &&
+      body._contentState.getState("importing")
+    );
+  }
+  /**
    * Resolves once the body is not in the middle of importing content
    * (a short pause first, for an import that is about to start).
    * @param {HTMLElement} body the page's hax-body
    */
   async _bodySettled(body) {
-    const importing = () =>
-      !!(
-        body &&
-        body._contentState &&
-        typeof body._contentState.getState === "function" &&
-        body._contentState.getState("importing")
-      );
+    const importing = () => this._bodyImporting(body);
     await new Promise((resolve) => setTimeout(resolve, 150));
     for (let i = 0; i < 40 && importing(); i++) {
       await new Promise((resolve) => {

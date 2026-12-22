@@ -371,6 +371,150 @@ describe("haxcms-system-extend: enable choices and every site", () => {
   });
 });
 
+describe("haxcms-system-extend: where a plugin can be turned on (haxtheweb/issues#3506)", () => {
+  const plugin = (id, more) =>
+    Object.assign({ id, title: id, enabled: false, status: "available" }, more);
+  const registry = () => [
+    plugin("youtube", { enableScopes: ["site", "system"], offered: true }),
+    plugin("glossary", { enableScopes: ["site"], offered: true }),
+    plugin("remix-button", {
+      enableScopes: ["site"],
+      offered: true,
+      everySite: true,
+    }),
+    plugin("importer-hugo", { enableScopes: ["system"], offered: false }),
+    // the deployment keeps it out of what sites are offered
+    plugin("giphy", { enableScopes: ["site", "system"], offered: false }),
+    // turned on before its manifest said where it belongs
+    plugin("old-here", {
+      enableScopes: ["site"],
+      offered: true,
+      enabled: true,
+      status: "active",
+      scope: "system",
+    }),
+    plugin("old-site", {
+      enableScopes: ["system"],
+      offered: false,
+      enabled: true,
+      status: "active",
+      scope: "site",
+    }),
+    // a backend that says nothing about scopes
+    plugin("plain"),
+    plugin("needs-system", {
+      enableScopes: ["site"],
+      offered: true,
+      dependencies: ["importer-hugo"],
+      suggests: ["giphy", "youtube"],
+    }),
+  ];
+
+  async function makeIn(scope, list = registry()) {
+    const calls = [];
+    const api = {
+      async makeCall(key, data) {
+        if (key === "listSystemPlugins") {
+          return { status: 200, data: list };
+        }
+        calls.push([key, { ...data }]);
+        return { status: 200, data: { id: data.plugin, siteResults: [] } };
+      },
+    };
+    const el = await fixture(
+      html`<haxcms-system-extend
+        view="plugins"
+        scope="${scope}"
+        .api="${api}"
+      ></haxcms-system-extend>`,
+    );
+    await el.load(true);
+    await el.updateComplete;
+    return { el, calls };
+  }
+  const shown = (el) => el._visible().map((x) => x.id);
+
+  it("a site lists only what it can turn on, and what it has on already", async () => {
+    const { el } = await makeIn("site");
+    expect(shown(el)).to.deep.equal([
+      "youtube",
+      "glossary",
+      "remix-button",
+      "old-here",
+      "old-site",
+      "plain",
+      "needs-system",
+    ]);
+    // counts follow the list
+    expect(el._views()[0].count).to.equal(7);
+    el._toggle(p(el, "old-site"));
+    expect(el._staged).to.deep.equal({ "old-site": false });
+  });
+
+  it("a site leaves out what the system runs everywhere but doesn't offer", async () => {
+    const { el } = await makeIn("site", [
+      plugin("giphy", {
+        enableScopes: ["site", "system"],
+        offered: false,
+        enabled: true,
+        status: "active",
+        scope: "system",
+      }),
+      plugin("log", {
+        enableScopes: ["site", "system"],
+        offered: true,
+        enabled: true,
+        status: "active",
+        scope: "system",
+      }),
+    ]);
+    expect(shown(el)).to.deep.equal(["log"]);
+  });
+
+  it("the system lists what can be turned on there, or for every site", async () => {
+    const { el } = await makeIn("system");
+    expect(shown(el)).to.deep.equal([
+      "youtube",
+      "remix-button",
+      "importer-hugo",
+      "giphy",
+      "old-here",
+      "old-site",
+      "plain",
+    ]);
+  });
+
+  it("the system turns a site-by-site plugin on for every site, without asking which", async () => {
+    const { el, calls } = await makeIn("system");
+    el._toggle(p(el, "remix-button"));
+    const saved = el.save();
+    await el.updateComplete;
+    const review = el.shadowRoot.querySelector("dialog#review");
+    expect(
+      review.querySelector('[data-testid="haxcms-system-extend-every-site"]'),
+      "there is no choice to make",
+    ).to.equal(null);
+    expect(review.textContent).to.contain("turns it on for every site");
+    await expect(el).shadowDom.to.be.accessible();
+    await el._confirm();
+    expect(await saved).to.be.true;
+    expect(calls).to.deep.equal([
+      ["enableSystemPlugin", { plugin: "remix-button", everySite: true }],
+    ]);
+  });
+
+  it("doesn't turn on or recommend what the backend would refuse here", async () => {
+    const { el } = await makeIn("site");
+    const lock = el._lock(p(el, "needs-system"));
+    expect(lock.reason).to.contain("importer-hugo");
+    expect(lock.reason).to.contain("can't be turned on here");
+    el._toggle(p(el, "needs-system"));
+    expect(el.dirty).to.be.false;
+    el._stage("needs-system", true);
+    expect(Object.keys(el._recommendations())).to.deep.equal(["youtube"]);
+  });
+});
+
 describe("haxcms-system-extend: suppliers", () => {
   it("shows what is coming, with every control off", async () => {
     const el = await fixture(
