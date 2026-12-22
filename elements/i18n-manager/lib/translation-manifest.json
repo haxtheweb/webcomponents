@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "elementsScanned": 274,
-    "elementsWithTranslations": 194,
-    "translationFilesFound": 54687,
+    "elementsScanned": 273,
+    "elementsWithTranslations": 193,
+    "translationFilesFound": 54585,
     "languagesSupported": [
       "af",
       "am",
@@ -318,7 +318,8 @@
       "yo",
       "zh",
       "zu"
-    ]
+    ],
+    ["en"]
   ],
   "manifest": {
     "a.haxProperties": 0,
@@ -561,6 +562,7 @@
     "haxcms-site-editor": 1,
     "haxcms-site-import-export-dashboard": 1,
     "haxcms-site-platform-ui": 1,
+    "haxcms-site-plugins-ui": 2,
     "haxcms-site-reports": 1,
     "haxcms-site-settings-dashboard": 1,
     "haxcms-slide-theme": 1,

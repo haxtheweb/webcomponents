@@ -55,6 +55,20 @@
             },
             {
               "kind": "method",
+              "name": "keyboardReplacement",
+              "parameters": [
+                {
+                  "name": "e"
+                }
+              ],
+              "description": "Enter or Space on the click to load prompt loads it, like a button",
+              "inheritedFrom": {
+                "name": "ReplaceTagSuper",
+                "module": "replace-tag.js"
+              }
+            },
+            {
+              "kind": "method",
               "name": "evaluateReplaceMethod",
               "description": "evaluate based on user device and other settings HOW to handle the replacement",
               "inheritedFrom": {

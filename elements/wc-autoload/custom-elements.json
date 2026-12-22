@@ -37,13 +37,22 @@
             },
             {
               "name": "extra",
-              "description": "tag -> absolute URL",
+              "description": "tag -> absolute URL, or \"./\" / \"../\" path",
               "type": {
                 "text": "Object"
               }
+            },
+            {
+              "name": "registryUrl",
+              "default": "\"\"",
+              "description": "the registry's own absolute URL",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
             }
           ],
-          "description": "A site registry merged into the built-in one. Built-in tags win, and only\nentries pointing at this origin are taken: a site registry lists files the\nsite itself serves, never another origin's code or a build path.",
+          "description": "A site registry merged into the built-in one. Built-in tags win, and only\nentries pointing at this origin are taken: a site registry lists files the\nsite itself serves, never another origin's code or a build path.\n\nAn entry is an absolute URL, or a path relative to the registry file itself\nstarting with \"./\" or \"../\" (haxtheweb/issues#3513): a static copy's plugin\nregistry (files/haxcms-managed/plugins/registry.json) names its files\nbeside it, so it works on any host. A relative entry is resolved against\n`registryUrl` and kept as an absolute URL, under the same origin rule. Any\nother form (a bare package path) would resolve against the build and is\nnot a site file, so it is dropped.",
           "return": {
             "type": {
               "text": "Object"

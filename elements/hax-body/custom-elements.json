@@ -12618,6 +12618,24 @@
             },
             {
               "kind": "method",
+              "name": "_roomBesideTray",
+              "parameters": [
+                {
+                  "name": "viewWidth"
+                },
+                {
+                  "name": "needed"
+                }
+              ],
+              "description": "the open side panel is drawn over the page, so the bubble keeps to the\nroom next to it. On a phone, where the panel leaves too little, the\nwhole window is used."
+            },
+            {
+              "kind": "method",
+              "name": "_addHighlight",
+              "description": "the link form and link card hold on to their own link and range. The\ntoolbar's highlight element, added on any key or click in the toolbar,\nwould land in the page (pushing the text away from the form) or inside\nthe link itself, where Link options would read it as link text"
+            },
+            {
+              "kind": "method",
               "name": "_bubbleButton",
               "parameters": [
                 {
@@ -12633,6 +12651,15 @@
             },
             {
               "kind": "method",
+              "name": "_opensNewWindow",
+              "parameters": [
+                {
+                  "name": "link"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_showLinkCard",
               "parameters": [
                 {
@@ -12642,7 +12669,7 @@
                   "name": "link"
                 }
               ],
-              "description": "a caret in a link: its address (opens in a new tab), Edit link and\nRemove Link"
+              "description": "a caret in a link: its address (opens in a new tab), whether readers\nget a new window, Edit link, Remove Link and Link options"
             },
             {
               "kind": "method",
@@ -12653,6 +12680,16 @@
                   "default": "this.selectionBubble"
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_openLinkOptions",
+              "parameters": [
+                {
+                  "name": "link"
+                }
+              ],
+              "description": "the less common settings (Target, Title text, Rel) are the link's own\nform in the side panel: select the link and open it"
             },
             {
               "kind": "method",
@@ -12682,6 +12719,20 @@
                 }
               ],
               "description": "Link turns the bubble into a link field in place; the selected text\nstays highlighted while the field has focus"
+            },
+            {
+              "kind": "method",
+              "name": "_focusLinkInput",
+              "parameters": [
+                {
+                  "name": "input"
+                },
+                {
+                  "name": "frames",
+                  "default": "12"
+                }
+              ],
+              "description": "opened from the keyboard, the bubble may still be fading in, and a\nfield that is not visible yet cannot take or keep focus: what is typed\nnext would replace the selected text. Check for a few frames."
             },
             {
               "kind": "field",
@@ -12747,7 +12798,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ undoButton: \"Undo\", redoButton: \"Redo\", formatButton: \"Format\", blockP: \"Paragraph\", blockH1: \"Heading 1\", blockH2: \"Heading 2\", blockH3: \"Heading 3\", blockH4: \"Heading 4\", blockH5: \"Heading 5\", blockH6: \"Heading 6\", blockPre: \"Preformatted\", blockText: \"Text\", blockListItem: \"List item\", editingBlock: \"{block}, editing\", h1Button: \"Header 1\", h2Button: \"Header 2\", italicButton: \"Italic\", boldButton: \"Bold\", underlineButton: \"Underline\", strikethroughButton: \"Cross out\", codeButton: \"Code\", markButton: \"Highlight\", kbdButton: \"Keyboard key\", abbrButton: \"Abbreviation\", languageButton: \"Language\", languageField: \"Language of the selected text\", languageNotSet: \"Not set (same as the page)\", removeFormatButton: \"Remove format\", linkButton: \"Link\", unlinkButton: \"Remove Link\", cutButton: \"Cut\", copyButton: \"Copy\", pasteButton: \"Paste Clipboard\", subscriptButton: \"Subscript\", superscriptButton: \"Superscript\", symbolButton: \"Insert Symbol\", emojiButton: \"Insert Emoticon\", imageButton: \"Insert Image\", orderedListButton: \"Numbered list\", unorderedListButton: \"Bulleted list\", blockquoteButton: \"Blockquote\", indentButton: \"Indent\", outdentButton: \"Outdent\", alignmentPicker: \"Text alignment\", moreFormats: \"More formats\", fewerFormats: \"Fewer formats\", addLink: \"Add link\", editLink: \"Edit link\", applyLink: \"Apply link\", updateLink: \"Update link\", linkAddress: \"Link address\", linkPlaceholder: \"Paste or type a link\", cancel: \"Cancel\", }"
+              "default": "{ undoButton: \"Undo\", redoButton: \"Redo\", formatButton: \"Format\", blockP: \"Paragraph\", blockH1: \"Heading 1\", blockH2: \"Heading 2\", blockH3: \"Heading 3\", blockH4: \"Heading 4\", blockH5: \"Heading 5\", blockH6: \"Heading 6\", blockPre: \"Preformatted\", blockText: \"Text\", blockListItem: \"List item\", editingBlock: \"{block}, editing\", h1Button: \"Header 1\", h2Button: \"Header 2\", italicButton: \"Italic\", boldButton: \"Bold\", underlineButton: \"Underline\", strikethroughButton: \"Cross out\", codeButton: \"Code\", markButton: \"Highlight\", kbdButton: \"Keyboard key\", abbrButton: \"Abbreviation\", languageButton: \"Language\", languageField: \"Language of the selected text\", languageNotSet: \"Not set (same as the page)\", removeFormatButton: \"Remove format\", linkButton: \"Link\", unlinkButton: \"Remove Link\", cutButton: \"Cut\", copyButton: \"Copy\", pasteButton: \"Paste Clipboard\", subscriptButton: \"Subscript\", superscriptButton: \"Superscript\", symbolButton: \"Insert Symbol\", emojiButton: \"Insert Emoticon\", imageButton: \"Insert Image\", orderedListButton: \"Numbered list\", unorderedListButton: \"Bulleted list\", blockquoteButton: \"Blockquote\", indentButton: \"Indent\", outdentButton: \"Outdent\", alignmentPicker: \"Text alignment\", moreFormats: \"More formats\", fewerFormats: \"Fewer formats\", addLink: \"Add link\", editLink: \"Edit link\", applyLink: \"Apply link\", updateLink: \"Update link\", linkAddress: \"Link address\", linkPlaceholder: \"Paste or type a link\", linkNewWindow: \"Open in new window\", linkOpensNewWindow: \"Opens in new window\", linkOptions: \"Link options\", cancel: \"Cancel\", }"
             },
             {
               "kind": "field",
@@ -19364,7 +19415,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`simple-fields-image-framing`\nThe \"image-framing\" input method (haxtheweb/issues#2976): how one photo\nis framed at each screen size. Shows a thumbnail per size (an asterisk\nmarks one framed by hand) and Frame photo, which opens the framing\ndialog. The value is the framing attribute: JSON of the custom sizes\nonly, \"\" when every size is automatic.\n\nSchema keys: sourceProperty (the photo's setting), focalXProperty and\nfocalYProperty (0-100). The frames come from the element being edited\n(its framingFrames()) when it has one, else the DDD screen sizes.",
+          "description": "`simple-fields-image-framing`\nThe \"image-framing\" input method (haxtheweb/issues#2976): how one photo\nis framed at each screen size. Shows a thumbnail per size (an asterisk\nmarks one framed by hand) and Frame photo, which opens the framing\ndialog. The value is the framing attribute: JSON of the custom sizes\nonly, \"\" when every size is automatic.\n\nSchema keys: sourceProperty (the photo's setting), focalXProperty and\nfocalYProperty (0-100). The frames come from the element being edited\n(its framingShapes(), or framingFrames() when it draws each size itself)\nwhen it has one, else the DDD screen sizes.",
           "name": "SimpleFieldsImageFraming",
           "members": [
             {

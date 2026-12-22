@@ -325,6 +325,7 @@
   "haxcms-my-settings": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-my-settings.js",
   "haxcms-read-aloud-bar": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-read-aloud-bar.js",
   "haxcms-site-platform-ui": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-site-platform-ui.js",
+  "haxcms-site-plugins-ui": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-site-plugins-ui.js",
   "haxcms-theme-preview-panel": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-theme-preview-panel.js",
   "rpg-character-toast": "@haxtheweb/haxcms-elements/lib/core/ui/rpg-character-toast/rpg-character-toast.js",
   "site-lost-page-lens": "@haxtheweb/haxcms-elements/lib/core/ui/site-lost-page-lens.js",

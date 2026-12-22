@@ -3258,6 +3258,16 @@
       "tags": []
     },
     {
+      "tag": "haxcms-site-plugins-ui",
+      "title": "",
+      "description": "",
+      "package": "@haxtheweb/haxcms-elements",
+      "import": "@haxtheweb/haxcms-elements/lib/core/ui/haxcms-site-plugins-ui.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "haxcms-site-reports",
       "title": "",
       "description": "The Reports section of the one admin dialog (haxcms-site-admin): runs the Insights analyzer in the browser over the site's pages and shows one of its nine screens. The dialog's rail lists the screens (each a route); this element draws the controls bar (scope, Rescan, Export CSV, density), the scr...",
