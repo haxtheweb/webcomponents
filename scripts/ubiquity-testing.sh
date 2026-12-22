@@ -91,14 +91,6 @@ cp ~/haxtheweb/webcomponents/build.js ~/haxtheweb/psucdn/haxcms/build.js
 cp ~/haxtheweb/webcomponents/build-haxcms.js ~/haxtheweb/psucdn/haxcms/build-haxcms.js
 cp ~/haxtheweb/webcomponents/wc-registry.json ~/haxtheweb/psucdn/haxcms/wc-registry.json
 
-# waxam mirror
-rm -rf ~/Documents/git/waxam/cdn/build
-cp -R ~/haxtheweb/webcomponents/build ~/Documents/git/waxam/cdn/build
-
-cp ~/haxtheweb/webcomponents/build.js ~/Documents/git/waxam/cdn/build.js
-cp ~/haxtheweb/webcomponents/build-haxcms.js ~/Documents/git/waxam/cdn/build-haxcms.js
-cp ~/haxtheweb/webcomponents/wc-registry.json ~/Documents/git/waxam/cdn/wc-registry.json
-
 ## STEP 3 SYNC THEMES.JSON FROM WEBCOMPONENTS TO BOTH PLATFORMS
 # Copy themes.json from webcomponents monorepo to both HAXcms platforms
 cp ~/haxtheweb/webcomponents/elements/haxcms-elements/lib/themes.json ~/haxtheweb/haxcms-nodejs/src/coreConfig/themes.json

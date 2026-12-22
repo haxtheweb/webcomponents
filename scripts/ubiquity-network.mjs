@@ -37,7 +37,7 @@
  *   node scripts/ubiquity-network.mjs sync [--clone] [--delay s] [--retries n] [--retry-wait s]
  *       (yarn run ubiquity-git-sync) bring every checkout up to date before a
  *       dry run or release: coverage, then a fast-forward-only `git pull` of
- *       each repo's release branch, and of the waxam mirror. Missing
+ *       each repo's release branch. Missing
  *       checkouts and checkouts on another branch are reported, not
  *       changed; --clone clones the missing ones. Exits 1 unless every repo
  *       is there, on its branch and current.
@@ -614,8 +614,6 @@ function cmdPlan() {
 
 // ---------------------------------------------------------------- sync
 
-const WAXAM = path.join(os.homedir(), "Documents", "git", "waxam", "cdn");
-
 // git never waits on a prompt nobody can see: no credential prompt, and ssh
 // fails instead of asking for a passphrase (an ssh-agent still works).
 // A connection the other side stops answering ends instead of hanging: ssh
@@ -734,21 +732,6 @@ async function cmdSync() {
     const result = await pullPaced(name, dir, ["origin", entry.branch]);
     line(name, result.ok ? result.text : `FAILED: ${result.text}`);
     if (!result.ok) problems.push(`${name}: ${result.text}`);
-  }
-  // the waxam mirror is outside $HAXTHEWEB_ROOT and optional; pull it on
-  // whatever branch it tracks when it is a git checkout
-  if (fs.existsSync(WAXAM)) {
-    try {
-      const top = git(WAXAM, ["rev-parse", "--show-toplevel"]);
-      console.log(`  ${"waxam".padEnd(width)}  pulling...`);
-      const result = await pullPaced("waxam", top, []);
-      line("waxam", result.ok ? result.text : `FAILED: ${result.text}`);
-      if (!result.ok) problems.push(`waxam: ${result.text}`);
-    } catch (e) {
-      line("waxam", "not a git checkout; skipped");
-    }
-  } else {
-    line("waxam", `not found at ${WAXAM}; skipped`);
   }
   if (problems.length) {
     console.log(

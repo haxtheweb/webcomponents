@@ -212,9 +212,6 @@
       "deploy": "manual: hax.psu (pushed out by hand; kept on the release version and @haxtheweb/ ranges because it points to the rest of the network)"
     }
   ],
-  "local": [
-    "The waxam mirror (~/Documents/git/waxam/cdn) is a maintainer-machine target outside $HAXTHEWEB_ROOT: the non-PSU CDN fallback. ubiquity-push.sh copies the build into it when it exists and skips it when it does not."
-  ],
   "excluded": [
     {
       "repo": "issues",
