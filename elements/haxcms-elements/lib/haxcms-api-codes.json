@@ -1135,6 +1135,16 @@
       "match": ["this plugin is not turned on site by site"]
     },
     {
+      "code": "PLUGIN_WRONG_SCOPE",
+      "en": "This plugin can't be turned on here.",
+      "match": ["this plugin is not turned on in this scope"]
+    },
+    {
+      "code": "PLUGIN_NOT_OFFERED",
+      "en": "This plugin isn't offered to sites on this server.",
+      "match": ["not offered to sites by this deployment"]
+    },
+    {
       "code": "PLUGIN_RUNTIME_MISSING",
       "en": "This plugin doesn't run on this server: it ships {runtimes} only.",
       "match": [
