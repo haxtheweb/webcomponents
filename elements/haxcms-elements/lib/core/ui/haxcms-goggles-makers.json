@@ -1153,16 +1153,6 @@
       "n": 34,
       "g": 4
     },
-    "elmsln-loading": {
-      "f": "elmsln-loading/elmsln-loading.js",
-      "p": [
-        ["btopro", 24, 2018, 2026],
-        ["nikkimk", 4, 2019, 2020],
-        ["ChristianMurphy", 1, 2020, 2020]
-      ],
-      "n": 29,
-      "g": 3
-    },
     "enhanced-text": {
       "f": "enhanced-text/enhanced-text.js",
       "p": [["btopro", 20, 2022, 2026]],
@@ -6088,17 +6078,6 @@
       "n": 615,
       "g": 50
     },
-    "elmsln-loading": {
-      "p": [
-        ["btopro", 375, 2018, 2026],
-        ["nikkimk", 32, 2019, 2021],
-        ["ChristianMurphy", 3, 2020, 2020],
-        ["collinkleest", 1, 2021, 2021],
-        ["zdodson21", 1, 2025, 2025]
-      ],
-      "n": 412,
-      "g": 20
-    },
     "enhanced-text": {
       "p": [
         ["btopro", 141, 2022, 2026],
@@ -7862,7 +7841,6 @@
     "ecosystem-theme",
     "ecosystem-web",
     "editable-table",
-    "elmsln-loading",
     "enhanced-text",
     "event-badge",
     "example-hax-element",

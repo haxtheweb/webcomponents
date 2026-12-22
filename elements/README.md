@@ -67,7 +67,6 @@ Every element in this monorepo (263 packages). Browse them live with `yarn galle
 | [ecosystem-theme](./ecosystem-theme/) | The hax.cloud theme: the HAX ecosystem web as a website, with a Web view and a Site view of every page | `@haxtheweb/ecosystem-theme` | [demo](./ecosystem-theme/demo/) |
 | [ecosystem-web](./ecosystem-web/) | The HAX ecosystem web: tiles on rings, their connections, sub-webs and step-by-step tours, routable by attribute. | `@haxtheweb/ecosystem-web` | [demo](./ecosystem-web/demo/) |
 | [editable-table](./editable-table/) | A table that's editable | `@haxtheweb/editable-table` | [demo](./editable-table/demo/) |
-| [elmsln-loading](./elmsln-loading/) | Basic loading spinner based on the ELMS:LN icon | `@haxtheweb/elmsln-loading` | [demo](./elmsln-loading/demo/) |
 | [enhanced-text](./enhanced-text/) | take text and process it with various enhancements | `@haxtheweb/enhanced-text` | [demo](./enhanced-text/demo/) |
 | [es-global-bridge](./es-global-bridge/) | A very simple class to help bridge global scoped code with ES Modules | `@haxtheweb/es-global-bridge` |  |
 | [event-badge](./event-badge/) | a conference style badge | `@haxtheweb/event-badge` | [demo](./event-badge/demo/) |
