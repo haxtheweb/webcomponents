@@ -2,6 +2,72 @@
  * Copyright 2020 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
+// Invariant: a loader global is never an element of the page. A browser
+// answers globalThis.<name> with the element that has that id or name whenever
+// the page has no property called <name>, so page content could otherwise
+// stand in for the address elements are imported from. Each name below becomes
+// the page's own property (keeping a value the page set, dropping an element,
+// a collection of elements or a frame's window), so content added to the page
+// later cannot answer for it either. build.js (the magic script) keeps the
+// same list and rule (scripts/magic-script/cache-check.js); this copy covers
+// pages that load modules without it.
+const LOADER_GLOBALS = [
+  "WCGlobalBasePath",
+  "WCGlobalCDNPath",
+  "WCGlobalCDNTimeout",
+  "WCGlobalRegistryFileName",
+  "WCAutoload",
+  "WCAutoloadBasePath",
+  "WCAutoloadEagerness",
+  "WCAutoloadOptions",
+  "WCAutoloadPluginRegistryProcessed",
+  "WCAutoloadRegistry",
+  "WCAutoloadRegistryFile",
+  "WCAutoloadRegistryFileProcessed",
+  "WCAutoloadRegistryRegistered",
+  "DynamicImportRegistry",
+  "MicroFrontendRegistryConfig",
+  "__appCDN",
+  "__appCDNBlockFallback",
+  "__appCDNDefineGuard",
+  "__appCustomEnv",
+];
+function isFromPage(value) {
+  if (
+    value === null ||
+    (typeof value !== "object" && typeof value !== "function")
+  ) {
+    return false;
+  }
+  try {
+    return (
+      typeof value.nodeType === "number" ||
+      typeof value.namedItem === "function" ||
+      value.window === value
+    );
+  } catch {
+    // a frame from another site refuses to be read
+    return true;
+  }
+}
+function claimLoaderGlobals(target = globalThis) {
+  LOADER_GLOBALS.forEach((name) => {
+    try {
+      const value = target[name];
+      target[name] = isFromPage(value) ? undefined : value;
+    } catch {
+      // a page that froze the name keeps what it set
+    }
+  });
+}
+claimLoaderGlobals();
+// a base path is text (or a URL object), never anything else a global holds
+function loaderBasePath(value) {
+  if (typeof value === "string") {
+    return value;
+  }
+  return value instanceof URL ? value.href : "";
+}
 // register globally so we can make sure there is only one
 globalThis.DynamicImportRegistry = globalThis.DynamicImportRegistry || {};
 // request if this exists. This helps invoke the element existing in the dom
@@ -48,10 +114,11 @@ class DynamicImportRegistry extends HTMLElement {
     this.basePath =
       new URL("./dynamic-import-registry.js", import.meta.url).href +
       "/../../../";
-    if (globalThis.WCAutoloadBasePath) {
-      this.basePath = globalThis.WCAutoloadBasePath;
-    } else if (globalThis.WCGlobalBasePath) {
-      this.basePath = globalThis.WCGlobalBasePath;
+    const basePath =
+      loaderBasePath(globalThis.WCAutoloadBasePath) ||
+      loaderBasePath(globalThis.WCGlobalBasePath);
+    if (basePath) {
+      this.basePath = basePath;
     }
   }
   connectedCallback() {
@@ -178,4 +245,4 @@ globalThis.customElements.define(
   DynamicImportRegistry.tag,
   DynamicImportRegistry,
 );
-export { DynamicImportRegistry };
+export { DynamicImportRegistry, claimLoaderGlobals };

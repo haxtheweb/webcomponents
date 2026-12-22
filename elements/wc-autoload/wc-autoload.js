@@ -3,6 +3,12 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import "@haxtheweb/dynamic-import-registry/dynamic-import-registry.js";
+const loaderBasePath = (value) => {
+  if (typeof value === "string") {
+    return value;
+  }
+  return value instanceof URL ? value.href : "";
+};
 // register globally so we can make sure there is only one
 globalThis.WCAutoload = globalThis.WCAutoload || {};
 globalThis.WCAutoloadRegistry = globalThis.WCAutoloadRegistry || {};
@@ -68,10 +74,13 @@ globalThis.WCAutoload.process = (_e) => {
     } else {
       setTimeout(async () => {
         // set the basePath if it exists
-        if (globalThis.WCAutoloadBasePath) {
-          loader.registry.basePath = globalThis.WCAutoloadBasePath;
-        } else if (globalThis.WCGlobalBasePath) {
-          loader.registry.basePath = globalThis.WCGlobalBasePath;
+        // a base path is text (or a URL object), never an element of the
+        // page that happens to carry the global's name as its id
+        const basePath =
+          loaderBasePath(globalThis.WCAutoloadBasePath) ||
+          loaderBasePath(globalThis.WCGlobalBasePath);
+        if (basePath) {
+          loader.registry.basePath = basePath;
         }
         if (
           globalThis.WCAutoloadRegistryFile &&

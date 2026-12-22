@@ -1,3 +1,49 @@
+(function (r) {
+  try {
+    for (
+      var o = [
+          "WCGlobalBasePath",
+          "WCGlobalCDNPath",
+          "WCGlobalCDNTimeout",
+          "WCGlobalRegistryFileName",
+          "WCAutoload",
+          "WCAutoloadBasePath",
+          "WCAutoloadEagerness",
+          "WCAutoloadOptions",
+          "WCAutoloadPluginRegistryProcessed",
+          "WCAutoloadRegistry",
+          "WCAutoloadRegistryFile",
+          "WCAutoloadRegistryFileProcessed",
+          "WCAutoloadRegistryRegistered",
+          "DynamicImportRegistry",
+          "MicroFrontendRegistryConfig",
+          "__appCDN",
+          "__appCDNBlockFallback",
+          "__appCDNDefineGuard",
+          "__appCustomEnv",
+        ],
+        a = function (n) {
+          if (n === null || (typeof n != "object" && typeof n != "function"))
+            return !1;
+          try {
+            return (
+              typeof n.nodeType == "number" ||
+              typeof n.namedItem == "function" ||
+              n.window === n
+            );
+          } catch {
+            return !0;
+          }
+        },
+        i = 0;
+      i < o.length;
+      i++
+    ) {
+      var l = r[o[i]];
+      r[o[i]] = a(l) ? void 0 : l;
+    }
+  } catch {}
+})(globalThis);
 const e = globalThis.customElements.define;
 globalThis.customElements.define = (t, s, o) => {
   globalThis.customElements.get(t)
