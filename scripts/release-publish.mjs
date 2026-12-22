@@ -27,6 +27,7 @@ import process from "node:process";
 import console from "node:console";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { lacksManifest } from "./element-manifests.mjs";
 
 const WC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ELEMENTS = path.join(WC, "elements");
@@ -160,6 +161,23 @@ if (unknown.length) {
 console.log(
   `  ${packages.length - missing.length - unknown.length} already on npm, ${missing.length} to publish`,
 );
+
+// package.json's "customElements" promises editors and docs tools a manifest.
+// Many elements gitignore it, so a clean checkout (CI) has to generate it, or
+// the package would go out without the file it points at.
+const bare = missing
+  .concat(unknown)
+  .filter((p) => lacksManifest(p.dir, p.json));
+if (bare.length && !check) {
+  console.log(
+    `${dry ? "WARNING" : "ERROR"}: ${bare.length} element(s) to publish have no custom-elements.json: ${bare
+      .map((p) => p.json.name)
+      .join(
+        ", ",
+      )}\nRun node scripts/element-manifests.mjs first${dry ? "" : "; nothing was published"}.`,
+  );
+  if (!dry) process.exit(1);
+}
 
 if (check || dry) {
   missing.forEach((p) =>

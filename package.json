@@ -103,6 +103,7 @@
     "ubiquity-dry-run": "bash scripts/ubiquity-dry-run.sh",
     "release-version": "node scripts/release-version.mjs",
     "release-publish": "node scripts/release-publish.mjs",
+    "release-publish-ci": "node scripts/release-dispatch.mjs webcomponents",
     "ubiquity-git-sync": "node scripts/ubiquity-network.mjs sync",
     "ubiquity-network": "node scripts/ubiquity-network.mjs",
     "ubiquity-ready": "node scripts/ubiquity-network.mjs ready",

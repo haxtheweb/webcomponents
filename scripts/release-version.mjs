@@ -27,7 +27,7 @@
  *
  * The release then runs in this order:
  *   yarn run release-version <x.y.z>
- *   yarn run release-publish            (re-run until it reports nothing left)
+ *   yarn run release-publish-ci         (re-run until it reports nothing left)
  *   yarn run ubiquity-git-sync && yarn run ubiquity-dry-run
  *   yarn run ubiquity-publish
  */
@@ -212,4 +212,4 @@ if (push) {
 } else {
   console.log(`not pushed: git push --follow-tags origin ${BRANCH}`);
 }
-console.log("next: yarn run release-publish");
+console.log("next: yarn run release-publish-ci");

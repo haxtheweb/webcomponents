@@ -109,7 +109,7 @@ function cemArgs(pkg) {
  * files are read outside the element folder or written anywhere). Null when
  * the analyzer is not installed or cannot read the element.
  */
-function analyzeManifest(dir, pkg) {
+export function analyzeManifest(dir, pkg) {
   if (!CEM) return null;
   try {
     const { globs, exclude, litelement } = cemArgs(pkg);

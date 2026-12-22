@@ -328,9 +328,10 @@ lerna run build
 # lists the steps below in order, marks what is done and names the next one.
 # If ubiquity-publish stops, it prints the fix and the line that picks it up
 # again (UBIQUITY_RESUME=<repo> yarn run ubiquity-publish).
-# One version everywhere, then publish whatever is not on npm yet (re-runnable)
+# One version everywhere, then the publish workflow puts whatever is missing on
+# npm (re-runnable; approve the run it links to)
 yarn run release-version 26.11.0
-yarn run release-publish
+yarn run release-publish-ci
 
 # Add dependency to specific component
 lerna add package-name --scope=@haxtheweb/component-name

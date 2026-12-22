@@ -78,6 +78,10 @@ cat >> "$LIST" <<'PKGS'
 @haxtheweb/create haxtheweb/create
 @haxtheweb/haxcms-browser haxtheweb/haxcms-browser
 @haxtheweb/json-outline-schema-spec haxtheweb/json-outline-schema
+@haxtheweb/hax-schema haxtheweb/hax-schema
+@haxtheweb/hax-element-schema haxtheweb/hax-element-schema
+@haxtheweb/merlin-schema haxtheweb/merlin-schema
+@haxtheweb/appstore-spec haxtheweb/appstore-spec
 @haxtheweb/kit-schema haxtheweb/kit-schema
 @haxtheweb/waypoint-schema haxtheweb/waypoint-schema
 PKGS
