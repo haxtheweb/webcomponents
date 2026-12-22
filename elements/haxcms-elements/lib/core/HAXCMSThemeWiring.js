@@ -368,38 +368,38 @@ const HAXCMSTheme = function (SuperClass) {
       // store disposer so we can clean up later
       this.__disposer.push(
         autorun((_reaction) => {
-          const _mobx_val_0 = toJS(store.manifest);
+          // read what is used here, not a copy of the manifest: every page
+          // of a large site is in it (haxtheweb/issues#3550)
+          const manifest = store.manifest;
+          const hasTitle = !!manifest && varExists(manifest, "title");
+          // the document title has the active page's title in it, so a
+          // renamed page updates it
+          if (hasTitle && manifest.items) {
+            manifest.items.forEach((item) => item && item.title);
+          }
+          const hasColor =
+            !!manifest &&
+            varExists(manifest, "metadata.theme.variables.cssVariable");
+          const accent = accentColorFromManifest(manifest);
+          const cssVariable = hasColor
+            ? varGet(manifest, "metadata.theme.variables.cssVariable", null)
+            : null;
+          const hexCode = hasColor
+            ? varGet(manifest, "metadata.theme.variables.hexCode", "#ff0074")
+            : null;
           Promise.resolve().then(() => {
-            const __manifest = _mobx_val_0;
-            if (__manifest && varExists(__manifest, "title")) {
+            if (hasTitle) {
               globalThis.document.title = store.documentTitle;
             }
-            if (
-              __manifest &&
-              varExists(__manifest, "metadata.theme.variables.cssVariable")
-            ) {
+            if (hasColor) {
               // json outline schema changed, allow other things to react
               // simple colors "accent color" property
-              this.accentColor = accentColorFromManifest(__manifest);
-              let color = varGet(
-                __manifest,
-                "metadata.theme.variables.cssVariable",
-                null,
-              );
-              // fallback if color wasn't set via css var
-              if (color == null) {
-                color = varGet(
-                  __manifest,
-                  "metadata.theme.variables.hexCode",
-                  "#ff0074",
-                );
-              } else {
-                color = `var(${color})`;
-              }
-              // set this directly instead of messing w/ accentColor
+              this.accentColor = accent;
+              // fallback if color wasn't set via css var; set this directly
+              // instead of messing w/ accentColor
               globalThis.document.body.style.setProperty(
                 "--haxcms-color",
-                color,
+                cssVariable == null ? hexCode : `var(${cssVariable})`,
               );
             }
           });
@@ -449,7 +449,7 @@ const HAXCMSTheme = function (SuperClass) {
         if (location) {
           this._location = location;
         }
-        const accent = accentColorFromManifest(toJS(store.manifest));
+        const accent = accentColorFromManifest(store.manifest);
         if (accent && !this.accentColor) {
           this.accentColor = accent;
         }

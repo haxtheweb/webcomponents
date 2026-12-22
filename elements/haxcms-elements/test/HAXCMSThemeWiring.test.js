@@ -161,6 +161,44 @@ describe("HAXCMSTheme mixin helper methods", () => {
     store.location = saved.location;
   });
 
+  describe("following the manifest (haxtheweb/issues#3550)", () => {
+    const siteColor = () =>
+      globalThis.document.body.style.getPropertyValue("--haxcms-color");
+    let title;
+    let activeId;
+    beforeEach(() => {
+      title = globalThis.document.title;
+      activeId = store.activeId;
+      store.activeId = "page-1";
+    });
+    afterEach(() => {
+      store.activeId = activeId;
+      globalThis.document.title = title;
+    });
+
+    it("updates the document title when a page or the site is renamed", async () => {
+      store.manifest.items[0].title = "Renamed page";
+      await waitUntil(
+        () => globalThis.document.title === "TW Site | Renamed page",
+      );
+      store.manifest.title = "Renamed site";
+      await waitUntil(
+        () => globalThis.document.title === "Renamed site | Renamed page",
+      );
+    });
+
+    it("updates the accent color and site color when they change", async () => {
+      store.manifest.metadata.theme.variables.cssVariable =
+        "--simple-colors-default-theme-green-7";
+      await waitUntil(() => element.accentColor === "green");
+      expect(siteColor()).to.equal(
+        "var(--simple-colors-default-theme-green-7)",
+      );
+      store.manifest.metadata.theme.variables.cssVariable = null;
+      await waitUntil(() => siteColor() === "#ff0074");
+    });
+  });
+
   describe("_getHexColor", () => {
     it("returns the shade-6 hex for a known SimpleColors color name", () => {
       // SimpleColorsSharedStyles is imported by HAXCMSThemeWiring, so

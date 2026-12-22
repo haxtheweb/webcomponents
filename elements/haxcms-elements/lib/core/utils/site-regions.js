@@ -72,6 +72,29 @@ function chainOf(pageId, parents) {
 }
 
 /**
+ * What regionsForPage reads of the outline: each page's id and parent. The
+ * store's items are observable, and copying whole pages for every region on
+ * the page blocks a large site for seconds (haxtheweb/issues#3550), so only
+ * these two are read, and nothing at all when there are no records to place.
+ * @param {Array|null} records the region index items, null until loaded
+ * @param {Object|null} manifest the store's manifest
+ * @returns {Array<{id: string, parent: string|null}>}
+ */
+export function outlineForRegions(records, manifest) {
+  if (
+    !Array.isArray(records) ||
+    records.length === 0 ||
+    !manifest ||
+    !Array.isArray(manifest.items)
+  ) {
+    return [];
+  }
+  return manifest.items
+    .filter((item) => item)
+    .map((item) => ({ id: item.id, parent: item.parent }));
+}
+
+/**
  * The records each region shows on a page.
  * @param {Array} records the region index items
  * @param {Array} items the site's outline (manifest.items)

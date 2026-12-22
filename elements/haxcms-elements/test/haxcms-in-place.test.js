@@ -169,6 +169,17 @@ describe("haxcms-in-place", () => {
     expect(locked.available).to.equal(false);
   });
 
+  it("follows a page being locked and unlocked", async () => {
+    login();
+    const el = await text("page:title:about", "About");
+    await waitUntil(() => el.available);
+    const page = store.manifest.items.find((item) => item.id === "about");
+    page.metadata = { locked: true };
+    await waitUntil(() => !el.available);
+    page.metadata = { locked: false };
+    await waitUntil(() => el.available);
+  });
+
   it("edits text where it is drawn: Escape cancels, Enter saves", async () => {
     login();
     const el = await text("site:description", "Old");

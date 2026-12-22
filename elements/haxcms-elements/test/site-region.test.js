@@ -2,6 +2,7 @@ import { expect, fixture, html, waitUntil } from "@open-wc/testing";
 import { store } from "../lib/core/haxcms-site-store.js";
 import {
   regionsForPage,
+  outlineForRegions,
   fetchRegionRecords,
   fetchRegionContent,
 } from "../lib/core/utils/site-regions.js";
@@ -30,6 +31,41 @@ describe("regionsForPage follows the region conformance cases", () => {
         });
         expect(ids, c.id).to.deep.equal(c.expect);
       });
+  });
+});
+
+describe("outlineForRegions reads only what placing records needs", () => {
+  const noTouch = () => {
+    throw new Error("read more of the outline than needed");
+  };
+  const item = (id, parent) => ({
+    id,
+    parent,
+    get metadata() {
+      return noTouch();
+    },
+    get title() {
+      return noTouch();
+    },
+  });
+
+  it("reads each page's id and parent, nothing else", () => {
+    const items = [item("a", null), null, item("b", "a")];
+    expect(outlineForRegions([{ id: "r" }], { items })).to.deep.equal([
+      { id: "a", parent: null },
+      { id: "b", parent: "a" },
+    ]);
+  });
+
+  it("does not look at the pages without records", () => {
+    const manifest = {
+      get items() {
+        return noTouch();
+      },
+    };
+    expect(outlineForRegions(null, manifest)).to.deep.equal([]);
+    expect(outlineForRegions([], manifest)).to.deep.equal([]);
+    expect(outlineForRegions([{ id: "r" }], null)).to.deep.equal([]);
   });
 });
 
