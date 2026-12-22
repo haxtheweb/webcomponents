@@ -132,7 +132,7 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
     this._typeStyle = "";
     this._loggedIn = false;
     this._editMode = false;
-    this._items = [];
+    this._lockedPages = new Map();
     this._outlineAllowed = true;
     this.t = {
       ...IN_PLACE_FIELD_LABELS,
@@ -292,8 +292,20 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
         // one thing is editable at a time: the page, or a region open in
         // place (haxtheweb/issues#3408)
         this._editMode = !!toJS(store.editMode) || !!toJS(store.regionEditing);
-        const manifest = toJS(store.manifest);
-        this._items = manifest && manifest.items ? manifest.items : [];
+        // each page and whether it is locked, only for someone who can edit:
+        // copying the whole outline here blocks a large site for every
+        // visitor (haxtheweb/issues#3550)
+        this._lockedPages = new Map();
+        if (this._loggedIn && store.manifest && store.manifest.items) {
+          store.manifest.items.forEach((item) => {
+            if (item && !this._lockedPages.has(item.id)) {
+              this._lockedPages.set(
+                item.id,
+                !!(item.metadata && item.metadata.locked),
+              );
+            }
+          });
+        }
         const allows = (capability) =>
           typeof store.platformAllows !== "function" ||
           store.platformAllows(capability);
@@ -525,11 +537,8 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       !this._editMode &&
       this._capabilityAllowed !== false;
     if (ok && field.scope === "page") {
-      const item = this._items.find((i) => i.id === field.id);
-      ok =
-        this._outlineAllowed &&
-        !!item &&
-        !(item.metadata && item.metadata.locked);
+      // a page that isn't in the outline can't be edited either
+      ok = this._outlineAllowed && this._lockedPages.get(field.id) === false;
     }
     if (!ok && this.open) {
       this._close(false);

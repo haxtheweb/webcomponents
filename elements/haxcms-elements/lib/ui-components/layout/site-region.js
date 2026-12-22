@@ -11,6 +11,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import { sanitizeHTMLString } from "@haxtheweb/utils/lib/sanitize.js";
 import {
   regionsForPage,
+  outlineForRegions,
   fetchRegionContent,
   REGION_LABELS,
 } from "@haxtheweb/haxcms-elements/lib/core/utils/site-regions.js";
@@ -363,10 +364,7 @@ class SiteRegion extends I18NMixin(LitElement) {
     this.__disposer.push(
       autorun((_reaction) => {
         const records = store.regionRecords;
-        const items =
-          store.manifest && Array.isArray(store.manifest.items)
-            ? toJS(store.manifest.items)
-            : [];
+        const items = outlineForRegions(records, store.manifest);
         const activeId = store.activeId;
         Promise.resolve().then(() => {
           if (!Array.isArray(records) || !this.name) {
@@ -458,10 +456,7 @@ class SiteRegion extends I18NMixin(LitElement) {
         );
       }
       if (Array.isArray(store.regionRecords)) {
-        const items =
-          store.manifest && Array.isArray(store.manifest.items)
-            ? toJS(store.manifest.items)
-            : [];
+        const items = outlineForRegions(store.regionRecords, store.manifest);
         this._setRecords(
           regionsForPage(store.regionRecords, items, store.activeId || null)[
             this.name
@@ -504,10 +499,7 @@ class SiteRegion extends I18NMixin(LitElement) {
     if (!Array.isArray(store.regionRecords) || !this.name) {
       return;
     }
-    const items =
-      store.manifest && Array.isArray(store.manifest.items)
-        ? toJS(store.manifest.items)
-        : [];
+    const items = outlineForRegions(store.regionRecords, store.manifest);
     this._setRecords(
       regionsForPage(toJS(store.regionRecords), items, store.activeId || null)[
         this.name
@@ -617,7 +609,7 @@ class SiteRegion extends I18NMixin(LitElement) {
     // a site that hasn't turned attribution on is never asked
     if (
       this.name !== ATTRIBUTION_REGION ||
-      !attributionOn(toJS(store.manifest)) ||
+      !attributionOn(store.manifest) ||
       hasAttribution(this)
     ) {
       return;
