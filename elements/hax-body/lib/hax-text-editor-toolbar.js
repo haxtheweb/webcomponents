@@ -5,6 +5,7 @@
 import { LitElement, css } from "lit";
 import { RichTextEditorToolbarBehaviors } from "@haxtheweb/rich-text-editor/lib/toolbars/rich-text-editor-toolbar.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "./hax-text-editor-button.js";
 import { HAXStore } from "./hax-store.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
@@ -230,6 +231,9 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       updateLink: "Update link",
       linkAddress: "Link address",
       linkPlaceholder: "Paste or type a link",
+      linkNewWindow: "Open in new window",
+      linkOpensNewWindow: "Opens in new window",
+      linkOptions: "Link options",
       cancel: "Cancel",
     };
     this.registerLocalization({
@@ -1363,6 +1367,8 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    */
   _linkFromRange(range) {
     if (!range || !this.target) return null;
+    // Link options makes the link itself the block being edited
+    if (this.target.tagName === "A") return this.target;
     let node = range.commonAncestorContainer;
     while (node && node !== this.target) {
       if (node.nodeType === 1 && node.tagName === "A") return node;
@@ -1435,9 +1441,10 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     const viewWidth = globalThis.innerWidth;
     const viewHeight = globalThis.innerHeight;
     const center = rect.left + rect.width / 2;
+    const room = this._roomBesideTray(viewWidth, width + edge * 2);
     const left = Math.max(
-      edge,
-      Math.min(center - width / 2, viewWidth - width - edge),
+      room.left + edge,
+      Math.min(center - width / 2, room.right - width - edge),
     );
     let top = rect.bottom + gap;
     let tip = "up";
@@ -1465,7 +1472,41 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     bubble.setAttribute("data-tip", tip);
   }
 
+  /**
+   * the open side panel is drawn over the page, so the bubble keeps to the
+   * room next to it. On a phone, where the panel leaves too little, the
+   * whole window is used.
+   */
+  _roomBesideTray(viewWidth, needed) {
+    const all = { left: 0, right: viewWidth };
+    const tray = HAXStore.haxTray;
+    const panel =
+      tray &&
+      !tray.collapsed &&
+      tray.shadowRoot &&
+      tray.shadowRoot.querySelector(".wrapper");
+    if (!panel) return all;
+    const rect = panel.getBoundingClientRect();
+    if (!rect.width || !rect.height) return all;
+    const room =
+      rect.left + rect.width / 2 < viewWidth / 2
+        ? { left: Math.max(0, rect.right), right: viewWidth }
+        : { left: 0, right: Math.min(viewWidth, rect.left) };
+    return room.right - room.left >= needed ? room : all;
+  }
+
   // ---------- links in the bubble ----------
+  /**
+   * the link form and link card hold on to their own link and range. The
+   * toolbar's highlight element, added on any key or click in the toolbar,
+   * would land in the page (pushing the text away from the form) or inside
+   * the link itself, where Link options would read it as link text
+   */
+  _addHighlight() {
+    const bubble = this.selectionBubble;
+    if (this.__linkEdit || (bubble && bubble.hasAttribute("data-mode"))) return;
+    super._addHighlight();
+  }
   _bubbleButton(icon, label, onClick) {
     const b = globalThis.document.createElement("button");
     b.type = "button";
@@ -1480,18 +1521,34 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     b.addEventListener("click", onClick);
     return b;
   }
+  _opensNewWindow(link) {
+    return (
+      !!link && (link.getAttribute("target") || "").toLowerCase() === "_blank"
+    );
+  }
   /**
-   * a caret in a link: its address (opens in a new tab), Edit link and
-   * Remove Link
+   * a caret in a link: its address (opens in a new tab), whether readers
+   * get a new window, Edit link, Remove Link and Link options
    */
   _showLinkCard(bubble, link) {
     let card = bubble.querySelector(".hax-link-card");
-    if (card && card.__link === link) return;
+    const href = link.getAttribute("href") || "";
+    const newWindow = this._opensNewWindow(link);
+    // the side panel can change the link while its card is showing
+    if (
+      card &&
+      card.__link === link &&
+      card.__href === href &&
+      card.__newWindow === newWindow
+    ) {
+      return;
+    }
     this._removeLinkCard(bubble);
     card = globalThis.document.createElement("div");
     card.className = "hax-link-card";
     card.__link = link;
-    const href = link.getAttribute("href") || "";
+    card.__href = href;
+    card.__newWindow = newWindow;
     const go = globalThis.document.createElement("a");
     go.href = this._safeHref(href) || "#";
     go.target = "_blank";
@@ -1499,6 +1556,18 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     go.textContent = href.replace(/^https?:\/\//, "");
     go.title = href;
     card.appendChild(go);
+    if (newWindow) {
+      const mark = globalThis.document.createElement("span");
+      mark.className = "hax-link-new-window";
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", this.t.linkOpensNewWindow);
+      mark.title = this.t.linkOpensNewWindow;
+      const icon = globalThis.document.createElement("simple-icon-lite");
+      icon.setAttribute("icon", "icons:open-in-new");
+      icon.setAttribute("aria-hidden", "true");
+      mark.appendChild(icon);
+      card.appendChild(mark);
+    }
     card.appendChild(
       this._bubbleButton("editor:mode-edit", this.t.editLink, () =>
         this._startLinkEdit(link),
@@ -1509,6 +1578,12 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
         this._unwrapLink(link);
       }),
     );
+    const options = this._bubbleButton("image:tune", this.t.linkOptions, () =>
+      this._openLinkOptions(link),
+    );
+    options.classList.add("labeled");
+    options.append(this.t.linkOptions);
+    card.appendChild(options);
     bubble.setAttribute("data-mode", "link-card");
     bubble.appendChild(card);
   }
@@ -1520,9 +1595,27 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       bubble.removeAttribute("data-mode");
     }
   }
+  /**
+   * the less common settings (Target, Title text, Rel) are the link's own
+   * form in the side panel: select the link and open it
+   */
+  _openLinkOptions(link) {
+    if (!link || !link.isConnected) return;
+    if (this.__highlight && link.contains(this.__highlight)) {
+      this._removeHighlight();
+    }
+    this._hideSelectionBubble();
+    HAXStore.activeNode = link;
+    const tray = HAXStore.haxTray;
+    if (!tray) return;
+    tray.trayDetail = "content-edit";
+    tray.collapsed = false;
+    if (tray.focusTrayDetail) tray.focusTrayDetail();
+  }
   _unwrapLink(link) {
     if (!link || !link.parentNode) return;
     const parent = link.parentNode;
+    if (HAXStore.activeNode === link) HAXStore.activeNode = parent;
     while (link.firstChild) parent.insertBefore(link.firstChild, link);
     link.remove();
     parent.normalize();
@@ -1589,7 +1682,33 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       apply.disabled = !this._safeHref(input.value);
       input.removeAttribute("aria-invalid");
     });
-    input.addEventListener("keydown", (e) => {
+    // simple-fields-field fires value-changed for its first value too, so
+    // the state is read from it, never toggled
+    const newWindow = globalThis.document.createElement("simple-fields-field");
+    newWindow.className = "hax-ui-simple-field compact hax-link-target";
+    newWindow.setAttribute("type", "checkbox");
+    newWindow.setAttribute("data-testid", "hax-text-editor-toolbar-new-window");
+    newWindow.label = this.t.linkNewWindow;
+    newWindow.value = this._opensNewWindow(link);
+    this.__linkEdit.newWindow = newWindow.value;
+    newWindow.addEventListener("value-changed", (e) => {
+      const edit = this.__linkEdit;
+      const checked = !!(e.detail && e.detail.value === true);
+      if (!edit || edit.newWindow === checked) return;
+      edit.newWindow = checked;
+      // the editor leaves focus in the page on a click in its toolbars;
+      // Enter and Escape have to reach this form, not the page
+      newWindow.focus();
+    });
+    // the checkbox is in its own shadow root, so Enter does not submit the
+    // form by itself
+    newWindow.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    form.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
         this._endLinkEdit(true);
@@ -1604,7 +1723,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       }
       this._applyLink(href);
     });
-    form.append(lead, input, apply, cancel);
+    form.append(lead, input, apply, cancel, newWindow);
     bubble.setAttribute("data-mode", "link-edit");
     bubble.appendChild(form);
     this._positionSelectionBubble();
@@ -1614,10 +1733,25 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
         { duration: 180, easing: "cubic-bezier(0.2, 0, 0, 1)" },
       );
     }
-    setTimeout(() => {
+    setTimeout(() => this._focusLinkInput(input), 0);
+  }
+  /**
+   * opened from the keyboard, the bubble may still be fading in, and a
+   * field that is not visible yet cannot take or keep focus: what is typed
+   * next would replace the selected text. Check for a few frames.
+   */
+  _focusLinkInput(input, frames = 12) {
+    if (!this.__linkEdit || !input.isConnected) return;
+    const focused = input.getRootNode().activeElement;
+    // the author has already moved on to another control in the form
+    if (focused && focused !== input && input.form.contains(focused)) return;
+    if (focused !== input) {
       input.focus();
       input.select();
-    }, 0);
+    }
+    if (frames > 0) {
+      requestAnimationFrame(() => this._focusLinkInput(input, frames - 1));
+    }
   }
   get _reducedMotion() {
     return (
@@ -1653,6 +1787,12 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       if (!link) link = this._wrapRangeInLink(edit.range, href);
     }
     if (link) {
+      // only when the author changed it: _top, _parent and named targets
+      // set in Link options survive an address change
+      if (edit.newWindow !== this._opensNewWindow(link)) {
+        if (edit.newWindow) link.setAttribute("target", "_blank");
+        else link.removeAttribute("target");
+      }
       // caret after the link shows its address with Edit and Remove Link
       const after = globalThis.document.createRange();
       after.selectNodeContents(link);
