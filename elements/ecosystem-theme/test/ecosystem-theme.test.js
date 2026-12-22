@@ -319,6 +319,47 @@ describe("ecosystem-theme", function () {
     ]);
   });
 
+  describe("before the regions are drawn (haxtheweb/issues#3550)", () => {
+    // site.json says a web is placed; its region has not arrived yet
+    async function early(active, variables) {
+      element.remove();
+      store.regionRecords = null;
+      store.manifest = {
+        ...MANIFEST,
+        metadata: {
+          ...MANIFEST.metadata,
+          theme: { element: "ecosystem-theme", variables, regions: {} },
+        },
+      };
+      store.activeId = active;
+      const el = await fixture(html`<ecosystem-theme></ecosystem-theme>`);
+      await waitUntil(() => el._active && el._items.length > 0);
+      await el.updateComplete;
+      return el;
+    }
+
+    it("lays out for the web it will have", async () => {
+      const el = await early("growth", { web: true });
+      const r = el.shadowRoot;
+      expect(r.querySelector(".sidebar.withmenu")).to.equal(null);
+      expect(r.querySelector(".viewbar a.vb-web")).to.exist;
+      expect(r.querySelector("site-region.noweb")).to.exist;
+      const home = await early("home", { web: true });
+      expect(home.shadowRoot.querySelector(".content").hidden).to.be.true;
+      expect(home.shadowRoot.querySelector("site-region.noweb")).to.equal(null);
+      expect(
+        home.shadowRoot.querySelector(".trail [aria-current]").textContent,
+      ).to.equal("Ecosystem web");
+    });
+
+    it("lays out without one when the site doesn't say so", async () => {
+      const el = await early("growth", {});
+      const r = el.shadowRoot;
+      expect(r.querySelector(".sidebar.withmenu")).to.exist;
+      expect(r.querySelector(".viewbar a.vb-web")).to.equal(null);
+    });
+  });
+
   describe("a site with no web placed (haxtheweb/issues#3531)", () => {
     let plain;
     beforeEach(async () => {
