@@ -185,7 +185,7 @@ if (check || dry) {
   );
   if (check && (missing.length || unknown.length)) {
     console.log(
-      "ERROR: not every element is on npm at the release version; run yarn run release-publish",
+      "ERROR: not every element is on npm at the release version; run yarn run release-publish-ci",
     );
     process.exit(1);
   }
