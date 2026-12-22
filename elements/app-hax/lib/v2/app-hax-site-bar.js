@@ -21,6 +21,7 @@ import { toJS } from "mobx";
 import { store } from "./AppHaxStore.js";
 import "./app-hax-user-access-modal.js";
 import "./app-hax-confirmation-modal.js";
+import "./app-hax-site-address-modal.js";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import { confirmSiteDownload } from "./app-hax-site-download.js";
 
@@ -69,6 +70,8 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
       archiveSiteMessage:
         "{title} leaves your active sites. You can restore it or download it from Archived at any time.",
       archiveSiteConfirm: "Archive site",
+      changeAddress: "Change address",
+      siteAddressChanged: "Address changed: {title}",
       siteCopied: "Site copied: {title}",
       siteArchived: "Site archived: {title}",
       downloadPreparing: "Getting {siteName} ready to download",
@@ -214,6 +217,66 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
   archiveSite() {
     this.closeOptionsMenu();
     this.siteOperation("archiveSite", this.t.archive, "icons:archive");
+  }
+
+  /** whether this server lets sites change their address */
+  _supportsRename() {
+    return !!(
+      store.AppHaxAPI &&
+      typeof store.AppHaxAPI.supportsCall === "function" &&
+      store.AppHaxAPI.supportsCall("renameSite")
+    );
+  }
+
+  /** change where this site is served from (haxtheweb/issues#3548) */
+  changeAddress() {
+    this.closeOptionsMenu();
+    const site = this.getSiteRecord();
+    const name =
+      (site && site.metadata && site.metadata.site
+        ? site.metadata.site.name
+        : "") || this.getSiteMachineName();
+    if (!name || !this._supportsRename()) {
+      return;
+    }
+    const title = this._cardTitle() || name;
+    const modal = document.createElement("app-hax-site-address-modal");
+    modal.siteTitle = title;
+    modal.siteName = name;
+    modal.siteUrl = this.slug || this.siteUrl || `/${name}/`;
+    let renamed = false;
+    modal.addEventListener("app-hax-site-renamed", (e) => {
+      renamed = true;
+      store.toast(
+        this.t.siteAddressChanged.replace("{title}", () => title),
+        3000,
+        { hat: "random" },
+      );
+      store.refreshSiteListing();
+      // focus goes to the site's card once it is listed again
+      globalThis.dispatchEvent(
+        new CustomEvent("app-hax-focus-site", {
+          detail: { name: e.detail.name },
+        }),
+      );
+    });
+    modal.addEventListener(
+      "close",
+      () => {
+        modal.remove();
+        if (!renamed) {
+          if (this.isConnected) {
+            this.focusOptions();
+          } else if (this.returnFocusTo) {
+            this.returnFocusTo.focus();
+          }
+        }
+      },
+      { once: true },
+    );
+    document.body.appendChild(modal);
+    modal.openModal();
+    return modal;
   }
   // translated verb for an operation such as copySite / archiveSite
   /**
@@ -1103,6 +1166,20 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
                           label="${this.t.runPageCheck}"
                           @click=${this.runPageCheck}
                         ></simple-toolbar-button>
+                        ${
+                          this._supportsRename()
+                            ? html`
+                                <simple-toolbar-button
+                                  icon="hax:admin-links"
+                                  icon-position="left"
+                                  align-horizontal="left"
+                                  show-text-label
+                                  label="${this.t.changeAddress}"
+                                  @click=${this.changeAddress}
+                                ></simple-toolbar-button>
+                              `
+                            : ""
+                        }
                         <simple-toolbar-button
                           icon="archive"
                           icon-position="left"

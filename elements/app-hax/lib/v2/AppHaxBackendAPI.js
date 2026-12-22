@@ -42,6 +42,20 @@ const APP_HAX_SYSTEM_CALL_ALIASES = {
     method: "POST",
     pathParams: ["siteName"],
   },
+  // a site's address (haxtheweb/issues#3548): only where the server says in
+  // its connection settings that it allows it
+  checkSiteRename: {
+    operationId: "checkSiteRename",
+    method: "GET",
+    pathParams: ["siteName"],
+    requiresAppSettingsFlag: "siteRename",
+  },
+  renameSite: {
+    operationId: "renameSite",
+    method: "POST",
+    pathParams: ["siteName"],
+    requiresAppSettingsFlag: "siteRename",
+  },
   downloadSite: {
     operationId: "downloadSite",
     method: "POST",

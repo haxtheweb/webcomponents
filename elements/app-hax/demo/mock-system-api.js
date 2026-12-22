@@ -410,6 +410,67 @@
       ];
     },
   );
+  // --- a site's address (haxtheweb/issues#3548) -------------------------------
+  // the backends' rules, short: cleaned to a machine name, not taken or reserved
+  function renameCheck(state, name, typed) {
+    const newName = String(typed || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9_]+/g, "-")
+      .replace(/^-|-$/g, "");
+    let problem = "";
+    if (typed && newName === "") {
+      problem = "invalid";
+    } else if (["files", "pages", "build", "assets"].includes(newName)) {
+      problem = "reserved";
+    } else if (newName === name) {
+      problem = "same";
+    } else if (newName && findSite(state, newName)) {
+      problem = "taken";
+    }
+    return {
+      name,
+      newName,
+      valid: newName !== "" && problem === "",
+      problem,
+      message: problem,
+      notices: [{ type: "domain", value: "https://course.example.edu" }],
+    };
+  }
+  route(
+    "GET",
+    "/sites/{siteName}/rename",
+    "checkSiteRename",
+    USER,
+    async (req) => {
+      const state = await sites();
+      const typed = req.query ? req.query.newName : "";
+      return [200, ok(renameCheck(state, req.path.siteName, typed))];
+    },
+  );
+  route("POST", "/sites/{siteName}/rename", "renameSite", USER, async (req) => {
+    const state = await sites();
+    const site = findSite(state, req.path.siteName);
+    if (!site) {
+      return notFound("Site not found");
+    }
+    const check = renameCheck(state, req.path.siteName, req.body.newName);
+    if (!check.valid) {
+      return [400, { status: 400, data: check }];
+    }
+    site.metadata.site.name = check.newName;
+    if (typeof site.slug === "string") {
+      site.slug = site.slug.replace(/[^/]+\/?$/, `${check.newName}/`);
+    }
+    return [
+      200,
+      ok({
+        name: check.newName,
+        previousName: check.name,
+        redirect: req.body.redirect !== false,
+        notices: check.notices,
+      }),
+    ];
+  });
   // --- notifications (haxtheweb/issues#3172) ---------------------------------
   // the same items haxcms-nodejs src/lib/notifications.js lists: page check
   // findings from the site fixtures, the release welcome and today's tip,

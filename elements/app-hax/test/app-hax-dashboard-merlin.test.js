@@ -703,6 +703,7 @@ describe("dashboard Merlin: site options", () => {
       "copy",
       "download",
       "archive",
+      "address",
       "template",
       "access",
     ]);
@@ -714,18 +715,23 @@ describe("dashboard Merlin: site options", () => {
     const Bar = customElements.get("app-hax-site-bar");
     const calls = [];
     const saved = {};
-    ["copySite", "downloadSite", "archiveSite", "createTemplate"].forEach(
-      (m) => {
-        saved[m] = Bar.prototype[m];
-        Bar.prototype[m] = function () {
-          calls.push([m, this.siteId, this.isConnected]);
-        };
-      },
-    );
+    [
+      "copySite",
+      "downloadSite",
+      "archiveSite",
+      "changeAddress",
+      "createTemplate",
+    ].forEach((m) => {
+      saved[m] = Bar.prototype[m];
+      Bar.prototype[m] = function () {
+        calls.push([m, this.siteId, this.isConnected]);
+      };
+    });
     try {
       el.siteOptionFromMerlin("copy", "s1");
       el.siteOptionFromMerlin("download", "s1");
       el.siteOptionFromMerlin("archive", "s1");
+      el.siteOptionFromMerlin("address", "s1");
       el.siteOptionFromMerlin("template", "s1");
       el.siteOptionFromMerlin("copy", "missing");
     } finally {
@@ -735,6 +741,7 @@ describe("dashboard Merlin: site options", () => {
       ["copySite", "s1", false],
       ["downloadSite", "s1", false],
       ["archiveSite", "s1", false],
+      ["changeAddress", "s1", false],
       ["createTemplate", "s1", false],
     ]);
   });
