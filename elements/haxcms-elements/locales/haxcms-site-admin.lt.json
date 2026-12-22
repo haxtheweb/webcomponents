@@ -21,6 +21,8 @@
   "viewsDescription": "Įrašytos užklausos, rodomos kaip blokai",
   "features": "Funkcijos",
   "featuresDescription": "Įjunkite arba išjunkite galimybes",
+  "plugins": "Papildiniai",
+  "pluginsDescription": "Įjunkite arba išjunkite šios svetainės papildinius",
   "editor": "Redaktorius",
   "editorDescription": "Patirties lygis ir įrankių juosta",
   "blocks": "Blokai",

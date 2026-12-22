@@ -47,6 +47,7 @@
   "downloadPreparing": "جارٍ تجهيز {siteName} للتنزيل",
   "optionsFor": "خيارات {title}",
   "copySiteTitle": "نسخ {title}؟",
+  "copySiteMessage": "ينشئ موقعًا جديدًا بالصفحات والملفات والإعدادات نفسها باسم \"{title} (copy)\". لا يتغير الموقع الأصلي.",
   "copySiteConfirm": "نسخ الموقع",
   "archiveSiteTitle": "أرشفة {title}؟",
   "archiveSiteMessage": "سيخرج {title} من مواقعك النشطة. يمكنك استعادته أو تنزيله من المؤرشفة في أي وقت.",

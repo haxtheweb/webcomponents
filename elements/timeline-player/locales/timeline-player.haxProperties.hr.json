@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Reproduktor vremenske crte",
+    "description": "Događaji u vremenu na tri načina: trake koje se povlače uz pregled, jedan slajd po događaju ili običan popis. Događaji su popis koji pišete sami, svaki s datumom i naslovom."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Naslov",
+        "description": "Prikazuje se u zaglavlju vremenske crte."
+      },
+      {
+        "property": "view",
+        "title": "Prikaz",
+        "description": "Kako se vremenska crta otvara: trake koje povlačite, jedan slajd po događaju ili običan popis.",
+        "options": {
+          "bands": "Trake",
+          "slides": "Slajdovi",
+          "list": "Popis"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Događaji",
+        "description": "Popis s jednom stavkom po događaju. Svaku stavku započnite datumom u elementu time, zatim naslov, pa tekst ili slika."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Sakrij zaglavlje",
+        "description": "Izostavi okvir i zaglavlje, za vremensku crtu unutar drugog bloka."
+      }
+    ]
+  }
+}

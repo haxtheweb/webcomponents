@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "קובץ מפה",
+    "description": "מציג קובץ נתוני מפה (KMZ או KML מ-Google Earth): כל המקומות שבו כרשימה, עם קישור להורדה. המפה האינטראקטיבית בדרך."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "קובץ מפה",
+        "description": "העלו קובץ .kmz או .kml או קשרו אליו."
+      },
+      {
+        "property": "label",
+        "title": "שם המפה",
+        "description": "מוצג ככותרת המפה ומוקרא על ידי קוראי מסך."
+      },
+      {
+        "slot": "",
+        "title": "תיאור",
+        "description": "מה המפה מציגה."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "תבנית קובץ",
+        "description": "השאירו על אוטומטי כדי לזהות לפי שם הקובץ.",
+        "options": {
+          "": "אוטומטי",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

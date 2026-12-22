@@ -35,6 +35,8 @@
   "requiredHelp": "HAX memerlukan pemalam ini; ia tidak boleh dimatikan.",
   "locked": "Kekal hidup",
   "lockedHelp": "Penggunaan ini mengekalkan pemalam ini hidup.",
+  "onEverywhere": "Aktif untuk semua laman",
+  "onEverywhereHelp": "HAXcms ini mengaktifkannya untuk semua laman, jadi hanya pentadbir sistem boleh mematikannya.",
   "blocked": "Disekat",
   "blockedHelp": "Penggunaan ini tidak membenarkan pemalam ini.",
   "missing": "Memerlukan {list}, yang tidak dipasang",

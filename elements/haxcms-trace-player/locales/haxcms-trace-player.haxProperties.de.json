@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trace-Player",
+    "description": "Spielt einen HAXcms-Engine-Trace ab: die ausgelösten Hooks und die Plugins, die sie ausgeführt haben, jeden Speicherbereich, die Website-Sperre und die Antwort. Vergleicht zwei Traces Ereignis für Ereignis."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Trace-Datei",
+        "description": "Ein NDJSON-Export aus der Traces-Ansicht des Log-Plugins oder ein einzelner Trace als JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaktion",
+        "description": "Die Trace-ID, die zuerst angezeigt wird; wenn leer, die erste Transaktion in der Datei"
+      },
+      {
+        "property": "compareId",
+        "title": "Vergleichen mit",
+        "description": "Die Trace-ID, mit der in der Vergleichsansicht verglichen wird"
+      },
+      {
+        "property": "view",
+        "title": "Ansicht",
+        "description": "Leer zeigt die Zeitleiste oder die Liste für Leser, die weniger Bewegung bevorzugen",
+        "options": {
+          "": "Zeitleiste (Liste bei reduzierter Bewegung)",
+          "timeline": "Zeitleiste",
+          "list": "Liste",
+          "compare": "Vergleichen"
+        }
+      }
+    ]
+  }
+}

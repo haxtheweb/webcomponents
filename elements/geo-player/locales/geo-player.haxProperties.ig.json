@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Faịlụ maapụ",
+    "description": "Na-egosi faịlụ data maapụ (KMZ ma ọ bụ KML sitere na Google Earth): ebe ọ bụla dị na ya dịka ndepụta, na njikọ nbudata. Maapụ mmekọrịta na-abịa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Faịlụ maapụ",
+        "description": "Bulite ma ọ bụ jikọọ faịlụ .kmz ma ọ bụ .kml."
+      },
+      {
+        "property": "label",
+        "title": "Aha maapụ",
+        "description": "Egosiri dịka isiokwu maapụ ma ndị na-agụ ihuenyo na-agụ ya."
+      },
+      {
+        "slot": "",
+        "title": "Nkọwa",
+        "description": "Ihe maapụ na-egosi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Ụdị faịlụ",
+        "description": "Hapụ ya na Akpaaka ka a gụọ ya site n'aha faịlụ.",
+        "options": {
+          "": "Akpaaka",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

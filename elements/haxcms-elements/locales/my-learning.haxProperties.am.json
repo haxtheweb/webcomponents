@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "ትምህርቴ",
+    "description": "ጎብኚው በዚህ ገጽ፣ ክፍል ወይም ድረ-ገጽ ላይ ያደረገውን የሚያሳይ ሰሌዳ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ወሰን",
+        "description": "ከዚህ ገጽ አንጻር የትኞቹን ገጾች እንደሚሸፍን",
+        "options": {
+          "page": "ይህ ገጽ",
+          "parent": "ወላጅ ገጽ እና ንዑስ ገጾቹ",
+          "branch": "ይህ ቅርንጫፍ (ወላጅ ገጹ እና ከሥሩ ያለው ሁሉ)",
+          "children": "ከዚህ ገጽ በታች ያሉ ሁሉም ንዑስ ገጾች",
+          "site": "መላው ድረ-ገጽ"
+        }
+      },
+      {
+        "property": "view",
+        "title": "የመጀመሪያ እይታ",
+        "description": "ሠንጠረዡ እንቅስቃሴን መጀመሪያ እንዴት እንደሚመድብ",
+        "options": {
+          "concepts": "ጽንሰ-ሐሳቦች",
+          "tags": "መለያዎች",
+          "sections": "ክፍሎች",
+          "activity": "እንቅስቃሴ",
+          "element": "አካል",
+          "map": "ካርታ"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "ግብ",
+        "description": "በራዳሩ ላይ የግብ ቀለበት፣ በመቶኛ (0 ይደብቀዋል)"
+      },
+      {
+        "property": "tiles",
+        "title": "የማጠቃለያ ሰቆች"
+      },
+      {
+        "property": "chart",
+        "title": "ገበታ"
+      },
+      {
+        "property": "pages",
+        "title": "ገጾች"
+      },
+      {
+        "property": "recent",
+        "title": "የቅርብ ጊዜ እንቅስቃሴ"
+      },
+      {
+        "property": "preferences",
+        "title": "ምርጫዎች"
+      }
+    ]
+  }
+}

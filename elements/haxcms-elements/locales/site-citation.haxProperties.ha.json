@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kawo wannan shafi a matsayin tushe",
+    "description": "Bayanin tushe na APA, MLA, Chicago ko BibTeX da za a iya kwafa don wannan shafi ko duk gidan yanar gizo, an gina shi daga bayanan gidan yanar gizo"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Abin da za a kawo a matsayin tushe",
+        "description": "Kawo shafi na yanzu ko duk gidan yanar gizo a matsayin tushe",
+        "options": {
+          "page": "Wannan shafi",
+          "site": "Gaba ɗaya gidan yanar gizo"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Salon tsoho",
+        "description": "Salon da ake nunawa da farko; baƙi na iya sauyawa",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

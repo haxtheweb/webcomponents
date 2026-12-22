@@ -425,6 +425,9 @@
   "layout3-1": "२: अझ चौडा र अझ साँघुरो",
   "linkAddress": "लिंक ठेगाना",
   "linkPlaceholder": "लिंक टाँस्नुहोस् वा टाइप गर्नुहोस्",
+  "linkNewWindow": "नयाँ विन्डोमा खोल्नुहोस्",
+  "linkOpensNewWindow": "नयाँ विन्डोमा खुल्छ",
+  "linkOptions": "लिङ्कका विकल्प",
   "listsOnly": "सूचीहरू मात्र",
   "moreFormats": "थप ढाँचाहरू",
   "moreTools": "थप उपकरणहरू",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "त्यो फिल्टरसँग मिल्ने कुनै टेम्प्लेट छैन।",
   "includeTemplateFiles": "यसले प्रयोग गर्ने फाइलहरू समावेश गर्नुहोस्",
   "includeTemplateFilesDescription": "यसले लिङ्क गरेका तस्बिर र कागजातहरू प्रतिलिपि गर्छ, ताकि यो अर्को साइटमा पनि चलोस्।",
+  "templateSavedIn": "टेम्प्लेट \"{title}\" सुरक्षित भयो ({where})",
+  "templateSavedInWithOneFile": "टेम्प्लेट \"{title}\" १ फाइलसहित सुरक्षित भयो ({where})",
+  "templateSavedInWithFiles": "टेम्प्लेट \"{title}\" {count} फाइलसहित सुरक्षित भयो ({where})",
+  "templateSavedInWithoutFiles": "टेम्प्लेट \"{title}\" सुरक्षित भयो ({where}), तर यसका फाइलहरू भएनन्: {message}",
   "uploadTooLarge": "फाइल {size} MB छ, र यो साइटले {max} MB सम्मका फाइलहरू लिन्छ"
 }

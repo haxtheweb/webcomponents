@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Skedar harte",
+    "description": "Shfaq një skedar me të dhëna harte (KMZ ose KML nga Google Earth): çdo vend në të si listë, me lidhje shkarkimi. Harta ndërvepruese vjen së shpejti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Skedar harte",
+        "description": "Ngarkoni ose lidhni një skedar .kmz ose .kml."
+      },
+      {
+        "property": "label",
+        "title": "Emri i hartës",
+        "description": "Shfaqet si titull i hartës dhe lexohet nga lexuesit e ekranit."
+      },
+      {
+        "slot": "",
+        "title": "Përshkrimi",
+        "description": "Çfarë tregon harta."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Formati i skedarit",
+        "description": "Lëreni te Automatik për ta lexuar nga emri i skedarit.",
+        "options": {
+          "": "Automatik",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

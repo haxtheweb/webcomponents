@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Prezentarea lecției",
+    "description": "Un bloc rezumativ cu puncte importante la începutul unei lecții."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Obiective",
+        "description": "Ce vor putea face cursanții, câte unul pe rând."
+      },
+      {
+        "property": "needs",
+        "title": "Vei avea nevoie de",
+        "description": "Materiale, conturi sau pregătiri de avut la îndemână, câte unul pe rând."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ascunde estimarea timpului",
+        "description": "Ascunde cât durează lecția și ce conține."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lecție",
+        "description": "Pagina altei lecții de descris; gol înseamnă lecția acestei pagini."
+      }
+    ]
+  }
+}

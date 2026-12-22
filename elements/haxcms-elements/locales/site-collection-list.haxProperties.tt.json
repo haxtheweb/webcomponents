@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Акыллы җыентык",
+    "description": "Сайт манифесты мәгълүматыннан төзелгән җыентык."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ата-ана бит",
+        "description": "Нәтиҗәләрне бу ата-ана битле элементлар белән чикләү."
+      },
+      {
+        "property": "tags",
+        "title": "Теглар",
+        "description": "Теглар буенча сөзү (өтер белән аерылган)."
+      },
+      {
+        "property": "pageType",
+        "title": "Бит төре",
+        "description": "Бит төре буенча сөзү."
+      },
+      {
+        "property": "published",
+        "title": "Бастыру халәте",
+        "description": "Бастыру халәте буенча сөзү."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Менюларда яшерелгән халәте",
+        "description": "Менюларда яшерелгән халәте буенча сөзү."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Бәйле элементлар",
+        "description": "Бәйле элементлар буенча сөзү."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Тәртипләү",
+        "options": {
+          "title": "Исем",
+          "metadata.updated": "Яңартылган көне",
+          "metadata.created": "Ясалган көне",
+          "order": "Тәртип"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Чик",
+        "description": "Нәтиҗәләр санын чикләү."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Акыллы җыентыкны аеру",
+        "description": "Турыдан-туры үзгәртү өчен Җыентык исемлегенә әйләндерү; элементлар чыганак битләрдән автоматик яңартылмаячак."
+      }
+    ]
+  }
+}

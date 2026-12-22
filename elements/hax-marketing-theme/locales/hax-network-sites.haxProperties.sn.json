@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Masaiti enetwork yeHAX",
+    "description": "Saiti yese iri munetiweki yeHAX sekadhi, nezviratidzo zvinofamba nemavara ebha renetiweki"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Masaiti api, nekurongeka (maid akapatsanurwa nenzvimbo: web cloud try learn lab elements art psu); siya pasina chinhu kune ese"
+      }
+    ]
+  }
+}

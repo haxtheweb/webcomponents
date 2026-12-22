@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Pfupiso yechidzidzo",
+    "description": "Chidimbu chepfupiso chezvakakosha pakutanga kwechidzidzo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Zvinangwa",
+        "description": "Zvichakwanisa kuitwa nevadzidzi, chimwe pachinhu chimwe nechimwe."
+      },
+      {
+        "property": "needs",
+        "title": "Uchada",
+        "description": "Zvekushandisa, maakaundi kana kugadzirira kunodiwa, chimwe pachinhu chimwe nechimwe."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Vanza fungidziro yenguva",
+        "description": "Vanza kuti chidzidzo chinotora nguva yakareba sei uye chine chii."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Chidzidzo",
+        "description": "Peji rechimwe chidzidzo chekutsanangura; pasina chinhu ndicho chidzidzo chepeji rino."
+      }
+    ]
+  }
+}

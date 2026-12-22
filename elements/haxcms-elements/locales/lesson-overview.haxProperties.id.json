@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ikhtisar pelajaran",
+    "description": "Blok ringkasan sorotan di awal pelajaran."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Tujuan",
+        "description": "Apa yang akan mampu dilakukan pembelajar, satu per butir."
+      },
+      {
+        "property": "needs",
+        "title": "Anda memerlukan",
+        "description": "Materi, akun, atau persiapan yang perlu siap, satu per butir."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Sembunyikan perkiraan waktu",
+        "description": "Sembunyikan berapa lama pelajaran berlangsung dan apa isinya."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Pelajaran",
+        "description": "Halaman pelajaran lain yang akan dijelaskan; kosong berarti pelajaran halaman ini."
+      }
+    ]
+  }
+}

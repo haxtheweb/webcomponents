@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "地図ファイル",
+    "description": "地図データファイル（Google Earth の KMZ または KML）を表示します。含まれるすべての場所の一覧とダウンロードリンクが付きます。インタラクティブな地図は近日公開です。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "地図ファイル",
+        "description": ".kmz または .kml ファイルをアップロードするか、リンクを指定します。"
+      },
+      {
+        "property": "label",
+        "title": "地図の名前",
+        "description": "地図の見出しとして表示され、スクリーンリーダーで読み上げられます。"
+      },
+      {
+        "slot": "",
+        "title": "説明",
+        "description": "地図に示されている内容。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "ファイル形式",
+        "description": "「自動」のままにすると、ファイル名から判別します。",
+        "options": {
+          "": "自動",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

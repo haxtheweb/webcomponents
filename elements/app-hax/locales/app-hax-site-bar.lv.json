@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} tiek sagatavota lejupielādei",
   "optionsFor": "{title} opcijas",
   "copySiteTitle": "Kopēt {title}?",
+  "copySiteMessage": "Izveido jaunu vietni ar tām pašām lapām, failiem un iestatījumiem ar nosaukumu “{title} (copy)”. Oriģināls netiek mainīts.",
   "copySiteConfirm": "Kopēt vietni",
   "archiveSiteTitle": "Arhivēt {title}?",
   "archiveSiteMessage": "{title} tiks izņemta no jūsu aktīvajām vietnēm. To jebkurā laikā var atjaunot vai lejupielādēt no sadaļas Arhivētās.",

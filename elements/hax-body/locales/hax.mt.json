@@ -425,6 +425,9 @@
   "layout3-1": "2: usa' u idjaq",
   "linkAddress": "Indirizz tal-link",
   "linkPlaceholder": "Waħħal jew ikteb link",
+  "linkNewWindow": "Iftaħ f'tieqa ġdida",
+  "linkOpensNewWindow": "Jiftaħ f'tieqa ġdida",
+  "linkOptions": "Għażliet tal-link",
   "listsOnly": "Listi biss",
   "moreFormats": "Aktar formati",
   "moreTools": "Aktar għodod",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "L-ebda mudell ma jaqbel ma' dak il-filtru.",
   "includeTemplateFiles": "Inkludi l-fajls li juża",
   "includeTemplateFilesDescription": "Jikkopja l-istampi u d-dokumenti li jorbot magħhom, biex jaħdem ukoll f'sit ieħor.",
+  "templateSavedIn": "Il-mudell \"{title}\" ġie ssejvjat ({where})",
+  "templateSavedInWithOneFile": "Il-mudell \"{title}\" ġie ssejvjat b'fajl 1 ({where})",
+  "templateSavedInWithFiles": "Il-mudell \"{title}\" ġie ssejvjat b'{count} fajls ({where})",
+  "templateSavedInWithoutFiles": "Il-mudell \"{title}\" ġie ssejvjat ({where}), iżda mhux il-fajls tiegħu: {message}",
   "uploadTooLarge": "il-fajl huwa {size} MB, u dan is-sit jaċċetta fajls sa {max} MB"
 }

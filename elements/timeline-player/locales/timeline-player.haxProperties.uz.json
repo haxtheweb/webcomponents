@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Vaqt chizigʻi pleyeri",
+    "description": "Vaqtdagi voqealar uch usulda: umumiy koʻrinishli suriladigan tasmalar, har voqeaga bitta slayd yoki oddiy roʻyxat. Voqealar siz yozadigan roʻyxat boʻlib, har birining sanasi va sarlavhasi bor."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Sarlavha",
+        "description": "Vaqt chizigʻi sarlavhasida koʻrsatiladi."
+      },
+      {
+        "property": "view",
+        "title": "Ko‘rinish",
+        "description": "Vaqt chizigʻi qanday ochiladi: suriladigan tasmalar, har voqeaga bitta slayd yoki oddiy roʻyxat.",
+        "options": {
+          "bands": "Tasmalar",
+          "slides": "Slaydlar",
+          "list": "Ro‘yxat"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Hodisalar",
+        "description": "Har voqeaga bitta elementi bor roʻyxat. Har bir elementni time elementidagi sana bilan boshlang, keyin sarlavha, keyin istalgan matn yoki rasm."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Sarlavhani yashirish",
+        "description": "Boshqa blok ichidagi vaqt chizigʻi uchun ramka va sarlavhani olib tashlaydi."
+      }
+    ]
+  }
+}

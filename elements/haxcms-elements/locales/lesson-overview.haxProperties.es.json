@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Resumen de la lección",
+    "description": "Un bloque de resumen con puntos destacados al principio de una lección."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Objetivos",
+        "description": "Lo que los estudiantes podrán hacer, uno por elemento."
+      },
+      {
+        "property": "needs",
+        "title": "Necesitarás",
+        "description": "Materiales, cuentas o preparativos que conviene tener listos, uno por elemento."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ocultar el tiempo estimado",
+        "description": "Oculta cuánto dura la lección y qué contiene."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lección",
+        "description": "La página de otra lección que describir; vacío es la lección de esta página."
+      }
+    ]
+  }
+}

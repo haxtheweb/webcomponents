@@ -35,6 +35,8 @@
   "requiredHelp": "HAX treba ovaj dodatak; ne može se isključiti.",
   "locked": "Ostaje uključen",
   "lockedHelp": "Ova instalacija drži ovaj dodatak uključenim.",
+  "onEverywhere": "Uključeno za sva web-mjesta",
+  "onEverywhereHelp": "Ovaj HAXcms uključuje ga za sva web-mjesta, pa ga može isključiti samo administrator sustava.",
   "blocked": "Blokirano",
   "blockedHelp": "Ova instalacija ne dopušta ovaj dodatak.",
   "missing": "Treba {list}, koji nije instaliran",

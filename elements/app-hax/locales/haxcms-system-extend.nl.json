@@ -35,6 +35,8 @@
   "requiredHelp": "HAX heeft deze plug-in nodig; hij kan niet worden uitgeschakeld.",
   "locked": "Blijft aan",
   "lockedHelp": "Deze installatie houdt deze plug-in aan.",
+  "onEverywhere": "Aan voor elke site",
+  "onEverywhereHelp": "Deze HAXcms zet het aan voor elke site, dus alleen een systeembeheerder kan het uitzetten.",
   "blocked": "Geblokkeerd",
   "blockedHelp": "Deze installatie staat deze plug-in niet toe.",
   "missing": "Vereist {list}, dat niet is geïnstalleerd",

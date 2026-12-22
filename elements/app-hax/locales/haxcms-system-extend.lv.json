@@ -35,6 +35,8 @@
   "requiredHelp": "HAX ir nepieciešams šis spraudnis; to nevar izslēgt.",
   "locked": "Paturēts ieslēgts",
   "lockedHelp": "Šī izvietošana patur šo spraudni ieslēgtu.",
+  "onEverywhere": "Ieslēgts visām vietnēm",
+  "onEverywhereHelp": "Šis HAXcms to ieslēdz visām vietnēm, tāpēc izslēgt to var tikai sistēmas administrators.",
   "blocked": "Bloķēts",
   "blockedHelp": "Šī izvietošana neatļauj šo spraudni.",
   "missing": "Nepieciešams {list}, kas nav instalēts",

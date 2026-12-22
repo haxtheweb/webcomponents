@@ -47,6 +47,7 @@
   "downloadPreparing": "Po përgatitet {siteName} për shkarkim",
   "optionsFor": "Opsione për {title}",
   "copySiteTitle": "Të kopjohet {title}?",
+  "copySiteMessage": "Krijon një faqe të re me të njëjtat faqe, skedarë dhe cilësime, të quajtur \"{title} (copy)\". Origjinali nuk ndryshohet.",
   "copySiteConfirm": "Kopjo sajtin",
   "archiveSiteTitle": "Të arkivohet {title}?",
   "archiveSiteMessage": "{title} largohet nga sajtet tuaja aktive. Mund ta riktheni ose ta shkarkoni nga Të arkivuarat në çdo kohë.",

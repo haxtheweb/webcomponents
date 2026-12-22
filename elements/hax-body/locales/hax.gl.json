@@ -425,6 +425,9 @@
   "layout3-1": "2: máis ancha e máis estreita",
   "linkAddress": "Enderezo da ligazón",
   "linkPlaceholder": "Pega ou escribe unha ligazón",
+  "linkNewWindow": "Abrir nunha nova xanela",
+  "linkOpensNewWindow": "Ábrese nunha nova xanela",
+  "linkOptions": "Opcións da ligazón",
   "listsOnly": "Só listas",
   "moreFormats": "Máis formatos",
   "moreTools": "Máis ferramentas",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ningún modelo coincide con ese filtro.",
   "includeTemplateFiles": "Incluír os ficheiros que usa",
   "includeTemplateFilesDescription": "Copia as imaxes e documentos aos que liga, para que tamén funcione noutro sitio.",
+  "templateSavedIn": "Modelo \"{title}\" gardado ({where})",
+  "templateSavedInWithOneFile": "Modelo \"{title}\" gardado con 1 ficheiro ({where})",
+  "templateSavedInWithFiles": "Modelo \"{title}\" gardado con {count} ficheiros ({where})",
+  "templateSavedInWithoutFiles": "Modelo \"{title}\" gardado ({where}), pero non os seus ficheiros: {message}",
   "uploadTooLarge": "o ficheiro ocupa {size} MB e este sitio admite ficheiros de ata {max} MB"
 }

@@ -152,6 +152,7 @@
   "importKindQuiz": "Spurnarkappingar",
   "importKindLink": "Leinki",
   "importKindFiles": "Fílur",
+  "noKitsMatchSearch": "Eingi Kits passa til \"{term}\".",
   "clearSearch": "Strika leiting",
   "showAllKits": "Vís allar Kits",
   "archivedSitesHeading": "Skjalfestar heimasíður",

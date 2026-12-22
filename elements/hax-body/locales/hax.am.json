@@ -425,6 +425,9 @@
   "layout3-1": "2፦ ሰፋ ያለ እና ጠበብ ያለ",
   "linkAddress": "የአገናኝ አድራሻ",
   "linkPlaceholder": "አገናኝ ይለጥፉ ወይም ይተይቡ",
+  "linkNewWindow": "በአዲስ መስኮት ክፈት",
+  "linkOpensNewWindow": "በአዲስ መስኮት ይከፈታል",
+  "linkOptions": "የአገናኝ አማራጮች",
   "listsOnly": "ዝርዝሮች ብቻ",
   "moreFormats": "ተጨማሪ ቅርጸቶች",
   "moreTools": "ተጨማሪ መሣሪያዎች",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ከዚያ ማጣሪያ ጋር የሚዛመድ አብነት የለም።",
   "includeTemplateFiles": "የሚጠቀማቸውን ፋይሎች አካትት",
   "includeTemplateFilesDescription": "የሚያገናኛቸውን ምስሎችና ሰነዶች ይቀዳል፣ ስለዚህ በሌላ ድረ ገጽም ይሰራል።",
+  "templateSavedIn": "አብነት \"{title}\" ተቀምጧል ({where})",
+  "templateSavedInWithOneFile": "አብነት \"{title}\" ከ1 ፋይል ጋር ተቀምጧል ({where})",
+  "templateSavedInWithFiles": "አብነት \"{title}\" ከ{count} ፋይሎች ጋር ተቀምጧል ({where})",
+  "templateSavedInWithoutFiles": "አብነት \"{title}\" ተቀምጧል ({where})፣ ፋይሎቹ ግን አልተቀመጡም፦ {message}",
   "uploadTooLarge": "ፋይሉ {size} MB ነው፣ ይህ ድረ ገጽ ደግሞ እስከ {max} MB ድረስ ፋይሎችን ይቀበላል"
 }

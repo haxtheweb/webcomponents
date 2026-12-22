@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Námið mitt",
+    "description": "Yfirlit yfir það sem gesturinn hefur gert á þessari síðu, hluta eða vef."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Umfang",
+        "description": "Hvaða síður það nær yfir, miðað við þessa síðu",
+        "options": {
+          "page": "Þessi síða",
+          "parent": "Yfirsíða og undirsíður hennar",
+          "branch": "Þessi grein (yfirsíða og allt undir henni)",
+          "children": "Allar undirsíður þessarar síðu",
+          "site": "Allur vefurinn"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Upphafssýn",
+        "description": "Hvernig grafið flokkar virkni fyrst",
+        "options": {
+          "concepts": "Hugtök",
+          "tags": "Merki",
+          "sections": "Hlutar",
+          "activity": "Verkefni",
+          "element": "Eining",
+          "map": "Kort"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Markmið",
+        "description": "Markmiðshringur á ratsjánni, í prósentum (0 felur hann)"
+      },
+      {
+        "property": "tiles",
+        "title": "Samantektarreitir"
+      },
+      {
+        "property": "chart",
+        "title": "Graf"
+      },
+      {
+        "property": "pages",
+        "title": "Síður"
+      },
+      {
+        "property": "recent",
+        "title": "Nýleg virkni"
+      },
+      {
+        "property": "preferences",
+        "title": "Kjörstillingar"
+      }
+    ]
+  }
+}

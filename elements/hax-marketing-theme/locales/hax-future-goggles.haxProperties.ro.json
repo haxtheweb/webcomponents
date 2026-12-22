@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ochelarii viitorului",
+    "description": "Future Traveler plutește cu ochelarii aprinși; dă clic pe el pentru a călători în altă perioadă"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rândul de sub el"
+      },
+      {
+        "property": "hint",
+        "title": "Cum se schimbă epoca"
+      },
+      {
+        "property": "era",
+        "title": "Epoca în care începe",
+        "options": {
+          "now": "Astăzi",
+          "steam": "Anii 1880, epoca aburului",
+          "nouveau": "Anii 1900, minune modernă",
+          "deco": "Anii 1920, anii nebuni",
+          "wartime": "Anii 1940, afiș de pe frontul de acasă",
+          "tomorrow": "Anii 1960, lumea de mâine",
+          "rainbow": "Anii 1970, curcubeu",
+          "stripes": "Anii 1980, stil corporatist",
+          "neon": "Anii 1980, cyberpunk",
+          "handheld": "Consolă portabilă, patru nuanțe de verde",
+          "web": "Anii 1990, începuturile webului",
+          "polygon": "Poligoane pe 64 de biți",
+          "flash": "Anii 2000, desen animat web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ascunde șirul de epoci"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Eticheta butonului pentru cititoare de ecran"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Eticheta șirului de epoci"
+      }
+    ]
+  }
+}

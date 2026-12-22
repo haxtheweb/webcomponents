@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Slim versameling",
+    "description": "Versameling gebou uit die werf se manifesdata."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ouer",
+        "description": "Beperk resultate tot items met hierdie ouer."
+      },
+      {
+        "property": "tags",
+        "title": "Etikette",
+        "description": "Filtreer volgens etikette (geskei deur kommas)."
+      },
+      {
+        "property": "pageType",
+        "title": "Bladsytipe",
+        "description": "Filtreer volgens bladsytipe."
+      },
+      {
+        "property": "published",
+        "title": "Publikasiestatus",
+        "description": "Filtreer volgens publikasiestatus."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Versteek in kieslyste-status",
+        "description": "Filtreer volgens versteek in kieslyste-status."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Verwante items",
+        "description": "Filtreer volgens verwante items."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sorteer volgens",
+        "options": {
+          "title": "Titel",
+          "metadata.updated": "Datum opgedateer",
+          "metadata.created": "Datum geskep",
+          "order": "Volgorde"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limiet",
+        "description": "Beperk die aantal resultate."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Breek slim versameling op",
+        "description": "Skakel om na 'n Versamelingslys vir direkte redigering; items word nie meer outomaties vanaf bronbladsye opgedateer nie."
+      }
+    ]
+  }
+}

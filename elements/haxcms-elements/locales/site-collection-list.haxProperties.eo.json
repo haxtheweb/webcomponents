@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Inteligenta kolekto",
+    "description": "Kolekto farita el la manifestaj datumoj de la retejo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Gepatro",
+        "description": "Limigi rezultojn al eroj kun ĉi tiu supra paĝo."
+      },
+      {
+        "property": "tags",
+        "title": "Etikedoj",
+        "description": "Filtri laŭ etikedoj (apartigitaj per komoj)."
+      },
+      {
+        "property": "pageType",
+        "title": "Paĝotipo",
+        "description": "Filtri laŭ paĝotipo."
+      },
+      {
+        "property": "published",
+        "title": "Publikiga stato",
+        "description": "Filtri laŭ publikiga stato."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Stato kaŝita en menuoj",
+        "description": "Filtri laŭ stato kaŝita en menuoj."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Rilataj eroj",
+        "description": "Filtri laŭ rilataj eroj."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ordigi laŭ",
+        "options": {
+          "title": "Titolo",
+          "metadata.updated": "Dato de ĝisdatigo",
+          "metadata.created": "Dato de kreo",
+          "order": "Ordo"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limo",
+        "description": "Limigi la nombron da rezultoj."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Malligi inteligentan kolekton",
+        "description": "Konverti al kolekta listo por rekta redaktado; eroj ĉesas aŭtomate ĝisdatiĝi el fontopaĝoj."
+      }
+    ]
+  }
+}

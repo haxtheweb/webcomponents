@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "ਪਾਠ ਦੀ ਝਲਕ",
+    "description": "ਪਾਠ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਖਾਸ ਗੱਲਾਂ ਦਾ ਸਾਰ ਬਲਾਕ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "ਉਦੇਸ਼",
+        "description": "ਸਿਖਿਆਰਥੀ ਕੀ ਕਰ ਸਕਣਗੇ, ਹਰ ਆਈਟਮ ਵਿੱਚ ਇੱਕ।"
+      },
+      {
+        "property": "needs",
+        "title": "ਤੁਹਾਨੂੰ ਲੋੜ ਪਵੇਗੀ",
+        "description": "ਤਿਆਰ ਰੱਖਣ ਵਾਲੀ ਸਮੱਗਰੀ, ਖਾਤੇ ਜਾਂ ਤਿਆਰੀ, ਹਰ ਆਈਟਮ ਵਿੱਚ ਇੱਕ।"
+      },
+      {
+        "property": "hideEstimate",
+        "title": "ਸਮੇਂ ਦਾ ਅੰਦਾਜ਼ਾ ਲੁਕਾਓ",
+        "description": "ਪਾਠ ਕਿੰਨਾ ਸਮਾਂ ਲੈਂਦਾ ਹੈ ਅਤੇ ਇਸ ਵਿੱਚ ਕੀ ਹੈ, ਇਹ ਲੁਕਾਓ।"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "ਪਾਠ",
+        "description": "ਵਰਣਨ ਕਰਨ ਲਈ ਕਿਸੇ ਹੋਰ ਪਾਠ ਦਾ ਪੰਨਾ; ਖਾਲੀ ਦਾ ਮਤਲਬ ਇਸ ਪੰਨੇ ਦਾ ਪਾਠ।"
+      }
+    ]
+  }
+}

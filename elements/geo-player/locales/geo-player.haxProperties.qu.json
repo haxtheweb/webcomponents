@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Saywitu willañiqi",
+    "description": "Saywitu willakuy willañiqita rikuchin (KMZ utaq KML, Google Earth nisqamanta): ukunpi kaq llapan k'itikuna sutisuyu hina, uraykachina t'inkiwan. Rimanakuq saywituqa hamuchkanmi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Saywitu willañiqi",
+        "description": "Huk .kmz utaq .kml willañiqita wicharichiy utaq t'inkiy."
+      },
+      {
+        "property": "label",
+        "title": "Saywitup sutin",
+        "description": "Saywitup uman hina rikuchisqa, pantalla ñawinchaqkunapas ñawinchanku."
+      },
+      {
+        "slot": "",
+        "title": "Willakuy",
+        "description": "Imatam saywitu rikuchin."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Willañiqip rikch'aynin",
+        "description": "Kikinmanta nisqapi saqiy, willañiqip sutinmanta ñawinchasqa kananpaq.",
+        "options": {
+          "": "Kikillanmanta",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

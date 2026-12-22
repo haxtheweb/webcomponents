@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "سمارٹ مجموعہ",
+    "description": "سائٹ دے مینی فیسٹ ڈیٹا توں بنیا مجموعہ۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "پیرنٹ",
+        "description": "نتیجے ایس مڈھلے صفحے والیاں آئٹماں تک محدود کرو۔"
+      },
+      {
+        "property": "tags",
+        "title": "ٹیگ",
+        "description": "ٹیگاں نال چھانو (کومے نال وکھرے)۔"
+      },
+      {
+        "property": "pageType",
+        "title": "صفحے دی قسم",
+        "description": "صفحے دی قسم نال چھانو۔"
+      },
+      {
+        "property": "published",
+        "title": "اشاعت دی حالت",
+        "description": "چھپن دی حالت نال چھانو۔"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "مینو وچ لکی حالت",
+        "description": "مینو وچ لکی حالت نال چھانو۔"
+      },
+      {
+        "property": "relatedItems",
+        "title": "رلدیاں آئٹماں",
+        "description": "رلدیاں آئٹماں نال چھانو۔"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ترتیب دیو",
+        "options": {
+          "title": "سرناواں",
+          "metadata.updated": "تازہ کرن دی تریخ",
+          "metadata.created": "بناؤن دی تریخ",
+          "order": "ترتیب"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "حد",
+        "description": "نتیجیاں دی گنتی محدود کرو۔"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "سمارٹ مجموعہ وکھرا کرو",
+        "description": "سدھی سودھ لئی مجموعہ لسٹ وچ بدلو؛ آئٹماں ہن اصل صفحیاں توں آپے تازہ نہیں ہون گیاں۔"
+      }
+    ]
+  }
+}

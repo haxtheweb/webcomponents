@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kutip halaman ini",
+    "description": "Kutipan APA, MLA, Chicago, atau BibTeX yang dapat disalin untuk halaman ini atau seluruh situs, dibuat dari informasi situs"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Apa yang dikutip",
+        "description": "Kutip halaman saat ini atau seluruh situs",
+        "options": {
+          "page": "Halaman ini",
+          "site": "Seluruh situs"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Gaya bawaan",
+        "description": "Gaya yang ditampilkan pertama; pengunjung dapat mengganti gaya",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

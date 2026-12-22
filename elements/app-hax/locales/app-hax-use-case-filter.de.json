@@ -152,6 +152,7 @@
   "importKindQuiz": "Quizze",
   "importKindLink": "Links",
   "importKindFiles": "Dateien",
+  "noKitsMatchSearch": "Keine Kits passen zu „{term}“.",
   "clearSearch": "Suche löschen",
   "showAllKits": "Alle Kits anzeigen",
   "archivedSitesHeading": "Archivierte Websites",

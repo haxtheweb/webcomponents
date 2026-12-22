@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mmụta m",
+    "description": "Dashboard nke ihe onye ọbịa mere n'ibe, ngalaba ma ọ bụ saịtị a."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Oke",
+        "description": "Ibe ndị ọ na-ekpuchi, ma e jiri ya tụnyere ibe a",
+        "options": {
+          "page": "Peeji a",
+          "parent": "Ibe nne na ụmụ ibe ya",
+          "branch": "Alaka a (ibe nne na ihe niile dị n'okpuru ya)",
+          "children": "Ụmụ ibe niile dị n'okpuru ibe a",
+          "site": "Saịtị dum"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Nlele mmalite",
+        "description": "Otu chaatị si achịkọta mmemme na mbụ",
+        "options": {
+          "concepts": "Echiche",
+          "tags": "Mkpado",
+          "sections": "Ngalaba",
+          "activity": "Ọrụ",
+          "element": "Ihe mejupụtara",
+          "map": "Maapụ"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Ebumnuche",
+        "description": "Mgbaaka ebumnuche na radar, na pasentị (0 na-ezo ya)"
+      },
+      {
+        "property": "tiles",
+        "title": "Igbe nchịkọta"
+      },
+      {
+        "property": "chart",
+        "title": "Chaatị"
+      },
+      {
+        "property": "pages",
+        "title": "Ibe"
+      },
+      {
+        "property": "recent",
+        "title": "Ọrụ nso nso a"
+      },
+      {
+        "property": "preferences",
+        "title": "Mmasị"
+      }
+    ]
+  }
+}

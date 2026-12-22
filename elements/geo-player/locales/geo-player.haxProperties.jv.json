@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "File peta",
+    "description": "Nuduhake file data peta (KMZ utawa KML saka Google Earth): kabeh panggonan ing njerone minangka dhaptar, nganggo tautan undhuh. Peta interaktif bakal teka."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "File peta",
+        "description": "Unggahna utawa tautna file .kmz utawa .kml."
+      },
+      {
+        "property": "label",
+        "title": "Jeneng peta",
+        "description": "Dituduhake minangka judhul peta lan diwaca dening pamaca layar."
+      },
+      {
+        "slot": "",
+        "title": "Katrangan",
+        "description": "Apa sing dituduhake peta."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Format file",
+        "description": "Tinggalna ing Otomatis supaya diwaca saka jeneng file.",
+        "options": {
+          "": "Otomatis",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

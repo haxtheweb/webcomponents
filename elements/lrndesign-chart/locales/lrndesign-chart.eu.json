@@ -2,10 +2,11 @@
   "barChart": "Datuak · Barra-grafikoa",
   "lineChart": "Datuak · Lerro-grafikoa",
   "pieChart": "Datuak · Sektore-grafikoa",
-  "showDataTable": "Erakutsi datu-taula",
-  "downloadData": "Deskargatu datuak (.csv)",
-  "series": "{n}. seriea",
   "barChartLabel": "barra-grafikoa",
   "lineChartLabel": "lerro-grafikoa",
-  "pieChartLabel": "sektore-grafikoa"
+  "pieChartLabel": "sektore-grafikoa",
+  "showDataTable": "Erakutsi datu-taula",
+  "dataTable": "Datu-taula",
+  "downloadData": "Deskargatu datuak (.csv)",
+  "series": "{n}. seriea"
 }

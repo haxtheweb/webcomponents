@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Fáìlì máàpù",
+    "description": "Ó ń fi fáìlì dátà máàpù (KMZ tàbí KML láti Google Earth) hàn: gbogbo ibi tó wà nínú rẹ̀ gẹ́gẹ́ bí àtòjọ, pẹ̀lú ìjápọ̀ ìgbàsílẹ̀. Máàpù aláfọwọ́kàn ń bọ̀."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Fáìlì máàpù",
+        "description": "Gbé fáìlì .kmz tàbí .kml sókè tàbí so ó pọ̀."
+      },
+      {
+        "property": "label",
+        "title": "Orúkọ máàpù",
+        "description": "A ń fi í hàn gẹ́gẹ́ bí àkọlé máàpù, àwọn òǹkà ojú ìbòjú sì ń kà á."
+      },
+      {
+        "slot": "",
+        "title": "Àpèjúwe",
+        "description": "Ohun tí máàpù náà ń fi hàn."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Irú fáìlì",
+        "description": "Fi sílẹ̀ ní Aládàáṣe láti kà á láti orúkọ fáìlì.",
+        "options": {
+          "": "Aládàáṣe",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Zeitleisten-Player",
+    "description": "Ereignisse im Zeitverlauf auf drei Arten: ziehbare Bänder mit Übersicht, eine Folie pro Ereignis oder eine einfache Liste. Die Ereignisse sind eine Liste, die du schreibst, jedes mit Datum und Überschrift."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Wird in der Kopfzeile der Zeitleiste angezeigt."
+      },
+      {
+        "property": "view",
+        "title": "Ansicht",
+        "description": "Wie die Zeitleiste startet: Bänder zum Ziehen, eine Folie pro Ereignis oder die einfache Liste.",
+        "options": {
+          "bands": "Bänder",
+          "slides": "Folien",
+          "list": "Liste"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Events",
+        "description": "Eine Liste mit einem Eintrag pro Ereignis. Beginne jeden Eintrag mit einem Datum in einem time-Element, dann eine Überschrift, dann beliebiger Text oder ein Bild."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Kopfzeile ausblenden",
+        "description": "Rahmen und Kopfzeile weglassen, für eine Zeitleiste in einem anderen Block."
+      }
+    ]
+  }
+}

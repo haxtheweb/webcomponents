@@ -425,6 +425,9 @@
   "layout3-1": "2: кененирээк & тарыраак",
   "linkAddress": "Шилтеме дареги",
   "linkPlaceholder": "Шилтемени чаптаңыз же териңиз",
+  "linkNewWindow": "Жаңы терезеде ачуу",
+  "linkOpensNewWindow": "Жаңы терезеде ачылат",
+  "linkOptions": "Шилтеме параметрлери",
   "listsOnly": "Тизмелер гана",
   "moreFormats": "Көбүрөөк формат",
   "moreTools": "Көбүрөөк курал",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Бул чыпкага дал келген шаблон жок.",
   "includeTemplateFiles": "Ал колдонгон файлдарды кошуу",
   "includeTemplateFilesDescription": "Ал шилтеме кылган сүрөттөрдү жана документтерди көчүрөт, ошентип башка сайтта да иштейт.",
+  "templateSavedIn": "«{title}» шаблону сакталды ({where})",
+  "templateSavedInWithOneFile": "«{title}» шаблону 1 файл менен сакталды ({where})",
+  "templateSavedInWithFiles": "«{title}» шаблону {count} файл менен сакталды ({where})",
+  "templateSavedInWithoutFiles": "«{title}» шаблону сакталды ({where}), бирок файлдары сакталган жок: {message}",
   "uploadTooLarge": "файл {size} МБ, ал эми бул сайт {max} МБ чейинки файлдарды кабыл алат"
 }

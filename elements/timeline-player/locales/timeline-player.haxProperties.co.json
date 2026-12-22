@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lettore di cronolugia",
+    "description": "Avvenimenti in u tempu, in trè modi: fascie da strascinà cù una vista generale, una diapositiva per avvenimentu o una lista simplice. L'avvenimenti sò una lista ch'è vo scrivite, ognunu cù una data è un titulu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titulu",
+        "description": "Affissatu in l'intestatura di a cronolugia."
+      },
+      {
+        "property": "view",
+        "title": "Vista",
+        "description": "Cumu si apre a cronolugia: fascie da strascinà, una diapositiva per avvenimentu o a lista simplice.",
+        "options": {
+          "bands": "Fasce",
+          "slides": "Diapositive",
+          "list": "Lista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Eventi",
+        "description": "Una lista cù un elementu per avvenimentu. Cuminciate ogni elementu cù una data in un elementu time, dopu un titulu, dopu testu o fiura."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Piattà l'intestatura",
+        "description": "Lascià fora u quadru è l'intestatura, per una cronolugia in un altru bloccu."
+      }
+    ]
+  }
+}

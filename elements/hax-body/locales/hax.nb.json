@@ -425,6 +425,9 @@
   "layout3-1": "2: bredere og smalere",
   "linkAddress": "Lenkeadresse",
   "linkPlaceholder": "Lim inn eller skriv en lenke",
+  "linkNewWindow": "Åpne i nytt vindu",
+  "linkOpensNewWindow": "Åpnes i nytt vindu",
+  "linkOptions": "Lenkevalg",
   "listsOnly": "Bare lister",
   "moreFormats": "Flere formater",
   "moreTools": "Flere verktøy",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ingen maler samsvarer med filteret.",
   "includeTemplateFiles": "Ta med filene den bruker",
   "includeTemplateFilesDescription": "Kopierer bildene og dokumentene den lenker til, slik at den også virker på et annet nettsted.",
+  "templateSavedIn": "Malen «{title}» er lagret ({where})",
+  "templateSavedInWithOneFile": "Malen «{title}» er lagret med 1 fil ({where})",
+  "templateSavedInWithFiles": "Malen «{title}» er lagret med {count} filer ({where})",
+  "templateSavedInWithoutFiles": "Malen «{title}» er lagret ({where}), men ikke filene: {message}",
   "uploadTooLarge": "filen er {size} MB, og dette nettstedet tar imot filer på opptil {max} MB"
 }

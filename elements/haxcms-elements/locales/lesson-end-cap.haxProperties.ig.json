@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Mmechi ihe ọmụmụ",
+    "description": "Na-emechi ihe ọmụmụ: ihe a mụrụ, isi ihe, nlele na ebe a ga-aga ọzọ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Isi ihe",
+        "description": "Ihe a ga-echeta, otu n'otu."
+      },
+      {
+        "slot": "",
+        "title": "Nlele",
+        "description": "Ihe a ga-atụgharị uche na ya, na-abụkarị ajụjụ ịtụgharị uche n'onwe."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Ederede nzọụkwụ na-esote",
+        "description": "Ọ bụrụ efu, a na-eji isiokwu ihe ọmụmụ na-esote."
+      },
+      {
+        "property": "nextLink",
+        "title": "Njikọ nzọụkwụ na-esote",
+        "description": "Ọ bụrụ efu, ọ na-aga n'ihe ọmụmụ na-esote."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ihe ọmụmụ",
+        "description": "Ibe ihe ọmụmụ ọzọ a ga-emechi; efu bụ ihe ọmụmụ ibe a."
+      }
+    ]
+  }
+}

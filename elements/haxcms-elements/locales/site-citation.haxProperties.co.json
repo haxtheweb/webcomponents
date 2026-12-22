@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Cità sta pagina",
+    "description": "Citazione APA, MLA, Chicago o BibTeX da cupià per sta pagina o tuttu u situ, creata da l'infurmazioni di u situ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Chì cità",
+        "description": "Cità a pagina attuale o tuttu u situ",
+        "options": {
+          "page": "Sta pagina",
+          "site": "Situ sanu"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Stile predefinitu",
+        "description": "Stile affissatu prima; i visitatori ponu cambià stile",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

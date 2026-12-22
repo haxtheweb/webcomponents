@@ -47,6 +47,7 @@
   "downloadPreparing": "Saidi {siteName} ettevalmistamine allalaadimiseks",
   "optionsFor": "Valikud: {title}",
   "copySiteTitle": "Kas kopeerida {title}?",
+  "copySiteMessage": "Loob uue saidi samade lehtede, failide ja sätetega nimega „{title} (copy)“. Algne sait ei muutu.",
   "copySiteConfirm": "Kopeeri sait",
   "archiveSiteTitle": "Kas arhiveerida {title}?",
   "archiveSiteMessage": "{title} eemaldatakse sinu aktiivsete saitide hulgast. Saad selle igal ajal jaotisest Arhiveeritud taastada või alla laadida.",

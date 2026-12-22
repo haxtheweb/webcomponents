@@ -152,6 +152,7 @@
   "importKindQuiz": "Mibvunzo",
   "importKindLink": "Zvinongedzo",
   "importKindFiles": "Mafaira",
+  "noKitsMatchSearch": "Hapana Kit inoenderana ne\"{term}\".",
   "clearSearch": "Bvisa kutsvaga",
   "showAllKits": "Ratidza maKit ese",
   "archivedSitesHeading": "Masaiti akachengetwa",

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "منهنجي سکيا",
+    "description": "گهمندڙ هن صفحي، ڀاڱي يا سائيٽ تي جيڪو ڪيو ان جو ڊيش بورڊ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "دائرو",
+        "description": "هن صفحي جي حساب سان ڪهڙا صفحا شامل آهن",
+        "options": {
+          "page": "هي صفحو",
+          "parent": "والدين صفحو ۽ ان جا ذيلي صفحا",
+          "branch": "هي شاخ (والدين صفحو ۽ ان جي هيٺان سڀ ڪجهه)",
+          "children": "هن صفحي جا سڀ ذيلي صفحا",
+          "site": "سڄي سائيٽ"
+        }
+      },
+      {
+        "property": "view",
+        "title": "شروعاتي منظر",
+        "description": "چارٽ سرگرمي کي پهريان ڪيئن گروپ ڪري ٿو",
+        "options": {
+          "concepts": "تصور",
+          "tags": "ٽيگ",
+          "sections": "حصا",
+          "activity": "سرگرمي",
+          "element": "عنصر",
+          "map": "نقشو"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "مقصد",
+        "description": "ريڊار تي هدف جو ڇلو، سيڪڙو ۾ (0 ان کي لڪائي ٿو)"
+      },
+      {
+        "property": "tiles",
+        "title": "خلاصي جا خانا"
+      },
+      {
+        "property": "chart",
+        "title": "چارٽ"
+      },
+      {
+        "property": "pages",
+        "title": "صفحا"
+      },
+      {
+        "property": "recent",
+        "title": "تازي سرگرمي"
+      },
+      {
+        "property": "preferences",
+        "title": "ترجيحون"
+      }
+    ]
+  }
+}

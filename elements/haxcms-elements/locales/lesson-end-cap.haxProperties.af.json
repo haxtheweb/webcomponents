@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Les-afsluiting",
+    "description": "Sluit 'n les af: wat behandel is, sleutelpunte, 'n inklok en waarheen volgende."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Kernpunte",
+        "description": "Wat om te onthou, een elk."
+      },
+      {
+        "slot": "",
+        "title": "Inklok",
+        "description": "Iets om oor na te dink, gewoonlik 'n selfrefleksievraag."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Teks vir volgende stap",
+        "description": "Leeg gebruik die volgende les se titel."
+      },
+      {
+        "property": "nextLink",
+        "title": "Skakel vir volgende stap",
+        "description": "Leeg gaan na die volgende les."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Les",
+        "description": "Die bladsy van 'n ander les om af te sluit; leeg is hierdie bladsy se les."
+      }
+    ]
+  }
+}

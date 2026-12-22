@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Aviso de consentimento",
+    "description": "Pergunta ao visitante antes de contatar um serviço de terceiros. Exibido pelo HAXcms e por elementos incorporados, não inserido por autores."
+  }
+}

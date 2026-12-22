@@ -152,6 +152,7 @@
   "importKindQuiz": "Testler",
   "importKindLink": "Baglanyşyklar",
   "importKindFiles": "Faýllar",
+  "noKitsMatchSearch": "\"{term}\" sözüne gabat gelýän Kit ýok.",
   "clearSearch": "Gözlegi arassala",
   "showAllKits": "Ähli toplumlary görkez",
   "archivedSitesHeading": "Arhiwlenen saýtlar",

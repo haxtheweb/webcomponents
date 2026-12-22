@@ -21,6 +21,8 @@
   "viewsDescription": "블록으로 표시되는 저장된 쿼리",
   "features": "기능",
   "featuresDescription": "기능 켜기 또는 끄기",
+  "plugins": "플러그인",
+  "pluginsDescription": "이 사이트의 플러그인을 켜거나 끕니다",
   "editor": "편집기",
   "editorDescription": "경험 수준 및 도구 모음",
   "blocks": "블록",

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citi ĉi tiun paĝon",
+    "description": "Kopiebla citaĵo laŭ APA, MLA, Chicago aŭ BibTeX por ĉi tiu paĝo aŭ la tuta retejo, farita el informoj de la retejo"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Kion citi",
+        "description": "Citi la nunan paĝon aŭ la tutan retejon",
+        "options": {
+          "page": "Ĉi tiu paĝo",
+          "site": "Tuta retejo"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Defaŭlta stilo",
+        "description": "Stilo montrata unue; vizitantoj povas ŝanĝi stilon",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

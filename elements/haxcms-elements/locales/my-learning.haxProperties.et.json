@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Minu õppimine",
+    "description": "Ülevaade sellest, mida külastaja on sellel lehel, jaotises või saidil teinud."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ulatus",
+        "description": "Milliseid lehti see hõlmab selle lehe suhtes",
+        "options": {
+          "page": "See leht",
+          "parent": "Ülemleht ja selle alamlehed",
+          "branch": "See haru (ülemleht ja kõik selle all)",
+          "children": "Kõik selle lehe alamlehed",
+          "site": "Kogu sait"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Algvaade",
+        "description": "Kuidas diagramm tegevust esmalt rühmitab",
+        "options": {
+          "concepts": "Mõisted",
+          "tags": "Sildid",
+          "sections": "Jaotised",
+          "activity": "Tegevus",
+          "element": "Element",
+          "map": "Kaart"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Eesmärk",
+        "description": "Eesmärgirõngas radaril, protsentides (0 peidab selle)"
+      },
+      {
+        "property": "tiles",
+        "title": "Kokkuvõtteplaadid"
+      },
+      {
+        "property": "chart",
+        "title": "Diagramm"
+      },
+      {
+        "property": "pages",
+        "title": "Lehed"
+      },
+      {
+        "property": "recent",
+        "title": "Hiljutine tegevus"
+      },
+      {
+        "property": "preferences",
+        "title": "Eelistused"
+      }
+    ]
+  }
+}

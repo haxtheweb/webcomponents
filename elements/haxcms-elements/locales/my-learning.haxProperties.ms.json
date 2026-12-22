@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Pembelajaran saya",
+    "description": "Papan pemuka tentang apa yang telah dilakukan pelawat pada halaman, bahagian atau laman ini."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Skop",
+        "description": "Halaman yang diliputi, berbanding halaman ini",
+        "options": {
+          "page": "Halaman ini",
+          "parent": "Halaman induk dan subhalamannya",
+          "branch": "Cabang ini (halaman induk dan semua di bawahnya)",
+          "children": "Semua subhalaman di bawah halaman ini",
+          "site": "Seluruh laman"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Paparan permulaan",
+        "description": "Cara carta mengumpulkan aktiviti pada mulanya",
+        "options": {
+          "concepts": "Konsep",
+          "tags": "Tag",
+          "sections": "Bahagian",
+          "activity": "Aktiviti",
+          "element": "Elemen",
+          "map": "Peta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Matlamat",
+        "description": "Gelang sasaran pada radar, dalam peratus (0 menyembunyikannya)"
+      },
+      {
+        "property": "tiles",
+        "title": "Petak ringkasan"
+      },
+      {
+        "property": "chart",
+        "title": "Carta"
+      },
+      {
+        "property": "pages",
+        "title": "Halaman"
+      },
+      {
+        "property": "recent",
+        "title": "Aktiviti terkini"
+      },
+      {
+        "property": "preferences",
+        "title": "Keutamaan"
+      }
+    ]
+  }
+}

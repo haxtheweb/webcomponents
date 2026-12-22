@@ -152,6 +152,7 @@
   "importKindQuiz": "प्रश्नमंजुषा",
   "importKindLink": "दुवे",
   "importKindFiles": "फायली",
+  "noKitsMatchSearch": "\"{term}\" शी जुळणारे Kit नाही.",
   "clearSearch": "शोध साफ करा",
   "showAllKits": "सर्व किट दाखवा",
   "archivedSitesHeading": "संग्रहित साइट्स",

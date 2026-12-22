@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "ຄໍເລັກຊັນອັດສະລິຍະ",
+    "description": "ຄໍເລັກຊັນທີ່ສ້າງຈາກຂໍ້ມູນ manifest ຂອງເວັບໄຊ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "ໜ້າແມ່",
+        "description": "ຈຳກັດຜົນໃຫ້ມີແຕ່ລາຍການທີ່ມີໜ້າແມ່ນີ້."
+      },
+      {
+        "property": "tags",
+        "title": "ແທັກ",
+        "description": "ກັ່ນຕອງຕາມແທັກ (ຂັ້ນດ້ວຍຈຸດ)."
+      },
+      {
+        "property": "pageType",
+        "title": "ປະເພດໜ້າ",
+        "description": "ກັ່ນຕອງຕາມປະເພດໜ້າ."
+      },
+      {
+        "property": "published",
+        "title": "ສະຖານະການເຜີຍແຜ່",
+        "description": "ກັ່ນຕອງຕາມສະຖານະການເຜີຍແຜ່."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "ສະຖານະເຊື່ອງໃນເມນູ",
+        "description": "ກັ່ນຕອງຕາມສະຖານະເຊື່ອງໃນເມນູ."
+      },
+      {
+        "property": "relatedItems",
+        "title": "ລາຍການທີ່ກ່ຽວຂ້ອງ",
+        "description": "ກັ່ນຕອງຕາມລາຍການທີ່ກ່ຽວຂ້ອງ."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ຮຽງຕາມ",
+        "options": {
+          "title": "ຫົວຂໍ້",
+          "metadata.updated": "ວັນທີອັບເດດ",
+          "metadata.created": "ວັນທີສ້າງ",
+          "order": "ລຳດັບ"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "ຈຳກັດ",
+        "description": "ຈຳກັດຈຳນວນຜົນ."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "ແຍກຄໍເລັກຊັນອັດສະລິຍະ",
+        "description": "ປ່ຽນເປັນລາຍການຄໍເລັກຊັນເພື່ອແກ້ໄຂໂດຍກົງ; ລາຍການຈະບໍ່ອັບເດດອັດຕະໂນມັດຈາກໜ້າຕົ້ນທາງອີກ."
+      }
+    ]
+  }
+}

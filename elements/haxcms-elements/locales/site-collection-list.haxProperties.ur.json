@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "اسمارٹ مجموعہ",
+    "description": "سائٹ کے مینی فیسٹ ڈیٹا سے بنا مجموعہ۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "والد",
+        "description": "نتائج کو اس بنیادی صفحے والے آئٹمز تک محدود کریں۔"
+      },
+      {
+        "property": "tags",
+        "title": "ٹیگز",
+        "description": "ٹیگز کے لحاظ سے چھانٹیں (کوما سے الگ)۔"
+      },
+      {
+        "property": "pageType",
+        "title": "صفحے کی قسم",
+        "description": "صفحے کی قسم کے لحاظ سے چھانٹیں۔"
+      },
+      {
+        "property": "published",
+        "title": "اشاعت کی حیثیت",
+        "description": "اشاعت کی حالت کے لحاظ سے چھانٹیں۔"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "مینو میں پوشیدہ حالت",
+        "description": "مینو میں پوشیدہ حالت کے لحاظ سے چھانٹیں۔"
+      },
+      {
+        "property": "relatedItems",
+        "title": "متعلقہ آئٹمز",
+        "description": "متعلقہ آئٹمز کے لحاظ سے چھانٹیں۔"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ترتیب دیں بلحاظ",
+        "options": {
+          "title": "عنوان",
+          "metadata.updated": "تازہ کاری کی تاریخ",
+          "metadata.created": "تخلیق کی تاریخ",
+          "order": "ترتیب"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "حد",
+        "description": "نتائج کی تعداد محدود کریں۔"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "اسمارٹ مجموعہ الگ کریں",
+        "description": "براہِ راست ترمیم کے لیے مجموعہ فہرست میں بدلیں؛ آئٹمز اب ماخذ صفحات سے خود بخود تازہ نہیں ہوں گے۔"
+      }
+    ]
+  }
+}

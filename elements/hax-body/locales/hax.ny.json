@@ -425,6 +425,9 @@
   "layout3-1": "2: wotambalala kwambiri & wopapatiza kwambiri",
   "linkAddress": "Adiresi ya ulalo",
   "linkPlaceholder": "Matani kapena lembani ulalo",
+  "linkNewWindow": "Tsegulani pa zenera latsopano",
+  "linkOpensNewWindow": "Imatsegula pa zenera latsopano",
+  "linkOptions": "Zosankha za ulalo",
   "listsOnly": "Mindandanda yokha",
   "moreFormats": "Mawonekedwe ena",
   "moreTools": "Zida zina",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Palibe template yogwirizana ndi sefa imeneyo.",
   "includeTemplateFiles": "Phatikizani mafayilo amene imagwiritsa ntchito",
   "includeTemplateFilesDescription": "Imakopera zithunzi ndi zikalata zimene imalumikizako, kuti igwirenso ntchito pa webusayiti ina.",
+  "templateSavedIn": "Chitsanzo \"{title}\" chasungidwa ({where})",
+  "templateSavedInWithOneFile": "Chitsanzo \"{title}\" chasungidwa ndi fayilo 1 ({where})",
+  "templateSavedInWithFiles": "Chitsanzo \"{title}\" chasungidwa ndi mafayilo {count} ({where})",
+  "templateSavedInWithoutFiles": "Chitsanzo \"{title}\" chasungidwa ({where}), koma osati mafayilo ake: {message}",
   "uploadTooLarge": "fayilo ndi {size} MB, ndipo webusayiti iyi imalandira mafayilo mpaka {max} MB"
 }

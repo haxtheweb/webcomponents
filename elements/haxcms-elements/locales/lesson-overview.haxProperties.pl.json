@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Przegląd lekcji",
+    "description": "Blok podsumowujący z wyróżnieniami na początku lekcji."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Cele",
+        "description": "Co uczący się będą potrafili, po jednym w punkcie."
+      },
+      {
+        "property": "needs",
+        "title": "Będziesz potrzebować",
+        "description": "Materiały, konta lub przygotowania, które trzeba mieć gotowe, po jednym w punkcie."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ukryj szacowany czas",
+        "description": "Ukryj, ile trwa lekcja i co zawiera."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekcja",
+        "description": "Strona innej lekcji do opisania; puste oznacza lekcję tej strony."
+      }
+    ]
+  }
+}

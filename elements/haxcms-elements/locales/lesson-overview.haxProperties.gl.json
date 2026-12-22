@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Resumo da lección",
+    "description": "Un bloque de resumo con puntos destacados ao comezo dunha lección."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Obxectivos",
+        "description": "O que o alumnado poderá facer, un por elemento."
+      },
+      {
+        "property": "needs",
+        "title": "Necesitarás",
+        "description": "Materiais, contas ou preparativos que convén ter listos, un por elemento."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ocultar o tempo estimado",
+        "description": "Oculta canto dura a lección e que contén."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lección",
+        "description": "A páxina doutra lección que describir; baleiro é a lección desta páxina."
+      }
+    ]
+  }
+}

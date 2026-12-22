@@ -35,6 +35,8 @@
   "requiredHelp": "HAX membutuhkan plugin ini; plugin ini tidak dapat dinonaktifkan.",
   "locked": "Tetap aktif",
   "lockedHelp": "Penerapan ini menjaga plugin ini tetap aktif.",
+  "onEverywhere": "Aktif untuk semua situs",
+  "onEverywhereHelp": "HAXcms ini mengaktifkannya untuk semua situs, jadi hanya administrator sistem yang dapat menonaktifkannya.",
   "blocked": "Diblokir",
   "blockedHelp": "Penerapan ini tidak mengizinkan plugin ini.",
   "missing": "Membutuhkan {list}, yang belum terpasang",

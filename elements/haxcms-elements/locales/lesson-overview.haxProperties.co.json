@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Panoramica di a lezzione",
+    "description": "Un bloccu di riassuntu cù i punti forti in cima di una lezzione."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Ugettivi",
+        "description": "Ciò chì l'amparanti saperanu fà, unu per elementu."
+      },
+      {
+        "property": "needs",
+        "title": "Vi ci vulerà",
+        "description": "Materiali, conti o preparativi da avè pronti, unu per elementu."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Piattà a stima di u tempu",
+        "description": "Piattà quantu dura a lezzione è ciò ch'ella cuntene."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lezzione",
+        "description": "A pagina di un'altra lezzione da discrive; viotu hè a lezzione di sta pagina."
+      }
+    ]
+  }
+}

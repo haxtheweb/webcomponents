@@ -35,6 +35,8 @@
   "requiredHelp": "HAX hà bisognu di sta estensione; ùn pò esse disattivata.",
   "locked": "Tenutu attivatu",
   "lockedHelp": "Stu spiegamentu tene sta estensione attivata.",
+  "onEverywhere": "Attivatu per tutti i siti",
+  "onEverywhereHelp": "Stu HAXcms l'attiva per tutti i siti, allora solu un amministratore di sistema pò disattivallu.",
   "blocked": "Bluccatu",
   "blockedHelp": "Stu spiegamentu ùn permette micca sta estensione.",
   "missing": "Ci vole {list}, chì ùn hè micca installatu",

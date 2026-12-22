@@ -21,6 +21,8 @@
   "viewsDescription": "Gemte forespørgsler vist som blokke",
   "features": "Funktioner",
   "featuresDescription": "Slå funktioner til eller fra",
+  "plugins": "Plugins",
+  "pluginsDescription": "Slå plugins til eller fra for dette websted",
   "editor": "Editor",
   "editorDescription": "Erfaringsniveau og værktøjslinje",
   "blocks": "Blokke",

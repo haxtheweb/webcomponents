@@ -2,10 +2,11 @@
   "barChart": "Të dhëna · Grafik me shtylla",
   "lineChart": "Të dhëna · Grafik me vija",
   "pieChart": "Të dhëna · Grafik qarkor",
-  "showDataTable": "Shfaq tabelën e të dhënave",
-  "downloadData": "Shkarko të dhënat (.csv)",
-  "series": "Seria {n}",
   "barChartLabel": "grafik me shtylla",
   "lineChartLabel": "grafik me vija",
-  "pieChartLabel": "grafik rrethor"
+  "pieChartLabel": "grafik rrethor",
+  "showDataTable": "Shfaq tabelën e të dhënave",
+  "dataTable": "Tabelë të dhënash",
+  "downloadData": "Shkarko të dhënat (.csv)",
+  "series": "Seria {n}"
 }

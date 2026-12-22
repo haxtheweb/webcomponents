@@ -35,6 +35,8 @@
   "requiredHelp": "HAX hat dizze plugin nedich; hy kin net útskeakele wurde.",
   "locked": "Oan hâlden",
   "lockedHelp": "Dizze ynstallaasje hâldt dizze plugin oan.",
+  "onEverywhere": "Oan foar elke side",
+  "onEverywhereHelp": "Dizze HAXcms set it oan foar elke side, dus allinnich in systeembehearder kin it útsette.",
   "blocked": "Blokkearre",
   "blockedHelp": "Dizze ynstallaasje stiet dizze plugin net ta.",
   "missing": "Hat {list} nedich, dat net ynstallearre is",

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Harita dosyası",
+    "description": "Bir harita veri dosyasını (Google Earth'ten KMZ veya KML) gösterir: içindeki tüm yerler liste halinde, indirme bağlantısıyla. Etkileşimli harita yakında."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Harita dosyası",
+        "description": "Bir .kmz veya .kml dosyası yükleyin ya da bağlantısını verin."
+      },
+      {
+        "property": "label",
+        "title": "Harita adı",
+        "description": "Haritanın başlığı olarak gösterilir ve ekran okuyucular tarafından okunur."
+      },
+      {
+        "slot": "",
+        "title": "Açıklama",
+        "description": "Haritanın ne gösterdiği."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Dosya biçimi",
+        "description": "Dosya adından okunması için Otomatik olarak bırakın.",
+        "options": {
+          "": "Otomatik",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

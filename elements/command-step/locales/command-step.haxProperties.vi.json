@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Bước lệnh",
+    "description": "Một lệnh để chạy, kết quả bạn sẽ thấy khi nó hoạt động, và việc cần làm nếu không."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Tiêu đề",
+        "description": "Bước này làm gì, hiển thị trong phần đầu."
+      },
+      {
+        "property": "command",
+        "title": "Lệnh",
+        "description": "Lệnh cần chạy. Văn bản thuần; giữ nguyên ngắt dòng."
+      },
+      {
+        "property": "output",
+        "title": "Bạn sẽ thấy",
+        "description": "Những gì lệnh in ra khi hoạt động. Để trống để ẩn phần này."
+      },
+      {
+        "slot": "",
+        "title": "Nếu không khớp",
+        "description": "Những gì nên thử khi kết quả khác đi."
+      }
+    ]
+  }
+}

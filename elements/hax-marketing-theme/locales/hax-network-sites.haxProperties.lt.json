@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX tinklo svetainės",
+    "description": "Visos HAX tinklo svetainės kortelėse, su tinklo juostos animuotomis piktogramomis ir spalvomis"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Kurios svetainės ir kokia tvarka (id atskirti tarpais: web cloud try learn lab elements art psu); palikite tuščią, kad būtų rodomos visos"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Sapaga syn",
+    "description": "Sapagyň başynda esasy pursatlaryň gysgaça bloky."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Maksatlar",
+        "description": "Okuwçylar näme edip bilerler, her biri aýratyn."
+      },
+      {
+        "property": "needs",
+        "title": "Size gerek bolar",
+        "description": "Taýýar bolmaly materiallar, hasaplar ýa-da taýýarlyk, her biri aýratyn."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Wagt çaklamasyny gizle",
+        "description": "Sapagyň näçe dowam edýändigini we içinde näme bardygyny gizle."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Sapak",
+        "description": "Beýan edilmeli başga sapagyň sahypasy; boş bolsa, şu sahypanyň sapagy."
+      }
+    ]
+  }
+}

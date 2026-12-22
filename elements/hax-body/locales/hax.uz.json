@@ -425,6 +425,9 @@
   "layout3-1": "2: kengroq va torroq",
   "linkAddress": "Havola manzili",
   "linkPlaceholder": "Havolani joylang yoki yozing",
+  "linkNewWindow": "Yangi oynada ochish",
+  "linkOpensNewWindow": "Yangi oynada ochiladi",
+  "linkOptions": "Havola parametrlari",
   "listsOnly": "Faqat roʻyxatlar",
   "moreFormats": "Koʻproq formatlar",
   "moreTools": "Koʻproq vositalar",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Bu filtrga mos shablonlar yoʻq.",
   "includeTemplateFiles": "U foydalanadigan fayllarni qoʻshish",
   "includeTemplateFilesDescription": "U bogʻlangan rasm va hujjatlardan nusxa oladi, shunda u boshqa saytda ham ishlaydi.",
+  "templateSavedIn": "\"{title}\" shabloni saqlandi ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" shabloni 1 ta fayl bilan saqlandi ({where})",
+  "templateSavedInWithFiles": "\"{title}\" shabloni {count} ta fayl bilan saqlandi ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" shabloni saqlandi ({where}), lekin fayllari saqlanmadi: {message}",
   "uploadTooLarge": "fayl hajmi {size} MB, bu sayt esa {max} MB gacha boʻlgan fayllarni qabul qiladi"
 }

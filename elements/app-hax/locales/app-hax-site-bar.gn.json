@@ -47,6 +47,7 @@
   "downloadPreparing": "Oñembosako'ihína {siteName} oñemboguejy hag̃ua",
   "optionsFor": "Jeiporavorã {title}-pe g̃uarã",
   "copySiteTitle": "Embohasa {title}?",
+  "copySiteMessage": "Ojapo peteĩ tenda pyahu oguerekóva umi kuatiarogue, marandurenda ha ñemboheko peteĩcha, hérava \"{title} (copy)\". Pe ypykue noñemoambuéi.",
   "copySiteConfirm": "Embohasa ñanduti renda",
   "archiveSiteTitle": "Eñongatu {title}?",
   "archiveSiteMessage": "{title} osẽ nde ñanduti renda oikóvagui. Ikatu remyengovia térã remboguejy Ñongatupyre-gui oimeraẽ árape.",

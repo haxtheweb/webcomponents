@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "මෙම පිටුව උපුටා දක්වන්න",
+    "description": "මෙම පිටුව හෝ සම්පූර්ණ අඩවිය සඳහා, අඩවි තොරතුරු වලින් සෑදූ පිටපත් කළ හැකි APA, MLA, Chicago හෝ BibTeX උපුටනය"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "උපුටා දැක්විය යුතු දේ",
+        "description": "වත්මන් පිටුව හෝ සම්පූර්ණ අඩවිය උපුටා දක්වන්න",
+        "options": {
+          "page": "මෙම පිටුව",
+          "site": "සම්පූර්ණ අඩවිය"
+        }
+      },
+      {
+        "property": "format",
+        "title": "පෙරනිමි විලාසය",
+        "description": "පළමුව පෙන්වන විලාසය; අමුත්තන්ට විලාසය මාරු කළ හැක",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Цитировать эту страницу",
+    "description": "Готовая для копирования ссылка в стиле APA, MLA, Chicago или BibTeX на эту страницу или весь сайт, составленная по данным сайта"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Что цитировать",
+        "description": "Цитировать текущую страницу или весь сайт",
+        "options": {
+          "page": "Эта страница",
+          "site": "Весь сайт"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Стиль по умолчанию",
+        "description": "Стиль, который показывается первым; посетители могут его сменить",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

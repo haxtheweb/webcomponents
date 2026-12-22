@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Reprodutor de traces",
+    "description": "Reproduz um trace do mecanismo do HAXcms: os hooks disparados e os plugins que os executaram, cada escopo de armazenamento, o bloqueio do site e a resposta. Compara dois traces evento por evento."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Arquivo de trace",
+        "description": "Uma exportação NDJSON da visualização Traces do plugin de log, ou um único trace em JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transação",
+        "description": "O id do trace a mostrar primeiro; se vazio, a primeira transação do arquivo"
+      },
+      {
+        "property": "compareId",
+        "title": "Comparar com",
+        "description": "O id do trace para comparar na visualização Comparar"
+      },
+      {
+        "property": "view",
+        "title": "Visualização",
+        "description": "Vazio mostra a linha do tempo, ou a lista para quem prefere menos movimento",
+        "options": {
+          "": "Linha do tempo (lista com movimento reduzido)",
+          "timeline": "Linha do tempo",
+          "list": "Lista",
+          "compare": "Comparar"
+        }
+      }
+    ]
+  }
+}

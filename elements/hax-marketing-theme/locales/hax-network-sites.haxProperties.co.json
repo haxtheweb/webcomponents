@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Siti di a reta HAX",
+    "description": "Ogni situ di a reta HAX cum'è una carta, cù l'icone animate è i culori di a barra di reta"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Chì siti, in ordine (id separati da spazii: web cloud try learn lab elements art psu); lasciate viotu per tutti"
+      }
+    ]
+  }
+}

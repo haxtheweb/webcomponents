@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Сомонаҳои шабакаи HAX",
+    "description": "Ҳар сомона дар шабакаи HAX ҳамчун корт, бо нишонаҳои мутаҳаррик ва рангҳои навори шабака"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Кадом сомонаҳо, бо тартиб (id-ҳо бо фосила ҷудо: web cloud try learn lab elements art psu); барои ҳама холӣ гузоред"
+      }
+    ]
+  }
+}

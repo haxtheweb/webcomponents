@@ -425,6 +425,9 @@
   "layout3-1": "2: breiter und schmaler",
   "linkAddress": "Linkadresse",
   "linkPlaceholder": "Link einfügen oder eingeben",
+  "linkNewWindow": "In neuem Fenster öffnen",
+  "linkOpensNewWindow": "Öffnet in neuem Fenster",
+  "linkOptions": "Link-Optionen",
   "listsOnly": "Nur Listen",
   "moreFormats": "Weitere Formate",
   "moreTools": "Weitere Werkzeuge",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Keine Vorlagen entsprechen diesem Filter.",
   "includeTemplateFiles": "Verwendete Dateien einschließen",
   "includeTemplateFilesDescription": "Kopiert die verlinkten Bilder und Dokumente, damit es auch auf einer anderen Website funktioniert.",
+  "templateSavedIn": "Vorlage „{title}“ gespeichert ({where})",
+  "templateSavedInWithOneFile": "Vorlage „{title}“ mit 1 Datei gespeichert ({where})",
+  "templateSavedInWithFiles": "Vorlage „{title}“ mit {count} Dateien gespeichert ({where})",
+  "templateSavedInWithoutFiles": "Vorlage „{title}“ gespeichert ({where}), aber nicht ihre Dateien: {message}",
   "uploadTooLarge": "die Datei ist {size} MB groß, und diese Website nimmt Dateien bis {max} MB an"
 }

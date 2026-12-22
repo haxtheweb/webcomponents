@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Faila palapala ʻāina",
+    "description": "Hōʻike i kahi faila ʻikepili palapala ʻāina (KMZ a KML paha mai Google Earth): nā wahi a pau i loko ma ke ʻano he papa inoa, me kahi loulou hoʻoili. E hiki mai ana ka palapala ʻāina pāhana."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Faila palapala ʻāina",
+        "description": "Hoʻouka a loulou paha i kahi faila .kmz a .kml paha."
+      },
+      {
+        "property": "label",
+        "title": "Inoa palapala ʻāina",
+        "description": "Hōʻike ʻia ma ke ʻano he poʻo o ka palapala ʻāina a heluhelu ʻia e nā mea heluhelu pale kaʻaʻike."
+      },
+      {
+        "slot": "",
+        "title": "Wehewehe",
+        "description": "Ka mea a ka palapala ʻāina e hōʻike ai."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "ʻAno faila",
+        "description": "Waiho ma ʻAkomi e heluhelu ʻia mai ka inoa faila.",
+        "options": {
+          "": "ʻAkomi",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

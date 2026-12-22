@@ -21,6 +21,8 @@
   "viewsDescription": "Consultes desades mostrades com a blocs",
   "features": "Funcions",
   "featuresDescription": "Activa o desactiva funcions",
+  "plugins": "Connectors",
+  "pluginsDescription": "Activa o desactiva connectors per a aquest lloc",
   "editor": "Editor",
   "editorDescription": "Nivell d'experiència i barra d'eines",
   "blocks": "Blocs",

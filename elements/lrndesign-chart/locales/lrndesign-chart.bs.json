@@ -2,10 +2,11 @@
   "barChart": "Podaci · Stupčasti grafikon",
   "lineChart": "Podaci · Linijski grafikon",
   "pieChart": "Podaci · Kružni grafikon",
-  "showDataTable": "Prikaži tabelu podataka",
-  "downloadData": "Preuzmi podatke (.csv)",
-  "series": "Serija {n}",
   "barChartLabel": "stupčasti grafikon",
   "lineChartLabel": "linijski grafikon",
-  "pieChartLabel": "kružni grafikon"
+  "pieChartLabel": "kružni grafikon",
+  "showDataTable": "Prikaži tabelu podataka",
+  "dataTable": "Tabela podataka",
+  "downloadData": "Preuzmi podatke (.csv)",
+  "series": "Serija {n}"
 }

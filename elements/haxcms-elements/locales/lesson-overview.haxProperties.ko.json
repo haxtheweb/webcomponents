@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "수업 개요",
+    "description": "수업 맨 위에 있는 하이라이트 요약 블록입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "학습 목표",
+        "description": "학습자가 할 수 있게 될 일로, 항목마다 하나씩 씁니다."
+      },
+      {
+        "property": "needs",
+        "title": "준비물",
+        "description": "준비해 둘 자료, 계정, 설정으로, 항목마다 하나씩 씁니다."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "예상 시간 숨기기",
+        "description": "수업에 걸리는 시간과 담긴 내용을 숨깁니다."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "레슨",
+        "description": "설명할 다른 수업의 페이지입니다. 비워 두면 이 페이지의 수업입니다."
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Siden yn it HAX-netwurk",
+    "description": "Elke side yn it HAX-netwurk as in kaart, mei de animearre ikoanen en kleuren fan de netwurkbalke"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Hokker siden, op folchoarder (id's skaat troch spaasjes: web cloud try learn lab elements art psu); lit leech foar allegear"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Hōʻiliʻili akamai",
+    "description": "Hōʻiliʻili i hana ʻia mai ka ʻikepili manifest o ke kahua."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Makua",
+        "description": "Kaupalena i nā hopena i nā mea me kēia ʻaoʻao makua."
+      },
+      {
+        "property": "tags",
+        "title": "Nā Lepili",
+        "description": "Kānana ma nā lepili (hoʻokaʻawale ʻia e nā koma)."
+      },
+      {
+        "property": "pageType",
+        "title": "ʻAno ʻaoʻao",
+        "description": "Kānana ma ke ʻano ʻaoʻao."
+      },
+      {
+        "property": "published",
+        "title": "Kūlana paʻi",
+        "description": "Kānana ma ke kūlana hoʻolaha."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Kūlana hūnā ʻia ma nā papa kuhikuhi",
+        "description": "Kānana ma ke kūlana hūnā ʻia ma nā papa kuhikuhi."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Nā mea pili",
+        "description": "Kānana ma nā mea pili."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Hoʻonohonoho ma",
+        "options": {
+          "title": "Poʻo inoa",
+          "metadata.updated": "Lā hōʻano hou",
+          "metadata.created": "Lā hana",
+          "order": "Kaʻina"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Palena",
+        "description": "Kaupalena i ka helu o nā hopena."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Hoʻokaʻawale i ka hōʻiliʻili akamai",
+        "description": "Hoʻololi i Papa hōʻiliʻili no ka hoʻoponopono pololei; pau ka hōʻano hou ʻakomi ʻana o nā mea mai nā ʻaoʻao kumu."
+      }
+    ]
+  }
+}

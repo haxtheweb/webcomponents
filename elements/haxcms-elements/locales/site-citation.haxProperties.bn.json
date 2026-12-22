@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "এই পৃষ্ঠা উদ্ধৃত করুন",
+    "description": "এই পৃষ্ঠা বা পুরো সাইটের জন্য, সাইটের তথ্য থেকে তৈরি অনুলিপিযোগ্য APA, MLA, Chicago বা BibTeX উদ্ধৃতি"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "কী উদ্ধৃত করবেন",
+        "description": "বর্তমান পৃষ্ঠা বা পুরো সাইট উদ্ধৃত করুন",
+        "options": {
+          "page": "এই পেজ",
+          "site": "পুরো সাইট"
+        }
+      },
+      {
+        "property": "format",
+        "title": "ডিফল্ট শৈলী",
+        "description": "প্রথমে দেখানো শৈলী; দর্শকেরা শৈলী বদলাতে পারেন",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

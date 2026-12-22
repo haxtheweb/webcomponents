@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Các trang trong mạng lưới HAX",
+    "description": "Mọi trang web trong mạng lưới HAX dưới dạng thẻ, với biểu tượng động và màu sắc của thanh mạng lưới"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Những trang web nào, theo thứ tự (id cách nhau bằng dấu cách: web cloud try learn lab elements art psu); để trống để hiện tất cả"
+      }
+    ]
+  }
+}

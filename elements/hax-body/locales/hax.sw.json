@@ -425,6 +425,9 @@
   "layout3-1": "2: pana zaidi & nyembamba zaidi",
   "linkAddress": "Anwani ya kiungo",
   "linkPlaceholder": "Bandika au andika kiungo",
+  "linkNewWindow": "Fungua kwenye dirisha jipya",
+  "linkOpensNewWindow": "Hufunguka kwenye dirisha jipya",
+  "linkOptions": "Chaguo za kiungo",
   "listsOnly": "Orodha pekee",
   "moreFormats": "Miundo zaidi",
   "moreTools": "Zana zaidi",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Hakuna kiolezo kinacholingana na kichujio hicho.",
   "includeTemplateFiles": "Jumuisha faili kinazotumia",
   "includeTemplateFilesDescription": "Inanakili picha na nyaraka kinazounganisha, ili kifanye kazi kwenye tovuti nyingine pia.",
+  "templateSavedIn": "Kiolezo \"{title}\" kimehifadhiwa ({where})",
+  "templateSavedInWithOneFile": "Kiolezo \"{title}\" kimehifadhiwa na faili 1 ({where})",
+  "templateSavedInWithFiles": "Kiolezo \"{title}\" kimehifadhiwa na faili {count} ({where})",
+  "templateSavedInWithoutFiles": "Kiolezo \"{title}\" kimehifadhiwa ({where}), lakini si faili zake: {message}",
   "uploadTooLarge": "faili ni {size} MB, na tovuti hii inapokea faili hadi {max} MB"
 }

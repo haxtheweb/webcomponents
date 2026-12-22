@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "स्मार्ट संग्रह",
+    "description": "साइटच्या मॅनिफेस्ट डेटामधून तयार केलेला संग्रह."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "मूळ",
+        "description": "हे मूळ पृष्ठ असलेल्या घटकांपुरते परिणाम मर्यादित करा."
+      },
+      {
+        "property": "tags",
+        "title": "टॅग",
+        "description": "टॅगनुसार गाळा (स्वल्पविरामाने वेगळे)."
+      },
+      {
+        "property": "pageType",
+        "title": "पान प्रकार",
+        "description": "पृष्ठ प्रकारानुसार गाळा."
+      },
+      {
+        "property": "published",
+        "title": "प्रकाशन स्थिती",
+        "description": "प्रकाशन स्थितीनुसार गाळा."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "मेनूमध्ये लपवलेली स्थिती",
+        "description": "मेनूमध्ये लपवलेल्या स्थितीनुसार गाळा."
+      },
+      {
+        "property": "relatedItems",
+        "title": "संबंधित घटक",
+        "description": "संबंधित घटकांनुसार गाळा."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "यानुसार क्रमवारी लावा",
+        "options": {
+          "title": "शीर्षक",
+          "metadata.updated": "अद्यतन दिनांक",
+          "metadata.created": "निर्मिती दिनांक",
+          "order": "क्रम"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "मर्यादा",
+        "description": "परिणामांची संख्या मर्यादित करा."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "स्मार्ट संग्रह वेगळा करा",
+        "description": "थेट संपादनासाठी संग्रह यादीत रूपांतरित करा; घटक स्रोत पृष्ठांवरून आपोआप अद्यतनित होणे थांबतील."
+      }
+    ]
+  }
+}

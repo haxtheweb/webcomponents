@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "命令步骤",
+    "description": "要运行个命令、成功辰光应该看到啥，还有弗成功哪能办。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "标题",
+        "description": "搿个步骤做啥，显示拉标题栏里。"
+      },
+      {
+        "property": "command",
+        "title": "命令",
+        "description": "要运行个命令。纯文本；换行会得保留。"
+      },
+      {
+        "property": "output",
+        "title": "侬应该看到",
+        "description": "命令成功辰光输出个内容。空牢就好拿搿部分囥脱。"
+      },
+      {
+        "slot": "",
+        "title": "要是对勿上",
+        "description": "输出弗一样辰光好试试看个办法。"
+      }
+    ]
+  }
+}

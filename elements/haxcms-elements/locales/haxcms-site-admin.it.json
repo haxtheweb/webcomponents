@@ -21,6 +21,8 @@
   "viewsDescription": "Query salvate mostrate come blocchi",
   "features": "Funzionalità",
   "featuresDescription": "Attiva o disattiva le funzionalità",
+  "plugins": "Plugin",
+  "pluginsDescription": "Attiva o disattiva i plugin per questo sito",
   "editor": "Editor",
   "editorDescription": "Livello di esperienza e barra degli strumenti",
   "blocks": "Blocchi",

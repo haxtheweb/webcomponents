@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Oma oppiminen",
+    "description": "Kooste siitä, mitä kävijä on tehnyt tällä sivulla, osiossa tai sivustolla."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Laajuus",
+        "description": "Mitkä sivut se kattaa suhteessa tähän sivuun",
+        "options": {
+          "page": "Tämä sivu",
+          "parent": "Yläsivu ja sen alasivut",
+          "branch": "Tämä haara (yläsivu ja kaikki sen alla)",
+          "children": "Kaikki tämän sivun alasivut",
+          "site": "Koko sivusto"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Aloitusnäkymä",
+        "description": "Miten kaavio ryhmittelee toiminnan aluksi",
+        "options": {
+          "concepts": "Käsitteet",
+          "tags": "Tunnisteet",
+          "sections": "Osiot",
+          "activity": "Tehtävä",
+          "element": "Elementti",
+          "map": "Kartta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Tavoite",
+        "description": "Tavoiterengas tutkakaaviossa prosentteina (0 piilottaa sen)"
+      },
+      {
+        "property": "tiles",
+        "title": "Yhteenvetoruudut"
+      },
+      {
+        "property": "chart",
+        "title": "Kaavio"
+      },
+      {
+        "property": "pages",
+        "title": "Sivut"
+      },
+      {
+        "property": "recent",
+        "title": "Viimeaikainen toiminta"
+      },
+      {
+        "property": "preferences",
+        "title": "Asetukset"
+      }
+    ]
+  }
+}

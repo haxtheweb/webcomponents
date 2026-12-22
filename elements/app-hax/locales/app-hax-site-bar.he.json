@@ -47,6 +47,7 @@
   "downloadPreparing": "מכין את {siteName} להורדה",
   "optionsFor": "אפשרויות עבור {title}",
   "copySiteTitle": "להעתיק את {title}?",
+  "copySiteMessage": "יוצר אתר חדש עם אותם דפים, קבצים והגדרות, בשם \"{title} (copy)\". המקור לא משתנה.",
   "copySiteConfirm": "העתקת האתר",
   "archiveSiteTitle": "להעביר את {title} לארכיון?",
   "archiveSiteMessage": "{title} יוסר מהאתרים הפעילים שלך. אפשר לשחזר או להוריד אותו מ„ארכיון” בכל עת.",

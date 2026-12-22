@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Sekimo leistuvas",
+    "description": "Atkuria HAXcms variklio seką: suveikusius kabliukus ir juos vykdžiusius papildinius, kiekvieną saugyklos sritį, svetainės užraktą ir atsakymą. Lygina dvi sekas įvykis po įvykio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Sekos failas",
+        "description": "NDJSON eksportas iš žurnalo papildinio rodinio Traces arba viena seka JSON formatu"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakcija",
+        "description": "Pirmiausia rodomos sekos id; jei tuščia, pirmoji failo transakcija"
+      },
+      {
+        "property": "compareId",
+        "title": "Palyginti su",
+        "description": "Sekos, su kuria lyginama rodinyje „Palyginti“, id"
+      },
+      {
+        "property": "view",
+        "title": "Rodinys",
+        "description": "Tuščia rodo laiko juostą arba sąrašą skaitytojams, kurie renkasi mažiau judesio",
+        "options": {
+          "": "Laiko juosta (sąrašas, kai judesio mažiau)",
+          "timeline": "Laiko juosta",
+          "list": "Sąrašas",
+          "compare": "Palyginti"
+        }
+      }
+    ]
+  }
+}

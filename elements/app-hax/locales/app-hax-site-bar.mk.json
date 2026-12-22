@@ -47,6 +47,7 @@
   "downloadPreparing": "Се подготвува {siteName} за преземање",
   "optionsFor": "Опции за {title}",
   "copySiteTitle": "Да се копира {title}?",
+  "copySiteMessage": "Прави нов сајт со истите страници, датотеки и поставки, наречен „{title} (copy)“. Оригиналот не се менува.",
   "copySiteConfirm": "Копирај сајт",
   "archiveSiteTitle": "Да се архивира {title}?",
   "archiveSiteMessage": "{title} излегува од вашите активни сајтови. Можете да го вратите или преземете од Архивирани во секое време.",

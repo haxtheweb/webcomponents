@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "د لوست مهم ټکی",
+    "description": "د لوست په کتنه کې یو مهم ټکی."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "آیکن",
+        "description": "هغه آیکن چې د مفهوم استازیتوب کوي."
+      },
+      {
+        "slot": "title",
+        "title": "سرلیک",
+        "description": "اصلي مفهوم په یوه کتنه کې."
+      },
+      {
+        "slot": "",
+        "title": "فرعي سرلیک",
+        "description": "اضافي جزییات."
+      },
+      {
+        "property": "smart",
+        "title": "هوښیار معلومات",
+        "description": "د جزئیاتو د متحرک ډکولو لپاره د سیسټم شرایط وکاروئ.",
+        "options": {
+          "": "- هېڅ -",
+          "audio": "د غږونو شمېر",
+          "images": "انځورونه",
+          "objectives": "د زده کړې موخې",
+          "pages": "د پاڼو شمېر",
+          "playlists": "د غږولو لېستونو شمېر",
+          "readTime": "د لوستلو اټکلي وخت",
+          "selfChecks": "متقابل فعالیتونه",
+          "video": "د ویډیوګانو شمېر",
+          "videoLength": "د ویډیو اوږدوالی",
+          "dataTables": "د معلوماتو جدولونه"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "د ټینګار رنګ",
+        "description": "د آیکن تاکیدي رنګ."
+      },
+      {
+        "property": "disabled",
+        "title": "غیر فعال",
+        "description": "دا مهم ټکی غیر فعال کړئ."
+      }
+    ]
+  }
+}

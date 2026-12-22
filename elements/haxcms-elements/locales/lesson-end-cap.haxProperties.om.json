@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Xumura barnootaa",
+    "description": "Barnoota xumura: maal akka baratame, qabxiilee ijoo, sakatta'aa fi itti aansee eessa akka deemamu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Qabxiilee ijoo",
+        "description": "Maal yaadachuu akka qaban, tokko tokkoon."
+      },
+      {
+        "slot": "",
+        "title": "Sakatta'a",
+        "description": "Waan irratti yaadan, yeroo baay'ee gaaffii of-madaaluu."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Barreeffama tarkaanfii itti aanuu",
+        "description": "Yoo duwwaa ta'e mata duree barnoota itti aanuu fayyadama."
+      },
+      {
+        "property": "nextLink",
+        "title": "Geessituu tarkaanfii itti aanuu",
+        "description": "Yoo duwwaa ta'e gara barnoota itti aanuu deema."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Barnoota",
+        "description": "Fuula barnoota biraa xumuramu; duwwaan barnoota fuula kanaati."
+      }
+    ]
+  }
+}

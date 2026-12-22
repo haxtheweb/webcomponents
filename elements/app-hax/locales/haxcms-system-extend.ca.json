@@ -35,6 +35,8 @@
   "requiredHelp": "HAX necessita aquest connector; no es pot desactivar.",
   "locked": "Mantingut activat",
   "lockedHelp": "Aquest desplegament manté aquest connector activat.",
+  "onEverywhere": "Activat a tots els llocs",
+  "onEverywhereHelp": "Aquest HAXcms l'activa a tots els llocs, així que només un administrador del sistema el pot desactivar.",
   "blocked": "Bloquejat",
   "blockedHelp": "Aquest desplegament no permet aquest connector.",
   "missing": "Necessita {list}, que no està instal·lat",

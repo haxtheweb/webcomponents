@@ -47,6 +47,7 @@
   "downloadPreparing": "Nyiyapaké {siteName} kanggo diundhuh",
   "optionsFor": "Pilihan kanggo {title}",
   "copySiteTitle": "Salin {title}?",
+  "copySiteMessage": "Nggawe situs anyar kanthi kaca, file lan setelan sing padha, jenenge \"{title} (copy)\". Sing asli ora owah.",
   "copySiteConfirm": "Salin situs",
   "archiveSiteTitle": "Arsipaké {title}?",
   "archiveSiteMessage": "{title} metu saka situs aktif sampéyan. Sampéyan bisa mbalèkaké utawa ngundhuh saka Arsip kapan waé.",

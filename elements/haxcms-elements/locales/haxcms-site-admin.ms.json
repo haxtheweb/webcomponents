@@ -21,6 +21,8 @@
   "viewsDescription": "Pertanyaan tersimpan yang dipaparkan sebagai blok",
   "features": "Ciri",
   "featuresDescription": "Hidupkan atau matikan keupayaan",
+  "plugins": "Pemalam",
+  "pluginsDescription": "Hidupkan atau matikan pemalam untuk laman ini",
   "editor": "Editor",
   "editorDescription": "Tahap pengalaman dan bar alat",
   "blocks": "Blok",

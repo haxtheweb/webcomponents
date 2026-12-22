@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Goggles ng hinaharap",
+    "description": "Lumulutang ang Future Traveler na umiilaw ang goggles; i-click siya para maglakbay sa ibang panahon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Linya sa ilalim niya"
+      },
+      {
+        "property": "hint",
+        "title": "Paano magpalit ng panahon"
+      },
+      {
+        "property": "era",
+        "title": "Panahong pinagsisimulan niya",
+        "options": {
+          "now": "Ngayon",
+          "steam": "1880s, panahon ng singaw",
+          "nouveau": "1900s, makabagong kababalaghan",
+          "deco": "1920s, maingay na dekada",
+          "wartime": "1940s, poster ng home front",
+          "tomorrow": "1960s, mundo ng bukas",
+          "rainbow": "1970s, bahaghari",
+          "stripes": "1980s, pangkorporasyon",
+          "neon": "1980s, cyberpunk",
+          "handheld": "Handheld, apat na berde",
+          "web": "1990s, sinaunang web",
+          "polygon": "64-bit na mga polygon",
+          "flash": "2000s, cartoon sa web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Itago ang hanay ng mga panahon"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Label ng button para sa mga screen reader"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Label para sa hanay ng mga panahon"
+      }
+    ]
+  }
+}

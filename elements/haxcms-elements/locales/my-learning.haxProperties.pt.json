@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Meu aprendizado",
+    "description": "Painel do que o visitante fez nesta página, seção ou site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Escopo",
+        "description": "Quais páginas ele abrange, em relação a esta página",
+        "options": {
+          "page": "Esta página",
+          "parent": "Página pai e suas subpáginas",
+          "branch": "Este ramo (a página pai e tudo abaixo dela)",
+          "children": "Todas as subpáginas desta página",
+          "site": "Site inteiro"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Visualização inicial",
+        "description": "Como o gráfico agrupa a atividade primeiro",
+        "options": {
+          "concepts": "Conceitos",
+          "tags": "Etiquetas",
+          "sections": "Seções",
+          "activity": "Atividade",
+          "element": "Elemento",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Objetivo",
+        "description": "Anel de meta no radar, em porcentagem (0 oculta)"
+      },
+      {
+        "property": "tiles",
+        "title": "Blocos de resumo"
+      },
+      {
+        "property": "chart",
+        "title": "Gráfico"
+      },
+      {
+        "property": "pages",
+        "title": "Páginas"
+      },
+      {
+        "property": "recent",
+        "title": "Atividade recente"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferências"
+      }
+    ]
+  }
+}

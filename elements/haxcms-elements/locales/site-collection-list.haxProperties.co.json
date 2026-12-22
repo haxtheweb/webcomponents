@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Cullezzione intelligente",
+    "description": "Cullezzione creata da i dati di u manifestu di u situ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Parente",
+        "description": "Limità i risultati à l'elementi cù sta pagina superiore."
+      },
+      {
+        "property": "tags",
+        "title": "Etichette",
+        "description": "Filtrà per etichette (separate da virgule)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tipu di pagina",
+        "description": "Filtrà per tipu di pagina."
+      },
+      {
+        "property": "published",
+        "title": "Statu di publicazione",
+        "description": "Filtrà per statu di publicazione."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Statu piattatu in i listini",
+        "description": "Filtrà per statu piattatu in i listini."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Elementi leati",
+        "description": "Filtrà per elementi leati."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Classificà per",
+        "options": {
+          "title": "Titulu",
+          "metadata.updated": "Data di mudificazione",
+          "metadata.created": "Data di creazione",
+          "order": "Ordine"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limita",
+        "description": "Limità u numeru di risultati."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Staccà a cullezzione intelligente",
+        "description": "Cunverte in una lista di cullezzione per mudificalla direttamente; l'elementi ùn si mettenu più à ghjornu da e pagine surghjente."
+      }
+    ]
+  }
+}

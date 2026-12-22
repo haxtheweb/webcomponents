@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Comhad léarscáile",
+    "description": "Taispeánann sé comhad sonraí léarscáile (KMZ nó KML ó Google Earth): gach áit ann mar liosta, le nasc íoslódála. Tá an léarscáil idirghníomhach ag teacht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Comhad léarscáile",
+        "description": "Uaslódáil comhad .kmz nó .kml nó cuir nasc leis."
+      },
+      {
+        "property": "label",
+        "title": "Ainm na léarscáile",
+        "description": "Léirithe mar cheannteideal na léarscáile agus léite ag léitheoirí scáileáin."
+      },
+      {
+        "slot": "",
+        "title": "Cur síos",
+        "description": "Cad a thaispeánann an léarscáil."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Formáid comhaid",
+        "description": "Fág ar Uathoibríoch é chun í a léamh ó ainm an chomhaid.",
+        "options": {
+          "": "Uathoibríoch",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

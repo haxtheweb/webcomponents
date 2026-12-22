@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tijdlijnspeler",
+    "description": "Gebeurtenissen in de tijd, op drie manieren: versleepbare banden met een overzicht, één dia per gebeurtenis of een gewone lijst. De gebeurtenissen zijn een lijst die je zelf schrijft, elk met een datum en een kop."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Getoond in de kop van de tijdlijn."
+      },
+      {
+        "property": "view",
+        "title": "Weergave",
+        "description": "Hoe de tijdlijn opent: banden die je versleept, één dia per gebeurtenis of de gewone lijst.",
+        "options": {
+          "bands": "Banden",
+          "slides": "Dia's",
+          "list": "Lijst"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Events",
+        "description": "Een lijst met één item per gebeurtenis. Begin elk item met een datum in een time-element, dan een kop, dan tekst of een afbeelding."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Kop verbergen",
+        "description": "Laat het kader en de kop weg, voor een tijdlijn in een ander blok."
+      }
+    ]
+  }
+}

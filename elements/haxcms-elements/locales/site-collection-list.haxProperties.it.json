@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Raccolta intelligente",
+    "description": "Raccolta creata dai dati del manifest del sito."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Padre",
+        "description": "Limita i risultati agli elementi con questa pagina superiore."
+      },
+      {
+        "property": "tags",
+        "title": "Tag",
+        "description": "Filtra per tag (separati da virgole)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tipo di pagina",
+        "description": "Filtra per tipo di pagina."
+      },
+      {
+        "property": "published",
+        "title": "Stato di pubblicazione",
+        "description": "Filtra per stato di pubblicazione."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Stato nascosto nei menu",
+        "description": "Filtra per stato nascosto nei menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Elementi correlati",
+        "description": "Filtra per elementi correlati."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ordina per",
+        "options": {
+          "title": "Titolo",
+          "metadata.updated": "Data di aggiornamento",
+          "metadata.created": "Data di creazione",
+          "order": "Ordine"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limite",
+        "description": "Limita il numero di risultati."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Scollega la raccolta intelligente",
+        "description": "Converti in un elenco raccolta per modificarlo direttamente; gli elementi non si aggiornano più dalle pagine di origine."
+      }
+    ]
+  }
+}

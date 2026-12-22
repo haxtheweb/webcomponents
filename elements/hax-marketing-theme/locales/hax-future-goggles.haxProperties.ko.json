@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "미래 고글",
+    "description": "Future Traveler가 빛나는 고글을 쓰고 떠 있습니다. 클릭하면 다른 시대로 여행합니다"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "그 아래 줄"
+      },
+      {
+        "property": "hint",
+        "title": "시대를 바꾸는 방법"
+      },
+      {
+        "property": "era",
+        "title": "시작하는 시대",
+        "options": {
+          "now": "오늘",
+          "steam": "1880년대 증기 시대",
+          "nouveau": "1900년대 현대의 경이",
+          "deco": "1920년대 광란의 20년대",
+          "wartime": "1940년대 후방 포스터",
+          "tomorrow": "1960년대 내일의 세계",
+          "rainbow": "1970년대 무지개",
+          "stripes": "1980년대 기업 스타일",
+          "neon": "1980년대 사이버펑크",
+          "handheld": "휴대용 기기, 네 가지 녹색",
+          "web": "1990년대 초기 웹",
+          "polygon": "64비트 폴리곤",
+          "flash": "2000년대 웹 만화",
+          "terminal": "터미널"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "시대 줄 숨기기"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "화면 낭독기용 버튼 레이블"
+      },
+      {
+        "property": "erasLabel",
+        "title": "시대 줄의 레이블"
+      }
+    ]
+  }
+}

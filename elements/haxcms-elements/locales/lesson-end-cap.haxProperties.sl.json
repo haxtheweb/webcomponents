@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Zaključek lekcije",
+    "description": "Zaključi lekcijo: kaj je bilo obravnavano, ključne točke, preverjanje in kam naprej."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Ključne točke",
+        "description": "Kaj si je treba zapomniti, po eno."
+      },
+      {
+        "slot": "",
+        "title": "Preverjanje",
+        "description": "Nekaj za razmislek, običajno vprašanje za samorefleksijo."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Besedilo naslednjega koraka",
+        "description": "Prazno uporabi naslov naslednje lekcije."
+      },
+      {
+        "property": "nextLink",
+        "title": "Povezava naslednjega koraka",
+        "description": "Prazno vodi na naslednjo lekcijo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekcija",
+        "description": "Stran druge lekcije za zaključek; prazno pomeni lekcijo te strani."
+      }
+    ]
+  }
+}

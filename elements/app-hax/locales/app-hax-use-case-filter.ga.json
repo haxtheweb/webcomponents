@@ -152,6 +152,7 @@
   "importKindQuiz": "Tráthrialacha",
   "importKindLink": "Naisc",
   "importKindFiles": "Comhaid",
+  "noKitsMatchSearch": "Níl aon Kit ag teacht le \"{term}\".",
   "clearSearch": "Glan an cuardach",
   "showAllKits": "Taispeáin gach Kit",
   "archivedSitesHeading": "Suíomhanna cartlannaithe",

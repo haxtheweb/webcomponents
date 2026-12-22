@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Predvajalnik sledi",
+    "description": "Predvaja sled pogona HAXcms: sprožene kljuke in vtičnike, ki so jih izvedli, vsako območje shrambe, zaklep spletišča in odgovor. Primerja dve sledi dogodek za dogodkom."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Datoteka sledi",
+        "description": "Izvoz NDJSON iz pogleda Traces vtičnika za dnevnik ali ena sled kot JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakcija",
+        "description": "ID sledi, ki se prikaže prva; če je prazno, prva transakcija v datoteki"
+      },
+      {
+        "property": "compareId",
+        "title": "Primerjaj z",
+        "description": "ID sledi za primerjavo v pogledu Primerjaj"
+      },
+      {
+        "property": "view",
+        "title": "Pogled",
+        "description": "Prazno prikaže časovnico ali seznam za bralce, ki imajo raje manj gibanja",
+        "options": {
+          "": "Časovnica (seznam pri zmanjšanem gibanju)",
+          "timeline": "Časovnica",
+          "list": "Seznam",
+          "compare": "Primerjaj"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "د HAX شبکې سایټونه",
+    "description": "د HAX په شبکه کې هره وېبپاڼه د کارت په بڼه، د شبکې د پټې له خپلو خوځنده انځورګیو او رنګونو سره"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "کومې وېبپاڼې، په ترتیب سره (پېژندونه په تشو ځایونو جلا: web cloud try learn lab elements art psu)؛ د ټولو لپاره تش پرېږدئ"
+      }
+    ]
+  }
+}

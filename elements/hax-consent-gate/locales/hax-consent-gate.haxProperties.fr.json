@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Demande de consentement",
+    "description": "Demande l'accord du visiteur avant de contacter un service tiers. Affiché par HAXcms et par les éléments intégrés, non placé par les auteurs."
+  }
+}

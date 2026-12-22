@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Kiko nui o ka haʻawina",
+    "description": "Hoʻokahi kiko nui i loko o ka ʻike laulā haʻawina."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Hōʻailona",
+        "description": "Hōʻailona e hōʻike ana i ka manaʻo."
+      },
+      {
+        "slot": "title",
+        "title": "Poʻo inoa",
+        "description": "Ka manaʻo nui ma ka nānā pōkole."
+      },
+      {
+        "slot": "",
+        "title": "Poʻo inoa lua",
+        "description": "Kikoʻī hou."
+      },
+      {
+        "property": "smart",
+        "title": "ʻIkepili akamai",
+        "description": "Hoʻohana i ka pōʻaiapili ʻōnaehana e hoʻopiha i nā kikoʻī.",
+        "options": {
+          "": "- ʻaʻohe -",
+          "audio": "Helu leo",
+          "images": "Nā kiʻi",
+          "objectives": "Nā pahuhopu aʻo",
+          "pages": "Helu ʻaoʻao",
+          "playlists": "Helu papa hoʻokani",
+          "readTime": "Manawa heluhelu i koho ʻia",
+          "selfChecks": "Nā hana pāhana",
+          "video": "Helu wikiō",
+          "videoLength": "Lōʻihi wikiō",
+          "dataTables": "Nā papakū ʻike"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Waihoʻoluʻu koʻikoʻi",
+        "description": "Waihoʻoluʻu kiko no ka hōʻailona."
+      },
+      {
+        "property": "disabled",
+        "title": "Hoʻopio ʻia",
+        "description": "Hoʻopio i kēia kiko nui."
+      }
+    ]
+  }
+}

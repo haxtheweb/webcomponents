@@ -152,6 +152,7 @@
   "importKindQuiz": "کوئز",
   "importKindLink": "لنکس",
   "importKindFiles": "فائلیں",
+  "noKitsMatchSearch": "\"{term}\" سے کوئی Kit نہیں ملتی۔",
   "clearSearch": "تلاش صاف کریں",
   "showAllKits": "تمام کٹس دکھائیں",
   "archivedSitesHeading": "محفوظ شدہ سائٹس",

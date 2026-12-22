@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Langkah perintah",
+    "description": "Perintah yang dijalankan, apa yang seharusnya terlihat saat berhasil, dan apa yang dilakukan jika tidak."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Judul",
+        "description": "Apa yang dilakukan langkah ini, ditampilkan di headernya."
+      },
+      {
+        "property": "command",
+        "title": "Perintah",
+        "description": "Perintah yang dijalankan. Teks biasa; pemisah baris dipertahankan."
+      },
+      {
+        "property": "output",
+        "title": "Anda seharusnya melihat",
+        "description": "Apa yang ditampilkan perintah saat berhasil. Kosongkan untuk menyembunyikan bagian ini."
+      },
+      {
+        "slot": "",
+        "title": "Jika tidak cocok",
+        "description": "Apa yang dicoba saat hasilnya berbeda."
+      }
+    ]
+  }
+}

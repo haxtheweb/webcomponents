@@ -425,6 +425,9 @@
   "layout3-1": "2: breër en smaller",
   "linkAddress": "Skakeladres",
   "linkPlaceholder": "Plak of tik 'n skakel",
+  "linkNewWindow": "Maak oop in nuwe venster",
+  "linkOpensNewWindow": "Maak oop in nuwe venster",
+  "linkOptions": "Skakelopsies",
   "listsOnly": "Slegs lyste",
   "moreFormats": "Meer formate",
   "moreTools": "Meer gereedskap",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Geen sjablone pas by daardie filter nie.",
   "includeTemplateFiles": "Sluit die lêers in wat dit gebruik",
   "includeTemplateFilesDescription": "Kopieer die beelde en dokumente waarna dit skakel, sodat dit ook op 'n ander werf werk.",
+  "templateSavedIn": "Sjabloon \"{title}\" gestoor ({where})",
+  "templateSavedInWithOneFile": "Sjabloon \"{title}\" gestoor met 1 lêer ({where})",
+  "templateSavedInWithFiles": "Sjabloon \"{title}\" gestoor met {count} lêers ({where})",
+  "templateSavedInWithoutFiles": "Sjabloon \"{title}\" gestoor ({where}), maar nie die lêers nie: {message}",
   "uploadTooLarge": "die lêer is {size} MB, en hierdie werf aanvaar lêers tot {max} MB"
 }

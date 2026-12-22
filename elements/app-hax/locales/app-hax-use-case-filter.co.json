@@ -152,6 +152,7 @@
   "importKindQuiz": "Quiz",
   "importKindLink": "Liami",
   "importKindFiles": "Schedarii",
+  "noKitsMatchSearch": "Nisun Kit currisponde à \"{term}\".",
   "clearSearch": "Sguassà a ricerca",
   "showAllKits": "Mustrà tutti i Kit",
   "archivedSitesHeading": "Siti archiviati",

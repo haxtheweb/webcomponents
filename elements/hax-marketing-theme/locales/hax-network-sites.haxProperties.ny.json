@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Masamba a netiweki ya HAX",
+    "description": "Webusayiti iliyonse mu netiweki ya HAX ngati khadi, ndi zizindikiro zoyenda ndi mitundu ya bala ya netiweki"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Mawebusayiti ati, motsatana (ma id olekanitsidwa ndi mipata: web cloud try learn lab elements art psu); siyani opanda kanthu kuti awoneke onse"
+      }
+    ]
+  }
+}

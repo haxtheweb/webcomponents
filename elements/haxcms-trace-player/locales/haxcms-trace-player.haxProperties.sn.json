@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Chiridzo chetsoka",
+    "description": "Chinoridza zvakare tsoka dzeinjini yeHAXcms: mahuku akashanda nezviwedzerwa zvakaamhanyisa, nzvimbo imwe neimwe yekuchengetera, kiyi yesaiti nemhinduro. Chinofananidza tsoka mbiri chiitiko nechiitiko."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Faira retsoka",
+        "description": "Kutumirwa kweNDJSON kubva kumaonero eTraces echiwedzerwa chelog, kana tsoka imwe seJSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaction",
+        "description": "Id yetsoka inotanga kuratidzwa; kutengeserana kwekutanga mufaira kana pasina chinhu"
+      },
+      {
+        "property": "compareId",
+        "title": "Enzanisa ne",
+        "description": "Id yetsoka yekuenzanisa nayo mumaonero ekuEnzanisa"
+      },
+      {
+        "property": "view",
+        "title": "Maonero",
+        "description": "Pasina chinhu panoratidza mutsetse wenguva, kana rondedzero kune vaverengi vanoda kufamba kushoma",
+        "options": {
+          "": "Mutsetse wenguva (rondedzero kana kufamba kwaderedzwa)",
+          "timeline": "Nhoroondo yenguva",
+          "list": "Rondedzero",
+          "compare": "Enzanisa"
+        }
+      }
+    ]
+  }
+}

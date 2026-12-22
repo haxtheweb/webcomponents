@@ -152,6 +152,7 @@
   "importKindQuiz": "Cwisiau",
   "importKindLink": "Dolenni",
   "importKindFiles": "Ffeiliau",
+  "noKitsMatchSearch": "Does dim Kit yn cyfateb i \"{term}\".",
   "clearSearch": "Clirio'r chwilio",
   "showAllKits": "Dangos pob Kit",
   "archivedSitesHeading": "Gwefannau wedi'u harchifo",

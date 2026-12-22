@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Luajtës gjurmësh",
+    "description": "Riluan një gjurmë të motorit HAXcms: grepat që u aktivizuan dhe shtojcat që i ekzekutuan, çdo fushë ruajtjeje, kyçin e sajtit dhe përgjigjen. Krahason dy gjurmë ngjarje për ngjarje."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Skedar gjurme",
+        "description": "Një eksport NDJSON nga pamja Traces e shtojcës së regjistrit, ose një gjurmë e vetme si JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksion",
+        "description": "Id-ja e gjurmës që shfaqet e para; transaksioni i parë në skedar kur është bosh"
+      },
+      {
+        "property": "compareId",
+        "title": "Krahaso me",
+        "description": "Id-ja e gjurmës për krahasim në pamjen Krahaso"
+      },
+      {
+        "property": "view",
+        "title": "Pamja",
+        "description": "Bosh shfaq kronologjinë, ose listën për lexuesit që parapëlqejnë më pak lëvizje",
+        "options": {
+          "": "Kronologji (listë me lëvizje të reduktuar)",
+          "timeline": "Kronologjia",
+          "list": "Listë",
+          "compare": "Krahaso"
+        }
+      }
+    ]
+  }
+}

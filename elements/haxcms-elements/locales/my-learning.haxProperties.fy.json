@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Myn learen",
+    "description": "Dashboerd fan wat de besiker dien hat op dizze side, seksje of webside."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Berik",
+        "description": "Hokker siden it beslacht, sjoen fan dizze side ôf",
+        "options": {
+          "page": "Dizze side",
+          "parent": "Boppelizzende side en syn ûndersiden",
+          "branch": "Dizze tûke (boppelizzende side en alles derûnder)",
+          "children": "Alle ûndersiden fan dizze side",
+          "site": "Hiele webside"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Begjinwerjefte",
+        "description": "Hoe't de grafyk aktiviteit earst groepearret",
+        "options": {
+          "concepts": "Konsepten",
+          "tags": "Labels",
+          "sections": "Seksjes",
+          "activity": "Aktiviteit",
+          "element": "Elemint",
+          "map": "Kaart"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Doel",
+        "description": "Doelring op de radar, yn prosinten (0 ferberget it)"
+      },
+      {
+        "property": "tiles",
+        "title": "Gearfettingstegels"
+      },
+      {
+        "property": "chart",
+        "title": "Diagram"
+      },
+      {
+        "property": "pages",
+        "title": "Siden"
+      },
+      {
+        "property": "recent",
+        "title": "Resinte aktiviteit"
+      },
+      {
+        "property": "preferences",
+        "title": "Foarkarren"
+      }
+    ]
+  }
+}

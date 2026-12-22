@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Smart samling",
+    "description": "Samling bygd fra nettstedets manifestdata."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Overordnet",
+        "description": "Begrens resultatene til elementer med denne overordnede siden."
+      },
+      {
+        "property": "tags",
+        "title": "Merker",
+        "description": "Filtrer etter tagger (kommaseparert)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sidetype",
+        "description": "Filtrer etter sidetype."
+      },
+      {
+        "property": "published",
+        "title": "Publiseringsstatus",
+        "description": "Filtrer etter publiseringsstatus."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status for skjult i menyer",
+        "description": "Filtrer etter status for skjult i menyer."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Relaterte elementer",
+        "description": "Filtrer etter relaterte elementer."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sorter etter",
+        "options": {
+          "title": "Tittel",
+          "metadata.updated": "Oppdateringsdato",
+          "metadata.created": "Opprettelsesdato",
+          "order": "Rekkefølge"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Grense",
+        "description": "Begrens antall resultater."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Bryt opp smart samling",
+        "description": "Konverter til en samlingsliste for direkte redigering; elementene slutter å oppdateres automatisk fra kildesidene."
+      }
+    ]
+  }
+}

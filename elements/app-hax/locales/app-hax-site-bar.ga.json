@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} á ullmhú le híoslódáil",
   "optionsFor": "Roghanna do {title}",
   "copySiteTitle": "Cóipeáil {title}?",
+  "copySiteMessage": "Déanann sé suíomh nua leis na leathanaigh, na comhaid agus na socruithe céanna, darb ainm \"{title} (copy)\". Ní athraítear an bunleagan.",
   "copySiteConfirm": "Cóipeáil an suíomh",
   "archiveSiteTitle": "Cartlannaigh {title}?",
   "archiveSiteMessage": "Fágann {title} do shuíomhanna gníomhacha. Is féidir leat é a athchóiriú nó a íoslódáil ó Cartlannaithe am ar bith.",

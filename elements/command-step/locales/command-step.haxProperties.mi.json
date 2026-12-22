@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hipanga tono",
+    "description": "He tono hei whakahaere, te mea ka kitea ina mahi, me te mahi mēnā kāore e mahi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Taitara",
+        "description": "Te mahi a tēnei hipanga, e whakaaturia ana i tōna pane."
+      },
+      {
+        "property": "command",
+        "title": "Whakahau",
+        "description": "Te tono hei whakahaere. He kupu noa; ka puritia ngā whati rārangi."
+      },
+      {
+        "property": "output",
+        "title": "Me kite koe",
+        "description": "Te mea ka whakaputaina e te tono ina mahi. Waiho kia piako hei huna i tēnei wāhanga."
+      },
+      {
+        "slot": "",
+        "title": "Ki te kore e ōrite",
+        "description": "Te mea hei whakamātau ina rerekē te putanga."
+      }
+    ]
+  }
+}

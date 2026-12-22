@@ -21,6 +21,8 @@
   "viewsDescription": "ब्लॉक्स म्हणून दाखवलेल्या सेव्ह केलेल्या क्वेरी",
   "features": "वैशिष्ट्ये",
   "featuresDescription": "क्षमता चालू किंवा बंद करा",
+  "plugins": "प्लगइन्स",
+  "pluginsDescription": "या साइटसाठी प्लगइन चालू किंवा बंद करा",
   "editor": "संपादक",
   "editorDescription": "अनुभव पातळी आणि टूलबार",
   "blocks": "ब्लॉक्स",

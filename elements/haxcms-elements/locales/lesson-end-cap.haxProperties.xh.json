@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Isiphelo sesifundo",
+    "description": "Ivala isifundo: okufundiweyo, iingongoma eziphambili, uhlolo nalapho kuyiwa khona emva koko."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Iingongoma eziphambili",
+        "description": "Into emele ikhunjulwe, ibe nye nganye."
+      },
+      {
+        "slot": "",
+        "title": "Uhlolo",
+        "description": "Into yokucingisisa ngayo, idla ngokuba ngumbuzo wokuzihlola."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Umbhalo wenyathelo elilandelayo",
+        "description": "Xa kungenanto kusetyenziswa isihloko sesifundo esilandelayo."
+      },
+      {
+        "property": "nextLink",
+        "title": "Ikhonkco lenyathelo elilandelayo",
+        "description": "Xa kungenanto liya kwisifundo esilandelayo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Isifundo",
+        "description": "Iphepha lesinye isifundo ekufuneka siqosheliswe; okungenanto sisifundo seli phepha."
+      }
+    ]
+  }
+}

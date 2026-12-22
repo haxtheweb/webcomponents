@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Highlight vun der Lektioun",
+    "description": "Een eenzelt Highlight an enger Lektiounsiwwersiicht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon, deen d'Konzept representéiert."
+      },
+      {
+        "slot": "title",
+        "title": "Titel",
+        "description": "Haaptkonzept op ee Bléck."
+      },
+      {
+        "slot": "",
+        "title": "Ënnertitel",
+        "description": "Zousätzlechen Detail."
+      },
+      {
+        "property": "smart",
+        "title": "Intelligent Daten",
+        "description": "De Systemkontext benotzen, fir Detailer dynamesch ze setzen.",
+        "options": {
+          "": "- keng -",
+          "audio": "Unzuel vun Audioen",
+          "images": "Biller",
+          "objectives": "Léierziler",
+          "pages": "Unzuel vu Säiten",
+          "playlists": "Unzuel vu Playlisten",
+          "readTime": "Geschätzte Lieszäit",
+          "selfChecks": "Interaktiv Aktivitéiten",
+          "video": "Unzuel vu Videoen",
+          "videoLength": "Videolängt",
+          "dataTables": "Datestabellen"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Akzentfaarf",
+        "description": "Akzentfaarf fir d'Ikon."
+      },
+      {
+        "property": "disabled",
+        "title": "Desaktivéiert",
+        "description": "Dëst Highlight desaktivéieren."
+      }
+    ]
+  }
+}

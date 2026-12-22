@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Išmanusis rinkinys",
+    "description": "Rinkinys, sudarytas iš svetainės manifesto duomenų."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Tėvinis",
+        "description": "Apriboti rezultatus iki elementų su šiuo pirminiu puslapiu."
+      },
+      {
+        "property": "tags",
+        "title": "Žymės",
+        "description": "Filtruoti pagal žymas (atskirtas kableliais)."
+      },
+      {
+        "property": "pageType",
+        "title": "Puslapio tipas",
+        "description": "Filtruoti pagal puslapio tipą."
+      },
+      {
+        "property": "published",
+        "title": "Paskelbimo būsena",
+        "description": "Filtruoti pagal publikavimo būseną."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Paslėpimo meniu būsena",
+        "description": "Filtruoti pagal paslėpimo meniu būseną."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Susiję elementai",
+        "description": "Filtruoti pagal susijusius elementus."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Rikiuoti pagal",
+        "options": {
+          "title": "Pavadinimas",
+          "metadata.updated": "Atnaujinimo data",
+          "metadata.created": "Sukūrimo data",
+          "order": "Tvarka"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Riba",
+        "description": "Apriboti rezultatų skaičių."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Išskaidyti išmanųjį rinkinį",
+        "description": "Paversti rinkinio sąrašu, kurį galima tiesiogiai redaguoti; elementai nebebus atnaujinami iš šaltinio puslapių."
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "২: আরও চওড়া ও আরও সরু",
   "linkAddress": "লিঙ্কের ঠিকানা",
   "linkPlaceholder": "একটি লিঙ্ক পেস্ট বা টাইপ করুন",
+  "linkNewWindow": "নতুন উইন্ডোতে খুলুন",
+  "linkOpensNewWindow": "নতুন উইন্ডোতে খোলে",
+  "linkOptions": "লিঙ্কের বিকল্প",
   "listsOnly": "শুধু তালিকা",
   "moreFormats": "আরও ফরম্যাট",
   "moreTools": "আরও টুল",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ওই ফিল্টারের সাথে কোনো টেমপ্লেট মেলেনি।",
   "includeTemplateFiles": "এর ব্যবহৃত ফাইলগুলো অন্তর্ভুক্ত করুন",
   "includeTemplateFilesDescription": "এটি যে ছবি ও নথিতে লিংক করে সেগুলো কপি করে, যাতে অন্য সাইটেও এটি কাজ করে।",
+  "templateSavedIn": "টেমপ্লেট \"{title}\" সংরক্ষিত হয়েছে ({where})",
+  "templateSavedInWithOneFile": "টেমপ্লেট \"{title}\" ১টি ফাইলসহ সংরক্ষিত হয়েছে ({where})",
+  "templateSavedInWithFiles": "টেমপ্লেট \"{title}\" {count}টি ফাইলসহ সংরক্ষিত হয়েছে ({where})",
+  "templateSavedInWithoutFiles": "টেমপ্লেট \"{title}\" সংরক্ষিত হয়েছে ({where}), কিন্তু এর ফাইলগুলো হয়নি: {message}",
   "uploadTooLarge": "ফাইলটি {size} MB, আর এই সাইট সর্বোচ্চ {max} MB পর্যন্ত ফাইল নেয়"
 }

@@ -35,6 +35,8 @@
   "requiredHelp": "HAX 需要此插件；无法关闭。",
   "locked": "保持开启",
   "lockedHelp": "此部署保持该插件开启。",
+  "onEverywhere": "对所有站点启用",
+  "onEverywhereHelp": "此 HAXcms 对所有站点启用了它，因此只有系统管理员可以将其关闭。",
   "blocked": "已阻止",
   "blockedHelp": "此部署不允许使用该插件。",
   "missing": "需要 {list}，但尚未安装",

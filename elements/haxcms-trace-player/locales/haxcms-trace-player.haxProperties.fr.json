@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Lecteur de traces",
+    "description": "Rejoue une trace du moteur HAXcms : les hooks déclenchés et les plugins qui les ont exécutés, chaque portée de stockage, le verrou du site et la réponse. Compare deux traces événement par événement."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fichier de trace",
+        "description": "Un export NDJSON depuis la vue Traces du plugin de journalisation, ou une seule trace en JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaction",
+        "description": "L'identifiant de la trace à afficher en premier ; si vide, la première transaction du fichier"
+      },
+      {
+        "property": "compareId",
+        "title": "Comparer avec",
+        "description": "L'identifiant de la trace à comparer dans la vue Comparer"
+      },
+      {
+        "property": "view",
+        "title": "Vue",
+        "description": "Vide affiche la chronologie, ou la liste pour les lecteurs qui préfèrent moins d'animations",
+        "options": {
+          "": "Chronologie (liste si les animations sont réduites)",
+          "timeline": "Chronologie",
+          "list": "Liste",
+          "compare": "Comparer"
+        }
+      }
+    ]
+  }
+}

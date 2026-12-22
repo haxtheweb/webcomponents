@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Nchịkọta amamihe",
+    "description": "Nchịkọta e mere site na data manifest nke saịtị."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Nne",
+        "description": "Kpachie nsonaazụ na ihe ndị nwere ibe nne a."
+      },
+      {
+        "property": "tags",
+        "title": "Mkpado",
+        "description": "Nyochaa site na mkpado (rikom kewara)."
+      },
+      {
+        "property": "pageType",
+        "title": "Ụdị peeji",
+        "description": "Nyochaa site n'ụdị ibe."
+      },
+      {
+        "property": "published",
+        "title": "Ọnọdụ mbipụta",
+        "description": "Nyochaa site n'ọnọdụ mbipụta."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Ọnọdụ ezoro ezo na menu",
+        "description": "Nyochaa site n'ọnọdụ ezoro ezo na menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Ihe ndị metụtara",
+        "description": "Nyochaa site n'ihe ndị metụtara."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Hazie site na",
+        "options": {
+          "title": "Aha",
+          "metadata.updated": "Ụbọchị emelitere",
+          "metadata.created": "Ụbọchị emepụtara",
+          "order": "Usoro"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Oke",
+        "description": "Kpachie ọnụọgụ nsonaazụ."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Kewaa nchịkọta amamihe",
+        "description": "Tụgharịa ka ọ bụrụ Ndepụta nchịkọta maka idezi ozugbo; ihe ndị ahụ ga-akwụsị imelite n'onwe ha site n'ibe isi mmalite."
+      }
+    ]
+  }
+}

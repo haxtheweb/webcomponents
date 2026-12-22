@@ -35,6 +35,8 @@
   "requiredHelp": "HAX kay pluginta munan; mana wañuchiyta atikunchu.",
   "locked": "Hap'isqalla",
   "lockedHelp": "Kay churay kay pluginta hap'isqalla hatallin.",
+  "onEverywhere": "Llapan rutikunapaq rawrachisqa",
+  "onEverywhereHelp": "Kay HAXcms llapan rutikunapaq rawrachin, chayrayku sistema kamachiqlla wañuchiyta atin.",
   "blocked": "Hark'asqa",
   "blockedHelp": "Kay churay mana kay pluginta saqinchu.",
   "missing": "{list} munan, mana churasqachu",

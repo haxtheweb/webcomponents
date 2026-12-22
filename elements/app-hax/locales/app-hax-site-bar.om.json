@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} buusuuf qopheessaa jira",
   "optionsFor": "Filannoowwan {title}",
   "copySiteTitle": "{title} garagalchuu?",
+  "copySiteMessage": "Fuula, faayilii fi qindaa'ina walfakkaatuun saayitii haaraa \"{title} (copy)\" jedhamu uuma. Inni jalqabaa hin jijjiiramu.",
   "copySiteConfirm": "Marsariitii garagalchi",
   "archiveSiteTitle": "{title} kuusuu?",
   "archiveSiteMessage": "{title} marsariitiiwwan kee hojii irra jiran keessaa ba'a. Yeroo kamiyyuu Kuufaman irraa deebisuu ykn buusuu dandeessa.",

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Shu sahifaga iqtibos keltirish",
+    "description": "Shu sahifa yoki butun sayt uchun, sayt maʼlumotlaridan tuzilgan, nusxa olsa boʻladigan APA, MLA, Chicago yoki BibTeX iqtibosi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Nimaga iqtibos keltirish",
+        "description": "Joriy sahifaga yoki butun saytga iqtibos keltirish",
+        "options": {
+          "page": "Bu sahifa",
+          "site": "Butun sayt"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Standart uslub",
+        "description": "Avval koʻrsatiladigan uslub; tashrif buyuruvchilar uni almashtira oladi",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

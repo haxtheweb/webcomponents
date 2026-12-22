@@ -21,6 +21,8 @@
   "viewsDescription": "Mentett lekérdezések blokkokként megjelenítve",
   "features": "Funkciók",
   "featuresDescription": "Képességek be- vagy kikapcsolása",
+  "plugins": "Bővítmények",
+  "pluginsDescription": "Bővítmények be- és kikapcsolása ezen a webhelyen",
   "editor": "Szerkesztő",
   "editorDescription": "Tapasztalati szint és eszköztár",
   "blocks": "Blokkok",

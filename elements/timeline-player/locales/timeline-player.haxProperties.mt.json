@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Plejer tal-kronoloġija",
+    "description": "Avvenimenti fiż-żmien, bi tliet modi: faxxi li tista' tkaxkar b'ħarsa ġenerali, slide waħda għal kull avveniment, jew lista sempliċi. L-avvenimenti huma lista li tikteb int, kull wieħed b'data u titlu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titlu",
+        "description": "Muri fl-intestatura tal-kronoloġija."
+      },
+      {
+        "property": "view",
+        "title": "Veduta",
+        "description": "Kif tinfetaħ il-kronoloġija: faxxi li tkaxkar, slide waħda għal kull avveniment, jew il-lista sempliċi.",
+        "options": {
+          "bands": "Faxex",
+          "slides": "Slajds",
+          "list": "Lista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Avvenimenti",
+        "description": "Lista b'oġġett wieħed għal kull avveniment. Ibda kull oġġett b'data f'element time, imbagħad titlu, imbagħad kwalunkwe test jew stampa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Aħbi l-intestatura",
+        "description": "Ħalli barra l-gwarniċ u l-intestatura, għal kronoloġija ġewwa blokk ieħor."
+      }
+    ]
+  }
+}

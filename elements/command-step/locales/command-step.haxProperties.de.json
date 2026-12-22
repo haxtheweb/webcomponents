@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Befehlsschritt",
+    "description": "Ein Befehl zum Ausführen, was du sehen solltest, wenn er funktioniert, und was zu tun ist, wenn nicht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Was dieser Schritt macht; wird in der Kopfzeile angezeigt."
+      },
+      {
+        "property": "command",
+        "title": "Befehl",
+        "description": "Der auszuführende Befehl. Reiner Text; Zeilenumbrüche bleiben erhalten."
+      },
+      {
+        "property": "output",
+        "title": "Du solltest sehen",
+        "description": "Was der Befehl ausgibt, wenn er funktioniert. Leer lassen, um diesen Teil auszublenden."
+      },
+      {
+        "slot": "",
+        "title": "Falls es nicht übereinstimmt",
+        "description": "Was man versuchen kann, wenn die Ausgabe anders ist."
+      }
+    ]
+  }
+}

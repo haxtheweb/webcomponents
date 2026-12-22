@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mano mokymasis",
+    "description": "Suvestinė, ką lankytojas nuveikė šiame puslapyje, skyriuje ar svetainėje."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Apimtis",
+        "description": "Kuriuos puslapius apima šio puslapio atžvilgiu",
+        "options": {
+          "page": "Šis puslapis",
+          "parent": "Pirminis puslapis ir jo antriniai puslapiai",
+          "branch": "Ši šaka (pirminis puslapis ir viskas po juo)",
+          "children": "Visi šio puslapio antriniai puslapiai",
+          "site": "Visa svetainė"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Pradinis rodinys",
+        "description": "Kaip diagrama pirmiausia grupuoja veiklą",
+        "options": {
+          "concepts": "Sąvokos",
+          "tags": "Žymės",
+          "sections": "Skyriai",
+          "activity": "Veikla",
+          "element": "Elementas",
+          "map": "Žemėlapis"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Tikslas",
+        "description": "Tikslo žiedas radare, procentais (0 jį paslepia)"
+      },
+      {
+        "property": "tiles",
+        "title": "Suvestinės plytelės"
+      },
+      {
+        "property": "chart",
+        "title": "Diagrama"
+      },
+      {
+        "property": "pages",
+        "title": "Puslapiai"
+      },
+      {
+        "property": "recent",
+        "title": "Naujausia veikla"
+      },
+      {
+        "property": "preferences",
+        "title": "Nuostatos"
+      }
+    ]
+  }
+}

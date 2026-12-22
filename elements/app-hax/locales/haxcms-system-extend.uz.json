@@ -35,6 +35,8 @@
   "requiredHelp": "HAX ga bu plagin kerak; uni o‘chirib bo‘lmaydi.",
   "locked": "Yoqilgan holda saqlanadi",
   "lockedHelp": "Bu joylashtirish ushbu plaginni yoqilgan holda saqlaydi.",
+  "onEverywhere": "Barcha saytlar uchun yoqilgan",
+  "onEverywhereHelp": "Bu HAXcms uni barcha saytlar uchun yoqadi, shuning uchun uni faqat tizim administratori oʻchira oladi.",
   "blocked": "Bloklangan",
   "blockedHelp": "Bu joylashtirish ushbu plaginga ruxsat bermaydi.",
   "missing": "{list} kerak, lekin u o‘rnatilmagan",

@@ -152,6 +152,7 @@
   "importKindQuiz": "Квизови",
   "importKindLink": "Везе",
   "importKindFiles": "Датотеке",
+  "noKitsMatchSearch": "Ниједан Kit не одговара изразу „{term}“.",
   "clearSearch": "Обриши претрагу",
   "showAllKits": "Прикажи све китове",
   "archivedSitesHeading": "Архивирани сајтови",

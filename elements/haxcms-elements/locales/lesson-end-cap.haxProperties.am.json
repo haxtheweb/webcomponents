@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "የትምህርት መደምደሚያ",
+    "description": "ትምህርቱን ይዘጋል፦ ምን እንደተሸፈነ፣ ዋና ነጥቦች፣ ማጣሪያ እና ቀጥሎ የት እንደሚሄዱ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "ዋና ዋና ነጥቦች",
+        "description": "ምን መያዝ እንዳለበት፣ እያንዳንዱ አንድ።"
+      },
+      {
+        "slot": "",
+        "title": "ማጣሪያ",
+        "description": "የሚያሰላስሉት ነገር፣ ብዙውን ጊዜ ራስን የማሰላሰያ ጥያቄ።"
+      },
+      {
+        "property": "nextLabel",
+        "title": "የቀጣይ ደረጃ ጽሑፍ",
+        "description": "ባዶ ከሆነ የቀጣዩን ትምህርት ርዕስ ይጠቀማል።"
+      },
+      {
+        "property": "nextLink",
+        "title": "የቀጣይ ደረጃ አገናኝ",
+        "description": "ባዶ ከሆነ ወደ ቀጣዩ ትምህርት ይሄዳል።"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "ትምህርት",
+        "description": "የሚደመደመው የሌላ ትምህርት ገጽ፤ ባዶ ማለት የዚህ ገጽ ትምህርት ነው።"
+      }
+    ]
+  }
+}

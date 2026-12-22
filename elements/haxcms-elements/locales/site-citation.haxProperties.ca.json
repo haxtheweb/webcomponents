@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Cita aquesta pàgina",
+    "description": "Citació APA, MLA, Chicago o BibTeX que es pot copiar, d'aquesta pàgina o de tot el lloc, creada amb la informació del lloc"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Què cal citar",
+        "description": "Cita la pàgina actual o tot el lloc",
+        "options": {
+          "page": "Aquesta pàgina",
+          "site": "Tot el lloc"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Estil per defecte",
+        "description": "Estil que es mostra primer; els visitants el poden canviar",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

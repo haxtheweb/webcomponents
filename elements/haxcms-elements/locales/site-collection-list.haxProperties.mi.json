@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Kohinga atamai",
+    "description": "He kohinga i hangaia mai i ngā raraunga whakaaturanga o te pae."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Matua",
+        "description": "Whakawhāitihia ngā hua ki ngā tūemi me tēnei whārangi matua."
+      },
+      {
+        "property": "tags",
+        "title": "Ngā Tūtohu",
+        "description": "Tātaritia mā ngā tūtohu (kua wehea ki te piko)."
+      },
+      {
+        "property": "pageType",
+        "title": "Momo whārangi",
+        "description": "Tātaritia mā te momo whārangi."
+      },
+      {
+        "property": "published",
+        "title": "Tūnga whakaputa",
+        "description": "Tātaritia mā te tūnga whakaputa."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Tūnga huna i ngā tahua",
+        "description": "Tātaritia mā te tūnga huna i ngā tahua."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Tūemi whai pānga",
+        "description": "Tātaritia mā ngā tūemi whai pānga."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Kōmaka mā",
+        "options": {
+          "title": "Taitara",
+          "metadata.updated": "Rā whakahou",
+          "metadata.created": "Rā hanga",
+          "order": "Raupapa"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Tepe",
+        "description": "Whakawhāitihia te maha o ngā hua."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Wehea te kohinga atamai",
+        "description": "Tahuritia ki te Rārangi kohinga hei whakatika tika; ka mutu te whakahou aunoa o ngā tūemi mai i ngā whārangi pūtake."
+      }
+    ]
+  }
+}

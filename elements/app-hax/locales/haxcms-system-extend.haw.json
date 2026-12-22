@@ -35,6 +35,8 @@
   "requiredHelp": "Pono ʻo HAX i kēia mea hoʻopili; ʻaʻole hiki ke hoʻopio ʻia.",
   "locked": "Mālama ʻia e ā",
   "lockedHelp": "Mālama kēia kau ʻana i kēia mea hoʻopili e ā.",
+  "onEverywhere": "Ua hoʻā ʻia no nā kahua a pau",
+  "onEverywhereHelp": "Hoʻā kēia HAXcms iā ia no nā kahua a pau, no laila ʻo ka luna ʻōnaehana wale nō ke hiki ke hoʻopio.",
   "blocked": "Pāpā ʻia",
   "blockedHelp": "ʻAʻole ʻae kēia kau ʻana i kēia mea hoʻopili.",
   "missing": "Pono iā {list}, ʻaʻole i hoʻokomo ʻia",

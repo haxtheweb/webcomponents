@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Gambaran keseluruhan pelajaran",
+    "description": "Blok ringkasan sorotan di permulaan pelajaran."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Objektif",
+        "description": "Apa yang pelajar akan dapat lakukan, satu setiap item."
+      },
+      {
+        "property": "needs",
+        "title": "Anda perlukan",
+        "description": "Bahan, akaun atau persediaan yang perlu siap, satu setiap item."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Sembunyikan anggaran masa",
+        "description": "Sembunyikan tempoh pelajaran dan kandungannya."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Pelajaran",
+        "description": "Halaman pelajaran lain untuk diterangkan; kosong ialah pelajaran halaman ini."
+      }
+    ]
+  }
+}

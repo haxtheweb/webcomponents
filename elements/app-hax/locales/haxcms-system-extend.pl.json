@@ -35,6 +35,8 @@
   "requiredHelp": "HAX potrzebuje tej wtyczki; nie można jej wyłączyć.",
   "locked": "Zawsze włączona",
   "lockedHelp": "To wdrożenie utrzymuje tę wtyczkę włączoną.",
+  "onEverywhere": "Włączone dla każdej witryny",
+  "onEverywhereHelp": "Ten HAXcms włącza to dla każdej witryny, więc wyłączyć może to tylko administrator systemu.",
   "blocked": "Zablokowana",
   "blockedHelp": "To wdrożenie nie zezwala na tę wtyczkę.",
   "missing": "Wymaga {list}, a nie jest zainstalowane",

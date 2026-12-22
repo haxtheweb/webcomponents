@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Dyfynnu'r dudalen hon",
+    "description": "Dyfyniad APA, MLA, Chicago neu BibTeX i'w gopïo ar gyfer y dudalen hon neu'r safle cyfan, wedi'i adeiladu o wybodaeth y safle"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Beth i'w ddyfynnu",
+        "description": "Dyfynnu'r dudalen gyfredol neu'r safle cyfan",
+        "options": {
+          "page": "Y dudalen hon",
+          "site": "Y wefan gyfan"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Arddull ddiofyn",
+        "description": "Yr arddull a ddangosir gyntaf; gall ymwelwyr newid arddull",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

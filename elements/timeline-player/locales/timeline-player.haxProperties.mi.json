@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Pūrei rārangi wā",
+    "description": "Ngā takahanga i te wā, e toru ngā āhua: ngā tāhei ka taea te tō me te tirohanga whānui, kotahi te kiriata mō ia takahanga, he rārangi noa rānei. He rārangi ngā takahanga nāu i tuhi, he rā, he upoko hoki tō ia mea."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Taitara",
+        "description": "Ka whakaaturia i te pane o te rārangi wā."
+      },
+      {
+        "property": "view",
+        "title": "Tirohanga",
+        "description": "Me pēhea te tuwhera o te rārangi wā: ngā tāhei ka tōia e koe, kotahi te kiriata mō ia takahanga, te rārangi noa rānei.",
+        "options": {
+          "bands": "Ngā Rōpū",
+          "slides": "Ngā waituhi",
+          "list": "Rārangi"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Ngā takahanga",
+        "description": "He rārangi kotahi te tūemi mō ia takahanga. Tīmataria ia tūemi ki te rā i roto i tētahi huānga time, kātahi he upoko, kātahi he kupu, he whakaahua rānei."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Hunaia te pane",
+        "description": "Waihotia te anga me te pane, mō tētahi rārangi wā i roto i tētahi atu paraka."
+      }
+    ]
+  }
+}

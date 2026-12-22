@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "સ્માર્ટ સંગ્રહ",
+    "description": "સાઇટના મેનિફેસ્ટ ડેટામાંથી બનેલો સંગ્રહ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "પેરેન્ટ",
+        "description": "પરિણામોને આ મૂળ પૃષ્ઠવાળી આઇટમ સુધી મર્યાદિત કરો."
+      },
+      {
+        "property": "tags",
+        "title": "ટૅગ્સ",
+        "description": "ટૅગ પ્રમાણે ફિલ્ટર કરો (અલ્પવિરામથી અલગ)."
+      },
+      {
+        "property": "pageType",
+        "title": "પેજ પ્રકાર",
+        "description": "પૃષ્ઠના પ્રકાર પ્રમાણે ફિલ્ટર કરો."
+      },
+      {
+        "property": "published",
+        "title": "પ્રકાશન સ્થિતિ",
+        "description": "પ્રકાશન સ્થિતિ પ્રમાણે ફિલ્ટર કરો."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "મેનૂમાં છુપાયેલી સ્થિતિ",
+        "description": "મેનૂમાં છુપાયેલી સ્થિતિ પ્રમાણે ફિલ્ટર કરો."
+      },
+      {
+        "property": "relatedItems",
+        "title": "સંબંધિત આઇટમ",
+        "description": "સંબંધિત આઇટમ પ્રમાણે ફિલ્ટર કરો."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "આના આધારે ગોઠવો",
+        "options": {
+          "title": "શીર્ષક",
+          "metadata.updated": "અપડેટ તારીખ",
+          "metadata.created": "બનાવ્યા તારીખ",
+          "order": "ક્રમ"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "મર્યાદા",
+        "description": "પરિણામોની સંખ્યા મર્યાદિત કરો."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "સ્માર્ટ સંગ્રહ અલગ કરો",
+        "description": "સીધા સંપાદન માટે સંગ્રહ યાદીમાં ફેરવો; આઇટમ સ્રોત પૃષ્ઠોમાંથી આપમેળે અપડેટ થવાનું બંધ થશે."
+      }
+    ]
+  }
+}

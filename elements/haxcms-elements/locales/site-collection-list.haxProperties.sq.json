@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Koleksion i zgjuar",
+    "description": "Koleksion i ndërtuar nga të dhënat e manifestit të sajtit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Prindi",
+        "description": "Kufizo rezultatet te elementet me këtë faqe prind."
+      },
+      {
+        "property": "tags",
+        "title": "Etiketat",
+        "description": "Filtro sipas etiketave (të ndara me presje)."
+      },
+      {
+        "property": "pageType",
+        "title": "Lloji i faqes",
+        "description": "Filtro sipas llojit të faqes."
+      },
+      {
+        "property": "published",
+        "title": "Statusi i publikimit",
+        "description": "Filtro sipas gjendjes së botimit."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Gjendja e fshehjes në menu",
+        "description": "Filtro sipas gjendjes së fshehjes në menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Elemente të lidhura",
+        "description": "Filtro sipas elementeve të lidhura."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Rendit sipas",
+        "options": {
+          "title": "Titulli",
+          "metadata.updated": "Data e përditësimit",
+          "metadata.created": "Data e krijimit",
+          "order": "Renditja"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Kufiri",
+        "description": "Kufizo numrin e rezultateve."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Shkëput koleksionin e zgjuar",
+        "description": "Shndërro në listë koleksioni për redaktim të drejtpërdrejtë; elementet nuk përditësohen më automatikisht nga faqet burimore."
+      }
+    ]
+  }
+}

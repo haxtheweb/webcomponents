@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} د ښکته کولو لپاره چمتو کېږي",
   "optionsFor": "د {title} اختیارونه",
   "copySiteTitle": "{title} کاپي کړئ؟",
+  "copySiteMessage": "د هماغو پاڼو، فایلونو او تنظیماتو سره د \"{title} (copy)\" په نوم نوې وېبپاڼه جوړوي. اصلي نه بدلېږي.",
   "copySiteConfirm": "سایټ کاپي کړئ",
   "archiveSiteTitle": "{title} آرشیف کړئ؟",
   "archiveSiteMessage": "{title} ستاسو له فعالو سایټونو وځي. هر وخت یې له آرشیف شویو څخه بېرته راګرځولای یا ښکته کولای شئ.",

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "धड्याचे ठळक वैशिष्ट्य",
+    "description": "धड्याच्या आढाव्यातील एक ठळक वैशिष्ट्य."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "आयकॉन",
+        "description": "संकल्पना दर्शवणारा आयकॉन."
+      },
+      {
+        "slot": "title",
+        "title": "शीर्षक",
+        "description": "एका दृष्टिक्षेपात मुख्य संकल्पना."
+      },
+      {
+        "slot": "",
+        "title": "उपशीर्षक",
+        "description": "अतिरिक्त तपशील."
+      },
+      {
+        "property": "smart",
+        "title": "स्मार्ट डेटा",
+        "description": "तपशील गतिशीलपणे भरण्यासाठी सिस्टम संदर्भ वापरा.",
+        "options": {
+          "": "- काहीही नाही -",
+          "audio": "ऑडिओंची संख्या",
+          "images": "प्रतिमा",
+          "objectives": "शिकण्याची उद्दिष्टे",
+          "pages": "पृष्ठांची संख्या",
+          "playlists": "प्लेलिस्टची संख्या",
+          "readTime": "वाचनाचा अंदाजे वेळ",
+          "selfChecks": "परस्परसंवादी उपक्रम",
+          "video": "व्हिडिओंची संख्या",
+          "videoLength": "व्हिडिओचा कालावधी",
+          "dataTables": "डेटा टेबल"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "उठावदार रंग",
+        "description": "आयकॉनसाठी उठाव रंग."
+      },
+      {
+        "property": "disabled",
+        "title": "अक्षम",
+        "description": "हे ठळक वैशिष्ट्य अक्षम करा."
+      }
+    ]
+  }
+}

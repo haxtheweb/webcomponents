@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "추적 플레이어",
+    "description": "HAXcms 엔진 추적을 재생합니다. 실행된 훅과 이를 실행한 플러그인, 각 저장 범위, 사이트 잠금, 응답을 보여 주며 두 추적을 이벤트별로 비교합니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "추적 파일",
+        "description": "로그 플러그인의 Traces 보기에서 내보낸 NDJSON 또는 JSON 형식의 추적 하나"
+      },
+      {
+        "property": "traceId",
+        "title": "트랜잭션",
+        "description": "처음 표시할 추적 ID이며, 비워 두면 파일의 첫 번째 트랜잭션입니다"
+      },
+      {
+        "property": "compareId",
+        "title": "비교 대상",
+        "description": "비교 보기에서 비교할 추적 ID"
+      },
+      {
+        "property": "view",
+        "title": "보기",
+        "description": "비워 두면 타임라인을 표시하고, 움직임 줄이기를 선호하는 독자에게는 목록을 표시합니다",
+        "options": {
+          "": "타임라인(움직임을 줄이면 목록)",
+          "timeline": "타임라인",
+          "list": "목록",
+          "compare": "비교"
+        }
+      }
+    ]
+  }
+}

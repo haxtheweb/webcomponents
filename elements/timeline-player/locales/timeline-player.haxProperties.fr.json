@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lecteur de chronologie",
+    "description": "Des événements dans le temps, de trois façons : des bandes à faire glisser avec une vue d'ensemble, une diapositive par événement ou une simple liste. Les événements forment une liste que vous rédigez, chacun avec une date et un titre."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titre",
+        "description": "Affiché dans l'en-tête de la chronologie."
+      },
+      {
+        "property": "view",
+        "title": "Vue",
+        "description": "Comment s'ouvre la chronologie : des bandes à faire glisser, une diapositive par événement ou la simple liste.",
+        "options": {
+          "bands": "Bandes",
+          "slides": "Diapositives",
+          "list": "Liste"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Événements",
+        "description": "Une liste avec un élément par événement. Commencez chaque élément par une date dans un élément time, puis un titre, puis du texte ou une image."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Masquer l'en-tête",
+        "description": "Retirer le cadre et l'en-tête, pour une chronologie placée dans un autre bloc."
+      }
+    ]
+  }
+}

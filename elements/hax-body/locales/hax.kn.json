@@ -425,6 +425,9 @@
   "layout3-1": "2: ಹೆಚ್ಚು ಅಗಲ ಮತ್ತು ಹೆಚ್ಚು ಕಿರಿದು",
   "linkAddress": "ಲಿಂಕ್ ವಿಳಾಸ",
   "linkPlaceholder": "ಲಿಂಕ್ ಅಂಟಿಸಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ",
+  "linkNewWindow": "ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯಿರಿ",
+  "linkOpensNewWindow": "ಹೊಸ ವಿಂಡೋದಲ್ಲಿ ತೆರೆಯುತ್ತದೆ",
+  "linkOptions": "ಲಿಂಕ್ ಆಯ್ಕೆಗಳು",
   "listsOnly": "ಪಟ್ಟಿಗಳು ಮಾತ್ರ",
   "moreFormats": "ಹೆಚ್ಚಿನ ಸ್ವರೂಪಗಳು",
   "moreTools": "ಹೆಚ್ಚಿನ ಉಪಕರಣಗಳು",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ಆ ಫಿಲ್ಟರ್‌ಗೆ ಯಾವುದೇ ಟೆಂಪ್ಲೇಟ್ ಹೊಂದುವುದಿಲ್ಲ.",
   "includeTemplateFiles": "ಅದು ಬಳಸುವ ಫೈಲ್‌ಗಳನ್ನು ಸೇರಿಸಿ",
   "includeTemplateFilesDescription": "ಅದು ಲಿಂಕ್ ಮಾಡುವ ಚಿತ್ರಗಳು ಮತ್ತು ದಾಖಲೆಗಳನ್ನು ನಕಲಿಸುತ್ತದೆ, ಹೀಗಾಗಿ ಇನ್ನೊಂದು ಸೈಟ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
+  "templateSavedIn": "\"{title}\" ಟೆಂಪ್ಲೇಟ್ ಉಳಿಸಲಾಗಿದೆ ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" ಟೆಂಪ್ಲೇಟ್ 1 ಫೈಲ್‌ನೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ ({where})",
+  "templateSavedInWithFiles": "\"{title}\" ಟೆಂಪ್ಲೇಟ್ {count} ಫೈಲ್‌ಗಳೊಂದಿಗೆ ಉಳಿಸಲಾಗಿದೆ ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" ಟೆಂಪ್ಲೇಟ್ ಉಳಿಸಲಾಗಿದೆ ({where}), ಆದರೆ ಅದರ ಫೈಲ್‌ಗಳನ್ನು ಉಳಿಸಿಲ್ಲ: {message}",
   "uploadTooLarge": "ಫೈಲ್ {size} MB ಇದೆ, ಮತ್ತು ಈ ಸೈಟ್ {max} MB ವರೆಗಿನ ಫೈಲ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ"
 }

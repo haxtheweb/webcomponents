@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Iwwersiicht vun der Lektioun",
+    "description": "E Resumé-Block mat Highlights uewen an enger Lektioun."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Léierziler",
+        "description": "Wat d'Léierend wäerte kënnen, een no deem aneren."
+      },
+      {
+        "property": "needs",
+        "title": "Dir braucht",
+        "description": "Material, Konten oder Virbereedungen, déi prett solle sinn, een no deem aneren."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "D'Zäitschätzung verstoppen",
+        "description": "Verstoppen, wéi laang d'Lektioun dauert a wat dran ass."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lektioun",
+        "description": "D'Säit vun enger anerer Lektioun fir ze beschreiwen; eidel ass d'Lektioun vun dëser Säit."
+      }
+    ]
+  }
+}

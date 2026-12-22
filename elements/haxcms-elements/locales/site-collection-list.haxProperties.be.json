@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Разумная падборка",
+    "description": "Падборка, пабудаваная па даных маніфеста сайта."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Бацькоўская",
+        "description": "Паказваць толькі элементы з гэтай бацькоўскай старонкай."
+      },
+      {
+        "property": "tags",
+        "title": "Тэгі",
+        "description": "Фільтр па метках (праз коску)."
+      },
+      {
+        "property": "pageType",
+        "title": "Тып старонкі",
+        "description": "Фільтр па тыпе старонкі."
+      },
+      {
+        "property": "published",
+        "title": "Стан публікацыі",
+        "description": "Фільтр па стане публікацыі."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Стан «Схавана ў меню»",
+        "description": "Фільтр па стане «Схавана ў меню»."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Звязаныя элементы",
+        "description": "Фільтр па звязаных элементах."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Сартаваць па",
+        "options": {
+          "title": "Загаловак",
+          "metadata.updated": "Дата абнаўлення",
+          "metadata.created": "Дата стварэння",
+          "order": "Парадак"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Ліміт",
+        "description": "Абмежаваць колькасць вынікаў."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Разабраць разумную падборку",
+        "description": "Пераўтварыць у спіс падборкі для прамога рэдагавання; элементы больш не будуць абнаўляцца з зыходных старонак."
+      }
+    ]
+  }
+}

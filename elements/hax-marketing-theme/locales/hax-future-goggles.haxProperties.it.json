@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Occhiali del futuro",
+    "description": "Il Future Traveler fluttua con gli occhiali accesi; fai clic su di lui per viaggiare in un'altra epoca"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Riga sotto di lui"
+      },
+      {
+        "property": "hint",
+        "title": "Come cambiare epoca"
+      },
+      {
+        "property": "era",
+        "title": "Epoca da cui parte",
+        "options": {
+          "now": "Oggi",
+          "steam": "Anni 1880, età del vapore",
+          "nouveau": "Anni 1900, meraviglia moderna",
+          "deco": "Anni 1920, ruggenti anni venti",
+          "wartime": "Anni 1940, manifesto del fronte interno",
+          "tomorrow": "Anni 1960, mondo di domani",
+          "rainbow": "Anni 1970, arcobaleno",
+          "stripes": "Anni 1980, stile aziendale",
+          "neon": "Anni 1980, cyberpunk",
+          "handheld": "Console portatile, quattro verdi",
+          "web": "Anni 1990, primi anni del web",
+          "polygon": "Poligoni a 64 bit",
+          "flash": "Anni 2000, cartone animato web",
+          "terminal": "Terminale"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Nascondi la fila di epoche"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etichetta del pulsante per screen reader"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etichetta della fila di epoche"
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "یادگیری من",
+    "description": "نمایی از آنچه بازدیدکننده در این صفحه، بخش یا سایت انجام داده است."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "دامنه",
+        "description": "نسبت به این صفحه، کدام صفحه‌ها را در بر می‌گیرد",
+        "options": {
+          "page": "این صفحه",
+          "parent": "صفحهٔ والد و زیرصفحه‌هایش",
+          "branch": "این شاخه (صفحهٔ والد و هر چه زیر آن است)",
+          "children": "همهٔ زیرصفحه‌های این صفحه",
+          "site": "کل سایت"
+        }
+      },
+      {
+        "property": "view",
+        "title": "نمای آغازین",
+        "description": "نمودار ابتدا فعالیت را چگونه گروه‌بندی می‌کند",
+        "options": {
+          "concepts": "مفهوم‌ها",
+          "tags": "برچسب‌ها",
+          "sections": "بخش‌ها",
+          "activity": "فعالیت",
+          "element": "عنصر",
+          "map": "نقشه"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "هدف",
+        "description": "حلقهٔ هدف روی نمودار راداری، به درصد (۰ آن را پنهان می‌کند)"
+      },
+      {
+        "property": "tiles",
+        "title": "کاشی‌های خلاصه"
+      },
+      {
+        "property": "chart",
+        "title": "نمودار"
+      },
+      {
+        "property": "pages",
+        "title": "صفحه‌ها"
+      },
+      {
+        "property": "recent",
+        "title": "فعالیت‌های اخیر"
+      },
+      {
+        "property": "preferences",
+        "title": "ترجیحات"
+      }
+    ]
+  }
+}

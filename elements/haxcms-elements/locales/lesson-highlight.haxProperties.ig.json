@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Isi ihe ọmụmụ",
+    "description": "Otu isi ihe n'ime nchịkọta ihe ọmụmụ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Akara ngosi",
+        "description": "Akara ngosi na-anọchi anya echiche ahụ."
+      },
+      {
+        "slot": "title",
+        "title": "Aha",
+        "description": "Echiche bụ isi n'otu nlele."
+      },
+      {
+        "slot": "",
+        "title": "Aha nke abụọ",
+        "description": "Nkọwa ọzọ."
+      },
+      {
+        "property": "smart",
+        "title": "Data amamihe",
+        "description": "Jiri ọnọdụ sistemụ mejupụta nkọwa n'onwe ya.",
+        "options": {
+          "": "- ọ dịghị -",
+          "audio": "Ọnụọgụ ụda",
+          "images": "Foto",
+          "objectives": "Ebumnuche mmụta",
+          "pages": "Ọnụọgụ ibe",
+          "playlists": "Ọnụọgụ ndepụta ọkpụkpọ",
+          "readTime": "Oge ọgụgụ e mere atụmatụ",
+          "selfChecks": "Mmemme mmekọrịta",
+          "video": "Ọnụọgụ vidiyo",
+          "videoLength": "Ogologo vidiyo",
+          "dataTables": "Tebulu data"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Agba mkpụrụ",
+        "description": "Agba mkpụrụ maka akara ngosi."
+      },
+      {
+        "property": "disabled",
+        "title": "Agbanyụrụ",
+        "description": "Gbanyụọ isi ihe a."
+      }
+    ]
+  }
+}

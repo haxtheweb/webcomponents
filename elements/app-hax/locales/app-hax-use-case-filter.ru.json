@@ -152,6 +152,7 @@
   "importKindQuiz": "Тесты",
   "importKindLink": "Ссылки",
   "importKindFiles": "Файлы",
+  "noKitsMatchSearch": "Нет Kit, подходящих под «{term}».",
   "clearSearch": "Очистить поиск",
   "showAllKits": "Показать все наборы",
   "archivedSitesHeading": "Архивные сайты",

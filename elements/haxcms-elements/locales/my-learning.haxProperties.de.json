@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mein Lernen",
+    "description": "Übersicht darüber, was der Besucher auf dieser Seite, in diesem Abschnitt oder auf dieser Website gemacht hat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Umfang",
+        "description": "Welche Seiten abgedeckt werden, ausgehend von dieser Seite",
+        "options": {
+          "page": "Diese Seite",
+          "parent": "Übergeordnete Seite und ihre Unterseiten",
+          "branch": "Dieser Zweig (übergeordnete Seite und alles darunter)",
+          "children": "Alle Unterseiten dieser Seite",
+          "site": "Gesamte Website"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Startansicht",
+        "description": "Wonach das Diagramm Aktivitäten zuerst gruppiert",
+        "options": {
+          "concepts": "Konzepte",
+          "tags": "Tags",
+          "sections": "Abschnitte",
+          "activity": "Aktivität",
+          "element": "Element",
+          "map": "Karte"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Ziel",
+        "description": "Zielring im Netzdiagramm, in Prozent (0 blendet ihn aus)"
+      },
+      {
+        "property": "tiles",
+        "title": "Übersichtskacheln"
+      },
+      {
+        "property": "chart",
+        "title": "Diagramm"
+      },
+      {
+        "property": "pages",
+        "title": "Seiten"
+      },
+      {
+        "property": "recent",
+        "title": "Letzte Aktivität"
+      },
+      {
+        "property": "preferences",
+        "title": "Einstellungen"
+      }
+    ]
+  }
+}

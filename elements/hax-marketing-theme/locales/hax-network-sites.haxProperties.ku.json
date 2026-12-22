@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Malperên tora HAX",
+    "description": "Her malper di tora HAX de wekî kartek, bi îkonên livok û rengên darika torê"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Kîjan malper, bi rêzê (nasname bi valahiyê veqetandî: web cloud try learn lab elements art psu); ji bo hemûyan vala bihêle"
+      }
+    ]
+  }
+}

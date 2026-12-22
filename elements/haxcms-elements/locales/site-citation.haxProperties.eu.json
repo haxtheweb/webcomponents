@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Aipatu orri hau",
+    "description": "Orri honen edo gune osoaren APA, MLA, Chicago edo BibTeX aipamen kopiagarria, gunearen informaziotik sortua"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Zer aipatu",
+        "description": "Aipatu uneko orria edo gune osoa",
+        "options": {
+          "page": "Orri hau",
+          "site": "Gune osoa"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Estilo lehenetsia",
+        "description": "Lehenik erakusten den estiloa; bisitariek alda dezakete",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

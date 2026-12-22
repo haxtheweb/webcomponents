@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Paso de orde",
+    "description": "Unha orde para executar, que deberías ver cando funciona e que facer se non funciona."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Título",
+        "description": "Que fai este paso; móstrase na súa cabeceira."
+      },
+      {
+        "property": "command",
+        "title": "Orde",
+        "description": "A orde que se executa. Texto sen formato; consérvanse os saltos de liña."
+      },
+      {
+        "property": "output",
+        "title": "Deberías ver",
+        "description": "O que mostra a orde cando funciona. Déixao baleiro para ocultar esta parte."
+      },
+      {
+        "slot": "",
+        "title": "Se non coincide",
+        "description": "Que probar cando o resultado é distinto."
+      }
+    ]
+  }
+}

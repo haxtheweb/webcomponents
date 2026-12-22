@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Iiglasi zekamva",
+    "description": "UFuture Traveler uyadada iiglasi zakhe zikhanya; mcofe ukuze uye kwelinye ixesha"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Umgca ophantsi kwakhe"
+      },
+      {
+        "property": "hint",
+        "title": "Indlela yokutshintsha ixesha lembali"
+      },
+      {
+        "property": "era",
+        "title": "Ixesha lembali aqala kulo",
+        "options": {
+          "now": "Namhlanje",
+          "steam": "Iminyaka yee-1880, ixesha lomphunga",
+          "nouveau": "Iminyaka yee-1900, ummangaliso wanamhlanje",
+          "deco": "Iminyaka yee-1920 enengxolo",
+          "wartime": "Iminyaka yee-1940, ipowusta yasekhaya",
+          "tomorrow": "Iminyaka yee-1960, ihlabathi langomso",
+          "rainbow": "Iminyaka yee-1970, umnyama wezulu",
+          "stripes": "Iminyaka yee-1980, yenkampani",
+          "neon": "Iminyaka yee-1980, i-cyberpunk",
+          "handheld": "Isixhobo sesandla, iintlobo ezine zohlaza",
+          "web": "Iminyaka yee-1990, iwebhu yokuqala",
+          "polygon": "Iipoligoni ezingama-64-bit",
+          "flash": "Iminyaka yee-2000, ikhathuni yewebhu",
+          "terminal": "Itheminali"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Fihla umqolo wamaxesha"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Ileyibhile yeqhosha yezifundi zesikrini"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Ileyibhile yomqolo wamaxesha"
+      }
+    ]
+  }
+}

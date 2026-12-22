@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Diwedd gwers",
+    "description": "Yn cloi gwers: beth a drafodwyd, pwyntiau allweddol, gwiriad a ble i fynd nesaf."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Pwyntiau allweddol",
+        "description": "Beth i'w gofio, un yr un."
+      },
+      {
+        "slot": "",
+        "title": "Gwiriad",
+        "description": "Rhywbeth i fyfyrio arno, cwestiwn hunanfyfyrio fel arfer."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Testun y cam nesaf",
+        "description": "Mae gwag yn defnyddio teitl y wers nesaf."
+      },
+      {
+        "property": "nextLink",
+        "title": "Dolen y cam nesaf",
+        "description": "Mae gwag yn mynd i'r wers nesaf."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Gwers",
+        "description": "Tudalen gwers arall i'w chloi; gwag yw gwers y dudalen hon."
+      }
+    ]
+  }
+}

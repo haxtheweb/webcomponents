@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Sorotan wulangan",
+    "description": "Siji sorotan ing ringkesan wulangan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon sing makili konsep."
+      },
+      {
+        "slot": "title",
+        "title": "Judhul",
+        "description": "Konsep utama sakilas."
+      },
+      {
+        "slot": "",
+        "title": "Subjudhul",
+        "description": "Rincian tambahan."
+      },
+      {
+        "property": "smart",
+        "title": "Data pinter",
+        "description": "Gunakna konteks sistem kanggo ngisi rincian kanthi dinamis.",
+        "options": {
+          "": "- ora ana -",
+          "audio": "Cacahe audio",
+          "images": "Gambar",
+          "objectives": "Ancas sinau",
+          "pages": "Cacahe kaca",
+          "playlists": "Cacahe dhaptar puter",
+          "readTime": "Kira-kira wektu maca",
+          "selfChecks": "Kagiyatan interaktif",
+          "video": "Cacahe video",
+          "videoLength": "Dawane video",
+          "dataTables": "Tabel data"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Warna aksen",
+        "description": "Werna aksen kanggo ikon."
+      },
+      {
+        "property": "disabled",
+        "title": "Dipateni",
+        "description": "Patenana sorotan iki."
+      }
+    ]
+  }
+}

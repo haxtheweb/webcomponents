@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trace-Player",
+    "description": "Spillt en Trace vum HAXcms-Motor of: d'Hooken, déi ausgeléist goufen, an d'Plugins, déi se ausgefouert hunn, all Späicherberäich, d'Spär vun der Websäit an d'Äntwert. Vergläicht zwee Trace Evenement fir Evenement."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Trace-Fichier",
+        "description": "En NDJSON-Export aus der Traces-Usiicht vum Log-Plugin oder een eenzelen Trace als JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaktioun",
+        "description": "D'Trace-ID, déi als Éischt gewise gëtt; déi éischt Transaktioun am Fichier, wann eidel"
+      },
+      {
+        "property": "compareId",
+        "title": "Vergläiche mat",
+        "description": "D'Trace-ID fir an der Vergläichen-Usiicht ze vergläichen"
+      },
+      {
+        "property": "view",
+        "title": "Usiicht",
+        "description": "Eidel weist d'Zäitleescht oder d'Lëscht fir Lieser, déi manner Beweegung hu wëllen",
+        "options": {
+          "": "Zäitleescht (Lëscht bei reduzéierter Beweegung)",
+          "timeline": "Zäitstrahl",
+          "list": "Lëscht",
+          "compare": "Vergläichen"
+        }
+      }
+    ]
+  }
+}

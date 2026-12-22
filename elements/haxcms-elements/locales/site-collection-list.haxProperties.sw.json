@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Mkusanyiko mahiri",
+    "description": "Mkusanyiko uliotengenezwa kutoka data ya manifesti ya tovuti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Mzazi",
+        "description": "Wekea matokeo kikomo kwa vipengee vyenye ukurasa huu mzazi."
+      },
+      {
+        "property": "tags",
+        "title": "Lebo",
+        "description": "Chuja kwa lebo (zilizotenganishwa kwa koma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Aina ya ukurasa",
+        "description": "Chuja kwa aina ya ukurasa."
+      },
+      {
+        "property": "published",
+        "title": "Hali ya uchapishaji",
+        "description": "Chuja kwa hali ya uchapishaji."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Hali ya kufichwa kwenye menyu",
+        "description": "Chuja kwa hali ya kufichwa kwenye menyu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Vipengee vinavyohusiana",
+        "description": "Chuja kwa vipengee vinavyohusiana."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Panga kwa",
+        "options": {
+          "title": "Kichwa",
+          "metadata.updated": "Tarehe ya kusasishwa",
+          "metadata.created": "Tarehe ya kuundwa",
+          "order": "Mpangilio"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Kikomo",
+        "description": "Wekea idadi ya matokeo kikomo."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Tenganisha mkusanyiko mahiri",
+        "description": "Badilisha kuwa Orodha ya mkusanyiko ili kuhariri moja kwa moja; vipengee vitaacha kusasishwa kiotomatiki kutoka kurasa za chanzo."
+      }
+    ]
+  }
+}

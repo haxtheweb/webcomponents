@@ -35,6 +35,8 @@
   "requiredHelp": "E hiahia ana a HAX ki tēnei mono; kāore e taea te whakaweto.",
   "locked": "Ka mau tonu te kā",
   "lockedHelp": "Ka puritia e tēnei tāutanga tēnei mono kia kā tonu.",
+  "onEverywhere": "Kua kā mō ngā pae katoa",
+  "onEverywhereHelp": "Ka whakakā tēnei HAXcms i tēnei mō ngā pae katoa, nō reira ko te kaiwhakahaere pūnaha anake ka āhei ki te whakaweto.",
   "blocked": "Kua aukatia",
   "blockedHelp": "Kāore tēnei tāutanga e whakaae ki tēnei mono.",
   "missing": "E hiahia ana ki {list}, kāore anō kia tāutahia",

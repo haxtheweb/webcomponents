@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Iisayithi zothungelwano lwe-HAX",
+    "description": "Zonke iisayithi kuthungelwano lweHAX njengekhadi, neeaikhoni ezishukumayo nemibala yebha yothungelwano"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Zeziphi iisayithi, ngokulandelelana (iiid ezahlulwe ngezithuba: web cloud try learn lab elements art psu); shiya kungenanto kuzo zonke"
+      }
+    ]
+  }
+}

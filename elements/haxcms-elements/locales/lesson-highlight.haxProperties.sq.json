@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Pikë kryesore e mësimit",
+    "description": "Një pikë e vetme kryesore brenda një përmbledhjeje mësimi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona që përfaqëson konceptin."
+      },
+      {
+        "slot": "title",
+        "title": "Titulli",
+        "description": "Koncepti kryesor me një vështrim."
+      },
+      {
+        "slot": "",
+        "title": "Nëntitulli",
+        "description": "Detaj shtesë."
+      },
+      {
+        "property": "smart",
+        "title": "Të dhëna të zgjuara",
+        "description": "Përdorni kontekstin e sistemit për t'i plotësuar hollësitë dinamikisht.",
+        "options": {
+          "": "- asnjë -",
+          "audio": "Numri i audiove",
+          "images": "Imazhet",
+          "objectives": "Objektivat e të nxënit",
+          "pages": "Numri i faqeve",
+          "playlists": "Numri i listave të luajtjes",
+          "readTime": "Koha e vlerësuar e leximit",
+          "selfChecks": "Veprimtari ndërvepruese",
+          "video": "Numri i videove",
+          "videoLength": "Kohëzgjatja e videos",
+          "dataTables": "Tabelat e të dhënave"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Ngjyra theksuese",
+        "description": "Ngjyra theksuese për ikonën."
+      },
+      {
+        "property": "disabled",
+        "title": "I çaktivizuar",
+        "description": "Çaktivizo këtë pikë kryesore."
+      }
+    ]
+  }
+}

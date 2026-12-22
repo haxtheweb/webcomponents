@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kamachi thatki",
+    "description": "Purichina kamachi, llamk'aptin imata rikunayki, mana llamk'aptintaq imata ruranayki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Suti",
+        "description": "Imatam kay thatki ruran, umanpi rikuchisqa."
+      },
+      {
+        "property": "command",
+        "title": "Kamachiy",
+        "description": "Purichina kamachi. Ch'uya qillqa; siq'i p'akikunaqa waqaychasqam."
+      },
+      {
+        "property": "output",
+        "title": "Kaytam rikunayki",
+        "description": "Imatam kamachi rikuchin llamk'aptin. Kay rakita pakanapaqqa ch'usaqta saqiy."
+      },
+      {
+        "slot": "",
+        "title": "Mana tupaptinqa",
+        "description": "Imatam yanapayta atikun lluqsiynin huk hina kaptin."
+      }
+    ]
+  }
+}

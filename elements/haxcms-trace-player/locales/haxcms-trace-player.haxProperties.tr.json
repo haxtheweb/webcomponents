@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "İz oynatıcı",
+    "description": "Bir HAXcms motoru izini yeniden oynatır: tetiklenen kancalar ve onları çalıştıran eklentiler, her depolama kapsamı, site kilidi ve yanıt. İki izi olay olay karşılaştırır."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "İz dosyası",
+        "description": "Günlük eklentisinin Traces görünümünden bir NDJSON dışa aktarımı veya JSON olarak tek bir iz"
+      },
+      {
+        "property": "traceId",
+        "title": "İşlem",
+        "description": "İlk gösterilecek izin kimliği; boşsa dosyadaki ilk işlem"
+      },
+      {
+        "property": "compareId",
+        "title": "Şununla karşılaştır",
+        "description": "Karşılaştır görünümünde karşılaştırılacak izin kimliği"
+      },
+      {
+        "property": "view",
+        "title": "Görünüm",
+        "description": "Boşsa zaman çizelgesi, daha az hareket isteyen okurlar için ise liste gösterilir",
+        "options": {
+          "": "Zaman çizelgesi (azaltılmış harekette liste)",
+          "timeline": "Zaman çizelgesi",
+          "list": "Liste",
+          "compare": "Karşılaştır"
+        }
+      }
+    ]
+  }
+}

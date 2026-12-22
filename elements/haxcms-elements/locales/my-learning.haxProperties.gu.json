@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "મારું શિક્ષણ",
+    "description": "મુલાકાતીએ આ પૃષ્ઠ, વિભાગ કે સાઇટ પર શું કર્યું તેનું ડેશબોર્ડ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "વ્યાપ",
+        "description": "આ પૃષ્ઠની સાપેક્ષે કયાં પૃષ્ઠો આવરી લે છે",
+        "options": {
+          "page": "આ પેજ",
+          "parent": "મૂળ પૃષ્ઠ અને તેનાં પેટા-પૃષ્ઠો",
+          "branch": "આ શાખા (મૂળ પૃષ્ઠ અને તેની નીચેનું બધું)",
+          "children": "આ પૃષ્ઠ નીચેનાં બધાં પેટા-પૃષ્ઠો",
+          "site": "આખી સાઇટ"
+        }
+      },
+      {
+        "property": "view",
+        "title": "શરૂઆતનું દૃશ્ય",
+        "description": "ચાર્ટ પ્રવૃત્તિને પહેલાં કેવી રીતે જૂથબદ્ધ કરે છે",
+        "options": {
+          "concepts": "વિભાવનાઓ",
+          "tags": "ટૅગ્સ",
+          "sections": "વિભાગો",
+          "activity": "પ્રવૃત્તિ",
+          "element": "ઘટક",
+          "map": "નકશો"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "લક્ષ્ય",
+        "description": "રડાર પર લક્ષ્યનું વર્તુળ, ટકામાં (0 તેને છુપાવે છે)"
+      },
+      {
+        "property": "tiles",
+        "title": "સારાંશ ટાઇલ્સ"
+      },
+      {
+        "property": "chart",
+        "title": "ચાર્ટ"
+      },
+      {
+        "property": "pages",
+        "title": "પાનાં"
+      },
+      {
+        "property": "recent",
+        "title": "તાજેતરની પ્રવૃત્તિ"
+      },
+      {
+        "property": "preferences",
+        "title": "પસંદગીઓ"
+      }
+    ]
+  }
+}

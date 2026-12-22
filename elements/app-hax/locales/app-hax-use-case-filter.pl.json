@@ -152,6 +152,7 @@
   "importKindQuiz": "Quizy",
   "importKindLink": "Linki",
   "importKindFiles": "Pliki",
+  "noKitsMatchSearch": "Żaden Kit nie pasuje do „{term}”.",
   "clearSearch": "Wyczyść wyszukiwanie",
   "showAllKits": "Pokaż wszystkie zestawy",
   "archivedSitesHeading": "Zarchiwizowane witryny",

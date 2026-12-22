@@ -425,6 +425,9 @@
   "layout3-1": "2: rakafara zvakanyanya & rakamanikana zvakanyanya",
   "linkAddress": "Kero yechinongedzo",
   "linkPlaceholder": "Namatidza kana nyora chinongedzo",
+  "linkNewWindow": "Vhura muhwindo idzva",
+  "linkOpensNewWindow": "Inovhurika muhwindo idzva",
+  "linkOptions": "Sarudzo dzelinki",
   "listsOnly": "Marondedzero chete",
   "moreFormats": "Mamwe mafomati",
   "moreTools": "Mamwe maturusi",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Hapana matemplate anoenderana nesefa iyoyo.",
   "includeTemplateFiles": "Isa mafaira arinoshandisa",
   "includeTemplateFilesDescription": "Inokopa mifananidzo nemagwaro arinobatanidza kwariri, kuti rishandewo pane imwe saiti.",
+  "templateSavedIn": "Tembireti \"{title}\" yachengetwa ({where})",
+  "templateSavedInWithOneFile": "Tembireti \"{title}\" yachengetwa nefaira 1 ({where})",
+  "templateSavedInWithFiles": "Tembireti \"{title}\" yachengetwa nemafaira {count} ({where})",
+  "templateSavedInWithoutFiles": "Tembireti \"{title}\" yachengetwa ({where}), asi kwete mafaira ayo: {message}",
   "uploadTooLarge": "faira iri {size} MB, uye saiti iyi inogamuchira mafaira kusvika {max} MB"
 }

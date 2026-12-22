@@ -2,10 +2,11 @@
   "barChart": "داده · نمودار میله‌ای",
   "lineChart": "داده · نمودار خطی",
   "pieChart": "داده · نمودار دایره‌ای",
-  "showDataTable": "نمایش جدول داده",
-  "downloadData": "دانلود داده (.csv)",
-  "series": "سری {n}",
   "barChartLabel": "نمودار میله‌ای",
   "lineChartLabel": "نمودار خطی",
-  "pieChartLabel": "نمودار دایره‌ای"
+  "pieChartLabel": "نمودار دایره‌ای",
+  "showDataTable": "نمایش جدول داده",
+  "dataTable": "جدول داده",
+  "downloadData": "دانلود داده (.csv)",
+  "series": "سری {n}"
 }

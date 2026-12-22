@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Spletišča omrežja HAX",
+    "description": "Vsa spletišča v omrežju HAX kot kartice, z animiranimi ikonami in barvami omrežne vrstice"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Katera spletišča in v katerem vrstnem redu (id-ji, ločeni s presledki: web cloud try learn lab elements art psu); za vsa pustite prazno"
+      }
+    ]
+  }
+}

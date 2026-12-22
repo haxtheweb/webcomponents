@@ -425,6 +425,9 @@
   "layout3-1": "2: szélesebb és keskenyebb",
   "linkAddress": "Hivatkozás címe",
   "linkPlaceholder": "Illesszen be vagy írjon be egy hivatkozást",
+  "linkNewWindow": "Megnyitás új ablakban",
+  "linkOpensNewWindow": "Új ablakban nyílik meg",
+  "linkOptions": "Hivatkozás beállításai",
   "listsOnly": "Csak listák",
   "moreFormats": "További formátumok",
   "moreTools": "További eszközök",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Egy sablon sem felel meg a szűrőnek.",
   "includeTemplateFiles": "A használt fájlok belefoglalása",
   "includeTemplateFilesDescription": "Átmásolja a hivatkozott képeket és dokumentumokat, így másik webhelyen is működik.",
+  "templateSavedIn": "A(z) „{title}” sablon mentve ({where})",
+  "templateSavedInWithOneFile": "A(z) „{title}” sablon mentve 1 fájllal ({where})",
+  "templateSavedInWithFiles": "A(z) „{title}” sablon mentve {count} fájllal ({where})",
+  "templateSavedInWithoutFiles": "A(z) „{title}” sablon mentve ({where}), de a fájljai nem: {message}",
   "uploadTooLarge": "a fájl {size} MB, ez a webhely pedig legfeljebb {max} MB-os fájlokat fogad"
 }

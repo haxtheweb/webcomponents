@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Samtyckesruta",
+    "description": "Frågar en besökare innan en tredjepartstjänst kontaktas. Visas av HAXcms och av inbäddande element, placeras inte av författare."
+  }
+}

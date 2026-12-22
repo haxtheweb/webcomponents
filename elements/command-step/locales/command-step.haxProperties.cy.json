@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Cam gorchymyn",
+    "description": "Gorchymyn i'w redeg, beth ddylech chi ei weld pan fydd yn gweithio, a beth i'w wneud os nad yw."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Teitl",
+        "description": "Beth mae'r cam hwn yn ei wneud, i'w weld yn ei bennyn."
+      },
+      {
+        "property": "command",
+        "title": "Gorchymyn",
+        "description": "Y gorchymyn i'w redeg. Testun plaen; cedwir toriadau llinell."
+      },
+      {
+        "property": "output",
+        "title": "Dylech weld",
+        "description": "Beth mae'r gorchymyn yn ei argraffu pan fydd yn gweithio. Gadewch yn wag i guddio'r rhan hon."
+      },
+      {
+        "slot": "",
+        "title": "Os nad yw'n cyfateb",
+        "description": "Beth i'w drio pan fydd yr allbwn yn wahanol."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Fine di lezzione",
+    "description": "Chjude una lezzione: ciò chì s'hè vistu, i punti chjave, una verificazione è induve andà dopu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Punti chjave",
+        "description": "Ciò chì ci vole à ritene, unu per elementu."
+      },
+      {
+        "slot": "",
+        "title": "Verificazione",
+        "description": "Qualcosa da riflette, di solitu una dumanda d'autoriflessione."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Testu di a tappa seguente",
+        "description": "Viotu usa u titulu di a lezzione seguente."
+      },
+      {
+        "property": "nextLink",
+        "title": "Liame di a tappa seguente",
+        "description": "Viotu mena à a lezzione seguente."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lezzione",
+        "description": "A pagina di un'altra lezzione da chjude; viotu hè a lezzione di sta pagina."
+      }
+    ]
+  }
+}

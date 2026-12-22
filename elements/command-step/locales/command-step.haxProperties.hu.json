@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Parancslépés",
+    "description": "Egy futtatandó parancs, mit kell látnod, ha működik, és mit tegyél, ha nem."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Cím",
+        "description": "Mit csinál ez a lépés; a fejlécben jelenik meg."
+      },
+      {
+        "property": "command",
+        "title": "Parancs",
+        "description": "A futtatandó parancs. Egyszerű szöveg; a sortörések megmaradnak."
+      },
+      {
+        "property": "output",
+        "title": "Ezt kell látnod",
+        "description": "Mit ír ki a parancs, ha működik. Hagyd üresen a rész elrejtéséhez."
+      },
+      {
+        "slot": "",
+        "title": "Ha nem egyezik",
+        "description": "Mit érdemes kipróbálni, ha a kimenet eltér."
+      }
+    ]
+  }
+}

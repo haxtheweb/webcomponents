@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Învățarea mea",
+    "description": "Panou cu ce a făcut vizitatorul pe această pagină, secțiune sau site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Domeniu",
+        "description": "Ce pagini acoperă, raportat la această pagină",
+        "options": {
+          "page": "Această pagină",
+          "parent": "Pagina-părinte și subpaginile ei",
+          "branch": "Această ramură (pagina-părinte și tot ce e sub ea)",
+          "children": "Toate subpaginile acestei pagini",
+          "site": "Întregul site"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Vizualizare inițială",
+        "description": "Cum grupează graficul activitatea la început",
+        "options": {
+          "concepts": "Concepte",
+          "tags": "Etichete",
+          "sections": "Secțiuni",
+          "activity": "Activitate",
+          "element": "Element",
+          "map": "Hartă"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Obiectiv",
+        "description": "Inelul obiectivului pe radar, în procente (0 îl ascunde)"
+      },
+      {
+        "property": "tiles",
+        "title": "Casete rezumat"
+      },
+      {
+        "property": "chart",
+        "title": "Grafic"
+      },
+      {
+        "property": "pages",
+        "title": "Pagini"
+      },
+      {
+        "property": "recent",
+        "title": "Activitate recentă"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferințe"
+      }
+    ]
+  }
+}

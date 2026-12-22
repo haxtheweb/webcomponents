@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Chakakosha muchidzidzo",
+    "description": "Chinhu chimwe chakakosha mukati mepfupiso yechidzidzo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Aikoni",
+        "description": "Aikoni inomiririra pfungwa."
+      },
+      {
+        "slot": "title",
+        "title": "Musoro",
+        "description": "Pfungwa huru pakutarisa."
+      },
+      {
+        "slot": "",
+        "title": "Musoro mudiki",
+        "description": "Ruzivo rwekuwedzera."
+      },
+      {
+        "property": "smart",
+        "title": "Data rakangwara",
+        "description": "Shandisa mamiriro esisitimu kuzadza zvakadzama zvega.",
+        "options": {
+          "": "- hapana -",
+          "audio": "Huwandu hwezvinonzwika",
+          "images": "Mifananidzo",
+          "objectives": "Zvinangwa zvekudzidza",
+          "pages": "Huwandu hwemapeji",
+          "playlists": "Huwandu hwerondedzero dzekutamba",
+          "readTime": "Nguva yekuverenga inofungidzirwa",
+          "selfChecks": "Mabasa ekudyidzana",
+          "video": "Huwandu hwemavhidhiyo",
+          "videoLength": "Kureba kwevhidhiyo",
+          "dataTables": "Matafura edhata"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Ruvara rwekusimbisa",
+        "description": "Ruvara rwekusimbisa rweaikoni."
+      },
+      {
+        "property": "disabled",
+        "title": "Zvakadzimwa",
+        "description": "Dzima chinhu ichi chakakosha."
+      }
+    ]
+  }
+}

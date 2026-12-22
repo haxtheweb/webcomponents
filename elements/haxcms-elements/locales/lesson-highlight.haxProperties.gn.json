@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Mbo'epy mba'e iñimportantéva",
+    "description": "Peteĩ mba'e iñimportantéva mbo'epy jehechapy ryepýpe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ta'ãnga'i",
+        "description": "Ta'ãnga'i ohechaukáva ñe'ẽmbykyrã."
+      },
+      {
+        "slot": "title",
+        "title": "Téra",
+        "description": "Ñe'ẽmbykyrã tenondegua pya'e jehechápe."
+      },
+      {
+        "slot": "",
+        "title": "Teratee mokõiha",
+        "description": "Mba'emimi ojoapýva."
+      },
+      {
+        "property": "smart",
+        "title": "Mba'ekuaarã iñarandúva",
+        "description": "Eipuru apopyvusu rekoha emyenyhẽ hag̃ua umi mba'emimi ijeheguiete.",
+        "options": {
+          "": "- mba'eveichagua -",
+          "audio": "Mboy mba'epu",
+          "images": "Ta'ãnga",
+          "objectives": "Tembikuaa jehupytyrã",
+          "pages": "Mboy kuatiarogue",
+          "playlists": "Mboy mbopurahéi rysýi",
+          "readTime": "Moñe'ẽ aravo ojepy'amongetáva",
+          "selfChecks": "Tembiapo oñomongetáva",
+          "video": "Mboy ta'ãngamýi",
+          "videoLength": "Ta'ãngamýi pukukue",
+          "dataTables": "Marandu rysýi"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Sa'y ojehechaukavéva",
+        "description": "Sa'y ojehechaukavéva ta'ãnga'ípe g̃uarã."
+      },
+      {
+        "property": "disabled",
+        "title": "Ojepe'apyre",
+        "description": "Embogue ko mba'e iñimportantéva."
+      }
+    ]
+  }
+}

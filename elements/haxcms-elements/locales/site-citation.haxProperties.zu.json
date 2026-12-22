@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Caphuna leli khasi",
+    "description": "Incazelo ye-APA, MLA, Chicago noma BibTeX ekopishekayo yaleli khasi noma yesayithi lonke, eyakhiwe ngolwazi lwesayithi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Okumele kucashunwe",
+        "description": "Caphuna ikhasi lamanje noma isayithi lonke",
+        "options": {
+          "page": "Leli khasi",
+          "site": "Isayithi lonke"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Isitayela esizenzakalelayo",
+        "description": "Isitayela esiboniswa kuqala; izivakashi zingasishintsha",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

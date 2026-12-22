@@ -35,6 +35,8 @@
   "requiredHelp": "HAX þarfnast þessarar viðbótar; ekki er hægt að slökkva á henni.",
   "locked": "Haldið í gangi",
   "lockedHelp": "Þessi uppsetning heldur þessari viðbót í gangi.",
+  "onEverywhere": "Virkt fyrir alla vefi",
+  "onEverywhereHelp": "Þetta HAXcms virkjar það fyrir alla vefi, svo aðeins kerfisstjóri getur slökkt á því.",
   "blocked": "Lokað",
   "blockedHelp": "Þessi uppsetning leyfir ekki þessa viðbót.",
   "missing": "Þarfnast {list}, sem er ekki uppsett",

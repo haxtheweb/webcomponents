@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Trình phát dòng thời gian",
+    "description": "Các sự kiện theo thời gian, theo ba cách: dải kéo được kèm tổng quan, mỗi sự kiện một trang chiếu, hoặc danh sách đơn giản. Sự kiện là danh sách do bạn viết, mỗi sự kiện có ngày và tiêu đề."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Tiêu đề",
+        "description": "Hiển thị trong phần đầu của dòng thời gian."
+      },
+      {
+        "property": "view",
+        "title": "Chế độ xem",
+        "description": "Dòng thời gian mở ra thế nào: dải để kéo, mỗi sự kiện một trang chiếu, hoặc danh sách đơn giản.",
+        "options": {
+          "bands": "Dải",
+          "slides": "Trang trình bày",
+          "list": "Danh sách"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Sự kiện",
+        "description": "Danh sách có một mục cho mỗi sự kiện. Bắt đầu mỗi mục bằng ngày trong phần tử time, rồi đến tiêu đề, rồi văn bản hoặc hình ảnh bất kỳ."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ẩn phần đầu",
+        "description": "Bỏ khung và phần đầu, dành cho dòng thời gian nằm trong khối khác."
+      }
+    ]
+  }
+}

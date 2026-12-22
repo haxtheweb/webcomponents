@@ -2,10 +2,11 @@
   "barChart": "Data · Carta bar",
   "lineChart": "Data · Carta garis",
   "pieChart": "Data · Carta pai",
-  "showDataTable": "Tunjukkan jadual data",
-  "downloadData": "Muat turun data (.csv)",
-  "series": "Siri {n}",
   "barChartLabel": "carta bar",
   "lineChartLabel": "carta garis",
-  "pieChartLabel": "carta pai"
+  "pieChartLabel": "carta pai",
+  "showDataTable": "Tunjukkan jadual data",
+  "dataTable": "Jadual data",
+  "downloadData": "Muat turun data (.csv)",
+  "series": "Siri {n}"
 }

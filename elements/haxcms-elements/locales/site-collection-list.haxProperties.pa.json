@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "ਸਮਾਰਟ ਸੰਗ੍ਰਹਿ",
+    "description": "ਸਾਈਟ ਦੇ ਮੈਨੀਫੈਸਟ ਡਾਟਾ ਤੋਂ ਬਣਿਆ ਸੰਗ੍ਰਹਿ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "ਮੂਲ ਪੰਨਾ",
+        "description": "ਨਤੀਜੇ ਇਸ ਮੂਲ ਪੰਨੇ ਵਾਲੀਆਂ ਆਈਟਮਾਂ ਤੱਕ ਸੀਮਤ ਕਰੋ।"
+      },
+      {
+        "property": "tags",
+        "title": "ਟੈਗ",
+        "description": "ਟੈਗਾਂ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ (ਕਾਮਿਆਂ ਨਾਲ ਵੱਖ)।"
+      },
+      {
+        "property": "pageType",
+        "title": "ਪੰਨੇ ਦੀ ਕਿਸਮ",
+        "description": "ਪੰਨੇ ਦੀ ਕਿਸਮ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ।"
+      },
+      {
+        "property": "published",
+        "title": "ਪ੍ਰਕਾਸ਼ਨ ਸਥਿਤੀ",
+        "description": "ਪ੍ਰਕਾਸ਼ਨ ਸਥਿਤੀ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ।"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "ਮੀਨੂ ਵਿੱਚ ਲੁਕੀ ਸਥਿਤੀ",
+        "description": "ਮੀਨੂ ਵਿੱਚ ਲੁਕੀ ਸਥਿਤੀ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ।"
+      },
+      {
+        "property": "relatedItems",
+        "title": "ਸੰਬੰਧਿਤ ਆਈਟਮਾਂ",
+        "description": "ਸੰਬੰਧਿਤ ਆਈਟਮਾਂ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ।"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ਇਸ ਮੁਤਾਬਕ ਛਾਂਟੋ",
+        "options": {
+          "title": "ਸਿਰਲੇਖ",
+          "metadata.updated": "ਅੱਪਡੇਟ ਦੀ ਤਾਰੀਖ",
+          "metadata.created": "ਬਣਾਉਣ ਦੀ ਤਾਰੀਖ",
+          "order": "ਕ੍ਰਮ"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "ਸੀਮਾ",
+        "description": "ਨਤੀਜਿਆਂ ਦੀ ਗਿਣਤੀ ਸੀਮਤ ਕਰੋ।"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "ਸਮਾਰਟ ਸੰਗ੍ਰਹਿ ਵੱਖ ਕਰੋ",
+        "description": "ਸਿੱਧੀ ਸੋਧ ਲਈ ਸੰਗ੍ਰਹਿ ਸੂਚੀ ਵਿੱਚ ਬਦਲੋ; ਆਈਟਮਾਂ ਸਰੋਤ ਪੰਨਿਆਂ ਤੋਂ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟ ਹੋਣੋਂ ਬੰਦ ਹੋ ਜਾਣਗੀਆਂ।"
+      }
+    ]
+  }
+}

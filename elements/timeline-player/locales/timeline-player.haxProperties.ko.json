@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "타임라인 플레이어",
+    "description": "시간 속 사건을 세 가지로 보여 줍니다. 개요가 있는 끌 수 있는 띠, 사건마다 슬라이드 하나, 또는 단순한 목록입니다. 사건은 직접 작성하는 목록이며 각각 날짜와 제목이 있습니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "제목",
+        "description": "타임라인 머리글에 표시됩니다."
+      },
+      {
+        "property": "view",
+        "title": "보기",
+        "description": "타임라인이 열리는 방식: 끌 수 있는 띠, 사건마다 슬라이드 하나, 또는 단순한 목록.",
+        "options": {
+          "bands": "밴드",
+          "slides": "슬라이드",
+          "list": "목록"
+        }
+      },
+      {
+        "slot": "",
+        "title": "이벤트",
+        "description": "사건마다 항목이 하나인 목록입니다. 각 항목을 time 요소의 날짜로 시작하고, 제목을 쓴 다음, 원하는 텍스트나 이미지를 넣으세요."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "머리글 숨기기",
+        "description": "다른 블록 안의 타임라인을 위해 테두리와 머리글을 뺍니다."
+      }
+    ]
+  }
+}

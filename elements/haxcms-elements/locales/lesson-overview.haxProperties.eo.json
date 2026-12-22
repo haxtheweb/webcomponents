@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Superrigardo de la leciono",
+    "description": "Resuma bloko de elstaraĵoj ĉe la komenco de leciono."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Celoj",
+        "description": "Kion lernantoj povos fari, po unu."
+      },
+      {
+        "property": "needs",
+        "title": "Vi bezonos",
+        "description": "Materialoj, kontoj aŭ preparoj pretigendaj, po unu."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Kaŝi la tempotakson",
+        "description": "Kaŝi kiom daŭras la leciono kaj kion ĝi enhavas."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Leciono",
+        "description": "La paĝo de alia leciono por priskribi; malplena estas la leciono de ĉi tiu paĝo."
+      }
+    ]
+  }
+}

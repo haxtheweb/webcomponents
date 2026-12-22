@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mijn leren",
+    "description": "Dashboard van wat de bezoeker heeft gedaan op deze pagina, sectie of site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Bereik",
+        "description": "Welke pagina's het omvat, gezien vanaf deze pagina",
+        "options": {
+          "page": "Deze pagina",
+          "parent": "Bovenliggende pagina en haar subpagina's",
+          "branch": "Deze tak (bovenliggende pagina en alles eronder)",
+          "children": "Alle subpagina's onder deze pagina",
+          "site": "Hele site"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Beginweergave",
+        "description": "Hoe de grafiek activiteit eerst groepeert",
+        "options": {
+          "concepts": "Concepten",
+          "tags": "Tags",
+          "sections": "Secties",
+          "activity": "Activiteit",
+          "element": "Element",
+          "map": "Kaart"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Doel",
+        "description": "Doelring op de radar, in procenten (0 verbergt deze)"
+      },
+      {
+        "property": "tiles",
+        "title": "Samenvattingstegels"
+      },
+      {
+        "property": "chart",
+        "title": "Grafiek"
+      },
+      {
+        "property": "pages",
+        "title": "Pagina's"
+      },
+      {
+        "property": "recent",
+        "title": "Recente activiteit"
+      },
+      {
+        "property": "preferences",
+        "title": "Voorkeuren"
+      }
+    ]
+  }
+}

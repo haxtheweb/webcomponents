@@ -2,10 +2,11 @@
   "barChart": "Duomenys · Stulpelinė diagrama",
   "lineChart": "Duomenys · Linijinė diagrama",
   "pieChart": "Duomenys · Skritulinė diagrama",
-  "showDataTable": "Rodyti duomenų lentelę",
-  "downloadData": "Atsisiųsti duomenis (.csv)",
-  "series": "{n} serija",
   "barChartLabel": "stulpelinė diagrama",
   "lineChartLabel": "linijinė diagrama",
-  "pieChartLabel": "skritulinė diagrama"
+  "pieChartLabel": "skritulinė diagrama",
+  "showDataTable": "Rodyti duomenų lentelę",
+  "dataTable": "Duomenų lentelė",
+  "downloadData": "Atsisiųsti duomenis (.csv)",
+  "series": "{n} serija"
 }

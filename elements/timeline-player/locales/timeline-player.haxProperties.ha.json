@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Mai kunna jadawalin lokaci",
+    "description": "Abubuwan da suka faru a lokaci, ta hanyoyi uku: madauri da ake ja tare da taƙaitaccen bayani, nunin faifai ɗaya ga kowane lamari, ko jeri mai sauƙi. Abubuwan da suka faru jeri ne da ka rubuta, kowanne da kwanan wata da take."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Take",
+        "description": "Ana nuna shi a kan jadawalin lokaci."
+      },
+      {
+        "property": "view",
+        "title": "Duba",
+        "description": "Yadda jadawalin lokaci ke buɗewa: madauri da kake ja, nunin faifai ɗaya ga kowane lamari, ko jeri mai sauƙi.",
+        "options": {
+          "bands": "Ratsi",
+          "slides": "Silaid",
+          "list": "Jeri"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Abubuwan da suka faru",
+        "description": "Jeri mai abu ɗaya ga kowane lamari. Fara kowane abu da kwanan wata a cikin abin time, sannan take, sannan kowane rubutu ko hoto."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ɓoye kai",
+        "description": "Cire firam da kai, don jadawalin lokaci a cikin wani sashe."
+      }
+    ]
+  }
+}

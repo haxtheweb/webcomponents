@@ -152,6 +152,7 @@
   "importKindQuiz": "Imtixaanno gaagaaban",
   "importKindLink": "Xiriiriyeyaal",
   "importKindFiles": "Faylal",
+  "noKitsMatchSearch": "Ma jirto Kit u dhigma \"{term}\".",
   "clearSearch": "Nadiifi raadinta",
   "showAllKits": "Muuji dhammaan Kit-yada",
   "archivedSitesHeading": "Goobaha kaydsan",

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citează această pagină",
+    "description": "Citare APA, MLA, Chicago sau BibTeX de copiat pentru această pagină sau tot site-ul, creată din informațiile site-ului"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ce se citează",
+        "description": "Citează pagina curentă sau tot site-ul",
+        "options": {
+          "page": "Această pagină",
+          "site": "Întregul site"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Stil implicit",
+        "description": "Stilul afișat primul; vizitatorii îl pot schimba",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

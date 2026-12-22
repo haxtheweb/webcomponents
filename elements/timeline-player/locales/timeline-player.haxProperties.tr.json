@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Zaman çizelgesi oynatıcı",
+    "description": "Zaman içindeki olaylar, üç şekilde: genel görünümlü sürüklenebilir bantlar, olay başına bir slayt veya düz liste. Olaylar sizin yazdığınız bir listedir; her birinin tarihi ve başlığı vardır."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Başlık",
+        "description": "Zaman çizelgesinin başlığında gösterilir."
+      },
+      {
+        "property": "view",
+        "title": "Görünüm",
+        "description": "Zaman çizelgesinin nasıl açılacağı: sürüklediğiniz bantlar, olay başına bir slayt veya düz liste.",
+        "options": {
+          "bands": "Şeritler",
+          "slides": "Slaytlar",
+          "list": "Liste"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Olaylar",
+        "description": "Olay başına bir öğe içeren liste. Her öğeye time öğesi içinde bir tarihle başlayın, ardından başlık, sonra istediğiniz metin veya görsel."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Başlığı gizle",
+        "description": "Başka bir blok içindeki zaman çizelgesi için çerçeveyi ve başlığı çıkarır."
+      }
+    ]
+  }
+}

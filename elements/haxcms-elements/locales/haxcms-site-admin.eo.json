@@ -21,6 +21,8 @@
   "viewsDescription": "Konservitaj demandoj montrataj kiel blokoj",
   "features": "Funkcioj",
   "featuresDescription": "Ŝalti aŭ malŝalti kapablojn",
+  "plugins": "Kromprogramoj",
+  "pluginsDescription": "Ŝaltu aŭ malŝaltu kromprogramojn por ĉi tiu retejo",
   "editor": "Redaktilo",
   "editorDescription": "Nivelo de sperto kaj ilobreto",
   "blocks": "Blokoj",

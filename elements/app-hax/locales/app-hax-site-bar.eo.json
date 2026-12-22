@@ -47,6 +47,7 @@
   "downloadPreparing": "Pretigado de {siteName} por elŝuto",
   "optionsFor": "Opcioj por {title}",
   "copySiteTitle": "Ĉu kopii {title}?",
+  "copySiteMessage": "Faras novan retejon kun la samaj paĝoj, dosieroj kaj agordoj, nomatan \"{title} (copy)\". La originalo ne ŝanĝiĝas.",
   "copySiteConfirm": "Kopii retejon",
   "archiveSiteTitle": "Ĉu arkivi {title}?",
   "archiveSiteMessage": "{title} forlasas viajn aktivajn retejojn. Vi povas restarigi aŭ elŝuti ĝin el Arkivitaj iam ajn.",

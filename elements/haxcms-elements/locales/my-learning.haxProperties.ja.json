@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "マイ学習",
+    "description": "このページ、セクション、サイトで訪問者が行ったことのダッシュボード。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "範囲",
+        "description": "このページを基準に、どのページを対象にするか",
+        "options": {
+          "page": "このページ",
+          "parent": "親ページとその子ページ",
+          "branch": "この枝（親ページとその下すべて）",
+          "children": "このページの下のすべての子ページ",
+          "site": "サイト全体"
+        }
+      },
+      {
+        "property": "view",
+        "title": "最初の表示",
+        "description": "グラフで最初に活動をどうまとめるか",
+        "options": {
+          "concepts": "コンセプト",
+          "tags": "タグ",
+          "sections": "セクション",
+          "activity": "アクティビティ",
+          "element": "要素",
+          "map": "地図"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "目標",
+        "description": "レーダー上の目標リング（パーセント、0 で非表示）"
+      },
+      {
+        "property": "tiles",
+        "title": "概要タイル"
+      },
+      {
+        "property": "chart",
+        "title": "グラフ"
+      },
+      {
+        "property": "pages",
+        "title": "ページ"
+      },
+      {
+        "property": "recent",
+        "title": "最近のアクティビティ"
+      },
+      {
+        "property": "preferences",
+        "title": "設定"
+      }
+    ]
+  }
+}

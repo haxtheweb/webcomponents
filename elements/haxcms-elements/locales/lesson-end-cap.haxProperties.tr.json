@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ders kapanışı",
+    "description": "Bir dersi kapatır: neler işlendi, önemli noktalar, bir kontrol ve sonra nereye gidileceği."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Önemli noktalar",
+        "description": "Akılda kalması gerekenler, her biri ayrı."
+      },
+      {
+        "slot": "",
+        "title": "Kontrol",
+        "description": "Üzerinde düşünülecek bir şey, genellikle bir öz değerlendirme sorusu."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Sonraki adım metni",
+        "description": "Boşsa sonraki dersin başlığı kullanılır."
+      },
+      {
+        "property": "nextLink",
+        "title": "Sonraki adım bağlantısı",
+        "description": "Boşsa sonraki derse gider."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ders",
+        "description": "Kapatılacak başka bir dersin sayfası; boşsa bu sayfanın dersi."
+      }
+    ]
+  }
+}

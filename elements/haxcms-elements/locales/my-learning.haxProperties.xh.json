@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Ukufunda kwam",
+    "description": "Ideshibhodi yento eyenziwe lundwendwe kweli phepha, icandelo okanye isayithi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ububanzi",
+        "description": "Ngawaphi amaphepha eliwaqukayo, xa kuthelekiswa neli phepha",
+        "options": {
+          "page": "Eli phepha",
+          "parent": "Iphepha elingumzali namaphepha alo angaphantsi",
+          "branch": "Eli sebe (umzali nako konke okuphantsi kwakhe)",
+          "children": "Onke amaphepha angaphantsi kweli phepha",
+          "site": "Isayithi yonke"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Umboniso wokuqala",
+        "description": "Indlela itshathi equkanisa ngayo umsebenzi kuqala",
+        "options": {
+          "concepts": "Imibono",
+          "tags": "Iithegi",
+          "sections": "Amacandelo",
+          "activity": "Umsebenzi",
+          "element": "Ielementi",
+          "map": "Imaphu"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Injongo",
+        "description": "Isangqa senjongo kwiradar, ngeepesenti (u-0 uyasifihla)"
+      },
+      {
+        "property": "tiles",
+        "title": "Iibhokisi zesishwankathelo"
+      },
+      {
+        "property": "chart",
+        "title": "Itshati"
+      },
+      {
+        "property": "pages",
+        "title": "Amaphepha"
+      },
+      {
+        "property": "recent",
+        "title": "Umsebenzi wakutshanje"
+      },
+      {
+        "property": "preferences",
+        "title": "Izinto ezikhethwayo"
+      }
+    ]
+  }
+}

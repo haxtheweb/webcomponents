@@ -21,6 +21,8 @@
   "viewsDescription": "Sačuvani upiti prikazani kao blokovi",
   "features": "Funkcije",
   "featuresDescription": "Uključite ili isključite mogućnosti",
+  "plugins": "Dodaci",
+  "pluginsDescription": "Uključite ili isključite dodatke za ovaj sajt",
   "editor": "Uređivač",
   "editorDescription": "Nivo iskustva i traka s alatima",
   "blocks": "Blokovi",

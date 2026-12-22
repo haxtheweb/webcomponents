@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "මගේ ඉගෙනුම",
+    "description": "අමුත්තා මෙම පිටුවේ, කොටසේ හෝ අඩවියේ කළ දේ පිළිබඳ පුවරුව."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "විෂය පථය",
+        "description": "මෙම පිටුවට සාපේක්ෂව ආවරණය කරන පිටු",
+        "options": {
+          "page": "මෙම පිටුව",
+          "parent": "මව් පිටුව සහ එහි උප පිටු",
+          "branch": "මෙම ශාඛාව (මව් පිටුව සහ එයට යටින් ඇති සියල්ල)",
+          "children": "මෙම පිටුවට යටින් ඇති සියලු උප පිටු",
+          "site": "සම්පූර්ණ අඩවිය"
+        }
+      },
+      {
+        "property": "view",
+        "title": "ආරම්භක දසුන",
+        "description": "ප්‍රස්ථාරය ක්‍රියාකාරකම් පළමුව සමූහගත කරන ආකාරය",
+        "options": {
+          "concepts": "සංකල්ප",
+          "tags": "ටැග",
+          "sections": "කොටස්",
+          "activity": "ක්‍රියාකාරකම",
+          "element": "මූලාංගය",
+          "map": "සිතියම"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "ඉලක්කය",
+        "description": "රේඩාරයේ ඉලක්ක වළල්ල, ප්‍රතිශතයෙන් (0 එය සඟවයි)"
+      },
+      {
+        "property": "tiles",
+        "title": "සාරාංශ කොටු"
+      },
+      {
+        "property": "chart",
+        "title": "ප්‍රස්ථාරය"
+      },
+      {
+        "property": "pages",
+        "title": "පිටු"
+      },
+      {
+        "property": "recent",
+        "title": "මෑත ක්‍රියාකාරකම"
+      },
+      {
+        "property": "preferences",
+        "title": "මනාප"
+      }
+    ]
+  }
+}

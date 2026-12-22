@@ -47,6 +47,7 @@
   "downloadPreparing": "Maak {siteName} gereed vir aflaai",
   "optionsFor": "Opsies vir {title}",
   "copySiteTitle": "Kopieer {title}?",
+  "copySiteMessage": "Maak 'n nuwe werf met dieselfde bladsye, lêers en instellings, genaamd \"{title} (copy)\". Die oorspronklike een verander nie.",
   "copySiteConfirm": "Kopieer werf",
   "archiveSiteTitle": "Argiveer {title}?",
   "archiveSiteMessage": "{title} verlaat jou aktiewe werwe. Jy kan dit enige tyd uit Geargiveer herstel of aflaai.",

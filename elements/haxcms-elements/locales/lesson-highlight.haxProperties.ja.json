@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "レッスンのハイライト",
+    "description": "レッスン概要の中の 1 つのハイライト。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "アイコン",
+        "description": "概念を表すアイコン。"
+      },
+      {
+        "slot": "title",
+        "title": "タイトル",
+        "description": "ひと目でわかる主要な概念。"
+      },
+      {
+        "slot": "",
+        "title": "サブタイトル",
+        "description": "追加の詳細。"
+      },
+      {
+        "property": "smart",
+        "title": "スマートデータ",
+        "description": "システムの情報を使って詳細を動的に設定します。",
+        "options": {
+          "": "- なし -",
+          "audio": "音声の数",
+          "images": "画像",
+          "objectives": "学習目標",
+          "pages": "ページ数",
+          "playlists": "プレイリストの数",
+          "readTime": "推定読了時間",
+          "selfChecks": "インタラクティブな活動",
+          "video": "動画の数",
+          "videoLength": "動画の長さ",
+          "dataTables": "データテーブル"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "アクセントカラー",
+        "description": "アイコンのアクセントカラー。"
+      },
+      {
+        "property": "disabled",
+        "title": "無効",
+        "description": "このハイライトを無効にします。"
+      }
+    ]
+  }
+}

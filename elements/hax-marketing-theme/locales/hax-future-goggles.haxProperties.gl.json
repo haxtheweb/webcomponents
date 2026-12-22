@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Lentes do futuro",
+    "description": "O Future Traveler aboia coas lentes acesas; fai clic nel para viaxar a outra época"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Liña debaixo del"
+      },
+      {
+        "property": "hint",
+        "title": "Como cambiar de época"
+      },
+      {
+        "property": "era",
+        "title": "Época na que comeza",
+        "options": {
+          "now": "Hoxe",
+          "steam": "Anos 1880, era do vapor",
+          "nouveau": "Anos 1900, marabilla moderna",
+          "deco": "Anos 1920, felices anos vinte",
+          "wartime": "Anos 1940, cartel da fronte interna",
+          "tomorrow": "Anos 1960, mundo do mañá",
+          "rainbow": "Anos 1970, arco da vella",
+          "stripes": "Anos 1980, corporativo",
+          "neon": "Anos 1980, ciberpunk",
+          "handheld": "Consola portátil, catro verdes",
+          "web": "Anos 1990, comezos da web",
+          "polygon": "Polígonos de 64 bits",
+          "flash": "Anos 2000, debuxos animados web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ocultar a fila de épocas"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etiqueta do botón para lectores de pantalla"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etiqueta da fila de épocas"
+      }
+    ]
+  }
+}

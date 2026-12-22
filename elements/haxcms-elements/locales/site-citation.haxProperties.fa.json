@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ارجاع به این صفحه",
+    "description": "ارجاع APA، MLA، Chicago یا BibTeX قابل رونوشت برای این صفحه یا کل سایت، ساخته‌شده از اطلاعات سایت"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "به چه چیزی ارجاع شود",
+        "description": "ارجاع به صفحهٔ کنونی یا کل سایت",
+        "options": {
+          "page": "این صفحه",
+          "site": "کل سایت"
+        }
+      },
+      {
+        "property": "format",
+        "title": "سبک پیش‌فرض",
+        "description": "سبکی که اول نشان داده می‌شود؛ بازدیدکنندگان می‌توانند آن را عوض کنند",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

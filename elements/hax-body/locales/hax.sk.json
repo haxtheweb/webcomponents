@@ -425,6 +425,9 @@
   "layout3-1": "2: širší a užší",
   "linkAddress": "Adresa odkazu",
   "linkPlaceholder": "Vložte alebo napíšte odkaz",
+  "linkNewWindow": "Otvoriť v novom okne",
+  "linkOpensNewWindow": "Otvorí sa v novom okne",
+  "linkOptions": "Možnosti odkazu",
   "listsOnly": "Len zoznamy",
   "moreFormats": "Viac formátov",
   "moreTools": "Viac nástrojov",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Tomuto filtru nezodpovedajú žiadne šablóny.",
   "includeTemplateFiles": "Zahrnúť súbory, ktoré používa",
   "includeTemplateFilesDescription": "Skopíruje obrázky a dokumenty, na ktoré odkazuje, aby fungovala aj na inej stránke.",
+  "templateSavedIn": "Šablóna „{title}“ uložená ({where})",
+  "templateSavedInWithOneFile": "Šablóna „{title}“ uložená s 1 súborom ({where})",
+  "templateSavedInWithFiles": "Šablóna „{title}“ uložená, počet súborov: {count} ({where})",
+  "templateSavedInWithoutFiles": "Šablóna „{title}“ uložená ({where}), ale bez súborov: {message}",
   "uploadTooLarge": "súbor má {size} MB a táto stránka prijíma súbory do {max} MB"
 }

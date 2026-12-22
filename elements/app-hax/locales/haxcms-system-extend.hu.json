@@ -35,6 +35,8 @@
   "requiredHelp": "A HAX-nak szüksége van erre a bővítményre; nem kapcsolható ki.",
   "locked": "Bekapcsolva tartva",
   "lockedHelp": "Ez a telepítés bekapcsolva tartja ezt a bővítményt.",
+  "onEverywhere": "Minden webhelyen bekapcsolva",
+  "onEverywhereHelp": "Ez a HAXcms minden webhelyen bekapcsolja, ezért csak rendszergazda kapcsolhatja ki.",
   "blocked": "Letiltva",
   "blockedHelp": "Ez a telepítés nem engedélyezi ezt a bővítményt.",
   "missing": "Szükséges hozzá: {list}, amely nincs telepítve",

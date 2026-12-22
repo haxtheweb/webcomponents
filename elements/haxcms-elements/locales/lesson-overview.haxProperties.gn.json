@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Mbo'epy rechapyrã",
+    "description": "Mombykypy umi mba'e iñimportantéva rehegua mbo'epy ñepyrũme."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Jehupytyrã",
+        "description": "Mba'épa ikatúta ojapo umi temimbo'e, peteĩteĩ."
+      },
+      {
+        "property": "needs",
+        "title": "Reikotevẽta",
+        "description": "Tembiporu, mba'ete térã ñembosako'i oĩva'erã, peteĩteĩ."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Emokañy aravo jepy'amongeta",
+        "description": "Emokañy mboy aravópa ogueraha pe mbo'epy ha mba'épa oguereko."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Mbo'epy",
+        "description": "Ambue mbo'epy kuatiarogue oñemyesakãtava; nandi ha'e ko kuatiarogue mbo'epy."
+      }
+    ]
+  }
+}

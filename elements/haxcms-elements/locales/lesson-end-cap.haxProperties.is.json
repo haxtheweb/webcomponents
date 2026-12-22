@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lokahluti kennslustundar",
+    "description": "Lýkur kennslustund: hvað var farið yfir, lykilatriði, stöðutékk og hvert á að fara næst."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Lykilatriði",
+        "description": "Hvað á að taka með sér, eitt í hverju atriði."
+      },
+      {
+        "slot": "",
+        "title": "Stöðutékk",
+        "description": "Eitthvað til að íhuga, yfirleitt sjálfsígrundunarspurning."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Texti næsta skrefs",
+        "description": "Autt notar titil næstu kennslustundar."
+      },
+      {
+        "property": "nextLink",
+        "title": "Tengill næsta skrefs",
+        "description": "Autt fer í næstu kennslustund."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Kennslustund",
+        "description": "Síða annarrar kennslustundar sem á að ljúka; autt er kennslustund þessarar síðu."
+      }
+    ]
+  }
+}

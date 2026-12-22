@@ -425,6 +425,9 @@
   "layout3-1": "2: по-широка и по-тясна",
   "linkAddress": "Адрес на връзката",
   "linkPlaceholder": "Поставете или въведете връзка",
+  "linkNewWindow": "Отваряне в нов прозорец",
+  "linkOpensNewWindow": "Отваря се в нов прозорец",
+  "linkOptions": "Опции за връзката",
   "listsOnly": "Само списъци",
   "moreFormats": "Още формати",
   "moreTools": "Още инструменти",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Няма шаблони, отговарящи на този филтър.",
   "includeTemplateFiles": "Включване на файловете, които използва",
   "includeTemplateFilesDescription": "Копира изображенията и документите, към които сочи, така че да работи и на друг сайт.",
+  "templateSavedIn": "Шаблонът „{title}“ е запазен ({where})",
+  "templateSavedInWithOneFile": "Шаблонът „{title}“ е запазен с 1 файл ({where})",
+  "templateSavedInWithFiles": "Шаблонът „{title}“ е запазен с {count} файла ({where})",
+  "templateSavedInWithoutFiles": "Шаблонът „{title}“ е запазен ({where}), но не и файловете му: {message}",
   "uploadTooLarge": "файлът е {size} MB, а този сайт приема файлове до {max} MB"
 }

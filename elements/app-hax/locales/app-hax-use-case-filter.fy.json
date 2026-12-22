@@ -152,6 +152,7 @@
   "importKindQuiz": "Kwissen",
   "importKindLink": "Keppelings",
   "importKindFiles": "Bestannen",
+  "noKitsMatchSearch": "Gjin Kits fûn foar \"{term}\".",
   "clearSearch": "Sykjen wiskje",
   "showAllKits": "Alle Kits sjen litte",
   "archivedSitesHeading": "Argivearre siden",

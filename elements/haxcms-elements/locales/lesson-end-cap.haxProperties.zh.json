@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "课程结尾",
+    "description": "为一课收尾：讲了什么、要点、自查，以及接下来去哪里。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "要点",
+        "description": "要记住的内容，每项一条。"
+      },
+      {
+        "slot": "",
+        "title": "自查",
+        "description": "值得思考的内容，通常是一个自我反思提示。"
+      },
+      {
+        "property": "nextLabel",
+        "title": "下一步文字",
+        "description": "留空则使用下一课的标题。"
+      },
+      {
+        "property": "nextLink",
+        "title": "下一步链接",
+        "description": "留空则前往下一课。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "课",
+        "description": "要收尾的另一课的页面；留空表示本页所在的课。"
+      }
+    ]
+  }
+}

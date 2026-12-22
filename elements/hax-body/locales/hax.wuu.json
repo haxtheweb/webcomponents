@@ -425,6 +425,9 @@
   "layout3-1": "2：更宽 & 更窄",
   "linkAddress": "链接地址",
   "linkPlaceholder": "粘贴或者打一个链接",
+  "linkNewWindow": "勒新窗口打开",
+  "linkOpensNewWindow": "勒新窗口打开",
+  "linkOptions": "链接选项",
   "listsOnly": "只有列表",
   "moreFormats": "更多格式",
   "moreTools": "更多工具",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "呒没模板符合搿只筛选。",
   "includeTemplateFiles": "包括伊用到个文件",
   "includeTemplateFilesDescription": "复制伊链接到个图片搭文档，让伊辣别个网站浪也好用。",
+  "templateSavedIn": "模板“{title}”存好哉（{where}）",
+  "templateSavedInWithOneFile": "模板“{title}”存好哉，有 1 个文件（{where}）",
+  "templateSavedInWithFiles": "模板“{title}”存好哉，有 {count} 个文件（{where}）",
+  "templateSavedInWithoutFiles": "模板“{title}”存好哉（{where}），不过伊个文件呒没存：{message}",
   "uploadTooLarge": "文件有 {size} MB，搿只网站最多收 {max} MB 个文件"
 }

@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Isidlali somkhondo",
+    "description": "Sidlala futhi umkhondo wenjini ye-HAXcms: ama-hook avuliwe nama-plugin awasebenzisile, ububanzi ngabunye besitoreji, ukukhiya kwesayithi nempendulo. Siqhathanisa imikhondo emibili umcimbi ngomcimbi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Ifayela lomkhondo",
+        "description": "Ukuthekelisa kwe-NDJSON okuvela ekubukeni kwe-Traces kwe-plugin yelogi, noma umkhondo owodwa njenge-JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Ukuthengiselana",
+        "description": "I-id yomkhondo okumele iboniswe kuqala; ukwenziwa kokuqala efayeleni uma kungenalutho"
+      },
+      {
+        "property": "compareId",
+        "title": "Qhathanisa ne-",
+        "description": "I-id yomkhondo yokuqhathanisa ekubukeni kokuthi Qhathanisa"
+      },
+      {
+        "property": "view",
+        "title": "Ukubuka",
+        "description": "Okungenalutho kubonisa umugqa wesikhathi, noma uhlu lwabafundi abathanda ukunyakaza okuncane",
+        "options": {
+          "": "Umugqa wesikhathi (uhlu uma ukunyakaza kuncishisiwe)",
+          "timeline": "Umugqa wesikhathi",
+          "list": "Uhlu",
+          "compare": "Qhathanisa"
+        }
+      }
+    ]
+  }
+}

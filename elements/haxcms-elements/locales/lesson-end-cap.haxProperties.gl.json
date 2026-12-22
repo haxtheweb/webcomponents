@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Peche da lección",
+    "description": "Pecha unha lección: o que se viu, os puntos clave, un repaso e que segue."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Puntos clave",
+        "description": "O que hai que lembrar, un por elemento."
+      },
+      {
+        "slot": "",
+        "title": "Repaso",
+        "description": "Algo sobre o que reflexionar, normalmente unha pregunta de autorreflexión."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Texto do seguinte paso",
+        "description": "Baleiro usa o título da seguinte lección."
+      },
+      {
+        "property": "nextLink",
+        "title": "Ligazón do seguinte paso",
+        "description": "Baleiro leva á seguinte lección."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lección",
+        "description": "A páxina doutra lección que pechar; baleiro é a lección desta páxina."
+      }
+    ]
+  }
+}

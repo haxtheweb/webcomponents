@@ -35,6 +35,8 @@
   "requiredHelp": "HAX jeħtieġ din l-estensjoni; ma tistax tintefa.",
   "locked": "Miżmum mixgħul",
   "lockedHelp": "Din l-installazzjoni żżomm din l-estensjoni mixgħula.",
+  "onEverywhere": "Mixgħul għas-siti kollha",
+  "onEverywhereHelp": "Dan il-HAXcms jixgħelu għas-siti kollha, għalhekk amministratur tas-sistema biss jista' jitfih.",
   "blocked": "Imblokkat",
   "blockedHelp": "Din l-installazzjoni ma tippermettix din l-estensjoni.",
   "missing": "Jeħtieġ {list}, li mhux installat",

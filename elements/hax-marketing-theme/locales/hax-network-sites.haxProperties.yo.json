@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Àwọn ojú-òpó nẹ́tíwọ̀ọ̀kì HAX",
+    "description": "Gbogbo sáìtì nínú nẹ́tíwọ́ọ̀kì HAX gẹ́gẹ́ bí káàdì, pẹ̀lú àwọn àmì tó ń gbéra àti àwọ̀ ti ọ̀pá nẹ́tíwọ́ọ̀kì"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Àwọn sáìtì wo, ní tẹ̀léǹtẹ̀lé (àwọn id tí àlàfo yà sọ́tọ̀: web cloud try learn lab elements art psu); fi sílẹ̀ ní òfo fún gbogbo wọn"
+      }
+    ]
+  }
+}

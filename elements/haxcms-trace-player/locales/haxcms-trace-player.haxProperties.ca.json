@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Reproductor de traces",
+    "description": "Reprodueix una traça del motor d'HAXcms: els hooks que s'han activat i els connectors que els han executat, cada àmbit d'emmagatzematge, el bloqueig del lloc i la resposta. Compara dues traces esdeveniment per esdeveniment."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fitxer de traça",
+        "description": "Una exportació NDJSON de la vista Traces del connector de registre, o una sola traça en JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transacció",
+        "description": "L'id de la traça que es mostra primer; si és buit, la primera transacció del fitxer"
+      },
+      {
+        "property": "compareId",
+        "title": "Compara amb",
+        "description": "L'id de la traça amb què es compara a la vista Compara"
+      },
+      {
+        "property": "view",
+        "title": "Vista",
+        "description": "Buit mostra la línia de temps, o la llista per a qui prefereix menys moviment",
+        "options": {
+          "": "Línia de temps (llista amb moviment reduït)",
+          "timeline": "Cronologia",
+          "list": "Llista",
+          "compare": "Compara"
+        }
+      }
+    ]
+  }
+}

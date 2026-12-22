@@ -21,6 +21,8 @@
   "viewsDescription": "Mafunso osungidwa owonetsedwa ngati mabuloku",
   "features": "Zinthu",
   "featuresDescription": "Yatsani kapena zimitsani zinthu",
+  "plugins": "Mapulagini",
+  "pluginsDescription": "Yatsani kapena zimitsani mapulagini a webusayiti iyi",
   "editor": "Mkonzi",
   "editorDescription": "Mlingo wa luso ndi mzere wa zida",
   "blocks": "Mabuloku",

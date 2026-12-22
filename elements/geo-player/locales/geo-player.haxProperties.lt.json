@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Žemėlapio failas",
+    "description": "Rodo žemėlapio duomenų failą (KMZ arba KML iš „Google Earth“): visas jame esančias vietas sąrašu, su atsisiuntimo nuoroda. Interaktyvus žemėlapis dar bus."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Žemėlapio failas",
+        "description": "Įkelkite .kmz arba .kml failą arba nurodykite jo nuorodą."
+      },
+      {
+        "property": "label",
+        "title": "Žemėlapio pavadinimas",
+        "description": "Rodomas kaip žemėlapio antraštė ir skaitomas ekrano skaitytuvų."
+      },
+      {
+        "slot": "",
+        "title": "Aprašymas",
+        "description": "Ką rodo žemėlapis."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Failo formatas",
+        "description": "Palikite „Automatiškai“, kad būtų nustatyta pagal failo pavadinimą.",
+        "options": {
+          "": "Automatinis",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

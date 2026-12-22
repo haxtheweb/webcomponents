@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} yuklab olishga tayyorlanmoqda",
   "optionsFor": "{title} uchun parametrlar",
   "copySiteTitle": "{title} nusxalansinmi?",
+  "copySiteMessage": "Xuddi shu sahifalar, fayllar va sozlamalar bilan \"{title} (copy)\" nomli yangi sayt yaratadi. Asl nusxa oʻzgarmaydi.",
   "copySiteConfirm": "Saytdan nusxa olish",
   "archiveSiteTitle": "{title} arxivlansinmi?",
   "archiveSiteMessage": "{title} faol saytlaringizdan chiqadi. Uni istalgan vaqtda Arxivdan tiklashingiz yoki yuklab olishingiz mumkin.",

@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trace-speler",
+    "description": "Speelt een trace van de HAXcms-engine af: de hooks die zijn afgegaan en de plug-ins die ze uitvoerden, elk opslagbereik, de sitevergrendeling en het antwoord. Vergelijkt twee traces gebeurtenis voor gebeurtenis."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Tracebestand",
+        "description": "Een NDJSON-export uit de Traces-weergave van de log-plug-in, of één trace als JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transactie",
+        "description": "De trace-id om eerst te tonen; de eerste transactie in het bestand als dit leeg is"
+      },
+      {
+        "property": "compareId",
+        "title": "Vergelijken met",
+        "description": "De trace-id om mee te vergelijken in de weergave Vergelijken"
+      },
+      {
+        "property": "view",
+        "title": "Weergave",
+        "description": "Leeg toont de tijdlijn, of de lijst voor lezers die liever minder beweging hebben",
+        "options": {
+          "": "Tijdlijn (lijst bij minder beweging)",
+          "timeline": "Tijdlijn",
+          "list": "Lijst",
+          "compare": "Vergelijken"
+        }
+      }
+    ]
+  }
+}

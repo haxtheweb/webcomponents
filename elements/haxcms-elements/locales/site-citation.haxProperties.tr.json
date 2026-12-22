@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Bu sayfaya atıf yap",
+    "description": "Bu sayfa veya tüm site için site bilgilerinden oluşturulan, kopyalanabilir APA, MLA, Chicago veya BibTeX atfı"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Neye atıf yapılacağı",
+        "description": "Geçerli sayfaya veya tüm siteye atıf yap",
+        "options": {
+          "page": "Bu sayfa",
+          "site": "Tüm site"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Varsayılan stil",
+        "description": "İlk gösterilen stil; ziyaretçiler stili değiştirebilir",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

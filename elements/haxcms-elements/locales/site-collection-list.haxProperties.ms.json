@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Koleksi pintar",
+    "description": "Koleksi yang dibina daripada data manifes laman."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Induk",
+        "description": "Hadkan hasil kepada item dengan halaman induk ini."
+      },
+      {
+        "property": "tags",
+        "title": "Tag",
+        "description": "Tapis mengikut tag (dipisahkan dengan koma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Jenis halaman",
+        "description": "Tapis mengikut jenis halaman."
+      },
+      {
+        "property": "published",
+        "title": "Status penerbitan",
+        "description": "Tapis mengikut status penerbitan."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status tersembunyi dalam menu",
+        "description": "Tapis mengikut status tersembunyi dalam menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Item berkaitan",
+        "description": "Tapis mengikut item berkaitan."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Isih mengikut",
+        "options": {
+          "title": "Tajuk",
+          "metadata.updated": "Tarikh dikemas kini",
+          "metadata.created": "Tarikh dicipta",
+          "order": "Susunan"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Had",
+        "description": "Hadkan bilangan hasil."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Pisahkan koleksi pintar",
+        "description": "Tukar kepada Senarai koleksi untuk penyuntingan terus; item tidak lagi dikemas kini secara automatik daripada halaman sumber."
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Tệp bản đồ",
+    "description": "Hiển thị tệp dữ liệu bản đồ (KMZ hoặc KML từ Google Earth): mọi địa điểm trong đó dưới dạng danh sách, kèm liên kết tải xuống. Bản đồ tương tác sắp có."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Tệp bản đồ",
+        "description": "Tải lên hoặc liên kết đến tệp .kmz hoặc .kml."
+      },
+      {
+        "property": "label",
+        "title": "Tên bản đồ",
+        "description": "Hiển thị làm tiêu đề của bản đồ và được trình đọc màn hình đọc."
+      },
+      {
+        "slot": "",
+        "title": "Mô tả",
+        "description": "Bản đồ thể hiện điều gì."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Định dạng tệp",
+        "description": "Để ở Tự động để nhận biết từ tên tệp.",
+        "options": {
+          "": "Tự động",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Okubalaseleyo kwesifundo",
+    "description": "Into enye ebalaseleyo kwisishwankathelo sesifundo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "I-icon",
+        "description": "I-icon emele ingqikelelo."
+      },
+      {
+        "slot": "title",
+        "title": "Isihloko",
+        "description": "Ingqikelelo ephambili ngokukhawuleza."
+      },
+      {
+        "slot": "",
+        "title": "Isihlokwana",
+        "description": "Iinkcukacha ezongezelelweyo."
+      },
+      {
+        "property": "smart",
+        "title": "Idatha ekrelekrele",
+        "description": "Sebenzisa umxholo wenkqubo ukuzalisa iinkcukacha ngokuzenzekelayo.",
+        "options": {
+          "": "- akukho nto -",
+          "audio": "Inani leaudiyo",
+          "images": "Imifanekiso",
+          "objectives": "Iinjongo zokufunda",
+          "pages": "Inani lamaphepha",
+          "playlists": "Inani loluhlu lokudlalwayo",
+          "readTime": "Ixesha lokufunda eliqikelelweyo",
+          "selfChecks": "Imisebenzi esebenzisanayo",
+          "video": "Inani leevidiyo",
+          "videoLength": "Ubude bevidiyo",
+          "dataTables": "Iitheyibhile zedata"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Umbala wogxininiso",
+        "description": "Umbala ogqamisayo we-icon."
+      },
+      {
+        "property": "disabled",
+        "title": "Kuvaliwe",
+        "description": "Vala oku kubalaseleyo."
+      }
+    ]
+  }
+}

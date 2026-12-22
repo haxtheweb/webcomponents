@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Yupi pukllachiq",
+    "description": "HAXcms kuyuchiqpa yupinta huktawan pukllachin: purisqa hookkuna, purichiq pluginkunapas, sapa waqaychana suyu, rutip wichq'anan, kutichiypas. Iskay yupita sapa ruraymanta tupachin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Yupi willañiqi",
+        "description": "Log pluginpa Traces qhawayninmanta NDJSON hurquna, utaq huk yupilla JSON hina"
+      },
+      {
+        "property": "traceId",
+        "title": "Transacción",
+        "description": "Ñawpaqta rikuchina yupip id; ch'usaq kaptin willañiqip ñawpaq kaq ruraynin"
+      },
+      {
+        "property": "compareId",
+        "title": "Kaywan tupachiy",
+        "description": "Tupachiy qhawaypi tupachina yupip id"
+      },
+      {
+        "property": "view",
+        "title": "Qhawana",
+        "description": "Ch'usaqqa pacha siq'ita rikuchin, utaq pisi kuyuyta munaq ñawinchaqkunapaq sutisuyuta",
+        "options": {
+          "": "Pacha siq'i (pisi kuyuywan sutisuyu)",
+          "timeline": "Pacha sinri",
+          "list": "Sinri",
+          "compare": "Tupachiy"
+        }
+      }
+    ]
+  }
+}

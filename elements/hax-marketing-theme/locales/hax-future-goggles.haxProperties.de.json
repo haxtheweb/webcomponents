@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Zukunftsbrille",
+    "description": "Der Future Traveler schwebt mit leuchtender Brille; klicke ihn an, um in eine andere Zeit zu reisen"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Zeile unter ihm"
+      },
+      {
+        "property": "hint",
+        "title": "So wechselt man die Epoche"
+      },
+      {
+        "property": "era",
+        "title": "Epoche, in der er startet",
+        "options": {
+          "now": "Heute",
+          "steam": "1880er Dampfzeitalter",
+          "nouveau": "1900er Wunder der Moderne",
+          "deco": "1920er Goldene Zwanziger",
+          "wartime": "1940er Heimatfront-Plakat",
+          "tomorrow": "1960er Welt von morgen",
+          "rainbow": "1970er Regenbogen",
+          "stripes": "1980er Konzernstil",
+          "neon": "1980er Cyberpunk",
+          "handheld": "Handheld, vier Grüntöne",
+          "web": "1990er frühes Web",
+          "polygon": "64-Bit-Polygone",
+          "flash": "2000er Web-Cartoon",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Epochenleiste ausblenden"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Schaltflächenbeschriftung für Screenreader"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Beschriftung der Epochenleiste"
+      }
+    ]
+  }
+}

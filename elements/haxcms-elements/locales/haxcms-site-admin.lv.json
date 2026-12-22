@@ -21,6 +21,8 @@
   "viewsDescription": "Saglabāti vaicājumi, kas parādīti kā bloki",
   "features": "Funkcijas",
   "featuresDescription": "Ieslēgt vai izslēgt iespējas",
+  "plugins": "Spraudņi",
+  "pluginsDescription": "Ieslēdziet vai izslēdziet šīs vietnes spraudņus",
   "editor": "Redaktors",
   "editorDescription": "Pieredzes līmenis un rīkjosla",
   "blocks": "Bloki",

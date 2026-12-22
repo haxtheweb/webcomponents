@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Koleksi pinter",
+    "description": "Koleksi sing digawe saka data manifes situs."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Induk",
+        "description": "Watesi asil kanggo item sing duwe kaca induk iki."
+      },
+      {
+        "property": "tags",
+        "title": "Tag",
+        "description": "Saring miturut tag (dipisah koma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Jinis kaca",
+        "description": "Saring miturut jinis kaca."
+      },
+      {
+        "property": "published",
+        "title": "Status penerbitan",
+        "description": "Saring miturut status penerbitan."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status didhelikake ing menu",
+        "description": "Saring miturut status didhelikake ing menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Item sing gegandhengan",
+        "description": "Saring miturut item sing gegandhengan."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Urutaké miturut",
+        "options": {
+          "title": "Judhul",
+          "metadata.updated": "Tanggal dianyari",
+          "metadata.created": "Tanggal digawe",
+          "order": "Urutan"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Watesan",
+        "description": "Watesi cacahe asil."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Pisahna koleksi pinter",
+        "description": "Owahi dadi Dhaptar koleksi kanggo disunting langsung; item ora dianyari otomatis maneh saka kaca sumber."
+      }
+    ]
+  }
+}

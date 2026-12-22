@@ -47,6 +47,7 @@
   "downloadPreparing": "Undirbý {siteName} fyrir niðurhal",
   "optionsFor": "Valkostir fyrir {title}",
   "copySiteTitle": "Afrita {title}?",
+  "copySiteMessage": "Býr til nýjan vef með sömu síðum, skrám og stillingum, sem heitir „{title} (copy)“. Upprunalegi vefurinn breytist ekki.",
   "copySiteConfirm": "Afrita vef",
   "archiveSiteTitle": "Setja {title} í geymslu?",
   "archiveSiteMessage": "{title} fer úr virku vefjunum þínum. Þú getur endurheimt hann eða sótt hann úr Geymslu hvenær sem er.",

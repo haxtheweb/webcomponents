@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trace-afspiller",
+    "description": "Afspiller en trace fra HAXcms-motoren: de hooks, der blev udløst, og de plugins, der kørte dem, hvert lagerområde, webstedslåsen og svaret. Sammenligner to traces hændelse for hændelse."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Trace-fil",
+        "description": "En NDJSON-eksport fra log-pluginets Traces-visning eller én trace som JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaktion",
+        "description": "Det trace-id, der vises først; den første transaktion i filen, hvis tom"
+      },
+      {
+        "property": "compareId",
+        "title": "Sammenlign med",
+        "description": "Det trace-id, der sammenlignes med i visningen Sammenlign"
+      },
+      {
+        "property": "view",
+        "title": "Visning",
+        "description": "Tom viser tidslinjen, eller listen for læsere, der foretrækker reduceret bevægelse",
+        "options": {
+          "": "Tidslinje (liste ved reduceret bevægelse)",
+          "timeline": "Tidslinje",
+          "list": "Liste",
+          "compare": "Sammenlign"
+        }
+      }
+    ]
+  }
+}

@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} sa pripravuje na stiahnutie",
   "optionsFor": "Možnosti pre {title}",
   "copySiteTitle": "Kopírovať {title}?",
+  "copySiteMessage": "Vytvorí nový web s rovnakými stránkami, súbormi a nastaveniami s názvom „{title} (copy)“. Originál sa nezmení.",
   "copySiteConfirm": "Kopírovať stránku",
   "archiveSiteTitle": "Archivovať {title}?",
   "archiveSiteMessage": "{title} sa presunie z vašich aktívnych stránok. Kedykoľvek ju môžete obnoviť alebo stiahnuť z Archivovaných.",

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hakbang na command",
+    "description": "Isang command na patatakbuhin, ang dapat mong makita kapag gumana ito, at ang gagawin kung hindi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Pamagat",
+        "description": "Kung ano ang ginagawa ng hakbang na ito, na ipinapakita sa header nito."
+      },
+      {
+        "property": "command",
+        "title": "Utos",
+        "description": "Ang command na patatakbuhin. Plain text; pinapanatili ang mga line break."
+      },
+      {
+        "property": "output",
+        "title": "Dapat mong makita",
+        "description": "Ang ipini-print ng command kapag gumana ito. Iwang blangko para itago ang bahaging ito."
+      },
+      {
+        "slot": "",
+        "title": "Kung hindi ito tugma",
+        "description": "Ang susubukan kapag iba ang output."
+      }
+    ]
+  }
+}

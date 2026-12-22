@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Chosewera cha mzere wa nthawi",
+    "description": "Zochitika mu nthawi, m'njira zitatu: malamba okokedwa ndi chidule, silaidi imodzi pa chochitika, kapena mndandanda wamba. Zochitika ndi mndandanda womwe mumalemba, chilichonse chili ndi tsiku ndi mutu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Mutu",
+        "description": "Zimasonyezedwa pamutu wa mzere wa nthawi."
+      },
+      {
+        "property": "view",
+        "title": "Mawonekedwe",
+        "description": "Momwe mzere wa nthawi umatsegukira: malamba omwe mumakoka, silaidi imodzi pa chochitika, kapena mndandanda wamba.",
+        "options": {
+          "bands": "Magulu",
+          "slides": "Masilaidi",
+          "list": "Mndandanda"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Zochitika",
+        "description": "Mndandanda wokhala ndi chinthu chimodzi pa chochitika. Yambani chinthu chilichonse ndi tsiku mu chinthu cha time, kenako mutu, kenako mawu kapena chithunzi chilichonse."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Bisani mutu",
+        "description": "Siyani chimango ndi mutu, pa mzere wa nthawi womwe uli mkati mwa gawo lina."
+      }
+    ]
+  }
+}

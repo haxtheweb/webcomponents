@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Isidlali somugqa wesikhathi",
+    "description": "Imicimbi ngesikhathi, ngezindlela ezintathu: amabhande ahudulekayo nokubuka konke, isilayidi esisodwa umcimbi ngamunye, noma uhlu olulula. Imicimbi iwuhlu olubhalayo, ngayinye inosuku nesihloko."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Isihloko",
+        "description": "Kuboniswa enhlokweni yomugqa wesikhathi."
+      },
+      {
+        "property": "view",
+        "title": "Ukubuka",
+        "description": "Indlela umugqa wesikhathi ovuleka ngayo: amabhande owahudulayo, isilayidi esisodwa umcimbi ngamunye, noma uhlu olulula.",
+        "options": {
+          "bands": "Amabhande",
+          "slides": "Amaslayidi",
+          "list": "Uhlu"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Imicimbi",
+        "description": "Uhlu olunento eyodwa umcimbi ngamunye. Qala into ngayinye ngosuku ku-elementi ye-time, bese kuba isihloko, bese kuba noma yimuphi umbhalo noma isithombe."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Fihla inhloko",
+        "description": "Shiya ngaphandle ifreyimu nenhloko, komugqa wesikhathi ongaphakathi kwelinye ibhlokhi."
+      }
+    ]
+  }
+}

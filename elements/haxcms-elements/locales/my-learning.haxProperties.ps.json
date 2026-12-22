@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "زما زده کړه",
+    "description": "د هغه څه ډشبورډ چې لیدونکي پر دې پاڼه، برخه یا وېبپاڼه کړي دي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ساحه",
+        "description": "د دې پاڼې په پرتله کومې پاڼې رانغاړي",
+        "options": {
+          "page": "دا پاڼه",
+          "parent": "مورنۍ پاڼه او فرعي پاڼې یې",
+          "branch": "دا څانګه (مورنۍ پاڼه او تر هغې لاندې هر څه)",
+          "children": "د دې پاڼې ټولې فرعي پاڼې",
+          "site": "ټوله وېبپاڼه"
+        }
+      },
+      {
+        "property": "view",
+        "title": "لومړنی لید",
+        "description": "چارټ لومړی فعالیت څنګه ډلبندي کوي",
+        "options": {
+          "concepts": "مفهومونه",
+          "tags": "ټګونه",
+          "sections": "برخې",
+          "activity": "فعالیت",
+          "element": "عنصر",
+          "map": "نقشه"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "موخه",
+        "description": "پر رادار د موخې کړۍ، په سلنه (۰ یې پټوي)"
+      },
+      {
+        "property": "tiles",
+        "title": "د لنډیز بکسونه"
+      },
+      {
+        "property": "chart",
+        "title": "چارټ"
+      },
+      {
+        "property": "pages",
+        "title": "پاڼې"
+      },
+      {
+        "property": "recent",
+        "title": "وروستی فعالیت"
+      },
+      {
+        "property": "preferences",
+        "title": "غوره توبونه"
+      }
+    ]
+  }
+}

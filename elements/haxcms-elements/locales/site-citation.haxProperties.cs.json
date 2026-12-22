@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citovat tuto stránku",
+    "description": "Citace APA, MLA, Chicago nebo BibTeX ke zkopírování pro tuto stránku nebo celý web, sestavená z informací o webu"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Co citovat",
+        "description": "Citovat aktuální stránku nebo celý web",
+        "options": {
+          "page": "Tato stránka",
+          "site": "Celý web"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Výchozí styl",
+        "description": "Styl zobrazený jako první; návštěvníci ho mohou změnit",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

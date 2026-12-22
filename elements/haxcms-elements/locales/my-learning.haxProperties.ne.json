@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "मेरो सिकाइ",
+    "description": "आगन्तुकले यो पृष्ठ, खण्ड वा साइटमा गरेका कुराको ड्यासबोर्ड।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "दायरा",
+        "description": "यो पृष्ठको सापेक्ष कुन पृष्ठहरू समेट्छ",
+        "options": {
+          "page": "यो पेज",
+          "parent": "मूल पृष्ठ र त्यसका उपपृष्ठ",
+          "branch": "यो शाखा (मूल पृष्ठ र त्यसमुनिको सबै)",
+          "children": "यो पृष्ठमुनिका सबै उपपृष्ठ",
+          "site": "पूरै साइट"
+        }
+      },
+      {
+        "property": "view",
+        "title": "सुरुको दृश्य",
+        "description": "चार्टले पहिले क्रियाकलाप कसरी समूहबद्ध गर्छ",
+        "options": {
+          "concepts": "अवधारणाहरू",
+          "tags": "ट्यागहरू",
+          "sections": "खण्डहरू",
+          "activity": "गतिविधि",
+          "element": "तत्त्व",
+          "map": "नक्सा"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "लक्ष्य",
+        "description": "रडारमा लक्ष्यको घेरा, प्रतिशतमा (० ले लुकाउँछ)"
+      },
+      {
+        "property": "tiles",
+        "title": "सारांश टाइलहरू"
+      },
+      {
+        "property": "chart",
+        "title": "चार्ट"
+      },
+      {
+        "property": "pages",
+        "title": "पृष्ठहरू"
+      },
+      {
+        "property": "recent",
+        "title": "हालैको गतिविधि"
+      },
+      {
+        "property": "preferences",
+        "title": "प्राथमिकताहरू"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kortfil",
+    "description": "Viser en kortdatafil (KMZ eller KML fra Google Earth): alle steder i den som en liste med et downloadlink. Det interaktive kort er på vej."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kortfil",
+        "description": "Upload eller link til en .kmz- eller .kml-fil."
+      },
+      {
+        "property": "label",
+        "title": "Kortets navn",
+        "description": "Vises som kortets overskrift og læses op af skærmlæsere."
+      },
+      {
+        "slot": "",
+        "title": "Beskrivelse",
+        "description": "Hvad kortet viser."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Filformat",
+        "description": "Lad stå på Automatisk for at aflæse det fra filnavnet.",
+        "options": {
+          "": "Automatisk",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -152,6 +152,7 @@
   "importKindQuiz": "Izivivinyo ezincane",
   "importKindLink": "Izixhumanisi",
   "importKindFiles": "Amafayela",
+  "noKitsMatchSearch": "Ayikho i-Kit efana no-\"{term}\".",
   "clearSearch": "Sula usesho",
   "showAllKits": "Bonisa wonke ama-Kit",
   "archivedSitesHeading": "Amasayithi agciniwe",

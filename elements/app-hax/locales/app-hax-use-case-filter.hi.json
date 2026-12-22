@@ -152,6 +152,7 @@
   "importKindQuiz": "क्विज़",
   "importKindLink": "लिंक",
   "importKindFiles": "फ़ाइलें",
+  "noKitsMatchSearch": "\"{term}\" से कोई Kit मेल नहीं खाती।",
   "clearSearch": "खोज साफ़ करें",
   "showAllKits": "सभी किट दिखाएँ",
   "archivedSitesHeading": "संग्रहीत साइटें",

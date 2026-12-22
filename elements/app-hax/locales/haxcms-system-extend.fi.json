@@ -35,6 +35,8 @@
   "requiredHelp": "HAX tarvitsee tämän laajennuksen; sitä ei voi poistaa käytöstä.",
   "locked": "Pidetään päällä",
   "lockedHelp": "Tämä asennus pitää tämän laajennuksen päällä.",
+  "onEverywhere": "Käytössä kaikilla sivustoilla",
+  "onEverywhereHelp": "Tämä HAXcms ottaa sen käyttöön kaikilla sivustoilla, joten vain järjestelmänvalvoja voi poistaa sen käytöstä.",
   "blocked": "Estetty",
   "blockedHelp": "Tämä asennus ei salli tätä laajennusta.",
   "missing": "Tarvitsee: {list}, jota ei ole asennettu",

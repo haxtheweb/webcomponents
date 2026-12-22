@@ -35,6 +35,8 @@
   "requiredHelp": "HAX にはこのプラグインが必要なため、オフにできません。",
   "locked": "常にオン",
   "lockedHelp": "この環境ではこのプラグインが常にオンです。",
+  "onEverywhere": "すべてのサイトで有効",
+  "onEverywhereHelp": "この HAXcms はすべてのサイトで有効にしているため、無効にできるのはシステム管理者だけです。",
   "blocked": "ブロック済み",
   "blockedHelp": "この環境ではこのプラグインは許可されていません。",
   "missing": "{list} が必要ですが、インストールされていません",

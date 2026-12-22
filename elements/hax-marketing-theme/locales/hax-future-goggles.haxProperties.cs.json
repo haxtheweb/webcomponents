@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Brýle budoucnosti",
+    "description": "Future Traveler se vznáší s rozsvícenými brýlemi; kliknutím na něj se přenesete do jiné doby"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Řádek pod ním"
+      },
+      {
+        "property": "hint",
+        "title": "Jak změnit éru"
+      },
+      {
+        "property": "era",
+        "title": "Éra, ve které začíná",
+        "options": {
+          "now": "Dnes",
+          "steam": "80. léta 19. století, věk páry",
+          "nouveau": "Přelom století, moderní zázrak",
+          "deco": "20. léta, bouřlivá dvacátá",
+          "wartime": "40. léta, plakát domácí fronty",
+          "tomorrow": "60. léta, svět zítřka",
+          "rainbow": "70. léta, duha",
+          "stripes": "80. léta, firemní styl",
+          "neon": "80. léta, kyberpunk",
+          "handheld": "Kapesní konzole, čtyři odstíny zelené",
+          "web": "90. léta, raný web",
+          "polygon": "64bitové polygony",
+          "flash": "Nultá léta, webová kreslená animace",
+          "terminal": "Terminál"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Skrýt řadu ér"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Popisek tlačítka pro čtečky obrazovky"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Popisek řady ér"
+      }
+    ]
+  }
+}

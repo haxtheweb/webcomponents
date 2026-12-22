@@ -47,6 +47,7 @@
   "downloadPreparing": "Qed jitħejja {siteName} għat-tniżżil",
   "optionsFor": "Għażliet għal {title}",
   "copySiteTitle": "Tikkopja {title}?",
+  "copySiteMessage": "Joħloq sit ġdid bl-istess paġni, fajls u settings, bl-isem \"{title} (copy)\". L-oriġinal ma jinbidilx.",
   "copySiteConfirm": "Ikkopja s-sit",
   "archiveSiteTitle": "Tarkivja {title}?",
   "archiveSiteMessage": "{title} joħroġ mis-siti attivi tiegħek. Tista' tirrestawrah jew tniżżlu minn Arkivjati meta trid.",

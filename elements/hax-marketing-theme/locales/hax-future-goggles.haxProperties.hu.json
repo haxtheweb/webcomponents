@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Jövőszemüveg",
+    "description": "A Future Traveler világító szemüveggel lebeg; kattints rá, hogy másik korba utazz"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Sor alatta"
+      },
+      {
+        "property": "hint",
+        "title": "Hogyan lehet korszakot váltani"
+      },
+      {
+        "property": "era",
+        "title": "A korszak, amelyben kezd",
+        "options": {
+          "now": "Ma",
+          "steam": "Az 1880-as évek gőzkorszaka",
+          "nouveau": "Az 1900-as évek modern csodája",
+          "deco": "Az 1920-as évek, a vad húszas évek",
+          "wartime": "Az 1940-es évek hátországi plakátja",
+          "tomorrow": "Az 1960-as évek holnapi világa",
+          "rainbow": "Az 1970-es évek szivárványa",
+          "stripes": "Az 1980-as évek vállalati stílusa",
+          "neon": "Az 1980-as évek cyberpunkja",
+          "handheld": "Kézikonzol, négyféle zöld",
+          "web": "Az 1990-es évek korai webje",
+          "polygon": "64 bites poligonok",
+          "flash": "A 2000-es évek webes rajzfilmje",
+          "terminal": "Terminál"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "A korszakok sorának elrejtése"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Gombfelirat képernyőolvasóknak"
+      },
+      {
+        "property": "erasLabel",
+        "title": "A korszakok sorának felirata"
+      }
+    ]
+  }
+}

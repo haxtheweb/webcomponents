@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Sites da rede HAX",
+    "description": "Todos os sites da rede HAX em cartões, com os ícones animados e as cores da barra de rede"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Quais sites, em ordem (ids separados por espaços: web cloud try learn lab elements art psu); deixe vazio para todos"
+      }
+    ]
+  }
+}

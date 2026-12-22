@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Přehrávač časové osy",
+    "description": "Události v čase třemi způsoby: posuvné pásy s přehledem, jeden snímek na událost nebo prostý seznam. Události jsou seznam, který napíšete, každá s datem a nadpisem."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Název",
+        "description": "Zobrazí se v záhlaví časové osy."
+      },
+      {
+        "property": "view",
+        "title": "Zobrazení",
+        "description": "Jak se časová osa otevře: pásy, které posouváte, jeden snímek na událost nebo prostý seznam.",
+        "options": {
+          "bands": "Pásy",
+          "slides": "Snímky",
+          "list": "Seznam"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Události",
+        "description": "Seznam s jednou položkou na událost. Každou položku začněte datem v prvku time, pak nadpis a potom libovolný text nebo obrázek."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Skrýt záhlaví",
+        "description": "Vynechat rámeček a záhlaví, pro časovou osu uvnitř jiného bloku."
+      }
+    ]
+  }
+}

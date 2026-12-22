@@ -35,6 +35,8 @@
   "requiredHelp": "HAX cần plugin này; không thể tắt nó.",
   "locked": "Luôn bật",
   "lockedHelp": "Bản triển khai này giữ plugin này luôn bật.",
+  "onEverywhere": "Bật cho mọi trang web",
+  "onEverywhereHelp": "HAXcms này bật nó cho mọi trang web, nên chỉ quản trị viên hệ thống mới có thể tắt.",
   "blocked": "Bị chặn",
   "blockedHelp": "Bản triển khai này không cho phép plugin này.",
   "missing": "Cần {list}, nhưng chưa được cài",

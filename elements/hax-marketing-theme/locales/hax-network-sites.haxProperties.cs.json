@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Weby sítě HAX",
+    "description": "Všechny weby sítě HAX jako karty s animovanými ikonami a barvami síťové lišty"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Které weby a v jakém pořadí (id oddělená mezerami: web cloud try learn lab elements art psu); pro všechny nechte prázdné"
+      }
+    ]
+  }
+}

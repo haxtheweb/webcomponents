@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tembiapoukapy jeguata",
+    "description": "Peteĩ tembiapoukapy emongu'e hag̃ua, mba'épa rehechava'erã omba'apo porã jave, ha mba'épa rejapova'erã nomba'apói ramo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Téra",
+        "description": "Mba'épa ojapo ko jeguata, ojehechauka iñakãme."
+      },
+      {
+        "property": "command",
+        "title": "Mba'e'apoukapy",
+        "description": "Pe tembiapoukapy oñemongu'etava. Moñe'ẽrã año; oñeñongatu umi jeikutu ysyi."
+      },
+      {
+        "property": "output",
+        "title": "Rehechava'erã",
+        "description": "Mba'épa ohechauka pe tembiapoukapy omba'apo jave. Eheja nandi remokañy hag̃ua ko vore."
+      },
+      {
+        "slot": "",
+        "title": "Ndojojáiramo",
+        "description": "Mba'épa ikatu oñeha'ã osẽ ambue jave."
+      }
+    ]
+  }
+}

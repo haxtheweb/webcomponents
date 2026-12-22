@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Aravo ysyi mbopuha",
+    "description": "Oikóva ára rupi, mbohapy hendáicha: sã ikatúva ojembotyryry jehechapy reheve, peteĩ ta'ãnga oikóvape, térã tysýi. Umi oikóva ha'e tysýi rehaíva, peteĩteĩ arange ha akã reheve."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Téra",
+        "description": "Ojehechauka aravo ysyi akãme."
+      },
+      {
+        "property": "view",
+        "title": "Jehecha",
+        "description": "Mba'éichapa oñepe'a pe aravo ysyi: sã rembotyryrýva, peteĩ ta'ãnga oikóvape, térã tysýi.",
+        "options": {
+          "bands": "Tysýi",
+          "slides": "Diapositiva",
+          "list": "Rysýi"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Mba'e ojehúva",
+        "description": "Tysýi peteĩ mba'e reheve oikóvape. Eñepyrũ peteĩteĩ arange reheve time mba'e'atýpe, upéi akã, upéi oimeraẽ moñe'ẽrã térã ta'ãnga."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Emokañy akã",
+        "description": "Eheja pe korapy ha akã, aravo ysyi oĩvape ambue vore ryepýpe."
+      }
+    ]
+  }
+}

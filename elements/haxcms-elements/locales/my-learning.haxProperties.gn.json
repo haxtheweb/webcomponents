@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Che aprende",
+    "description": "Tenda ohechaukáva mba'épa ojapo pe pohúva ko kuatiarogue, vore térã tendápe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Tuichakue",
+        "description": "Mba'e kuatiaroguépa oike, ko kuatiaroguégui ojehecháramo",
+        "options": {
+          "page": "Ko kuatiarogue",
+          "parent": "Kuatiarogue tuva ha ita'ýra kuéra",
+          "branch": "Ko hakã (pe tuva ha opa mba'e iguýpe)",
+          "children": "Opaite ta'ýra ko kuatiarogue guýpe",
+          "site": "Tenda tuichakue"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Jehecha ñepyrũ",
+        "description": "Mba'éichapa pe ta'ãngahai ombyaty tembiapo ñepyrũme",
+        "options": {
+          "concepts": "Kuaarã",
+          "tags": "Teramoĩ",
+          "sections": "Vore",
+          "activity": "Tembiapo",
+          "element": "Mba'e'aty",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Jehupytyrã",
+        "description": "Jehupytyrã ruãime rrádar-pe, porcentaje-pe (0 omokañy)"
+      },
+      {
+        "property": "tiles",
+        "title": "Mombykypy ryru"
+      },
+      {
+        "property": "chart",
+        "title": "Ta'ãngarysýi"
+      },
+      {
+        "property": "pages",
+        "title": "Kuatiarogue"
+      },
+      {
+        "property": "recent",
+        "title": "Rembiapo pyahu"
+      },
+      {
+        "property": "preferences",
+        "title": "Jeporavopyre"
+      }
+    ]
+  }
+}

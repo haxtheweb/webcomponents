@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Fitxer de mapa",
+    "description": "Mostra un fitxer de dades de mapa (KMZ o KML de Google Earth): tots els seus llocs en una llista, amb un enllaç de baixada. El mapa interactiu arribarà aviat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Fitxer de mapa",
+        "description": "Puja o enllaça un fitxer .kmz o .kml."
+      },
+      {
+        "property": "label",
+        "title": "Nom del mapa",
+        "description": "Es mostra com a títol del mapa i el llegeixen els lectors de pantalla."
+      },
+      {
+        "slot": "",
+        "title": "Descripció",
+        "description": "El que mostra el mapa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Format del fitxer",
+        "description": "Deixa-ho en Automàtic per detectar-lo pel nom del fitxer.",
+        "options": {
+          "": "Automàtic",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

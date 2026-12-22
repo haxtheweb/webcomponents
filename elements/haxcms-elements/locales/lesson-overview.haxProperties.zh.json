@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "课程概览",
+    "description": "位于课程开头的亮点摘要。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "目标",
+        "description": "学习者将能做到什么，每项一条。"
+      },
+      {
+        "property": "needs",
+        "title": "你需要",
+        "description": "需要准备好的材料、账号或设置，每项一条。"
+      },
+      {
+        "property": "hideEstimate",
+        "title": "隐藏预计时间",
+        "description": "隐藏课程所需时间及其内容。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "课",
+        "description": "要介绍的另一课的页面；留空表示本页所在的课。"
+      }
+    ]
+  }
+}

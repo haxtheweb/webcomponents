@@ -425,6 +425,9 @@
   "layout3-1": "2: ਵੱਧ ਚੌੜਾ ਅਤੇ ਵੱਧ ਤੰਗ",
   "linkAddress": "ਲਿੰਕ ਪਤਾ",
   "linkPlaceholder": "ਲਿੰਕ ਪੇਸਟ ਕਰੋ ਜਾਂ ਲਿਖੋ",
+  "linkNewWindow": "ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੋਲ੍ਹੋ",
+  "linkOpensNewWindow": "ਨਵੀਂ ਵਿੰਡੋ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ",
+  "linkOptions": "ਲਿੰਕ ਵਿਕਲਪ",
   "listsOnly": "ਸਿਰਫ਼ ਸੂਚੀਆਂ",
   "moreFormats": "ਹੋਰ ਫ਼ਾਰਮੈਟ",
   "moreTools": "ਹੋਰ ਟੂਲ",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ਕੋਈ ਟੈਮਪਲੇਟ ਉਸ ਫਿਲਟਰ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
   "includeTemplateFiles": "ਇਸ ਦੁਆਰਾ ਵਰਤੀਆਂ ਫ਼ਾਈਲਾਂ ਸ਼ਾਮਲ ਕਰੋ",
   "includeTemplateFilesDescription": "ਇਹ ਜਿਨ੍ਹਾਂ ਚਿੱਤਰਾਂ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਨਾਲ ਲਿੰਕ ਕਰਦਾ ਹੈ ਉਹਨਾਂ ਦੀ ਕਾਪੀ ਕਰਦਾ ਹੈ, ਤਾਂ ਜੋ ਇਹ ਕਿਸੇ ਹੋਰ ਸਾਈਟ ਉੱਤੇ ਵੀ ਕੰਮ ਕਰੇ।",
+  "templateSavedIn": "ਟੈਂਪਲੇਟ \"{title}\" ਸੰਭਾਲਿਆ ਗਿਆ ({where})",
+  "templateSavedInWithOneFile": "ਟੈਂਪਲੇਟ \"{title}\" 1 ਫਾਈਲ ਨਾਲ ਸੰਭਾਲਿਆ ਗਿਆ ({where})",
+  "templateSavedInWithFiles": "ਟੈਂਪਲੇਟ \"{title}\" {count} ਫਾਈਲਾਂ ਨਾਲ ਸੰਭਾਲਿਆ ਗਿਆ ({where})",
+  "templateSavedInWithoutFiles": "ਟੈਂਪਲੇਟ \"{title}\" ਸੰਭਾਲਿਆ ਗਿਆ ({where}), ਪਰ ਇਸ ਦੀਆਂ ਫਾਈਲਾਂ ਨਹੀਂ: {message}",
   "uploadTooLarge": "ਫ਼ਾਈਲ {size} MB ਦੀ ਹੈ, ਅਤੇ ਇਹ ਸਾਈਟ {max} MB ਤੱਕ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਲੈਂਦੀ ਹੈ"
 }

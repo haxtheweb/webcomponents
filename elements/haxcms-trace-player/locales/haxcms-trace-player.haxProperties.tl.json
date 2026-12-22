@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trace player",
+    "description": "Nire-replay ang trace ng engine ng HAXcms: ang mga hook na tumakbo at ang mga plugin na nagpatakbo sa mga ito, bawat saklaw ng storage, ang lock ng site at ang tugon. Pinaghahambing ang dalawang trace bawat pangyayari."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Trace file",
+        "description": "Isang NDJSON export mula sa Traces view ng log plugin, o isang trace bilang JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksyon",
+        "description": "Ang id ng trace na unang ipapakita; ang unang transaksyon sa file kapag blangko"
+      },
+      {
+        "property": "compareId",
+        "title": "Ihambing sa",
+        "description": "Ang id ng trace na ihahambing sa Compare view"
+      },
+      {
+        "property": "view",
+        "title": "Tingnan",
+        "description": "Kapag blangko, ipinapakita ang timeline, o ang listahan para sa mga mambabasang mas gusto ang kaunting galaw",
+        "options": {
+          "": "Timeline (listahan kapag binawasan ang galaw)",
+          "timeline": "Timeline ng site",
+          "list": "Listahan",
+          "compare": "Ihambing"
+        }
+      }
+    ]
+  }
+}

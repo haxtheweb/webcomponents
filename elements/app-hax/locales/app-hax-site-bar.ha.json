@@ -47,6 +47,7 @@
   "downloadPreparing": "Ana shirya {siteName} don zazzagewa",
   "optionsFor": "Zaɓuɓɓuka don {title}",
   "copySiteTitle": "Kwafi {title}?",
+  "copySiteMessage": "Yana ƙirƙirar sabon gidan yanar gizo mai shafuka, fayiloli da saituna iri ɗaya, mai suna \"{title} (copy)\". Na asali ba ya canzawa.",
   "copySiteConfirm": "Kwafi shafi",
   "archiveSiteTitle": "Adana {title}?",
   "archiveSiteMessage": "{title} zai bar shafukanka masu aiki. Kana iya maido shi ko zazzage shi daga Abubuwan da aka adana a kowane lokaci.",

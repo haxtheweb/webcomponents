@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Ururinta caqliga leh",
+    "description": "Ururin laga sameeyay xogta manifest-ka shabakadda."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Waalid",
+        "description": "Ku koob natiijooyinka waxyaabaha leh boggan waalidka ah."
+      },
+      {
+        "property": "tags",
+        "title": "Summado",
+        "description": "Ku sifee sumado (hakad lagu kala saaray)."
+      },
+      {
+        "property": "pageType",
+        "title": "Nooca bogga",
+        "description": "Ku sifee nooca bogga."
+      },
+      {
+        "property": "published",
+        "title": "Xaaladda daabacaadda",
+        "description": "Ku sifee xaaladda daabacaadda."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Xaaladda ku qarsoon liisaska",
+        "description": "Ku sifee xaaladda ku qarsoon liisaska."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Waxyaabaha la xiriira",
+        "description": "Ku sifee waxyaabaha la xiriira."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Kala saar",
+        "options": {
+          "title": "Cinwaan",
+          "metadata.updated": "Taariikhda la cusboonaysiiyay",
+          "metadata.created": "Taariikhda la abuuray",
+          "order": "Kala horrayn"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Xad",
+        "description": "Xaddid tirada natiijooyinka."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Kala saar ururinta caqliga leh",
+        "description": "U beddel Liiska ururinta si toos loogu tafatiro; waxyaabuhu waxay joojin doonaan inay si toos ah uga cusboonaadaan bogagga asalka."
+      }
+    ]
+  }
+}

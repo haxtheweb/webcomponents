@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Izibuko zekusasa",
+    "description": "U-Future Traveler uyantanta izibuko zakhe zikhanya; mchofoze ukuze uye kwesinye isikhathi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Umugqa ongaphansi kwakhe"
+      },
+      {
+        "property": "hint",
+        "title": "Indlela yokushintsha inkathi"
+      },
+      {
+        "property": "era",
+        "title": "Inkathi aqala kuyo",
+        "options": {
+          "now": "Namuhla",
+          "steam": "Iminyaka yawo-1880, inkathi yesitimu",
+          "nouveau": "Iminyaka yawo-1900, isimangaliso sanamuhla",
+          "deco": "Iminyaka yawo-1920 enomsindo",
+          "wartime": "Iminyaka yawo-1940, iphosta yasekhaya",
+          "tomorrow": "Iminyaka yawo-1960, umhlaba wakusasa",
+          "rainbow": "Iminyaka yawo-1970, uthingo",
+          "stripes": "Iminyaka yawo-1980, yenkampani",
+          "neon": "Iminyaka yawo-1980, i-cyberpunk",
+          "handheld": "Isiphathwa sesandla, uhlaza oluluhlaza okune",
+          "web": "Iminyaka yawo-1990, iwebhu yokuqala",
+          "polygon": "Amapholigoni angama-64-bit",
+          "flash": "Iminyaka yawo-2000, ikhathuni yewebhu",
+          "terminal": "Itheminali"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Fihla umugqa wezinkathi"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Ilebula yenkinobho yezifundi zesikrini"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Ilebula yomugqa wezinkathi"
+      }
+    ]
+  }
+}

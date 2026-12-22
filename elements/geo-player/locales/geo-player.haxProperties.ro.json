@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Fișier hartă",
+    "description": "Afișează un fișier cu date de hartă (KMZ sau KML din Google Earth): toate locurile din el ca listă, cu un link de descărcare. Harta interactivă va veni în curând."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Fișier hartă",
+        "description": "Încarcă un fișier .kmz sau .kml ori adaugă un link către el."
+      },
+      {
+        "property": "label",
+        "title": "Numele hărții",
+        "description": "Afișat ca titlu al hărții și citit de cititoarele de ecran."
+      },
+      {
+        "slot": "",
+        "title": "Descriere",
+        "description": "Ce arată harta."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Formatul fișierului",
+        "description": "Lasă pe Automat pentru a-l afla din numele fișierului.",
+        "options": {
+          "": "Automat",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

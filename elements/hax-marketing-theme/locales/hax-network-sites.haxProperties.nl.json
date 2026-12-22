@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Sites in het HAX-netwerk",
+    "description": "Elke site in het HAX-netwerk als kaart, met de geanimeerde pictogrammen en kleuren van de netwerkbalk"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Welke sites, op volgorde (id's gescheiden door spaties: web cloud try learn lab elements art psu); laat leeg voor alle"
+      }
+    ]
+  }
+}

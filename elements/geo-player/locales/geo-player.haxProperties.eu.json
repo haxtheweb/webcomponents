@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Mapa-fitxategia",
+    "description": "Mapa-datuen fitxategi bat erakusten du (Google Earth-eko KMZ edo KML): bertako leku guztiak zerrenda gisa, deskargatzeko estekarekin. Mapa interaktiboa laster iritsiko da."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Mapa-fitxategia",
+        "description": "Igo edo estekatu .kmz edo .kml fitxategi bat."
+      },
+      {
+        "property": "label",
+        "title": "Maparen izena",
+        "description": "Maparen izenburu gisa erakusten da, eta pantaila-irakurgailuek irakurtzen dute."
+      },
+      {
+        "slot": "",
+        "title": "Deskribapena",
+        "description": "Mapak zer erakusten duen."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Fitxategi-formatua",
+        "description": "Utzi Automatikoa aukeran, fitxategi-izenetik irakurtzeko.",
+        "options": {
+          "": "Automatikoa",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

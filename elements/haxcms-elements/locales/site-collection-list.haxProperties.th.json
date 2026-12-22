@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "คอลเลกชันอัจฉริยะ",
+    "description": "คอลเลกชันที่สร้างจากข้อมูล manifest ของเว็บไซต์"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "หน้าหลัก",
+        "description": "จำกัดผลลัพธ์เฉพาะรายการที่มีหน้าหลักนี้"
+      },
+      {
+        "property": "tags",
+        "title": "แท็ก",
+        "description": "กรองตามแท็ก (คั่นด้วยจุลภาค)"
+      },
+      {
+        "property": "pageType",
+        "title": "ประเภทหน้า",
+        "description": "กรองตามประเภทหน้า"
+      },
+      {
+        "property": "published",
+        "title": "สถานะการเผยแพร่",
+        "description": "กรองตามสถานะการเผยแพร่"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "สถานะซ่อนในเมนู",
+        "description": "กรองตามสถานะซ่อนในเมนู"
+      },
+      {
+        "property": "relatedItems",
+        "title": "รายการที่เกี่ยวข้อง",
+        "description": "กรองตามรายการที่เกี่ยวข้อง"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "เรียงตาม",
+        "options": {
+          "title": "ชื่อเรื่อง",
+          "metadata.updated": "วันที่อัปเดต",
+          "metadata.created": "วันที่สร้าง",
+          "order": "ลำดับ"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "จำกัด",
+        "description": "จำกัดจำนวนผลลัพธ์"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "แยกคอลเลกชันอัจฉริยะ",
+        "description": "แปลงเป็นรายการคอลเลกชันเพื่อแก้ไขโดยตรง รายการจะไม่อัปเดตอัตโนมัติจากหน้าต้นทางอีก"
+      }
+    ]
+  }
+}

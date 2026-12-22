@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Laiko juostos leistuvas",
+    "description": "Įvykiai laike trimis būdais: velkamos juostos su apžvalga, po vieną skaidrę įvykiui arba paprastas sąrašas. Įvykiai yra jūsų rašomas sąrašas, kiekvienas su data ir antrašte."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Pavadinimas",
+        "description": "Rodoma laiko juostos antraštėje."
+      },
+      {
+        "property": "view",
+        "title": "Rodinys",
+        "description": "Kaip atsidaro laiko juosta: velkamos juostos, po vieną skaidrę įvykiui arba paprastas sąrašas.",
+        "options": {
+          "bands": "Juostos",
+          "slides": "Skaidrės",
+          "list": "Sąrašas"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Įvykiai",
+        "description": "Sąrašas, kuriame kiekvienam įvykiui skirtas vienas punktas. Pradėkite punktą data elemente time, tada antraštė, tada bet koks tekstas ar vaizdas."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Slėpti antraštę",
+        "description": "Be rėmelio ir antraštės, kai laiko juosta yra kito bloko viduje."
+      }
+    ]
+  }
+}

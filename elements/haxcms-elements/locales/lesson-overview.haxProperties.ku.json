@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kurteya dersê",
+    "description": "Bloka kurteyê ya xalên girîng li destpêka dersê."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Armanc",
+        "description": "Fêrbûyî dê bikaribin çi bikin, her yek cuda."
+      },
+      {
+        "property": "needs",
+        "title": "Pêdiviyên te",
+        "description": "Materyal, hesab an amadekariyên ku divê amade bin, her yek cuda."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Texmîna demê veşêre",
+        "description": "Veşêre ku ders çiqas dirêj e û çi tê de heye."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ders",
+        "description": "Rûpela dersek din ku were danasîn; vala dersa vê rûpelê ye."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "इस पेज का संदर्भ दें",
+    "description": "इस पेज या पूरी साइट के लिए साइट की जानकारी से बना, कॉपी करने योग्य APA, MLA, Chicago या BibTeX संदर्भ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "किसका संदर्भ दें",
+        "description": "मौजूदा पेज या पूरी साइट का संदर्भ दें",
+        "options": {
+          "page": "यह पेज",
+          "site": "पूरी साइट"
+        }
+      },
+      {
+        "property": "format",
+        "title": "डिफ़ॉल्ट शैली",
+        "description": "पहले दिखने वाली शैली; आगंतुक शैली बदल सकते हैं",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

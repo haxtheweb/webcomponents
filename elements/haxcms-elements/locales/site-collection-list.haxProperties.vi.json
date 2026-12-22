@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Bộ sưu tập thông minh",
+    "description": "Bộ sưu tập được tạo từ dữ liệu bản kê của trang web."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Trang cha",
+        "description": "Giới hạn kết quả ở các mục có trang cha này."
+      },
+      {
+        "property": "tags",
+        "title": "Thẻ",
+        "description": "Lọc theo thẻ (phân tách bằng dấu phẩy)."
+      },
+      {
+        "property": "pageType",
+        "title": "Loại trang",
+        "description": "Lọc theo loại trang."
+      },
+      {
+        "property": "published",
+        "title": "Trạng thái phát hành",
+        "description": "Lọc theo trạng thái xuất bản."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Trạng thái ẩn trong menu",
+        "description": "Lọc theo trạng thái ẩn trong menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Mục liên quan",
+        "description": "Lọc theo mục liên quan."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sắp xếp theo",
+        "options": {
+          "title": "Tiêu đề",
+          "metadata.updated": "Ngày cập nhật",
+          "metadata.created": "Ngày tạo",
+          "order": "Thứ tự"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Giới hạn",
+        "description": "Giới hạn số kết quả."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Tách bộ sưu tập thông minh",
+        "description": "Chuyển thành Danh sách bộ sưu tập để chỉnh sửa trực tiếp; các mục sẽ không còn tự động cập nhật từ trang nguồn."
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX ñanduti tendakuéra",
+    "description": "Opaite tenda HAX ñanduti pegua kuatia'iramo, ñanduti yta ra'ãnga'i omýiva ha isa'ykuéra reheve"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Mba'e tendakuéra, ijysýi haicha (id ojeipe'áva pa'ũ rupive: web cloud try learn lab elements art psu); eheja nandi opavavépe g̃uarã"
+      }
+    ]
+  }
+}

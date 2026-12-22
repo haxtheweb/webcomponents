@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kaartbestand",
+    "description": "Toont een kaartgegevensbestand (KMZ of KML uit Google Earth): elke plaats erin als lijst, met een downloadlink. De interactieve kaart volgt nog."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kaartbestand",
+        "description": "Upload of link een .kmz- of .kml-bestand."
+      },
+      {
+        "property": "label",
+        "title": "Kaartnaam",
+        "description": "Getoond als kop van de kaart en voorgelezen door schermlezers."
+      },
+      {
+        "slot": "",
+        "title": "Beschrijving",
+        "description": "Wat de kaart laat zien."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Bestandsindeling",
+        "description": "Laat op Automatisch staan om dit uit de bestandsnaam af te leiden.",
+        "options": {
+          "": "Automatisch",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

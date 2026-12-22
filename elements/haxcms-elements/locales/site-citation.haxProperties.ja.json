@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "このページを引用",
+    "description": "サイト情報から作られる、このページまたはサイト全体の APA、MLA、Chicago、BibTeX 形式の引用。コピーできます"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "引用の対象",
+        "description": "現在のページまたはサイト全体を引用します",
+        "options": {
+          "page": "このページ",
+          "site": "サイト全体"
+        }
+      },
+      {
+        "property": "format",
+        "title": "既定のスタイル",
+        "description": "最初に表示するスタイル。訪問者は切り替えられます",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

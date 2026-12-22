@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Gulu lanzeru",
+    "description": "Gulu lopangidwa kuchokera ku data ya manifest ya webusayiti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Kholo",
+        "description": "Chepetsani zotsatira ku zinthu zokhala ndi tsamba lakholo ili."
+      },
+      {
+        "property": "tags",
+        "title": "Ma Tagi",
+        "description": "Sefani ndi ma tag (olekanitsidwa ndi makoma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Mtundu wa tsamba",
+        "description": "Sefani ndi mtundu wa tsamba."
+      },
+      {
+        "property": "published",
+        "title": "Momwe kusindikiza kulili",
+        "description": "Sefani ndi momwe kusindikiza kulili."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Momwe zabisidwira m'mamenyu",
+        "description": "Sefani ndi momwe zabisidwira m'mamenyu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Zinthu zogwirizana",
+        "description": "Sefani ndi zinthu zogwirizana."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sanjani ndi",
+        "options": {
+          "title": "Mutu",
+          "metadata.updated": "Tsiku losinthidwa",
+          "metadata.created": "Tsiku lopangidwa",
+          "order": "Ndondomeko"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Malire",
+        "description": "Chepetsani chiwerengero cha zotsatira."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Siyanitsani gulu lanzeru",
+        "description": "Sinthani kukhala Mndandanda wa gulu kuti musinthe mwachindunji; zinthu zidzasiya kudzisintha zokha kuchokera kumasamba oyambirira."
+      }
+    ]
+  }
+}

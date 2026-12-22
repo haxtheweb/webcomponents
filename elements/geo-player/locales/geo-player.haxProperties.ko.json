@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "지도 파일",
+    "description": "지도 데이터 파일(Google Earth의 KMZ 또는 KML)을 보여 줍니다. 파일에 있는 모든 장소를 목록으로 표시하고 다운로드 링크를 제공합니다. 대화형 지도는 곧 제공됩니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "지도 파일",
+        "description": ".kmz 또는 .kml 파일을 업로드하거나 링크하세요."
+      },
+      {
+        "property": "label",
+        "title": "지도 이름",
+        "description": "지도 제목으로 표시되며 화면 낭독기가 읽습니다."
+      },
+      {
+        "slot": "",
+        "title": "설명",
+        "description": "지도가 보여 주는 내용입니다."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "파일 형식",
+        "description": "파일 이름으로 판별하려면 자동으로 두세요.",
+        "options": {
+          "": "자동",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

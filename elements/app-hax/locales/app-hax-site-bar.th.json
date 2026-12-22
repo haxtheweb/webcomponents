@@ -47,6 +47,7 @@
   "downloadPreparing": "กำลังเตรียม {siteName} สำหรับดาวน์โหลด",
   "optionsFor": "ตัวเลือกสำหรับ {title}",
   "copySiteTitle": "คัดลอก {title} หรือไม่",
+  "copySiteMessage": "สร้างเว็บไซต์ใหม่ที่มีหน้า ไฟล์ และการตั้งค่าเหมือนเดิม ชื่อ \"{title} (copy)\" โดยต้นฉบับไม่เปลี่ยนแปลง",
   "copySiteConfirm": "คัดลอกไซต์",
   "archiveSiteTitle": "เก็บถาวร {title} หรือไม่",
   "archiveSiteMessage": "{title} จะออกจากไซต์ที่ใช้งานอยู่ คุณกู้คืนหรือดาวน์โหลดได้จากที่เก็บถาวรทุกเมื่อ",

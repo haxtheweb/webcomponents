@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Nire ikaskuntza",
+    "description": "Bisitariak orri, atal edo gune honetan egindakoaren panela."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Esparrua",
+        "description": "Zein orri hartzen dituen, orri honekiko",
+        "options": {
+          "page": "Orri hau",
+          "parent": "Goragoko orria eta haren azpiorriak",
+          "branch": "Adar hau (goragoko orria eta haren azpiko guztia)",
+          "children": "Orri honen azpiorri guztiak",
+          "site": "Gune osoa"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Hasierako ikuspegia",
+        "description": "Grafikoak hasieran jarduera nola taldekatzen duen",
+        "options": {
+          "concepts": "Kontzeptuak",
+          "tags": "Etiketak",
+          "sections": "Atalak",
+          "activity": "Jarduera",
+          "element": "Elementua",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Helburua",
+        "description": "Helburuaren eraztuna radarrean, ehunekotan (0k ezkutatzen du)"
+      },
+      {
+        "property": "tiles",
+        "title": "Laburpen-laukiak"
+      },
+      {
+        "property": "chart",
+        "title": "Grafikoa"
+      },
+      {
+        "property": "pages",
+        "title": "Orriak"
+      },
+      {
+        "property": "recent",
+        "title": "Azken jarduera"
+      },
+      {
+        "property": "preferences",
+        "title": "Hobespenak"
+      }
+    ]
+  }
+}

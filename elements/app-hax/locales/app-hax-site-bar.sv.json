@@ -47,6 +47,7 @@
   "downloadPreparing": "Förbereder {siteName} för nedladdning",
   "optionsFor": "Alternativ för {title}",
   "copySiteTitle": "Kopiera {title}?",
+  "copySiteMessage": "Skapar en ny webbplats med samma sidor, filer och inställningar, kallad \"{title} (copy)\". Originalet ändras inte.",
   "copySiteConfirm": "Kopiera webbplats",
   "archiveSiteTitle": "Arkivera {title}?",
   "archiveSiteMessage": "{title} tas bort från dina aktiva webbplatser. Du kan när som helst återställa eller ladda ner den från Arkiverade.",

@@ -21,6 +21,8 @@
   "viewsDescription": "ब्लकका रूपमा देखाइएका सुरक्षित क्वेरीहरू",
   "features": "सुविधाहरू",
   "featuresDescription": "सुविधाहरू खोल्नुहोस् वा बन्द गर्नुहोस्",
+  "plugins": "प्लगइनहरू",
+  "pluginsDescription": "यो साइटका लागि प्लगइन सक्रिय वा बन्द गर्नुहोस्",
   "editor": "सम्पादक",
   "editorDescription": "अनुभव स्तर र टुलबार",
   "blocks": "ब्लकहरू",

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Сабақтың басты тұсы",
+    "description": "Сабақ шолуындағы бір басты тұс."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Белгіше",
+        "description": "Ұғымды бейнелейтін белгіше."
+      },
+      {
+        "slot": "title",
+        "title": "Тақырып",
+        "description": "Бір қарағандағы негізгі ұғым."
+      },
+      {
+        "slot": "",
+        "title": "Тақырыпша",
+        "description": "Қосымша мәлімет."
+      },
+      {
+        "property": "smart",
+        "title": "Ақылды деректер",
+        "description": "Мәліметтерді динамикалық толтыру үшін жүйе мәтінмәнін пайдаланыңыз.",
+        "options": {
+          "": "- жоқ -",
+          "audio": "Аудио саны",
+          "images": "Суреттер",
+          "objectives": "Оқу мақсаттары",
+          "pages": "Бет саны",
+          "playlists": "Ойнату тізімдерінің саны",
+          "readTime": "Болжалды оқу уақыты",
+          "selfChecks": "Интерактивті тапсырмалар",
+          "video": "Бейне саны",
+          "videoLength": "Бейне ұзақтығы",
+          "dataTables": "Деректер кестелері"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Акцент түсі",
+        "description": "Белгішенің екпін түсі."
+      },
+      {
+        "property": "disabled",
+        "title": "Өшірулі",
+        "description": "Осы басты тұсты өшіру."
+      }
+    ]
+  }
+}

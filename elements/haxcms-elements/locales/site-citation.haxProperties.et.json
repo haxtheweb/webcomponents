@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Viita sellele lehele",
+    "description": "Kopeeritav APA, MLA, Chicago või BibTeX viide sellele lehele või kogu saidile, koostatud saidi teabest"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Millele viidata",
+        "description": "Viita praegusele lehele või kogu saidile",
+        "options": {
+          "page": "See leht",
+          "site": "Kogu sait"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Vaikestiil",
+        "description": "Stiil, mida näidatakse esimesena; külastajad saavad seda vahetada",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

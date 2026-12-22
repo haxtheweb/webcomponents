@@ -47,6 +47,7 @@
   "downloadPreparing": "Preparazione di {siteName} per u scaricamentu",
   "optionsFor": "Opzioni per {title}",
   "copySiteTitle": "Cupià {title}?",
+  "copySiteMessage": "Crea un situ novu cù e listesse pagine, schedarii è preferenze, chjamatu \"{title} (copy)\". L'uriginale ùn cambia micca.",
   "copySiteConfirm": "Cupià u situ",
   "archiveSiteTitle": "Archivià {title}?",
   "archiveSiteMessage": "{title} esce da i vostri siti attivi. Pudete ristabilillu o scaricallu da Archiviati in ogni mumentu.",

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Fy nysgu",
+    "description": "Dangosfwrdd o'r hyn mae'r ymwelydd wedi'i wneud ar y dudalen, yr adran neu'r safle hwn."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Cwmpas",
+        "description": "Pa dudalennau mae'n eu cynnwys, o gymharu â'r dudalen hon",
+        "options": {
+          "page": "Y dudalen hon",
+          "parent": "Tudalen riant a'i his-dudalennau",
+          "branch": "Y gangen hon (y dudalen riant a phopeth oddi tani)",
+          "children": "Pob is-dudalen i'r dudalen hon",
+          "site": "Safle cyfan"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Golwg gychwynnol",
+        "description": "Sut mae'r siart yn grwpio gweithgarwch gyntaf",
+        "options": {
+          "concepts": "Cysyniadau",
+          "tags": "Tagiau",
+          "sections": "Adrannau",
+          "activity": "Gweithgaredd",
+          "element": "Elfen",
+          "map": "Map"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Nod",
+        "description": "Cylch nod ar y radar, fel canran (mae 0 yn ei guddio)"
+      },
+      {
+        "property": "tiles",
+        "title": "Teils crynodeb"
+      },
+      {
+        "property": "chart",
+        "title": "Siart"
+      },
+      {
+        "property": "pages",
+        "title": "Tudalennau"
+      },
+      {
+        "property": "recent",
+        "title": "Gweithgaredd diweddar"
+      },
+      {
+        "property": "preferences",
+        "title": "Dewisiadau"
+      }
+    ]
+  }
+}

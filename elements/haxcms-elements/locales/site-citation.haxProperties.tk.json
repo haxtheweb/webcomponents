@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Şu sahypa salgylan",
+    "description": "Şu sahypa ýa-da tutuş saýt üçin, saýtyň maglumatlaryndan düzülen, göçürip bolýan APA, MLA, Chicago ýa-da BibTeX salgylanmasy"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Nämä salgylanmaly",
+        "description": "Häzirki sahypa ýa-da tutuş saýta salgylan",
+        "options": {
+          "page": "Bu sahypa",
+          "site": "Bütin saýt"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Adaty stil",
+        "description": "Ilki görkezilýän stil; myhmanlar stili çalşyp bilerler",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

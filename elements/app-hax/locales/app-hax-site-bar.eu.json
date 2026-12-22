@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} deskargatzeko prestatzen",
   "optionsFor": "Aukerak: {title}",
   "copySiteTitle": "{title} kopiatu?",
+  "copySiteMessage": "Gune berri bat sortzen du orri, fitxategi eta ezarpen berberekin, \"{title} (copy)\" izenekoa. Jatorrizkoa ez da aldatzen.",
   "copySiteConfirm": "Kopiatu gunea",
   "archiveSiteTitle": "{title} artxibatu?",
   "archiveSiteMessage": "{title} zure gune aktiboetatik aterako da. Edozein unetan leheneratu edo deskargatu dezakezu Artxibatuta ataletik.",

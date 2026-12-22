@@ -21,6 +21,8 @@
   "viewsDescription": "存下来个查询，用区块形式显示",
   "features": "功能",
   "featuresDescription": "开或者关功能",
+  "plugins": "插件",
+  "pluginsDescription": "为搿个站点开启或者关脱插件",
   "editor": "编辑器",
   "editorDescription": "经验等级搭工具栏",
   "blocks": "区块",

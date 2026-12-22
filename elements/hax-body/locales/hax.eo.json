@@ -425,6 +425,9 @@
   "layout3-1": "2: pli larĝa & pli mallarĝa",
   "linkAddress": "Ligila adreso",
   "linkPlaceholder": "Algluu aŭ tajpu ligilon",
+  "linkNewWindow": "Malfermi en nova fenestro",
+  "linkOpensNewWindow": "Malfermiĝas en nova fenestro",
+  "linkOptions": "Ligilaj opcioj",
   "listsOnly": "Nur listoj",
   "moreFormats": "Pli da formatoj",
   "moreTools": "Pli da iloj",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Neniu ŝablono kongruas kun tiu filtrilo.",
   "includeTemplateFiles": "Inkluzivi la dosierojn, kiujn ĝi uzas",
   "includeTemplateFilesDescription": "Kopias la bildojn kaj dokumentojn, al kiuj ĝi ligas, por ke ĝi funkciu ankaŭ en alia retejo.",
+  "templateSavedIn": "Ŝablono \"{title}\" konservita ({where})",
+  "templateSavedInWithOneFile": "Ŝablono \"{title}\" konservita kun 1 dosiero ({where})",
+  "templateSavedInWithFiles": "Ŝablono \"{title}\" konservita kun {count} dosieroj ({where})",
+  "templateSavedInWithoutFiles": "Ŝablono \"{title}\" konservita ({where}), sed ne ĝiaj dosieroj: {message}",
   "uploadTooLarge": "la dosiero estas {size} MB, kaj ĉi tiu retejo akceptas dosierojn ĝis {max} MB"
 }

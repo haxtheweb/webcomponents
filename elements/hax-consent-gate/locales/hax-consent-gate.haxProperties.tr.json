@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "İzin sorusu",
+    "description": "Üçüncü taraf bir hizmetle iletişim kurulmadan önce ziyaretçiye sorar. HAXcms ve gömen öğeler tarafından gösterilir, yazarlar yerleştirmez."
+  }
+}

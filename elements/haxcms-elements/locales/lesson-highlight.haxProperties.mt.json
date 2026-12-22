@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Punt ewlieni tal-lezzjoni",
+    "description": "Punt ewlieni wieħed f'ħarsa ġenerali lejn lezzjoni."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona li tirrappreżenta l-kunċett."
+      },
+      {
+        "slot": "title",
+        "title": "Titlu",
+        "description": "Il-kunċett ewlieni f'daqqa t'għajn."
+      },
+      {
+        "slot": "",
+        "title": "Sottotitlu",
+        "description": "Dettall addizzjonali."
+      },
+      {
+        "property": "smart",
+        "title": "Data intelliġenti",
+        "description": "Uża l-kuntest tas-sistema biex id-dettalji jimtlew b'mod dinamiku.",
+        "options": {
+          "": "- xejn -",
+          "audio": "Għadd ta' awdjos",
+          "images": "Immaġnijiet",
+          "objectives": "Għanijiet tat-tagħlim",
+          "pages": "Għadd ta' paġni",
+          "playlists": "Għadd ta' playlists",
+          "readTime": "Stima tal-ħin tal-qari",
+          "selfChecks": "Attivitajiet interattivi",
+          "video": "Għadd ta' vidjows",
+          "videoLength": "Tul tal-vidjow",
+          "dataTables": "Tabelli tad-data"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Kulur tal-enfasi",
+        "description": "Kulur tal-enfasi għall-ikona."
+      },
+      {
+        "property": "disabled",
+        "title": "Diżattivat",
+        "description": "Iddiżattiva dan il-punt ewlieni."
+      }
+    ]
+  }
+}

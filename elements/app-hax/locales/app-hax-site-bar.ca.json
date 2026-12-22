@@ -47,6 +47,7 @@
   "downloadPreparing": "S'està preparant {siteName} per baixar",
   "optionsFor": "Opcions de {title}",
   "copySiteTitle": "Voleu copiar {title}?",
+  "copySiteMessage": "Crea un lloc nou amb les mateixes pàgines, fitxers i configuració, anomenat \"{title} (copy)\". L'original no canvia.",
   "copySiteConfirm": "Copia el lloc",
   "archiveSiteTitle": "Voleu arxivar {title}?",
   "archiveSiteMessage": "{title} surt dels vostres llocs actius. Podeu restaurar-lo o baixar-lo des d'Arxivats en qualsevol moment.",

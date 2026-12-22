@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ציטוט דף זה",
+    "description": "ציטוט APA, MLA, Chicago או BibTeX להעתקה עבור דף זה או האתר כולו, שנבנה ממידע האתר"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "מה לצטט",
+        "description": "ציטוט הדף הנוכחי או האתר כולו",
+        "options": {
+          "page": "דף זה",
+          "site": "כל האתר"
+        }
+      },
+      {
+        "property": "format",
+        "title": "סגנון ברירת מחדל",
+        "description": "הסגנון שמוצג ראשון; מבקרים יכולים להחליף סגנון",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

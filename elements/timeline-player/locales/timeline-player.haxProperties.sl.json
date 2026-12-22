@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Predvajalnik časovnice",
+    "description": "Dogodki v času na tri načine: vlečni pasovi s pregledom, en diapozitiv na dogodek ali navaden seznam. Dogodki so seznam, ki ga napišete sami, vsak z datumom in naslovom."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Naslov",
+        "description": "Prikazano v glavi časovnice."
+      },
+      {
+        "property": "view",
+        "title": "Pogled",
+        "description": "Kako se časovnica odpre: pasovi, ki jih vlečete, en diapozitiv na dogodek ali navaden seznam.",
+        "options": {
+          "bands": "Pasovi",
+          "slides": "Diapozitivi",
+          "list": "Seznam"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Dogodki",
+        "description": "Seznam z enim elementom na dogodek. Vsak element začnite z datumom v elementu time, nato naslov, nato poljubno besedilo ali slika."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Skrij glavo",
+        "description": "Izpusti okvir in glavo, za časovnico znotraj drugega bloka."
+      }
+    ]
+  }
+}

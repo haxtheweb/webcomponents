@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "File ng mapa",
+    "description": "Nagpapakita ng file ng data ng mapa (KMZ o KML mula sa Google Earth): bawat lugar dito bilang listahan, na may link sa pag-download. Paparating na ang interactive na mapa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "File ng mapa",
+        "description": "Mag-upload o mag-link ng .kmz o .kml file."
+      },
+      {
+        "property": "label",
+        "title": "Pangalan ng mapa",
+        "description": "Ipinapakita bilang heading ng mapa at binabasa ng mga screen reader."
+      },
+      {
+        "slot": "",
+        "title": "Paglalarawan",
+        "description": "Kung ano ang ipinapakita ng mapa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Format ng file",
+        "description": "Iwan sa Awtomatiko para basahin ito mula sa pangalan ng file.",
+        "options": {
+          "": "Awtomatiko",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

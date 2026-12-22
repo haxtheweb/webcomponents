@@ -152,6 +152,7 @@
   "importKindQuiz": "Testlar",
   "importKindLink": "Havolalar",
   "importKindFiles": "Fayllar",
+  "noKitsMatchSearch": "\"{term}\" soʻroviga mos Kit yoʻq.",
   "clearSearch": "Qidiruvni tozalash",
   "showAllKits": "Barcha toʻplamlarni koʻrsatish",
   "archivedSitesHeading": "Arxivlangan saytlar",

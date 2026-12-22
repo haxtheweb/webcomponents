@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Vefir HAX-netsins",
+    "description": "Allir vefir í HAX-netinu sem spjöld, með hreyfitáknum og litum netstikunnar"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Hvaða vefir, í röð (auðkenni aðskilin með bilum: web cloud try learn lab elements art psu); skildu eftir autt fyrir alla"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Акылдуу жыйнак",
+    "description": "Сайттын манифест маалыматынан түзүлгөн жыйнак."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ата бет",
+        "description": "Натыйжаларды ушул башкы барагы бар элементтер менен чектөө."
+      },
+      {
+        "property": "tags",
+        "title": "Тегдер",
+        "description": "Тегдер боюнча чыпкалоо (үтүр менен бөлүнгөн)."
+      },
+      {
+        "property": "pageType",
+        "title": "Барактын түрү",
+        "description": "Барак түрү боюнча чыпкалоо."
+      },
+      {
+        "property": "published",
+        "title": "Жарыялоо абалы",
+        "description": "Жарыялоо абалы боюнча чыпкалоо."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Менюларда жашырылган абалы",
+        "description": "Менюларда жашырылган абалы боюнча чыпкалоо."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Байланыштуу элементтер",
+        "description": "Байланыштуу элементтер боюнча чыпкалоо."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Иреттөө",
+        "options": {
+          "title": "Аталыш",
+          "metadata.updated": "Жаңыртылган күнү",
+          "metadata.created": "Түзүлгөн күнү",
+          "order": "Тартип"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Чек",
+        "description": "Натыйжалардын санын чектөө."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Акылдуу жыйнакты ажыратуу",
+        "description": "Түз түзөтүү үчүн Жыйнак тизмесине айландыруу; элементтер булак барактардан автоматтык жаңырбай калат."
+      }
+    ]
+  }
+}

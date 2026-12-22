@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "อ้างอิงหน้านี้",
+    "description": "การอ้างอิงแบบ APA, MLA, Chicago หรือ BibTeX ที่คัดลอกได้สำหรับหน้านี้หรือทั้งเว็บไซต์ สร้างจากข้อมูลเว็บไซต์"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "สิ่งที่จะอ้างอิง",
+        "description": "อ้างอิงหน้าปัจจุบันหรือทั้งเว็บไซต์",
+        "options": {
+          "page": "หน้านี้",
+          "site": "ทั้งไซต์"
+        }
+      },
+      {
+        "property": "format",
+        "title": "รูปแบบเริ่มต้น",
+        "description": "รูปแบบที่แสดงก่อน ผู้เยี่ยมชมเปลี่ยนรูปแบบได้",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

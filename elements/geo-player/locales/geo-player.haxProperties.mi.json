@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kōnae mahere",
+    "description": "Ka whakaatu i tētahi kōnae raraunga mahere (KMZ, KML rānei nō Google Earth): ngā wāhi katoa o roto hei rārangi, me te hono tikiake. Kei te haere mai te mahere taunekeneke."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kōnae mahere",
+        "description": "Tukuna ake, honoa rānei tētahi kōnae .kmz, .kml rānei."
+      },
+      {
+        "property": "label",
+        "title": "Ingoa mahere",
+        "description": "Ka whakaaturia hei upoko mō te mahere, ka pānuitia hoki e ngā pānui mata."
+      },
+      {
+        "slot": "",
+        "title": "Whakaahuatanga",
+        "description": "Te mea e whakaatu ana te mahere."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Hōputu kōnae",
+        "description": "Waiho ki te Aunoa kia pānuitia mai i te ingoa kōnae.",
+        "options": {
+          "": "Aunoa",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

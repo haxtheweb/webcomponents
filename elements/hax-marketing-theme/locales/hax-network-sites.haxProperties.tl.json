@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Mga site ng HAX network",
+    "description": "Bawat site sa HAX network bilang card, gamit ang sariling gumagalaw na icon at kulay ng network bar"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Aling mga site, ayon sa pagkakasunod (mga id na pinaghihiwalay ng espasyo: web cloud try learn lab elements art psu); iwang blangko para sa lahat"
+      }
+    ]
+  }
+}

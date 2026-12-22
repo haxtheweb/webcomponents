@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "സ്മാർട്ട് ശേഖരം",
+    "description": "സൈറ്റിന്റെ മാനിഫെസ്റ്റ് ഡാറ്റയിൽ നിന്നുണ്ടാക്കിയ ശേഖരം."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "പാരന്റ്",
+        "description": "ഈ പേരന്റ് പേജുള്ള ഇനങ്ങളിലേക്ക് ഫലങ്ങൾ പരിമിതപ്പെടുത്തുക."
+      },
+      {
+        "property": "tags",
+        "title": "ടാഗുകൾ",
+        "description": "ടാഗുകൾ അനുസരിച്ച് അരിക്കുക (കോമ കൊണ്ട് വേർതിരിച്ചത്)."
+      },
+      {
+        "property": "pageType",
+        "title": "പേജ് തരം",
+        "description": "പേജ് തരം അനുസരിച്ച് അരിക്കുക."
+      },
+      {
+        "property": "published",
+        "title": "പ്രസിദ്ധീകരണ നില",
+        "description": "പ്രസിദ്ധീകരണ നില അനുസരിച്ച് അരിക്കുക."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "മെനുകളിൽ മറച്ച നില",
+        "description": "മെനുകളിൽ മറച്ച നില അനുസരിച്ച് അരിക്കുക."
+      },
+      {
+        "property": "relatedItems",
+        "title": "ബന്ധപ്പെട്ട ഇനങ്ങൾ",
+        "description": "ബന്ധപ്പെട്ട ഇനങ്ങൾ അനുസരിച്ച് അരിക്കുക."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ക്രമീകരിക്കുക",
+        "options": {
+          "title": "ശീർഷകം",
+          "metadata.updated": "പുതുക്കിയ തീയതി",
+          "metadata.created": "സൃഷ്ടിച്ച തീയതി",
+          "order": "ക്രമം"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "പരിധി",
+        "description": "ഫലങ്ങളുടെ എണ്ണം പരിമിതപ്പെടുത്തുക."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "സ്മാർട്ട് ശേഖരം വേർപെടുത്തുക",
+        "description": "നേരിട്ട് എഡിറ്റ് ചെയ്യാൻ ശേഖര പട്ടികയാക്കി മാറ്റുക; ഇനങ്ങൾ ഉറവിട പേജുകളിൽ നിന്ന് ഇനി സ്വയമേവ പുതുക്കില്ല."
+      }
+    ]
+  }
+}

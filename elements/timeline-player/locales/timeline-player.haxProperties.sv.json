@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tidslinjespelare",
+    "description": "Händelser i tid, på tre sätt: dragbara band med en översikt, en bild per händelse eller en enkel lista. Händelserna är en lista du skriver, var och en med datum och rubrik."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Visas i tidslinjens rubrik."
+      },
+      {
+        "property": "view",
+        "title": "Vy",
+        "description": "Hur tidslinjen öppnas: band som du drar, en bild per händelse eller den enkla listan.",
+        "options": {
+          "bands": "Band",
+          "slides": "Bilder",
+          "list": "Lista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Händelser",
+        "description": "En lista med en punkt per händelse. Börja varje punkt med ett datum i ett time-element, sedan en rubrik och därefter valfri text eller bild."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Dölj rubrik",
+        "description": "Utelämna ramen och rubriken, för en tidslinje inuti ett annat block."
+      }
+    ]
+  }
+}

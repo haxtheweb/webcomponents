@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Sipiin ang pahinang ito",
+    "description": "Makokopyang APA, MLA, Chicago o BibTeX na sipi para sa pahinang ito o sa buong site, na binuo mula sa impormasyon ng site"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ano ang sisipiin",
+        "description": "Sipiin ang kasalukuyang pahina o ang buong site",
+        "options": {
+          "page": "Ang pahinang ito",
+          "site": "Buong site"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Default na istilo",
+        "description": "Istilong unang ipinapakita; maaaring magpalit ng istilo ang mga bisita",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

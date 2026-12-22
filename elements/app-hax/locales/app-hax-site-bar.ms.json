@@ -47,6 +47,7 @@
   "downloadPreparing": "Menyediakan {siteName} untuk dimuat turun",
   "optionsFor": "Pilihan untuk {title}",
   "copySiteTitle": "Salin {title}?",
+  "copySiteMessage": "Membuat laman baharu dengan halaman, fail dan tetapan yang sama, bernama \"{title} (copy)\". Yang asal tidak berubah.",
   "copySiteConfirm": "Salin laman",
   "archiveSiteTitle": "Arkibkan {title}?",
   "archiveSiteMessage": "{title} akan dikeluarkan daripada laman aktif anda. Anda boleh memulihkan atau memuat turunnya dari Diarkibkan pada bila-bila masa.",

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tchulani tsambali",
+    "description": "Mawu otchulira a APA, MLA, Chicago kapena BibTeX okoperedwa a tsambali kapena webusayiti yonse, opangidwa kuchokera ku zambiri za webusayiti"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Choti mutchule",
+        "description": "Tchulani tsamba lino kapena webusayiti yonse",
+        "options": {
+          "page": "Tsamba ili",
+          "site": "Webusayiti yonse"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Kalembedwe kokhazikika",
+        "description": "Kalembedwe kosonyezedwa koyamba; alendo angasinthe",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

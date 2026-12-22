@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Tirohanga whānui o te akoranga",
+    "description": "He paraka whakarāpopoto o ngā miramira kei te tīmatanga o te akoranga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Ngā whāinga",
+        "description": "Ngā mea ka taea e ngā ākonga, kia kotahi i ia tūemi."
+      },
+      {
+        "property": "needs",
+        "title": "Ka hiahia koe",
+        "description": "Ngā rauemi, pūkete, whakaritenga rānei kia rite, kia kotahi i ia tūemi."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Hunaia te whakatau wā",
+        "description": "Hunaia te roa o te akoranga me ngā mea o roto."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Akoranga",
+        "description": "Te whārangi o tētahi atu akoranga hei whakaahua; ko te piako te akoranga o tēnei whārangi."
+      }
+    ]
+  }
+}

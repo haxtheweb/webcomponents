@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Aperçu de la leçon",
+    "description": "Un bloc récapitulatif de points forts en haut d'une leçon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Objectifs",
+        "description": "Ce que les apprenants sauront faire, un par élément."
+      },
+      {
+        "property": "needs",
+        "title": "Il vous faudra",
+        "description": "Matériel, comptes ou préparatifs à prévoir, un par élément."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Masquer le temps estimé",
+        "description": "Masquer la durée de la leçon et ce qu'elle contient."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Leçon",
+        "description": "La page d'une autre leçon à décrire ; vide désigne la leçon de cette page."
+      }
+    ]
+  }
+}

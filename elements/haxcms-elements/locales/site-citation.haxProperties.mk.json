@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Цитирај ја оваа страница",
+    "description": "Цитат за копирање во APA, MLA, Chicago или BibTeX за оваа страница или целиот сајт, направен од податоците за сајтот"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Што да се цитира",
+        "description": "Цитирај ја тековната страница или целиот сајт",
+        "options": {
+          "page": "Оваа страница",
+          "site": "Целиот сајт"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Стандарден стил",
+        "description": "Стилот што се прикажува прв; посетителите можат да го сменат",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

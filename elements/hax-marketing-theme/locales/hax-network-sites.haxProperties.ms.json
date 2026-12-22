@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Laman rangkaian HAX",
+    "description": "Setiap laman dalam rangkaian HAX sebagai kad, dengan ikon animasi dan warna bar rangkaian"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Laman mana, mengikut turutan (id dipisahkan dengan ruang: web cloud try learn lab elements art psu); biarkan kosong untuk semua"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Toekomstbril",
+    "description": "De Future Traveler zweeft met oplichtende bril; klik op hem om naar een andere tijd te reizen"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Regel onder hem"
+      },
+      {
+        "property": "hint",
+        "title": "Zo wissel je van tijdperk"
+      },
+      {
+        "property": "era",
+        "title": "Tijdperk waarin hij begint",
+        "options": {
+          "now": "Vandaag",
+          "steam": "Stoomtijdperk, jaren 1880",
+          "nouveau": "Modern wonder, jaren 1900",
+          "deco": "Roaring twenties, jaren 1920",
+          "wartime": "Thuisfrontposter, jaren 1940",
+          "tomorrow": "Wereld van morgen, jaren 1960",
+          "rainbow": "Regenboog, jaren 1970",
+          "stripes": "Zakelijke stijl, jaren 1980",
+          "neon": "Cyberpunk, jaren 1980",
+          "handheld": "Handheld, vier groentinten",
+          "web": "Vroege web, jaren 1990",
+          "polygon": "64-bits polygonen",
+          "flash": "Webcartoon, jaren 2000",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Verberg de rij met tijdperken"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knoplabel voor schermlezers"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Label voor de rij met tijdperken"
+      }
+    ]
+  }
+}

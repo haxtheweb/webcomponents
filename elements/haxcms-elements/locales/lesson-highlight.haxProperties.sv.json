@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Lektionshöjdpunkt",
+    "description": "En enskild höjdpunkt i en lektionsöversikt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon som representerar begreppet."
+      },
+      {
+        "slot": "title",
+        "title": "Titel",
+        "description": "Huvudbegreppet i korthet."
+      },
+      {
+        "slot": "",
+        "title": "Undertitel",
+        "description": "Ytterligare detaljer."
+      },
+      {
+        "property": "smart",
+        "title": "Smarta data",
+        "description": "Använd systemkontexten för att fylla i detaljer dynamiskt.",
+        "options": {
+          "": "- ingen -",
+          "audio": "Antal ljudfiler",
+          "images": "Bilder",
+          "objectives": "Lärandemål",
+          "pages": "Antal sidor",
+          "playlists": "Antal spellistor",
+          "readTime": "Uppskattad lästid",
+          "selfChecks": "Interaktiva aktiviteter",
+          "video": "Antal videor",
+          "videoLength": "Videolängd",
+          "dataTables": "Datatabeller"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Accentfärg",
+        "description": "Accentfärg för ikonen."
+      },
+      {
+        "property": "disabled",
+        "title": "Inaktiverad",
+        "description": "Inaktivera den här höjdpunkten."
+      }
+    ]
+  }
+}

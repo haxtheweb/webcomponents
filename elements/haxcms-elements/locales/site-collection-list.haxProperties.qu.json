@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Yuyaysapa huñu",
+    "description": "Rutip manifest willakuyninmanta ruwasqa huñu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Tayta",
+        "description": "Lluqsiqkunata kay mama p'anqayuqkunallaman saywachay."
+      },
+      {
+        "property": "tags",
+        "title": "Tagkuna",
+        "description": "Unanchakunawan suysuy (comawan rakisqa)."
+      },
+      {
+        "property": "pageType",
+        "title": "P'anqap rikch'aynin",
+        "description": "P'anqa rikch'aywan suysuy."
+      },
+      {
+        "property": "published",
+        "title": "Uyarichiy kay",
+        "description": "Uyanchay kayninwan suysuy."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menukunapi pakasqa kaynin",
+        "description": "Menukunapi pakasqa kayninwan suysuy."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Tinkisqa imakuna",
+        "description": "Tinkisqa imakunawan suysuy."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Kaywan siqiy",
+        "options": {
+          "title": "Suti",
+          "metadata.updated": "Musuqyachisqa p'unchaw",
+          "metadata.created": "Kamasqa p'unchaw",
+          "order": "Siqi"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Tupu",
+        "description": "Hayk'a lluqsiqta saywachay."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Yuyaysapa huñuta rakiy",
+        "description": "Chiqalla allinchanapaq Huñu sutisuyuman tikray; imakunaqa manañam pukyu p'anqakunamanta kikinmanta musuqyanqachu."
+      }
+    ]
+  }
+}

@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} klearmeitsje om te downloaden",
   "optionsFor": "Opsjes foar {title}",
   "copySiteTitle": "{title} kopiearje?",
+  "copySiteMessage": "Makket in nije side mei deselde siden, triemmen en ynstellingen, neamd \"{title} (copy)\". It orizjineel feroaret net.",
   "copySiteConfirm": "Side kopiearje",
   "archiveSiteTitle": "{title} argivearje?",
   "archiveSiteMessage": "{title} giet út jo aktive siden. Jo kinne it op elk momint weromsette of downloade fan Argivearre.",

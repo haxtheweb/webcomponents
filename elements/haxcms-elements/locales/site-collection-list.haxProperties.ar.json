@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "مجموعة ذكية",
+    "description": "مجموعة مبنية من بيانات ملف بيان الموقع."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "الصفحة الأم",
+        "description": "قصر النتائج على العناصر ذات هذه الصفحة الأصل."
+      },
+      {
+        "property": "tags",
+        "title": "الوسوم",
+        "description": "التصفية حسب الوسوم (مفصولة بفواصل)."
+      },
+      {
+        "property": "pageType",
+        "title": "نوع الصفحة",
+        "description": "التصفية حسب نوع الصفحة."
+      },
+      {
+        "property": "published",
+        "title": "حالة النشر",
+        "description": "التصفية حسب حالة النشر."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "حالة الإخفاء في القوائم",
+        "description": "التصفية حسب حالة الإخفاء في القوائم."
+      },
+      {
+        "property": "relatedItems",
+        "title": "عناصر ذات صلة",
+        "description": "التصفية حسب العناصر ذات الصلة."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "الترتيب حسب",
+        "options": {
+          "title": "العنوان",
+          "metadata.updated": "تاريخ التحديث",
+          "metadata.created": "تاريخ الإنشاء",
+          "order": "الترتيب"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "الحد",
+        "description": "تحديد عدد النتائج."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "فصل المجموعة الذكية",
+        "description": "حوّلها إلى قائمة مجموعة لتحريرها مباشرة؛ لن تُحدّث العناصر تلقائيًا من الصفحات المصدر بعد ذلك."
+      }
+    ]
+  }
+}

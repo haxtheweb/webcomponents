@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Opdragstap",
+    "description": "'n Opdrag om uit te voer, wat jy moet sien as dit werk, en wat om te doen as dit nie werk nie."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Wat hierdie stap doen, gewys in die opskrif."
+      },
+      {
+        "property": "command",
+        "title": "Opdrag",
+        "description": "Die opdrag om uit te voer. Gewone teks; reëlbreuke word behou."
+      },
+      {
+        "property": "output",
+        "title": "Jy behoort te sien",
+        "description": "Wat die opdrag wys as dit werk. Laat leeg om hierdie deel te versteek."
+      },
+      {
+        "slot": "",
+        "title": "As dit nie ooreenstem nie",
+        "description": "Wat om te probeer as die afvoer anders is."
+      }
+    ]
+  }
+}

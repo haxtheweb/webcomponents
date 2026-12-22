@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Col·lecció intel·ligent",
+    "description": "Col·lecció creada a partir de les dades del manifest del lloc."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Pàgina pare",
+        "description": "Limita els resultats als elements amb aquesta pàgina superior."
+      },
+      {
+        "property": "tags",
+        "title": "Etiquetes",
+        "description": "Filtra per etiquetes (separades per comes)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tipus de pàgina",
+        "description": "Filtra per tipus de pàgina."
+      },
+      {
+        "property": "published",
+        "title": "Estat de publicació",
+        "description": "Filtra per estat de publicació."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Estat d'amagat als menús",
+        "description": "Filtra per l'estat d'amagat als menús."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Elements relacionats",
+        "description": "Filtra per elements relacionats."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ordena per",
+        "options": {
+          "title": "Títol",
+          "metadata.updated": "Data d'actualització",
+          "metadata.created": "Data de creació",
+          "order": "Ordre"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Límit",
+        "description": "Limita el nombre de resultats."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Desvincula la col·lecció intel·ligent",
+        "description": "Converteix-la en una llista de col·lecció per editar-la directament; els elements deixen d'actualitzar-se des de les pàgines d'origen."
+      }
+    ]
+  }
+}

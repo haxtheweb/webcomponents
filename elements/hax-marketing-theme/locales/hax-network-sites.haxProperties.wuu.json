@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX 网络网站",
+    "description": "拿 HAX 网络里向每个站点做成卡片，用网络栏自家个动态图标搭颜色"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "显示阿里几个站点搭次序（ID 用空格隔开：web cloud try learn lab elements art psu）；空牢就全部显示"
+      }
+    ]
+  }
+}

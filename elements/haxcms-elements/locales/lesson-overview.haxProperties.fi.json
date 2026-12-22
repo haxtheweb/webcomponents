@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Oppitunnin yleiskatsaus",
+    "description": "Kokoava nostolohko oppitunnin alussa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Tavoitteet",
+        "description": "Mitä oppijat osaavat tehdä, yksi kohta kerrallaan."
+      },
+      {
+        "property": "needs",
+        "title": "Tarvitset",
+        "description": "Tarvittavat materiaalit, tilit tai valmistelut, yksi kohta kerrallaan."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Piilota aika-arvio",
+        "description": "Piilota, kuinka kauan oppitunti kestää ja mitä se sisältää."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Oppitunti",
+        "description": "Toisen kuvattavan oppitunnin sivu; tyhjä tarkoittaa tämän sivun oppituntia."
+      }
+    ]
+  }
+}

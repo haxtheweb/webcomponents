@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Faili ya ramani",
+    "description": "Huonyesha faili ya data ya ramani (KMZ au KML kutoka Google Earth): kila mahali ndani yake kama orodha, pamoja na kiungo cha kupakua. Ramani shirikishi inakuja."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Faili ya ramani",
+        "description": "Pakia au unganisha faili ya .kmz au .kml."
+      },
+      {
+        "property": "label",
+        "title": "Jina la ramani",
+        "description": "Huonyeshwa kama kichwa cha ramani na kusomwa na visoma skrini."
+      },
+      {
+        "slot": "",
+        "title": "Maelezo",
+        "description": "Kile ramani inaonyesha."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Muundo wa faili",
+        "description": "Acha kwenye Otomatiki ili isomwe kutoka jina la faili.",
+        "options": {
+          "": "Otomatiki",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

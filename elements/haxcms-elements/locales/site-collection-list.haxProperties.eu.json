@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Bilduma adimenduna",
+    "description": "Gunearen manifestuko datuetatik sortutako bilduma."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Gurasoa",
+        "description": "Mugatu emaitzak goragoko orri hau duten elementuetara."
+      },
+      {
+        "property": "tags",
+        "title": "Etiketak",
+        "description": "Iragazi etiketen arabera (komaz bereizita)."
+      },
+      {
+        "property": "pageType",
+        "title": "Orri mota",
+        "description": "Iragazi orri motaren arabera."
+      },
+      {
+        "property": "published",
+        "title": "Argitalpen-egoera",
+        "description": "Iragazi argitalpen-egoeraren arabera."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menuetan ezkutatuta egoera",
+        "description": "Iragazi menuetan ezkutatuta egoeraren arabera."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Lotutako elementuak",
+        "description": "Iragazi lotutako elementuen arabera."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ordenatu honen arabera",
+        "options": {
+          "title": "Izenburua",
+          "metadata.updated": "Eguneratze-data",
+          "metadata.created": "Sortze-data",
+          "order": "Ordena"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Muga",
+        "description": "Mugatu emaitza kopurua."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Banandu bilduma adimenduna",
+        "description": "Bihurtu bilduma-zerrenda, zuzenean editatzeko; elementuak ez dira gehiago eguneratuko iturburu-orrietatik."
+      }
+    ]
+  }
+}

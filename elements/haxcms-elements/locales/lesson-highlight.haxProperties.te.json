@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "పాఠం ముఖ్య విశేషం",
+    "description": "పాఠం అవలోకనంలో ఒక ముఖ్య విశేషం."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "ఐకాన్",
+        "description": "భావనను సూచించే ఐకాన్."
+      },
+      {
+        "slot": "title",
+        "title": "శీర్షిక",
+        "description": "ఒక్క చూపులో ప్రధాన భావన."
+      },
+      {
+        "slot": "",
+        "title": "ఉపశీర్షిక",
+        "description": "అదనపు వివరం."
+      },
+      {
+        "property": "smart",
+        "title": "స్మార్ట్ డేటా",
+        "description": "వివరాలను డైనమిక్‌గా నింపడానికి సిస్టమ్ సందర్భాన్ని వాడండి.",
+        "options": {
+          "": "- ఏదీ లేదు -",
+          "audio": "ఆడియోల సంఖ్య",
+          "images": "చిత్రాలు",
+          "objectives": "అభ్యసన లక్ష్యాలు",
+          "pages": "పేజీల సంఖ్య",
+          "playlists": "ప్లేలిస్ట్‌ల సంఖ్య",
+          "readTime": "అంచనా పఠన సమయం",
+          "selfChecks": "ఇంటరాక్టివ్ కార్యకలాపాలు",
+          "video": "వీడియోల సంఖ్య",
+          "videoLength": "వీడియో నిడివి",
+          "dataTables": "డేటా పట్టికలు"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "యాక్సెంట్ రంగు",
+        "description": "ఐకాన్ కోసం యాక్సెంట్ రంగు."
+      },
+      {
+        "property": "disabled",
+        "title": "నిలిపివేయబడింది",
+        "description": "ఈ ముఖ్య విశేషాన్ని నిలిపివేయండి."
+      }
+    ]
+  }
+}

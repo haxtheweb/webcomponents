@@ -425,6 +425,9 @@
   "layout3-1": "2: širší a užší",
   "linkAddress": "Adresa odkazu",
   "linkPlaceholder": "Vložte nebo napište odkaz",
+  "linkNewWindow": "Otevřít v novém okně",
+  "linkOpensNewWindow": "Otevře se v novém okně",
+  "linkOptions": "Možnosti odkazu",
   "listsOnly": "Pouze seznamy",
   "moreFormats": "Další formáty",
   "moreTools": "Další nástroje",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Filtru neodpovídají žádné šablony.",
   "includeTemplateFiles": "Zahrnout soubory, které používá",
   "includeTemplateFilesDescription": "Zkopíruje obrázky a dokumenty, na které odkazuje, aby fungovala i na jiném webu.",
+  "templateSavedIn": "Šablona „{title}“ uložena ({where})",
+  "templateSavedInWithOneFile": "Šablona „{title}“ uložena s 1 souborem ({where})",
+  "templateSavedInWithFiles": "Šablona „{title}“ uložena, počet souborů: {count} ({where})",
+  "templateSavedInWithoutFiles": "Šablona „{title}“ uložena ({where}), ale bez souborů: {message}",
   "uploadTooLarge": "soubor má {size} MB a tento web přijímá soubory do {max} MB"
 }

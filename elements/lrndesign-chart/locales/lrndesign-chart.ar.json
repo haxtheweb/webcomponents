@@ -2,10 +2,11 @@
   "barChart": "بيانات · مخطط شريطي",
   "lineChart": "بيانات · مخطط خطي",
   "pieChart": "بيانات · مخطط دائري",
-  "showDataTable": "عرض جدول البيانات",
-  "downloadData": "تنزيل البيانات (.csv)",
-  "series": "السلسلة {n}",
   "barChartLabel": "مخطط شريطي",
   "lineChartLabel": "مخطط خطي",
-  "pieChartLabel": "مخطط دائري"
+  "pieChartLabel": "مخطط دائري",
+  "showDataTable": "عرض جدول البيانات",
+  "dataTable": "جدول بيانات",
+  "downloadData": "تنزيل البيانات (.csv)",
+  "series": "السلسلة {n}"
 }

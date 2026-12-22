@@ -2,10 +2,11 @@
   "barChart": "معلومات · میلې چارټ",
   "lineChart": "معلومات · کرښه چارټ",
   "pieChart": "معلومات · پای چارټ",
-  "showDataTable": "د معلوماتو جدول وښایاست",
-  "downloadData": "معلومات ډاونلوډ کړئ (.csv)",
-  "series": "لړۍ {n}",
   "barChartLabel": "میلې چارټ",
   "lineChartLabel": "کرښه چارټ",
-  "pieChartLabel": "پای چارټ"
+  "pieChartLabel": "پای چارټ",
+  "showDataTable": "د معلوماتو جدول وښایاست",
+  "dataTable": "د معلوماتو جدول",
+  "downloadData": "معلومات ډاونلوډ کړئ (.csv)",
+  "series": "لړۍ {n}"
 }

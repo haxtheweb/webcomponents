@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX-verkoston sivustot",
+    "description": "Kaikki HAX-verkoston sivustot kortteina, verkostopalkin animoiduin kuvakkein ja värein"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Mitkä sivustot ja missä järjestyksessä (tunnukset välilyönnein erotettuina: web cloud try learn lab elements art psu); jätä tyhjäksi, jos haluat kaikki"
+      }
+    ]
+  }
+}

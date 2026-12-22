@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Prośba o zgodę",
+    "description": "Pyta odwiedzającego, zanim nastąpi połączenie z usługą zewnętrzną. Wyświetlana przez HAXcms i elementy osadzające, nie umieszczają jej autorzy."
+  }
+}

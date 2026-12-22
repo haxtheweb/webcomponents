@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tíðarlinjuspælari",
+    "description": "Hendingar í tíð á tríggjar hættir: bond, ið kunnu dragast, við yvirliti, ein glæra fyri hvørja hending ella ein vanligur listi. Hendingarnar eru ein listi, sum tú skrivar, hvør við dagfesting og yvirskrift."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Heiti",
+        "description": "Víst í yvirskriftini á tíðarlinjuni."
+      },
+      {
+        "property": "view",
+        "title": "Sýni",
+        "description": "Hvussu tíðarlinjan letur seg upp: bond, sum tú dregur, ein glæra fyri hvørja hending ella vanligi listin.",
+        "options": {
+          "bands": "Bond",
+          "slides": "Skyggnur",
+          "list": "Listi"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Hendingar",
+        "description": "Ein listi við einum punkti fyri hvørja hending. Byrja hvørt punkt við eini dagfesting í einum time-luti, so eini yvirskrift og síðani teksti ella mynd."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Fjal yvirskrift",
+        "description": "Lat ramman og yvirskriftina vera burtur, til eina tíðarlinju inni í einum øðrum blokki."
+      }
+    ]
+  }
+}

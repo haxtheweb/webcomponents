@@ -425,6 +425,9 @@
   "layout3-1": "2: sara mbara karị na warara karị",
   "linkAddress": "Adreesị njikọ",
   "linkPlaceholder": "Mado ma ọ bụ dee njikọ",
+  "linkNewWindow": "Mepee na windo ọhụrụ",
+  "linkOpensNewWindow": "Na-emepe na windo ọhụrụ",
+  "linkOptions": "Nhọrọ njikọ",
   "listsOnly": "Naanị ndepụta",
   "moreFormats": "Usoro ndị ọzọ",
   "moreTools": "Ngwaọrụ ndị ọzọ",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ọ dịghị ndebiri dabara na nzacha ahụ.",
   "includeTemplateFiles": "Tinye faịlụ ọ na-eji",
   "includeTemplateFilesDescription": "Na-edetuo foto na akwụkwọ ọ jikọrọ, ka ọ rụkwaa ọrụ na saịtị ọzọ.",
+  "templateSavedIn": "Echekwara ndebiri \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "Echekwara ndebiri \"{title}\" na faịlụ 1 ({where})",
+  "templateSavedInWithFiles": "Echekwara ndebiri \"{title}\" na faịlụ {count} ({where})",
+  "templateSavedInWithoutFiles": "Echekwara ndebiri \"{title}\" ({where}), mana ọ bụghị faịlụ ya: {message}",
   "uploadTooLarge": "faịlụ ahụ bụ {size} MB, saịtị a na-anabata faịlụ ruo {max} MB"
 }

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Viedā kolekcija",
+    "description": "Kolekcija, kas veidota no vietnes manifesta datiem."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Vecāklapa",
+        "description": "Ierobežot rezultātus ar vienumiem, kuriem ir šī vecāklapa."
+      },
+      {
+        "property": "tags",
+        "title": "Birkas",
+        "description": "Filtrēt pēc tagiem (atdalītiem ar komatiem)."
+      },
+      {
+        "property": "pageType",
+        "title": "Lapas veids",
+        "description": "Filtrēt pēc lapas tipa."
+      },
+      {
+        "property": "published",
+        "title": "Publicēšanas statuss",
+        "description": "Filtrēt pēc publicēšanas statusa."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Statuss “Paslēpts izvēlnēs”",
+        "description": "Filtrēt pēc statusa “Paslēpts izvēlnēs”."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Saistītie vienumi",
+        "description": "Filtrēt pēc saistītajiem vienumiem."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Kārtot pēc",
+        "options": {
+          "title": "Nosaukums",
+          "metadata.updated": "Atjaunināšanas datums",
+          "metadata.created": "Izveides datums",
+          "order": "Secība"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Ierobežojums",
+        "description": "Ierobežot rezultātu skaitu."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Atsaistīt viedo kolekciju",
+        "description": "Pārvērst par kolekcijas sarakstu tiešai rediģēšanai; vienumi vairs netiks atjaunināti no avota lapām."
+      }
+    ]
+  }
+}

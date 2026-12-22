@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ofschloss vun der Lektioun",
+    "description": "Schléisst eng Lektioun of: wat behandelt gouf, Schlësselpunkten, eng Tëschefro a wéi et weidergeet."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Wichteg Punkten",
+        "description": "Wat ee mathuele soll, een no deem aneren."
+      },
+      {
+        "slot": "",
+        "title": "Tëschefro",
+        "description": "Eppes fir driwwer nozedenken, meeschtens eng Selbstreflexiounsfro."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Text fir den nächste Schrëtt",
+        "description": "Eidel benotzt den Titel vun der nächster Lektioun."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link fir den nächste Schrëtt",
+        "description": "Eidel geet op déi nächst Lektioun."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lektioun",
+        "description": "D'Säit vun enger anerer Lektioun fir ofzeschléissen; eidel ass d'Lektioun vun dëser Säit."
+      }
+    ]
+  }
+}

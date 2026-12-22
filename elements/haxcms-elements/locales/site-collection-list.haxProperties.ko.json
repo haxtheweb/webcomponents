@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "스마트 모음",
+    "description": "사이트 매니페스트 데이터로 만든 모음입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "상위 페이지",
+        "description": "이 상위 페이지에 속한 항목으로 결과를 제한합니다."
+      },
+      {
+        "property": "tags",
+        "title": "태그",
+        "description": "태그로 필터링합니다(쉼표로 구분)."
+      },
+      {
+        "property": "pageType",
+        "title": "페이지 유형",
+        "description": "페이지 유형으로 필터링합니다."
+      },
+      {
+        "property": "published",
+        "title": "게시 상태",
+        "description": "게시 상태로 필터링합니다."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "메뉴에서 숨김 상태",
+        "description": "메뉴에서 숨김 상태로 필터링합니다."
+      },
+      {
+        "property": "relatedItems",
+        "title": "관련 항목",
+        "description": "관련 항목으로 필터링합니다."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "정렬 기준",
+        "options": {
+          "title": "제목",
+          "metadata.updated": "업데이트 날짜",
+          "metadata.created": "만든 날짜",
+          "order": "순서"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "제한",
+        "description": "결과 수를 제한합니다."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "스마트 모음 분리",
+        "description": "직접 편집할 수 있는 모음 목록으로 변환합니다. 항목이 더 이상 원본 페이지에서 자동으로 업데이트되지 않습니다."
+      }
+    ]
+  }
+}

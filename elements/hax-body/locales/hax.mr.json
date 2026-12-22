@@ -425,6 +425,9 @@
   "layout3-1": "2: अधिक रुंद आणि अधिक अरुंद",
   "linkAddress": "दुव्याचा पत्ता",
   "linkPlaceholder": "दुवा पेस्ट करा किंवा टाइप करा",
+  "linkNewWindow": "नवीन विंडोमध्ये उघडा",
+  "linkOpensNewWindow": "नवीन विंडोमध्ये उघडते",
+  "linkOptions": "दुव्याचे पर्याय",
   "listsOnly": "फक्त सूची",
   "moreFormats": "अधिक स्वरूपने",
   "moreTools": "अधिक साधने",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "त्या फिल्टरशी कोणतेही टेम्पलेट जुळत नाहीत.",
   "includeTemplateFiles": "ते वापरत असलेल्या फाइल्स समाविष्ट करा",
   "includeTemplateFilesDescription": "ते ज्या प्रतिमा आणि दस्तऐवजांशी जोडलेले आहे त्यांची प्रत बनवते, जेणेकरून ते दुसऱ्या साइटवरही काम करेल.",
+  "templateSavedIn": "टेम्पलेट \"{title}\" जतन झाले ({where})",
+  "templateSavedInWithOneFile": "टेम्पलेट \"{title}\" 1 फाइलसह जतन झाले ({where})",
+  "templateSavedInWithFiles": "टेम्पलेट \"{title}\" {count} फाइलसह जतन झाले ({where})",
+  "templateSavedInWithoutFiles": "टेम्पलेट \"{title}\" जतन झाले ({where}), पण त्याच्या फाइल नाहीत: {message}",
   "uploadTooLarge": "फाइल {size} MB आहे, आणि ही साइट {max} MB पर्यंतच्या फाइल्स स्वीकारते"
 }

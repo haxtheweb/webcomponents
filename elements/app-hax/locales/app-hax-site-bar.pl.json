@@ -47,6 +47,7 @@
   "downloadPreparing": "Przygotowywanie {siteName} do pobrania",
   "optionsFor": "Opcje dla {title}",
   "copySiteTitle": "Skopiować {title}?",
+  "copySiteMessage": "Tworzy nową witrynę z tymi samymi stronami, plikami i ustawieniami o nazwie „{title} (copy)”. Oryginał się nie zmienia.",
   "copySiteConfirm": "Kopiuj witrynę",
   "archiveSiteTitle": "Zarchiwizować {title}?",
   "archiveSiteMessage": "{title} zniknie z Twoich aktywnych witryn. W każdej chwili możesz ją przywrócić lub pobrać z Zarchiwizowanych.",

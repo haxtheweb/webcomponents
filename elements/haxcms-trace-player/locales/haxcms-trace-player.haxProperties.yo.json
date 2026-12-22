@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Ẹ̀rọ ìtọpa",
+    "description": "Ó ń tún ìtọpa ẹ́ńjìnì HAXcms ṣe: àwọn hook tó ṣiṣẹ́ àti àwọn plugin tó ṣiṣẹ́ wọn, gbogbo ààlà ìpamọ́, títì sáìtì àti ìdáhùn. Ó ń fi ìtọpa méjì wéra ní ìṣẹ̀lẹ̀ kọ̀ọ̀kan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fáìlì ìtọpa",
+        "description": "Ìgbéjáde NDJSON láti ìwò Traces ti plugin àkọsílẹ̀, tàbí ìtọpa kan gẹ́gẹ́ bí JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Ìdúnàá-ìdúrà",
+        "description": "Id ìtọpa tí a máa kọ́kọ́ fi hàn; ìdúnàádúrà àkọ́kọ́ nínú fáìlì tí ó bá ṣófo"
+      },
+      {
+        "property": "compareId",
+        "title": "Fi wé",
+        "description": "Id ìtọpa tí a máa fi wéra nínú ìwò Fi wéra"
+      },
+      {
+        "property": "view",
+        "title": "Ìwò",
+        "description": "Òfo ń fi ìlà àkókò hàn, tàbí àtòjọ fún àwọn òǹkàwé tó fẹ́ ìgbéra díẹ̀",
+        "options": {
+          "": "Ìlà àkókò (àtòjọ nígbà tí ìgbéra bá dínkù)",
+          "timeline": "Ìlà-àkókò",
+          "list": "Àkójọ",
+          "compare": "Ṣe àfiwé"
+        }
+      }
+    ]
+  }
+}

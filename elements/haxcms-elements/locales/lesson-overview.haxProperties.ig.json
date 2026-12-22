@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Nchịkọta ihe ọmụmụ",
+    "description": "Nchịkọta isi ihe n'elu ihe ọmụmụ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Ebumnuche",
+        "description": "Ihe ụmụ akwụkwọ ga-enwe ike ime, otu n'otu."
+      },
+      {
+        "property": "needs",
+        "title": "Ị ga-achọ",
+        "description": "Ihe, akaụntụ ma ọ bụ nhazi kwesịrị ịdị njikere, otu n'otu."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Zoo atụmatụ oge",
+        "description": "Zoo ogologo oge ihe ọmụmụ na ihe dị n'ime ya."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ihe ọmụmụ",
+        "description": "Ibe ihe ọmụmụ ọzọ a ga-akọwa; efu bụ ihe ọmụmụ ibe a."
+      }
+    ]
+  }
+}

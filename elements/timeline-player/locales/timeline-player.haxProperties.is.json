@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tímalínuspilari",
+    "description": "Atburðir í tíma á þrjá vegu: bönd sem má draga með yfirliti, ein glæra á atburð eða einfaldur listi. Atburðirnir eru listi sem þú skrifar, hver með dagsetningu og fyrirsögn."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titill",
+        "description": "Sýnt í haus tímalínunnar."
+      },
+      {
+        "property": "view",
+        "title": "Sýn",
+        "description": "Hvernig tímalínan opnast: bönd sem þú dregur, ein glæra á atburð eða einfaldi listinn.",
+        "options": {
+          "bands": "Bönd",
+          "slides": "Glærur",
+          "list": "Listi"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Atburðir",
+        "description": "Listi með einu atriði á atburð. Byrjaðu hvert atriði á dagsetningu í time-einingu, síðan fyrirsögn og svo texti eða mynd."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Fela haus",
+        "description": "Sleppa ramma og haus, fyrir tímalínu inni í öðrum kubbi."
+      }
+    ]
+  }
+}

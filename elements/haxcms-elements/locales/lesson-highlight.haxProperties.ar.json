@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "أبرز ما في الدرس",
+    "description": "نقطة بارزة واحدة ضمن نظرة عامة على الدرس."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "الأيقونة",
+        "description": "أيقونة تمثل المفهوم."
+      },
+      {
+        "slot": "title",
+        "title": "العنوان",
+        "description": "المفهوم الأساسي في لمحة."
+      },
+      {
+        "slot": "",
+        "title": "العنوان الفرعي",
+        "description": "تفاصيل إضافية."
+      },
+      {
+        "property": "smart",
+        "title": "بيانات ذكية",
+        "description": "استخدم سياق النظام لتعبئة التفاصيل ديناميكيًا.",
+        "options": {
+          "": "- بلا -",
+          "audio": "عدد المقاطع الصوتية",
+          "images": "الصور",
+          "objectives": "أهداف التعلم",
+          "pages": "عدد الصفحات",
+          "playlists": "عدد قوائم التشغيل",
+          "readTime": "وقت القراءة التقديري",
+          "selfChecks": "أنشطة تفاعلية",
+          "video": "عدد مقاطع الفيديو",
+          "videoLength": "مدة الفيديو",
+          "dataTables": "جداول البيانات"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "لون التمييز",
+        "description": "لون تمييز الأيقونة."
+      },
+      {
+        "property": "disabled",
+        "title": "معطَّل",
+        "description": "عطّل هذه النقطة البارزة."
+      }
+    ]
+  }
+}

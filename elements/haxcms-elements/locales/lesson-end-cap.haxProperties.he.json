@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "סיום שיעור",
+    "description": "מסכם שיעור: מה נלמד, נקודות עיקריות, בדיקה ולאן ממשיכים."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "נקודות מפתח",
+        "description": "מה כדאי לזכור, אחד בכל פריט."
+      },
+      {
+        "slot": "",
+        "title": "בדיקה",
+        "description": "משהו להרהר בו, בדרך כלל שאלה לרפלקציה עצמית."
+      },
+      {
+        "property": "nextLabel",
+        "title": "טקסט השלב הבא",
+        "description": "ריק ישתמש בכותרת השיעור הבא."
+      },
+      {
+        "property": "nextLink",
+        "title": "קישור השלב הבא",
+        "description": "ריק יוביל לשיעור הבא."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "שיעור",
+        "description": "הדף של שיעור אחר לסיכום; ריק הוא השיעור של דף זה."
+      }
+    ]
+  }
+}

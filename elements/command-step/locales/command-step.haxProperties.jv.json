@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Langkah prentah",
+    "description": "Prentah kanggo dilakokake, apa sing kudu katon yen mlaku, lan apa sing kudu ditindakake yen ora."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Judhul",
+        "description": "Apa sing ditindakake langkah iki, dituduhake ing header."
+      },
+      {
+        "property": "command",
+        "title": "Prentah",
+        "description": "Prentah sing dilakokake. Teks biasa; ganti baris dijaga."
+      },
+      {
+        "property": "output",
+        "title": "Sampeyan kudune weruh",
+        "description": "Apa sing ditampilake prentah yen mlaku. Kosongna kanggo ndhelikake bagean iki."
+      },
+      {
+        "slot": "",
+        "title": "Yen ora cocog",
+        "description": "Apa sing bisa dicoba yen asile beda."
+      }
+    ]
+  }
+}

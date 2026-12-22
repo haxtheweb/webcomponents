@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ẹ̀rọ ìlà àkókò",
+    "description": "Àwọn ìṣẹ̀lẹ̀ nínú àkókò, ní ọ̀nà mẹ́ta: àwọn ọ̀já tí a lè fà pẹ̀lú àkópọ̀, síláìdì kan fún ìṣẹ̀lẹ̀ kọ̀ọ̀kan, tàbí àtòjọ lásán. Àtòjọ tí o kọ ni àwọn ìṣẹ̀lẹ̀ náà, ọ̀kọ̀ọ̀kan pẹ̀lú ọjọ́ àti àkọlé."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Àkọlé",
+        "description": "A ń fi í hàn ní orí ìlà àkókò."
+      },
+      {
+        "property": "view",
+        "title": "Ìwò",
+        "description": "Bí ìlà àkókò ṣe ń ṣí: àwọn ọ̀já tí o ń fà, síláìdì kan fún ìṣẹ̀lẹ̀ kọ̀ọ̀kan, tàbí àtòjọ lásán.",
+        "options": {
+          "bands": "Àwọn ìlà gbòòrò",
+          "slides": "Àwọn ìgbékalẹ̀",
+          "list": "Àkójọ"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Àwọn ìṣẹ̀lẹ̀",
+        "description": "Àtòjọ pẹ̀lú ohun kan fún ìṣẹ̀lẹ̀ kọ̀ọ̀kan. Bẹ̀rẹ̀ ohun kọ̀ọ̀kan pẹ̀lú ọjọ́ nínú èròjà time, lẹ́yìn náà àkọlé, lẹ́yìn náà ọ̀rọ̀ tàbí àwòrán èyíkéyìí."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Fi orí pamọ́",
+        "description": "Yọ férémù àti orí kúrò, fún ìlà àkókò tó wà nínú búlọ́ọ̀kù mìíràn."
+      }
+    ]
+  }
+}

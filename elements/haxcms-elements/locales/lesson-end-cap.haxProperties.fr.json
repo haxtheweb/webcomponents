@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Fin de leçon",
+    "description": "Conclut une leçon : ce qui a été abordé, les points clés, un bilan et la suite."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Points clés",
+        "description": "Ce qu'il faut retenir, un par élément."
+      },
+      {
+        "slot": "",
+        "title": "Bilan",
+        "description": "Un sujet de réflexion, en général une question d'autoréflexion."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Texte de l'étape suivante",
+        "description": "Vide : utilise le titre de la leçon suivante."
+      },
+      {
+        "property": "nextLink",
+        "title": "Lien de l'étape suivante",
+        "description": "Vide : mène à la leçon suivante."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Leçon",
+        "description": "La page d'une autre leçon à conclure ; vide désigne la leçon de cette page."
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "2: méi breet & méi schmuel",
   "linkAddress": "Linkadress",
   "linkPlaceholder": "E Link apechen oder tippen",
+  "linkNewWindow": "An enger neier Fënster opmaachen",
+  "linkOpensNewWindow": "Geet an enger neier Fënster op",
+  "linkOptions": "Link-Optiounen",
   "listsOnly": "Nëmme Lëschten",
   "moreFormats": "Méi Formater",
   "moreTools": "Méi Tools",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Keng Schablounen passen op dee Filter.",
   "includeTemplateFiles": "D'Fichieren, déi et benotzt, mat abannen",
   "includeTemplateFilesDescription": "Kopéiert d'Biller an Dokumenter, op déi et verlinkt, sou datt et och op engem anere Site funktionéiert.",
+  "templateSavedIn": "Schabloun „{title}“ gespäichert ({where})",
+  "templateSavedInWithOneFile": "Schabloun „{title}“ mat 1 Fichier gespäichert ({where})",
+  "templateSavedInWithFiles": "Schabloun „{title}“ mat {count} Fichiere gespäichert ({where})",
+  "templateSavedInWithoutFiles": "Schabloun „{title}“ gespäichert ({where}), awer net hir Fichieren: {message}",
   "uploadTooLarge": "de Fichier huet {size} MB, an dëse Site hëlt Fichieren bis {max} MB"
 }

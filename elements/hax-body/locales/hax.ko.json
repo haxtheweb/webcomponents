@@ -425,6 +425,9 @@
   "layout3-1": "2: 더 넓게 및 더 좁게",
   "linkAddress": "링크 주소",
   "linkPlaceholder": "링크를 붙여넣거나 입력하세요",
+  "linkNewWindow": "새 창에서 열기",
+  "linkOpensNewWindow": "새 창에서 열림",
+  "linkOptions": "링크 옵션",
   "listsOnly": "목록만",
   "moreFormats": "서식 더 보기",
   "moreTools": "도구 더 보기",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "해당 필터와 일치하는 템플릿이 없습니다.",
   "includeTemplateFiles": "사용하는 파일 포함",
   "includeTemplateFilesDescription": "링크된 이미지와 문서를 복사하므로 다른 사이트에서도 작동합니다.",
+  "templateSavedIn": "템플릿 \"{title}\" 저장됨({where})",
+  "templateSavedInWithOneFile": "템플릿 \"{title}\"이(가) 파일 1개와 함께 저장됨({where})",
+  "templateSavedInWithFiles": "템플릿 \"{title}\"이(가) 파일 {count}개와 함께 저장됨({where})",
+  "templateSavedInWithoutFiles": "템플릿 \"{title}\"은(는) 저장되었지만({where}) 파일은 저장되지 않음: {message}",
   "uploadTooLarge": "파일 크기는 {size} MB이며, 이 사이트는 최대 {max} MB까지 받습니다"
 }

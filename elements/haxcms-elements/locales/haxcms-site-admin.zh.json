@@ -21,6 +21,8 @@
   "viewsDescription": "以块形式显示的已保存查询",
   "features": "功能",
   "featuresDescription": "开启或关闭功能",
+  "plugins": "插件",
+  "pluginsDescription": "为此站点启用或关闭插件",
   "editor": "编辑器",
   "editorDescription": "经验水平和工具栏",
   "blocks": "块",

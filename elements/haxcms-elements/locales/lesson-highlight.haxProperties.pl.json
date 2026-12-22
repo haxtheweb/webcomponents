@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Wyróżnienie lekcji",
+    "description": "Pojedyncze wyróżnienie w przeglądzie lekcji."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona reprezentująca pojęcie."
+      },
+      {
+        "slot": "title",
+        "title": "Tytuł",
+        "description": "Główne pojęcie w skrócie."
+      },
+      {
+        "slot": "",
+        "title": "Podtytuł",
+        "description": "Dodatkowe szczegóły."
+      },
+      {
+        "property": "smart",
+        "title": "Inteligentne dane",
+        "description": "Użyj kontekstu systemu, aby dynamicznie uzupełniać szczegóły.",
+        "options": {
+          "": "- brak -",
+          "audio": "Liczba nagrań audio",
+          "images": "Obrazy",
+          "objectives": "Cele nauczania",
+          "pages": "Liczba stron",
+          "playlists": "Liczba playlist",
+          "readTime": "Szacowany czas czytania",
+          "selfChecks": "Ćwiczenia interaktywne",
+          "video": "Liczba filmów",
+          "videoLength": "Długość filmu",
+          "dataTables": "Tabele danych"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Kolor akcentu",
+        "description": "Kolor akcentu ikony."
+      },
+      {
+        "property": "disabled",
+        "title": "Wyłączone",
+        "description": "Wyłącz to wyróżnienie."
+      }
+    ]
+  }
+}

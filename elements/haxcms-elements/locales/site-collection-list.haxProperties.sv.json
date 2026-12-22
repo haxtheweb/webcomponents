@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Smart samling",
+    "description": "Samling byggd från webbplatsens manifestdata."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Överordnad",
+        "description": "Begränsa resultaten till objekt med den här överordnade sidan."
+      },
+      {
+        "property": "tags",
+        "title": "Taggar",
+        "description": "Filtrera efter taggar (kommaseparerade)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sidtyp",
+        "description": "Filtrera efter sidtyp."
+      },
+      {
+        "property": "published",
+        "title": "Publiceringsstatus",
+        "description": "Filtrera efter publiceringsstatus."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status för dold i menyer",
+        "description": "Filtrera efter status för dold i menyer."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Relaterade objekt",
+        "description": "Filtrera efter relaterade objekt."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sortera efter",
+        "options": {
+          "title": "Titel",
+          "metadata.updated": "Uppdateringsdatum",
+          "metadata.created": "Skapandedatum",
+          "order": "Ordning"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Gräns",
+        "description": "Begränsa antalet resultat."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Bryt upp smart samling",
+        "description": "Konvertera till en samlingslista för direkt redigering; objekten slutar uppdateras automatiskt från källsidorna."
+      }
+    ]
+  }
+}

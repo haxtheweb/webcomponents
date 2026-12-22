@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "مواقع شبكة HAX",
+    "description": "كل موقع في شبكة HAX على شكل بطاقة، بأيقونات شريط الشبكة المتحركة وألوانه"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "أي المواقع وبأي ترتيب (معرّفات تفصل بينها مسافات: web cloud try learn lab elements art psu)؛ اتركه فارغًا لعرض الكل"
+      }
+    ]
+  }
+}

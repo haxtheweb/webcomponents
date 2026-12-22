@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Tunni ülevaade",
+    "description": "Kokkuvõttev esiletõstude plokk õppetunni alguses."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Eesmärgid",
+        "description": "Mida õppijad oskavad teha, üks korraga."
+      },
+      {
+        "property": "needs",
+        "title": "Sul on vaja",
+        "description": "Materjalid, kontod või ettevalmistus, mis peaks valmis olema, üks korraga."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Peida ajahinnang",
+        "description": "Peida, kui kaua õppetund kestab ja mida see sisaldab."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Õppetund",
+        "description": "Teise kirjeldatava õppetunni leht; tühi tähendab selle lehe õppetundi."
+      }
+    ]
+  }
+}

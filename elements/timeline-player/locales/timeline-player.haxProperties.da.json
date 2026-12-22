@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tidslinjeafspiller",
+    "description": "Begivenheder i tid på tre måder: bånd, der kan trækkes, med en oversigt, ét dias pr. begivenhed eller en almindelig liste. Begivenhederne er en liste, du skriver, hver med en dato og en overskrift."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Vises i tidslinjens overskrift."
+      },
+      {
+        "property": "view",
+        "title": "Visning",
+        "description": "Hvordan tidslinjen åbner: bånd, du trækker i, ét dias pr. begivenhed eller den almindelige liste.",
+        "options": {
+          "bands": "Bånd",
+          "slides": "Dias",
+          "list": "Liste"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Hændelser",
+        "description": "En liste med ét punkt pr. begivenhed. Start hvert punkt med en dato i et time-element, derefter en overskrift og så tekst eller et billede."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Skjul overskrift",
+        "description": "Udelad ramme og overskrift, til en tidslinje inde i en anden blok."
+      }
+    ]
+  }
+}

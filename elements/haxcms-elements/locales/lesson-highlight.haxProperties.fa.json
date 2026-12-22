@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "نکتهٔ برجستهٔ درس",
+    "description": "یک نکتهٔ برجسته در نمای کلی درس."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "نماد",
+        "description": "نمادی که مفهوم را نشان می‌دهد."
+      },
+      {
+        "slot": "title",
+        "title": "عنوان",
+        "description": "مفهوم اصلی در یک نگاه."
+      },
+      {
+        "slot": "",
+        "title": "زیرعنوان",
+        "description": "جزئیات بیشتر."
+      },
+      {
+        "property": "smart",
+        "title": "دادهٔ هوشمند",
+        "description": "از بافت سیستم برای پر کردن پویای جزئیات استفاده کنید.",
+        "options": {
+          "": "- هیچ -",
+          "audio": "تعداد صوت‌ها",
+          "images": "تصاویر",
+          "objectives": "هدف‌های یادگیری",
+          "pages": "تعداد صفحه‌ها",
+          "playlists": "تعداد فهرست‌های پخش",
+          "readTime": "زمان تقریبی خواندن",
+          "selfChecks": "فعالیت‌های تعاملی",
+          "video": "تعداد ویدیوها",
+          "videoLength": "مدت ویدیو",
+          "dataTables": "جداول داده"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "رنگ تأکیدی",
+        "description": "رنگ تأکیدی نماد."
+      },
+      {
+        "property": "disabled",
+        "title": "غیرفعال",
+        "description": "این نکتهٔ برجسته را غیرفعال کنید."
+      }
+    ]
+  }
+}

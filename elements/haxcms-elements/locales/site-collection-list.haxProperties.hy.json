@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Խելացի հավաքածու",
+    "description": "Հավաքածու՝ կազմված կայքի մանիֆեստի տվյալներից։"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ծնող",
+        "description": "Սահմանափակել արդյունքները այս ծնող էջն ունեցող տարրերով։"
+      },
+      {
+        "property": "tags",
+        "title": "Պիտակներ",
+        "description": "Զտել ըստ պիտակների (բաժանված ստորակետերով)։"
+      },
+      {
+        "property": "pageType",
+        "title": "Էջի տեսակ",
+        "description": "Զտել ըստ էջի տեսակի։"
+      },
+      {
+        "property": "published",
+        "title": "Հրապարակման կարգավիճակ",
+        "description": "Զտել ըստ հրապարակման վիճակի։"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Ընտրացանկերում թաքնված վիճակ",
+        "description": "Զտել ըստ ընտրացանկերում թաքնված վիճակի։"
+      },
+      {
+        "property": "relatedItems",
+        "title": "Կապված տարրեր",
+        "description": "Զտել ըստ կապված տարրերի։"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Դասավորել ըստ",
+        "options": {
+          "title": "Վերնագիր",
+          "metadata.updated": "Թարմացման ամսաթիվ",
+          "metadata.created": "Ստեղծման ամսաթիվ",
+          "order": "Հերթականություն"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Սահմանաչափ",
+        "description": "Սահմանափակել արդյունքների քանակը։"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Անջատել խելացի հավաքածուն",
+        "description": "Փոխարկել հավաքածուի ցանկի՝ ուղղակի խմբագրելու համար. տարրերն այլևս չեն թարմանա աղբյուր էջերից։"
+      }
+    ]
+  }
+}

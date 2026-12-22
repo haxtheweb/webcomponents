@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gelecek gözlüğü",
+    "description": "Future Traveler gözlüğü ışıldarken havada süzülür; başka bir zamana gitmek için ona tıklayın"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Altındaki satır"
+      },
+      {
+        "property": "hint",
+        "title": "Dönem nasıl değiştirilir"
+      },
+      {
+        "property": "era",
+        "title": "Başladığı dönem",
+        "options": {
+          "now": "Bugün",
+          "steam": "1880'ler buhar çağı",
+          "nouveau": "1900'ler modern harika",
+          "deco": "1920'ler çılgın yirmiler",
+          "wartime": "1940'lar cephe gerisi afişi",
+          "tomorrow": "1960'lar yarının dünyası",
+          "rainbow": "1970'ler gökkuşağı",
+          "stripes": "1980'ler kurumsal",
+          "neon": "1980'ler siberpunk",
+          "handheld": "El konsolu, dört yeşil",
+          "web": "1990'lar ilk web",
+          "polygon": "64 bit poligonlar",
+          "flash": "2000'ler web çizgi filmi",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Dönem sırasını gizle"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Ekran okuyucular için düğme etiketi"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Dönem sırasının etiketi"
+      }
+    ]
+  }
+}

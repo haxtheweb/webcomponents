@@ -2,10 +2,11 @@
   "barChart": "Данные · Столбчатая диаграмма",
   "lineChart": "Данные · Линейная диаграмма",
   "pieChart": "Данные · Круговая диаграмма",
-  "showDataTable": "Показать таблицу данных",
-  "downloadData": "Скачать данные (.csv)",
-  "series": "Ряд {n}",
   "barChartLabel": "столбчатая диаграмма",
   "lineChartLabel": "линейный график",
-  "pieChartLabel": "круговая диаграмма"
+  "pieChartLabel": "круговая диаграмма",
+  "showDataTable": "Показать таблицу данных",
+  "dataTable": "Таблица данных",
+  "downloadData": "Скачать данные (.csv)",
+  "series": "Ряд {n}"
 }

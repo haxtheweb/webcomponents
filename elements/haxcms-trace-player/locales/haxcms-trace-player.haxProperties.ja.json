@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "トレースプレーヤー",
+    "description": "HAXcms エンジンのトレースを再生します。発火したフックとそれを実行したプラグイン、各ストレージスコープ、サイトのロック、応答を表示し、2 つのトレースをイベントごとに比較できます。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "トレースファイル",
+        "description": "ログプラグインの Traces ビューから書き出した NDJSON、または JSON 形式の 1 つのトレース"
+      },
+      {
+        "property": "traceId",
+        "title": "トランザクション",
+        "description": "最初に表示するトレース ID。空の場合はファイル内の最初のトランザクション"
+      },
+      {
+        "property": "compareId",
+        "title": "比較対象",
+        "description": "「比較」表示で比べるトレース ID"
+      },
+      {
+        "property": "view",
+        "title": "ビュー",
+        "description": "空の場合はタイムラインを、動きを減らしたい読者にはリストを表示します",
+        "options": {
+          "": "タイムライン（動きを減らす設定ではリスト）",
+          "timeline": "タイムライン",
+          "list": "リスト",
+          "compare": "比較"
+        }
+      }
+    ]
+  }
+}

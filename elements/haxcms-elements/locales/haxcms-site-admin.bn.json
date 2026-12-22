@@ -21,6 +21,8 @@
   "viewsDescription": "সংরক্ষিত কোয়েরি, ব্লক হিসেবে দেখানো হয়",
   "features": "ফিচারসমূহ",
   "featuresDescription": "সক্ষমতা চালু বা বন্ধ করুন",
+  "plugins": "প্লাগইন",
+  "pluginsDescription": "এই সাইটের প্লাগইন চালু বা বন্ধ করুন",
   "editor": "এডিটর",
   "editorDescription": "অভিজ্ঞতার স্তর ও টুলবার",
   "blocks": "ব্লক",

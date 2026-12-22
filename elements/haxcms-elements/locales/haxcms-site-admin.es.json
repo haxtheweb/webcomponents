@@ -21,6 +21,8 @@
   "viewsDescription": "Consultas guardadas que se muestran como bloques",
   "features": "Funciones",
   "featuresDescription": "Activa o desactiva funciones",
+  "plugins": "Complementos",
+  "pluginsDescription": "Activa o desactiva complementos para este sitio",
   "editor": "Editor",
   "editorDescription": "Nivel de experiencia y barra de herramientas",
   "blocks": "Bloques",

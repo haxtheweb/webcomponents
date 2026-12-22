@@ -425,6 +425,9 @@
   "layout3-1": "2: luwih amba & luwih ciut",
   "linkAddress": "Alamat pranala",
   "linkPlaceholder": "Tèmpèl utawa ketik pranala",
+  "linkNewWindow": "Bukak ing jendhéla anyar",
+  "linkOpensNewWindow": "Dibukak ing jendhéla anyar",
+  "linkOptions": "Pilihan tautan",
   "listsOnly": "Dhaptar waé",
   "moreFormats": "Format liyané",
   "moreTools": "Piranti liyané",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ora ana cithakan sing cocog karo saringan kuwi.",
   "includeTemplateFiles": "Kalebokaké berkas sing dianggo",
   "includeTemplateFilesDescription": "Nyalin gambar lan dokumen sing disambung, supaya bisa mlaku ing situs liya uga.",
+  "templateSavedIn": "Cithakan \"{title}\" disimpen ({where})",
+  "templateSavedInWithOneFile": "Cithakan \"{title}\" disimpen nganggo 1 file ({where})",
+  "templateSavedInWithFiles": "Cithakan \"{title}\" disimpen nganggo {count} file ({where})",
+  "templateSavedInWithoutFiles": "Cithakan \"{title}\" disimpen ({where}), nanging file-e ora: {message}",
   "uploadTooLarge": "berkasé {size} MB, lan situs iki nampa berkas nganti {max} MB"
 }

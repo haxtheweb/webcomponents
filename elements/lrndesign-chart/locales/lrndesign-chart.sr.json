@@ -2,10 +2,11 @@
   "barChart": "Подаци · Стубичасти дијаграм",
   "lineChart": "Подаци · Линијски дијаграм",
   "pieChart": "Подаци · Кружни дијаграм",
-  "showDataTable": "Прикажи табелу података",
-  "downloadData": "Преузми податке (.csv)",
-  "series": "Серија {n}",
   "barChartLabel": "стубичасти дијаграм",
   "lineChartLabel": "линијски дијаграм",
-  "pieChartLabel": "кружни дијаграм"
+  "pieChartLabel": "кружни дијаграм",
+  "showDataTable": "Прикажи табелу података",
+  "dataTable": "Табела података",
+  "downloadData": "Преузми податке (.csv)",
+  "series": "Серија {n}"
 }

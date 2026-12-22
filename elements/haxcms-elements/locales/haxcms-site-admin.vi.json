@@ -21,6 +21,8 @@
   "viewsDescription": "Các truy vấn đã lưu hiển thị dưới dạng khối",
   "features": "Tính năng",
   "featuresDescription": "Bật hoặc tắt các khả năng",
+  "plugins": "Plugin",
+  "pluginsDescription": "Bật hoặc tắt plugin cho trang web này",
   "editor": "Trình soạn thảo",
   "editorDescription": "Mức độ kinh nghiệm và thanh công cụ",
   "blocks": "Khối",

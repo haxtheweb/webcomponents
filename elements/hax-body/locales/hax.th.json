@@ -425,6 +425,9 @@
   "layout3-1": "2: กว้างกว่าและแคบกว่า",
   "linkAddress": "ที่อยู่ลิงก์",
   "linkPlaceholder": "วางหรือพิมพ์ลิงก์",
+  "linkNewWindow": "เปิดในหน้าต่างใหม่",
+  "linkOpensNewWindow": "เปิดในหน้าต่างใหม่",
+  "linkOptions": "ตัวเลือกลิงก์",
   "listsOnly": "รายการเท่านั้น",
   "moreFormats": "รูปแบบเพิ่มเติม",
   "moreTools": "เครื่องมือเพิ่มเติม",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ไม่มีเทมเพลตที่ตรงกับตัวกรองนั้น",
   "includeTemplateFiles": "รวมไฟล์ที่ใช้",
   "includeTemplateFilesDescription": "คัดลอกรูปภาพและเอกสารที่ลิงก์ไว้ เพื่อให้ใช้งานได้บนไซต์อื่นด้วย",
+  "templateSavedIn": "บันทึกเทมเพลต \"{title}\" แล้ว ({where})",
+  "templateSavedInWithOneFile": "บันทึกเทมเพลต \"{title}\" พร้อม 1 ไฟล์แล้ว ({where})",
+  "templateSavedInWithFiles": "บันทึกเทมเพลต \"{title}\" พร้อม {count} ไฟล์แล้ว ({where})",
+  "templateSavedInWithoutFiles": "บันทึกเทมเพลต \"{title}\" แล้ว ({where}) แต่ไม่ได้บันทึกไฟล์: {message}",
   "uploadTooLarge": "ไฟล์มีขนาด {size} MB และไซต์นี้รับไฟล์ได้สูงสุด {max} MB"
 }

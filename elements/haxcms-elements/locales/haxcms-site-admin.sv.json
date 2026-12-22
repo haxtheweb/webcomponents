@@ -21,6 +21,8 @@
   "viewsDescription": "Sparade frågor som visas som block",
   "features": "Funktioner",
   "featuresDescription": "Slå på eller av funktioner",
+  "plugins": "Tillägg",
+  "pluginsDescription": "Slå på eller av tillägg för den här webbplatsen",
   "editor": "Redigerare",
   "editorDescription": "Erfarenhetsnivå och verktygsfält",
   "blocks": "Block",

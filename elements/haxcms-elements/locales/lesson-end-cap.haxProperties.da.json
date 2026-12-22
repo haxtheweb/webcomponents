@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lektionsafslutning",
+    "description": "Afslutter en lektion: hvad der blev gennemgået, nøglepunkter, et tjek ind og hvor man går hen nu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Nøglepunkter",
+        "description": "Hvad man skal tage med sig, ét ad gangen."
+      },
+      {
+        "slot": "",
+        "title": "Tjek ind",
+        "description": "Noget at reflektere over, normalt et selvrefleksionsspørgsmål."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Tekst til næste trin",
+        "description": "Tom bruger titlen på næste lektion."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link til næste trin",
+        "description": "Tom går til næste lektion."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lektion",
+        "description": "Siden for en anden lektion, der skal afsluttes; tom er denne sides lektion."
+      }
+    ]
+  }
+}

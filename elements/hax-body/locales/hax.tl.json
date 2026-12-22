@@ -425,6 +425,9 @@
   "layout3-1": "2: mas malapad at mas makitid",
   "linkAddress": "Adres ng link",
   "linkPlaceholder": "I-paste o i-type ang link",
+  "linkNewWindow": "Buksan sa bagong window",
+  "linkOpensNewWindow": "Bumubukas sa bagong window",
+  "linkOptions": "Mga opsyon sa link",
   "listsOnly": "Mga listahan lang",
   "moreFormats": "Higit pang format",
   "moreTools": "Higit pang tool",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Walang template na tumutugma sa filter na iyon.",
   "includeTemplateFiles": "Isama ang mga file na ginagamit nito",
   "includeTemplateFilesDescription": "Kinokopya ang mga larawan at dokumentong naka-link dito, para gumana rin ito sa ibang site.",
+  "templateSavedIn": "Na-save ang template na \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "Na-save ang template na \"{title}\" kasama ang 1 file ({where})",
+  "templateSavedInWithFiles": "Na-save ang template na \"{title}\" kasama ang {count} file ({where})",
+  "templateSavedInWithoutFiles": "Na-save ang template na \"{title}\" ({where}), pero hindi ang mga file nito: {message}",
   "uploadTooLarge": "{size} MB ang file, at tumatanggap ang site na ito ng mga file na hanggang {max} MB"
 }

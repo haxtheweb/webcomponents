@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Etorkizuneko betaurrekoak",
+    "description": "Future Traveler airean dabil betaurrekoak piztuta; egin klik haren gainean beste garai batera bidaiatzeko"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Haren azpiko lerroa"
+      },
+      {
+        "property": "hint",
+        "title": "Nola aldatu garaia"
+      },
+      {
+        "property": "era",
+        "title": "Hasten den garaia",
+        "options": {
+          "now": "Gaur",
+          "steam": "1880ko hamarkada, lurrunaren aroa",
+          "nouveau": "1900eko hamarkada, mirari modernoa",
+          "deco": "1920ko hamarkada, hogeiko urte zoroak",
+          "wartime": "1940ko hamarkada, barne-fronteko kartela",
+          "tomorrow": "1960ko hamarkada, biharko mundua",
+          "rainbow": "1970eko hamarkada, ostadarra",
+          "stripes": "1980ko hamarkada, estilo korporatiboa",
+          "neon": "1980ko hamarkada, ziberpunka",
+          "handheld": "Eskuko kontsola, lau berde",
+          "web": "1990eko hamarkada, webaren hasiera",
+          "polygon": "64 biteko poligonoak",
+          "flash": "2000ko hamarkada, web-marrazki bizidunak",
+          "terminal": "Terminala"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ezkutatu garaien lerroa"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Botoiaren etiketa pantaila-irakurgailuentzat"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Garaien lerroaren etiketa"
+      }
+    ]
+  }
+}

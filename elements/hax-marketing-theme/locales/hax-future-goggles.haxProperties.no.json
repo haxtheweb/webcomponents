@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Fremtidsbriller",
+    "description": "Future Traveler svever med lysende briller; klikk på ham for å reise til en annen tid"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Linje under ham"
+      },
+      {
+        "property": "hint",
+        "title": "Slik bytter man tidsalder"
+      },
+      {
+        "property": "era",
+        "title": "Tidsalderen han starter i",
+        "options": {
+          "now": "I dag",
+          "steam": "1880-tallets dampalder",
+          "nouveau": "1900-tallets moderne vidunder",
+          "deco": "De brølende 1920-årene",
+          "wartime": "1940-tallets hjemmefrontplakat",
+          "tomorrow": "1960-tallets morgendagens verden",
+          "rainbow": "1970-tallets regnbue",
+          "stripes": "1980-tallets bedriftsstil",
+          "neon": "1980-tallets cyberpunk",
+          "handheld": "Håndholdt, fire grønntoner",
+          "web": "1990-tallets tidlige nett",
+          "polygon": "64-bits polygoner",
+          "flash": "2000-tallets nettegnefilm",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Skjul raden med tidsaldre"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knappetekst for skjermlesere"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etikett for raden med tidsaldre"
+      }
+    ]
+  }
+}

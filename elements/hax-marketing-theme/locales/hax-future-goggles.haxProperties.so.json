@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Muraayadaha mustaqbalka",
+    "description": "Future Traveler wuxuu dul sabbaynayaa isagoo muraayadihiisu ifayaan; guji si aad ugu safarto waqti kale"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Sadarka ka hooseeya isaga"
+      },
+      {
+        "property": "hint",
+        "title": "Sida loo beddelo xilliga"
+      },
+      {
+        "property": "era",
+        "title": "Xilliga uu ka bilaabo",
+        "options": {
+          "now": "Maanta",
+          "steam": "1880-meeyadii, xilliga uumiga",
+          "nouveau": "1900-meeyadii, yaabka casriga ah",
+          "deco": "1920-meeyadii buuqa badnaa",
+          "wartime": "1940-meeyadii, boodhka jiidda hore ee guriga",
+          "tomorrow": "1960-meeyadii, adduunka berri",
+          "rainbow": "1970-meeyadii, qaanso-roobaad",
+          "stripes": "1980-meeyadii, shirkadeed",
+          "neon": "1980-meeyadii, cyberpunk",
+          "handheld": "Qalabka gacanta, afar cagaar",
+          "web": "1990-meeyadii, webkii hore",
+          "polygon": "Geesooleyaal 64-bit ah",
+          "flash": "2000-meeyadii, kartoonka webka",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Qari safka xilliyada"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Calaamadda badhanka ee akhristayaasha shaashadda"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Calaamadda safka xilliyada"
+      }
+    ]
+  }
+}

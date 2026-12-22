@@ -152,6 +152,7 @@
   "importKindQuiz": "ქვიზები",
   "importKindLink": "ბმულები",
   "importKindFiles": "ფაილები",
+  "noKitsMatchSearch": "„{term}“ არც ერთ Kit-ს არ ემთხვევა.",
   "clearSearch": "ძიების გასუფთავება",
   "showAllKits": "ყველა ნაკრების ჩვენება",
   "archivedSitesHeading": "დაარქივებული საიტები",

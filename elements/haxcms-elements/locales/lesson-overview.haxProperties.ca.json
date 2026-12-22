@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Resum de la lliçó",
+    "description": "Un bloc de resum amb punts destacats al principi d'una lliçó."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Objectius",
+        "description": "Què podran fer els alumnes, un per element."
+      },
+      {
+        "property": "needs",
+        "title": "Necessitaràs",
+        "description": "Materials, comptes o preparatius que cal tenir a punt, un per element."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Amaga el temps estimat",
+        "description": "Amaga quant dura la lliçó i què conté."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lliçó",
+        "description": "La pàgina d'una altra lliçó que cal descriure; buit és la lliçó d'aquesta pàgina."
+      }
+    ]
+  }
+}

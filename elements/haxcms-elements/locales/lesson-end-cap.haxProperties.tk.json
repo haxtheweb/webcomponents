@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Sapagyň jemlemesi",
+    "description": "Sapagy jemleýär: näme geçildi, esasy pikirler, barlag we indi nirä gitmeli."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Esasy pikirler",
+        "description": "Ýatda saklamaly zatlar, her biri aýratyn."
+      },
+      {
+        "slot": "",
+        "title": "Barlag",
+        "description": "Oýlanmaga bir zat, köplenç özüňi seljermek soragy."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Indiki ädimiň teksti",
+        "description": "Boş bolsa, indiki sapagyň ady ulanylýar."
+      },
+      {
+        "property": "nextLink",
+        "title": "Indiki ädimiň baglanyşygy",
+        "description": "Boş bolsa, indiki sapaga eltýär."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Sapak",
+        "description": "Jemlenmeli başga sapagyň sahypasy; boş bolsa, şu sahypanyň sapagy."
+      }
+    ]
+  }
+}

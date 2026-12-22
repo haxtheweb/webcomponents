@@ -152,6 +152,7 @@
   "importKindQuiz": "Kuis",
   "importKindLink": "Tautan",
   "importKindFiles": "File",
+  "noKitsMatchSearch": "Tidak ada Kit yang cocok dengan \"{term}\".",
   "clearSearch": "Hapus pencarian",
   "showAllKits": "Tampilkan semua Kit",
   "archivedSitesHeading": "Situs yang diarsipkan",

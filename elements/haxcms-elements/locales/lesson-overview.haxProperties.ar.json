@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "نظرة عامة على الدرس",
+    "description": "كتلة تلخّص أبرز النقاط في أعلى الدرس."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "الأهداف",
+        "description": "ما سيتمكن المتعلمون من فعله، نقطة في كل عنصر."
+      },
+      {
+        "property": "needs",
+        "title": "ستحتاج إلى",
+        "description": "المواد أو الحسابات أو التجهيزات المطلوبة، نقطة في كل عنصر."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "إخفاء تقدير الوقت",
+        "description": "إخفاء مدة الدرس وما يحتويه."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "درس",
+        "description": "صفحة درس آخر لوصفه؛ الفراغ يعني درس هذه الصفحة."
+      }
+    ]
+  }
+}

@@ -35,6 +35,8 @@
   "requiredHelp": "HAX brauch dëse Plugin; e kann net ausgeschalt ginn.",
   "locked": "Bleift un",
   "lockedHelp": "Dës Installatioun léisst dëse Plugin un.",
+  "onEverywhere": "Un fir all Websäit",
+  "onEverywhereHelp": "Dësen HAXcms schalt et fir all Websäit un, dofir kann nëmmen e Systemadministrateur et ausschalten.",
   "blocked": "Gespaart",
   "blockedHelp": "Dës Installatioun erlaabt dëse Plugin net.",
   "missing": "Brauch {list}, dat net installéiert ass",

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Koyona",
+    "description": "Allon abin da baƙo ya yi a wannan shafi, sashe ko gidan yanar gizo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Iyaka",
+        "description": "Shafukan da ya ƙunsa, dangane da wannan shafi",
+        "options": {
+          "page": "Wannan shafi",
+          "parent": "Babban shafi da ƙananan shafukansa",
+          "branch": "Wannan reshe (babban shafi da duk abin da ke ƙarƙashinsa)",
+          "children": "Duk ƙananan shafuka a ƙarƙashin wannan shafi",
+          "site": "Duk gidan yanar gizo"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Ganin farko",
+        "description": "Yadda jadawali ke haɗa aiki da farko",
+        "options": {
+          "concepts": "Ra'ayoyi",
+          "tags": "Tag-tag",
+          "sections": "Sassa",
+          "activity": "Aiki",
+          "element": "Abu",
+          "map": "Taswira"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Manufa",
+        "description": "Zoben manufa a kan radar, da kashi (0 yana ɓoye shi)"
+      },
+      {
+        "property": "tiles",
+        "title": "Akwatunan taƙaitawa"
+      },
+      {
+        "property": "chart",
+        "title": "Jadawali"
+      },
+      {
+        "property": "pages",
+        "title": "Shafuka"
+      },
+      {
+        "property": "recent",
+        "title": "Ayyukan baya-bayan nan"
+      },
+      {
+        "property": "preferences",
+        "title": "Abubuwan da aka fi so"
+      }
+    ]
+  }
+}

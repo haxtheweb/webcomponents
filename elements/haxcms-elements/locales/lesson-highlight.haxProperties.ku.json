@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Xala girîng a dersê",
+    "description": "Xaleke girîng di nav kurteya dersê de."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Îkon",
+        "description": "Îkona ku têgehê temsîl dike."
+      },
+      {
+        "slot": "title",
+        "title": "Sernav",
+        "description": "Têgeha sereke bi kurtî."
+      },
+      {
+        "slot": "",
+        "title": "Binsernav",
+        "description": "Hûrguliya zêde."
+      },
+      {
+        "property": "smart",
+        "title": "Daneyên jîr",
+        "description": "Ji bo tijekirina hûrguliyan bi dînamîkî çarçoveya pergalê bi kar bîne.",
+        "options": {
+          "": "- tune -",
+          "audio": "Hejmara dengan",
+          "images": "Wêne",
+          "objectives": "Armancên fêrbûnê",
+          "pages": "Hejmara rûpelan",
+          "playlists": "Hejmara lîsteyên lêdanê",
+          "readTime": "Dema texmînî ya xwendinê",
+          "selfChecks": "Çalakiyên înteraktîf",
+          "video": "Hejmara vîdyoyan",
+          "videoLength": "Dirêjahiya vîdyoyê",
+          "dataTables": "Tabloyên daneyan"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Rengê balkêş",
+        "description": "Rengê balkêş ê îkonê."
+      },
+      {
+        "property": "disabled",
+        "title": "Neçalak",
+        "description": "Vê xala girîng neçalak bike."
+      }
+    ]
+  }
+}

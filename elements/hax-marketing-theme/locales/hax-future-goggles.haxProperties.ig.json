@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ugogbe anya ọdịnihu",
+    "description": "Future Traveler na-ese n'elu ikuku ka ugogbe anya ya na-enwu; pịa ya iji gaa oge ọzọ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Ahịrị dị n'okpuru ya"
+      },
+      {
+        "property": "hint",
+        "title": "Otu esi agbanwe oge"
+      },
+      {
+        "property": "era",
+        "title": "Oge ọ na-amalite",
+        "options": {
+          "now": "Taa",
+          "steam": "Afọ 1880, oge uzuoku",
+          "nouveau": "Afọ 1900, ihe ịtụnanya nke oge a",
+          "deco": "Afọ 1920 na-eme mkpọtụ",
+          "wartime": "Afọ 1940, posta nke ụlọ",
+          "tomorrow": "Afọ 1960, ụwa echi",
+          "rainbow": "Afọ 1970, eke na egwurugwu",
+          "stripes": "Afọ 1980, nke ụlọ ọrụ",
+          "neon": "Afọ 1980, cyberpunk",
+          "handheld": "Ngwaọrụ aka, akwụkwọ ndụ anọ",
+          "web": "Afọ 1990, webụ mbụ",
+          "polygon": "Ọtụtụ akụkụ 64-bit",
+          "flash": "Afọ 2000, eserese webụ",
+          "terminal": "Njedebe iwu"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Zoo ahịrị oge"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Aha bọtịnụ maka ndị na-agụ ihuenyo"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Aha maka ahịrị oge"
+      }
+    ]
+  }
+}

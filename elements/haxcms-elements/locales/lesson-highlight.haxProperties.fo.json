@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Hæddarpunkt í undirvísing",
+    "description": "Eitt einstakt hæddarpunkt í einum undirvísingaryvirliti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ímynd",
+        "description": "Ímynd, sum umboðar hugtakið."
+      },
+      {
+        "slot": "title",
+        "title": "Heiti",
+        "description": "Høvuðshugtak í stuttum."
+      },
+      {
+        "slot": "",
+        "title": "Undirheiti",
+        "description": "Meiri smálutir."
+      },
+      {
+        "property": "smart",
+        "title": "Klókar dátur",
+        "description": "Nýt skipanarsamanhangin til at seta smálutir sjálvvirkandi.",
+        "options": {
+          "": "- einki -",
+          "audio": "Tal av ljóðfílum",
+          "images": "Myndir",
+          "objectives": "Læringsmál",
+          "pages": "Tal av síðum",
+          "playlists": "Tal av spælilistum",
+          "readTime": "Mett lesitíð",
+          "selfChecks": "Samvirkið virksemi",
+          "video": "Tal av sjónbondum",
+          "videoLength": "Longd á sjónbandi",
+          "dataTables": "Dátutalvur"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Dámlitur",
+        "description": "Dámlitur á ímyndini."
+      },
+      {
+        "property": "disabled",
+        "title": "Óvirkið",
+        "description": "Ger hetta hæddarpunktið óvirkið."
+      }
+    ]
+  }
+}

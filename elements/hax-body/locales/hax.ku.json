@@ -425,6 +425,9 @@
   "layout3-1": "2: firehtir & tengtir",
   "linkAddress": "Navnîşana girêdanê",
   "linkPlaceholder": "Girêdanekê bipêçe an binivîse",
+  "linkNewWindow": "Di pencereyeke nû de veke",
+  "linkOpensNewWindow": "Di pencereyeke nû de vedibe",
+  "linkOptions": "Vebijarkên girêdanê",
   "listsOnly": "Tenê lîste",
   "moreFormats": "Formatên zêdetir",
   "moreTools": "Amûrên zêdetir",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Tu şablon li gorî wê parzûnê nayê.",
   "includeTemplateFiles": "Pelên ku bikar tîne tê de bihewîne",
   "includeTemplateFilesDescription": "Wêne û belgeyên ku girê dide kopî dike, da ku li malpereke din jî bixebite.",
+  "templateSavedIn": "Şablona \"{title}\" hat tomarkirin ({where})",
+  "templateSavedInWithOneFile": "Şablona \"{title}\" bi 1 pelî hat tomarkirin ({where})",
+  "templateSavedInWithFiles": "Şablona \"{title}\" bi {count} pelan hat tomarkirin ({where})",
+  "templateSavedInWithoutFiles": "Şablona \"{title}\" hat tomarkirin ({where}), lê ne pelên wê: {message}",
   "uploadTooLarge": "pel {size} MB ye, û ev malper pelan heta {max} MB qebûl dike"
 }

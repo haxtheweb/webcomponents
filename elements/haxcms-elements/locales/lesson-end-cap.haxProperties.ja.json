@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "レッスンのまとめ",
+    "description": "レッスンを締めくくります。学んだ内容、要点、確認、次の行き先を示します。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "要点",
+        "description": "覚えておきたいこと。1 項目に 1 つずつ。"
+      },
+      {
+        "slot": "",
+        "title": "確認",
+        "description": "振り返るための内容。通常は自己省察の問いかけです。"
+      },
+      {
+        "property": "nextLabel",
+        "title": "次のステップのテキスト",
+        "description": "空の場合は次のレッスンのタイトルを使います。"
+      },
+      {
+        "property": "nextLink",
+        "title": "次のステップのリンク",
+        "description": "空の場合は次のレッスンに移動します。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "レッスン",
+        "description": "まとめる別のレッスンのページ。空の場合はこのページのレッスンです。"
+      }
+    ]
+  }
+}

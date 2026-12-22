@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Kuphunzira kwanga",
+    "description": "Dashibodi ya zomwe mlendo wachita patsambali, gawo kapena webusayiti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Kukula kwa kuyang'ana",
+        "description": "Masamba omwe imaphatikiza, poyerekeza ndi tsambali",
+        "options": {
+          "page": "Tsamba ili",
+          "parent": "Tsamba lakholo ndi masamba ake ang'onoang'ono",
+          "branch": "Nthambi iyi (kholo ndi zonse zapansi pake)",
+          "children": "Masamba onse ang'onoang'ono pansi pa tsambali",
+          "site": "Webusayiti yonse"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Mawonekedwe oyambira",
+        "description": "Momwe tchati imagawira zochita poyamba",
+        "options": {
+          "concepts": "Malingaliro",
+          "tags": "Ma Tagi",
+          "sections": "Zigawo",
+          "activity": "Ntchito",
+          "element": "Chinthu",
+          "map": "Mapu"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Cholinga",
+        "description": "Mphete ya cholinga pa radar, mu peresenti (0 imayibisa)"
+      },
+      {
+        "property": "tiles",
+        "title": "Mabokosi achidule"
+      },
+      {
+        "property": "chart",
+        "title": "Tchati"
+      },
+      {
+        "property": "pages",
+        "title": "Masamba"
+      },
+      {
+        "property": "recent",
+        "title": "Zochita zaposachedwa"
+      },
+      {
+        "property": "preferences",
+        "title": "Zokonda"
+      }
+    ]
+  }
+}

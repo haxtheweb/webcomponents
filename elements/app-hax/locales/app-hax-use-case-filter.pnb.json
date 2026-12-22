@@ -152,6 +152,7 @@
   "importKindQuiz": "کوئز",
   "importKindLink": "لنک",
   "importKindFiles": "فائلاں",
+  "noKitsMatchSearch": "\"{term}\" نال کوئی Kit نہیں ملدی۔",
   "clearSearch": "تلاش صاف کرو",
   "showAllKits": "سارے کٹ وکھاؤ",
   "archivedSitesHeading": "آرکائیو سائٹاں",

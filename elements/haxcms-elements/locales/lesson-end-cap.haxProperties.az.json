@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Dərsin yekunu",
+    "description": "Dərsi bağlayır: nələr keçildi, əsas məqamlar, yoxlama və sonra hara getmək."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Əsas məqamlar",
+        "description": "Yadda saxlanılası məqamlar, hər biri ayrıca."
+      },
+      {
+        "slot": "",
+        "title": "Yoxlama",
+        "description": "Üzərində düşünməli bir şey, adətən özünürefleksiya sualı."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Növbəti addımın mətni",
+        "description": "Boş olarsa, növbəti dərsin başlığı istifadə olunur."
+      },
+      {
+        "property": "nextLink",
+        "title": "Növbəti addımın keçidi",
+        "description": "Boş olarsa, növbəti dərsə aparır."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Dərs",
+        "description": "Yekunlaşdırılacaq başqa dərsin səhifəsi; boş olarsa, bu səhifənin dərsi."
+      }
+    ]
+  }
+}

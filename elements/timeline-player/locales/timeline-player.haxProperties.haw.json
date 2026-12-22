@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Mea hoʻokani laina manawa",
+    "description": "Nā hanana i ka manawa, ma ʻekolu ʻano: nā kāʻei e hiki ke kauō me kahi ʻike laulā, hoʻokahi kiʻi no kēlā me kēia hanana, a i ʻole he papa inoa maʻalahi. He papa inoa nā hanana āu e kākau ai, me ka lā a me ke poʻo inoa pākahi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Poʻo inoa",
+        "description": "Hōʻike ʻia ma ke poʻo o ka laina manawa."
+      },
+      {
+        "property": "view",
+        "title": "Hiʻohiʻona",
+        "description": "Pehea e wehe ai ka laina manawa: nā kāʻei āu e kauō ai, hoʻokahi kiʻi no kēlā me kēia hanana, a i ʻole ka papa inoa maʻalahi.",
+        "options": {
+          "bands": "Nā kāʻei",
+          "slides": "Nā paheʻe",
+          "list": "Papa helu"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Nā hanana",
+        "description": "He papa inoa me hoʻokahi mea no kēlā me kēia hanana. E hoʻomaka i kēlā me kēia mea me ka lā i loko o ke kumumea time, a laila he poʻo inoa, a laila he kikokikona a kiʻi paha."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Hūnā i ke poʻo",
+        "description": "Waiho i ka mōlina a me ke poʻo, no ka laina manawa i loko o kekahi poloka ʻē aʻe."
+      }
+    ]
+  }
+}

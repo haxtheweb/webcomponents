@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Reproduktor tragova",
+    "description": "Reproducira trag motora HAXcms: aktivirane kuke i dodatke koji su ih izvršili, svako područje pohrane, zaključavanje web-mjesta i odgovor. Uspoređuje dva traga događaj po događaj."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Datoteka traga",
+        "description": "Izvoz NDJSON iz prikaza Traces dodatka za zapisnik ili jedan trag kao JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakcija",
+        "description": "ID traga koji se prvi prikazuje; ako je prazno, prva transakcija u datoteci"
+      },
+      {
+        "property": "compareId",
+        "title": "Usporedi s",
+        "description": "ID traga za usporedbu u prikazu Usporedi"
+      },
+      {
+        "property": "view",
+        "title": "Prikaz",
+        "description": "Prazno prikazuje vremensku crtu ili popis za čitatelje koji žele manje pokreta",
+        "options": {
+          "": "Vremenska crta (popis uz smanjeno kretanje)",
+          "timeline": "Vremenska crta",
+          "list": "Popis",
+          "compare": "Usporedi"
+        }
+      }
+    ]
+  }
+}

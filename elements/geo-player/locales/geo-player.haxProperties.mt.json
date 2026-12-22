@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Fajl tal-mappa",
+    "description": "Juri fajl tad-data ta' mappa (KMZ jew KML minn Google Earth): kull post fih bħala lista, b'link biex tniżżlu. Il-mappa interattiva ġejja."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Fajl tal-mappa",
+        "description": "Tella' jew orbot fajl .kmz jew .kml."
+      },
+      {
+        "property": "label",
+        "title": "Isem il-mappa",
+        "description": "Muri bħala t-titlu tal-mappa u jinqara mill-qarrejja tal-iskrin."
+      },
+      {
+        "slot": "",
+        "title": "Deskrizzjoni",
+        "description": "X'turi l-mappa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Format tal-fajl",
+        "description": "Ħalli fuq Awtomatiku biex jinqara mill-isem tal-fajl.",
+        "options": {
+          "": "Awtomatiku",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

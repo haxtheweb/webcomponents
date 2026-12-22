@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "تعلّمي",
+    "description": "لوحة بما أنجزه الزائر في هذه الصفحة أو القسم أو الموقع."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "النطاق",
+        "description": "الصفحات التي تشملها، نسبةً إلى هذه الصفحة",
+        "options": {
+          "page": "هذه الصفحة",
+          "parent": "الصفحة الأصل وصفحاتها الفرعية",
+          "branch": "هذا الفرع (الصفحة الأصل وكل ما تحتها)",
+          "children": "كل الصفحات الفرعية لهذه الصفحة",
+          "site": "الموقع بأكمله"
+        }
+      },
+      {
+        "property": "view",
+        "title": "العرض الأولي",
+        "description": "كيف يجمّع المخطط النشاط أولًا",
+        "options": {
+          "concepts": "المفاهيم",
+          "tags": "الوسوم",
+          "sections": "الأقسام",
+          "activity": "نشاط",
+          "element": "عنصر",
+          "map": "خريطة"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "الهدف",
+        "description": "حلقة الهدف على المخطط الراداري، بالنسبة المئوية (0 يخفيها)"
+      },
+      {
+        "property": "tiles",
+        "title": "مربعات الملخص"
+      },
+      {
+        "property": "chart",
+        "title": "مخطط بياني"
+      },
+      {
+        "property": "pages",
+        "title": "الصفحات"
+      },
+      {
+        "property": "recent",
+        "title": "النشاط الأخير"
+      },
+      {
+        "property": "preferences",
+        "title": "التفضيلات"
+      }
+    ]
+  }
+}

@@ -21,6 +21,8 @@
   "viewsDescription": "استعلامات محفوظة تُعرض كلبنات",
   "features": "الميزات",
   "featuresDescription": "تشغيل الإمكانات أو إيقافها",
+  "plugins": "الإضافات",
+  "pluginsDescription": "فعّل الإضافات أو أوقفها لهذا الموقع",
   "editor": "المحرر",
   "editorDescription": "مستوى الخبرة وشريط الأدوات",
   "blocks": "لبنات",

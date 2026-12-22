@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Dudza peji rino",
+    "description": "Mareferenzi eAPA, MLA, Chicago kana BibTeX anogona kukopwa epeji rino kana saiti yese, akavakwa kubva kuruzivo rwesaiti"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Chekududza",
+        "description": "Dudza peji razvino kana saiti yese",
+        "options": {
+          "page": "Peji iri",
+          "site": "Saiti yese"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Chitaera chekutanga",
+        "description": "Chitaera chinotanga kuratidzwa; vashanyi vanogona kuchichinja",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

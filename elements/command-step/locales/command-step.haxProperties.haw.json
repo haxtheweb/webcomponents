@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ʻAnuʻu kauoha",
+    "description": "He kauoha e holo ai, ka mea āu e ʻike ai ke holo pono, a me ka mea e hana ai inā ʻaʻole."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Poʻo inoa",
+        "description": "Ka hana a kēia ʻanuʻu, hōʻike ʻia ma kona poʻo."
+      },
+      {
+        "property": "command",
+        "title": "Kauoha",
+        "description": "Ke kauoha e holo ai. Kikokikona maʻalahi; mālama ʻia nā hoki laina."
+      },
+      {
+        "property": "output",
+        "title": "Pono ʻoe e ʻike",
+        "description": "Ka mea a ke kauoha e hōʻike ai ke holo pono. Waiho hakahaka e hūnā i kēia ʻāpana."
+      },
+      {
+        "slot": "",
+        "title": "Inā ʻaʻole like",
+        "description": "Ka mea e hoʻāʻo ai ke ʻokoʻa ka hopena."
+      }
+    ]
+  }
+}

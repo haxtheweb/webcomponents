@@ -425,6 +425,9 @@
   "layout3-1": "2: leveämpi & kapeampi",
   "linkAddress": "Linkin osoite",
   "linkPlaceholder": "Liitä tai kirjoita linkki",
+  "linkNewWindow": "Avaa uudessa ikkunassa",
+  "linkOpensNewWindow": "Avautuu uudessa ikkunassa",
+  "linkOptions": "Linkin asetukset",
   "listsOnly": "Vain luettelot",
   "moreFormats": "Lisää muotoiluja",
   "moreTools": "Lisää työkaluja",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Mikään mallipohja ei vastaa suodatinta.",
   "includeTemplateFiles": "Sisällytä sen käyttämät tiedostot",
   "includeTemplateFilesDescription": "Kopioi kuvat ja asiakirjat, joihin se linkittää, jotta se toimii myös toisella sivustolla.",
+  "templateSavedIn": "Malli ”{title}” tallennettu ({where})",
+  "templateSavedInWithOneFile": "Malli ”{title}” tallennettu, 1 tiedosto ({where})",
+  "templateSavedInWithFiles": "Malli ”{title}” tallennettu, {count} tiedostoa ({where})",
+  "templateSavedInWithoutFiles": "Malli ”{title}” tallennettu ({where}), mutta ei sen tiedostoja: {message}",
   "uploadTooLarge": "tiedosto on {size} Mt, ja tämä sivusto hyväksyy enintään {max} Mt:n tiedostoja"
 }

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "地图文件",
+    "description": "显示地图数据文件（来自 Google Earth 的 KMZ 或 KML）：以列表列出其中的所有地点，并附下载链接。交互式地图即将推出。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "地图文件",
+        "description": "上传 .kmz 或 .kml 文件，或填写其链接。"
+      },
+      {
+        "property": "label",
+        "title": "地图名称",
+        "description": "显示为地图标题，并由屏幕阅读器朗读。"
+      },
+      {
+        "slot": "",
+        "title": "描述",
+        "description": "地图展示的内容。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "文件格式",
+        "description": "保持“自动”即可根据文件名识别。",
+        "options": {
+          "": "自动",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

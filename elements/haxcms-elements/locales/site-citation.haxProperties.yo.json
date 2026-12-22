@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tọ́ka sí ojú-ewé yìí",
+    "description": "Ìtọ́ka APA, MLA, Chicago tàbí BibTeX tí a lè dà kọ fún ojú-ewé yìí tàbí gbogbo sáìtì, tí a kọ́ láti ìwífún sáìtì"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ohun tí a máa tọ́ka sí",
+        "description": "Tọ́ka sí ojú-ewé lọ́wọ́lọ́wọ́ tàbí gbogbo sáìtì",
+        "options": {
+          "page": "Ojú-ìwé yìí",
+          "site": "Gbogbo ojú-òpó"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Àṣà àbáwọlé",
+        "description": "Àṣà tí a kọ́kọ́ fi hàn; àwọn àlejò lè yí i padà",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

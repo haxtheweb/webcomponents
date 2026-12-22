@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Magirazi eramangwana",
+    "description": "Future Traveler anoyangarara magirazi ake achipenya; mudzvanye kuti uende kune imwe nguva"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Mutsetse uri pasi pake"
+      },
+      {
+        "property": "hint",
+        "title": "Kuchinja nguva yenhoroondo"
+      },
+      {
+        "property": "era",
+        "title": "Nguva yaanotanga",
+        "options": {
+          "now": "Nhasi",
+          "steam": "Ma1880, nguva yehutsi hwemvura",
+          "nouveau": "Ma1900, chishamiso chemazuva ano",
+          "deco": "Ma1920 ane ruzha",
+          "wartime": "Ma1940, positi yekumba",
+          "tomorrow": "Ma1960, nyika yamangwana",
+          "rainbow": "Ma1970, muraraungu",
+          "stripes": "Ma1980, zvemakambani",
+          "neon": "Ma1980, cyberpunk",
+          "handheld": "Chemuruoko, girini ina",
+          "web": "Ma1990, webhu yekutanga",
+          "polygon": "Mapoligoni e64-bit",
+          "flash": "Ma2000, katuni yewebhu",
+          "terminal": "Teminari"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Vanza mutsetse wenguva"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Zita rebhatani rezviverengi zvesikirini"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Zita remutsetse wenguva"
+      }
+    ]
+  }
+}

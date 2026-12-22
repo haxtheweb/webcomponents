@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ఈ పేజీని ఉదహరించండి",
+    "description": "ఈ పేజీ లేదా మొత్తం సైట్ కోసం సైట్ సమాచారం నుండి తయారైన, కాపీ చేయగల APA, MLA, Chicago లేదా BibTeX ఉదహరింపు"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "దేన్ని ఉదహరించాలి",
+        "description": "ప్రస్తుత పేజీని లేదా మొత్తం సైట్‌ను ఉదహరించండి",
+        "options": {
+          "page": "ఈ పేజీ",
+          "site": "మొత్తం సైట్"
+        }
+      },
+      {
+        "property": "format",
+        "title": "డిఫాల్ట్ శైలి",
+        "description": "మొదట చూపే శైలి; సందర్శకులు శైలిని మార్చవచ్చు",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

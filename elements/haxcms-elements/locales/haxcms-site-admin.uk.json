@@ -21,6 +21,8 @@
   "viewsDescription": "Збережені запити, показані як блоки",
   "features": "Функції",
   "featuresDescription": "Вмикайте або вимикайте можливості",
+  "plugins": "Плагіни",
+  "pluginsDescription": "Вмикайте й вимикайте плагіни для цього сайту",
   "editor": "Редактор",
   "editorDescription": "Рівень досвіду та панель інструментів",
   "blocks": "Блоки",

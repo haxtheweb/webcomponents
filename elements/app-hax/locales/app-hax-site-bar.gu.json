@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} ડાઉનલોડ માટે તૈયાર કરી રહ્યા છીએ",
   "optionsFor": "{title} માટેના વિકલ્પો",
   "copySiteTitle": "{title} ની નકલ કરવી છે?",
+  "copySiteMessage": "એ જ પૃષ્ઠો, ફાઇલો અને સેટિંગ્સ સાથે \"{title} (copy)\" નામની નવી સાઇટ બનાવે છે. મૂળ સાઇટ બદલાતી નથી.",
   "copySiteConfirm": "સાઇટની નકલ કરો",
   "archiveSiteTitle": "{title} આર્કાઇવ કરવી છે?",
   "archiveSiteMessage": "{title} તમારી સક્રિય સાઇટોમાંથી નીકળી જશે. તમે ગમે ત્યારે આર્કાઇવ કરેલમાંથી તેને પુનઃસ્થાપિત અથવા ડાઉનલોડ કરી શકો છો.",

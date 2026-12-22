@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Penutup pelajaran",
+    "description": "Menutup pelajaran: apa yang dibahas, poin penting, pengecekan, dan ke mana selanjutnya."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Poin penting",
+        "description": "Hal yang perlu diingat, satu per butir."
+      },
+      {
+        "slot": "",
+        "title": "Pengecekan",
+        "description": "Sesuatu untuk direnungkan, biasanya pertanyaan refleksi diri."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Teks langkah berikutnya",
+        "description": "Jika kosong, judul pelajaran berikutnya digunakan."
+      },
+      {
+        "property": "nextLink",
+        "title": "Tautan langkah berikutnya",
+        "description": "Jika kosong, menuju pelajaran berikutnya."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Pelajaran",
+        "description": "Halaman pelajaran lain yang akan ditutup; kosong berarti pelajaran halaman ini."
+      }
+    ]
+  }
+}

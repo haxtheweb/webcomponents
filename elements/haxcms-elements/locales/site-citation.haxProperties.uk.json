@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Цитувати цю сторінку",
+    "description": "Готове для копіювання посилання у стилі APA, MLA, Chicago або BibTeX на цю сторінку чи весь сайт, складене за даними сайту"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Що цитувати",
+        "description": "Цитувати поточну сторінку або весь сайт",
+        "options": {
+          "page": "Ця сторінка",
+          "site": "Увесь сайт"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Стиль за замовчуванням",
+        "description": "Стиль, що показується першим; відвідувачі можуть його змінити",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

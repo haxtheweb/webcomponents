@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Tanulásom",
+    "description": "Áttekintés arról, mit csinált a látogató ezen az oldalon, szakaszban vagy webhelyen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Hatókör",
+        "description": "Mely oldalakra terjed ki ehhez az oldalhoz képest",
+        "options": {
+          "page": "Ez az oldal",
+          "parent": "Szülőoldal és aloldalai",
+          "branch": "Ez az ág (a szülőoldal és minden alatta)",
+          "children": "Ezen oldal összes aloldala",
+          "site": "Teljes webhely"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Kezdő nézet",
+        "description": "Hogyan csoportosítja először a diagram a tevékenységet",
+        "options": {
+          "concepts": "Fogalmak",
+          "tags": "Címkék",
+          "sections": "Szakaszok",
+          "activity": "Tevékenység",
+          "element": "Elem",
+          "map": "Térkép"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Cél",
+        "description": "Célgyűrű a radaron, százalékban (0 elrejti)"
+      },
+      {
+        "property": "tiles",
+        "title": "Összegző csempék"
+      },
+      {
+        "property": "chart",
+        "title": "Diagram"
+      },
+      {
+        "property": "pages",
+        "title": "Oldalak"
+      },
+      {
+        "property": "recent",
+        "title": "Legutóbbi tevékenység"
+      },
+      {
+        "property": "preferences",
+        "title": "Beállítások"
+      }
+    ]
+  }
+}

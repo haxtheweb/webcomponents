@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Kollezzjoni intelliġenti",
+    "description": "Kollezzjoni mibnija mid-data tal-manifest tas-sit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ġenitur",
+        "description": "Illimita r-riżultati għal oġġetti b'din il-paġna ġenitur."
+      },
+      {
+        "property": "tags",
+        "title": "Tikketti",
+        "description": "Iffiltra skont it-tikketti (separati b'virgoli)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tip ta' paġna",
+        "description": "Iffiltra skont it-tip ta' paġna."
+      },
+      {
+        "property": "published",
+        "title": "Status tal-pubblikazzjoni",
+        "description": "Iffiltra skont l-istatus tal-pubblikazzjoni."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status moħbi fil-menus",
+        "description": "Iffiltra skont l-istatus moħbi fil-menus."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Oġġetti relatati",
+        "description": "Iffiltra skont oġġetti relatati."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Irranġa skont",
+        "options": {
+          "title": "Titlu",
+          "metadata.updated": "Data tal-aġġornament",
+          "metadata.created": "Data tal-ħolqien",
+          "order": "Ordni"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limitu",
+        "description": "Illimita l-għadd ta' riżultati."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Aqta' l-kollezzjoni intelliġenti",
+        "description": "Ikkonverti f'lista ta' kollezzjoni għal editjar dirett; l-oġġetti ma jibqgħux jaġġornaw waħedhom mill-paġni tas-sors."
+      }
+    ]
+  }
+}

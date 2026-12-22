@@ -35,6 +35,8 @@
   "requiredHelp": "HAX oikotevẽ ko tembipuru'i; ndaikatúi oñembogue.",
   "locked": "Hendy meme",
   "lockedHelp": "Ko ñemohenda oñongatu ko tembipuru'i hendy.",
+  "onEverywhere": "Hendy opaite tendápe g̃uarã",
+  "onEverywhereHelp": "Ko HAXcms omyendy opaite tendápe g̃uarã, upévare pe apopyvusu ñangarekohára añónte ikatu ombogue.",
   "blocked": "Ojejoko",
   "blockedHelp": "Ko ñemohenda nomoneĩri ko tembipuru'i.",
   "missing": "Oikotevẽ {list}, ndojemohendáiva",

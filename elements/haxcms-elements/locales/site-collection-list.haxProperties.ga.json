@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Bailiúchán cliste",
+    "description": "Bailiúchán déanta as sonraí lastliosta an tsuímh."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Tuismitheoir",
+        "description": "Teorannaigh na torthaí do mhíreanna leis an máthairleathanach seo."
+      },
+      {
+        "property": "tags",
+        "title": "Clibeanna",
+        "description": "Scag de réir clibeanna (scartha le camóga)."
+      },
+      {
+        "property": "pageType",
+        "title": "Cineál leathanaigh",
+        "description": "Scag de réir cineál leathanaigh."
+      },
+      {
+        "property": "published",
+        "title": "Stádas foilsithe",
+        "description": "Scag de réir stádas foilsithe."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Stádas folaithe i roghchláir",
+        "description": "Scag de réir stádas folaithe i roghchláir."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Míreanna gaolmhara",
+        "description": "Scag de réir míreanna gaolmhara."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sórtáil de réir",
+        "options": {
+          "title": "Teideal",
+          "metadata.updated": "Dáta nuashonraithe",
+          "metadata.created": "Dáta cruthaithe",
+          "order": "Ord"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Teorainn",
+        "description": "Teorannaigh líon na dtorthaí."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Scaoil an bailiúchán cliste",
+        "description": "Tiontaigh go liosta bailiúcháin le haghaidh eagarthóireacht dhíreach; ní nuashonraítear míreanna ó na bunleathanaigh a thuilleadh."
+      }
+    ]
+  }
+}

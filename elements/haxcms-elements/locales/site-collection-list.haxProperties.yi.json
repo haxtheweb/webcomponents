@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "קלוגע זאַמלונג",
+    "description": "אַ זאַמלונג געבויט פֿון די מאַניפֿעסט־דאַטן פֿונעם סײַט."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "עלטערן",
+        "description": "באַגרענעצט רעזולטאַטן צו זאַכן מיט דעם עלטערן־בלאַט."
+      },
+      {
+        "property": "tags",
+        "title": "טעגן",
+        "description": "פֿילטרירט לויט טעגס (צעטיילט מיט קאָמעס)."
+      },
+      {
+        "property": "pageType",
+        "title": "בלאַט־טיפּ",
+        "description": "פֿילטרירט לויט מין בלאַט."
+      },
+      {
+        "property": "published",
+        "title": "פֿאַרעפֿנטלעכונג־סטאַטוס",
+        "description": "פֿילטרירט לויט פּובליקאַציע־סטאַטוס."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "סטאַטוס באַהאַלטן אין מעניוס",
+        "description": "פֿילטרירט לויט סטאַטוס באַהאַלטן אין מעניוס."
+      },
+      {
+        "property": "relatedItems",
+        "title": "פֿאַרבונדענע זאַכן",
+        "description": "פֿילטרירט לויט פֿאַרבונדענע זאַכן."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "סאָרטירן לויט",
+        "options": {
+          "title": "טיטל",
+          "metadata.updated": "דאַטע דערהײַנטיקט",
+          "metadata.created": "דאַטע געשאַפֿן",
+          "order": "סדר"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "גרענעץ",
+        "description": "באַגרענעצט די צאָל רעזולטאַטן."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "צעטייל די קלוגע זאַמלונג",
+        "description": "פֿאַרוואַנדלט אין אַ זאַמלונג־רשימה כּדי גלײַך צו רעדאַקטירן; זאַכן ווערן מער נישט אויטאָמאַטיש דערהײַנטיקט פֿון די מקור־בלעטער."
+      }
+    ]
+  }
+}

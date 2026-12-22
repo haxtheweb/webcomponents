@@ -152,6 +152,7 @@
   "importKindQuiz": "Iimvavanyo ezincinci",
   "importKindLink": "Amakhonkco",
   "importKindFiles": "Iifayile",
+  "noKitsMatchSearch": "Akukho Kit ihambelana no-\"{term}\".",
   "clearSearch": "Cima ukhangelo",
   "showAllKits": "Bonisa zonke iiKit",
   "archivedSitesHeading": "Iisayithi ezigciniweyo kwi-akhayivu",

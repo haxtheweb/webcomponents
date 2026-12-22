@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Caphula eli phepha",
+    "description": "Ucaphulo lweAPA, MLA, Chicago okanye BibTeX olunokukotshwa lweli phepha okanye lwesayithi yonke, olwakhiwe ngolwazi lwesayithi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Into emele icatshulwe",
+        "description": "Caphula iphepha langoku okanye isayithi yonke",
+        "options": {
+          "page": "Eli phepha",
+          "site": "Isiza sonke"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Isimbo esimiselweyo",
+        "description": "Isimbo esiboniswa kuqala; iindwendwe zinokusitshintsha",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

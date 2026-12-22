@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Colecție inteligentă",
+    "description": "Colecție creată din datele manifestului site-ului."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Părinte",
+        "description": "Limitează rezultatele la elementele cu această pagină-părinte."
+      },
+      {
+        "property": "tags",
+        "title": "Etichete",
+        "description": "Filtrează după etichete (separate prin virgule)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tip de pagină",
+        "description": "Filtrează după tipul paginii."
+      },
+      {
+        "property": "published",
+        "title": "Stare publicare",
+        "description": "Filtrează după starea publicării."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Starea „ascuns în meniuri”",
+        "description": "Filtrează după starea „ascuns în meniuri”."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Elemente asociate",
+        "description": "Filtrează după elemente asociate."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sortează după",
+        "options": {
+          "title": "Titlu",
+          "metadata.updated": "Data actualizării",
+          "metadata.created": "Data creării",
+          "order": "Ordine"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limită",
+        "description": "Limitează numărul de rezultate."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Desprinde colecția inteligentă",
+        "description": "Transformă într-o listă de colecție pentru editare directă; elementele nu se mai actualizează automat din paginile sursă."
+      }
+    ]
+  }
+}

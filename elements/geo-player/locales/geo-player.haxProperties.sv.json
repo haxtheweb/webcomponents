@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kartfil",
+    "description": "Visar en kartdatafil (KMZ eller KML från Google Earth): alla platser i den som en lista, med en nedladdningslänk. Den interaktiva kartan är på väg."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kartfil",
+        "description": "Ladda upp eller länka till en .kmz- eller .kml-fil."
+      },
+      {
+        "property": "label",
+        "title": "Kartans namn",
+        "description": "Visas som kartans rubrik och läses upp av skärmläsare."
+      },
+      {
+        "slot": "",
+        "title": "Beskrivning",
+        "description": "Vad kartan visar."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Filformat",
+        "description": "Låt stå på Automatisk för att läsa av det från filnamnet.",
+        "options": {
+          "": "Automatiskt",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -2,10 +2,11 @@
   "barChart": "Veri · Çubuk grafik",
   "lineChart": "Veri · Çizgi grafik",
   "pieChart": "Veri · Pasta grafik",
-  "showDataTable": "Veri tablosunu göster",
-  "downloadData": "Verileri indir (.csv)",
-  "series": "Seri {n}",
   "barChartLabel": "çubuk grafik",
   "lineChartLabel": "çizgi grafik",
-  "pieChartLabel": "pasta grafik"
+  "pieChartLabel": "pasta grafik",
+  "showDataTable": "Veri tablosunu göster",
+  "dataTable": "Veri tablosu",
+  "downloadData": "Verileri indir (.csv)",
+  "series": "Seri {n}"
 }

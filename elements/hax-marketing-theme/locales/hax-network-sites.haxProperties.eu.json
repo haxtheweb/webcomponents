@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX sareko guneak",
+    "description": "HAX sareko gune guztiak txartel gisa, sare-barraren ikono animatu eta koloreekin"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Zein gune eta zein ordenatan (idak zuriunez bereizita: web cloud try learn lab elements art psu); utzi hutsik guztietarako"
+      }
+    ]
+  }
+}

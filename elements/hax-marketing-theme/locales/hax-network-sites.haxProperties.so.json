@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Goobaha shabakadda HAX",
+    "description": "Shabakad kasta oo ka tirsan shabakadda HAX kaadh ahaan, oo leh astaamaha dhaqaaqa iyo midabada baarka shabakadda"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Shabakadaha, siday u kala horreeyaan (aqoonsiyo meel bannaan lagu kala saaray: web cloud try learn lab elements art psu); dhammaan ka tag madhan"
+      }
+    ]
+  }
+}

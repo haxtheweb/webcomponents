@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Meniň okuwym",
+    "description": "Myhmanyň şu sahypada, bölümde ýa-da saýtda eden işleriniň paneli."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Gerim",
+        "description": "Şu sahypa görä haýsy sahypalary öz içine alýar",
+        "options": {
+          "page": "Bu sahypa",
+          "parent": "Esasy sahypa we onuň içki sahypalary",
+          "branch": "Şu şaha (esasy sahypa we onuň aşagyndaky ähli zat)",
+          "children": "Şu sahypanyň ähli içki sahypalary",
+          "site": "Tutuş saýt"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Başlangyç görnüş",
+        "description": "Diagramma işjeňligi ilki nähili toparlaýar",
+        "options": {
+          "concepts": "Düşünjeler",
+          "tags": "Bellikler",
+          "sections": "Bölümler",
+          "activity": "Işjeňlik",
+          "element": "Element",
+          "map": "Karta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Maksat",
+        "description": "Radardaky maksat halkasy, göterimde (0 ony gizleýär)"
+      },
+      {
+        "property": "tiles",
+        "title": "Jemleýji bölejikler"
+      },
+      {
+        "property": "chart",
+        "title": "Diagramma"
+      },
+      {
+        "property": "pages",
+        "title": "Sahypalar"
+      },
+      {
+        "property": "recent",
+        "title": "Soňky işjeňlik"
+      },
+      {
+        "property": "preferences",
+        "title": "Islegler"
+      }
+    ]
+  }
+}

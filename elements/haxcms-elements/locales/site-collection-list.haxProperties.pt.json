@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Coleção inteligente",
+    "description": "Coleção criada a partir dos dados do manifesto do site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Pai",
+        "description": "Limite os resultados a itens com esta página pai."
+      },
+      {
+        "property": "tags",
+        "title": "Etiquetas",
+        "description": "Filtre por tags (separadas por vírgulas)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tipo de página",
+        "description": "Filtre por tipo de página."
+      },
+      {
+        "property": "published",
+        "title": "Status de publicação",
+        "description": "Filtre por status de publicação."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status de oculto nos menus",
+        "description": "Filtre pelo status de oculto nos menus."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Itens relacionados",
+        "description": "Filtre por itens relacionados."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ordenar por",
+        "options": {
+          "title": "Título",
+          "metadata.updated": "Data de atualização",
+          "metadata.created": "Data de criação",
+          "order": "Ordem"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limite",
+        "description": "Limite o número de resultados."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Desvincular coleção inteligente",
+        "description": "Converta em uma lista de coleção para editar diretamente; os itens deixam de ser atualizados a partir das páginas de origem."
+      }
+    ]
+  }
+}

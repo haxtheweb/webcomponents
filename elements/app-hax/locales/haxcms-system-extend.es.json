@@ -35,6 +35,8 @@
   "requiredHelp": "HAX necesita este complemento; no se puede desactivar.",
   "locked": "Siempre activado",
   "lockedHelp": "Esta instalación mantiene este complemento activado.",
+  "onEverywhere": "Activado en todos los sitios",
+  "onEverywhereHelp": "Este HAXcms lo activa en todos los sitios, así que solo un administrador del sistema puede desactivarlo.",
   "blocked": "Bloqueado",
   "blockedHelp": "Esta instalación no permite este complemento.",
   "missing": "Necesita {list}, que no está instalado",

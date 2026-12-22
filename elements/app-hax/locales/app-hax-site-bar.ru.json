@@ -47,6 +47,7 @@
   "downloadPreparing": "Подготовка {siteName} к скачиванию",
   "optionsFor": "Параметры для {title}",
   "copySiteTitle": "Копировать {title}?",
+  "copySiteMessage": "Создаёт новый сайт с теми же страницами, файлами и настройками под названием «{title} (copy)». Оригинал не меняется.",
   "copySiteConfirm": "Копировать сайт",
   "archiveSiteTitle": "Архивировать {title}?",
   "archiveSiteMessage": "{title} будет убран из активных сайтов. Вы можете в любое время восстановить или скачать его из архива.",

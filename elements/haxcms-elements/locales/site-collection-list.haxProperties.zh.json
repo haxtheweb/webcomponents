@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "智能集合",
+    "description": "根据站点清单数据生成的集合。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "父页面",
+        "description": "将结果限制为具有此父页面的项目。"
+      },
+      {
+        "property": "tags",
+        "title": "标签",
+        "description": "按标签筛选（以逗号分隔）。"
+      },
+      {
+        "property": "pageType",
+        "title": "页面类型",
+        "description": "按页面类型筛选。"
+      },
+      {
+        "property": "published",
+        "title": "发布状态",
+        "description": "按发布状态筛选。"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "在菜单中隐藏状态",
+        "description": "按在菜单中隐藏状态筛选。"
+      },
+      {
+        "property": "relatedItems",
+        "title": "相关项目",
+        "description": "按相关项目筛选。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "排序方式",
+        "options": {
+          "title": "标题",
+          "metadata.updated": "更新日期",
+          "metadata.created": "创建日期",
+          "order": "顺序"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "数量上限",
+        "description": "限制结果数量。"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "拆开智能集合",
+        "description": "转换为集合列表以便直接编辑；项目将不再从源页面自动更新。"
+      }
+    ]
+  }
+}

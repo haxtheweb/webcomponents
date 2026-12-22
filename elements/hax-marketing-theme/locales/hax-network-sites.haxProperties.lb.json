@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Websäiten am HAX-Netzwierk",
+    "description": "All Websäit am HAX-Reseau als Kaart, mat den animéierten Ikonen a Faarwe vun der Reseaubar"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Wéi eng Websäiten, an der Reiefolleg (IDen duerch Espacë getrennt: web cloud try learn lab elements art psu); eidel loossen fir all"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Korak s komandom",
+    "description": "Komanda za pokretanje, šta biste trebali vidjeti kad radi i šta uraditi ako ne radi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Naslov",
+        "description": "Šta ovaj korak radi; prikazuje se u zaglavlju."
+      },
+      {
+        "property": "command",
+        "title": "Naredba",
+        "description": "Komanda za pokretanje. Običan tekst; prelomi redova se čuvaju."
+      },
+      {
+        "property": "output",
+        "title": "Trebali biste vidjeti",
+        "description": "Šta komanda ispisuje kad radi. Ostavite prazno da sakrijete ovaj dio."
+      },
+      {
+        "slot": "",
+        "title": "Ako se ne podudara",
+        "description": "Šta probati kad je ispis drugačiji."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Taphachiisaa sarara yeroo",
+    "description": "Taateewwan yeroo keessaa, karaa sadiin: qarqara harkifaman ilaalcha waliigalaa waliin, taatee tokkoof islaayidii tokko, ykn tarree salphaa. Taateewwan tarree ati barreessitu, tokkoon tokkoon guyyaa fi mata duree qaba."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Mata-duree",
+        "description": "Mata duree sarara yeroo irratti mul'ata."
+      },
+      {
+        "property": "view",
+        "title": "Mul'ata",
+        "description": "Sararri yeroo akkamitti banama: qarqara ati harkistu, taatee tokkoof islaayidii tokko, ykn tarree salphaa.",
+        "options": {
+          "bands": "Sararoota",
+          "slides": "Slaayidii",
+          "list": "Tarree"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Taateewwan",
+        "description": "Tarree taatee tokkoof wanta tokko qabu. Wanta hunda guyyaa qaama time keessaatiin jalqabi, itti aansee mata duree, itti aansee barreeffama ykn suuraa kamiyyuu."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Mata duree dhoksi",
+        "description": "Goodayyaa fi mata duree dhiisa, sarara yeroo buufata biraa keessa jiruuf."
+      }
+    ]
+  }
+}

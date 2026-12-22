@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} ለማውረድ በመዘጋጀት ላይ",
   "optionsFor": "ለ{title} አማራጮች",
   "copySiteTitle": "{title} ይቅዱ?",
+  "copySiteMessage": "ተመሳሳይ ገጾች፣ ፋይሎች እና ቅንብሮች ያሉት \"{title} (copy)\" የተባለ አዲስ ድረ-ገጽ ይሠራል። ዋናው አይለወጥም።",
   "copySiteConfirm": "ድረ ገጽ ቅዳ",
   "archiveSiteTitle": "{title} በማህደር ያስቀምጡ?",
   "archiveSiteMessage": "{title} ከንቁ ድረ ገጾችዎ ይወጣል። በማንኛውም ጊዜ ከማህደር መመለስ ወይም ማውረድ ይችላሉ።",

@@ -35,6 +35,8 @@
   "requiredHelp": "HAX hevur brúk fyri hesi íbótini; hon kann ikki sløkkjast.",
   "locked": "Hildin tendrað",
   "lockedHelp": "Henda uppsetingin heldur hesi íbótini tendraðari.",
+  "onEverywhere": "Tendrað fyri allar heimasíður",
+  "onEverywhereHelp": "Hetta HAXcms tendrar tað fyri allar heimasíður, so bert ein skipanarumsitari kann sløkkja tað.",
   "blocked": "Forðað",
   "blockedHelp": "Henda uppsetingin loyvir ikki hesi íbótini.",
   "missing": "Krevur {list}, sum ikki er innlagt",

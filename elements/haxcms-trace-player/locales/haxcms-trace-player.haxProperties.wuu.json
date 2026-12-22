@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "追踪播放器",
+    "description": "回放 HAXcms 引擎个追踪记录：触发个钩子搭运行伊拉个插件、每个存储范围、站点锁搭响应。好一个事件一个事件比较两条记录。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "追踪文件",
+        "description": "日志插件 Traces 视图导出个 NDJSON，或者一条 JSON 格式个记录"
+      },
+      {
+        "property": "traceId",
+        "title": "事务",
+        "description": "头一个显示个追踪 ID；空牢就是文件里头一个事务"
+      },
+      {
+        "property": "compareId",
+        "title": "跟…比较",
+        "description": "拉“比较”视图里用来比较个追踪 ID"
+      },
+      {
+        "property": "view",
+        "title": "视图",
+        "description": "空牢就显示时间线，对欢喜少点动效个读者显示列表",
+        "options": {
+          "": "时间线（减少动效辰光是列表）",
+          "timeline": "时间线",
+          "list": "列表",
+          "compare": "对比"
+        }
+      }
+    ]
+  }
+}

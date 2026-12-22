@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Langkah arahan",
+    "description": "Arahan untuk dijalankan, apa yang patut anda lihat apabila ia berjaya, dan apa yang perlu dibuat jika tidak."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Tajuk",
+        "description": "Apa yang dilakukan oleh langkah ini, dipaparkan pada pengepalanya."
+      },
+      {
+        "property": "command",
+        "title": "Arahan",
+        "description": "Arahan untuk dijalankan. Teks biasa; pemisah baris dikekalkan."
+      },
+      {
+        "property": "output",
+        "title": "Anda sepatutnya melihat",
+        "description": "Apa yang dicetak oleh arahan apabila berjaya. Biarkan kosong untuk menyembunyikan bahagian ini."
+      },
+      {
+        "slot": "",
+        "title": "Jika ia tidak sepadan",
+        "description": "Apa yang boleh dicuba apabila hasilnya berbeza."
+      }
+    ]
+  }
+}

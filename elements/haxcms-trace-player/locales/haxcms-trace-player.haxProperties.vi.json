@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trình phát dấu vết",
+    "description": "Phát lại dấu vết của bộ máy HAXcms: các hook đã kích hoạt và plugin đã chạy chúng, từng phạm vi lưu trữ, khóa trang web và phản hồi. So sánh hai dấu vết theo từng sự kiện."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Tệp dấu vết",
+        "description": "Bản xuất NDJSON từ chế độ xem Traces của plugin nhật ký, hoặc một dấu vết ở dạng JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Giao dịch",
+        "description": "Id dấu vết hiển thị đầu tiên; nếu trống thì là giao dịch đầu tiên trong tệp"
+      },
+      {
+        "property": "compareId",
+        "title": "So sánh với",
+        "description": "Id dấu vết để so sánh trong chế độ xem So sánh"
+      },
+      {
+        "property": "view",
+        "title": "Chế độ xem",
+        "description": "Để trống sẽ hiện dòng thời gian, hoặc danh sách cho người đọc thích ít chuyển động",
+        "options": {
+          "": "Dòng thời gian (danh sách khi giảm chuyển động)",
+          "timeline": "Dòng thời gian",
+          "list": "Danh sách",
+          "compare": "So sánh"
+        }
+      }
+    ]
+  }
+}

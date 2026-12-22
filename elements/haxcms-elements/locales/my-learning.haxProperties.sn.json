@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Kudzidza kwangu",
+    "description": "Dhashibhodhi yezvaitwa nemushanyi papeji rino, chikamu kana saiti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Hupamhi",
+        "description": "Mapeji api arinobata, kana zvichienzaniswa nepeji rino",
+        "options": {
+          "page": "Peji iri",
+          "parent": "Peji remubereki nemapeji ari pasi paro",
+          "branch": "Bazi iri (mubereki nezvese zviri pasi pake)",
+          "children": "Mapeji ese ari pasi pepeji rino",
+          "site": "Saiti yese"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Maonero ekutanga",
+        "description": "Kuti chati inotanga kuunganidza sei mabasa",
+        "options": {
+          "concepts": "Pfungwa",
+          "tags": "Matagi",
+          "sections": "Zvikamu",
+          "activity": "Chiitiko",
+          "element": "Chikamu",
+          "map": "Mepu"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Chinangwa",
+        "description": "Rin'i yechinangwa pararadha, muzvikamu zvezana (0 inoivanza)"
+      },
+      {
+        "property": "tiles",
+        "title": "Mabhokisi epfupiso"
+      },
+      {
+        "property": "chart",
+        "title": "Chati"
+      },
+      {
+        "property": "pages",
+        "title": "Mapeji"
+      },
+      {
+        "property": "recent",
+        "title": "Zviitwa zveuno"
+      },
+      {
+        "property": "preferences",
+        "title": "Zvaunofarira"
+      }
+    ]
+  }
+}

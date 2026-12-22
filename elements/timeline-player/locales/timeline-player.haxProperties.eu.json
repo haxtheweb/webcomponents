@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Denbora-lerroaren erreproduzigailua",
+    "description": "Gertaerak denboran, hiru modutan: arrasta daitezkeen bandak ikuspegi orokorrarekin, diapositiba bat gertaera bakoitzeko, edo zerrenda soila. Gertaerak zuk idatzitako zerrenda bat dira, bakoitza data eta izenburuarekin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Izenburua",
+        "description": "Denbora-lerroaren goiburuan erakusten da."
+      },
+      {
+        "property": "view",
+        "title": "Ikuspegia",
+        "description": "Denbora-lerroa nola irekitzen den: arrastatzen dituzun bandak, diapositiba bat gertaera bakoitzeko, edo zerrenda soila.",
+        "options": {
+          "bands": "Bandak",
+          "slides": "Diapositibak",
+          "list": "Zerrenda"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Gertaerak",
+        "description": "Gertaera bakoitzeko elementu bat duen zerrenda. Hasi elementu bakoitza time elementu bateko datarekin, gero izenburua, eta gero edozein testu edo irudi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ezkutatu goiburua",
+        "description": "Kendu markoa eta goiburua, beste bloke baten barruko denbora-lerro baterako."
+      }
+    ]
+  }
+}

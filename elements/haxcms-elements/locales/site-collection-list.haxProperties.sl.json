@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Pametna zbirka",
+    "description": "Zbirka, sestavljena iz podatkov manifesta spletišča."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Nadrejena",
+        "description": "Omeji rezultate na elemente s to nadrejeno stranjo."
+      },
+      {
+        "property": "tags",
+        "title": "Oznake",
+        "description": "Filtriraj po oznakah (ločenih z vejicami)."
+      },
+      {
+        "property": "pageType",
+        "title": "Vrsta strani",
+        "description": "Filtriraj po vrsti strani."
+      },
+      {
+        "property": "published",
+        "title": "Stanje objave",
+        "description": "Filtriraj po stanju objave."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Stanje skritosti v menijih",
+        "description": "Filtriraj po stanju skritosti v menijih."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Povezani elementi",
+        "description": "Filtriraj po povezanih elementih."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Razvrsti po",
+        "options": {
+          "title": "Naslov",
+          "metadata.updated": "Datum posodobitve",
+          "metadata.created": "Datum nastanka",
+          "order": "Vrstni red"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Omejitev",
+        "description": "Omeji število rezultatov."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Razveži pametno zbirko",
+        "description": "Pretvori v seznam zbirke za neposredno urejanje; elementi se ne bodo več posodabljali z izvornih strani."
+      }
+    ]
+  }
+}

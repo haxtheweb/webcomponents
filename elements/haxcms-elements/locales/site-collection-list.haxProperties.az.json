@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Ağıllı kolleksiya",
+    "description": "Saytın manifest məlumatlarından yaradılmış kolleksiya."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ana səhifə",
+        "description": "Nəticələri bu ana səhifəyə aid elementlərlə məhdudlaşdır."
+      },
+      {
+        "property": "tags",
+        "title": "Teqlər",
+        "description": "Etiketlərə görə süz (vergüllə ayrılmış)."
+      },
+      {
+        "property": "pageType",
+        "title": "Səhifə növü",
+        "description": "Səhifə növünə görə süz."
+      },
+      {
+        "property": "published",
+        "title": "Dərc statusu",
+        "description": "Dərc statusuna görə süz."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menyularda gizli statusu",
+        "description": "Menyularda gizli statusuna görə süz."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Əlaqəli elementlər",
+        "description": "Əlaqəli elementlərə görə süz."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sıralama",
+        "options": {
+          "title": "Başlıq",
+          "metadata.updated": "Yenilənmə tarixi",
+          "metadata.created": "Yaradılma tarixi",
+          "order": "Sıra"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limit",
+        "description": "Nəticələrin sayını məhdudlaşdır."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Ağıllı kolleksiyanı ayır",
+        "description": "Birbaşa redaktə üçün Kolleksiya siyahısına çevir; elementlər mənbə səhifələrdən avtomatik yenilənməyəcək."
+      }
+    ]
+  }
+}

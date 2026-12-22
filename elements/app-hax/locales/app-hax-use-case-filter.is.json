@@ -152,6 +152,7 @@
   "importKindQuiz": "Krossapróf",
   "importKindLink": "Tenglar",
   "importKindFiles": "Skrár",
+  "noKitsMatchSearch": "Engin Kit passa við „{term}“.",
   "clearSearch": "Hreinsa leit",
   "showAllKits": "Sýna öll Kit",
   "archivedSitesHeading": "Vefir í geymslu",

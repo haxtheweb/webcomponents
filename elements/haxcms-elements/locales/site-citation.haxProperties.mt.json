@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Iċċita din il-paġna",
+    "description": "Ċitazzjoni APA, MLA, Chicago jew BibTeX li tista' tikkopja għal din il-paġna jew is-sit kollu, mibnija mill-informazzjoni tas-sit"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "X'għandek tiċċita",
+        "description": "Iċċita l-paġna attwali jew is-sit kollu",
+        "options": {
+          "page": "Din il-paġna",
+          "site": "Is-sit kollu"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Stil awtomatiku",
+        "description": "L-istil muri l-ewwel; il-viżitaturi jistgħu jibdluh",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

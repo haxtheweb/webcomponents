@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Cituoti šį puslapį",
+    "description": "Nukopijuojama šio puslapio arba visos svetainės APA, MLA, Chicago ar BibTeX citata, sudaryta iš svetainės informacijos"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ką cituoti",
+        "description": "Cituoti dabartinį puslapį arba visą svetainę",
+        "options": {
+          "page": "Šis puslapis",
+          "site": "Visa svetainė"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Numatytasis stilius",
+        "description": "Pirmiausia rodomas stilius; lankytojai gali jį pakeisti",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

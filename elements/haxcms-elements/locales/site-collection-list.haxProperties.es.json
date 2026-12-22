@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Colección inteligente",
+    "description": "Colección creada a partir de los datos del manifiesto del sitio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Página principal",
+        "description": "Limita los resultados a los elementos con esta página superior."
+      },
+      {
+        "property": "tags",
+        "title": "Etiquetas",
+        "description": "Filtra por etiquetas (separadas por comas)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tipo de página",
+        "description": "Filtra por tipo de página."
+      },
+      {
+        "property": "published",
+        "title": "Estado de publicación",
+        "description": "Filtra por estado de publicación."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Estado de oculto en los menús",
+        "description": "Filtra por el estado de oculto en los menús."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Elementos relacionados",
+        "description": "Filtra por elementos relacionados."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ordenar por",
+        "options": {
+          "title": "Título",
+          "metadata.updated": "Fecha de actualización",
+          "metadata.created": "Fecha de creación",
+          "order": "Orden"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Límite",
+        "description": "Limita el número de resultados."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Separar la colección inteligente",
+        "description": "Convierte en una lista de colección para editarla directamente; los elementos dejan de actualizarse desde las páginas de origen."
+      }
+    ]
+  }
+}

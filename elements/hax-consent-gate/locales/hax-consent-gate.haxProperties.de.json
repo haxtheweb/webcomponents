@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Einwilligungsabfrage",
+    "description": "Fragt Besucher, bevor ein Drittanbieterdienst kontaktiert wird. Wird von HAXcms und einbettenden Elementen angezeigt, nicht von Autoren platziert."
+  }
+}

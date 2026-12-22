@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "स्मार्ट संग्रह",
+    "description": "साइट के मैनिफ़ेस्ट डेटा से बना संग्रह।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "पैरेंट",
+        "description": "परिणामों को इस मूल पेज वाले आइटम तक सीमित करें।"
+      },
+      {
+        "property": "tags",
+        "title": "टैग",
+        "description": "टैग के अनुसार फ़िल्टर करें (अल्पविराम से अलग)।"
+      },
+      {
+        "property": "pageType",
+        "title": "पेज प्रकार",
+        "description": "पेज के प्रकार के अनुसार फ़िल्टर करें।"
+      },
+      {
+        "property": "published",
+        "title": "प्रकाशन स्थिति",
+        "description": "प्रकाशन स्थिति के अनुसार फ़िल्टर करें।"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "मेनू में छिपे होने की स्थिति",
+        "description": "मेनू में छिपे होने की स्थिति के अनुसार फ़िल्टर करें।"
+      },
+      {
+        "property": "relatedItems",
+        "title": "संबंधित आइटम",
+        "description": "संबंधित आइटम के अनुसार फ़िल्टर करें।"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "इसके अनुसार क्रमबद्ध करें",
+        "options": {
+          "title": "शीर्षक",
+          "metadata.updated": "अपडेट की तारीख",
+          "metadata.created": "बनाने की तारीख",
+          "order": "क्रम"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "सीमा",
+        "description": "परिणामों की संख्या सीमित करें।"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "स्मार्ट संग्रह अलग करें",
+        "description": "सीधे संपादन के लिए संग्रह सूची में बदलें; आइटम स्रोत पेजों से अपने आप अपडेट होना बंद हो जाएँगे।"
+      }
+    ]
+  }
+}

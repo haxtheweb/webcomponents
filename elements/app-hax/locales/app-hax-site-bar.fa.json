@@ -47,6 +47,7 @@
   "downloadPreparing": "در حال آماده‌سازی {siteName} برای بارگیری",
   "optionsFor": "گزینه‌های {title}",
   "copySiteTitle": "از {title} رونوشت گرفته شود؟",
+  "copySiteMessage": "سایتی تازه با همان صفحه‌ها، فایل‌ها و تنظیمات به نام «{title} (copy)» می‌سازد. نسخهٔ اصلی تغییری نمی‌کند.",
   "copySiteConfirm": "رونوشت از سایت",
   "archiveSiteTitle": "{title} بایگانی شود؟",
   "archiveSiteMessage": "{title} از سایت‌های فعال شما خارج می‌شود. هر زمان می‌توانید آن را از «بایگانی‌شده» بازیابی یا بارگیری کنید.",

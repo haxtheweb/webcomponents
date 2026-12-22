@@ -35,6 +35,8 @@
   "requiredHelp": "HAX nílò plugin yìí; a kò lè pa á.",
   "locked": "Ó wà ní títàn",
   "lockedHelp": "Ìfiránṣẹ́ yìí máa ń jẹ́ kí plugin yìí wà ní títàn.",
+  "onEverywhere": "Ó wà ní títàn fún gbogbo sáìtì",
+  "onEverywhereHelp": "HAXcms yìí ń tan án fún gbogbo sáìtì, nítorí náà alábòójútó ètò nìkan ló lè pa á.",
   "blocked": "A ti dènà rẹ̀",
   "blockedHelp": "Ìfiránṣẹ́ yìí kò gba plugin yìí láàyè.",
   "missing": "Ó nílò {list}, tí a kò fi sórí ẹ̀rọ",

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Framtidsglasögon",
+    "description": "Future Traveler svävar med lysande glasögon; klicka på honom för att resa till en annan tid"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Raden under honom"
+      },
+      {
+        "property": "hint",
+        "title": "Så byter man era"
+      },
+      {
+        "property": "era",
+        "title": "Eran han börjar i",
+        "options": {
+          "now": "I dag",
+          "steam": "1880-talets ångålder",
+          "nouveau": "1900-talets moderna under",
+          "deco": "Det glada 1920-talet",
+          "wartime": "1940-talets hemmafrontsaffisch",
+          "tomorrow": "1960-talets morgondagens värld",
+          "rainbow": "1970-talets regnbåge",
+          "stripes": "1980-talets företagsstil",
+          "neon": "1980-talets cyberpunk",
+          "handheld": "Handhållen, fyra gröna nyanser",
+          "web": "1990-talets tidiga webb",
+          "polygon": "64-bitarspolygoner",
+          "flash": "2000-talets webbtecknat",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Dölj raden med eror"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knappetikett för skärmläsare"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etikett för raden med eror"
+      }
+    ]
+  }
+}

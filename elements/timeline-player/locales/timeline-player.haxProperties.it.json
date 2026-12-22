@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lettore di sequenze temporali",
+    "description": "Eventi nel tempo, in tre modi: fasce trascinabili con una panoramica, una diapositiva per evento o un semplice elenco. Gli eventi sono un elenco che scrivi tu, ciascuno con una data e un titolo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titolo",
+        "description": "Mostrato nell'intestazione della sequenza temporale."
+      },
+      {
+        "property": "view",
+        "title": "Vista",
+        "description": "Come si apre la sequenza temporale: fasce da trascinare, una diapositiva per evento o il semplice elenco.",
+        "options": {
+          "bands": "Fasce",
+          "slides": "Diapositive",
+          "list": "Elenco"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Eventi",
+        "description": "Un elenco con un elemento per evento. Inizia ogni elemento con una data in un elemento time, poi un titolo, poi testo o immagini a piacere."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Nascondi intestazione",
+        "description": "Omette la cornice e l'intestazione, per una sequenza temporale dentro un altro blocco."
+      }
+    ]
+  }
+}

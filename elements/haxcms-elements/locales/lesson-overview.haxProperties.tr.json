@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Derse genel bakış",
+    "description": "Dersin başında öne çıkanların özet bloğu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Hedefler",
+        "description": "Öğrenenlerin neler yapabileceği, her biri ayrı."
+      },
+      {
+        "property": "needs",
+        "title": "İhtiyacınız olanlar",
+        "description": "Hazır bulundurulacak malzeme, hesap veya kurulum, her biri ayrı."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Süre tahminini gizle",
+        "description": "Dersin ne kadar sürdüğünü ve neler içerdiğini gizle."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ders",
+        "description": "Tanıtılacak başka bir dersin sayfası; boşsa bu sayfanın dersi."
+      }
+    ]
+  }
+}

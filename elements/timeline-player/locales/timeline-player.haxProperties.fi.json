@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Aikajanan toistin",
+    "description": "Tapahtumat ajassa kolmella tavalla: vedettävät kaistat ja yleiskuva, yksi dia tapahtumaa kohti tai tavallinen luettelo. Tapahtumat ovat itse kirjoittamasi luettelo, jokaisella päivämäärä ja otsikko."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Otsikko",
+        "description": "Näkyy aikajanan otsikossa."
+      },
+      {
+        "property": "view",
+        "title": "Näkymä",
+        "description": "Miten aikajana avautuu: vedettävät kaistat, yksi dia tapahtumaa kohti tai tavallinen luettelo.",
+        "options": {
+          "bands": "Kaistat",
+          "slides": "Diat",
+          "list": "Luettelo"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Tapahtumat",
+        "description": "Luettelo, jossa on yksi kohta tapahtumaa kohti. Aloita jokainen kohta päivämäärällä time-elementissä, sitten otsikko ja sen jälkeen tekstiä tai kuva."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Piilota otsikko",
+        "description": "Jätä kehys ja otsikko pois, kun aikajana on toisen lohkon sisällä."
+      }
+    ]
+  }
+}

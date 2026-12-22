@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Situs jaringan HAX",
+    "description": "Saben situs ing jaringan HAX minangka kertu, nganggo ikon obah lan werna bilah jaringan"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Situs sing endi, miturut urutan (id dipisah spasi: web cloud try learn lab elements art psu); kosongna kanggo kabeh"
+      }
+    ]
+  }
+}

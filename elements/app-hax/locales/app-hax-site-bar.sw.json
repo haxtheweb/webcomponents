@@ -47,6 +47,7 @@
   "downloadPreparing": "Inaandaa {siteName} kwa kupakuliwa",
   "optionsFor": "Chaguo za {title}",
   "copySiteTitle": "Nakili {title}?",
+  "copySiteMessage": "Hutengeneza tovuti mpya yenye kurasa, faili na mipangilio ileile, iitwayo \"{title} (copy)\". Ya asili haibadiliki.",
   "copySiteConfirm": "Nakili tovuti",
   "archiveSiteTitle": "Hifadhi {title} kwenye kumbukumbu?",
   "archiveSiteMessage": "{title} inaondoka kwenye tovuti zako hai. Unaweza kuirejesha au kuipakua kutoka Kumbukumbu wakati wowote.",

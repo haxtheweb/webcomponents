@@ -152,6 +152,7 @@
   "importKindQuiz": "Санҷишҳо",
   "importKindLink": "Пайвандҳо",
   "importKindFiles": "Файлҳо",
+  "noKitsMatchSearch": "Ягон Kit ба «{term}» мувофиқ нест.",
   "clearSearch": "Тоза кардани ҷустуҷӯ",
   "showAllKits": "Нишон додани ҳамаи маҷмӯаҳо",
   "archivedSitesHeading": "Сомонаҳои бойгонӣ",

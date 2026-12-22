@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Oersjoch fan de les",
+    "description": "In gearfettend blok mei hichtepunten boppe-oan in les."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Leardoelen",
+        "description": "Wat learlingen dwaan kinne sille, ien per item."
+      },
+      {
+        "property": "needs",
+        "title": "Do hast nedich",
+        "description": "Materialen, akkounts of tariedings dy't klear wêze moatte, ien per item."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ferbergje de tiidskatting",
+        "description": "Ferbergje hoe lang't de les duorret en wat deryn sit."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Les",
+        "description": "De side fan in oare les om te beskriuwen; leech is de les fan dizze side."
+      }
+    ]
+  }
+}

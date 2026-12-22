@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Hozzájárulás kérése",
+    "description": "Megkérdezi a látogatót, mielőtt külső szolgáltatáshoz kapcsolódna. A HAXcms és a beágyazó elemek jelenítik meg, nem a szerzők helyezik el."
+  }
+}

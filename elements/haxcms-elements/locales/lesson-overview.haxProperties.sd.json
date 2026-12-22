@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "سبق جو جائزو",
+    "description": "سبق جي شروع ۾ نمايان ڳالهين جو خلاصو بلاڪ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "مقصد",
+        "description": "سکندڙ ڇا ڪري سگهندا، هر شيءِ ۾ هڪ."
+      },
+      {
+        "property": "needs",
+        "title": "توهان کي گهرجي",
+        "description": "تيار رکڻ جو مواد، اڪائونٽ يا سيٽ اپ، هر شيءِ ۾ هڪ."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "وقت جو اندازو لڪايو",
+        "description": "سبق ڪيترو وقت وٺي ٿو ۽ ان ۾ ڇا آهي، اهو لڪايو."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "سبق",
+        "description": "ٻئي سبق جو صفحو جنهن جي وضاحت ڪرڻي آهي؛ خالي جو مطلب هن صفحي جو سبق."
+      }
+    ]
+  }
+}

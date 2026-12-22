@@ -21,6 +21,8 @@
   "viewsDescription": "බ්ලොක් ලෙස පෙන්වන සුරකින ලද විමසුම්",
   "features": "විශේෂාංග",
   "featuresDescription": "හැකියාවන් සක්‍රිය හෝ අක්‍රිය කරන්න",
+  "plugins": "ප්ලගින",
+  "pluginsDescription": "මෙම අඩවිය සඳහා ප්ලගින ක්‍රියාත්මක හෝ අක්‍රිය කරන්න",
   "editor": "සංස්කාරකය",
   "editorDescription": "අත්දැකීම් මට්ටම සහ මෙවලම් තීරුව",
   "blocks": "බ්ලොක්",

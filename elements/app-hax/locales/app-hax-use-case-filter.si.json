@@ -152,6 +152,7 @@
   "importKindQuiz": "ප්‍රශ්නාවලි",
   "importKindLink": "සබැඳි",
   "importKindFiles": "ගොනු",
+  "noKitsMatchSearch": "\"{term}\" සමඟ ගැළපෙන Kit නැත.",
   "clearSearch": "සෙවුම හිස් කරන්න",
   "showAllKits": "සියලු Kits පෙන්වන්න",
   "archivedSitesHeading": "සංරක්ෂිත අඩවි",

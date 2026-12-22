@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Pass ta' kmand",
+    "description": "Kmand biex tħaddem, x'għandek tara meta jaħdem, u x'għandek tagħmel jekk ma jaħdimx."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titlu",
+        "description": "X'jagħmel dan il-pass, muri fl-intestatura tiegħu."
+      },
+      {
+        "property": "command",
+        "title": "Kmand",
+        "description": "Il-kmand li jrid jitħaddem. Test sempliċi; il-qtugħ tal-linji jinżamm."
+      },
+      {
+        "property": "output",
+        "title": "Għandek tara",
+        "description": "X'juri l-kmand meta jaħdem. Ħalli vojt biex taħbi din il-parti."
+      },
+      {
+        "slot": "",
+        "title": "Jekk ma jaqbilx",
+        "description": "X'għandu jiġi ppruvat meta r-riżultat ikun differenti."
+      }
+    ]
+  }
+}

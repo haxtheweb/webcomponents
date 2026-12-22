@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Yachachiypa aswan chaniyuqnin",
+    "description": "Yachachiy qhawariypi huklla aswan chaniyuq."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Unancha",
+        "description": "Yuyayta rikuchiq unancha."
+      },
+      {
+        "slot": "title",
+        "title": "Suti",
+        "description": "Hatun yuyay huk qhawaypi."
+      },
+      {
+        "slot": "",
+        "title": "Uchuy sutichay",
+        "description": "Yapa willakuy."
+      },
+      {
+        "property": "smart",
+        "title": "Yuyaysapa willakuy",
+        "description": "Sistemap kayninta llamk'achiy, imaymanata kikinmanta hunt'achinapaq.",
+        "options": {
+          "": "- mana ima -",
+          "audio": "Hayk'a uyarina",
+          "images": "Rikch'akuna",
+          "objectives": "Yachay taripanakuna",
+          "pages": "Hayk'a p'anqa",
+          "playlists": "Hayk'a takina sutisuyu",
+          "readTime": "Ñawinchay pacha yupasqa",
+          "selfChecks": "Rimanakuq ruraykuna",
+          "video": "Hayk'a video",
+          "videoLength": "Videop suni kaynin",
+          "dataTables": "Willata tawllakuna"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Rikchachiq llimpi",
+        "description": "Unanchapaq rikchachiq llimpi."
+      },
+      {
+        "property": "disabled",
+        "title": "Hark'asqa",
+        "description": "Kay aswan chaniyuqta wañuchiy."
+      }
+    ]
+  }
+}

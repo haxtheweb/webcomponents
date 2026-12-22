@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Yvyra'ãnga marandurenda",
+    "description": "Ohechauka peteĩ marandurenda yvyra'ãnga rehegua (KMZ térã KML Google Earth-gui): opaite tenda oĩva ipype tysýiramo, joajuha ñemboguejyrã reheve. Pe yvyra'ãnga oñomongetáva oúta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Yvyra'ãnga marandurenda",
+        "description": "Ehupi térã embojoaju peteĩ marandurenda .kmz térã .kml."
+      },
+      {
+        "property": "label",
+        "title": "Yvyra'ãnga réra",
+        "description": "Ojehechauka yvyra'ãnga akãramo ha omoñe'ẽ umi mba'erechaha moñe'ẽhára."
+      },
+      {
+        "slot": "",
+        "title": "Ñemombe'u",
+        "description": "Mba'épa ohechauka pe yvyra'ãnga."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Marandurenda reko",
+        "description": "Eheja Ijeheguietépe oñemoñe'ẽ hag̃ua marandurenda réragui.",
+        "options": {
+          "": "Automático",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

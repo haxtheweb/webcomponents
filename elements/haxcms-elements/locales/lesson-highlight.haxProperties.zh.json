@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "课程亮点",
+    "description": "课程概览中的一个亮点。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "图标",
+        "description": "代表该概念的图标。"
+      },
+      {
+        "slot": "title",
+        "title": "标题",
+        "description": "一目了然的主要概念。"
+      },
+      {
+        "slot": "",
+        "title": "副标题",
+        "description": "补充细节。"
+      },
+      {
+        "property": "smart",
+        "title": "智能数据",
+        "description": "使用系统上下文动态填写详情。",
+        "options": {
+          "": "- 无 -",
+          "audio": "音频数量",
+          "images": "图片",
+          "objectives": "学习目标",
+          "pages": "页面数量",
+          "playlists": "播放列表数量",
+          "readTime": "预计阅读时间",
+          "selfChecks": "互动活动",
+          "video": "视频数量",
+          "videoLength": "视频时长",
+          "dataTables": "数据表格"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "强调色",
+        "description": "图标的强调色。"
+      },
+      {
+        "property": "disabled",
+        "title": "已禁用",
+        "description": "停用此亮点。"
+      }
+    ]
+  }
+}

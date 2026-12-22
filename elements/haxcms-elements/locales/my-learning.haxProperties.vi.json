@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Việc học của tôi",
+    "description": "Bảng tổng hợp những gì khách truy cập đã làm trên trang, mục hoặc trang web này."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Phạm vi",
+        "description": "Bao gồm những trang nào, so với trang này",
+        "options": {
+          "page": "Trang này",
+          "parent": "Trang cha và các trang con của nó",
+          "branch": "Nhánh này (trang cha và mọi thứ bên dưới)",
+          "children": "Tất cả trang con của trang này",
+          "site": "Toàn bộ trang web"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Chế độ xem ban đầu",
+        "description": "Cách biểu đồ nhóm hoạt động lúc đầu",
+        "options": {
+          "concepts": "Khái niệm",
+          "tags": "Thẻ",
+          "sections": "Phần",
+          "activity": "Hoạt động",
+          "element": "Phần tử",
+          "map": "Bản đồ"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Mục tiêu",
+        "description": "Vòng mục tiêu trên radar, theo phần trăm (0 để ẩn)"
+      },
+      {
+        "property": "tiles",
+        "title": "Ô tóm tắt"
+      },
+      {
+        "property": "chart",
+        "title": "Biểu đồ"
+      },
+      {
+        "property": "pages",
+        "title": "Trang"
+      },
+      {
+        "property": "recent",
+        "title": "Hoạt động gần đây"
+      },
+      {
+        "property": "preferences",
+        "title": "Tùy chọn"
+      }
+    ]
+  }
+}

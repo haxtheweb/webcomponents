@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Buaicphointe ceachta",
+    "description": "Buaicphointe amháin laistigh d'fhorbhreathnú ceachta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Deilbhín",
+        "description": "Deilbhín a léiríonn an coincheap."
+      },
+      {
+        "slot": "title",
+        "title": "Teideal",
+        "description": "An príomhchoincheap ar an bpointe boise."
+      },
+      {
+        "slot": "",
+        "title": "Fotheideal",
+        "description": "Mionsonra breise."
+      },
+      {
+        "property": "smart",
+        "title": "Sonraí cliste",
+        "description": "Úsáid comhthéacs an chórais chun sonraí a shocrú go dinimiciúil.",
+        "options": {
+          "": "- dada -",
+          "audio": "Líon fuaimeanna",
+          "images": "Íomhánna",
+          "objectives": "Cuspóirí foghlama",
+          "pages": "Líon leathanach",
+          "playlists": "Líon seinnliostaí",
+          "readTime": "Meastachán ar am léitheoireachta",
+          "selfChecks": "Gníomhaíochtaí idirghníomhacha",
+          "video": "Líon físeán",
+          "videoLength": "Fad an fhíseáin",
+          "dataTables": "Táblaí sonraí"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Dath aibhsithe",
+        "description": "Dath aibhsithe don deilbhín."
+      },
+      {
+        "property": "disabled",
+        "title": "Díchumasaithe",
+        "description": "Díchumasaigh an buaicphointe seo."
+      }
+    ]
+  }
+}

@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} endirməyə hazırlanır",
   "optionsFor": "{title} üçün seçimlər",
   "copySiteTitle": "{title} kopyalansın?",
+  "copySiteMessage": "Eyni səhifələr, fayllar və parametrlərlə \"{title} (copy)\" adlı yeni sayt yaradır. Orijinal dəyişmir.",
   "copySiteConfirm": "Saytı kopyala",
   "archiveSiteTitle": "{title} arxivlənsin?",
   "archiveSiteMessage": "{title} aktiv saytlarınızdan çıxır. Onu istənilən vaxt Arxivlənmişlər bölməsindən bərpa edə və ya endirə bilərsiniz.",

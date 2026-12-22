@@ -152,6 +152,7 @@
   "importKindQuiz": "Tietovisat",
   "importKindLink": "Linkit",
   "importKindFiles": "Tiedostot",
+  "noKitsMatchSearch": "Yksikään Kit ei vastaa hakua ”{term}”.",
   "clearSearch": "Tyhjennä haku",
   "showAllKits": "Näytä kaikki Kitit",
   "archivedSitesHeading": "Arkistoidut sivustot",

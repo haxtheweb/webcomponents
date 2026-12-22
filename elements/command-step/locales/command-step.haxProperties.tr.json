@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Komut adımı",
+    "description": "Çalıştırılacak bir komut, çalıştığında ne görmeniz gerektiği ve çalışmazsa ne yapacağınız."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Başlık",
+        "description": "Bu adımın ne yaptığı; başlığında gösterilir."
+      },
+      {
+        "property": "command",
+        "title": "Komut",
+        "description": "Çalıştırılacak komut. Düz metin; satır sonları korunur."
+      },
+      {
+        "property": "output",
+        "title": "Görmeniz gereken",
+        "description": "Komut çalıştığında ne yazdırdığı. Bu bölümü gizlemek için boş bırakın."
+      },
+      {
+        "slot": "",
+        "title": "Eşleşmiyorsa",
+        "description": "Çıktı farklı olduğunda ne denenebileceği."
+      }
+    ]
+  }
+}

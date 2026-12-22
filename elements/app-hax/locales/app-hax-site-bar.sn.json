@@ -47,6 +47,7 @@
   "downloadPreparing": "Kugadzirira {siteName} kuti idhaunirodhwe",
   "optionsFor": "Sarudzo dze{title}",
   "copySiteTitle": "Kopa {title}?",
+  "copySiteMessage": "Inogadzira saiti itsva ine mapeji, mafaira nezvigadziriso zvakafanana, inonzi \"{title} (copy)\". Yepakutanga haichinji.",
   "copySiteConfirm": "Kopa saiti",
   "archiveSiteTitle": "Chengeta {title} muArchive?",
   "archiveSiteMessage": "{title} inobuda mumasaiti ako anoshanda. Unogona kuidzosa kana kuidhaunirodha kubva muZvakachengetwa chero nguva.",

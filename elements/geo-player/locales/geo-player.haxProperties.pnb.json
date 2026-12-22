@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "نقشے دی فائل",
+    "description": "نقشے دے ڈیٹا دی فائل (Google Earth توں KMZ یا KML) وکھاؤندا اے: ایہدی ہر تھاں لسٹ وچ، ڈاؤن لوڈ لنک نال۔ انٹرایکٹو نقشہ چھیتی آ رہیا اے۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "نقشے دی فائل",
+        "description": ".kmz یا .kml فائل اپ لوڈ کرو یا ایہدا لنک دیو۔"
+      },
+      {
+        "property": "label",
+        "title": "نقشے دا ناں",
+        "description": "نقشے دی سرخی وجوں وکھایا جاندا اے تے سکرین ریڈر پڑھدے نیں۔"
+      },
+      {
+        "slot": "",
+        "title": "تفصیل",
+        "description": "نقشہ کیہ وکھاؤندا اے۔"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "فائل فارمیٹ",
+        "description": "فائل دے ناں توں پچھانن لئی آٹومیٹک رہن دیو۔",
+        "options": {
+          "": "آٹومیٹک",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

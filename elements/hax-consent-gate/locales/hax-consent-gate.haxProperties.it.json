@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Richiesta di consenso",
+    "description": "Chiede il permesso al visitatore prima di contattare un servizio di terze parti. Mostrata da HAXcms e dagli elementi incorporati, non inserita dagli autori."
+  }
+}

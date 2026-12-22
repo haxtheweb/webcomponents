@@ -21,6 +21,8 @@
   "viewsDescription": "ブロックとして表示される保存済みクエリ",
   "features": "機能",
   "featuresDescription": "機能のオン/オフを切り替えます",
+  "plugins": "プラグイン",
+  "pluginsDescription": "このサイトのプラグインを有効または無効にします",
   "editor": "エディター",
   "editorDescription": "経験レベルとツールバー",
   "blocks": "ブロック",

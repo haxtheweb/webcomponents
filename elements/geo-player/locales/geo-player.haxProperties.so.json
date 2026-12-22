@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Faylka khariidadda",
+    "description": "Wuxuu muujiyaa fayl xogta khariidadda (KMZ ama KML oo ka yimid Google Earth): meel kasta oo ku jirta liis ahaan, oo leh xiriiriye soo dejin. Khariidadda falgalka leh way soo socotaa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Faylka khariidadda",
+        "description": "Soo geli ama ku xidh fayl .kmz ama .kml."
+      },
+      {
+        "property": "label",
+        "title": "Magaca khariidadda",
+        "description": "Waxaa loo muujiyaa cinwaanka khariidadda, akhristayaasha shaashadduna way akhriyaan."
+      },
+      {
+        "slot": "",
+        "title": "Sharaxaad",
+        "description": "Waxa ay khariidaddu muujiso."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Qaabka faylka",
+        "description": "Ku dhaaf Toos ah si looga akhriyo magaca faylka.",
+        "options": {
+          "": "Otomaatig",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

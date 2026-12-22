@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Yachachiy tukuy",
+    "description": "Yachachiyta wichqan: ima yachasqa, aswan chaniyuq yuyaykuna, qhawariy, maymantaq qatiqpi rina."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Hatun yuyaykuna",
+        "description": "Imatam yuyana, sapankama."
+      },
+      {
+        "slot": "",
+        "title": "Qhawariy",
+        "description": "Yuyaymananapaq ima, aswantaqa kikinmanta tapukuy."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Qatiq thatkip qillqan",
+        "description": "Ch'usaq kaptin, qatiq yachachiypa sutinta llamk'achin."
+      },
+      {
+        "property": "nextLink",
+        "title": "Qatiq thatkip t'inkin",
+        "description": "Ch'usaq kaptin, qatiq yachachiyman rin."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Yachachiy",
+        "description": "Huk yachachiypa p'anqan tukuchinapaq; ch'usaqqa kay p'anqap yachachiyninmi."
+      }
+    ]
+  }
+}

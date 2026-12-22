@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "ብልህ ስብስብ",
+    "description": "ከድረ-ገጹ ማኒፌስት ውሂብ የተሠራ ስብስብ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "ወላጅ",
+        "description": "ውጤቶችን ይህ ወላጅ ገጽ ባላቸው ንጥሎች ይወስኑ።"
+      },
+      {
+        "property": "tags",
+        "title": "መለያዎች",
+        "description": "በመለያዎች ያጣሩ (በነጠላ ሰረዝ የተለዩ)።"
+      },
+      {
+        "property": "pageType",
+        "title": "የገጽ ዓይነት",
+        "description": "በገጽ ዓይነት ያጣሩ።"
+      },
+      {
+        "property": "published",
+        "title": "የህትመት ሁኔታ",
+        "description": "በሕትመት ሁኔታ ያጣሩ።"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "በምናሌዎች የተደበቀ ሁኔታ",
+        "description": "በምናሌዎች በተደበቀ ሁኔታ ያጣሩ።"
+      },
+      {
+        "property": "relatedItems",
+        "title": "ተዛማጅ ንጥሎች",
+        "description": "በተዛማጅ ንጥሎች ያጣሩ።"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ደርድር በ",
+        "options": {
+          "title": "ርዕስ",
+          "metadata.updated": "የተዘመነበት ቀን",
+          "metadata.created": "የተፈጠረበት ቀን",
+          "order": "ቅደም ተከተል"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "ገደብ",
+        "description": "የውጤቶችን ብዛት ይወስኑ።"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "ብልህ ስብስቡን ለይ",
+        "description": "በቀጥታ ለማርትዕ ወደ የስብስብ ዝርዝር ይቀይሩ፤ ንጥሎች ከምንጭ ገጾች በራስ-ሰር መዘመን ያቆማሉ።"
+      }
+    ]
+  }
+}

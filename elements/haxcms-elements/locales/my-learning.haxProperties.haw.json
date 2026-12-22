@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Kaʻu aʻo ʻana",
+    "description": "Papa hōʻike o ka mea a ka malihini i hana ai ma kēia ʻaoʻao, māhele a kahua paha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Laulā",
+        "description": "ʻO nā ʻaoʻao hea i komo, e pili ana i kēia ʻaoʻao",
+        "options": {
+          "page": "Kēia ʻaoʻao",
+          "parent": "ʻAoʻao makua a me kāna mau keiki",
+          "branch": "Kēia lālā (ka makua a me nā mea a pau ma lalo)",
+          "children": "Nā keiki a pau ma lalo o kēia ʻaoʻao",
+          "site": "Ke kahua holoʻokoʻa"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Nānaina hoʻomaka",
+        "description": "Pehea e hōʻuluʻulu mua ai ka pakuhi i ka hana",
+        "options": {
+          "concepts": "Nā manaʻo",
+          "tags": "Nā Lepili",
+          "sections": "Nā māhele",
+          "activity": "Hana",
+          "element": "Kumumea",
+          "map": "Palapala ʻāina"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Pahuhopu",
+        "description": "Apo pahuhopu ma ka radar, ma ka pākēneka (hūnā ʻo 0)"
+      },
+      {
+        "property": "tiles",
+        "title": "Nā pahu hōʻuluʻulu"
+      },
+      {
+        "property": "chart",
+        "title": "Pakuhi"
+      },
+      {
+        "property": "pages",
+        "title": "Nā ʻaoʻao"
+      },
+      {
+        "property": "recent",
+        "title": "Hana hou loa"
+      },
+      {
+        "property": "preferences",
+        "title": "Nā makemake"
+      }
+    ]
+  }
+}

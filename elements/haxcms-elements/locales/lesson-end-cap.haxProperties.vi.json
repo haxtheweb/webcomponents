@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Kết thúc bài học",
+    "description": "Khép lại bài học: nội dung đã học, điểm chính, phần kiểm tra và nơi đi tiếp."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Điểm chính",
+        "description": "Những điều cần ghi nhớ, mỗi mục một điều."
+      },
+      {
+        "slot": "",
+        "title": "Kiểm tra",
+        "description": "Điều gì đó để suy ngẫm, thường là một câu hỏi tự phản tư."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Văn bản bước tiếp theo",
+        "description": "Để trống sẽ dùng tiêu đề bài học tiếp theo."
+      },
+      {
+        "property": "nextLink",
+        "title": "Liên kết bước tiếp theo",
+        "description": "Để trống sẽ đến bài học tiếp theo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Bài học",
+        "description": "Trang của một bài học khác cần kết thúc; để trống là bài học của trang này."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Бу биткә сылтама ясау",
+    "description": "Бу бит яки бөтен сайт өчен, сайт мәгълүматыннан төзелгән, күчереп алып була торган APA, MLA, Chicago яки BibTeX сылтамасы"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Нәрсәгә сылтама ясарга",
+        "description": "Хәзерге биткә яки бөтен сайтка сылтама ясау",
+        "options": {
+          "page": "Бу бит",
+          "site": "Бөтен сайт"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Килешү буенча стиль",
+        "description": "Беренче күрсәтелә торган стиль; килүчеләр стильне алыштыра ала",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

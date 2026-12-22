@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Pamokos apžvalga",
+    "description": "Apibendrinantis akcentų blokas pamokos pradžioje."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Tikslai",
+        "description": "Ką besimokantieji gebės, po vieną punkte."
+      },
+      {
+        "property": "needs",
+        "title": "Jums reikės",
+        "description": "Medžiaga, paskyros ar pasiruošimas, kurių reikės, po vieną punkte."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Slėpti laiko įvertį",
+        "description": "Slėpti, kiek trunka pamoka ir kas joje yra."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Pamoka",
+        "description": "Kitos pamokos, kurią reikia aprašyti, puslapis; tuščia reiškia šio puslapio pamoką."
+      }
+    ]
+  }
+}

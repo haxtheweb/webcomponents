@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "未来ゴーグル",
+    "description": "光るゴーグルをつけて浮かぶ Future Traveler。クリックすると別の時代へ旅立ちます"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "彼の下の行"
+      },
+      {
+        "property": "hint",
+        "title": "時代の変え方"
+      },
+      {
+        "property": "era",
+        "title": "彼が最初にいる時代",
+        "options": {
+          "now": "今日",
+          "steam": "1880 年代 蒸気の時代",
+          "nouveau": "1900 年代 近代の驚異",
+          "deco": "1920 年代 狂騒の 20 年代",
+          "wartime": "1940 年代 銃後のポスター",
+          "tomorrow": "1960 年代 明日の世界",
+          "rainbow": "1970 年代 虹",
+          "stripes": "1980 年代 企業風",
+          "neon": "1980 年代 サイバーパンク",
+          "handheld": "携帯ゲーム機、4 色の緑",
+          "web": "1990 年代 初期のウェブ",
+          "polygon": "64 ビットのポリゴン",
+          "flash": "2000 年代 ウェブアニメ",
+          "terminal": "ターミナル"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "時代の列を隠す"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "スクリーンリーダー用のボタンラベル"
+      },
+      {
+        "property": "erasLabel",
+        "title": "時代の列のラベル"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Puntu forte di a lezzione",
+    "description": "Un solu puntu forte in una vista di lezzione."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Icona",
+        "description": "Icona chì riprisenta u cuncettu."
+      },
+      {
+        "slot": "title",
+        "title": "Titulu",
+        "description": "Cuncettu principale in un colpu d'ochju."
+      },
+      {
+        "slot": "",
+        "title": "Sottutitulu",
+        "description": "Detagliu addiziunale."
+      },
+      {
+        "property": "smart",
+        "title": "Dati intelligenti",
+        "description": "Aduprate u cuntestu di u sistema per definisce i ditaglii dinamicamente.",
+        "options": {
+          "": "- nisunu -",
+          "audio": "Numeru d'audio",
+          "images": "Maghjine",
+          "objectives": "Scopi d'amparera",
+          "pages": "Numeru di pagine",
+          "playlists": "Numeru di liste di lettura",
+          "readTime": "Tempu di lettura stimatu",
+          "selfChecks": "Attività interattive",
+          "video": "Numeru di video",
+          "videoLength": "Durata di i video",
+          "dataTables": "Tavule di dati"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Culore d'accentu",
+        "description": "Culore d'accentu di l'icona."
+      },
+      {
+        "property": "disabled",
+        "title": "Disattivatu",
+        "description": "Disattivà stu puntu forte."
+      }
+    ]
+  }
+}

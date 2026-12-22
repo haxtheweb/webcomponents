@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Hōʻike pōkole o ka haʻawina",
+    "description": "He poloka hōʻuluʻulu o nā kiko nui ma ka hoʻomaka o ka haʻawina."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Nā pahuhopu",
+        "description": "Ka mea e hiki ai i nā haumāna ke hana, hoʻokahi i kēlā me kēia."
+      },
+      {
+        "property": "needs",
+        "title": "Pono ʻoe i",
+        "description": "Nā lako, nā moʻokāki a me ka hoʻomākaukau e pono ai, hoʻokahi i kēlā me kēia."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Hūnā i ka manawa i koho ʻia",
+        "description": "Hūnā i ka lōʻihi o ka haʻawina a me nā mea i loko."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Haʻawina",
+        "description": "Ka ʻaoʻao o kekahi haʻawina ʻē aʻe e wehewehe ai; ʻo ka hakahaka ka haʻawina o kēia ʻaoʻao."
+      }
+    ]
+  }
+}

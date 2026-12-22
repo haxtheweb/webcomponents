@@ -21,6 +21,8 @@
   "viewsDescription": "Consultas gardadas amosadas como bloques",
   "features": "Funcións",
   "featuresDescription": "Activa ou desactiva funcionalidades",
+  "plugins": "Complementos",
+  "pluginsDescription": "Activa ou desactiva complementos para este sitio",
   "editor": "Editor",
   "editorDescription": "Nivel de experiencia e barra de ferramentas",
   "blocks": "Bloques",

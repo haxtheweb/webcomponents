@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "स्मार्ट सङ्ग्रह",
+    "description": "साइटको म्यानिफेस्ट डेटाबाट बनेको सङ्ग्रह।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "मूल पृष्ठ",
+        "description": "नतिजालाई यो मूल पृष्ठ भएका वस्तुमा सीमित गर्नुहोस्।"
+      },
+      {
+        "property": "tags",
+        "title": "ट्यागहरू",
+        "description": "ट्यागअनुसार छान्नुहोस् (अल्पविरामले छुट्याइएको)।"
+      },
+      {
+        "property": "pageType",
+        "title": "पेज प्रकार",
+        "description": "पृष्ठ प्रकारअनुसार छान्नुहोस्।"
+      },
+      {
+        "property": "published",
+        "title": "प्रकाशन स्थिति",
+        "description": "प्रकाशन स्थितिअनुसार छान्नुहोस्।"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "मेनुमा लुकाइएको स्थिति",
+        "description": "मेनुमा लुकाइएको स्थितिअनुसार छान्नुहोस्।"
+      },
+      {
+        "property": "relatedItems",
+        "title": "सम्बन्धित वस्तु",
+        "description": "सम्बन्धित वस्तुअनुसार छान्नुहोस्।"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "यसअनुसार मिलाउनुहोस्",
+        "options": {
+          "title": "शीर्षक",
+          "metadata.updated": "अद्यावधिक मिति",
+          "metadata.created": "सिर्जना मिति",
+          "order": "क्रम"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "सीमा",
+        "description": "नतिजाको सङ्ख्या सीमित गर्नुहोस्।"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "स्मार्ट सङ्ग्रह छुट्याउनुहोस्",
+        "description": "सिधै सम्पादन गर्न सङ्ग्रह सूचीमा बदल्नुहोस्; वस्तुहरू स्रोत पृष्ठबाट स्वतः अद्यावधिक हुन छोड्छन्।"
+      }
+    ]
+  }
+}

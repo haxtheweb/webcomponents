@@ -21,6 +21,8 @@
   "viewsDescription": "Ymholiadau wedi'u cadw a ddangosir fel blociau",
   "features": "Nodweddion",
   "featuresDescription": "Troi galluoedd ymlaen neu i ffwrdd",
+  "plugins": "Ategion",
+  "pluginsDescription": "Troi ategion ymlaen neu i ffwrdd ar gyfer y safle hwn",
   "editor": "Golygydd",
   "editorDescription": "Lefel profiad a bar offer",
   "blocks": "Blociau",

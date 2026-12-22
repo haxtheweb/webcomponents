@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Luajtës kronologjie",
+    "description": "Ngjarje në kohë, në tri mënyra: breza që tërhiqen me një pamje të përgjithshme, një diapozitiv për ngjarje ose një listë e thjeshtë. Ngjarjet janë një listë që e shkruani ju, secila me datë dhe titull."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titulli",
+        "description": "Shfaqet në kokën e kronologjisë."
+      },
+      {
+        "property": "view",
+        "title": "Pamja",
+        "description": "Si hapet kronologjia: breza që i tërhiqni, një diapozitiv për ngjarje ose lista e thjeshtë.",
+        "options": {
+          "bands": "Shiritat",
+          "slides": "Sllajde",
+          "list": "Listë"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Ngjarjet",
+        "description": "Një listë me një element për ngjarje. Nisni çdo element me një datë në një element time, pastaj një titull, pastaj çfarëdo teksti ose figure."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Fshih kokën",
+        "description": "Hiq kornizën dhe kokën, për një kronologji brenda një blloku tjetër."
+      }
+    ]
+  }
+}

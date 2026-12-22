@@ -35,6 +35,8 @@
   "requiredHelp": "HAX 要用搿个插件；关勿脱个。",
   "locked": "一直开牢",
   "lockedHelp": "搿个部署一直开牢搿个插件。",
+  "onEverywhere": "对所有站点开启",
+  "onEverywhereHelp": "搿个 HAXcms 对所有站点侪开启仔伊，所以只有系统管理员好关脱。",
   "blocked": "拦牢了",
   "blockedHelp": "搿个部署勿允许搿个插件。",
   "missing": "要 {list}，但是呒没装",

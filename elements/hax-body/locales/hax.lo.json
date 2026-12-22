@@ -425,6 +425,9 @@
   "layout3-1": "2: ກວ້າງກວ່າ & ແຄບກວ່າ",
   "linkAddress": "ທີ່ຢູ່ລິ້ງ",
   "linkPlaceholder": "ວາງ ຫຼື ພິມລິ້ງ",
+  "linkNewWindow": "ເປີດໃນໜ້າຕ່າງໃໝ່",
+  "linkOpensNewWindow": "ເປີດໃນໜ້າຕ່າງໃໝ່",
+  "linkOptions": "ຕົວເລືອກລິ້ງ",
   "listsOnly": "ລາຍການເທົ່ານັ້ນ",
   "moreFormats": "ຮູບແບບເພີ່ມເຕີມ",
   "moreTools": "ເຄື່ອງມືເພີ່ມເຕີມ",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ບໍ່ມີແມ່ແບບທີ່ກົງກັບຕົວກັ່ນຕອງນັ້ນ.",
   "includeTemplateFiles": "ລວມເອົາໄຟລ໌ທີ່ມັນໃຊ້",
   "includeTemplateFilesDescription": "ສຳເນົາຮູບພາບ ແລະ ເອກະສານທີ່ມັນລິ້ງໄປ, ເພື່ອໃຫ້ມັນໃຊ້ໄດ້ໃນເວັບໄຊອື່ນນຳ.",
+  "templateSavedIn": "ບັນທຶກແມ່ແບບ \"{title}\" ແລ້ວ ({where})",
+  "templateSavedInWithOneFile": "ບັນທຶກແມ່ແບບ \"{title}\" ພ້ອມ 1 ໄຟລ໌ແລ້ວ ({where})",
+  "templateSavedInWithFiles": "ບັນທຶກແມ່ແບບ \"{title}\" ພ້ອມ {count} ໄຟລ໌ແລ້ວ ({where})",
+  "templateSavedInWithoutFiles": "ບັນທຶກແມ່ແບບ \"{title}\" ແລ້ວ ({where}), ແຕ່ບໍ່ໄດ້ບັນທຶກໄຟລ໌ຂອງມັນ: {message}",
   "uploadTooLarge": "ໄຟລ໌ມີຂະໜາດ {size} MB, ແລະ ເວັບໄຊນີ້ຮັບໄຟລ໌ໄດ້ສູງສຸດ {max} MB"
 }

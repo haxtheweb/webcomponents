@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} gëtt fir den Erofluede preparéiert",
   "optionsFor": "Optiounen fir {title}",
   "copySiteTitle": "{title} kopéieren?",
+  "copySiteMessage": "Mécht eng nei Websäit mat deene selwechte Säiten, Fichieren an Astellungen, mam Numm „{title} (copy)“. D'Original gëtt net geännert.",
   "copySiteConfirm": "Site kopéieren",
   "archiveSiteTitle": "{title} archivéieren?",
   "archiveSiteMessage": "{title} verléisst Är aktiv Siten. Dir kënnt en zu all Moment aus Archivéiert erëmhierstellen oder eroflueden.",

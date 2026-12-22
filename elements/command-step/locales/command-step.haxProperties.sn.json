@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Danho remurairo",
+    "description": "Murairo wekumhanyisa, zvaunofanira kuona kana uchishanda, nezvekuita kana usingashandi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Musoro",
+        "description": "Zvinoitwa nedanho iri, zvinoratidzwa mumusoro waro."
+      },
+      {
+        "property": "command",
+        "title": "Murairo",
+        "description": "Murairo wekumhanyisa. Mavara akajeka; kupatsanurwa kwemitsara kunochengetwa."
+      },
+      {
+        "property": "output",
+        "title": "Unofanira kuona",
+        "description": "Zvinoratidzwa nemurairo kana uchishanda. Siya pasina chinhu kuti uvanze chikamu ichi."
+      },
+      {
+        "slot": "",
+        "title": "Kana zvisingaenderani",
+        "description": "Zvekuedza kana mhedzisiro yakasiyana."
+      }
+    ]
+  }
+}

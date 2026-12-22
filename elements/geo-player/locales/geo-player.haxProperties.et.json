@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kaardifail",
+    "description": "Näitab kaardiandmete faili (KMZ või KML Google Earthist): kõik selle kohad loendina koos allalaadimislingiga. Interaktiivne kaart on tulekul."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kaardifail",
+        "description": "Laadi üles .kmz- või .kml-fail või lisa selle link."
+      },
+      {
+        "property": "label",
+        "title": "Kaardi nimi",
+        "description": "Kuvatakse kaardi pealkirjana ja loetakse ette ekraanilugejaga."
+      },
+      {
+        "slot": "",
+        "title": "Kirjeldus",
+        "description": "Mida kaart näitab."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Failivorming",
+        "description": "Jäta valik Automaatne, et see failinimest tuvastada.",
+        "options": {
+          "": "Automaatne",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

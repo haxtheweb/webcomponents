@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Lesoverzicht",
+    "description": "Een samenvattend blok met hoogtepunten bovenaan een les."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Doelen",
+        "description": "Wat leerlingen zullen kunnen, één per item."
+      },
+      {
+        "property": "needs",
+        "title": "Je hebt nodig",
+        "description": "Materialen, accounts of voorbereidingen die klaar moeten zijn, één per item."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Verberg de tijdschatting",
+        "description": "Verberg hoe lang de les duurt en wat erin zit."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Les",
+        "description": "De pagina van een andere les om te beschrijven; leeg is de les van deze pagina."
+      }
+    ]
+  }
+}

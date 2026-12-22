@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "A lecke áttekintése",
+    "description": "Összefoglaló blokk kiemelésekkel a lecke elején."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Célok",
+        "description": "Mire lesznek képesek a tanulók, tételenként egyet."
+      },
+      {
+        "property": "needs",
+        "title": "Amire szükséged lesz",
+        "description": "Szükséges anyagok, fiókok vagy előkészületek, tételenként egyet."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Az időbecslés elrejtése",
+        "description": "Elrejti, mennyi ideig tart a lecke, és mit tartalmaz."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lecke",
+        "description": "Egy másik bemutatandó lecke oldala; üresen ennek az oldalnak a leckéje."
+      }
+    ]
+  }
+}

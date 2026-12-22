@@ -2,10 +2,11 @@
   "barChart": "Dados · Gráfico de barras",
   "lineChart": "Dados · Gráfico de linhas",
   "pieChart": "Dados · Gráfico de pizza",
-  "showDataTable": "Mostrar tabela de dados",
-  "downloadData": "Baixar dados (.csv)",
-  "series": "Série {n}",
   "barChartLabel": "gráfico de barras",
   "lineChartLabel": "gráfico de linhas",
-  "pieChartLabel": "gráfico de pizza"
+  "pieChartLabel": "gráfico de pizza",
+  "showDataTable": "Mostrar tabela de dados",
+  "dataTable": "Tabela de dados",
+  "downloadData": "Baixar dados (.csv)",
+  "series": "Série {n}"
 }

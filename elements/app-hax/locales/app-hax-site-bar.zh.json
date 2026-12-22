@@ -47,6 +47,7 @@
   "downloadPreparing": "正在准备下载 {siteName}",
   "optionsFor": "{title} 的选项",
   "copySiteTitle": "复制 {title}？",
+  "copySiteMessage": "用相同的页面、文件和设置新建一个名为“{title} (copy)”的站点。原站点不变。",
   "copySiteConfirm": "复制站点",
   "archiveSiteTitle": "归档 {title}？",
   "archiveSiteMessage": "{title} 将移出你的活动站点。你可以随时从“已归档”中恢复或下载它。",

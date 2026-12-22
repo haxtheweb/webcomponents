@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Lektions-Highlight",
+    "description": "Ein einzelnes Highlight in einer Lektionsübersicht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Symbol",
+        "description": "Symbol, das das Konzept darstellt."
+      },
+      {
+        "slot": "title",
+        "title": "Titel",
+        "description": "Hauptkonzept auf einen Blick."
+      },
+      {
+        "slot": "",
+        "title": "Untertitel",
+        "description": "Zusätzliche Details."
+      },
+      {
+        "property": "smart",
+        "title": "Intelligente Daten",
+        "description": "Details dynamisch aus dem Systemkontext setzen.",
+        "options": {
+          "": "- keine -",
+          "audio": "Anzahl Audios",
+          "images": "Bilder",
+          "objectives": "Lernziele",
+          "pages": "Anzahl Seiten",
+          "playlists": "Anzahl Playlists",
+          "readTime": "Geschätzte Lesezeit",
+          "selfChecks": "Interaktive Aktivitäten",
+          "video": "Anzahl Videos",
+          "videoLength": "Videolänge",
+          "dataTables": "Datentabellen"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Akzentfarbe",
+        "description": "Akzentfarbe für das Symbol."
+      },
+      {
+        "property": "disabled",
+        "title": "Deaktiviert",
+        "description": "Dieses Highlight deaktivieren."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "បណ្តុំឆ្លាតវៃ",
+    "description": "បណ្តុំដែលបង្កើតពីទិន្នន័យបញ្ជីរបស់គេហទំព័រ។"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "មេ",
+        "description": "កំណត់លទ្ធផលត្រឹមធាតុដែលមានទំព័រមេនេះ។"
+      },
+      {
+        "property": "tags",
+        "title": "ស្លាក",
+        "description": "ត្រងតាមស្លាក (បំបែកដោយក្បៀស)។"
+      },
+      {
+        "property": "pageType",
+        "title": "ប្រភេទទំព័រ",
+        "description": "ត្រងតាមប្រភេទទំព័រ។"
+      },
+      {
+        "property": "published",
+        "title": "ស្ថានភាពបោះពុម្ព",
+        "description": "ត្រងតាមស្ថានភាពបោះពុម្ព។"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "ស្ថានភាពលាក់ក្នុងម៉ឺនុយ",
+        "description": "ត្រងតាមស្ថានភាពលាក់ក្នុងម៉ឺនុយ។"
+      },
+      {
+        "property": "relatedItems",
+        "title": "ធាតុពាក់ព័ន្ធ",
+        "description": "ត្រងតាមធាតុពាក់ព័ន្ធ។"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "តម្រៀបតាម",
+        "options": {
+          "title": "ចំណងជើង",
+          "metadata.updated": "កាលបរិច្ឆេទធ្វើបច្ចុប្បន្នភាព",
+          "metadata.created": "កាលបរិច្ឆេទបង្កើត",
+          "order": "លំដាប់"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "ដែនកំណត់",
+        "description": "កំណត់ចំនួនលទ្ធផល។"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "បំបែកបណ្តុំឆ្លាតវៃ",
+        "description": "បម្លែងទៅជាបញ្ជីបណ្តុំសម្រាប់កែសម្រួលផ្ទាល់; ធាតុនឹងឈប់ធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិពីទំព័រប្រភព។"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "د لوست عمومي کتنه",
+    "description": "د لوست په پیل کې د مهمو ټکو لنډیز بلاک."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "موخې",
+        "description": "زده کوونکي به څه وکړای شي، په هر توکي کې یو."
+      },
+      {
+        "property": "needs",
+        "title": "تاسو به اړتیا ولرئ",
+        "description": "هغه مواد، حسابونه یا چمتووالی چې باید تیار وي، په هر توکي کې یو."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "د وخت اټکل پټ کړئ",
+        "description": "دا پټ کړئ چې لوست څومره وخت نیسي او څه لري."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "لوست",
+        "description": "د بل لوست پاڼه چې تشریح شي؛ تش د دې پاڼې لوست دی."
+      }
+    ]
+  }
+}

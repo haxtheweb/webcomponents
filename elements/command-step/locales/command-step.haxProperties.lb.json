@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kommando-Schrëtt",
+    "description": "E Kommando fir auszeféieren, wat Dir gesinn sollt, wann et geet, a wat Dir maache kënnt, wann net."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Wat dëse Schrëtt mécht, am Header gewisen."
+      },
+      {
+        "property": "command",
+        "title": "Kommando",
+        "description": "De Kommando fir auszeféieren. Einfachen Text; Zeilenëmbréch bleiwen erhalen."
+      },
+      {
+        "property": "output",
+        "title": "Dir sollt gesinn",
+        "description": "Wat de Kommando ausgëtt, wann et geet. Eidel loossen, fir dësen Deel ze verstoppen."
+      },
+      {
+        "slot": "",
+        "title": "Wann et net passt",
+        "description": "Wat ee probéiere kann, wann d'Resultat anescht ass."
+      }
+    ]
+  }
+}

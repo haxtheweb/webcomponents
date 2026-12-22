@@ -152,6 +152,7 @@
   "importKindQuiz": "ڪوئز",
   "importKindLink": "لنڪس",
   "importKindFiles": "فائلون",
+  "noKitsMatchSearch": "\"{term}\" سان ڪا Kit نٿي ملي.",
   "clearSearch": "ڳولا صاف ڪريو",
   "showAllKits": "سڀ ڪٽون ڏيکاريو",
   "archivedSitesHeading": "آرڪائيو ٿيل سائيٽون",

@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Aztarna-erreproduzigailua",
+    "description": "HAXcms motorraren aztarna bat erreproduzitzen du: abiarazitako hook-ak eta exekutatu dituzten pluginak, biltegiratze-esparru bakoitza, gunearen blokeoa eta erantzuna. Bi aztarna gertaeraz gertaera alderatzen ditu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Aztarna-fitxategia",
+        "description": "Erregistro-pluginaren Traces ikuspegiko NDJSON esportazio bat, edo aztarna bakar bat JSON gisa"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakzioa",
+        "description": "Lehenik erakutsi beharreko aztarnaren ida; hutsik badago, fitxategiko lehen transakzioa"
+      },
+      {
+        "property": "compareId",
+        "title": "Alderatu honekin",
+        "description": "Alderatu ikuspegian alderatzeko aztarnaren ida"
+      },
+      {
+        "property": "view",
+        "title": "Ikuspegia",
+        "description": "Hutsik, denbora-lerroa erakusten du, edo zerrenda mugimendu gutxiago nahi duten irakurleentzat",
+        "options": {
+          "": "Denbora-lerroa (zerrenda mugimendu murriztuarekin)",
+          "timeline": "Denbora-lerroa",
+          "list": "Zerrenda",
+          "compare": "Konparatu"
+        }
+      }
+    ]
+  }
+}

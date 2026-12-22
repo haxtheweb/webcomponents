@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Hápunktur kennslustundar",
+    "description": "Stakur hápunktur í yfirliti kennslustundar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Tákn",
+        "description": "Tákn sem táknar hugtakið."
+      },
+      {
+        "slot": "title",
+        "title": "Titill",
+        "description": "Aðalhugtak í fljótu bragði."
+      },
+      {
+        "slot": "",
+        "title": "Undirtitill",
+        "description": "Viðbótarupplýsingar."
+      },
+      {
+        "property": "smart",
+        "title": "Snjallgögn",
+        "description": "Notaðu kerfissamhengi til að fylla inn upplýsingar sjálfkrafa.",
+        "options": {
+          "": "- ekkert -",
+          "audio": "Fjöldi hljóðskráa",
+          "images": "Myndir",
+          "objectives": "Námsmarkmið",
+          "pages": "Fjöldi síðna",
+          "playlists": "Fjöldi spilunarlista",
+          "readTime": "Áætlaður lestrartími",
+          "selfChecks": "Gagnvirk verkefni",
+          "video": "Fjöldi myndbanda",
+          "videoLength": "Lengd myndbands",
+          "dataTables": "Gagnatöflur"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Áherslulitur",
+        "description": "Áherslulitur táknsins."
+      },
+      {
+        "property": "disabled",
+        "title": "Óvirkt",
+        "description": "Gera þennan hápunkt óvirkan."
+      }
+    ]
+  }
+}

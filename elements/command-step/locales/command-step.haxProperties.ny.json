@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Gawo la lamulo",
+    "description": "Lamulo loyendetsa, zomwe muyenera kuwona likagwira ntchito, ndi zoyenera kuchita ngati silikugwira ntchito."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Mutu",
+        "description": "Zomwe gawoli limachita, zowonetsedwa pamutu pake."
+      },
+      {
+        "property": "command",
+        "title": "Lamulo",
+        "description": "Lamulo loyendetsa. Mawu wamba; kudulidwa kwa mizere kumasungidwa."
+      },
+      {
+        "property": "output",
+        "title": "Muyenera kuwona",
+        "description": "Zomwe lamulo limasonyeza likagwira ntchito. Siyani opanda kanthu kuti mubise gawoli."
+      },
+      {
+        "slot": "",
+        "title": "Ngati sichikufanana",
+        "description": "Zoyenera kuyesa zotsatira zikakhala zosiyana."
+      }
+    ]
+  }
+}

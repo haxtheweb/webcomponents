@@ -152,6 +152,7 @@
   "importKindQuiz": "Kuiz",
   "importKindLink": "Pautan",
   "importKindFiles": "Fail",
+  "noKitsMatchSearch": "Tiada Kit yang sepadan dengan \"{term}\".",
   "clearSearch": "Kosongkan carian",
   "showAllKits": "Tunjukkan semua Kit",
   "archivedSitesHeading": "Laman yang diarkibkan",

@@ -21,6 +21,8 @@
   "viewsDescription": "Bloklar sifatida ko‘rsatiladigan saqlangan so‘rovlar",
   "features": "Imkoniyatlar",
   "featuresDescription": "Imkoniyatlarni yoqing yoki o‘chiring",
+  "plugins": "Plaginlar",
+  "pluginsDescription": "Bu sayt uchun plaginlarni yoqing yoki oʻchiring",
   "editor": "Muharrir",
   "editorDescription": "Tajriba darajasi va asboblar paneli",
   "blocks": "Bloklar",

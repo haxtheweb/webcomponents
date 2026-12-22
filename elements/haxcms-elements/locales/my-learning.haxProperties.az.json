@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Öyrənməm",
+    "description": "Ziyarətçinin bu səhifədə, bölmədə və ya saytda etdiklərinin paneli."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Əhatə",
+        "description": "Bu səhifəyə nisbətən hansı səhifələri əhatə etdiyi",
+        "options": {
+          "page": "Bu səhifə",
+          "parent": "Ana səhifə və onun alt səhifələri",
+          "branch": "Bu budaq (ana səhifə və altındakı hər şey)",
+          "children": "Bu səhifənin bütün alt səhifələri",
+          "site": "Bütün sayt"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Başlanğıc görünüş",
+        "description": "Diaqramın fəaliyyəti ilk olaraq necə qruplaşdırdığı",
+        "options": {
+          "concepts": "Anlayışlar",
+          "tags": "Teqlər",
+          "sections": "Bölmələr",
+          "activity": "Fəaliyyət",
+          "element": "Element",
+          "map": "Xəritə"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Məqsəd",
+        "description": "Radarda məqsəd halqası, faizlə (0 onu gizlədir)"
+      },
+      {
+        "property": "tiles",
+        "title": "Xülasə xanaları"
+      },
+      {
+        "property": "chart",
+        "title": "Diaqram"
+      },
+      {
+        "property": "pages",
+        "title": "Səhifələr"
+      },
+      {
+        "property": "recent",
+        "title": "Son fəaliyyət"
+      },
+      {
+        "property": "preferences",
+        "title": "Üstünlüklər"
+      }
+    ]
+  }
+}

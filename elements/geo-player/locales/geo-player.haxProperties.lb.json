@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kaartefichier",
+    "description": "Weist e Kaartendatefichier (KMZ oder KML vu Google Earth): all Plaz dran als Lëscht, mat engem Download-Link. Déi interaktiv Kaart kënnt nach."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kaartefichier",
+        "description": "E .kmz- oder .kml-Fichier eroplueden oder verlinken."
+      },
+      {
+        "property": "label",
+        "title": "Numm vun der Kaart",
+        "description": "Als Titel vun der Kaart gewisen a vu Screenreader virgelies."
+      },
+      {
+        "slot": "",
+        "title": "Beschreiwung",
+        "description": "Wat d'Kaart weist."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Fichiersformat",
+        "description": "Op Automatesch loossen, fir et um Fichiersnumm ze erkennen.",
+        "options": {
+          "": "Automatesch",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

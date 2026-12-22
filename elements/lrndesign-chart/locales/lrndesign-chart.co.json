@@ -2,10 +2,11 @@
   "barChart": "Dati · Graficu à barre",
   "lineChart": "Dati · Graficu à linea",
   "pieChart": "Dati · Graficu à torta",
-  "showDataTable": "Mostra a tabella di dati",
-  "downloadData": "Scaricà i dati (.csv)",
-  "series": "Serie {n}",
   "barChartLabel": "grafiscu à barre",
   "lineChartLabel": "grafiscu à linea",
-  "pieChartLabel": "grafiscu à settori"
+  "pieChartLabel": "grafiscu à settori",
+  "showDataTable": "Mostra a tabella di dati",
+  "dataTable": "Tavula di dati",
+  "downloadData": "Scaricà i dati (.csv)",
+  "series": "Serie {n}"
 }

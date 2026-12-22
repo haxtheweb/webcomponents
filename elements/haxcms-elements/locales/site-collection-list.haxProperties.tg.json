@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Маҷмӯаи ҳушманд",
+    "description": "Маҷмӯае, ки аз маълумоти манифести сомона сохта шудааст."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Волидайн",
+        "description": "Маҳдуд кардани натиҷаҳо ба ҷузъҳои дорои ин саҳифаи волид."
+      },
+      {
+        "property": "tags",
+        "title": "Тегҳо",
+        "description": "Полоиш аз рӯи барчаспҳо (бо вергул ҷудо)."
+      },
+      {
+        "property": "pageType",
+        "title": "Навъи саҳифа",
+        "description": "Полоиш аз рӯи навъи саҳифа."
+      },
+      {
+        "property": "published",
+        "title": "Ҳолати нашр",
+        "description": "Полоиш аз рӯи ҳолати нашр."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Ҳолати пинҳон дар менюҳо",
+        "description": "Полоиш аз рӯи ҳолати пинҳон дар менюҳо."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Ҷузъҳои алоқаманд",
+        "description": "Полоиш аз рӯи ҷузъҳои алоқаманд."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Мураттаб кардан аз рӯи",
+        "options": {
+          "title": "Сарлавҳа",
+          "metadata.updated": "Санаи навсозӣ",
+          "metadata.created": "Санаи сохтан",
+          "order": "Тартиб"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Маҳдудият",
+        "description": "Маҳдуд кардани шумораи натиҷаҳо."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Ҷудо кардани маҷмӯаи ҳушманд",
+        "description": "Табдил ба рӯйхати маҷмӯа барои таҳрири мустақим; ҷузъҳо дигар аз саҳифаҳои манбаъ худкор нав намешаванд."
+      }
+    ]
+  }
+}

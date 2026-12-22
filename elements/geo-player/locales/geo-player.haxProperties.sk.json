@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Súbor mapy",
+    "description": "Zobrazí súbor s mapovými údajmi (KMZ alebo KML z Google Earth): všetky miesta v ňom ako zoznam s odkazom na stiahnutie. Interaktívna mapa sa pripravuje."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Súbor mapy",
+        "description": "Nahrajte súbor .kmz alebo .kml, alebo naň odkážte."
+      },
+      {
+        "property": "label",
+        "title": "Názov mapy",
+        "description": "Zobrazí sa ako nadpis mapy a čítajú ho čítačky obrazovky."
+      },
+      {
+        "slot": "",
+        "title": "Popis",
+        "description": "Čo mapa ukazuje."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Formát súboru",
+        "description": "Nechajte Automaticky, aby sa určil z názvu súboru.",
+        "options": {
+          "": "Automatické",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

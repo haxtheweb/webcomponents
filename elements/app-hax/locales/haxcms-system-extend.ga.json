@@ -35,6 +35,8 @@
   "requiredHelp": "Teastaíonn an breiseán seo ó HAX; ní féidir é a chur as.",
   "locked": "Coinnithe air",
   "lockedHelp": "Coinníonn an imlonnú seo an breiseán seo air.",
+  "onEverywhere": "Ar siúl do gach suíomh",
+  "onEverywhereHelp": "Cuireann an HAXcms seo ar siúl é do gach suíomh, mar sin ní féidir ach le riarthóir córais é a mhúchadh.",
   "blocked": "Bactha",
   "blockedHelp": "Ní cheadaíonn an imlonnú seo an breiseán seo.",
   "missing": "Teastaíonn {list}, nach bhfuil suiteáilte",

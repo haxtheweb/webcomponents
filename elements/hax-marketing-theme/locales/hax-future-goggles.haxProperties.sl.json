@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Očala prihodnosti",
+    "description": "Future Traveler lebdi s prižganimi očali; kliknite ga in odpotujte v drug čas"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Vrstica pod njim"
+      },
+      {
+        "property": "hint",
+        "title": "Kako zamenjati obdobje"
+      },
+      {
+        "property": "era",
+        "title": "Obdobje, v katerem začne",
+        "options": {
+          "now": "Danes",
+          "steam": "1880-ta, doba pare",
+          "nouveau": "1900-ta, sodobno čudo",
+          "deco": "1920-ta, nora dvajseta",
+          "wartime": "1940-ta, plakat domače fronte",
+          "tomorrow": "1960-ta, svet jutrišnjega dne",
+          "rainbow": "1970-ta, mavrica",
+          "stripes": "1980-ta, poslovni slog",
+          "neon": "1980-ta, kiberpank",
+          "handheld": "Ročna konzola, štiri zelene",
+          "web": "1990-ta, zgodnji splet",
+          "polygon": "64-bitni poligoni",
+          "flash": "2000-ta, spletna risanka",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Skrij vrsto obdobij"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Oznaka gumba za bralnike zaslona"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Oznaka vrste obdobij"
+      }
+    ]
+  }
+}

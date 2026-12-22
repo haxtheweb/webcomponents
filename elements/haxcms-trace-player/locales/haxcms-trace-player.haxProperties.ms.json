@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Pemain jejak",
+    "description": "Memainkan semula jejak enjin HAXcms: cangkuk yang tercetus dan pemalam yang menjalankannya, setiap skop storan, kunci laman dan respons. Membandingkan dua jejak peristiwa demi peristiwa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fail jejak",
+        "description": "Eksport NDJSON daripada paparan Traces pemalam log, atau satu jejak sebagai JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksi",
+        "description": "Id jejak untuk dipaparkan dahulu; transaksi pertama dalam fail apabila kosong"
+      },
+      {
+        "property": "compareId",
+        "title": "Bandingkan dengan",
+        "description": "Id jejak untuk dibandingkan dalam paparan Bandingkan"
+      },
+      {
+        "property": "view",
+        "title": "Paparan",
+        "description": "Kosong memaparkan garis masa, atau senarai untuk pembaca yang lebih suka kurang gerakan",
+        "options": {
+          "": "Garis masa (senarai apabila gerakan dikurangkan)",
+          "timeline": "Garis masa",
+          "list": "Senarai",
+          "compare": "Bandingkan"
+        }
+      }
+    ]
+  }
+}

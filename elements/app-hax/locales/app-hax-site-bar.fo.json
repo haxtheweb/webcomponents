@@ -47,6 +47,7 @@
   "downloadPreparing": "Ger {siteName} klára at taka niður",
   "optionsFor": "Valmøguleikar fyri {title}",
   "copySiteTitle": "Avrita {title}?",
+  "copySiteMessage": "Ger eina nýggja heimasíðu við somu síðum, fílum og stillingum, nevnd \"{title} (copy)\". Upprunin verður ikki broyttur.",
   "copySiteConfirm": "Avrita heimasíðu",
   "archiveSiteTitle": "Skjalfesta {title}?",
   "archiveSiteMessage": "{title} fer úr tínum virknu heimasíðum. Tú kanst endurstovna hana ella taka hana niður úr Skjalfest nær sum helst.",

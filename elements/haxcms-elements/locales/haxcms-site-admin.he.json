@@ -21,6 +21,8 @@
   "viewsDescription": "שאילתות שמורות המוצגות כבלוקים",
   "features": "תכונות",
   "featuresDescription": "הפעלה או כיבוי של יכולות",
+  "plugins": "תוספים",
+  "pluginsDescription": "הפעלה או כיבוי של תוספים באתר זה",
   "editor": "עורך",
   "editorDescription": "רמת ניסיון ופס כלים",
   "blocks": "בלוקים",

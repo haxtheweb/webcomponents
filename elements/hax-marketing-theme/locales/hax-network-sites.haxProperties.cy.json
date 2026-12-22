@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Gwefannau rhwydwaith HAX",
+    "description": "Pob safle yn rhwydwaith HAX fel cerdyn, gydag eiconau animeiddiedig a lliwiau bar y rhwydwaith"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Pa safleoedd, yn eu trefn (id wedi'u gwahanu â bylchau: web cloud try learn lab elements art psu); gadewch yn wag am bob un"
+      }
+    ]
+  }
+}

@@ -35,6 +35,8 @@
   "requiredHelp": "HAX ka nevojë për këtë shtojcë; nuk mund të fiket.",
   "locked": "Mbahet ndezur",
   "lockedHelp": "Ky instalim e mban këtë shtojcë të ndezur.",
+  "onEverywhere": "Aktiv për çdo sajt",
+  "onEverywhereHelp": "Ky HAXcms e aktivizon për çdo sajt, prandaj vetëm një administrator sistemi mund ta çaktivizojë.",
   "blocked": "E bllokuar",
   "blockedHelp": "Ky instalim nuk e lejon këtë shtojcë.",
   "missing": "Kërkon {list}, që nuk është i instaluar",

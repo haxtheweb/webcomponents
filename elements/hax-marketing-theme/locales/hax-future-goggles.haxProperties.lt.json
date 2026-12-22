@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ateities akiniai",
+    "description": "Future Traveler sklando su šviečiančiais akiniais; spustelėkite jį ir keliaukite į kitą laiką"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Eilutė po juo"
+      },
+      {
+        "property": "hint",
+        "title": "Kaip pakeisti epochą"
+      },
+      {
+        "property": "era",
+        "title": "Epocha, kurioje jis pradeda",
+        "options": {
+          "now": "Šiandien",
+          "steam": "XIX a. 9 dešimtmetis, garo amžius",
+          "nouveau": "XX a. pradžia, modernus stebuklas",
+          "deco": "XX a. 3 dešimtmetis, audringieji dvidešimtieji",
+          "wartime": "XX a. 5 dešimtmetis, namų fronto plakatas",
+          "tomorrow": "XX a. 7 dešimtmetis, rytojaus pasaulis",
+          "rainbow": "XX a. 8 dešimtmetis, vaivorykštė",
+          "stripes": "XX a. 9 dešimtmetis, įmonių stilius",
+          "neon": "XX a. 9 dešimtmetis, kiberpankas",
+          "handheld": "Nešiojamoji konsolė, keturi žali atspalviai",
+          "web": "XX a. 10 dešimtmetis, ankstyvasis žiniatinklis",
+          "polygon": "64 bitų poligonai",
+          "flash": "XXI a. pradžia, žiniatinklio animacija",
+          "terminal": "Terminalas"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Slėpti epochų eilę"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Mygtuko etiketė ekrano skaitytuvams"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Epochų eilės etiketė"
+      }
+    ]
+  }
+}

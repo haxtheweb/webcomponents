@@ -425,6 +425,9 @@
   "layout3-1": "2: més ampla i més estreta",
   "linkAddress": "Adreça de l'enllaç",
   "linkPlaceholder": "Enganxa o escriu un enllaç",
+  "linkNewWindow": "Obre en una finestra nova",
+  "linkOpensNewWindow": "S'obre en una finestra nova",
+  "linkOptions": "Opcions de l'enllaç",
   "listsOnly": "Només llistes",
   "moreFormats": "Més formats",
   "moreTools": "Més eines",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Cap plantilla no coincideix amb aquest filtre.",
   "includeTemplateFiles": "Inclou els fitxers que fa servir",
   "includeTemplateFilesDescription": "Copia les imatges i els documents que enllaça, perquè també funcioni en un altre lloc.",
+  "templateSavedIn": "Plantilla \"{title}\" desada ({where})",
+  "templateSavedInWithOneFile": "Plantilla \"{title}\" desada amb 1 fitxer ({where})",
+  "templateSavedInWithFiles": "Plantilla \"{title}\" desada amb {count} fitxers ({where})",
+  "templateSavedInWithoutFiles": "Plantilla \"{title}\" desada ({where}), però no els seus fitxers: {message}",
   "uploadTooLarge": "el fitxer fa {size} MB, i aquest lloc accepta fitxers de fins a {max} MB"
 }

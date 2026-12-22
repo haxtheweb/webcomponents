@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tappa di cumanda",
+    "description": "Una cumanda da eseguisce, ciò chì duvete vede quandu viaghja è chì fà s'ella ùn viaghja micca."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titulu",
+        "description": "Ciò chì face sta tappa, affissatu in a so intestatura."
+      },
+      {
+        "property": "command",
+        "title": "Cumanda",
+        "description": "A cumanda da eseguisce. Testu simplice; i salti di linea sò cunservati."
+      },
+      {
+        "property": "output",
+        "title": "Duvete vede",
+        "description": "Ciò chì a cumanda affissa quandu viaghja. Lasciate viotu per piattà sta parte."
+      },
+      {
+        "slot": "",
+        "title": "S'ellu ùn currisponde micca",
+        "description": "Ciò chì si pò pruvà quandu u risultatu hè sfarente."
+      }
+    ]
+  }
+}

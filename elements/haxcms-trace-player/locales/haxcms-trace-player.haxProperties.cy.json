@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Chwaraewr olion",
+    "description": "Yn ailchwarae ôl peiriant HAXcms: y bachau a daniwyd a'r ategion a'u rhedodd, pob cwmpas storio, clo'r safle a'r ymateb. Yn cymharu dau ôl fesul digwyddiad."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Ffeil ôl",
+        "description": "Allforiad NDJSON o olwg Traces yr ategyn log, neu un ôl fel JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Trafodiad",
+        "description": "Id yr ôl i'w ddangos gyntaf; y trafodyn cyntaf yn y ffeil os yw'n wag"
+      },
+      {
+        "property": "compareId",
+        "title": "Cymharu â",
+        "description": "Id yr ôl i gymharu ag ef yn y golwg Cymharu"
+      },
+      {
+        "property": "view",
+        "title": "Golwg",
+        "description": "Mae gwag yn dangos y llinell amser, neu'r rhestr i ddarllenwyr sy'n dewis llai o symudiad",
+        "options": {
+          "": "Llinell amser (rhestr gyda llai o symudiad)",
+          "timeline": "Llinell amser",
+          "list": "Rhestr",
+          "compare": "Cymharu"
+        }
+      }
+    ]
+  }
+}

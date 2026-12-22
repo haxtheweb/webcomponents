@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Intelligente Sammlung",
+    "description": "Sammlung, die aus den Manifestdaten der Website erstellt wird."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Übergeordnet",
+        "description": "Ergebnisse auf Elemente mit dieser übergeordneten Seite beschränken."
+      },
+      {
+        "property": "tags",
+        "title": "Tags",
+        "description": "Nach Tags filtern (durch Kommas getrennt)."
+      },
+      {
+        "property": "pageType",
+        "title": "Seitentyp",
+        "description": "Nach Seitentyp filtern."
+      },
+      {
+        "property": "published",
+        "title": "Veröffentlichungsstatus",
+        "description": "Nach Veröffentlichungsstatus filtern."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status „In Menüs ausgeblendet“",
+        "description": "Nach dem Status „In Menüs ausgeblendet“ filtern."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Verwandte Elemente",
+        "description": "Nach verwandten Elementen filtern."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sortieren nach",
+        "options": {
+          "title": "Titel",
+          "metadata.updated": "Aktualisierungsdatum",
+          "metadata.created": "Erstellungsdatum",
+          "order": "Reihenfolge"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limit",
+        "description": "Die Anzahl der Ergebnisse begrenzen."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Intelligente Sammlung auflösen",
+        "description": "In eine Sammlungsliste zur direkten Bearbeitung umwandeln; Elemente werden nicht mehr automatisch von den Quellseiten aktualisiert."
+      }
+    ]
+  }
+}

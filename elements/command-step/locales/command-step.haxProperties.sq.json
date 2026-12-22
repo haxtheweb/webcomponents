@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hap me komandë",
+    "description": "Një komandë për t'u ekzekutuar, çfarë duhet të shihni kur funksionon dhe çfarë të bëni nëse jo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titulli",
+        "description": "Çfarë bën ky hap; shfaqet në kokën e tij."
+      },
+      {
+        "property": "command",
+        "title": "Komanda",
+        "description": "Komanda për t'u ekzekutuar. Tekst i thjeshtë; ndarjet e rreshtave ruhen."
+      },
+      {
+        "property": "output",
+        "title": "Duhet të shihni",
+        "description": "Çfarë shfaq komanda kur funksionon. Lëreni bosh për ta fshehur këtë pjesë."
+      },
+      {
+        "slot": "",
+        "title": "Nëse nuk përputhet",
+        "description": "Çfarë të provohet kur rezultati është ndryshe."
+      }
+    ]
+  }
+}

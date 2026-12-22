@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "时间线播放器",
+    "description": "用三种方式显示时间里个事件：有概览个好拖个条带、每个事件一张幻灯片，或者普通列表。事件是侬写个列表，每个侪有日脚搭标题。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "标题",
+        "description": "显示拉时间线个标题栏里。"
+      },
+      {
+        "property": "view",
+        "title": "视图",
+        "description": "时间线哪能打开：好拖个条带、每个事件一张幻灯片，或者普通列表。",
+        "options": {
+          "bands": "条带",
+          "slides": "幻灯片",
+          "list": "列表"
+        }
+      },
+      {
+        "slot": "",
+        "title": "事件",
+        "description": "每个事件一项个列表。每项先拉 time 元素里写日脚，再写标题，再加随便啥文字或者图片。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "囥脱标题栏",
+        "description": "去脱边框搭标题栏，适合摆拉别个区块里个时间线。"
+      }
+    ]
+  }
+}

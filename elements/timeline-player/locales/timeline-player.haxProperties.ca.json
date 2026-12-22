@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Reproductor de línia de temps",
+    "description": "Esdeveniments en el temps, de tres maneres: bandes que s'arrosseguen amb una vista general, una diapositiva per esdeveniment o una llista senzilla. Els esdeveniments són una llista que escrius tu, cadascun amb una data i un títol."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Títol",
+        "description": "Es mostra a la capçalera de la línia de temps."
+      },
+      {
+        "property": "view",
+        "title": "Vista",
+        "description": "Com s'obre la línia de temps: bandes que arrossegues, una diapositiva per esdeveniment o la llista senzilla.",
+        "options": {
+          "bands": "Bandes",
+          "slides": "Diapositives",
+          "list": "Llista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Esdeveniments",
+        "description": "Una llista amb un element per esdeveniment. Comença cada element amb una data en un element time, després un títol i després el text o la imatge que vulguis."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Amaga la capçalera",
+        "description": "Omet el marc i la capçalera, per a una línia de temps dins d'un altre bloc."
+      }
+    ]
+  }
+}

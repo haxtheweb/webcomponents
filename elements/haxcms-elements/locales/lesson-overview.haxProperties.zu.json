@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Uhlolojikelele lwesifundo",
+    "description": "Ibhlokhi yokufingqa yokuvelele ekuqaleni kwesifundo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Izinjongo",
+        "description": "Abafundi abazokwazi ukukwenza, kube kunye ngakunye."
+      },
+      {
+        "property": "needs",
+        "title": "Uzodinga",
+        "description": "Izinto, ama-akhawunti noma ukulungiselela okumele kube khona, kube kunye ngakunye."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Fihla isilinganiso sesikhathi",
+        "description": "Fihla ukuthi isifundo sithatha isikhathi esingakanani nokuthi siqukethe ini."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Isifundo",
+        "description": "Ikhasi lesinye isifundo okumele sichazwe; okungenalutho yisifundo saleli khasi."
+      }
+    ]
+  }
+}

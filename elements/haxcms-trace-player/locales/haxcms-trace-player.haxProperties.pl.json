@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Odtwarzacz śladów",
+    "description": "Odtwarza ślad silnika HAXcms: wywołane haki i wtyczki, które je wykonały, każdy zakres pamięci, blokadę witryny i odpowiedź. Porównuje dwa ślady zdarzenie po zdarzeniu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Plik śladu",
+        "description": "Eksport NDJSON z widoku Traces wtyczki dziennika albo pojedynczy ślad w JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakcja",
+        "description": "Identyfikator śladu pokazywanego jako pierwszy; puste oznacza pierwszą transakcję w pliku"
+      },
+      {
+        "property": "compareId",
+        "title": "Porównaj z",
+        "description": "Identyfikator śladu do porównania w widoku Porównaj"
+      },
+      {
+        "property": "view",
+        "title": "Widok",
+        "description": "Puste pokazuje oś czasu albo listę, jeśli czytelnik woli mniej ruchu",
+        "options": {
+          "": "Oś czasu (lista przy ograniczonym ruchu)",
+          "timeline": "Oś czasu",
+          "list": "Lista",
+          "compare": "Porównaj"
+        }
+      }
+    ]
+  }
+}

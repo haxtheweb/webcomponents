@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Lektionsoversigt",
+    "description": "En blok, der opsummerer højdepunkter øverst i en lektion."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Læringsmål",
+        "description": "Hvad de lærende vil kunne, ét ad gangen."
+      },
+      {
+        "property": "needs",
+        "title": "Du skal bruge",
+        "description": "Materialer, konti eller opsætning, der skal være klar, ét ad gangen."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Skjul tidsestimatet",
+        "description": "Skjul, hvor lang tid lektionen tager, og hvad den indeholder."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lektion",
+        "description": "Siden for en anden lektion, der skal beskrives; tom er denne sides lektion."
+      }
+    ]
+  }
+}

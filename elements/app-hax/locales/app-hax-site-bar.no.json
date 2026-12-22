@@ -47,6 +47,7 @@
   "downloadPreparing": "Gjør {siteName} klar for nedlasting",
   "optionsFor": "Alternativer for {title}",
   "copySiteTitle": "Kopiere {title}?",
+  "copySiteMessage": "Lager et nytt nettsted med de samme sidene, filene og innstillingene, kalt «{title} (copy)». Originalen endres ikke.",
   "copySiteConfirm": "Kopier nettsted",
   "archiveSiteTitle": "Arkivere {title}?",
   "archiveSiteMessage": "{title} fjernes fra de aktive nettstedene dine. Du kan når som helst gjenopprette eller laste det ned fra Arkivert.",

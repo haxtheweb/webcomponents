@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Pregled lekcije",
+    "description": "Povzetek s poudarki na začetku lekcije."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Cilji",
+        "description": "Kaj bodo učeči se znali, po eno."
+      },
+      {
+        "property": "needs",
+        "title": "Potrebovali boste",
+        "description": "Gradiva, računi ali priprave, ki naj bodo pri roki, po eno."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Skrij oceno časa",
+        "description": "Skrij, kako dolgo traja lekcija in kaj vsebuje."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekcija",
+        "description": "Stran druge lekcije za opis; prazno pomeni lekcijo te strani."
+      }
+    ]
+  }
+}

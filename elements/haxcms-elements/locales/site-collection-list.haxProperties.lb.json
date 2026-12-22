@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Intelligent Sammlung",
+    "description": "Sammlung aus de Manifestdate vun der Websäit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Elterendeel",
+        "description": "Resultater op Elementer mat dëser iwwergeuerdneter Säit limitéieren."
+      },
+      {
+        "property": "tags",
+        "title": "Inhalts-Tags",
+        "description": "No Tags filteren (duerch Kommae getrennt)."
+      },
+      {
+        "property": "pageType",
+        "title": "Säitentyp",
+        "description": "No Säitentyp filteren."
+      },
+      {
+        "property": "published",
+        "title": "Publikatiounsstatus",
+        "description": "No Publikatiounsstatus filteren."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status verstoppt a Menüen",
+        "description": "No Status verstoppt a Menüe filteren."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Verbonnen Elementer",
+        "description": "No verbonnenen Elementer filteren."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Zortéieren no",
+        "options": {
+          "title": "Titel",
+          "metadata.updated": "Datum vun der Aktualiséierung",
+          "metadata.created": "Erstellungsdatum",
+          "order": "Reiefolleg"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limit",
+        "description": "D'Unzuel vun de Resultater limitéieren."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Intelligent Sammlung opléisen",
+        "description": "An eng Sammlungslëscht ëmwandelen, fir se direkt z'änneren; Elementer ginn net méi automatesch vun de Quellsäiten aktualiséiert."
+      }
+    ]
+  }
+}

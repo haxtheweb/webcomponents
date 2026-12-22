@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Zäitleescht-Player",
+    "description": "Evenementer an der Zäit, op dräi Aarten: Bänner fir ze zéie mat enger Iwwersiicht, eng Foli pro Evenement oder eng einfach Lëscht. D'Evenementer sinn eng Lëscht, déi Dir schreift, all mat engem Datum an engem Titel."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Am Header vun der Zäitleescht gewisen."
+      },
+      {
+        "property": "view",
+        "title": "Usiicht",
+        "description": "Wéi d'Zäitleescht opgeet: Bänner fir ze zéien, eng Foli pro Evenement oder déi einfach Lëscht.",
+        "options": {
+          "bands": "Bänner",
+          "slides": "Folien",
+          "list": "Lëscht"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Evenementer",
+        "description": "Eng Lëscht mat engem Element pro Evenement. Fänkt all Element mat engem Datum an engem time-Element un, dann en Titel, dann Text oder e Bild."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Header verstoppen",
+        "description": "Rumm an Header ewechloossen, fir eng Zäitleescht an engem anere Block."
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Taphachiisaa faanaa",
+    "description": "Faana motora HAXcms irra deebi'ee taphachiisa: hokkoota hojjetanii fi pilagiinota isaan hojjechiisan, daangaa kuusaa hunda, qulfii saayitii fi deebii. Faana lama taatee taateen wal bira qaba."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Faayilii faanaa",
+        "description": "Ergaa NDJSON mul'ata Traces pilagiinii galmee irraa, ykn faana tokko akka JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Daldala",
+        "description": "Id faanaa dura mul'atu; yoo duwwaa ta'e galmee jalqabaa faayilicha keessaa"
+      },
+      {
+        "property": "compareId",
+        "title": "Waliin madaali",
+        "description": "Id faanaa mul'ata Wal bira qabi keessatti wal bira qabamu"
+      },
+      {
+        "property": "view",
+        "title": "Mul'ata",
+        "description": "Duwwaan sarara yeroo agarsiisa, ykn dubbistoota sochii xiqqaa filataniif tarree",
+        "options": {
+          "": "Sarara yeroo (sochiin yoo hir'ate tarree)",
+          "timeline": "Sarara yeroo",
+          "list": "Tarree",
+          "compare": "Walbira qabi"
+        }
+      }
+    ]
+  }
+}

@@ -152,6 +152,7 @@
   "importKindQuiz": "Mafunso",
   "importKindLink": "Maulalo",
   "importKindFiles": "Mafayilo",
+  "noKitsMatchSearch": "Palibe Kit yofanana ndi \"{term}\".",
   "clearSearch": "Chotsani kusaka",
   "showAllKits": "Onetsani ma Kit onse",
   "archivedSitesHeading": "Mawebusayiti osungidwa",

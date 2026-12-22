@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "レッスンの概要",
+    "description": "レッスンの冒頭に置くハイライトのまとめ。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "目標",
+        "description": "学習者ができるようになること。1 項目に 1 つずつ。"
+      },
+      {
+        "property": "needs",
+        "title": "必要なもの",
+        "description": "用意しておく教材、アカウント、準備。1 項目に 1 つずつ。"
+      },
+      {
+        "property": "hideEstimate",
+        "title": "所要時間の目安を隠す",
+        "description": "レッスンの所要時間と内容を隠します。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "レッスン",
+        "description": "説明する別のレッスンのページ。空の場合はこのページのレッスンです。"
+      }
+    ]
+  }
+}

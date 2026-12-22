@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "اس صفحے کا حوالہ دیں",
+    "description": "اس صفحے یا پوری سائٹ کے لیے APA، MLA، Chicago یا BibTeX حوالہ جو نقل کیا جا سکے، سائٹ کی معلومات سے بنا ہوا"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "کس کا حوالہ دیں",
+        "description": "موجودہ صفحے یا پوری سائٹ کا حوالہ دیں",
+        "options": {
+          "page": "یہ صفحہ",
+          "site": "پوری سائٹ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "طے شدہ انداز",
+        "description": "پہلے دکھایا جانے والا انداز؛ وزیٹر انداز بدل سکتے ہیں",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

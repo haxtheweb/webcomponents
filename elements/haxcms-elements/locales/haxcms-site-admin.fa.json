@@ -21,6 +21,8 @@
   "viewsDescription": "پرس‌وجوهای ذخیره‌شده که به‌صورت بلوک نمایش داده می‌شوند",
   "features": "قابلیت‌ها",
   "featuresDescription": "قابلیت‌ها را روشن یا خاموش کنید",
+  "plugins": "افزونه‌ها",
+  "pluginsDescription": "افزونه‌های این سایت را روشن یا خاموش کنید",
   "editor": "ویرایشگر",
   "editorDescription": "سطح تجربه و نوار ابزار",
   "blocks": "بلوک‌ها",

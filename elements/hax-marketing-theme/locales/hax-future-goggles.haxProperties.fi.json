@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tulevaisuuden lasit",
+    "description": "Future Traveler leijuu hohtavat lasit päässään; napsauta häntä matkustaaksesi toiseen aikaan"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rivi hänen allaan"
+      },
+      {
+        "property": "hint",
+        "title": "Miten aikakautta vaihdetaan"
+      },
+      {
+        "property": "era",
+        "title": "Aikakausi, josta hän aloittaa",
+        "options": {
+          "now": "Tänään",
+          "steam": "1880-luvun höyrykausi",
+          "nouveau": "1900-luvun alun nykyajan ihme",
+          "deco": "Iloinen 1920-luku",
+          "wartime": "1940-luvun kotirintamajuliste",
+          "tomorrow": "1960-luvun huomisen maailma",
+          "rainbow": "1970-luvun sateenkaari",
+          "stripes": "1980-luvun yritystyyli",
+          "neon": "1980-luvun kyberpunk",
+          "handheld": "Käsikonsoli, neljä vihreää",
+          "web": "1990-luvun varhainen verkko",
+          "polygon": "64-bittiset monikulmiot",
+          "flash": "2000-luvun verkkopiirretty",
+          "terminal": "Pääte"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Piilota aikakausien rivi"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Painikkeen nimi ruudunlukijoille"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Aikakausirivin nimi"
+      }
+    ]
+  }
+}

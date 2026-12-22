@@ -152,6 +152,7 @@
   "importKindQuiz": "ازموینې",
   "importKindLink": "لینکونه",
   "importKindFiles": "دوتنې",
+  "noKitsMatchSearch": "هېڅ Kit له \"{term}\" سره سمون نه لري.",
   "clearSearch": "لټون پاک کړئ",
   "showAllKits": "ټول کټونه وښایاست",
   "archivedSitesHeading": "آرشیف شوي سایټونه",

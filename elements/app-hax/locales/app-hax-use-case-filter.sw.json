@@ -152,6 +152,7 @@
   "importKindQuiz": "Maswali mafupi",
   "importKindLink": "Viungo",
   "importKindFiles": "Faili",
+  "noKitsMatchSearch": "Hakuna Kit inayolingana na \"{term}\".",
   "clearSearch": "Futa utafutaji",
   "showAllKits": "Onyesha Kit zote",
   "archivedSitesHeading": "Tovuti zilizohifadhiwa kwenye kumbukumbu",

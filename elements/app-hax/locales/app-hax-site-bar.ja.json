@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} のダウンロードを準備中",
   "optionsFor": "{title} のオプション",
   "copySiteTitle": "{title} をコピーしますか?",
+  "copySiteMessage": "同じページ、ファイル、設定で「{title} (copy)」という新しいサイトを作成します。元のサイトは変わりません。",
   "copySiteConfirm": "サイトをコピー",
   "archiveSiteTitle": "{title} をアーカイブしますか?",
   "archiveSiteMessage": "{title} は有効なサイトから外れます。アーカイブ済みからいつでも復元またはダウンロードできます。",

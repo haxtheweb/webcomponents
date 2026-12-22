@@ -21,6 +21,8 @@
   "viewsDescription": "សំណួរដែលបានរក្សាទុក បង្ហាញជាប្លុក",
   "features": "មុខងារ",
   "featuresDescription": "បើក ឬបិទសមត្ថភាព",
+  "plugins": "កម្មវិធីជំនួយ",
+  "pluginsDescription": "បើក ឬបិទកម្មវិធីជំនួយសម្រាប់គេហទំព័រនេះ",
   "editor": "កម្មវិធីកែសម្រួល",
   "editorDescription": "កម្រិតបទពិសោធន៍ និងរបារឧបករណ៍",
   "blocks": "ប្លុក",

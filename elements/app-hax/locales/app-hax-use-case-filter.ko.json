@@ -152,6 +152,7 @@
   "importKindQuiz": "퀴즈",
   "importKindLink": "링크",
   "importKindFiles": "파일",
+  "noKitsMatchSearch": "\"{term}\"와 일치하는 Kit가 없습니다.",
   "clearSearch": "검색 지우기",
   "showAllKits": "모든 키트 보기",
   "archivedSitesHeading": "보관된 사이트",

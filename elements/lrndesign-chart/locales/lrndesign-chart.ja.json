@@ -2,10 +2,11 @@
   "barChart": "データ · 棒グラフ",
   "lineChart": "データ · 折れ線グラフ",
   "pieChart": "データ · 円グラフ",
-  "showDataTable": "データ表を表示",
-  "downloadData": "データをダウンロード (.csv)",
-  "series": "系列 {n}",
   "barChartLabel": "棒グラフ",
   "lineChartLabel": "折れ線グラフ",
-  "pieChartLabel": "円グラフ"
+  "pieChartLabel": "円グラフ",
+  "showDataTable": "データ表を表示",
+  "dataTable": "データ表",
+  "downloadData": "データをダウンロード (.csv)",
+  "series": "系列 {n}"
 }

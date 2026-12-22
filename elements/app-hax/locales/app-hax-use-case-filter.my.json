@@ -152,6 +152,7 @@
   "importKindQuiz": "စာမေးပွဲငယ်များ",
   "importKindLink": "လင့်ခ်များ",
   "importKindFiles": "ဖိုင်များ",
+  "noKitsMatchSearch": "\"{term}\" နှင့် ကိုက်ညီသော Kit မရှိပါ။",
   "clearSearch": "ရှာဖွေမှုကို ရှင်းရန်",
   "showAllKits": "Kit အားလုံးကို ပြရန်",
   "archivedSitesHeading": "သိမ်းဆည်းထားသော ဆိုက်များ",

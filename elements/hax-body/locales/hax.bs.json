@@ -425,6 +425,9 @@
   "layout3-1": "2: šira i uža",
   "linkAddress": "Adresa veze",
   "linkPlaceholder": "Zalijepite ili upišite vezu",
+  "linkNewWindow": "Otvori u novom prozoru",
+  "linkOpensNewWindow": "Otvara se u novom prozoru",
+  "linkOptions": "Opcije linka",
   "listsOnly": "Samo liste",
   "moreFormats": "Više formata",
   "moreTools": "Više alata",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Nijedan šablon ne odgovara tom filteru.",
   "includeTemplateFiles": "Uključi datoteke koje koristi",
   "includeTemplateFilesDescription": "Kopira slike i dokumente na koje povezuje, kako bi radio i na drugoj stranici.",
+  "templateSavedIn": "Šablon „{title}“ sačuvan ({where})",
+  "templateSavedInWithOneFile": "Šablon „{title}“ sačuvan s 1 datotekom ({where})",
+  "templateSavedInWithFiles": "Šablon „{title}“ sačuvan, broj datoteka: {count} ({where})",
+  "templateSavedInWithoutFiles": "Šablon „{title}“ sačuvan ({where}), ali ne i njegove datoteke: {message}",
   "uploadTooLarge": "datoteka ima {size} MB, a ova stranica prima datoteke do {max} MB"
 }

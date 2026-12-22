@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Barashadayda",
+    "description": "Dashboard-ka waxa booqduhu ku sameeyay boggan, qaybtan ama shabakaddan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Baaxadda",
+        "description": "Bogagga ay ku jiraan, marka loo eego boggan",
+        "options": {
+          "page": "Boggan",
+          "parent": "Bogga waalidka iyo bogaggiisa hoose",
+          "branch": "Laantan (bogga waalidka iyo wax kasta oo ka hooseeya)",
+          "children": "Dhammaan bogagga hoose ee boggan",
+          "site": "Shabakadda oo dhan"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Muuqaalka bilowga",
+        "description": "Sida jaantusku marka hore u kooxeeyo hawsha",
+        "options": {
+          "concepts": "Fikrado",
+          "tags": "Summado",
+          "sections": "Qaybo",
+          "activity": "Hawlgal",
+          "element": "Curiye",
+          "map": "Khariidad"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Hadaf",
+        "description": "Giraanta yoolka ee radar-ka, boqolkiiba (0 way qarisaa)"
+      },
+      {
+        "property": "tiles",
+        "title": "Sanduuqyada koobitaanka"
+      },
+      {
+        "property": "chart",
+        "title": "Jaantus"
+      },
+      {
+        "property": "pages",
+        "title": "Bogag"
+      },
+      {
+        "property": "recent",
+        "title": "Hawlihii u dambeeyay"
+      },
+      {
+        "property": "preferences",
+        "title": "Dookhyada"
+      }
+    ]
+  }
+}

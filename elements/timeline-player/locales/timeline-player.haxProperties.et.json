@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ajajoone esitaja",
+    "description": "Sündmused ajas kolmel viisil: lohistatavad ribad koos ülevaatega, üks slaid sündmuse kohta või lihtne loend. Sündmused on sinu kirjutatud loend, igaühel kuupäev ja pealkiri."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Pealkiri",
+        "description": "Kuvatakse ajajoone päises."
+      },
+      {
+        "property": "view",
+        "title": "Vaade",
+        "description": "Kuidas ajajoon avaneb: lohistatavad ribad, üks slaid sündmuse kohta või lihtne loend.",
+        "options": {
+          "bands": "Ribad",
+          "slides": "Slaidid",
+          "list": "Loend"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Sündmused",
+        "description": "Loend, kus iga sündmuse kohta on üks üksus. Alusta iga üksust kuupäevaga time-elemendis, siis pealkiri, siis mis tahes tekst või pilt."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Peida päis",
+        "description": "Jäta raam ja päis ära, kui ajajoon on teise ploki sees."
+      }
+    ]
+  }
+}

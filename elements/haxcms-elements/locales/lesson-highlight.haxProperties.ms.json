@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Sorotan pelajaran",
+    "description": "Satu sorotan dalam gambaran keseluruhan pelajaran."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon yang mewakili konsep."
+      },
+      {
+        "slot": "title",
+        "title": "Tajuk",
+        "description": "Konsep utama secara sekilas."
+      },
+      {
+        "slot": "",
+        "title": "Subtajuk",
+        "description": "Butiran tambahan."
+      },
+      {
+        "property": "smart",
+        "title": "Data pintar",
+        "description": "Gunakan konteks sistem untuk mengisi butiran secara dinamik.",
+        "options": {
+          "": "- tiada -",
+          "audio": "Bilangan audio",
+          "images": "Imej",
+          "objectives": "Objektif pembelajaran",
+          "pages": "Bilangan halaman",
+          "playlists": "Bilangan senarai main",
+          "readTime": "Anggaran masa membaca",
+          "selfChecks": "Aktiviti interaktif",
+          "video": "Bilangan video",
+          "videoLength": "Tempoh video",
+          "dataTables": "Jadual data"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Warna aksen",
+        "description": "Warna aksen untuk ikon."
+      },
+      {
+        "property": "disabled",
+        "title": "Dilumpuhkan",
+        "description": "Lumpuhkan sorotan ini."
+      }
+    ]
+  }
+}

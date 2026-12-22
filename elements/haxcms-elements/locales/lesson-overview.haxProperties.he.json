@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "סקירת השיעור",
+    "description": "בלוק סיכום של נקודות בולטות בראש השיעור."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "יעדים",
+        "description": "מה הלומדים יוכלו לעשות, אחד בכל פריט."
+      },
+      {
+        "property": "needs",
+        "title": "תצטרכו",
+        "description": "חומרים, חשבונות או הכנות שכדאי שיהיו מוכנים, אחד בכל פריט."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "הסתרת אומדן הזמן",
+        "description": "הסתרת משך השיעור ומה שהוא כולל."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "שיעור",
+        "description": "הדף של שיעור אחר לתיאור; ריק הוא השיעור של דף זה."
+      }
+    ]
+  }
+}

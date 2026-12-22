@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Pamuter garis wektu",
+    "description": "Kedadean ing wektu, nganggo telung cara: pita sing bisa digeret nganggo ringkesan, siji slide saben kedadean, utawa dhaptar biasa. Kedadean iku dhaptar sing koktulis, saben siji nganggo tanggal lan judhul."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Judhul",
+        "description": "Dituduhake ing header garis wektu."
+      },
+      {
+        "property": "view",
+        "title": "Tampilan",
+        "description": "Carane garis wektu dibukak: pita sing digeret, siji slide saben kedadean, utawa dhaptar biasa.",
+        "options": {
+          "bands": "Pita",
+          "slides": "Slide",
+          "list": "Dhaptar"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Event",
+        "description": "Dhaptar nganggo siji butir saben kedadean. Wiwitana saben butir nganggo tanggal ing elemen time, banjur judhul, banjur teks utawa gambar apa wae."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Delikna header",
+        "description": "Tanpa bingkai lan header, kanggo garis wektu ing njero blok liya."
+      }
+    ]
+  }
+}

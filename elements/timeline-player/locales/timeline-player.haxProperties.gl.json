@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Reprodutor de liña de tempo",
+    "description": "Eventos no tempo, de tres formas: bandas que se arrastran cunha vista xeral, unha diapositiva por evento ou unha lista sinxela. Os eventos son unha lista que escribes ti, cada un cunha data e un título."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Título",
+        "description": "Móstrase na cabeceira da liña de tempo."
+      },
+      {
+        "property": "view",
+        "title": "Vista",
+        "description": "Como se abre a liña de tempo: bandas que arrastras, unha diapositiva por evento ou a lista sinxela.",
+        "options": {
+          "bands": "Bandas",
+          "slides": "Diapositivas",
+          "list": "Lista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Eventos",
+        "description": "Unha lista cun elemento por evento. Comeza cada elemento cunha data nun elemento time, logo un título e despois o texto ou a imaxe que queiras."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ocultar cabeceira",
+        "description": "Omite o marco e a cabeceira, para unha liña de tempo dentro doutro bloque."
+      }
+    ]
+  }
+}

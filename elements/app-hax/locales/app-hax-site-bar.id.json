@@ -47,6 +47,7 @@
   "downloadPreparing": "Menyiapkan {siteName} untuk diunduh",
   "optionsFor": "Opsi untuk {title}",
   "copySiteTitle": "Salin {title}?",
+  "copySiteMessage": "Membuat situs baru dengan halaman, file, dan pengaturan yang sama, bernama \"{title} (copy)\". Aslinya tidak berubah.",
   "copySiteConfirm": "Salin situs",
   "archiveSiteTitle": "Arsipkan {title}?",
   "archiveSiteMessage": "{title} keluar dari situs aktif Anda. Anda dapat memulihkan atau mengunduhnya dari Arsip kapan saja.",

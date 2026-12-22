@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ihe ọkpụkpọ usoro oge",
+    "description": "Ihe omume n'oge, n'ụzọ atọ: eriri a na-adọkpụ na nchịkọta, otu slaịdị maka ihe omume ọ bụla, ma ọ bụ ndepụta nkịtị. Ihe omume bụ ndepụta ị na-ede, nke ọ bụla nwere ụbọchị na isiokwu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Aha",
+        "description": "Egosiri n'isi usoro oge."
+      },
+      {
+        "property": "view",
+        "title": "Nlele",
+        "description": "Otu usoro oge si emepe: eriri ị na-adọkpụ, otu slaịdị maka ihe omume ọ bụla, ma ọ bụ ndepụta nkịtị.",
+        "options": {
+          "bands": "Ìgwè",
+          "slides": "Slaịdụ",
+          "list": "Ndepụta"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Mmemme",
+        "description": "Ndepụta nwere otu ihe maka ihe omume ọ bụla. Jiri ụbọchị dị n'ihe time malite ihe ọ bụla, emesịa isiokwu, emesịa ederede ma ọ bụ onyonyo ọ bụla."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Zoo isi",
+        "description": "Wepụ okirikiri na isi, maka usoro oge dị n'ime ngọngọ ọzọ."
+      }
+    ]
+  }
+}

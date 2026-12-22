@@ -21,6 +21,8 @@
   "viewsDescription": "Zapisane zapytania wyświetlane jako bloki",
   "features": "Funkcje",
   "featuresDescription": "Włączaj lub wyłączaj funkcje",
+  "plugins": "Wtyczki",
+  "pluginsDescription": "Włączaj i wyłączaj wtyczki dla tej witryny",
   "editor": "Edytor",
   "editorDescription": "Poziom doświadczenia i pasek narzędzi",
   "blocks": "Bloki",

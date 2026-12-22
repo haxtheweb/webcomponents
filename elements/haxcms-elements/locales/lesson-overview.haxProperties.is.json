@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Yfirlit kennslustundar",
+    "description": "Samantekt með hápunktum efst í kennslustund."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Hæfniviðmið",
+        "description": "Hvað nemendur munu geta gert, eitt í hverju atriði."
+      },
+      {
+        "property": "needs",
+        "title": "Þú þarft",
+        "description": "Efni, aðgangar eða uppsetning sem þarf að vera tilbúin, eitt í hverju atriði."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Fela tímaáætlunina",
+        "description": "Fela hversu langan tíma kennslustundin tekur og hvað er í henni."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Kennslustund",
+        "description": "Síða annarrar kennslustundar sem á að lýsa; autt er kennslustund þessarar síðu."
+      }
+    ]
+  }
+}

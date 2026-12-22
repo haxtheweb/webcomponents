@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "ឯកសារផែនទី",
+    "description": "បង្ហាញឯកសារទិន្នន័យផែនទី (KMZ ឬ KML ពី Google Earth)៖ គ្រប់ទីកន្លែងក្នុងនោះជាបញ្ជី ជាមួយតំណទាញយក។ ផែនទីអន្តរកម្មនឹងមកដល់ឆាប់ៗ។"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "ឯកសារផែនទី",
+        "description": "ផ្ទុកឡើង ឬភ្ជាប់តំណទៅឯកសារ .kmz ឬ .kml។"
+      },
+      {
+        "property": "label",
+        "title": "ឈ្មោះផែនទី",
+        "description": "បង្ហាញជាចំណងជើងផែនទី និងអានដោយកម្មវិធីអានអេក្រង់។"
+      },
+      {
+        "slot": "",
+        "title": "ការពិពណ៌នា",
+        "description": "អ្វីដែលផែនទីបង្ហាញ។"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "ទម្រង់ឯកសារ",
+        "description": "ទុកនៅស្វ័យប្រវត្តិដើម្បីអានពីឈ្មោះឯកសារ។",
+        "options": {
+          "": "ស្វ័យប្រវត្តិ",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

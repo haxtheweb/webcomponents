@@ -2,10 +2,11 @@
   "barChart": "डेटा · बार चार्ट",
   "lineChart": "डेटा · लाइन चार्ट",
   "pieChart": "डेटा · पाय चार्ट",
-  "showDataTable": "डेटा तक्ता दाखवा",
-  "downloadData": "डेटा डाउनलोड करा (.csv)",
-  "series": "मालिका {n}",
   "barChartLabel": "स्तंभालेख",
   "lineChartLabel": "रेषालेख",
-  "pieChartLabel": "वर्तुळालेख"
+  "pieChartLabel": "वर्तुळालेख",
+  "showDataTable": "डेटा तक्ता दाखवा",
+  "dataTable": "डेटा सारणी",
+  "downloadData": "डेटा डाउनलोड करा (.csv)",
+  "series": "मालिका {n}"
 }

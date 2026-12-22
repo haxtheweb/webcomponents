@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trasējuma atskaņotājs",
+    "description": "Atskaņo HAXcms dzinēja trasējumu: nostrādājušos āķus un spraudņus, kas tos izpildīja, katru krātuves tvērumu, vietnes slēdzeni un atbildi. Salīdzina divus trasējumus notikumu pa notikumam."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Trasējuma fails",
+        "description": "NDJSON eksports no žurnāla spraudņa skata Traces vai viens trasējums JSON formātā"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakcija",
+        "description": "Trasējuma id, ko rādīt pirmo; ja tukšs, pirmā transakcija failā"
+      },
+      {
+        "property": "compareId",
+        "title": "Salīdzināt ar",
+        "description": "Trasējuma id, ar ko salīdzināt skatā “Salīdzināt”"
+      },
+      {
+        "property": "view",
+        "title": "Skats",
+        "description": "Tukšs rāda laika skalu vai sarakstu lasītājiem, kuri vēlas mazāk kustības",
+        "options": {
+          "": "Laika skala (saraksts, ja kustība samazināta)",
+          "timeline": "Laika josla",
+          "list": "Saraksts",
+          "compare": "Salīdzināt"
+        }
+      }
+    ]
+  }
+}

@@ -152,6 +152,7 @@
   "importKindQuiz": "Testi",
   "importKindLink": "Saites",
   "importKindFiles": "Faili",
+  "noKitsMatchSearch": "Neviens Kit neatbilst “{term}”.",
   "clearSearch": "Notīrīt meklēšanu",
   "showAllKits": "Rādīt visus komplektus",
   "archivedSitesHeading": "Arhivētās vietnes",

@@ -425,6 +425,9 @@
   "layout3-1": "2: níos leithne & níos caoile",
   "linkAddress": "Seoladh an naisc",
   "linkPlaceholder": "Greamaigh nó clóscríobh nasc",
+  "linkNewWindow": "Oscail i bhfuinneog nua",
+  "linkOpensNewWindow": "Osclaítear i bhfuinneog nua",
+  "linkOptions": "Roghanna naisc",
   "listsOnly": "Liostaí amháin",
   "moreFormats": "Tuilleadh formáidí",
   "moreTools": "Tuilleadh uirlisí",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Níl aon teimpléad ag teacht leis an scagaire sin.",
   "includeTemplateFiles": "Cuir na comhaid a úsáideann sé san áireamh",
   "includeTemplateFilesDescription": "Cóipeálann sé na híomhánna agus na doiciméid a nascann sé leo, ionas go n-oibreoidh sé ar shuíomh eile freisin.",
+  "templateSavedIn": "Sábháladh an teimpléad \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "Sábháladh an teimpléad \"{title}\" le comhad amháin ({where})",
+  "templateSavedInWithFiles": "Sábháladh an teimpléad \"{title}\", líon na gcomhad: {count} ({where})",
+  "templateSavedInWithoutFiles": "Sábháladh an teimpléad \"{title}\" ({where}), ach níor sábháladh a chuid comhad: {message}",
   "uploadTooLarge": "tá an comhad {size} MB, agus glacann an suíomh seo le comhaid suas le {max} MB"
 }

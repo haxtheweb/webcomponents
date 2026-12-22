@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Amasayithi enethiwekhi ye-HAX",
+    "description": "Wonke amasayithi enethiwekhi ye-HAX njengekhadi, nezithonjana ezinyakazayo nemibala yebha yenethiwekhi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Imaphi amasayithi, ngokulandelana (ama-id ahlukaniswe ngezikhala: web cloud try learn lab elements art psu); shiya kungenalutho kuwo wonke"
+      }
+    ]
+  }
+}

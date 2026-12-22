@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Kujifunza kwangu",
+    "description": "Dashibodi ya alichofanya mgeni kwenye ukurasa, sehemu au tovuti hii."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Upeo",
+        "description": "Kurasa zipi inajumuisha, kulingana na ukurasa huu",
+        "options": {
+          "page": "Ukurasa huu",
+          "parent": "Ukurasa mzazi na kurasa zake ndogo",
+          "branch": "Tawi hili (ukurasa mzazi na kila kilicho chini yake)",
+          "children": "Kurasa zote ndogo chini ya ukurasa huu",
+          "site": "Tovuti nzima"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Mwonekano wa kuanzia",
+        "description": "Jinsi chati inavyopanga shughuli kwanza",
+        "options": {
+          "concepts": "Dhana",
+          "tags": "Lebo",
+          "sections": "Sehemu",
+          "activity": "Shughuli",
+          "element": "Kipengele",
+          "map": "Ramani"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Lengo",
+        "description": "Pete ya lengo kwenye rada, kwa asilimia (0 huificha)"
+      },
+      {
+        "property": "tiles",
+        "title": "Vigae vya muhtasari"
+      },
+      {
+        "property": "chart",
+        "title": "Chati"
+      },
+      {
+        "property": "pages",
+        "title": "Kurasa"
+      },
+      {
+        "property": "recent",
+        "title": "Shughuli za hivi karibuni"
+      },
+      {
+        "property": "preferences",
+        "title": "Mapendeleo"
+      }
+    ]
+  }
+}

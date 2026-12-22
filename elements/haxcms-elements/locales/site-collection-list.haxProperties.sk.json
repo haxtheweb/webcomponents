@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Inteligentná kolekcia",
+    "description": "Kolekcia zostavená z údajov manifestu webu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Nadradená",
+        "description": "Obmedziť výsledky na položky s touto nadradenou stránkou."
+      },
+      {
+        "property": "tags",
+        "title": "Značky",
+        "description": "Filtrovať podľa značiek (oddelených čiarkami)."
+      },
+      {
+        "property": "pageType",
+        "title": "Typ stránky",
+        "description": "Filtrovať podľa typu stránky."
+      },
+      {
+        "property": "published",
+        "title": "Stav publikovania",
+        "description": "Filtrovať podľa stavu publikovania."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Stav skrytia v ponukách",
+        "description": "Filtrovať podľa stavu skrytia v ponukách."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Súvisiace položky",
+        "description": "Filtrovať podľa súvisiacich položiek."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Zoradiť podľa",
+        "options": {
+          "title": "Názov",
+          "metadata.updated": "Dátum aktualizácie",
+          "metadata.created": "Dátum vytvorenia",
+          "order": "Poradie"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limit",
+        "description": "Obmedziť počet výsledkov."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Rozpojiť inteligentnú kolekciu",
+        "description": "Previesť na zoznam kolekcie na priamu úpravu; položky sa prestanú aktualizovať zo zdrojových stránok."
+      }
+    ]
+  }
+}

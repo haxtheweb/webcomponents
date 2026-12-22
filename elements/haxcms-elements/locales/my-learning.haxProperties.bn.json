@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "আমার শেখা",
+    "description": "এই পৃষ্ঠা, বিভাগ বা সাইটে দর্শক যা করেছেন তার ড্যাশবোর্ড।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "পরিসর",
+        "description": "এই পৃষ্ঠার সাপেক্ষে কোন পৃষ্ঠাগুলো অন্তর্ভুক্ত",
+        "options": {
+          "page": "এই পেজ",
+          "parent": "মূল পৃষ্ঠা ও এর উপপৃষ্ঠা",
+          "branch": "এই শাখা (মূল পৃষ্ঠা ও এর নিচের সবকিছু)",
+          "children": "এই পৃষ্ঠার নিচের সব উপপৃষ্ঠা",
+          "site": "পুরো সাইট"
+        }
+      },
+      {
+        "property": "view",
+        "title": "শুরুর ভিউ",
+        "description": "চার্ট প্রথমে কার্যক্রম কীভাবে ভাগ করে",
+        "options": {
+          "concepts": "ধারণা",
+          "tags": "ট্যাগ",
+          "sections": "বিভাগ",
+          "activity": "কার্যক্রম",
+          "element": "উপাদান",
+          "map": "মানচিত্র"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "লক্ষ্য",
+        "description": "রাডারে লক্ষ্যের বলয়, শতাংশে (০ দিলে লুকায়)"
+      },
+      {
+        "property": "tiles",
+        "title": "সারাংশ টাইল"
+      },
+      {
+        "property": "chart",
+        "title": "চার্ট"
+      },
+      {
+        "property": "pages",
+        "title": "পৃষ্ঠা"
+      },
+      {
+        "property": "recent",
+        "title": "সাম্প্রতিক কার্যক্রম"
+      },
+      {
+        "property": "preferences",
+        "title": "পছন্দসমূহ"
+      }
+    ]
+  }
+}

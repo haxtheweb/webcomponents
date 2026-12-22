@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "স্মার্ট সংগ্রহ",
+    "description": "সাইটের ম্যানিফেস্ট ডেটা থেকে তৈরি সংগ্রহ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "প্যারেন্ট",
+        "description": "এই মূল পৃষ্ঠার আইটেমগুলোতে ফলাফল সীমিত করুন।"
+      },
+      {
+        "property": "tags",
+        "title": "ট্যাগ",
+        "description": "ট্যাগ অনুযায়ী ফিল্টার করুন (কমা দিয়ে আলাদা)।"
+      },
+      {
+        "property": "pageType",
+        "title": "পেজের ধরন",
+        "description": "পৃষ্ঠার ধরন অনুযায়ী ফিল্টার করুন।"
+      },
+      {
+        "property": "published",
+        "title": "প্রকাশের অবস্থা",
+        "description": "প্রকাশের অবস্থা অনুযায়ী ফিল্টার করুন।"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "মেনুতে লুকানো অবস্থা",
+        "description": "মেনুতে লুকানো অবস্থা অনুযায়ী ফিল্টার করুন।"
+      },
+      {
+        "property": "relatedItems",
+        "title": "সম্পর্কিত আইটেম",
+        "description": "সম্পর্কিত আইটেম অনুযায়ী ফিল্টার করুন।"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "সাজান",
+        "options": {
+          "title": "শিরোনাম",
+          "metadata.updated": "হালনাগাদের তারিখ",
+          "metadata.created": "তৈরির তারিখ",
+          "order": "ক্রম"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "সীমা",
+        "description": "ফলাফলের সংখ্যা সীমিত করুন।"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "স্মার্ট সংগ্রহ আলাদা করুন",
+        "description": "সরাসরি সম্পাদনার জন্য সংগ্রহ তালিকায় রূপান্তর করুন; আইটেমগুলো আর উৎস পৃষ্ঠা থেকে স্বয়ংক্রিয়ভাবে হালনাগাদ হবে না।"
+      }
+    ]
+  }
+}

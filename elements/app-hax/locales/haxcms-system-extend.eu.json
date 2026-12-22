@@ -35,6 +35,8 @@
   "requiredHelp": "HAXek plugin hau behar du; ezin da desaktibatu.",
   "locked": "Aktibatuta mantenduta",
   "lockedHelp": "Hedapen honek plugin hau aktibatuta mantentzen du.",
+  "onEverywhere": "Aktibatuta gune guztietan",
+  "onEverywhereHelp": "HAXcms honek gune guztietan aktibatzen du; beraz, sistemako administratzaile batek bakarrik desaktiba dezake.",
   "blocked": "Blokeatuta",
   "blockedHelp": "Hedapen honek ez du plugin hau onartzen.",
   "missing": "Hau behar du: {list}, eta ez dago instalatuta",

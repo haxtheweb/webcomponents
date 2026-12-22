@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Encerramento da lição",
+    "description": "Encerra uma lição: o que foi visto, pontos-chave, uma verificação e para onde ir depois."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Pontos-chave",
+        "description": "O que levar daqui, um por item."
+      },
+      {
+        "slot": "",
+        "title": "Verificação",
+        "description": "Algo para refletir, geralmente uma pergunta de autorreflexão."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Texto do próximo passo",
+        "description": "Vazio usa o título da próxima lição."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link do próximo passo",
+        "description": "Vazio vai para a próxima lição."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lição",
+        "description": "A página de outra lição a encerrar; vazio é a lição desta página."
+      }
+    ]
+  }
+}

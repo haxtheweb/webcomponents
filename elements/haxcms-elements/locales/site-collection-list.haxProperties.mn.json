@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Ухаалаг цуглуулга",
+    "description": "Сайтын манифестын өгөгдлөөс бүтээсэн цуглуулга."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Эцэг",
+        "description": "Үр дүнг энэ эцэг хуудастай зүйлсээр хязгаарлах."
+      },
+      {
+        "property": "tags",
+        "title": "Шошгууд",
+        "description": "Шошгоор шүүх (таслалаар тусгаарласан)."
+      },
+      {
+        "property": "pageType",
+        "title": "Хуудасны төрөл",
+        "description": "Хуудасны төрлөөр шүүх."
+      },
+      {
+        "property": "published",
+        "title": "Нийтлэлийн төлөв",
+        "description": "Нийтлэлийн төлөвөөр шүүх."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Цэсэд нуугдсан төлөв",
+        "description": "Цэсэд нуугдсан төлөвөөр шүүх."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Холбоотой зүйлс",
+        "description": "Холбоотой зүйлсээр шүүх."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Эрэмбэлэх",
+        "options": {
+          "title": "Гарчиг",
+          "metadata.updated": "Шинэчилсэн огноо",
+          "metadata.created": "Үүсгэсэн огноо",
+          "order": "Дараалал"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Хязгаар",
+        "description": "Үр дүнгийн тоог хязгаарлах."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Ухаалаг цуглуулгыг салгах",
+        "description": "Шууд засварлахын тулд Цуглуулгын жагсаалт болгон хувиргах; зүйлс эх хуудаснаас автоматаар шинэчлэгдэхээ болино."
+      }
+    ]
+  }
+}

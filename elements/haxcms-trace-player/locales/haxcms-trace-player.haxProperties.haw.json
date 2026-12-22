@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Mea hoʻokani meheu",
+    "description": "Hoʻokani hou i kahi meheu o ka ʻenekini HAXcms: nā lou i holo a me nā mea hoʻopili i hoʻoholo iā lākou, kēlā me kēia palena waiho, ka laka kahua a me ka pane. Hoʻohālikelike i ʻelua meheu ma kēlā me kēia hanana."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Faila meheu",
+        "description": "He hoʻopuka NDJSON mai ka nānaina Traces o ka mea hoʻopili moʻolelo, a i ʻole hoʻokahi meheu ma JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Kālepa",
+        "description": "Ka id o ka meheu e hōʻike mua ai; ke kālepa mua i ka faila ke hakahaka"
+      },
+      {
+        "property": "compareId",
+        "title": "Hoʻohālikelike me",
+        "description": "Ka id o ka meheu e hoʻohālikelike ai ma ka nānaina Hoʻohālikelike"
+      },
+      {
+        "property": "view",
+        "title": "Hiʻohiʻona",
+        "description": "Hōʻike ka hakahaka i ka laina manawa, a i ʻole ka papa inoa no ka poʻe heluhelu makemake i ka ʻoni liʻiliʻi",
+        "options": {
+          "": "Laina manawa (papa inoa ke hōʻemi ʻia ka ʻoni)",
+          "timeline": "Laina manawa",
+          "list": "Papa helu",
+          "compare": "Hoʻohālikelike"
+        }
+      }
+    ]
+  }
+}

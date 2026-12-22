@@ -425,6 +425,9 @@
   "layout3-1": "2: laiem ja kitsam",
   "linkAddress": "Lingi aadress",
   "linkPlaceholder": "Kleebi või sisesta link",
+  "linkNewWindow": "Ava uues aknas",
+  "linkOpensNewWindow": "Avaneb uues aknas",
+  "linkOptions": "Lingi valikud",
   "listsOnly": "Ainult loendid",
   "moreFormats": "Rohkem vorminguid",
   "moreTools": "Rohkem tööriistu",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ükski mall ei vasta sellele filtrile.",
   "includeTemplateFiles": "Kaasa failid, mida see kasutab",
   "includeTemplateFilesDescription": "Kopeerib pildid ja dokumendid, millele see viitab, et see töötaks ka teisel saidil.",
+  "templateSavedIn": "Mall „{title}“ salvestatud ({where})",
+  "templateSavedInWithOneFile": "Mall „{title}“ salvestatud 1 failiga ({where})",
+  "templateSavedInWithFiles": "Mall „{title}“ salvestatud {count} failiga ({where})",
+  "templateSavedInWithoutFiles": "Mall „{title}“ salvestatud ({where}), kuid ilma failideta: {message}",
   "uploadTooLarge": "fail on {size} MB, aga see sait võtab vastu faile kuni {max} MB"
 }

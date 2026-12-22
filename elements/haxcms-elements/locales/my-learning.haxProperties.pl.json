@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Moja nauka",
+    "description": "Panel z tym, co odwiedzający zrobił na tej stronie, w sekcji lub witrynie."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Zakres",
+        "description": "Które strony obejmuje względem tej strony",
+        "options": {
+          "page": "Ta strona",
+          "parent": "Strona nadrzędna i jej podstrony",
+          "branch": "Ta gałąź (strona nadrzędna i wszystko pod nią)",
+          "children": "Wszystkie podstrony tej strony",
+          "site": "Cała witryna"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Widok początkowy",
+        "description": "Jak wykres najpierw grupuje aktywność",
+        "options": {
+          "concepts": "Pojęcia",
+          "tags": "Tagi",
+          "sections": "Sekcje",
+          "activity": "Aktywność",
+          "element": "Element",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Cel",
+        "description": "Pierścień celu na radarze, w procentach (0 go ukrywa)"
+      },
+      {
+        "property": "tiles",
+        "title": "Kafelki podsumowania"
+      },
+      {
+        "property": "chart",
+        "title": "Wykres"
+      },
+      {
+        "property": "pages",
+        "title": "Strony"
+      },
+      {
+        "property": "recent",
+        "title": "Ostatnia aktywność"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferencje"
+      }
+    ]
+  }
+}

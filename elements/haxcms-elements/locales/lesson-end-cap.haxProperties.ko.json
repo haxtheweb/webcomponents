@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "수업 마무리",
+    "description": "수업을 마무리합니다. 다룬 내용, 핵심 사항, 확인, 다음에 갈 곳을 보여 줍니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "핵심 내용",
+        "description": "기억할 내용으로, 항목마다 하나씩 씁니다."
+      },
+      {
+        "slot": "",
+        "title": "확인",
+        "description": "되돌아볼 내용으로, 보통 자기 성찰 질문입니다."
+      },
+      {
+        "property": "nextLabel",
+        "title": "다음 단계 텍스트",
+        "description": "비워 두면 다음 수업의 제목을 사용합니다."
+      },
+      {
+        "property": "nextLink",
+        "title": "다음 단계 링크",
+        "description": "비워 두면 다음 수업으로 이동합니다."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "레슨",
+        "description": "마무리할 다른 수업의 페이지입니다. 비워 두면 이 페이지의 수업입니다."
+      }
+    ]
+  }
+}

@@ -35,6 +35,8 @@
   "requiredHelp": "HAX pilagiinii kana barbaada; cufamuu hin danda'u.",
   "locked": "Banaa ta'ee tura",
   "lockedHelp": "Diriirsi kun pilagiinii kana banaa godha.",
+  "onEverywhere": "Saayitii hundaaf banaa",
+  "onEverywhereHelp": "HAXcms kun saayitii hundaaf bana, kanaafuu bulchaa sirnaa qofatu cufuu danda'a.",
   "blocked": "Ugguramaa",
   "blockedHelp": "Diriirsi kun pilagiinii kana hin hayyamu.",
   "missing": "{list} barbaada, kan hin dhaabamne",

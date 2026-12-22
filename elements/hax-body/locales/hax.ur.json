@@ -425,6 +425,9 @@
   "layout3-1": "2: زیادہ چوڑا اور زیادہ تنگ",
   "linkAddress": "لنک کا پتہ",
   "linkPlaceholder": "لنک چسپاں کریں یا لکھیں",
+  "linkNewWindow": "نئی ونڈو میں کھولیں",
+  "linkOpensNewWindow": "نئی ونڈو میں کھلتا ہے",
+  "linkOptions": "لنک کے اختیارات",
   "listsOnly": "صرف فہرستیں",
   "moreFormats": "مزید فارمیٹس",
   "moreTools": "مزید ٹولز",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "کوئی ٹیمپلیٹ اس فلٹر سے میل نہیں کھاتا۔",
   "includeTemplateFiles": "اس کی استعمال کردہ فائلیں شامل کریں",
   "includeTemplateFilesDescription": "جن تصاویر اور دستاویزات سے یہ منسلک ہے انہیں کاپی کرتا ہے، تاکہ یہ دوسری سائٹ پر بھی کام کرے۔",
+  "templateSavedIn": "ٹیمپلیٹ \"{title}\" محفوظ ہو گیا ({where})",
+  "templateSavedInWithOneFile": "ٹیمپلیٹ \"{title}\" 1 فائل کے ساتھ محفوظ ہو گیا ({where})",
+  "templateSavedInWithFiles": "ٹیمپلیٹ \"{title}\" {count} فائلوں کے ساتھ محفوظ ہو گیا ({where})",
+  "templateSavedInWithoutFiles": "ٹیمپلیٹ \"{title}\" محفوظ ہو گیا ({where})، مگر اس کی فائلیں نہیں: {message}",
   "uploadTooLarge": "فائل {size} MB کی ہے، اور یہ سائٹ {max} MB تک کی فائلیں قبول کرتی ہے"
 }

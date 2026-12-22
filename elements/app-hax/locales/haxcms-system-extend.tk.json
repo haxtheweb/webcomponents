@@ -35,6 +35,8 @@
   "requiredHelp": "HAX-a bu plugin gerek; ony öçürip bolmaýar.",
   "locked": "Açyk saklanýar",
   "lockedHelp": "Bu ýerleşdiriş bu plugini açyk saklaýar.",
+  "onEverywhere": "Ähli saýtlar üçin açyk",
+  "onEverywhereHelp": "Bu HAXcms ony ähli saýtlar üçin açýar, şonuň üçin ony diňe ulgam dolandyryjysy öçürip biler.",
   "blocked": "Petiklenen",
   "blockedHelp": "Bu ýerleşdiriş bu plugine rugsat bermeýär.",
   "missing": "{list} gerek, ol gurnalmadyk",

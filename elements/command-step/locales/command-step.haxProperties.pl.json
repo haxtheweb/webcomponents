@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Krok z poleceniem",
+    "description": "Polecenie do uruchomienia, co powinno się pojawić, gdy działa, i co zrobić, gdy nie działa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Tytuł",
+        "description": "Co robi ten krok; wyświetlane w nagłówku."
+      },
+      {
+        "property": "command",
+        "title": "Polecenie",
+        "description": "Polecenie do uruchomienia. Zwykły tekst; podziały wierszy są zachowywane."
+      },
+      {
+        "property": "output",
+        "title": "Powinieneś zobaczyć",
+        "description": "Co polecenie wypisuje, gdy działa. Pozostaw puste, aby ukryć tę część."
+      },
+      {
+        "slot": "",
+        "title": "Jeśli się nie zgadza",
+        "description": "Co wypróbować, gdy wynik jest inny."
+      }
+    ]
+  }
+}

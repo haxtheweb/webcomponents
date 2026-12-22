@@ -425,6 +425,9 @@
   "layout3-1": "2: шире и уже",
   "linkAddress": "Адрес ссылки",
   "linkPlaceholder": "Вставьте или введите ссылку",
+  "linkNewWindow": "Открыть в новом окне",
+  "linkOpensNewWindow": "Открывается в новом окне",
+  "linkOptions": "Параметры ссылки",
   "listsOnly": "Только списки",
   "moreFormats": "Больше форматов",
   "moreTools": "Больше инструментов",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Нет шаблонов, подходящих под этот фильтр.",
   "includeTemplateFiles": "Включить используемые файлы",
   "includeTemplateFilesDescription": "Копирует изображения и документы, на которые он ссылается, чтобы он работал и на другом сайте.",
+  "templateSavedIn": "Шаблон «{title}» сохранён ({where})",
+  "templateSavedInWithOneFile": "Шаблон «{title}» сохранён с 1 файлом ({where})",
+  "templateSavedInWithFiles": "Шаблон «{title}» сохранён, файлов: {count} ({where})",
+  "templateSavedInWithoutFiles": "Шаблон «{title}» сохранён ({where}), но без файлов: {message}",
   "uploadTooLarge": "размер файла {size} МБ, а этот сайт принимает файлы до {max} МБ"
 }

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Fail peta",
+    "description": "Memaparkan fail data peta (KMZ atau KML daripada Google Earth): setiap tempat di dalamnya sebagai senarai, dengan pautan muat turun. Peta interaktif akan datang."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Fail peta",
+        "description": "Muat naik atau pautkan fail .kmz atau .kml."
+      },
+      {
+        "property": "label",
+        "title": "Nama peta",
+        "description": "Dipaparkan sebagai tajuk peta dan dibaca oleh pembaca skrin."
+      },
+      {
+        "slot": "",
+        "title": "Penerangan",
+        "description": "Apa yang ditunjukkan oleh peta."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Format fail",
+        "description": "Biarkan pada Automatik untuk dibaca daripada nama fail.",
+        "options": {
+          "": "Automatik",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

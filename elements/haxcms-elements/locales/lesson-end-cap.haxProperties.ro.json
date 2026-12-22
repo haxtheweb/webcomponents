@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Încheierea lecției",
+    "description": "Încheie o lecție: ce s-a parcurs, ideile principale, o verificare și încotro mergi mai departe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Idei principale",
+        "description": "Ce trebuie reținut, câte unul pe rând."
+      },
+      {
+        "slot": "",
+        "title": "Verificare",
+        "description": "Ceva la care să reflectezi, de obicei o întrebare de autoreflecție."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Textul pasului următor",
+        "description": "Gol folosește titlul lecției următoare."
+      },
+      {
+        "property": "nextLink",
+        "title": "Linkul pasului următor",
+        "description": "Gol duce la lecția următoare."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lecție",
+        "description": "Pagina altei lecții de încheiat; gol înseamnă lecția acestei pagini."
+      }
+    ]
+  }
+}

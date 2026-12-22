@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX नेटवर्क साइटें",
+    "description": "HAX नेटवर्क की हर साइट एक कार्ड के रूप में, नेटवर्क बार के अपने एनिमेटेड आइकन और रंगों के साथ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "कौन सी साइटें, क्रम से (स्पेस से अलग की गई आईडी: web cloud try learn lab elements art psu); सभी के लिए खाली छोड़ें"
+      }
+    ]
+  }
+}

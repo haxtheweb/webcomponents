@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "میری سکھیا",
+    "description": "وزیٹر نے ایس صفحے، حصے یا سائٹ تے جو کیتا اوہدا ڈیش بورڈ۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "دائرہ",
+        "description": "ایس صفحے دے حساب نال کیہڑے صفحے شامل نیں",
+        "options": {
+          "page": "ایہہ صفحہ",
+          "parent": "مڈھلا صفحہ تے اوہدے ذیلی صفحے",
+          "branch": "ایہ شاخ (مڈھلا صفحہ تے اوہدے تھلے سب کجھ)",
+          "children": "ایس صفحے دے سارے ذیلی صفحے",
+          "site": "پوری سائٹ"
+        }
+      },
+      {
+        "property": "view",
+        "title": "مڈھلا منظر",
+        "description": "چارٹ سرگرمی نوں پہلاں کیویں گروپ کردا اے",
+        "options": {
+          "concepts": "تصورات",
+          "tags": "ٹیگ",
+          "sections": "حصے",
+          "activity": "سرگرمی",
+          "element": "عنصر",
+          "map": "نقشہ"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "مقصد",
+        "description": "ریڈار تے ٹیچے دا گھیرا، فیصد وچ (0 ایہنوں لکاؤندا اے)"
+      },
+      {
+        "property": "tiles",
+        "title": "خلاصے دے خانے"
+      },
+      {
+        "property": "chart",
+        "title": "چارٹ"
+      },
+      {
+        "property": "pages",
+        "title": "صفحے"
+      },
+      {
+        "property": "recent",
+        "title": "حالیہ سرگرمی"
+      },
+      {
+        "property": "preferences",
+        "title": "ترجیحاں"
+      }
+    ]
+  }
+}

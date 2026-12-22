@@ -2,10 +2,11 @@
   "barChart": "Data · Súluskipan",
   "lineChart": "Data · Linjuskipan",
   "pieChart": "Data · Kakuskipan",
-  "showDataTable": "Vís dataskipan",
-  "downloadData": "Heinta data (.csv)",
-  "series": "Røð {n}",
   "barChartLabel": "súlurit",
   "lineChartLabel": "linjurit",
-  "pieChartLabel": "kakurit"
+  "pieChartLabel": "kakurit",
+  "showDataTable": "Vís dataskipan",
+  "dataTable": "Dátutalva",
+  "downloadData": "Heinta data (.csv)",
+  "series": "Røð {n}"
 }

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Térképfájl",
+    "description": "Egy térképadatfájlt mutat (KMZ vagy KML a Google Earthből): minden benne lévő helyet listában, letöltési hivatkozással. Az interaktív térkép még készül."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Térképfájl",
+        "description": "Tölts fel vagy hivatkozz egy .kmz vagy .kml fájlra."
+      },
+      {
+        "property": "label",
+        "title": "Térkép neve",
+        "description": "A térkép címsoraként jelenik meg, és a képernyőolvasók felolvassák."
+      },
+      {
+        "slot": "",
+        "title": "Leírás",
+        "description": "Mit mutat a térkép."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Fájlformátum",
+        "description": "Hagyd Automatikuson, hogy a fájlnévből derüljön ki.",
+        "options": {
+          "": "Automatikus",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

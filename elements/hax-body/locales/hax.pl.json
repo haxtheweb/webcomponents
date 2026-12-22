@@ -425,6 +425,9 @@
   "layout3-1": "2: szersza i węższa",
   "linkAddress": "Adres łącza",
   "linkPlaceholder": "Wklej lub wpisz łącze",
+  "linkNewWindow": "Otwórz w nowym oknie",
+  "linkOpensNewWindow": "Otwiera się w nowym oknie",
+  "linkOptions": "Opcje linku",
   "listsOnly": "Tylko listy",
   "moreFormats": "Więcej formatów",
   "moreTools": "Więcej narzędzi",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Żaden szablon nie pasuje do tego filtra.",
   "includeTemplateFiles": "Dołącz pliki, których używa",
   "includeTemplateFilesDescription": "Kopiuje obrazy i dokumenty, do których prowadzi, aby działał również w innej witrynie.",
+  "templateSavedIn": "Zapisano szablon „{title}” ({where})",
+  "templateSavedInWithOneFile": "Zapisano szablon „{title}” z 1 plikiem ({where})",
+  "templateSavedInWithFiles": "Zapisano szablon „{title}”, liczba plików: {count} ({where})",
+  "templateSavedInWithoutFiles": "Zapisano szablon „{title}” ({where}), ale bez jego plików: {message}",
   "uploadTooLarge": "plik ma {size} MB, a ta witryna przyjmuje pliki do {max} MB"
 }

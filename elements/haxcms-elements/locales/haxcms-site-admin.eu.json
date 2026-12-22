@@ -21,6 +21,8 @@
   "viewsDescription": "Blokeen gisa erakusten diren gordetako kontsultak",
   "features": "Eginbideak",
   "featuresDescription": "Aktibatu edo desaktibatu gaitasunak",
+  "plugins": "Pluginak",
+  "pluginsDescription": "Aktibatu edo desaktibatu gune honetako pluginak",
   "editor": "Editorea",
   "editorDescription": "Esperientzia-maila eta tresna-barra",
   "blocks": "Blokeak",

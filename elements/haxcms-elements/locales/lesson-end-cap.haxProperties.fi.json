@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Oppitunnin lopetus",
+    "description": "Päättää oppitunnin: mitä käsiteltiin, ydinkohdat, tarkistuskysymys ja mihin seuraavaksi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Tärkeimmät kohdat",
+        "description": "Mitä kannattaa muistaa, yksi kohta kerrallaan."
+      },
+      {
+        "slot": "",
+        "title": "Tarkistuskysymys",
+        "description": "Jotain pohdittavaa, yleensä itsereflektiokysymys."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Seuraavan vaiheen teksti",
+        "description": "Tyhjä käyttää seuraavan oppitunnin otsikkoa."
+      },
+      {
+        "property": "nextLink",
+        "title": "Seuraavan vaiheen linkki",
+        "description": "Tyhjä vie seuraavaan oppituntiin."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Oppitunti",
+        "description": "Toisen päätettävän oppitunnin sivu; tyhjä tarkoittaa tämän sivun oppituntia."
+      }
+    ]
+  }
+}

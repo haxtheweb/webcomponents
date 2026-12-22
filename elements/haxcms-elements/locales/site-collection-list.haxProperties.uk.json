@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Розумна добірка",
+    "description": "Добірка, побудована за даними маніфесту сайту."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Батьківська сторінка",
+        "description": "Показувати лише елементи з цією батьківською сторінкою."
+      },
+      {
+        "property": "tags",
+        "title": "Теги",
+        "description": "Фільтр за мітками (через кому)."
+      },
+      {
+        "property": "pageType",
+        "title": "Тип сторінки",
+        "description": "Фільтр за типом сторінки."
+      },
+      {
+        "property": "published",
+        "title": "Стан публікації",
+        "description": "Фільтр за станом публікації."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Стан «Приховано в меню»",
+        "description": "Фільтр за станом «Приховано в меню»."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Пов’язані елементи",
+        "description": "Фільтр за пов’язаними елементами."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Сортувати за",
+        "options": {
+          "title": "Назва",
+          "metadata.updated": "Дата оновлення",
+          "metadata.created": "Дата створення",
+          "order": "Порядок"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Ліміт",
+        "description": "Обмежити кількість результатів."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Розібрати розумну добірку",
+        "description": "Перетворити на список добірки для прямого редагування; елементи більше не оновлюватимуться з вихідних сторінок."
+      }
+    ]
+  }
+}

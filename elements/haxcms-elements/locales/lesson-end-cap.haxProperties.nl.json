@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lesafsluiting",
+    "description": "Sluit een les af: wat is behandeld, kernpunten, een check-in en waar je verder kunt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Kernpunten",
+        "description": "Wat je moet onthouden, één per item."
+      },
+      {
+        "slot": "",
+        "title": "Check-in",
+        "description": "Iets om over na te denken, meestal een zelfreflectievraag."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Tekst voor volgende stap",
+        "description": "Leeg gebruikt de titel van de volgende les."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link voor volgende stap",
+        "description": "Leeg gaat naar de volgende les."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Les",
+        "description": "De pagina van een andere les om af te sluiten; leeg is de les van deze pagina."
+      }
+    ]
+  }
+}

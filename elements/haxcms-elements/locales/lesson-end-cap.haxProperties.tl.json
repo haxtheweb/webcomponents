@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Pagtatapos ng aralin",
+    "description": "Nagsasara ng aralin: ang tinalakay, mahahalagang punto, pagsusuri at kung saan susunod na pupunta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Mahahalagang punto",
+        "description": "Ang dapat tandaan, isa bawat item."
+      },
+      {
+        "slot": "",
+        "title": "Pagsusuri",
+        "description": "Isang bagay na pagninilayan, karaniwang tanong para sa pagninilay sa sarili."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Teksto ng susunod na hakbang",
+        "description": "Kapag blangko, ginagamit ang pamagat ng susunod na aralin."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link ng susunod na hakbang",
+        "description": "Kapag blangko, papunta sa susunod na aralin."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Aralin",
+        "description": "Ang pahina ng ibang araling tatapusin; blangko ay ang aralin ng pahinang ito."
+      }
+    ]
+  }
+}

@@ -47,6 +47,7 @@
   "downloadPreparing": "Ke hoʻomākaukau nei iā {siteName} no ka hoʻoili iho",
   "optionsFor": "Nā koho no {title}",
   "copySiteTitle": "Kope iā {title}?",
+  "copySiteMessage": "Hana i kahua pūnaewele hou me nā ʻaoʻao, nā faila a me nā hoʻonohonoho like, i kapa ʻia ʻo \"{title} (copy)\". ʻAʻole loli ke kumu.",
   "copySiteConfirm": "Kope i ke kahua",
   "archiveSiteTitle": "Waihona iā {title}?",
   "archiveSiteMessage": "Haʻalele ʻo {title} i kou mau kahua hana. Hiki iā ʻoe ke hoʻihoʻi a hoʻoili iho paha iā ia mai Nā mea i waihona ʻia i kēlā me kēia manawa.",

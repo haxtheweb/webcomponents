@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "የትምህርቱ አጠቃላይ እይታ",
+    "description": "በትምህርት መጀመሪያ ላይ የጎላ ነጥቦች ማጠቃለያ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "ዓላማዎች",
+        "description": "ተማሪዎች ምን ማድረግ እንደሚችሉ፣ እያንዳንዱ አንድ።"
+      },
+      {
+        "property": "needs",
+        "title": "የሚያስፈልግዎ",
+        "description": "ዝግጁ መሆን ያለባቸው ቁሳቁሶች፣ መለያዎች ወይም ዝግጅት፣ እያንዳንዱ አንድ።"
+      },
+      {
+        "property": "hideEstimate",
+        "title": "የጊዜ ግምቱን ደብቅ",
+        "description": "ትምህርቱ ምን ያህል እንደሚወስድ እና ምን እንደያዘ ደብቅ።"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "ትምህርት",
+        "description": "የሚገለጸው የሌላ ትምህርት ገጽ፤ ባዶ ማለት የዚህ ገጽ ትምህርት ነው።"
+      }
+    ]
+  }
+}

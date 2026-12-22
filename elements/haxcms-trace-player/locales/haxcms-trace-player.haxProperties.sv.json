@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Spårningsspelare",
+    "description": "Spelar upp ett spår från HAXcms-motorn: hookarna som utlöstes och tilläggen som körde dem, varje lagringsområde, webbplatslåset och svaret. Jämför två spår händelse för händelse."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Spårfil",
+        "description": "En NDJSON-export från loggtilläggets Traces-vy, eller ett spår som JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaktion",
+        "description": "Spår-id:t som visas först; den första transaktionen i filen när fältet är tomt"
+      },
+      {
+        "property": "compareId",
+        "title": "Jämför med",
+        "description": "Spår-id:t att jämföra med i vyn Jämför"
+      },
+      {
+        "property": "view",
+        "title": "Vy",
+        "description": "Tomt visar tidslinjen, eller listan för läsare som föredrar minskad rörelse",
+        "options": {
+          "": "Tidslinje (lista vid minskad rörelse)",
+          "timeline": "Tidslinje",
+          "list": "Lista",
+          "compare": "Jämför"
+        }
+      }
+    ]
+  }
+}

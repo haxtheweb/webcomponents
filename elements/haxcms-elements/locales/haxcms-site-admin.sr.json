@@ -21,6 +21,8 @@
   "viewsDescription": "Сачувани упити приказани као блокови",
   "features": "Функције",
   "featuresDescription": "Укључите или искључите могућности",
+  "plugins": "Додаци",
+  "pluginsDescription": "Укључите или искључите додатке за овај сајт",
   "editor": "Уређивач",
   "editorDescription": "Ниво искуства и трака са алаткама",
   "blocks": "Блокови",

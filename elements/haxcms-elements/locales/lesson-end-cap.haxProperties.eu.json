@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ikasgaiaren amaiera",
+    "description": "Ikasgai bat ixten du: zer landu den, puntu nagusiak, egiaztapena eta nora joan ondoren."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Gako nagusiak",
+        "description": "Zer gogoratu behar den, bana."
+      },
+      {
+        "slot": "",
+        "title": "Egiaztapena",
+        "description": "Hausnartzeko zerbait, normalean autohausnarketarako galdera bat."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Hurrengo urratsaren testua",
+        "description": "Hutsik, hurrengo ikasgaiaren izenburua erabiltzen du."
+      },
+      {
+        "property": "nextLink",
+        "title": "Hurrengo urratsaren esteka",
+        "description": "Hutsik, hurrengo ikasgaira doa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ikasgaia",
+        "description": "Itxi beharreko beste ikasgai baten orria; hutsik, orri honetako ikasgaia da."
+      }
+    ]
+  }
+}

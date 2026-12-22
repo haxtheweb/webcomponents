@@ -2,10 +2,11 @@
   "barChart": "Ma’lumotlar · Ustunli diagramma",
   "lineChart": "Ma’lumotlar · Chiziqli diagramma",
   "pieChart": "Ma’lumotlar · Doiraviy diagramma",
-  "showDataTable": "Ma’lumotlar jadvalini ko‘rsatish",
-  "downloadData": "Ma’lumotlarni yuklab olish (.csv)",
-  "series": "{n}-qator",
   "barChartLabel": "ustunli diagramma",
   "lineChartLabel": "chiziqli diagramma",
-  "pieChartLabel": "doiraviy diagramma"
+  "pieChartLabel": "doiraviy diagramma",
+  "showDataTable": "Ma’lumotlar jadvalini ko‘rsatish",
+  "dataTable": "Maʼlumotlar jadvali",
+  "downloadData": "Ma’lumotlarni yuklab olish (.csv)",
+  "series": "{n}-qator"
 }

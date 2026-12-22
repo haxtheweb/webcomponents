@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Spurludilo",
+    "description": "Reludas spuron de la HAXcms-motoro: la ekigitajn hokojn kaj la kromprogramojn kiuj rulis ilin, ĉiun konservan amplekson, la retejan ŝloson kaj la respondon. Komparas du spurojn evento post evento."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Spurdosiero",
+        "description": "NDJSON-eksporto el la vido Traces de la protokola kromprogramo, aŭ unu spuro kiel JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakcio",
+        "description": "La identigilo de la spuro montrota unue; la unua transakcio en la dosiero se malplena"
+      },
+      {
+        "property": "compareId",
+        "title": "Kompari kun",
+        "description": "La identigilo de la spuro por komparo en la vido Kompari"
+      },
+      {
+        "property": "view",
+        "title": "Vido",
+        "description": "Malplena montras la tempolinion, aŭ la liston por legantoj kiuj preferas malpli da movado",
+        "options": {
+          "": "Tempolinio (listo kun reduktita movado)",
+          "timeline": "Templinio",
+          "list": "Listo",
+          "compare": "Kompari"
+        }
+      }
+    ]
+  }
+}

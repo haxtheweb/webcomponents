@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Nodarbības noslēgums",
+    "description": "Noslēdz nodarbību: kas apskatīts, galvenie punkti, pārbaude un kurp doties tālāk."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Galvenās atziņas",
+        "description": "Kas jāpaņem līdzi, pa vienam."
+      },
+      {
+        "slot": "",
+        "title": "Pārbaude",
+        "description": "Kaut kas pārdomām, parasti pašrefleksijas jautājums."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Nākamā soļa teksts",
+        "description": "Tukšs izmanto nākamās nodarbības nosaukumu."
+      },
+      {
+        "property": "nextLink",
+        "title": "Nākamā soļa saite",
+        "description": "Tukšs ved uz nākamo nodarbību."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Nodarbība",
+        "description": "Citas noslēdzamās nodarbības lapa; tukšs nozīmē šīs lapas nodarbību."
+      }
+    ]
+  }
+}

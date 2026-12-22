@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Leksjonsavslutning",
+    "description": "Avslutter en leksjon: hva som ble dekket, nøkkelpunkter, en innsjekk og hvor man går videre."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Hovedpunkter",
+        "description": "Hva man skal ta med seg, ett per punkt."
+      },
+      {
+        "slot": "",
+        "title": "Innsjekk",
+        "description": "Noe å reflektere over, vanligvis et selvrefleksjonsspørsmål."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Tekst for neste steg",
+        "description": "Tomt bruker tittelen på neste leksjon."
+      },
+      {
+        "property": "nextLink",
+        "title": "Lenke for neste steg",
+        "description": "Tomt går til neste leksjon."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Leksjon",
+        "description": "Siden til en annen leksjon som skal avsluttes; tomt er leksjonen på denne siden."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "נקודה בולטת בשיעור",
+    "description": "נקודה בולטת אחת בתוך סקירת שיעור."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "סמל",
+        "description": "סמל המייצג את המושג."
+      },
+      {
+        "slot": "title",
+        "title": "כותרת",
+        "description": "המושג המרכזי במבט חטוף."
+      },
+      {
+        "slot": "",
+        "title": "כותרת משנה",
+        "description": "פרט נוסף."
+      },
+      {
+        "property": "smart",
+        "title": "נתונים חכמים",
+        "description": "השתמשו בהקשר המערכת כדי למלא פרטים באופן דינמי.",
+        "options": {
+          "": "- ללא -",
+          "audio": "מספר קובצי שמע",
+          "images": "תמונות",
+          "objectives": "מטרות למידה",
+          "pages": "מספר דפים",
+          "playlists": "מספר רשימות השמעה",
+          "readTime": "זמן קריאה משוער",
+          "selfChecks": "פעילויות אינטראקטיביות",
+          "video": "מספר סרטונים",
+          "videoLength": "אורך הסרטון",
+          "dataTables": "טבלאות נתונים"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "צבע הדגשה",
+        "description": "צבע ההדגשה של הסמל."
+      },
+      {
+        "property": "disabled",
+        "title": "מושבת",
+        "description": "השבתת נקודה בולטת זו."
+      }
+    ]
+  }
+}

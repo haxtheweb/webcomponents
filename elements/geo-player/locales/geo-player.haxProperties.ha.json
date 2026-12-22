@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Fayil ɗin taswira",
+    "description": "Yana nuna fayil ɗin bayanan taswira (KMZ ko KML daga Google Earth): kowane wuri a ciki a matsayin jeri, tare da hanyar saukewa. Taswira mai mu'amala tana zuwa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Fayil ɗin taswira",
+        "description": "Ɗora ko haɗa fayil ɗin .kmz ko .kml."
+      },
+      {
+        "property": "label",
+        "title": "Sunan taswira",
+        "description": "Ana nuna shi a matsayin taken taswira kuma masu karanta allo suna karanta shi."
+      },
+      {
+        "slot": "",
+        "title": "Bayani",
+        "description": "Abin da taswirar ke nunawa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Tsarin fayil",
+        "description": "Bar shi a Atomatik don a karanta shi daga sunan fayil.",
+        "options": {
+          "": "Atomatik",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

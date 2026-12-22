@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX tīkla vietnes",
+    "description": "Visas HAX tīkla vietnes kartītēs, ar tīkla joslas animētajām ikonām un krāsām"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Kuras vietnes un kādā secībā (id atdalīti ar atstarpēm: web cloud try learn lab elements art psu); atstājiet tukšu, lai rādītu visas"
+      }
+    ]
+  }
+}

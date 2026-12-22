@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "הלמידה שלי",
+    "description": "לוח של מה שהמבקר עשה בדף, במדור או באתר זה."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "היקף",
+        "description": "אילו דפים נכללים, ביחס לדף זה",
+        "options": {
+          "page": "דף זה",
+          "parent": "דף האב ודפי המשנה שלו",
+          "branch": "ענף זה (דף האב וכל מה שמתחתיו)",
+          "children": "כל דפי המשנה של דף זה",
+          "site": "האתר כולו"
+        }
+      },
+      {
+        "property": "view",
+        "title": "תצוגה התחלתית",
+        "description": "איך התרשים מקבץ פעילות בהתחלה",
+        "options": {
+          "concepts": "מושגים",
+          "tags": "תגיות",
+          "sections": "מקטעים",
+          "activity": "פעילות",
+          "element": "רכיב",
+          "map": "מפה"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "יעד",
+        "description": "טבעת היעד במכ\"ם, באחוזים (0 מסתיר אותה)"
+      },
+      {
+        "property": "tiles",
+        "title": "אריחי סיכום"
+      },
+      {
+        "property": "chart",
+        "title": "תרשים"
+      },
+      {
+        "property": "pages",
+        "title": "דפים"
+      },
+      {
+        "property": "recent",
+        "title": "פעילות אחרונה"
+      },
+      {
+        "property": "preferences",
+        "title": "העדפות"
+      }
+    ]
+  }
+}

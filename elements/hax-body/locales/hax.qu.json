@@ -425,6 +425,9 @@
   "layout3-1": "2: aswan kinraysapa aswan k'ullkupas",
   "linkAddress": "T'inki tiyana",
   "linkPlaceholder": "Huk t'inkita k'askachiy utaq qillqay",
+  "linkNewWindow": "Musuq ventanapi kichay",
+  "linkOpensNewWindow": "Musuq ventanapi kichakun",
+  "linkOptions": "T'inkipa akllanakuna",
   "listsOnly": "Siq'ikunalla",
   "moreFormats": "Aswan formatokuna",
   "moreTools": "Aswan llamk'anakuna",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Manam ima plantillapas chay suysuywan tupanchu.",
   "includeTemplateFiles": "Llamk'achisqan willañiqikunata yapay",
   "includeTemplateFilesDescription": "T'inkisqan siq'ikunata qillqakunatapas kikinchan, chhaynapi huk kitipipas llamk'anqa.",
+  "templateSavedIn": "Plantilla \"{title}\" waqaychasqa ({where})",
+  "templateSavedInWithOneFile": "Plantilla \"{title}\" 1 willañiqiwan waqaychasqa ({where})",
+  "templateSavedInWithFiles": "Plantilla \"{title}\" {count} willañiqiwan waqaychasqa ({where})",
+  "templateSavedInWithoutFiles": "Plantilla \"{title}\" waqaychasqa ({where}), ichaqa manam willañiqinkunachu: {message}",
   "uploadTooLarge": "willañiqiqa {size} MB, kay kititaq {max} MB-kama willañiqikunata chaskin"
 }

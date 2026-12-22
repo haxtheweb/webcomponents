@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "未来护目镜",
+    "description": "Future Traveler 戴牢发光个护目镜飘勒海；点点伊就好到另外一个时代去"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "伊下头个文字"
+      },
+      {
+        "property": "hint",
+        "title": "哪能换年代"
+      },
+      {
+        "property": "era",
+        "title": "伊开始个年代",
+        "options": {
+          "now": "今朝",
+          "steam": "1880 年代蒸汽时代",
+          "nouveau": "1900 年代现代奇迹",
+          "deco": "1920 年代闹猛个廿年代",
+          "wartime": "1940 年代后方海报",
+          "tomorrow": "1960 年代明朝个世界",
+          "rainbow": "1970 年代彩虹",
+          "stripes": "1980 年代企业风",
+          "neon": "1980 年代赛博朋克",
+          "handheld": "掌机，四种绿颜色",
+          "web": "1990 年代早期网络",
+          "polygon": "64 位多边形",
+          "flash": "2000 年代网络动画",
+          "terminal": "终端"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "拿年代栏囥脱"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "畀屏幕阅读器用个按钮标签"
+      },
+      {
+        "property": "erasLabel",
+        "title": "年代栏个标签"
+      }
+    ]
+  }
+}

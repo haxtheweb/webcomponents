@@ -152,6 +152,7 @@
   "importKindQuiz": "Quizzen",
   "importKindLink": "Linken",
   "importKindFiles": "Fichieren",
+  "noKitsMatchSearch": "Kee Kit passt op „{term}“.",
   "clearSearch": "Sich läschen",
   "showAllKits": "All Kits weisen",
   "archivedSitesHeading": "Archivéiert Siten",

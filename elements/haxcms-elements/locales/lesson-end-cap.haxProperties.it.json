@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Chiusura della lezione",
+    "description": "Chiude una lezione: cosa è stato trattato, i punti chiave, una verifica e dove andare dopo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Punti chiave",
+        "description": "Cosa portare con sé, uno per elemento."
+      },
+      {
+        "slot": "",
+        "title": "Verifica",
+        "description": "Qualcosa su cui riflettere, di solito una domanda di autoriflessione."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Testo del passo successivo",
+        "description": "Vuoto usa il titolo della lezione successiva."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link del passo successivo",
+        "description": "Vuoto porta alla lezione successiva."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lezione",
+        "description": "La pagina di un'altra lezione da chiudere; vuoto indica la lezione di questa pagina."
+      }
+    ]
+  }
+}

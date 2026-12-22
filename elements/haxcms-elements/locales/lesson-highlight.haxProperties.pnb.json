@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "سبق دی اہم گل",
+    "description": "سبق دے جائزے وچ اک اہم گل۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "آئیکن",
+        "description": "تصور دی نمائندگی کرن والا آئیکن۔"
+      },
+      {
+        "slot": "title",
+        "title": "سرناواں",
+        "description": "اک نظر وچ مکھ تصور۔"
+      },
+      {
+        "slot": "",
+        "title": "ذیلی عنوان",
+        "description": "ہور تفصیل۔"
+      },
+      {
+        "property": "smart",
+        "title": "سمارٹ ڈیٹا",
+        "description": "تفصیلاں آپے بھرن لئی سسٹم دا سیاق ورتو۔",
+        "options": {
+          "": "- کوئی نہیں -",
+          "audio": "آڈیو دی گنتی",
+          "images": "تصویراں",
+          "objectives": "سکھن دے مقصد",
+          "pages": "صفحیاں دی گنتی",
+          "playlists": "پلے لسٹاں دی گنتی",
+          "readTime": "پڑھن دا اندازاً ویلا",
+          "selfChecks": "انٹرایکٹو سرگرمیاں",
+          "video": "ویڈیوآں دی گنتی",
+          "videoLength": "ویڈیو دی لمبائی",
+          "dataTables": "ڈیٹا ٹیبل"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "نمایاں رنگ",
+        "description": "آئیکن دا نمایاں رنگ۔"
+      },
+      {
+        "property": "disabled",
+        "title": "غیر فعال",
+        "description": "ایہ اہم گل بند کرو۔"
+      }
+    ]
+  }
+}

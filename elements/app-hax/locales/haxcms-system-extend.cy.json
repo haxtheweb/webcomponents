@@ -35,6 +35,8 @@
   "requiredHelp": "Mae HAX angen yr ategyn hwn; does dim modd ei ddiffodd.",
   "locked": "Yn cael ei gadw ymlaen",
   "lockedHelp": "Mae'r gosodiad hwn yn cadw'r ategyn hwn ymlaen.",
+  "onEverywhere": "Ymlaen ar gyfer pob safle",
+  "onEverywhereHelp": "Mae'r HAXcms hwn yn ei droi ymlaen ar gyfer pob safle, felly dim ond gweinyddwr system all ei ddiffodd.",
   "blocked": "Wedi'i rwystro",
   "blockedHelp": "Dydy'r gosodiad hwn ddim yn caniatáu'r ategyn hwn.",
   "missing": "Angen {list}, sydd heb ei osod",

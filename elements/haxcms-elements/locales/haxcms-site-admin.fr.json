@@ -21,6 +21,8 @@
   "viewsDescription": "Requêtes enregistrées affichées sous forme de blocs",
   "features": "Fonctionnalités",
   "featuresDescription": "Activer ou désactiver des fonctionnalités",
+  "plugins": "Plugins",
+  "pluginsDescription": "Activer ou désactiver des plugins pour ce site",
   "editor": "Éditeur",
   "editorDescription": "Niveau d’expérience et barre d’outils",
   "blocks": "Blocs",

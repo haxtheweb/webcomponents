@@ -425,6 +425,9 @@
   "layout3-1": "2: platāka un šaurāka",
   "linkAddress": "Saites adrese",
   "linkPlaceholder": "Ielīmējiet vai ierakstiet saiti",
+  "linkNewWindow": "Atvērt jaunā logā",
+  "linkOpensNewWindow": "Atveras jaunā logā",
+  "linkOptions": "Saites opcijas",
   "listsOnly": "Tikai saraksti",
   "moreFormats": "Vairāk formātu",
   "moreTools": "Vairāk rīku",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Šim filtram neatbilst neviena veidne.",
   "includeTemplateFiles": "Iekļaut tās izmantotos failus",
   "includeTemplateFilesDescription": "Kopē attēlus un dokumentus, uz kuriem tā norāda, lai tā darbotos arī citā vietnē.",
+  "templateSavedIn": "Veidne “{title}” saglabāta ({where})",
+  "templateSavedInWithOneFile": "Veidne “{title}” saglabāta ar 1 failu ({where})",
+  "templateSavedInWithFiles": "Veidne “{title}” saglabāta, failu skaits: {count} ({where})",
+  "templateSavedInWithoutFiles": "Veidne “{title}” saglabāta ({where}), bet bez tās failiem: {message}",
   "uploadTooLarge": "fails ir {size} MB, bet šī vietne pieņem failus līdz {max} MB"
 }

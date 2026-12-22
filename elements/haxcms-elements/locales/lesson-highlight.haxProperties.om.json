@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Ijoo barnootaa",
+    "description": "Ijoo tokko ilaalcha waliigalaa barnootaa keessatti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Mallattoo",
+        "description": "Mallattoo yaada sana bakka bu'u."
+      },
+      {
+        "slot": "title",
+        "title": "Mata-duree",
+        "description": "Yaada ijoo gabaabinaan."
+      },
+      {
+        "slot": "",
+        "title": "Mata-duree xiqqaa",
+        "description": "Bal'ina dabalataa."
+      },
+      {
+        "property": "smart",
+        "title": "Deetaa qaroo",
+        "description": "Bal'inaan ofumaan guutuuf haala sirnaa fayyadami.",
+        "options": {
+          "": "- homaa -",
+          "audio": "Baay'ina sagalee",
+          "images": "Fakkiiwwan",
+          "objectives": "Kaayyoo barnootaa",
+          "pages": "Baay'ina fuulaa",
+          "playlists": "Baay'ina tarree taphaa",
+          "readTime": "Yeroo dubbisuu tilmaamame",
+          "selfChecks": "Gochaalee walqunnamsiisoo",
+          "video": "Baay'ina viidiyoo",
+          "videoLength": "Dheerina viidiyoo",
+          "dataTables": "Teemporii daataa"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Halluu calaqqee",
+        "description": "Halluu calaqqee mallattoo."
+      },
+      {
+        "property": "disabled",
+        "title": "Kan dhaabbate",
+        "description": "Ijoo kana dhaamsi."
+      }
+    ]
+  }
+}

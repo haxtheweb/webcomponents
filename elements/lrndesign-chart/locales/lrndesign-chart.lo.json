@@ -2,10 +2,11 @@
   "barChart": "ຂໍ້ມູນ · ແຜນພາບແທ່ງ",
   "lineChart": "ຂໍ້ມູນ · ແຜນພາບເສັ້ນ",
   "pieChart": "ຂໍ້ມູນ · ແຜນພາບວົງມົນ",
-  "showDataTable": "ສະແດງຕາຕະລາງຂໍ້ມູນ",
-  "downloadData": "ດາວໂຫຼດຂໍ້ມູນ (.csv)",
-  "series": "ຊຸດ {n}",
   "barChartLabel": "ແຜນພູມແທ່ງ",
   "lineChartLabel": "ແຜນພູມເສັ້ນ",
-  "pieChartLabel": "ແຜນພູມວົງມົນ"
+  "pieChartLabel": "ແຜນພູມວົງມົນ",
+  "showDataTable": "ສະແດງຕາຕະລາງຂໍ້ມູນ",
+  "dataTable": "ຕາຕະລາງຂໍ້ມູນ",
+  "downloadData": "ດາວໂຫຼດຂໍ້ມູນ (.csv)",
+  "series": "ຊຸດ {n}"
 }

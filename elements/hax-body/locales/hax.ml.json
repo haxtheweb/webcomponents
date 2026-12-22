@@ -425,6 +425,9 @@
   "layout3-1": "2: കൂടുതൽ വീതിയുള്ളത് & കൂടുതൽ ഇടുങ്ങിയത്",
   "linkAddress": "ലിങ്ക് വിലാസം",
   "linkPlaceholder": "ഒരു ലിങ്ക് ഒട്ടിക്കുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക",
+  "linkNewWindow": "പുതിയ വിൻഡോയിൽ തുറക്കുക",
+  "linkOpensNewWindow": "പുതിയ വിൻഡോയിൽ തുറക്കുന്നു",
+  "linkOptions": "ലിങ്ക് ഓപ്ഷനുകൾ",
   "listsOnly": "ലിസ്റ്റുകൾ മാത്രം",
   "moreFormats": "കൂടുതൽ ഫോർമാറ്റുകൾ",
   "moreTools": "കൂടുതൽ ടൂളുകൾ",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ആ ഫിൽട്ടറുമായി പൊരുത്തപ്പെടുന്ന ടെംപ്ലേറ്റുകളൊന്നുമില്ല.",
   "includeTemplateFiles": "ഇത് ഉപയോഗിക്കുന്ന ഫയലുകൾ ഉൾപ്പെടുത്തുക",
   "includeTemplateFilesDescription": "ഇത് ലിങ്ക് ചെയ്യുന്ന ചിത്രങ്ങളും പ്രമാണങ്ങളും പകർത്തുന്നു, അതിനാൽ മറ്റൊരു സൈറ്റിലും ഇത് പ്രവർത്തിക്കും.",
+  "templateSavedIn": "\"{title}\" ടെംപ്ലേറ്റ് സംരക്ഷിച്ചു ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" ടെംപ്ലേറ്റ് 1 ഫയലോടെ സംരക്ഷിച്ചു ({where})",
+  "templateSavedInWithFiles": "\"{title}\" ടെംപ്ലേറ്റ് {count} ഫയലുകളോടെ സംരക്ഷിച്ചു ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" ടെംപ്ലേറ്റ് സംരക്ഷിച്ചു ({where}), പക്ഷേ അതിന്റെ ഫയലുകൾ സംരക്ഷിച്ചില്ല: {message}",
   "uploadTooLarge": "ഫയൽ {size} MB ആണ്, ഈ സൈറ്റ് {max} MB വരെയുള്ള ഫയലുകൾ മാത്രമേ സ്വീകരിക്കൂ"
 }

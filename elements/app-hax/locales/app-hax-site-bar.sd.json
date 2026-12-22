@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} ڊائونلوڊ لاءِ تيار ٿي رهي آهي",
   "optionsFor": "{title} لاءِ اختيار",
   "copySiteTitle": "{title} نقل ڪجي؟",
+  "copySiteMessage": "ساڳين صفحن، فائلن ۽ سيٽنگن سان \"{title} (copy)\" نالي نئين سائيٽ ٺاهي ٿو. اصل سائيٽ نٿي بدلجي.",
   "copySiteConfirm": "سائيٽ نقل ڪريو",
   "archiveSiteTitle": "{title} آرڪائيو ڪجي؟",
   "archiveSiteMessage": "{title} توهان جي فعال سائيٽن مان نڪري ٿي. توهان ڪنهن به وقت ان کي آرڪائيو مان بحال يا ڊائونلوڊ ڪري سگهو ٿا.",

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Mbyllja e mësimit",
+    "description": "Mbyll një mësim: çfarë u trajtua, pikat kyçe, një kontroll dhe ku të shkohet më tej."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Pikat kryesore",
+        "description": "Çfarë duhet mbajtur mend, nga një."
+      },
+      {
+        "slot": "",
+        "title": "Kontroll",
+        "description": "Diçka për të reflektuar, zakonisht një pyetje vetëreflektimi."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Teksti i hapit tjetër",
+        "description": "Bosh përdor titullin e mësimit tjetër."
+      },
+      {
+        "property": "nextLink",
+        "title": "Lidhja e hapit tjetër",
+        "description": "Bosh shkon te mësimi tjetër."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Mësim",
+        "description": "Faqja e një mësimi tjetër për t'u mbyllur; bosh është mësimi i kësaj faqeje."
+      }
+    ]
+  }
+}

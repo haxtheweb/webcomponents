@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Forbhreathnú ar an gceacht",
+    "description": "Bloc achoimre de bhuaicphointí ag barr ceachta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Cuspóirí",
+        "description": "Cad a bheidh foghlaimeoirí in ann a dhéanamh, ceann an ceann."
+      },
+      {
+        "property": "needs",
+        "title": "Teastóidh uait",
+        "description": "Ábhair, cuntais nó ullmhúchán le bheith réidh, ceann an ceann."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ceil an meastachán ama",
+        "description": "Ceil cé chomh fada is a thógann an ceacht agus cad atá ann."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ceacht",
+        "description": "Leathanach ceachta eile le cur síos air; is é ceacht an leathanaigh seo é má tá sé folamh."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "スマートコレクション",
+    "description": "サイトのマニフェストデータから作られるコレクション。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "親",
+        "description": "この親ページを持つ項目に結果を絞ります。"
+      },
+      {
+        "property": "tags",
+        "title": "タグ",
+        "description": "タグで絞り込みます（カンマ区切り）。"
+      },
+      {
+        "property": "pageType",
+        "title": "ページの種類",
+        "description": "ページの種類で絞り込みます。"
+      },
+      {
+        "property": "published",
+        "title": "公開状態",
+        "description": "公開状態で絞り込みます。"
+      },
+      {
+        "property": "hideInMenu",
+        "title": "メニューで非表示の状態",
+        "description": "メニューで非表示かどうかで絞り込みます。"
+      },
+      {
+        "property": "relatedItems",
+        "title": "関連項目",
+        "description": "関連項目で絞り込みます。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "並べ替え",
+        "options": {
+          "title": "タイトル",
+          "metadata.updated": "更新日",
+          "metadata.created": "作成日",
+          "order": "順序"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "上限",
+        "description": "結果の数を制限します。"
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "スマートコレクションを分離",
+        "description": "直接編集できるコレクションリストに変換します。項目は元のページから自動更新されなくなります。"
+      }
+    ]
+  }
+}

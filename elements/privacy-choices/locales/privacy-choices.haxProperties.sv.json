@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Integritetsval",
+    "description": "Låter besökare se och ändra vad den här webbplatsen får dela med Google Analytics, YouTube, Vimeo, kartor och röstinmatning. Placera den på webbplatsens integritetssida."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Barnoota koo",
+    "description": "Gabatee waan daawwataan fuula, kutaa ykn saayitii kana irratti hojjete."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Daangaa",
+        "description": "Fuula kana waliin wal bira qabamee fuulawwan kam akka hammatu",
+        "options": {
+          "page": "Fuula kana",
+          "parent": "Fuula maatii fi fuulawwan isaa xixiqqoo",
+          "branch": "Damee kana (fuula maatii fi waan isa jala jiru hunda)",
+          "children": "Fuulawwan xixiqqoo fuula kana jala jiran hunda",
+          "site": "Saayitii guutuu"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Mul'ata jalqabaa",
+        "description": "Chaartiin gocha dura akkamitti akka gareessu",
+        "options": {
+          "concepts": "Yaadota",
+          "tags": "Mallattoolee",
+          "sections": "Kutaalee",
+          "activity": "Sochii",
+          "element": "Qaama",
+          "map": "Kaartaa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Kaayyoo",
+        "description": "Geengoo galmaa raadaarii irratti, dhibbeentaan (0 ni dhoksa)"
+      },
+      {
+        "property": "tiles",
+        "title": "Saanduqoota cuunfaa"
+      },
+      {
+        "property": "chart",
+        "title": "Chaartii"
+      },
+      {
+        "property": "pages",
+        "title": "Fuulota"
+      },
+      {
+        "property": "recent",
+        "title": "Sochii dhiyoo"
+      },
+      {
+        "property": "preferences",
+        "title": "Filannoowwan"
+      }
+    ]
+  }
+}

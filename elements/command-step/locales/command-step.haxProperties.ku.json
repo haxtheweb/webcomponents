@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Gava fermanê",
+    "description": "Fermanek ji bo xebitandinê, dema bixebite divê tu çi bibînî, û heke nexebite divê çi bikî."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Sernav",
+        "description": "Ev gav çi dike, di sernavê wê de tê nîşandan."
+      },
+      {
+        "property": "command",
+        "title": "Ferman",
+        "description": "Fermana ku tê xebitandin. Nivîsa sade; şikestinên rêzê têne parastin."
+      },
+      {
+        "property": "output",
+        "title": "Divê tu bibînî",
+        "description": "Dema ferman dixebite çi çap dike. Ji bo veşartina vê beşê vala bihêle."
+      },
+      {
+        "slot": "",
+        "title": "Heke li hev neyê",
+        "description": "Dema encam cuda be çi were ceribandin."
+      }
+    ]
+  }
+}

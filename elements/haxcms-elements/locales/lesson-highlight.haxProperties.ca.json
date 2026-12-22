@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Punt destacat de la lliçó",
+    "description": "Un sol punt destacat dins d'un resum de lliçó."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Icona",
+        "description": "Icona que representa el concepte."
+      },
+      {
+        "slot": "title",
+        "title": "Títol",
+        "description": "Concepte principal d'un cop d'ull."
+      },
+      {
+        "slot": "",
+        "title": "Subtítol",
+        "description": "Detall addicional."
+      },
+      {
+        "property": "smart",
+        "title": "Dades intel·ligents",
+        "description": "Fes servir el context del sistema per definir els detalls dinàmicament.",
+        "options": {
+          "": "- cap -",
+          "audio": "Nombre d'àudios",
+          "images": "Imatges",
+          "objectives": "Objectius d'aprenentatge",
+          "pages": "Nombre de pàgines",
+          "playlists": "Nombre de llistes de reproducció",
+          "readTime": "Temps de lectura estimat",
+          "selfChecks": "Activitats interactives",
+          "video": "Nombre de vídeos",
+          "videoLength": "Durada dels vídeos",
+          "dataTables": "Taules de dades"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Color d'accent",
+        "description": "Color d'accent de la icona."
+      },
+      {
+        "property": "disabled",
+        "title": "Desactivat",
+        "description": "Desactiva aquest punt destacat."
+      }
+    ]
+  }
+}

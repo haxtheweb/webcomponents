@@ -152,6 +152,7 @@
   "importKindQuiz": "Tapukuykuna",
   "importKindLink": "T'inkikuna",
   "importKindFiles": "Willañiqikuna",
+  "noKitsMatchSearch": "Manam kanchu Kit \"{term}\" kaqwan kuskachasqa.",
   "clearSearch": "Maskayta pichay",
   "showAllKits": "Llapan Kit-kunata rikuchiy",
   "archivedSitesHeading": "Waqaychasqa kitikuna",

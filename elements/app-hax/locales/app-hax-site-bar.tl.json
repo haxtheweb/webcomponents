@@ -47,6 +47,7 @@
   "downloadPreparing": "Inihahanda ang {siteName} para i-download",
   "optionsFor": "Mga opsyon para sa {title}",
   "copySiteTitle": "Kopyahin ang {title}?",
+  "copySiteMessage": "Gumagawa ng bagong site na may parehong mga pahina, file at setting, na pinangalanang \"{title} (copy)\". Hindi nagbabago ang orihinal.",
   "copySiteConfirm": "Kopyahin ang site",
   "archiveSiteTitle": "I-archive ang {title}?",
   "archiveSiteMessage": "Aalis ang {title} sa iyong mga aktibong site. Maaari mo itong i-restore o i-download mula sa Naka-archive anumang oras.",

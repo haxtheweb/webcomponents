@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Nzọụkwụ iwu",
+    "description": "Iwu ị ga-agba, ihe ị kwesịrị ịhụ mgbe ọ rụrụ ọrụ, na ihe ị ga-eme ma ọ rụghị."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Aha",
+        "description": "Ihe nzọụkwụ a na-eme, egosiri n'isi ya."
+      },
+      {
+        "property": "command",
+        "title": "Iwu",
+        "description": "Iwu a ga-agba. Ederede nkịtị; a na-edebe nkwụsị ahịrị."
+      },
+      {
+        "property": "output",
+        "title": "Ị kwesịrị ịhụ",
+        "description": "Ihe iwu ahụ na-egosi mgbe ọ rụrụ ọrụ. Hapụ ya efu iji zoo akụkụ a."
+      },
+      {
+        "slot": "",
+        "title": "Ọ bụrụ na ọ dabaghị",
+        "description": "Ihe a ga-anwale mgbe nsonaazụ dị iche."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Okulvitroj de la estonteco",
+    "description": "La Future Traveler ŝvebas kun lumantaj okulvitroj; klaku lin por vojaĝi al alia tempo"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Linio sub li"
+      },
+      {
+        "property": "hint",
+        "title": "Kiel ŝanĝi la epokon"
+      },
+      {
+        "property": "era",
+        "title": "Epoko en kiu li komencas",
+        "options": {
+          "now": "Hodiaŭ",
+          "steam": "1880-aj, vaporepoko",
+          "nouveau": "1900-aj, moderna mirindaĵo",
+          "deco": "1920-aj, frenezaj dudekaj",
+          "wartime": "1940-aj, afiŝo de la hejma fronto",
+          "tomorrow": "1960-aj, mondo de morgaŭ",
+          "rainbow": "1970-aj, ĉielarko",
+          "stripes": "1980-aj, entreprena stilo",
+          "neon": "1980-aj, ciberpunko",
+          "handheld": "Poŝkonzolo, kvar verdoj",
+          "web": "1990-aj, frua reto",
+          "polygon": "64-bitaj plurlateroj",
+          "flash": "2000-aj, retbildfilmo",
+          "terminal": "Terminalo"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Kaŝi la vicon de epokoj"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Butona etikedo por ekranlegiloj"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etikedo por la vico de epokoj"
+      }
+    ]
+  }
+}

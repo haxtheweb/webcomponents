@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Min læring",
+    "description": "Oversigt over, hvad den besøgende har lavet på denne side, i denne sektion eller på dette websted."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Omfang",
+        "description": "Hvilke sider det dækker, i forhold til denne side",
+        "options": {
+          "page": "Denne side",
+          "parent": "Overordnet side og dens undersider",
+          "branch": "Denne gren (overordnet side og alt under den)",
+          "children": "Alle undersider under denne side",
+          "site": "Hele webstedet"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Startvisning",
+        "description": "Hvordan diagrammet grupperer aktivitet først",
+        "options": {
+          "concepts": "Begreber",
+          "tags": "Mærker",
+          "sections": "Sektioner",
+          "activity": "Aktivitet",
+          "element": "Element",
+          "map": "Kort"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Mål",
+        "description": "Målring på radaren i procent (0 skjuler den)"
+      },
+      {
+        "property": "tiles",
+        "title": "Opsummeringsfelter"
+      },
+      {
+        "property": "chart",
+        "title": "Diagram"
+      },
+      {
+        "property": "pages",
+        "title": "Sider"
+      },
+      {
+        "property": "recent",
+        "title": "Seneste aktivitet"
+      },
+      {
+        "property": "preferences",
+        "title": "Præferencer"
+      }
+    ]
+  }
+}

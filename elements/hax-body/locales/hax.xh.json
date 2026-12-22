@@ -425,6 +425,9 @@
   "layout3-1": "2: ebanzi ngakumbi & emxinwa ngakumbi",
   "linkAddress": "Idilesi yekhonkco",
   "linkPlaceholder": "Ncamathisela okanye uchwetheze ikhonkco",
+  "linkNewWindow": "Vula kwifestile entsha",
+  "linkOpensNewWindow": "Ivula kwifestile entsha",
+  "linkOptions": "Iinketho zekhonkco",
   "listsOnly": "Uluhlu kuphela",
   "moreFormats": "Iifomathi ezingakumbi",
   "moreTools": "Izixhobo ezingakumbi",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Akukho zitemplate zihambelana nesihluzi eso.",
   "includeTemplateFiles": "Quka iifayile ezisebenzisayo",
   "includeTemplateFilesDescription": "Ikopa imifanekiso namaxwebhu enxulumene nawo, ukuze isebenze nakwenye isayithi.",
+  "templateSavedIn": "Itemplate \"{title}\" igciniwe ({where})",
+  "templateSavedInWithOneFile": "Itemplate \"{title}\" igcinwe nefayile e-1 ({where})",
+  "templateSavedInWithFiles": "Itemplate \"{title}\" igcinwe neefayile ezi-{count} ({where})",
+  "templateSavedInWithoutFiles": "Itemplate \"{title}\" igciniwe ({where}), kodwa hayi iifayile zayo: {message}",
   "uploadTooLarge": "ifayile ingu-{size} MB, kwaye le sayithi yamkela iifayile ukuya kuthi ga ku-{max} MB"
 }

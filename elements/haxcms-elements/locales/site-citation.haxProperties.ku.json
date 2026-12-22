@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Vê rûpelê wekî çavkanî nîşan bide",
+    "description": "Çavkaniya APA, MLA, Chicago an BibTeX a ku tê kopîkirin ji bo vê rûpelê an tevahiya malperê, ji agahiyên malperê hatî çêkirin"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Çi were nîşandan",
+        "description": "Rûpela niha an tevahiya malperê wekî çavkanî nîşan bide",
+        "options": {
+          "page": "Ev rûpel",
+          "site": "Tevahiya malperê"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Şêwaza standard",
+        "description": "Şêwaza ku pêşî tê nîşandan; mêvan dikarin biguherînin",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

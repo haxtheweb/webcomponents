@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Inyathelo lomyalelo",
+    "description": "Umyalelo oza kuqhutywa, into omele uyibone xa usebenza, nento omele uyenze xa ungasebenzi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Isihloko",
+        "description": "Into eyenziwa leli nyathelo, iboniswa kwintloko yalo."
+      },
+      {
+        "property": "command",
+        "title": "Umyalelo",
+        "description": "Umyalelo oza kuqhutywa. Umbhalo ongenanto; ukwahlulwa kwemigca kuyagcinwa."
+      },
+      {
+        "property": "output",
+        "title": "Kufuneka ubone",
+        "description": "Into eprintwa ngumyalelo xa usebenza. Shiya kungenanto ukuze ufihle eli candelo."
+      },
+      {
+        "slot": "",
+        "title": "Ukuba ayihambelani",
+        "description": "Into enokuzanywa xa isiphumo sahlukile."
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX llika kitikuna",
+    "description": "HAX llikapi llapan rutikuna tarjeta hina, llika barrap kuyuq siq'ichankunawan llimp'inkunawan"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Mayqin rutikuna, ñiqinpi (idkuna ch'usaqwan rakisqa: web cloud try learn lab elements art psu); llapanpaqqa ch'usaqta saqiy"
+      }
+    ]
+  }
+}

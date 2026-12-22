@@ -425,6 +425,9 @@
   "layout3-1": "2: மிக அகலமானது & மிகக் குறுகியது",
   "linkAddress": "இணைப்பு முகவரி",
   "linkPlaceholder": "இணைப்பை ஒட்டவும் அல்லது தட்டச்சு செய்யவும்",
+  "linkNewWindow": "புதிய சாளரத்தில் திற",
+  "linkOpensNewWindow": "புதிய சாளரத்தில் திறக்கும்",
+  "linkOptions": "இணைப்பு விருப்பங்கள்",
   "listsOnly": "பட்டியல்கள் மட்டும்",
   "moreFormats": "மேலும் வடிவங்கள்",
   "moreTools": "மேலும் கருவிகள்",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "அந்த வடிகட்டிக்குப் பொருந்தும் வார்ப்புருக்கள் இல்லை.",
   "includeTemplateFiles": "அது பயன்படுத்தும் கோப்புகளைச் சேர்",
   "includeTemplateFilesDescription": "அது இணைக்கும் படங்களையும் ஆவணங்களையும் நகலெடுக்கும், எனவே அது வேறொரு தளத்திலும் செயல்படும்.",
+  "templateSavedIn": "\"{title}\" வார்ப்புரு சேமிக்கப்பட்டது ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" வார்ப்புரு 1 கோப்புடன் சேமிக்கப்பட்டது ({where})",
+  "templateSavedInWithFiles": "\"{title}\" வார்ப்புரு {count} கோப்புகளுடன் சேமிக்கப்பட்டது ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" வார்ப்புரு சேமிக்கப்பட்டது ({where}), ஆனால் அதன் கோப்புகள் சேமிக்கப்படவில்லை: {message}",
   "uploadTooLarge": "கோப்பு {size} MB, இந்தத் தளம் {max} MB வரையிலான கோப்புகளை ஏற்கும்"
 }
