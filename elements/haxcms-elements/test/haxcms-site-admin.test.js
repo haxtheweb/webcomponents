@@ -38,6 +38,8 @@ const PREVIOUS_CAPABILITIES = {
   blocks: "siteManifest",
   editor: "siteManifest",
   features: null,
+  // this site's plugins (haxtheweb/issues#3506): always offered
+  plugins: null,
   seo: "seoManifest",
   author: "authorManifest",
   structure: "outlineDesigner",
@@ -90,7 +92,7 @@ describe("site admin section registry", () => {
       SITE_ADMIN_SECTIONS.filter((s) => s.group === "advanced").map(
         (s) => s.route,
       ),
-    ).to.deep.equal(["features", "site", "views", "transfer"]);
+    ).to.deep.equal(["features", "plugins", "site", "views", "transfer"]);
     expect(
       SITE_ADMIN_SECTIONS.filter((s) => s.group === "help").map((s) => s.route),
     ).to.deep.equal(["about"]);
@@ -231,6 +233,7 @@ describe("haxcms-site-admin launcher", () => {
       "content",
       "appearance",
       "features",
+      "plugins",
       "site",
       "views",
       "transfer",

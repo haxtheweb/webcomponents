@@ -49,4 +49,34 @@ describe("wc-autoload site registries", () => {
       "scorm-player": url,
     });
   });
+
+  // haxtheweb/issues#3513: a static copy's registry names its files beside it
+  it("resolves ./ and ../ entries against the registry's own URL, same origin only", () => {
+    const registry = `${origin}/course/files/haxcms-managed/plugins/registry.json`;
+    const merged = mergeSiteRegistry(
+      {},
+      {
+        "tip-jar": "./tip-jar/frontend/dist/tip-jar.js",
+        "up-one": "../shared/up-one.js",
+        "bare-path": "tip-jar/frontend/dist/bare.js",
+        "escapes-origin": "./../../../../../../evil.js",
+      },
+      registry,
+    );
+    expect(merged["tip-jar"]).to.equal(
+      `${origin}/course/files/haxcms-managed/plugins/tip-jar/frontend/dist/tip-jar.js`,
+    );
+    expect(merged["up-one"]).to.equal(
+      `${origin}/course/files/haxcms-managed/shared/up-one.js`,
+    );
+    expect(merged["bare-path"]).to.equal(undefined);
+    // "../" past the root stays on this origin, so it is taken as a path there
+    expect(merged["escapes-origin"]).to.equal(`${origin}/evil.js`);
+  });
+
+  it("drops relative entries when the registry's URL is unknown", () => {
+    expect(
+      mergeSiteRegistry({}, { "tip-jar": "./tip-jar/tip-jar.js" }),
+    ).to.deep.equal({});
+  });
 });

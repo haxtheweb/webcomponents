@@ -159,6 +159,8 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       viewsDescription: "Saved queries shown as blocks",
       features: "Features",
       featuresDescription: "Turn capabilities on or off",
+      plugins: "Plugins",
+      pluginsDescription: "Turn plugins on or off for this site",
       editor: "Editor",
       editorDescription: "Experience level and toolbar",
       blocks: "Blocks",
