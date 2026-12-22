@@ -61,7 +61,7 @@ jobs:
           SBOM: ${{ runner.temp }}/webcomponents-sbom.cdx.json
         run: |
           total=$(jq '.components | length' "$SBOM")
-          missing=$(jq -r '.components[] | select((.licenses // []) | length == 0) | "- \(if .group then .group + "/" else "" end)\(.name)@\(.version)"' "$SBOM")
+          missing=$(jq -r '.components[] | select((.licenses // []) | length == 0) | "- \(if (.group // "") != "" then .group + "/" else "" end)\(.name)@\(.version)"' "$SBOM")
           licensed=$(jq '[.components[] | select((.licenses // []) | length > 0)] | length' "$SBOM")
           {
             echo "### SBOM: $total components (CycloneDX, from yarn.lock), $licensed with a license"
