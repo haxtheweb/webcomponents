@@ -62,6 +62,20 @@ function shown(value) {
   return typeof value === "object" ? JSON.stringify(value) : String(value);
 }
 
+/**
+ * The operation that draws a plugin's screen in a scope, or "" when it has
+ * none there. A plugin turned on site by site only (enableScopes: [site])
+ * has a site-scope screen; every other screen is the system's (spec/07 7.1a).
+ */
+export function haxcmsPluginScreen(plugin, scope) {
+  const admin = plugin && plugin.admin;
+  const operation = (admin && admin.screen && admin.screen.operation) || "";
+  const scopes = plugin && plugin.enableScopes;
+  const siteOnly =
+    Array.isArray(scopes) && scopes.length === 1 && scopes[0] === "site";
+  return siteOnly === (scope === "site") ? operation : "";
+}
+
 export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   static get tag() {
     return "haxcms-system-plugin-page";
@@ -72,7 +86,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       ...super.properties,
       /** the plugin's registry entry (GET /system/api/v1/plugins) */
       plugin: { type: Object },
-      /** system or site: a screen is drawn for the system only (spec/07 7.1a) */
+      /** system or site: where the page is, which decides its screen */
       scope: { type: String },
       /** the screen query to open with (from the address) */
       query: { type: Object },
@@ -465,13 +479,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   }
 
   get _screenOperation() {
-    if (this.scope === "site") {
-      return "";
-    }
-    const admin = this.plugin && this.plugin.admin;
-    return admin && admin.screen && admin.screen.operation
-      ? admin.screen.operation
-      : "";
+    return haxcmsPluginScreen(this.plugin, this.scope);
   }
 
   get _title() {

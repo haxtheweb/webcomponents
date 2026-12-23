@@ -603,6 +603,9 @@ describe("haxcms-system-extend: on a site, only what works there", () => {
     el.scope = "system";
     expect(el._configurable(withScreen)).to.be.true;
     el.scope = "site";
+    // a site-only plugin's screen is the site's own (rsync-deploy)
+    const siteOnly = { ...withScreen, enableScopes: ["site"] };
+    expect(el._configurable(siteOnly)).to.be.true;
     // a backend from before the field
     expect(el._configurable(on)).to.be.true;
   });
