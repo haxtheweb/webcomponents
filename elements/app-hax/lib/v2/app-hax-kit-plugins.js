@@ -28,6 +28,12 @@ const refId = (ref) =>
     .split("@")[0]
     .trim();
 
+/** the reasons in a registry entry's unfit or limited list, as text */
+const messages = (list) =>
+  (Array.isArray(list) ? list : [])
+    .map((l) => l?.message || l?.key)
+    .filter((m) => typeof m === "string" && m);
+
 /**
  * The plugin ids a Kit's skeleton names, in order, each once.
  * @param {object} skeleton the Kit's skeleton
@@ -49,10 +55,13 @@ export function kitPluginIds(skeleton) {
  *   not be read: the Kit's ids are offered by name and the backend decides
  * @param {string[]} off the ids the person unchecked
  * @returns {{id: string, title: string, description: string, on: boolean,
- *   fixed: boolean, hidden: boolean, state: string, list: string[]}[]} state
+ *   fixed: boolean, hidden: boolean, state: string, list: string[],
+ *   limited: string[], server: boolean}[]} state
  *   is why it can't be changed ("" when it can): everywhere, needed (list:
  *   the plugins needing it), or one that can't be turned on: missing,
- *   unavailable, requires (list: what isn't there)
+ *   unavailable, unfit (list: why it can't run here), requires (list: what
+ *   isn't there). limited says what won't work here while it is on, and
+ *   server whether a hosted server runs all of it
  */
 export function kitPluginRows(ids, registry, off = []) {
   const byId = new Map(
@@ -76,6 +85,9 @@ export function kitPluginRows(ids, registry, off = []) {
       const p = byId.get(id);
       if (!p) {
         stopped.set(id, { state: "missing", list: [] });
+      } else if (!everywhere(id) && messages(p.unfit).length) {
+        // what this HAXcms runs in can't give it what it needs (spec/14)
+        stopped.set(id, { state: "unfit", list: messages(p.unfit) });
       } else if (
         !everywhere(id) &&
         (p.blocked === true ||
@@ -131,6 +143,8 @@ export function kitPluginRows(ids, registry, off = []) {
       hidden: false,
       state: "",
       list: [],
+      limited: stopped.has(id) ? [] : messages(p?.limited),
+      server: p?.targets?.server === "full",
     };
     const users = ids.filter((o) => needs(o).includes(id));
     // a helper with nothing to choose follows the plugin that needs it

@@ -202,6 +202,7 @@ export const HAXCMS_API_MESSAGES_EN = Object.freeze({
   PLUGIN_NOT_EVERY_SITE: "This plugin isn't turned on site by site.",
   PLUGIN_WRONG_SCOPE: "This plugin can't be turned on here.",
   PLUGIN_NOT_OFFERED: "This plugin isn't offered to sites on this server.",
+  PLUGIN_CANNOT_RUN_HERE: "This plugin can't run on this HAXcms. {why}.",
   PLUGIN_RUNTIME_MISSING:
     "This plugin doesn't run on this server: it ships {runtimes} only.",
   PLUGIN_OPERATION_NOT_IMPLEMENTED:

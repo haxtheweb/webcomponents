@@ -780,6 +780,9 @@
   //                  shipped with HAXcms, off until enabled (Optional tier);
   //                  the rest are Installed (system-contrib)
   //   stripe-buy-button  blocked by the deployment
+  //   rsync-deploy   needs commands, which this demo (a browser) doesn't have,
+  //                  so it can't be turned on (spec/14)
+  //   quick-poll     limited here: no visitor can reach a demo in a browser
   //   pokeapi        on but waiting on a setting (inactive)
   //   importer-grav  turning it on fails, to show a failed save
   // State lives for the page; reload to start over.
@@ -823,6 +826,13 @@
       version: "0.4.0",
       enabled: true,
       dependencies: ["poll-results"],
+      limited: [
+        {
+          key: "backend.visitors",
+          message:
+            "Needs a backend that visitors and other services can reach, which the browser does not have",
+        },
+      ],
     },
     {
       id: "poll-results",
@@ -898,6 +908,21 @@
       blocked: true,
     },
     {
+      id: "rsync-deploy",
+      title: "rsync deploy",
+      description: "Copies the site to your own web server with rsync.",
+      version: "0.1.0",
+      enabled: false,
+      targets: { server: "full", desktop: "full", cli: "full", browser: "no" },
+      unfit: [
+        {
+          key: "backend.process",
+          message:
+            "Needs running commands on the machine, which the browser does not have",
+        },
+      ],
+    },
+    {
       id: "importer-grav",
       title: "Grav importer",
       description: "Imports a GravCMS site.",
@@ -945,9 +970,14 @@
       locked: !!p.locked,
       blocked: !!p.blocked,
       unmet: unmet,
-      limited: [],
+      limited: p.limited || [],
+      unfit: p.unfit || [],
       needs: ["backend"],
-      targets: { server: "full", desktop: "full", browser: "no" },
+      targets: p.targets || {
+        server: "full",
+        desktop: "full",
+        browser: "full",
+      },
       staticCapable: false,
       dependencies: p.dependencies || [],
       dependents: dependents,
@@ -976,6 +1006,13 @@
       }
       if (p.blocked) {
         return refuse(409, "This deployment blocks this plugin");
+      }
+      if (p.unfit) {
+        return refuse(
+          409,
+          `this plugin cannot run here: ${p.unfit[0].message}`,
+          { unmet: p.unfit },
+        );
       }
       const off = (p.dependencies || [])
         .map(pluginRef)

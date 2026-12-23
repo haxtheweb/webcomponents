@@ -149,6 +149,70 @@ describe("haxcms-system-extend: plugins", () => {
     expect(el.dirty).to.be.false;
   });
 
+  it("shows one that can't run here with its switch held and the reason; one that is limited can be turned on", async () => {
+    const { el } = await make();
+    el.items = [
+      {
+        id: "rsync-deploy",
+        title: "rsync deploy",
+        enabled: false,
+        status: "available",
+        unfit: [{ key: "backend.process", message: "Needs running commands" }],
+        targets: { server: "full", browser: "no" },
+      },
+      {
+        id: "page-comments",
+        title: "Comments",
+        enabled: false,
+        status: "available",
+        unfit: [],
+        limited: [{ key: "backend.visitors", message: "Needs visitors" }],
+        targets: { server: "full", browser: "limited" },
+      },
+      {
+        id: "moved",
+        title: "Moved here",
+        enabled: true,
+        status: "inactive",
+        unfit: [{ key: "backend.process", message: "Needs commands" }],
+        unmet: [{ key: "backend.process", message: "Needs commands" }],
+      },
+    ];
+    await el.updateComplete;
+    const row = (id) =>
+      el.shadowRoot.querySelector(`#why-${id}`)?.closest("li");
+    const text = (id) =>
+      el.shadowRoot
+        .querySelector(`#why-${id}`)
+        .textContent.replace(/\s+/g, " ")
+        .trim();
+    const sw = (id) => row(id).querySelector('[role="switch"]');
+
+    expect(sw("rsync-deploy").getAttribute("aria-disabled")).to.equal("true");
+    expect(text("rsync-deploy")).to.equal(
+      "Can't be turned on here. Needs running commands. It works fully on a hosted HAXcms server.",
+    );
+    sw("rsync-deploy").click();
+    expect(el._isOn("rsync-deploy")).to.be.false;
+
+    // said before it is on, and read with the switch
+    expect(text("page-comments")).to.equal(
+      "Limited here. Needs visitors. It works fully on a hosted HAXcms server.",
+    );
+    expect(sw("page-comments").getAttribute("aria-describedby")).to.equal(
+      "why-page-comments",
+    );
+    sw("page-comments").click();
+    expect(el._isOn("page-comments")).to.be.true;
+
+    // on when its site came here: it can be turned off
+    expect(sw("moved").getAttribute("aria-disabled")).to.equal("false");
+    sw("moved").click();
+    expect(el._isOn("moved")).to.be.false;
+    await el.updateComplete;
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
   it("offers what works well with a plugin, without forcing it", async () => {
     const { el } = await make();
     el._toggle(p(el, "comments"));

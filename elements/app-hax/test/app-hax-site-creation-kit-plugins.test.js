@@ -100,6 +100,26 @@ describe("Kit plugins: the rules", () => {
     expect(kitPluginsToSend(rows)).to.deep.equal([]);
   });
 
+  it("stops one that can't run where this HAXcms runs, with the reason", () => {
+    const why = "Needs running commands on the machine";
+    const registry = [
+      plugin("rsync", { unfit: [{ key: "backend.process", message: why }] }),
+      plugin("after", { dependencies: ["rsync"] }),
+      plugin("poll", {
+        limited: [{ key: "backend.visitors", message: "Needs visitors" }],
+        targets: { server: "full", browser: "limited" },
+      }),
+    ];
+    const r = byId(kitPluginRows(["rsync", "after", "poll"], registry));
+    expect(r.rsync).to.include({ on: false, fixed: true, state: "unfit" });
+    expect(r.rsync.list).to.deep.equal([why]);
+    expect(r.after.state).to.equal("requires");
+    // limited only says so: it still turns on
+    expect(r.poll).to.include({ on: true, fixed: false, server: true });
+    expect(r.poll.limited).to.deep.equal(["Needs visitors"]);
+    expect(kitPluginsToSend(Object.values(r))).to.deep.equal(["poll"]);
+  });
+
   it("does not hang when two need each other", () => {
     const loop = [
       plugin("a", { dependencies: ["b"] }),

@@ -125,6 +125,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       pluginNeededBy: "Needed by {list}.",
       pluginMissing: "Not installed here, so it can't be turned on.",
       pluginUnavailable: "This HAXcms doesn't offer it to sites.",
+      pluginUnfit: "Can't be turned on here. {list}.",
+      pluginLimited: "Limited here. {list}.",
+      pluginFullOnServer: "It works fully on a hosted HAXcms server.",
       pluginRequires: "Needs {list}, which can't be turned on here.",
       pluginsNotOn: "Your site is ready, but these plugins aren't on:",
       pluginRefused: "HAXcms could not turn it on.",
@@ -1963,9 +1966,21 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       unavailable: this.t.pluginUnavailable,
       requires: this.t.pluginRequires,
     };
-    return (notes[row.state] || "").replace("{list}", () =>
-      row.list.join(", "),
-    );
+    const out = [
+      (notes[row.state] || "").replace("{list}", () => row.list.join(", ")),
+    ];
+    // what the place this HAXcms runs in can't do for it (spec/14)
+    if (row.state === "unfit") {
+      out.push(this.t.pluginUnfit.replace("{list}", () => row.list.join(". ")));
+    } else if (row.limited.length) {
+      out.push(
+        this.t.pluginLimited.replace("{list}", () => row.limited.join(". ")),
+      );
+    }
+    if (row.server && (row.state === "unfit" || row.limited.length)) {
+      out.push(this.t.pluginFullOnServer);
+    }
+    return out.filter((n) => n).join(" ");
   }
 
   renderKitPlugins() {
