@@ -502,8 +502,13 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
    * Settings
    * ---------------------------------------------------------------- */
 
+  /** a settings form this scope saves (spec/03 settingsEditable) */
+  get _hasSettings() {
+    return !!this.plugin.settingsForm && this.plugin.settingsEditable !== false;
+  }
+
   async _loadSettings() {
-    if (!this.plugin.settingsForm) {
+    if (!this._hasSettings) {
       this._form = null;
       this._formState = "ready";
       return;
@@ -644,7 +649,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   }
 
   _renderSettings() {
-    if (!this.plugin.settingsForm) {
+    if (!this._hasSettings) {
       return nothing;
     }
     let body = nothing;

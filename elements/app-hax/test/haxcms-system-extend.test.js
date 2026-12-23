@@ -515,6 +515,96 @@ describe("haxcms-system-extend: where a plugin can be turned on (haxtheweb/issue
   });
 });
 
+describe("haxcms-system-extend: on a site, only what works there", () => {
+  const remix = {
+    id: "remix-button",
+    title: "Remix",
+    enabled: false,
+    status: "available",
+    enableScopes: ["site"],
+    offered: true,
+    enableOptions: [
+      {
+        property: "region",
+        title: "Where the button goes",
+        inputMethod: "select",
+        options: { footerPrimary: "Footer", footerSecondary: "Second footer" },
+        default: "footerPrimary",
+      },
+    ],
+  };
+
+  async function review(drawnRegions) {
+    const el = await fixture(
+      html`<haxcms-system-extend
+        view="plugins"
+        scope="site"
+        .drawnRegions="${drawnRegions}"
+        .api="${{
+          makeCall: async () => ({ status: 200, data: [remix] }),
+        }}"
+      ></haxcms-system-extend>`,
+    );
+    await el.load(true);
+    el._toggle(p(el, "remix-button"));
+    el.save();
+    await el.updateComplete;
+    const warning = () => {
+      const w = el.shadowRoot.querySelector(
+        '[data-testid="haxcms-system-extend-region-warning"]',
+      );
+      return w ? w.textContent.trim() : "";
+    };
+    return { el, warning };
+  }
+
+  it("warns when the theme draws none of the regions a plugin can use", async () => {
+    const { el, warning } = await review(new Set());
+    expect(warning()).to.contain("no “Footer” region");
+    expect(warning()).to.contain("change to a theme that has one");
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
+  it("names the region the theme does have, and stops once it is picked", async () => {
+    const { el, warning } = await review(new Set(["footerSecondary"]));
+    expect(warning()).to.contain("It does have: Second footer.");
+    el._choices = { "remix-button": { region: "footerSecondary" } };
+    await el.updateComplete;
+    expect(warning()).to.equal("");
+  });
+
+  it("says nothing when the region is drawn, or it isn't known", async () => {
+    expect((await review(new Set(["footerPrimary"]))).warning()).to.equal("");
+    expect((await review(null)).warning()).to.equal("");
+  });
+
+  it("offers Configure only for settings saved here, or a screen", async () => {
+    const el = await fixture(
+      html`<haxcms-system-extend scope="site"></haxcms-system-extend>`,
+    );
+    const on = { status: "active", settingsForm: true };
+    expect(el._configurable({ ...on, settingsEditable: true })).to.be.true;
+    expect(el._configurable({ ...on, settingsEditable: false })).to.be.false;
+    expect(
+      el._configurable({
+        ...on,
+        status: "inactive",
+        settingsEditable: false,
+      }),
+    ).to.be.false;
+    // its screen still opens
+    expect(
+      el._configurable({
+        ...on,
+        settingsEditable: false,
+        admin: { screen: { operation: "logScreen" } },
+      }),
+    ).to.be.true;
+    // a backend from before the field
+    expect(el._configurable(on)).to.be.true;
+  });
+});
+
 describe("haxcms-system-extend: suppliers", () => {
   it("shows what is coming, with every control off", async () => {
     const el = await fixture(

@@ -234,6 +234,34 @@ export async function fetchRegionContent(record, base = "") {
   }
 }
 
+/**
+ * The names of the regions on the page in view: every site-region, through
+ * shadow roots.
+ * @param {Element} [skip] an element whose shadow root is not looked in
+ * @returns {Set<string>}
+ */
+export function drawnRegions(skip) {
+  const names = new Set();
+  const walk = (root, depth) => {
+    if (!root || depth > 12) {
+      return;
+    }
+    root.querySelectorAll("*").forEach((el) => {
+      if (el.tagName === "SITE-REGION") {
+        const name = el.name || el.getAttribute("name");
+        if (name) {
+          names.add(name);
+        }
+      }
+      if (el.shadowRoot && el !== skip) {
+        walk(el.shadowRoot, depth + 1);
+      }
+    });
+  };
+  walk(globalThis.document, 0);
+  return names;
+}
+
 // the standard region names, as people read them (haxtheweb/issues#3408)
 export const REGION_LABELS = {
   header: "Header",

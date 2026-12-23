@@ -149,6 +149,8 @@ class HAXCMSDemoSitePlugins {
       settingsForm: !!(
         this.settings[p.id] && this.settings[p.id].fields.length
       ),
+      settingsEditable:
+        !!this.settings[p.id] && (p.settingsScope || "system") !== "system",
       enableOptions: p.enableOptions || [],
       admin: null,
       version: p.version,

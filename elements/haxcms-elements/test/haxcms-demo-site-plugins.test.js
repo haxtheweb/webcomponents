@@ -52,6 +52,11 @@ describe("haxcms demo site plugins", () => {
     expect(nasa.unmet.map((u) => u.key)).to.include("dependency.media-proxy");
   });
 
+  it("says which settings a site saves", async () => {
+    expect((await byId("feeds")).settingsEditable).to.equal(true);
+    expect((await byId("log")).settingsEditable).to.equal(false);
+  });
+
   it("turns plugins on and off with the site rules", async () => {
     const api = sitePluginsApi();
     const on = await api.makeCall("enableSystemPlugin", { plugin: "vimeo" });
