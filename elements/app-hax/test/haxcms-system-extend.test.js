@@ -578,7 +578,7 @@ describe("haxcms-system-extend: on a site, only what works there", () => {
     expect((await review(null)).warning()).to.equal("");
   });
 
-  it("offers Configure only for settings saved here, or a screen", async () => {
+  it("offers Configure only for settings saved here, or a system screen", async () => {
     const el = await fixture(
       html`<haxcms-system-extend scope="site"></haxcms-system-extend>`,
     );
@@ -592,14 +592,17 @@ describe("haxcms-system-extend: on a site, only what works there", () => {
         settingsEditable: false,
       }),
     ).to.be.false;
-    // its screen still opens
-    expect(
-      el._configurable({
-        ...on,
-        settingsEditable: false,
-        admin: { screen: { operation: "logScreen" } },
-      }),
-    ).to.be.true;
+    // a screen's operations are system scope: a site has none to call, so it
+    // is no reason for Configure there, and the system list keeps it
+    const withScreen = {
+      ...on,
+      settingsEditable: false,
+      admin: { screen: { operation: "logScreen" } },
+    };
+    expect(el._configurable(withScreen)).to.be.false;
+    el.scope = "system";
+    expect(el._configurable(withScreen)).to.be.true;
+    el.scope = "site";
     // a backend from before the field
     expect(el._configurable(on)).to.be.true;
   });

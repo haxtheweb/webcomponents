@@ -283,6 +283,21 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect(button.textContent.trim()).to.equal("Configure");
   });
 
+  it("draws a site's settings without asking for a screen it can't have", async () => {
+    const calls = fakeApi();
+    const page = await fixture(
+      html`<haxcms-system-plugin-page
+        scope="site"
+        .plugin="${registry()[0]}"
+      ></haxcms-system-plugin-page>`,
+    );
+    await waitUntil(() => page._formState === "ready");
+    await page.updateComplete;
+    expect(page._form).to.exist;
+    expect(page.shadowRoot.querySelector("#screen-title")).to.not.exist;
+    expect(calls.some((c) => c[2] === "logScreen")).to.be.false;
+  });
+
   it("groups the list by admin.yaml panel group", async () => {
     const { el } = await openList();
     const titles = [...el.shadowRoot.querySelectorAll("h3.group-title")].map(
