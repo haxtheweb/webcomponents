@@ -286,3 +286,36 @@ describe("HAXCMSPageDrafts", () => {
     expect(await listSitePageDrafts("other")).to.have.length(0);
   });
 });
+
+// haxtheweb/issues#3559 S7: opening Page details asked to discard changes
+describe("page-break settings when comparing", () => {
+  const was =
+    '<page-break title="T" item-id="i" published="" entity-type="page"></page-break><p>x</p>';
+
+  afterEach(() => {
+    delete globalThis.HAXCMS;
+  });
+
+  it("reads the same settings written another way as unchanged", () => {
+    globalThis.HAXCMS = {
+      requestAvailability: () => ({
+        store: { userData: { userName: "me" } },
+      }),
+    };
+    const opened =
+      '<page-break item-id="i" title="T" tags="" author="me" published="published" entity-type="page"></page-break><p>x</p>';
+    expect(comparablePageHTML(opened)).to.equal(comparablePageHTML(was));
+  });
+
+  it("still sees a setting that changed", () => {
+    [
+      was.replace(' published=""', ""),
+      was.replace('title="T"', 'title="T2"'),
+      was.replace('item-id="i"', 'item-id="i" locked="locked"'),
+      was.replace('item-id="i"', 'item-id="i" tags="a"'),
+      was.replace('item-id="i"', 'item-id="i" author="someone"'),
+    ].forEach((now) => {
+      expect(comparablePageHTML(now)).to.not.equal(comparablePageHTML(was));
+    });
+  });
+});

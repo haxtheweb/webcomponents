@@ -767,6 +767,14 @@ export const HaxUiAdminSimpleFields = [
       padding: 0;
       --simple-fields-select-max-width: 100%;
     }
+    /* a visible label starts where the text of a field without one does */
+    simple-fields-field.hax-ui-simple-field.compact[label]:not(
+        [label=""]
+      )::part(label),
+    simple-fields.hax-ui-simple-field.compact
+      simple-fields-field[label]:not([label=""])::part(label) {
+      padding-inline-start: var(--hax-ui-gap-md);
+    }
     /* a toolbar field has no description or counter below it: their empty
        rows pushed the text a few pixels above the middle of the box */
     simple-fields-field.hax-ui-simple-field.compact::part(field-desc),

@@ -1967,3 +1967,26 @@ describe("haxcms-site-editor saveManifest result for site admin", () => {
     ]);
   });
 });
+
+// haxtheweb/issues#3559 S22: "500 Operation failed" before the useful message
+describe("haxcms-site-editor failed page save", () => {
+  it("leaves the message to a caller that says it itself", async () => {
+    const element = await fixture(
+      html`<haxcms-site-editor></haxcms-site-editor>`,
+    );
+    const toast = store.toast;
+    const said = [];
+    store.toast = (message) => said.push(message);
+    try {
+      const value = { status: 500, statusText: "Operation failed" };
+      element.lastErrorChanged({
+        detail: { value, target: { __quiet: true } },
+      });
+      expect(said).to.deep.equal([]);
+      element.lastErrorChanged({ detail: { value, target: {} } });
+      expect(said.length).to.equal(1);
+    } finally {
+      store.toast = toast;
+    }
+  });
+});

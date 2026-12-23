@@ -780,3 +780,21 @@ describe("csv-render test", () => {
     });
   });
 });
+
+describe("csv-render line breaks at the end of the file", () => {
+  it("draws no blank row for them", () => {
+    const parse = document.createElement("csv-render").CSVtoArray;
+    const rows = [
+      ["A", "B"],
+      ["1", "2"],
+    ];
+    expect(parse("A,B\n1,2\n")).to.deep.equal(rows);
+    expect(parse("A,B\r\n1,2\r\n")).to.deep.equal(rows);
+    expect(parse("A,B\n1,2")).to.deep.equal(rows);
+    // a row of empty cells is a row
+    expect(parse("A,B\n,\n")).to.deep.equal([
+      ["A", "B"],
+      ["", ""],
+    ]);
+  });
+});

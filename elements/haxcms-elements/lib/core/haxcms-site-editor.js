@@ -1418,6 +1418,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     onSuccess = null,
     timeout = 0,
     onSettled = null,
+    quiet = false,
   } = {}) {
     const requestTarget = this._buildRequestTarget(
       requestId,
@@ -1452,6 +1453,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       },
       headers,
     );
+    // the caller says what a failure means itself (saveNode)
+    requestTarget.__quiet = quiet;
     return requestTarget.generateRequest();
   }
 
@@ -1597,6 +1600,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           break;
         }
         default: {
+          if (target && target.__quiet) {
+            store.playSound("error");
+            break;
+          }
           // a refusal (4xx) the backend explains, such as the depth cap,
           // reads as its message alone: the number means nothing to the
           // person who asked (haxtheweb/issues#3466). A server failure (5xx)
@@ -3581,6 +3588,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         },
       },
       unavailableMessage: this.t.pageSaveEndpointUnavailable,
+      // one message, not "500 Operation failed" and then the helpful one
+      quiet: true,
       onSuccess: (response) => {
         this._handleNodeResponse({
           detail: {
@@ -3596,7 +3605,17 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     });
     // the connection-lost message has its own way back (Reconnect)
     if (!saved && haxcmsSiteApiRegistryLastError() === "") {
-      this._offerEditsAfterFailedSave(itemId);
+      const failed = this.__lastRequestError;
+      const status = failed ? parseInt(failed.status, 10) : 0;
+      // not offered (already editing again): the failure is still said.
+      // 401, 403 and 405 are handled where they arrive
+      if (
+        !this._offerEditsAfterFailedSave(itemId) &&
+        failed &&
+        [401, 403, 405].indexOf(status) === -1
+      ) {
+        this.lastErrorChanged({ detail: { value: failed, target: null } });
+      }
     }
   }
   /**

@@ -72,6 +72,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           --polaris-md-padding: 46px;
           --polaris-standard-padding: 62px;
           --polaris-content-max-width: var(--ddd-measure-lg, 80ch);
+          --polaris-footer-region-padding: var(--polaris-standard-padding);
 
           background-color: light-dark(
             var(--ddd-accent-6),
@@ -413,6 +414,10 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
           padding: var(--ddd-spacing-4) 0;
         }
 
+        .footer-primary site-region {
+          padding: 0 var(--polaris-footer-region-padding);
+        }
+
         .footer-primary ul {
           list-style-type: none;
           flex-wrap: wrap;
@@ -466,6 +471,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
 
         /* Theme Responsive Section */
         :host([responsive-size="md"]) {
+          --polaris-footer-region-padding: var(--polaris-md-padding);
           article > *:not(site-active-media-banner) {
             padding: 0 var(--polaris-md-padding);
           }
@@ -482,6 +488,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         }
 
         :host([responsive-size="sm"]) {
+          --polaris-footer-region-padding: var(--polaris-sm-padding);
           article > *:not(site-active-media-banner) {
             padding: 0 var(--polaris-sm-padding);
           }
@@ -553,6 +560,7 @@ class PolarisFlexTheme extends HAXCMSOperationButtons(
         }
 
         :host([responsive-size="xs"]) {
+          --polaris-footer-region-padding: var(--polaris-xs-padding);
           article > *:not(site-active-media-banner) {
             padding: 0 var(--polaris-xs-padding);
           }

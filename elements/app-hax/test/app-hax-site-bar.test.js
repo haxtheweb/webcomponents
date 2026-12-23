@@ -568,7 +568,8 @@ describe("AppHaxSiteBars site status (haxtheweb/issues#3455)", () => {
       store.toast = prevToast;
     }
     expect(opened).to.deep.equal([]);
-    expect(toasts.length).to.equal(1);
+    // getting it ready, then why it stopped
+    expect(toasts.length).to.equal(2);
   });
   // haxtheweb/issues#3508: the card is reused for another site when the list
   // changes, so a menu left open after an action moved onto that site and a

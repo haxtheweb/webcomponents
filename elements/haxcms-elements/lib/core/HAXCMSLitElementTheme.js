@@ -1119,7 +1119,17 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
         const reduceMotion =
           globalThis.matchMedia &&
           globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // the router also reports the address again when only its query or
+        // its routes changed (a dialog, a save, a block selected while
+        // editing). The page on screen is the same then, and a transition
+        // takes every click until it ends (haxtheweb/issues#3559 S6)
+        const samePage =
+          hadPriorLocation &&
+          oldValue &&
+          this._location &&
+          oldValue.pathname === this._location.pathname;
         if (
+          !samePage &&
           this.HAXCMSThemeSettings.locationStartViewTransition &&
           globalThis.document &&
           globalThis.document.startViewTransition &&

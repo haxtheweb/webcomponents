@@ -217,6 +217,11 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       renamed: "Renamed",
       selectedFilesCount: "{count} selected files",
       deleteConfirm: "Delete {label}? This cannot be undone.",
+      deleteUsedOnePage:
+        "It is used on {pages}, which will show it as missing.",
+      deleteUsedPages:
+        "They are used on these pages, which will show them as missing: {pages}.",
+      deleteUsedMore: "{pages} and {count} more",
       deleteFilesTitle: "Delete files",
       renameFilesTitle: "Rename files",
       renameFileTitle: "Rename file",
@@ -2585,15 +2590,61 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       },
       this.t.renamed,
     );
+    // the prompt has closed and the list was drawn again: back to the file
+    await this.updateComplete;
+    const row = this.shadowRoot.querySelector(
+      `[data-action="select-row"][data-row-key="${CSS.escape(this._rowKey(rows[0]))}"]`,
+    );
+    if (row) {
+      row.focus();
+    }
+  }
+  /**
+   * Which pages show these files, for the delete prompt: each page keeps the
+   * uuids of the files in its content (metadata.files). "" when none do.
+   */
+  _usedOnText(rows) {
+    const uuids = new Set(rows.map((r) => this._s(r.uuid)).filter(Boolean));
+    const manifest = toJS(store.manifest);
+    const items =
+      manifest && Array.isArray(manifest.items) ? manifest.items : [];
+    const titles = items
+      .filter(
+        (item) =>
+          item.metadata &&
+          Array.isArray(item.metadata.files) &&
+          item.metadata.files.some((f) =>
+            uuids.has(this._s(f && f.uuid ? f.uuid : f)),
+          ),
+      )
+      .map((item) => item.title);
+    if (titles.length === 0) {
+      return "";
+    }
+    const shown = titles.slice(0, 5).join(", ");
+    const pages =
+      titles.length > 5
+        ? this.t.deleteUsedMore
+            .replace("{pages}", () => shown)
+            .replace("{count}", () => titles.length - 5)
+        : shown;
+    return (
+      rows.length === 1 && titles.length === 1
+        ? this.t.deleteUsedOnePage
+        : this.t.deleteUsedPages
+    ).replace("{pages}", () => pages);
   }
   async _onBulkDelete(rows) {
     const label =
       rows.length === 1
         ? rows[0].path
         : this.t.selectedFilesCount.replace("{count}", () => rows.length);
+    const used = this._usedOnText(rows);
     const confirmed = await adminConfirm({
       title: this.t.deleteFilesTitle,
-      message: this.t.deleteConfirm.replace("{label}", () => label),
+      message:
+        this.t.deleteConfirm.replace("{label}", () => label) +
+        (used ? ` ${used}` : ""),
       confirmLabel: this.t.deleteAction,
       cancelLabel: this.t.cancel,
       danger: true,
@@ -2707,7 +2758,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         const innerHTML = insertable
           .map(
             (row) =>
-              `<media-image source="${this._attr(this._contentSource(row))}" alt="${this._attr(row.name || "")}"></media-image>`,
+              `<media-image source="${this._attr(this._contentSource(row))}" alt=""></media-image>`,
           )
           .join("");
         HAXStore.activeHaxBody.haxInsert("image-gallery", innerHTML, {
@@ -2721,7 +2772,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         insertable.forEach((row) => {
           HAXStore.activeHaxBody.haxInsert("media-image", "", {
             source: this._contentSource(row),
-            alt: row.name || "",
+            alt: "",
           });
         });
       } else {
@@ -2731,7 +2782,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           // the event goes out from the page being edited: this dialog
           // has closed, and an event from a closed dialog reaches no one
           HAXStore.insertLogicFromValues(
-            { source: this._contentSource(row), title: row.name },
+            // an image's title becomes its alt text, and a file name
+            // describes nothing: leave it empty for the page check to ask
+            // for, as an image dropped on the page does
+            {
+              source: this._contentSource(row),
+              title: this._isImg(row) ? "" : row.name,
+            },
             HAXStore.activeHaxBody,
           );
         });

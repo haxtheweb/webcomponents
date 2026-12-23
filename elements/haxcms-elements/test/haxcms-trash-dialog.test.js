@@ -93,3 +93,33 @@ describe("haxcms-trash-dialog", () => {
     await expect(el).shadowDom.to.be.accessible();
   });
 });
+
+// haxtheweb/issues#3559 S16: focus used to drop to the page
+describe("haxcms-trash-dialog focus after a restore", () => {
+  it("goes to the row that took its place, then to the empty text", async () => {
+    const left = ENTRIES.slice();
+    const el = await trash([], left);
+    const stub = el._call;
+    el._call = async (operation, params = {}) => {
+      if (operation === "@site/restoreTrashItem") {
+        left.splice(
+          left.findIndex((e) => e.id === params.trashId),
+          1,
+        );
+      }
+      return operation === "@site/listTrash"
+        ? { items: left.slice() }
+        : stub(operation, params);
+    };
+    await el._restore(ENTRIES[0]);
+    expect(el.shadowRoot.activeElement).to.equal(
+      el.shadowRoot.querySelector(
+        `[data-trash-id="${ENTRIES[1].id}"] [data-testid="haxcms-trash-dialog-restore"]`,
+      ),
+    );
+    await el._restore(ENTRIES[1]);
+    expect(el.shadowRoot.activeElement).to.equal(
+      el.shadowRoot.querySelector(".hax-ui-empty"),
+    );
+  });
+});

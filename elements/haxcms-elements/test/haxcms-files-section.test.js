@@ -266,7 +266,7 @@ describe("haxcms-files-admin-dialog embed action", () => {
     expect(inserts).to.deep.equal([
       [
         "image-gallery",
-        '<media-image source="files/a.png" alt="a.png"></media-image><media-image source="files/b.jpg" alt="b.jpg"></media-image>',
+        '<media-image source="files/a.png" alt=""></media-image><media-image source="files/b.jpg" alt=""></media-image>',
         { mode: "grid" },
       ],
     ]);
@@ -281,8 +281,8 @@ describe("haxcms-files-admin-dialog embed action", () => {
     expect(el.shadowRoot.querySelector(".choice")).to.not.exist;
     expect(hides).to.equal(1);
     expect(inserts).to.deep.equal([
-      ["media-image", "", { source: "files/a.png", alt: "a.png" }],
-      ["media-image", "", { source: "files/c.pdf", alt: "c.pdf" }],
+      ["media-image", "", { source: "files/a.png", alt: "" }],
+      ["media-image", "", { source: "files/c.pdf", alt: "" }],
     ]);
   });
 });

@@ -1389,6 +1389,12 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     if (!this.archivedName || !api || typeof api.makeCall !== "function") {
       return;
     }
+    // making the zip can take a while; say so, as a live site's download does
+    store.toast(
+      this.t.downloadPreparing.replace("{siteName}", () => name),
+      3000,
+      { hat: "random" },
+    );
     let response = null;
     try {
       response = await api.makeCall("downloadArchivedSite", {

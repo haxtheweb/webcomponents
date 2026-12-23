@@ -2222,6 +2222,9 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
             --simple-icon-width: var(--ddd-icon-4xs);
             --simple-icon-height: var(--ddd-icon-4xs);
           }
+          .reading-voice::part(label) {
+            padding-inline-start: var(--ddd-spacing-2, 8px);
+          }
           .reading-setting {
             display: flex;
             flex-direction: column;

@@ -51,6 +51,24 @@ const NEVER_SAVED_NAMES = new Set([
 // a page-break's linked-data id is new on every render, and is-logged-in
 // mirrors who is looking
 const PAGE_BREAK_RENDERED = new Set(["resource", "is-logged-in"]);
+// a page-break's on/off settings: published="" and published="published" both
+// say yes, and opening Page details rewrites one as the other
+const PAGE_BREAK_FLAGS = new Set([
+  "published",
+  "locked",
+  "hide-in-menu",
+  "hide-title",
+  "override-pathauto",
+]);
+
+/** the signed-in person, as page-break reads it to fill in an empty author */
+function currentUser() {
+  const store =
+    globalThis.HAXCMS && globalThis.HAXCMS.requestAvailability
+      ? globalThis.HAXCMS.requestAvailability().store
+      : null;
+  return (store && store.userData && store.userData.userName) || "";
+}
 
 function stripNeverSaved(root) {
   root.querySelectorAll("*").forEach((el) => {
@@ -70,8 +88,25 @@ function stripNeverSaved(root) {
         (pageBreak && PAGE_BREAK_RENDERED.has(attr.name))
       ) {
         el.removeAttribute(attr.name);
+      } else if (pageBreak && PAGE_BREAK_FLAGS.has(attr.name)) {
+        attr.value = "";
+      } else if (pageBreak && attr.value === "") {
+        // an empty setting says what a missing one does
+        el.removeAttribute(attr.name);
       }
     });
+    if (pageBreak) {
+      // opening Page details fills in an empty author with the person looking
+      if (el.getAttribute("author") === currentUser()) {
+        el.removeAttribute("author");
+      }
+      // the same settings in another order are the same page
+      const settings = Array.from(el.attributes)
+        .map((attr) => [attr.name, attr.value])
+        .sort((a, b) => (a[0] < b[0] ? -1 : 1));
+      settings.forEach(([name]) => el.removeAttribute(name));
+      settings.forEach(([name, value]) => el.setAttribute(name, value));
+    }
   });
 }
 

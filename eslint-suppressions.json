@@ -810,7 +810,7 @@
   },
   "elements/haxcms-elements/lib/core/haxcms-site-editor-ui.js": {
     "eqeqeq": {
-      "count": 15
+      "count": 14
     },
     "haxtheweb-leaks/autorun-in-constructor": {
       "count": 8

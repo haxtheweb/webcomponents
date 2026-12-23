@@ -278,10 +278,7 @@ class HAXCMSDesignSystemPicker extends I18NMixin(DDD) {
       "",
       ...Object.keys(this._registry).filter((n) => n !== this.defaultName),
     ];
-    return html`<ul
-      role="group"
-      aria-label="${this.label || this.t.designSystem}"
-    >
+    return html`<ul aria-label="${this.label || this.t.designSystem}">
       ${names.map((name) => this._row(name))}
     </ul>`;
   }

@@ -382,3 +382,46 @@ describe("HAXCMSLitElementTheme heading anchor links", () => {
     expect(next.getBoundingClientRect().top).to.equal(before.next);
   });
 });
+
+// haxtheweb/issues#3559 S6: the transition takes every click until it ends
+describe("HAXCMSLitElementTheme page transition", () => {
+  let element;
+  let real;
+  let runs;
+
+  beforeEach(async () => {
+    element = await fixture(
+      html`<test-haxcms-scroll-theme></test-haxcms-scroll-theme>`,
+    );
+    element.HAXCMSThemeSettings.locationStartViewTransition = true;
+    runs = 0;
+    real = document.startViewTransition;
+    document.startViewTransition = (update) => {
+      runs++;
+      update();
+      return { ready: Promise.resolve() };
+    };
+    element._location = { pathname: "/one", search: "", hash: "" };
+    await element.updateComplete;
+    runs = 0;
+  });
+
+  afterEach(() => {
+    document.startViewTransition = real;
+  });
+
+  it("does not run when the router reports the same page again", async () => {
+    element._location = { pathname: "/one", search: "", hash: "" };
+    await element.updateComplete;
+    element._location = { pathname: "/one", search: "?admin=files", hash: "" };
+    await element.updateComplete;
+    expect(runs).to.equal(0);
+  });
+
+  it("runs when the page changes", async () => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element._location = { pathname: "/two", search: "", hash: "" };
+    await element.updateComplete;
+    expect(runs).to.equal(reduced ? 0 : 1);
+  });
+});

@@ -364,6 +364,10 @@ class CsvRender extends I18NMixin(IntersectionObserverMixin(DDD)) {
       } else row[i] += l;
       p = l;
     }
+    // a file that ends with a line break has no row after it
+    if (ret.length > 1 && row.length === 1 && row[0] === "") {
+      ret.pop();
+    }
     return ret;
   }
   /**

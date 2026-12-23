@@ -110,6 +110,7 @@ import {
 } from "./admin/docked-admin.js";
 import {
   flushPageDraft,
+  comparablePageHTML,
   discardPageDraft,
   clearAllPageDrafts,
 } from "./utils/HAXCMSPageDrafts.js";
@@ -2596,30 +2597,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }),
     );
 
-    // Provide user feedback
-    let message = this.t.pageCreatedSuccessfully.replace(
-      "{title}",
-      () => title,
-    );
-    if (type === "child") {
-      message = this.t.childPageCreatedSuccessfully.replace(
-        "{title}",
-        () => title,
-      );
-    } else if (type === "duplicate") {
-      message = this.t.pageDuplicatedSuccessfully.replace(
-        "{title}",
-        () => title,
-      );
-    }
-    if (templateContent) {
-      message += " " + this.t.templateApplied;
-    }
+    // the editor says how it went once the backend has answered
+    // ("Page created: ..."), so nothing here claims it worked yet
 
-    store.playSound("success");
-    HAXStore.toast(message);
-
-    // Close the daemon after successful creation
+    // Close the daemon once the request is on its way
     SuperDaemonInstance.close();
   }
 
@@ -2750,11 +2731,6 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       noValidItemsFoundInImportResponse:
         "No valid items found in import response.",
       newPageDefaultTitle: "New page",
-      pageCreatedSuccessfully: 'Page "{title}" created successfully!',
-      childPageCreatedSuccessfully:
-        'Child page "{title}" created successfully!',
-      pageDuplicatedSuccessfully: 'Page "{title}" duplicated successfully!',
-      templateApplied: "Template applied.",
       errorNoPageToMove: "Error: No page to move",
       errorPageNotFound: "Error: Page not found",
       rootLevel: "Root Level",
@@ -8552,9 +8528,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           // the tray opens and closes as it does for the page: open on
           // wide screens, left for the Blocks button on narrow ones
           if (this.regionEditing && this.shouldAutoOpenTrayOnEdit()) {
-            if (!tray.trayDetail || tray.trayDetail === "no-active-tray") {
-              tray.trayDetail = "content-add";
-            }
+            // start at Blocks: a Configure panel left from the page is for
+            // a block that can't be edited while the region is open
+            tray.trayDetail = "content-add";
             tray.collapsed = false;
           } else {
             tray.trayDetail = "no-active-tray";
@@ -9775,7 +9751,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         this.__previewActiveNode = HAXStore.activeNode;
         // exactly what Save would send; the editor itself is left alone
         this.__previewContent = await HAXStore.activeHaxBody.haxToContent();
-        this.__previewUnsaved = this.__previewContent !== this._originalContent;
+        this.__previewUnsaved =
+          comparablePageHTML(this.__previewContent) !==
+          comparablePageHTML(this._originalContent);
       }
       // while previewing only Esc and Ctrl⇧8 do anything; the rest of the
       // editor's shortcuts would act on tools that are not on screen
@@ -11086,7 +11064,9 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       return false;
     }
     const body = await HAXStore.activeHaxBody.haxToContent();
-    if (body != this._originalContent) {
+    if (
+      comparablePageHTML(body) !== comparablePageHTML(this._originalContent)
+    ) {
       // keep a copy while the person decides: "Keep editing" loses nothing.
       // "Discard changes" drops it (_confirmCancelEditing), as it says
       flushPageDraft();

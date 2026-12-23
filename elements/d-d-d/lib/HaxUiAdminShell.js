@@ -92,6 +92,8 @@ export const HaxUiAdminShell = [
       gap: var(--hax-ui-gap-md);
       width: 100%;
       height: var(--hax-ui-row-height);
+      /* a menu taller than the dialog scrolls; its rows keep their height */
+      flex-shrink: 0;
       padding: 0 var(--hax-ui-gap-md);
       border-radius: var(--hax-ui-radius);
       color: var(--hax-ui-text);
