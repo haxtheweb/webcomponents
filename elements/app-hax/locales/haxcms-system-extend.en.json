@@ -82,6 +82,7 @@
   "choicesFor": "When turning on {title}",
   "everySite": "Turn it on for every site instead",
   "everySiteHint": "It does its work site by site, so turned on for the system alone it sets nothing up on your sites. Each site can turn it off again.",
+  "systemMustSet": "{need}. Only a system administrator can do this.",
   "regionNotDrawn": "This site's theme has no “{region}” region, so this won't show on the site. It will if you change to a theme that has one.",
   "regionPickOther": "This site's theme has no “{region}” region, so this won't show there. It does have: {list}.",
   "everySiteOnly": "It does its work site by site, so this turns it on for every site. Each site can turn it off again.",

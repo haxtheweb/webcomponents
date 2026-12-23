@@ -114,7 +114,7 @@ class HAXCMSDemoSitePlugins {
         if (!set) {
           unmet.push({
             key: `settings.${f.property}`,
-            message: `Add ${f.title || f.property} in its settings`,
+            message: `Set ${f.title || f.property}`,
           });
         }
       });
