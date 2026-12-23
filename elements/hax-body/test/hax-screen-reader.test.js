@@ -72,7 +72,7 @@ describe("hax-tray panel", () => {
     const panel = tray.shadowRoot.querySelector("#tray-detail");
     expect(panel.hasAttribute("aria-live")).to.equal(false);
     const heading = panel.querySelector("h4");
-    expect(heading.querySelector("hax-tray-button")).to.equal(null);
+    expect(heading.querySelectorAll("hax-tray-button").length).to.equal(0);
     expect(panel.querySelector(".tray-detail-titlebar #haxMenuAlign")).to.exist;
   });
 });
