@@ -262,6 +262,16 @@
             },
             {
               "kind": "method",
+              "name": "haxsetupActiveElementForm",
+              "parameters": [
+                {
+                  "name": "props"
+                }
+              ],
+              "description": "Offer the caption setting this video uses: content saved with a single\n`track` edits that file, everything else edits the `tracks` list. The\nplayer ignores `track` once `tracks` has entries, so offering both would\nlet an added track hide the captions already there. A schema without\n`tracks` (audio-player) always keeps its `track` field."
+            },
+            {
+              "kind": "method",
               "name": "haxprogressiveEnhancement",
               "parameters": [
                 {
