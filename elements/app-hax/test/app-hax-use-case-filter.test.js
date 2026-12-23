@@ -1789,6 +1789,7 @@ describe("a HAXcms site zip imports with its theme, files and site config", () =
       siteFiles: { "custom/build/custom.es6.js": "/staged/a.js" },
       config: { regions: [] },
       lineage: lineage,
+      plugins: ["comments"],
       site: { title: " Digital Multimedia Design ", theme: "custom-dmd-theme" },
     });
     expect(modal.themeElement).to.equal("custom-dmd-theme");
@@ -1799,6 +1800,7 @@ describe("a HAXcms site zip imports with its theme, files and site config", () =
     });
     expect(modal.skeletonData.build.config).to.deep.equal({ regions: [] });
     expect(modal.skeletonData.build.lineage).to.equal(lineage);
+    expect(modal.skeletonData.build.plugins).to.deep.equal(["comments"]);
   });
 
   it("adds nothing an import did not bring", () => {
@@ -1814,6 +1816,7 @@ describe("a HAXcms site zip imports with its theme, files and site config", () =
       siteFiles: {},
       config: null,
       lineage: null,
+      plugins: null,
       site: { title: "", theme: null },
     });
     expect(modal.themeElement).to.equal("clean-one");

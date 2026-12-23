@@ -50,6 +50,8 @@
   "kitChoiceRequired": "Answer \"{label}\" to create this site",
   "kitPlugins": "Plugins this Kit turns on",
   "kitPluginsHelp": "Uncheck any you don't want. You can change these later in Site Settings, Plugins.",
+  "sitePlugins": "Plugins this site had on",
+  "sitePluginsHelp": "The site you're importing used these. Uncheck any you don't want. Their settings don't come with the site; set them in Site Settings, Plugins.",
   "pluginEverywhere": "Already on for every site.",
   "pluginNeededBy": "Needed by {list}.",
   "pluginMissing": "Not installed here, so it can't be turned on.",

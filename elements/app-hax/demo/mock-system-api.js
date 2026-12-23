@@ -1795,6 +1795,18 @@
           items: importedOutline(name || kind),
           files: [],
           filename: name || kind,
+          // a HAXcms site says which plugins it had on; the dialog offers
+          // them, one that can't run here included
+          ...(kind === "haxcmsToSite"
+            ? {
+                plugins: [
+                  "comments",
+                  "comments-store",
+                  "site-announcement",
+                  "rsync-deploy",
+                ],
+              }
+            : {}),
         }),
       ];
     };

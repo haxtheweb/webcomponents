@@ -121,6 +121,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       kitPlugins: "Plugins this Kit turns on",
       kitPluginsHelp:
         "Uncheck any you don't want. You can change these later in Site Settings, Plugins.",
+      sitePlugins: "Plugins this site had on",
+      sitePluginsHelp:
+        "The site you're importing used these. Uncheck any you don't want. Their settings don't come with the site; set them in Site Settings, Plugins.",
       pluginEverywhere: "Already on for every site.",
       pluginNeededBy: "Needed by {list}.",
       pluginMissing: "Not installed here, so it can't be turned on.",
@@ -1879,12 +1882,22 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     `;
   }
 
+  /** whether this makes a site from an import instead of a Kit */
+  _isImport() {
+    const build = this.skeletonData && this.skeletonData.build;
+    return !!build && build.structure === "import";
+  }
+
   /**
-   * The plugins this Kit asks for. Only a Kit the backend resolves by name
-   * can turn plugins on, so nothing else offers them.
+   * The plugins to offer: the ones this Kit asks for (only a Kit the backend
+   * resolves by name can), or the ones an imported site had on, which the
+   * import read from the site's own config (haxtheweb/issues#3521).
    */
   _kitPluginIds() {
     const build = this.skeletonData && this.skeletonData.build;
+    if (this._isImport()) {
+      return kitPluginIds({ site: { plugins: build.plugins } });
+    }
     if (
       !build ||
       (build.structure || "from-skeleton") !== "from-skeleton" ||
@@ -1991,7 +2004,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     return html`
       <fieldset class="wp-goes kit-plugins" aria-describedby="kit-plugins-help">
         <legend class="form-label" id="kit-plugins-label">
-          ${this.t.kitPlugins}
+          ${this._isImport() ? this.t.sitePlugins : this.t.kitPlugins}
         </legend>
         <div class="wp-items" role="list" aria-labelledby="kit-plugins-label">
           ${rows.map((row) => {
@@ -2023,7 +2036,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
             </div>`;
           })}
         </div>
-        <p class="wp-hint" id="kit-plugins-help">${this.t.kitPluginsHelp}</p>
+        <p class="wp-hint" id="kit-plugins-help">
+          ${this._isImport() ? this.t.sitePluginsHelp : this.t.kitPluginsHelp}
+        </p>
       </fieldset>
     `;
   }

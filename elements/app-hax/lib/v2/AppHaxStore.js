@@ -239,7 +239,7 @@ class Store {
       site: observable, // information about the site being created
       skeletonMachineName: observable, // trusted skeleton reference for server-side generation
       skeletonChoices: observable, // Kit answers sent as build.choices with a trusted skeleton
-      skeletonPlugins: observable, // Kit plugins kept checked, sent as build.plugins (null leaves it to the Kit)
+      skeletonPlugins: observable, // plugins kept checked for a Kit or an import, sent as build.plugins (null leaves it to the Kit)
       newSitePromiseList: observable,
       items: observable, // site items / structure from a docx micro if option selected
       itemFiles: observable, // files related to the items to be imported from another site format

@@ -1517,6 +1517,14 @@ export class AppHaxBackendAPI extends LitElement {
         buildData.site.title = importBuild.title;
       }
     }
+    // the plugins the imported site had on that the person kept checked;
+    // with none sent the backend turns none on
+    if (site && site.structure === "import") {
+      const kept = toJS(store.skeletonPlugins);
+      if (Array.isArray(kept) && kept.length > 0) {
+        buildData.build.plugins = kept;
+      }
+    }
     const normalizedLicense = this._normalizeSiteLicense(site.license);
     if (normalizedLicense) {
       buildData.site.license = normalizedLicense;
