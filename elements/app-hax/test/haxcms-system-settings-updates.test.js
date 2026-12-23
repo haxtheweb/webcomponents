@@ -70,6 +70,35 @@ describe("haxcms-system-settings Status ▸ Updates", () => {
     expect(el._normalizeStatusUpdate(null)).to.equal(null);
   });
 
+  it("a status link that could run script links nothing", () => {
+    // Security (JS-URL): status rows and their links come from the server's
+    // report; only an address that is safe to follow reaches an href
+    const rows = el._normalizeStatusRows([
+      {
+        title: "Version",
+        value: "26.12.1",
+        valueLink: " javascript:alert(1)",
+        links: [
+          { label: "Bad", url: "JavaScript:alert(1)" },
+          { label: "Data", url: "data:text/html,<script>alert(1)</script>" },
+          { label: "Help", url: " https://haxtheweb.org/ " },
+        ],
+      },
+      {
+        title: "Node",
+        value: "24",
+        valueLink: "https://nodejs.org/en/about/previous-releases",
+      },
+    ]);
+    expect(rows[0].valueLink).to.equal(undefined);
+    expect(rows[0].links).to.deep.equal([
+      { url: "https://haxtheweb.org/", label: "Help" },
+    ]);
+    expect(rows[1].valueLink).to.equal(
+      "https://nodejs.org/en/about/previous-releases",
+    );
+  });
+
   it("keeps the server's security verdict in the version row", () => {
     const update = el._normalizeStatusUpdate(report());
     const payload = el._ensureVersionStatusRow(

@@ -37,6 +37,7 @@ import "./haxcms-system-extend.js";
 import "@haxtheweb/haxcms-elements/lib/core/haxcms-language-picker.js";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import { trimChars } from "@haxtheweb/utils/lib/safe-html.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
   readPreference,
   writePreference,
@@ -3268,8 +3269,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         value: `${value}`,
         description: `${description || ""}`,
       };
-      if (typeof row.valueLink === "string" && row.valueLink.trim() !== "") {
-        normalized.valueLink = row.valueLink.trim();
+      // Security (JS-URL): a status link is a link like any other; a
+      // javascript:, data: or vbscript: one links nothing
+      const valueLink = sanitizeURLValue(row.valueLink, "");
+      if (valueLink !== "") {
+        normalized.valueLink = valueLink;
       }
       if (Array.isArray(row.links) && row.links.length > 0) {
         const normalizedLinks = this._normalizeStatusLinks(row.links);
@@ -3289,7 +3293,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     }
     for (let i = 0; i < links.length; i++) {
       const link = links[i] || {};
-      const url = typeof link.url === "string" ? link.url.trim() : "";
+      const url = sanitizeURLValue(link.url, "");
       if (!url) {
         continue;
       }
