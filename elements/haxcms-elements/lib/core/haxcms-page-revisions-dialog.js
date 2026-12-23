@@ -138,6 +138,10 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       viewSource: "HTML",
       isCurrent: "This is the current version of the page.",
       addedWords: "+{count} words",
+      addedWordsOne: "+1 word",
+      removedWordsOne: "−1 word",
+      addedLinesOne: "+1 line",
+      removedLinesOne: "−1 line",
       removedWords: "−{count} words",
       addedLines: "+{count} lines",
       removedLines: "−{count} lines",
@@ -798,9 +802,24 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
     }
   }
 
+  /** the page's first saved version, once every version is listed */
+  _isFirst(revision) {
+    return (
+      revision.kind !== "structure" &&
+      this.revisions.length > 0 &&
+      this.revisions.length >= this.total &&
+      this.revisions[this.revisions.length - 1] === revision
+    );
+  }
+
   // --- formatting -------------------------------------------------------
 
   _label(revision) {
+    // a page made in Structure is saved with the rest of the outline: its
+    // first version is the page being made (haxtheweb/issues#3559 S89)
+    if (revision.labelKey === "opOutline" && this._isFirst(revision)) {
+      return this.t.opCreated;
+    }
     if (
       revision.kind === "structure" &&
       revision.structureLabelKeys &&
@@ -884,7 +903,8 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
   }
 
   _count(key, count) {
-    return this.t[key].replace("{count}", () => count);
+    const text = (count === 1 && this.t[`${key}One`]) || this.t[key];
+    return text.replace("{count}", () => count);
   }
 
   /** an outline change value, as text the table shows */
@@ -2128,15 +2148,17 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
                       }</del
                     >
                   </span>`
-              : html`<span
-                  >${
-                    source
-                      ? this.t.noSourceChange
-                      : structural && mode === "change"
-                        ? this.t.noTextChangeStructure
-                        : this.t.noTextChange
-                  }</span
-                >`
+              : cmp.first
+                ? nothing
+                : html`<span
+                    >${
+                      source
+                        ? this.t.noSourceChange
+                        : structural && mode === "change"
+                          ? this.t.noTextChangeStructure
+                          : this.t.noTextChange
+                    }</span
+                  >`
           }
           ${
             collapsed && d.changed

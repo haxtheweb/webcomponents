@@ -3596,13 +3596,15 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     body = ensureItemPageBreak(body, toJS(this.activeItem), {
       pageBreakHidden: store.platformAllows("pageBreak") === false,
     });
-    const schema = await HAXStore.htmlToHaxElements(body);
     const itemId = String(this.activeItem.id);
-    // the editor has closed: show what was written, not the page as it was
+    // the editor has closed: show what was written, not the page as it was.
+    // Before anything else is worked out from it, so the old text is on
+    // screen as briefly as it can be (haxtheweb/issues#3559 S83)
     const drawn = !store.editMode && !(e.detail && e.detail.keepEditMode);
     if (drawn) {
       this._pageSaving({ itemId, html: body });
     }
+    const schema = await HAXStore.htmlToHaxElements(body);
     // if the save never lands, the edits are still in this browser
     await this._keepPageDraft();
     this.setProcessingVisual();

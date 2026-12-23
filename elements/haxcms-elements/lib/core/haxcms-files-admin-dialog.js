@@ -89,6 +89,12 @@ const FILES_ROW_SHORTCUTS = {
   },
 };
 
+// A rename (or a conversion) changed the pages that use the file, and the copy
+// of the page behind this panel was read before that. Kept here and not on the
+// panel, which is a new one each time it is opened (haxtheweb/issues#3559 S98)
+let pageShowsOldNames = false;
+let pageReload = Promise.resolve();
+
 /**
  * `haxcms-files-admin-dialog`
  * The Files admin section: upload, filter and act on the site's files.
@@ -200,9 +206,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       processingProgress: "Processing {current} of {total}…",
       bulkSummaryFile: "{verb}: {count} file",
       bulkSummaryFiles: "{verb}: {count} files",
-      bulkFailed: "{verb} failed",
-      bulkFailedAllFile: "{verb} failed for all {count} file",
-      bulkFailedAllFiles: "{verb} failed for all {count} files",
+      bulkFailed: "{verb}: it did not work",
+      bulkFailedAllFile: "{verb}: {count} file failed",
+      bulkFailedAllFiles: "{verb}: {count} files failed",
       bulkPartial: "{verb}: {ok} succeeded, {failed} failed",
       onlyRasterScaled: "Only raster images can be scaled.",
       onlyRasterRotated: "Only raster images can be rotated.",
@@ -222,6 +228,8 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       deleteConfirm: "Delete {label}? This cannot be undone.",
       deleteUsedOnePage:
         "It is used on {pages}, which will show it as missing.",
+      deleteUsedPagesOneFile:
+        "It is used on these pages, which will show it as missing: {pages}.",
       deleteUsedPages:
         "They are used on these pages, which will show them as missing: {pages}.",
       deleteUsedMore: "{pages} and {count} more",
@@ -241,10 +249,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       actionTransform: "Transform",
       actionConvertJpg: "Convert to JPG",
       actionCompress: "Compress",
-      noPublicUrl: "No public URL available for the selected file(s).",
+      noPublicUrl: "None of the selected files has a public URL.",
       unableToEmbed: "Unable to embed: no active page editor found.",
       insertedSkipped:
-        "Inserted {count} file(s); skipped {skipped} without a public URL.",
+        "Files inserted: {count}. Skipped, no public URL: {skipped}.",
       insertedIntoPage: "Inserted {count} files into page",
       insertedIntoPageOne: "Inserted 1 file into page",
       type: "Type",
@@ -1111,6 +1119,8 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       }
     }
     this.__disposer = [];
+    // whatever is opened next works from the page as it is now
+    this._reloadRenamedPage();
     super.disconnectedCallback();
   }
 
@@ -2279,7 +2289,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         this.selectedRows = next;
       }
       if (op === "rename" || op === "convert-jpg") {
-        this.__renamed = true;
+        pageShowsOldNames = true;
       }
       let message = this.t.fileOperationComplete;
       if (op === "delete") message = this.t.fileDeleted;
@@ -2655,9 +2665,11 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             .replace("{count}", () => titles.length - 5)
         : shown;
     return (
-      rows.length === 1 && titles.length === 1
-        ? this.t.deleteUsedOnePage
-        : this.t.deleteUsedPages
+      rows.length > 1
+        ? this.t.deleteUsedPages
+        : titles.length === 1
+          ? this.t.deleteUsedOnePage
+          : this.t.deleteUsedPagesOneFile
     ).replace("{pages}", () => pages);
   }
   async _onBulkDelete(rows) {
@@ -2758,11 +2770,17 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
    * copy of the page loaded before that would save the old name back, so the
    * page is read again first (haxtheweb/issues#3559 S53).
    */
-  async _reloadRenamedPage(timeout = 3000) {
-    if (!this.__renamed || store.editMode) {
-      return;
+  _reloadRenamedPage(timeout = 3000) {
+    if (pageShowsOldNames && !store.editMode) {
+      pageShowsOldNames = false;
+      pageReload = this._reloadPage(timeout);
     }
-    this.__renamed = false;
+    // a reload another copy of this panel started counts too
+    return pageReload;
+  }
+
+  /** Read the page again and wait for it, up to timeout ms. */
+  async _reloadPage(timeout) {
     const before = store.activeItemContent;
     globalThis.dispatchEvent(
       new CustomEvent("haxcms-trigger-update-node", {

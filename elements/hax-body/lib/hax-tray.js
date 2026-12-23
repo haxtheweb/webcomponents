@@ -2140,6 +2140,46 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       new CustomEvent("playaudio", { detail: { sound: sound } }),
     );
   }
+  /**
+   * A block or template picked in the tray. Text blocks take focus as they are
+   * inserted; for anything else focus stays on the tile, ready to add another,
+   * or goes to the new block's first setting when the tray shows those, rather
+   * than being dropped (haxtheweb/issues#3559 S79)
+   */
+  async _focusInserted(tile, timeout = 2000) {
+    const start = Date.now();
+    while (this.isConnected && Date.now() - start < timeout) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const at = globalThis.document.activeElement;
+      if (at && at !== globalThis.document.body && at !== this) {
+        // someone has it already: the new text block, or where they went
+        return;
+      }
+      if (this.shadowRoot.activeElement) {
+        // still on the tile, or in the settings already
+        continue;
+      }
+      const field =
+        this.trayDetail === "content-edit" &&
+        Array.from(
+          this.shadowRoot.querySelectorAll("simple-fields-field"),
+        ).find((el) => el.getBoundingClientRect().width > 0);
+      if (field) {
+        field.focus({ preventScroll: true });
+        return;
+      }
+      const button =
+        this.trayDetail === "content-add" &&
+        tile &&
+        tile.isConnected &&
+        tile.shadowRoot &&
+        tile.shadowRoot.querySelector("button");
+      if (button) {
+        button.focus({ preventScroll: true });
+        return;
+      }
+    }
+  }
   _processTrayEvent(e) {
     let target = normalizeEventPath(e)[0],
       evt = e.detail.eventName;
@@ -2171,6 +2211,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
             }),
           );
         }
+        this._focusInserted(target);
         break;
       case "insert-tag": {
         let gizmo = {
@@ -2226,6 +2267,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
             detail: haxElement,
           }),
         );
+        this._focusInserted(target);
         break;
       }
       case "toggle-element-align": {

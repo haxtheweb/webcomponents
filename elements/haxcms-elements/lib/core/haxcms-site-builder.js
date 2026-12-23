@@ -644,7 +644,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       breaks[0].remove();
     }
     this.__beforeSave = { itemId: item.id, html: this.__pageContent };
+    this.__drawWithoutWait = true;
     this._updateActiveItemContent(holder.innerHTML, item);
+    this.__drawWithoutWait = false;
   }
   _updateActiveItemContent(data, activeItem = null) {
     if (data) {
@@ -2137,6 +2139,12 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
    * @returns {Promise<void>}
    */
   _whenThemeReady(themeElement) {
+    // a save swaps the editor for the page: what was written goes in before
+    // the browser paints again, or the old text shows for a moment first
+    // (haxtheweb/issues#3559 S83)
+    if (this.__drawWithoutWait && themeElement && themeElement.hasUpdated) {
+      return Promise.resolve();
+    }
     const nextTask = () => new Promise((resolve) => setTimeout(resolve, 5));
     if (!themeElement || !themeElement.localName) {
       return nextTask();

@@ -1607,7 +1607,18 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         target = target.closest("[data-hax-ray]");
       } else if (target.closest("[contenteditable]")) {
         target = target.closest("[contenteditable]");
-      } else if (HAXStore.validTagList.includes(target.tagName.toLowerCase())) {
+      }
+      // bold, italic and the like carry the editor's marks too but are not
+      // blocks: the block is what they are in (haxtheweb/issues#3559 S96)
+      while (
+        target.parentElement &&
+        target.parentElement !== this &&
+        this.contains(target.parentElement) &&
+        this._HTMLInlineTextDecorationTest(target)
+      ) {
+        target = target.parentElement;
+      }
+      if (HAXStore.validTagList.includes(target.tagName.toLowerCase())) {
         // tagName is in the valid tag list so just let it get selected
       } else if (target.tagName !== "HAX-BODY" && !target.haxUIElement) {
         // this is a usecase we didn't think of...
@@ -6168,6 +6179,12 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       // Wait for DOM to stabilize before signaling completion
       requestAnimationFrame(async () => {
         this._contentState.setState("importing", false);
+        // the block selected before this content was drawn is gone: the tray
+        // must not offer its settings (haxtheweb/issues#3559 S101)
+        const active = HAXStore.activeNode;
+        if (active && active.nodeType && !active.isConnected) {
+          HAXStore.activeNode = null;
+        }
 
         // If already in edit mode, reapply edit state to new content
         // This handles save-and-edit case where editMode stays true
@@ -8322,7 +8339,11 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       if (
         this.undoStack &&
         content !== this.undoStackPrevValue &&
-        undoSignature(content) === undoSignature(this.undoStackPrevValue)
+        // or the page arrived after the history started: that is where it
+        // starts, not a step (haxtheweb/issues#3559 S80)
+        ((this.undoStack.commands.length === 0 &&
+          String(this.undoStackPrevValue || "").trim() === "") ||
+          undoSignature(content) === undoSignature(this.undoStackPrevValue))
       ) {
         if (this.undoStack.commands.length === 0) {
           this.undoStackInitialValue = content;

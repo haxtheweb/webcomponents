@@ -53,6 +53,27 @@ describe("what the page shows while a save is on its way (S58)", () => {
     expect(el.drawn).to.deep.equal(["<p>One</p>"]);
   });
 
+  it("draws it before the browser can paint the old text (S83)", async () => {
+    const builder = proto("haxcms-site-builder");
+    const el = host();
+    let waited;
+    el._updateActiveItemContent = function () {
+      waited = builder._whenThemeReady.call(this, {
+        localName: "div",
+        hasUpdated: true,
+      });
+    };
+    say(el, { itemId: "a", html: "<p>New</p>" });
+    let task = false;
+    setTimeout(() => {
+      task = true;
+    }, 0);
+    await waited;
+    expect(task).to.equal(false);
+    // only for the save: other content keeps its wait
+    expect(el.__drawWithoutWait).to.equal(false);
+  });
+
   it("puts the saved page back when the save fails", () => {
     const el = host();
     say(el, { itemId: "a", html: "<p>New</p>" });

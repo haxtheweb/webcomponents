@@ -138,5 +138,7 @@
   "undoAction": "Undo: {action}",
   "undone": "Undid: {action}",
   "unlockedPage": "Unlocked {title}",
-  "withSubpages": "with {count} sub-pages"
+  "withSubpages": "with {count} sub-pages",
+  "pageCountOne": "1 page",
+  "unpublished": "Unpublished"
 }

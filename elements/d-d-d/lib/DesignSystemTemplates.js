@@ -257,6 +257,15 @@ export function removeIncompatibleTemplates(store, keepSystems) {
   return removed;
 }
 
+/** How many blocks a template's HTML has at its top level (parsed inert). */
+function topLevelCount(html) {
+  const doc = new globalThis.DOMParser().parseFromString(
+    String(html || ""),
+    "text/html",
+  );
+  return Math.max(1, doc.body.children.length);
+}
+
 /**
  * Register one template as a stax with the store.
  * @param {object} store HaxStore instance
@@ -274,7 +283,10 @@ async function registerTemplate(store, template, system) {
   } catch {
     return false;
   }
-  if (!staxElements || staxElements.length === 0) {
+  // a block the store doesn't know yet is dropped from the answer. The
+  // template waits for the blocks to load (a later sync) rather than being
+  // offered with pieces missing (haxtheweb/issues#3559 S95)
+  if (!staxElements || staxElements.length < topLevelCount(template.html)) {
     return false;
   }
   const staxEl = globalThis.document.createElement("hax-stax");
@@ -376,6 +388,10 @@ export function activateDesignSystemTemplates() {
   sync();
   if (globalThis.addEventListener) {
     globalThis.addEventListener("hax-store-ready", sync);
+    // the site's blocks are known once its app store answers, and the rest
+    // once they have loaded
+    globalThis.addEventListener("hax-store-app-store-loaded", sync);
+    globalThis.addEventListener("hax-store-blocks-loaded", sync);
     globalThis.addEventListener("design-system-active-changed", sync);
   }
 }

@@ -103,7 +103,8 @@ export class HaxcmsGogglesPanel extends DDD {
           color-scheme: dark;
           ${HaxUiDarkChromeDeclarations}
           position: absolute;
-          top: 76px;
+          /* under the lens bar, which is itself under the editor's top bar */
+          top: calc(76px + var(--haxcms-editor-bar-height, 0px));
           right: var(--ddd-spacing-4, 16px);
           bottom: 92px;
           width: min(380px, calc(100vw - 32px));

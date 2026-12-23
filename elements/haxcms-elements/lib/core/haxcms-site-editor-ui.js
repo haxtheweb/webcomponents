@@ -89,6 +89,7 @@ import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
 import { settleOnce } from "@haxtheweb/utils/lib/events.js";
 import {
   addressImportedPages,
+  documentTitle,
   liftDocumentTitle,
 } from "./utils/import-addresses.js";
 import { keepFocus } from "@haxtheweb/utils/lib/focus-keeper.js";
@@ -2297,13 +2298,28 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 // its opening heading is the page's title, not part of the
                 // page, and a file name is a title without its extension
                 // (haxtheweb/issues#3559 S59)
-                const lifted = imported
+                // a web page's importer answers with the file's name when it
+                // read no title: then the document's own is used, the same
+                // way (haxtheweb/issues#3559 S108)
+                const isWebPage = /\.html?$/i.test(values.data.name || "");
+                const read = isWebPage
+                  ? this._liftedHeading(imported, values.data.name)
+                  : imported;
+                const lifted = read
                   ? { title: "", contents: convertedHtml }
                   : liftDocumentTitle(convertedHtml);
+                const own =
+                  isWebPage &&
+                  !read &&
+                  !lifted.title &&
+                  typeof values.data.text === "function"
+                    ? documentTitle(await values.data.text())
+                    : "";
                 this.createNewNode(
                   mode.replace("create-", ""),
-                  imported ||
+                  read ||
                     lifted.title ||
+                    own ||
                     String(values.data.name || "").replace(
                       /(.)\.[A-Za-z0-9]{1,8}$/,
                       "$1",
@@ -12780,7 +12796,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       }
       // Accessibility (WCAG 2.4.3): the control that switched modes may be
       // gone now, which drops focus to <body>; put it somewhere useful
-      setTimeout(() => this._focusAfterEditModeChange(newValue), 300);
+      const pressed =
+        this.shadowRoot && this.shadowRoot.activeElement
+          ? this.shadowRoot.activeElement.id
+          : "";
+      setTimeout(() => this._focusAfterEditModeChange(newValue, pressed), 300);
     }
   }
   /**
@@ -12798,8 +12818,36 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
    * After entering edit mode focus the active block (or the first one);
    * after leaving it, the Edit button. Only when focus has been lost.
    * @param {Boolean} editing
+   * @param {String} pressed id of the top bar control that had focus when the
+   *   mode changed, or ""
    */
-  _focusAfterEditModeChange(editing) {
+  async _focusAfterEditModeChange(editing, pressed = "") {
+    // a new page opens for editing as its dialog closes, before the page is
+    // drawn: focus waits for its first block instead of settling on Save
+    // (haxtheweb/issues#3559 S79)
+    if (editing && !pressed) {
+      const start = Date.now();
+      const waiting = () => {
+        const at = globalThis.document.activeElement;
+        return (
+          store.editMode &&
+          (at === globalThis.document.body ||
+            (at === this && this.shadowRoot.activeElement?.id === "editbutton"))
+        );
+      };
+      const block = () =>
+        HAXStore.activeHaxBody &&
+        HAXStore.activeHaxBody.querySelector(
+          ":scope > [contenteditable='true']",
+        );
+      while (waiting() && !block() && Date.now() - start < 4000) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      if (waiting() && block()) {
+        block().focus({ preventScroll: true });
+        return;
+      }
+    }
     let now = globalThis.document.activeElement;
     while (now && now.shadowRoot && now.shadowRoot.activeElement) {
       now = now.shadowRoot.activeElement;

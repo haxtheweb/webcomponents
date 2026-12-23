@@ -5,6 +5,7 @@ import { fixture, expect, html, oneEvent, waitUntil } from "@open-wc/testing";
 import { answerAdminDialogs } from "./fixtures/admin-dialog-answers.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
+import { store } from "../lib/core/haxcms-site-store.js";
 import "../lib/core/admin/haxcms-site-admin.js";
 import "../lib/core/haxcms-files-admin-dialog.js";
 
@@ -237,6 +238,8 @@ describe("haxcms-files-admin-dialog embed action", () => {
     realBody = HAXStore.activeHaxBody;
     inserts = [];
     hides = 0;
+    // the renames above asked for the page again: it has been read
+    store.activeItemContent = `<p>${Math.random()}</p>`;
     // a page already in edit mode with its content loaded: the insert
     // waits for exactly that before it goes in
     HAXStore.activeHaxBody = {
@@ -284,6 +287,51 @@ describe("haxcms-files-admin-dialog embed action", () => {
       ["media-image", "", { source: "files/a.png", alt: "" }],
       ["media-image", "", { source: "files/c.pdf", alt: "" }],
     ]);
+  });
+});
+
+describe("haxcms-files-admin-dialog embed after a rename", () => {
+  let realBody;
+  beforeEach(() => {
+    stubBackend();
+    realBody = HAXStore.activeHaxBody;
+  });
+  afterEach(() => {
+    HAXStore.activeHaxBody = realBody;
+    restoreBackend();
+  });
+
+  it("reads the page again though the panel is a new one (haxtheweb/issues#3559 S98)", async () => {
+    store.editMode = false;
+    store.activeItemContent = "<p>old name</p>";
+    const inserted = [];
+    HAXStore.activeHaxBody = {
+      editMode: true,
+      children: [{}],
+      hasAttribute: (name) => name === "edit-mode",
+      haxInsert: () => inserted.push(store.activeItemContent),
+    };
+    let reads = 0;
+    const onRead = () => {
+      reads++;
+      setTimeout(() => {
+        store.activeItemContent = "<p>new name</p>";
+      }, 50);
+    };
+    globalThis.addEventListener("haxcms-trigger-update-node", onRead);
+    const first = await filesSection();
+    first._toggleRowSelectedByKey("u1", true);
+    first.runAction("rename");
+    await waitUntil(() => calls.some((c) => (c[1] || {}).operation), "renamed");
+    await settle();
+    first.remove();
+    const second = await filesSection();
+    second._toggleRowSelectedByKey("u1", true);
+    second.runAction("insert");
+    await waitUntil(() => inserted.length === 1, "inserted", { timeout: 2500 });
+    globalThis.removeEventListener("haxcms-trigger-update-node", onRead);
+    expect(reads).to.equal(1);
+    expect(inserted).to.deep.equal(["<p>new name</p>"]);
   });
 });
 

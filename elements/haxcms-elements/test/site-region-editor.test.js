@@ -331,6 +331,18 @@ describe("site-region-editor", () => {
     el._cancel();
   });
 
+  it("a lost connection reads as one, not as a server error (haxtheweb/issues#3559 S78)", async () => {
+    const el = await openEditor();
+    el._rowChanged(el._rows[0], "title", "Changed");
+    answers.push({ status: 500, data: null, networkError: true });
+    await el._save();
+    await el.updateComplete;
+    const alert = el.shadowRoot.querySelector('[role="alert"]').textContent;
+    expect(alert).to.contain("the server could not be reached");
+    expect(alert).to.not.contain("500");
+    el._cancel();
+  });
+
   it("never saves a record without a name", async () => {
     const el = await openEditor();
     el._rowChanged(el._rows[0], "title", "   ");

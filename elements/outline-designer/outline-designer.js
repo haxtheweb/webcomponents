@@ -15,6 +15,7 @@ import {
   HaxUiAdminIcons,
 } from "@haxtheweb/hax-body/lib/hax-ui-styles.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import { placeImportedPages } from "@haxtheweb/haxcms-elements/lib/core/utils/import-addresses.js";
 import { autorun, toJS } from "mobx";
 import { JSONOutlineSchemaItem } from "@haxtheweb/json-outline-schema/lib/json-outline-schema-item.js";
 import { JsonOutlineSchema } from "@haxtheweb/json-outline-schema/json-outline-schema.js";
@@ -1558,6 +1559,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       densityCompact: "Compact",
       densityDefault: "Default",
       densityRoomy: "Roomy",
+      pageCountOne: "1 page",
+      unpublished: "Unpublished",
       pageCount: "{count} pages",
       pending: "Unsaved: {list}",
       pendingNew: "{count} new",
@@ -2049,7 +2052,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     if (deleting) {
       parts.push(this.t.pendingDelete.replace("{count}", () => deleting));
     }
-    const total = this.t.pageCount.replace("{count}", () => items.length);
+    const total = (
+      items.length === 1 ? this.t.pageCountOne : this.t.pageCount
+    ).replace("{count}", () => items.length);
     return parts.length
       ? `${total} · ${this.t.pending.replace("{list}", () => parts.join(", "))}`
       : total;
@@ -2611,6 +2616,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     const hasKids = this.hasChildren(item.id);
     const collapsed = hasKids && this.isCollapsed(item.id);
     const locked = this.isLocked(index);
+    // readers don't see it (a page says so only when it is not published)
+    const unpublished = !!item.metadata && item.metadata.published === false;
     const hiddenCount = collapsed ? this._countAllDescendants(item.id) : 0;
     const current = !!this.activeId && this.activeId === item.id;
     const selected = this.selectedPages.includes(item.id);
@@ -2632,6 +2639,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     if (current) states.push(this.t.currentPage);
     if (item.modified) states.push(this.t.modified);
     if (locked) states.push(this.t.locked);
+    if (unpublished) states.push(this.t.unpublished);
     if (hiddenCount) {
       states.push(this.t.hiddenSubpages.replace("{count}", () => hiddenCount));
     }
@@ -2761,6 +2769,13 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
               : nothing
           }
         </span>
+        ${
+          unpublished
+            ? html`<span class="hax-ui-pill" data-tone="warning"
+                >${this.t.unpublished}</span
+              >`
+            : nothing
+        }
         ${
           item.new
             ? html`<span class="hax-ui-pill" data-tone="success"
@@ -6041,35 +6056,16 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       const parentId = this.shadowRoot.querySelector("#itemselector").value;
       const targetSelector =
         this.shadowRoot.querySelector("#targetselector").value;
-      let count = 0;
-      await eventData.items.map(async (item, index) => {
-        if (parentId && parentKey(item.parent) === null) {
-          // helps in supporting multiple imports at a time
-          // capture this import position BEFORE awaiting anything; the
-          // shared counter finishes all of its increments by the time any
-          // of the async callbacks resume, so reading it after the await
-          // hands every import the same final order
-          const itemOrder = ++count;
-          let parentItem = await store.findItemAsObject(parentId);
-          switch (targetSelector) {
-            case "below":
-              eventData.items[index].parent = parentItem.parent;
-              eventData.items[index].order =
-                parseInt(parentItem.order) + itemOrder;
-              break;
-            case "above":
-              eventData.items[index].parent = parentItem.parent;
-              // @todo this is currently the reverse order desired if
-              // multiple top level children existed on the import
-              eventData.items[index].order =
-                parseInt(parentItem.order) - itemOrder;
-              break;
-            case "children":
-              eventData.items[index].parent = parentId;
-              break;
-          }
-        }
-      });
+      const target = parentId ? await store.findItemAsObject(parentId) : null;
+      eventData.items = placeImportedPages(
+        eventData.items,
+        target,
+        targetSelector,
+        (id) => {
+          const page = toJS(store.findItem(id));
+          return page && page.slug ? page.slug : "";
+        },
+      );
     }
     return eventData;
   }

@@ -141,6 +141,21 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       configure: "Configure",
       configureLabel: "Configure {title}",
       otherPlugins: "Other plugins",
+      category_authoring: "Authoring",
+      category_content: "Content",
+      category_media: "Media",
+      category_navigation: "Navigation",
+      category_analytics: "Analytics",
+      category_publishing: "Publishing",
+      category_integration: "Integrations",
+      category_administration: "Administration",
+      category_security: "Security",
+      category_accessibility: "Accessibility",
+      category_assessment: "Assessment",
+      category_performance: "Performance",
+      category_developer: "Developer",
+      category_themes: "Themes",
+      category_seo: "Search engines",
       searchPlugins: "Search plugins",
       show: "Show",
       all: "All",
@@ -834,7 +849,10 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     return p.status === "inactive" && this._hasSettings(p);
   }
 
-  /** the list by admin.yaml panel.group; ungrouped plugins come last */
+  /**
+   * The list by admin.yaml panel.group, or the plugin's category when it
+   * names no group (haxtheweb/issues#3559 S109); the rest come last
+   */
   _groups(items) {
     const named = {};
     const rest = [];
@@ -842,7 +860,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       const group =
         p.admin && p.admin.panel && typeof p.admin.panel.group === "string"
           ? p.admin.panel.group.trim()
-          : "";
+          : (p.category && this.t[`category_${p.category}`]) || "";
       if (group) {
         (named[group] = named[group] || []).push(p);
       } else {

@@ -2444,6 +2444,11 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       await this._handleDynamicImports(items, this.haxAutoloader);
 
       this.appStoreLoaded = true;
+      // every block's schema is in: anything built from blocks (templates)
+      // can be checked against the full list now
+      globalThis.dispatchEvent(
+        new CustomEvent("hax-store-blocks-loaded", { detail: true }),
+      );
     }
   }
   /**
@@ -6308,16 +6313,21 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
   _haxStoreInsertMultiple(e) {
     if (e.detail) {
       let properties;
+      // after the selected block, each one after the last, so they read in
+      // the order they were sent (haxtheweb/issues#3559 S105)
+      let after = this.activeHaxBody.activeNode;
       for (let i in e.detail) {
         properties = {};
         // support for properties to be set automatically optionally
         if (typeof e.detail[i].properties !== typeof undefined) {
           properties = e.detail[i].properties;
         }
-        this.activeHaxBody.haxInsert(
+        this.activeHaxBody.__addAbove = false;
+        after = this.activeHaxBody.haxInsert(
           e.detail[i].tag,
           e.detail[i].content,
           properties,
+          after,
         );
       }
       this.activeHaxBody.announceInsert(

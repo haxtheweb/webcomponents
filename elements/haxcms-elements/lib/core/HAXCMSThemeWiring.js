@@ -362,6 +362,15 @@ const HAXCMSTheme = function (SuperClass) {
           const _mobx_val_1 = toJS(store.previewMode);
           applyFromStore(_reaction, () => {
             this.isLoggedIn = _mobx_val_0 && !_mobx_val_1;
+            // the room the theme leaves for the editor's fixed top bar, for
+            // what sits above the theme or is pinned to the top of the
+            // window (haxtheweb/issues#3559 S76, S107)
+            const page = globalThis.document.documentElement;
+            if (this.isLoggedIn) {
+              page.style.setProperty("--haxcms-editor-bar-height", "64px");
+            } else {
+              page.style.removeProperty("--haxcms-editor-bar-height");
+            }
           });
         }),
       );

@@ -150,5 +150,9 @@
   "restoreRecordedMessage": "Page revision restored: {title}, the version from {when}",
   "savedWithOtherPages": "Saved together with changes to other pages",
   "pageNotInSite": "A page no longer in the site",
-  "opFile": "File change"
+  "opFile": "File change",
+  "addedWordsOne": "+1 word",
+  "removedWordsOne": "−1 word",
+  "addedLinesOne": "+1 line",
+  "removedLinesOne": "−1 line"
 }

@@ -2897,7 +2897,14 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
     // above or below the pointer, whichever has more room between the top
     // bars (the lens pod and the voice strip sit up there) and the bottom
     const pod = 16;
-    const top = Math.max(76, this.voice ? this.voiceTop : 0);
+    const bar =
+      parseInt(
+        globalThis
+          .getComputedStyle(globalThis.document.documentElement)
+          .getPropertyValue("--haxcms-editor-bar-height"),
+        10,
+      ) || 0;
+    const top = Math.max(76 + bar, this.voice ? this.voiceTop : 0);
     const above = p.y - 18 - top;
     const below = vh - p.y - 18 - pod;
     if (Math.max(above, below) < 300) {
@@ -3296,7 +3303,13 @@ export class HaxcmsGoggles extends I18NMixin(DDD) {
           rel="noopener"
           @click="${this._copyShot}"
           ><simple-icon-lite icon="icons:open-in-new"></simple-icon-lite
-          >${i.shot.state === "ready" ? this.t.copyShotOpenIssue : this.t.openIssue}</a
+          ><span class="swap"
+            ><span ?data-off="${i.shot.state === "ready"}"
+              >${this.t.openIssue}</span
+            ><span ?data-off="${i.shot.state !== "ready"}"
+              >${this.t.copyShotOpenIssue}</span
+            ></span
+          ></a
         >
         <button type="button" @click="${this._copyIssue}">
           <simple-icon-lite icon="icons:content-copy"></simple-icon-lite
@@ -4335,7 +4348,10 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
         }
         .panel {
           position: absolute;
-          top: max(76px, var(--haxcms-goggles-voice-top, 0px));
+          top: max(
+            76px + var(--haxcms-editor-bar-height, 0px),
+            var(--haxcms-goggles-voice-top, 0px)
+          );
           right: var(--ddd-spacing-4, 16px);
           bottom: var(--ddd-spacing-4, 16px);
           width: min(380px, calc(100vw - 32px));
@@ -4388,6 +4404,19 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           align-items: center;
           gap: var(--ddd-spacing-2, 8px);
           font-size: var(--hax-ui-admin-font-size, 14px);
+        }
+        /* one label at a time, in the room of the longer one: the buttons
+           after it stay put when the screenshot is ready
+           (haxtheweb/issues#3559 S93) */
+        .swap {
+          display: inline-grid;
+        }
+        .swap > span {
+          grid-area: 1 / 1;
+          text-align: center;
+        }
+        .swap > [data-off] {
+          visibility: hidden;
         }
         .years .bar {
           height: var(--ddd-spacing-3, 12px);
@@ -4586,7 +4615,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
            compact, with their buttons always in view */
         .issue {
           --haxcms-goggles-form-top: max(
-            76px,
+            76px + var(--haxcms-editor-bar-height, 0px),
             calc(var(--haxcms-goggles-voice-top, 0px) + 8px)
           );
           left: 50%;
@@ -4967,10 +4996,12 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
 
         /* the bridge of the goggles: where the lenses are picked */
         /* at the very top of the window, one slim row */
+        /* below the editor's top bar when there is one, so its search and
+           buttons stay in reach */
         .pod {
           position: absolute;
           left: 50%;
-          top: 0;
+          top: var(--haxcms-editor-bar-height, 0px);
           transform: translateX(-50%);
           display: flex;
           align-items: center;

@@ -175,7 +175,13 @@ class HaxStaxBrowser extends LitElement {
     const popover = e.detail;
     if (popover.opened) {
       this.activePreview = popover.dataset.index;
-      this.updateComplete.then(() => popover.openedChanged(true));
+      this.updateComplete.then(() => {
+        // it may have closed while the preview was drawn (its template was
+        // picked): opening it now would point at nothing
+        if (popover.isConnected && popover.opened) {
+          popover.openedChanged(true);
+        }
+      });
     }
   }
   static get tag() {

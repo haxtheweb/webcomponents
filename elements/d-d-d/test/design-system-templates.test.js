@@ -242,6 +242,32 @@ describe("syncDesignSystemTemplates", () => {
     expect(result.skipped[0].reason).to.include("pageTemplates");
   });
 
+  it("waits until the store knows every block of a template (haxtheweb/issues#3559 S95)", async () => {
+    const store = fakeStore();
+    const known = ["p"];
+    const convert = store.htmlToHaxElements;
+    store.htmlToHaxElements = async (source) =>
+      (await convert(source)).filter((block) => known.includes(block.tag));
+    const manager = fakeManager(
+      {
+        mixed: {
+          name: "mixed",
+          templates: [area("both", "<p>one</p><h2>two</h2>", [])],
+        },
+      },
+      "mixed",
+    );
+    const early = await syncDesignSystemTemplates(store, manager);
+    expect(early.registered).to.deep.equal([]);
+    expect(store.staxList.length).to.equal(0);
+    known.push("h2");
+    const later = await syncDesignSystemTemplates(store, manager);
+    expect(later.registered).to.deep.equal([
+      designSystemStaxId("mixed", "both"),
+    ]);
+    expect(store.staxList[0].stax.length).to.equal(2);
+  });
+
   it("reports gaps instead of listing a template that would not be editable", async () => {
     const store = fakeStore();
     const gappy = {

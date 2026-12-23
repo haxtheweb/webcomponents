@@ -68,6 +68,24 @@ describe("HAXCMSPageDrafts", () => {
     ).to.equal("<p>x</p><img>");
   });
 
+  it("ignores what opening Page details or a picture arriving writes (haxtheweb/issues#3559 S99, S100)", () => {
+    expect(
+      comparablePageHTML(
+        '<page-break title="A" entity-type="page" link-target="_self"></page-break><self-check image-loaded="">x</self-check>',
+      ),
+    ).to.equal(
+      comparablePageHTML(
+        '<page-break title="A"></page-break><self-check>x</self-check>',
+      ),
+    );
+    // another choice is an edit
+    expect(
+      comparablePageHTML(
+        '<page-break title="A" link-target="_blank"></page-break>',
+      ),
+    ).to.not.equal(comparablePageHTML('<page-break title="A"></page-break>'));
+  });
+
   it("keeps nothing when the undo history changed but the page did not", async () => {
     // selecting blocks or opening a tool can add undo history; the page as
     // it opened counts as saved (haxtheweb/issues#3466)

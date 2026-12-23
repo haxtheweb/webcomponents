@@ -2,7 +2,10 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js";
+import {
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 import { store } from "./AppHaxStore.js";
 
 /**
@@ -11,14 +14,14 @@ import { store } from "./AppHaxStore.js";
  * welcome, today's tip, and whatever plugins add through its hook), what
  * each person dismissed, and what an item's action does.
  *
- * Dismissals live in user-scaffold with the browser's other HAX settings
+ * Dismissals live with the browser's other HAX settings (user-preferences)
  * until it syncs to the backend (haxtheweb/issues#3459), one record per
  * person so everyone on a shared browser has their own:
  * { [userName]: { [itemId]: { fp: fingerprint, until: ms (0 = for good) } } }
  * An item comes back when its snooze runs out or its fingerprint changes.
  */
 
-export const NOTIFICATIONS_PREFERENCE = "notifications";
+export const NOTIFICATIONS_PREFERENCE = "app-hax-attention.hidden";
 /** fired on globalThis when someone dismisses (or un-dismisses) an item */
 export const NOTIFICATIONS_CHANGED_EVENT = "app-hax-notifications-changed";
 /** fired on globalThis to have the bell ask the backend again (a job moved) */
@@ -161,10 +164,7 @@ export async function loadEntryTranslations(lang) {
 
 function record() {
   try {
-    const all = UserScaffoldInstance.readPreference(
-      NOTIFICATIONS_PREFERENCE,
-      {},
-    );
+    const all = readPreference(NOTIFICATIONS_PREFERENCE, {});
     return all && typeof all === "object" ? all : {};
   } catch {
     return {};
@@ -178,7 +178,7 @@ function userRecord(userName) {
 
 function writeUserRecord(userName, mine) {
   try {
-    UserScaffoldInstance.writePreference(NOTIFICATIONS_PREFERENCE, {
+    writePreference(NOTIFICATIONS_PREFERENCE, {
       ...record(),
       [userName || ""]: mine,
     });

@@ -243,6 +243,11 @@ class SimplePopoverSelection extends LitElement {
   disconnectedCallback() {
     this._removeActivationListeners();
     this._removePopoverItemListeners();
+    // nothing left to point at: the shared popover closes with it
+    if (this.opened) {
+      this.opened = false;
+      globalThis.SimplePopoverManager.requestAvailability().opened = false;
+    }
     super.disconnectedCallback();
   }
   openPopover() {

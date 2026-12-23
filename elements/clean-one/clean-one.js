@@ -788,6 +788,11 @@ class CleanOne extends LTIResizingMixin(
             var(--ddd-theme-default-coalyGray)
           );
         }
+        /* the reader's page color reaches under Previous and Next too
+           (haxtheweb/issues#3559 S107) */
+        :host([reading-page]) .site-body {
+          background: var(--clean-one-reading-bg);
+        }
 
         button {
           text-transform: none;

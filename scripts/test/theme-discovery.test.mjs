@@ -8,6 +8,7 @@ import {
   declaresAcceptsDesignSystems,
   extractTextDocblockTag,
   buildThemeEntry,
+  extractDisplayName,
 } from "../theme-discovery.mjs";
 
 test("a class extending HAXCMSLitElementTheme, through mixins, is a theme", () => {
@@ -108,4 +109,15 @@ test("themes.json is written in the repo's own format", async () => {
   );
   assert.match(out, /"category": \["Blog", "Website"\]/);
   assert.equal(out.endsWith("\n"), true);
+});
+
+test("a theme's own tag is never its display name (haxtheweb/issues#3559 S26)", () => {
+  assert.equal(
+    extractDisplayName("/** `resume-theme` */", "resume-theme"),
+    "Resume Theme",
+  );
+  assert.equal(
+    extractDisplayName("/** `Course theme` */", "course-theme"),
+    "Course theme",
+  );
 });

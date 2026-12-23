@@ -380,7 +380,7 @@ export const MicroFrontendRegCapabilities = function (SuperClass) {
               .catch((e) => {
                 console.warn("Request failed", e);
                 // this is endpoint completely failed to respond
-                return { status: 500, data: null };
+                return { status: 500, data: null, networkError: true };
               });
             break;
           }
@@ -415,7 +415,7 @@ export const MicroFrontendRegCapabilities = function (SuperClass) {
               .catch((e) => {
                 console.warn("Request failed", e);
                 // this is endpoint completely failed to respond
-                return { status: 500, data: null };
+                return { status: 500, data: null, networkError: true };
               });
             break;
           }

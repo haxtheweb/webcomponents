@@ -774,7 +774,9 @@ describe("insights-analyzer: metadata", () => {
     });
     expect(c.optionalResources.params.found).to.have.length(5);
     expect(c.license.state).to.equal("passes");
-    expect(c.descriptions.params.count).to.equal(4);
+    // three more pages have no description and no words either: nothing to
+    // describe yet, as Site health counts them (haxtheweb/issues#3559 S91)
+    expect(c.descriptions.params.count).to.equal(1);
     expect(c.siteDescription.params.words).to.equal(2);
     expect(c.author.params.blank).to.deep.equal([
       "image",
@@ -786,11 +788,11 @@ describe("insights-analyzer: metadata", () => {
     expect(results.metadata.kpis).to.deep.include({
       readableWithoutJs: false,
       aiFiles: { found: 7, total: 7, optional: 5, optionalFound: 5 },
-      noDescription: 4,
+      noDescription: 1,
       sharedTitlePages: 2,
       license: "BY-SA",
     });
-    expect(results.nav.metadata.badge).to.equal(4);
+    expect(results.nav.metadata.badge).to.equal(1);
   });
 
   it("passes the no-JS check when the plain page contains the text", async () => {
