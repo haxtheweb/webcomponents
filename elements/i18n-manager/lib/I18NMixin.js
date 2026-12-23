@@ -196,10 +196,22 @@ export const I18NMixin = function (SuperClass) {
      * An attribute written by an author is an explicit value, even when it
      * matches the English default, so stop translating that property.
      * Attributes Lit reflects during its own update don't count.
+     *
+     * A `t` attribute adds to the element's strings, it never replaces them:
+     * content saved by older editors carries the strings the element had
+     * then, and any string added since would be missing.
      */
     attributeChangedCallback(name, oldValue, value) {
+      const strings = this.t;
       if (super.attributeChangedCallback) {
         super.attributeChangedCallback(name, oldValue, value);
+      }
+      if (name === "t" && this.t !== strings) {
+        const saved = this.t;
+        this.t =
+          saved && typeof saved === "object" && !Array.isArray(saved)
+            ? { ...strings, ...saved }
+            : strings;
       }
       if (
         this.__i18nInUpdate ||

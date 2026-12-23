@@ -262,6 +262,34 @@ describe("lesson-overview", () => {
     }
   });
 
+  it("opens content saved with the few strings it had before", async () => {
+    const restore = useSite(
+      { "pages/l1/index.html": `<p>${words(200)}</p>` },
+      "l1",
+    );
+    try {
+      const el = await fixture(
+        html`<lesson-overview
+          t='{"hour":"hour","hours":"hours","minute":"minute","minutes":"minutes"}'
+        >
+          <lesson-highlight smart="pages"></lesson-highlight>
+          <lesson-highlight smart="readTime"></lesson-highlight>
+        </lesson-overview>`,
+      );
+      el.elementVisible = true;
+      const smart = (k) => el.querySelector(`lesson-highlight[smart="${k}"]`);
+      await waitUntil(() => smart("readTime").loaded, "filled in");
+      await el.updateComplete;
+      expect(smart("pages").title).to.equal("3 Pages");
+      expect(smart("readTime").loading).to.equal(false);
+      expect(el.shadowRoot.querySelector(".time").textContent.trim()).to.match(
+        /^About \d+ minutes?$/,
+      );
+    } finally {
+      restore();
+    }
+  });
+
   it("lists objectives and needs from settings or plain strings", async () => {
     const restore = useSite({ "pages/l1/index.html": "<p>hi</p>" });
     try {

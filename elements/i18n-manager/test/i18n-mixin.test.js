@@ -493,3 +493,53 @@ describe("I18NMixin i18nDefault / i18nBind", () => {
     expect(changes).to.equal(1);
   });
 });
+
+// ---------------------------------------------------------------------------
+// a t attribute left in content saved by older editors
+// ---------------------------------------------------------------------------
+class TestI18nSavedT extends I18NMixin(LitElement) {
+  static get tag() {
+    return "test-i18n-saved-t";
+  }
+  constructor() {
+    super();
+    this.t = { ...this.t, hour: "hour", about: "About {time}" };
+  }
+  render() {
+    return html`<p>${this.t.about.replace("{time}", () => this.t.hour)}</p>`;
+  }
+}
+customElements.define(TestI18nSavedT.tag, TestI18nSavedT);
+
+describe("I18NMixin t attribute", () => {
+  it("adds to the element's strings, so one added since is still there", async () => {
+    const el = await fixture(
+      html`<test-i18n-saved-t t='{"hour":"Stunde"}'></test-i18n-saved-t>`,
+    );
+    expect(el.t).to.deep.equal({ hour: "Stunde", about: "About {time}" });
+    expect(el.shadowRoot.querySelector("p").textContent).to.equal(
+      "About Stunde",
+    );
+  });
+
+  it("keeps the strings when it holds no object", async () => {
+    for (const value of ["", "null", "not json", "[1]", '"text"']) {
+      const el = await fixture(
+        html`<test-i18n-saved-t t="${value}"></test-i18n-saved-t>`,
+      );
+      expect(el.t, value).to.deep.equal({
+        hour: "hour",
+        about: "About {time}",
+      });
+    }
+  });
+
+  it("keeps the strings when it is removed", async () => {
+    const el = await fixture(
+      html`<test-i18n-saved-t t='{"hour":"hour"}'></test-i18n-saved-t>`,
+    );
+    el.removeAttribute("t");
+    await el.updateComplete;
+    expect(el.t.about).to.equal("About {time}");
+  });
+});
