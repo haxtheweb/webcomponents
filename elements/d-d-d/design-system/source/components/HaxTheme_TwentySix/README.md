@@ -2,7 +2,7 @@
 
 HAXcms Twenty Fifteen inspired blog theme.
 
-- Package `@haxtheweb/twenty-six-theme` 26.12.1
+- Package `@haxtheweb/twenty-six-theme` 26.12.2
 
 ## Using it
 

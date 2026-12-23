@@ -2,7 +2,7 @@
 
 Sort items into the correct order.
 
-- Package `@haxtheweb/sorting-question` 26.12.1
+- Package `@haxtheweb/sorting-question` 26.12.2
 - HAX block "Sorting Question" (Instructional, self check, sorting, question, quiz)
 - HAX design-system controls offered: accent, primary
 

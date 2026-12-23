@@ -2,7 +2,7 @@
 
 A simple button with a link to take action.
 
-- Package `@haxtheweb/simple-cta` 26.12.1
+- Package `@haxtheweb/simple-cta` 26.12.2
 - HAX block "Call to action" (Layout, marketing, button, link, url)
 - HAX design-system controls offered: primary, accent
 

@@ -2,7 +2,7 @@
 
 Table-based data for the web.
 
-- Package `@haxtheweb/editable-table` 26.12.1
+- Package `@haxtheweb/editable-table` 26.12.2
 - HAX block "Table" (Instructional, presentation, table, data, layout)
 
 ## Usage

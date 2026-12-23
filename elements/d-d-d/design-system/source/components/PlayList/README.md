@@ -2,7 +2,7 @@
 
 Display any kind of content in a playlist.
 
-- Package `@haxtheweb/play-list` 26.12.1
+- Package `@haxtheweb/play-list` 26.12.2
 - HAX block "Play list" (Layout, play list, list, gallery, grid)
 - HAX design-system controls offered: primary
 

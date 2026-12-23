@@ -2,7 +2,7 @@
 
 A 2nd clean theme.
 
-- Package `@haxtheweb/clean-two` 26.12.1
+- Package `@haxtheweb/clean-two` 26.12.2
 
 ## Using it
 

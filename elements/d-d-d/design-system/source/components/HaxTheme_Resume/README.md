@@ -2,7 +2,7 @@
 
 Single-page résumé theme for HAXcms.
 
-- Package `@haxtheweb/resume-theme` 26.12.1
+- Package `@haxtheweb/resume-theme` 26.12.2
 
 ## Using it
 

@@ -2,7 +2,7 @@
 
 A gallery that presents images in grid, masonry, or slideshow layouts.
 
-- Package `@haxtheweb/image-gallery` 26.12.1
+- Package `@haxtheweb/image-gallery` 26.12.2
 - HAX block "Image Gallery" (Media, image, gallery, grid, masonry)
 - HAX design-system controls offered: primary
 

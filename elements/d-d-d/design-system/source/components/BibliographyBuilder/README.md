@@ -2,7 +2,7 @@
 
 A tool for creating and managing bibliographies.
 
-- Package `bibliography-builder` 26.12.1
+- Package `bibliography-builder` 26.12.2
 - HAX block "Bibliography builder" (Content, portfolio, citation, reference, bibliography)
 
 ## Usage

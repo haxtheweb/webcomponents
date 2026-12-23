@@ -2,7 +2,7 @@
   "tag": "career-timeline",
   "folder": "career-timeline",
   "package": "@haxtheweb/career-timeline",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "Career timeline",
   "description": "A career timeline containing organizations, roles, and other data",

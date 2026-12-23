@@ -2,7 +2,7 @@
 
 Clean HAXcms theme, one.
 
-- Package `@haxtheweb/clean-one` 26.12.1
+- Package `@haxtheweb/clean-one` 26.12.2
 
 ## Using it
 

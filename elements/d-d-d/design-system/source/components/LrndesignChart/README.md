@@ -2,7 +2,7 @@
 
 Accessible bar, line and pie charts (lrndesign-bar, lrndesign-line, lrndesign-pie) drawn from a CSV data source with Chartist.
 
-- Package `@haxtheweb/lrndesign-chart` 26.12.1
+- Package `@haxtheweb/lrndesign-chart` 26.12.2
 
 ## Usage
 

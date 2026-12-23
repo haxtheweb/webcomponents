@@ -2,7 +2,7 @@
   "tag": "haxcms-trace-player",
   "folder": "haxcms-trace-player",
   "package": "@haxtheweb/haxcms-trace-player",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "Trace player",
   "description": "Replays a HAXcms engine trace: the hooks that fired and the plugins that ran them, each storage scope, the site lock and the response. Compares two traces event by event.",

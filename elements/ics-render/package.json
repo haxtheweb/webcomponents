@@ -1,6 +1,6 @@
 {
   "name": "@haxtheweb/ics-render",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "description": "Render a calendar file (.ics) in place as date cards, a timeline, a table or a list.",
   "repository": {
     "type": "git",
@@ -25,17 +25,17 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@haxtheweb/collection-list": "^26.12.1",
-    "@haxtheweb/d-d-d": "^26.12.1",
-    "@haxtheweb/editable-table": "^26.12.1",
-    "@haxtheweb/i18n-manager": "^26.12.1",
-    "@haxtheweb/intersection-element": "^26.12.1",
-    "@haxtheweb/lrndesign-timeline": "^26.12.1",
+    "@haxtheweb/collection-list": "^26.12.2",
+    "@haxtheweb/d-d-d": "^26.12.2",
+    "@haxtheweb/editable-table": "^26.12.2",
+    "@haxtheweb/i18n-manager": "^26.12.2",
+    "@haxtheweb/intersection-element": "^26.12.2",
+    "@haxtheweb/lrndesign-timeline": "^26.12.2",
     "lit": "3.3.3"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
-    "@haxtheweb/deduping-fix": "^26.12.1",
+    "@haxtheweb/deduping-fix": "^26.12.2",
     "@open-wc/testing": "4.0.0",
     "@web/dev-server": "0.4.6",
     "concurrently": "9.2.5"

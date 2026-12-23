@@ -2,7 +2,7 @@
 
 A feature rich, highly accessible video player.
 
-- Package `@haxtheweb/a11y-media-player` 26.12.1
+- Package `@haxtheweb/a11y-media-player` 26.12.2
 
 ## Usage
 

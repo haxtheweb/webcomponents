@@ -2,7 +2,7 @@
 
 A card with optional accent styling.
 
-- Package `@haxtheweb/accent-card` 26.12.1
+- Package `@haxtheweb/accent-card` 26.12.2
 - HAX block "Card" (Layout, content, card, Image, Presentation)
 
 ## Usage

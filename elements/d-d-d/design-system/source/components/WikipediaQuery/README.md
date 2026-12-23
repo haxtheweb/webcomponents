@@ -2,7 +2,7 @@
 
 This can display a wikipedia article in context in a variety of formats.
 
-- Package `@haxtheweb/wikipedia-query` 26.12.1
+- Package `@haxtheweb/wikipedia-query` 26.12.2
 - HAX block "Wikipedia" (Other, creative commons, wikipedia, search, web)
 
 ## Usage

@@ -2,7 +2,7 @@
   "tag": "meme-maker",
   "folder": "meme-maker",
   "package": "@haxtheweb/meme-maker",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "Meme",
   "description": "Make a meme out of an image.",

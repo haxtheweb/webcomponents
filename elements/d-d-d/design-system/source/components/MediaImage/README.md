@@ -2,7 +2,7 @@
 
 A way of presenting images with various enhancements.
 
-- Package `@haxtheweb/media-image` 26.12.1
+- Package `@haxtheweb/media-image` 26.12.2
 - HAX block "Enhanced Image" (Media, media, core, figure, image)
 
 ## Usage

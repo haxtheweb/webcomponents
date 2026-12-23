@@ -2,7 +2,7 @@
 
 Single expandable and collapsible container.
 
-- Package `@haxtheweb/a11y-collapse` 26.12.1
+- Package `@haxtheweb/a11y-collapse` 26.12.2
 - HAX block "Collapsible container" (Layout)
 
 ## Usage

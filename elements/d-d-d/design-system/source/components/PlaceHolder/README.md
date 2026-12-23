@@ -2,7 +2,7 @@
 
 A place holder that can be converted into the media type that's been selected.
 
-- Package `@haxtheweb/place-holder` 26.12.1
+- Package `@haxtheweb/place-holder` 26.12.2
 - HAX block "Placeholder" (Text, development, authoring, media, image)
 
 ## Usage

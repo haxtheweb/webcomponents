@@ -2,7 +2,7 @@
 
 A message to alert readers to specific directions.
 
-- Package `@haxtheweb/stop-note` 26.12.1
+- Package `@haxtheweb/stop-note` 26.12.2
 - HAX block "Stop Note" (Instructional, content, layout, pedagogy, warning)
 
 ## Usage

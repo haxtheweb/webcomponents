@@ -2,7 +2,7 @@
 
 Section container for page content and screen-based layouts.
 
-- Package `@haxtheweb/page-section` 26.12.1
+- Package `@haxtheweb/page-section` 26.12.2
 - HAX block "Page section" (Layout, page, section, container, cta)
 
 ## Usage

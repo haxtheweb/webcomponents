@@ -2,7 +2,7 @@
   "tag": "md-block",
   "folder": "md-block",
   "package": "@haxtheweb/md-block",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "Markdown",
   "description": "Markdown content, written inline or loaded from a file.",

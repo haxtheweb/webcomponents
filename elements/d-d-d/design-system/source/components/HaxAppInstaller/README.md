@@ -2,7 +2,7 @@
 
 A step-by-step installer for HAXcms: choose a language, verify requirements, configure the system and start HAXing.
 
-- Package `@haxtheweb/hax-app-installer` 26.12.1
+- Package `@haxtheweb/hax-app-installer` 26.12.2
 
 ## Usage
 

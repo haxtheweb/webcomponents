@@ -2,7 +2,7 @@
 
 A career timeline containing organizations, roles, and other data.
 
-- Package `career-timeline` 26.12.1
+- Package `career-timeline` 26.12.2
 - HAX block "Career timeline" (Content, portfolio, career, timeline, resume)
 - HAX design-system controls offered: accent, primary, card, text
 

@@ -2,7 +2,7 @@
   "tag": "timeline-player",
   "folder": "timeline-player",
   "package": "@haxtheweb/timeline-player",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "Timeline player",
   "description": "Events in time, three ways: draggable bands with an overview, one slide per event, or a plain list. The events are a list you write, each with a date and a heading.",

@@ -2,7 +2,7 @@
 
 Learn2 theme for HAXcms.
 
-- Package `@haxtheweb/learn-two-theme` 26.12.1
+- Package `@haxtheweb/learn-two-theme` 26.12.2
 
 ## Using it
 

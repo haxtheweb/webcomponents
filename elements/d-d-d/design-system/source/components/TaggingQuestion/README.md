@@ -2,7 +2,7 @@
 
 Select tags to answer the question.
 
-- Package `@haxtheweb/tagging-question` 26.12.1
+- Package `@haxtheweb/tagging-question` 26.12.2
 - HAX block "Tagging Question" (Instructional, self check, assessment, tag)
 - HAX design-system controls offered: primary, accent
 

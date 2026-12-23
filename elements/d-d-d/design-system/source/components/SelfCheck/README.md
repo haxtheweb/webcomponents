@@ -2,7 +2,7 @@
 
 Users can complete a self-check.
 
-- Package `@haxtheweb/self-check` 26.12.1
+- Package `@haxtheweb/self-check` 26.12.2
 - HAX block "Self Check" (Instructional, media, self check, pedagogy, quiz)
 
 ## Usage

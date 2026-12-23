@@ -2,7 +2,7 @@
 
 HAXma theme for HAXcms inspired by Figma documentation design.
 
-- Package `@haxtheweb/haxma-theme` 26.12.1
+- Package `@haxtheweb/haxma-theme` 26.12.2
 
 ## Using it
 

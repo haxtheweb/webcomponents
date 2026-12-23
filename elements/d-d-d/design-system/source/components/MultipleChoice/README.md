@@ -2,7 +2,7 @@
 
 Multiple-choice self-check question.
 
-- Package `@haxtheweb/multiple-choice` 26.12.1
+- Package `@haxtheweb/multiple-choice` 26.12.2
 - HAX block "Multiple choice" (Instructional, quiz, form, multiple, self check)
 - HAX design-system controls offered: accent, primary
 

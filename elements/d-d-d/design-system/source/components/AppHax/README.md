@@ -2,7 +2,7 @@
 
 HAX and HAXcms as a full application: the site dashboard, site creation and the editing experience.
 
-- Package `@haxtheweb/app-hax` 26.12.1
+- Package `@haxtheweb/app-hax` 26.12.2
 
 ## Using it
 

@@ -2,7 +2,7 @@
 
 Remote render a CSV file in place as an accessible table.
 
-- Package `@haxtheweb/csv-render` 26.12.1
+- Package `@haxtheweb/csv-render` 26.12.2
 
 ## Usage
 

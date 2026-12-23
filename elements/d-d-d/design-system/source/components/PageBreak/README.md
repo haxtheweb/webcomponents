@@ -2,7 +2,7 @@
 
 Define a visual split between pages which CMSs can use to create pages.
 
-- Package `@haxtheweb/page-break` 26.12.1
+- Package `@haxtheweb/page-break` 26.12.2
 - HAX block "Page details" (Other)
 
 ## Usage

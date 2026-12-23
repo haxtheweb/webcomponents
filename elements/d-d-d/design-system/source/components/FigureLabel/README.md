@@ -2,7 +2,7 @@
 
 Figure label element to mark media assets within content.
 
-- Package `@haxtheweb/figure-label` 26.12.1
+- Package `@haxtheweb/figure-label` 26.12.2
 - HAX block "Figure label" (Content, figure, a11y, accessibility, image)
 
 ## Usage

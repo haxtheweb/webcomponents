@@ -2,7 +2,7 @@
 
 Shows a live HTML example next to its highlighted source with a copy button.
 
-- Package `@haxtheweb/demo-snippet` 26.12.1
+- Package `@haxtheweb/demo-snippet` 26.12.2
 
 ## Usage
 

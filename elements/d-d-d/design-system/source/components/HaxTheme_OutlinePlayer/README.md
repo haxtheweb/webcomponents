@@ -2,7 +2,7 @@
 
 A HAXcms theme for outlined documentation: a navigation drawer mirroring the outline, content in the centre, and search, print and paging controls.
 
-- Package `@haxtheweb/outline-player` 26.12.1
+- Package `@haxtheweb/outline-player` 26.12.2
 
 ## Using it
 

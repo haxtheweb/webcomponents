@@ -2,7 +2,7 @@
 
 A link to share content on social.
 
-- Package `@haxtheweb/social-share-link` 26.12.1
+- Package `@haxtheweb/social-share-link` 26.12.2
 
 ## Usage
 

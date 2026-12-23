@@ -2,7 +2,7 @@
 
 Container for educational materials and course design elements.
 
-- Package `@haxtheweb/course-design` 26.12.1
+- Package `@haxtheweb/course-design` 26.12.2
 - HAX block "Course Design" (Instructional, course, design, container)
 
 ## Usage

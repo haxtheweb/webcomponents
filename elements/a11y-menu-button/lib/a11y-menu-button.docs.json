@@ -2,7 +2,7 @@
   "tag": "a11y-menu-button",
   "folder": "a11y-menu-button",
   "package": "@haxtheweb/a11y-menu-button",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "a11y-menu-button",
   "description": "Accessible menu button",

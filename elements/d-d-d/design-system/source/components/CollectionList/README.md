@@ -2,7 +2,7 @@
 
 Container that groups and displays multiple collection items.
 
-- Package `@haxtheweb/collection-list` 26.12.1
+- Package `@haxtheweb/collection-list` 26.12.2
 - HAX block "Collection" (Layout, collection, list, items)
 
 ## Usage
