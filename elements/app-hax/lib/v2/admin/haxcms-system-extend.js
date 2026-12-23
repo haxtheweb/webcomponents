@@ -796,6 +796,14 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   }
 
   /**
+   * Whether its screen is offered here. A screen's operations are system
+   * scope (spec/07 7.1a), so a site has none to call.
+   */
+  _hasScreen(p) {
+    return this.scope !== "site" && !!(p.admin && p.admin.screen);
+  }
+
+  /**
    * An active plugin with a settings form or a screen can be configured, and
    * so can one that is on but inactive with a settings form: it is often
    * waiting on a setting (an API key), and its page is where that is filled.
@@ -805,7 +813,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       return false;
     }
     if (p.status === "active") {
-      return !!(this._hasSettings(p) || (p.admin && p.admin.screen));
+      return this._hasSettings(p) || this._hasScreen(p);
     }
     return p.status === "inactive" && this._hasSettings(p);
   }
@@ -2633,6 +2641,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     if (open && this._configurable(open)) {
       return html`<haxcms-system-plugin-page
         .plugin="${open}"
+        .scope="${this.scope}"
         .api="${this.api}"
         .query="${this.__pageQuery}"
         @plugin-page-close="${() => this.configure("")}"

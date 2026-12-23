@@ -72,6 +72,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       ...super.properties,
       /** the plugin's registry entry (GET /system/api/v1/plugins) */
       plugin: { type: Object },
+      /** system or site: a screen is drawn for the system only (spec/07 7.1a) */
+      scope: { type: String },
       /** the screen query to open with (from the address) */
       query: { type: Object },
       /** the backend to call; AppHaxAPI when unset (Site settings passes its site adapter) */
@@ -95,6 +97,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   constructor() {
     super();
     this.plugin = null;
+    this.scope = "system";
     this.query = {};
     this.api = null;
     this._form = null;
@@ -462,6 +465,9 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   }
 
   get _screenOperation() {
+    if (this.scope === "site") {
+      return "";
+    }
     const admin = this.plugin && this.plugin.admin;
     return admin && admin.screen && admin.screen.operation
       ? admin.screen.operation
