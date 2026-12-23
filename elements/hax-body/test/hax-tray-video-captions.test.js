@@ -36,6 +36,10 @@ describe("hax-tray caption fields for video-player and audio-player", () => {
     await tray.updateComplete;
   });
   afterEach(() => {
+    // the form applies a change 100ms later; drop one still waiting so it
+    // never reaches the next test's block
+    tray.editMode = false;
+    clearTimeout(tray.__contextPropDebounce);
     Object.assign(HAXStore, stored);
   });
 
