@@ -298,6 +298,20 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect(calls.some((c) => c[2] === "logScreen")).to.be.false;
   });
 
+  it("draws a site-only plugin's screen on a site", async () => {
+    const calls = fakeApi();
+    const page = await fixture(
+      html`<haxcms-system-plugin-page
+        scope="site"
+        .plugin="${{ ...registry()[0], enableScopes: ["site"] }}"
+      ></haxcms-system-plugin-page>`,
+    );
+    await waitUntil(() => page._screenState === "ready");
+    await page.updateComplete;
+    expect(page.shadowRoot.querySelector("#screen-title")).to.exist;
+    expect(calls.some((c) => c[2] === "logScreen")).to.be.true;
+  });
+
   it("groups the list by admin.yaml panel group", async () => {
     const { el } = await openList();
     const titles = [...el.shadowRoot.querySelectorAll("h3.group-title")].map(

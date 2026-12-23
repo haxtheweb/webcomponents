@@ -52,7 +52,7 @@ import {
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import { haxcmsPluginTier } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSPluginTiers.js";
-import "./haxcms-system-plugin-page.js";
+import { haxcmsPluginScreen } from "./haxcms-system-plugin-page.js";
 
 /** a dependency reference may carry a version range: "comments-store@^1" */
 function refId(ref) {
@@ -809,11 +809,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   }
 
   /**
-   * Whether its screen is offered here. A screen's operations are system
-   * scope (spec/07 7.1a), so a site has none to call.
+   * Whether its screen is offered here (haxcmsPluginScreen): a site has only
+   * a site-only plugin's.
    */
   _hasScreen(p) {
-    return this.scope !== "site" && !!(p.admin && p.admin.screen);
+    return !!haxcmsPluginScreen(p, this.scope);
   }
 
   /**
