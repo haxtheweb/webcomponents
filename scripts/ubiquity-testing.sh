@@ -99,12 +99,34 @@ cp ~/haxtheweb/webcomponents/elements/haxcms-elements/lib/themes.json ~/haxthewe
 ## STEP 3.2 THE HAXCMS CONTRACT INTO BOTH BACKENDS (haxtheweb/issues#3450)
 # Same as ubiquity-push.sh STEP 3.2: OpenAPI specs from haxcms-nodejs into
 # haxcms-php, and the plugin spec (with shipped core plugins) from
-# haxcms-plugins into both backends. The testing run copies from whatever
-# haxcms-plugins has checked out; contract-copy still refuses uncommitted changes.
+# haxcms-plugins into both backends. contract-copy still refuses uncommitted changes.
 cp ~/haxtheweb/haxcms-nodejs/src/openapi/site-spec.yaml ~/haxtheweb/haxcms-php/system/backend/php/lib/siteRoutes/openapi/site-spec.yaml
 cp ~/haxtheweb/haxcms-nodejs/src/openapi/system-spec.yaml ~/haxtheweb/haxcms-php/system/backend/php/lib/systemRoutes/openapi/system-spec.yaml
-node ~/haxtheweb/haxcms-plugins/scripts/contract-copy.mjs ~/haxtheweb/haxcms-nodejs/src/lib/plugins/spec || echo "WARNING: plugin spec not copied into haxcms-nodejs"
-node ~/haxtheweb/haxcms-plugins/scripts/contract-copy.mjs ~/haxtheweb/haxcms-php/system/backend/php/lib/plugins/spec || echo "WARNING: plugin spec not copied into haxcms-php"
+# On main, bring haxcms-plugins up to origin first, so plugins merged since
+# the last pull reach the backends in this run and not only at the release.
+# Any other branch is copied as it stands (a feature branch under test), and
+# the run says which one went in.
+cd ~/haxtheweb/haxcms-plugins
+PLUGINS_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [ "$PLUGINS_BRANCH" = "main" ]; then
+  git pull --ff-only origin main || echo "WARNING: haxcms-plugins could not fast-forward to origin/main; copying the plugins it has checked out"
+else
+  echo "NOTE: haxcms-plugins is on $PLUGINS_BRANCH, not main; copying that branch's plugins into the backends"
+fi
+node ~/haxtheweb/haxcms-plugins/scripts/contract-copy.mjs ~/haxtheweb/haxcms-nodejs/src/lib/plugins/spec || echo "WARNING: plugin spec not copied into haxcms-nodejs (often: uncommitted changes in ~/haxtheweb/haxcms-plugins)"
+node ~/haxtheweb/haxcms-plugins/scripts/contract-copy.mjs ~/haxtheweb/haxcms-php/system/backend/php/lib/plugins/spec || echo "WARNING: plugin spec not copied into haxcms-php (often: uncommitted changes in ~/haxtheweb/haxcms-plugins)"
+echo "plugins in the backends are from haxcms-plugins $PLUGINS_BRANCH at $(git rev-parse --short HEAD)"
+
+## STEP 3.3 SANITIZE POLICY FOLLOWS THE BUILD
+# Same as ubiquity-push.sh STEP 3.3: the list of globals the front end reads
+# (clobberGlobals in the shared sanitize policy) is generated from the build
+# STEP 2 just copied into haxcms-nodejs, and haxcms-php gets the same file.
+cd ~/haxtheweb/haxcms-nodejs
+if node scripts/generate-sanitize-policy.cjs && npx --no-install prettier --write src/lib/haxcmsSanitizePolicy.json; then
+  cp ~/haxtheweb/haxcms-nodejs/src/lib/haxcmsSanitizePolicy.json ~/haxtheweb/haxcms-php/system/backend/php/lib/haxcms-sanitize-policy.json
+else
+  echo "WARNING: sanitize policy not regenerated (often: npm install needed in ~/haxtheweb/haxcms-nodejs); the backends' sanitize-parity tests may fail"
+fi
 
 ## STEP 3.5 OUTLINE-DESIGNER -> SAVEOUTLINE CONTRACT FIXTURE
 # Both backends replay real outline-designer output through their saveOutline
