@@ -438,12 +438,13 @@ export function defineDashboardPrograms(host, SuperDaemonInstance) {
 }
 
 // the site options menu on each site card, as programs: [op, title key,
-// icon, Merlin context]. User access only shows where the backend has it
-// (the site-user-access context, which app-hax keeps in step).
+// icon, Merlin context]. User access and change address only show where the
+// backend has them (their own contexts, which app-hax keeps in step).
 export const SITE_OPTIONS = [
   ["copy", "copyASite", "icons:content-copy", "*"],
   ["download", "downloadASite", "icons:file-download", "*"],
   ["archive", "archiveASite", "icons:archive", "*"],
+  ["address", "changeASiteAddress", "hax:admin-links", "site-rename"],
   ["template", "createTemplateFromSite", "icons:add-circle", "*"],
   ["access", "manageUserAccess", "social:group-add", "site-user-access"],
 ];
@@ -483,8 +484,8 @@ export function defineSiteOptionPrograms(host, SuperDaemonInstance, store) {
             path: `Sites/${name}/${site.title}`,
           })),
       },
-      // "/" lists it under Commands too; user access only where the
-      // backend has it (its own context, kept in step by app-hax)
+      // "/" lists it under Commands too; user access and change address
+      // only where the backend has them (their own contexts)
       context: context === "*" ? ["*", "/"] : [context],
     });
   });

@@ -56,5 +56,7 @@
   "siteArchived": "Site archived: {title}",
   "restoreSiteTitle": "Restore {title}?",
   "restoreSiteMessage": "{title} goes back to your active sites.",
-  "restoreSiteConfirm": "Restore site"
+  "restoreSiteConfirm": "Restore site",
+  "changeAddress": "Change address",
+  "siteAddressChanged": "Address changed: {title}"
 }

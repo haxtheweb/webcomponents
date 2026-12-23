@@ -188,5 +188,7 @@
   "selectedOnSave": "Selected, applies when you save",
   "nothingAtAddressBefore": "There is no site or page at",
   "nothingAtAddressAfter": ". It may be mistyped, or the site may be archived. Your sites are below.",
-  "haxFutureTraveler": "HAX Future Traveler"
+  "haxFutureTraveler": "HAX Future Traveler",
+  "changeASiteAddress": "Change a site's address…",
+  "changeASiteAddressName": "Change a site's address"
 }

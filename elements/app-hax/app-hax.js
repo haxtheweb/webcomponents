@@ -720,6 +720,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       downloadASiteName: "Download a site",
       archiveASite: "Archive a site…",
       archiveASiteName: "Archive a site",
+      changeASiteAddress: "Change a site's address…",
+      changeASiteAddressName: "Change a site's address",
       createTemplateFromSite: "Create a Kit from a site…",
       createTemplateFromSiteName: "Create a Kit from a site",
       manageUserAccess: "Manage user access to a site…",
@@ -2184,6 +2186,16 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     } else {
       SuperDaemonInstance.removeContext("site-user-access");
     }
+    // the same for changing a site's address
+    if (
+      store.AppHaxAPI &&
+      typeof store.AppHaxAPI.supportsCall === "function" &&
+      store.AppHaxAPI.supportsCall("renameSite")
+    ) {
+      SuperDaemonInstance.appendContext("site-rename");
+    } else {
+      SuperDaemonInstance.removeContext("site-rename");
+    }
   }
 
   _supportsUserAccess() {
@@ -2197,7 +2209,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   /**
    * Run a site's options menu item from Merlin: the same site bar code
    * the card's menu runs, on a site bar that is never put on the page.
-   * @param {string} op copy, download, archive, template or access
+   * @param {string} op copy, download, archive, address, template or access
    * @param {string} siteId
    */
   siteOptionFromMerlin(op, siteId) {
@@ -2223,6 +2235,9 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         break;
       case "archive":
         bar.archiveSite();
+        break;
+      case "address":
+        bar.changeAddress();
         break;
       case "template":
         bar.createTemplate();
