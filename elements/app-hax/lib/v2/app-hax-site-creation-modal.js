@@ -5,13 +5,19 @@
 import { LitElement, html, css } from "lit";
 import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { DDDSuper } from "@haxtheweb/d-d-d/d-d-d.js";
-import { HaxUiAdminTokens } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
+import {
+  HaxUiAdminTokens,
+  HaxUiAdminPrimitives,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
 import {
   HaxUiDialogTitlebarStyles,
   presentWebDialogSurface,
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
-import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "web-dialog/index.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -28,6 +34,21 @@ import { store } from "./AppHaxStore.js";
 import { toJS } from "mobx";
 import { haxcmsApiMessage } from "@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSApiMessages.js";
 import { trimChars } from "@haxtheweb/utils/lib/safe-html.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
+import {
+  normalizeWaypoints,
+  waypointCan,
+  waypointCreateKind,
+  displayAddress,
+  jobOf,
+  jobReport,
+  publishingOf,
+  publishingUpdate,
+  refused,
+  siteTokenOf,
+  WAYPOINT_POLL_MS,
+  WAYPOINT_JOB_FINISHED,
+} from "./app-hax-waypoints.js";
 
 export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   static get tag() {
@@ -92,6 +113,31 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       stepOf: "Step {step} of {total}",
       kitQuestions: "This Kit asks",
       kitChoiceRequired: 'Answer "{label}" to create this site',
+      whereItGoes: "Where it goes",
+      setUpForYou: "Set up for you",
+      alsoPublishTo: "Also publish to",
+      changeLater: "Change these any time in Site settings.",
+      waypointTo: "to",
+      setForEverySite: "Set up for every site",
+      setByThisKit: "Set by this Kit",
+      accessOpen: "Anyone",
+      accessOer: "Anyone, sign-in optional",
+      accessCourse: "After sign-in",
+      accessPrivate: "Named people",
+      accessStage: "Only you",
+      editAt: "Edit",
+      settingUp: "Setting up…",
+      backedUpTo: "Backed up to {destination}",
+      backedUp: "Backed up",
+      readyToLaunch: "Ready to launch",
+      previewReady: "Preview ready",
+      launch: "Launch",
+      launchWaypoint: "Launch {name}",
+      launching: "Launching…",
+      launched: "Live",
+      waypointFailed: "This didn't finish.",
+      tryAgain: "Try again",
+      tryAgainWaypoint: "Try {name} again",
     };
     this.registerLocalization({
       context: this,
@@ -139,6 +185,24 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     };
     // Used to decide if we should write `name=` into the URL
     this.__defaultSiteName = "";
+    // where it goes: the Waypoints the backend allows for this Kit, the
+    // optional ones the person ticked, and one job per Waypoint after create
+    this.waypoints = [];
+    this.waypointPicks = [];
+    this.waypointJobs = {};
+    // bumped on open and close, so a lookup or job that answers after the
+    // dialog moved on is dropped
+    this._waypointRun = 0;
+    this._waypointPollMs = WAYPOINT_POLL_MS;
+    this._createdSite = null;
+    // the new site's token, when createSite hands one back, for saving its
+    // publishing settings (haxtheweb/issues#3483)
+    this._createdSiteToken = "";
+    // how the last save of those settings went: "", "saved", "locked"
+    // (the install holds a row the dialog can't change), "skipped" or
+    // "failed". Never shown as an error: the site is made either way.
+    this.waypointWiring = "";
+    this._wiringSave = null;
   }
 
   static get properties() {
@@ -175,6 +239,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       blockNames: { type: Object },
       kind: { type: String },
       demoLink: { type: String },
+      waypoints: { type: Array, attribute: false },
+      waypointPicks: { type: Array, attribute: false },
+      waypointJobs: { type: Object, attribute: false },
     };
   }
 
@@ -182,7 +249,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     return [
       super.styles,
       ...HaxUiAdminTokens,
+      ...HaxUiAdminPrimitives,
       ...HaxUiDialogTitlebarStyles,
+      ...HaxUiAdminControls,
       ...HaxUiAdminSimpleFields,
       css`
         /* HAX UI admin layer: the same titlebar, surface, field and action
@@ -327,7 +396,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         dl.facts dt,
         dl.facts dd,
         ol.outline li,
-        .tags li {
+        .tags .tag {
           font-size: var(--hax-ui-admin-font-size-xs);
           font-family: var(--hax-ui-admin-font-family);
           line-height: 1.45;
@@ -348,7 +417,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           margin: 0;
           padding: 0;
         }
-        .tags li.tag {
+        .tags .tag {
+          flex: none;
           padding: 1px var(--ddd-spacing-2, 8px);
           border: 1px solid var(--hax-ui-line-strong);
           border-radius: var(--hax-ui-radius-pill);
@@ -558,9 +628,13 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           color: var(--hax-ui-text-muted);
         }
 
-        /* the person's saved character wears the progress hat */
+        /* the person's saved character wears the progress hat; flex: none
+           keeps its height when the success step scrolls (its parts are
+           positioned, so it would otherwise shrink to nothing and the hat
+           would cover the words under it) */
         .hat-avatar {
           position: relative;
+          flex: none;
           width: 160px;
           height: 222px;
           margin: 0 auto;
@@ -825,6 +899,228 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           }
         }
 
+        /* where it goes (haxtheweb/issues#3422): the Waypoints set up for
+           this site as quiet locked chips, and the ones the person can add
+           as checkbox chips, each with where it goes and who can see it */
+        fieldset.wp-goes {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          min-inline-size: 0;
+          display: flex;
+          flex-direction: column;
+          gap: var(--hax-ui-gap-md);
+          text-align: start;
+        }
+        fieldset.wp-goes legend {
+          padding: 0;
+          margin-bottom: var(--hax-ui-gap-md);
+        }
+        .wp-row {
+          display: grid;
+          grid-template-columns: 8.5em minmax(0, 1fr);
+          align-items: start;
+          gap: var(--hax-ui-gap) var(--hax-ui-gap-md);
+        }
+        .wp-row-label {
+          padding-top: var(--hax-ui-gap-md);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
+        }
+        .wp-items {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--hax-ui-gap);
+          min-width: 0;
+        }
+        .wp-chip {
+          flex: none;
+          max-width: 100%;
+          box-sizing: border-box;
+          display: inline-flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--hax-ui-gap) var(--hax-ui-gap-md);
+          min-height: var(--hax-ui-row-height);
+          padding: 0 var(--hax-ui-gap-md);
+          border-radius: var(--hax-ui-radius);
+          font-size: var(--hax-ui-admin-font-size);
+          color: var(--hax-ui-text);
+          --simple-icon-width: var(--hax-ui-icon);
+          --simple-icon-height: var(--hax-ui-icon);
+        }
+        /* set up for you: no control, so no edge to look like one */
+        .wp-locked {
+          background-color: var(--hax-ui-sunken);
+        }
+        .wp-locked .wp-lock {
+          color: var(--hax-ui-text-muted);
+          --simple-icon-width: 14px;
+          --simple-icon-height: 14px;
+        }
+        .wp-where {
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+          min-width: 0;
+          color: var(--hax-ui-text-muted);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          overflow-wrap: anywhere;
+          --simple-icon-width: 12px;
+          --simple-icon-height: 12px;
+        }
+        .wp-where simple-icon-lite {
+          flex: none;
+        }
+        /* also publish to: the box first, then the name; ticked adds a
+           second line to the edge as well as the tick */
+        .wp-pick {
+          padding: 0 var(--hax-ui-gap-md) 0 var(--hax-ui-gap);
+          border: 1px solid var(--hax-ui-line-strong);
+        }
+        .wp-pick.on {
+          border-color: var(--hax-ui-accent-strong);
+          box-shadow: inset 0 0 0 1px var(--hax-ui-accent-strong);
+        }
+        .wp-pick:focus-within {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        .wp-pick simple-fields-field {
+          margin: 0;
+          --simple-fields-margin: 0;
+          --simple-fields-margin-small: 0;
+          --simple-fields-font-family: var(--hax-ui-admin-font-family);
+          --simple-fields-font-size: var(--hax-ui-admin-font-size);
+          --simple-fields-color: var(--hax-ui-text);
+          --simple-fields-accent-color: var(--hax-ui-accent-strong);
+        }
+        .wp-pick simple-fields-field::part(field-main) {
+          flex-direction: row-reverse;
+          justify-content: flex-end;
+          align-items: center;
+          gap: var(--hax-ui-gap);
+        }
+        .wp-pick simple-fields-field::part(option-inner) {
+          align-items: center;
+        }
+        .wp-pick simple-fields-field::part(label) {
+          margin: 0;
+          max-width: none;
+        }
+        .wp-hint {
+          margin: 0;
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
+        }
+        /* a phone: the row labels sit above their chips, and an optional
+           chip's destination wraps under its checkbox */
+        @media (max-width: 520px) {
+          .wp-row {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          .wp-row-label {
+            padding-top: 0;
+          }
+          .wp-pick {
+            padding-bottom: var(--hax-ui-gap);
+          }
+          .wp-pick .wp-where {
+            flex-basis: 100%;
+            padding-inline-start: var(--hax-ui-gap);
+          }
+        }
+
+        /* the success step's addresses: edit here, then one line per
+           Waypoint following its job */
+        dl.wp-results {
+          align-self: stretch;
+          display: grid;
+          grid-template-columns: max-content minmax(0, 1fr);
+          gap: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
+          margin: var(--hax-ui-gap-lg) 0 0;
+          padding: var(--hax-ui-gap-md) var(--hax-ui-gap-lg);
+          border: 0;
+          border-radius: var(--hax-ui-radius);
+          background-color: var(--hax-ui-sunken);
+          text-align: start;
+        }
+        dl.wp-results dt,
+        dl.wp-results dd {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          line-height: 1.4;
+          color: var(--hax-ui-text);
+          --simple-icon-width: var(--hax-ui-icon);
+          --simple-icon-height: var(--hax-ui-icon);
+        }
+        dl.wp-results dt {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+          min-height: var(--ddd-spacing-6, 24px);
+          font-weight: var(--ddd-font-weight-medium, 500);
+        }
+        dl.wp-results dd {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--hax-ui-gap) var(--hax-ui-gap-md);
+          min-width: 0;
+          min-height: var(--ddd-spacing-6, 24px);
+          overflow-wrap: anywhere;
+        }
+        dl.wp-results simple-icon-lite {
+          flex: none;
+        }
+        /* the words take the room left beside the icon, so a long
+           address or error wraps beside it, not under it */
+        dl.wp-results .wp-msg,
+        dl.wp-results dd .wp-link {
+          flex: 1 1 0;
+          min-width: 0;
+        }
+        dl.wp-results .wp-link {
+          display: inline-block;
+          min-width: 0;
+          max-width: 100%;
+          min-height: var(--ddd-spacing-6, 24px);
+          padding: 3px 0;
+          box-sizing: border-box;
+          word-break: break-all;
+          color: var(--hax-ui-text);
+          text-decoration: underline;
+        }
+        dl.wp-results .wp-link:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+        dl.wp-results .wp-action {
+          margin-inline-start: auto;
+        }
+        dl.wp-results .wp-ok {
+          color: var(--hax-ui-success);
+        }
+        dl.wp-results .wp-bad {
+          color: var(--hax-ui-danger);
+        }
+        .wp-spin {
+          animation: wp-spin 1.1s var(--ddd-timing-linear, linear) infinite;
+        }
+        @keyframes wp-spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .wp-spin {
+            animation: none;
+          }
+        }
+
         @media (max-width: 600px) {
           .modal-content {
             padding: var(--ddd-spacing-4, 16px);
@@ -849,6 +1145,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
   disconnectedCallback() {
     clearTimeout(this._suitTimer);
+    // drop any Waypoint lookup or job still answering
+    this._waypointRun++;
     this._travelerRest();
     globalThis.removeEventListener(AVATAR_EVENT, this._onAvatarChanged);
     super.disconnectedCallback();
@@ -1035,6 +1333,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._travelerRest();
     this._suit = "";
     this._traveler = null;
+    // kept so tests can wait for the answer instead of sleeping
+    this._waypointsLoaded = this._loadWaypoints();
 
     // Prevent body scrolling while modal is open
     document.body.style.overflow = "hidden";
@@ -1127,6 +1427,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.themeElement = "";
     this.skeletonData = null;
     this.skeletonMachineName = null;
+    this._resetWaypoints();
     this._clearUseCaseUrlParams();
 
     const returnFocus = this._takeReturnFocus();
@@ -1167,6 +1468,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.siteUrl = "";
     this.themeElement = "";
     this.skeletonData = null;
+    this._resetWaypoints();
     this._clearUseCaseUrlParams();
 
     const returnFocus = this._takeReturnFocus();
@@ -1481,6 +1783,585 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     `;
   }
 
+  /**
+   * Ask the backend where a site made from this Kit can go. A backend that
+   * doesn't offer Waypoints, or answers with none, leaves the list empty
+   * and "Where it goes" hidden (haxtheweb/issues#3422, decision 5).
+   */
+  async _loadWaypoints() {
+    this._resetWaypoints();
+    const run = this._waypointRun;
+    const api = store && store.AppHaxAPI ? store.AppHaxAPI : null;
+    if (
+      !api ||
+      typeof api.supportsCall !== "function" ||
+      typeof api.makeCall !== "function" ||
+      !api.supportsCall("getSiteWaypoints")
+    ) {
+      return;
+    }
+    let response = null;
+    try {
+      response = await api.makeCall("getSiteWaypoints", {
+        kit:
+          this.skeletonMachineName || this._extractSkeletonMachineName() || "",
+      });
+    } catch {
+      response = null;
+    }
+    // the dialog closed, opened again or moved past naming meanwhile
+    if (run !== this._waypointRun || !this.open || this.currentStep !== 1) {
+      return;
+    }
+    if (refused(response) || !response.data) {
+      return;
+    }
+    const list = normalizeWaypoints(response.data.waypoints);
+    this.waypoints = list;
+    this.waypointPicks = list.filter((w) => w.ticked).map((w) => w.key);
+  }
+
+  /** forget the Waypoints and drop any lookup or job still answering */
+  _resetWaypoints() {
+    this._waypointRun++;
+    this.waypoints = [];
+    this.waypointPicks = [];
+    this.waypointJobs = {};
+    this._createdSite = null;
+    this._createdSiteToken = "";
+    this.waypointWiring = "";
+    this._wiringSave = null;
+  }
+
+  _toggleWaypointPick(key, on) {
+    const rest = (this.waypointPicks || []).filter((k) => k !== key);
+    this.waypointPicks = on ? [...rest, key] : rest;
+  }
+
+  /** "who can see it" for an access label; a store-only one says nothing */
+  _waypointWho(w) {
+    const labels = {
+      open: this.t.accessOpen,
+      oer: this.t.accessOer,
+      course: this.t.accessCourse,
+      private: this.t.accessPrivate,
+      stage: this.t.accessStage,
+    };
+    return labels[w.access] || "";
+  }
+
+  /** "→ destination · who can see it", and who set it when a Kit did */
+  _waypointWhere(w) {
+    const parts = [w.destination, this._waypointWho(w)].filter((x) => x);
+    if (w.setBy === "kit") {
+      parts.push(this.t.setByThisKit);
+    }
+    if (!parts.length) {
+      return "";
+    }
+    return html`<span class="wp-where"
+      ><simple-icon-lite
+        icon="icons:arrow-forward"
+        aria-hidden="true"
+      ></simple-icon-lite
+      ><span class="hax-ui-sr-only">${this.t.waypointTo}</span
+      >${parts.join(" · ")}</span
+    >`;
+  }
+
+  /**
+   * Where it goes, in the naming step: the Waypoints set up for every site
+   * as quiet locked chips, then the ones the person can add as checkbox
+   * chips. Rows are role="list", not ul/li, so DDD's list styles don't
+   * stretch each chip to full width.
+   */
+  renderWaypoints() {
+    const list = Array.isArray(this.waypoints) ? this.waypoints : [];
+    const locked = list.filter((w) => w.mode === "locked");
+    const optional = list.filter((w) => w.mode === "optional");
+    if (!locked.length && !optional.length) {
+      return "";
+    }
+    const picks = this.waypointPicks || [];
+    return html`
+      <fieldset class="wp-goes">
+        <legend class="form-label">${this.t.whereItGoes}</legend>
+        ${
+          locked.length
+            ? html`<div class="wp-row">
+                <span class="wp-row-label" id="wp-locked"
+                  >${this.t.setUpForYou}</span
+                >
+                <div class="wp-items" role="list" aria-labelledby="wp-locked">
+                  ${locked.map(
+                    (w) =>
+                      html`<span
+                        class="wp-chip wp-locked"
+                        role="listitem"
+                        data-waypoint="${w.key}"
+                        ><simple-icon-lite
+                          icon="${w.icon}"
+                          aria-hidden="true"
+                        ></simple-icon-lite
+                        ><span class="wp-name">${w.name}</span
+                        >${this._waypointWhere(w)}<simple-icon-lite
+                          class="wp-lock"
+                          icon="icons:lock"
+                          aria-hidden="true"
+                        ></simple-icon-lite
+                        >${
+                          w.setBy === "install"
+                            ? html`<span class="hax-ui-sr-only"
+                                >${this.t.setForEverySite}</span
+                              >`
+                            : ""
+                        }</span
+                      >`,
+                  )}
+                </div>
+              </div>`
+            : ""
+        }
+        ${
+          optional.length
+            ? html`<div class="wp-row">
+                <span class="wp-row-label" id="wp-optional"
+                  >${this.t.alsoPublishTo}</span
+                >
+                <div class="wp-items" role="list" aria-labelledby="wp-optional">
+                  ${optional.map((w) => {
+                    const on = picks.indexOf(w.key) !== -1;
+                    return html`<span
+                      class="wp-chip wp-pick ${on ? "on" : ""}"
+                      role="listitem"
+                      data-waypoint="${w.key}"
+                      ><simple-fields-field
+                        type="checkbox"
+                        label="${w.name}"
+                        .value="${on}"
+                        @value-changed="${(e) => {
+                          e.stopPropagation();
+                          this._toggleWaypointPick(
+                            w.key,
+                            e.detail.value === true,
+                          );
+                        }}"
+                      ></simple-fields-field
+                      >${this._waypointWhere(w)}</span
+                    >`;
+                  })}
+                </div>
+              </div>`
+            : ""
+        }
+        <p class="wp-hint">${this.t.changeLater}</p>
+      </fieldset>
+    `;
+  }
+
+  /**
+   * The site exists: start one supplier job per locked Waypoint and per
+   * ticked one. One that can launch only reserves the name (and stages a
+   * preview); a person launches it from the success step. Store-only ones
+   * beam at once.
+   * @param {object} createResponse the createSite answer's data
+   */
+  _startWaypointJobs(createResponse) {
+    const list = Array.isArray(this.waypoints) ? this.waypoints : [];
+    const picks = this.waypointPicks || [];
+    const go = list.filter(
+      (w) => w.mode === "locked" || picks.indexOf(w.key) !== -1,
+    );
+    if (!go.length) {
+      return;
+    }
+    const data =
+      createResponse && typeof createResponse === "object"
+        ? createResponse
+        : {};
+    const meta =
+      data.metadata &&
+      data.metadata.site &&
+      typeof data.metadata.site === "object"
+        ? data.metadata.site
+        : {};
+    this._createdSite = {
+      id: typeof data.id === "string" ? data.id : "",
+      name:
+        typeof meta.name === "string" && meta.name !== ""
+          ? meta.name
+          : this.siteName,
+    };
+    const jobs = {};
+    go.forEach((w) => {
+      jobs[w.key] = { kind: waypointCreateKind(w), state: "working" };
+    });
+    this.waypointJobs = jobs;
+    return Promise.all(
+      go.map((w) => this._runWaypointJob(w, jobs[w.key].kind)),
+    ).then(() => this._saveWaypointWiring());
+  }
+
+  /** Launch: a person asked for this one to go live */
+  _launchWaypoint(w) {
+    return this._runWaypointJob(w, "broadcast").then(() =>
+      this._saveWaypointWiring(),
+    );
+  }
+
+  /** Try again: the same job that failed */
+  _retryWaypoint(w) {
+    const rec = (this.waypointJobs || {})[w.key];
+    return this._runWaypointJob(
+      w,
+      rec && rec.kind ? rec.kind : waypointCreateKind(w),
+    ).then(() => this._saveWaypointWiring());
+  }
+
+  /**
+   * Remember where the site goes: save the optional Waypoints the person
+   * ticked, and every job's results, in the site's publishing settings
+   * (GET then PUT <site>/x/api/v1/publishing, haxtheweb/issues#3483).
+   * Locked rows are written by the install, so they're kept exactly as the
+   * site has them; a 409 waypoint-locked is expected and shows nothing.
+   * Works with or without the endpoint: with no site token, no endpoint or
+   * an answer that breaks the rules, nothing is saved and nothing shows.
+   * Saves one at a time, in order.
+   */
+  _saveWaypointWiring() {
+    const run = this._waypointRun;
+    const prev = this._wiringSave || Promise.resolve();
+    const next = prev
+      .then(() => this._saveWaypointWiringNow(run))
+      .catch(() => {
+        if (run === this._waypointRun) {
+          this.waypointWiring = "failed";
+        }
+      });
+    this._wiringSave = next;
+    return next;
+  }
+
+  async _saveWaypointWiringNow(run) {
+    const api = store && store.AppHaxAPI ? store.AppHaxAPI : null;
+    const token = this._createdSiteToken;
+    const site = this.siteUrl;
+    if (
+      run !== this._waypointRun ||
+      !this._createdSite ||
+      !token ||
+      !site ||
+      !api ||
+      typeof api.makeCall !== "function" ||
+      typeof api.supportsCall !== "function" ||
+      !api.supportsCall("getSitePublishing") ||
+      !api.supportsCall("saveSitePublishing")
+    ) {
+      this.waypointWiring = "skipped";
+      return;
+    }
+    const current = publishingOf(
+      await api.makeCall("getSitePublishing", { site, siteToken: token }),
+    );
+    if (run !== this._waypointRun) {
+      return;
+    }
+    if (!current) {
+      this.waypointWiring = "skipped";
+      return;
+    }
+    const picks = this.waypointPicks || [];
+    const ticked = (Array.isArray(this.waypoints) ? this.waypoints : []).filter(
+      (w) => w.mode === "optional" && picks.indexOf(w.key) !== -1,
+    );
+    const reports = {};
+    Object.entries(this.waypointJobs || {}).forEach(([key, rec]) => {
+      if (rec && rec.report) {
+        reports[key] = rec.report;
+      }
+    });
+    const body = publishingUpdate(current, ticked, reports);
+    if (!body) {
+      this.waypointWiring = "saved";
+      return;
+    }
+    const saved = await api.makeCall("saveSitePublishing", {
+      site,
+      siteToken: token,
+      body,
+    });
+    if (run !== this._waypointRun) {
+      return;
+    }
+    const reason =
+      saved && saved.data && typeof saved.data === "object"
+        ? saved.data.reason
+        : "";
+    if (saved && saved.status === 409 && reason === "waypoint-locked") {
+      this.waypointWiring = "locked";
+    } else if (refused(saved) || !saved.status) {
+      this.waypointWiring = "failed";
+    } else {
+      this.waypointWiring = "saved";
+    }
+  }
+
+  /**
+   * Start one supplier job and follow it until it ends, keeping its state in
+   * waypointJobs. Dropped once the dialog closes or opens again.
+   * @param {object} w the Waypoint
+   * @param {string} kind reserve, preview, beam or broadcast
+   */
+  async _runWaypointJob(w, kind) {
+    const run = this._waypointRun;
+    const set = (rec) => {
+      if (run === this._waypointRun) {
+        this.waypointJobs = {
+          ...this.waypointJobs,
+          [w.key]: { kind, ...rec },
+        };
+      }
+    };
+    const fail = (response, error) =>
+      set({
+        state: "failed",
+        error:
+          error ||
+          (response ? haxcmsApiMessage(response, "") : "") ||
+          this.t.waypointFailed,
+      });
+    set({ state: "working" });
+    const api = store && store.AppHaxAPI ? store.AppHaxAPI : null;
+    const site = this._createdSite;
+    if (
+      !site ||
+      !api ||
+      typeof api.makeCall !== "function" ||
+      typeof api.supportsCall !== "function" ||
+      !api.supportsCall("startWaypointJob")
+    ) {
+      fail(null);
+      return;
+    }
+    const call = async (name, data) => {
+      try {
+        return await api.makeCall(name, data);
+      } catch {
+        return null;
+      }
+    };
+    let response = await call("startWaypointJob", {
+      site: { id: site.id, name: site.name },
+      waypoint: w.key,
+      kind,
+    });
+    if (run !== this._waypointRun) {
+      return;
+    }
+    let job = jobOf(response);
+    if (refused(response) || !job) {
+      fail(response);
+      return;
+    }
+    const maxPolls = 30 * 60;
+    for (
+      let i = 0;
+      i < maxPolls && WAYPOINT_JOB_FINISHED.indexOf(job.state) === -1;
+      i++
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, this._waypointPollMs));
+      if (run !== this._waypointRun) {
+        return;
+      }
+      response = await call("getWaypointJob", {
+        jobId: job.id,
+        waypoint: w.key,
+      });
+      if (run !== this._waypointRun) {
+        return;
+      }
+      const next = jobOf(response);
+      if (refused(response) || !next) {
+        fail(response);
+        return;
+      }
+      job = next;
+    }
+    const report = jobReport(kind, job);
+    if (job.state === "done") {
+      const result =
+        job.result && typeof job.result === "object" ? job.result : {};
+      const url = sanitizeURLValue(result.url, "");
+      set({
+        state: "done",
+        url: /^https?:\/\//i.test(url) ? url : "",
+        live: result.live === true,
+        report,
+      });
+      return;
+    }
+    set({
+      state: "failed",
+      error:
+        (typeof job.error === "string" ? job.error.trim() : "") ||
+        this.t.waypointFailed,
+      report,
+    });
+  }
+
+  /** the editing address for the success step, or null */
+  _editAddress() {
+    const raw = sanitizeURLValue(this.siteUrl, "");
+    if (!raw) {
+      return null;
+    }
+    let href = "";
+    try {
+      href = sanitizeURLValue(new URL(raw, globalThis.location.href).href, "");
+    } catch {
+      return null;
+    }
+    return href ? { href, text: displayAddress(href) } : null;
+  }
+
+  _waypointLink(url) {
+    return html`<a
+      class="wp-link"
+      href="${sanitizeURLValue(url, "")}"
+      target="_blank"
+      rel="noopener"
+      >${displayAddress(url)}</a
+    >`;
+  }
+
+  /** one Waypoint's line on the success step, from its job */
+  _waypointStatus(w, rec) {
+    if (rec.state === "failed") {
+      return html`<simple-icon-lite
+          class="wp-bad"
+          icon="icons:error"
+          aria-hidden="true"
+        ></simple-icon-lite
+        ><span class="wp-msg">${rec.error || this.t.waypointFailed}</span
+        ><button
+          class="hax-ui-btn wp-action"
+          data-testid="app-hax-site-creation-modal-waypoint-retry"
+          aria-label="${this.t.tryAgainWaypoint.replace("{name}", () => w.name)}"
+          @click="${() => this._retryWaypoint(w)}"
+        >
+          <simple-icon-lite
+            icon="icons:refresh"
+            aria-hidden="true"
+          ></simple-icon-lite
+          >${this.t.tryAgain}
+        </button>`;
+    }
+    if (rec.state !== "done") {
+      return html`<simple-icon-lite
+          class="wp-spin"
+          icon="icons:autorenew"
+          aria-hidden="true"
+        ></simple-icon-lite
+        ><span class="wp-msg"
+          >${rec.kind === "broadcast" ? this.t.launching : this.t.settingUp}</span
+        >`;
+    }
+    const ok = html`<simple-icon-lite
+      class="wp-ok"
+      icon="icons:check-circle"
+      aria-hidden="true"
+    ></simple-icon-lite>`;
+    if (rec.kind === "beam") {
+      return html`${ok}<span class="wp-msg"
+          >${
+            w.destination
+              ? this.t.backedUpTo.replace("{destination}", () => w.destination)
+              : this.t.backedUp
+          }</span
+        >`;
+    }
+    if (rec.kind === "broadcast" || rec.live) {
+      return html`${ok}${
+        rec.url
+          ? this._waypointLink(rec.url)
+          : html`<span class="wp-msg">${this.t.launched}</span>`
+      }`;
+    }
+    if (!waypointCan(w, "broadcast")) {
+      // a Waypoint that only previews: its preview is ready
+      return html`${ok}${
+        rec.url
+          ? this._waypointLink(rec.url)
+          : html`<span class="wp-msg">${this.t.previewReady}</span>`
+      }`;
+    }
+    // reserved (and previewed): ready for a person to launch
+    return html`${ok}<span class="wp-msg">${this.t.readyToLaunch}</span>${
+        rec.url ? this._waypointLink(rec.url) : ""
+      }<button
+        class="hax-ui-btn wp-action"
+        data-testid="app-hax-site-creation-modal-waypoint-launch"
+        aria-label="${this.t.launchWaypoint.replace("{name}", () => w.name)}"
+        @click="${() => this._launchWaypoint(w)}"
+      >
+        <simple-icon-lite
+          icon="icons:launch"
+          aria-hidden="true"
+        ></simple-icon-lite
+        >${this.t.launch}
+      </button>`;
+  }
+
+  /**
+   * The success step's addresses: where to edit the site, then one line
+   * per Waypoint that follows its job and turns into its address.
+   */
+  renderWaypointResults() {
+    const jobs = this.waypointJobs || {};
+    const list = (Array.isArray(this.waypoints) ? this.waypoints : []).filter(
+      (w) => jobs[w.key],
+    );
+    if (!list.length) {
+      return "";
+    }
+    const edit = this._editAddress();
+    return html`<dl class="wp-results" aria-live="polite">
+      ${
+        edit
+          ? html`<dt>
+                <simple-icon-lite
+                  icon="editor:mode-edit"
+                  aria-hidden="true"
+                ></simple-icon-lite
+                >${this.t.editAt}
+              </dt>
+              <dd>
+                <a
+                  class="wp-link"
+                  href="${sanitizeURLValue(edit.href, "")}"
+                  target="_blank"
+                  rel="noopener"
+                  >${edit.text}</a
+                >
+              </dd>`
+          : ""
+      }
+      ${list.map(
+        (w) =>
+          html`<dt data-waypoint="${w.key}">
+              <simple-icon-lite
+                icon="${w.icon}"
+                aria-hidden="true"
+              ></simple-icon-lite
+              >${w.name}
+            </dt>
+            <dd data-waypoint="${w.key}">
+              ${this._waypointStatus(w, jobs[w.key])}
+            </dd>`,
+      )}
+    </dl>`;
+  }
+
   async createSite() {
     if (!this.validateSiteName()) {
       return;
@@ -1645,6 +2526,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
 
       // Site creation completed successfully!
       const createResponse = createResult.data;
+      // the new site's own token, when the backend hands one back, so its
+      // publishing settings can be saved after the Waypoint jobs
+      this._createdSiteToken = siteTokenOf(createResult);
 
       // Set the real site URL from the API response
       if (createResponse && createResponse.slug) {
@@ -1671,6 +2555,8 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       this.isCreating = false;
       this.creationProgress = this.max || 100; // Ensure 100% completion
       this._suitUp();
+      // the site exists: set up where it goes, one job per Waypoint
+      this._startWaypointJobs(createResponse);
 
       // Update hat progress to show 100% completion
       const hatProgress = this.shadowRoot.querySelector(
@@ -2113,11 +2999,14 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
                                 )
                           }
                         </summary>
-                        <ul class="tags">
+                        <div class="tags" role="list">
                           ${f.blocks.map(
-                            (b) => html`<li class="tag">${b}</li>`,
+                            (b) =>
+                              html`<span class="tag" role="listitem"
+                                >${b}</span
+                              >`,
                           )}
-                        </ul>
+                        </div>
                       </details>
                     </dd>`
                 : ""
@@ -2180,6 +3069,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           ${this.errorMessage || ""}
         </div>
       </div>
+      ${this.renderWaypoints()}
     `;
   }
 
@@ -2239,6 +3129,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         <p class="success-subtitle">
           ${this.t.newSiteReady.replace("{siteName}", () => this.siteName)}
         </p>
+        ${this.renderWaypointResults()}
       </div>
     `;
   }
