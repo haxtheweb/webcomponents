@@ -88,6 +88,11 @@ import { urlHostMatches } from "./utils/urlHost.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
 import { settleOnce } from "@haxtheweb/utils/lib/events.js";
 import {
+  addressImportedPages,
+  liftDocumentTitle,
+} from "./utils/import-addresses.js";
+import { keepFocus } from "@haxtheweb/utils/lib/focus-keeper.js";
+import {
   gogglesContributeOption,
   gogglesShortcutOptions,
 } from "@haxtheweb/hax-network-bar/lib/hax-goggles-contribute.js";
@@ -2288,10 +2293,22 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                     : response.data && typeof response.data.title === "string"
                       ? response.data.title.trim()
                       : "";
+                // a converted document (Word, OpenDocument) comes back whole:
+                // its opening heading is the page's title, not part of the
+                // page, and a file name is a title without its extension
+                // (haxtheweb/issues#3559 S59)
+                const lifted = imported
+                  ? { title: "", contents: convertedHtml }
+                  : liftDocumentTitle(convertedHtml);
                 this.createNewNode(
                   mode.replace("create-", ""),
-                  imported || values.data.name,
-                  convertedHtml || "<p></p>",
+                  imported ||
+                    lifted.title ||
+                    String(values.data.name || "").replace(
+                      /(.)\.[A-Za-z0-9]{1,8}$/,
+                      "$1",
+                    ),
+                  lifted.contents || "<p></p>",
                   values && values.contextItemId ? values.contextItemId : null,
                   this._createOptionsFor(values),
                 );
@@ -8357,6 +8374,13 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   connectedCallback() {
     super.connectedCallback();
+    // a control that a save or a delete takes away hands focus to what is
+    // left near it, else to Edit (haxtheweb/issues#3559 S16)
+    if (!this.__releaseFocus) {
+      this.__releaseFocus = keepFocus(() =>
+        this.shadowRoot ? this.shadowRoot.querySelector("#editbutton") : null,
+      );
+    }
     this._registerTemplateProvider();
     // a file dropped in the editor can have its contents brought in: the
     // file drop question offers it next to the blocks that show the file
@@ -8669,6 +8693,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     );
   }
   disconnectedCallback() {
+    if (this.__releaseFocus) {
+      this.__releaseFocus();
+      this.__releaseFocus = null;
+    }
     if (
       this.__templateProvider &&
       HAXStore.templateProvider === this.__templateProvider
@@ -11928,7 +11956,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
   }
   _openImportHierarchy(items, _fromSiteSettings = false, routeOptions = {}) {
     if (!routeOptions.skipUrlUpdate) {
-      this.__importHierarchyItems = items;
+      this.__importHierarchyItems = addressImportedPages(items, (id) => {
+        const page = toJS(store.findItem(id));
+        return page && page.slug ? page.slug : "";
+      });
       this.setAdminPath(
         "structure-import",
         routeOptions.historyMode || "push",
@@ -12786,12 +12817,26 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       target =
         HAXStore.activeNode && HAXStore.activeNode.isConnected
           ? HAXStore.activeNode
-          : HAXStore.activeHaxBody.firstElementChild;
+          : // the page's details come first and can't hold the caret
+            HAXStore.activeHaxBody.querySelector(
+              ":scope > [contenteditable='true']",
+            ) || HAXStore.activeHaxBody.firstElementChild;
     } else if (!editing && this.shadowRoot) {
       target = this.shadowRoot.querySelector("#editbutton");
     }
     if (target && typeof target.focus === "function") {
       target.focus({ preventScroll: true });
+    }
+    // a new page has nothing to put the caret in yet: Save (or Edit) is
+    // where the keyboard goes on from
+    if (
+      this.shadowRoot &&
+      globalThis.document.activeElement === globalThis.document.body
+    ) {
+      const button = this.shadowRoot.querySelector("#editbutton");
+      if (button) {
+        button.focus({ preventScroll: true });
+      }
     }
   }
   /**

@@ -600,6 +600,52 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       this.__lastPageRequest === this._pageRequestKey(itemId)
     );
   }
+  /**
+   * Draw what was just saved without waiting for the server: leaving the
+   * editor showed the old text for as long as the save took
+   * (haxtheweb/issues#3559 S58). The answer draws the page again from what
+   * was stored; a save that failed puts back what was there.
+   * @param {CustomEvent} e detail: itemId, and html (the editor's page) or
+   *   failed: true
+   */
+  _pageSaving(e) {
+    const { itemId, html, failed } = e.detail || {};
+    const item = toJS(store.activeItem);
+    if (
+      !item ||
+      String(item.id) !== String(itemId) ||
+      this.__pageContentOwner !== item.id
+    ) {
+      this.__beforeSave = null;
+      return;
+    }
+    if (failed) {
+      const before = this.__beforeSave;
+      this.__beforeSave = null;
+      if (before && before.itemId === item.id && !store.editMode) {
+        this._updateActiveItemContent(before.html, item);
+      }
+      return;
+    }
+    // the page's own body: its page-break is drawn from the outline, and
+    // anything after another page-break becomes a page of its own
+    const inert = globalThis.document.implementation.createHTMLDocument("");
+    const holder = inert.createElement("div");
+    // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- holder belongs to an inert document; content is sanitized before the live insert in _activeItemContentChanged
+    holder.innerHTML = html;
+    const breaks = holder.querySelectorAll("page-break");
+    if (breaks.length > 1) {
+      while (breaks[1].nextSibling) {
+        breaks[1].nextSibling.remove();
+      }
+      breaks[1].remove();
+    }
+    if (breaks[0]) {
+      breaks[0].remove();
+    }
+    this.__beforeSave = { itemId: item.id, html: this.__pageContent };
+    this._updateActiveItemContent(holder.innerHTML, item);
+  }
   _updateActiveItemContent(data, activeItem = null) {
     if (data) {
       // security: parse page HTML in an inert document (no browsing context)
@@ -1573,6 +1619,12 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       globalThis.addEventListener(
         "haxcms-trigger-update-node",
         this._triggerUpdatedNode.bind(this),
+        { signal: this.windowControllers.signal },
+      );
+    globalThis.addEventListener &&
+      globalThis.addEventListener(
+        "haxcms-page-saving",
+        this._pageSaving.bind(this),
         { signal: this.windowControllers.signal },
       );
     // in-case we miss the initial state as opposed to a change event.

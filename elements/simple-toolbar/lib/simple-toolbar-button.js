@@ -617,6 +617,19 @@ const SimpleToolbarButtonBehaviors = function (SuperClass) {
           >`;
     }
     /**
+     * The button's aria-label. With a shortcut chip beside the label the
+     * button is named by the label on screen instead: a separate name would
+     * not hold the chip's keys, which reads as a mismatch between what is
+     * shown and what is announced (WCAG 2.5.3, haxtheweb/issues#3559 S67).
+     *
+     * @readonly
+     */
+    get accessibleLabel() {
+      return this.shortcutLabel && this.labelVisible
+        ? nothing
+        : this.currentLabel || undefined;
+    }
+    /**
      * template for button, based on whether or not the button toggles
      *
      * @readonly
@@ -625,7 +638,7 @@ const SimpleToolbarButtonBehaviors = function (SuperClass) {
       return this.radio
         ? html` <button
               id="button"
-              aria-label="${this.currentLabel || undefined}"
+              aria-label="${this.accessibleLabel}"
               aria-checked="${this.isToggled ? "true" : "false"}"
               aria-describedby="${
                 !!this.describedby && this.describedby !== ""
@@ -649,7 +662,7 @@ const SimpleToolbarButtonBehaviors = function (SuperClass) {
         : this.toggles
           ? html` <button
                 id="button"
-                aria-label="${this.currentLabel || undefined}"
+                aria-label="${this.accessibleLabel}"
                 aria-pressed="${this.isToggled ? "true" : "false"}"
                 aria-describedby="${
                   !!this.describedby && this.describedby !== ""
@@ -671,7 +684,7 @@ const SimpleToolbarButtonBehaviors = function (SuperClass) {
               ${this.tooltipTemplate}`
           : html` <button
                 id="button"
-                aria-label="${this.currentLabel || undefined}"
+                aria-label="${this.accessibleLabel}"
                 aria-describedby="${
                   !!this.describedby && this.describedby !== ""
                     ? this.describedby

@@ -133,12 +133,13 @@ export async function downloadSite(site, options = {}) {
 }
 
 /**
- * What the site card and site details run when someone confirms Download:
- * close the confirm, say the zip is being made, follow the job, and say how
- * it went.
+ * What the site card and site details run for Download: say the zip is being
+ * made, follow the job, and say so if it fails. When it works the browser
+ * shows the download itself, so nothing more is said
+ * (haxtheweb/issues#3559 S23).
  * @param {object} site the site record (metadata.site.name, id)
  * @param {object} t the element's strings (downloadPreparing,
- *   siteOperationSuccessful, siteOperationFailed)
+ *   siteOperationFailed)
  * @param {string} verb the translated "download"
  */
 export async function confirmSiteDownload(site, t, verb) {
@@ -156,14 +157,9 @@ export async function confirmSiteDownload(site, t, verb) {
     .replace("{siteName}", () => name)
     .replace("{operation}", () => verb);
   if (outcome.ok) {
-    store.toast(
-      t.siteOperationSuccessful
-        .replace("{siteName}", () => name)
-        .replace("{operation}", () => verb),
-      3000,
-      { hat: "random" },
-    );
-  } else if (outcome.job && outcome.job.error) {
+    return outcome;
+  }
+  if (outcome.job && outcome.job.error) {
     store.toast(outcome.job.error, 5000, { hat: "random" });
   } else {
     store.toast(haxcmsApiMessage(outcome.response, fallback), 5000, {

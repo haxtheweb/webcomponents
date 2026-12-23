@@ -50,6 +50,7 @@ import { HAX_TRAVELER_ERA_EVENT } from "@haxtheweb/hax-network-bar/lib/hax-trave
 import "@haxtheweb/hax-network-bar/lib/hax-workbench-mark.js";
 import { trimSlashes } from "@haxtheweb/utils/lib/safe-html.js";
 import { settleOnce } from "@haxtheweb/utils/lib/events.js";
+import { keepFocus } from "@haxtheweb/utils/lib/focus-keeper.js";
 import { siteAdminDockedModalStyles } from "@haxtheweb/haxcms-elements/lib/core/admin/site-admin-sections.js";
 import {
   handleDockedMerlinRow,
@@ -368,6 +369,15 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
 
   connectedCallback() {
     super.connectedCallback();
+    // archiving or restoring a site redraws its card: focus goes to what
+    // is left near it (haxtheweb/issues#3559 S16)
+    if (!this.__releaseFocus) {
+      this.__releaseFocus = keepFocus(() =>
+        this.shadowRoot
+          ? this.shadowRoot.querySelector("app-hax-top-bar, app-hax-search-bar")
+          : null,
+      );
+    }
     // first visit for this person: the getting started tour, once
     this.__gettingStartedDispose = autorun(() => {
       const ready = toJS(store.appReady);
@@ -546,6 +556,10 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   disconnectedCallback() {
+    if (this.__releaseFocus) {
+      this.__releaseFocus();
+      this.__releaseFocus = null;
+    }
     if (this.__navigationIntentDispose) {
       this.__navigationIntentDispose();
       this.__navigationIntentDispose = null;
@@ -1167,9 +1181,14 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         "(prefers-color-scheme: dark)",
       ).matches;
     }
+    let announced;
     autorun(() => {
       const _mobx_val_0 = toJS(store.darkMode);
       const _mobx_val_1 = toJS(store.darkMode);
+      // only a change is worth a message, not the mode the page opens in
+      // (haxtheweb/issues#3559 S70)
+      const changed = announced !== undefined && announced !== _mobx_val_1;
+      announced = _mobx_val_1;
       Promise.resolve().then(() => {
         // following the device is not a saved choice: only a mode that
         // differs from the device, or a choice already saved, is written,
@@ -1185,14 +1204,18 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
           if (_mobx_val_1) {
             globalThis.document.body.classList.add("dark-mode");
             globalThis.document.body.classList.remove("light-mode");
-            store.toast(this.t.scaredOfTheDark, 2000, { fire: true });
+            if (changed) {
+              store.toast(this.t.scaredOfTheDark, 2000, { fire: true });
+            }
             this.dark = true;
             SuperDaemonInstance.dark = true;
             SuperDaemonInstance.toastInstance.darkMode = true;
           } else {
             globalThis.document.body.classList.remove("dark-mode");
             globalThis.document.body.classList.add("light-mode");
-            store.toast(this.t.sunnyDayItIs, 2000, { hat: "random" });
+            if (changed) {
+              store.toast(this.t.sunnyDayItIs, 2000, { hat: "random" });
+            }
             this.dark = false;
             SuperDaemonInstance.dark = false;
             SuperDaemonInstance.toastInstance.darkMode = false;
@@ -3363,6 +3386,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         @click="${this.closeMenu}"
         ?inert="${this.adminDocked}"
       >
+        <h1 class="visually-hidden">${this.t.myWorkbench}</h1>
         <confetti-container id="confetti">
           <section class="content">
             ${

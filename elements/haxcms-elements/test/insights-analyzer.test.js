@@ -1111,5 +1111,12 @@ describe("insights-analyzer: region records", () => {
     expect(results.metadata.sharedTitles).to.deep.equal([]);
     const thin = results.content.thin.map((t) => t.title);
     expect(thin).to.not.include("Footer region: Call us");
+    // checked with the pages, never counted as one
+    expect(results.totals.pages).to.equal(2);
+    expect(results.content.kpis.pages).to.equal(2);
+    expect(results.metadata.pages.map((p) => p.pageId)).to.deep.equal([
+      "home",
+      "about",
+    ]);
   });
 });

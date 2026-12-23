@@ -210,9 +210,22 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.siteOperation("copySite", this.t.copy, "icons:content-copy");
   }
 
-  downloadSite() {
+  /**
+   * Download starts right away, as an archived site's does: it changes
+   * nothing, so there is nothing to confirm (haxtheweb/issues#3559 S23)
+   */
+  async downloadSite() {
     this.closeOptionsMenu();
-    this.siteOperation("downloadSite", this.t.download, "file-download");
+    const site = this.getSiteRecord();
+    if (!site) {
+      console.error("Site not found for ID:", this.siteId);
+      return;
+    }
+    await confirmSiteDownload(
+      site,
+      this.t,
+      this._operationVerb("downloadSite"),
+    );
   }
 
   archiveSite() {

@@ -74,6 +74,9 @@
 // - ID differs from the one this browser last saw: the build files this
 //   browser has loaded from this CDN are fetched again past the cache, then
 //   the page reloads once (only early in the page's life, never twice).
+// - A file that could not be fetched (a dropped connection, a busy server) is
+//   tried again, then kept as pending for the next page loads (five at most:
+//   a file that never answers is not worth asking for forever).
 // - A tab left open finds a new ID when it is shown again: the files are
 //   refreshed in the background so the next page load is clean; the open
 //   page is not reloaded, so nothing being edited is lost.
@@ -102,6 +105,8 @@
       seen = JSON.parse(store.getItem(key) || "null");
     } catch (e) {}
     var urls = seen && Array.isArray(seen.u) ? seen.u : [];
+    var pending = seen && Array.isArray(seen.p) ? seen.p : [];
+    var tries = (seen && seen.n) || 0;
     var busy = false;
     var healed = false;
     // build files this page has requested from this CDN
@@ -129,16 +134,52 @@
     var save = function () {
       urls = unique(urls.concat(loaded())).slice(-2000);
       try {
-        store.setItem(key, JSON.stringify({ i: id, u: urls }));
+        var record = { i: id, u: urls };
+        if (pending.length) {
+          record.p = pending;
+          record.n = tries;
+        }
+        store.setItem(key, JSON.stringify(record));
       } catch (e) {}
     };
-    // fetch past the cache, which replaces the cached copy
+    // fetch past the cache, which replaces the cached copy; answers with the
+    // files that could not be fetched. A few at a time: hundreds at once is
+    // what makes some of them fail. A file the new deploy no longer has (404)
+    // is done with
+    var fetchAll = function (list) {
+      var queue = list.slice();
+      var failed = [];
+      var next = function () {
+        var u = queue.shift();
+        if (!u) {
+          return Promise.resolve();
+        }
+        return g
+          .fetch(u, { cache: "reload" })
+          .then(function (r) {
+            if (!r.ok && r.status !== 404 && r.status !== 410) {
+              throw r;
+            }
+            // the cached copy is replaced once the whole file has arrived
+            return r.ok ? r.blob() : null;
+          })
+          .catch(function () {
+            failed.push(u);
+          })
+          .then(next);
+      };
+      var lanes = [];
+      for (var n = 0; n < 24; n++) {
+        lanes.push(next());
+      }
+      return Promise.all(lanes).then(function () {
+        return failed;
+      });
+    };
     var refresh = function (list) {
-      return Promise.all(
-        unique(list).map(function (u) {
-          return g.fetch(u, { cache: "reload" }).catch(function () {});
-        }),
-      );
+      return fetchAll(unique(list)).then(function (failed) {
+        return failed.length ? fetchAll(failed) : failed;
+      });
     };
     var early = function () {
       try {
@@ -160,8 +201,9 @@
     };
     var renew = function (list, reload, reason) {
       busy = true;
-      return refresh(list).then(function () {
+      return refresh(list).then(function (failed) {
         busy = false;
+        pending = failed;
         save();
         if (reload && early() && reloadOnce(reason)) {
           g.location.reload();
@@ -171,6 +213,14 @@
     if (id && store) {
       if (seen && seen.i && seen.i !== id) {
         renew(urls.concat(loaded()), true, id);
+      } else if (pending.length) {
+        tries++;
+        renew(pending, true, "pending" + id).then(function () {
+          if (tries >= 5) {
+            pending = [];
+            save();
+          }
+        });
       } else {
         save();
       }

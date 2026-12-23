@@ -74,6 +74,11 @@ export const REVISION_LABEL_KEYS = Object.freeze({
   createSite: "opSiteCreated",
   restoreItemRevision: "opRestore",
   restoreTrashItem: "opRestore",
+  // a file renamed, edited or removed in Files rewrites the pages using it
+  createFile: "opFile",
+  updateFileByUuid: "opFile",
+  deleteFileByUuid: "opFile",
+  replaceFileContent: "opFile",
   direct: "opDirect",
   system: "opSystem",
   upgradeManagedFiles: "opSystem",
@@ -823,6 +828,33 @@ export function collapseUnchanged(runs, context) {
     }
   });
   return out;
+}
+
+/**
+ * Details that outline rows between two versions of the content already
+ * account for. A rename saved from Structure only changes site.json, so the
+ * page's own file first carries the new title at the next content edit; the
+ * rename has its own row and is not that edit's doing.
+ * @param {Object[]} revisions described revisions, newest first
+ * @param {number} index the content revision
+ * @param {number} parentIndex the version it is compared with, or -1
+ * @returns {string[]} field names
+ */
+export function fieldsChangedBetween(revisions, index, parentIndex) {
+  const list = revisions || [];
+  const own = list[index] || {};
+  const mine = (own.changes || []).map((c) => c.field);
+  const fields = [];
+  const end = parentIndex >= 0 ? parentIndex : list.length;
+  for (let i = index + 1; i < end; i++) {
+    const row = list[i] || {};
+    (row.changes || []).forEach((c) => {
+      if (mine.indexOf(c.field) === -1 && fields.indexOf(c.field) === -1) {
+        fields.push(c.field);
+      }
+    });
+  }
+  return fields;
 }
 
 /** page fields a revision can carry (the .json variant, #2827) */

@@ -4167,6 +4167,13 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           /* the mascot's own goggle colors (hax:future-traveler): band and lit lens */
           --haxcms-goggles-band: #1d5e3c;
           --haxcms-goggles-lens: #2fd3e0;
+          /* words in the lens color, lightened so the darkest lens (the press
+             era's red) still reads on the goggles' dark panels */
+          --haxcms-goggles-lens-text: color-mix(
+            in srgb,
+            var(--haxcms-goggles-lens) 75%,
+            white
+          );
           /* the pod's buttons; the era being worked in tints all four (haxcms-goggles-eras.js) */
           --haxcms-goggles-button: var(--ddd-theme-default-coalyGray, #262626);
           --haxcms-goggles-button-ink: var(--ddd-theme-default-white, #fff);
@@ -4658,7 +4665,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           font-weight: var(--ddd-font-weight-bold, 700);
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: var(--haxcms-goggles-lens);
+          color: var(--haxcms-goggles-lens-text);
         }
         .muted,
         .hint,
@@ -4680,7 +4687,7 @@ ${this._issueText().body}${r ? "\n\n" + JSON.stringify(r.bundle, null, 2) : ""}<
           font-size: var(--hax-ui-admin-font-size-xs, 12px);
         }
         a {
-          color: var(--haxcms-goggles-lens);
+          color: var(--haxcms-goggles-lens-text);
           display: inline-block;
           min-height: var(--ddd-spacing-6, 24px);
           line-height: var(--ddd-spacing-6, 24px);

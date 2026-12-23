@@ -1604,6 +1604,15 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     };
     this._announce = this._notice.text;
     this._closeReview(true);
+    // the switch or button this was saved from can be a long way down the
+    // list: bring the result into view and put focus on it
+    // (haxtheweb/issues#3559 S16, S24)
+    await this.updateComplete;
+    const notice = this.shadowRoot && this.shadowRoot.querySelector("#notice");
+    if (notice) {
+      notice.scrollIntoView({ block: "center" });
+      notice.focus({ preventScroll: true });
+    }
   }
 
   /* ----------------------------------------------------------------
@@ -2367,6 +2376,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         this._notice
           ? html`<p
               class="hax-ui-message notice"
+              id="notice"
+              tabindex="-1"
               data-tone="${this._notice.tone === "danger" ? "danger" : "info"}"
             >
               ${this._notice.text}

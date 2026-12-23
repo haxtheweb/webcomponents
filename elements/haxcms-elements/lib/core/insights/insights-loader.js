@@ -539,7 +539,9 @@ export async function loadInsights(opts = {}) {
     opts.publicChecks === false
       ? Promise.resolve({})
       : Promise.all([
-          getPublicText(publicFetch, `${urls.origin}/robots.txt`, publicInit),
+          // read as a crawler reads it: one never signs in, so there is no
+          // second try with the editor's sign-in
+          getText(publicFetch, `${urls.origin}/robots.txt`, publicInit),
           getPublicText(publicFetch, `${urls.siteBase}llms.txt`, publicInit),
           firstVisible
             ? getPublicText(

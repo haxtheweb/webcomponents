@@ -835,7 +835,7 @@
   "resume-theme": {
     "element": "resume-theme",
     "path": "@haxtheweb/resume-theme/resume-theme.js",
-    "name": "resume-theme",
+    "name": "Resume",
     "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-resume-theme-thumb.jpg",
     "description": "A one-page résumé or CV with your name and photo in a dark sidebar and your experience beside it.",
     "category": ["Website", "Resume", "Portfolio"],

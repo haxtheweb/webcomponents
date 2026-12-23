@@ -1249,7 +1249,10 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     }
     const choice = await chooser.present(imageTarget, files, {
       imagesDropped: this.t.imagesDropped,
-      whatShouldHappen: this.t.whatShouldHappenWithImage,
+      whatShouldHappen:
+        files.length > 1
+          ? this.t.whatShouldHappenWithImages
+          : this.t.whatShouldHappenWithImage,
       replaceImage: this.t.replaceImage,
       replaceImageDesc: this.t.replaceImageDesc,
       addBelow: this.t.addBelow,
@@ -1391,7 +1394,12 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       this._createImageGallery(imageTarget, sources);
     } else {
       this._removeDropPlaceHolder();
-      this.toast(this.t.imageDropCancelled, 4000);
+      this.toast(
+        sources.length > 1
+          ? this.t.imagesDropCancelled
+          : this.t.imageDropCancelled,
+        4000,
+      );
     }
   }
   /**
@@ -4168,6 +4176,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
         "Image replaced. Check that its alternative text still fits.",
       imagesDropped: "{count} images dropped",
       whatShouldHappenWithImage: "What should happen with this image?",
+      whatShouldHappenWithImages: "What should happen with these images?",
       replaceImage: "Replace image",
       replaceImageDesc: "Keeps caption, citation and style",
       addBelow: "Add below",
@@ -4182,6 +4191,8 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       cancel: "Cancel",
       imageDropCancelled:
         "The image was uploaded to your site files but not placed on the page.",
+      imagesDropCancelled:
+        "The images were uploaded to your site files but not placed on the page.",
       whatShouldFileBecome: "What should this file become?",
       showIt: "Show it",
       bringContentsIn: "Bring the contents in",
@@ -5690,7 +5701,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       contentEditable: true,
       gizmo: {
         title: "Basic link",
-        description: "Basic link element.",
+        description: "Words that open a page, a website or a file.",
         icon: "icons:link",
         color: "blue-grey",
         tags: ["Text", "link", "a", "url", "html", "href", "address", "http"],

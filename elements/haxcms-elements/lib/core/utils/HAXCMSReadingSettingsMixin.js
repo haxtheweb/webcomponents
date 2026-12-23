@@ -2336,6 +2336,16 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
             outline-offset: var(--ddd-spacing-0);
           }
           .reading-range {
+            /* the panel's colors, not the field colors HAX dark mode sets on
+               the page (haxtheweb/issues#3559 S39) */
+            --simple-fields-color: inherit;
+            --simple-fields-background-color: light-dark(
+              var(--ddd-theme-default-white),
+              var(--ddd-theme-default-coalyGray)
+            );
+            --simple-fields-font-family: inherit;
+            color: inherit;
+            background-color: transparent;
             width: 100%;
             margin: var(--ddd-spacing-0);
             accent-color: light-dark(

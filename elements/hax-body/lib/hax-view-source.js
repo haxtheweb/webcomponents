@@ -178,7 +178,9 @@ class HaxViewSource extends I18NMixin(LitElement) {
         }
         hax-toolbar::part(buttons) {
           display: flex;
-          flex-wrap: nowrap;
+          /* a narrow panel gives the last buttons a second row instead of
+             cutting them off (haxtheweb/issues#3559 S44) */
+          flex-wrap: wrap;
           justify-content: flex-start;
           align-items: center;
           gap: var(--hax-ui-gap, 4px);

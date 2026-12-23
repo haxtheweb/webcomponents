@@ -592,6 +592,16 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
     // Derive categories from items in willUpdate so it batches into the
     // current update cycle. Setting categories in updated() scheduled a
     // redundant second update (Lit change-in-update warning).
+    // the block a preview belongs to may not be in the list any more once it
+    // is filtered, and its number now names another block
+    // (haxtheweb/issues#3559 S73)
+    if (
+      this.activePreview !== null &&
+      (changedProperties.has("value") || changedProperties.has("filtered"))
+    ) {
+      // the preview is drawn by one popover for the whole page: close it too
+      this.closePopover();
+    }
     if (changedProperties.has("items") && this.items && this.items.length > 0) {
       this.categories = [...this.updateCategories(this.items)];
     }

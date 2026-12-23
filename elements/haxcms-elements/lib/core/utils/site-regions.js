@@ -238,9 +238,10 @@ export async function fetchRegionContent(record, base = "") {
  * The names of the regions on the page in view: every site-region, through
  * shadow roots.
  * @param {Element} [skip] an element whose shadow root is not looked in
+ * @param {Function} [keep] which site-region elements count (default all)
  * @returns {Set<string>}
  */
-export function drawnRegions(skip) {
+export function drawnRegions(skip, keep = () => true) {
   const names = new Set();
   const walk = (root, depth) => {
     if (!root || depth > 12) {
@@ -249,7 +250,7 @@ export function drawnRegions(skip) {
     root.querySelectorAll("*").forEach((el) => {
       if (el.tagName === "SITE-REGION") {
         const name = el.name || el.getAttribute("name");
-        if (name) {
+        if (name && keep(el)) {
           names.add(name);
         }
       }
@@ -260,6 +261,25 @@ export function drawnRegions(skip) {
   };
   walk(globalThis.document, 0);
   return names;
+}
+
+/**
+ * The regions that hold something on this page or, by their records,
+ * anywhere on the site. Asked before a theme change, so what the new theme
+ * leaves out can be said (haxtheweb/issues#3559 S36).
+ * @returns {Promise<Set<string>>}
+ */
+export async function filledRegions() {
+  const drawn = drawnRegions();
+  const filled = drawnRegions(null, (el) => !el.empty);
+  const records = await fetchRegionRecords();
+  records.forEach((record) => {
+    const name = metadataOf(record).region;
+    if (name && drawn.has(name)) {
+      filled.add(name);
+    }
+  });
+  return filled;
 }
 
 // the standard region names, as people read them (haxtheweb/issues#3408)

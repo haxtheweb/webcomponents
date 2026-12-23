@@ -237,7 +237,8 @@ describe("Merlin's upload program opt-ins", () => {
       [
         "create",
         "child",
-        "Chapter.docx",
+        // the file's name, without its extension (#3559 S59)
+        "Chapter",
         "<p>converted</p>",
         null,
         { keepOpen: false },
@@ -274,7 +275,7 @@ describe("Merlin's upload program opt-ins", () => {
     );
     expect(record[0].slice(1)).to.deep.equal([
       "child",
-      "Chapter.docx",
+      "Chapter",
       "<p>converted</p>",
       "p1",
       { keepOpen: true },

@@ -25,6 +25,11 @@ export class HAXCMSDarkmodeToggle extends I18NMixin(DarkmodeToggle) {
     autorun(() => {
       const _mobx_val_0 = toJS(store.darkMode);
       Promise.resolve().then(() => {
+        // what the page already looks like is not news: nothing is said
+        // about it (haxtheweb/issues#3559 S70)
+        if (this.__announced === undefined) {
+          this.__announced = _mobx_val_0;
+        }
         this.checked = _mobx_val_0;
       });
     });
@@ -46,6 +51,10 @@ export class HAXCMSDarkmodeToggle extends I18NMixin(DarkmodeToggle) {
       if (propName === "checked" && oldValue !== undefined) {
         requestAnimationFrame(() => {
           store.darkMode = this[propName];
+          if (this.__announced === this[propName]) {
+            return;
+          }
+          this.__announced = this[propName];
           store.playSound("click");
           if (this[propName]) {
             store.toast(this.t.darkModeToast, 2000, { fire: true });

@@ -37,6 +37,11 @@ import {
   PAGE_DRAFT_RESUME_MAX,
   comparablePageHTML,
 } from "./utils/HAXCMSPageDrafts.js";
+import {
+  drawnRegions,
+  filledRegions,
+  REGION_LABELS,
+} from "./utils/site-regions.js";
 import { findTagAttrValue } from "@haxtheweb/utils/lib/safe-html.js";
 import {
   inPlaceField,
@@ -215,7 +220,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         "Unable to complete operation ({status})",
       normalizedPageSlugs: "Normalized {count} page slugs",
       createdTitle: "Page created: {title}",
+      createdPages: "{count} pages created",
+      pageMovedUp: "Page moved up",
+      pageMovedDown: "Page moved down",
+      pageMovedIn: "Page moved in a level",
+      pageMovedOut: "Page moved out a level",
+      pageMoved: "Page moved",
       processing: "Processing",
+      regionsNotShown:
+        "{theme} doesn't show these regions: {regions}. What is in them is kept, and shows again in a theme that has them.",
+      seeRegions: "See regions",
     };
     this.registerLocalization({
       context: this,
@@ -715,8 +729,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           globalThis.history.pushState({}, null, node.slug);
           globalThis.dispatchEvent(new PopStateEvent("popstate"));
         }
+        // an import answers with the last of the pages it made
+        const count = Number(e.detail.count) || 1;
         store.toast(
-          this.t.createdTitle.replace("{title}", () => node.title),
+          count > 1
+            ? this.t.createdPages.replace("{count}", () => String(count))
+            : this.t.createdTitle.replace("{title}", () => node.title),
           4000,
           {
             hat: "random",
@@ -1058,6 +1076,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         return value("hideInMenu")
           ? this.t.pageHiddenInMenu
           : this.t.pageShownInMenu;
+      case "moveUp":
+        return this.t.pageMovedUp;
+      case "moveDown":
+        return this.t.pageMovedDown;
+      case "indent":
+        return this.t.pageMovedIn;
+      case "outdent":
+        return this.t.pageMovedOut;
+      case "setParent":
+        return this.t.pageMoved;
       default:
         return this.t.pageDetailsSaved;
     }
@@ -2191,6 +2219,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
               detail: {
                 value: response,
                 keepOpen: keepOpen,
+                count: Array.isArray(reqBody.items)
+                  ? reqBody.items.filter((i) => i && !i.delete).length
+                  : 1,
               },
             });
             this._handleCreateResponse({
@@ -3567,6 +3598,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     });
     const schema = await HAXStore.htmlToHaxElements(body);
     const itemId = String(this.activeItem.id);
+    // the editor has closed: show what was written, not the page as it was
+    const drawn = !store.editMode && !(e.detail && e.detail.keepEditMode);
+    if (drawn) {
+      this._pageSaving({ itemId, html: body });
+    }
     // if the save never lands, the edits are still in this browser
     await this._keepPageDraft();
     this.setProcessingVisual();
@@ -3603,6 +3639,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         );
       },
     });
+    if (!saved && drawn) {
+      this._pageSaving({ itemId, failed: true });
+    }
     // the connection-lost message has its own way back (Reconnect)
     if (!saved && haxcmsSiteApiRegistryLastError() === "") {
       const failed = this.__lastRequestError;
@@ -3617,6 +3656,12 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         this.lastErrorChanged({ detail: { value: failed, target: null } });
       }
     }
+  }
+  /** tell the page on screen about a save (haxcms-site-builder) */
+  _pageSaving(detail) {
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-page-saving", { detail: detail }),
+    );
   }
   /**
    * A page save that did not land: the editor has already closed and shows
@@ -4586,6 +4631,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       };
     }
     this.setProcessingVisual();
+    // what the regions hold now, before the theme can change
+    const themeBefore = store.themeElement;
+    const filledBefore = filledRegions().catch(() => new Set());
     this._requestAdminSave({
       requestId: "appearancesettingsajax",
       operationName: "@site/updateSiteAppearance",
@@ -4597,8 +4645,68 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
             response,
           },
         });
+        filledBefore.then((filled) =>
+          this._noteHiddenRegions(filled, themeBefore),
+        );
       },
     });
+  }
+
+  /**
+   * A new theme may have no place for a region that holds something: say so
+   * once it is on screen, instead of leaving the content (or a plugin's
+   * button) to be missed later (haxtheweb/issues#3559 S36). Nothing is lost;
+   * it shows again in a theme that has the region.
+   * @param {Set<string>} filled region names that held something before
+   * @param {Element} themeBefore the theme element before the save
+   */
+  async _noteHiddenRegions(filled, themeBefore) {
+    if (!filled || filled.size === 0) {
+      return;
+    }
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    // the theme swaps once site.json has been read again
+    for (let i = 0; i < 40 && store.themeElement === themeBefore; i++) {
+      await wait(250);
+    }
+    const theme = store.themeElement;
+    if (!theme || theme === themeBefore) {
+      return;
+    }
+    await globalThis.customElements.whenDefined(theme.localName);
+    await theme.updateComplete;
+    await wait(500);
+    if (store.themeElement !== theme) {
+      return;
+    }
+    const drawn = drawnRegions();
+    const hidden = [...filled].filter((name) => !drawn.has(name));
+    if (hidden.length === 0) {
+      return;
+    }
+    const manifest = toJS(store.manifest);
+    const themeName =
+      manifest && manifest.metadata && manifest.metadata.theme
+        ? manifest.metadata.theme.name || theme.localName
+        : theme.localName;
+    const open = globalThis.document.createElement("button");
+    open.type = "button";
+    open.textContent = this.t.seeRegions;
+    open.addEventListener("click", () => {
+      const ui = store.cmsSiteEditor.haxCmsSiteEditorUIElement;
+      if (ui && typeof ui._openRegionsAdmin === "function") {
+        ui._openRegionsAdmin({});
+      }
+    });
+    store.toast(
+      this.t.regionsNotShown
+        .replace("{theme}", () => themeName)
+        .replace("{regions}", () =>
+          hidden.map((name) => REGION_LABELS[name] || name).join(", "),
+        ),
+      12000,
+      { hat: "construction", tone: "warning", slot: open },
+    );
   }
 
   savePlatformSettings(e) {

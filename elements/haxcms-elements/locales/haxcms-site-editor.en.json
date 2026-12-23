@@ -91,5 +91,13 @@
   "discardKeptEditsMessage": "The edits this browser kept for {title} will be removed. The saved page stays as it is.",
   "keptEditsDiscarded": "Discarded the unsaved edits to {title}",
   "pageNotSaved": "This page was not saved: the server could not save it. Your edits are kept in this browser.",
-  "pageNotSavedReason": "This page was not saved: {reason} Your edits are kept in this browser."
+  "pageNotSavedReason": "This page was not saved: {reason} Your edits are kept in this browser.",
+  "createdPages": "{count} pages created",
+  "pageMovedUp": "Page moved up",
+  "pageMovedDown": "Page moved down",
+  "pageMovedIn": "Page moved in a level",
+  "pageMovedOut": "Page moved out a level",
+  "pageMoved": "Page moved",
+  "regionsNotShown": "{theme} doesn't show these regions: {regions}. What is in them is kept, and shows again in a theme that has them.",
+  "seeRegions": "See regions"
 }

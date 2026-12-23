@@ -15,6 +15,7 @@ import {
   diffPageSource,
   collapseUnchanged,
   diffItemMetadata,
+  fieldsChangedBetween,
   normalizeStructureChanges,
   structureLabelKeys,
   previousContentIndex,
@@ -415,5 +416,29 @@ describe("revision-model description and tags rows (haxtheweb/issues#3542 B6)", 
       "opDescriptionChanged",
       "opTagsChanged",
     ]);
+  });
+});
+
+describe("revision-model labels and details (haxtheweb/issues#3559 S25)", () => {
+  it("names a change made in Files", () => {
+    const row = describeRevision({
+      message: "[H:updateFileByUuid:ab12] File renamed: a.png to b.png",
+    });
+    expect(row.labelKey).to.equal("opFile");
+  });
+
+  it("does not give a content edit the rename saved before it", () => {
+    // newest first: a content edit, a rename from Structure, the first save
+    const rows = [
+      { kind: "content", changes: [{ field: "description" }] },
+      {
+        kind: "structure",
+        changes: [{ field: "title" }, { field: "description" }],
+      },
+      { kind: "content", changes: [] },
+    ];
+    // the edit's own description change stays its own
+    expect(fieldsChangedBetween(rows, 0, 2)).to.deep.equal(["title"]);
+    expect(fieldsChangedBetween(rows, 1, 2)).to.deep.equal([]);
   });
 });

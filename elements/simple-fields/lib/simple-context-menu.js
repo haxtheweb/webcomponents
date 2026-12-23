@@ -11,6 +11,8 @@ import {
 
 // how the last menu was asked for: a key (Shift+F10, the menu key, Enter
 // on a trigger) shows the focus ring from the start, a pointer does not
+// the button the last menu was opened from, whichever menu that was
+let lastAnchor = null;
 let lastInput = "pointer";
 if (globalThis.document && !globalThis.__simpleContextMenuInput) {
   globalThis.__simpleContextMenuInput = true;
@@ -563,6 +565,18 @@ class SimpleContextMenu extends DDD {
     this._hoverOpened = !!(options && options.hover);
     this._anchorElement = anchorElement;
     this.keyboard = lastInput === "key";
+    // a dialog gives focus back to whatever had it when it opened. Opened
+    // straight from another menu, that was the other menu's button, so
+    // Escape landed there (haxtheweb/issues#3559 S68)
+    if (
+      anchorElement &&
+      lastAnchor &&
+      lastAnchor !== anchorElement &&
+      lastAnchor.matches(":focus-within")
+    ) {
+      anchorElement.focus({ preventScroll: true });
+    }
+    lastAnchor = anchorElement;
     dialog.showModal();
     this.open = true;
 
