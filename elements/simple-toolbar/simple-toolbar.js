@@ -359,7 +359,6 @@ const SimpleToolbarBehaviors = function (SuperClass) {
       super.disconnectedCallback();
     }
     firstUpdated(changedProperties) {
-      this.setAttribute("aria-live", "polite");
       this.setAttribute("role", "toolbar");
       this.onfocus = (_e) => (this.__focused = true);
       this.onblur = (_e) => (this.__focused = false);

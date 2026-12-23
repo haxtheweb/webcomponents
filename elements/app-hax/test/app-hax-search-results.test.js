@@ -867,6 +867,40 @@ describe("AppHaxSearchResults search and focus (haxtheweb/issues#3542 C4, C14)",
     },
   ];
 
+  it("does not say there are no sites before the list has answered", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results waiting></app-hax-search-results>`,
+    );
+    el.displayItems = [];
+    await el.updateComplete;
+    // counted, not compared: a failed comparison prints the whole element
+    const empty = () => el.shadowRoot.querySelectorAll("#noResult").length;
+    expect(empty()).to.equal(0);
+    el.waiting = false;
+    await el.updateComplete;
+    expect(empty()).to.equal(1);
+  });
+
+  it("says how many sites a search leaves, and is not live as a whole", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results></app-hax-search-results>`,
+    );
+    expect(el.shadowRoot.querySelectorAll("#site-count").length).to.equal(1);
+    const count = el.shadowRoot.querySelector("#site-count");
+    expect(count.getAttribute("role")).to.equal("status");
+    el.displayItems = sites;
+    el.searchTerm = "";
+    await el.updateComplete;
+    // nothing to say until someone searches
+    expect(count.textContent.trim()).to.equal("");
+    el.searchTerm = "a";
+    await el.updateComplete;
+    expect(count.textContent.trim()).to.equal(`Sites shown: ${sites.length}`);
+    expect(
+      el.shadowRoot.querySelectorAll(".carousel-container[aria-live]").length,
+    ).to.equal(0);
+  });
+
   it("the empty message keeps a space and the term as typed, with no pager", async () => {
     const el = await fixture(
       html`<app-hax-search-results></app-hax-search-results>`,

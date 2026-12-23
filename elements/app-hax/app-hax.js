@@ -1020,6 +1020,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     });
     this.userMenuOpen = false;
     this.adminDocked = false;
+    this.signInOpen = false;
     this.hasHeaderPre = false;
     this.hasHeaderPost = false;
     this.isHAXiamDeployment = false;
@@ -1275,6 +1276,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         reflect: true,
         attribute: "admin-docked",
       },
+      /** The sign-in dialog is open: everything behind it is inert. */
+      signInOpen: { type: Boolean, attribute: false },
       basePath: { type: String, attribute: "base-path" },
       token: { type: String },
       /**
@@ -1402,6 +1405,8 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       }
       import("@haxtheweb/simple-modal/simple-modal.js").then(() => {
         setTimeout(() => {
+          // signed in while the dialog was loading: there is nothing to block
+          this.signInOpen = this.__loginModalOpen;
           this.dispatchEvent(
             new CustomEvent("simple-modal-show", {
               bubbles: true,
@@ -2101,6 +2106,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     autorun(() => {
       if (toJS(store.isLoggedIn) && this.__loginModalOpen) {
         this.__loginModalOpen = false;
+        this.signInOpen = false;
         globalThis.dispatchEvent(
           new CustomEvent("simple-modal-hide", {
             bubbles: true,
@@ -3240,7 +3246,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       <!-- plain div: app-hax-top-bar provides the banner landmark itself, a
            wrapping <header> would nest/duplicate banner landmarks (axe:
            landmark-banner-is-top-level, landmark-no-duplicate-banner) -->
-      <div class="bar-wrap">
+      <div class="bar-wrap" ?inert="${this.signInOpen}">
         <app-hax-top-bar>
           <div slot="left" class="left-group">
             <app-hax-user-menu
@@ -3384,7 +3390,7 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       <main
         tabindex="-1"
         @click="${this.closeMenu}"
-        ?inert="${this.adminDocked}"
+        ?inert="${this.adminDocked || this.signInOpen}"
       >
         <h1 class="visually-hidden">${this.t.myWorkbench}</h1>
         <confetti-container id="confetti">

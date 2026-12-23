@@ -681,7 +681,7 @@ const SimpleFieldsContainerBehaviors = function (SuperClass) {
           role="alert"
           part="error-msg"
         >
-          ${this.errorMessage}
+          ${this.errorMessage || ""}
         </div>
       `;
     }

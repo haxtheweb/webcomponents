@@ -921,15 +921,40 @@ describe("AppHaxUseCaseFilter pure logic", () => {
     beforeEach(() => {
       el = createFilter();
     });
-    it("sets error when no manifest data", () => {
+    it("is not an error while the sites list has not answered yet", () => {
+      for (const manifest of [{}, { items: null }]) {
+        store.manifest = manifest;
+        el.updateSiteResults();
+        expect(el.errorMessage).to.equal("");
+        expect(el.returningSites).to.deep.equal([]);
+      }
+    });
+    it("says no Kits and counts nothing only once Kits were asked for", async () => {
+      document.body.appendChild(el);
       store.manifest = {};
       el.updateSiteResults();
-      expect(el.errorMessage).to.include("No manifest data");
+      el.kitsAsked = false;
+      el.items = [];
+      el.filteredItems = [];
+      await el.updateComplete;
+      const text = () => el.shadowRoot.querySelector(".startNew").textContent;
+      expect(text()).to.include(el.t.loadingTemplates);
+      expect(text()).to.not.include(el.t.noTemplatesAvailable);
+      expect(
+        el.shadowRoot.querySelector("#template-count").textContent.trim(),
+      ).to.equal("");
+      el.kitsAsked = true;
+      await el.updateComplete;
+      expect(text()).to.include(el.t.noTemplatesAvailable);
+      el.remove();
     });
-    it("sets error when manifest has no items", () => {
-      store.manifest = { items: null };
+    it("leaves the Kits' own loading state and error alone", () => {
+      store.manifest = { items: [] };
+      el.loading = true;
+      el.errorMessage = "Kits failed";
       el.updateSiteResults();
-      expect(el.errorMessage).to.include("No manifest data");
+      expect(el.loading).to.be.true;
+      expect(el.errorMessage).to.equal("Kits failed");
     });
     it("processes site items from manifest", () => {
       store.manifest = {
@@ -1032,11 +1057,6 @@ describe("AppHaxUseCaseFilter pure logic", () => {
       el.updateSiteResults();
       expect(el.filteredSites).to.deep.equal([]);
       expect(el.errorMessage).to.equal("");
-    });
-    it("sets loading false after processing", () => {
-      store.manifest = { items: [] };
-      el.updateSiteResults();
-      expect(el.loading).to.be.false;
     });
     it("handles error gracefully", () => {
       store.manifest = null;

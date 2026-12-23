@@ -536,7 +536,7 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         #tray-detail {
           --hax-tray-detail-title-font-size: var(--hax-ui-font-size);
         }
-        #tray-detail h4.tray-detail-titlebar {
+        #tray-detail .tray-detail-titlebar {
           box-sizing: border-box;
           height: var(--hax-ui-titlebar-height, 48px);
           padding: 0 var(--hax-ui-gap-md) 0 var(--hax-ui-gap-lg);
@@ -549,6 +549,8 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
         }
         .tray-detail-titlebar .tray-detail-titlebar-label {
           display: block;
+          margin: 0;
+          font: inherit;
           flex: 1 1 auto;
           min-width: 0;
           overflow: hidden;
@@ -1708,22 +1710,23 @@ class HaxTray extends I18NMixin(winEventsElement(SimpleColors)) {
       id="tray-detail"
       role="region"
       aria-label="${title ? `${lockPrefix}${title}` : this.t.blocks}"
-      aria-live="polite"
       aria-disabled="${this.collapsed ? "true" : "false"}"
       tabindex="-1"
       selected-detail="${this.trayDetail}"
     >
-      <h4 class="tray-detail-titlebar">
+      <!-- the heading is the title alone: buttons inside it would be read as
+           part of its name -->
+      <div class="tray-detail-titlebar">
         <simple-icon-lite
           class="tray-detail-titlebar-icon"
           icon="${this.trayIcon}"
         ></simple-icon-lite>
-        <div class="tray-detail-titlebar-label">
+        <h4 class="tray-detail-titlebar-label">
           ${title ? `${lockPrefix}${title}` : ""}
-        </div>
+        </h4>
         ${this.trayDetail === "view-source" ? this.sourceFormatSwitch : ""}
         <div class="tray-detail-titlebar-actions">${this.menuButtons}</div>
-      </h4>
+      </div>
       ${this.viewSourceTemplate} ${this.contentMapTemplate}
       ${this.contentEditTemplate} ${this.contentAddTemplate}
     </div>`;

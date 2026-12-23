@@ -47,7 +47,7 @@
             "always": true
           },
           "accessible": {
-            "desc": "Built for everyone, by everyone. Everything HAX makes meets accessibility standards by default, so authors don't need to be experts to publish work everyone can use. Blocks are tested for contrast, keyboard use and screen readers before they ship, and meaning never depends on color alone. HAX also reaches a global audience, with an interface in over 100 languages. And since you don't need to know what the web is to use it, anyone can contribute.",
+            "desc": "Built for everyone, by everyone. Everything HAX makes meets accessibility standards by default, so authors don't need to be experts to publish work everyone can use. Blocks are checked for contrast, keyboard use and the names and roles screen readers rely on before they ship, and meaning never depends on color alone. HAX also reaches a global audience, with an interface in over 100 languages. And since you don't need to know what the web is to use it, anyone can contribute.",
             "source": {
               "label": "PRAW ecosystem/build/data/pillars.json",
               "url": "https://github.com/haxtheweb/praw/blob/main/ecosystem/build/data/pillars.json"

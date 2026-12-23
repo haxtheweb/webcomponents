@@ -24,10 +24,11 @@ describe("simple-toolbar rendering", () => {
     expect(slot).to.exist;
   });
 
-  it('sets role="toolbar" and aria-live="polite" after first update', async () => {
+  it('sets role="toolbar" and is not a live region', async () => {
     const el = await fixture(html`<simple-toolbar></simple-toolbar>`);
     expect(el.getAttribute("role")).to.equal("toolbar");
-    expect(el.getAttribute("aria-live")).to.equal("polite");
+    // a live toolbar reads out its buttons whenever they change
+    expect(el.hasAttribute("aria-live")).to.equal(false);
   });
 
   it("defaults to collapsed=true", async () => {

@@ -152,6 +152,8 @@
   "typeForQuickActions": "Type '/' for quick actions",
   "addBlockHere": "Add a block here (/)",
   "leaveEditingHint": "Editing. Tab indents text. To leave the editing area, press Escape, then Tab.",
+  "blockAdded": "{block} added",
+  "blocksAdded": "Blocks added: {count}",
   "uploadSuccessful": "Upload successful!",
   "cantHandleLinkType": "Sorry, HAX doesn't know how to handle that type of link yet.",
   "pickHowToPresent": "Pick how to present this {type}",

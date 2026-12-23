@@ -1415,8 +1415,11 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       makeAGallery: "Make a gallery",
       leaveEditingHint:
         "Editing. Tab indents text. To leave the editing area, press Escape, then Tab.",
+      blockAdded: "{block} added",
+      blocksAdded: "Blocks added: {count}",
     };
     this.__editingHint = "";
+    this.__insertAnnouncement = "";
     // double key press counter
     this.timesClickedArrowDown = 0;
     this.timesClickedArrowUp = 0;
@@ -1780,6 +1783,7 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
            mixin consumers self-announce without a nested undo-manager element -->
       <div class="sr-only" aria-live="polite">${this.__undoAnnouncement}</div>
       <div class="sr-only" aria-live="polite">${this.__editingHint}</div>
+      <div class="sr-only" aria-live="polite">${this.__insertAnnouncement}</div>
       <!-- block motion: drop line, landing wash, remove hatch -->
       <div id="motion" aria-hidden="true"></div>
       <!-- gutter +: add a block where the pointer rests, the same as /.
@@ -1834,6 +1838,12 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
        * leave the editing area, since Tab indents while editing
        */
       __editingHint: {
+        type: String,
+      },
+      /**
+       * text for a polite live region: says which block the person just added
+       */
+      __insertAnnouncement: {
         type: String,
       },
       haxMover: {
@@ -4925,6 +4935,28 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       }
     }
     return haxElements;
+  }
+  /**
+   * Tell screen reader users what they just added (WCAG 4.1.3). Only for what
+   * a person inserts: haxInsert also runs while typing, pasting and importing,
+   * where this would be noise.
+   * @param {string[]} tags of the blocks added
+   */
+  announceInsert(tags) {
+    if (!tags.length) {
+      return;
+    }
+    let message = this.t.blocksAdded.replace("{count}", () => tags.length);
+    if (tags.length === 1) {
+      const { gizmo } = HAXStore.haxSchemaFromTag(tags[0]);
+      message = this.t.blockAdded.replace("{block}", () =>
+        gizmo && gizmo.title ? gizmo.title : tags[0],
+      );
+    }
+    // adding the same block twice must change the text, or the second one
+    // is not announced
+    this.__insertAnnouncement =
+      message === this.__insertAnnouncement ? `${message}\u00A0` : message;
   }
   /**
    * Insert new tag + content into the local DOM as a node.

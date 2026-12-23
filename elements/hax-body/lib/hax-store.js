@@ -6234,6 +6234,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       } else {
         this.activeHaxBody.haxInsert(details.tag, details.content, properties);
       }
+      this.activeHaxBody.announceInsert([details.tag]);
     }
   }
   /**
@@ -6319,6 +6320,9 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           properties,
         );
       }
+      this.activeHaxBody.announceInsert(
+        Object.values(e.detail).map(({ tag }) => tag),
+      );
     }
   }
 
