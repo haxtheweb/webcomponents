@@ -7,6 +7,16 @@
       "path": "dynamic-import-registry.js",
       "declarations": [
         {
+          "kind": "function",
+          "name": "claimLoaderGlobals",
+          "parameters": [
+            {
+              "name": "target",
+              "default": "globalThis"
+            }
+          ]
+        },
+        {
           "kind": "class",
           "description": "`dynamic-import-registry`\n`maintain manage the registration and usage of dynamic imports`",
           "name": "DynamicImportRegistry",
@@ -125,6 +135,14 @@
           "name": "DynamicImportRegistry",
           "declaration": {
             "name": "DynamicImportRegistry",
+            "module": "dynamic-import-registry.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "claimLoaderGlobals",
+          "declaration": {
+            "name": "claimLoaderGlobals",
             "module": "dynamic-import-registry.js"
           }
         }

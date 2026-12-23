@@ -2,9 +2,68 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-// Source of the build cache check at the top of build.js (the magic script).
-// `node scripts/build-magic-script.mjs` minifies this file into build.js; edit
-// it here, never in build.js.
+// Source of the top of build.js (the magic script): the loader global claim,
+// then the build cache check. `node scripts/build-magic-script.mjs` minifies
+// this file into build.js; edit it here, never in build.js.
+//
+// Invariant: a loader global is never an element of the page. A browser
+// answers globalThis.<name> with the element that has that id or name
+// whenever the page has no property called <name>, so page content could
+// otherwise stand in for the address the loader imports elements from. Each
+// name below becomes the page's own property here (keeping a value the page
+// set, dropping an element, a collection of elements or a frame's window), so
+// content added to the page later cannot answer for it either. The same list
+// and rule are in @haxtheweb/dynamic-import-registry (claimLoaderGlobals) for
+// pages that load modules without this script, and haxcms-nodejs /
+// haxcms-php keep these names out of stored ids (clobberGlobals).
+(function (g) {
+  try {
+    var names = [
+      "WCGlobalBasePath",
+      "WCGlobalCDNPath",
+      "WCGlobalCDNTimeout",
+      "WCGlobalRegistryFileName",
+      "WCAutoload",
+      "WCAutoloadBasePath",
+      "WCAutoloadEagerness",
+      "WCAutoloadOptions",
+      "WCAutoloadPluginRegistryProcessed",
+      "WCAutoloadRegistry",
+      "WCAutoloadRegistryFile",
+      "WCAutoloadRegistryFileProcessed",
+      "WCAutoloadRegistryRegistered",
+      "DynamicImportRegistry",
+      "MicroFrontendRegistryConfig",
+      "__appCDN",
+      "__appCDNBlockFallback",
+      "__appCDNDefineGuard",
+      "__appCustomEnv",
+    ];
+    var fromPage = function (value) {
+      if (
+        value === null ||
+        (typeof value !== "object" && typeof value !== "function")
+      ) {
+        return false;
+      }
+      try {
+        return (
+          typeof value.nodeType === "number" ||
+          typeof value.namedItem === "function" ||
+          value.window === value
+        );
+      } catch (e) {
+        // a frame from another site refuses to be read
+        return true;
+      }
+    };
+    for (var i = 0; i < names.length; i++) {
+      var value = g[names[i]];
+      g[names[i]] = fromPage(value) ? undefined : value;
+    }
+  } catch (e) {}
+})(globalThis);
+// The build cache check.
 //
 // Invariant: a browser never keeps running a mix of built files from two
 // deploys. Built modules (build/...) are cached for a long time and their

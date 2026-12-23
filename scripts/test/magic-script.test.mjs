@@ -283,3 +283,134 @@ test("the demo copy of build-haxcms.js matches: custom build, no theme.css", () 
   assert.equal(p.links().length, 1);
   assert.ok(!demo.includes("theme.css"));
 });
+
+// A browser answers globalThis.<name> with the element that has that id or
+// name when the page has no property of that name. These stand in for what a
+// page would hand the loaders: an element, a collection of them, a frame's
+// window, and a frame from another site that refuses to be read.
+const pageElement = () => ({ nodeType: 1, toString: () => "https://elsewhere.example/" });
+const pageCollection = () => ({ length: 2, namedItem() {}, item() {} });
+const pageFrame = () => {
+  const frame = {};
+  frame.window = frame;
+  return frame;
+};
+const foreignFrame = () =>
+  new Proxy(
+    {},
+    {
+      get() {
+        throw new Error("SecurityError");
+      },
+    },
+  );
+const LOADER_GLOBALS = [
+  "WCGlobalBasePath",
+  "WCGlobalCDNPath",
+  "WCGlobalCDNTimeout",
+  "WCGlobalRegistryFileName",
+  "WCAutoload",
+  "WCAutoloadBasePath",
+  "WCAutoloadEagerness",
+  "WCAutoloadOptions",
+  "WCAutoloadPluginRegistryProcessed",
+  "WCAutoloadRegistry",
+  "WCAutoloadRegistryFileProcessed",
+  "WCAutoloadRegistryRegistered",
+  "DynamicImportRegistry",
+  "MicroFrontendRegistryConfig",
+  "__appCDNBlockFallback",
+  "__appCDNDefineGuard",
+  "__appCustomEnv",
+];
+
+test("build.js never takes a loader global from an element of the page", () => {
+  for (const make of [pageElement, pageCollection, pageFrame, foreignFrame]) {
+    const p = page({
+      WCGlobalCDNPath: make(),
+      WCGlobalRegistryFileName: make(),
+      WCGlobalBasePath: make(),
+      WCAutoloadBasePath: make(),
+      __appCDN: make(),
+      __appCDNBlockFallback: make(),
+    });
+    p.run(BUILD);
+    assert.equal(p.scripts()[0].src, "./" + ENTRY);
+    assert.equal(p.sandbox.WCAutoloadRegistryFile, "./wc-registry.json");
+    assert.equal(p.sandbox.WCGlobalBasePath, undefined);
+    assert.equal(p.sandbox.WCAutoloadBasePath, undefined);
+    assert.equal(p.sandbox.WCGlobalCDNPath, undefined);
+    assert.equal(p.sandbox.__appCDNBlockFallback, undefined);
+  }
+});
+
+test("build.js makes every loader global the page's own property", () => {
+  // an own property is what stops content added later from answering for it
+  const p = page();
+  p.run(BUILD);
+  for (const name of LOADER_GLOBALS) {
+    assert.ok(Object.hasOwn(p.sandbox, name), name);
+    assert.equal(p.sandbox[name], undefined, name);
+  }
+});
+
+test("build.js keeps the loader globals a page set itself", () => {
+  const registry = { "x-a": "x/a.js" };
+  const options = { childList: true, subtree: false };
+  const p = page({
+    __appCDN: HAX_CLOUD,
+    WCGlobalBasePath: "/base/",
+    WCAutoloadBasePath: "/autoload/",
+    WCGlobalCDNTimeout: 5000,
+    WCAutoloadRegistry: registry,
+    WCAutoloadOptions: options,
+    WCAutoloadEagerness: "load",
+    __appCDNBlockFallback: true,
+    __appCustomEnv: true,
+  });
+  p.run(BUILD);
+  assert.equal(p.sandbox.__appCDN, HAX_CLOUD);
+  assert.equal(p.sandbox.WCGlobalBasePath, "/base/");
+  assert.equal(p.sandbox.WCAutoloadBasePath, "/autoload/");
+  assert.equal(p.sandbox.WCGlobalCDNTimeout, 5000);
+  assert.equal(p.sandbox.WCAutoloadRegistry, registry);
+  assert.equal(p.sandbox.WCAutoloadOptions, options);
+  assert.equal(p.sandbox.WCAutoloadEagerness, "load");
+  assert.equal(p.sandbox.__appCDNBlockFallback, true);
+  assert.equal(p.sandbox.__appCustomEnv, true);
+  assert.equal(p.timers[0].ms, 5000);
+});
+
+test("build-haxcms.js never takes a loader global from an element of the page", () => {
+  for (const file of ["build-haxcms.js", "elements/haxcms-elements/demo/build-haxcms.js"]) {
+    const code = fs.readFileSync(path.join(root, file), "utf8");
+    for (const make of [pageElement, pageCollection, pageFrame, foreignFrame]) {
+      const p = page({
+        __appCDN: make(),
+        __appCustomEnv: make(),
+        __appCDNBlockFallback: make(),
+      });
+      p.run(code);
+      // the custom build still loads, and styles come from the page's folder
+      assert.deepEqual(
+        p.scripts().map((s) => s.src),
+        ["./custom/build/custom.es6.js"],
+        file,
+      );
+      assert.equal(
+        p.links()[0].href,
+        "./build/es6/node_modules/@haxtheweb/haxcms-elements/lib/base.css",
+        file,
+      );
+      assert.equal(p.sandbox.__appCustomEnv, undefined, file);
+    }
+  }
+});
+
+test("build-haxcms.js claims the same loader globals as build.js", () => {
+  const p = page();
+  p.run(BUILD_HAXCMS);
+  for (const name of LOADER_GLOBALS) {
+    assert.ok(Object.hasOwn(p.sandbox, name), name);
+  }
+});

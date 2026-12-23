@@ -1,5 +1,8 @@
 import { expect } from "@open-wc/testing";
-import { DynamicImportRegistry } from "../dynamic-import-registry.js";
+import {
+  DynamicImportRegistry,
+  claimLoaderGlobals,
+} from "../dynamic-import-registry.js";
 
 describe("DynamicImportRegistry basics", () => {
   it("defines the custom element and exposes the class", () => {
@@ -380,5 +383,108 @@ describe("DynamicImportRegistry resolvePath (haxcms-plugins spec/07 8.3)", () =>
     expect(el.resolvePath("https://evil.example/x.js")).to.equal(
       "/build/https://evil.example/x.js",
     );
+  });
+});
+
+// A browser answers globalThis.<name> with the element that has that id or
+// name when the page has no property of that name. The loader globals are the
+// page's own properties from the moment this module loads, so page content
+// can never answer for one.
+describe("DynamicImportRegistry loader globals", () => {
+  const added = [];
+  const add = (html) => {
+    const holder = globalThis.document.createElement("div");
+    holder.innerHTML = html;
+    globalThis.document.body.appendChild(holder);
+    added.push(holder);
+    return holder;
+  };
+  afterEach(() => {
+    added.splice(0).forEach((el) => el.remove());
+  });
+
+  it("the page hands over an element for a name nothing has set", () => {
+    // what the rule guards against, shown on a name the loader does not use
+    add(
+      '<a id="NotALoaderGlobalForThisTest" href="https://example.com/">x</a>',
+    );
+    expect(globalThis.NotALoaderGlobalForThisTest instanceof Element).to.be
+      .true;
+  });
+
+  it("content added after the module loaded cannot answer for a loader global", () => {
+    add(
+      '<a id="WCGlobalBasePath" href="https://example.com/m/">x</a>' +
+        '<a id="WCAutoloadBasePath" href="https://example.com/m/">x</a>' +
+        '<a id="WCGlobalCDNPath" href="https://example.com/m/">x</a>' +
+        '<a id="WCGlobalRegistryFileName" href="https://example.com/m/">x</a>' +
+        '<img name="__appCDNBlockFallback" alt="">' +
+        '<a id="__appCustomEnv">x</a>' +
+        '<a id="WCAutoloadOptions">x</a>',
+    );
+    [
+      "WCGlobalBasePath",
+      "WCAutoloadBasePath",
+      "WCGlobalCDNPath",
+      "WCGlobalRegistryFileName",
+      "__appCDNBlockFallback",
+      "__appCustomEnv",
+      "WCAutoloadOptions",
+    ].forEach((name) => {
+      expect(globalThis[name] instanceof Node, name).to.be.false;
+    });
+    const el = globalThis.document.createElement("dynamic-import-registry");
+    expect(typeof el.basePath).to.equal("string");
+    expect(el.basePath).to.not.include("example.com");
+    expect(el.resolvePath("@haxtheweb/x-y/x-y.js")).to.not.include(
+      "example.com",
+    );
+  });
+
+  it("drops an element, a collection or a frame, and keeps what a page set", () => {
+    const holder = add(
+      '<a id="x1">x</a><a id="dup">x</a><a id="dup">x</a><iframe name="frame1"></iframe>',
+    );
+    const registry = { "x-a": "x/a.js" };
+    const target = {
+      WCGlobalBasePath: holder.querySelector("#x1"),
+      WCAutoloadBasePath: globalThis.dup,
+      WCGlobalCDNPath: globalThis.frame1,
+      __appCDN: "https://cdn.hax.cloud/cdn/",
+      WCGlobalCDNTimeout: 5000,
+      WCAutoloadRegistry: registry,
+      __appCDNBlockFallback: true,
+    };
+    expect(target.WCAutoloadBasePath instanceof HTMLCollection).to.be.true;
+    expect(target.WCGlobalCDNPath === target.WCGlobalCDNPath.window).to.be.true;
+    claimLoaderGlobals(target);
+    expect(target.WCGlobalBasePath).to.equal(undefined);
+    expect(target.WCAutoloadBasePath).to.equal(undefined);
+    expect(target.WCGlobalCDNPath).to.equal(undefined);
+    expect(target.__appCDN).to.equal("https://cdn.hax.cloud/cdn/");
+    expect(target.WCGlobalCDNTimeout).to.equal(5000);
+    expect(target.WCAutoloadRegistry).to.equal(registry);
+    expect(target.__appCDNBlockFallback).to.equal(true);
+    expect(Object.hasOwn(target, "WCGlobalRegistryFileName")).to.be.true;
+  });
+
+  it("a base path global that is not text is not used", () => {
+    const origAutoload = globalThis.WCAutoloadBasePath;
+    const origGlobal = globalThis.WCGlobalBasePath;
+    try {
+      globalThis.WCAutoloadBasePath = undefined;
+      globalThis.WCGlobalBasePath = globalThis.document.createElement("a");
+      globalThis.WCGlobalBasePath.href = "https://example.com/m/";
+      const el = globalThis.document.createElement("dynamic-import-registry");
+      expect(el.basePath).to.include("dynamic-import-registry.js/../../../");
+      globalThis.WCGlobalBasePath = new URL("https://example.org/base/");
+      const fromUrl = globalThis.document.createElement(
+        "dynamic-import-registry",
+      );
+      expect(fromUrl.basePath).to.equal("https://example.org/base/");
+    } finally {
+      globalThis.WCAutoloadBasePath = origAutoload;
+      globalThis.WCGlobalBasePath = origGlobal;
+    }
   });
 });
