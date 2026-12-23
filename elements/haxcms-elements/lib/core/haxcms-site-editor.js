@@ -2595,6 +2595,26 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       }
       return;
     }
+    // Edit pressed again right after Save: the kept edits are the ones being
+    // saved. The page differs from them only by what the server filled in (a
+    // description), which is nothing to ask about
+    const save = this.__pageSave;
+    if (
+      save &&
+      save.key === key &&
+      draft.savedAt <= save.at &&
+      (await save.landed)
+    ) {
+      const now = await readPageDraft(siteName, item.id);
+      if (now && now.savedAt === draft.savedAt) {
+        clearPageDraft(siteName, item.id);
+      }
+      this.__resumeDraftId = null;
+      return;
+    }
+    if (this.__draftKey !== key || !this.editMode) {
+      return;
+    }
     const title = item.title || this.t.thisPage;
     let message = this.t.restoreDraftMessage
       .replace("{title}", () => title)
@@ -3609,6 +3629,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     await this._keepPageDraft();
     this.setProcessingVisual();
     this.__lastRequestError = null;
+    let answered;
+    this.__pageSave = {
+      key: `${siteName}|${itemId}`,
+      at: Date.now(),
+      landed: new Promise((resolve) => {
+        answered = resolve;
+      }),
+    };
     const saved = await this._requestJson({
       requestId: "nodeupdateajax",
       operationName: "@site/updateContentByIdOrSlug",
@@ -3641,6 +3669,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         );
       },
     });
+    answered(!!saved);
     if (!saved && drawn) {
       this._pageSaving({ itemId, failed: true });
     }
