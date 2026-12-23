@@ -376,11 +376,8 @@ describe("hax-store helpers round 4 (gizmo matching + insertion logic)", () => {
       HAXStore.activePlaceHolderOperationType = "upload-only";
       expect(HAXStore.insertLogicFromValues({}, null)).to.equal(false);
       expect(toasts[0]).to.equal("Upload successful!");
-      // suspected source bug: the upload-only early return (hax-store.js
-      // line ~301-304) exits before the activePlaceHolderOperationType reset
-      // at line ~310, so the operation type leaks into the next insert.
-      // Asserting current behavior; reported to the lead rather than fixed.
-      expect(HAXStore.activePlaceHolderOperationType).to.equal("upload-only");
+      // it was for that file only: the next insert is told by its own type
+      expect(HAXStore.activePlaceHolderOperationType).to.equal(null);
     });
 
     it("returns false for wildcard type when failOnAnything", () => {

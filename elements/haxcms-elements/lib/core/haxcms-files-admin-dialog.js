@@ -2779,11 +2779,41 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   /**
-   * Bulk-aware insert-into-page. Single file: unchanged behavior (one
-   * `insertLogicFromValues` call). Multiple images: caller has already
-   * chosen gallery vs. standalone via the hax-file-actions select
-   * (`insert:gallery` / `insert:standalone`); mixed/non-image multi
-   * selections loop `insertLogicFromValues` once per file.
+   * Insert one of several selected files as the block made for its type,
+   * without asking: insertLogicFromValues asks when a file lands while an
+   * image or player is active, and the file before this one often is.
+   */
+  _insertByType(row) {
+    const source = this._contentSource(row);
+    if (this._isImg(row)) {
+      HAXStore.activeHaxBody.haxInsert("media-image", "", { source, alt: "" });
+      return;
+    }
+    const values = { source, title: row.name };
+    const type = HAXStore.guessGizmoType({ source, type: row.mimetype });
+    const best =
+      type === "*"
+        ? null
+        : HAXStore._fileDropShowChoices(
+            HAXStore.guessGizmo(type, values, false, true),
+          )[0];
+    if (best) {
+      HAXStore.activeHaxBody.haxInsert(
+        best.tag,
+        best.content || "",
+        best.properties,
+      );
+    } else {
+      // nothing shows this type: it goes in as a link
+      HAXStore.insertLogicFromValues(values, HAXStore.activeHaxBody);
+    }
+  }
+
+  /**
+   * Bulk-aware insert-into-page. Images go in as one gallery or as separate
+   * images (`insert:gallery` / `insert:standalone`). Any other file goes in
+   * as the block for its type (video, audio, PDF), alone or in a mixed
+   * selection, whichever way the insert was started.
    */
   async _onBulkInsert(rows, mode) {
     const insertable = rows.filter((r) => r && r.publicUrl);
@@ -2817,17 +2847,11 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         HAXStore.activeHaxBody.haxInsert("image-gallery", innerHTML, {
           mode: "grid",
         });
-      } else if (mode === "standalone") {
-        // Multiple images as individual media-image elements. haxInsert is
-        // loop-safe (the store's own _haxStoreInsertMultiple loops it), so we
-        // mirror the gallery path instead of insertLogicFromValues, whose
-        // auto-gallery/selection logic is fragile in a tight loop.
-        insertable.forEach((row) => {
-          HAXStore.activeHaxBody.haxInsert("media-image", "", {
-            source: this._contentSource(row),
-            alt: "",
-          });
-        });
+      } else if (
+        insertable.length > 1 ||
+        (mode === "standalone" && this._isImg(insertable[0]))
+      ) {
+        insertable.forEach((row) => this._insertByType(row));
       } else {
         // Single file (any type) — gizmo guessing inserts non-image types
         // (PDF, video, audio) via their correct element.

@@ -110,10 +110,11 @@ const BASELINE = {
   ],
 };
 
-let calls, real, restoreDialogs;
+let calls, real, restoreDialogs, files;
 
 function stubBackend() {
   calls = [];
+  files = FILES;
   real = {
     has: MicroFrontendRegistry.has,
     call: MicroFrontendRegistry.call,
@@ -123,7 +124,7 @@ function stubBackend() {
     if (name !== "@site/listFiles") {
       calls.push([name, params]);
     }
-    return { status: 200, data: { files: FILES, total: FILES.length } };
+    return { status: 200, data: { files, total: files.length } };
   };
   restoreDialogs = answerAdminDialogs({
     confirm: (msg) => {
@@ -227,14 +228,38 @@ describe("haxcms-files-admin-dialog selection actions keep the old payloads", ()
   });
 });
 
+// what the real blocks declare in their haxProperties
+const handles = (type, exclusive, title) => [
+  { type, type_exclusive: exclusive, source: "source", title },
+];
+const GIZMOS = [
+  { tag: "media-image", handles: handles("image", true, "alt") },
+  { tag: "video-player", handles: handles("video", true, "caption") },
+  { tag: "audio-player", handles: handles("audio", true, "caption") },
+  { tag: "pdf-browser-viewer", handles: [{ type: "pdf", source: "file" }] },
+  { tag: "a", handles: [{ type: "link", source: "href", title: "title" }] },
+];
+const embedFile = (name, mimetype) => ({
+  path: `files/${name}`,
+  uuid: name,
+  name,
+  mimetype,
+});
+
 describe("haxcms-files-admin-dialog embed action", () => {
-  let realBody, inserts, hides;
+  let realBody, realGizmos, realTypes, realNode, inserts, hides;
   const onHide = () => {
     hides++;
   };
   beforeEach(() => {
     stubBackend();
     realBody = HAXStore.activeHaxBody;
+    realGizmos = HAXStore.gizmoList;
+    realTypes = HAXStore.validGizmoTypes;
+    realNode = HAXStore.activeNode;
+    HAXStore.gizmoList = GIZMOS;
+    HAXStore.validGizmoTypes = ["image", "video", "audio", "pdf", "link", "*"];
+    HAXStore.activeNode = null;
     inserts = [];
     hides = 0;
     // a page already in edit mode with its content loaded: the insert
@@ -244,11 +269,16 @@ describe("haxcms-files-admin-dialog embed action", () => {
       children: [{}],
       hasAttribute: (name) => name === "edit-mode",
       haxInsert: (tag, content, props) => inserts.push([tag, content, props]),
+      dispatchEvent: (e) =>
+        inserts.push([e.detail.tag, e.detail.content, e.detail.properties]),
     };
     globalThis.addEventListener("simple-modal-hide", onHide);
   });
   afterEach(() => {
     HAXStore.activeHaxBody = realBody;
+    HAXStore.gizmoList = realGizmos;
+    HAXStore.validGizmoTypes = realTypes;
+    HAXStore.activeNode = realNode;
     globalThis.removeEventListener("simple-modal-hide", onHide);
     restoreBackend();
   });
@@ -272,17 +302,79 @@ describe("haxcms-files-admin-dialog embed action", () => {
     ]);
   });
 
-  it("mixed selection inserts each file as insert:standalone did", async () => {
+  // every way to start it: the action bar and row menu, the select used
+  // outside the shell, and the embed button on a file's card
+  const starts = {
+    "the action bar": (el) => el.runAction("insert"),
+    "the bulk select": (el) =>
+      el._onFileAction({ detail: { action: "insert", value: "standalone" } }),
+    "the card button": async (el) => {
+      // files show as cards in a narrow section
+      el.compact = true;
+      await el.updateComplete;
+      el.shadowRoot.querySelector('[data-action="embed"]').click();
+    },
+  };
+  [
+    ["clip.webm", "video/webm", "video-player"],
+    ["clip.mp4", "video/mp4", "video-player"],
+    ["song.mp3", "audio/mpeg", "audio-player"],
+    ["paper.pdf", "application/pdf", "pdf-browser-viewer"],
+    ["photo.webp", "image/webp", "media-image"],
+  ].forEach(([name, mimetype, tag]) => {
+    Object.keys(starts).forEach((start) => {
+      it(`${name} from ${start} goes in as ${tag}`, async () => {
+        files = [embedFile(name, mimetype)];
+        const el = await filesSection();
+        el._toggleSelectAll(true);
+        await el.updateComplete;
+        await starts[start](el);
+        await waitUntil(() => inserts.length > 0, "inserted", {
+          timeout: 5000,
+        });
+        expect(inserts.length).to.equal(1);
+        expect(inserts[0][0]).to.equal(tag);
+        const { source, file } = inserts[0][2];
+        expect(source || file).to.equal(`files/${name}`);
+        // a file name is not alt text
+        if (tag === "media-image") {
+          expect(inserts[0][2].alt).to.equal("");
+        }
+      });
+    });
+  });
+
+  it("a mixed selection inserts each file as the block for its type", async () => {
+    // the iframe takes PDFs too; the viewer made for them wins, unasked
+    HAXStore.gizmoList = [
+      {
+        tag: "iframe-loader",
+        handles: [
+          { type: "link", source: "source" },
+          { type: "pdf", source: "source" },
+        ],
+      },
+      ...GIZMOS,
+    ];
+    files = [
+      embedFile("a.png", "image/png"),
+      embedFile("b.webm", "video/webm"),
+      embedFile("c.mp4", "video/mp4"),
+      embedFile("d.pdf", "application/pdf"),
+    ];
     const el = await filesSection();
-    el._toggleRowSelectedByKey("u1", true);
-    el._toggleRowSelectedByKey("u3", true);
+    el._toggleSelectAll(true);
     el.runAction("insert");
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    await waitUntil(() => inserts.length === 4, "inserted", { timeout: 5000 });
     expect(el.shadowRoot.querySelector(".choice")).to.not.exist;
     expect(hides).to.equal(1);
-    expect(inserts).to.deep.equal([
-      ["media-image", "", { source: "files/a.png", alt: "" }],
-      ["media-image", "", { source: "files/c.pdf", alt: "" }],
+    expect(
+      inserts.map(([tag, , props]) => [tag, props.source || props.file]),
+    ).to.deep.equal([
+      ["media-image", "files/a.png"],
+      ["video-player", "files/b.webm"],
+      ["video-player", "files/c.mp4"],
+      ["pdf-browser-viewer", "files/d.pdf"],
     ]);
   });
 });

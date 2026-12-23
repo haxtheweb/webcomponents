@@ -56,6 +56,36 @@ describe("hax-tray-upload failed upload toast", () => {
   });
 });
 
+describe("hax-tray-upload type of the next file", () => {
+  afterEach(() => {
+    HAXStore.activePlaceHolderOperationType = null;
+    HAXStore.activePlaceHolder = null;
+  });
+
+  it("a refused image upload does not make the next file an image", async () => {
+    HAXStore.activePlaceHolderOperationType = "image";
+    await failedToast({
+      file: { name: "photo.jpg" },
+      xhr: { status: 500, responseText: "" },
+    });
+    expect(HAXStore.activePlaceHolderOperationType).to.equal(null);
+  });
+
+  it("a page drop starts without an earlier upload's type", async () => {
+    const el = await fixture(html`<hax-tray-upload></hax-tray-upload>`);
+    let dropped = 0;
+    el.shadowRoot.querySelector("#fileupload").handleDrop = () => {
+      dropped += 1;
+    };
+    HAXStore.activePlaceHolderOperationType = "image";
+    el._placeHolderFileDrop({
+      detail: { placeHolderElement: null, dataTransfer: { files: [] } },
+    });
+    expect(dropped).to.equal(1);
+    expect(HAXStore.activePlaceHolderOperationType).to.equal(null);
+  });
+});
+
 describe("hax-tray-upload image batch order", () => {
   it("keeps the order the files were dropped in, however uploads finish", async () => {
     // haxtheweb/issues#3542 D4: green then blue made a gallery of blue, green
