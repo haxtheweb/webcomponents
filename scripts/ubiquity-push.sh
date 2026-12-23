@@ -386,6 +386,20 @@ node scripts/contract-copy.mjs ~/haxtheweb/haxcms-nodejs/src/lib/plugins/spec ||
 node scripts/contract-copy.mjs ~/haxtheweb/haxcms-php/system/backend/php/lib/plugins/spec || stop "the plugin spec was not copied into haxcms-php; nothing was committed or tagged" \
   "read the contract-copy error above, fix it, then rerun"
 
+## STEP 3.3 SANITIZE POLICY FOLLOWS THE BUILD
+# The backends keep ids and names in stored content from shadowing a global
+# the front end reads (clobberGlobals in the shared sanitize policy). That
+# list is generated from the build STEP 2 just copied into haxcms-nodejs, so
+# regenerate it here and give haxcms-php the same file; both backends' tests
+# fail a policy that trails the build. Most runs change nothing. STEP 5
+# commits it with the rest.
+enter ~/haxtheweb/haxcms-nodejs
+node scripts/generate-sanitize-policy.cjs || stop "the sanitize policy was not regenerated in haxcms-nodejs; nothing was committed or tagged" \
+  "run npm install in ~/haxtheweb/haxcms-nodejs (the generator needs its jsdom and dompurify), then rerun"
+npx --no-install prettier --write src/lib/haxcmsSanitizePolicy.json || stop "the sanitize policy was not formatted in haxcms-nodejs; nothing was committed or tagged" \
+  "run npm install in ~/haxtheweb/haxcms-nodejs (prettier is one of its dev dependencies), then rerun"
+cp ~/haxtheweb/haxcms-nodejs/src/lib/haxcmsSanitizePolicy.json ~/haxtheweb/haxcms-php/system/backend/php/lib/haxcms-sanitize-policy.json
+
 ## STEP 3.5 OUTLINE-DESIGNER -> SAVEOUTLINE CONTRACT FIXTURE
 # Both backends replay real outline-designer output through their saveOutline
 # in a contract test. Recapture that output from the designer in this monorepo
