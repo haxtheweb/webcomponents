@@ -180,6 +180,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       blockedHelp: "This deployment does not allow this plugin.",
       missing: "Needs {list}, which is not installed",
       missingShort: "Missing {list}",
+      cannotRunHere: "Can't be turned on here. {reason}.",
+      limitedHere: "Limited here. {reason}.",
+      fullOnServer: "It works fully on a hosted HAXcms server.",
       needsElsewhere: "Needs {list}, which can't be turned on here",
       dependedOn: "{list} depends on it. Turn that off first.",
       requires: "Requires",
@@ -1066,6 +1069,12 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     if (p.blocked) {
       return { reason: this.t.blockedHelp, tone: "stop" };
     }
+    if (!on && this._unfit(p).length) {
+      return {
+        reason: this._fitText(p, this.t.cannotRunHere, this._unfit(p)),
+        tone: "stop",
+      };
+    }
     if (!on) {
       const missing = this._missing(p.id);
       if (missing.length) {
@@ -1333,6 +1342,37 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
 
   /** whether the backend would turn it on from this screen (spec/03) */
   _canTurnOn(p) {
+    if (this._unfit(p).length) {
+      return false;
+    }
+    return this._scopeFits(p);
+  }
+
+  /**
+   * What the place this HAXcms runs in (a server, the desktop app, a browser
+   * tab) can't give the plugin that it can't do without (haxcms-plugins
+   * spec/14). An older backend doesn't say, so nothing is held back.
+   */
+  _unfit(p) {
+    return p && Array.isArray(p.unfit) ? p.unfit : [];
+  }
+
+  /** what won't work here while it runs; not said of one that can't run */
+  _limited(p) {
+    return Array.isArray(p.limited) && !this._unfit(p).length ? p.limited : [];
+  }
+
+  /** why it can't run, or is limited, here, and whether a server is different */
+  _fitText(p, sentence, list) {
+    const reason = list.map((l) => l.message || l.key).join(". ");
+    const text = sentence.replace("{reason}", () => reason);
+    return p.targets && p.targets.server === "full"
+      ? `${text} ${this.t.fullOnServer}`
+      : text;
+  }
+
+  /** whether this scope is one the plugin can be turned on in */
+  _scopeFits(p) {
     if (this.scope === "site") {
       return this._inScope(p, "site") && p.offered !== false;
     }
@@ -1346,12 +1386,12 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
    */
   _listed(p) {
     if (this.scope !== "site") {
-      return this._canTurnOn(p) || !!p.enabled;
+      return this._scopeFits(p) || !!p.enabled;
     }
     return (
       !p.blocked &&
       p.hidden !== true &&
-      (this._canTurnOn(p) || (!!p.enabled && !this._onEverywhere(p)))
+      (this._scopeFits(p) || (!!p.enabled && !this._onEverywhere(p)))
     );
   }
 
@@ -1756,6 +1796,17 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         >`,
       );
     }
+    if (this._limited(p).length) {
+      out.push(
+        html`<span class="warn"
+          ><simple-icon-lite
+            icon="${HaxUiAdminIcons.info}"
+            aria-hidden="true"
+          ></simple-icon-lite
+          >${this._fitText(p, this.t.limitedHere, this._limited(p))}</span
+        >`,
+      );
+    }
     const unmet = Array.isArray(p.unmet) ? p.unmet : [];
     unmet
       .filter((u) => !String(u.key || "").startsWith("dependency"))
@@ -1820,7 +1871,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     const deps = this._deps(p);
     const dependents = this._dependents(p.id);
     const suggests = this._suggests(p);
-    const limited = Array.isArray(p.limited) ? p.limited : [];
+    const limited = this._limited(p);
     const sites = Array.isArray(p.sites) ? p.sites : [];
     return html`
       <dl class="detail" id="detail-${p.id}">
@@ -1919,7 +1970,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
               role="switch"
               aria-checked="${on ? "true" : "false"}"
               aria-label="${switchLabel}"
-              aria-describedby="${lock || changed ? `why-${p.id}` : nothing}"
+              aria-describedby="${lock || changed || this._limited(p).length ? `why-${p.id}` : nothing}"
               aria-disabled="${lock || this._saving ? "true" : "false"}"
               title="${lock ? lock.reason : switchLabel}"
               @click="${() => this._toggle(p)}"

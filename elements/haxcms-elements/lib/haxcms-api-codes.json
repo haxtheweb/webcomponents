@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 1,
+  "version": 2,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -1149,6 +1149,11 @@
       "code": "PLUGIN_NOT_OFFERED",
       "en": "This plugin isn't offered to sites on this server.",
       "match": ["not offered to sites by this deployment"]
+    },
+    {
+      "code": "PLUGIN_CANNOT_RUN_HERE",
+      "en": "This plugin can't run on this HAXcms. {why}.",
+      "match": ["this plugin cannot run here: (?<why>.+)"]
     },
     {
       "code": "PLUGIN_RUNTIME_MISSING",
