@@ -4230,7 +4230,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   /**
    * What a HAXcms site import brings beyond its pages: its own theme's
    * code and settings form (siteFiles), its site config and lineage, its
-   * theme and its title. createSite checks each of them again.
+   * theme and its title, and the plugins it had on. createSite checks each
+   * of them again.
    * @param {Object} modal the site creation modal
    * @param {Object} data the import answer's data
    */
@@ -4246,6 +4247,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     }
     if (Array.isArray(data.lineage) && data.lineage.length > 0) {
       build.lineage = data.lineage;
+    }
+    // the plugins it had on: the dialog asks before any is turned on
+    if (Array.isArray(data.plugins) && data.plugins.length > 0) {
+      build.plugins = data.plugins;
     }
     const site = isObject(data.site) ? data.site : {};
     if (typeof site.theme === "string" && site.theme !== "") {

@@ -211,13 +211,56 @@ describe("Kit plugins: the create dialog", () => {
     el.closeModal();
   });
 
-  it("shows nothing for an import, which can't turn plugins on", async () => {
+  it("ignores a Kit's list on an import: only the site's own counts", async () => {
     const el = await open(api(ok), ["poll"], {
       skeletonData: {
         site: { plugins: ["poll"] },
         build: { structure: "import", items: [] },
       },
     });
+    expect(fields(el)).to.have.length(0);
+    el.closeModal();
+  });
+
+  it("offers what an imported site had on, says so, and sends what is kept", async () => {
+    const el = await open(api(ok), [], {
+      skeletonData: {
+        site: {},
+        build: {
+          structure: "import",
+          items: [],
+          plugins: ["comments", "store", "poll", "nowhere", "../x"],
+        },
+      },
+      skeletonMachineName: null,
+    });
+    const f = fields(el);
+    expect(f.map((x) => x.label)).to.deep.equal([
+      "Comments",
+      "Store",
+      "Poll",
+      "nowhere",
+    ]);
+    expect(f.map((x) => x.value)).to.deep.equal([true, true, true, false]);
+    const box = el.shadowRoot.querySelector(".kit-plugins");
+    expect(box.querySelector("legend").textContent.trim()).to.equal(
+      "Plugins this site had on",
+    );
+    expect(box.textContent).to.contain("settings don't come with the site");
+    await expect(el).shadowDom.to.be.accessible();
+    el._toggleKitPlugin("poll", false);
+    await el.createSite();
+    expect(store.skeletonPlugins).to.deep.equal(["comments", "store"]);
+    el.closeModal();
+  });
+
+  it("asks nothing for an import that names no plugins", async () => {
+    const a = api(ok);
+    const el = await open(a, [], {
+      skeletonData: { site: {}, build: { structure: "import", items: [] } },
+      skeletonMachineName: null,
+    });
+    expect(a.calls).to.deep.equal([]);
     expect(fields(el)).to.have.length(0);
     el.closeModal();
   });
@@ -344,6 +387,18 @@ describe("Kit plugins: the createSite request", () => {
     expect(api._formatSitePostData().build).to.not.have.property("plugins");
     store.skeletonPlugins = ["poll"];
     store.site.structure = "website";
+    expect(api._formatSitePostData().build).to.not.have.property("plugins");
+  });
+
+  it("sends an import's kept plugins, and nothing when none are kept", () => {
+    const api = new AppHaxBackendAPI();
+    store.site.structure = "import";
+    store.skeletonMachineName = null;
+    store.skeletonPlugins = ["comments"];
+    expect(api._formatSitePostData().build.plugins).to.deep.equal(["comments"]);
+    store.skeletonPlugins = [];
+    expect(api._formatSitePostData().build).to.not.have.property("plugins");
+    store.skeletonPlugins = null;
     expect(api._formatSitePostData().build).to.not.have.property("plugins");
   });
 });
