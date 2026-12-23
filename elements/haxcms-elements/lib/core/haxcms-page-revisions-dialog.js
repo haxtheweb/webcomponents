@@ -22,6 +22,7 @@ import {
   diffPageSource,
   collapseUnchanged,
   diffItemMetadata,
+  fieldsChangedBetween,
   previousContentIndex,
   currentContentIndex,
 } from "./revisions/revision-model.js";
@@ -121,6 +122,7 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
       opCreated: "Page created",
       opSiteCreated: "Site created",
       opRestore: "Restore",
+      opFile: "File change",
       opDirect: "Direct edit",
       opSystem: "System update",
       opExternal: "Outside HAX",
@@ -2068,10 +2070,19 @@ class HAXCMSPageRevisionsDialog extends I18NMixin(LitElement) {
         ${this.t.loadingVersion}
       </p>`;
     }
+    // details another row already accounts for are not this edit's
+    const elsewhere =
+      mode === "change"
+        ? fieldsChangedBetween(
+            this.revisions,
+            index,
+            previousContentIndex(this.revisions, index),
+          )
+        : [];
     const metaChanges = diffItemMetadata(
       cmp.before.itemMetadata,
       cmp.after.itemMetadata,
-    );
+    ).filter((c) => elsewhere.indexOf(c.field) === -1);
     let body;
     if (this.viewMode === "rendered") {
       // security (JS-XSS): revision HTML is stored editor content, so it

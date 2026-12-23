@@ -722,7 +722,7 @@
       },
       {
         "machineName": "resume-theme",
-        "name": "resume-theme",
+        "name": "Resume",
         "description": "A one-page résumé or CV with your name and photo in a dark sidebar and your experience beside it.",
         "enabled": true,
         "active": false,

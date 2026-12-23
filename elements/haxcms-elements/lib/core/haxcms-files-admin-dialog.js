@@ -515,6 +515,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           min-height: 1.2em;
         }
         .status.error {
+          padding-inline: var(--hax-ui-gap-lg);
           color: var(--hax-ui-danger);
         }
         /* compact: no blank line while there is nothing to say; the live

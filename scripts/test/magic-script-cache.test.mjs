@@ -50,6 +50,7 @@ function page({
   now = 500,
   session,
   fetchText,
+  failing = () => false,
 } = {}) {
   const fetches = [];
   const reloads = [];
@@ -91,9 +92,18 @@ function page({
     },
     fetch(url, options) {
       fetches.push([url, options && options.cache]);
+      const failure = failing(url, fetches.length);
+      if (failure === "network") {
+        return Promise.reject(new TypeError("Failed to fetch"));
+      }
+      if (failure) {
+        return Promise.resolve({ ok: false, status: failure });
+      }
       return Promise.resolve({
         ok: true,
+        status: 200,
         text: () => Promise.resolve(fetchText || ""),
+        blob: () => Promise.resolve({}),
       });
     },
     addEventListener: on(listeners.window),
@@ -350,4 +360,73 @@ test("stampBuildId only writes hex into an existing ID line", () => {
   assert.equal(loaderPart(stamped), loaderPart(BUILD));
   assert.throws(() => stampBuildId(BUILD, '"+alert(1)+"'));
   assert.throws(() => stampBuildId("var x=1", "abcd"));
+});
+
+test("a file that could not be refreshed stays pending until it is", async () => {
+  // one file fails every time, one only on the first try, one is gone
+  let flaky = 0;
+  const failing = (url) => {
+    if (url === MOD("down.js")) {
+      return "network";
+    }
+    if (url === MOD("busy.js")) {
+      flaky += 1;
+      return flaky === 1 ? 503 : false;
+    }
+    return url === MOD("gone.js") ? 404 : false;
+  };
+  const p = page({
+    id: "bbbb",
+    seen: {
+      i: "aaaa",
+      u: [MOD("down.js"), MOD("busy.js"), MOD("gone.js"), MOD("a.js")],
+    },
+    failing,
+  });
+  p.run();
+  await settle();
+  const count = (url) => p.fetches.filter(([u]) => u === url).length;
+  assert.equal(count(MOD("a.js")), 1);
+  assert.equal(count(MOD("busy.js")), 2, "tried again");
+  assert.equal(count(MOD("gone.js")), 1, "a removed file is done with");
+  assert.equal(count(MOD("down.js")), 2);
+  assert.deepEqual(p.stored().p, [MOD("down.js")]);
+  assert.equal(p.stored().i, "bbbb");
+
+  // the next page load of the same build fetches only what is pending
+  const again = page({ id: "bbbb", seen: p.stored() });
+  again.run();
+  await settle();
+  assert.deepEqual(again.fetches, [[MOD("down.js"), "reload"]]);
+  assert.equal(again.stored().p, undefined);
+  assert.equal(again.stored().u.length, 4, "the full list is kept");
+});
+
+test("a file that never answers is given up on after five page loads", async () => {
+  let seen = { i: "bbbb", u: [MOD("down.js")], p: [MOD("down.js")] };
+  for (let i = 0; i < 5; i++) {
+    const p = page({ id: "bbbb", seen, failing: () => "network" });
+    p.run();
+    await settle();
+    seen = p.stored();
+  }
+  assert.equal(seen.p, undefined);
+  const after = page({ id: "bbbb", seen });
+  after.run();
+  await settle();
+  assert.deepEqual(after.fetches, []);
+});
+
+test("a refresh never has more than 24 files on the way at once", async () => {
+  const p = page({
+    id: "bbbb",
+    seen: {
+      i: "aaaa",
+      u: Array.from({ length: 200 }, (_, i) => MOD(`f${i}.js`)),
+    },
+  });
+  p.run();
+  assert.equal(p.fetches.length, 24);
+  await settle();
+  assert.equal(p.fetches.length, 200);
 });

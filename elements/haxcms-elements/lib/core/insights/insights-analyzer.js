@@ -1299,13 +1299,20 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))[0] ||
     null;
   const regions = regionItemIds(site, options.regions);
+  // a region record is checked like a page but is not one: page counts and
+  // the per-page tables leave it out (haxtheweb/issues#3559 S49). A page the
+  // theme draws in a region is still a page
+  const records = options.regions || {};
+  const isPage = (f) => !Object.prototype.hasOwnProperty.call(records, f.id);
+  const sitePages = facts.filter(isPage);
+  const pageCount = sitePages.length;
 
   const groupOf = {};
   const groupOrder = [];
   facts.forEach((f) => {
     const g = groupKey(f.slug, spec);
     groupOf[f.id] = g;
-    if (groupOrder.indexOf(g) === -1) {
+    if (isPage(f) && groupOrder.indexOf(g) === -1) {
       groupOrder.push(g);
     }
   });
@@ -1346,9 +1353,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     words += f.words;
     paragraphs += f.paragraphs;
     videos += f.videos.length;
-    videoPages += f.videos.length ? 1 : 0;
+    videoPages += f.videos.length && isPage(f) ? 1 : 0;
     embeds += f.iframes.length;
-    embedPages += f.iframes.length ? 1 : 0;
+    embedPages += f.iframes.length && isPage(f) ? 1 : 0;
     imagesTotal += f.images.length;
   });
   const readMinutes = Math.ceil(words / wpm);
@@ -1357,7 +1364,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   facts.forEach((f) => {
     Object.keys(f.tags).forEach((t) => {
       tagTotals[t] = (tagTotals[t] || 0) + f.tags[t];
-      tagPages[t] = (tagPages[t] || 0) + 1;
+      tagPages[t] = (tagPages[t] || 0) + (isPage(f) ? 1 : 0);
     });
   });
 
@@ -2038,7 +2045,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     untitledIframes;
 
   // ----------------------------------------------------------- content
-  const pagesRows = facts.map((f) => ({
+  const pagesRows = sitePages.map((f) => ({
     pageId: f.id,
     title: pageLabel(f),
     slug: f.slug,
@@ -2059,9 +2066,12 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     f.words < spec.content.thinMaxWords;
   const thin = [];
   const thinFacts = [];
-  facts.forEach((f, i) => {
+  facts.forEach((f) => {
     if (isThin(f) && !regions[f.id]) {
-      pagesRows[i].thin = true;
+      const row = pagesRows.find((r) => r.pageId === f.id);
+      if (row) {
+        row.thin = true;
+      }
       thinFacts.push(f);
       thin.push({
         pageId: f.id,
@@ -2075,7 +2085,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   });
   const sectionNoHeadings = num(spec.content.sectionNoHeadingsParagraphs, 10);
   const sectionRows = groupOrder.map((g) => {
-    const rows = facts.filter((f) => groupOf[f.id] === g);
+    const rows = sitePages.filter((f) => groupOf[f.id] === g);
     const sum = (fn) => rows.reduce((n, f) => n + fn(f), 0);
     const p = sum((f) => f.paragraphs);
     const h = sum((f) => f.headings.length);
@@ -2145,7 +2155,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     }
   });
   const longestPage = longest[0] || null;
-  const noHeadingPages = facts.filter((f) => f.headings.length === 0).length;
+  const noHeadingPages = sitePages.filter(
+    (f) => f.headings.length === 0,
+  ).length;
 
   // ------------------------------------------------------------- media
   const vppBuckets = spec.media.videosPerPageBuckets;
@@ -2189,7 +2201,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   const isPractice = (f) => practiceRes.some((re) => re.test(f.title));
   const nativeTags = spec.instructional.nativeCheckTags;
   const worksheetTags = spec.instructional.worksheetTags;
-  const practice = facts.filter(isPractice).map((f) => {
+  const practice = sitePages.filter(isPractice).map((f) => {
     const native = countTags(f.tags, nativeTags);
     const worksheets = countTags(f.tags, worksheetTags);
     const state = native
@@ -2270,7 +2282,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     return countTags(f.tags, spec.instructional[col.source] || []);
   };
   const activityMap = groupOrder.map((g) => {
-    const rows = facts.filter((f) => groupOf[f.id] === g);
+    const rows = sitePages.filter((f) => groupOf[f.id] === g);
     return {
       name: g,
       pages: rows.length,
@@ -2366,11 +2378,11 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   ].filter((w) => w.count > 0);
 
   // --------------------------------------------------------- freshness
-  const updatedList = facts
+  const updatedList = sitePages
     .map((f) => f.updated)
     .filter((t) => t !== null)
     .sort((a, b) => a - b);
-  const createdList = facts
+  const createdList = sitePages
     .map((f) => f.created)
     .filter((t) => t !== null)
     .sort((a, b) => a - b);
@@ -2435,7 +2447,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       at: earliestCreated,
       count: earliestCount,
       title: "Earliest page created date",
-      detail: `${earliestCount} of ${plural(facts.length, "page", "pages")} ${earliestCount === 1 ? "carries" : "carry"} this created date.`,
+      detail: `${earliestCount} of ${plural(pageCount, "page", "pages")} ${earliestCount === 1 ? "carries" : "carry"} this created date.`,
       tone: "",
     });
   }
@@ -2581,7 +2593,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
   const termInText = termSpecific.filter((t) =>
     t.matches.some((m) => m.where === "text"),
   ).length;
-  const freshnessPages = facts.map((f) => {
+  const freshnessPages = sitePages.map((f) => {
     const hit = termHitsOf[f.id][0] || null;
     return {
       pageId: f.id,
@@ -2845,7 +2857,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       { gaID: gaId },
     );
   }
-  const metadataPages = facts.map((f) => ({
+  const metadataPages = sitePages.map((f) => ({
     pageId: f.id,
     title: f.title,
     slug: f.slug,
@@ -2879,7 +2891,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       }
     });
     Object.keys(seen).forEach((k) => {
-      htmlPages[k] = (htmlPages[k] || 0) + 1;
+      htmlPages[k] = (htmlPages[k] || 0) + (isPage(f) ? 1 : 0);
     });
   });
   const htmlRows = Object.keys(htmlCounts)
@@ -3052,7 +3064,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       "error",
       "metadata",
       1,
-      facts.length,
+      pageCount,
       "Lesson text needs JavaScript to read",
       robotsBlocks && robotsBlocks.length
         ? `robots.txt also blocks ${robotsBlocks.join(", ")}`
@@ -3065,7 +3077,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       "error",
       "accessibility",
       1,
-      facts.length,
+      pageCount,
       `Theme colour ${themeHex} fails contrast with white text`,
       `${themeContrast.ratio}:1, needs ${minRatio}:1`,
     );
@@ -3076,7 +3088,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       "error",
       "accessibility",
       1,
-      facts.length,
+      pageCount,
       "No site language set",
       "Screen readers guess the language",
     );
@@ -3254,7 +3266,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
 
   // ------------------------------------------------------------ folders
   const folderCounts = {};
-  facts.forEach((f) => {
+  sitePages.forEach((f) => {
     const g = groupOf[f.id];
     folderCounts[g] = (folderCounts[g] || 0) + 1;
   });
@@ -3314,10 +3326,10 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       mode: options.scope && options.scope.mode ? options.scope.mode : "site",
       rootId:
         options.scope && options.scope.rootId ? options.scope.rootId : null,
-      pages: facts.length,
+      pages: pageCount,
     },
     totals: {
-      pages: facts.length,
+      pages: pageCount,
       words,
       paragraphs,
       readMinutes,
@@ -3354,7 +3366,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     },
     overview: {
       stats: {
-        pages: facts.length,
+        pages: pageCount,
         paragraphs,
         words,
         readMinutes,
@@ -3421,12 +3433,12 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     },
     content: {
       kpis: {
-        pages: facts.length,
+        pages: pageCount,
         words,
-        paragraphsPerPage: facts.length ? round1(paragraphs / facts.length) : 0,
-        paragraphsMedian: median(facts.map((f) => f.paragraphs)),
+        paragraphsPerPage: pageCount ? round1(paragraphs / pageCount) : 0,
+        paragraphsMedian: median(sitePages.map((f) => f.paragraphs)),
         noHeadings: noHeadingPages,
-        noHeadingsPct: pct(noHeadingPages, facts.length),
+        noHeadingsPct: pct(noHeadingPages, pageCount),
         thinPages: thin.length,
         longest: longestPage,
         longNoHeadings: longNoHeadings.length,
@@ -3539,7 +3551,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     instructional: {
       kpis: {
         practicePages,
-        practicePct: pct(practicePages, facts.length),
+        practicePct: pct(practicePages, pageCount),
         nativeChecks: nativeTotal,
         emptyPractice: emptyPractice.length,
         weeksWithoutPractice: weeksWithoutPractice.length,

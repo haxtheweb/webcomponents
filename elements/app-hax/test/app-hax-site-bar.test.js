@@ -288,10 +288,33 @@ describe("AppHaxSiteBars pure logic", () => {
       expect(el._lastOp).to.equal("copySite");
       expect(el._lastName).to.equal("Copy");
     });
-    it("downloadSite calls siteOperation with downloadSite op", () => {
-      el.downloadSite();
-      expect(el._lastOp).to.equal("downloadSite");
-      expect(el._lastName).to.equal("Download");
+    // it changes nothing, so it starts without asking
+    // (haxtheweb/issues#3559 S23)
+    it("downloadSite starts right away, with one message", async () => {
+      const api = store.AppHaxAPI;
+      const toast = store.toast;
+      const calls = [];
+      const toasts = [];
+      store.AppHaxAPI = {
+        makeCall: async (op, data) => {
+          calls.push([op, data.site.name]);
+          return { status: 200, data: { link: "#site.zip" } };
+        },
+      };
+      store.toast = (msg) => toasts.push(msg);
+      el.getSiteRecord = () => ({
+        id: "s1",
+        metadata: { site: { name: "mine" } },
+      });
+      try {
+        await el.downloadSite();
+      } finally {
+        store.AppHaxAPI = api;
+        store.toast = toast;
+      }
+      expect(el._lastOp).to.equal(undefined);
+      expect(calls).to.deep.equal([["downloadSite", "mine"]]);
+      expect(toasts).to.deep.equal(["Getting mine ready to download"]);
     });
     it("archiveSite calls siteOperation with archiveSite op", () => {
       el.archiveSite();

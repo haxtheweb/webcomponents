@@ -6,6 +6,7 @@ import { html, css } from "lit";
 import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
 import { UndoManagerBehaviors } from "@haxtheweb/undo-manager/undo-manager.js";
 import { HAXStore } from "./lib/hax-store.js";
+import { undoSignature } from "./lib/hax-undo-signature.js";
 import { autorun, toJS } from "mobx";
 import "./lib/hax-text-editor-toolbar.js";
 import {
@@ -250,9 +251,19 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
           --hax-contextual-action-color: var(--hax-ui-color-accent-secondary);
           --hax-body-editable-outline: 1px solid
             var(--hax-ui-disabled-color, #ddd);
+          /* these are drawn on the page, not on HAX's own panels: they go by
+             the page's light or dark, which a reader's page color can set
+             apart from HAX dark mode (haxtheweb/issues#3559 S39) */
           --hax-body-active-outline-hover: 2px solid
-            var(--hax-ui-color-faded, #444);
-          --hax-body-active-outline: 2px solid var(--hax-ui-color-focus, #000);
+            light-dark(
+              var(--ddd-theme-default-slateGray, #314d64),
+              var(--ddd-theme-default-limestoneLight, #e4e5e7)
+            );
+          --hax-body-active-outline: 2px solid
+            light-dark(
+              var(--ddd-theme-default-black, #000),
+              var(--ddd-theme-default-white, #fff)
+            );
           --hax-body-active-drag-outline: 1px solid
             var(--hax-ui-color-accent, #009dc7);
           --hax-body-target-background-color: var(
@@ -8273,6 +8284,20 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
       this.querySelectorAll(".hax-hovered").forEach((el) => {
         el.classList.remove("hax-hovered");
       });
+      // only the editor's marks changed (a block was selected, or drawn
+      // again as the page settled): nothing to undo
+      const content = this.innerHTML;
+      if (
+        this.undoStack &&
+        content !== this.undoStackPrevValue &&
+        undoSignature(content) === undoSignature(this.undoStackPrevValue)
+      ) {
+        if (this.undoStack.commands.length === 0) {
+          this.undoStackInitialValue = content;
+        }
+        this.undoStackPrevValue = content;
+        return;
+      }
       super.undoManagerStackLogic(mutations);
     }
   }

@@ -50,4 +50,32 @@ describe("simple-tooltip placement", () => {
     );
     sheet.remove();
   });
+
+  // a bar that slides in moves the button under a resting pointer
+  // (haxtheweb/issues#3559 S42)
+  it("follows a target that moves and goes with one that is hidden", async () => {
+    const bar = globalThis.document.createElement("div");
+    bar.style.cssText = "position:fixed;top:40px;left:40px";
+    const player = globalThis.document.createElement("tt-player-probe");
+    bar.appendChild(player);
+    globalThis.document.body.appendChild(bar);
+    const tip = player.shadowRoot.querySelector("simple-tooltip");
+    const gear = player.shadowRoot.querySelector("#gear");
+    await waitUntil(
+      () => tip.shadowRoot && tip.shadowRoot.querySelector("#tooltip"),
+    );
+    const centered = () => {
+      const g = gear.getBoundingClientRect();
+      const t = tip.getBoundingClientRect();
+      return Math.abs(t.left + t.width / 2 - (g.left + g.width / 2)) < 2;
+    };
+    bar.style.transform = "translateX(300px)";
+    tip.show();
+    await waitUntil(centered, "not centered while the bar is away");
+    bar.style.transform = "";
+    await waitUntil(centered, "left behind when the bar settled");
+    gear.style.display = "none";
+    await waitUntil(() => !tip._showing, "stayed after its target went");
+    bar.remove();
+  });
 });

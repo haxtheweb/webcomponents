@@ -331,3 +331,25 @@ describe("simple-context-menu: a click on another menu's trigger", () => {
     expect(clicked).to.equal(0);
   });
 });
+
+describe("simple-context-menu opened straight from another menu", () => {
+  // haxtheweb/issues#3559 S68: Escape went to the first menu's button
+  it("gives focus back to its own button", async () => {
+    const el = await fixture(html`
+      <div>
+        <button id="a">A</button><simple-context-menu></simple-context-menu>
+        <button id="b">B</button><simple-context-menu></simple-context-menu>
+      </div>
+    `);
+    const [first, second] = el.querySelectorAll("simple-context-menu");
+    const a = el.querySelector("#a");
+    const b = el.querySelector("#b");
+    a.focus();
+    first.openMenu(a);
+    first.close();
+    expect(document.activeElement).to.equal(a);
+    second.openMenu(b);
+    second.close();
+    expect(document.activeElement).to.equal(b);
+  });
+});

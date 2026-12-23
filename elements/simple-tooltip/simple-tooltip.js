@@ -496,11 +496,46 @@ class SimpleTooltip extends LitElement {
       .querySelector("#tooltip")
       .classList.remove(this._getAnimationType("exit"));
     this.updatePosition();
+    this._follow();
     this._animationPlaying = true;
     this.shadowRoot
       .querySelector("#tooltip")
       .classList.add(this._getAnimationType("entry"));
   }
+  /**
+   * Keep an open tooltip with its target. A bar that slides or fades in
+   * while the pointer rests on one of its buttons moves the button, and once
+   * its animation ends the tooltip is measured from another box, which left
+   * it at the window's far left (haxtheweb/issues#3559 S42). A target that
+   * is gone takes its tooltip with it.
+   */
+  _follow() {
+    globalThis.cancelAnimationFrame(this.__followFrame);
+    const placeOf = () => {
+      const rect = this._target.getBoundingClientRect();
+      return [rect.left, rect.top, rect.width, rect.height].join();
+    };
+    let place = this._target ? placeOf() : "";
+    let parent = this.offsetParent;
+    const step = () => {
+      if (!this._showing || !this._target || !this.isConnected) {
+        return;
+      }
+      if (this._target.getClientRects().length === 0) {
+        this.hide();
+        return;
+      }
+      const now = placeOf();
+      if (now !== place || this.offsetParent !== parent) {
+        place = now;
+        parent = this.offsetParent;
+        this.updatePosition();
+      }
+      this.__followFrame = globalThis.requestAnimationFrame(step);
+    };
+    this.__followFrame = globalThis.requestAnimationFrame(step);
+  }
+
   /**
    * Hides the tooltip programatically
    * @return {void}

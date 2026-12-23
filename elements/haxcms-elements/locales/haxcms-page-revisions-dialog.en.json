@@ -149,5 +149,6 @@
   "yesterday": "Yesterday",
   "restoreRecordedMessage": "Page revision restored: {title}, the version from {when}",
   "savedWithOtherPages": "Saved together with changes to other pages",
-  "pageNotInSite": "A page no longer in the site"
+  "pageNotInSite": "A page no longer in the site",
+  "opFile": "File change"
 }

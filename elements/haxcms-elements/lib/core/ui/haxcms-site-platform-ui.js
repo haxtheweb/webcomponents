@@ -346,20 +346,14 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           display: flex;
           flex-direction: column;
           box-sizing: border-box;
-          font-family: var(--ddd-font-primary);
+          font-family: var(--hax-ui-admin-font-family);
+          font-size: var(--hax-ui-admin-font-size);
           min-height: min(60vh, var(--haxcms-admin-panel-height));
           height: var(--haxcms-admin-panel-height);
           max-height: var(--haxcms-admin-panel-height);
           overflow: hidden;
           padding: var(--ddd-spacing-4);
-          color: light-dark(
-            var(--ddd-theme-default-coalyGray),
-            var(--ddd-theme-default-white)
-          );
-          background: light-dark(
-            var(--ddd-theme-default-white),
-            var(--ddd-theme-default-coalyGray)
-          );
+          color: var(--hax-ui-text);
           flex-shrink: 0;
         }
 
@@ -368,16 +362,11 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           opacity: var(--ddd-opacity-80, 0.8);
         }
 
-        h2 {
-          margin: 0 0 var(--ddd-spacing-4) 0;
-          font-size: var(--ddd-font-size-m);
-          font-weight: var(--ddd-font-weight-bold);
-        }
-
-        h4 {
-          margin: 0;
+        .dialog-title {
+          margin: 0 0 var(--hax-ui-gap-lg);
           font-size: var(--hax-ui-admin-font-size-xl);
-          font-weight: var(--ddd-font-weight-bold);
+          font-weight: var(--ddd-font-weight-bold, 700);
+          color: var(--hax-ui-text);
         }
         .panel-shell {
           display: flex;
@@ -386,423 +375,61 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           min-height: 0;
         }
         .panel-scroll {
-          display: flex;
-          flex-direction: column;
           flex: 1;
           min-height: 0;
           overflow-y: auto;
+          /* the toolbar picture loads above the list: the list must not be
+             scrolled past its heading to make up for it */
+          overflow-anchor: none;
           padding-right: var(--ddd-spacing-1);
         }
-
-        .row {
-          display: flex;
-          flex-direction: column;
-          gap: var(--ddd-spacing-6);
-        }
-
-        .section {
-          border: var(--ddd-border-sm);
-          border-radius: var(--ddd-radius-md);
-          background: light-dark(
-            var(--ddd-theme-default-white),
-            rgba(0, 0, 0, 0.15)
-          );
-          padding: var(--ddd-spacing-4);
-        }
-
-        .section-title {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--ddd-spacing-3);
-          margin-bottom: var(--ddd-spacing-3);
-          cursor: pointer;
-        }
-        .section-title:focus-visible {
-          outline: var(--ddd-border-size-sm) solid
-            var(--ddd-theme-default-skyBlue);
-          outline-offset: 2px;
-          border-radius: var(--ddd-radius-xs);
-        }
-
-        .summary-leading {
-          display: inline-flex;
-          align-items: center;
-          gap: var(--ddd-spacing-2);
-        }
-
-        .section-title simple-icon-lite {
-          --simple-icon-color: currentColor;
-          --simple-icon-width: var(--ddd-icon-3xs, 20px);
-          --simple-icon-height: var(--ddd-icon-3xs, 20px);
-        }
-        .section-title h3 {
-          margin: 0;
-          font-size: var(--ddd-font-size-s);
-          font-weight: var(--ddd-font-weight-bold);
-        }
-
-        fieldset {
-          border: 0;
-          padding: 0;
-          margin: 0;
-        }
-
-        label.check {
-          display: flex;
-          align-items: flex-start;
-          gap: var(--ddd-spacing-2);
-          line-height: 1.3;
-        }
-
-        label.check input {
-          margin-top: 2px;
-        }
-
-        .controls-container {
-          display: flex;
-          align-items: flex-start;
-          gap: var(--ddd-spacing-3);
-        }
-
-        .feature-table-wrapper {
-          flex: 7;
-          min-width: 0;
-        }
-
-        .feature-table {
-          width: 100%;
-          border-collapse: collapse;
-          table-layout: fixed;
-          border: var(--ddd-border-xs);
-          border-radius: var(--ddd-radius-sm);
-          overflow: hidden;
-          background: light-dark(
-            var(--ddd-theme-default-white),
-            rgba(0, 0, 0, 0.12)
-          );
-        }
-
-        .feature-table th,
-        .feature-table td {
-          text-align: left;
-          vertical-align: top;
-          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
-          border-bottom: var(--ddd-border-size-xs) solid
-            light-dark(
-              var(--ddd-theme-default-limestoneGray),
-              var(--ddd-primary-5)
-            );
-        }
-
-        .feature-table tbody tr:last-child td {
-          border-bottom: 0;
-        }
-        .feature-row {
-          transition:
-            opacity var(--ddd-duration-normal, 0.3s) ease-in-out,
-            background-color var(--ddd-duration-normal, 0.3s) ease-in-out;
-        }
-
-        .feature-row.enabled {
-          opacity: 1;
-          background-color: light-dark(
-            rgba(0, 0, 0, 0.02),
-            rgba(255, 255, 255, 0.06)
-          );
-        }
-
-        .feature-row.disabled {
-          opacity: var(--ddd-opacity-60, 0.58);
-          background-color: light-dark(
-            rgba(0, 0, 0, 0),
-            rgba(255, 255, 255, 0.02)
-          );
-        }
-
-        .feature-table th {
-          font-size: var(--hax-ui-admin-font-size-lg);
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          font-weight: var(--ddd-font-weight-bold);
-        }
-
-        .feature-table .select-col {
-          width: 88px;
-          text-align: center;
-        }
-
-        .feature-table input[type="checkbox"] {
-          margin-top: 0;
-          inline-size: var(--ddd-icon-xs);
-          block-size: var(--ddd-icon-xs);
-          cursor: pointer;
-        }
-
-        .feature-title {
-          display: inline-flex;
-          align-items: center;
-          gap: var(--ddd-spacing-2);
-          font-weight: var(--ddd-font-weight-bold);
-        }
-
-        .feature-title simple-icon-lite {
-          --simple-icon-height: var(--ddd-icon-xs);
-          --simple-icon-width: var(--ddd-icon-xs);
-        }
-
-        .feature-description {
-          margin: var(--ddd-spacing-1) 0 0 0;
-          font-size: var(--hax-ui-admin-font-size-lg);
-          line-height: 1.35;
-          opacity: 0.92;
-        }
-
-        .mobile-feature-list {
-          display: none;
-          flex-direction: column;
-          gap: var(--ddd-spacing-2);
-        }
-
-        .feature-card {
-          border: var(--ddd-border-xs);
-          border-radius: var(--ddd-radius-sm);
-          padding: var(--ddd-spacing-2) var(--ddd-spacing-3);
-          transition:
-            opacity 0.2s ease,
-            background-color 0.2s ease;
-          cursor: pointer;
+        .panel-scroll:focus {
           outline: none;
-        }
-
-        .feature-card.enabled {
-          opacity: 1;
-          background-color: light-dark(
-            rgba(0, 0, 0, 0.02),
-            rgba(255, 255, 255, 0.06)
-          );
-        }
-
-        .feature-card.disabled {
-          opacity: var(--ddd-opacity-60, 0.58);
-          background-color: light-dark(
-            rgba(0, 0, 0, 0),
-            rgba(255, 255, 255, 0.02)
-          );
-        }
-
-        .feature-card:focus-visible {
-          outline: 2px solid var(--ddd-theme-default-keystoneYellow);
-          outline-offset: 2px;
-        }
-
-        .feature-card-main {
-          display: flex;
-          align-items: center;
-          gap: var(--ddd-spacing-2);
-          min-height: 44px;
-        }
-
-        .feature-card-main input[type="checkbox"] {
-          margin-top: 0;
-          inline-size: var(--ddd-icon-xs);
-          block-size: var(--ddd-icon-xs);
-          cursor: pointer;
-        }
-
-        .feature-card .feature-title {
-          flex: 1;
-          min-width: 0;
-        }
-
-        .feature-card-details {
-          margin-top: var(--ddd-spacing-2);
-        }
-
-        .feature-card-details summary {
-          min-height: var(--ddd-target-comfortable, 44px);
-          display: flex;
-          align-items: center;
-          cursor: pointer;
-          font-size: var(--hax-ui-admin-font-size-lg);
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
-          font-weight: var(--ddd-font-weight-bold);
-        }
-
-        .platform-note {
-          margin: 0 0 var(--ddd-spacing-4) 0;
-          font-size: var(--hax-ui-admin-font-size-xl);
-          line-height: 1.4;
-        }
-
-        select,
-        input[type="text"] {
-          font-family: var(--ddd-font-primary);
-          font-size: var(--ddd-font-size-s);
-          border: var(--ddd-border-xs);
-          border-radius: var(--ddd-radius-sm);
-          padding: var(--ddd-spacing-2);
-          background: light-dark(
-            var(--ddd-theme-default-white),
-            rgba(0, 0, 0, 0.25)
-          );
-          color: inherit;
-        }
-
-        .audience {
-          display: flex;
-          flex-direction: column;
-          gap: var(--ddd-spacing-2);
         }
 
         .audience-content {
           display: flex;
-          flex-direction: row;
           flex-wrap: wrap;
           align-items: flex-end;
           justify-content: space-between;
-          gap: var(--ddd-spacing-4);
+          gap: var(--hax-ui-gap-lg);
+          margin-bottom: var(--hax-ui-gap-lg);
         }
-
         .audience-selector {
           min-width: 200px;
         }
 
         /* the preview is a picture of the light toolbar; in HAX dark mode it
-           is drawn as the dark toolbar (light icons on a dark band) */
+           is drawn as the dark toolbar (light icons on a dark band), and it
+           is blended into the dialog's surface, so its white (or, inverted,
+           black) background disappears: never a black box on the dark
+           dialog (haxtheweb/issues#3542 E7) */
         .toolbar-img {
           display: block;
           max-width: 100%;
           height: auto;
-        }
-        /* blended into the dialog's surface, so its white (or, inverted,
-           black) background disappears: never a black box on the dark
-           dialog (haxtheweb/issues#3542 E7) */
-        .toolbar-img {
           mix-blend-mode: multiply;
-          border: var(--ddd-border-xs);
-          border-radius: var(--ddd-radius-sm);
+          border: 1px solid var(--hax-ui-line);
+          border-radius: var(--hax-ui-radius);
         }
         :host([dark]) .toolbar-img {
           filter: invert(1) hue-rotate(180deg);
           mix-blend-mode: screen;
         }
 
-        .audience label {
-          font-weight: var(--ddd-font-weight-bold);
-          font-size: var(--hax-ui-admin-font-size-xl);
-        }
-
-        .blocks-list {
-          max-height: 40vh;
-          overflow: auto;
-          border: var(--ddd-border-xs);
-          border-radius: var(--ddd-radius-sm);
-          padding: var(--ddd-spacing-3);
-          background: light-dark(
-            var(--ddd-theme-default-white),
-            rgba(0, 0, 0, 0.2)
-          );
-        }
-
-        .block-category {
-          padding: var(--ddd-spacing-3) 0;
-          border-top: var(--ddd-border-xs);
-        }
-
-        .block-category:first-of-type {
-          border-top: 0;
-          padding-top: 0;
-        }
-
-        .block-category-title {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--ddd-spacing-3);
-          margin-bottom: var(--ddd-spacing-2);
-        }
-
-        .block-category-note {
-          margin: 0 0 var(--ddd-spacing-3) 0;
-          font-size: var(--hax-ui-admin-font-size-lg);
-          opacity: 0.9;
-        }
-
-        .blocks-meta {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--ddd-spacing-3);
-          margin-bottom: var(--ddd-spacing-3);
-        }
-
-        .block-search {
-          flex: 7;
-        }
-
         .actions {
           display: flex;
           justify-content: flex-end;
-          gap: var(--ddd-spacing-3);
-          padding-top: var(--ddd-spacing-4);
-          margin-top: var(--ddd-spacing-4);
-          border-top: var(--ddd-border-size-xs) solid
-            light-dark(
-              var(--ddd-theme-default-limestoneGray),
-              var(--ddd-primary-5)
-            );
-          background: light-dark(
-            var(--ddd-theme-default-white),
-            var(--ddd-theme-default-coalyGray)
-          );
+          gap: var(--hax-ui-gap-md);
+          margin-top: var(--hax-ui-gap-lg);
+          padding-top: var(--hax-ui-gap-lg);
+          border-top: 1px solid var(--hax-ui-line);
           flex-shrink: 0;
-          position: sticky;
-          bottom: 0;
-          z-index: 2;
-        }
-
-        button.action {
-          font-family: var(--ddd-font-navigation);
-          font-size: var(--ddd-font-size-s);
-          padding: var(--ddd-spacing-3) var(--ddd-spacing-5);
-          border-radius: var(--ddd-radius-sm);
-          border: var(--ddd-border-xs);
-          cursor: pointer;
-          background-color: var(--ddd-theme-default-skyBlue);
-          color: var(--ddd-theme-default-white);
-        }
-
-        button.action.secondary {
-          background-color: var(--ddd-theme-default-discoveryCoral);
-        }
-        /* Cancel: a plain outlined button in the dialog's own colors */
-        button.action.cancel {
-          background-color: transparent;
-          color: inherit;
-        }
-
-        button.action:focus,
-        button.action:hover {
-          outline: 2px solid var(--ddd-theme-default-keystoneYellow);
         }
 
         .note {
-          margin-top: var(--ddd-spacing-2);
-          font-size: var(--hax-ui-admin-font-size-xl);
-          opacity: 0.9;
-        }
-
-        details {
-          min-width: 100%;
-          box-sizing: border-box;
-        }
-
-        summary .section-title {
-          display: flex;
-          flex-direction: row;
-          justify-content: space-between;
+          margin: 0 0 var(--hax-ui-gap-lg);
+          color: var(--hax-ui-text-muted);
         }
 
         /* in the admin dialog: the HAX UI admin layer. The shell owns the
@@ -855,7 +482,7 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
           font-variant-numeric: tabular-nums;
           color: var(--hax-ui-text-muted);
         }
-        :host([in-shell]) .group-title {
+        .group-title {
           margin: var(--ddd-spacing-5, 20px) 0 var(--hax-ui-gap);
           padding: 0 var(--hax-ui-gap-md);
           font-size: var(--hax-ui-admin-font-size-xs);
@@ -929,30 +556,15 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
             padding-right: 0;
           }
 
-          .section {
-            padding: var(--ddd-spacing-3);
-          }
-
           .audience-content {
             flex-direction: column;
+            align-items: stretch;
             gap: var(--ddd-spacing-3);
           }
 
           .toolbar-img {
             width: 100%;
             max-width: 320px;
-          }
-
-          .feature-table-wrapper {
-            display: none;
-          }
-
-          .controls-container {
-            display: block;
-          }
-
-          .mobile-feature-list {
-            display: flex;
           }
 
           .actions {
@@ -1087,86 +699,77 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
       return this._renderShellBody(cmsFeatures, editorFeatures);
     }
 
-    let toolbarImgPath = new URL(
+    const toolbarImgPath = new URL(
       `./assets/${this.audience.toLowerCase()}.png`,
       import.meta.url,
     ).href;
+    // the same rows as Site Settings > Features, with a level picker above
+    // and the buttons below (haxtheweb/issues#3559 S45)
     return html`
       <div class="panel-shell">
-        <div class="panel-scroll">
-          <h2>${this.t.title}</h2>
-          <p class="platform-note">${this.t.featuresWarning}</p>
-
-          <div class="row">
-            ${
-              !this.platformSettingsMode
-                ? html`
-                    <div class="section">
-                      <div class="audience-content">
-                        <div class="audience-selector">
-                          <simple-fields-field
-                            id="audience"
-                            class="hax-ui-simple-field"
-                            type="select"
-                            label="${this.t.experienceLevel}"
-                            .value="${this.audience}"
-                            .itemsList="${this.audienceOptions.map((opt) => ({
-                              value: opt.value,
-                              text: this.t[opt.value] || opt.label,
-                            }))}"
-                            @value-changed="${this._audienceChanged}"
-                          ></simple-fields-field>
-                        </div>
-                        <img
-                          class="toolbar-img"
-                          src=${toolbarImgPath}
-                          alt="${this.t.toolbarPreviewAlt.replace(
-                            "{audience}",
-                            () => this.audience,
-                          )}"
-                        />
-                      </div>
-                      ${
-                        this.pageCount > 20
-                          ? html`<div class="note">
-                              ${this.t.largeSiteWarning}
-                            </div>`
-                          : ""
-                      }
+        <div class="panel-scroll" tabindex="-1">
+          <h2 class="dialog-title">${this.t.title}</h2>
+          ${
+            this.platformSettingsMode
+              ? nothing
+              : html`<div class="audience-content">
+                    <div class="audience-selector">
+                      <simple-fields-field
+                        id="audience"
+                        class="hax-ui-simple-field"
+                        type="select"
+                        label="${this.t.experienceLevel}"
+                        .value="${this.audience}"
+                        .itemsList="${this.audienceOptions.map((opt) => ({
+                          value: opt.value,
+                          text: this.t[opt.value] || opt.label,
+                        }))}"
+                        @value-changed="${this._audienceChanged}"
+                      ></simple-fields-field>
                     </div>
-                  `
-                : ``
-            }
-            ${this._renderFeatureSection(
-              this.t.cmsFeatures,
-              HaxUiAdminIcons.cms,
-              cmsFeatures,
-              true,
-            )}
-            ${this._renderFeatureSection(
-              this.t.editorFeatures,
-              HaxUiAdminIcons.editor,
-              editorFeatures,
-            )}
-          </div>
+                    <img
+                      class="toolbar-img"
+                      src=${toolbarImgPath}
+                      alt="${this.t.toolbarPreviewAlt.replace(
+                        "{audience}",
+                        () => this.audience,
+                      )}"
+                    />
+                  </div>
+                  ${
+                    this.pageCount > 20
+                      ? html`<p class="note">${this.t.largeSiteWarning}</p>`
+                      : nothing
+                  }`
+          }
+          ${this._renderShellBody(cmsFeatures, editorFeatures)}
         </div>
         <div class="actions">
           <button
             type="button"
-            class="action cancel"
+            class="hax-ui-btn cancel"
             ?disabled="${this.busy}"
             @click="${this._cancel}"
           >
             ${this.t.cancel}
           </button>
           <button
-            class="action"
+            type="button"
+            class="hax-ui-btn primary"
             @click="${
               this.platformSettingsMode
                 ? this._savePlatformSettings
                 : this._download
             }"
           >
+            <simple-icon-lite
+              icon="${
+                this.platformSettingsMode
+                  ? HaxUiAdminIcons.check
+                  : HaxUiAdminIcons.download
+              }"
+              aria-hidden="true"
+            ></simple-icon-lite>
             ${
               this.busy
                 ? this.t.generating
@@ -1387,47 +990,6 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
     `;
   }
 
-  _renderFeatureSection(title, icon, features, open = false) {
-    return html`
-      <details class="section" ?open=${open}>
-        <summary class="section-title">
-          <span class="summary-leading">
-            <simple-icon-lite
-              icon="${icon}"
-              aria-hidden="true"
-            ></simple-icon-lite>
-            <h3>${title}</h3>
-          </span>
-        </summary>
-        <div class="controls-container">
-          ${
-            this.isMobile
-              ? html`
-                  <div class="mobile-feature-list">
-                    ${features.map((f) => this._renderFeatureCard(f))}
-                  </div>
-                `
-              : html`
-                  <div class="feature-table-wrapper">
-                    <table class="feature-table">
-                      <thead>
-                        <tr>
-                          <th class="select-col">${this.t.enabled}</th>
-                          <th>${this.t.feature}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        ${features.map((f) => this._renderFeatureRow(f))}
-                      </tbody>
-                    </table>
-                  </div>
-                `
-          }
-        </div>
-      </details>
-    `;
-  }
-
   /**
    * translated label / description for a FEATURE_DEFS item (module scope
    * defs keep the English as the fallback)
@@ -1435,82 +997,6 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
   _featureText(item, field) {
     const suffix = field === "description" ? "Description" : "Label";
     return this.t[`${item.key}Feature${suffix}`] || item[field];
-  }
-
-  _renderFeatureRow(item) {
-    const checked = this._isFeatureChecked(item.key);
-    const inputId = `platform-feature-${item.group.toLowerCase()}-${item.key}`;
-    const rowClass = checked ? "feature-row enabled" : "feature-row disabled";
-    return html`
-      <tr class="${rowClass}">
-        <td class="select-col">
-          <input
-            id="${inputId}"
-            type="checkbox"
-            data-key="${item.key}"
-            .checked=${checked}
-            @change=${this._checkboxChanged}
-          />
-        </td>
-        <td>
-          <label class="feature-title" for="${inputId}">
-            <simple-icon-lite icon=${item.icon}></simple-icon-lite>
-            <span>${this._featureText(item, "label")}</span>
-          </label>
-          <p class="feature-description">
-            ${this._featureText(item, "description")}
-          </p>
-        </td>
-      </tr>
-    `;
-  }
-
-  _renderFeatureCard(item) {
-    const checked = this._isFeatureChecked(item.key);
-    const inputId = `platform-feature-${item.group.toLowerCase()}-${item.key}`;
-    const rowClass = checked ? "feature-card enabled" : "feature-card disabled";
-    return html`
-      <div
-        class="${rowClass}"
-        data-key="${item.key}"
-        role="checkbox"
-        aria-checked="${checked ? "true" : "false"}"
-        tabindex="0"
-        @click="${this._featureCardClicked}"
-        @keydown="${this._featureCardKeydown}"
-      >
-        <div class="feature-card-main">
-          <input
-            id="${inputId}"
-            type="checkbox"
-            data-key="${item.key}"
-            data-stop-toggle="true"
-            .checked=${checked}
-            @click="${this._stopCardToggle}"
-            @change=${this._checkboxChanged}
-          />
-          <label
-            class="feature-title"
-            for="${inputId}"
-            data-stop-toggle="true"
-            @click="${this._stopCardToggle}"
-          >
-            <simple-icon-lite icon=${item.icon}></simple-icon-lite>
-            <span>${this._featureText(item, "label")}</span>
-          </label>
-        </div>
-        <details
-          class="feature-card-details"
-          data-stop-toggle="true"
-          @click="${this._stopCardToggle}"
-        >
-          <summary data-stop-toggle="true">${this.t.details}</summary>
-          <p class="feature-description">
-            ${this._featureText(item, "description")}
-          </p>
-        </details>
-      </div>
-    `;
   }
 
   _audienceChanged(e) {
@@ -1527,81 +1013,6 @@ class HAXCMSSitePlatformUI extends HaxcmsAdminSectionMixin(
     this.audience = value;
     this._emitState();
   }
-  _isCardInteraction(e) {
-    const path = e && e.composedPath ? e.composedPath() : [];
-    for (const node of path) {
-      if (!node) {
-        continue;
-      }
-      if (
-        node.getAttribute &&
-        node.getAttribute("data-stop-toggle") === "true"
-      ) {
-        return true;
-      }
-      if (!node.tagName) {
-        continue;
-      }
-      const tag = node.tagName.toLowerCase();
-      if (
-        tag === "input" ||
-        tag === "button" ||
-        tag === "a" ||
-        tag === "summary" ||
-        tag === "details" ||
-        tag === "simple-icon-button-lite"
-      ) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  _featureCardClicked(e) {
-    if (this._isCardInteraction(e)) {
-      return;
-    }
-    const key = e && e.currentTarget ? e.currentTarget.dataset.key : null;
-    if (!key) {
-      return;
-    }
-    this._setFeatureChecked(key, !this._isFeatureChecked(key));
-  }
-
-  _featureCardKeydown(e) {
-    const key = e && e.key ? e.key : "";
-    if (key !== " " && key !== "Enter") {
-      return;
-    }
-    if (this._isCardInteraction(e)) {
-      return;
-    }
-    e.preventDefault();
-    const featureKey =
-      e && e.currentTarget ? e.currentTarget.dataset.key : null;
-    if (!featureKey) {
-      return;
-    }
-    this._setFeatureChecked(featureKey, !this._isFeatureChecked(featureKey));
-  }
-
-  _stopCardToggle(e) {
-    if (e) {
-      e.stopPropagation();
-    }
-  }
-
-  _checkboxChanged(e) {
-    const input = e.currentTarget;
-    if (!input || input.type !== "checkbox") return;
-    const { key } = input.dataset;
-
-    if (key) {
-      this._setFeatureChecked(key, input.checked);
-      return;
-    }
-  }
-
   _groupBlocksByCategory(items) {
     const groupMap = {};
     items.forEach((item) => {

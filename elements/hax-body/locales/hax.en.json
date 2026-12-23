@@ -504,5 +504,7 @@
   "templateSavedInWithOneFile": "Template \"{title}\" saved with 1 file ({where})",
   "templateSavedInWithFiles": "Template \"{title}\" saved with {count} files ({where})",
   "templateSavedInWithoutFiles": "Template \"{title}\" saved ({where}), but not its files: {message}",
-  "uploadTooLarge": "the file is {size} MB, and this site takes files up to {max} MB"
+  "uploadTooLarge": "the file is {size} MB, and this site takes files up to {max} MB",
+  "whatShouldHappenWithImages": "What should happen with these images?",
+  "imagesDropCancelled": "The images were uploaded to your site files but not placed on the page."
 }

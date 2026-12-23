@@ -159,7 +159,13 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
     if (!card) return;
     this._pendingFocus = null;
     await card.updateComplete;
-    card.scrollIntoView({ block: "nearest", inline: "nearest" });
+    // inline start: the new card is whole, not half under the row's edge
+    // (haxtheweb/issues#3559 S72)
+    card.scrollIntoView({
+      block: "nearest",
+      inline: "start",
+      behavior: "instant",
+    });
     if (typeof card.focusOptions === "function") {
       card.focusOptions();
     }
@@ -266,6 +272,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           flex-wrap: nowrap;
           overflow-x: auto;
           scroll-snap-type: x mandatory;
+          scroll-padding-inline: var(--hax-ui-gap-md);
           gap: var(--app-hax-site-card-gap);
           padding: var(--hax-ui-gap-md) var(--hax-ui-gap-md)
             var(--hax-ui-gap-lg);
@@ -305,7 +312,8 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
 
         li {
           flex: 0 0 auto;
-          scroll-snap-align: center;
+          /* the first card in view is always a whole one */
+          scroll-snap-align: start;
           width: var(--app-hax-site-card-width);
           min-width: var(--app-hax-site-card-width);
           height: auto;

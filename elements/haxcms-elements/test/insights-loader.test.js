@@ -548,7 +548,7 @@ describe("insights-loader: region records", () => {
           mode: "main",
         }),
     );
-    expect(results.totals.pages).to.equal(3);
+    expect(results.totals.pages).to.equal(2);
     const row = results.accessibility.altRows.find((r) => r.file === "map.png");
     expect(row.pageTitle).to.equal("Footer region: Call us");
   });

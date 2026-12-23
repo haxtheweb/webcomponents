@@ -1,0 +1,61 @@
+import { expect } from "@open-wc/testing";
+import {
+  addressImportedPages,
+  liftDocumentTitle,
+} from "../lib/core/utils/import-addresses.js";
+
+describe("addressImportedPages (haxtheweb/issues#3559 S61)", () => {
+  const slugs = { guide: "guide", deep: "guide/deep" };
+  const slugOf = (id) => slugs[id] || "";
+
+  it("puts imported pages under the page they go in, children included", () => {
+    const items = [
+      { id: "1", parent: "deep", slug: "coffee" },
+      { id: "2", parent: "1", slug: "coffee/beans" },
+      { id: "3", parent: "deep", slug: "coffee-shop" },
+    ];
+    const out = addressImportedPages(items, slugOf);
+    expect(out.map((i) => i.slug)).to.deep.equal([
+      "guide/deep/coffee",
+      "guide/deep/coffee/beans",
+      "guide/deep/coffee-shop",
+    ]);
+    // the import's own answer is not changed
+    expect(items[0].slug).to.equal("coffee");
+  });
+
+  it("leaves top level pages and addresses that are already right", () => {
+    const items = [
+      { id: "1", parent: null, slug: "coffee" },
+      { id: "2", parent: "guide", slug: "guide/tea" },
+      { id: "3", parent: "unknown", slug: "milk" },
+    ];
+    expect(addressImportedPages(items, slugOf)).to.deep.equal(items);
+    expect(addressImportedPages(null, slugOf)).to.deep.equal([]);
+  });
+});
+
+describe("liftDocumentTitle (haxtheweb/issues#3559 S59)", () => {
+  it("takes the title from a heading 1 that opens the document", () => {
+    expect(
+      liftDocumentTitle("<h1>Coffee  <em>guide</em></h1><p>Intro</p>"),
+    ).to.deep.equal({ title: "Coffee guide", contents: "<p>Intro</p>" });
+    expect(
+      liftDocumentTitle("<div><h1>Coffee</h1><p>Intro</p></div>").title,
+    ).to.equal("Coffee");
+  });
+
+  it("changes nothing when the document opens with anything else", () => {
+    for (const source of [
+      "<p>Intro</p><h1>Later</h1>",
+      "<h2>Second</h2>",
+      '<h1><img src="a.png" alt="Logo">Logo</h1>',
+      "",
+    ]) {
+      expect(liftDocumentTitle(source)).to.deep.equal({
+        title: "",
+        contents: source,
+      });
+    }
+  });
+});

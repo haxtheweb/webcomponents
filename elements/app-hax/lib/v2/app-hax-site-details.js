@@ -271,6 +271,12 @@ export class AppHaxSiteDetails extends I18NMixin(SimpleColors) {
       store.manifest.items.filter((item) => item.id === siteID).pop(),
     );
 
+    // a download changes nothing, so there is nothing to confirm
+    if (op === "downloadSite" && site) {
+      confirmSiteDownload(site, this.t, this._operationVerb(op));
+      return;
+    }
+
     // Create and configure the confirmation modal
     const modal = document.createElement("app-hax-confirmation-modal");
     modal.title = this.t.siteOperationConfirmTitle

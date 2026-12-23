@@ -869,8 +869,9 @@ describe("AppHaxSiteDetails confirmOperation callbacks", () => {
       data: { link: "/downloads/site.zip", name: "site.zip" },
     });
     expect(clicked).to.deep.equal(["/downloads/site.zip"]);
+    // the browser shows the download, so nothing more is said
+    expect(toasts.length).to.equal(1);
     expect(toasts[0]).to.include("ready to download");
-    expect(toasts[toasts.length - 1]).to.include("successful");
   });
 
   it("says the download failed when the backend refuses", async () => {
