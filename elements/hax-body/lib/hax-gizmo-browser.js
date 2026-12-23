@@ -344,7 +344,12 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                     expanded
                     ?disabled="${filteredPopularList.length === 0}"
                   >
-                    <simple-button-grid columns="3" always-expanded part="grid">
+                    <simple-button-grid
+                      columns="3"
+                      always-expanded
+                      part="grid"
+                      aria-label="${this.t.popular}"
+                    >
                       ${filteredPopularList.map(
                         (gizmo, i) =>
                           html` <simple-popover-selection
@@ -398,7 +403,12 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                     expanded
                     ?disabled="${filteredRecentList.length === 0}"
                   >
-                    <simple-button-grid columns="3" always-expanded part="grid">
+                    <simple-button-grid
+                      columns="3"
+                      always-expanded
+                      part="grid"
+                      aria-label="${this.t.recent}"
+                    >
                       ${filteredRecentList.map(
                         (gizmo, i) =>
                           html` <simple-popover-selection
@@ -457,7 +467,12 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                     heading-button
                     icon="hax:admin-chevron"
                   >
-                    <simple-button-grid columns="3" always-expanded part="grid">
+                    <simple-button-grid
+                      columns="3"
+                      always-expanded
+                      part="grid"
+                      aria-label="${this.ucfirst(tag)}"
+                    >
                       ${guard(
                         [
                           this.filtered,

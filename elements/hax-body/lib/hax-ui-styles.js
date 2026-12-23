@@ -606,7 +606,7 @@ export const HaxTrayDetail = [
       margin: var(--hax-ui-spacing) 0 var(--hax-ui-spacing-xs);
       color: var(--hax-ui-color-faded);
     }
-    #tray-detail h4 {
+    #tray-detail .tray-detail-titlebar {
       text-transform: var(--hax-tray-detail-heading-text-transform);
       color: white;
       font-size: var(--hax-tray-detail-title-font-size);

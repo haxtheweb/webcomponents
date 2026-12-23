@@ -33,6 +33,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
       next: "Next",
       nextSites: "Next sites",
       viewNextSites: "View next sites in the carousel",
+      sitesShown: "Sites shown: {count}",
       noResults: "No results",
       noResultsCreateNewSite: "No results, Create a new site!",
       noArchivedSites: "No archived sites",
@@ -53,6 +54,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
     // Default carousel order: sites most recently updated first
     this.sortOption = "newest";
     this.archived = false;
+    this.waiting = false;
     autorun(() => {
       const _mobx_val_0 = toJS(store.searchTerm);
       Promise.resolve().then(() => {
@@ -181,6 +183,8 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
       sortOption: { type: String, attribute: "sort-option" },
       /** the items are archived sites: shown to restore, not to open */
       archived: { type: Boolean, reflect: true },
+      /** the sites list has not answered yet, so none is not "no results" */
+      waiting: { type: Boolean },
       /** every card is in view: no arrows to scroll by */
       _fits: { state: true },
     };
@@ -535,8 +539,15 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
         class="carousel-container"
         role="region"
         aria-label="${this.t.siteResultsCarousel}"
-        aria-live="polite"
       >
+        <!-- a search says how many sites are left, not the whole carousel -->
+        <span id="site-count" class="sr-only" role="status"
+          >${
+            this.searchTerm !== "" && itemsToRender.length > 0
+              ? this.t.sitesShown.replace("{count}", () => itemsToRender.length)
+              : ""
+          }</span
+        >
         <simple-tooltip for="scroll-left-btn" position="top"
           >${this.t.previous}</simple-tooltip
         >
@@ -626,7 +637,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
           }
         </ul>
         ${
-          itemsToRender.length === 0
+          itemsToRender.length === 0 && !this.waiting
             ? html`<div id="noResult" role="status" aria-live="polite">
                 ${
                   this.searchTerm !== ""

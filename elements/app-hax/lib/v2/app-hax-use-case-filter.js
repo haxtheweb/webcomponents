@@ -231,6 +231,8 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
     this.demoLink = "";
     this.errorMessage = "";
     this.loading = false;
+    this.kitsAsked = false;
+    this.sitesAnswered = false;
     this.selectedCardIndex = null;
     this.returningSites = [];
     this.siteView = "active";
@@ -368,6 +370,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       demoLink: { type: String },
       errorMessage: { type: String },
       loading: { type: Boolean },
+      /** Kits have been asked for: only then can there be "no Kits" */
+      kitsAsked: { type: Boolean, attribute: false },
+      /** the sites list has answered: only then can there be "no sites" */
+      sitesAnswered: { type: Boolean, attribute: false },
       selectedCardIndex: { type: Number },
       returningSites: { type: Array },
       /** "active" or "archived": which sites Continue building... shows */
@@ -1641,11 +1647,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
               </div>
             </div>
             <div class="decorative-line"></div>
-            <div
-              role="region"
-              aria-label="${this.t.previouslyCreatedSites}"
-              aria-live="polite"
-            >
+            <div role="region" aria-label="${this.t.previouslyCreatedSites}">
               <app-hax-search-results
                 .displayItems=${
                   this.siteView === "archived"
@@ -1653,6 +1655,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                     : this.filteredSites
                 }
                 ?archived="${this.siteView === "archived"}"
+                ?waiting="${!this.sitesAnswered}"
                 .searchTerm=${this.searchTerm}
                 .displayTerm=${this.searchTermDisplay || ""}
                 .sortOption=${this.sortOption}
@@ -1672,11 +1675,16 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
               the quick cards above carry it, this section lists the rest -->
             <h2 id="create-site-heading">${this.t.browseAllStartingPoints}</h2>
             <div class="decorative-line"></div>
-            <div id="template-count" class="visually-hidden">
-              ${this.t.optionsAvailable.replace(
-                "{count}",
-                () => this.filteredItems.length,
-              )}
+            <div id="template-count" class="visually-hidden" role="status">
+              ${
+                // with none, the message below says so
+                this.filteredItems.length > 0
+                  ? this.t.optionsAvailable.replace(
+                      "{count}",
+                      () => this.filteredItems.length,
+                    )
+                  : ""
+              }
             </div>
 
             ${
@@ -1767,7 +1775,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                         class="template-group"
                         role="region"
                         aria-labelledby="from-template-heading"
-                        aria-live="polite"
                       >
                         <h3
                           id="from-template-heading"
@@ -1799,7 +1806,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                         class="template-group"
                         role="region"
                         aria-labelledby="from-existing-heading"
-                        aria-live="polite"
                       >
                         <h3
                           id="from-existing-heading"
@@ -1821,7 +1827,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
                       </div>
                     `;
                   })()
-                : this.loading
+                : this.loading || (!this.kitsAsked && !this.items.length)
                   ? html`<p
                       role="status"
                       class="loading-message"
@@ -2814,6 +2820,7 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   }
 
   updateSkeletonResults() {
+    this.kitsAsked = true;
     this.loading = true;
     this.errorMessage = "";
     const api = store && store.AppHaxAPI ? store.AppHaxAPI : null;
@@ -3115,17 +3122,20 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
   }
 
   updateSiteResults() {
-    this.loading = true;
-    this.errorMessage = "";
+    // Use store.manifest data instead of demo JSON
+    const sitesData = store.manifest;
+    // The sites list has not answered yet (every sign-in starts here). That is
+    // not a failure: this runs again when store.manifest arrives.
+    if (!sitesData || !sitesData.items) {
+      this.returningSites = [];
+      this.filteredSites = [];
+      this.sitesAnswered = false;
+      return;
+    }
+    this.sitesAnswered = true;
 
+    // `loading` belongs to the Kits, which may still be on their way
     try {
-      // Use store.manifest data instead of demo JSON
-      const sitesData = store.manifest;
-
-      if (!sitesData || !sitesData.items) {
-        throw new Error("No manifest data available");
-      }
-
       const siteItems = Array.isArray(sitesData.items)
         ? sitesData.items.map((item) => {
             // Start with any explicit category information at the site level
@@ -3217,7 +3227,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       // errorMessage is what the Kits area shows when no Kits load.
 
       this.requestUpdate();
-      this.loading = false;
     } catch (error) {
       this.errorMessage = this.t.failedToLoadData.replace(
         "{error}",
@@ -3226,7 +3235,6 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
       this.returningSites = [];
       this.filteredSites = [];
       this.filters = [];
-      this.loading = false;
     }
   }
 

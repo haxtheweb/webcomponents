@@ -305,6 +305,7 @@ describe("hax-store primitives + registration wiring", () => {
       stash("elementList");
       HAXStore.activeHaxBody = {
         haxInsert: () => {},
+        announceInsert: () => {},
         haxReplaceNode: () => {},
       };
       HAXStore.activeNode = null;
@@ -534,6 +535,7 @@ describe("hax-store primitives + registration wiring", () => {
       const inserted = [];
       stash("activeHaxBody");
       HAXStore.activeHaxBody = {
+        announceInsert: () => {},
         haxInsert: (tag, content, props) => {
           inserted.push([tag, content, props]);
         },

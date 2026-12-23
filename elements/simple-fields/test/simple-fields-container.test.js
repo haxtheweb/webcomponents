@@ -244,6 +244,18 @@ describe("simple-fields-container", () => {
     expect(result).to.exist;
   });
 
+  it("a field with no error has no words in its description", async () => {
+    // #error-message describes the input, so "false" was read on every field
+    el.error = false;
+    el.errorMessage = false;
+    await el.updateComplete;
+    const message = el.shadowRoot.querySelector("#error-message");
+    expect(message.textContent.trim()).to.equal("");
+    el.errorMessage = "Enter a name";
+    await el.updateComplete;
+    expect(message.textContent.trim()).to.equal("Enter a name");
+  });
+
   it("descriptionTemplate renders description div", () => {
     el.type = "textarea";
     el.description = "A description";
