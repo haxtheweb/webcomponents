@@ -131,7 +131,7 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       moveDown: "Move down",
       remove: "Remove",
       add: "Add to {region}",
-      newRecord: "New {region} content",
+      newRecord: "New content: {region}",
       empty: "Nothing shows here on this page yet. Add content to start.",
       saved: "{region} saved",
       demoSaved: "{region} saved in this demo. Nothing is sent.",
@@ -400,7 +400,14 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       true,
     );
     this._rows = this._rows.concat([row]);
-    this.updateComplete.then(() => this._activate(row.body));
+    this.updateComplete.then(() => {
+      this._activate(row.body);
+      // off the button, so typing doesn't press it again
+      const block = row.body.firstElementChild || row.body;
+      if (typeof block.focus === "function") {
+        block.focus();
+      }
+    });
   }
 
   /**

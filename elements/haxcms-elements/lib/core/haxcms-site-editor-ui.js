@@ -12713,8 +12713,10 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // redundant second update (Lit change-in-update warning). This method
     // now only handles the store / daemon / tray side-effects.
     if (newValue) {
+      this._dropDetachedActiveNode();
       // store a content copy of original state as text, waiting for a paint / full setup
       setTimeout(async () => {
+        this._dropDetachedActiveNode();
         if (HAXStore.activeHaxBody) {
           this._originalContent = await HAXStore.activeHaxBody.haxToContent();
         }
@@ -12748,6 +12750,17 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       // Accessibility (WCAG 2.4.3): the control that switched modes may be
       // gone now, which drops focus to <body>; put it somewhere useful
       setTimeout(() => this._focusAfterEditModeChange(newValue), 300);
+    }
+  }
+  /**
+   * A save draws the page again, so the block selected before it is no longer
+   * on the page. Nothing may keep offering its Configure form: what is typed
+   * there would go nowhere (haxtheweb/issues#3559 S52)
+   */
+  _dropDetachedActiveNode() {
+    const node = HAXStore.activeNode;
+    if (node && node.nodeType && !node.isConnected) {
+      HAXStore.activeNode = null;
     }
   }
   /**

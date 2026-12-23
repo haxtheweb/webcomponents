@@ -169,7 +169,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       useUploadWorkflow: "Use the existing upload workflow to process files.",
       requestFailed: "Request failed",
       operationFailed: "Operation failed",
-      pageDeletedSelecting: "Page deleted {title}, selecting another page",
+      pageDeletedSelecting: "Page deleted: {title}",
       createdOpenToEdit: "Created {title} — open it to edit",
       page: "page",
       unsavedEditsWaiting: "Unsaved edits to {title} are kept in this browser.",

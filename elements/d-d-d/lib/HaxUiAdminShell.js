@@ -181,7 +181,10 @@ export const HaxUiAdminShell = [
     .rail-item.sub {
       height: auto;
       min-height: calc(var(--hax-ui-row-height) - 4px);
-      padding: 2px var(--hax-ui-gap-md);
+      /* tight, so the longest names fit on one line beside a count */
+      gap: 6px;
+      padding-block: 2px;
+      padding-inline: var(--hax-ui-gap-md) 4px;
       font-size: var(--hax-ui-admin-font-size-xs);
     }
     .rail-item.sub simple-icon-lite {

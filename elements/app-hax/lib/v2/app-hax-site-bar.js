@@ -19,6 +19,7 @@ import "@haxtheweb/simple-toolbar/lib/simple-toolbar-button.js";
 import "@haxtheweb/simple-fields/lib/simple-context-menu.js";
 import { toJS } from "mobx";
 import { store } from "./AppHaxStore.js";
+import { findSite } from "./app-hax-find-site.js";
 import "./app-hax-user-access-modal.js";
 import "./app-hax-confirmation-modal.js";
 import "./app-hax-site-address-modal.js";
@@ -325,13 +326,16 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
     this.openCreateTemplateDialog(site);
   }
 
+  /** the site's folder name, as its address ends */
+  _folder() {
+    return this.getSiteMachineName ? this.getSiteMachineName() : "";
+  }
+
   getSiteRecord() {
     if (!store || !store.manifest || !Array.isArray(store.manifest.items)) {
       return null;
     }
-    return toJS(
-      store.manifest.items.filter((item) => item.id === this.siteId).pop(),
-    );
+    return toJS(findSite(store.manifest.items, this.siteId, this._folder()));
   }
 
   openCreateTemplateDialog(site) {
@@ -528,6 +532,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
 
     // Set the active site ID so the modal can access store.activeSite
     store.activeSiteId = this.siteId;
+    store.activeSiteName = this._folder();
 
     // Import simple-modal and then show the user access modal
     import("@haxtheweb/simple-modal/simple-modal.js").then(() => {
@@ -591,11 +596,10 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
 
     store.activeSiteOp = op;
     store.activeSiteId = this.siteId;
+    store.activeSiteName = this._folder();
 
     // Find the site data from the store
-    const site = toJS(
-      store.manifest.items.filter((item) => item.id === this.siteId).pop(),
-    );
+    const site = this.getSiteRecord();
 
     if (!site) {
       console.error("Site not found for ID:", this.siteId);
@@ -647,6 +651,7 @@ export class AppHaxSiteBars extends I18NMixin(SimpleColors) {
   cancelOperation() {
     store.activeSiteOp = "";
     store.activeSiteId = null;
+    store.activeSiteName = "";
     globalThis.dispatchEvent(
       new CustomEvent("simple-modal-hide", {
         bubbles: true,

@@ -3316,7 +3316,9 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
         return false;
       }
       if (node && node.nodeType === 1 && node.parentNode === this) {
-        return true;
+        // Page details is a control in the body, not text: its keys are its
+        // own, Tab included
+        return node.localName !== "page-break";
       }
     }
     return false;

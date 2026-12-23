@@ -8,7 +8,7 @@
  * reached the server, a refresh, a closed tab or a mistaken "discard"
  * can be undone by restoring the copy the next time the page is edited.
  *
- * The copy is taken about 10 seconds after the last change (and when the
+ * The copy is taken about a second after the last change (and when the
  * tab is hidden or closing, and just before a save is sent). A change is
  * what the editor's undo history counts as one. A successful save drops
  * the copy, and so does undoing every change. Copies are per site and page,
@@ -27,6 +27,8 @@ import {
 } from "@haxtheweb/utils/lib/data-loss-trap.js";
 
 const PREFIX = "haxcms-page|";
+/** quiet time after typing before a copy is taken */
+const PAGE_DRAFT_IDLE_MS = 1000;
 const part = (value) => encodeURIComponent(String(value ?? ""));
 
 /** The draft key of one page of one site. */
@@ -217,11 +219,17 @@ export function startPageDraft({ siteName, item, body, idleMs } = {}) {
       },
     };
   };
-  state.watcher = watchUnsavedWork(key, () => read(false), { idleMs });
+  state.watcher = watchUnsavedWork(key, () => read(true), {
+    idleMs: typeof idleMs === "number" ? idleMs : PAGE_DRAFT_IDLE_MS,
+  });
   state.read = read;
   state.onChange = () => state.watcher.touch();
   // hax-body's undo history says when the content really changed
   body.addEventListener("stack-changed", state.onChange);
+  // typing reaches the undo history a moment later: count it as it happens,
+  // and take a copy soon after, since one started while the tab closes may
+  // never land
+  body.addEventListener("input", state.onChange);
   active = state;
   return key;
 }
@@ -250,6 +258,7 @@ export function stopPageDraft() {
     return;
   }
   active.body.removeEventListener("stack-changed", active.onChange);
+  active.body.removeEventListener("input", active.onChange);
   active.watcher.stop();
   active = null;
 }

@@ -265,6 +265,7 @@ export class AppHaxSiteDetails extends I18NMixin(SimpleColors) {
     const siteID = target.getAttribute("data-site");
     store.activeSiteOp = op;
     store.activeSiteId = siteID;
+    store.activeSiteName = "";
 
     const site = toJS(
       store.manifest.items.filter((item) => item.id === siteID).pop(),

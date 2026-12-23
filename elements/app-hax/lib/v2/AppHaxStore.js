@@ -8,6 +8,7 @@ import {
   onPreferenceChanged,
 } from "@haxtheweb/utils/lib/user-preferences.js";
 import { observable, makeObservable, computed, configure } from "mobx";
+import { findSite } from "./app-hax-find-site.js";
 import { DeviceDetails } from "@haxtheweb/replace-tag/lib/PerformanceDetect.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 configure({ enforceActions: false }); // strict mode off
@@ -94,6 +95,7 @@ class Store {
     this.appMode = "search";
     this.activeSiteOp = null;
     this.activeSiteId = null;
+    this.activeSiteName = "";
     // English route text lives here; app-hax translates it at display time
     // via the keys in tKeys (defined in app-hax's this.t)
     this.baseRoutes = [
@@ -264,6 +266,7 @@ class Store {
       badDevice: observable, // if we have a terrible device or not based on detected speeds
       activeSiteOp: observable, // active operation for sites if working with them
       activeSiteId: observable, // active Item if working w/ sites
+      activeSiteName: observable, // its folder, for sites that share an id
       activeSite: computed, // activeSite from ID
       siteReady: observable, // implied that we had a site and then it got built and we can leave app
       refreshSiteList: observable, // used to force state to refresh sitelisting
@@ -283,13 +286,10 @@ class Store {
   // filter to just get data about THIS site
   get activeSite() {
     if (this.activeSiteId && this.manifest && this.manifest.items) {
-      const sites = this.manifest.items.filter(
-        (item) => item.id === this.activeSiteId,
+      return (
+        findSite(this.manifest.items, this.activeSiteId, this.activeSiteName) ||
+        null
       );
-      if (sites.length === 1) {
-        return sites.pop();
-      }
-      return null;
     }
     return undefined;
   }

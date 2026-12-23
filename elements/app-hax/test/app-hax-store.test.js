@@ -1,3 +1,4 @@
+import { findSite } from "../lib/v2/app-hax-find-site.js";
 import { expect } from "@open-wc/testing";
 
 // Clear demo appSettings BEFORE importing the store singleton so it boots
@@ -546,5 +547,27 @@ describe("AppHaxStore", () => {
       // appEl is set by the app-hax element, initially null
       expect(testStore.appEl).to.be.null;
     });
+  });
+});
+
+// haxtheweb/issues#3559 S27: Archive on one card asked to archive another
+describe("sites that share an id", () => {
+  const site = (name) => ({ id: "same", metadata: { site: { name } } });
+  const items = [site("first"), site("second")];
+
+  it("are told apart by their folder", () => {
+    expect(findSite(items, "same", "first")).to.equal(items[0]);
+    expect(findSite(items, "same", "second")).to.equal(items[1]);
+  });
+
+  it("are never guessed", () => {
+    expect(findSite(items, "same")).to.equal(undefined);
+    expect(findSite(items, "same", "other")).to.equal(undefined);
+  });
+
+  it("a site with its own id needs no folder", () => {
+    expect(findSite([site("only")], "same").metadata.site.name).to.equal(
+      "only",
+    );
   });
 });

@@ -760,7 +760,7 @@ describe("haxcms-files-admin-dialog haxtheweb/issues#3542", () => {
       detail: { message: "Could not upload x.svg: File type not allowed" },
     });
     expect(el.errorMessage).to.equal(
-      "Could not upload x.svg: File type not allowed. This site accepts: png, jpg. Accepted file types are set in System Settings, Media, Accepted file formats.",
+      "Could not upload x.svg: File type not allowed. This site accepts: png, jpg. A system administrator can change which file types are accepted.",
     );
     el.nodeId = "item-1";
     el.addFiles({ files: [] });
