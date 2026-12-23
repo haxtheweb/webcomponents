@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Fêrbûna min",
+    "description": "Panela tiştên ku mêvan li ser vê rûpelê, beşê an malperê kirine."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Qad",
+        "description": "Li gorî vê rûpelê kîjan rûpelan digire nav xwe",
+        "options": {
+          "page": "Ev rûpel",
+          "parent": "Rûpela dayik û binrûpelên wê",
+          "branch": "Ev şax (rûpela dayik û her tiştê di bin wê de)",
+          "children": "Hemû binrûpelên vê rûpelê",
+          "site": "Tevahiya malperê"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Dîmena destpêkê",
+        "description": "Grafîk pêşî çalakiyê çawa kom dike",
+        "options": {
+          "concepts": "Têgeh",
+          "tags": "Etîket",
+          "sections": "Beş",
+          "activity": "Çalakî",
+          "element": "Hêman",
+          "map": "Nexşe"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Armanc",
+        "description": "Xeleka armancê li ser radarê, bi sedî (0 wê vedişêre)"
+      },
+      {
+        "property": "tiles",
+        "title": "Qutiyên kurteyê"
+      },
+      {
+        "property": "chart",
+        "title": "Grafîk"
+      },
+      {
+        "property": "pages",
+        "title": "Rûpel"
+      },
+      {
+        "property": "recent",
+        "title": "Çalakiya dawî"
+      },
+      {
+        "property": "preferences",
+        "title": "Tercîh"
+      }
+    ]
+  }
+}

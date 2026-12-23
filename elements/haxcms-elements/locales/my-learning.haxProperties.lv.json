@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mana mācīšanās",
+    "description": "Pārskats par to, ko apmeklētājs paveicis šajā lapā, sadaļā vai vietnē."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Tvērums",
+        "description": "Kuras lapas tas aptver attiecībā pret šo lapu",
+        "options": {
+          "page": "Šī lapa",
+          "parent": "Vecāklapa un tās apakšlapas",
+          "branch": "Šis zars (vecāklapa un viss zem tās)",
+          "children": "Visas šīs lapas apakšlapas",
+          "site": "Visa vietne"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Sākuma skats",
+        "description": "Kā diagramma vispirms grupē aktivitātes",
+        "options": {
+          "concepts": "Jēdzieni",
+          "tags": "Birkas",
+          "sections": "Sadaļas",
+          "activity": "Aktivitāte",
+          "element": "Elements",
+          "map": "Karte"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Mērķis",
+        "description": "Mērķa gredzens radarā, procentos (0 to paslēpj)"
+      },
+      {
+        "property": "tiles",
+        "title": "Kopsavilkuma flīzes"
+      },
+      {
+        "property": "chart",
+        "title": "Diagramma"
+      },
+      {
+        "property": "pages",
+        "title": "Lapas"
+      },
+      {
+        "property": "recent",
+        "title": "Nesenā darbība"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferences"
+      }
+    ]
+  }
+}

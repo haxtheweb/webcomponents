@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Naspoorspeler",
+    "description": "Speel 'n HAXcms-enjinnaspoor terug: die hake wat afgegaan het en die inproppe wat dit uitgevoer het, elke bergingsbestek, die werfslot en die antwoord. Vergelyk twee naspore gebeurtenis vir gebeurtenis."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Naspoorlêer",
+        "description": "'n NDJSON-uitvoer uit die log-inprop se Traces-aansig, of een naspoor as JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksie",
+        "description": "Die naspoor-ID om eerste te wys; die eerste transaksie in die lêer wanneer leeg"
+      },
+      {
+        "property": "compareId",
+        "title": "Vergelyk met",
+        "description": "Die naspoor-ID om mee te vergelyk in die Vergelyk-aansig"
+      },
+      {
+        "property": "view",
+        "title": "Aansig",
+        "description": "Leeg wys die tydlyn, of die lys vir lesers wat minder beweging verkies",
+        "options": {
+          "": "Tydlyn (lys met minder beweging)",
+          "timeline": "Tydlyn",
+          "list": "Lys",
+          "compare": "Vergelyk"
+        }
+      }
+    ]
+  }
+}

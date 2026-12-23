@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "د نقشې فایل",
+    "description": "د نقشې د معلوماتو فایل (له Google Earth څخه KMZ یا KML) ښيي: په کې هر ځای د لېست په بڼه، د ښکته کولو له لینک سره. متقابله نقشه ژر راځي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "د نقشې فایل",
+        "description": "یو .kmz یا .kml فایل پورته کړئ یا یې لینک ورکړئ."
+      },
+      {
+        "property": "label",
+        "title": "د نقشې نوم",
+        "description": "د نقشې د سرلیک په توګه ښودل کېږي او د سکرین لوستونکي یې لولي."
+      },
+      {
+        "slot": "",
+        "title": "تشریح",
+        "description": "نقشه څه ښيي."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "د فایل بڼه",
+        "description": "پر اتوماتیک یې پرېږدئ چې د فایل له نوم څخه ولوستل شي.",
+        "options": {
+          "": "اتومات",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

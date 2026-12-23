@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Pamuter tilas",
+    "description": "Muter maneh tilas mesin HAXcms: hook sing mlaku lan plugin sing nglakokake, saben cakupan panyimpenan, kunci situs lan tanggapan. Mbandhingake rong tilas siji-siji kedadean."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "File tilas",
+        "description": "Ekspor NDJSON saka tampilan Traces plugin log, utawa siji tilas minangka JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksi",
+        "description": "Id tilas sing dituduhake dhisik; transaksi pisanan ing file yen kosong"
+      },
+      {
+        "property": "compareId",
+        "title": "Bandhingaké karo",
+        "description": "Id tilas kanggo dibandhingake ing tampilan Bandhingake"
+      },
+      {
+        "property": "view",
+        "title": "Tampilan",
+        "description": "Kosong nuduhake garis wektu, utawa dhaptar kanggo pamaca sing luwih seneng obahan sithik",
+        "options": {
+          "": "Garis wektu (dhaptar yen obahan dikurangi)",
+          "timeline": "Garis wektu",
+          "list": "Dhaptar",
+          "compare": "Bandhingake"
+        }
+      }
+    ]
+  }
+}

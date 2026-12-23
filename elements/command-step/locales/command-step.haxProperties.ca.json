@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Pas d'ordre",
+    "description": "Una ordre per executar, què hauries de veure quan funciona i què fer si no funciona."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Títol",
+        "description": "Què fa aquest pas; es mostra a la capçalera."
+      },
+      {
+        "property": "command",
+        "title": "Ordre",
+        "description": "L'ordre que s'ha d'executar. Text sense format; es conserven els salts de línia."
+      },
+      {
+        "property": "output",
+        "title": "Hauries de veure",
+        "description": "El que mostra l'ordre quan funciona. Deixa-ho buit per amagar aquesta part."
+      },
+      {
+        "slot": "",
+        "title": "Si no coincideix",
+        "description": "Què provar quan el resultat és diferent."
+      }
+    ]
+  }
+}

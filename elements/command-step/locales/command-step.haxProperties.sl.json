@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Korak z ukazom",
+    "description": "Ukaz za zagon, kaj bi morali videti, ko deluje, in kaj storiti, če ne."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Naslov",
+        "description": "Kaj naredi ta korak; prikazano v glavi."
+      },
+      {
+        "property": "command",
+        "title": "Ukaz",
+        "description": "Ukaz za zagon. Navadno besedilo; prelomi vrstic se ohranijo."
+      },
+      {
+        "property": "output",
+        "title": "Videti bi morali",
+        "description": "Kaj ukaz izpiše, ko deluje. Pustite prazno, da skrijete ta del."
+      },
+      {
+        "slot": "",
+        "title": "Če se ne ujema",
+        "description": "Kaj poskusiti, ko je izpis drugačen."
+      }
+    ]
+  }
+}

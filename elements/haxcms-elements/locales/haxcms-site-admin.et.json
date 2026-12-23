@@ -21,6 +21,8 @@
   "viewsDescription": "Salvestatud päringud, mida kuvatakse plokkidena",
   "features": "Funktsioonid",
   "featuresDescription": "Lülitage võimalused sisse või välja",
+  "plugins": "Pluginad",
+  "pluginsDescription": "Lülita selle saidi pluginaid sisse või välja",
   "editor": "Redaktor",
   "editorDescription": "Kogemustase ja tööriistariba",
   "blocks": "Plokid",

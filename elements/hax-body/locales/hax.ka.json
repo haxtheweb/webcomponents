@@ -425,6 +425,9 @@
   "layout3-1": "2: უფრო ფართო და უფრო ვიწრო",
   "linkAddress": "ბმულის მისამართი",
   "linkPlaceholder": "ჩასვით ან აკრიფეთ ბმული",
+  "linkNewWindow": "ახალ ფანჯარაში გახსნა",
+  "linkOpensNewWindow": "იხსნება ახალ ფანჯარაში",
+  "linkOptions": "ბმულის პარამეტრები",
   "listsOnly": "მხოლოდ სიები",
   "moreFormats": "მეტი ფორმატი",
   "moreTools": "მეტი ხელსაწყო",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ამ ფილტრს არც ერთი შაბლონი არ შეესაბამება.",
   "includeTemplateFiles": "მის მიერ გამოყენებული ფაილების ჩართვა",
   "includeTemplateFilesDescription": "აკოპირებს სურათებსა და დოკუმენტებს, რომლებზეც ბმულებია, რათა სხვა საიტზეც იმუშაოს.",
+  "templateSavedIn": "შაბლონი „{title}“ შენახულია ({where})",
+  "templateSavedInWithOneFile": "შაბლონი „{title}“ შენახულია 1 ფაილით ({where})",
+  "templateSavedInWithFiles": "შაბლონი „{title}“ შენახულია {count} ფაილით ({where})",
+  "templateSavedInWithoutFiles": "შაბლონი „{title}“ შენახულია ({where}), მაგრამ არა მისი ფაილები: {message}",
   "uploadTooLarge": "ფაილი არის {size} MB, ეს საიტი კი იღებს ფაილებს {max} MB-მდე"
 }

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Pemain garis masa",
+    "description": "Peristiwa dalam masa, dengan tiga cara: jalur boleh seret dengan gambaran keseluruhan, satu slaid setiap peristiwa, atau senarai biasa. Peristiwa ialah senarai yang anda tulis, setiap satu dengan tarikh dan tajuk."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Tajuk",
+        "description": "Dipaparkan pada pengepala garis masa."
+      },
+      {
+        "property": "view",
+        "title": "Paparan",
+        "description": "Cara garis masa dibuka: jalur yang anda seret, satu slaid setiap peristiwa, atau senarai biasa.",
+        "options": {
+          "bands": "Jalur",
+          "slides": "Slaid",
+          "list": "Senarai"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Peristiwa",
+        "description": "Senarai dengan satu item setiap peristiwa. Mulakan setiap item dengan tarikh dalam elemen time, kemudian tajuk, kemudian sebarang teks atau imej."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Sembunyikan pengepala",
+        "description": "Buang bingkai dan pengepala, untuk garis masa di dalam blok lain."
+      }
+    ]
+  }
+}

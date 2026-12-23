@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Sajtet e rrjetit HAX",
+    "description": "Çdo sajt në rrjetin HAX si kartë, me ikonat e animuara dhe ngjyrat e shiritit të rrjetit"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Cilat sajte, me radhë (id të ndara me hapësira: web cloud try learn lab elements art psu); lëreni bosh për të gjitha"
+      }
+    ]
+  }
+}

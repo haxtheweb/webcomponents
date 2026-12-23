@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Smart samling",
+    "description": "Samling bygget ud fra webstedets manifestdata."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Overordnet",
+        "description": "Begræns resultaterne til elementer med denne overordnede side."
+      },
+      {
+        "property": "tags",
+        "title": "Mærker",
+        "description": "Filtrer efter tags (adskilt af kommaer)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sidetype",
+        "description": "Filtrer efter sidetype."
+      },
+      {
+        "property": "published",
+        "title": "Udgivelsesstatus",
+        "description": "Filtrer efter udgivelsesstatus."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status for skjult i menuer",
+        "description": "Filtrer efter status for skjult i menuer."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Relaterede elementer",
+        "description": "Filtrer efter relaterede elementer."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sortér efter",
+        "options": {
+          "title": "Titel",
+          "metadata.updated": "Opdateringsdato",
+          "metadata.created": "Oprettelsesdato",
+          "order": "Rækkefølge"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Grænse",
+        "description": "Begræns antallet af resultater."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Bryd smart samling op",
+        "description": "Konverter til en samlingsliste til direkte redigering; elementer opdateres ikke længere automatisk fra kildesiderne."
+      }
+    ]
+  }
+}

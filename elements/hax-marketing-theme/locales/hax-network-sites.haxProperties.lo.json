@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "ເວັບໄຊໃນເຄືອຂ່າຍ HAX",
+    "description": "ທຸກເວັບໄຊໃນເຄືອຂ່າຍ HAX ເປັນບັດ, ພ້ອມໄອຄອນເຄື່ອນໄຫວ ແລະ ສີຂອງແຖບເຄືອຂ່າຍ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "ເວັບໄຊໃດແດ່, ຕາມລຳດັບ (id ຂັ້ນດ້ວຍຍະຫວ່າງ: web cloud try learn lab elements art psu); ປະຫວ່າງເພື່ອສະແດງທັງໝົດ"
+      }
+    ]
+  }
+}

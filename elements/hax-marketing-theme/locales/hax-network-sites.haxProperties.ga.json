@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Suímh líonra HAX",
+    "description": "Gach suíomh i líonra HAX mar chárta, le deilbhíní beoite agus dathanna bharra an líonra"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Cé na suíomhanna, in ord (aitheantóirí scartha le spásanna: web cloud try learn lab elements art psu); fág folamh do gach ceann"
+      }
+    ]
+  }
+}

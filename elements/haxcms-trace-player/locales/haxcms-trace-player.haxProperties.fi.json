@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Jäljen toistin",
+    "description": "Toistaa HAXcms-moottorin jäljen: lauenneet koukut ja ne suorittaneet laajennukset, jokaisen tallennusalueen, sivuston lukon ja vastauksen. Vertaa kahta jälkeä tapahtuma tapahtumalta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Jälkitiedosto",
+        "description": "NDJSON-vienti lokilaajennuksen Traces-näkymästä tai yksi jälki JSON-muodossa"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaktio",
+        "description": "Ensin näytettävän jäljen tunnus; jos tyhjä, tiedoston ensimmäinen tapahtuma"
+      },
+      {
+        "property": "compareId",
+        "title": "Vertaa kohteeseen",
+        "description": "Jäljen tunnus, johon verrataan Vertaa-näkymässä"
+      },
+      {
+        "property": "view",
+        "title": "Näkymä",
+        "description": "Tyhjä näyttää aikajanan tai luettelon lukijoille, jotka haluavat vähemmän liikettä",
+        "options": {
+          "": "Aikajana (luettelo, kun liikettä on vähennetty)",
+          "timeline": "Aikajana",
+          "list": "Luettelo",
+          "compare": "Vertaa"
+        }
+      }
+    ]
+  }
+}

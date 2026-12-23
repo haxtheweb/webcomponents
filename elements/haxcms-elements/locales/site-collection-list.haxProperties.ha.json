@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Tarin wayo",
+    "description": "Tarin da aka gina daga bayanan manifest na gidan yanar gizo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Uwa",
+        "description": "Taƙaita sakamako zuwa abubuwa masu wannan babban shafi."
+      },
+      {
+        "property": "tags",
+        "title": "Tag-tag",
+        "description": "Tace ta alamomi (an raba da waƙafi)."
+      },
+      {
+        "property": "pageType",
+        "title": "Nau'in shafi",
+        "description": "Tace ta nau'in shafi."
+      },
+      {
+        "property": "published",
+        "title": "Matsayin wallafawa",
+        "description": "Tace ta matsayin wallafawa."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Matsayin ɓoyewa a menu",
+        "description": "Tace ta matsayin ɓoyewa a menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Abubuwa masu alaƙa",
+        "description": "Tace ta abubuwa masu alaƙa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Jera ta",
+        "options": {
+          "title": "Take",
+          "metadata.updated": "Ranar sabuntawa",
+          "metadata.created": "Ranar ƙirƙira",
+          "order": "Tsari"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Iyaka",
+        "description": "Taƙaita yawan sakamako."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Raba tarin wayo",
+        "description": "Juya zuwa Jerin tari don gyara kai tsaye; abubuwa za su daina sabunta kansu daga shafukan asali."
+      }
+    ]
+  }
+}

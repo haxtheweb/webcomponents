@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} को डाउनलोड के लिए तैयार किया जा रहा है",
   "optionsFor": "{title} के विकल्प",
   "copySiteTitle": "{title} की कॉपी बनाएँ?",
+  "copySiteMessage": "उन्हीं पेजों, फ़ाइलों और सेटिंग्स के साथ \"{title} (copy)\" नाम की नई साइट बनाता है। मूल साइट नहीं बदलती।",
   "copySiteConfirm": "साइट कॉपी करें",
   "archiveSiteTitle": "{title} को संग्रहीत करें?",
   "archiveSiteMessage": "{title} आपकी सक्रिय साइटों से हट जाएगी। आप इसे कभी भी संग्रहीत से पुनर्स्थापित या डाउनलोड कर सकते हैं।",

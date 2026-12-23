@@ -2,10 +2,11 @@
   "barChart": "Andmed · Tulpdiagramm",
   "lineChart": "Andmed · Joondiagramm",
   "pieChart": "Andmed · Sektordiagramm",
-  "showDataTable": "Kuva andmetabel",
-  "downloadData": "Laadi andmed alla (.csv)",
-  "series": "Seeria {n}",
   "barChartLabel": "tulpdiagramm",
   "lineChartLabel": "joondiagramm",
-  "pieChartLabel": "sektordiagramm"
+  "pieChartLabel": "sektordiagramm",
+  "showDataTable": "Kuva andmetabel",
+  "dataTable": "Andmetabel",
+  "downloadData": "Laadi andmed alla (.csv)",
+  "series": "Seeria {n}"
 }

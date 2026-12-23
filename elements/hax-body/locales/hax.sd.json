@@ -425,6 +425,9 @@
   "layout3-1": "2: وڌيڪ ويڪرو ۽ وڌيڪ سوڙهو",
   "linkAddress": "لنڪ جو پتو",
   "linkPlaceholder": "لنڪ پيسٽ ڪريو يا لکو",
+  "linkNewWindow": "نئين ونڊو ۾ کوليو",
+  "linkOpensNewWindow": "نئين ونڊو ۾ کلي ٿو",
+  "linkOptions": "لنڪ جا اختيار",
   "listsOnly": "صرف فهرستون",
   "moreFormats": "وڌيڪ فارميٽ",
   "moreTools": "وڌيڪ اوزار",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ڪو به سانچو ان فلٽر سان نٿو ملي.",
   "includeTemplateFiles": "اهي فائلون شامل ڪريو جيڪي اهو استعمال ڪري ٿو",
   "includeTemplateFilesDescription": "انهن تصويرن ۽ دستاويزن کي نقل ڪري ٿو جن سان اهو ڳنڍيل آهي، ته جيئن اهو ٻي سائيٽ تي به ڪم ڪري.",
+  "templateSavedIn": "ٽيمپليٽ \"{title}\" محفوظ ٿيو ({where})",
+  "templateSavedInWithOneFile": "ٽيمپليٽ \"{title}\" 1 فائل سان محفوظ ٿيو ({where})",
+  "templateSavedInWithFiles": "ٽيمپليٽ \"{title}\" {count} فائلن سان محفوظ ٿيو ({where})",
+  "templateSavedInWithoutFiles": "ٽيمپليٽ \"{title}\" محفوظ ٿيو ({where})، پر ان جون فائلون نه: {message}",
   "uploadTooLarge": "فائل {size} MB آهي، ۽ هيءَ سائيٽ {max} MB تائين فائلون وٺي ٿي"
 }

@@ -35,6 +35,8 @@
   "requiredHelp": "HAX vajab seda pluginat; seda ei saa välja lülitada.",
   "locked": "Hoitakse sees",
   "lockedHelp": "See paigaldus hoiab seda pluginat sees.",
+  "onEverywhere": "Sees kõigil saitidel",
+  "onEverywhereHelp": "See HAXcms lülitab selle sisse kõigil saitidel, seega saab selle välja lülitada ainult süsteemiadministraator.",
   "blocked": "Blokeeritud",
   "blockedHelp": "See paigaldus ei luba seda pluginat.",
   "missing": "Vajab: {list}, mis pole paigaldatud",

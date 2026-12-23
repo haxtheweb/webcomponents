@@ -152,6 +152,7 @@
   "importKindQuiz": "クイズ",
   "importKindLink": "リンク",
   "importKindFiles": "ファイル",
+  "noKitsMatchSearch": "「{term}」に一致する Kit はありません。",
   "clearSearch": "検索をクリア",
   "showAllKits": "すべての Kit を表示",
   "archivedSitesHeading": "アーカイブ済みのサイト",

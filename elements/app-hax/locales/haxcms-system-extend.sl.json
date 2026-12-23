@@ -35,6 +35,8 @@
   "requiredHelp": "HAX potrebuje ta vtičnik; ni ga mogoče izklopiti.",
   "locked": "Ostaja vklopljen",
   "lockedHelp": "Ta namestitev ohranja ta vtičnik vklopljen.",
+  "onEverywhere": "Vklopljeno za vsa spletišča",
+  "onEverywhereHelp": "Ta HAXcms ga vklopi za vsa spletišča, zato ga lahko izklopi le skrbnik sistema.",
   "blocked": "Blokirano",
   "blockedHelp": "Ta namestitev ne dovoli tega vtičnika.",
   "missing": "Potrebuje {list}, ki ni nameščen",

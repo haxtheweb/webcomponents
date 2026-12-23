@@ -425,6 +425,9 @@
   "layout3-1": "2: zabalagoa eta estuagoa",
   "linkAddress": "Estekaren helbidea",
   "linkPlaceholder": "Itsatsi edo idatzi esteka bat",
+  "linkNewWindow": "Ireki leiho berrian",
+  "linkOpensNewWindow": "Leiho berrian irekitzen da",
+  "linkOptions": "Estekaren aukerak",
   "listsOnly": "Zerrendak bakarrik",
   "moreFormats": "Formatu gehiago",
   "moreTools": "Tresna gehiago",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ez dago iragazki horrekin bat datorren txantiloirik.",
   "includeTemplateFiles": "Sartu erabiltzen dituen fitxategiak",
   "includeTemplateFilesDescription": "Estekatzen dituen irudiak eta dokumentuak kopiatzen ditu, beste gune batean ere funtziona dezan.",
+  "templateSavedIn": "\"{title}\" txantiloia gorde da ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" txantiloia fitxategi batekin gorde da ({where})",
+  "templateSavedInWithFiles": "\"{title}\" txantiloia {count} fitxategirekin gorde da ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" txantiloia gorde da ({where}), baina ez bere fitxategiak: {message}",
   "uploadTooLarge": "fitxategiak {size} MB ditu, eta gune honek {max} MB arteko fitxategiak onartzen ditu"
 }

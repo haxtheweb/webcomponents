@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lesôfsluting",
+    "description": "Slút in les ôf: wat behannele is, kearnpunten, in kontrôle en wêr't it hinnegiet."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Wichtige punten",
+        "description": "Watst ûnthâlde moatst, ien per item."
+      },
+      {
+        "slot": "",
+        "title": "Kontrôle",
+        "description": "Eat om oer nei te tinken, meastal in selsrefleksjefraach."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Tekst foar folgjende stap",
+        "description": "Leech brûkt de titel fan de folgjende les."
+      },
+      {
+        "property": "nextLink",
+        "title": "Keppeling foar folgjende stap",
+        "description": "Leech giet nei de folgjende les."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Les",
+        "description": "De side fan in oare les om ôf te sluten; leech is de les fan dizze side."
+      }
+    ]
+  }
+}

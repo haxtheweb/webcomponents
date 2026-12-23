@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "سبق دا جائزہ",
+    "description": "سبق دے شروع وچ اہم گلاں دا خلاصہ بلاک۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "مقصد",
+        "description": "سکھن والے کیہ کر سکن گے، ہر آئٹم وچ اک۔"
+      },
+      {
+        "property": "needs",
+        "title": "تہانوں لوڑ پوے گی",
+        "description": "تیار رکھن والا سامان، اکاؤنٹ یا سیٹ اپ، ہر آئٹم وچ اک۔"
+      },
+      {
+        "property": "hideEstimate",
+        "title": "ویلے دا اندازہ لکاؤ",
+        "description": "سبق کنی دیر دا اے تے ایہدے وچ کیہ اے، ایہ لکاؤ۔"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "سبق",
+        "description": "کسے ہور سبق دا صفحہ جیہدے بارے دسنا اے؛ خالی دا مطلب ایس صفحے دا سبق۔"
+      }
+    ]
+  }
+}

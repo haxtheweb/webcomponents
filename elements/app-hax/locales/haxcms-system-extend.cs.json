@@ -35,6 +35,8 @@
   "requiredHelp": "HAX tento plugin potřebuje; nelze jej vypnout.",
   "locked": "Ponecháno zapnuté",
   "lockedHelp": "Toto nasazení ponechává tento plugin zapnutý.",
+  "onEverywhere": "Zapnuto pro všechny weby",
+  "onEverywhereHelp": "Tento HAXcms to zapíná pro všechny weby, takže to může vypnout jen správce systému.",
   "blocked": "Blokováno",
   "blockedHelp": "Toto nasazení tento plugin nepovoluje.",
   "missing": "Vyžaduje {list}, které není nainstalováno",

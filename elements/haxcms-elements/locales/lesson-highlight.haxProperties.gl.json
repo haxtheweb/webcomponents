@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Punto destacado da lección",
+    "description": "Un só punto destacado dentro dun resumo de lección."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Icona",
+        "description": "Icona que representa o concepto."
+      },
+      {
+        "slot": "title",
+        "title": "Título",
+        "description": "Concepto principal dunha ollada."
+      },
+      {
+        "slot": "",
+        "title": "Subtítulo",
+        "description": "Detalle adicional."
+      },
+      {
+        "property": "smart",
+        "title": "Datos intelixentes",
+        "description": "Usa o contexto do sistema para definir os detalles de forma dinámica.",
+        "options": {
+          "": "- ningún -",
+          "audio": "Número de audios",
+          "images": "Imaxes",
+          "objectives": "Obxectivos de aprendizaxe",
+          "pages": "Número de páxinas",
+          "playlists": "Número de listas de reprodución",
+          "readTime": "Tempo de lectura estimado",
+          "selfChecks": "Actividades interactivas",
+          "video": "Número de vídeos",
+          "videoLength": "Duración dos vídeos",
+          "dataTables": "Táboas de datos"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Cor de realce",
+        "description": "Cor de realce da icona."
+      },
+      {
+        "property": "disabled",
+        "title": "Desactivado",
+        "description": "Desactiva este punto destacado."
+      }
+    ]
+  }
+}

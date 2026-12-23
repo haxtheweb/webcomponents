@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kutip kaca iki",
+    "description": "Kutipan APA, MLA, Chicago utawa BibTeX sing bisa disalin kanggo kaca iki utawa kabeh situs, digawe saka informasi situs"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Apa sing dikutip",
+        "description": "Kutip kaca saiki utawa kabeh situs",
+        "options": {
+          "page": "Kaca iki",
+          "site": "Situs sakabèhé"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Gaya gawan",
+        "description": "Gaya sing dituduhake dhisik; pengunjung bisa ngganti gaya",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

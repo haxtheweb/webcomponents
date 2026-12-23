@@ -425,6 +425,9 @@
   "layout3-1": "2: fífẹ̀ jù àti tóóró jù",
   "linkAddress": "Àdírẹ́sì ìjápọ̀",
   "linkPlaceholder": "Lẹ̀ tàbí tẹ ìjápọ̀ kan",
+  "linkNewWindow": "Ṣí ní fèrèsé tuntun",
+  "linkOpensNewWindow": "Ó ń ṣí ní fèrèsé tuntun",
+  "linkOptions": "Àwọn àṣàyàn ìjápọ̀",
   "listsOnly": "Àkójọ nìkan",
   "moreFormats": "Ọ̀nà kíkọ sí i",
   "moreTools": "Irinṣẹ́ sí i",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Kò sí àwòṣe tí ó bá àsẹ́ yẹn mu.",
   "includeTemplateFiles": "Fi àwọn fáìlì tí ó ń lò kún un",
   "includeTemplateFilesDescription": "Ó ń ṣe ẹ̀dà àwọn àwòrán àti ìwé tí ó so mọ́, kí ó lè ṣiṣẹ́ lórí ojú-òpó mìíràn pẹ̀lú.",
+  "templateSavedIn": "A ti fi àwòṣe \"{title}\" pamọ́ ({where})",
+  "templateSavedInWithOneFile": "A ti fi àwòṣe \"{title}\" pamọ́ pẹ̀lú fáìlì 1 ({where})",
+  "templateSavedInWithFiles": "A ti fi àwòṣe \"{title}\" pamọ́ pẹ̀lú fáìlì {count} ({where})",
+  "templateSavedInWithoutFiles": "A ti fi àwòṣe \"{title}\" pamọ́ ({where}), ṣùgbọ́n kì í ṣe àwọn fáìlì rẹ̀: {message}",
   "uploadTooLarge": "fáìlì náà jẹ́ {size} MB, ojú-òpó yìí sì ń gba fáìlì títí dé {max} MB"
 }

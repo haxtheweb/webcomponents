@@ -152,6 +152,7 @@
   "importKindQuiz": "Kwizzijiet",
   "importKindLink": "Ħoloq",
   "importKindFiles": "Fajls",
+  "noKitsMatchSearch": "L-ebda Kit ma jaqbel ma' \"{term}\".",
   "clearSearch": "Ħassar it-tfittxija",
   "showAllKits": "Uri l-Kits kollha",
   "archivedSitesHeading": "Siti arkivjati",

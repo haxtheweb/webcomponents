@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Komando-urratsa",
+    "description": "Exekutatzeko komando bat, zer ikusi beharko zenukeen funtzionatzen duenean, eta zer egin funtzionatzen ez badu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Izenburua",
+        "description": "Urrats honek zer egiten duen, goiburuan erakusten dena."
+      },
+      {
+        "property": "command",
+        "title": "Komandoa",
+        "description": "Exekutatu beharreko komandoa. Testu soila; lerro-jauziak gorde egiten dira."
+      },
+      {
+        "property": "output",
+        "title": "Hau ikusi beharko zenuke",
+        "description": "Komandoak zer erakusten duen funtzionatzen duenean. Utzi hutsik zati hau ezkutatzeko."
+      },
+      {
+        "slot": "",
+        "title": "Bat ez badator",
+        "description": "Zer probatu emaitza desberdina denean."
+      }
+    ]
+  }
+}

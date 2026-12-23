@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Colección intelixente",
+    "description": "Colección creada a partir dos datos do manifesto do sitio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Páxina nai",
+        "description": "Limita os resultados aos elementos con esta páxina superior."
+      },
+      {
+        "property": "tags",
+        "title": "Etiquetas",
+        "description": "Filtra por etiquetas (separadas por comas)."
+      },
+      {
+        "property": "pageType",
+        "title": "Tipo de páxina",
+        "description": "Filtra por tipo de páxina."
+      },
+      {
+        "property": "published",
+        "title": "Estado de publicación",
+        "description": "Filtra por estado de publicación."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Estado de oculto nos menús",
+        "description": "Filtra polo estado de oculto nos menús."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Elementos relacionados",
+        "description": "Filtra por elementos relacionados."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ordenar por",
+        "options": {
+          "title": "Título",
+          "metadata.updated": "Data de actualización",
+          "metadata.created": "Data de creación",
+          "order": "Orde"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Límite",
+        "description": "Limita o número de resultados."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Separar a colección intelixente",
+        "description": "Converte nunha lista de colección para editala directamente; os elementos deixan de actualizarse desde as páxinas de orixe."
+      }
+    ]
+  }
+}

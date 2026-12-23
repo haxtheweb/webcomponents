@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gogls y dyfodol",
+    "description": "Y Future Traveler yn arnofio gyda'i gogls wedi'u goleuo; cliciwch arno i deithio i gyfnod arall"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Llinell oddi tano"
+      },
+      {
+        "property": "hint",
+        "title": "Sut i newid y cyfnod"
+      },
+      {
+        "property": "era",
+        "title": "Y cyfnod mae'n dechrau ynddo",
+        "options": {
+          "now": "Heddiw",
+          "steam": "1880au, oes y stêm",
+          "nouveau": "1900au, rhyfeddod modern",
+          "deco": "1920au, yr ugeiniau gwyllt",
+          "wartime": "1940au, poster y ffrynt cartref",
+          "tomorrow": "1960au, byd yfory",
+          "rainbow": "1970au, enfys",
+          "stripes": "1980au, arddull gorfforaethol",
+          "neon": "1980au, seiberpync",
+          "handheld": "Dyfais law, pedwar gwyrdd",
+          "web": "1990au, y we gynnar",
+          "polygon": "Polygonau 64-did",
+          "flash": "2000au, cartŵn gwe",
+          "terminal": "Terfynell"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Cuddio'r rhes o gyfnodau"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Label botwm i ddarllenwyr sgrin"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Label y rhes o gyfnodau"
+      }
+    ]
+  }
+}

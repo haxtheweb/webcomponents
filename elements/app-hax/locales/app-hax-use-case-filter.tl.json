@@ -152,6 +152,7 @@
   "importKindQuiz": "Mga pagsusulit",
   "importKindLink": "Mga link",
   "importKindFiles": "Mga file",
+  "noKitsMatchSearch": "Walang Kit na tumutugma sa \"{term}\".",
   "clearSearch": "I-clear ang paghahanap",
   "showAllKits": "Ipakita ang lahat ng Kit",
   "archivedSitesHeading": "Mga naka-archive na site",

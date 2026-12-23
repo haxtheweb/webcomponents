@@ -35,6 +35,8 @@
   "requiredHelp": "HAX tento doplnok potrebuje; nedá sa vypnúť.",
   "locked": "Ponechaný zapnutý",
   "lockedHelp": "Toto nasadenie ponecháva tento doplnok zapnutý.",
+  "onEverywhere": "Zapnuté pre všetky weby",
+  "onEverywhereHelp": "Tento HAXcms to zapína pre všetky weby, takže to môže vypnúť len správca systému.",
   "blocked": "Zablokovaný",
   "blockedHelp": "Toto nasadenie tento doplnok nepovoľuje.",
   "missing": "Potrebuje {list}, ktorý nie je nainštalovaný",

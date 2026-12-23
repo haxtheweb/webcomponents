@@ -21,6 +21,8 @@
   "viewsDescription": "Spremljeni upiti prikazani kao blokovi",
   "features": "Značajke",
   "featuresDescription": "Uključite ili isključite mogućnosti",
+  "plugins": "Dodaci",
+  "pluginsDescription": "Uključite ili isključite dodatke za ovo web-mjesto",
   "editor": "Uređivač",
   "editorDescription": "Razina iskustva i alatna traka",
   "blocks": "Blokovi",

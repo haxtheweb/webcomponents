@@ -35,6 +35,8 @@
   "requiredHelp": "I-HAX iyayidinga le plagi; ayinakucinywa.",
   "locked": "Igcinwe ivuliwe",
   "lockedHelp": "Olu fakelo lugcina le plagi ivuliwe.",
+  "onEverywhere": "Ivuliwe kuzo zonke iisayithi",
+  "onEverywhereHelp": "Le HAXcms iyivulela zonke iisayithi, ngoko ngumlawuli wenkqubo kuphela onokuyivala.",
   "blocked": "Ivaliwe",
   "blockedHelp": "Olu fakelo aluyivumeli le plagi.",
   "missing": "Ifuna {list}, engafakelwanga",

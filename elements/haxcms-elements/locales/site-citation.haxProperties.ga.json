@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Luaigh an leathanach seo",
+    "description": "Lua APA, MLA, Chicago nó BibTeX is féidir a chóipeáil don leathanach seo nó don suíomh iomlán, déanta as faisnéis an tsuímh"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Cad atá le lua",
+        "description": "Luaigh an leathanach reatha nó an suíomh iomlán",
+        "options": {
+          "page": "An leathanach seo",
+          "site": "An suíomh iomlán"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Stíl réamhshocraithe",
+        "description": "An stíl a thaispeántar ar dtús; is féidir le cuairteoirí í a athrú",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Pametna zbirka",
+    "description": "Zbirka izrađena iz podataka manifesta web-mjesta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Nadređena stranica",
+        "description": "Ograniči rezultate na stavke s ovom nadređenom stranicom."
+      },
+      {
+        "property": "tags",
+        "title": "Oznake",
+        "description": "Filtriraj po oznakama (odvojenima zarezima)."
+      },
+      {
+        "property": "pageType",
+        "title": "Vrsta stranice",
+        "description": "Filtriraj po vrsti stranice."
+      },
+      {
+        "property": "published",
+        "title": "Status objave",
+        "description": "Filtriraj po statusu objave."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status skrivenosti u izbornicima",
+        "description": "Filtriraj po statusu skrivenosti u izbornicima."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Povezane stavke",
+        "description": "Filtriraj po povezanim stavkama."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Poredaj po",
+        "options": {
+          "title": "Naslov",
+          "metadata.updated": "Datum ažuriranja",
+          "metadata.created": "Datum izrade",
+          "order": "Redoslijed"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Ograničenje",
+        "description": "Ograniči broj rezultata."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Odvoji pametnu zbirku",
+        "description": "Pretvori u popis zbirke za izravno uređivanje; stavke se prestaju ažurirati s izvornih stranica."
+      }
+    ]
+  }
+}

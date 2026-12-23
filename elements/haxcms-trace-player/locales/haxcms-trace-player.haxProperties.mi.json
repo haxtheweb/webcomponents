@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Pūrei whai",
+    "description": "Ka pūrei anō i te whai o te pūkaha HAXcms: ngā matau i whakaohongia me ngā mono i whakahaere, ia korahi rokiroki, te raka o te pae me te whakautu. Ka whakatairite i ngā whai e rua, ia takahanga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Kōnae whai",
+        "description": "He kaweake NDJSON mai i te tirohanga Traces o te mono rangitaki, he whai kotahi rānei hei JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Tauwhitinga",
+        "description": "Te id o te whai hei whakaatu tuatahi; te tauwhitinga tuatahi o te kōnae ki te piako"
+      },
+      {
+        "property": "compareId",
+        "title": "Whakatairite ki",
+        "description": "Te id o te whai hei whakatairite i te tirohanga Whakatairite"
+      },
+      {
+        "property": "view",
+        "title": "Tirohanga",
+        "description": "Ki te piako, ka whakaatu i te rārangi wā, i te rārangi rānei mō ngā kaipānui e hiahia ana ki te iti o te nekeneke",
+        "options": {
+          "": "Rārangi wā (rārangi noa ina whakaitia te nekeneke)",
+          "timeline": "Rārangi wā",
+          "list": "Rārangi",
+          "compare": "Whakatairite"
+        }
+      }
+    ]
+  }
+}

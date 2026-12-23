@@ -152,6 +152,7 @@
   "importKindQuiz": "בחנים",
   "importKindLink": "קישורים",
   "importKindFiles": "קבצים",
+  "noKitsMatchSearch": "אין Kits שתואמים ל-\"{term}\".",
   "clearSearch": "ניקוי החיפוש",
   "showAllKits": "הצגת כל הערכות",
   "archivedSitesHeading": "אתרים בארכיון",

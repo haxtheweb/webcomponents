@@ -425,6 +425,9 @@
   "layout3-1": "2: breder en smeller",
   "linkAddress": "Keppelingsadres",
   "linkPlaceholder": "Plak of typ in keppeling",
+  "linkNewWindow": "Iepenje yn nij finster",
+  "linkOpensNewWindow": "Iepenet yn nij finster",
+  "linkOptions": "Keppelingsopsjes",
   "listsOnly": "Allinnich listen",
   "moreFormats": "Mear opmaak",
   "moreTools": "Mear ark",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Gjin sjabloanen passe by dat filter.",
   "includeTemplateFiles": "De bestannen dy't it brûkt meinimme",
   "includeTemplateFilesDescription": "Kopiearret de ôfbyldings en dokuminten dêr't it nei keppelet, sadat it ek op in oare side wurket.",
+  "templateSavedIn": "Sjabloan \"{title}\" bewarre ({where})",
+  "templateSavedInWithOneFile": "Sjabloan \"{title}\" bewarre mei 1 triem ({where})",
+  "templateSavedInWithFiles": "Sjabloan \"{title}\" bewarre mei {count} triemmen ({where})",
+  "templateSavedInWithoutFiles": "Sjabloan \"{title}\" bewarre ({where}), mar de triemmen net: {message}",
   "uploadTooLarge": "it bestân is {size} MB, en dizze side nimt bestannen oant {max} MB"
 }

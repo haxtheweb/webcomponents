@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Vitna í þessa síðu",
+    "description": "Afritanleg APA-, MLA-, Chicago- eða BibTeX-tilvísun í þessa síðu eða allan vefinn, byggð á upplýsingum vefsins"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Í hvað á að vitna",
+        "description": "Vitna í núverandi síðu eða allan vefinn",
+        "options": {
+          "page": "Þessi síða",
+          "site": "Allur vefurinn"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Sjálfgefinn stíll",
+        "description": "Stíllinn sem birtist fyrst; gestir geta skipt um stíl",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

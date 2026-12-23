@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "ไฮไลต์บทเรียน",
+    "description": "ไฮไลต์หนึ่งรายการในภาพรวมบทเรียน"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "ไอคอน",
+        "description": "ไอคอนที่แสดงถึงแนวคิด"
+      },
+      {
+        "slot": "title",
+        "title": "ชื่อเรื่อง",
+        "description": "แนวคิดหลักแบบเห็นได้ทันที"
+      },
+      {
+        "slot": "",
+        "title": "ชื่อรอง",
+        "description": "รายละเอียดเพิ่มเติม"
+      },
+      {
+        "property": "smart",
+        "title": "ข้อมูลอัจฉริยะ",
+        "description": "ใช้บริบทของระบบเพื่อเติมรายละเอียดแบบไดนามิก",
+        "options": {
+          "": "- ไม่มี -",
+          "audio": "จำนวนไฟล์เสียง",
+          "images": "รูปภาพ",
+          "objectives": "วัตถุประสงค์การเรียนรู้",
+          "pages": "จำนวนหน้า",
+          "playlists": "จำนวนเพลย์ลิสต์",
+          "readTime": "เวลาอ่านโดยประมาณ",
+          "selfChecks": "กิจกรรมแบบโต้ตอบ",
+          "video": "จำนวนวิดีโอ",
+          "videoLength": "ความยาววิดีโอ",
+          "dataTables": "ตารางข้อมูล"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "สีเน้น",
+        "description": "สีเน้นสำหรับไอคอน"
+      },
+      {
+        "property": "disabled",
+        "title": "ปิดใช้งาน",
+        "description": "ปิดใช้ไฮไลต์นี้"
+      }
+    ]
+  }
+}

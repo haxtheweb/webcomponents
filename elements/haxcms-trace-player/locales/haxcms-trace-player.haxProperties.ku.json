@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Lêdera şopê",
+    "description": "Şopeke motora HAXcms ji nû ve lê dide: çengelên ku hatin çalakkirin û pêvekên ku ew xebitandin, her qada hilanînê, kilîda malperê û bersiv. Du şopan bûyer bi bûyer dide ber hev."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Pelê şopê",
+        "description": "Derxistina NDJSON ji dîmena Traces a pêveka têketinê, an şopek tenê wekî JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Danûstandin",
+        "description": "Nasnameya şopa ku pêşî were nîşandan; heke vala be danûstandina yekem a pelê"
+      },
+      {
+        "property": "compareId",
+        "title": "Bide ber",
+        "description": "Nasnameya şopa ku di dîmena Berawirdkirinê de were berawirdkirin"
+      },
+      {
+        "property": "view",
+        "title": "Dîmen",
+        "description": "Vala be xeta demê nîşan dide, an lîsteyê ji bo xwendevanên ku kêmtir liv dixwazin",
+        "options": {
+          "": "Xeta demê (bi livê kêm, lîste)",
+          "timeline": "Xeta demê",
+          "list": "Lîste",
+          "compare": "Berhev bike"
+        }
+      }
+    ]
+  }
+}

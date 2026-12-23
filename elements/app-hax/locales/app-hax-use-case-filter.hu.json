@@ -152,6 +152,7 @@
   "importKindQuiz": "Kvízek",
   "importKindLink": "Hivatkozások",
   "importKindFiles": "Fájlok",
+  "noKitsMatchSearch": "Egyetlen Kit sem felel meg ennek: „{term}”.",
   "clearSearch": "Keresés törlése",
   "showAllKits": "Összes készlet megjelenítése",
   "archivedSitesHeading": "Archivált webhelyek",

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Emombe'u ko kuatiarogue",
+    "description": "Mombe'upy APA, MLA, Chicago térã BibTeX ikatúva ojekopia ko kuatiarogue térã tenda tuichakuépe g̃uarã, ojejapóva tenda marandugui"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Mba'épa oñemombe'uta",
+        "description": "Emombe'u ko'ag̃agua kuatiarogue térã tenda tuichakue",
+        "options": {
+          "page": "Ko kuatiarogue",
+          "site": "Tenda pukukue"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Teko ijypýva",
+        "description": "Teko ojehechaukáva ñepyrũme; pohúva ikatu omoambue",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citar esta página",
+    "description": "Citação em APA, MLA, Chicago ou BibTeX para copiar, desta página ou do site inteiro, criada com as informações do site"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "O que citar",
+        "description": "Cite a página atual ou o site inteiro",
+        "options": {
+          "page": "Esta página",
+          "site": "Site inteiro"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Estilo padrão",
+        "description": "Estilo exibido primeiro; os visitantes podem trocar",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

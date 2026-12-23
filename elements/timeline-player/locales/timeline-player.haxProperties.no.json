@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tidslinjespiller",
+    "description": "Hendelser i tid, på tre måter: bånd du kan dra, med en oversikt, ett lysbilde per hendelse, eller en enkel liste. Hendelsene er en liste du skriver, hver med en dato og en overskrift."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Tittel",
+        "description": "Vises i overskriften på tidslinjen."
+      },
+      {
+        "property": "view",
+        "title": "Visning",
+        "description": "Hvordan tidslinjen åpnes: bånd du drar, ett lysbilde per hendelse, eller den enkle listen.",
+        "options": {
+          "bands": "Bånd",
+          "slides": "Lysbilder",
+          "list": "Liste"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Hendelser",
+        "description": "En liste med ett punkt per hendelse. Start hvert punkt med en dato i et time-element, så en overskrift, så tekst eller bilde."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Skjul overskrift",
+        "description": "Utelat rammen og overskriften, for en tidslinje inni en annen blokk."
+      }
+    ]
+  }
+}

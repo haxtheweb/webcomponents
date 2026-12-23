@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "የካርታ ፋይል",
+    "description": "የካርታ ውሂብ ፋይል (KMZ ወይም KML ከGoogle Earth) ያሳያል፦ በውስጡ ያለውን እያንዳንዱን ቦታ በዝርዝር፣ ከማውረጃ አገናኝ ጋር። መስተጋብራዊው ካርታ በቅርቡ ይመጣል።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "የካርታ ፋይል",
+        "description": "የ.kmz ወይም .kml ፋይል ይስቀሉ ወይም ያገናኙ።"
+      },
+      {
+        "property": "label",
+        "title": "የካርታ ስም",
+        "description": "እንደ ካርታው ርዕስ ይታያል፣ በማያ ገጽ አንባቢዎችም ይነበባል።"
+      },
+      {
+        "slot": "",
+        "title": "መግለጫ",
+        "description": "ካርታው የሚያሳየው።"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "የፋይል ቅርጸት",
+        "description": "ከፋይሉ ስም እንዲነበብ በራስ-ሰር ላይ ይተዉት።",
+        "options": {
+          "": "ራስ-ሰር",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

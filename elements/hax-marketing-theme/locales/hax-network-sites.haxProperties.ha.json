@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Shafukan cibiyar HAX",
+    "description": "Kowane gidan yanar gizo a cikin hanyar sadarwar HAX a matsayin kati, tare da gumaka masu motsi da launukan sandar hanyar sadarwa"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Wane gidajen yanar gizo, a jere (id da aka raba da sarari: web cloud try learn lab elements art psu); bar shi fanko don duka"
+      }
+    ]
+  }
+}

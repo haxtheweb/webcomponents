@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ਇਸ ਪੰਨੇ ਦਾ ਹਵਾਲਾ ਦਿਓ",
+    "description": "ਇਸ ਪੰਨੇ ਜਾਂ ਪੂਰੀ ਸਾਈਟ ਲਈ, ਸਾਈਟ ਦੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਣਿਆ, ਕਾਪੀ ਕਰਨਯੋਗ APA, MLA, Chicago ਜਾਂ BibTeX ਹਵਾਲਾ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ਕਿਸਦਾ ਹਵਾਲਾ ਦੇਣਾ ਹੈ",
+        "description": "ਮੌਜੂਦਾ ਪੰਨੇ ਜਾਂ ਪੂਰੀ ਸਾਈਟ ਦਾ ਹਵਾਲਾ ਦਿਓ",
+        "options": {
+          "page": "ਇਹ ਪੰਨਾ",
+          "site": "ਪੂਰੀ ਸਾਈਟ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "ਮੂਲ ਸ਼ੈਲੀ",
+        "description": "ਪਹਿਲਾਂ ਦਿਖਾਈ ਜਾਣ ਵਾਲੀ ਸ਼ੈਲੀ; ਵਿਜ਼ਟਰ ਸ਼ੈਲੀ ਬਦਲ ਸਕਦੇ ਹਨ",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

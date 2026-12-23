@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Паметна збирка",
+    "description": "Збирка направљена из података манифеста сајта."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Родитељ",
+        "description": "Ограничи резултате на ставке са овом надређеном страницом."
+      },
+      {
+        "property": "tags",
+        "title": "Ознаке",
+        "description": "Филтрирај по ознакама (одвојеним зарезима)."
+      },
+      {
+        "property": "pageType",
+        "title": "Тип странице",
+        "description": "Филтрирај по врсти странице."
+      },
+      {
+        "property": "published",
+        "title": "Статус објављивања",
+        "description": "Филтрирај по статусу објаве."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Статус скривености у менијима",
+        "description": "Филтрирај по статусу скривености у менијима."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Повезане ставке",
+        "description": "Филтрирај по повезаним ставкама."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Сортирај по",
+        "options": {
+          "title": "Наслов",
+          "metadata.updated": "Датум ажурирања",
+          "metadata.created": "Датум прављења",
+          "order": "Редослед"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Ограничење",
+        "description": "Ограничи број резултата."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Раздвоји паметну збирку",
+        "description": "Претвори у списак збирке за директно уређивање; ставке престају да се ажурирају са изворних страница."
+      }
+    ]
+  }
+}

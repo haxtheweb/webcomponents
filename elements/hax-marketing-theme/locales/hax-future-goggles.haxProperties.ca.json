@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ulleres del futur",
+    "description": "El Future Traveler sura amb les ulleres enceses; fes-hi clic per viatjar a una altra època"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Línia a sota seu"
+      },
+      {
+        "property": "hint",
+        "title": "Com canviar d'època"
+      },
+      {
+        "property": "era",
+        "title": "Època en què comença",
+        "options": {
+          "now": "Avui",
+          "steam": "Anys 1880, era del vapor",
+          "nouveau": "Anys 1900, meravella moderna",
+          "deco": "Anys 1920, feliços anys vint",
+          "wartime": "Anys 1940, cartell del front intern",
+          "tomorrow": "Anys 1960, món del demà",
+          "rainbow": "Anys 1970, arc de Sant Martí",
+          "stripes": "Anys 1980, corporatiu",
+          "neon": "Anys 1980, ciberpunk",
+          "handheld": "Consola portàtil, quatre verds",
+          "web": "Anys 1990, inicis del web",
+          "polygon": "Polígons de 64 bits",
+          "flash": "Anys 2000, dibuixos animats web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Amaga la fila d'èpoques"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etiqueta del botó per a lectors de pantalla"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etiqueta de la fila d'èpoques"
+      }
+    ]
+  }
+}

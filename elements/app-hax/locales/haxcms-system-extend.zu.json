@@ -35,6 +35,8 @@
   "requiredHelp": "I-HAX idinga le plugin; ayikwazi ukuvalwa.",
   "locked": "Igcinwa ivuliwe",
   "lockedHelp": "Lokhu kufakwa kugcina le plugin ivuliwe.",
+  "onEverywhere": "Kuvuliwe kuwo wonke amasayithi",
+  "onEverywhereHelp": "Le HAXcms ikuvulela wonke amasayithi, ngakho umlawuli wesistimu kuphela ongakuvala.",
   "blocked": "Kuvinjiwe",
   "blockedHelp": "Lokhu kufakwa akuyivumeli le plugin.",
   "missing": "Idinga {list}, engafakiwe",

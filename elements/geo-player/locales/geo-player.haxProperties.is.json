@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kortaskrá",
+    "description": "Sýnir kortagagnaskrá (KMZ eða KML úr Google Earth): alla staði í henni sem lista, með niðurhalstengli. Gagnvirka kortið er væntanlegt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kortaskrá",
+        "description": "Hladdu upp eða tengdu í .kmz- eða .kml-skrá."
+      },
+      {
+        "property": "label",
+        "title": "Heiti korts",
+        "description": "Sýnt sem fyrirsögn kortsins og lesið af skjálesurum."
+      },
+      {
+        "slot": "",
+        "title": "Lýsing",
+        "description": "Það sem kortið sýnir."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Skráarsnið",
+        "description": "Hafðu á Sjálfvirkt til að lesa það úr skráarheitinu.",
+        "options": {
+          "": "Sjálfvirkt",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

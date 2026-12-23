@@ -47,6 +47,7 @@
   "downloadPreparing": "Kulungiswa i-{siteName} ukuze ilandwe",
   "optionsFor": "Izinketho ze-{title}",
   "copySiteTitle": "Kopisha i-{title}?",
+  "copySiteMessage": "Yenza isayithi elisha elinamakhasi, amafayela nezilungiselelo ezifanayo, elibizwa ngokuthi \"{title} (copy)\". Elangempela aliguquki.",
   "copySiteConfirm": "Kopisha isayithi",
   "archiveSiteTitle": "Gcina i-{title}?",
   "archiveSiteMessage": "I-{title} iphuma emasayithini akho asebenzayo. Ungayibuyisela noma uyilande kokuthi Okugciniwe nganoma yisiphi isikhathi.",

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Koleksiyona jîr",
+    "description": "Koleksiyoneke ji daneyên manîfesta malperê hatî çêkirin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Dêûbav",
+        "description": "Encaman bi hêmanên xwedî vê rûpela dayik sînor bike."
+      },
+      {
+        "property": "tags",
+        "title": "Etîket",
+        "description": "Li gorî etîketan parzûn bike (bi bêhnokê veqetandî)."
+      },
+      {
+        "property": "pageType",
+        "title": "Cureyê rûpelê",
+        "description": "Li gorî cureyê rûpelê parzûn bike."
+      },
+      {
+        "property": "published",
+        "title": "Rewşa weşanê",
+        "description": "Li gorî rewşa weşanê parzûn bike."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Rewşa veşartî di menuyan de",
+        "description": "Li gorî rewşa veşartî di menuyan de parzûn bike."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Hêmanên têkildar",
+        "description": "Li gorî hêmanên têkildar parzûn bike."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Rêz bike li gorî",
+        "options": {
+          "title": "Sernav",
+          "metadata.updated": "Dîroka nûvekirinê",
+          "metadata.created": "Dîroka çêkirinê",
+          "order": "Rêz"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Sînor",
+        "description": "Hejmara encaman sînor bike."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Koleksiyona jîr veqetîne",
+        "description": "Ji bo serastkirina rasterast veguherîne lîsteya koleksiyonê; hêman êdî ji rûpelên çavkaniyê bixweber nayên nûkirin."
+      }
+    ]
+  }
+}

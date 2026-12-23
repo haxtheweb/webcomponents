@@ -425,6 +425,9 @@
   "layout3-1": "2: より広い & より狭い",
   "linkAddress": "リンクアドレス",
   "linkPlaceholder": "リンクを貼り付けるか入力",
+  "linkNewWindow": "新しいウィンドウで開く",
+  "linkOpensNewWindow": "新しいウィンドウで開きます",
+  "linkOptions": "リンクのオプション",
   "listsOnly": "リストのみ",
   "moreFormats": "その他の書式",
   "moreTools": "その他のツール",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "その条件に一致するテンプレートはありません。",
   "includeTemplateFiles": "使用しているファイルを含める",
   "includeTemplateFilesDescription": "リンク先の画像や文書もコピーするので、別のサイトでも使えます。",
+  "templateSavedIn": "テンプレート「{title}」を保存しました（{where}）",
+  "templateSavedInWithOneFile": "テンプレート「{title}」をファイル 1 件とともに保存しました（{where}）",
+  "templateSavedInWithFiles": "テンプレート「{title}」をファイル {count} 件とともに保存しました（{where}）",
+  "templateSavedInWithoutFiles": "テンプレート「{title}」を保存しましたが（{where}）、ファイルは保存できませんでした: {message}",
   "uploadTooLarge": "ファイルは {size} MB ですが、このサイトが受け付けるのは {max} MB までです"
 }

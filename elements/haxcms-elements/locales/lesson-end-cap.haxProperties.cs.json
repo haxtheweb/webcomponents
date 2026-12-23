@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Závěr lekce",
+    "description": "Uzavírá lekci: co se probralo, klíčové body, ověření a kam dál."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Klíčové body",
+        "description": "Co si odnést, po jednom."
+      },
+      {
+        "slot": "",
+        "title": "Ověření",
+        "description": "Něco k zamyšlení, obvykle otázka k sebereflexi."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Text dalšího kroku",
+        "description": "Prázdné použije název další lekce."
+      },
+      {
+        "property": "nextLink",
+        "title": "Odkaz dalšího kroku",
+        "description": "Prázdné vede na další lekci."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekce",
+        "description": "Stránka jiné lekce, která se má uzavřít; prázdné znamená lekci této stránky."
+      }
+    ]
+  }
+}

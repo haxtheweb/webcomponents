@@ -425,6 +425,9 @@
   "layout3-1": "2: lebih lebar & lebih sempit",
   "linkAddress": "Alamat pautan",
   "linkPlaceholder": "Tampal atau taip pautan",
+  "linkNewWindow": "Buka dalam tetingkap baharu",
+  "linkOpensNewWindow": "Dibuka dalam tetingkap baharu",
+  "linkOptions": "Pilihan pautan",
   "listsOnly": "Senarai sahaja",
   "moreFormats": "Lebih banyak format",
   "moreTools": "Lebih banyak alat",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Tiada templat yang sepadan dengan penapis itu.",
   "includeTemplateFiles": "Sertakan fail yang digunakannya",
   "includeTemplateFilesDescription": "Menyalin imej dan dokumen yang dipautkannya, supaya ia juga berfungsi di laman lain.",
+  "templateSavedIn": "Templat \"{title}\" disimpan ({where})",
+  "templateSavedInWithOneFile": "Templat \"{title}\" disimpan dengan 1 fail ({where})",
+  "templateSavedInWithFiles": "Templat \"{title}\" disimpan dengan {count} fail ({where})",
+  "templateSavedInWithoutFiles": "Templat \"{title}\" disimpan ({where}), tetapi bukan failnya: {message}",
   "uploadTooLarge": "fail ini {size} MB, dan laman ini menerima fail sehingga {max} MB"
 }

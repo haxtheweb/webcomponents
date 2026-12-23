@@ -35,6 +35,8 @@
   "requiredHelp": "HAX butuh plugin iki; ora bisa dipateni.",
   "locked": "Tetep urip",
   "lockedHelp": "Pamasangan iki tansah nguripake plugin iki.",
+  "onEverywhere": "Urip kanggo kabeh situs",
+  "onEverywhereHelp": "HAXcms iki nguripake kanggo kabeh situs, mula mung administrator sistem sing bisa mateni.",
   "blocked": "Diblokir",
   "blockedHelp": "Pamasangan iki ora ngidini plugin iki.",
   "missing": "Butuh {list}, sing durung dipasang",

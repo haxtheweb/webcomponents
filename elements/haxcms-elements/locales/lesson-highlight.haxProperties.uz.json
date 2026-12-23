@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Darsning muhim jihati",
+    "description": "Dars sharhidagi bitta muhim jihat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Belgi",
+        "description": "Tushunchani ifodalovchi belgi."
+      },
+      {
+        "slot": "title",
+        "title": "Sarlavha",
+        "description": "Asosiy tushuncha bir qarashda."
+      },
+      {
+        "slot": "",
+        "title": "Kichik sarlavha",
+        "description": "Qoʻshimcha tafsilot."
+      },
+      {
+        "property": "smart",
+        "title": "Aqlli maʼlumotlar",
+        "description": "Tafsilotlarni dinamik toʻldirish uchun tizim kontekstidan foydalaning.",
+        "options": {
+          "": "- yoʻq -",
+          "audio": "Audio soni",
+          "images": "Rasmlar",
+          "objectives": "Oʻquv maqsadlari",
+          "pages": "Sahifalar soni",
+          "playlists": "Pleylistlar soni",
+          "readTime": "Taxminiy oʻqish vaqti",
+          "selfChecks": "Interaktiv mashgʻulotlar",
+          "video": "Videolar soni",
+          "videoLength": "Video uzunligi",
+          "dataTables": "Ma'lumot jadvallari"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Urg‘u rangi",
+        "description": "Belgi uchun urgʻu rangi."
+      },
+      {
+        "property": "disabled",
+        "title": "Oʻchirilgan",
+        "description": "Bu muhim jihatni oʻchirish."
+      }
+    ]
+  }
+}

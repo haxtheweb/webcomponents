@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Étape de commande",
+    "description": "Une commande à exécuter, ce que vous devriez voir quand elle fonctionne et que faire sinon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titre",
+        "description": "Ce que fait cette étape, affiché dans son en-tête."
+      },
+      {
+        "property": "command",
+        "title": "Commande",
+        "description": "La commande à exécuter. Texte brut ; les sauts de ligne sont conservés."
+      },
+      {
+        "property": "output",
+        "title": "Vous devriez voir",
+        "description": "Ce que la commande affiche quand elle fonctionne. Laissez vide pour masquer cette partie."
+      },
+      {
+        "slot": "",
+        "title": "Si cela ne correspond pas",
+        "description": "Ce qu'il faut essayer quand le résultat est différent."
+      }
+    ]
+  }
+}

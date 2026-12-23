@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Sinauku",
+    "description": "Dasbor bab apa sing wis ditindakake pengunjung ing kaca, bagean utawa situs iki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Cakupan",
+        "description": "Kaca endi sing kalebu, dibandhingake karo kaca iki",
+        "options": {
+          "page": "Kaca iki",
+          "parent": "Kaca induk lan subkacane",
+          "branch": "Cabang iki (kaca induk lan kabeh ing ngisore)",
+          "children": "Kabeh subkaca ing ngisor kaca iki",
+          "site": "Kabeh situs"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Tampilan wiwitan",
+        "description": "Carane grafik nglumpukake kagiyatan dhisik",
+        "options": {
+          "concepts": "Konsep",
+          "tags": "Tag",
+          "sections": "Bagean",
+          "activity": "Kegiatan",
+          "element": "Elemen",
+          "map": "Peta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Tujuan",
+        "description": "Gelang target ing radar, ing persen (0 ndhelikake)"
+      },
+      {
+        "property": "tiles",
+        "title": "Kothak ringkesan"
+      },
+      {
+        "property": "chart",
+        "title": "Grafik"
+      },
+      {
+        "property": "pages",
+        "title": "Kaca"
+      },
+      {
+        "property": "recent",
+        "title": "Aktivitas pungkasan"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferensi"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Õppetunni esiletõst",
+    "description": "Üks esiletõst õppetunni ülevaates."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikoon",
+        "description": "Mõistet esindav ikoon."
+      },
+      {
+        "slot": "title",
+        "title": "Pealkiri",
+        "description": "Põhimõiste lühidalt."
+      },
+      {
+        "slot": "",
+        "title": "Alapealkiri",
+        "description": "Täiendav üksikasi."
+      },
+      {
+        "property": "smart",
+        "title": "Nutikad andmed",
+        "description": "Kasuta süsteemi konteksti, et üksikasjad dünaamiliselt täita.",
+        "options": {
+          "": "- puudub -",
+          "audio": "Helifailide arv",
+          "images": "Pildid",
+          "objectives": "Õpieesmärgid",
+          "pages": "Lehtede arv",
+          "playlists": "Esitusloendite arv",
+          "readTime": "Hinnanguline lugemisaeg",
+          "selfChecks": "Interaktiivsed tegevused",
+          "video": "Videote arv",
+          "videoLength": "Video pikkus",
+          "dataTables": "Andmetabelid"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Rõhuvärv",
+        "description": "Ikooni rõhuvärv."
+      },
+      {
+        "property": "disabled",
+        "title": "Keelatud",
+        "description": "Keela see esiletõst."
+      }
+    ]
+  }
+}

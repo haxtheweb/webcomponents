@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Kuusaa qaroo",
+    "description": "Kuusaa deetaa maanifestii saayitichaa irraa ijaarame."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Maatii",
+        "description": "Bu'aa wantoota fuula maatii kana qaban qofatti daangessi."
+      },
+      {
+        "property": "tags",
+        "title": "Mallattoolee",
+        "description": "Taagiin calali (qoodduun addaan ba'e)."
+      },
+      {
+        "property": "pageType",
+        "title": "Gosa fuulaa",
+        "description": "Gosa fuulaatiin calali."
+      },
+      {
+        "property": "published",
+        "title": "Haala maxxansaa",
+        "description": "Haala maxxansaatiin calali."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Haala baafata keessatti dhokate",
+        "description": "Haala baafata keessatti dhokateen calali."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Wantoota walqabatan",
+        "description": "Wantoota walqabataniin calali."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Kanaan tartiibessi",
+        "options": {
+          "title": "Mata-duree",
+          "metadata.updated": "Guyyaa haaromfame",
+          "metadata.created": "Guyyaa uumame",
+          "order": "Tartiiba"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Daangaa",
+        "description": "Baay'ina bu'aa daangessi."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Kuusaa qaroo addaan baasi",
+        "description": "Kallattiin gulaaluuf gara Tarree kuusaatti jijjiiri; wantoonni fuulawwan maddaa irraa ofumaan haaromfamuu ni dhaabu."
+      }
+    ]
+  }
+}

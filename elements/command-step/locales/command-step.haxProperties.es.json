@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Paso de comando",
+    "description": "Un comando para ejecutar, qué deberías ver cuando funciona y qué hacer si no funciona."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Título",
+        "description": "Qué hace este paso; se muestra en su encabezado."
+      },
+      {
+        "property": "command",
+        "title": "Comando",
+        "description": "El comando que se ejecuta. Texto sin formato; se conservan los saltos de línea."
+      },
+      {
+        "property": "output",
+        "title": "Deberías ver",
+        "description": "Lo que muestra el comando cuando funciona. Déjalo vacío para ocultar esta parte."
+      },
+      {
+        "slot": "",
+        "title": "Si no coincide",
+        "description": "Qué probar cuando el resultado es distinto."
+      }
+    ]
+  }
+}

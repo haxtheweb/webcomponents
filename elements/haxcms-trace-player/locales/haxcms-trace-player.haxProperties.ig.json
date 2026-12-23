@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Ihe ọkpụkpọ akara",
+    "description": "Na-akpọghachi akara nke igwe HAXcms: hook ndị rụrụ ọrụ na ngwa mgbakwunye ndị gbara ha, oke nchekwa ọ bụla, mkpọchi saịtị na nzaghachi. Na-atụnyere akara abụọ ihe omume n'ihe omume."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Faịlụ akara",
+        "description": "Mbupụ NDJSON sitere na nlele Traces nke ngwa mgbakwunye ndekọ, ma ọ bụ otu akara dịka JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Azụmahịa",
+        "description": "Id akara a ga-ebu ụzọ gosi; azụmahịa mbụ dị na faịlụ ma ọ bụrụ efu"
+      },
+      {
+        "property": "compareId",
+        "title": "Tụnyere ya na",
+        "description": "Id akara a ga-atụnyere na nlele Tụnyere"
+      },
+      {
+        "property": "view",
+        "title": "Nlele",
+        "description": "Efu na-egosi usoro oge, ma ọ bụ ndepụta maka ndị na-agụ chọrọ obere mmegharị",
+        "options": {
+          "": "Usoro oge (ndepụta mgbe mmegharị belatara)",
+          "timeline": "Usoro oge",
+          "list": "Ndepụta",
+          "compare": "Tụnyere"
+        }
+      }
+    ]
+  }
+}

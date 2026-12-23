@@ -425,6 +425,9 @@
   "layout3-1": "2: più larga è più stretta",
   "linkAddress": "Indirizzu di u ligame",
   "linkPlaceholder": "Incollà o scrive un ligame",
+  "linkNewWindow": "Apre in una finestra nova",
+  "linkOpensNewWindow": "S'apre in una finestra nova",
+  "linkOptions": "Ozzioni di u liame",
   "listsOnly": "Solu liste",
   "moreFormats": "Più furmati",
   "moreTools": "Più attrezzi",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Nisun mudellu currisponde à stu filtru.",
   "includeTemplateFiles": "Includa i schedarii ch'ellu adopra",
   "includeTemplateFilesDescription": "Copia l'imagine è i ducumenti à i quali rimanda, cusì funziona dinù nant'à un altru situ.",
+  "templateSavedIn": "Mudellu \"{title}\" salvatu ({where})",
+  "templateSavedInWithOneFile": "Mudellu \"{title}\" salvatu cù 1 schedariu ({where})",
+  "templateSavedInWithFiles": "Mudellu \"{title}\" salvatu cù {count} schedarii ({where})",
+  "templateSavedInWithoutFiles": "Mudellu \"{title}\" salvatu ({where}), ma micca i so schedarii: {message}",
   "uploadTooLarge": "u schedariu face {size} MB, è stu situ accetta schedarii finu à {max} MB"
 }

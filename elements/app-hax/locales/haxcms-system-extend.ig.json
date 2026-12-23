@@ -35,6 +35,8 @@
   "requiredHelp": "HAX chọrọ ngwa mgbakwunye a; enweghị ike ịgbanyụ ya.",
   "locked": "Edobere ya ka ọ gbanye",
   "lockedHelp": "Ntinye a na-eme ka ngwa mgbakwunye a nọrọ na-agbanye.",
+  "onEverywhere": "Agbanyere maka saịtị niile",
+  "onEverywhereHelp": "HAXcms a na-agbanye ya maka saịtị niile, ya mere naanị onye nchịkwa sistemụ nwere ike ịgbanyụ ya.",
   "blocked": "Egbochiri",
   "blockedHelp": "Ntinye a anaghị ekwe ngwa mgbakwunye a.",
   "missing": "Chọrọ {list}, nke etinyeghị",

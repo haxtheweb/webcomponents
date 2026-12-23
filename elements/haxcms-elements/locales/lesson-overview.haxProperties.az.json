@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Dərsə ümumi baxış",
+    "description": "Dərsin əvvəlində əsas nöqtələrin xülasə bloku."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Məqsədlər",
+        "description": "Öyrənənlərin nə edə biləcəyi, hər biri ayrıca."
+      },
+      {
+        "property": "needs",
+        "title": "Sizə lazım olacaq",
+        "description": "Hazır olmalı materiallar, hesablar və ya quraşdırma, hər biri ayrıca."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Vaxt təxminini gizlət",
+        "description": "Dərsin nə qədər çəkdiyini və nədən ibarət olduğunu gizlət."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Dərs",
+        "description": "Təsvir ediləcək başqa dərsin səhifəsi; boş olarsa, bu səhifənin dərsi."
+      }
+    ]
+  }
+}

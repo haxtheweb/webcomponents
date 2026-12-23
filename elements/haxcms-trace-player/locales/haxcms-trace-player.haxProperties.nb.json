@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Sporingsspiller",
+    "description": "Spiller av et spor fra HAXcms-motoren: krokene som ble utløst og tilleggene som kjørte dem, hvert lagringsområde, nettstedslåsen og svaret. Sammenligner to spor hendelse for hendelse."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Sporfil",
+        "description": "En NDJSON-eksport fra loggtilleggets Traces-visning, eller ett spor som JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksjon",
+        "description": "Spor-ID-en som vises først; den første transaksjonen i filen når feltet er tomt"
+      },
+      {
+        "property": "compareId",
+        "title": "Sammenlign med",
+        "description": "Spor-ID-en det skal sammenlignes med i visningen Sammenlign"
+      },
+      {
+        "property": "view",
+        "title": "Visning",
+        "description": "Tomt viser tidslinjen, eller listen for lesere som foretrekker redusert bevegelse",
+        "options": {
+          "": "Tidslinje (liste ved redusert bevegelse)",
+          "timeline": "Tidslinje",
+          "list": "Liste",
+          "compare": "Sammenlign"
+        }
+      }
+    ]
+  }
+}

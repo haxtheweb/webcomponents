@@ -2,10 +2,11 @@
   "barChart": "Maglumat · Sütünli diagramma",
   "lineChart": "Maglumat · Çyzykly diagramma",
   "pieChart": "Maglumat · Tegelek diagramma",
-  "showDataTable": "Maglumat tablisasyny görkez",
-  "downloadData": "Maglumatlary ýükle (.csv)",
-  "series": "{n}-nji hatar",
   "barChartLabel": "sütünli diagramma",
   "lineChartLabel": "çyzykly diagramma",
-  "pieChartLabel": "tegelek diagramma"
+  "pieChartLabel": "tegelek diagramma",
+  "showDataTable": "Maglumat tablisasyny görkez",
+  "dataTable": "Maglumat tablisasy",
+  "downloadData": "Maglumatlary ýükle (.csv)",
+  "series": "{n}-nji hatar"
 }

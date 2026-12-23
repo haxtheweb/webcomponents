@@ -2,10 +2,11 @@
   "barChart": "Sonraí · Barrachairt",
   "lineChart": "Sonraí · Líneachairt",
   "pieChart": "Sonraí · Cairt phíce",
-  "showDataTable": "Taispeáin tábla sonraí",
-  "downloadData": "Íoslódáil sonraí (.csv)",
-  "series": "Sraith {n}",
   "barChartLabel": "barrchairt",
   "lineChartLabel": "cairt líne",
-  "pieChartLabel": "cairt phióg"
+  "pieChartLabel": "cairt phióg",
+  "showDataTable": "Taispeáin tábla sonraí",
+  "dataTable": "Tábla sonraí",
+  "downloadData": "Íoslódáil sonraí (.csv)",
+  "series": "Sraith {n}"
 }

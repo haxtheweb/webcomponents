@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Hopena haʻawina",
+    "description": "Hoʻopau i kahi haʻawina: ka mea i aʻo ʻia, nā kiko nui, kahi nānā ʻana, a ma hea e hele hou aku ai."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Nā manaʻo nui",
+        "description": "Ka mea e hoʻomanaʻo ai, hoʻokahi i kēlā me kēia."
+      },
+      {
+        "slot": "",
+        "title": "Nānā ʻana",
+        "description": "He mea e noʻonoʻo ai, he nīnau noʻonoʻo pilikino maʻamau."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Kikokikona o ka ʻanuʻu aʻe",
+        "description": "Inā hakahaka, hoʻohana ʻia ke poʻo inoa o ka haʻawina aʻe."
+      },
+      {
+        "property": "nextLink",
+        "title": "Loulou o ka ʻanuʻu aʻe",
+        "description": "Inā hakahaka, hele i ka haʻawina aʻe."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Haʻawina",
+        "description": "Ka ʻaoʻao o kekahi haʻawina ʻē aʻe e hoʻopau ai; ʻo ka hakahaka ka haʻawina o kēia ʻaoʻao."
+      }
+    ]
+  }
+}

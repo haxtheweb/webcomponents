@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kommandostap",
+    "description": "In kommando om út te fieren, watst sjen moatst as it wurket, en watst dwaan moatst as it net wurket."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Wat dizze stap docht, toand yn de kop."
+      },
+      {
+        "property": "command",
+        "title": "Kommando",
+        "description": "It kommando om út te fieren. Platte tekst; rigelbrekken bliuwe bewarre."
+      },
+      {
+        "property": "output",
+        "title": "Jo soene sjen moatte",
+        "description": "Wat it kommando toant as it wurket. Lit leech om dit diel te ferbergjen."
+      },
+      {
+        "slot": "",
+        "title": "As it net oerienkomt",
+        "description": "Wat men besykje kin as de útfier oars is."
+      }
+    ]
+  }
+}

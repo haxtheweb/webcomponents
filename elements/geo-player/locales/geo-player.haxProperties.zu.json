@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Ifayela lemephu",
+    "description": "Ibonisa ifayela ledatha yemephu (KMZ noma KML evela ku-Google Earth): zonke izindawo ezikuyo njengohlu, nesixhumanisi sokulanda. Imephu esebenzisanayo iyeza."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Ifayela lemephu",
+        "description": "Layisha noma uxhume ifayela le-.kmz noma .kml."
+      },
+      {
+        "property": "label",
+        "title": "Igama lemephu",
+        "description": "Liboniswa njengesihloko semephu futhi lifundwa izifundi zesikrini."
+      },
+      {
+        "slot": "",
+        "title": "Incazelo",
+        "description": "Okuboniswa imephu."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Ifomethi yefayela",
+        "description": "Kushiye ku-Okuzenzakalelayo ukuze ifundwe egameni lefayela.",
+        "options": {
+          "": "Okuzenzakalelayo",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

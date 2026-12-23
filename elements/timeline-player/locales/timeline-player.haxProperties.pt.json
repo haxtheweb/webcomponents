@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Reprodutor de linha do tempo",
+    "description": "Eventos no tempo, de três formas: faixas arrastáveis com uma visão geral, um slide por evento ou uma lista simples. Os eventos são uma lista que você escreve, cada um com uma data e um título."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Título",
+        "description": "Exibido no cabeçalho da linha do tempo."
+      },
+      {
+        "property": "view",
+        "title": "Visualização",
+        "description": "Como a linha do tempo abre: faixas que você arrasta, um slide por evento ou a lista simples.",
+        "options": {
+          "bands": "Faixas",
+          "slides": "Diapositivos",
+          "list": "Lista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Eventos",
+        "description": "Uma lista com um item por evento. Comece cada item com uma data em um elemento time, depois um título e, em seguida, qualquer texto ou imagem."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ocultar cabeçalho",
+        "description": "Remove a moldura e o cabeçalho, para uma linha do tempo dentro de outro bloco."
+      }
+    ]
+  }
+}

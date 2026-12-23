@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Käsusamm",
+    "description": "Käivitatav käsk, mida peaksid nägema, kui see töötab, ja mida teha, kui ei tööta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Pealkiri",
+        "description": "Mida see samm teeb; kuvatakse päises."
+      },
+      {
+        "property": "command",
+        "title": "Käsk",
+        "description": "Käivitatav käsk. Lihttekst; reavahetused säilivad."
+      },
+      {
+        "property": "output",
+        "title": "Peaksid nägema",
+        "description": "Mida käsk väljastab, kui see töötab. Selle osa peitmiseks jäta tühjaks."
+      },
+      {
+        "slot": "",
+        "title": "Kui see ei klapi",
+        "description": "Mida proovida, kui väljund on teistsugune."
+      }
+    ]
+  }
+}

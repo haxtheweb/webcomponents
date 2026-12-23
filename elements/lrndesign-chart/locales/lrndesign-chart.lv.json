@@ -2,10 +2,11 @@
   "barChart": "Dati · Joslu diagramma",
   "lineChart": "Dati · Līniju diagramma",
   "pieChart": "Dati · Sektoru diagramma",
-  "showDataTable": "Rādīt datu tabulu",
-  "downloadData": "Lejupielādēt datus (.csv)",
-  "series": "{n}. sērija",
   "barChartLabel": "joslu diagramma",
   "lineChartLabel": "līniju diagramma",
-  "pieChartLabel": "sektoru diagramma"
+  "pieChartLabel": "sektoru diagramma",
+  "showDataTable": "Rādīt datu tabulu",
+  "dataTable": "Datu tabula",
+  "downloadData": "Lejupielādēt datus (.csv)",
+  "series": "{n}. sērija"
 }

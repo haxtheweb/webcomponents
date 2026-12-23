@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "مجموعهٔ هوشمند",
+    "description": "مجموعه‌ای ساخته‌شده از داده‌های مانیفست سایت."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "والد",
+        "description": "محدود کردن نتیجه‌ها به موردهایی با این صفحهٔ والد."
+      },
+      {
+        "property": "tags",
+        "title": "برچسب‌ها",
+        "description": "پالایش بر پایهٔ برچسب‌ها (جدا با ویرگول)."
+      },
+      {
+        "property": "pageType",
+        "title": "نوع صفحه",
+        "description": "پالایش بر پایهٔ نوع صفحه."
+      },
+      {
+        "property": "published",
+        "title": "وضعیت انتشار",
+        "description": "پالایش بر پایهٔ وضعیت انتشار."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "وضعیت پنهان در منوها",
+        "description": "پالایش بر پایهٔ وضعیت پنهان در منوها."
+      },
+      {
+        "property": "relatedItems",
+        "title": "موردهای مرتبط",
+        "description": "پالایش بر پایهٔ موردهای مرتبط."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "مرتب‌سازی بر اساس",
+        "options": {
+          "title": "عنوان",
+          "metadata.updated": "تاریخ به‌روزرسانی",
+          "metadata.created": "تاریخ ایجاد",
+          "order": "ترتیب"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "حد",
+        "description": "محدود کردن تعداد نتیجه‌ها."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "جدا کردن مجموعهٔ هوشمند",
+        "description": "تبدیل به فهرست مجموعه برای ویرایش مستقیم؛ موردها دیگر از صفحه‌های منبع خودکار به‌روز نمی‌شوند."
+      }
+    ]
+  }
+}

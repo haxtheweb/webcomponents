@@ -425,6 +425,9 @@
   "layout3-1": "2: רחב יותר וצר יותר",
   "linkAddress": "כתובת הקישור",
   "linkPlaceholder": "הדביקו או הקלידו קישור",
+  "linkNewWindow": "פתיחה בחלון חדש",
+  "linkOpensNewWindow": "נפתח בחלון חדש",
+  "linkOptions": "אפשרויות קישור",
   "listsOnly": "רשימות בלבד",
   "moreFormats": "עיצובים נוספים",
   "moreTools": "כלים נוספים",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "אין תבניות שתואמות למסנן זה.",
   "includeTemplateFiles": "לכלול את הקבצים שבשימוש",
   "includeTemplateFilesDescription": "מעתיק את התמונות והמסמכים שהיא מקשרת אליהם, כך שתעבוד גם באתר אחר.",
+  "templateSavedIn": "התבנית \"{title}\" נשמרה ({where})",
+  "templateSavedInWithOneFile": "התבנית \"{title}\" נשמרה עם קובץ אחד ({where})",
+  "templateSavedInWithFiles": "התבנית \"{title}\" נשמרה עם {count} קבצים ({where})",
+  "templateSavedInWithoutFiles": "התבנית \"{title}\" נשמרה ({where}), אך לא הקבצים שלה: {message}",
   "uploadTooLarge": "גודל הקובץ {size} MB, ואתר זה מקבל קבצים עד {max} MB"
 }

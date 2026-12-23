@@ -425,6 +425,9 @@
   "layout3-1": "۲: پهن‌تر و باریک‌تر",
   "linkAddress": "نشانی پیوند",
   "linkPlaceholder": "یک پیوند بچسبانید یا تایپ کنید",
+  "linkNewWindow": "باز کردن در پنجره جدید",
+  "linkOpensNewWindow": "در پنجره جدید باز می‌شود",
+  "linkOptions": "گزینه‌های پیوند",
   "listsOnly": "فقط فهرست‌ها",
   "moreFormats": "قالب‌های بیشتر",
   "moreTools": "ابزارهای بیشتر",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "هیچ قالبی با این پالایه مطابقت ندارد.",
   "includeTemplateFiles": "فایل‌هایی را که استفاده می‌کند هم شامل شود",
   "includeTemplateFilesDescription": "تصاویر و اسنادی را که به آن‌ها پیوند دارد کپی می‌کند تا در سایت دیگری هم کار کند.",
+  "templateSavedIn": "الگوی «{title}» ذخیره شد ({where})",
+  "templateSavedInWithOneFile": "الگوی «{title}» با ۱ فایل ذخیره شد ({where})",
+  "templateSavedInWithFiles": "الگوی «{title}» با {count} فایل ذخیره شد ({where})",
+  "templateSavedInWithoutFiles": "الگوی «{title}» ذخیره شد ({where})، اما فایل‌هایش نه: {message}",
   "uploadTooLarge": "فایل {size} مگابایت است و این سایت فایل‌های تا {max} مگابایت را می‌پذیرد"
 }

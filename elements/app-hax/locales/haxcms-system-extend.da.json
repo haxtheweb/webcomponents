@@ -35,6 +35,8 @@
   "requiredHelp": "HAX har brug for dette plugin; det kan ikke slås fra.",
   "locked": "Holdes slået til",
   "lockedHelp": "Denne installation holder dette plugin slået til.",
+  "onEverywhere": "Slået til for alle websteder",
+  "onEverywhereHelp": "Dette HAXcms slår det til for alle websteder, så kun en systemadministrator kan slå det fra.",
   "blocked": "Blokeret",
   "blockedHelp": "Denne installation tillader ikke dette plugin.",
   "missing": "Kræver {list}, som ikke er installeret",

@@ -21,6 +21,8 @@
   "viewsDescription": "Gespeicherte Abfragen, als Blöcke angezeigt",
   "features": "Funktionen",
   "featuresDescription": "Funktionen ein- oder ausschalten",
+  "plugins": "Plugins",
+  "pluginsDescription": "Plugins für diese Website aktivieren oder deaktivieren",
   "editor": "Editor",
   "editorDescription": "Erfahrungsstufe und Werkzeugleiste",
   "blocks": "Blöcke",

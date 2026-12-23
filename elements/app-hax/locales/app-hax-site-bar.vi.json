@@ -47,6 +47,7 @@
   "downloadPreparing": "Đang chuẩn bị {siteName} để tải xuống",
   "optionsFor": "Tùy chọn cho {title}",
   "copySiteTitle": "Sao chép {title}?",
+  "copySiteMessage": "Tạo một trang web mới với cùng các trang, tệp và cài đặt, có tên \"{title} (copy)\". Bản gốc không thay đổi.",
   "copySiteConfirm": "Sao chép trang web",
   "archiveSiteTitle": "Lưu trữ {title}?",
   "archiveSiteMessage": "{title} sẽ rời khỏi danh sách trang đang hoạt động. Bạn có thể khôi phục hoặc tải xuống từ mục Đã lưu trữ bất cứ lúc nào.",

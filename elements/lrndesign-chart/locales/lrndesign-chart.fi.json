@@ -2,10 +2,11 @@
   "barChart": "Data · Pylväskaavio",
   "lineChart": "Data · Viivakaavio",
   "pieChart": "Data · Ympyräkaavio",
-  "showDataTable": "Näytä datataulukko",
-  "downloadData": "Lataa data (.csv)",
-  "series": "Sarja {n}",
   "barChartLabel": "pylväskaavio",
   "lineChartLabel": "viivakaavio",
-  "pieChartLabel": "ympyräkaavio"
+  "pieChartLabel": "ympyräkaavio",
+  "showDataTable": "Näytä datataulukko",
+  "dataTable": "Tietotaulukko",
+  "downloadData": "Lataa data (.csv)",
+  "series": "Sarja {n}"
 }

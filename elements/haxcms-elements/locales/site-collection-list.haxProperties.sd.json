@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "سمارٽ مجموعو",
+    "description": "سائيٽ جي مينيفيسٽ ڊيٽا مان ٺهيل مجموعو."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "پيرنٽ",
+        "description": "نتيجا هن والدين صفحي وارين شين تائين محدود ڪريو."
+      },
+      {
+        "property": "tags",
+        "title": "ٽيگ",
+        "description": "ٽيگن موجب ڇاڻيو (ڪاما سان الڳ)."
+      },
+      {
+        "property": "pageType",
+        "title": "صفحي جو قسم",
+        "description": "صفحي جي قسم موجب ڇاڻيو."
+      },
+      {
+        "property": "published",
+        "title": "اشاعت جي حالت",
+        "description": "اشاعت جي حالت موجب ڇاڻيو."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "مينيو ۾ لڪل حالت",
+        "description": "مينيو ۾ لڪل حالت موجب ڇاڻيو."
+      },
+      {
+        "property": "relatedItems",
+        "title": "لاڳاپيل شيون",
+        "description": "لاڳاپيل شين موجب ڇاڻيو."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ترتيب ڏيو",
+        "options": {
+          "title": "عنوان",
+          "metadata.updated": "تازي ڪرڻ جي تاريخ",
+          "metadata.created": "ٺاهڻ جي تاريخ",
+          "order": "ترتيب"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "حد",
+        "description": "نتيجن جو تعداد محدود ڪريو."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "سمارٽ مجموعو ڌار ڪريو",
+        "description": "سڌي ترميم لاءِ مجموعي جي فهرست ۾ بدلايو؛ شيون هاڻي اصل صفحن مان پاڻمرادو تازيون نه ٿينديون."
+      }
+    ]
+  }
+}

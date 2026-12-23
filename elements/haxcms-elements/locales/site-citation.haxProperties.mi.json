@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tohua tēnei whārangi",
+    "description": "He tohutoro APA, MLA, Chicago, BibTeX rānei ka taea te tārua mō tēnei whārangi, mō te pae katoa rānei, i hangaia mai i ngā mōhiohio o te pae"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "He aha hei tohu",
+        "description": "Tohua te whārangi o nāianei, te pae katoa rānei",
+        "options": {
+          "page": "Tēnei whārangi",
+          "site": "Te pae katoa"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Kāhua taunoa",
+        "description": "Te kāhua ka whakaaturia tuatahitia; ka taea e ngā manuhiri te huri",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

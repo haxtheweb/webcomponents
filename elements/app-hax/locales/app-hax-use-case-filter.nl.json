@@ -152,6 +152,7 @@
   "importKindQuiz": "Quizzen",
   "importKindLink": "Links",
   "importKindFiles": "Bestanden",
+  "noKitsMatchSearch": "Geen Kits gevonden voor \"{term}\".",
   "clearSearch": "Zoekopdracht wissen",
   "showAllKits": "Alle kits tonen",
   "archivedSitesHeading": "Gearchiveerde sites",

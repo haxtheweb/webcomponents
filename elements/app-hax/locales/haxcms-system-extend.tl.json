@@ -35,6 +35,8 @@
   "requiredHelp": "Kailangan ng HAX ang plugin na ito; hindi ito maaaring i-off.",
   "locked": "Pinananatiling naka-on",
   "lockedHelp": "Pinananatiling naka-on ng deployment na ito ang plugin na ito.",
+  "onEverywhere": "Naka-on para sa bawat site",
+  "onEverywhereHelp": "Ino-on ito ng HAXcms na ito para sa bawat site, kaya system administrator lang ang makakapag-off nito.",
   "blocked": "Naka-block",
   "blockedHelp": "Hindi pinapayagan ng deployment na ito ang plugin na ito.",
   "missing": "Kailangan ang {list}, na hindi naka-install",

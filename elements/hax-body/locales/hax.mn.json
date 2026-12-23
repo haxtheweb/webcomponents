@@ -425,6 +425,9 @@
   "layout3-1": "2: илүү өргөн & илүү нарийн",
   "linkAddress": "Холбоосын хаяг",
   "linkPlaceholder": "Холбоос буулгах эсвэл бичих",
+  "linkNewWindow": "Шинэ цонхонд нээх",
+  "linkOpensNewWindow": "Шинэ цонхонд нээгдэнэ",
+  "linkOptions": "Холбоосын сонголтууд",
   "listsOnly": "Зөвхөн жагсаалт",
   "moreFormats": "Бусад формат",
   "moreTools": "Бусад хэрэгсэл",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Энэ шүүлтүүрт тохирох загвар алга.",
   "includeTemplateFiles": "Ашигладаг файлуудыг оруулах",
   "includeTemplateFilesDescription": "Холбоосоор заасан зураг, баримтуудыг хуулдаг тул өөр сайт дээр ч ажиллана.",
+  "templateSavedIn": "\"{title}\" загвар хадгалагдлаа ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" загвар 1 файлтай хадгалагдлаа ({where})",
+  "templateSavedInWithFiles": "\"{title}\" загвар {count} файлтай хадгалагдлаа ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" загвар хадгалагдлаа ({where}), гэхдээ файлууд нь хадгалагдсангүй: {message}",
   "uploadTooLarge": "файл {size} MB байна, энэ сайт {max} MB хүртэлх файл хүлээн авдаг"
 }

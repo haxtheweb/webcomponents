@@ -425,6 +425,9 @@
   "layout3-1": "2: bredare & smalare",
   "linkAddress": "Länkadress",
   "linkPlaceholder": "Klistra in eller skriv en länk",
+  "linkNewWindow": "Öppna i nytt fönster",
+  "linkOpensNewWindow": "Öppnas i nytt fönster",
+  "linkOptions": "Länkalternativ",
   "listsOnly": "Bara listor",
   "moreFormats": "Fler format",
   "moreTools": "Fler verktyg",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Inga mallar matchar filtret.",
   "includeTemplateFiles": "Ta med filerna den använder",
   "includeTemplateFilesDescription": "Kopierar bilderna och dokumenten den länkar till, så att den fungerar på en annan webbplats också.",
+  "templateSavedIn": "Mallen \"{title}\" har sparats ({where})",
+  "templateSavedInWithOneFile": "Mallen \"{title}\" har sparats med 1 fil ({where})",
+  "templateSavedInWithFiles": "Mallen \"{title}\" har sparats med {count} filer ({where})",
+  "templateSavedInWithoutFiles": "Mallen \"{title}\" har sparats ({where}), men inte dess filer: {message}",
   "uploadTooLarge": "filen är {size} MB, och den här webbplatsen tar emot filer på upp till {max} MB"
 }

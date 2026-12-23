@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Faira remepu",
+    "description": "Inoratidza faira redata remepu (KMZ kana KML kubva kuGoogle Earth): nzvimbo dzese dziri mariri serondedzero, nelinki yekudhaunirodha. Mepu inodyidzana iri kuuya."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Faira remepu",
+        "description": "Isa kana kubatanidza faira re.kmz kana .kml."
+      },
+      {
+        "property": "label",
+        "title": "Zita remepu",
+        "description": "Rinoratidzwa semusoro wemepu uye rinoverengwa nezviverengi zvesikirini."
+      },
+      {
+        "slot": "",
+        "title": "Tsananguro",
+        "description": "Zvinoratidzwa nemepu."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Mhando yefaira",
+        "description": "Siya pa Otomatiki kuti iverengwe kubva kuzita refaira.",
+        "options": {
+          "": "Otomatiki",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX-netwerkwebwerwe",
+    "description": "Elke werf in die HAX-netwerk as 'n kaart, met die netwerkbalk se eie geanimeerde ikone en kleure"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Watter werwe, in volgorde (ID's geskei deur spasies: web cloud try learn lab elements art psu); laat leeg vir almal"
+      }
+    ]
+  }
+}

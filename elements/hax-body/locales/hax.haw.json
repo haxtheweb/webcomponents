@@ -425,6 +425,9 @@
   "layout3-1": "2: laulā aʻe & haiki aʻe",
   "linkAddress": "Helu wahi loulou",
   "linkPlaceholder": "E hoʻopili a kikokiko paha i loulou",
+  "linkNewWindow": "Wehe ma ka puka aniani hou",
+  "linkOpensNewWindow": "Wehe ʻia ma ka puka aniani hou",
+  "linkOptions": "Nā koho loulou",
   "listsOnly": "Nā papa inoa wale nō",
   "moreFormats": "Nā hōʻano hou aku",
   "moreTools": "Nā mea hana hou aku",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ʻAʻohe kumu hoʻohālike e kūlike me kēlā kānana.",
   "includeTemplateFiles": "E hoʻokomo pū i nā waihona āna e hoʻohana ai",
   "includeTemplateFilesDescription": "Kope i nā kiʻi a me nā palapala āna e loulou ai, i hana pū ia ma kekahi kahua ʻē aʻe.",
+  "templateSavedIn": "Ua mālama ʻia ke anakuhi \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "Ua mālama ʻia ke anakuhi \"{title}\" me 1 faila ({where})",
+  "templateSavedInWithFiles": "Ua mālama ʻia ke anakuhi \"{title}\" me {count} faila ({where})",
+  "templateSavedInWithoutFiles": "Ua mālama ʻia ke anakuhi \"{title}\" ({where}), akā ʻaʻole kāna mau faila: {message}",
   "uploadTooLarge": "he {size} MB ka waihona, a ʻae kēia kahua i nā waihona a hiki i {max} MB"
 }

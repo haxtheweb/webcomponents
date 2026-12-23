@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mia lernado",
+    "description": "Panelo pri tio, kion la vizitanto faris en ĉi tiu paĝo, sekcio aŭ retejo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Amplekso",
+        "description": "Kiujn paĝojn ĝi kovras, rilate al ĉi tiu paĝo",
+        "options": {
+          "page": "Ĉi tiu paĝo",
+          "parent": "Supra paĝo kaj ĝiaj subpaĝoj",
+          "branch": "Ĉi tiu branĉo (la supra paĝo kaj ĉio sub ĝi)",
+          "children": "Ĉiuj subpaĝoj de ĉi tiu paĝo",
+          "site": "Tuta retejo"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Komenca vido",
+        "description": "Kiel la diagramo unue grupigas agadon",
+        "options": {
+          "concepts": "Konceptoj",
+          "tags": "Etikedoj",
+          "sections": "Sekcioj",
+          "activity": "Aktivaĵo",
+          "element": "Elemento",
+          "map": "Mapo"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Celo",
+        "description": "Celringo sur la radaro, en procentoj (0 kaŝas ĝin)"
+      },
+      {
+        "property": "tiles",
+        "title": "Resumaj kaheloj"
+      },
+      {
+        "property": "chart",
+        "title": "Diagramo"
+      },
+      {
+        "property": "pages",
+        "title": "Paĝoj"
+      },
+      {
+        "property": "recent",
+        "title": "Lastatempa aktiveco"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferoj"
+      }
+    ]
+  }
+}

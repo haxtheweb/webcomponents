@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lecionfino",
+    "description": "Fermas lecionon: kio estis traktita, ĉefaj punktoj, kontrolo kaj kien iri poste."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Ĉefaj punktoj",
+        "description": "Kion kunporti, po unu."
+      },
+      {
+        "slot": "",
+        "title": "Kontrolo",
+        "description": "Io pripensinda, kutime demando por memreflekto."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Teksto de sekva paŝo",
+        "description": "Malplena uzas la titolon de la sekva leciono."
+      },
+      {
+        "property": "nextLink",
+        "title": "Ligilo de sekva paŝo",
+        "description": "Malplena iras al la sekva leciono."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Leciono",
+        "description": "La paĝo de alia leciono por fermi; malplena estas la leciono de ĉi tiu paĝo."
+      }
+    ]
+  }
+}

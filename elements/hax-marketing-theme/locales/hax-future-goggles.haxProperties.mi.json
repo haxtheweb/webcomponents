@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Mōhiti o āpōpō",
+    "description": "Kei te mānu te Future Traveler me ōna mōhiti e tīaho ana; pāwhiritia ia kia haere ki tētahi atu wā"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rārangi i raro i a ia"
+      },
+      {
+        "property": "hint",
+        "title": "Me pēhea te huri i te wā"
+      },
+      {
+        "property": "era",
+        "title": "Te wā ka tīmata ia",
+        "options": {
+          "now": "Āianei",
+          "steam": "Ngā tau 1880, te wā mamaoa",
+          "nouveau": "Ngā tau 1900, te mīharo o nāianei",
+          "deco": "Ngā tau 1920 haruru",
+          "wartime": "Ngā tau 1940, pānui whakaahua o te kāinga",
+          "tomorrow": "Ngā tau 1960, te ao o āpōpō",
+          "rainbow": "Ngā tau 1970, āniwaniwa",
+          "stripes": "Ngā tau 1980, āhua rangatōpū",
+          "neon": "Ngā tau 1980, cyberpunk",
+          "handheld": "Pūrere ā-ringa, e whā ngā kākāriki",
+          "web": "Ngā tau 1990, te tukutuku o mua",
+          "polygon": "Ngā taparau 64-moka",
+          "flash": "Ngā tau 2000, pakiwaituhi tukutuku",
+          "terminal": "Kāpeka tono"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Hunaia te rārangi wā"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Tapanga pātene mō ngā pānui mata"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Tapanga mō te rārangi wā"
+      }
+    ]
+  }
+}

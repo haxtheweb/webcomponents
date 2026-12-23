@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Ушул баракка шилтеме берүү",
+    "description": "Ушул барак же бүт сайт үчүн, сайттын маалыматынан түзүлгөн, көчүрүлүүчү APA, MLA, Chicago же BibTeX шилтемеси"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Эмнеге шилтеме берүү керек",
+        "description": "Учурдагы баракка же бүт сайтка шилтеме берүү",
+        "options": {
+          "page": "Бул барак",
+          "site": "Бүт сайт"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Демейки стиль",
+        "description": "Адегенде көрсөтүлгөн стиль; коноктор стилди алмаштыра алат",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

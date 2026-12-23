@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ഈ പേജ് ഉദ്ധരിക്കുക",
+    "description": "ഈ പേജിനോ മുഴുവൻ സൈറ്റിനോ വേണ്ടി, സൈറ്റ് വിവരങ്ങളിൽ നിന്നുണ്ടാക്കിയ പകർത്താവുന്ന APA, MLA, Chicago അല്ലെങ്കിൽ BibTeX ഉദ്ധരണി"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "എന്ത് ഉദ്ധരിക്കണം",
+        "description": "നിലവിലെ പേജോ മുഴുവൻ സൈറ്റോ ഉദ്ധരിക്കുക",
+        "options": {
+          "page": "ഈ പേജ്",
+          "site": "മുഴുവൻ സൈറ്റ്"
+        }
+      },
+      {
+        "property": "format",
+        "title": "സ്ഥിര ശൈലി",
+        "description": "ആദ്യം കാണിക്കുന്ന ശൈലി; സന്ദർശകർക്ക് ശൈലി മാറ്റാം",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

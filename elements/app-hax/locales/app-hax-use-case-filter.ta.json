@@ -152,6 +152,7 @@
   "importKindQuiz": "வினாடி வினாக்கள்",
   "importKindLink": "இணைப்புகள்",
   "importKindFiles": "கோப்புகள்",
+  "noKitsMatchSearch": "\"{term}\" உடன் பொருந்தும் Kit எதுவும் இல்லை.",
   "clearSearch": "தேடலை அழி",
   "showAllKits": "அனைத்து கிட்களையும் காட்டு",
   "archivedSitesHeading": "காப்பகப்படுத்திய தளங்கள்",

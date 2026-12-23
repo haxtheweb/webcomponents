@@ -21,6 +21,8 @@
   "viewsDescription": "Kërkesa të ruajtura të shfaqura si blloqe",
   "features": "Veçoritë",
   "featuresDescription": "Aktivizoni ose çaktivizoni veçoritë",
+  "plugins": "Shtojca",
+  "pluginsDescription": "Aktivizoni ose çaktivizoni shtojcat për këtë sajt",
   "editor": "Redaktori",
   "editorDescription": "Niveli i përvojës dhe shiriti i veglave",
   "blocks": "Blloqet",

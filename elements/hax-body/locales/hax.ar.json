@@ -425,6 +425,9 @@
   "layout3-1": "2: أعرض وأضيق",
   "linkAddress": "عنوان الرابط",
   "linkPlaceholder": "الصق رابطًا أو اكتبه",
+  "linkNewWindow": "فتح في نافذة جديدة",
+  "linkOpensNewWindow": "يفتح في نافذة جديدة",
+  "linkOptions": "خيارات الرابط",
   "listsOnly": "القوائم فقط",
   "moreFormats": "مزيد من التنسيقات",
   "moreTools": "مزيد من الأدوات",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "لا توجد قوالب تطابق هذا المرشّح.",
   "includeTemplateFiles": "تضمين الملفات التي يستخدمها",
   "includeTemplateFilesDescription": "ينسخ الصور والمستندات التي يرتبط بها، ليعمل في موقع آخر أيضًا.",
+  "templateSavedIn": "حُفظ القالب \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "حُفظ القالب \"{title}\" مع ملف واحد ({where})",
+  "templateSavedInWithFiles": "حُفظ القالب \"{title}\"، عدد الملفات: {count} ({where})",
+  "templateSavedInWithoutFiles": "حُفظ القالب \"{title}\" ({where})، لكن دون ملفاته: {message}",
   "uploadTooLarge": "حجم الملف {size} MB، وهذا الموقع يقبل ملفات حتى {max} MB"
 }

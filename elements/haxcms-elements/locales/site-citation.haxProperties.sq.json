@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Cito këtë faqe",
+    "description": "Citim APA, MLA, Chicago ose BibTeX që mund të kopjohet për këtë faqe ose gjithë sajtin, i ndërtuar nga informacioni i sajtit"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Çfarë të citohet",
+        "description": "Cito faqen aktuale ose gjithë sajtin",
+        "options": {
+          "page": "Kjo faqe",
+          "site": "I gjithë sajti"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Stili i parazgjedhur",
+        "description": "Stili që shfaqet i pari; vizitorët mund ta ndërrojnë",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

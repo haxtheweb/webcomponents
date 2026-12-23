@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Сајтови HAX мреже",
+    "description": "Сви сајтови у мрежи HAX као картице, са анимираним иконама и бојама мрежне траке"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Који сајтови и којим редом (ID-ови одвојени размацима: web cloud try learn lab elements art psu); оставите празно за све"
+      }
+    ]
+  }
+}

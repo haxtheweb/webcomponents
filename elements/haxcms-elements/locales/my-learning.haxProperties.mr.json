@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "माझे शिक्षण",
+    "description": "अभ्यागताने या पृष्ठावर, विभागात किंवा साइटवर काय केले याचा डॅशबोर्ड."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "व्याप्ती",
+        "description": "या पृष्ठाच्या तुलनेत कोणती पृष्ठे समाविष्ट आहेत",
+        "options": {
+          "page": "हे पान",
+          "parent": "मूळ पृष्ठ आणि त्याची उपपृष्ठे",
+          "branch": "ही शाखा (मूळ पृष्ठ आणि त्याखालील सर्व काही)",
+          "children": "या पृष्ठाखालील सर्व उपपृष्ठे",
+          "site": "संपूर्ण साइट"
+        }
+      },
+      {
+        "property": "view",
+        "title": "सुरुवातीचे दृश्य",
+        "description": "आलेख क्रियाकलाप प्रथम कसे गटबद्ध करतो",
+        "options": {
+          "concepts": "संकल्पना",
+          "tags": "टॅग",
+          "sections": "विभाग",
+          "activity": "उपक्रम",
+          "element": "घटक",
+          "map": "नकाशा"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "ध्येय",
+        "description": "रडारवरील ध्येयाचे वर्तुळ, टक्क्यांमध्ये (0 ते लपवते)"
+      },
+      {
+        "property": "tiles",
+        "title": "सारांश टाइल"
+      },
+      {
+        "property": "chart",
+        "title": "चार्ट"
+      },
+      {
+        "property": "pages",
+        "title": "पृष्ठे"
+      },
+      {
+        "property": "recent",
+        "title": "अलीकडील कृती"
+      },
+      {
+        "property": "preferences",
+        "title": "प्राधान्ये"
+      }
+    ]
+  }
+}

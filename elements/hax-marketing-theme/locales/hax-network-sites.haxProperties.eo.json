@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Retejoj de la HAX-reto",
+    "description": "Ĉiu retejo en la HAX-reto kiel karto, kun la propraj animaciaj piktogramoj kaj koloroj de la reta breto"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Kiuj retejoj, laŭorde (identigiloj apartigitaj per spacoj: web cloud try learn lab elements art psu); lasu malplena por ĉiuj"
+      }
+    ]
+  }
+}

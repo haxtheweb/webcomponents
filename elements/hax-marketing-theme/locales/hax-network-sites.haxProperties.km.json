@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "គេហទំព័របណ្ដាញ HAX",
+    "description": "គ្រប់គេហទំព័រក្នុងបណ្តាញ HAX ជាកាត ជាមួយរូបតំណាងចលនា និងពណ៌របស់របារបណ្តាញ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "គេហទំព័រណាខ្លះ តាមលំដាប់ (id បំបែកដោយដកឃ្លា៖ web cloud try learn lab elements art psu); ទុកឱ្យទទេសម្រាប់ទាំងអស់"
+      }
+    ]
+  }
+}

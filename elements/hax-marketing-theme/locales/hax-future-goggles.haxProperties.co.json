@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ochjali di u futuru",
+    "description": "U Future Traveler fluttueghja cù i so ochjali accesi; cliccate nant'à ellu per viaghjà in un'altra epica"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Linea sottu à ellu"
+      },
+      {
+        "property": "hint",
+        "title": "Cumu cambià d'epica"
+      },
+      {
+        "property": "era",
+        "title": "Epica induve cumencia",
+        "options": {
+          "now": "Oghje",
+          "steam": "Anni 1880, era di u vapore",
+          "nouveau": "Anni 1900, maraviglia muderna",
+          "deco": "Anni 1920, anni scemi",
+          "wartime": "Anni 1940, affissu di u fronte internu",
+          "tomorrow": "Anni 1960, mondu di dumane",
+          "rainbow": "Anni 1970, arcubalenu",
+          "stripes": "Anni 1980, stile d'impresa",
+          "neon": "Anni 1980, ciberpunk",
+          "handheld": "Cunsola purtatile, quattru verdi",
+          "web": "Anni 1990, principii di u web",
+          "polygon": "Poligoni 64 bit",
+          "flash": "Anni 2000, cartone animatu web",
+          "terminal": "Terminale"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Piattà a fila di l'epiche"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etichetta di u buttone per i lettori di screnu"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etichetta di a fila di l'epiche"
+      }
+    ]
+  }
+}

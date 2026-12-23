@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Taja ukurasa huu",
+    "description": "Rejeleo la APA, MLA, Chicago au BibTeX linaloweza kunakiliwa kwa ukurasa huu au tovuti nzima, lililotengenezwa kutoka taarifa za tovuti"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Cha kutaja",
+        "description": "Taja ukurasa wa sasa au tovuti nzima",
+        "options": {
+          "page": "Ukurasa huu",
+          "site": "Tovuti nzima"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Mtindo chaguo-msingi",
+        "description": "Mtindo unaoonyeshwa kwanza; wageni wanaweza kubadilisha",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

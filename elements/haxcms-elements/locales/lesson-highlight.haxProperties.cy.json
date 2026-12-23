@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Uchafbwynt gwers",
+    "description": "Un uchafbwynt o fewn trosolwg gwers."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Eicon",
+        "description": "Eicon sy'n cynrychioli'r cysyniad."
+      },
+      {
+        "slot": "title",
+        "title": "Teitl",
+        "description": "Prif gysyniad ar gipolwg."
+      },
+      {
+        "slot": "",
+        "title": "Is-deitl",
+        "description": "Manylion ychwanegol."
+      },
+      {
+        "property": "smart",
+        "title": "Data clyfar",
+        "description": "Defnyddio cyd-destun y system i osod manylion yn ddynamig.",
+        "options": {
+          "": "- dim -",
+          "audio": "Nifer y seiniau",
+          "images": "Delweddau",
+          "objectives": "Amcanion dysgu",
+          "pages": "Nifer y tudalennau",
+          "playlists": "Nifer y rhestri chwarae",
+          "readTime": "Amcangyfrif amser darllen",
+          "selfChecks": "Gweithgareddau rhyngweithiol",
+          "video": "Nifer y fideos",
+          "videoLength": "Hyd y fideo",
+          "dataTables": "Tablau data"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Lliw acen",
+        "description": "Lliw acen ar gyfer yr eicon."
+      },
+      {
+        "property": "disabled",
+        "title": "Wedi'i analluogi",
+        "description": "Analluogi'r uchafbwynt hwn."
+      }
+    ]
+  }
+}

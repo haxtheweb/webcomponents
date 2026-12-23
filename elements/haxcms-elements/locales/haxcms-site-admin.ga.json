@@ -21,6 +21,8 @@
   "viewsDescription": "Fiosruithe sábháilte a thaispeántar mar bhloic",
   "features": "Gnéithe",
   "featuresDescription": "Cuir cumais air nó as",
+  "plugins": "Breiseáin",
+  "pluginsDescription": "Cuir breiseáin ar siúl nó múch iad don suíomh seo",
   "editor": "Eagarthóir",
   "editorDescription": "Leibhéal taithí agus barra uirlisí",
   "blocks": "Bloic",

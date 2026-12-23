@@ -1,0 +1,6 @@
+{
+  "gizmo": {
+    "title": "Samtykkeboks",
+    "description": "Spørger en besøgende, før en tredjepartstjeneste kontaktes. Vises af HAXcms og af indlejrende elementer, placeres ikke af forfattere."
+  }
+}

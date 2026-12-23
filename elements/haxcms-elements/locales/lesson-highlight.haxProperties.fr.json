@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Point fort de la leçon",
+    "description": "Un seul point fort dans un aperçu de leçon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Icône",
+        "description": "Icône représentant la notion."
+      },
+      {
+        "slot": "title",
+        "title": "Titre",
+        "description": "Notion principale en un coup d'œil."
+      },
+      {
+        "slot": "",
+        "title": "Sous-titre",
+        "description": "Détail supplémentaire."
+      },
+      {
+        "property": "smart",
+        "title": "Données intelligentes",
+        "description": "Utiliser le contexte du système pour définir les détails de façon dynamique.",
+        "options": {
+          "": "- aucun -",
+          "audio": "Nombre de fichiers audio",
+          "images": "Images",
+          "objectives": "Objectifs d'apprentissage",
+          "pages": "Nombre de pages",
+          "playlists": "Nombre de listes de lecture",
+          "readTime": "Temps de lecture estimé",
+          "selfChecks": "Activités interactives",
+          "video": "Nombre de vidéos",
+          "videoLength": "Durée des vidéos",
+          "dataTables": "Tableaux de données"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Couleur d'accent",
+        "description": "Couleur d'accent de l'icône."
+      },
+      {
+        "property": "disabled",
+        "title": "Désactivé",
+        "description": "Désactiver ce point fort."
+      }
+    ]
+  }
+}

@@ -152,6 +152,7 @@
   "importKindQuiz": "Kvizoj",
   "importKindLink": "Ligiloj",
   "importKindFiles": "Dosieroj",
+  "noKitsMatchSearch": "Neniu Kit kongruas kun \"{term}\".",
   "clearSearch": "Vakigi serĉon",
   "showAllKits": "Montri ĉiujn ilarojn",
   "archivedSitesHeading": "Arkivitaj retejoj",

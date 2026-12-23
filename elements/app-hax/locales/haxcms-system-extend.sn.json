@@ -35,6 +35,8 @@
   "requiredHelp": "HAX inoda chiwedzerwa ichi; hachigoni kudzimwa.",
   "locked": "Chinogara chakabatidzwa",
   "lockedHelp": "Kuiswa uku kunochengeta chiwedzerwa ichi chakabatidzwa.",
+  "onEverywhere": "Yakabatidzwa pamasaiti ese",
+  "onEverywhereHelp": "HAXcms iyi inoibatidza pamasaiti ese, saka maneja wesisitimu chete ndiye anogona kuidzima.",
   "blocked": "Chakavharwa",
   "blockedHelp": "Kuiswa uku hakubvumiri chiwedzerwa ichi.",
   "missing": "Chinoda {list}, chisina kuiswa",

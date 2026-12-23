@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gogle przyszłości",
+    "description": "Future Traveler unosi się w świecących goglach; kliknij go, aby przenieść się do innego czasu"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Wiersz pod nim"
+      },
+      {
+        "property": "hint",
+        "title": "Jak zmienić epokę"
+      },
+      {
+        "property": "era",
+        "title": "Epoka, od której zaczyna",
+        "options": {
+          "now": "Dziś",
+          "steam": "Lata 80. XIX wieku, epoka pary",
+          "nouveau": "Lata 1900., cud nowoczesności",
+          "deco": "Lata 20. XX wieku, szalone lata",
+          "wartime": "Lata 40. XX wieku, plakat frontu domowego",
+          "tomorrow": "Lata 60. XX wieku, świat jutra",
+          "rainbow": "Lata 70. XX wieku, tęcza",
+          "stripes": "Lata 80. XX wieku, styl korporacyjny",
+          "neon": "Lata 80. XX wieku, cyberpunk",
+          "handheld": "Konsola przenośna, cztery zielenie",
+          "web": "Lata 90. XX wieku, wczesna sieć",
+          "polygon": "64-bitowe wielokąty",
+          "flash": "Lata 2000., kreskówka internetowa",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ukryj rząd epok"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etykieta przycisku dla czytników ekranu"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etykieta rzędu epok"
+      }
+    ]
+  }
+}

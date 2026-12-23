@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tulevikuprillid",
+    "description": "Future Traveler hõljub helendavate prillidega; klõpsa teda, et reisida teise aega"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rida tema all"
+      },
+      {
+        "property": "hint",
+        "title": "Kuidas ajastut vahetada"
+      },
+      {
+        "property": "era",
+        "title": "Ajastu, millest ta alustab",
+        "options": {
+          "now": "Täna",
+          "steam": "1880. aastad, auruajastu",
+          "nouveau": "1900. aastad, moodne ime",
+          "deco": "1920. aastad, kuldsed kahekümnendad",
+          "wartime": "1940. aastad, kodurinde plakat",
+          "tomorrow": "1960. aastad, homne maailm",
+          "rainbow": "1970. aastad, vikerkaar",
+          "stripes": "1980. aastad, ettevõtte stiil",
+          "neon": "1980. aastad, küberpunk",
+          "handheld": "Pihukonsool, neli rohelist",
+          "web": "1990. aastad, varajane veeb",
+          "polygon": "64-bitised hulknurgad",
+          "flash": "2000. aastad, veebimultikas",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Peida ajastute rida"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Nupu silt ekraanilugejatele"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Ajastute rea silt"
+      }
+    ]
+  }
+}

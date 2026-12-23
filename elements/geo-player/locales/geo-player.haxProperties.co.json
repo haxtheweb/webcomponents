@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Schedariu di carta",
+    "description": "Affissa un schedariu di dati di carta (KMZ o KML da Google Earth): tutti i so lochi in una lista, cù un liame di scaricamentu. A carta interattiva hè per vene."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Schedariu di carta",
+        "description": "Caricate o ligate un schedariu .kmz o .kml."
+      },
+      {
+        "property": "label",
+        "title": "Nome di a carta",
+        "description": "Affissatu cum'è titulu di a carta è lettu da i lettori di screnu."
+      },
+      {
+        "slot": "",
+        "title": "Discrizzione",
+        "description": "Ciò chì a carta mostra."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Furmatu di schedariu",
+        "description": "Lasciate nant'à Automaticu per leghjelu da u nome di u schedariu.",
+        "options": {
+          "": "Automaticu",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

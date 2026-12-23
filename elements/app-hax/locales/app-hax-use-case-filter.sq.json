@@ -152,6 +152,7 @@
   "importKindQuiz": "Kuize",
   "importKindLink": "Lidhje",
   "importKindFiles": "Skedarë",
+  "noKitsMatchSearch": "Asnjë Kit nuk përputhet me \"{term}\".",
   "clearSearch": "Pastro kërkimin",
   "showAllKits": "Shfaq të gjitha Kit-et",
   "archivedSitesHeading": "Sajte të arkivuara",

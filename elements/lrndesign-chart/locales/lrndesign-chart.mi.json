@@ -2,10 +2,11 @@
   "barChart": "Raraunga · Tūtohi pae",
   "lineChart": "Raraunga · Tūtohi rārangi",
   "pieChart": "Raraunga · Tūtohi porowhita",
-  "showDataTable": "Whakaatu i te ripanga raraunga",
-  "downloadData": "Tikiake i ngā raraunga (.csv)",
-  "series": "Raupapa {n}",
   "barChartLabel": "hoahoa pou",
   "lineChartLabel": "hoahoa rārangi",
-  "pieChartLabel": "hoahoa porowhita"
+  "pieChartLabel": "hoahoa porowhita",
+  "showDataTable": "Whakaatu i te ripanga raraunga",
+  "dataTable": "Ripanga raraunga",
+  "downloadData": "Tikiake i ngā raraunga (.csv)",
+  "series": "Raupapa {n}"
 }

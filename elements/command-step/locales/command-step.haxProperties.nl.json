@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Opdrachtstap",
+    "description": "Een opdracht om uit te voeren, wat je hoort te zien als het werkt en wat je moet doen als het niet werkt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Wat deze stap doet, getoond in de kop."
+      },
+      {
+        "property": "command",
+        "title": "Opdracht",
+        "description": "De opdracht om uit te voeren. Platte tekst; regeleinden blijven behouden."
+      },
+      {
+        "property": "output",
+        "title": "Je zou moeten zien",
+        "description": "Wat de opdracht toont als het werkt. Laat leeg om dit deel te verbergen."
+      },
+      {
+        "slot": "",
+        "title": "Als het niet overeenkomt",
+        "description": "Wat je kunt proberen als de uitvoer anders is."
+      }
+    ]
+  }
+}

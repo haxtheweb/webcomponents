@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Leciona elstaraĵo",
+    "description": "Unu elstaraĵo en leciona superrigardo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Piktogramo",
+        "description": "Piktogramo reprezentanta la koncepton."
+      },
+      {
+        "slot": "title",
+        "title": "Titolo",
+        "description": "Ĉefa koncepto per unu rigardo."
+      },
+      {
+        "slot": "",
+        "title": "Subtitolo",
+        "description": "Plia detalo."
+      },
+      {
+        "property": "smart",
+        "title": "Inteligentaj datumoj",
+        "description": "Uzu la sisteman kuntekston por dinamike plenigi detalojn.",
+        "options": {
+          "": "- neniu -",
+          "audio": "Nombro da sondosieroj",
+          "images": "Bildoj",
+          "objectives": "Lernoceloj",
+          "pages": "Nombro da paĝoj",
+          "playlists": "Nombro da ludlistoj",
+          "readTime": "Taksita legotempo",
+          "selfChecks": "Interagaj agadoj",
+          "video": "Nombro da videoj",
+          "videoLength": "Videodaŭro",
+          "dataTables": "Datumtabeloj"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Akcenta koloro",
+        "description": "Akcenta koloro por la piktogramo."
+      },
+      {
+        "property": "disabled",
+        "title": "Malŝaltita",
+        "description": "Malŝalti ĉi tiun elstaraĵon."
+      }
+    ]
+  }
+}

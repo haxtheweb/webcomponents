@@ -35,6 +35,8 @@
   "requiredHelp": "HAX reikia šio papildinio; jo išjungti negalima.",
   "locked": "Paliktas įjungtas",
   "lockedHelp": "Šis diegimas laiko šį papildinį įjungtą.",
+  "onEverywhere": "Įjungta visose svetainėse",
+  "onEverywhereHelp": "Šis HAXcms jį įjungia visose svetainėse, todėl išjungti gali tik sistemos administratorius.",
   "blocked": "Užblokuotas",
   "blockedHelp": "Šis diegimas neleidžia šio papildinio.",
   "missing": "Reikia {list}, kuris neįdiegtas",

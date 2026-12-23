@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Mapdosiero",
+    "description": "Montras dosieron de mapaj datumoj (KMZ aŭ KML el Google Earth): ĉiun lokon en ĝi kiel liston, kun elŝuta ligilo. La interaga mapo venos."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Mapdosiero",
+        "description": "Alŝutu aŭ ligu .kmz- aŭ .kml-dosieron."
+      },
+      {
+        "property": "label",
+        "title": "Mapnomo",
+        "description": "Montrata kiel la titolo de la mapo kaj legata de ekranlegiloj."
+      },
+      {
+        "slot": "",
+        "title": "Priskribo",
+        "description": "Kion la mapo montras."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Dosierformato",
+        "description": "Lasu ĉe Aŭtomata por legi ĝin el la dosiernomo.",
+        "options": {
+          "": "Aŭtomata",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

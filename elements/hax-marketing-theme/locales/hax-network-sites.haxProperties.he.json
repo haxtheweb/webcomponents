@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "אתרי רשת HAX",
+    "description": "כל אתר ברשת HAX ככרטיס, עם הסמלים המונפשים והצבעים של סרגל הרשת"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "אילו אתרים ובאיזה סדר (מזהים מופרדים ברווחים: web cloud try learn lab elements art psu); השאירו ריק להצגת כולם"
+      }
+    ]
+  }
+}

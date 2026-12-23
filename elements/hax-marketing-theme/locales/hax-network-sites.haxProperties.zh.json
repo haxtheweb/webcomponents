@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX 网络站点",
+    "description": "以卡片展示 HAX 网络中的每个站点，使用网络栏自己的动态图标和颜色"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "显示哪些站点及其顺序（ID 以空格分隔：web cloud try learn lab elements art psu）；留空则显示全部"
+      }
+    ]
+  }
+}

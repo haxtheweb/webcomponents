@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "الاستشهاد بهذه الصفحة",
+    "description": "استشهاد قابل للنسخ بأسلوب APA أو MLA أو Chicago أو BibTeX لهذه الصفحة أو الموقع بأكمله، مبني من معلومات الموقع"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ما يُستشهد به",
+        "description": "الاستشهاد بالصفحة الحالية أو الموقع بأكمله",
+        "options": {
+          "page": "هذه الصفحة",
+          "site": "الموقع بأكمله"
+        }
+      },
+      {
+        "property": "format",
+        "title": "الأسلوب الافتراضي",
+        "description": "الأسلوب المعروض أولًا؛ يمكن للزوار تغييره",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

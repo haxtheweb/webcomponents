@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Hitimisho la somo",
+    "description": "Hufunga somo: kilichofunzwa, mambo muhimu, ukaguzi na pa kwenda baadaye."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Mambo muhimu",
+        "description": "Cha kukumbuka, kimoja kila kipengee."
+      },
+      {
+        "slot": "",
+        "title": "Ukaguzi",
+        "description": "Jambo la kutafakari, kwa kawaida swali la kujitafakari."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Maandishi ya hatua inayofuata",
+        "description": "Ikiwa tupu hutumia kichwa cha somo linalofuata."
+      },
+      {
+        "property": "nextLink",
+        "title": "Kiungo cha hatua inayofuata",
+        "description": "Ikiwa tupu huenda kwenye somo linalofuata."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Somo",
+        "description": "Ukurasa wa somo lingine la kuhitimisha; tupu ni somo la ukurasa huu."
+      }
+    ]
+  }
+}

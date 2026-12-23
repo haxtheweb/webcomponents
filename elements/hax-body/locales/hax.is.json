@@ -425,6 +425,9 @@
   "layout3-1": "2: breiðari og mjórri",
   "linkAddress": "Slóð tengils",
   "linkPlaceholder": "Límdu eða skrifaðu tengil",
+  "linkNewWindow": "Opna í nýjum glugga",
+  "linkOpensNewWindow": "Opnast í nýjum glugga",
+  "linkOptions": "Tengilsvalkostir",
   "listsOnly": "Aðeins listar",
   "moreFormats": "Fleiri snið",
   "moreTools": "Fleiri verkfæri",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Engin sniðmát passa við þessa síu.",
   "includeTemplateFiles": "Taka með skrárnar sem það notar",
   "includeTemplateFilesDescription": "Afritar myndirnar og skjölin sem það tengir í, svo það virki líka á öðrum vef.",
+  "templateSavedIn": "Sniðmátið „{title}“ vistað ({where})",
+  "templateSavedInWithOneFile": "Sniðmátið „{title}“ vistað með 1 skrá ({where})",
+  "templateSavedInWithFiles": "Sniðmátið „{title}“ vistað með {count} skrám ({where})",
+  "templateSavedInWithoutFiles": "Sniðmátið „{title}“ vistað ({where}), en ekki skrárnar: {message}",
   "uploadTooLarge": "skráin er {size} MB, og þessi vefur tekur við skrám allt að {max} MB"
 }

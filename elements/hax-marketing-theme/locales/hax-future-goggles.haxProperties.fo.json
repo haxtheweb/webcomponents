@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Framtíðarbrillur",
+    "description": "Future Traveler svevur við lýsandi brillum; klikkja á hann fyri at ferðast til eina aðra tíð"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Linja undir honum"
+      },
+      {
+        "property": "hint",
+        "title": "Soleiðis verður skift tíðarskeið"
+      },
+      {
+        "property": "era",
+        "title": "Tíðarskeiðið, hann byrjar í",
+        "options": {
+          "now": "Í dag",
+          "steam": "Damptíðin í 1880-árunum",
+          "nouveau": "Nútíðar undur í 1900-árunum",
+          "deco": "Tey brølandi 1920-árini",
+          "wartime": "Heimafrontplakat úr 1940-árunum",
+          "tomorrow": "Heimurin í morgin, 1960-árini",
+          "rainbow": "Ælabogi úr 1970-árunum",
+          "stripes": "Fyritøkustílur úr 1980-árunum",
+          "neon": "Kyberpunk úr 1980-árunum",
+          "handheld": "Handhildið tól, fýra grønir litir",
+          "web": "Tann tíðliga vevurin í 1990-árunum",
+          "polygon": "64-bit fleirkantar",
+          "flash": "Vevteknifilmur úr 2000-árunum",
+          "terminal": "Terminalur"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Fjal raðið av tíðarskeiðum"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knøttheiti til skermlesarar"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Heiti á raðnum av tíðarskeiðum"
+      }
+    ]
+  }
+}

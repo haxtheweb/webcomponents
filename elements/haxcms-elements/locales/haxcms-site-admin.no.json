@@ -21,6 +21,8 @@
   "viewsDescription": "Lagrede spørringer vist som blokker",
   "features": "Funksjoner",
   "featuresDescription": "Slå funksjoner av eller på",
+  "plugins": "Tillegg",
+  "pluginsDescription": "Slå tillegg av eller på for dette nettstedet",
   "editor": "Redigeringsverktøy",
   "editorDescription": "Erfaringsnivå og verktøylinje",
   "blocks": "Blokker",

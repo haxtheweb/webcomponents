@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Magalasi amtsogolo",
+    "description": "Future Traveler akuyandama ndi magalasi ake akuwala; mudinani kuti mupite ku nthawi ina"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Mzere pansi pake"
+      },
+      {
+        "property": "hint",
+        "title": "Momwe mungasinthire nyengo"
+      },
+      {
+        "property": "era",
+        "title": "Nyengo yomwe amayambira",
+        "options": {
+          "now": "Lero",
+          "steam": "Zaka za m'ma 1880, nyengo ya nthunzi",
+          "nouveau": "Zaka za m'ma 1900, chodabwitsa chamakono",
+          "deco": "Zaka za m'ma 1920 zaphokoso",
+          "wartime": "Zaka za m'ma 1940, chikwangwani cha kwathu",
+          "tomorrow": "Zaka za m'ma 1960, dziko la mawa",
+          "rainbow": "Zaka za m'ma 1970, utawaleza",
+          "stripes": "Zaka za m'ma 1980, za kampani",
+          "neon": "Zaka za m'ma 1980, cyberpunk",
+          "handheld": "Chogwira m'manja, zobiriwira zinayi",
+          "web": "Zaka za m'ma 1990, webu yoyambirira",
+          "polygon": "Mapoligoni a 64-bit",
+          "flash": "Zaka za m'ma 2000, katuni ya pa webu",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Bisani mzere wa nyengo"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Chizindikiro cha batani cha zowerenga zenera"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Chizindikiro cha mzere wa nyengo"
+      }
+    ]
+  }
+}

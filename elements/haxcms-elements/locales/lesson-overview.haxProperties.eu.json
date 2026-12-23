@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ikasgaiaren ikuspegi orokorra",
+    "description": "Nabarmentzeen laburpen-bloke bat ikasgaiaren hasieran."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Helburuak",
+        "description": "Ikasleek zer egin ahal izango duten, bana."
+      },
+      {
+        "property": "needs",
+        "title": "Behar duzuna",
+        "description": "Prest eduki beharreko materialak, kontuak edo prestaketak, bana."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ezkutatu denboraren estimazioa",
+        "description": "Ezkutatu ikasgaiak zenbat irauten duen eta zer duen."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ikasgaia",
+        "description": "Deskribatu beharreko beste ikasgai baten orria; hutsik, orri honetako ikasgaia da."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hatua ya amri",
+    "description": "Amri ya kuendesha, unachopaswa kuona ikifanya kazi, na cha kufanya isipofanya kazi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Kichwa",
+        "description": "Hatua hii hufanya nini, huonyeshwa kwenye kichwa chake."
+      },
+      {
+        "property": "command",
+        "title": "Amri",
+        "description": "Amri ya kuendesha. Maandishi wazi; vikatizo vya mistari huhifadhiwa."
+      },
+      {
+        "property": "output",
+        "title": "Unapaswa kuona",
+        "description": "Kile amri huonyesha ikifanya kazi. Acha tupu ili kuficha sehemu hii."
+      },
+      {
+        "slot": "",
+        "title": "Ikiwa hailingani",
+        "description": "Cha kujaribu matokeo yakiwa tofauti."
+      }
+    ]
+  }
+}

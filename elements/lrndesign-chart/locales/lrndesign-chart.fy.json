@@ -2,10 +2,11 @@
   "barChart": "Gegevens · Staafdiagram",
   "lineChart": "Gegevens · Linediagram",
   "pieChart": "Gegevens · Sirkeldiagram",
-  "showDataTable": "Gegevenstabel toane",
-  "downloadData": "Gegevens downloade (.csv)",
-  "series": "Searje {n}",
   "barChartLabel": "staafdiagram",
   "lineChartLabel": "lyndiagram",
-  "pieChartLabel": "sirkeldiagram"
+  "pieChartLabel": "sirkeldiagram",
+  "showDataTable": "Gegevenstabel toane",
+  "dataTable": "Gegevenstabel",
+  "downloadData": "Gegevens downloade (.csv)",
+  "series": "Searje {n}"
 }

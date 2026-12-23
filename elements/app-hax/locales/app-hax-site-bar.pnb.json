@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} ڈاؤن لوڈ لئی تیار کیتی جا رہی اے",
   "optionsFor": "{title} لئی آپشن",
   "copySiteTitle": "{title} دی کاپی بݨاؤ؟",
+  "copySiteMessage": "اوہناں ای صفحیاں، فائلاں تے سیٹنگاں نال \"{title} (copy)\" ناں دی نویں سائٹ بناؤندا اے۔ اصل سائٹ نہیں بدلدی۔",
   "copySiteConfirm": "سائٹ کاپی کرو",
   "archiveSiteTitle": "{title} آرکائیو کرو؟",
   "archiveSiteMessage": "{title} تہاڈیاں چالو سائٹاں وچوں نکل جاوے گی۔ تسیں کدے وی آرکائیو وچوں ایہنوں بحال یا ڈاؤن لوڈ کر سکدے او۔",

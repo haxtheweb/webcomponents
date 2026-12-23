@@ -21,6 +21,8 @@
   "viewsDescription": "Shranjene poizvedbe, prikazane kot bloki",
   "features": "Funkcije",
   "featuresDescription": "Vklopite ali izklopite zmožnosti",
+  "plugins": "Vtičniki",
+  "pluginsDescription": "Vklopite ali izklopite vtičnike za to spletišče",
   "editor": "Urejevalnik",
   "editorDescription": "Raven izkušenj in orodna vrstica",
   "blocks": "Bloki",

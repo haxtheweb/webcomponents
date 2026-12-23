@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} ji bo daxistinê tê amadekirin",
   "optionsFor": "Vebijark ji bo {title}",
   "copySiteTitle": "{title} kopî bike?",
+  "copySiteMessage": "Malpereke nû bi heman rûpel, pel û mîhengan çêdike, bi navê \"{title} (copy)\". Ya orîjînal nayê guhertin.",
   "copySiteConfirm": "Malperê kopî bike",
   "archiveSiteTitle": "{title} arşîv bike?",
   "archiveSiteMessage": "{title} ji malperên te yên çalak derdikeve. Tu dikarî her dem ji Arşîvkirî wê vegerînî an daxî.",

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Fremtidsbriller",
+    "description": "Future Traveler svæver med lysende briller; klik på ham for at rejse til en anden tid"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Linje under ham"
+      },
+      {
+        "property": "hint",
+        "title": "Sådan skifter man æra"
+      },
+      {
+        "property": "era",
+        "title": "Æra, han starter i",
+        "options": {
+          "now": "I dag",
+          "steam": "1880'ernes dampalder",
+          "nouveau": "1900'ernes moderne vidunder",
+          "deco": "1920'ernes brølende tyvere",
+          "wartime": "1940'ernes hjemmefrontsplakat",
+          "tomorrow": "1960'ernes verden af i morgen",
+          "rainbow": "1970'ernes regnbue",
+          "stripes": "1980'ernes firmastil",
+          "neon": "1980'ernes cyberpunk",
+          "handheld": "Håndholdt, fire grønne farver",
+          "web": "1990'ernes tidlige web",
+          "polygon": "64-bit-polygoner",
+          "flash": "2000'ernes webtegnefilm",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Skjul rækken af æraer"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knaptekst til skærmlæsere"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etiket til rækken af æraer"
+      }
+    ]
+  }
+}

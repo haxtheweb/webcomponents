@@ -35,6 +35,8 @@
   "requiredHelp": "HAX trenger dette tillegget; det kan ikke slås av.",
   "locked": "Holdes på",
   "lockedHelp": "Denne installasjonen holder dette tillegget på.",
+  "onEverywhere": "På for alle nettsteder",
+  "onEverywhereHelp": "Dette HAXcms slår det på for alle nettsteder, så bare en systemadministrator kan slå det av.",
   "blocked": "Blokkert",
   "blockedHelp": "Denne installasjonen tillater ikke dette tillegget.",
   "missing": "Trenger {list}, som ikke er installert",

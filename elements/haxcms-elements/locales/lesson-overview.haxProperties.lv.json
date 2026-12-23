@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Nodarbības pārskats",
+    "description": "Kopsavilkuma bloks ar akcentiem nodarbības sākumā."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Mērķi",
+        "description": "Ko apguvēji spēs darīt, pa vienam."
+      },
+      {
+        "property": "needs",
+        "title": "Jums būs nepieciešams",
+        "description": "Materiāli, konti vai sagatavošanās, kam jābūt gatavai, pa vienam."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Paslēpt laika novērtējumu",
+        "description": "Paslēpt, cik ilgi nodarbība notiek un kas tajā ir."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Nodarbība",
+        "description": "Citas aprakstāmās nodarbības lapa; tukšs nozīmē šīs lapas nodarbību."
+      }
+    ]
+  }
+}

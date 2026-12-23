@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Ingqokelela ekrelekrele",
+    "description": "Ingqokelela eyakhiwe ngedatha yemanifesti yesayithi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Umzali",
+        "description": "Nciphisa iziphumo kwizinto ezineli phepha lingumzali."
+      },
+      {
+        "property": "tags",
+        "title": "Iithegi",
+        "description": "Hluza ngeethegi (ezahlulwe ngeekoma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Uhlobo lwephepha",
+        "description": "Hluza ngohlobo lwephepha."
+      },
+      {
+        "property": "published",
+        "title": "Imeko yokupapashwa",
+        "description": "Hluza ngobume bopapasho."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Ubume bokufihlwa kwiimenyu",
+        "description": "Hluza ngobume bokufihlwa kwiimenyu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Izinto ezinxulumeneyo",
+        "description": "Hluza ngezinto ezinxulumeneyo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Lungelelanisa nge",
+        "options": {
+          "title": "Isihloko",
+          "metadata.updated": "Umhla wohlaziyo",
+          "metadata.created": "Umhla wokudalwa",
+          "order": "Ulandelelwano"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Umda",
+        "description": "Nciphisa inani leziphumo."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Yahlula ingqokelela ekrelekrele",
+        "description": "Guqulela kuLuhlu lwengqokelela ukuze uhlele ngqo; izinto ziyayeka ukuzihlaziya zisuka kumaphepha omthombo."
+      }
+    ]
+  }
+}

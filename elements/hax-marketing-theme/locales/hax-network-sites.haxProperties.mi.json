@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Ngā pae o te whatunga HAX",
+    "description": "Ngā pae katoa o te whatunga HAX hei kāri, me ngā ata korikori me ngā tae o te pae whatunga"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Ko ēhea pae, ā-raupapa (ngā id kua wehea ki te mokowā: web cloud try learn lab elements art psu); waiho kia piako mō ngā mea katoa"
+      }
+    ]
+  }
+}

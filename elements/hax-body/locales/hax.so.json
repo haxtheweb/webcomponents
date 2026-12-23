@@ -425,6 +425,9 @@
   "layout3-1": "2: aad u ballaaran & aad u cidhiidhi",
   "linkAddress": "Cinwaanka xiriiriyaha",
   "linkPlaceholder": "Dheji ama qor xiriiriye",
+  "linkNewWindow": "Ku fur daaqad cusub",
+  "linkOpensNewWindow": "Wuxuu ka furmaa daaqad cusub",
+  "linkOptions": "Doorashooyinka xiriiriyaha",
   "listsOnly": "Liisaska oo keliya",
   "moreFormats": "Qaabab kale",
   "moreTools": "Qalab kale",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Qaab la mid ah shaandhadaas ma jiro.",
   "includeTemplateFiles": "Ku dar faylasha uu isticmaalo",
   "includeTemplateFilesDescription": "Wuxuu koobiyeeyaa sawirrada iyo dukumentiyada uu ku xiran yahay, si uu ugu shaqeeyo goob kale sidoo kale.",
+  "templateSavedIn": "Naqshadda \"{title}\" waa la kaydiyay ({where})",
+  "templateSavedInWithOneFile": "Naqshadda \"{title}\" waa la kaydiyay 1 fayl ({where})",
+  "templateSavedInWithFiles": "Naqshadda \"{title}\" waa la kaydiyay {count} fayl ({where})",
+  "templateSavedInWithoutFiles": "Naqshadda \"{title}\" waa la kaydiyay ({where}), laakiin faylasheeda maya: {message}",
   "uploadTooLarge": "faylku waa {size} MB, goobtanna waxay aqbashaa faylal ilaa {max} MB"
 }

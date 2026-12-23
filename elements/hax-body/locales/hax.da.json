@@ -425,6 +425,9 @@
   "layout3-1": "2: bredere og smallere",
   "linkAddress": "Linkadresse",
   "linkPlaceholder": "Indsæt eller skriv et link",
+  "linkNewWindow": "Åbn i nyt vindue",
+  "linkOpensNewWindow": "Åbner i nyt vindue",
+  "linkOptions": "Linkindstillinger",
   "listsOnly": "Kun lister",
   "moreFormats": "Flere formater",
   "moreTools": "Flere værktøjer",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ingen skabeloner matcher filteret.",
   "includeTemplateFiles": "Medtag de filer, den bruger",
   "includeTemplateFilesDescription": "Kopierer de billeder og dokumenter, den linker til, så den også virker på et andet websted.",
+  "templateSavedIn": "Skabelonen \"{title}\" er gemt ({where})",
+  "templateSavedInWithOneFile": "Skabelonen \"{title}\" er gemt med 1 fil ({where})",
+  "templateSavedInWithFiles": "Skabelonen \"{title}\" er gemt med {count} filer ({where})",
+  "templateSavedInWithoutFiles": "Skabelonen \"{title}\" er gemt ({where}), men ikke dens filer: {message}",
   "uploadTooLarge": "filen er {size} MB, og dette websted modtager filer på op til {max} MB"
 }

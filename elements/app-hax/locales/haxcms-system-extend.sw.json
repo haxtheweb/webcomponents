@@ -35,6 +35,8 @@
   "requiredHelp": "HAX inahitaji programu-jalizi hii; haiwezi kuzimwa.",
   "locked": "Imeachwa ikiwa imewashwa",
   "lockedHelp": "Usambazaji huu huiweka programu-jalizi hii ikiwa imewashwa.",
+  "onEverywhere": "Imewashwa kwa kila tovuti",
+  "onEverywhereHelp": "HAXcms hii huiwasha kwa kila tovuti, hivyo ni msimamizi wa mfumo pekee anayeweza kuizima.",
   "blocked": "Imezuiwa",
   "blockedHelp": "Usambazaji huu hauruhusu programu-jalizi hii.",
   "missing": "Inahitaji {list}, ambayo haijasakinishwa",

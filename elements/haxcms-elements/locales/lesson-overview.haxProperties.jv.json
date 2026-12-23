@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ringkesan pelajaran",
+    "description": "Blok ringkesan sorotan ing wiwitan wulangan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Tujuan",
+        "description": "Apa sing bakal bisa ditindakake siswa, siji saben butir."
+      },
+      {
+        "property": "needs",
+        "title": "Kowe butuh",
+        "description": "Bahan, akun utawa persiapan sing kudu siyap, siji saben butir."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Delikna kira-kira wektu",
+        "description": "Delikna suwene wulangan lan apa isine."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Piwulang",
+        "description": "Kaca wulangan liya sing arep diterangake; kosong tegese wulangan kaca iki."
+      }
+    ]
+  }
+}

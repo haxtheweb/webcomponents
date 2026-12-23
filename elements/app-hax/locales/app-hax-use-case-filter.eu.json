@@ -152,6 +152,7 @@
   "importKindQuiz": "Galdetegiak",
   "importKindLink": "Estekak",
   "importKindFiles": "Fitxategiak",
+  "noKitsMatchSearch": "Ez dago \"{term}\" bilaketarekin bat datorren Kit-ik.",
   "clearSearch": "Garbitu bilaketa",
   "showAllKits": "Erakutsi kit guztiak",
   "archivedSitesHeading": "Artxibatutako guneak",

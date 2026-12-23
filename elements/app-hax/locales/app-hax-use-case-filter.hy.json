@@ -152,6 +152,7 @@
   "importKindQuiz": "Թեստեր",
   "importKindLink": "Հղումներ",
   "importKindFiles": "Ֆայլեր",
+  "noKitsMatchSearch": "«{term}» որոնմանը համապատասխան Kit չկա։",
   "clearSearch": "Մաքրել որոնումը",
   "showAllKits": "Ցույց տալ բոլոր հավաքածուները",
   "archivedSitesHeading": "Արխիվացված կայքեր",

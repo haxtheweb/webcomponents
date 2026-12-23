@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gələcək eynəyi",
+    "description": "Future Traveler eynəyi işıqlanmış halda havada süzür; başqa zamana səyahət etmək üçün ona klikləyin"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Onun altındakı sətir"
+      },
+      {
+        "property": "hint",
+        "title": "Dövrü necə dəyişmək olar"
+      },
+      {
+        "property": "era",
+        "title": "Başladığı dövr",
+        "options": {
+          "now": "Bu gün",
+          "steam": "1880-ci illər, buxar dövrü",
+          "nouveau": "1900-cü illər, müasir möcüzə",
+          "deco": "1920-ci illər, coşqun iyirmincilər",
+          "wartime": "1940-cı illər, arxa cəbhə plakatı",
+          "tomorrow": "1960-cı illər, sabahın dünyası",
+          "rainbow": "1970-ci illər, göy qurşağı",
+          "stripes": "1980-ci illər, korporativ",
+          "neon": "1980-ci illər, kiberpank",
+          "handheld": "Əl konsolu, dörd yaşıl",
+          "web": "1990-cı illər, ilk veb",
+          "polygon": "64 bitlik poliqonlar",
+          "flash": "2000-ci illər, veb cizgi filmi",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Dövrlər sırasını gizlət"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Ekran oxuyucuları üçün düymə etiketi"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Dövrlər sırasının etiketi"
+      }
+    ]
+  }
+}

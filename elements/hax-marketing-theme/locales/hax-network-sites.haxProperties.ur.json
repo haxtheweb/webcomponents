@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX نیٹ ورک سائٹیں",
+    "description": "HAX نیٹ ورک کی ہر سائٹ ایک کارڈ کے طور پر، نیٹ ورک بار کے اپنے متحرک آئیکنز اور رنگوں کے ساتھ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "کون سی سائٹس، ترتیب سے (آئی ڈیز خالی جگہ سے الگ: web cloud try learn lab elements art psu)؛ سب کے لیے خالی چھوڑیں"
+      }
+    ]
+  }
+}

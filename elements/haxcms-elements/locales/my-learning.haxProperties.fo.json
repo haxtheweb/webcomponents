@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mín læring",
+    "description": "Yvirlit yvir, hvat tann vitjandi hevur gjørt á hesi síðuni, í hesum partinum ella á heimasíðuni."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Vídd",
+        "description": "Hvørjar síður tað fevnir um, í mun til hesa síðuna",
+        "options": {
+          "page": "Henda síðan",
+          "parent": "Yvirsíða og undirsíður hennara",
+          "branch": "Henda greinin (yvirsíða og alt undir henni)",
+          "children": "Allar undirsíður hjá hesi síðuni",
+          "site": "Øll heimasíðan"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Byrjunarsýning",
+        "description": "Hvussu grafurin bólkar virksemi fyrst",
+        "options": {
+          "concepts": "Hugtøk",
+          "tags": "Frámerki",
+          "sections": "Partar",
+          "activity": "Virksemi",
+          "element": "Lutur",
+          "map": "Kort"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Mál",
+        "description": "Málringur á radarinum, í prosentum (0 fjalir hann)"
+      },
+      {
+        "property": "tiles",
+        "title": "Samandráttarpuntar"
+      },
+      {
+        "property": "chart",
+        "title": "Diagram"
+      },
+      {
+        "property": "pages",
+        "title": "Síður"
+      },
+      {
+        "property": "recent",
+        "title": "Nýlig virksemi"
+      },
+      {
+        "property": "preferences",
+        "title": "Stillingar"
+      }
+    ]
+  }
+}

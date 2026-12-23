@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Babban abin darasi",
+    "description": "Babban abu ɗaya a cikin taƙaitaccen darasi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Alama",
+        "description": "Alamar da ke wakiltar ra'ayin."
+      },
+      {
+        "slot": "title",
+        "title": "Take",
+        "description": "Babban ra'ayi a kallo ɗaya."
+      },
+      {
+        "slot": "",
+        "title": "Ƙaramin take",
+        "description": "Ƙarin bayani."
+      },
+      {
+        "property": "smart",
+        "title": "Bayanai masu wayo",
+        "description": "Yi amfani da yanayin tsari don cika cikakkun bayanai da kansu.",
+        "options": {
+          "": "- babu -",
+          "audio": "Yawan sautuka",
+          "images": "Hotuna",
+          "objectives": "Manufofin koyo",
+          "pages": "Yawan shafuka",
+          "playlists": "Yawan jerin waƙoƙi",
+          "readTime": "Kimanin lokacin karatu",
+          "selfChecks": "Ayyuka masu mu'amala",
+          "video": "Yawan bidiyo",
+          "videoLength": "Tsawon bidiyo",
+          "dataTables": "Teburin bayani"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Launin ƙawa",
+        "description": "Launin ƙawa na alamar."
+      },
+      {
+        "property": "disabled",
+        "title": "An kashe",
+        "description": "Kashe wannan babban abu."
+      }
+    ]
+  }
+}

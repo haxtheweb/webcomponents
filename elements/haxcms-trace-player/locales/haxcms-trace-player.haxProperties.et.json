@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Jäljeesitaja",
+    "description": "Esitab HAXcms-i mootori jälje: käivitunud konksud ja neid käitanud pluginad, iga salvestusala, saidi luku ja vastuse. Võrdleb kaht jälge sündmus-sündmuselt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Jäljefail",
+        "description": "NDJSON-eksport logiplugina vaatest Traces või üks jälg JSON-ina"
+      },
+      {
+        "property": "traceId",
+        "title": "Tehing",
+        "description": "Esimesena näidatava jälje id; kui tühi, siis faili esimene tehing"
+      },
+      {
+        "property": "compareId",
+        "title": "Võrdle järgmisega",
+        "description": "Jälje id, millega vaates Võrdle võrrelda"
+      },
+      {
+        "property": "view",
+        "title": "Vaade",
+        "description": "Tühi näitab ajajoont või loendit lugejatele, kes eelistavad vähem liikumist",
+        "options": {
+          "": "Ajajoon (vähendatud liikumise korral loend)",
+          "timeline": "Ajajoon",
+          "list": "Loend",
+          "compare": "Võrdle"
+        }
+      }
+    ]
+  }
+}

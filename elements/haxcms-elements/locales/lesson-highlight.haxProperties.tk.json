@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Sapagyň esasy pursady",
+    "description": "Sapak synynda ýekeje esasy pursat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Nyşan",
+        "description": "Düşünjäni aňladýan nyşan."
+      },
+      {
+        "slot": "title",
+        "title": "Ady",
+        "description": "Esasy düşünje bir bakyşda."
+      },
+      {
+        "slot": "",
+        "title": "Kiçi ady",
+        "description": "Goşmaça jikme-jiklik."
+      },
+      {
+        "property": "smart",
+        "title": "Akylly maglumat",
+        "description": "Jikme-jiklikleri dinamiki doldurmak üçin ulgam kontekstini ulanyň.",
+        "options": {
+          "": "- ýok -",
+          "audio": "Audio sany",
+          "images": "Suratlar",
+          "objectives": "Okuw maksatlary",
+          "pages": "Sahypa sany",
+          "playlists": "Pleýlist sany",
+          "readTime": "Takmynan okamak wagty",
+          "selfChecks": "Interaktiw işler",
+          "video": "Wideo sany",
+          "videoLength": "Wideonyň uzynlygy",
+          "dataTables": "Maglumat tablislary"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Aksent reňki",
+        "description": "Nyşan üçin aksent reňki."
+      },
+      {
+        "property": "disabled",
+        "title": "Öçürilen",
+        "description": "Bu esasy pursady öçür."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mon apprentissage",
+    "description": "Tableau de bord de ce que le visiteur a fait sur cette page, cette section ou ce site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Portée",
+        "description": "Pages couvertes, par rapport à cette page",
+        "options": {
+          "page": "Cette page",
+          "parent": "Page parente et ses enfants",
+          "branch": "Cette branche (le parent et tout ce qu'il contient)",
+          "children": "Tous les enfants de cette page",
+          "site": "Site entier"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Vue de départ",
+        "description": "Comment le graphique regroupe d'abord l'activité",
+        "options": {
+          "concepts": "Concepts",
+          "tags": "Étiquettes",
+          "sections": "Sections",
+          "activity": "Activité",
+          "element": "Élément",
+          "map": "Carte"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Objectif",
+        "description": "Anneau d'objectif sur le radar, en pourcentage (0 le masque)"
+      },
+      {
+        "property": "tiles",
+        "title": "Tuiles récapitulatives"
+      },
+      {
+        "property": "chart",
+        "title": "Graphique"
+      },
+      {
+        "property": "pages",
+        "title": "Pages"
+      },
+      {
+        "property": "recent",
+        "title": "Activité récente"
+      },
+      {
+        "property": "preferences",
+        "title": "Préférences"
+      }
+    ]
+  }
+}

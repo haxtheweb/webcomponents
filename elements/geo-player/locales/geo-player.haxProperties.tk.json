@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Karta faýly",
+    "description": "Karta maglumatlary faýlyny (Google Earth-den KMZ ýa-da KML) görkezýär: içindäki ähli ýerler sanaw görnüşinde, ýüklemek baglanyşygy bilen. Interaktiw karta ýakynda bolar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Karta faýly",
+        "description": ".kmz ýa-da .kml faýlyny ýükläň ýa-da oňa baglanyşyk beriň."
+      },
+      {
+        "property": "label",
+        "title": "Kartanyň ady",
+        "description": "Kartanyň sözbaşysy hökmünde görkezilýär we ekran okaýjylar tarapyndan okalýar."
+      },
+      {
+        "slot": "",
+        "title": "Düşündiriş",
+        "description": "Karta näme görkezýär."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Faýl formaty",
+        "description": "Faýl adyndan kesgitlemek üçin Awtomatik goýuň.",
+        "options": {
+          "": "Awtomatik",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

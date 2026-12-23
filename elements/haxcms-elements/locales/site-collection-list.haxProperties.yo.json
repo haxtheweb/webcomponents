@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Àkójọ ọlọ́gbọ́n",
+    "description": "Àkójọ tí a kọ́ láti dátà manifest ti sáìtì."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Òbí",
+        "description": "Fi ààlà sí àbájáde sí àwọn ohun tó ní ojú-ewé òbí yìí."
+      },
+      {
+        "property": "tags",
+        "title": "Tágì",
+        "description": "Ṣẹ́ pẹ̀lú àwọn àmì (tí àmì ìdánudúró yà sọ́tọ̀)."
+      },
+      {
+        "property": "pageType",
+        "title": "Irú ojú-ìwé",
+        "description": "Ṣẹ́ pẹ̀lú irú ojú-ewé."
+      },
+      {
+        "property": "published",
+        "title": "Ipò ìtẹ̀jáde",
+        "description": "Ṣẹ́ pẹ̀lú ipò ìtẹ̀jáde."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Ipò ìfarapamọ́ nínú àwọn àkójọ àṣàyàn",
+        "description": "Ṣẹ́ pẹ̀lú ipò ìfarapamọ́ nínú àwọn àkójọ àṣàyàn."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Àwọn ohun tó jọmọ́ ọn",
+        "description": "Ṣẹ́ pẹ̀lú àwọn ohun tó jọmọ́ ọn."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Tò ó nípa",
+        "options": {
+          "title": "Àkọlé",
+          "metadata.updated": "Ọjọ́ ìmúdójúìwọ̀n",
+          "metadata.created": "Ọjọ́ ìṣẹ̀dá",
+          "order": "Ètò"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Òdiwọ̀n",
+        "description": "Fi ààlà sí iye àbájáde."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Ya àkójọ ọlọ́gbọ́n sọ́tọ̀",
+        "description": "Yí i padà sí Àtòjọ àkójọ láti ṣàtúnṣe tààrà; àwọn ohun kò ní máa ṣe ìmúdójúìwọ̀n fúnra wọn láti àwọn ojú-ewé orísun mọ́."
+      }
+    ]
+  }
+}

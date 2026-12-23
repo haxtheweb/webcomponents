@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Ikasgaiaren nabarmentzea",
+    "description": "Nabarmentze bakarra ikasgaiaren ikuspegi orokorrean."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikonoa",
+        "description": "Kontzeptua adierazten duen ikonoa."
+      },
+      {
+        "slot": "title",
+        "title": "Izenburua",
+        "description": "Kontzeptu nagusia begirada batean."
+      },
+      {
+        "slot": "",
+        "title": "Azpititulua",
+        "description": "Xehetasun gehigarria."
+      },
+      {
+        "property": "smart",
+        "title": "Datu adimendunak",
+        "description": "Erabili sistemaren testuingurua xehetasunak dinamikoki betetzeko.",
+        "options": {
+          "": "- bat ere ez -",
+          "audio": "Audio kopurua",
+          "images": "Irudiak",
+          "objectives": "Ikaskuntza-helburuak",
+          "pages": "Orri kopurua",
+          "playlists": "Erreprodukzio-zerrenda kopurua",
+          "readTime": "Irakurtzeko denboraren estimazioa",
+          "selfChecks": "Jarduera interaktiboak",
+          "video": "Bideo kopurua",
+          "videoLength": "Bideoaren iraupena",
+          "dataTables": "Datu-taulak"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Azentu-kolorea",
+        "description": "Ikonoaren nabarmentze kolorea."
+      },
+      {
+        "property": "disabled",
+        "title": "Desgaituta",
+        "description": "Desgaitu nabarmentze hau."
+      }
+    ]
+  }
+}

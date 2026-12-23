@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "पाठ की मुख्य बात",
+    "description": "पाठ के अवलोकन में एक मुख्य बात।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "आइकन",
+        "description": "अवधारणा को दर्शाने वाला आइकन।"
+      },
+      {
+        "slot": "title",
+        "title": "शीर्षक",
+        "description": "एक नज़र में मुख्य अवधारणा।"
+      },
+      {
+        "slot": "",
+        "title": "उपशीर्षक",
+        "description": "अतिरिक्त विवरण।"
+      },
+      {
+        "property": "smart",
+        "title": "स्मार्ट डेटा",
+        "description": "विवरण गतिशील रूप से भरने के लिए सिस्टम संदर्भ का उपयोग करें।",
+        "options": {
+          "": "- कोई नहीं -",
+          "audio": "ऑडियो की संख्या",
+          "images": "छवियाँ",
+          "objectives": "सीखने के उद्देश्य",
+          "pages": "पेजों की संख्या",
+          "playlists": "प्लेलिस्ट की संख्या",
+          "readTime": "पढ़ने का अनुमानित समय",
+          "selfChecks": "इंटरैक्टिव गतिविधियाँ",
+          "video": "वीडियो की संख्या",
+          "videoLength": "वीडियो की अवधि",
+          "dataTables": "डेटा तालिकाएँ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "एक्सेंट रंग",
+        "description": "आइकन का एक्सेंट रंग।"
+      },
+      {
+        "property": "disabled",
+        "title": "अक्षम",
+        "description": "इस मुख्य बात को अक्षम करें।"
+      }
+    ]
+  }
+}

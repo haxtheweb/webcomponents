@@ -425,6 +425,9 @@
   "layout3-1": "2: ברייטער און שמעלער",
   "linkAddress": "לינק־אַדרעס",
   "linkPlaceholder": "קלעפּט אָדער טיפּט אַ לינק",
+  "linkNewWindow": "עפֿענען אין נײַעם פֿענצטער",
+  "linkOpensNewWindow": "עפֿנט זיך אין נײַעם פֿענצטער",
+  "linkOptions": "לינק־אָפּציעס",
   "listsOnly": "נאָר רשימות",
   "moreFormats": "מער פֿאָרמאַטן",
   "moreTools": "מער געצײַג",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "קיין מוסטערן פּאַסן נישט צו דעם פֿילטער.",
   "includeTemplateFiles": "אַרײַננעמען די טעקעס וואָס עס ניצט",
   "includeTemplateFilesDescription": "קאָפּירט די בילדער און דאָקומענטן צו וועלכע עס לינקט, אַזוי אַז עס אַרבעט אויך אויף אַן אַנדער וועבזײַטל.",
+  "templateSavedIn": "מוסטער „{title}“ אָפּגעהיט ({where})",
+  "templateSavedInWithOneFile": "מוסטער „{title}“ אָפּגעהיט מיט 1 טעקע ({where})",
+  "templateSavedInWithFiles": "מוסטער „{title}“ אָפּגעהיט מיט {count} טעקעס ({where})",
+  "templateSavedInWithoutFiles": "מוסטער „{title}“ אָפּגעהיט ({where}), אָבער נישט זײַנע טעקעס: {message}",
   "uploadTooLarge": "די טעקע איז {size} MB, און דאָס וועבזײַטל נעמט אָן טעקעס ביז {max} MB"
 }

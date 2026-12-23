@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Tovuti za mtandao wa HAX",
+    "description": "Kila tovuti katika mtandao wa HAX kama kadi, pamoja na aikoni zinazosonga na rangi za upau wa mtandao"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Tovuti zipi, kwa mpangilio (vitambulisho vilivyotenganishwa kwa nafasi: web cloud try learn lab elements art psu); acha tupu kwa zote"
+      }
+    ]
+  }
+}

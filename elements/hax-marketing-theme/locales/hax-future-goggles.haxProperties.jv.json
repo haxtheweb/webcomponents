@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Kacamata masa depan",
+    "description": "Future Traveler ngambang nganggo kacamata murub; klik dheweke kanggo lelungan menyang jaman liya"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Baris ing ngisore"
+      },
+      {
+        "property": "hint",
+        "title": "Carane ngganti jaman"
+      },
+      {
+        "property": "era",
+        "title": "Jaman wiwitane",
+        "options": {
+          "now": "Dina iki",
+          "steam": "1880-an, jaman uap",
+          "nouveau": "1900-an, kaelokan modern",
+          "deco": "1920-an sing rame",
+          "wartime": "1940-an, poster garis mburi",
+          "tomorrow": "1960-an, donya sesuk",
+          "rainbow": "1970-an, kluwung",
+          "stripes": "1980-an, gaya perusahaan",
+          "neon": "1980-an, cyberpunk",
+          "handheld": "Piranti genggam, papat ijo",
+          "web": "1990-an, web wiwitan",
+          "polygon": "Poligon 64-bit",
+          "flash": "2000-an, kartun web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Delikna larikan jaman"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Label tombol kanggo pamaca layar"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Label kanggo larikan jaman"
+      }
+    ]
+  }
+}

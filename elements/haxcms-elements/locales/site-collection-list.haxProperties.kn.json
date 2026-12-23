@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "ಸ್ಮಾರ್ಟ್ ಸಂಗ್ರಹ",
+    "description": "ಸೈಟ್‌ನ ಮ್ಯಾನಿಫೆಸ್ಟ್ ದತ್ತಾಂಶದಿಂದ ರಚಿಸಿದ ಸಂಗ್ರಹ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "ಮೂಲ ಪುಟ",
+        "description": "ಫಲಿತಾಂಶಗಳನ್ನು ಈ ಮೂಲ ಪುಟವಿರುವ ಅಂಶಗಳಿಗೆ ಸೀಮಿತಗೊಳಿಸಿ."
+      },
+      {
+        "property": "tags",
+        "title": "ಟ್ಯಾಗ್‌ಗಳು",
+        "description": "ಟ್ಯಾಗ್‌ಗಳ ಪ್ರಕಾರ ಶೋಧಿಸಿ (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಟ್ಟವು)."
+      },
+      {
+        "property": "pageType",
+        "title": "ಪುಟದ ಪ್ರಕಾರ",
+        "description": "ಪುಟದ ಪ್ರಕಾರದ ಆಧಾರದಲ್ಲಿ ಶೋಧಿಸಿ."
+      },
+      {
+        "property": "published",
+        "title": "ಪ್ರಕಟಣೆ ಸ್ಥಿತಿ",
+        "description": "ಪ್ರಕಟಣೆಯ ಸ್ಥಿತಿಯ ಪ್ರಕಾರ ಶೋಧಿಸಿ."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "ಮೆನುಗಳಲ್ಲಿ ಮರೆಮಾಡಿದ ಸ್ಥಿತಿ",
+        "description": "ಮೆನುಗಳಲ್ಲಿ ಮರೆಮಾಡಿದ ಸ್ಥಿತಿಯ ಪ್ರಕಾರ ಶೋಧಿಸಿ."
+      },
+      {
+        "property": "relatedItems",
+        "title": "ಸಂಬಂಧಿತ ಅಂಶಗಳು",
+        "description": "ಸಂಬಂಧಿತ ಅಂಶಗಳ ಪ್ರಕಾರ ಶೋಧಿಸಿ."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ಇದರ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ",
+        "options": {
+          "title": "ಶೀರ್ಷಿಕೆ",
+          "metadata.updated": "ನವೀಕರಿಸಿದ ದಿನಾಂಕ",
+          "metadata.created": "ರಚಿಸಿದ ದಿನಾಂಕ",
+          "order": "ಕ್ರಮ"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "ಮಿತಿ",
+        "description": "ಫಲಿತಾಂಶಗಳ ಸಂಖ್ಯೆಯನ್ನು ಸೀಮಿತಗೊಳಿಸಿ."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "ಸ್ಮಾರ್ಟ್ ಸಂಗ್ರಹವನ್ನು ಬೇರ್ಪಡಿಸಿ",
+        "description": "ನೇರವಾಗಿ ಸಂಪಾದಿಸಲು ಸಂಗ್ರಹ ಪಟ್ಟಿಗೆ ಪರಿವರ್ತಿಸಿ; ಅಂಶಗಳು ಇನ್ನು ಮೂಲ ಪುಟಗಳಿಂದ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಣಗೊಳ್ಳುವುದಿಲ್ಲ."
+      }
+    ]
+  }
+}

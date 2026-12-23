@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Pelê nexşeyê",
+    "description": "Pelekî daneyên nexşeyê (KMZ an KML ji Google Earth) nîşan dide: hemû cihên tê de wekî lîste, bi girêdana daxistinê. Nexşeya înteraktîf di rê de ye."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Pelê nexşeyê",
+        "description": "Pelekî .kmz an .kml bar bike an girêdana wê bide."
+      },
+      {
+        "property": "label",
+        "title": "Navê nexşeyê",
+        "description": "Wekî sernavê nexşeyê tê nîşandan û ji aliyê xwendevanên ekranê ve tê xwendin."
+      },
+      {
+        "slot": "",
+        "title": "Danasîn",
+        "description": "Nexşe çi nîşan dide."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Formata pelê",
+        "description": "Li ser Xweber bihêle da ku ji navê pelê were xwendin.",
+        "options": {
+          "": "Otomatîk",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

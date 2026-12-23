@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Korak s naredbom",
+    "description": "Naredba za pokretanje, što biste trebali vidjeti kad radi i što učiniti ako ne radi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Naslov",
+        "description": "Što ovaj korak radi; prikazuje se u zaglavlju."
+      },
+      {
+        "property": "command",
+        "title": "Naredba",
+        "description": "Naredba za pokretanje. Običan tekst; prijelomi redaka se zadržavaju."
+      },
+      {
+        "property": "output",
+        "title": "Trebali biste vidjeti",
+        "description": "Što naredba ispisuje kad radi. Ostavite prazno da biste sakrili ovaj dio."
+      },
+      {
+        "slot": "",
+        "title": "Ako se ne podudara",
+        "description": "Što isprobati kad je ispis drukčiji."
+      }
+    ]
+  }
+}

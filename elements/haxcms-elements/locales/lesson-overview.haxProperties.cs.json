@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Přehled lekce",
+    "description": "Souhrnný blok se zvýrazněními na začátku lekce."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Cíle",
+        "description": "Co studující zvládnou, po jednom."
+      },
+      {
+        "property": "needs",
+        "title": "Budete potřebovat",
+        "description": "Materiály, účty nebo příprava, které mít po ruce, po jednom."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Skrýt odhad času",
+        "description": "Skrýt, jak dlouho lekce trvá a co obsahuje."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekce",
+        "description": "Stránka jiné lekce, která se má popsat; prázdné znamená lekci této stránky."
+      }
+    ]
+  }
+}

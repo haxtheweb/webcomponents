@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Iftiiminta casharka",
+    "description": "Hal iftiimin oo ku jirta dulmarka casharka."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Astaan",
+        "description": "Astaanta matalaysa fikradda."
+      },
+      {
+        "slot": "title",
+        "title": "Cinwaan",
+        "description": "Fikradda ugu muhiimsan jaleeco keliya."
+      },
+      {
+        "slot": "",
+        "title": "Cinwaan hoosaad",
+        "description": "Faahfaahin dheeraad ah."
+      },
+      {
+        "property": "smart",
+        "title": "Xog caqli leh",
+        "description": "Isticmaal macnaha nidaamka si faahfaahinta si firfircoon loogu buuxiyo.",
+        "options": {
+          "": "- midna -",
+          "audio": "Tirada codadka",
+          "images": "Sawirro",
+          "objectives": "Ujeeddooyinka barashada",
+          "pages": "Tirada bogagga",
+          "playlists": "Tirada liisaska ciyaarta",
+          "readTime": "Qiyaasta waqtiga akhriska",
+          "selfChecks": "Hawlaha falgalka leh",
+          "video": "Tirada fiidiyowyada",
+          "videoLength": "Dhererka fiidiyowga",
+          "dataTables": "Miisaska xogta"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Midabka xoojinta",
+        "description": "Midabka xoojinta astaanta."
+      },
+      {
+        "property": "disabled",
+        "title": "La damiyay",
+        "description": "Dami iftiimintan."
+      }
+    ]
+  }
+}

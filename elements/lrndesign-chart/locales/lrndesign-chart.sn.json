@@ -2,10 +2,11 @@
   "barChart": "Data · Chati yemabhawa",
   "lineChart": "Data · Chati yemutsetse",
   "pieChart": "Data · Chati yepai",
-  "showDataTable": "Ratidza tebhura yedata",
-  "downloadData": "Dhawunirodha data (.csv)",
-  "series": "Dzimba {n}",
   "barChartLabel": "chati yemabhawa",
   "lineChartLabel": "chati yemitsetse",
-  "pieChartLabel": "chati yedenderedzwa"
+  "pieChartLabel": "chati yedenderedzwa",
+  "showDataTable": "Ratidza tebhura yedata",
+  "dataTable": "Tafura yedata",
+  "downloadData": "Dhawunirodha data (.csv)",
+  "series": "Dzimba {n}"
 }

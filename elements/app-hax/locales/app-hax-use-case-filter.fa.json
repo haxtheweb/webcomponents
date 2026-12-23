@@ -152,6 +152,7 @@
   "importKindQuiz": "آزمونک‌ها",
   "importKindLink": "پیوندها",
   "importKindFiles": "فایل‌ها",
+  "noKitsMatchSearch": "هیچ Kit با «{term}» مطابقت ندارد.",
   "clearSearch": "پاک کردن جست‌وجو",
   "showAllKits": "نمایش همهٔ کیت‌ها",
   "archivedSitesHeading": "سایت‌های بایگانی‌شده",

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Ffeil fap",
+    "description": "Yn dangos ffeil ddata map (KMZ neu KML o Google Earth): pob lle ynddi fel rhestr, gyda dolen lawrlwytho. Mae'r map rhyngweithiol ar ei ffordd."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Ffeil fap",
+        "description": "Uwchlwythwch neu ddolennwch ffeil .kmz neu .kml."
+      },
+      {
+        "property": "label",
+        "title": "Enw'r map",
+        "description": "I'w weld fel pennawd y map ac yn cael ei ddarllen gan ddarllenwyr sgrin."
+      },
+      {
+        "slot": "",
+        "title": "Disgrifiad",
+        "description": "Beth mae'r map yn ei ddangos."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Fformat ffeil",
+        "description": "Gadewch ar Awtomatig i'w ddarllen o enw'r ffeil.",
+        "options": {
+          "": "Awtomatig",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

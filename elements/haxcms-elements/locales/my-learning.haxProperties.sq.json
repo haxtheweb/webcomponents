@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Të nxënit tim",
+    "description": "Panel me atë që vizitori ka bërë në këtë faqe, seksion ose sajt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Shtrirja",
+        "description": "Cilat faqe mbulon, në raport me këtë faqe",
+        "options": {
+          "page": "Kjo faqe",
+          "parent": "Faqja prind dhe nënfaqet e saj",
+          "branch": "Kjo degë (faqja prind dhe gjithçka nën të)",
+          "children": "Të gjitha nënfaqet e kësaj faqeje",
+          "site": "Gjithë sajti"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Pamja fillestare",
+        "description": "Si e grupon grafiku fillimisht veprimtarinë",
+        "options": {
+          "concepts": "Konceptet",
+          "tags": "Etiketat",
+          "sections": "Seksionet",
+          "activity": "Aktivitet",
+          "element": "Element",
+          "map": "Hartë"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Objektivi",
+        "description": "Unaza e synimit në radar, në përqindje (0 e fsheh)"
+      },
+      {
+        "property": "tiles",
+        "title": "Pllaka përmbledhëse"
+      },
+      {
+        "property": "chart",
+        "title": "Grafik"
+      },
+      {
+        "property": "pages",
+        "title": "Faqe"
+      },
+      {
+        "property": "recent",
+        "title": "Aktiviteti i fundit"
+      },
+      {
+        "property": "preferences",
+        "title": "Parapëlqime"
+      }
+    ]
+  }
+}

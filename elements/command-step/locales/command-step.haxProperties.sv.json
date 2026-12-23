@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kommandosteg",
+    "description": "Ett kommando att köra, vad du bör se när det fungerar och vad du kan göra om det inte gör det."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Vad det här steget gör, visas i rubriken."
+      },
+      {
+        "property": "command",
+        "title": "Kommando",
+        "description": "Kommandot som ska köras. Oformaterad text; radbrytningar behålls."
+      },
+      {
+        "property": "output",
+        "title": "Du bör se",
+        "description": "Vad kommandot skriver ut när det fungerar. Lämna tomt för att dölja den här delen."
+      },
+      {
+        "slot": "",
+        "title": "Om det inte stämmer",
+        "description": "Vad man kan prova när resultatet är annorlunda."
+      }
+    ]
+  }
+}

@@ -47,6 +47,7 @@
   "downloadPreparing": "Na-akwado {siteName} maka mbudata",
   "optionsFor": "Nhọrọ maka {title}",
   "copySiteTitle": "Detuo {title}?",
+  "copySiteMessage": "Na-eme saịtị ọhụrụ nwere otu ibe, faịlụ na ntọala, aha ya bụ \"{title} (copy)\". Nke mbụ anaghị agbanwe.",
   "copySiteConfirm": "Detuo saịtị",
   "archiveSiteTitle": "Tinye {title} n'ebe nchekwa?",
   "archiveSiteMessage": "{title} na-apụ na saịtị gị na-arụ ọrụ. Ị nwere ike iweghachi ya ma ọ bụ budata ya site n'Ebe nchekwa n'oge ọ bụla.",

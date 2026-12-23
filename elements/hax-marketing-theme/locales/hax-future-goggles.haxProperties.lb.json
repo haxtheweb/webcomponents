@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Zukunftsbrëll",
+    "description": "De Future Traveler schwieft mat sengem Brëll, dee liicht; klickt op hien, fir an eng aner Zäit ze reesen"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Zeil ënner him"
+      },
+      {
+        "property": "hint",
+        "title": "Wéi een d'Epoch wiesselt"
+      },
+      {
+        "property": "era",
+        "title": "Epoch, an där hien ufänkt",
+        "options": {
+          "now": "Haut",
+          "steam": "1880er Dampzäitalter",
+          "nouveau": "1900er modernt Wonner",
+          "deco": "1920er wëll Zwanzeger",
+          "wartime": "1940er Heemecht-Front-Affiche",
+          "tomorrow": "1960er Welt vu muer",
+          "rainbow": "1970er Reebou",
+          "stripes": "1980er Firmestil",
+          "neon": "1980er Cyberpunk",
+          "handheld": "Handheld, véier Gréngtéin",
+          "web": "1990er fréie Web",
+          "polygon": "64-Bit-Polygoner",
+          "flash": "2000er Web-Cartoon",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "D'Rei vun den Epoche verstoppen"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knäppchen-Text fir Screenreader"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Bezeechnung fir d'Rei vun den Epochen"
+      }
+    ]
+  }
+}

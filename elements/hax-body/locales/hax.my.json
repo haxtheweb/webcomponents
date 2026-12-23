@@ -425,6 +425,9 @@
   "layout3-1": "2- ပိုကျယ် နှင့် ပိုကျဉ်း",
   "linkAddress": "လင့်ခ် လိပ်စာ",
   "linkPlaceholder": "လင့်ခ်ကို ကူးထည့်ပါ သို့မဟုတ် ရိုက်ပါ",
+  "linkNewWindow": "ဝင်းဒိုးအသစ်တွင် ဖွင့်ရန်",
+  "linkOpensNewWindow": "ဝင်းဒိုးအသစ်တွင် ပွင့်မည်",
+  "linkOptions": "လင့်ခ် ရွေးချယ်စရာများ",
   "listsOnly": "စာရင်းများသာ",
   "moreFormats": "နောက်ထပ် ဖော်မတ်များ",
   "moreTools": "နောက်ထပ် ကိရိယာများ",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ထိုစစ်ထုတ်မှုနှင့် ကိုက်ညီသော ပုံစံခွက် မရှိပါ။",
   "includeTemplateFiles": "၎င်းသုံးသော ဖိုင်များကို ထည့်ရန်",
   "includeTemplateFilesDescription": "၎င်းလင့်ခ်ချိတ်ထားသော ပုံများနှင့် စာရွက်စာတမ်းများကို ကူးယူသဖြင့် အခြားဆိုက်တွင်လည်း အလုပ်လုပ်ပါမည်။",
+  "templateSavedIn": "ပုံစံခွက် \"{title}\" ကို သိမ်းပြီးပါပြီ ({where})",
+  "templateSavedInWithOneFile": "ပုံစံခွက် \"{title}\" ကို ဖိုင် 1 ခုဖြင့် သိမ်းပြီးပါပြီ ({where})",
+  "templateSavedInWithFiles": "ပုံစံခွက် \"{title}\" ကို ဖိုင် {count} ခုဖြင့် သိမ်းပြီးပါပြီ ({where})",
+  "templateSavedInWithoutFiles": "ပုံစံခွက် \"{title}\" ကို သိမ်းပြီးပါပြီ ({where})၊ သို့သော် ၎င်း၏ဖိုင်များကို မသိမ်းနိုင်ပါ: {message}",
   "uploadTooLarge": "ဖိုင်သည် {size} MB ဖြစ်ပြီး ဤဆိုက်သည် {max} MB အထိသာ လက်ခံပါသည်"
 }

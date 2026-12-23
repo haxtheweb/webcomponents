@@ -152,6 +152,7 @@
   "importKindQuiz": "测验",
   "importKindLink": "链接",
   "importKindFiles": "文件",
+  "noKitsMatchSearch": "呒没搭“{term}”匹配个 Kit。",
   "clearSearch": "清脱搜索",
   "showAllKits": "显示全部套件",
   "archivedSitesHeading": "归档个网站",

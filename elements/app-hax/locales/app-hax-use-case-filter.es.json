@@ -152,6 +152,7 @@
   "importKindQuiz": "Cuestionarios",
   "importKindLink": "Enlaces",
   "importKindFiles": "Archivos",
+  "noKitsMatchSearch": "Ningún Kit coincide con \"{term}\".",
   "clearSearch": "Borrar búsqueda",
   "showAllKits": "Mostrar todos los Kits",
   "archivedSitesHeading": "Sitios archivados",

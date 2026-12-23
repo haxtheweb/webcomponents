@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Zakończenie lekcji",
+    "description": "Zamyka lekcję: co omówiono, najważniejsze punkty, sprawdzenie i co dalej."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Kluczowe punkty",
+        "description": "Co warto zapamiętać, po jednym w punkcie."
+      },
+      {
+        "slot": "",
+        "title": "Sprawdzenie",
+        "description": "Coś do przemyślenia, zwykle pytanie do autorefleksji."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Tekst następnego kroku",
+        "description": "Puste użyje tytułu następnej lekcji."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link następnego kroku",
+        "description": "Puste prowadzi do następnej lekcji."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekcja",
+        "description": "Strona innej lekcji do podsumowania; puste oznacza lekcję tej strony."
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX ağı siteleri",
+    "description": "HAX ağındaki her site, ağ çubuğunun kendi hareketli simgeleri ve renkleriyle kart olarak"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Hangi siteler, sırayla (boşlukla ayrılmış kimlikler: web cloud try learn lab elements art psu); hepsi için boş bırakın"
+      }
+    ]
+  }
+}

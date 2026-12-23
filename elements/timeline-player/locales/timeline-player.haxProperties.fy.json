@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tiidlinespiler",
+    "description": "Barrens yn de tiid, op trije manieren: bannen om te slepen mei in oersjoch, ien dia per barren, of in gewoane list. De barrens binne in list dy'tst sels skriuwst, elk mei in datum en in kop."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Toand yn de kop fan de tiidline."
+      },
+      {
+        "property": "view",
+        "title": "Werjefte",
+        "description": "Hoe't de tiidline iepengiet: bannen dy'tst sleepst, ien dia per barren, of de gewoane list.",
+        "options": {
+          "bands": "Banen",
+          "slides": "Dia's",
+          "list": "List"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Eveneminten",
+        "description": "In list mei ien item per barren. Begjin elk item mei in datum yn in time-elemint, dan in kop, dan tekst of in ôfbylding."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Kop ferbergje",
+        "description": "Lit it ramt en de kop wei, foar in tiidline yn in oar blok."
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Kichezaji cha ufuatiliaji",
+    "description": "Hucheza tena ufuatiliaji wa injini ya HAXcms: ndoano zilizowaka na programu-jalizi zilizoziendesha, kila eneo la hifadhi, kufuli la tovuti na jibu. Hulinganisha fuatilio mbili tukio kwa tukio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Faili ya ufuatiliaji",
+        "description": "Uhamishaji wa NDJSON kutoka mwonekano wa Traces wa programu-jalizi ya kumbukumbu, au ufuatiliaji mmoja kama JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Muamala",
+        "description": "Kitambulisho cha ufuatiliaji cha kuonyesha kwanza; muamala wa kwanza kwenye faili ikiwa tupu"
+      },
+      {
+        "property": "compareId",
+        "title": "Linganisha na",
+        "description": "Kitambulisho cha ufuatiliaji cha kulinganisha katika mwonekano wa Linganisha"
+      },
+      {
+        "property": "view",
+        "title": "Mwonekano",
+        "description": "Tupu huonyesha rekodi ya matukio, au orodha kwa wasomaji wanaopendelea mwendo mdogo",
+        "options": {
+          "": "Rekodi ya matukio (orodha mwendo ukipunguzwa)",
+          "timeline": "Rekodi ya matukio",
+          "list": "Orodha",
+          "compare": "Linganisha"
+        }
+      }
+    ]
+  }
+}

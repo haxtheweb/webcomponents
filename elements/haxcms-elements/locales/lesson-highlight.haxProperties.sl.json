@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Poudarek lekcije",
+    "description": "Posamezen poudarek v pregledu lekcije."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona, ki predstavlja pojem."
+      },
+      {
+        "slot": "title",
+        "title": "Naslov",
+        "description": "Glavni pojem na prvi pogled."
+      },
+      {
+        "slot": "",
+        "title": "Podnaslov",
+        "description": "Dodatna podrobnost."
+      },
+      {
+        "property": "smart",
+        "title": "Pametni podatki",
+        "description": "Podrobnosti dinamično izpolni iz konteksta sistema.",
+        "options": {
+          "": "- brez -",
+          "audio": "Število zvočnih posnetkov",
+          "images": "Slike",
+          "objectives": "Učni cilji",
+          "pages": "Število strani",
+          "playlists": "Število seznamov predvajanja",
+          "readTime": "Ocenjeni čas branja",
+          "selfChecks": "Interaktivne dejavnosti",
+          "video": "Število videoposnetkov",
+          "videoLength": "Dolžina videoposnetka",
+          "dataTables": "Tabele podatkov"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Poudarna barva",
+        "description": "Poudarna barva ikone."
+      },
+      {
+        "property": "disabled",
+        "title": "Onemogočeno",
+        "description": "Onemogoči ta poudarek."
+      }
+    ]
+  }
+}

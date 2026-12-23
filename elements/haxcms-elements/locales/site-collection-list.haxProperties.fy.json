@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Tûke kolleksje",
+    "description": "Kolleksje makke út de manifestgegevens fan de side."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Alder",
+        "description": "Behein resultaten ta items mei dizze boppelizzende side."
+      },
+      {
+        "property": "tags",
+        "title": "Labels",
+        "description": "Filterje op tags (skaat troch komma's)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sidetype",
+        "description": "Filterje op sidetype."
+      },
+      {
+        "property": "published",
+        "title": "Publikaasjestatus",
+        "description": "Filterje op publikaasjestatus."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status ferburgen yn menu's",
+        "description": "Filterje op status ferburgen yn menu's."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Besibbe items",
+        "description": "Filterje op besibbe items."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sortearje op",
+        "options": {
+          "title": "Titel",
+          "metadata.updated": "Datum bywurke",
+          "metadata.created": "Datum makke",
+          "order": "Folchoarder"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limyt",
+        "description": "Behein it oantal resultaten."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Tûke kolleksje losmeitsje",
+        "description": "Set om nei in Kolleksjelist om direkt te bewurkjen; items wurde net mear automatysk bywurke fan de boarnesiden ôf."
+      }
+    ]
+  }
+}

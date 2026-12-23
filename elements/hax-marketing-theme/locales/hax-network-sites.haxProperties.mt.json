@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Siti tan-netwerk HAX",
+    "description": "Kull sit fin-netwerk HAX bħala karta, bl-ikoni animati u l-kuluri tal-bar tan-netwerk"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Liema siti, bl-ordni (ids separati bi spazji: web cloud try learn lab elements art psu); ħalli vojt għal kollha"
+      }
+    ]
+  }
+}

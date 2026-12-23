@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Ақылды жинақ",
+    "description": "Сайт манифесі деректерінен құрылған жинақ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Аталық",
+        "description": "Нәтижелерді осы басты беті бар элементтермен шектеу."
+      },
+      {
+        "property": "tags",
+        "title": "Тегтер",
+        "description": "Тегтер бойынша сүзу (үтірмен бөлінген)."
+      },
+      {
+        "property": "pageType",
+        "title": "Бет түрі",
+        "description": "Бет түрі бойынша сүзу."
+      },
+      {
+        "property": "published",
+        "title": "Жариялану күйі",
+        "description": "Жариялау күйі бойынша сүзу."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Мәзірлерде жасырылған күйі",
+        "description": "Мәзірлерде жасырылған күйі бойынша сүзу."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Байланысты элементтер",
+        "description": "Байланысты элементтер бойынша сүзу."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Сұрыптау",
+        "options": {
+          "title": "Тақырып",
+          "metadata.updated": "Жаңартылған күні",
+          "metadata.created": "Жасалған күні",
+          "order": "Реті"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Шектеу",
+        "description": "Нәтижелер санын шектеу."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Ақылды жинақты ажырату",
+        "description": "Тікелей өңдеу үшін Жинақ тізіміне түрлендіру; элементтер бастапқы беттерден автоматты жаңартылмайды."
+      }
+    ]
+  }
+}

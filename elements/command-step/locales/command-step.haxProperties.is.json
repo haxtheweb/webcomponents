@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Skipunarskref",
+    "description": "Skipun til að keyra, hvað þú ættir að sjá þegar hún virkar og hvað á að gera ef hún virkar ekki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titill",
+        "description": "Hvað þetta skref gerir, sýnt í hausnum."
+      },
+      {
+        "property": "command",
+        "title": "Skipun",
+        "description": "Skipunin sem á að keyra. Hreinn texti; línuskil haldast."
+      },
+      {
+        "property": "output",
+        "title": "Þú ættir að sjá",
+        "description": "Það sem skipunin prentar þegar hún virkar. Skildu eftir autt til að fela þennan hluta."
+      },
+      {
+        "slot": "",
+        "title": "Ef það passar ekki",
+        "description": "Hvað má prófa þegar úttakið er öðruvísi."
+      }
+    ]
+  }
+}

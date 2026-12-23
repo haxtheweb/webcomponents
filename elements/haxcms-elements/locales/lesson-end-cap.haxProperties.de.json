@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lektionsabschluss",
+    "description": "Schließt eine Lektion ab: was behandelt wurde, Kernpunkte, eine Zwischenfrage und wie es weitergeht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Kernpunkte",
+        "description": "Was man mitnehmen soll, jeweils ein Punkt."
+      },
+      {
+        "slot": "",
+        "title": "Zwischenfrage",
+        "description": "Etwas zum Nachdenken, meist ein Selbstreflexions-Impuls."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Text für den nächsten Schritt",
+        "description": "Leer verwendet den Titel der nächsten Lektion."
+      },
+      {
+        "property": "nextLink",
+        "title": "Link für den nächsten Schritt",
+        "description": "Leer führt zur nächsten Lektion."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lektion",
+        "description": "Die Seite einer anderen Lektion, die abgeschlossen werden soll; leer steht für die Lektion dieser Seite."
+      }
+    ]
+  }
+}

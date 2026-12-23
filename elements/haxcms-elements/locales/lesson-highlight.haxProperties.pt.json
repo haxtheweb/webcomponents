@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Destaque da lição",
+    "description": "Um único destaque dentro de uma visão geral da lição."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ícone",
+        "description": "Ícone que representa o conceito."
+      },
+      {
+        "slot": "title",
+        "title": "Título",
+        "description": "Conceito principal em resumo."
+      },
+      {
+        "slot": "",
+        "title": "Subtítulo",
+        "description": "Detalhe adicional."
+      },
+      {
+        "property": "smart",
+        "title": "Dados inteligentes",
+        "description": "Use o contexto do sistema para definir os detalhes dinamicamente.",
+        "options": {
+          "": "- nenhum -",
+          "audio": "Quantidade de áudios",
+          "images": "Imagens",
+          "objectives": "Objetivos de aprendizagem",
+          "pages": "Quantidade de páginas",
+          "playlists": "Quantidade de playlists",
+          "readTime": "Tempo estimado de leitura",
+          "selfChecks": "Atividades interativas",
+          "video": "Quantidade de vídeos",
+          "videoLength": "Duração dos vídeos",
+          "dataTables": "Tabelas de dados"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Cor de destaque",
+        "description": "Cor de destaque do ícone."
+      },
+      {
+        "property": "disabled",
+        "title": "Desativado",
+        "description": "Desative este destaque."
+      }
+    ]
+  }
+}

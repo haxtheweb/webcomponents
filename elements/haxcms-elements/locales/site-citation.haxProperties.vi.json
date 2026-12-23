@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Trích dẫn trang này",
+    "description": "Trích dẫn APA, MLA, Chicago hoặc BibTeX có thể sao chép cho trang này hoặc toàn bộ trang web, tạo từ thông tin trang web"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Trích dẫn gì",
+        "description": "Trích dẫn trang hiện tại hoặc toàn bộ trang web",
+        "options": {
+          "page": "Trang này",
+          "site": "Toàn bộ trang web"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Kiểu mặc định",
+        "description": "Kiểu hiển thị đầu tiên; khách truy cập có thể đổi kiểu",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

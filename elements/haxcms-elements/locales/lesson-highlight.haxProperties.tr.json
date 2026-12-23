@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Ders öne çıkanı",
+    "description": "Ders özetindeki tek bir öne çıkan nokta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Simge",
+        "description": "Kavramı temsil eden simge."
+      },
+      {
+        "slot": "title",
+        "title": "Başlık",
+        "description": "Bir bakışta ana kavram."
+      },
+      {
+        "slot": "",
+        "title": "Alt başlık",
+        "description": "Ek ayrıntı."
+      },
+      {
+        "property": "smart",
+        "title": "Akıllı veri",
+        "description": "Ayrıntıları dinamik olarak doldurmak için sistem bağlamını kullan.",
+        "options": {
+          "": "- yok -",
+          "audio": "Ses sayısı",
+          "images": "Görseller",
+          "objectives": "Öğrenme hedefleri",
+          "pages": "Sayfa sayısı",
+          "playlists": "Oynatma listesi sayısı",
+          "readTime": "Tahmini okuma süresi",
+          "selfChecks": "Etkileşimli etkinlikler",
+          "video": "Video sayısı",
+          "videoLength": "Video süresi",
+          "dataTables": "Veri tabloları"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Vurgu rengi",
+        "description": "Simgenin vurgu rengi."
+      },
+      {
+        "property": "disabled",
+        "title": "Devre dışı",
+        "description": "Bu öne çıkanı devre dışı bırak."
+      }
+    ]
+  }
+}

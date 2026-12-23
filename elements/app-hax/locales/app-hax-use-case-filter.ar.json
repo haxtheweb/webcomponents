@@ -152,6 +152,7 @@
   "importKindQuiz": "الاختبارات القصيرة",
   "importKindLink": "الروابط",
   "importKindFiles": "الملفات",
+  "noKitsMatchSearch": "لا توجد Kits تطابق \"{term}\".",
   "clearSearch": "مسح البحث",
   "showAllKits": "عرض كل الحزم",
   "archivedSitesHeading": "المواقع المؤرشفة",

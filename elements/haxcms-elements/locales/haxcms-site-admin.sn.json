@@ -21,6 +21,8 @@
   "viewsDescription": "Mibvunzo yakachengetedzwa inoratidzwa semabhuroki",
   "features": "Zvinhu",
   "featuresDescription": "Vhura kana vhara zvinogoneka",
+  "plugins": "Zviwedzerwa",
+  "pluginsDescription": "Batidza kana kudzima zviwedzerwa zvesaiti ino",
   "editor": "Mugadziri",
   "editorDescription": "Kunzwisisa uye bhawa rezvishandiso",
   "blocks": "Mabhuroki",

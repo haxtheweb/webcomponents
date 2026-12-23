@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Koleksi pintar",
+    "description": "Koleksi yang dibuat dari data manifes situs."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Induk",
+        "description": "Batasi hasil ke item dengan halaman induk ini."
+      },
+      {
+        "property": "tags",
+        "title": "Tag",
+        "description": "Saring menurut tag (dipisahkan koma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Jenis halaman",
+        "description": "Saring menurut jenis halaman."
+      },
+      {
+        "property": "published",
+        "title": "Status publikasi",
+        "description": "Saring menurut status penerbitan."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status tersembunyi di menu",
+        "description": "Saring menurut status tersembunyi di menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Item terkait",
+        "description": "Saring menurut item terkait."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Urutkan menurut",
+        "options": {
+          "title": "Judul",
+          "metadata.updated": "Tanggal diperbarui",
+          "metadata.created": "Tanggal dibuat",
+          "order": "Urutan"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Batas",
+        "description": "Batasi jumlah hasil."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Pisahkan koleksi pintar",
+        "description": "Ubah menjadi Daftar koleksi untuk diedit langsung; item berhenti diperbarui otomatis dari halaman sumber."
+      }
+    ]
+  }
+}

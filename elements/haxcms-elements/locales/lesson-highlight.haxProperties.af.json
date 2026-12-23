@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Leshoogtepunt",
+    "description": "'n Enkele hoogtepunt binne 'n lesoorsig."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikoon",
+        "description": "Ikoon wat die begrip voorstel."
+      },
+      {
+        "slot": "title",
+        "title": "Titel",
+        "description": "Primêre begrip in 'n oogopslag."
+      },
+      {
+        "slot": "",
+        "title": "Subtitel",
+        "description": "Bykomende besonderhede."
+      },
+      {
+        "property": "smart",
+        "title": "Slim data",
+        "description": "Gebruik stelselkonteks om besonderhede dinamies te stel.",
+        "options": {
+          "": "- geen -",
+          "audio": "Aantal oudio's",
+          "images": "Prente",
+          "objectives": "Leerdoelwitte",
+          "pages": "Aantal bladsye",
+          "playlists": "Aantal snitlyste",
+          "readTime": "Geskatte leestyd",
+          "selfChecks": "Interaktiewe aktiwiteite",
+          "video": "Aantal video's",
+          "videoLength": "Videolengte",
+          "dataTables": "Datatabelle"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Aksentkleur",
+        "description": "Aksentkleur vir die ikoon."
+      },
+      {
+        "property": "disabled",
+        "title": "Gedeaktiveer",
+        "description": "Deaktiveer hierdie hoogtepunt."
+      }
+    ]
+  }
+}

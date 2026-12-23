@@ -425,6 +425,9 @@
   "layout3-1": "2: ज़्यादा चौड़ा और ज़्यादा संकरा",
   "linkAddress": "लिंक का पता",
   "linkPlaceholder": "लिंक पेस्ट करें या टाइप करें",
+  "linkNewWindow": "नई विंडो में खोलें",
+  "linkOpensNewWindow": "नई विंडो में खुलता है",
+  "linkOptions": "लिंक विकल्प",
   "listsOnly": "सिर्फ़ सूचियाँ",
   "moreFormats": "और फ़ॉर्मैट",
   "moreTools": "और टूल",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "उस फ़िल्टर से कोई टेम्पलेट मेल नहीं खाता।",
   "includeTemplateFiles": "इसके द्वारा उपयोग की गई फ़ाइलें शामिल करें",
   "includeTemplateFilesDescription": "यह जिन छवियों और दस्तावेज़ों से लिंक करता है उनकी कॉपी बनाता है, ताकि यह दूसरी साइट पर भी काम करे।",
+  "templateSavedIn": "टेम्पलेट \"{title}\" सहेजा गया ({where})",
+  "templateSavedInWithOneFile": "टेम्पलेट \"{title}\" 1 फ़ाइल के साथ सहेजा गया ({where})",
+  "templateSavedInWithFiles": "टेम्पलेट \"{title}\" {count} फ़ाइलों के साथ सहेजा गया ({where})",
+  "templateSavedInWithoutFiles": "टेम्पलेट \"{title}\" सहेजा गया ({where}), लेकिन इसकी फ़ाइलें नहीं: {message}",
   "uploadTooLarge": "फ़ाइल {size} MB की है, और यह साइट {max} MB तक की फ़ाइलें स्वीकार करती है"
 }

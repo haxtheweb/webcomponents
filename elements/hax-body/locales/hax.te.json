@@ -425,6 +425,9 @@
   "layout3-1": "2: మరింత వెడల్పు & మరింత ఇరుకు",
   "linkAddress": "లింక్ చిరునామా",
   "linkPlaceholder": "లింక్‌ను అతికించండి లేదా టైప్ చేయండి",
+  "linkNewWindow": "కొత్త విండోలో తెరవండి",
+  "linkOpensNewWindow": "కొత్త విండోలో తెరుచుకుంటుంది",
+  "linkOptions": "లింక్ ఎంపికలు",
   "listsOnly": "జాబితాలు మాత్రమే",
   "moreFormats": "మరిన్ని ఫార్మాట్‌లు",
   "moreTools": "మరిన్ని సాధనాలు",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "ఆ ఫిల్టర్‌కు సరిపోయే టెంప్లేట్‌లు ఏవీ లేవు.",
   "includeTemplateFiles": "ఇది ఉపయోగించే ఫైల్‌లను చేర్చండి",
   "includeTemplateFilesDescription": "ఇది లింక్ చేసే చిత్రాలు మరియు పత్రాలను కాపీ చేస్తుంది, కాబట్టి ఇది మరో సైట్‌లో కూడా పని చేస్తుంది.",
+  "templateSavedIn": "టెంప్లేట్ \"{title}\" సేవ్ అయింది ({where})",
+  "templateSavedInWithOneFile": "టెంప్లేట్ \"{title}\" 1 ఫైల్‌తో సేవ్ అయింది ({where})",
+  "templateSavedInWithFiles": "టెంప్లేట్ \"{title}\" {count} ఫైల్‌లతో సేవ్ అయింది ({where})",
+  "templateSavedInWithoutFiles": "టెంప్లేట్ \"{title}\" సేవ్ అయింది ({where}), కానీ దాని ఫైల్‌లు కాలేదు: {message}",
   "uploadTooLarge": "ఫైల్ పరిమాణం {size} MB, మరియు ఈ సైట్ {max} MB వరకు ఫైల్‌లను స్వీకరిస్తుంది"
 }

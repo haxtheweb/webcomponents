@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Prehľad lekcie",
+    "description": "Súhrnný blok so zvýrazneniami na začiatku lekcie."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Ciele",
+        "description": "Čo budú študujúci vedieť, po jednom."
+      },
+      {
+        "property": "needs",
+        "title": "Budete potrebovať",
+        "description": "Materiály, účty alebo príprava, ktoré treba mať poruke, po jednom."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Skryť odhad času",
+        "description": "Skryť, ako dlho lekcia trvá a čo obsahuje."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekcia",
+        "description": "Stránka inej lekcie, ktorá sa má opísať; prázdne znamená lekciu tejto stránky."
+      }
+    ]
+  }
+}

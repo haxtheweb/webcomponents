@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Lektionsöversikt",
+    "description": "Ett sammanfattande block med höjdpunkter överst i en lektion."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Lärandemål",
+        "description": "Vad deltagarna kommer att kunna göra, en per punkt."
+      },
+      {
+        "property": "needs",
+        "title": "Du behöver",
+        "description": "Material, konton eller förberedelser att ha redo, en per punkt."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Dölj tidsuppskattningen",
+        "description": "Dölj hur lång tid lektionen tar och vad den innehåller."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lektion",
+        "description": "Sidan för en annan lektion att beskriva; tomt är den här sidans lektion."
+      }
+    ]
+  }
+}

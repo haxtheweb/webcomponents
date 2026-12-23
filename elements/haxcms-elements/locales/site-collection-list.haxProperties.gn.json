@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Aty iñarandúva",
+    "description": "Aty ojejapóva tenda mba'ekuaarã manifest-gui."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ru",
+        "description": "Emboty umi osẽva mba'e oguerekóvape ko kuatiarogue tuva."
+      },
+      {
+        "property": "tags",
+        "title": "Teramoĩ",
+        "description": "Embogua teramoĩ rupive (ojeipe'áva kytami rupive)."
+      },
+      {
+        "property": "pageType",
+        "title": "Kuatiarogue rekoha",
+        "description": "Embogua kuatiarogue reko rupive."
+      },
+      {
+        "property": "published",
+        "title": "Ñemoherakuã reko",
+        "description": "Embogua ñemoherakuã reko rupive."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Teko ñemi poravorãme",
+        "description": "Embogua teko ñemi poravorãme rupive."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Mba'e ojoajúva",
+        "description": "Embogua mba'e ojoajúva rupive."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Mohenda rupi",
+        "options": {
+          "title": "Téra",
+          "metadata.updated": "Ára oñembopyahuhague",
+          "metadata.created": "Ára ojejapohague",
+          "order": "Ñemohenda"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Ñemboapyra",
+        "description": "Emboty mboýpa osẽta."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Emboja'o aty iñarandúva",
+        "description": "Emoambue Aty rysýipe rembosako'i hag̃ua; umi mba'e noñembopyahuvéima ijeheguiete kuatiarogue ypykuégui."
+      }
+    ]
+  }
+}

@@ -35,6 +35,8 @@
   "requiredHelp": "HAX bu eklentiye ihtiyaç duyar; kapatılamaz.",
   "locked": "Açık tutuluyor",
   "lockedHelp": "Bu kurulum bu eklentiyi açık tutar.",
+  "onEverywhere": "Tüm sitelerde açık",
+  "onEverywhereHelp": "Bu HAXcms bunu tüm sitelerde açar, bu yüzden yalnızca bir sistem yöneticisi kapatabilir.",
   "blocked": "Engellendi",
   "blockedHelp": "Bu kurulum bu eklentiye izin vermiyor.",
   "missing": "{list} gerekiyor, ancak yüklü değil",

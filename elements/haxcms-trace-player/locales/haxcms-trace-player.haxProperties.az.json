@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "İz pleyeri",
+    "description": "HAXcms mühərrikinin izini təkrar oynadır: işə düşən qarmaqlar və onları icra edən plaginlər, hər saxlama sahəsi, sayt kilidi və cavab. İki izi hadisə-hadisə müqayisə edir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "İz faylı",
+        "description": "Jurnal plaginin Traces görünüşündən NDJSON ixracı və ya JSON kimi tək bir iz"
+      },
+      {
+        "property": "traceId",
+        "title": "Tranzaksiya",
+        "description": "İlk göstəriləcək izin id-si; boş olarsa, fayldakı ilk əməliyyat"
+      },
+      {
+        "property": "compareId",
+        "title": "Bununla müqayisə et",
+        "description": "Müqayisə görünüşündə müqayisə ediləcək izin id-si"
+      },
+      {
+        "property": "view",
+        "title": "Görünüş",
+        "description": "Boş olarsa, zaman xətti, daha az hərəkət istəyən oxucular üçün isə siyahı göstərilir",
+        "options": {
+          "": "Zaman xətti (azaldılmış hərəkətdə siyahı)",
+          "timeline": "Zaman xətti",
+          "list": "Siyahı",
+          "compare": "Müqayisə et"
+        }
+      }
+    ]
+  }
+}

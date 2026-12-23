@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Istaknuto u lekciji",
+    "description": "Jedna istaknuta stavka u pregledu lekcije."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona koja predstavlja pojam."
+      },
+      {
+        "slot": "title",
+        "title": "Naslov",
+        "description": "Glavni pojam ukratko."
+      },
+      {
+        "slot": "",
+        "title": "Podnaslov",
+        "description": "Dodatna pojedinost."
+      },
+      {
+        "property": "smart",
+        "title": "Pametni podaci",
+        "description": "Koristite kontekst sustava za dinamičko popunjavanje pojedinosti.",
+        "options": {
+          "": "- nema -",
+          "audio": "Broj audiozapisa",
+          "images": "Slike",
+          "objectives": "Ciljevi učenja",
+          "pages": "Broj stranica",
+          "playlists": "Broj popisa za reprodukciju",
+          "readTime": "Procijenjeno vrijeme čitanja",
+          "selfChecks": "Interaktivne aktivnosti",
+          "video": "Broj videozapisa",
+          "videoLength": "Trajanje videozapisa",
+          "dataTables": "Tablice podataka"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Naglasna boja",
+        "description": "Boja isticanja za ikonu."
+      },
+      {
+        "property": "disabled",
+        "title": "Onemogućeno",
+        "description": "Onemogući ovu istaknutu stavku."
+      }
+    ]
+  }
+}

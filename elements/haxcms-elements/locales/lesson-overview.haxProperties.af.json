@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Lesoorsig",
+    "description": "'n Opsommingsblok met hoogtepunte bo-aan 'n les."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Doelwitte",
+        "description": "Wat leerders sal kan doen, een elk."
+      },
+      {
+        "property": "needs",
+        "title": "Jy sal nodig hê",
+        "description": "Materiaal, rekeninge of opstelling om gereed te hê, een elk."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Versteek die tydskatting",
+        "description": "Versteek hoe lank die les neem en wat dit bevat."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Les",
+        "description": "Die bladsy van 'n ander les om te beskryf; leeg is hierdie bladsy se les."
+      }
+    ]
+  }
+}

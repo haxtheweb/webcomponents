@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "میری تعلیم",
+    "description": "وزیٹر نے اس صفحے، سیکشن یا سائٹ پر جو کیا اس کا ڈیش بورڈ۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "دائرہ",
+        "description": "اس صفحے کے لحاظ سے کون سے صفحات شامل ہیں",
+        "options": {
+          "page": "یہ صفحہ",
+          "parent": "بنیادی صفحہ اور اس کے ذیلی صفحات",
+          "branch": "یہ شاخ (بنیادی صفحہ اور اس کے نیچے سب کچھ)",
+          "children": "اس صفحے کے تمام ذیلی صفحات",
+          "site": "پوری سائٹ"
+        }
+      },
+      {
+        "property": "view",
+        "title": "ابتدائی منظر",
+        "description": "چارٹ سرگرمی کو پہلے کس طرح گروپ کرتا ہے",
+        "options": {
+          "concepts": "تصورات",
+          "tags": "ٹیگز",
+          "sections": "حصے",
+          "activity": "سرگرمی",
+          "element": "عنصر",
+          "map": "نقشہ"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "ہدف",
+        "description": "ریڈار پر ہدف کا دائرہ، فیصد میں (0 اسے چھپاتا ہے)"
+      },
+      {
+        "property": "tiles",
+        "title": "خلاصے کے خانے"
+      },
+      {
+        "property": "chart",
+        "title": "چارٹ"
+      },
+      {
+        "property": "pages",
+        "title": "صفحات"
+      },
+      {
+        "property": "recent",
+        "title": "حالیہ سرگرمی"
+      },
+      {
+        "property": "preferences",
+        "title": "ترجیحات"
+      }
+    ]
+  }
+}

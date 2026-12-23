@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ilaalcha waliigalaa barnootaa",
+    "description": "Cuunfaa ijoowwanii jalqaba barnootaa irratti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Kaayyoowwan",
+        "description": "Barattoonni maal gochuu akka danda'an, tokko tokkoon."
+      },
+      {
+        "property": "needs",
+        "title": "Kan si barbaachisu",
+        "description": "Meeshaalee, herreega ykn qophii barbaachisu, tokko tokkoon."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Tilmaama yeroo dhoksi",
+        "description": "Barnoonni hammam akka fudhatuu fi maal akka qabu dhoksi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Barnoota",
+        "description": "Fuula barnoota biraa ibsamu; duwwaan barnoota fuula kanaati."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Syzet e së ardhmes",
+    "description": "Future Traveler pluskon me syzet e ndezura; klikojeni për të udhëtuar në një kohë tjetër"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rreshti poshtë tij"
+      },
+      {
+        "property": "hint",
+        "title": "Si të ndryshoni epokën"
+      },
+      {
+        "property": "era",
+        "title": "Epoka në të cilën nis",
+        "options": {
+          "now": "Sot",
+          "steam": "Vitet 1880, epoka e avullit",
+          "nouveau": "Vitet 1900, mrekulli moderne",
+          "deco": "Vitet 1920, njëzetat e çmendura",
+          "wartime": "Vitet 1940, poster i frontit të brendshëm",
+          "tomorrow": "Vitet 1960, bota e së nesërmes",
+          "rainbow": "Vitet 1970, ylber",
+          "stripes": "Vitet 1980, stil korporativ",
+          "neon": "Vitet 1980, cyberpunk",
+          "handheld": "Konsolë dore, katër të gjelbra",
+          "web": "Vitet 1990, uebi i hershëm",
+          "polygon": "Poligone 64-bit",
+          "flash": "Vitet 2000, film vizatimor në ueb",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Fshih rreshtin e epokave"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etiketa e butonit për lexuesit e ekranit"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etiketa e rreshtit të epokave"
+      }
+    ]
+  }
+}

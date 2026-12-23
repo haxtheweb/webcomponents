@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tenonderã rechaha",
+    "description": "Pe Future Traveler oveve iñantiohokuéra hendy reheve; ejopy hese reguata hag̃ua ambue árape"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Ysyi iguýpe"
+      },
+      {
+        "property": "hint",
+        "title": "Mba'éichapa oñemoambue pe ára"
+      },
+      {
+        "property": "era",
+        "title": "Pe ára oñepyrũhápe",
+        "options": {
+          "now": "Ko'ára",
+          "steam": "1880, tatatĩ ára",
+          "nouveau": "1900, mba'e porãite ko'ag̃agua",
+          "deco": "1920, ára hyapúva",
+          "wartime": "1940, ñorairõ ógapegua kuatia",
+          "tomorrow": "1960, ko'ẽrõgua yvóra",
+          "rainbow": "1970, jy",
+          "stripes": "1980, mba'apohaguasu reko",
+          "neon": "1980, cyberpunk",
+          "handheld": "Pogua, irundy hovy'ũ",
+          "web": "1990, ñanduti ñepyrũ",
+          "polygon": "64-bit hovaheta",
+          "flash": "2000, ñanduti ta'ãnga omýiva",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Emokañy umi ára rysýi"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Votõ réra mba'erechaha moñe'ẽhárape g̃uarã"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Umi ára rysýi réra"
+      }
+    ]
+  }
+}

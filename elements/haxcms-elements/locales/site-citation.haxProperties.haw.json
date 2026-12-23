@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ʻŌlelo i kēia ʻaoʻao",
+    "description": "ʻŌlelo kūmole APA, MLA, Chicago a BibTeX paha e hiki ke kope no kēia ʻaoʻao a i ʻole ke kahua holoʻokoʻa, i hana ʻia mai ka ʻike o ke kahua"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ka mea e ʻōlelo ai",
+        "description": "ʻŌlelo i ka ʻaoʻao o kēia manawa a i ʻole ke kahua holoʻokoʻa",
+        "options": {
+          "page": "Kēia ʻaoʻao",
+          "site": "Ka pūnaewele holoʻokoʻa"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Kaila paʻamau",
+        "description": "Ke kaila i hōʻike mua ʻia; hiki i nā malihini ke hoʻololi",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

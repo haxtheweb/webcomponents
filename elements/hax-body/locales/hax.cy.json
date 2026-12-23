@@ -425,6 +425,9 @@
   "layout3-1": "2: lletach a chulach",
   "linkAddress": "Cyfeiriad y ddolen",
   "linkPlaceholder": "Gludwch neu teipiwch ddolen",
+  "linkNewWindow": "Agor mewn ffenestr newydd",
+  "linkOpensNewWindow": "Yn agor mewn ffenestr newydd",
+  "linkOptions": "Dewisiadau dolen",
   "listsOnly": "Rhestrau yn unig",
   "moreFormats": "Rhagor o fformatau",
   "moreTools": "Rhagor o offer",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Does dim templedi'n cyfateb i'r hidlydd hwnnw.",
   "includeTemplateFiles": "Cynnwys y ffeiliau y mae'n eu defnyddio",
   "includeTemplateFilesDescription": "Yn copïo'r delweddau a'r dogfennau y mae'n cysylltu â nhw, fel ei fod yn gweithio ar wefan arall hefyd.",
+  "templateSavedIn": "Cadwyd y templed \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "Cadwyd y templed \"{title}\" gydag 1 ffeil ({where})",
+  "templateSavedInWithFiles": "Cadwyd y templed \"{title}\" gyda {count} ffeil ({where})",
+  "templateSavedInWithoutFiles": "Cadwyd y templed \"{title}\" ({where}), ond nid ei ffeiliau: {message}",
   "uploadTooLarge": "mae'r ffeil yn {size} MB, ac mae'r wefan hon yn derbyn ffeiliau hyd at {max} MB"
 }

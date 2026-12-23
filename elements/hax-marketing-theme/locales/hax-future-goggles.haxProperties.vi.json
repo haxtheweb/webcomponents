@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Kính tương lai",
+    "description": "Future Traveler lơ lửng với cặp kính phát sáng; nhấp vào anh ấy để du hành đến thời kỳ khác"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Dòng bên dưới anh ấy"
+      },
+      {
+        "property": "hint",
+        "title": "Cách đổi thời đại"
+      },
+      {
+        "property": "era",
+        "title": "Thời đại anh ấy bắt đầu",
+        "options": {
+          "now": "Hôm nay",
+          "steam": "Thập niên 1880, thời đại hơi nước",
+          "nouveau": "Thập niên 1900, kỳ quan hiện đại",
+          "deco": "Thập niên 1920 sôi động",
+          "wartime": "Thập niên 1940, áp phích hậu phương",
+          "tomorrow": "Thập niên 1960, thế giới ngày mai",
+          "rainbow": "Thập niên 1970, cầu vồng",
+          "stripes": "Thập niên 1980, phong cách doanh nghiệp",
+          "neon": "Thập niên 1980, cyberpunk",
+          "handheld": "Máy cầm tay, bốn sắc xanh lá",
+          "web": "Thập niên 1990, web thời đầu",
+          "polygon": "Đa giác 64 bit",
+          "flash": "Thập niên 2000, hoạt hình web",
+          "terminal": "Cửa sổ dòng lệnh"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ẩn hàng thời đại"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Nhãn nút cho trình đọc màn hình"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Nhãn cho hàng thời đại"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Yvirlit yvir lesturin",
+    "description": "Ein samandráttarblokkur við hæddarpunktum ovast í eini undirvísing."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Endamál",
+        "description": "Hvat næmingarnir fara at kunna gera, eitt í hvørjum."
+      },
+      {
+        "property": "needs",
+        "title": "Tú fert at hava brúk fyri",
+        "description": "Tilfar, kontur ella uppseting, ið skal vera klár, eitt í hvørjum."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Fjal tíðarmetingina",
+        "description": "Fjal, hvussu long undirvísingin er, og hvat er í henni."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lestur",
+        "description": "Síðan hjá eini aðrari undirvísing at lýsa; tómt er undirvísingin hjá hesi síðuni."
+      }
+    ]
+  }
+}

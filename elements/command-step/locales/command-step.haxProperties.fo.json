@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Boðstig",
+    "description": "Eini boð at koyra, hvat tú eigur at síggja, tá tey rigga, og hvat tú skalt gera, um tey ikki rigga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Heiti",
+        "description": "Hvat hetta stigið ger, víst í yvirskriftini."
+      },
+      {
+        "property": "command",
+        "title": "Boð",
+        "description": "Boðini, ið skulu koyrast. Vanligur tekstur; linjuskift verða varðveitt."
+      },
+      {
+        "property": "output",
+        "title": "Tú skuldi sæð",
+        "description": "Hvat boðini skriva, tá tey rigga. Lat vera tómt fyri at fjala henda partin."
+      },
+      {
+        "slot": "",
+        "title": "Um tað ikki samsvarar",
+        "description": "Hvat ein kann royna, tá úrslitið er øðrvísi."
+      }
+    ]
+  }
+}

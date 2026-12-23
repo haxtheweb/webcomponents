@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ይህን ገጽ ጥቀስ",
+    "description": "ለዚህ ገጽ ወይም ለመላው ድረ-ገጽ የሚቀዳ የAPA፣ MLA፣ Chicago ወይም BibTeX ጥቅስ፣ ከድረ-ገጹ መረጃ የተሠራ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ምን እንደሚጠቀስ",
+        "description": "የአሁኑን ገጽ ወይም መላውን ድረ-ገጽ ጥቀስ",
+        "options": {
+          "page": "ይህ ገጽ",
+          "site": "ሙሉ ጣቢያ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "ነባሪ ዘይቤ",
+        "description": "መጀመሪያ የሚታየው ዘይቤ፤ ጎብኚዎች ሊቀይሩት ይችላሉ",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

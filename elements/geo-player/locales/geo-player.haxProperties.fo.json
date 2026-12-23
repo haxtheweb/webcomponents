@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kortfíla",
+    "description": "Vísir eina kortdátufílu (KMZ ella KML úr Google Earth): øll støðini í henni sum ein lista, við niðurtøkuleinkju. Tað samvirkna kortið kemur."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kortfíla",
+        "description": "Legg upp ella leinkja til eina .kmz- ella .kml-fílu."
+      },
+      {
+        "property": "label",
+        "title": "Heiti á korti",
+        "description": "Víst sum yvirskrift á kortinum og lisið av skermlesarum."
+      },
+      {
+        "slot": "",
+        "title": "Lýsing",
+        "description": "Hvat kortið vísir."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Fílusnið",
+        "description": "Lat standa á Sjálvvirkandi fyri at lesa tað úr fílunavninum.",
+        "options": {
+          "": "Sjálvvirkið",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

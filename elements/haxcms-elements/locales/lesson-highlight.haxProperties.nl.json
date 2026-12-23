@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Leshoogtepunt",
+    "description": "Eén hoogtepunt in een lesoverzicht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Pictogram",
+        "description": "Pictogram dat het concept vertegenwoordigt."
+      },
+      {
+        "slot": "title",
+        "title": "Titel",
+        "description": "Hoofdconcept in één oogopslag."
+      },
+      {
+        "slot": "",
+        "title": "Ondertitel",
+        "description": "Extra details."
+      },
+      {
+        "property": "smart",
+        "title": "Slimme gegevens",
+        "description": "Gebruik de systeemcontext om details dynamisch in te vullen.",
+        "options": {
+          "": "- geen -",
+          "audio": "Aantal audiofragmenten",
+          "images": "Afbeeldingen",
+          "objectives": "Leerdoelen",
+          "pages": "Aantal pagina's",
+          "playlists": "Aantal afspeellijsten",
+          "readTime": "Geschatte leestijd",
+          "selfChecks": "Interactieve activiteiten",
+          "video": "Aantal video's",
+          "videoLength": "Videolengte",
+          "dataTables": "Gegevenstabellen"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Accentkleur",
+        "description": "Accentkleur voor het pictogram."
+      },
+      {
+        "property": "disabled",
+        "title": "Uitgeschakeld",
+        "description": "Schakel dit hoogtepunt uit."
+      }
+    ]
+  }
+}

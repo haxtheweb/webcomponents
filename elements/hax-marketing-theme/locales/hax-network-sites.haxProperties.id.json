@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Situs jaringan HAX",
+    "description": "Setiap situs di jaringan HAX sebagai kartu, dengan ikon animasi dan warna bilah jaringan"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Situs mana saja, berurutan (id dipisahkan spasi: web cloud try learn lab elements art psu); kosongkan untuk semua"
+      }
+    ]
+  }
+}

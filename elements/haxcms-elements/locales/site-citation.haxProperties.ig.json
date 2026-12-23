@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kpọtụ ibe a aha",
+    "description": "Ntụaka APA, MLA, Chicago ma ọ bụ BibTeX a pụrụ iṅomi maka ibe a ma ọ bụ saịtị dum, e si n'ozi saịtị mee"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ihe a ga-akpọtụ aha",
+        "description": "Kpọtụ ibe ugbu a ma ọ bụ saịtị dum aha",
+        "options": {
+          "page": "Peeji a",
+          "site": "Saịtị dum"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Ụdị ndabara",
+        "description": "Ụdị e gosiri na mbụ; ndị ọbịa nwere ike ịgbanwe ya",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Laika skalas atskaņotājs",
+    "description": "Notikumi laikā trīs veidos: velkamas joslas ar pārskatu, viens slaids katram notikumam vai vienkāršs saraksts. Notikumi ir saraksts, ko rakstāt jūs, katrs ar datumu un virsrakstu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Nosaukums",
+        "description": "Redzams laika skalas galvenē."
+      },
+      {
+        "property": "view",
+        "title": "Skats",
+        "description": "Kā laika skala atveras: velkamas joslas, viens slaids katram notikumam vai vienkāršais saraksts.",
+        "options": {
+          "bands": "Joslas",
+          "slides": "Slaidi",
+          "list": "Saraksts"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Notikumi",
+        "description": "Saraksts ar vienu vienumu katram notikumam. Sāciet katru vienumu ar datumu time elementā, tad virsraksts, tad jebkāds teksts vai attēls."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Paslēpt galveni",
+        "description": "Izlaist rāmi un galveni, ja laika skala atrodas citā blokā."
+      }
+    ]
+  }
+}

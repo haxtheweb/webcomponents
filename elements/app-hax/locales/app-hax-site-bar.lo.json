@@ -47,6 +47,7 @@
   "downloadPreparing": "ກຳລັງກຽມ {siteName} ເພື່ອດາວໂຫຼດ",
   "optionsFor": "ຕົວເລືອກສຳລັບ {title}",
   "copySiteTitle": "ສຳເນົາ {title} ບໍ?",
+  "copySiteMessage": "ສ້າງເວັບໄຊໃໝ່ທີ່ມີໜ້າ, ໄຟລ໌ ແລະ ການຕັ້ງຄ່າຄືກັນ, ຊື່ວ່າ \"{title} (copy)\". ຕົ້ນສະບັບບໍ່ປ່ຽນແປງ.",
   "copySiteConfirm": "ສຳເນົາເວັບໄຊ",
   "archiveSiteTitle": "ເກັບ {title} ໄວ້ບໍ?",
   "archiveSiteMessage": "{title} ຈະອອກຈາກເວັບໄຊທີ່ໃຊ້ງານຂອງທ່ານ. ທ່ານສາມາດກູ້ຄືນ ຫຼື ດາວໂຫຼດມັນຈາກ ທີ່ເກັບໄວ້ ໄດ້ທຸກເວລາ.",

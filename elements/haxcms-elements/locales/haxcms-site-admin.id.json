@@ -21,6 +21,8 @@
   "viewsDescription": "Kueri tersimpan yang ditampilkan sebagai blok",
   "features": "Fitur",
   "featuresDescription": "Aktifkan atau nonaktifkan kemampuan",
+  "plugins": "Plugin",
+  "pluginsDescription": "Aktifkan atau nonaktifkan plugin untuk situs ini",
   "editor": "Editor",
   "editorDescription": "Tingkat pengalaman dan bilah alat",
   "blocks": "Blok",

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "수업 하이라이트",
+    "description": "수업 개요 안의 하이라이트 하나입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "아이콘",
+        "description": "개념을 나타내는 아이콘입니다."
+      },
+      {
+        "slot": "title",
+        "title": "제목",
+        "description": "한눈에 보는 주요 개념입니다."
+      },
+      {
+        "slot": "",
+        "title": "부제목",
+        "description": "추가 세부 정보입니다."
+      },
+      {
+        "property": "smart",
+        "title": "스마트 데이터",
+        "description": "시스템 맥락을 사용해 세부 정보를 동적으로 채웁니다.",
+        "options": {
+          "": "- 없음 -",
+          "audio": "오디오 수",
+          "images": "이미지",
+          "objectives": "학습 목표",
+          "pages": "페이지 수",
+          "playlists": "재생목록 수",
+          "readTime": "예상 읽기 시간",
+          "selfChecks": "대화형 활동",
+          "video": "동영상 수",
+          "videoLength": "동영상 길이",
+          "dataTables": "데이터 표"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "강조 색상",
+        "description": "아이콘의 강조 색상입니다."
+      },
+      {
+        "property": "disabled",
+        "title": "비활성화",
+        "description": "이 하이라이트를 사용하지 않습니다."
+      }
+    ]
+  }
+}

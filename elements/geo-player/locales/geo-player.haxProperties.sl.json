@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Datoteka zemljevida",
+    "description": "Prikaže datoteko s podatki zemljevida (KMZ ali KML iz Google Earth): vse kraje v njej kot seznam s povezavo za prenos. Interaktivni zemljevid še prihaja."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Datoteka zemljevida",
+        "description": "Naložite datoteko .kmz ali .kml ali dodajte povezavo do nje."
+      },
+      {
+        "property": "label",
+        "title": "Ime zemljevida",
+        "description": "Prikazano kot naslov zemljevida; preberejo ga bralniki zaslona."
+      },
+      {
+        "slot": "",
+        "title": "Opis",
+        "description": "Kaj prikazuje zemljevid."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Oblika datoteke",
+        "description": "Pustite Samodejno, da se prebere iz imena datoteke.",
+        "options": {
+          "": "Samodejno",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

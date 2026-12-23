@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "فایل نقشه",
+    "description": "یک فایل دادهٔ نقشه (KMZ یا KML از Google Earth) را نشان می‌دهد: همهٔ مکان‌های آن به‌صورت فهرست، با پیوند دانلود. نقشهٔ تعاملی به‌زودی می‌آید."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "فایل نقشه",
+        "description": "یک فایل .kmz یا .kml بارگذاری کنید یا به آن پیوند دهید."
+      },
+      {
+        "property": "label",
+        "title": "نام نقشه",
+        "description": "به‌عنوان سرعنوان نقشه نشان داده می‌شود و صفحه‌خوان‌ها آن را می‌خوانند."
+      },
+      {
+        "slot": "",
+        "title": "توضیحات",
+        "description": "آنچه نقشه نشان می‌دهد."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "قالب فایل",
+        "description": "روی خودکار بگذارید تا از نام فایل خوانده شود.",
+        "options": {
+          "": "خودکار",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

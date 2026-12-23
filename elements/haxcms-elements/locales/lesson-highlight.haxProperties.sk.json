@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Zvýraznenie lekcie",
+    "description": "Jedno zvýraznenie v prehľade lekcie."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Ikona predstavujúca pojem."
+      },
+      {
+        "slot": "title",
+        "title": "Názov",
+        "description": "Hlavný pojem v skratke."
+      },
+      {
+        "slot": "",
+        "title": "Podnadpis",
+        "description": "Doplňujúca podrobnosť."
+      },
+      {
+        "property": "smart",
+        "title": "Inteligentné údaje",
+        "description": "Dopĺňať podrobnosti dynamicky z kontextu systému.",
+        "options": {
+          "": "- žiadne -",
+          "audio": "Počet zvukov",
+          "images": "Obrázky",
+          "objectives": "Vzdelávacie ciele",
+          "pages": "Počet stránok",
+          "playlists": "Počet playlistov",
+          "readTime": "Odhad času čítania",
+          "selfChecks": "Interaktívne aktivity",
+          "video": "Počet videí",
+          "videoLength": "Dĺžka videa",
+          "dataTables": "Dátové tabuľky"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Zvýrazňujúca farba",
+        "description": "Zvýrazňujúca farba ikony."
+      },
+      {
+        "property": "disabled",
+        "title": "Zakázané",
+        "description": "Vypnúť toto zvýraznenie."
+      }
+    ]
+  }
+}

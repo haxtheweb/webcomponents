@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Chofunika cha phunziro",
+    "description": "Chinthu chimodzi chofunika mkati mwa chidule cha phunziro."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Chizindikiro",
+        "description": "Chizindikiro choyimira mfundoyo."
+      },
+      {
+        "slot": "title",
+        "title": "Mutu",
+        "description": "Mfundo yaikulu mwachidule."
+      },
+      {
+        "slot": "",
+        "title": "Mutu wang'ono",
+        "description": "Zambiri zowonjezera."
+      },
+      {
+        "property": "smart",
+        "title": "Data yanzeru",
+        "description": "Gwiritsani ntchito momwe dongosolo lilili kudzaza zambiri zokha.",
+        "options": {
+          "": "- palibe -",
+          "audio": "Chiwerengero cha mawu",
+          "images": "Zithunzi",
+          "objectives": "Zolinga za kuphunzira",
+          "pages": "Chiwerengero cha masamba",
+          "playlists": "Chiwerengero cha mindandanda yosewera",
+          "readTime": "Nthawi yowerenga yoyerekeza",
+          "selfChecks": "Zochita zolumikizana",
+          "video": "Chiwerengero cha mavidiyo",
+          "videoLength": "Kutalika kwa vidiyo",
+          "dataTables": "Matafakitengidwe"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Mtundu wowonjezera",
+        "description": "Mtundu wowonjezera wa chizindikiro."
+      },
+      {
+        "property": "disabled",
+        "title": "Zoletsedwa",
+        "description": "Zimitsani chofunika ichi."
+      }
+    ]
+  }
+}

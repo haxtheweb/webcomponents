@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "课程结尾",
+    "description": "拿一课收尾：讲仔啥、要点、自查，还有下头到阿里去。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "要点",
+        "description": "要记牢个物事，每项一条。"
+      },
+      {
+        "slot": "",
+        "title": "自查",
+        "description": "值得想想个物事，一般是一个自我反思提示。"
+      },
+      {
+        "property": "nextLabel",
+        "title": "下一步文字",
+        "description": "空牢就用下一课个标题。"
+      },
+      {
+        "property": "nextLink",
+        "title": "下一步链接",
+        "description": "空牢就到下一课去。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "课",
+        "description": "要收尾个另外一课个页面；空牢就是本页个课。"
+      }
+    ]
+  }
+}

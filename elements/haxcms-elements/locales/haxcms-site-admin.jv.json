@@ -21,6 +21,8 @@
   "viewsDescription": "Pitakon sing disimpen lan ditampilake minangka blok",
   "features": "Fitur",
   "featuresDescription": "Nguripake utawa mateni fitur",
+  "plugins": "Plugin",
+  "pluginsDescription": "Uripna utawa patenana plugin kanggo situs iki",
   "editor": "Editor",
   "editorDescription": "Tingkat pengalaman lan bar piranti",
   "blocks": "Blok",

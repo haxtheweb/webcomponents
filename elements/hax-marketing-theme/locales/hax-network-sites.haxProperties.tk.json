@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX toruň saýtlary",
+    "description": "HAX torundaky her saýt karta görnüşinde, tor panelinde ulanylýan animasiýaly nyşanlar we reňkler bilen"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Haýsy saýtlar, tertip boýunça (boşluk bilen bölünen id-ler: web cloud try learn lab elements art psu); hemmesi üçin boş goýuň"
+      }
+    ]
+  }
+}

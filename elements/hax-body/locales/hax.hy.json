@@ -425,6 +425,9 @@
   "layout3-1": "2՝ ավելի լայն և ավելի նեղ",
   "linkAddress": "Հղման հասցե",
   "linkPlaceholder": "Տեղադրեք կամ մուտքագրեք հղում",
+  "linkNewWindow": "Բացել նոր պատուհանում",
+  "linkOpensNewWindow": "Բացվում է նոր պատուհանում",
+  "linkOptions": "Հղման կարգավորումներ",
   "listsOnly": "Միայն ցուցակներ",
   "moreFormats": "Ավելի շատ ձևաչափեր",
   "moreTools": "Ավելի շատ գործիքներ",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Այդ զտիչին համապատասխանող ձևանմուշներ չկան։",
   "includeTemplateFiles": "Ներառել այն ֆայլերը, որոնք այն օգտագործում է",
   "includeTemplateFilesDescription": "Պատճենում է այն պատկերներն ու փաստաթղթերը, որոնց հղում է անում, որպեսզի աշխատի նաև այլ կայքում։",
+  "templateSavedIn": "«{title}» ձևանմուշը պահված է ({where})",
+  "templateSavedInWithOneFile": "«{title}» ձևանմուշը պահված է 1 ֆայլով ({where})",
+  "templateSavedInWithFiles": "«{title}» ձևանմուշը պահված է {count} ֆայլով ({where})",
+  "templateSavedInWithoutFiles": "«{title}» ձևանմուշը պահված է ({where}), բայց առանց իր ֆայլերի՝ {message}",
   "uploadTooLarge": "ֆայլը {size} ՄԲ է, իսկ այս կայքն ընդունում է մինչև {max} ՄԲ ֆայլեր"
 }

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Iqoqo elihlakaniphile",
+    "description": "Iqoqo elakhiwe ngedatha ye-manifest yesayithi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Umzali",
+        "description": "Khawulela imiphumela ezintweni ezinaleli khasi elingumzali."
+      },
+      {
+        "property": "tags",
+        "title": "Omaka",
+        "description": "Hlunga ngamathegi (ahlukaniswe ngokhefana)."
+      },
+      {
+        "property": "pageType",
+        "title": "Uhlobo lwekhasi",
+        "description": "Hlunga ngohlobo lwekhasi."
+      },
+      {
+        "property": "published",
+        "title": "Isimo sokushicilela",
+        "description": "Hlunga ngesimo sokushicilelwa."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Isimo sokufihlwa kumamenyu",
+        "description": "Hlunga ngesimo sokufihlwa kumamenyu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Izinto ezihlobene",
+        "description": "Hlunga ngezinto ezihlobene."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Hlunga nge",
+        "options": {
+          "title": "Isihloko",
+          "metadata.updated": "Usuku lokubuyekezwa",
+          "metadata.created": "Usuku lokudalwa",
+          "order": "Uhlelo"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Umkhawulo",
+        "description": "Khawulela inani lemiphumela."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Hlukanisa iqoqo elihlakaniphile",
+        "description": "Guqulela kuhlu lweqoqo ukuze uhlele ngqo; izinto ziyayeka ukuzibuyekeza zisuka emakhasini omthombo."
+      }
+    ]
+  }
+}

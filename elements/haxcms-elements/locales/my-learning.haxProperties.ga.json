@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mo chuid foghlama",
+    "description": "Deais ar a bhfuil déanta ag an gcuairteoir ar an leathanach, sa rannán nó ar an suíomh seo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Raon",
+        "description": "Cé na leathanaigh a chlúdaíonn sé, i gcoibhneas leis an leathanach seo",
+        "options": {
+          "page": "An leathanach seo",
+          "parent": "Máthairleathanach agus a fholeathanaigh",
+          "branch": "An craobh seo (máthairleathanach agus gach rud faoi)",
+          "children": "Gach foleathanach den leathanach seo",
+          "site": "An suíomh iomlán"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Amharc tosaigh",
+        "description": "Conas a ghrúpálann an chairt gníomhaíocht ar dtús",
+        "options": {
+          "concepts": "Coincheapa",
+          "tags": "Clibeanna",
+          "sections": "Rannóga",
+          "activity": "Gníomhaíocht",
+          "element": "Eilimint",
+          "map": "Léarscáil"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Sprioc",
+        "description": "Fáinne sprice ar an radar, faoin gcéad (ceileann 0 é)"
+      },
+      {
+        "property": "tiles",
+        "title": "Tíleanna achoimre"
+      },
+      {
+        "property": "chart",
+        "title": "Cairt"
+      },
+      {
+        "property": "pages",
+        "title": "Leathanaigh"
+      },
+      {
+        "property": "recent",
+        "title": "Gníomhaíocht le déanaí"
+      },
+      {
+        "property": "preferences",
+        "title": "Sainroghanna"
+      }
+    ]
+  }
+}

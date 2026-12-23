@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ამ გვერდის ციტირება",
+    "description": "კოპირებადი APA, MLA, Chicago ან BibTeX ციტატა ამ გვერდისთვის ან მთელი საიტისთვის, შედგენილი საიტის ინფორმაციით"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "რა უნდა ციტირდეს",
+        "description": "მიმდინარე გვერდის ან მთელი საიტის ციტირება",
+        "options": {
+          "page": "ეს გვერდი",
+          "site": "მთელი საიტი"
+        }
+      },
+      {
+        "property": "format",
+        "title": "ნაგულისხმევი სტილი",
+        "description": "პირველად ნაჩვენები სტილი; სტუმრებს შეუძლიათ მისი შეცვლა",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

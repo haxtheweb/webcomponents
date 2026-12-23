@@ -35,6 +35,8 @@
   "requiredHelp": "O HAX precisa deste plugin; ele não pode ser desligado.",
   "locked": "Mantido ligado",
   "lockedHelp": "Esta implantação mantém este plugin ligado.",
+  "onEverywhere": "Ativado em todos os sites",
+  "onEverywhereHelp": "Este HAXcms ativa o plugin em todos os sites, então só um administrador do sistema pode desativá-lo.",
   "blocked": "Bloqueado",
   "blockedHelp": "Esta implantação não permite este plugin.",
   "missing": "Precisa de {list}, que não está instalado",

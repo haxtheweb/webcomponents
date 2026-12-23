@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Awò ọjọ́ iwájú",
+    "description": "Future Traveler ń léfòó pẹ̀lú awò rẹ̀ tó ń tàn; tẹ̀ ẹ́ láti rìnrìn àjò sí àkókò mìíràn"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Ìlà lábẹ́ rẹ̀"
+      },
+      {
+        "property": "hint",
+        "title": "Bí a ṣe ń yí sànmánì padà"
+      },
+      {
+        "property": "era",
+        "title": "Sànmánì tó bẹ̀rẹ̀ nínú rẹ̀",
+        "options": {
+          "now": "Òní",
+          "steam": "Àwọn ọdún 1880, sànmánì ooru omi",
+          "nouveau": "Àwọn ọdún 1900, ìyanu òde òní",
+          "deco": "Àwọn ọdún 1920 aláriwo",
+          "wartime": "Àwọn ọdún 1940, pósítà ilé",
+          "tomorrow": "Àwọn ọdún 1960, ayé ọ̀la",
+          "rainbow": "Àwọn ọdún 1970, òṣùmàrè",
+          "stripes": "Àwọn ọdún 1980, ti ilé-iṣẹ́",
+          "neon": "Àwọn ọdún 1980, cyberpunk",
+          "handheld": "Ẹ̀rọ ọwọ́, àwọ̀ ewé mẹ́rin",
+          "web": "Àwọn ọdún 1990, wẹ́ẹ̀bù ìbẹ̀rẹ̀",
+          "polygon": "Àwọn igun púpọ̀ 64-bit",
+          "flash": "Àwọn ọdún 2000, àwòrán ẹ̀fẹ̀ wẹ́ẹ̀bù",
+          "terminal": "Tẹ́mínà"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Fi ọ̀wọ́ àwọn sànmánì pamọ́"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Àmì bọ́tìnì fún àwọn òǹkà ojú ìbòjú"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Àmì fún ọ̀wọ́ àwọn sànmánì"
+      }
+    ]
+  }
+}

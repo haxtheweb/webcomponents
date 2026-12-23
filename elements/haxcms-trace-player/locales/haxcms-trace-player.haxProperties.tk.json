@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Yz pleýeri",
+    "description": "HAXcms hereketlendirijisiniň yzyny gaýtadan oýnadýar: işlän çeňňekler we olary ýerine ýetiren pluginler, her saklanyş çägi, saýt gulpy we jogap. Iki yzy waka-waka deňeşdirýär."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Yz faýly",
+        "description": "Žurnal plugininiň Traces görnüşinden NDJSON eksporty ýa-da JSON görnüşinde bir yz"
+      },
+      {
+        "property": "traceId",
+        "title": "Tranzaksiýa",
+        "description": "Ilki görkeziljek yzyň id-si; boş bolsa, faýldaky birinji tranzaksiýa"
+      },
+      {
+        "property": "compareId",
+        "title": "Şunuň bilen deňeşdir",
+        "description": "Deňeşdirmek görnüşinde deňeşdiriljek yzyň id-si"
+      },
+      {
+        "property": "view",
+        "title": "Görnüş",
+        "description": "Boş bolsa, wagt çyzygy, az hereketi halaýan okyjylar üçin bolsa sanaw görkezilýär",
+        "options": {
+          "": "Wagt çyzygy (hereket azaldylanda sanaw)",
+          "timeline": "Wagt çyzgysy",
+          "list": "Sanaw",
+          "compare": "Deňeşdir"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "નકશા ફાઇલ",
+    "description": "નકશા ડેટા ફાઇલ (Google Earth માંથી KMZ અથવા KML) બતાવે છે: તેમાંનું દરેક સ્થળ યાદી રૂપે, ડાઉનલોડ લિંક સાથે. ઇન્ટરેક્ટિવ નકશો ટૂંક સમયમાં આવશે."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "નકશા ફાઇલ",
+        "description": ".kmz અથવા .kml ફાઇલ અપલોડ કરો અથવા તેની લિંક આપો."
+      },
+      {
+        "property": "label",
+        "title": "નકશાનું નામ",
+        "description": "નકશાના શીર્ષક તરીકે દેખાય છે અને સ્ક્રીન રીડર વાંચે છે."
+      },
+      {
+        "slot": "",
+        "title": "વર્ણન",
+        "description": "નકશો શું બતાવે છે."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "ફાઇલ ફોર્મેટ",
+        "description": "ફાઇલના નામ પરથી ઓળખવા સ્વચાલિત પર રાખો.",
+        "options": {
+          "": "સ્વચાલિત",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

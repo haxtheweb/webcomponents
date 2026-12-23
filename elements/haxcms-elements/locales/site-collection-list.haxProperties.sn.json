@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Muunganidzwa wakangwara",
+    "description": "Muunganidzwa wakavakwa kubva kudata remanifest resaiti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Mubereki",
+        "description": "Ganhurira mhedzisiro kuzvinhu zvine peji rino semubereki."
+      },
+      {
+        "property": "tags",
+        "title": "Matagi",
+        "description": "Sefa nematagi (akapatsanurwa nemakoma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Mhando yepeji",
+        "description": "Sefa nemhando yepeji."
+      },
+      {
+        "property": "published",
+        "title": "Mamiriro ekubudiswa",
+        "description": "Sefa nechimiro chekuburitswa."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Chimiro chekuvanzwa mumamenyu",
+        "description": "Sefa nechimiro chekuvanzwa mumamenyu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Zvinhu zvine hukama",
+        "description": "Sefa nezvinhu zvine hukama."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ronga ne",
+        "options": {
+          "title": "Musoro",
+          "metadata.updated": "Zuva rakagadziridzwa",
+          "metadata.created": "Zuva rakasikwa",
+          "order": "Kutevedzana"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Muganhu",
+        "description": "Ganhurira huwandu hwemhedzisiro."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Patsanura muunganidzwa wakangwara",
+        "description": "Shandura kuita Rondedzero yemuunganidzwa kuti ugadzirise wakananga; zvinhu zvinorega kuzvigadziridza kubva kumapeji ekwazvakabva."
+      }
+    ]
+  }
+}

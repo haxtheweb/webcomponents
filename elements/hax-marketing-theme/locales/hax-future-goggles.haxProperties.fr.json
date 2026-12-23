@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Lunettes du futur",
+    "description": "Le Future Traveler flotte avec ses lunettes allumées ; cliquez sur lui pour voyager vers une autre époque"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Ligne sous le personnage"
+      },
+      {
+        "property": "hint",
+        "title": "Comment changer d'époque"
+      },
+      {
+        "property": "era",
+        "title": "Époque de départ",
+        "options": {
+          "now": "Aujourd'hui",
+          "steam": "Années 1880, ère de la vapeur",
+          "nouveau": "Années 1900, merveille moderne",
+          "deco": "Années 1920, années folles",
+          "wartime": "Années 1940, affiche de l'effort de guerre",
+          "tomorrow": "Années 1960, monde de demain",
+          "rainbow": "Années 1970, arc-en-ciel",
+          "stripes": "Années 1980, style d'entreprise",
+          "neon": "Années 1980, cyberpunk",
+          "handheld": "Console portable, quatre verts",
+          "web": "Années 1990, débuts du web",
+          "polygon": "Polygones 64 bits",
+          "flash": "Années 2000, dessin animé web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Masquer la rangée d'époques"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Libellé du bouton pour les lecteurs d'écran"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Libellé de la rangée d'époques"
+      }
+    ]
+  }
+}

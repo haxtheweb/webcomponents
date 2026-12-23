@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Dərsin əsas nöqtəsi",
+    "description": "Dərs icmalında tək bir əsas nöqtə."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "İkon",
+        "description": "Anlayışı təmsil edən ikon."
+      },
+      {
+        "slot": "title",
+        "title": "Başlıq",
+        "description": "Bir baxışda əsas anlayış."
+      },
+      {
+        "slot": "",
+        "title": "Alt başlıq",
+        "description": "Əlavə təfərrüat."
+      },
+      {
+        "property": "smart",
+        "title": "Ağıllı məlumat",
+        "description": "Təfərrüatları dinamik doldurmaq üçün sistem kontekstindən istifadə edin.",
+        "options": {
+          "": "- yoxdur -",
+          "audio": "Audio sayı",
+          "images": "Şəkillər",
+          "objectives": "Öyrənmə məqsədləri",
+          "pages": "Səhifə sayı",
+          "playlists": "Pleylist sayı",
+          "readTime": "Təxmini oxuma vaxtı",
+          "selfChecks": "İnteraktiv fəaliyyətlər",
+          "video": "Video sayı",
+          "videoLength": "Video uzunluğu",
+          "dataTables": "Məlumat cədvəlləri"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Vurğu rəngi",
+        "description": "İkon üçün vurğu rəngi."
+      },
+      {
+        "property": "disabled",
+        "title": "Deaktiv",
+        "description": "Bu əsas nöqtəni deaktiv et."
+      }
+    ]
+  }
+}

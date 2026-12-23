@@ -21,6 +21,8 @@
   "viewsDescription": "محفوظ کردہ سوالات جو بلاکس کے طور پر دکھائے جاتے ہیں",
   "features": "خصوصیات",
   "featuresDescription": "صلاحیتیں آن یا آف کریں",
+  "plugins": "پلگ انز",
+  "pluginsDescription": "اس سائٹ کے پلگ انز آن یا بند کریں",
   "editor": "ایڈیٹر",
   "editorDescription": "تجربے کی سطح اور ٹول بار",
   "blocks": "بلاکس",

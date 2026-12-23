@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "પાઠની મુખ્ય વાત",
+    "description": "પાઠની ઝાંખીમાં એક મુખ્ય વાત."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "આઇકન",
+        "description": "ખ્યાલને દર્શાવતું આઇકન."
+      },
+      {
+        "slot": "title",
+        "title": "શીર્ષક",
+        "description": "એક નજરમાં મુખ્ય ખ્યાલ."
+      },
+      {
+        "slot": "",
+        "title": "ઉપશીર્ષક",
+        "description": "વધારાની વિગત."
+      },
+      {
+        "property": "smart",
+        "title": "સ્માર્ટ ડેટા",
+        "description": "વિગતો ગતિશીલ રીતે ભરવા સિસ્ટમ સંદર્ભ વાપરો.",
+        "options": {
+          "": "- કોઈ નહીં -",
+          "audio": "ઑડિયોની સંખ્યા",
+          "images": "છબીઓ",
+          "objectives": "શીખવાના ઉદ્દેશો",
+          "pages": "પૃષ્ઠોની સંખ્યા",
+          "playlists": "પ્લેલિસ્ટની સંખ્યા",
+          "readTime": "વાંચવાનો અંદાજિત સમય",
+          "selfChecks": "ઇન્ટરેક્ટિવ પ્રવૃત્તિઓ",
+          "video": "વિડિયોની સંખ્યા",
+          "videoLength": "વિડિયોની લંબાઈ",
+          "dataTables": "ડેટા ટેબલ્સ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "ઍક્સેન્ટ રંગ",
+        "description": "આઇકન માટે ઍક્સેન્ટ રંગ."
+      },
+      {
+        "property": "disabled",
+        "title": "નિષ્ક્રિય",
+        "description": "આ મુખ્ય વાત અક્ષમ કરો."
+      }
+    ]
+  }
+}

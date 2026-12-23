@@ -152,6 +152,7 @@
   "importKindQuiz": "Тесттер",
   "importKindLink": "Шилтемелер",
   "importKindFiles": "Файлдар",
+  "noKitsMatchSearch": "«{term}» суроосуна дал келген Kit жок.",
   "clearSearch": "Издөөнү тазалоо",
   "showAllKits": "Бардык Kit'терди көрсөтүү",
   "archivedSitesHeading": "Архивделген сайттар",

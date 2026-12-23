@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} ruošiama atsisiuntimui",
   "optionsFor": "{title} parinktys",
   "copySiteTitle": "Kopijuoti {title}?",
+  "copySiteMessage": "Sukuria naują svetainę su tais pačiais puslapiais, failais ir nustatymais, pavadintą „{title} (copy)“. Originalas nekeičiamas.",
   "copySiteConfirm": "Kopijuoti svetainę",
   "archiveSiteTitle": "Archyvuoti {title}?",
   "archiveSiteMessage": "{title} pašalinama iš jūsų aktyvių svetainių. Bet kada galite ją atkurti arba atsisiųsti iš Archyvuotų.",

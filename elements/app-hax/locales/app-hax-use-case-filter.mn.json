@@ -152,6 +152,7 @@
   "importKindQuiz": "Сорилууд",
   "importKindLink": "Холбоосууд",
   "importKindFiles": "Файлууд",
+  "noKitsMatchSearch": "\"{term}\"-д тохирох Kit алга.",
   "clearSearch": "Хайлтыг цэвэрлэх",
   "showAllKits": "Бүх Kit-ийг харуулах",
   "archivedSitesHeading": "Архивласан сайтууд",

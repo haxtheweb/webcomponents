@@ -35,6 +35,8 @@
   "requiredHelp": "HAX na buƙatar wannan ƙarin kayan aiki; ba za a iya kashe shi ba.",
   "locked": "An bar shi a kunne",
   "lockedHelp": "Wannan girkawa tana barin wannan ƙarin kayan aiki a kunne.",
+  "onEverywhere": "A kunne ga kowane gidan yanar gizo",
+  "onEverywhereHelp": "Wannan HAXcms yana kunna shi ga kowane gidan yanar gizo, don haka mai gudanar da tsari ne kaɗai zai iya kashe shi.",
   "blocked": "An toshe",
   "blockedHelp": "Wannan girkawa ba ta ba da izinin wannan ƙarin kayan aiki ba.",
   "missing": "Yana buƙatar {list}, wanda ba a shigar ba",

@@ -47,6 +47,7 @@
   "downloadPreparing": "Pripravljanje {siteName} za prenos",
   "optionsFor": "Možnosti za {title}",
   "copySiteTitle": "Kopiram {title}?",
+  "copySiteMessage": "Ustvari novo spletišče z enakimi stranmi, datotekami in nastavitvami z imenom »{title} (copy)«. Izvirnik se ne spremeni.",
   "copySiteConfirm": "Kopiraj spletno mesto",
   "archiveSiteTitle": "Arhiviram {title}?",
   "archiveSiteMessage": "{title} bo odstranjeno iz vaših aktivnih spletnih mest. Kadarkoli ga lahko obnovite ali prenesete iz Arhiva.",

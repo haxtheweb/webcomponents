@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "אוסף חכם",
+    "description": "אוסף שנבנה מנתוני המניפסט של האתר."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "הורה",
+        "description": "הגבלת התוצאות לפריטים עם דף אב זה."
+      },
+      {
+        "property": "tags",
+        "title": "תגיות",
+        "description": "סינון לפי תגיות (מופרדות בפסיקים)."
+      },
+      {
+        "property": "pageType",
+        "title": "סוג הדף",
+        "description": "סינון לפי סוג דף."
+      },
+      {
+        "property": "published",
+        "title": "מצב פרסום",
+        "description": "סינון לפי מצב פרסום."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "מצב הסתרה בתפריטים",
+        "description": "סינון לפי מצב הסתרה בתפריטים."
+      },
+      {
+        "property": "relatedItems",
+        "title": "פריטים קשורים",
+        "description": "סינון לפי פריטים קשורים."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "מיון לפי",
+        "options": {
+          "title": "כותרת",
+          "metadata.updated": "תאריך עדכון",
+          "metadata.created": "תאריך יצירה",
+          "order": "סדר"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "מגבלה",
+        "description": "הגבלת מספר התוצאות."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "ניתוק האוסף החכם",
+        "description": "המרה לרשימת אוסף לעריכה ישירה; הפריטים יפסיקו להתעדכן אוטומטית מדפי המקור."
+      }
+    ]
+  }
+}

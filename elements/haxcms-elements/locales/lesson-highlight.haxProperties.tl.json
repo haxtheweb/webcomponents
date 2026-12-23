@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Tampok ng aralin",
+    "description": "Isang tampok sa loob ng pangkalahatang-ideya ng aralin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Icon na kumakatawan sa konsepto."
+      },
+      {
+        "slot": "title",
+        "title": "Pamagat",
+        "description": "Pangunahing konsepto sa isang sulyap."
+      },
+      {
+        "slot": "",
+        "title": "Subtitulo",
+        "description": "Karagdagang detalye."
+      },
+      {
+        "property": "smart",
+        "title": "Smart data",
+        "description": "Gamitin ang konteksto ng system para awtomatikong itakda ang mga detalye.",
+        "options": {
+          "": "- wala -",
+          "audio": "Bilang ng audio",
+          "images": "Mga larawan",
+          "objectives": "Mga layunin sa pagkatuto",
+          "pages": "Bilang ng pahina",
+          "playlists": "Bilang ng playlist",
+          "readTime": "Tantiyang oras ng pagbasa",
+          "selfChecks": "Mga interactive na aktibidad",
+          "video": "Bilang ng video",
+          "videoLength": "Haba ng video",
+          "dataTables": "Mga data table"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Accent na kulay",
+        "description": "Accent na kulay para sa icon."
+      },
+      {
+        "property": "disabled",
+        "title": "Naka-disable",
+        "description": "I-disable ang tampok na ito."
+      }
+    ]
+  }
+}

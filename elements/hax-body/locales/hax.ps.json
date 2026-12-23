@@ -425,6 +425,9 @@
   "layout3-1": "۲: پلن‌تر او نری‌تر",
   "linkAddress": "د لینک پته",
   "linkPlaceholder": "یو لینک پیسټ یا ولیکئ",
+  "linkNewWindow": "په نوې کړکۍ کې پرانیزئ",
+  "linkOpensNewWindow": "په نوې کړکۍ کې پرانیستل کېږي",
+  "linkOptions": "د لینک اختیارونه",
   "listsOnly": "یوازې لړلیکونه",
   "moreFormats": "نورې بڼې",
   "moreTools": "نور وسایل",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "هېڅ کينډۍ له دې چاڼ سره سمون نه لري.",
   "includeTemplateFiles": "هغه فایلونه شامل کړئ چې کاروي یې",
   "includeTemplateFilesDescription": "هغه انځورونه او اسناد کاپي کوي چې ورسره تړلي دي، ترڅو په بل سایټ کې هم کار وکړي.",
+  "templateSavedIn": "قالب \"{title}\" وساتل شو ({where})",
+  "templateSavedInWithOneFile": "قالب \"{title}\" له ۱ فایل سره وساتل شو ({where})",
+  "templateSavedInWithFiles": "قالب \"{title}\" له {count} فایلونو سره وساتل شو ({where})",
+  "templateSavedInWithoutFiles": "قالب \"{title}\" وساتل شو ({where})، خو فایلونه یې نه: {message}",
   "uploadTooLarge": "فایل {size} MB دی، او دا سایټ تر {max} MB پورې فایلونه مني"
 }

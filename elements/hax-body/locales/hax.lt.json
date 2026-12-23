@@ -425,6 +425,9 @@
   "layout3-1": "2: platesnis ir siauresnis",
   "linkAddress": "Nuorodos adresas",
   "linkPlaceholder": "Įklijuokite arba įveskite nuorodą",
+  "linkNewWindow": "Atidaryti naujame lange",
+  "linkOpensNewWindow": "Atsidaro naujame lange",
+  "linkOptions": "Nuorodos parinktys",
   "listsOnly": "Tik sąrašai",
   "moreFormats": "Daugiau formatų",
   "moreTools": "Daugiau įrankių",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Joks šablonas neatitinka šio filtro.",
   "includeTemplateFiles": "Įtraukti jo naudojamus failus",
   "includeTemplateFilesDescription": "Nukopijuoja paveikslėlius ir dokumentus, į kuriuos jis nurodo, kad veiktų ir kitoje svetainėje.",
+  "templateSavedIn": "Šablonas „{title}“ išsaugotas ({where})",
+  "templateSavedInWithOneFile": "Šablonas „{title}“ išsaugotas su 1 failu ({where})",
+  "templateSavedInWithFiles": "Šablonas „{title}“ išsaugotas, failų: {count} ({where})",
+  "templateSavedInWithoutFiles": "Šablonas „{title}“ išsaugotas ({where}), bet be failų: {message}",
   "uploadTooLarge": "failas yra {size} MB, o ši svetainė priima failus iki {max} MB"
 }

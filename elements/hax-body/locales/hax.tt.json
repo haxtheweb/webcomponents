@@ -425,6 +425,9 @@
   "layout3-1": "2: киңрәк һәм таррак",
   "linkAddress": "Сылтама адресы",
   "linkPlaceholder": "Сылтаманы куегыз яки языгыз",
+  "linkNewWindow": "Яңа тәрәзәдә ачу",
+  "linkOpensNewWindow": "Яңа тәрәзәдә ачыла",
+  "linkOptions": "Сылтама көйләүләре",
   "listsOnly": "Исемлекләр генә",
   "moreFormats": "Күбрәк формат",
   "moreTools": "Күбрәк корал",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Бу фильтрга туры килгән шаблоннар юк.",
   "includeTemplateFiles": "Ул кулланган файлларны кертү",
   "includeTemplateFilesDescription": "Ул сылтама биргән рәсемнәрне һәм документларны күчерә, шулай итеп ул башка сайтта да эшли.",
+  "templateSavedIn": "«{title}» шаблоны сакланды ({where})",
+  "templateSavedInWithOneFile": "«{title}» шаблоны 1 файл белән сакланды ({where})",
+  "templateSavedInWithFiles": "«{title}» шаблоны {count} файл белән сакланды ({where})",
+  "templateSavedInWithoutFiles": "«{title}» шаблоны сакланды ({where}), ләкин файллары сакланмады: {message}",
   "uploadTooLarge": "файл {size} МБ, ә бу сайт {max} МБ-ка кадәр файлларны кабул итә"
 }

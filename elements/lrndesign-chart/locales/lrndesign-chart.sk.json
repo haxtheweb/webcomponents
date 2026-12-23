@@ -2,10 +2,11 @@
   "barChart": "Údaje · Stĺpcový graf",
   "lineChart": "Údaje · Čiarový graf",
   "pieChart": "Údaje · Kruhový graf",
-  "showDataTable": "Zobraziť tabuľku údajov",
-  "downloadData": "Stiahnuť údaje (.csv)",
-  "series": "Rad {n}",
   "barChartLabel": "stĺpcový graf",
   "lineChartLabel": "čiarový graf",
-  "pieChartLabel": "koláčový graf"
+  "pieChartLabel": "koláčový graf",
+  "showDataTable": "Zobraziť tabuľku údajov",
+  "dataTable": "Tabuľka údajov",
+  "downloadData": "Stiahnuť údaje (.csv)",
+  "series": "Rad {n}"
 }

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Leckezáró",
+    "description": "Lezár egy leckét: miről volt szó, kulcspontok, ellenőrzés, és merre tovább."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Fő pontok",
+        "description": "Mit érdemes megjegyezni, tételenként egyet."
+      },
+      {
+        "slot": "",
+        "title": "Ellenőrzés",
+        "description": "Valami, amin érdemes elgondolkodni, általában egy önreflexiós kérdés."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Következő lépés szövege",
+        "description": "Üresen a következő lecke címét használja."
+      },
+      {
+        "property": "nextLink",
+        "title": "Következő lépés hivatkozása",
+        "description": "Üresen a következő leckére visz."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lecke",
+        "description": "Egy másik lezárandó lecke oldala; üresen ennek az oldalnak a leckéje."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Chytrá kolekce",
+    "description": "Kolekce sestavená z dat manifestu webu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Nadřazená stránka",
+        "description": "Omezit výsledky na položky s touto nadřazenou stránkou."
+      },
+      {
+        "property": "tags",
+        "title": "Štítky",
+        "description": "Filtrovat podle štítků (oddělených čárkami)."
+      },
+      {
+        "property": "pageType",
+        "title": "Typ stránky",
+        "description": "Filtrovat podle typu stránky."
+      },
+      {
+        "property": "published",
+        "title": "Stav publikování",
+        "description": "Filtrovat podle stavu publikování."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Stav skrytí v nabídkách",
+        "description": "Filtrovat podle stavu skrytí v nabídkách."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Související položky",
+        "description": "Filtrovat podle souvisejících položek."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Řadit podle",
+        "options": {
+          "title": "Název",
+          "metadata.updated": "Datum aktualizace",
+          "metadata.created": "Datum vytvoření",
+          "order": "Pořadí"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limit",
+        "description": "Omezit počet výsledků."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Rozpojit chytrou kolekci",
+        "description": "Převést na seznam kolekce k přímé úpravě; položky se přestanou aktualizovat ze zdrojových stránek."
+      }
+    ]
+  }
+}

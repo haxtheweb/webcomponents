@@ -47,6 +47,7 @@
   "downloadPreparing": "Yn paratoi {siteName} i'w llwytho i lawr",
   "optionsFor": "Opsiynau ar gyfer {title}",
   "copySiteTitle": "Copïo {title}?",
+  "copySiteMessage": "Yn gwneud safle newydd gyda'r un tudalennau, ffeiliau a gosodiadau, o'r enw \"{title} (copy)\". Nid yw'r gwreiddiol yn newid.",
   "copySiteConfirm": "Copïo'r wefan",
   "archiveSiteTitle": "Archifo {title}?",
   "archiveSiteMessage": "Mae {title} yn gadael eich gwefannau gweithredol. Gallwch ei hadfer neu ei llwytho i lawr o Archif unrhyw bryd.",

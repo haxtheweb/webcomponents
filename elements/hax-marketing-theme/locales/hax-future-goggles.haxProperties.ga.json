@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gloiní na todhchaí",
+    "description": "An Future Traveler ar snámh agus a ghloiní lasta; cliceáil air chun taisteal go ham eile"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Líne faoina bhun"
+      },
+      {
+        "property": "hint",
+        "title": "Conas an ré a athrú"
+      },
+      {
+        "property": "era",
+        "title": "Ré ina dtosaíonn sé",
+        "options": {
+          "now": "Inniu",
+          "steam": "1880idí, ré na gaile",
+          "nouveau": "1900idí, iontas nua-aimseartha",
+          "deco": "1920idí, na fichidí fiáine",
+          "wartime": "1940idí, póstaer an fhronta baile",
+          "tomorrow": "1960idí, domhan an lae amárach",
+          "rainbow": "1970idí, tuar ceatha",
+          "stripes": "1980idí, stíl chorparáideach",
+          "neon": "1980idí, cibearphunc",
+          "handheld": "Consól láimhe, ceithre ghlas",
+          "web": "1990idí, an gréasán luath",
+          "polygon": "Polagáin 64 giotán",
+          "flash": "2000idí, cartún gréasáin",
+          "terminal": "Teirminéal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ceil an tsraith ré"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Lipéad cnaipe do léitheoirí scáileáin"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Lipéad don tsraith ré"
+      }
+    ]
+  }
+}

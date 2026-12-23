@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Nuċċali tal-futur",
+    "description": "Il-Future Traveler jgħum fl-arja bin-nuċċali mixgħul; ikklikkja fuqu biex tivvjaġġa lejn żmien ieħor"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Linja taħtu"
+      },
+      {
+        "property": "hint",
+        "title": "Kif tibdel l-era"
+      },
+      {
+        "property": "era",
+        "title": "Era li jibda fiha",
+        "options": {
+          "now": "Illum",
+          "steam": "Snin 1880, żmien il-fwar",
+          "nouveau": "Snin 1900, għaġeb modern",
+          "deco": "Snin 1920, l-għoxrinijiet ferrieħa",
+          "wartime": "Snin 1940, poster tal-front domestiku",
+          "tomorrow": "Snin 1960, id-dinja ta' għada",
+          "rainbow": "Snin 1970, qawsalla",
+          "stripes": "Snin 1980, stil korporattiv",
+          "neon": "Snin 1980, ċiberpunk",
+          "handheld": "Apparat tal-idejn, erba' ħodor",
+          "web": "Snin 1990, il-bidu tal-web",
+          "polygon": "Poligoni ta' 64 bit",
+          "flash": "Snin 2000, kartun tal-web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Aħbi r-ringiela tal-eri"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Tikketta tal-buttuna għall-qarrejja tal-iskrin"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Tikketta għar-ringiela tal-eri"
+      }
+    ]
+  }
+}

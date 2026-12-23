@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ដកស្រង់ទំព័រនេះ",
+    "description": "ការដកស្រង់ APA, MLA, Chicago ឬ BibTeX ដែលអាចចម្លងបាន សម្រាប់ទំព័រនេះ ឬគេហទំព័រទាំងមូល បង្កើតពីព័ត៌មានគេហទំព័រ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "អ្វីដែលត្រូវដកស្រង់",
+        "description": "ដកស្រង់ទំព័របច្ចុប្បន្ន ឬគេហទំព័រទាំងមូល",
+        "options": {
+          "page": "ទំព័រនេះ",
+          "site": "គេហទំព័រទាំងមូល"
+        }
+      },
+      {
+        "property": "format",
+        "title": "រចនាប័ទ្មលំនាំដើម",
+        "description": "រចនាប័ទ្មដែលបង្ហាញមុន; អ្នកទស្សនាអាចប្តូរបាន",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

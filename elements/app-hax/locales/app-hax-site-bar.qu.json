@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName}-ta uraqachinapaq wakichispa",
   "optionsFor": "{title}-paq akllanakuna",
   "copySiteTitle": "{title}-ta kikinchaychu?",
+  "copySiteMessage": "Musuq rutita ruwan kikin p'anqakunawan, willañiqikunawan, churanakunawan, \"{title} (copy)\" sutiyuqta. Qallariy kaqqa mana tikrakunchu.",
   "copySiteConfirm": "Kitita kikinchay",
   "archiveSiteTitle": "{title}-ta waqaychaychu?",
   "archiveSiteMessage": "{title} kawsaq kitiykikunamanta lluqsin. Waqaychasqakunamanta ima pachallapas kutichiyta utaq uraqachiyta atinki.",

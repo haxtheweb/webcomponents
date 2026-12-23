@@ -2,10 +2,11 @@
   "barChart": "Dejta · Chart bil-vleġeġ",
   "lineChart": "Dejta · Chart tal-linji",
   "pieChart": "Dejta · Chart tal-pie",
-  "showDataTable": "Uri t-tabella tad-dejta",
-  "downloadData": "Niżżel id-dejta (.csv)",
-  "series": "Sensiela {n}",
   "barChartLabel": "grafiku tal-vireg",
   "lineChartLabel": "grafiku tal-linji",
-  "pieChartLabel": "grafiku taċ-ċirku"
+  "pieChartLabel": "grafiku taċ-ċirku",
+  "showDataTable": "Uri t-tabella tad-dejta",
+  "dataTable": "Tabella tad-data",
+  "downloadData": "Niżżel id-dejta (.csv)",
+  "series": "Sensiela {n}"
 }

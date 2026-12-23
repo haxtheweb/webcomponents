@@ -35,6 +35,8 @@
   "requiredHelp": "HAX behöver det här tillägget; det kan inte stängas av.",
   "locked": "Hålls på",
   "lockedHelp": "Den här driftsättningen håller tillägget påslaget.",
+  "onEverywhere": "På för alla webbplatser",
+  "onEverywhereHelp": "Detta HAXcms aktiverar det för alla webbplatser, så bara en systemadministratör kan stänga av det.",
   "blocked": "Blockerad",
   "blockedHelp": "Den här driftsättningen tillåter inte det här tillägget.",
   "missing": "Behöver {list}, som inte är installerat",

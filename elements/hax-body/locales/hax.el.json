@@ -425,6 +425,9 @@
   "layout3-1": "2: φαρδύτερη & στενότερη",
   "linkAddress": "Διεύθυνση συνδέσμου",
   "linkPlaceholder": "Επικολλήστε ή πληκτρολογήστε έναν σύνδεσμο",
+  "linkNewWindow": "Άνοιγμα σε νέο παράθυρο",
+  "linkOpensNewWindow": "Ανοίγει σε νέο παράθυρο",
+  "linkOptions": "Επιλογές συνδέσμου",
   "listsOnly": "Μόνο λίστες",
   "moreFormats": "Περισσότερες μορφές",
   "moreTools": "Περισσότερα εργαλεία",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Κανένα πρότυπο δεν ταιριάζει με αυτό το φίλτρο.",
   "includeTemplateFiles": "Συμπερίληψη των αρχείων που χρησιμοποιεί",
   "includeTemplateFilesDescription": "Αντιγράφει τις εικόνες και τα έγγραφα στα οποία παραπέμπει, ώστε να λειτουργεί και σε άλλο ιστότοπο.",
+  "templateSavedIn": "Το πρότυπο «{title}» αποθηκεύτηκε ({where})",
+  "templateSavedInWithOneFile": "Το πρότυπο «{title}» αποθηκεύτηκε με 1 αρχείο ({where})",
+  "templateSavedInWithFiles": "Το πρότυπο «{title}» αποθηκεύτηκε με {count} αρχεία ({where})",
+  "templateSavedInWithoutFiles": "Το πρότυπο «{title}» αποθηκεύτηκε ({where}), αλλά όχι τα αρχεία του: {message}",
   "uploadTooLarge": "το αρχείο είναι {size} MB και αυτός ο ιστότοπος δέχεται αρχεία έως {max} MB"
 }

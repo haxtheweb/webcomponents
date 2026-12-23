@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Pangkalahatang-ideya ng aralin",
+    "description": "Isang buod ng mga tampok sa simula ng aralin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Mga layunin",
+        "description": "Ang magagawa ng mga mag-aaral, isa bawat item."
+      },
+      {
+        "property": "needs",
+        "title": "Kakailanganin mo",
+        "description": "Mga materyal, account o paghahandang dapat nakahanda, isa bawat item."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Itago ang tantiya ng oras",
+        "description": "Itago kung gaano katagal ang aralin at kung ano ang laman nito."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Aralin",
+        "description": "Ang pahina ng ibang araling ilalarawan; blangko ay ang aralin ng pahinang ito."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "የወደፊት መነጽር",
+    "description": "Future Traveler መነጽሩ በርቶ ይንሳፈፋል፤ ወደ ሌላ ዘመን ለመጓዝ እሱን ጠቅ ያድርጉ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "ከእሱ በታች ያለ መስመር"
+      },
+      {
+        "property": "hint",
+        "title": "ዘመኑን እንዴት መቀየር እንደሚቻል"
+      },
+      {
+        "property": "era",
+        "title": "የሚጀምርበት ዘመን",
+        "options": {
+          "now": "ዛሬ",
+          "steam": "1880ዎቹ የእንፋሎት ዘመን",
+          "nouveau": "1900ዎቹ ዘመናዊ ድንቅ",
+          "deco": "1920ዎቹ የሞቁ ሃያዎቹ",
+          "wartime": "1940ዎቹ የደጀን ፖስተር",
+          "tomorrow": "1960ዎቹ የነገ ዓለም",
+          "rainbow": "1970ዎቹ ቀስተ ደመና",
+          "stripes": "1980ዎቹ የኩባንያ ዘይቤ",
+          "neon": "1980ዎቹ ሳይበርፓንክ",
+          "handheld": "በእጅ የሚያዝ፣ አራት አረንጓዴዎች",
+          "web": "1990ዎቹ የመጀመሪያ ድር",
+          "polygon": "ባለ64 ቢት ባለብዙ ጎን ቅርጾች",
+          "flash": "2000ዎቹ የድር ካርቱን",
+          "terminal": "ተርሚናል"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "የዘመናቱን ረድፍ ደብቅ"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "ለማያ ገጽ አንባቢዎች የአዝራር መለያ"
+      },
+      {
+        "property": "erasLabel",
+        "title": "ለዘመናት ረድፍ መለያ"
+      }
+    ]
+  }
+}

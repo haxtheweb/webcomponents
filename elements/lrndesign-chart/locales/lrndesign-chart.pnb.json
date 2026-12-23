@@ -2,10 +2,11 @@
   "barChart": "ڈیٹا · بار چارٹ",
   "lineChart": "ڈیٹا · لائن چارٹ",
   "pieChart": "ڈیٹا · پائی چارٹ",
-  "showDataTable": "ڈیٹا ٹیبل وکھاؤ",
-  "downloadData": "ڈیٹا ڈاؤن لوڈ کرو (.csv)",
-  "series": "سیریز {n}",
   "barChartLabel": "بار چارٹ",
   "lineChartLabel": "لائن چارٹ",
-  "pieChartLabel": "پائی چارٹ"
+  "pieChartLabel": "پائی چارٹ",
+  "showDataTable": "ڈیٹا ٹیبل وکھاؤ",
+  "dataTable": "ڈیٹا جدول",
+  "downloadData": "ڈیٹا ڈاؤن لوڈ کرو (.csv)",
+  "series": "سیریز {n}"
 }

@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Akylly ýygyndy",
+    "description": "Saýtyň manifest maglumatlaryndan düzülen ýygyndy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ene sahypa",
+        "description": "Netijeleri şu esasy sahypaly elementler bilen çäklendir."
+      },
+      {
+        "property": "tags",
+        "title": "Bellikler",
+        "description": "Bellikler boýunça süz (otur bilen bölünen)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sahypa görnüşi",
+        "description": "Sahypa görnüşi boýunça süz."
+      },
+      {
+        "property": "published",
+        "title": "Çap ediliş ýagdaýy",
+        "description": "Neşir ýagdaýy boýunça süz."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menýularda gizlin ýagdaýy",
+        "description": "Menýularda gizlin ýagdaýy boýunça süz."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Baglanyşykly elementler",
+        "description": "Baglanyşykly elementler boýunça süz."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Tertiple",
+        "options": {
+          "title": "Ady",
+          "metadata.updated": "Täzelenen sene",
+          "metadata.created": "Döredilen sene",
+          "order": "Tertip"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Çäk",
+        "description": "Netijeleriň sanyny çäklendir."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Akylly ýygyndyny aýyr",
+        "description": "Göni redaktirlemek üçin Ýygyndy sanawyna öwür; elementler çeşme sahypalardan awtomatik täzelenmez."
+      }
+    ]
+  }
+}

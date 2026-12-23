@@ -425,6 +425,9 @@
   "layout3-1": "2: daha geniş ve daha dar",
   "linkAddress": "Bağlantı adresi",
   "linkPlaceholder": "Bir bağlantı yapıştırın veya yazın",
+  "linkNewWindow": "Yeni pencerede aç",
+  "linkOpensNewWindow": "Yeni pencerede açılır",
+  "linkOptions": "Bağlantı seçenekleri",
   "listsOnly": "Yalnızca listeler",
   "moreFormats": "Daha fazla biçim",
   "moreTools": "Daha fazla araç",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Bu filtreyle eşleşen şablon yok.",
   "includeTemplateFiles": "Kullandığı dosyaları dahil et",
   "includeTemplateFilesDescription": "Bağlantı verdiği görselleri ve belgeleri kopyalar; böylece başka bir sitede de çalışır.",
+  "templateSavedIn": "\"{title}\" şablonu kaydedildi ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" şablonu 1 dosyayla kaydedildi ({where})",
+  "templateSavedInWithFiles": "\"{title}\" şablonu {count} dosyayla kaydedildi ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" şablonu kaydedildi ({where}), ancak dosyaları kaydedilmedi: {message}",
   "uploadTooLarge": "dosya {size} MB, bu site ise en fazla {max} MB dosya kabul ediyor"
 }

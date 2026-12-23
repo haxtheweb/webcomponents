@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Akıllı koleksiyon",
+    "description": "Site bildirimi verilerinden oluşturulan koleksiyon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Üst sayfa",
+        "description": "Sonuçları bu üst sayfaya sahip öğelerle sınırla."
+      },
+      {
+        "property": "tags",
+        "title": "Etiketler",
+        "description": "Etiketlere göre filtrele (virgülle ayrılmış)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sayfa türü",
+        "description": "Sayfa türüne göre filtrele."
+      },
+      {
+        "property": "published",
+        "title": "Yayın durumu",
+        "description": "Yayın durumuna göre filtrele."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menülerde gizli durumu",
+        "description": "Menülerde gizli durumuna göre filtrele."
+      },
+      {
+        "property": "relatedItems",
+        "title": "İlgili öğeler",
+        "description": "İlgili öğelere göre filtrele."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sırala",
+        "options": {
+          "title": "Başlık",
+          "metadata.updated": "Güncelleme tarihi",
+          "metadata.created": "Oluşturma tarihi",
+          "order": "Sıra"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Sınır",
+        "description": "Sonuç sayısını sınırla."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Akıllı koleksiyonu ayır",
+        "description": "Doğrudan düzenlemek için Koleksiyon listesine dönüştür; öğeler artık kaynak sayfalardan otomatik güncellenmez."
+      }
+    ]
+  }
+}

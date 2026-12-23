@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Punto saliente della lezione",
+    "description": "Un singolo punto saliente in una panoramica della lezione."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Icona",
+        "description": "Icona che rappresenta il concetto."
+      },
+      {
+        "slot": "title",
+        "title": "Titolo",
+        "description": "Concetto principale in breve."
+      },
+      {
+        "slot": "",
+        "title": "Sottotitolo",
+        "description": "Dettaglio aggiuntivo."
+      },
+      {
+        "property": "smart",
+        "title": "Dati intelligenti",
+        "description": "Usa il contesto del sistema per impostare i dettagli in modo dinamico.",
+        "options": {
+          "": "- nessuno -",
+          "audio": "Numero di audio",
+          "images": "Immagini",
+          "objectives": "Obiettivi di apprendimento",
+          "pages": "Numero di pagine",
+          "playlists": "Numero di playlist",
+          "readTime": "Tempo di lettura stimato",
+          "selfChecks": "Attività interattive",
+          "video": "Numero di video",
+          "videoLength": "Durata dei video",
+          "dataTables": "Tabelle di dati"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Colore di accento",
+        "description": "Colore di accento per l'icona."
+      },
+      {
+        "property": "disabled",
+        "title": "Disattivato",
+        "description": "Disattiva questo punto saliente."
+      }
+    ]
+  }
+}

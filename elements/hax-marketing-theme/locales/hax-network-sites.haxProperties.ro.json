@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Site-urile rețelei HAX",
+    "description": "Toate site-urile din rețeaua HAX sub formă de carduri, cu pictogramele animate și culorile barei de rețea"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Ce site-uri, în ordine (id-uri separate prin spații: web cloud try learn lab elements art psu); lasă gol pentru toate"
+      }
+    ]
+  }
+}

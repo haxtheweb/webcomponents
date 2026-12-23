@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "コマンド手順",
+    "description": "実行するコマンド、成功したときに表示されるもの、うまくいかないときの対処法。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "タイトル",
+        "description": "この手順で行うこと。ヘッダーに表示されます。"
+      },
+      {
+        "property": "command",
+        "title": "コマンド",
+        "description": "実行するコマンド。プレーンテキストで、改行は保持されます。"
+      },
+      {
+        "property": "output",
+        "title": "表示されるはずの内容",
+        "description": "コマンドが成功したときの出力。空にするとこの部分を隠します。"
+      },
+      {
+        "slot": "",
+        "title": "一致しない場合",
+        "description": "出力が異なるときに試すこと。"
+      }
+    ]
+  }
+}

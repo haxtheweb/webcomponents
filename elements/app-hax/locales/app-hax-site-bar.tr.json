@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} indirmeye hazırlanıyor",
   "optionsFor": "{title} seçenekleri",
   "copySiteTitle": "{title} kopyalansın mı?",
+  "copySiteMessage": "Aynı sayfa, dosya ve ayarlarla \"{title} (copy)\" adlı yeni bir site oluşturur. Özgün site değişmez.",
   "copySiteConfirm": "Siteyi kopyala",
   "archiveSiteTitle": "{title} arşivlensin mi?",
   "archiveSiteMessage": "{title} etkin sitelerinizden çıkar. İstediğiniz zaman Arşivlenenler'den geri yükleyebilir veya indirebilirsiniz.",

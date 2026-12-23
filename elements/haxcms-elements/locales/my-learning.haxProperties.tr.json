@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Öğrenmem",
+    "description": "Ziyaretçinin bu sayfada, bölümde veya sitede yaptıklarının panosu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Kapsam",
+        "description": "Bu sayfaya göre hangi sayfaları kapsadığı",
+        "options": {
+          "page": "Bu sayfa",
+          "parent": "Üst sayfa ve alt sayfaları",
+          "branch": "Bu dal (üst sayfa ve altındaki her şey)",
+          "children": "Bu sayfanın tüm alt sayfaları",
+          "site": "Tüm site"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Başlangıç görünümü",
+        "description": "Grafiğin etkinliği ilk olarak nasıl grupladığı",
+        "options": {
+          "concepts": "Kavramlar",
+          "tags": "Etiketler",
+          "sections": "Bölümler",
+          "activity": "Etkinlik",
+          "element": "Öğe",
+          "map": "Harita"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Amaç",
+        "description": "Radardaki hedef halkası, yüzde olarak (0 gizler)"
+      },
+      {
+        "property": "tiles",
+        "title": "Özet kutuları"
+      },
+      {
+        "property": "chart",
+        "title": "Grafik"
+      },
+      {
+        "property": "pages",
+        "title": "Sayfalar"
+      },
+      {
+        "property": "recent",
+        "title": "Son etkinlik"
+      },
+      {
+        "property": "preferences",
+        "title": "Tercihler"
+      }
+    ]
+  }
+}

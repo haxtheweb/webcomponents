@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Dhammaadka casharka",
+    "description": "Wuxuu xiraa cashar: waxa la baray, qodobbada muhiimka ah, hubin iyo meesha xigta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Qodobbada muhiimka ah",
+        "description": "Waxa la xusuusnaado, mid kasta mid."
+      },
+      {
+        "slot": "",
+        "title": "Hubin",
+        "description": "Wax laga fikiro, badanaa su'aal is-milicsi ah."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Qoraalka tallaabada xigta",
+        "description": "Haddii madhan yahay wuxuu isticmaalaa cinwaanka casharka xiga."
+      },
+      {
+        "property": "nextLink",
+        "title": "Xiriiriyaha tallaabada xigta",
+        "description": "Haddii madhan yahay wuxuu aadaa casharka xiga."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Cashar",
+        "description": "Bogga cashar kale oo la dhammaystiro; madhan waa casharka boggan."
+      }
+    ]
+  }
+}

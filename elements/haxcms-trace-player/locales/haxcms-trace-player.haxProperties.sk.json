@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Prehrávač trasovania",
+    "description": "Prehrá trasovanie jadra HAXcms: spustené hooky a doplnky, ktoré ich vykonali, každý rozsah úložiska, zámok webu a odpoveď. Porovná dve trasovania udalosť po udalosti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Súbor trasovania",
+        "description": "Export NDJSON zo zobrazenia Traces doplnku denníka alebo jedno trasovanie ako JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transakcia",
+        "description": "ID trasovania, ktoré sa zobrazí prvé; ak je prázdne, prvá transakcia v súbore"
+      },
+      {
+        "property": "compareId",
+        "title": "Porovnať s",
+        "description": "ID trasovania na porovnanie v zobrazení Porovnať"
+      },
+      {
+        "property": "view",
+        "title": "Zobrazenie",
+        "description": "Prázdne zobrazí časovú os alebo zoznam pre čitateľov, ktorí uprednostňujú menej pohybu",
+        "options": {
+          "": "Časová os (zoznam pri obmedzenom pohybe)",
+          "timeline": "Časová os",
+          "list": "Zoznam",
+          "compare": "Porovnať"
+        }
+      }
+    ]
+  }
+}

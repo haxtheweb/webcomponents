@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Okuliare budúcnosti",
+    "description": "Future Traveler sa vznáša s rozsvietenými okuliarmi; kliknutím naňho sa prenesiete do inej doby"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Riadok pod ním"
+      },
+      {
+        "property": "hint",
+        "title": "Ako zmeniť éru"
+      },
+      {
+        "property": "era",
+        "title": "Éra, v ktorej začína",
+        "options": {
+          "now": "Dnes",
+          "steam": "80. roky 19. storočia, vek pary",
+          "nouveau": "Prelom storočí, moderný zázrak",
+          "deco": "20. roky, búrlivé dvadsiate",
+          "wartime": "40. roky, plagát domáceho frontu",
+          "tomorrow": "60. roky, svet zajtrajška",
+          "rainbow": "70. roky, dúha",
+          "stripes": "80. roky, firemný štýl",
+          "neon": "80. roky, kyberpunk",
+          "handheld": "Vrecková konzola, štyri odtiene zelenej",
+          "web": "90. roky, raný web",
+          "polygon": "64-bitové polygóny",
+          "flash": "Nulté roky, webová kreslená animácia",
+          "terminal": "Terminál"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Skryť rad ér"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Popis tlačidla pre čítačky obrazovky"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Popis radu ér"
+      }
+    ]
+  }
+}

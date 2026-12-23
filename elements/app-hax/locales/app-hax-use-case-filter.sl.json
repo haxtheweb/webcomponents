@@ -152,6 +152,7 @@
   "importKindQuiz": "Kvizi",
   "importKindLink": "Povezave",
   "importKindFiles": "Datoteke",
+  "noKitsMatchSearch": "Noben Kit ne ustreza izrazu »{term}«.",
   "clearSearch": "Počisti iskanje",
   "showAllKits": "Pokaži vse komplete",
   "archivedSitesHeading": "Arhivirana spletna mesta",

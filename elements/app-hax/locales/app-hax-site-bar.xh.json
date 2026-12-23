@@ -47,6 +47,7 @@
   "downloadPreparing": "Ilungiselela {siteName} ukuba ikhutshelwe",
   "optionsFor": "Ukhetho lwe-{title}",
   "copySiteTitle": "Kopa {title}?",
+  "copySiteMessage": "Yenza isayithi entsha enamaphepha, iifayile neesetingi ezifanayo, ebizwa ngokuba \"{title} (copy)\". Eyokuqala ayitshintshi.",
   "copySiteConfirm": "Kopa isayithi",
   "archiveSiteTitle": "Gcina {title} kwi-akhayivu?",
   "archiveSiteMessage": "{title} iyaphuma kwiisayithi zakho ezisebenzayo. Ungayibuyisela okanye uyikhuphele kwi-Akhayivu nangaliphi na ixesha.",

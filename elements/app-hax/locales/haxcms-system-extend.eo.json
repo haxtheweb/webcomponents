@@ -35,6 +35,8 @@
   "requiredHelp": "HAX bezonas ĉi tiun kromprogramon; ĝi ne povas esti malŝaltita.",
   "locked": "Tenata ŝaltita",
   "lockedHelp": "Ĉi tiu instalaĵo tenas ĉi tiun kromprogramon ŝaltita.",
+  "onEverywhere": "Ŝaltita por ĉiu retejo",
+  "onEverywhereHelp": "Ĉi tiu HAXcms ŝaltas ĝin por ĉiu retejo, do nur sistemadministranto povas malŝalti ĝin.",
   "blocked": "Blokita",
   "blockedHelp": "Ĉi tiu instalaĵo ne permesas ĉi tiun kromprogramon.",
   "missing": "Bezonas {list}, kiu ne estas instalita",

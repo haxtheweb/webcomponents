@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Nā kahua pūnaewele HAX",
+    "description": "Nā kahua a pau o ka pūnaewele HAX ma ke ʻano he kāleka, me nā kiʻiona ʻoni a me nā waihoʻoluʻu o ka pahu pūnaewele"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "ʻO nā kahua hea, ma ke kaʻina (nā id i hoʻokaʻawale ʻia e nā kaʻawale: web cloud try learn lab elements art psu); waiho hakahaka no nā mea a pau"
+      }
+    ]
+  }
+}

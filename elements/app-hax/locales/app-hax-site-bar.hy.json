@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName}-ը պատրաստվում է ներբեռնման",
   "optionsFor": "{title}-ի ընտրանքներ",
   "copySiteTitle": "Պատճենե՞լ {title}-ը",
+  "copySiteMessage": "Ստեղծում է նոր կայք նույն էջերով, ֆայլերով և կարգավորումներով՝ «{title} (copy)» անունով։ Բնօրինակը չի փոխվում։",
   "copySiteConfirm": "Պատճենել կայքը",
   "archiveSiteTitle": "Արխիվացնե՞լ {title}-ը",
   "archiveSiteMessage": "{title}-ը դուրս է գալիս ձեր ակտիվ կայքերից։ Ցանկացած պահի կարող եք այն վերականգնել կամ ներբեռնել Արխիվացվածից։",

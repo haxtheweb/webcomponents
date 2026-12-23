@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Whakamutunga akoranga",
+    "description": "Ka kati i te akoranga: ngā mea i akona, ngā tohu matua, he arowhai, me te wāhi e haere ai ā muri."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Ngā kōrero matua",
+        "description": "Ngā mea hei maumahara, kia kotahi i ia tūemi."
+      },
+      {
+        "slot": "",
+        "title": "Arowhai",
+        "description": "He mea hei whakaaro, ko te tikanga he pātai huritao whaiaro."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Kuputuhi hipanga e whai ake nei",
+        "description": "Ki te piako, ka whakamahia te taitara o te akoranga e whai ake nei."
+      },
+      {
+        "property": "nextLink",
+        "title": "Hono hipanga e whai ake nei",
+        "description": "Ki te piako, ka haere ki te akoranga e whai ake nei."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Akoranga",
+        "description": "Te whārangi o tētahi atu akoranga hei whakaoti; ko te piako te akoranga o tēnei whārangi."
+      }
+    ]
+  }
+}

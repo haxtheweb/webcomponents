@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citiraj ovu stranicu",
+    "description": "Citat za kopiranje u stilu APA, MLA, Chicago ili BibTeX za ovu stranicu ili cijeli sajt, napravljen iz podataka o sajtu"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Šta citirati",
+        "description": "Citiraj trenutnu stranicu ili cijeli sajt",
+        "options": {
+          "page": "Ova stranica",
+          "site": "Cijeli sajt"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Podrazumijevani stil",
+        "description": "Stil koji se prvi prikazuje; posjetioci ga mogu promijeniti",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

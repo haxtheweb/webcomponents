@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "El meu aprenentatge",
+    "description": "Tauler amb el que el visitant ha fet en aquesta pàgina, secció o lloc."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Abast",
+        "description": "Quines pàgines inclou, respecte d'aquesta pàgina",
+        "options": {
+          "page": "Aquesta pàgina",
+          "parent": "Pàgina superior i les seves subpàgines",
+          "branch": "Aquesta branca (la pàgina superior i tot el que conté)",
+          "children": "Totes les subpàgines d'aquesta pàgina",
+          "site": "Tot el lloc"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Vista inicial",
+        "description": "Com agrupa primer l'activitat el gràfic",
+        "options": {
+          "concepts": "Conceptes",
+          "tags": "Etiquetes",
+          "sections": "Seccions",
+          "activity": "Activitat",
+          "element": "Element",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Objectiu",
+        "description": "Anell d'objectiu al radar, en percentatge (0 l'amaga)"
+      },
+      {
+        "property": "tiles",
+        "title": "Requadres de resum"
+      },
+      {
+        "property": "chart",
+        "title": "Gràfic"
+      },
+      {
+        "property": "pages",
+        "title": "Pàgines"
+      },
+      {
+        "property": "recent",
+        "title": "Activitat recent"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferències"
+      }
+    ]
+  }
+}

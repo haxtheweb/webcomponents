@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "ຈຸດເດັ່ນຂອງບົດຮຽນ",
+    "description": "ຈຸດເດັ່ນໜຶ່ງໃນພາບລວມບົດຮຽນ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "ໄອຄອນ",
+        "description": "ໄອຄອນທີ່ເປັນຕົວແທນຂອງແນວຄິດ."
+      },
+      {
+        "slot": "title",
+        "title": "ຫົວຂໍ້",
+        "description": "ແນວຄິດຫຼັກໂດຍຫຍໍ້."
+      },
+      {
+        "slot": "",
+        "title": "ຫົວຂໍ້ຍ່ອຍ",
+        "description": "ລາຍລະອຽດເພີ່ມເຕີມ."
+      },
+      {
+        "property": "smart",
+        "title": "ຂໍ້ມູນອັດສະລິຍະ",
+        "description": "ໃຊ້ບໍລິບົດຂອງລະບົບເພື່ອຕື່ມລາຍລະອຽດແບບໄດນາມິກ.",
+        "options": {
+          "": "- ບໍ່ມີ -",
+          "audio": "ຈຳນວນສຽງ",
+          "images": "ຮູບ",
+          "objectives": "ຈຸດປະສົງການຮຽນຮູ້",
+          "pages": "ຈຳນວນໜ້າ",
+          "playlists": "ຈຳນວນລາຍການຫຼິ້ນ",
+          "readTime": "ເວລາອ່ານໂດຍປະມານ",
+          "selfChecks": "ກິດຈະກຳແບບໂຕ້ຕອບ",
+          "video": "ຈຳນວນວິດີໂອ",
+          "videoLength": "ຄວາມຍາວວິດີໂອ",
+          "dataTables": "ຕາຕະລາງຂໍ້ມູນ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "ສີເນັ້ນ",
+        "description": "ສີເນັ້ນສຳລັບໄອຄອນ."
+      },
+      {
+        "property": "disabled",
+        "title": "ປິດໃຊ້ງານ",
+        "description": "ປິດໃຊ້ຈຸດເດັ່ນນີ້."
+      }
+    ]
+  }
+}

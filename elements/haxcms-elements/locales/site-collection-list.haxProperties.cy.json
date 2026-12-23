@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Casgliad clyfar",
+    "description": "Casgliad wedi'i adeiladu o ddata maniffest y safle."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Rhiant",
+        "description": "Cyfyngu canlyniadau i eitemau gyda'r dudalen riant hon."
+      },
+      {
+        "property": "tags",
+        "title": "Tagiau",
+        "description": "Hidlo yn ôl tagiau (wedi'u gwahanu â choma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Math o dudalen",
+        "description": "Hidlo yn ôl math o dudalen."
+      },
+      {
+        "property": "published",
+        "title": "Statws cyhoeddi",
+        "description": "Hidlo yn ôl statws cyhoeddi."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Statws cudd mewn dewislenni",
+        "description": "Hidlo yn ôl statws cudd mewn dewislenni."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Eitemau cysylltiedig",
+        "description": "Hidlo yn ôl eitemau cysylltiedig."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Trefnu yn ôl",
+        "options": {
+          "title": "Teitl",
+          "metadata.updated": "Dyddiad diweddaru",
+          "metadata.created": "Dyddiad creu",
+          "order": "Trefn"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Terfyn",
+        "description": "Cyfyngu ar nifer y canlyniadau."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Datgysylltu'r casgliad clyfar",
+        "description": "Trosi'n rhestr gasgliad i'w golygu'n uniongyrchol; ni fydd eitemau'n diweddaru'n awtomatig o'r tudalennau ffynhonnell mwyach."
+      }
+    ]
+  }
+}

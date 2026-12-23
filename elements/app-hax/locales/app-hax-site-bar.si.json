@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} බාගැනීමට සූදානම් කරමින්",
   "optionsFor": "{title} සඳහා විකල්ප",
   "copySiteTitle": "{title} පිටපත් කරන්නද?",
+  "copySiteMessage": "එම පිටු, ගොනු සහ සැකසුම් සහිතව \"{title} (copy)\" නමින් නව අඩවියක් සාදයි. මුල් අඩවිය වෙනස් නොවේ.",
   "copySiteConfirm": "අඩවිය පිටපත් කරන්න",
   "archiveSiteTitle": "{title} සංරක්ෂණය කරන්නද?",
   "archiveSiteMessage": "{title} ඔබේ සක්‍රිය අඩවිවලින් ඉවත් වේ. ඔබට ඕනෑම වේලාවක සංරක්ෂිත වෙතින් එය ප්‍රතිසාධනය කිරීමට හෝ බාගැනීමට හැක.",

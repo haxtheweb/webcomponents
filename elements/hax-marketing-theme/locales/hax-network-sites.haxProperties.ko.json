@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX 네트워크 사이트",
+    "description": "HAX 네트워크의 모든 사이트를 네트워크 바의 움직이는 아이콘과 색상을 사용한 카드로 표시합니다"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "표시할 사이트와 순서(공백으로 구분한 ID: web cloud try learn lab elements art psu). 비워 두면 모두 표시합니다"
+      }
+    ]
+  }
+}

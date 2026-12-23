@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "የ HAX አውታረ መረብ ድረ-ገጾች",
+    "description": "በHAX አውታረ መረብ ያለ እያንዳንዱ ድረ-ገጽ እንደ ካርድ፣ ከአውታረ መረብ አሞሌው ተንቀሳቃሽ አዶዎች እና ቀለሞች ጋር"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "የትኞቹ ድረ-ገጾች፣ በቅደም ተከተል (በክፍተት የተለዩ መለያዎች፦ web cloud try learn lab elements art psu)፤ ለሁሉም ባዶ ይተዉ"
+      }
+    ]
+  }
+}

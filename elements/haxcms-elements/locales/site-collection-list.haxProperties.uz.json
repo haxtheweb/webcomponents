@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Aqlli toʻplam",
+    "description": "Sayt manifesti maʼlumotlaridan tuzilgan toʻplam."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ota sahifa",
+        "description": "Natijalarni shu ota sahifaga ega elementlar bilan cheklash."
+      },
+      {
+        "property": "tags",
+        "title": "Teglar",
+        "description": "Teglar boʻyicha filtrlash (vergul bilan ajratilgan)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sahifa turi",
+        "description": "Sahifa turi boʻyicha filtrlash."
+      },
+      {
+        "property": "published",
+        "title": "Nashr holati",
+        "description": "Nashr holati boʻyicha filtrlash."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menyularda yashirilgan holati",
+        "description": "Menyularda yashirilgan holati boʻyicha filtrlash."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Bogʻliq elementlar",
+        "description": "Bogʻliq elementlar boʻyicha filtrlash."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Saralash",
+        "options": {
+          "title": "Sarlavha",
+          "metadata.updated": "Yangilangan sana",
+          "metadata.created": "Yaratilgan sana",
+          "order": "Tartib"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Cheklov",
+        "description": "Natijalar sonini cheklash."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Aqlli toʻplamni ajratish",
+        "description": "Bevosita tahrirlash uchun Toʻplam roʻyxatiga aylantirish; elementlar manba sahifalardan avtomatik yangilanmaydi."
+      }
+    ]
+  }
+}

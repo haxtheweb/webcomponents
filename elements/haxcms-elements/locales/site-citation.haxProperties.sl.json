@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citiraj to stran",
+    "description": "Navedek APA, MLA, Chicago ali BibTeX za kopiranje za to stran ali celotno spletišče, sestavljen iz podatkov o spletišču"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Kaj citirati",
+        "description": "Citiraj trenutno stran ali celotno spletišče",
+        "options": {
+          "page": "Ta stran",
+          "site": "Celotno spletišče"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Privzeti slog",
+        "description": "Slog, prikazan najprej; obiskovalci ga lahko zamenjajo",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

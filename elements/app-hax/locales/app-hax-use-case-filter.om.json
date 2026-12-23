@@ -152,6 +152,7 @@
   "importKindQuiz": "Gaaffiiwwan qormaataa",
   "importKindLink": "Liinkiiwwan",
   "importKindFiles": "Faayiloota",
+  "noKitsMatchSearch": "Kit \"{term}\" waliin walsimu hin jiru.",
   "clearSearch": "Barbaacha qulqulleessi",
   "showAllKits": "Kit hunda agarsiisi",
   "archivedSitesHeading": "Marsariitiiwwan kuufaman",

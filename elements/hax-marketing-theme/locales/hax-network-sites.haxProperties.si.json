@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX ජාල අඩවි",
+    "description": "HAX ජාලයේ සෑම අඩවියක්ම කාඩ්පතක් ලෙස, ජාල තීරුවේම සජීවී නිරූපක සහ වර්ණ සමඟ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "කුමන අඩවි ද, පිළිවෙලින් (හිස්තැන් වලින් වෙන් කළ id: web cloud try learn lab elements art psu); සියල්ල සඳහා හිස්ව තබන්න"
+      }
+    ]
+  }
+}

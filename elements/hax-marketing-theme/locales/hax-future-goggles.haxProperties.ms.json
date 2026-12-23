@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gogal masa depan",
+    "description": "Future Traveler terapung dengan gogal bercahaya; klik dia untuk mengembara ke zaman lain"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Baris di bawahnya"
+      },
+      {
+        "property": "hint",
+        "title": "Cara menukar era"
+      },
+      {
+        "property": "era",
+        "title": "Era dia bermula",
+        "options": {
+          "now": "Hari ini",
+          "steam": "1880-an, zaman wap",
+          "nouveau": "1900-an, keajaiban moden",
+          "deco": "1920-an yang meriah",
+          "wartime": "1940-an, poster barisan belakang",
+          "tomorrow": "1960-an, dunia esok",
+          "rainbow": "1970-an, pelangi",
+          "stripes": "1980-an, korporat",
+          "neon": "1980-an, cyberpunk",
+          "handheld": "Peranti tangan, empat hijau",
+          "web": "1990-an, web awal",
+          "polygon": "Poligon 64-bit",
+          "flash": "2000-an, kartun web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Sembunyikan barisan era"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Label butang untuk pembaca skrin"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Label untuk barisan era"
+      }
+    ]
+  }
+}

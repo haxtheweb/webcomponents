@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Saịtị netwọk HAX",
+    "description": "Saịtị ọ bụla dị na netwọk HAX dịka kaadị, na akara na-emegharị emegharị na agba nke ogwe netwọk"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Saịtị ndị, n'usoro (id ndị oghere kewara: web cloud try learn lab elements art psu); hapụ efu maka ha niile"
+      }
+    ]
+  }
+}

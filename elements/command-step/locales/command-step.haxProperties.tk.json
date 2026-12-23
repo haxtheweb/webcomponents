@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Buýruk ädimi",
+    "description": "Işledilmeli buýruk, ol işlände näme görmelidigiňiz we işlemese näme etmelidigiňiz."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Ady",
+        "description": "Bu ädimiň näme edýändigi; sözbaşysynda görkezilýär."
+      },
+      {
+        "property": "command",
+        "title": "Buýruk",
+        "description": "Işledilmeli buýruk. Ýönekeý tekst; setir bölünişleri saklanýar."
+      },
+      {
+        "property": "output",
+        "title": "Görmeli zadyňyz",
+        "description": "Buýruk işlände näme çykarýar. Bu bölegi gizlemek üçin boş goýuň."
+      },
+      {
+        "slot": "",
+        "title": "Gabat gelmese",
+        "description": "Netije başgaça bolanda näme synap görmeli."
+      }
+    ]
+  }
+}

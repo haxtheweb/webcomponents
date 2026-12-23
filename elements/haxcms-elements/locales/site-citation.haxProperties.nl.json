@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citeer deze pagina",
+    "description": "Kopieerbare APA-, MLA-, Chicago- of BibTeX-bronvermelding voor deze pagina of de hele site, opgebouwd uit site-informatie"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Wat te citeren",
+        "description": "Citeer de huidige pagina of de hele site",
+        "options": {
+          "page": "Deze pagina",
+          "site": "Hele site"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Standaardstijl",
+        "description": "Stijl die eerst wordt getoond; bezoekers kunnen van stijl wisselen",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

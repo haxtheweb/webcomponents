@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "A miña aprendizaxe",
+    "description": "Panel co que o visitante fixo nesta páxina, sección ou sitio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ámbito",
+        "description": "Que páxinas abrangue, con respecto a esta páxina",
+        "options": {
+          "page": "Esta páxina",
+          "parent": "Páxina superior e as súas subpáxinas",
+          "branch": "Esta rama (a páxina superior e todo o que contén)",
+          "children": "Todas as subpáxinas desta páxina",
+          "site": "Sitio completo"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Vista inicial",
+        "description": "Como agrupa primeiro a actividade o gráfico",
+        "options": {
+          "concepts": "Conceptos",
+          "tags": "Etiquetas",
+          "sections": "Seccións",
+          "activity": "Actividade",
+          "element": "Elemento",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Obxectivo",
+        "description": "Anel de obxectivo no radar, en porcentaxe (0 ocúltao)"
+      },
+      {
+        "property": "tiles",
+        "title": "Cadros de resumo"
+      },
+      {
+        "property": "chart",
+        "title": "Gráfico"
+      },
+      {
+        "property": "pages",
+        "title": "Páxinas"
+      },
+      {
+        "property": "recent",
+        "title": "Actividade recente"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferencias"
+      }
+    ]
+  }
+}

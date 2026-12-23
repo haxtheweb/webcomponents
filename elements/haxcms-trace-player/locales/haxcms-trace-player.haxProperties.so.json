@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Ciyaariyaha raadraaca",
+    "description": "Wuxuu dib u ciyaaraa raadraac matoorka HAXcms: jillaabyada shaqeeyay iyo kaabayaasha socodsiiyay, baaxad kasta oo kaydinta, qufulka shabakadda iyo jawaabta. Wuxuu isbarbar dhigaa laba raadraac dhacdo ilaa dhacdo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Faylka raadraaca",
+        "description": "Dhoofin NDJSON ah oo ka timid muuqaalka Traces ee kaabaha diiwaanka, ama hal raadraac oo JSON ah"
+      },
+      {
+        "property": "traceId",
+        "title": "Macaamil",
+        "description": "Aqoonsiga raadraaca marka hore la muujinayo; macaamilka koowaad ee faylka haddii madhan yahay"
+      },
+      {
+        "property": "compareId",
+        "title": "Isbarbar dhig",
+        "description": "Aqoonsiga raadraaca lagu barbar dhigo muuqaalka Isbarbardhig"
+      },
+      {
+        "property": "view",
+        "title": "Muuqaal",
+        "description": "Madhan wuxuu muujiyaa jadwalka waqtiga, ama liiska akhristayaasha doorbida dhaqdhaqaaq yar",
+        "options": {
+          "": "Jadwalka waqtiga (liis marka dhaqdhaqaaqa la yareeyo)",
+          "timeline": "Jadwalka waqtiga",
+          "list": "Liis",
+          "compare": "Isbarbardhig"
+        }
+      }
+    ]
+  }
+}

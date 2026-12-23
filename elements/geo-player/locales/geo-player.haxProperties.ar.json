@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "ملف خريطة",
+    "description": "يعرض ملف بيانات خريطة (KMZ أو KML من Google Earth): كل الأماكن فيه كقائمة مع رابط للتنزيل. الخريطة التفاعلية قادمة قريبًا."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "ملف خريطة",
+        "description": "ارفع ملف .kmz أو .kml أو ضع رابطًا إليه."
+      },
+      {
+        "property": "label",
+        "title": "اسم الخريطة",
+        "description": "يظهر عنوانًا للخريطة وتقرؤه قارئات الشاشة."
+      },
+      {
+        "slot": "",
+        "title": "الوصف",
+        "description": "ما تعرضه الخريطة."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "تنسيق الملف",
+        "description": "اتركه على تلقائي ليُقرأ من اسم الملف.",
+        "options": {
+          "": "تلقائي",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

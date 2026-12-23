@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "પાઠની ઝાંખી",
+    "description": "પાઠની શરૂઆતમાં મુખ્ય વાતોનો સારાંશ બ્લોક."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "ઉદ્દેશો",
+        "description": "શીખનારા શું કરી શકશે, દરેક આઇટમમાં એક."
+      },
+      {
+        "property": "needs",
+        "title": "તમારે જરૂર પડશે",
+        "description": "તૈયાર રાખવાની સામગ્રી, ખાતાં કે ગોઠવણ, દરેક આઇટમમાં એક."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "સમયનો અંદાજ છુપાવો",
+        "description": "પાઠ કેટલો સમય લે છે અને તેમાં શું છે તે છુપાવો."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "પાઠ",
+        "description": "વર્ણવવાના બીજા પાઠનું પૃષ્ઠ; ખાલી એટલે આ પૃષ્ઠનો પાઠ."
+      }
+    ]
+  }
+}

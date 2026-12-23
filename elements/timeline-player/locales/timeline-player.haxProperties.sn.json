@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Chiridzo chemutsetse wenguva",
+    "description": "Zviitiko munguva, nenzira nhatu: mabhanhire anokweviwa ane pfupiso, siraidhi imwe pachiitiko, kana rondedzero yakajeka. Zviitiko irondedzero yaunonyora, chimwe nechimwe chine zuva nemusoro."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Musoro",
+        "description": "Zvinoratidzwa mumusoro wemutsetse wenguva."
+      },
+      {
+        "property": "view",
+        "title": "Maonero",
+        "description": "Kuti mutsetse wenguva unovhurika sei: mabhanhire aunokweva, siraidhi imwe pachiitiko, kana rondedzero yakajeka.",
+        "options": {
+          "bands": "Mabhendi",
+          "slides": "Masiraidhi",
+          "list": "Rondedzero"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Zviitiko",
+        "description": "Rondedzero ine chinhu chimwe pachiitiko. Tanga chinhu chimwe nechimwe nezuva muchikamu che time, zvadaro musoro, zvadaro chero mavara kana mufananidzo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Vanza musoro",
+        "description": "Siya furemu nemusoro, kune mutsetse wenguva uri mukati mechimwe chidimbu."
+      }
+    ]
+  }
+}

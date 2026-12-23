@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mäi Léieren",
+    "description": "Iwwersiicht vun deem, wat de Besicher op dëser Säit, an dësem Abschnitt oder op dëser Websäit gemaach huet."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ëmfang",
+        "description": "Wéi eng Säiten et ofdeckt, am Verglach zu dëser Säit",
+        "options": {
+          "page": "Dës Säit",
+          "parent": "Iwwergeuerdnet Säit an hir Ënnersäiten",
+          "branch": "Dësen Aascht (iwwergeuerdnet Säit an alles dorënner)",
+          "children": "All Ënnersäite vun dëser Säit",
+          "site": "Ganz Websäit"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Startusiicht",
+        "description": "Wéi den Diagramm d'Aktivitéit als Éischt gruppéiert",
+        "options": {
+          "concepts": "Konzepter",
+          "tags": "Inhalts-Tags",
+          "sections": "Sektiounen",
+          "activity": "Aktivitéit",
+          "element": "Element",
+          "map": "Kaart"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Zil",
+        "description": "Zilring um Radar, a Prozent (0 verstoppt en)"
+      },
+      {
+        "property": "tiles",
+        "title": "Resumé-Kachelen"
+      },
+      {
+        "property": "chart",
+        "title": "Diagramm"
+      },
+      {
+        "property": "pages",
+        "title": "Säiten"
+      },
+      {
+        "property": "recent",
+        "title": "Rezent Aktivitéit"
+      },
+      {
+        "property": "preferences",
+        "title": "Virléiften"
+      }
+    ]
+  }
+}

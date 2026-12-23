@@ -21,6 +21,8 @@
   "viewsDescription": "ຄຳຖາມທີ່ບັນທຶກໄວ້ ສະແດງເປັນບລັອກ",
   "features": "ຄຸນສົມບັດ",
   "featuresDescription": "ເປີດ ຫຼື ປິດຄວາມສາມາດ",
+  "plugins": "ປລັກອິນ",
+  "pluginsDescription": "ເປີດ ຫຼື ປິດປລັກອິນສຳລັບເວັບໄຊນີ້",
   "editor": "ຕົວແກ້ໄຂ",
   "editorDescription": "ລະດັບປະສົບການ ແລະ ແຖບເຄື່ອງມື",
   "blocks": "ບລັອກ",

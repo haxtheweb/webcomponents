@@ -2,10 +2,11 @@
   "barChart": "ڊيٽا · بار چارٽ",
   "lineChart": "ڊيٽا · لائن چارٽ",
   "pieChart": "ڊيٽا · پائي چارٽ",
-  "showDataTable": "ڊيٽا جدول ڏيکاريو",
-  "downloadData": "ڊيٽا ڊائونلوڊ ڪريو (.csv)",
-  "series": "سلسلو {n}",
   "barChartLabel": "بار چارٽ",
   "lineChartLabel": "لائين چارٽ",
-  "pieChartLabel": "پائي چارٽ"
+  "pieChartLabel": "پائي چارٽ",
+  "showDataTable": "ڊيٽا جدول ڏيکاريو",
+  "dataTable": "ڊيٽا جدول",
+  "downloadData": "ڊيٽا ڊائونلوڊ ڪريو (.csv)",
+  "series": "سلسلو {n}"
 }

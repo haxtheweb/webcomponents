@@ -21,6 +21,8 @@
   "viewsDescription": "Mga naka-save na query na ipinapakita bilang mga bloke",
   "features": "Mga Feature",
   "featuresDescription": "I-on o i-off ang mga kakayahan",
+  "plugins": "Mga plugin",
+  "pluginsDescription": "I-on o i-off ang mga plugin para sa site na ito",
   "editor": "Editor",
   "editorDescription": "Antas ng karanasan at toolbar",
   "blocks": "Mga bloke",

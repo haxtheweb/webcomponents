@@ -2,10 +2,11 @@
   "barChart": "Adatok · Oszlopdiagram",
   "lineChart": "Adatok · Vonaldiagram",
   "pieChart": "Adatok · Kördiagram",
-  "showDataTable": "Adattáblázat megjelenítése",
-  "downloadData": "Adatok letöltése (.csv)",
-  "series": "{n}. adatsor",
   "barChartLabel": "oszlopdiagram",
   "lineChartLabel": "vonaldiagram",
-  "pieChartLabel": "kördiagram"
+  "pieChartLabel": "kördiagram",
+  "showDataTable": "Adattáblázat megjelenítése",
+  "dataTable": "Adattáblázat",
+  "downloadData": "Adatok letöltése (.csv)",
+  "series": "{n}. adatsor"
 }

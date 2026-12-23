@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Kichezaji cha rekodi ya matukio",
+    "description": "Matukio kwa wakati, kwa njia tatu: bendi za kuburuta zenye muhtasari, slaidi moja kwa kila tukio, au orodha ya kawaida. Matukio ni orodha unayoandika, kila moja likiwa na tarehe na kichwa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Kichwa",
+        "description": "Huonyeshwa kwenye kichwa cha rekodi ya matukio."
+      },
+      {
+        "property": "view",
+        "title": "Mwonekano",
+        "description": "Jinsi rekodi ya matukio inavyofunguka: bendi unazoburuta, slaidi moja kwa kila tukio, au orodha ya kawaida.",
+        "options": {
+          "bands": "Mikanda",
+          "slides": "Slaidi",
+          "list": "Orodha"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Matukio",
+        "description": "Orodha yenye kipengee kimoja kwa kila tukio. Anza kila kipengee na tarehe katika kipengele cha time, kisha kichwa, kisha maandishi au picha yoyote."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ficha kichwa",
+        "description": "Huacha fremu na kichwa, kwa rekodi ya matukio iliyo ndani ya sehemu nyingine."
+      }
+    ]
+  }
+}

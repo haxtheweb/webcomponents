@@ -2,10 +2,11 @@
   "barChart": "Daten · Balkendiagramm",
   "lineChart": "Daten · Liniendiagramm",
   "pieChart": "Daten · Kreisdiagramm",
-  "showDataTable": "Datentabelle anzeigen",
-  "downloadData": "Daten herunterladen (.csv)",
-  "series": "Reihe {n}",
   "barChartLabel": "Balkendiagramm",
   "lineChartLabel": "Liniendiagramm",
-  "pieChartLabel": "Kreisdiagramm"
+  "pieChartLabel": "Kreisdiagramm",
+  "showDataTable": "Datentabelle anzeigen",
+  "dataTable": "Datentabelle",
+  "downloadData": "Daten herunterladen (.csv)",
+  "series": "Reihe {n}"
 }

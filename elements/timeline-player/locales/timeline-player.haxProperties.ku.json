@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Lêdera xeta demê",
+    "description": "Bûyer di demê de, bi sê awayan: bandên ku têne kişandin bi nihêrîneke giştî, ji bo her bûyerê slaydek, an lîsteyeke sade. Bûyer lîsteyek in ku tu dinivîsî, her yek bi dîrok û sernav."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Sernav",
+        "description": "Di sernavê xeta demê de tê nîşandan."
+      },
+      {
+        "property": "view",
+        "title": "Dîmen",
+        "description": "Xeta demê çawa vedibe: bandên ku tu dikişînî, ji bo her bûyerê slaydek, an lîsteya sade.",
+        "options": {
+          "bands": "Bend",
+          "slides": "Slayd",
+          "list": "Lîste"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Bûyer",
+        "description": "Lîsteyek bi hêmanek ji bo her bûyerê. Her hêmanê bi dîrokekê di hêmana time de dest pê bike, paşê sernav, paşê her nivîs an wêne."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Sernav veşêre",
+        "description": "Çarçove û sernav nahêle, ji bo xeta demê ya di nav blokeke din de."
+      }
+    ]
+  }
+}

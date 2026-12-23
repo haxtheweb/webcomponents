@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Krok s príkazom",
+    "description": "Príkaz na spustenie, čo by ste mali vidieť, keď funguje, a čo robiť, keď nie."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Názov",
+        "description": "Čo tento krok robí; zobrazí sa v hlavičke."
+      },
+      {
+        "property": "command",
+        "title": "Príkaz",
+        "description": "Príkaz na spustenie. Obyčajný text; zalomenia riadkov sa zachovajú."
+      },
+      {
+        "property": "output",
+        "title": "Mali by ste vidieť",
+        "description": "Čo príkaz vypíše, keď funguje. Nechajte prázdne, ak chcete túto časť skryť."
+      },
+      {
+        "slot": "",
+        "title": "Ak to nezodpovedá",
+        "description": "Čo skúsiť, keď je výstup iný."
+      }
+    ]
+  }
+}

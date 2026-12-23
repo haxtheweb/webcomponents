@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Panutup wulangan",
+    "description": "Nutup wulangan: apa sing wis dirembug, bab wigati, pamriksan lan menyang endi sabanjure."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Pokok-pokok penting",
+        "description": "Apa sing kudu dieling-eling, siji saben butir."
+      },
+      {
+        "slot": "",
+        "title": "Pamriksan",
+        "description": "Bab kanggo dipikir, biasane pitakon refleksi dhiri."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Teks langkah sabanjure",
+        "description": "Yen kosong, nganggo judhul wulangan sabanjure."
+      },
+      {
+        "property": "nextLink",
+        "title": "Tautan langkah sabanjure",
+        "description": "Yen kosong, menyang wulangan sabanjure."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Piwulang",
+        "description": "Kaca wulangan liya sing arep ditutup; kosong tegese wulangan kaca iki."
+      }
+    ]
+  }
+}

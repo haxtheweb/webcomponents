@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gafas del futuro",
+    "description": "El Future Traveler flota con sus gafas encendidas; haz clic en él para viajar a otra época"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Línea debajo de él"
+      },
+      {
+        "property": "hint",
+        "title": "Cómo cambiar de época"
+      },
+      {
+        "property": "era",
+        "title": "Época en la que empieza",
+        "options": {
+          "now": "Hoy",
+          "steam": "Década de 1880, era del vapor",
+          "nouveau": "Década de 1900, maravilla moderna",
+          "deco": "Década de 1920, felices años veinte",
+          "wartime": "Década de 1940, cartel del frente interno",
+          "tomorrow": "Década de 1960, mundo del mañana",
+          "rainbow": "Década de 1970, arcoíris",
+          "stripes": "Década de 1980, corporativo",
+          "neon": "Década de 1980, ciberpunk",
+          "handheld": "Consola portátil, cuatro verdes",
+          "web": "Década de 1990, primeros años de la web",
+          "polygon": "Polígonos de 64 bits",
+          "flash": "Década de 2000, dibujos animados web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ocultar la fila de épocas"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etiqueta del botón para lectores de pantalla"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etiqueta de la fila de épocas"
+      }
+    ]
+  }
+}

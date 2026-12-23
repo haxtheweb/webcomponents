@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Taku ako",
+    "description": "He papatohu o ngā mahi a te manuhiri i tēnei whārangi, wāhanga, pae rānei."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Korahi",
+        "description": "Ko ēhea whārangi e kapi ana, e pā ana ki tēnei whārangi",
+        "options": {
+          "page": "Tēnei whārangi",
+          "parent": "Whārangi matua me ōna tamariki",
+          "branch": "Tēnei peka (te matua me ngā mea katoa i raro)",
+          "children": "Ngā tamariki katoa i raro i tēnei whārangi",
+          "site": "Te pae katoa"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Tirohanga tīmata",
+        "description": "Me pēhea te tūtohi e whakarōpū tuatahi ai i ngā ngohe",
+        "options": {
+          "concepts": "Ngā huatau",
+          "tags": "Ngā Tūtohu",
+          "sections": "Ngā wāhanga",
+          "activity": "Mahi",
+          "element": "Huānga",
+          "map": "Mahere"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Whāinga",
+        "description": "Mōwhiti whāinga i te hihiri, ā-ōrau (ka hunaia e te 0)"
+      },
+      {
+        "property": "tiles",
+        "title": "Tāera whakarāpopoto"
+      },
+      {
+        "property": "chart",
+        "title": "Kauwhata"
+      },
+      {
+        "property": "pages",
+        "title": "Ngā whārangi"
+      },
+      {
+        "property": "recent",
+        "title": "Mahi tata nei"
+      },
+      {
+        "property": "preferences",
+        "title": "Manakohanga"
+      }
+    ]
+  }
+}

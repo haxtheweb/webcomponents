@@ -35,6 +35,8 @@
   "requiredHelp": "HAX are nevoie de acest plugin; nu poate fi dezactivat.",
   "locked": "Menținut activ",
   "lockedHelp": "Această implementare menține acest plugin activ.",
+  "onEverywhere": "Activat pentru toate site-urile",
+  "onEverywhereHelp": "Acest HAXcms îl activează pentru toate site-urile, așa că doar un administrator de sistem îl poate dezactiva.",
   "blocked": "Blocat",
   "blockedHelp": "Această implementare nu permite acest plugin.",
   "missing": "Necesită {list}, care nu este instalat",

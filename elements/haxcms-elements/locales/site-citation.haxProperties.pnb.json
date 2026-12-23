@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ایس صفحے دا حوالہ دیو",
+    "description": "ایس صفحے یا پوری سائٹ لئی APA، MLA، Chicago یا BibTeX حوالہ جیہڑا نقل ہو سکے، سائٹ دی جانکاری توں بنیا"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "کیہدا حوالہ دینا اے",
+        "description": "موجودہ صفحے یا پوری سائٹ دا حوالہ دیو",
+        "options": {
+          "page": "ایہہ صفحہ",
+          "site": "پوری سائٹ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "طے شدہ انداز",
+        "description": "پہلاں وکھایا جان والا انداز؛ وزیٹر انداز بدل سکدے نیں",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

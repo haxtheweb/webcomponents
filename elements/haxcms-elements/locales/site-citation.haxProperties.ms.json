@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Petik halaman ini",
+    "description": "Petikan APA, MLA, Chicago atau BibTeX yang boleh disalin untuk halaman ini atau seluruh laman, dibina daripada maklumat laman"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Apa yang dipetik",
+        "description": "Petik halaman semasa atau seluruh laman",
+        "options": {
+          "page": "Halaman ini",
+          "site": "Seluruh laman"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Gaya lalai",
+        "description": "Gaya yang dipaparkan dahulu; pelawat boleh menukar gaya",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

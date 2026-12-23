@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Pembelajaran saya",
+    "description": "Dasbor tentang apa yang telah dilakukan pengunjung di halaman, bagian, atau situs ini."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Cakupan",
+        "description": "Halaman mana yang dicakup, relatif terhadap halaman ini",
+        "options": {
+          "page": "Halaman ini",
+          "parent": "Halaman induk dan subhalamannya",
+          "branch": "Cabang ini (halaman induk dan semua di bawahnya)",
+          "children": "Semua subhalaman di bawah halaman ini",
+          "site": "Seluruh situs"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Tampilan awal",
+        "description": "Cara bagan mengelompokkan aktivitas pada awalnya",
+        "options": {
+          "concepts": "Konsep",
+          "tags": "Tag",
+          "sections": "Bagian",
+          "activity": "Aktivitas",
+          "element": "Elemen",
+          "map": "Peta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Tujuan",
+        "description": "Cincin target pada radar, dalam persen (0 menyembunyikannya)"
+      },
+      {
+        "property": "tiles",
+        "title": "Kotak ringkasan"
+      },
+      {
+        "property": "chart",
+        "title": "Diagram"
+      },
+      {
+        "property": "pages",
+        "title": "Halaman"
+      },
+      {
+        "property": "recent",
+        "title": "Aktivitas terbaru"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferensi"
+      }
+    ]
+  }
+}

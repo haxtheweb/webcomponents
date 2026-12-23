@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Endi á undirvísing",
+    "description": "Endar eina undirvísing: hvat var viðgjørt, høvuðspunkt, støðutak og hvar ein fer víðari."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Høvuðspunkt",
+        "description": "Hvat ein skal taka við sær, eitt í hvørjum."
+      },
+      {
+        "slot": "",
+        "title": "Støðutak",
+        "description": "Okkurt at hugsa um, vanliga ein sjálvsumhugsanarspurningur."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Tekstur til næsta stig",
+        "description": "Tómt nýtir heitið á næstu undirvísing."
+      },
+      {
+        "property": "nextLink",
+        "title": "Leinkja til næsta stig",
+        "description": "Tómt fer til næstu undirvísing."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lestur",
+        "description": "Síðan hjá eini aðrari undirvísing at enda; tómt er undirvísingin hjá hesi síðuni."
+      }
+    ]
+  }
+}

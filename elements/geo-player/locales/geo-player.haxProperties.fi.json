@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Karttatiedosto",
+    "description": "Näyttää karttatiedoston (KMZ tai KML Google Earthista): kaikki sen paikat luettelona ja latauslinkin. Vuorovaikutteinen kartta on tulossa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Karttatiedosto",
+        "description": "Lataa .kmz- tai .kml-tiedosto tai linkitä siihen."
+      },
+      {
+        "property": "label",
+        "title": "Kartan nimi",
+        "description": "Näkyy kartan otsikkona, ja ruudunlukijat lukevat sen."
+      },
+      {
+        "slot": "",
+        "title": "Kuvaus",
+        "description": "Mitä kartta näyttää."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Tiedostomuoto",
+        "description": "Jätä asetukseksi Automaattinen, niin muoto luetaan tiedostonimestä.",
+        "options": {
+          "": "Automaattinen",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Tapykuere mbopuha",
+    "description": "Ombopu jey HAXcms mongu'eha rapykuere: umi hook oñemongu'eva'ekue ha tembipuru'i omongu'eva'ekue, opaite ñongatuha, tenda ñemboty ha ñembohovái. Ombojoja mokõi tapykuere peteĩteĩ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Tapykuere marandurenda",
+        "description": "Peteĩ NDJSON oñeguenohẽva log rembipuru'i Traces jehechágui, térã peteĩ tapykuere JSON ramo"
+      },
+      {
+        "property": "traceId",
+        "title": "Ñemoambue",
+        "description": "Pe tapykuere id ojehechaukátava ñepyrũme; pe tembiapo peteĩha marandurendápe nandi ramo"
+      },
+      {
+        "property": "compareId",
+        "title": "Embojoja ko ndive",
+        "description": "Pe tapykuere id oñembojojátava Mbojoja jehechápe"
+      },
+      {
+        "property": "view",
+        "title": "Jehecha",
+        "description": "Nandi ramo ohechauka aravo ysyi, térã tysýi umi omoñe'ẽva ombovy'avévape sa'i oku'éva",
+        "options": {
+          "": "Aravo ysyi (tysýi oñemboguejy jave ñemýi)",
+          "timeline": "Ára rysýi",
+          "list": "Rysýi",
+          "compare": "Embojoja"
+        }
+      }
+    ]
+  }
+}

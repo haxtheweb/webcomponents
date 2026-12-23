@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Pamokos akcentas",
+    "description": "Vienas akcentas pamokos apžvalgoje."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Piktograma",
+        "description": "Sąvoką vaizduojanti piktograma."
+      },
+      {
+        "slot": "title",
+        "title": "Pavadinimas",
+        "description": "Pagrindinė sąvoka trumpai."
+      },
+      {
+        "slot": "",
+        "title": "Paantraštė",
+        "description": "Papildoma informacija."
+      },
+      {
+        "property": "smart",
+        "title": "Išmanieji duomenys",
+        "description": "Naudokite sistemos kontekstą informacijai užpildyti dinamiškai.",
+        "options": {
+          "": "- nėra -",
+          "audio": "Garso įrašų skaičius",
+          "images": "Vaizdai",
+          "objectives": "Mokymosi tikslai",
+          "pages": "Puslapių skaičius",
+          "playlists": "Grojaraščių skaičius",
+          "readTime": "Numatomas skaitymo laikas",
+          "selfChecks": "Interaktyvios veiklos",
+          "video": "Vaizdo įrašų skaičius",
+          "videoLength": "Vaizdo įrašo trukmė",
+          "dataTables": "Duomenų lentelės"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Akcento spalva",
+        "description": "Piktogramos akcento spalva."
+      },
+      {
+        "property": "disabled",
+        "title": "Išjungta",
+        "description": "Išjungti šį akcentą."
+      }
+    ]
+  }
+}

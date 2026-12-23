@@ -152,6 +152,7 @@
   "importKindQuiz": "ક્વિઝ",
   "importKindLink": "લિંક્સ",
   "importKindFiles": "ફાઇલો",
+  "noKitsMatchSearch": "\"{term}\" સાથે મેળ ખાતી કોઈ Kit નથી.",
   "clearSearch": "શોધ સાફ કરો",
   "showAllKits": "બધી કિટ બતાવો",
   "archivedSitesHeading": "આર્કાઇવ કરેલી સાઇટો",

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "A mo amparera",
+    "description": "Pannellu di ciò chì u visitatore hà fattu nant'à sta pagina, sezzione o situ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Portata",
+        "description": "Chì pagine piglia, rispettu à sta pagina",
+        "options": {
+          "page": "Sta pagina",
+          "parent": "Pagina superiore è e so sottupagine",
+          "branch": "Stu ramu (a pagina superiore è tuttu ciò ch'ella cuntene)",
+          "children": "Tutte e sottupagine di sta pagina",
+          "site": "Situ sanu"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Vista di partenza",
+        "description": "Cumu u graficu raggruppa l'attività prima",
+        "options": {
+          "concepts": "Cuncetti",
+          "tags": "Etichette",
+          "sections": "Sezzioni",
+          "activity": "Attività",
+          "element": "Elementu",
+          "map": "Carta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Ughjettivu",
+        "description": "Anellu di u scopu nant'à u radar, in percentuale (0 u piatta)"
+      },
+      {
+        "property": "tiles",
+        "title": "Quadri di riassuntu"
+      },
+      {
+        "property": "chart",
+        "title": "Graficu"
+      },
+      {
+        "property": "pages",
+        "title": "Pagine"
+      },
+      {
+        "property": "recent",
+        "title": "Attività recente"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferenze"
+      }
+    ]
+  }
+}

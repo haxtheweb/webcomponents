@@ -35,6 +35,8 @@
   "requiredHelp": "HAX waxay u baahan tahay kaabahan; lama demin karo.",
   "locked": "Waa la sii shiday",
   "lockedHelp": "Hirgelintani waxay kaabahan ku haysaa shidan.",
+  "onEverywhere": "Wuu u shidan yahay shabakad kasta",
+  "onEverywhereHelp": "HAXcms-kan wuxuu u shidaa shabakad kasta, markaa maamulaha nidaamka oo keliya ayaa damin kara.",
   "blocked": "La xannibay",
   "blockedHelp": "Hirgelintani ma oggola kaabahan.",
   "missing": "Waxay u baahan tahay {list}, oo aan la rakibin",

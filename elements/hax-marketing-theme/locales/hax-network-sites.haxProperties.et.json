@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX-i võrgustiku saidid",
+    "description": "Kõik HAX-i võrgu saidid kaartidena, võrguriba animeeritud ikoonide ja värvidega"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Millised saidid ja mis järjekorras (tühikutega eraldatud id-d: web cloud try learn lab elements art psu); kõigi jaoks jäta tühjaks"
+      }
+    ]
+  }
+}

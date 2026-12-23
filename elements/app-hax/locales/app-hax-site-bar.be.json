@@ -47,6 +47,7 @@
   "downloadPreparing": "Падрыхтоўка {siteName} да спампоўкі",
   "optionsFor": "Параметры для {title}",
   "copySiteTitle": "Скапіяваць {title}?",
+  "copySiteMessage": "Стварае новы сайт з тымі ж старонкамі, файламі і наладамі пад назвай «{title} (copy)». Арыгінал не змяняецца.",
   "copySiteConfirm": "Скапіяваць сайт",
   "archiveSiteTitle": "Архіваваць {title}?",
   "archiveSiteMessage": "{title} пакіне вашы актыўныя сайты. Вы можаце аднавіць або спампаваць яго з архіва ў любы час.",

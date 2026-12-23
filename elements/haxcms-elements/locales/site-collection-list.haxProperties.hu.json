@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Intelligens gyűjtemény",
+    "description": "A webhely jegyzékadataiból összeállított gyűjtemény."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Szülőoldal",
+        "description": "Az eredmények szűkítése az ezen szülőoldalhoz tartozó elemekre."
+      },
+      {
+        "property": "tags",
+        "title": "Címkék",
+        "description": "Szűrés címkék szerint (vesszővel elválasztva)."
+      },
+      {
+        "property": "pageType",
+        "title": "Oldaltípus",
+        "description": "Szűrés oldaltípus szerint."
+      },
+      {
+        "property": "published",
+        "title": "Közzétételi állapot",
+        "description": "Szűrés közzétételi állapot szerint."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menükben rejtett állapot",
+        "description": "Szűrés a menükben rejtett állapot szerint."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Kapcsolódó elemek",
+        "description": "Szűrés kapcsolódó elemek szerint."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Rendezés",
+        "options": {
+          "title": "Cím",
+          "metadata.updated": "Frissítés dátuma",
+          "metadata.created": "Létrehozás dátuma",
+          "order": "Sorrend"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Korlát",
+        "description": "Az eredmények számának korlátozása."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Intelligens gyűjtemény leválasztása",
+        "description": "Átalakítás közvetlenül szerkeszthető gyűjteménylistává; az elemek többé nem frissülnek a forrásoldalakról."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Õppetunni lõpetus",
+    "description": "Võtab õppetunni kokku: mida käsitleti, põhipunktid, enesekontroll ja kuhu edasi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Põhipunktid",
+        "description": "Mida meelde jätta, üks korraga."
+      },
+      {
+        "slot": "",
+        "title": "Enesekontroll",
+        "description": "Midagi mõtisklemiseks, tavaliselt eneserefleksiooni küsimus."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Järgmise sammu tekst",
+        "description": "Tühi kasutab järgmise õppetunni pealkirja."
+      },
+      {
+        "property": "nextLink",
+        "title": "Järgmise sammu link",
+        "description": "Tühi viib järgmisse õppetundi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Õppetund",
+        "description": "Teise lõpetatava õppetunni leht; tühi tähendab selle lehe õppetundi."
+      }
+    ]
+  }
+}

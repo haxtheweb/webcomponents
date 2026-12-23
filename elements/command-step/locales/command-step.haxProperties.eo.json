@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Komanda paŝo",
+    "description": "Komando por ruli, kion vi vidu kiam ĝi funkcias, kaj kion fari se ne."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titolo",
+        "description": "Kion ĉi tiu paŝo faras, montrate en ĝia kapo."
+      },
+      {
+        "property": "command",
+        "title": "Komando",
+        "description": "La rulota komando. Simpla teksto; linisaltoj konserviĝas."
+      },
+      {
+        "property": "output",
+        "title": "Vi devus vidi",
+        "description": "Kion la komando montras kiam ĝi funkcias. Lasu malplena por kaŝi ĉi tiun parton."
+      },
+      {
+        "slot": "",
+        "title": "Se ĝi ne kongruas",
+        "description": "Kion provi kiam la eligo malsamas."
+      }
+    ]
+  }
+}

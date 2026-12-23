@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} йөкләп алуга әзерләнә",
   "optionsFor": "{title} өчен параметрлар",
   "copySiteTitle": "{title} күчерелсенме?",
+  "copySiteMessage": "Шул ук битләр, файллар һәм көйләүләр белән «{title} (copy)» исемле яңа сайт ясый. Төп нөсхә үзгәрми.",
   "copySiteConfirm": "Сайтны күчерү",
   "archiveSiteTitle": "{title} архивлансынмы?",
   "archiveSiteMessage": "{title} актив сайтларыгыздан чыга. Аны теләсә кайчан Архивтан торгызырга яки йөкләп алырга мөмкин.",

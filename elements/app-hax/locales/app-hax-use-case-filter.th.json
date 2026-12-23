@@ -152,6 +152,7 @@
   "importKindQuiz": "แบบทดสอบ",
   "importKindLink": "ลิงก์",
   "importKindFiles": "ไฟล์",
+  "noKitsMatchSearch": "ไม่มี Kit ที่ตรงกับ \"{term}\"",
   "clearSearch": "ล้างการค้นหา",
   "showAllKits": "แสดงชุดทั้งหมด",
   "archivedSitesHeading": "ไซต์ที่เก็บถาวร",

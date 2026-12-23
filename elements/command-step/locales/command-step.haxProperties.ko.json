@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "명령 단계",
+    "description": "실행할 명령, 성공했을 때 보여야 할 내용, 실패했을 때 할 일입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "제목",
+        "description": "이 단계에서 하는 일로, 머리글에 표시됩니다."
+      },
+      {
+        "property": "command",
+        "title": "명령",
+        "description": "실행할 명령입니다. 일반 텍스트이며 줄바꿈이 유지됩니다."
+      },
+      {
+        "property": "output",
+        "title": "표시되어야 할 내용",
+        "description": "명령이 성공했을 때 출력되는 내용입니다. 비워 두면 이 부분을 숨깁니다."
+      },
+      {
+        "slot": "",
+        "title": "일치하지 않으면",
+        "description": "출력이 다를 때 시도할 내용입니다."
+      }
+    ]
+  }
+}

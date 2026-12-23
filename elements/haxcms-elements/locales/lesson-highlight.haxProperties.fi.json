@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Oppitunnin nosto",
+    "description": "Yksittäinen nosto oppitunnin yleiskatsauksessa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Kuvake",
+        "description": "Käsitettä edustava kuvake."
+      },
+      {
+        "slot": "title",
+        "title": "Otsikko",
+        "description": "Pääkäsite yhdellä silmäyksellä."
+      },
+      {
+        "slot": "",
+        "title": "Alaotsikko",
+        "description": "Lisätiedot."
+      },
+      {
+        "property": "smart",
+        "title": "Älykkäät tiedot",
+        "description": "Täytä tiedot dynaamisesti järjestelmän kontekstista.",
+        "options": {
+          "": "- ei mitään -",
+          "audio": "Äänitteiden määrä",
+          "images": "Kuvat",
+          "objectives": "Oppimistavoitteet",
+          "pages": "Sivujen määrä",
+          "playlists": "Soittolistojen määrä",
+          "readTime": "Arvioitu lukuaika",
+          "selfChecks": "Vuorovaikutteiset tehtävät",
+          "video": "Videoiden määrä",
+          "videoLength": "Videon pituus",
+          "dataTables": "Tietotaulukot"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Korostusväri",
+        "description": "Kuvakkeen korostusväri."
+      },
+      {
+        "property": "disabled",
+        "title": "Pois käytöstä",
+        "description": "Poista tämä nosto käytöstä."
+      }
+    ]
+  }
+}

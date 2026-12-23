@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "नकाशा फाइल",
+    "description": "नकाशा डेटा फाइल (Google Earth मधील KMZ किंवा KML) दाखवते: त्यातील प्रत्येक ठिकाण यादीत, डाउनलोड दुव्यासह. परस्परसंवादी नकाशा लवकरच येत आहे."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "नकाशा फाइल",
+        "description": ".kmz किंवा .kml फाइल अपलोड करा किंवा तिचा दुवा द्या."
+      },
+      {
+        "property": "label",
+        "title": "नकाशाचे नाव",
+        "description": "नकाशाचे शीर्षक म्हणून दिसते आणि स्क्रीन रीडर ते वाचतात."
+      },
+      {
+        "slot": "",
+        "title": "वर्णन",
+        "description": "नकाशा काय दाखवतो."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "फाइल स्वरूप",
+        "description": "फाइलच्या नावावरून ओळखण्यासाठी स्वयंचलित ठेवा.",
+        "options": {
+          "": "स्वयंचलित",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

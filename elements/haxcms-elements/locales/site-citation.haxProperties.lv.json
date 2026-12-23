@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citēt šo lapu",
+    "description": "Kopējama APA, MLA, Chicago vai BibTeX atsauce uz šo lapu vai visu vietni, veidota no vietnes informācijas"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ko citēt",
+        "description": "Citēt pašreizējo lapu vai visu vietni",
+        "options": {
+          "page": "Šī lapa",
+          "site": "Visa vietne"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Noklusējuma stils",
+        "description": "Stils, kas tiek rādīts pirmais; apmeklētāji var to mainīt",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

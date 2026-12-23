@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "د لوست پای",
+    "description": "لوست پای ته رسوي: څه وویل شول، مهم ټکي، یوه کتنه او بل چېرته ولاړ شو."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "مهم ټکي",
+        "description": "څه باید په یاد وساتل شي، په هر توکي کې یو."
+      },
+      {
+        "slot": "",
+        "title": "کتنه",
+        "description": "د فکر کولو لپاره یو څه، معمولاً د ځان ارزونې پوښتنه."
+      },
+      {
+        "property": "nextLabel",
+        "title": "د بل ګام متن",
+        "description": "که تش وي د بل لوست سرلیک کاروي."
+      },
+      {
+        "property": "nextLink",
+        "title": "د بل ګام لینک",
+        "description": "که تش وي بل لوست ته ځي."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "لوست",
+        "description": "د بل لوست پاڼه چې پای ته ورسول شي؛ تش د دې پاڼې لوست دی."
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "2: васеътар ва тангтар",
   "linkAddress": "Суроғаи пайванд",
   "linkPlaceholder": "Пайвандро гузоред ё нависед",
+  "linkNewWindow": "Дар равзанаи нав кушодан",
+  "linkOpensNewWindow": "Дар равзанаи нав кушода мешавад",
+  "linkOptions": "Имконоти пайванд",
   "listsOnly": "Танҳо рӯйхатҳо",
   "moreFormats": "Форматҳои бештар",
   "moreTools": "Абзорҳои бештар",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ҳеҷ қолаб ба ин филтр мувофиқ нест.",
   "includeTemplateFiles": "Файлҳои истифодашавандаро дохил кунед",
   "includeTemplateFilesDescription": "Тасвирҳо ва ҳуҷҷатҳоеро, ки ба онҳо пайванд дорад, нусхабардорӣ мекунад, то дар сомонаи дигар низ кор кунад.",
+  "templateSavedIn": "Қолиби «{title}» нигоҳ дошта шуд ({where})",
+  "templateSavedInWithOneFile": "Қолиби «{title}» бо 1 файл нигоҳ дошта шуд ({where})",
+  "templateSavedInWithFiles": "Қолиби «{title}» бо {count} файл нигоҳ дошта шуд ({where})",
+  "templateSavedInWithoutFiles": "Қолиби «{title}» нигоҳ дошта шуд ({where}), аммо файлҳои он не: {message}",
   "uploadTooLarge": "андозаи файл {size} МБ аст, вале ин сомона файлҳоро то {max} МБ қабул мекунад"
 }

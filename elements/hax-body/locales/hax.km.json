@@ -425,6 +425,9 @@
   "layout3-1": "2៖ ធំជាង និងតូចជាង",
   "linkAddress": "អាសយដ្ឋានតំណ",
   "linkPlaceholder": "បិទភ្ជាប់ ឬវាយតំណ",
+  "linkNewWindow": "បើកក្នុងបង្អួចថ្មី",
+  "linkOpensNewWindow": "បើកក្នុងបង្អួចថ្មី",
+  "linkOptions": "ជម្រើសតំណ",
   "listsOnly": "តែបញ្ជី",
   "moreFormats": "ទម្រង់ច្រើនទៀត",
   "moreTools": "ឧបករណ៍ច្រើនទៀត",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "គ្មានគំរូណាត្រូវនឹងតម្រងនោះទេ។",
   "includeTemplateFiles": "រួមបញ្ចូលឯកសារដែលវាប្រើ",
   "includeTemplateFilesDescription": "ចម្លងរូបភាព និងឯកសារដែលវាភ្ជាប់ទៅ ដើម្បីឲ្យវាដំណើរការលើគេហទំព័រផ្សេងទៀតផងដែរ។",
+  "templateSavedIn": "បានរក្សាទុកគំរូ \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "បានរក្សាទុកគំរូ \"{title}\" ជាមួយឯកសារ 1 ({where})",
+  "templateSavedInWithFiles": "បានរក្សាទុកគំរូ \"{title}\" ជាមួយឯកសារ {count} ({where})",
+  "templateSavedInWithoutFiles": "បានរក្សាទុកគំរូ \"{title}\" ({where}) ប៉ុន្តែមិនបានរក្សាទុកឯកសាររបស់វាទេ៖ {message}",
   "uploadTooLarge": "ឯកសារមានទំហំ {size} MB ហើយគេហទំព័រនេះទទួលឯកសាររហូតដល់ {max} MB"
 }

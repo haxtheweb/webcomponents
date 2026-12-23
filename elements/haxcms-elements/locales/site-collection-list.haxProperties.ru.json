@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Умная подборка",
+    "description": "Подборка, построенная по данным манифеста сайта."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Родитель",
+        "description": "Показывать только элементы с этой родительской страницей."
+      },
+      {
+        "property": "tags",
+        "title": "Теги",
+        "description": "Фильтр по меткам (через запятую)."
+      },
+      {
+        "property": "pageType",
+        "title": "Тип страницы",
+        "description": "Фильтр по типу страницы."
+      },
+      {
+        "property": "published",
+        "title": "Статус публикации",
+        "description": "Фильтр по статусу публикации."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Статус «Скрыто в меню»",
+        "description": "Фильтр по статусу «Скрыто в меню»."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Связанные элементы",
+        "description": "Фильтр по связанным элементам."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Сортировать по",
+        "options": {
+          "title": "Заголовок",
+          "metadata.updated": "Дата обновления",
+          "metadata.created": "Дата создания",
+          "order": "Порядок"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Ограничение",
+        "description": "Ограничить количество результатов."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Разобрать умную подборку",
+        "description": "Преобразовать в список подборки для прямого редактирования; элементы перестанут обновляться из исходных страниц."
+      }
+    ]
+  }
+}

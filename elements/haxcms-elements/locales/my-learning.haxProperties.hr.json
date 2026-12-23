@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Moje učenje",
+    "description": "Pregled onoga što je posjetitelj napravio na ovoj stranici, odjeljku ili web-mjestu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Opseg",
+        "description": "Koje stranice obuhvaća u odnosu na ovu stranicu",
+        "options": {
+          "page": "Ova stranica",
+          "parent": "Nadređena stranica i njezine podstranice",
+          "branch": "Ova grana (nadređena stranica i sve ispod nje)",
+          "children": "Sve podstranice ove stranice",
+          "site": "Cijelo web-mjesto"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Početni prikaz",
+        "description": "Kako grafikon prvo grupira aktivnost",
+        "options": {
+          "concepts": "Pojmovi",
+          "tags": "Oznake",
+          "sections": "Odjeljci",
+          "activity": "Aktivnost",
+          "element": "Element",
+          "map": "Karta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Cilj",
+        "description": "Prsten cilja na radaru, u postocima (0 ga skriva)"
+      },
+      {
+        "property": "tiles",
+        "title": "Pločice sa sažetkom"
+      },
+      {
+        "property": "chart",
+        "title": "Grafikon"
+      },
+      {
+        "property": "pages",
+        "title": "Stranice"
+      },
+      {
+        "property": "recent",
+        "title": "Nedavna aktivnost"
+      },
+      {
+        "property": "preferences",
+        "title": "Postavke"
+      }
+    ]
+  }
+}

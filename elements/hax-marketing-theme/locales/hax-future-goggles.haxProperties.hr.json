@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Naočale budućnosti",
+    "description": "Future Traveler lebdi s upaljenim naočalama; kliknite ga za putovanje u drugo vrijeme"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Redak ispod njega"
+      },
+      {
+        "property": "hint",
+        "title": "Kako promijeniti eru"
+      },
+      {
+        "property": "era",
+        "title": "Era u kojoj počinje",
+        "options": {
+          "now": "Danas",
+          "steam": "1880-e, doba pare",
+          "nouveau": "1900-e, moderno čudo",
+          "deco": "1920-e, lude dvadesete",
+          "wartime": "1940-e, plakat domaće fronte",
+          "tomorrow": "1960-e, svijet sutrašnjice",
+          "rainbow": "1970-e, duga",
+          "stripes": "1980-e, korporativni stil",
+          "neon": "1980-e, kiberpunk",
+          "handheld": "Ručna konzola, četiri zelene",
+          "web": "1990-e, rani web",
+          "polygon": "64-bitni poligoni",
+          "flash": "2000-e, web-crtić",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Sakrij red era"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Oznaka gumba za čitače zaslona"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Oznaka reda era"
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "ການຮຽນຂອງຂ້ອຍ",
+    "description": "ແຜງສະແດງສິ່ງທີ່ຜູ້ເຂົ້າຊົມໄດ້ເຮັດໃນໜ້າ, ພາກ ຫຼື ເວັບໄຊນີ້."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ຂອບເຂດ",
+        "description": "ກວມເອົາໜ້າໃດແດ່, ເມື່ອທຽບກັບໜ້ານີ້",
+        "options": {
+          "page": "ໜ້ານີ້",
+          "parent": "ໜ້າແມ່ ແລະ ໜ້າຍ່ອຍ",
+          "branch": "ສາຂານີ້ (ໜ້າແມ່ ແລະ ທຸກຢ່າງທີ່ຢູ່ລຸ່ມ)",
+          "children": "ໜ້າຍ່ອຍທັງໝົດຂອງໜ້ານີ້",
+          "site": "ທັງເວັບໄຊ"
+        }
+      },
+      {
+        "property": "view",
+        "title": "ມຸມມອງເລີ່ມຕົ້ນ",
+        "description": "ແຜນພູມຈັດກຸ່ມກິດຈະກຳແນວໃດກ່ອນ",
+        "options": {
+          "concepts": "ແນວຄິດ",
+          "tags": "ແທັກ",
+          "sections": "ພາກສ່ວນ",
+          "activity": "ກິດຈະກຳ",
+          "element": "ອົງປະກອບ",
+          "map": "ແຜນທີ່"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "ເປົ້າໝາຍ",
+        "description": "ວົງເປົ້າໝາຍເທິງເຣດາ, ເປັນເປີເຊັນ (0 ເພື່ອເຊື່ອງ)"
+      },
+      {
+        "property": "tiles",
+        "title": "ກ່ອງສະຫຼຸບ"
+      },
+      {
+        "property": "chart",
+        "title": "ແຜນພູມ"
+      },
+      {
+        "property": "pages",
+        "title": "ໜ້າ"
+      },
+      {
+        "property": "recent",
+        "title": "ກິດຈະກຳຫຼ້າສຸດ"
+      },
+      {
+        "property": "preferences",
+        "title": "ຄວາມມັກ"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Dulmarka casharka",
+    "description": "Qayb kooban oo iftiimin ah oo ku taal bilowga casharka."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Ujeeddooyin",
+        "description": "Waxa ay ardaydu samayn kari doonaan, mid kasta mid."
+      },
+      {
+        "property": "needs",
+        "title": "Waxaad u baahan doontaa",
+        "description": "Agabka, akoonnada ama diyaarinta la rabo, mid kasta mid."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Qari qiyaasta waqtiga",
+        "description": "Qari inta casharku qaato iyo waxa ku jira."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Cashar",
+        "description": "Bogga cashar kale oo la sharraxo; madhan waa casharka boggan."
+      }
+    ]
+  }
+}

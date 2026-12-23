@@ -21,6 +21,8 @@
   "viewsDescription": "Consultas salvas exibidas como blocos",
   "features": "Recursos",
   "featuresDescription": "Ative ou desative recursos",
+  "plugins": "Plugins",
+  "pluginsDescription": "Ative ou desative plugins para este site",
   "editor": "Editor",
   "editorDescription": "Nível de experiência e barra de ferramentas",
   "blocks": "Blocos",

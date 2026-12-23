@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "ไฟล์แผนที่",
+    "description": "แสดงไฟล์ข้อมูลแผนที่ (KMZ หรือ KML จาก Google Earth): ทุกสถานที่ในไฟล์เป็นรายการ พร้อมลิงก์ดาวน์โหลด แผนที่แบบโต้ตอบกำลังจะมา"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "ไฟล์แผนที่",
+        "description": "อัปโหลดหรือลิงก์ไฟล์ .kmz หรือ .kml"
+      },
+      {
+        "property": "label",
+        "title": "ชื่อแผนที่",
+        "description": "แสดงเป็นหัวเรื่องของแผนที่และอ่านโดยโปรแกรมอ่านหน้าจอ"
+      },
+      {
+        "slot": "",
+        "title": "คำอธิบาย",
+        "description": "สิ่งที่แผนที่แสดง"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "รูปแบบไฟล์",
+        "description": "ปล่อยเป็นอัตโนมัติเพื่ออ่านจากชื่อไฟล์",
+        "options": {
+          "": "อัตโนมัติ",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -21,6 +21,8 @@
   "viewsDescription": "Uložené dotazy zobrazené jako bloky",
   "features": "Funkce",
   "featuresDescription": "Zapněte nebo vypněte funkce",
+  "plugins": "Pluginy",
+  "pluginsDescription": "Zapínejte a vypínejte pluginy pro tento web",
   "editor": "Editor",
   "editorDescription": "Úroveň zkušeností a panel nástrojů",
   "blocks": "Bloky",

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Websteder i HAX-netværket",
+    "description": "Alle websteder i HAX-netværket som kort, med netværkslinjens egne animerede ikoner og farver"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Hvilke websteder, i rækkefølge (id'er adskilt af mellemrum: web cloud try learn lab elements art psu); lad være tomt for alle"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX نيٽ ورڪ سائيٽون",
+    "description": "HAX نيٽ ورڪ جي هر سائيٽ ڪارڊ طور، نيٽ ورڪ بار جي پنهنجن متحرڪ آئڪنن ۽ رنگن سان"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "ڪهڙيون سائيٽون، ترتيب سان (آئي ڊيون خالي جاءِ سان الڳ: web cloud try learn lab elements art psu)؛ سڀني لاءِ خالي ڇڏيو"
+      }
+    ]
+  }
+}

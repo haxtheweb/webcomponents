@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "نقشي جي فائل",
+    "description": "نقشي جي ڊيٽا فائل (Google Earth مان KMZ يا KML) ڏيکاري ٿو: ان جي هر جاءِ فهرست طور، ڊائون لوڊ لنڪ سان. انٽرايڪٽو نقشو جلد اچي رهيو آهي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "نقشي جي فائل",
+        "description": ".kmz يا .kml فائل اپلوڊ ڪريو يا ان جو لنڪ ڏيو."
+      },
+      {
+        "property": "label",
+        "title": "نقشي جو نالو",
+        "description": "نقشي جي سرخي طور ڏيکاريو وڃي ٿو ۽ اسڪرين ريڊر ان کي پڙهن ٿا."
+      },
+      {
+        "slot": "",
+        "title": "وضاحت",
+        "description": "نقشو ڇا ڏيکاري ٿو."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "فائل فارميٽ",
+        "description": "فائل جي نالي مان سڃاڻڻ لاءِ خودڪار تي ڇڏيو.",
+        "options": {
+          "": "خودڪار",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

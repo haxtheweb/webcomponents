@@ -35,6 +35,8 @@
   "requiredHelp": "HAX benodig hierdie inprop; dit kan nie afgeskakel word nie.",
   "locked": "Bly aan",
   "lockedHelp": "Hierdie ontplooiing hou hierdie inprop aan.",
+  "onEverywhere": "Aan vir elke werf",
+  "onEverywhereHelp": "Hierdie HAXcms skakel dit vir elke werf aan, so net 'n stelseladministrateur kan dit afskakel.",
   "blocked": "Geblokkeer",
   "blockedHelp": "Hierdie ontplooiing laat hierdie inprop nie toe nie.",
   "missing": "Benodig {list}, wat nie geïnstalleer is nie",

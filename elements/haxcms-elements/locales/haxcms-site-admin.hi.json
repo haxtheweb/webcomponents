@@ -21,6 +21,8 @@
   "viewsDescription": "सहेजी गई क्वेरी, ब्लॉक्स के रूप में दिखाई गईं",
   "features": "सुविधाएँ",
   "featuresDescription": "सुविधाओं को चालू या बंद करें",
+  "plugins": "प्लगइन",
+  "pluginsDescription": "इस साइट के लिए प्लगइन चालू या बंद करें",
   "editor": "संपादक",
   "editorDescription": "अनुभव स्तर और टूलबार",
   "blocks": "ब्लॉक्स",

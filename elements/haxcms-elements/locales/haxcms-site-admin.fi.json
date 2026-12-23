@@ -21,6 +21,8 @@
   "viewsDescription": "Tallennetut kyselyt näytetään lohkoina",
   "features": "Ominaisuudet",
   "featuresDescription": "Ota ominaisuuksia käyttöön tai pois käytöstä",
+  "plugins": "Laajennukset",
+  "pluginsDescription": "Ota tämän sivuston laajennuksia käyttöön tai pois käytöstä",
   "editor": "Editori",
   "editorDescription": "Kokemustaso ja työkalupalkki",
   "blocks": "Lohkot",

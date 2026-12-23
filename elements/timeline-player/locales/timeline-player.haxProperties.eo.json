@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tempolinia ludilo",
+    "description": "Eventoj en tempo, trimaniere: treneblaj bendoj kun superrigardo, unu lumbildo por ĉiu evento, aŭ simpla listo. La eventoj estas listo kiun vi skribas, ĉiu kun dato kaj titolo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titolo",
+        "description": "Montrata en la kapo de la tempolinio."
+      },
+      {
+        "property": "view",
+        "title": "Vido",
+        "description": "Kiel la tempolinio malfermiĝas: bendoj treneblaj, unu lumbildo por ĉiu evento, aŭ la simpla listo.",
+        "options": {
+          "bands": "Bendoj",
+          "slides": "Lumbildoj",
+          "list": "Listo"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Eventoj",
+        "description": "Listo kun unu ero por ĉiu evento. Komencu ĉiun eron per dato en elemento time, poste titolo, poste ajna teksto aŭ bildo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Kaŝi kapon",
+        "description": "Ellasi la kadron kaj kapon, por tempolinio ene de alia bloko."
+      }
+    ]
+  }
+}

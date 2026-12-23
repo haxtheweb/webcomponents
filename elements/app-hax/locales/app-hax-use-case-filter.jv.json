@@ -152,6 +152,7 @@
   "importKindQuiz": "Kuis",
   "importKindLink": "Pranala",
   "importKindFiles": "Berkas",
+  "noKitsMatchSearch": "Ora ana Kit sing cocog karo \"{term}\".",
   "clearSearch": "Busak panelusuran",
   "showAllKits": "Tuduhaké kabèh Kit",
   "archivedSitesHeading": "Situs sing diarsipaké",

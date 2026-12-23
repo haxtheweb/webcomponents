@@ -425,6 +425,9 @@
   "layout3-1": "2: caalaa bal'aa & caalaa dhiphaa",
   "linkAddress": "Teessoo liinkii",
   "linkPlaceholder": "Liinkii maxxansi ykn barreessi",
+  "linkNewWindow": "Foddaa haaraa keessatti bani",
+  "linkOpensNewWindow": "Foddaa haaraa keessatti bana",
+  "linkOptions": "Filannoowwan geessituu",
   "listsOnly": "Tarreewwan qofa",
   "moreFormats": "Bifoota barreeffamaa dabalataa",
   "moreTools": "Meeshaalee dabalataa",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Tempileetiin calleessaa sana waliin walsimu hin jiru.",
   "includeTemplateFiles": "Faayiloota inni fayyadamu dabali",
   "includeTemplateFilesDescription": "Suuraawwanii fi galmeewwan inni itti hidhu garagalcha, akka marsariitii biraa irrattis hojjetuuf.",
+  "templateSavedIn": "Moodeelli \"{title}\" olkaa'ameera ({where})",
+  "templateSavedInWithOneFile": "Moodeelli \"{title}\" faayilii 1 waliin olkaa'ameera ({where})",
+  "templateSavedInWithFiles": "Moodeelli \"{title}\" faayilii {count} waliin olkaa'ameera ({where})",
+  "templateSavedInWithoutFiles": "Moodeelli \"{title}\" olkaa'ameera ({where}), garuu faayiloonni isaa hin olkaa'amne: {message}",
   "uploadTooLarge": "faayiliin {size} MB dha, marsariitiin kun immoo faayiloota hanga {max} MB fudhata"
 }

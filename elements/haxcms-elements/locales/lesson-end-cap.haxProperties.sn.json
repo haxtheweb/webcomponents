@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Magumo echidzidzo",
+    "description": "Anovhara chidzidzo: zvakadzidzwa, pfungwa huru, ongororo nekwekuenda kunotevera."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Pfungwa huru",
+        "description": "Zvekurangarira, chimwe pachinhu chimwe nechimwe."
+      },
+      {
+        "slot": "",
+        "title": "Ongororo",
+        "description": "Chimwe chinhu chekufungisisa, kazhinji mubvunzo wekuzviongorora."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Mavara edanho rinotevera",
+        "description": "Kana pasina chinhu, panoshandiswa musoro wechidzidzo chinotevera."
+      },
+      {
+        "property": "nextLink",
+        "title": "Linki yedanho rinotevera",
+        "description": "Kana pasina chinhu, inoenda kuchidzidzo chinotevera."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Chidzidzo",
+        "description": "Peji rechimwe chidzidzo chekupedzisa; pasina chinhu ndicho chidzidzo chepeji rino."
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "2: më e gjerë & më e ngushtë",
   "linkAddress": "Adresa e lidhjes",
   "linkPlaceholder": "Ngjitni ose shkruani një lidhje",
+  "linkNewWindow": "Hap në dritare të re",
+  "linkOpensNewWindow": "Hapet në dritare të re",
+  "linkOptions": "Opsionet e lidhjes",
   "listsOnly": "Vetëm lista",
   "moreFormats": "Më shumë formate",
   "moreTools": "Më shumë mjete",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Asnjë shabllon nuk përputhet me atë filtër.",
   "includeTemplateFiles": "Përfshi skedarët që përdor",
   "includeTemplateFilesDescription": "Kopjon imazhet dhe dokumentet që lidh, që të funksionojë edhe në një sajt tjetër.",
+  "templateSavedIn": "Shablloni \"{title}\" u ruajt ({where})",
+  "templateSavedInWithOneFile": "Shablloni \"{title}\" u ruajt me 1 skedar ({where})",
+  "templateSavedInWithFiles": "Shablloni \"{title}\" u ruajt me {count} skedarë ({where})",
+  "templateSavedInWithoutFiles": "Shablloni \"{title}\" u ruajt ({where}), por jo skedarët e tij: {message}",
   "uploadTooLarge": "skedari është {size} MB, dhe ky sajt pranon skedarë deri në {max} MB"
 }

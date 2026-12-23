@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Okuvelele kwesifundo",
+    "description": "Okuvelele okukodwa ngaphakathi kokubuka konke kwesifundo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Isithonjana",
+        "description": "Isithonjana esimele umqondo."
+      },
+      {
+        "slot": "title",
+        "title": "Isihloko",
+        "description": "Umqondo oyinhloko ngokubuka nje."
+      },
+      {
+        "slot": "",
+        "title": "Isihlokwana",
+        "description": "Imininingwane eyengeziwe."
+      },
+      {
+        "property": "smart",
+        "title": "Idatha ehlakaniphile",
+        "description": "Sebenzisa umongo wesistimu ukuze ugcwalise imininingwane ngokuzenzakalelayo.",
+        "options": {
+          "": "- lutho -",
+          "audio": "Inani lomsindo",
+          "images": "Izithombe",
+          "objectives": "Izinhloso zokufunda",
+          "pages": "Inani lamakhasi",
+          "playlists": "Inani lohlu lokudlalwayo",
+          "readTime": "Isikhathi sokufunda esilinganiselwe",
+          "selfChecks": "Imisebenzi esebenzisanayo",
+          "video": "Inani lamavidiyo",
+          "videoLength": "Ubude bevidiyo",
+          "dataTables": "Amathebhula wedata"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Umbala wokugcizelela",
+        "description": "Umbala wokugcizelela wesithonjana."
+      },
+      {
+        "property": "disabled",
+        "title": "Kukhutshaziwe",
+        "description": "Khubaza lokhu okuvelele."
+      }
+    ]
+  }
+}

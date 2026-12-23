@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Klókt savn",
+    "description": "Savn bygt úr manifestdátum hjá heimasíðuni."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Yvirsíða",
+        "description": "Avmarka úrslitini til lutir við hesi yvirsíðuni."
+      },
+      {
+        "property": "tags",
+        "title": "Frámerki",
+        "description": "Filtrera eftir merkjum (skild við komma)."
+      },
+      {
+        "property": "pageType",
+        "title": "Síðuslag",
+        "description": "Filtrera eftir síðuslagi."
+      },
+      {
+        "property": "published",
+        "title": "Útgávustøða",
+        "description": "Filtrera eftir útgávustøðu."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Støða fyri fjalt í valmyndum",
+        "description": "Filtrera eftir støðu fyri fjalt í valmyndum."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Skyldir lutir",
+        "description": "Filtrera eftir skyldum lutum."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Raða eftir",
+        "options": {
+          "title": "Heiti",
+          "metadata.updated": "Dagføringardagur",
+          "metadata.created": "Stovningardagur",
+          "order": "Raðfylgja"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Mark",
+        "description": "Avmarka talið av úrslitum."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Loys klókt savn upp",
+        "description": "Broyt til ein savnlista at rætta beinleiðis; lutir verða ikki longur dagførdir sjálvvirkandi úr keldusíðunum."
+      }
+    ]
+  }
+}

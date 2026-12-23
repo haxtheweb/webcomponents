@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "مرور کلی درس",
+    "description": "بلوکی از نکته‌های برجسته در آغاز درس."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "اهداف",
+        "description": "آنچه یادگیرندگان خواهند توانست انجام دهند، هر مورد یکی."
+      },
+      {
+        "property": "needs",
+        "title": "به این‌ها نیاز دارید",
+        "description": "مواد، حساب‌ها یا آماده‌سازی لازم، هر مورد یکی."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "پنهان کردن برآورد زمان",
+        "description": "پنهان کردن مدت درس و آنچه در آن است."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "درس",
+        "description": "صفحهٔ درس دیگری که باید معرفی شود؛ خالی یعنی درس همین صفحه."
+      }
+    ]
+  }
+}

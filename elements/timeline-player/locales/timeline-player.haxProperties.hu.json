@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Idővonal-lejátszó",
+    "description": "Események időben, háromféleképpen: húzható sávok áttekintéssel, eseményenként egy dia vagy egyszerű lista. Az eseményeket te írod listában, mindegyiket dátummal és címsorral."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Cím",
+        "description": "Az idővonal fejlécében jelenik meg."
+      },
+      {
+        "property": "view",
+        "title": "Nézet",
+        "description": "Hogyan nyíljon meg az idővonal: húzható sávok, eseményenként egy dia vagy az egyszerű lista.",
+        "options": {
+          "bands": "Sávok",
+          "slides": "Diák",
+          "list": "Lista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Események",
+        "description": "Lista, eseményenként egy tétellel. Minden tételt egy time elemben lévő dátummal kezdj, majd címsor, aztán tetszőleges szöveg vagy kép."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Fejléc elrejtése",
+        "description": "A keret és a fejléc elhagyása, ha az idővonal egy másik blokkban van."
+      }
+    ]
+  }
+}

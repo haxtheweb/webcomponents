@@ -35,6 +35,8 @@
   "requiredHelp": "HAX에 필요한 플러그인이므로 끌 수 없습니다.",
   "locked": "항상 켜짐",
   "lockedHelp": "이 배포에서는 이 플러그인을 항상 켜 둡니다.",
+  "onEverywhere": "모든 사이트에서 켜짐",
+  "onEverywhereHelp": "이 HAXcms는 모든 사이트에서 이 플러그인을 켜므로 시스템 관리자만 끌 수 있습니다.",
   "blocked": "차단됨",
   "blockedHelp": "이 배포에서는 이 플러그인을 허용하지 않습니다.",
   "missing": "{list}이(가) 필요하지만 설치되어 있지 않습니다",

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "පාඩමේ විශේෂත්වය",
+    "description": "පාඩම් දළ විශ්ලේෂණයක් තුළ එක් විශේෂත්වයක්."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "නිරූපකය",
+        "description": "සංකල්පය නියෝජනය කරන නිරූපකය."
+      },
+      {
+        "slot": "title",
+        "title": "මාතෘකාව",
+        "description": "එක බැල්මකින් ප්‍රධාන සංකල්පය."
+      },
+      {
+        "slot": "",
+        "title": "උපසිරැසිය",
+        "description": "අතිරේක විස්තර."
+      },
+      {
+        "property": "smart",
+        "title": "ස්මාර්ට් දත්ත",
+        "description": "විස්තර ගතිකව පිරවීමට පද්ධති සන්දර්භය භාවිත කරන්න.",
+        "options": {
+          "": "- කිසිවක් නැත -",
+          "audio": "ශ්‍රව්‍ය ගණන",
+          "images": "රූප",
+          "objectives": "ඉගෙනුම් අරමුණු",
+          "pages": "පිටු ගණන",
+          "playlists": "ධාවන ලැයිස්තු ගණන",
+          "readTime": "ඇස්තමේන්තුගත කියවීමේ කාලය",
+          "selfChecks": "අන්තර්ක්‍රියාකාරී ක්‍රියාකාරකම්",
+          "video": "වීඩියෝ ගණන",
+          "videoLength": "වීඩියෝවේ දිග",
+          "dataTables": "දත්ත වගු"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "උච්චාරණ වර්ණය",
+        "description": "නිරූපකය සඳහා උච්චාරණ වර්ණය."
+      },
+      {
+        "property": "disabled",
+        "title": "අබල කර ඇත",
+        "description": "මෙම විශේෂත්වය අක්‍රිය කරන්න."
+      }
+    ]
+  }
+}

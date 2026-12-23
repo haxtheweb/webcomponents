@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "ਪਾਠ ਦੀ ਖਾਸ ਗੱਲ",
+    "description": "ਪਾਠ ਦੀ ਸੰਖੇਪ ਜਾਣਕਾਰੀ ਵਿੱਚ ਇੱਕ ਖਾਸ ਗੱਲ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "ਆਈਕਨ",
+        "description": "ਸੰਕਲਪ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਆਈਕਨ।"
+      },
+      {
+        "slot": "title",
+        "title": "ਸਿਰਲੇਖ",
+        "description": "ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਮੁੱਖ ਸੰਕਲਪ।"
+      },
+      {
+        "slot": "",
+        "title": "ਉਪ-ਸਿਰਲੇਖ",
+        "description": "ਵਾਧੂ ਵੇਰਵਾ।"
+      },
+      {
+        "property": "smart",
+        "title": "ਸਮਾਰਟ ਡਾਟਾ",
+        "description": "ਵੇਰਵੇ ਗਤੀਸ਼ੀਲ ਢੰਗ ਨਾਲ ਭਰਨ ਲਈ ਸਿਸਟਮ ਸੰਦਰਭ ਵਰਤੋ।",
+        "options": {
+          "": "- ਕੋਈ ਨਹੀਂ -",
+          "audio": "ਆਡੀਓ ਦੀ ਗਿਣਤੀ",
+          "images": "ਤਸਵੀਰਾਂ",
+          "objectives": "ਸਿੱਖਣ ਦੇ ਉਦੇਸ਼",
+          "pages": "ਪੰਨਿਆਂ ਦੀ ਗਿਣਤੀ",
+          "playlists": "ਪਲੇਲਿਸਟਾਂ ਦੀ ਗਿਣਤੀ",
+          "readTime": "ਪੜ੍ਹਨ ਦਾ ਅੰਦਾਜ਼ਨ ਸਮਾਂ",
+          "selfChecks": "ਇੰਟਰਐਕਟਿਵ ਗਤੀਵਿਧੀਆਂ",
+          "video": "ਵੀਡੀਓ ਦੀ ਗਿਣਤੀ",
+          "videoLength": "ਵੀਡੀਓ ਦੀ ਲੰਬਾਈ",
+          "dataTables": "ਡਾਟਾ ਟੇਬਲ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "ਐਕਸੈਂਟ ਰੰਗ",
+        "description": "ਆਈਕਨ ਲਈ ਐਕਸੈਂਟ ਰੰਗ।"
+      },
+      {
+        "property": "disabled",
+        "title": "ਅਯੋਗ",
+        "description": "ਇਹ ਖਾਸ ਗੱਲ ਅਯੋਗ ਕਰੋ।"
+      }
+    ]
+  }
+}

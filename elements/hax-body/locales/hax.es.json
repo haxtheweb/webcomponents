@@ -425,6 +425,9 @@
   "layout3-1": "2: más ancha y más estrecha",
   "linkAddress": "Dirección del enlace",
   "linkPlaceholder": "Pega o escribe un enlace",
+  "linkNewWindow": "Abrir en una ventana nueva",
+  "linkOpensNewWindow": "Se abre en una ventana nueva",
+  "linkOptions": "Opciones del enlace",
   "listsOnly": "Solo listas",
   "moreFormats": "Más formatos",
   "moreTools": "Más herramientas",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ninguna plantilla coincide con ese filtro.",
   "includeTemplateFiles": "Incluir los archivos que usa",
   "includeTemplateFilesDescription": "Copia las imágenes y documentos a los que enlaza, para que también funcione en otro sitio.",
+  "templateSavedIn": "Plantilla \"{title}\" guardada ({where})",
+  "templateSavedInWithOneFile": "Plantilla \"{title}\" guardada con 1 archivo ({where})",
+  "templateSavedInWithFiles": "Plantilla \"{title}\" guardada con {count} archivos ({where})",
+  "templateSavedInWithoutFiles": "Plantilla \"{title}\" guardada ({where}), pero no sus archivos: {message}",
   "uploadTooLarge": "el archivo pesa {size} MB y este sitio acepta archivos de hasta {max} MB"
 }

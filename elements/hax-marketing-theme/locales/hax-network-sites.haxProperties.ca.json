@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Llocs de la xarxa HAX",
+    "description": "Tots els llocs de la xarxa HAX com a targetes, amb les icones animades i els colors de la barra de xarxa"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Quins llocs, en ordre (ids separats per espais: web cloud try learn lab elements art psu); deixa-ho buit per a tots"
+      }
+    ]
+  }
+}

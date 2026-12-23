@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "ਨਕਸ਼ਾ ਫਾਈਲ",
+    "description": "ਨਕਸ਼ੇ ਦੀ ਡਾਟਾ ਫਾਈਲ (Google Earth ਤੋਂ KMZ ਜਾਂ KML) ਦਿਖਾਉਂਦਾ ਹੈ: ਇਸ ਦੀ ਹਰ ਥਾਂ ਸੂਚੀ ਵਜੋਂ, ਡਾਊਨਲੋਡ ਲਿੰਕ ਨਾਲ। ਇੰਟਰਐਕਟਿਵ ਨਕਸ਼ਾ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "ਨਕਸ਼ਾ ਫਾਈਲ",
+        "description": ".kmz ਜਾਂ .kml ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਉਸਦਾ ਲਿੰਕ ਦਿਓ।"
+      },
+      {
+        "property": "label",
+        "title": "ਨਕਸ਼ੇ ਦਾ ਨਾਂ",
+        "description": "ਨਕਸ਼ੇ ਦੇ ਸਿਰਲੇਖ ਵਜੋਂ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸਕ੍ਰੀਨ ਰੀਡਰ ਪੜ੍ਹਦੇ ਹਨ।"
+      },
+      {
+        "slot": "",
+        "title": "ਵੇਰਵਾ",
+        "description": "ਨਕਸ਼ਾ ਕੀ ਦਿਖਾਉਂਦਾ ਹੈ।"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "ਫਾਈਲ ਫਾਰਮੈਟ",
+        "description": "ਫਾਈਲ ਦੇ ਨਾਂ ਤੋਂ ਪਛਾਣਨ ਲਈ ਆਟੋਮੈਟਿਕ 'ਤੇ ਰਹਿਣ ਦਿਓ।",
+        "options": {
+          "": "ਆਟੋਮੈਟਿਕ",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

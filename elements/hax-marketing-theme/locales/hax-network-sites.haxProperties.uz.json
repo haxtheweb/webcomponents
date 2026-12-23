@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX tarmog‘i saytlari",
+    "description": "HAX tarmogʻidagi har bir sayt karta koʻrinishida, tarmoq panelining oʻz animatsion belgilari va ranglari bilan"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Qaysi saytlar, tartib bilan (boʻsh joy bilan ajratilgan id lar: web cloud try learn lab elements art psu); hammasi uchun boʻsh qoldiring"
+      }
+    ]
+  }
+}

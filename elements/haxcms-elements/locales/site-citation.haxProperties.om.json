@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Fuula kana wabeeffadhu",
+    "description": "Wabii APA, MLA, Chicago ykn BibTeX garagalfamuu danda'u, fuula kana ykn saayitii guutuuf, odeeffannoo saayitii irraa ijaarame"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Maal akka wabeeffatan",
+        "description": "Fuula ammaa ykn saayitii guutuu wabeeffadhu",
+        "options": {
+          "page": "Fuula kana",
+          "site": "Marsariitii guutuu"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Haala durtii",
+        "description": "Haala dura mul'atu; daawwattoonni jijjiiruu danda'u",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

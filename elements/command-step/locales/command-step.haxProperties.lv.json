@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Komandas solis",
+    "description": "Izpildāma komanda, kas jums jāredz, kad tā darbojas, un ko darīt, ja tā nedarbojas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Nosaukums",
+        "description": "Ko šis solis dara; redzams galvenē."
+      },
+      {
+        "property": "command",
+        "title": "Komanda",
+        "description": "Izpildāmā komanda. Vienkāršs teksts; rindu pārtraukumi tiek saglabāti."
+      },
+      {
+        "property": "output",
+        "title": "Jums vajadzētu redzēt",
+        "description": "Ko komanda izvada, kad tā darbojas. Atstājiet tukšu, lai šo daļu paslēptu."
+      },
+      {
+        "slot": "",
+        "title": "Ja tas nesakrīt",
+        "description": "Ko izmēģināt, ja izvade atšķiras."
+      }
+    ]
+  }
+}

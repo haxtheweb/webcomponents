@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} მზადდება ჩამოსატვირთად",
   "optionsFor": "{title}-ის ოფციები",
   "copySiteTitle": "დავაკოპიროთ {title}?",
+  "copySiteMessage": "ქმნის ახალ საიტს იმავე გვერდებით, ფაილებითა და პარამეტრებით, სახელად „{title} (copy)“. ორიგინალი არ იცვლება.",
   "copySiteConfirm": "საიტის კოპირება",
   "archiveSiteTitle": "დავაარქივოთ {title}?",
   "archiveSiteMessage": "{title} გამოვა თქვენი აქტიური საიტებიდან. ნებისმიერ დროს შეგიძლიათ აღადგინოთ ან ჩამოტვირთოთ დაარქივებულიდან.",

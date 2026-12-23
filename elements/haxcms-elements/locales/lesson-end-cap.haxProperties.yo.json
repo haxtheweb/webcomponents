@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ìparí ẹ̀kọ́",
+    "description": "Ó ń parí ẹ̀kọ́: ohun tí a kọ́, àwọn kókó, àyẹ̀wò àti ibi tí a máa lọ tẹ̀lé e."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Àwọn kókó pàtàkì",
+        "description": "Ohun tí a máa rántí, ọ̀kan nínú ọ̀kọ̀ọ̀kan."
+      },
+      {
+        "slot": "",
+        "title": "Àyẹ̀wò",
+        "description": "Ohun kan láti ronú lé, ìbéèrè ìrònú ara ẹni ló sábà máa ń jẹ́."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Ọ̀rọ̀ ìgbésẹ̀ tó kàn",
+        "description": "Tí ó bá ṣófo, a ń lo àkọlé ẹ̀kọ́ tó kàn."
+      },
+      {
+        "property": "nextLink",
+        "title": "Ìjápọ̀ ìgbésẹ̀ tó kàn",
+        "description": "Tí ó bá ṣófo, ó ń lọ sí ẹ̀kọ́ tó kàn."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ẹ̀kọ́",
+        "description": "Ojú-ewé ẹ̀kọ́ mìíràn tí a máa parí; òfo ni ẹ̀kọ́ ojú-ewé yìí."
+      }
+    ]
+  }
+}

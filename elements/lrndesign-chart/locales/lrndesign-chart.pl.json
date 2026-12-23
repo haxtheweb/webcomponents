@@ -2,10 +2,11 @@
   "barChart": "Dane · Wykres słupkowy",
   "lineChart": "Dane · Wykres liniowy",
   "pieChart": "Dane · Wykres kołowy",
-  "showDataTable": "Pokaż tabelę danych",
-  "downloadData": "Pobierz dane (.csv)",
-  "series": "Seria {n}",
   "barChartLabel": "wykres słupkowy",
   "lineChartLabel": "wykres liniowy",
-  "pieChartLabel": "wykres kołowy"
+  "pieChartLabel": "wykres kołowy",
+  "showDataTable": "Pokaż tabelę danych",
+  "dataTable": "Tabela danych",
+  "downloadData": "Pobierz dane (.csv)",
+  "series": "Seria {n}"
 }

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Ang aking pagkatuto",
+    "description": "Dashboard ng nagawa ng bisita sa pahina, seksyon o site na ito."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Saklaw",
+        "description": "Kung aling mga pahina ang saklaw nito, kaugnay ng pahinang ito",
+        "options": {
+          "page": "Ang pahinang ito",
+          "parent": "Parent na pahina at mga anak nito",
+          "branch": "Ang sangay na ito (parent at lahat ng nasa ilalim nito)",
+          "children": "Lahat ng anak sa ilalim ng pahinang ito",
+          "site": "Buong site"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Panimulang view",
+        "description": "Kung paano unang pinapangkat ng chart ang aktibidad",
+        "options": {
+          "concepts": "Mga konsepto",
+          "tags": "Mga Tag",
+          "sections": "Mga seksyon",
+          "activity": "Aktibidad",
+          "element": "Element",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Layunin",
+        "description": "Singsing ng layunin sa radar, sa porsyento (itinatago ito ng 0)"
+      },
+      {
+        "property": "tiles",
+        "title": "Mga tile ng buod"
+      },
+      {
+        "property": "chart",
+        "title": "Tsart"
+      },
+      {
+        "property": "pages",
+        "title": "Mga pahina"
+      },
+      {
+        "property": "recent",
+        "title": "Kamakailang aktibidad"
+      },
+      {
+        "property": "preferences",
+        "title": "Mga kagustuhan"
+      }
+    ]
+  }
+}

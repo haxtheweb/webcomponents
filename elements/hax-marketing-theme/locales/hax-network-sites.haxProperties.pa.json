@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX ਨੈੱਟਵਰਕ ਸਾਈਟਾਂ",
+    "description": "HAX ਨੈੱਟਵਰਕ ਦੀ ਹਰ ਸਾਈਟ ਕਾਰਡ ਵਜੋਂ, ਨੈੱਟਵਰਕ ਬਾਰ ਦੇ ਆਪਣੇ ਐਨੀਮੇਟਡ ਆਈਕਨਾਂ ਅਤੇ ਰੰਗਾਂ ਨਾਲ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "ਕਿਹੜੀਆਂ ਸਾਈਟਾਂ, ਕ੍ਰਮ ਅਨੁਸਾਰ (ਖਾਲੀ ਥਾਂ ਨਾਲ ਵੱਖ ਕੀਤੇ id: web cloud try learn lab elements art psu); ਸਾਰੀਆਂ ਲਈ ਖਾਲੀ ਛੱਡੋ"
+      }
+    ]
+  }
+}

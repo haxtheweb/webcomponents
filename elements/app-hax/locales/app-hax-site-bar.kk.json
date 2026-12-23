@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} жүктеп алуға дайындалуда",
   "optionsFor": "{title} опциялары",
   "copySiteTitle": "{title} көшірілсін бе?",
+  "copySiteMessage": "Дәл сондай беттері, файлдары және параметрлері бар «{title} (copy)» атты жаңа сайт жасайды. Түпнұсқа өзгермейді.",
   "copySiteConfirm": "Сайтты көшіру",
   "archiveSiteTitle": "{title} мұрағатталсын ба?",
   "archiveSiteMessage": "{title} белсенді сайттарыңыздан шығады. Оны кез келген уақытта Мұрағаттан қалпына келтіруге немесе жүктеп алуға болады.",

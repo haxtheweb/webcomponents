@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Odtwarzacz osi czasu",
+    "description": "Wydarzenia w czasie na trzy sposoby: przeciągane pasma z przeglądem, jeden slajd na wydarzenie lub zwykła lista. Wydarzenia to lista, którą piszesz, każde z datą i nagłówkiem."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Tytuł",
+        "description": "Wyświetlane w nagłówku osi czasu."
+      },
+      {
+        "property": "view",
+        "title": "Widok",
+        "description": "Jak otwiera się oś czasu: pasma do przeciągania, jeden slajd na wydarzenie lub zwykła lista.",
+        "options": {
+          "bands": "Pasma",
+          "slides": "Slajdy",
+          "list": "Lista"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Zdarzenia",
+        "description": "Lista z jednym punktem na wydarzenie. Zacznij każdy punkt od daty w elemencie time, potem nagłówek, a potem dowolny tekst lub obraz."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ukryj nagłówek",
+        "description": "Pomiń ramkę i nagłówek, gdy oś czasu jest wewnątrz innego bloku."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Miwani ya baadaye",
+    "description": "Future Traveler anaelea akiwa na miwani inayong'aa; mbofye ili kusafiri hadi kipindi kingine"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Mstari chini yake"
+      },
+      {
+        "property": "hint",
+        "title": "Jinsi ya kubadilisha enzi"
+      },
+      {
+        "property": "era",
+        "title": "Enzi anayoanzia",
+        "options": {
+          "now": "Leo",
+          "steam": "Miaka ya 1880, enzi ya mvuke",
+          "nouveau": "Miaka ya 1900, ajabu ya kisasa",
+          "deco": "Miaka ya 1920 yenye shamrashamra",
+          "wartime": "Miaka ya 1940, bango la nyuma ya vita",
+          "tomorrow": "Miaka ya 1960, ulimwengu wa kesho",
+          "rainbow": "Miaka ya 1970, upinde wa mvua",
+          "stripes": "Miaka ya 1980, mtindo wa kampuni",
+          "neon": "Miaka ya 1980, cyberpunk",
+          "handheld": "Kifaa cha mkononi, kijani nne",
+          "web": "Miaka ya 1990, wavuti ya mwanzo",
+          "polygon": "Poligoni za biti 64",
+          "flash": "Miaka ya 2000, katuni ya wavuti",
+          "terminal": "Terminali"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ficha safu ya enzi"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Lebo ya kitufe kwa visoma skrini"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Lebo ya safu ya enzi"
+      }
+    ]
+  }
+}

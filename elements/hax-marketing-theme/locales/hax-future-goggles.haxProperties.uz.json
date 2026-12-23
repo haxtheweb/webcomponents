@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Kelajak koʻzoynagi",
+    "description": "Future Traveler koʻzoynagi yonib havoda suzib turadi; boshqa vaqtga sayohat qilish uchun uni bosing"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Uning ostidagi qator"
+      },
+      {
+        "property": "hint",
+        "title": "Davrni qanday almashtirish mumkin"
+      },
+      {
+        "property": "era",
+        "title": "U boshlaydigan davr",
+        "options": {
+          "now": "Bugun",
+          "steam": "1880-yillar, bugʻ davri",
+          "nouveau": "1900-yillar, zamonaviy moʻjiza",
+          "deco": "1920-yillar, shovqinli yigirmanchi yillar",
+          "wartime": "1940-yillar, front orti plakati",
+          "tomorrow": "1960-yillar, ertangi dunyo",
+          "rainbow": "1970-yillar, kamalak",
+          "stripes": "1980-yillar, korporativ",
+          "neon": "1980-yillar, kiberpank",
+          "handheld": "Qoʻl konsoli, toʻrt xil yashil",
+          "web": "1990-yillar, dastlabki veb",
+          "polygon": "64 bitli poligonlar",
+          "flash": "2000-yillar, veb multfilm",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Davrlar qatorini yashirish"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Ekran oʻqish dasturlari uchun tugma yorligʻi"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Davrlar qatorining yorligʻi"
+      }
+    ]
+  }
+}

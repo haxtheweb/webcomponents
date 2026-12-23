@@ -21,6 +21,8 @@
   "viewsDescription": "คิวรีที่บันทึกไว้ซึ่งแสดงเป็นบล็อก",
   "features": "ฟีเจอร์",
   "featuresDescription": "เปิดหรือปิดความสามารถต่าง ๆ",
+  "plugins": "ปลั๊กอิน",
+  "pluginsDescription": "เปิดหรือปิดปลั๊กอินสำหรับเว็บไซต์นี้",
   "editor": "ตัวแก้ไข",
   "editorDescription": "ระดับประสบการณ์และแถบเครื่องมือ",
   "blocks": "บล็อก",

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Yachachiypa qhawariynin",
+    "description": "Yachachiypa qallariyninpi aswan chaniyuqkunap pisiyachisqan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Munasqakuna",
+        "description": "Imatam yachaqkuna rurayta atinqaku, sapankama."
+      },
+      {
+        "property": "needs",
+        "title": "Kaykunata munanki",
+        "description": "Imakuna, cuentakuna utaq wakichiy kananpaq, sapankama."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Pacha yupayta pakay",
+        "description": "Hayk'a pachatam yachachiy apan, imayuqmi, chayta pakay."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Yachachiy",
+        "description": "Huk yachachiypa p'anqan willanapaq; ch'usaqqa kay p'anqap yachachiyninmi."
+      }
+    ]
+  }
+}

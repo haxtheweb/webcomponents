@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Isishwankathelo sesifundo",
+    "description": "Ibhloko yesishwankathelo sokubalaseleyo ekuqaleni kwesifundo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Iinjongo",
+        "description": "Into abafundi abaya kuba nako ukuyenza, ibe nye nganye."
+      },
+      {
+        "property": "needs",
+        "title": "Uya kufuna",
+        "description": "Izixhobo, iiakhawunti okanye ulungiselelo ekufuneka lube khona, ibe nye nganye."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Fihla uqikelelo lwexesha",
+        "description": "Fihla ukuba isifundo sithatha ixesha elingakanani nokuba siqulathe ntoni."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Isifundo",
+        "description": "Iphepha lesinye isifundo ekufuneka sichazwe; okungenanto sisifundo seli phepha."
+      }
+    ]
+  }
+}

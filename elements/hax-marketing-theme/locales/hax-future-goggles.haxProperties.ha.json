@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tabaran gaba",
+    "description": "Future Traveler yana shawagi da tabaransa a kunne; danna shi don tafiya zuwa wani zamani"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Layin da ke ƙarƙashinsa"
+      },
+      {
+        "property": "hint",
+        "title": "Yadda ake canza zamani"
+      },
+      {
+        "property": "era",
+        "title": "Zamanin da yake farawa",
+        "options": {
+          "now": "Yau",
+          "steam": "1880s, zamanin tururi",
+          "nouveau": "1900s, abin mamaki na zamani",
+          "deco": "1920s masu armashi",
+          "wartime": "1940s, fastar gida",
+          "tomorrow": "1960s, duniyar gobe",
+          "rainbow": "1970s, bakan gizo",
+          "stripes": "1980s, na kamfani",
+          "neon": "1980s, cyberpunk",
+          "handheld": "Na hannu, kore huɗu",
+          "web": "1990s, farkon yanar gizo",
+          "polygon": "Siffofi masu kusurwoyi na 64-bit",
+          "flash": "2000s, zane mai motsi na yanar gizo",
+          "terminal": "Tasha"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ɓoye jerin zamanai"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Alamar maɓalli don masu karanta allo"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Alama don jerin zamanai"
+      }
+    ]
+  }
+}

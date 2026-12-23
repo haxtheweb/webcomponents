@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX نیٹ ورک سائٹاں",
+    "description": "HAX نیٹ ورک دی ہر سائٹ کارڈ وجوں، نیٹ ورک بار دے اپنے چلدے آئیکناں تے رنگاں نال"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "کیہڑیاں سائٹاں، ترتیب نال (آئی ڈیاں خالی تھاں نال وکھریاں: web cloud try learn lab elements art psu)؛ ساریاں لئی خالی چھڈو"
+      }
+    ]
+  }
+}

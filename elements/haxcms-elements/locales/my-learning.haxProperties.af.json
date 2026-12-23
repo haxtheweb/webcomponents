@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "My leer",
+    "description": "Paneelbord van wat die besoeker op hierdie bladsy, afdeling of werf gedoen het."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Omvang",
+        "description": "Watter bladsye dit dek, relatief tot hierdie bladsy",
+        "options": {
+          "page": "Hierdie bladsy",
+          "parent": "Ouerbladsy en sy kinders",
+          "branch": "Hierdie tak (ouer en alles daaronder)",
+          "children": "Alle kinders onder hierdie bladsy",
+          "site": "Hele werf"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Begin in aansig",
+        "description": "Hoe die grafiek aktiwiteit eerste groepeer",
+        "options": {
+          "concepts": "Konsepte",
+          "tags": "Etikette",
+          "sections": "Afdelings",
+          "activity": "Aktiwiteit",
+          "element": "Element",
+          "map": "Kaart"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Doelwit",
+        "description": "Doelring op die radar, in persent (0 versteek dit)"
+      },
+      {
+        "property": "tiles",
+        "title": "Opsommingsteëls"
+      },
+      {
+        "property": "chart",
+        "title": "Grafiek"
+      },
+      {
+        "property": "pages",
+        "title": "Bladsye"
+      },
+      {
+        "property": "recent",
+        "title": "Onlangse aktiwiteit"
+      },
+      {
+        "property": "preferences",
+        "title": "Voorkeure"
+      }
+    ]
+  }
+}

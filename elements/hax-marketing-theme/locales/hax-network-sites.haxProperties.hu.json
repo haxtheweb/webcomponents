@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX hálózat webhelyei",
+    "description": "A HAX-hálózat összes webhelye kártyán, a hálózati sáv saját animált ikonjaival és színeivel"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Mely webhelyek, sorrendben (azonosítók szóközzel elválasztva: web cloud try learn lab elements art psu); üresen hagyva az összes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "ਮੇਰੀ ਸਿਖਲਾਈ",
+    "description": "ਵਿਜ਼ਟਰ ਨੇ ਇਸ ਪੰਨੇ, ਭਾਗ ਜਾਂ ਸਾਈਟ 'ਤੇ ਜੋ ਕੀਤਾ ਉਸਦਾ ਡੈਸ਼ਬੋਰਡ।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ਦਾਇਰਾ",
+        "description": "ਇਸ ਪੰਨੇ ਦੇ ਮੁਕਾਬਲੇ ਕਿਹੜੇ ਪੰਨੇ ਸ਼ਾਮਲ ਹਨ",
+        "options": {
+          "page": "ਇਹ ਪੰਨਾ",
+          "parent": "ਮੂਲ ਪੰਨਾ ਅਤੇ ਉਸਦੇ ਉਪ-ਪੰਨੇ",
+          "branch": "ਇਹ ਸ਼ਾਖਾ (ਮੂਲ ਪੰਨਾ ਅਤੇ ਉਸਦੇ ਹੇਠਾਂ ਸਭ ਕੁਝ)",
+          "children": "ਇਸ ਪੰਨੇ ਦੇ ਹੇਠਾਂ ਸਾਰੇ ਉਪ-ਪੰਨੇ",
+          "site": "ਪੂਰੀ ਸਾਈਟ"
+        }
+      },
+      {
+        "property": "view",
+        "title": "ਸ਼ੁਰੂਆਤੀ ਦ੍ਰਿਸ਼",
+        "description": "ਚਾਰਟ ਪਹਿਲਾਂ ਗਤੀਵਿਧੀ ਨੂੰ ਕਿਵੇਂ ਸਮੂਹਬੱਧ ਕਰਦਾ ਹੈ",
+        "options": {
+          "concepts": "ਸੰਕਲਪ",
+          "tags": "ਟੈਗ",
+          "sections": "ਭਾਗ",
+          "activity": "ਗਤੀਵਿਧੀ",
+          "element": "ਤੱਤ",
+          "map": "ਨਕਸ਼ਾ"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "ਟੀਚਾ",
+        "description": "ਰਡਾਰ 'ਤੇ ਟੀਚੇ ਦਾ ਘੇਰਾ, ਪ੍ਰਤੀਸ਼ਤ ਵਿੱਚ (0 ਇਸਨੂੰ ਲੁਕਾਉਂਦਾ ਹੈ)"
+      },
+      {
+        "property": "tiles",
+        "title": "ਸਾਰ ਟਾਈਲਾਂ"
+      },
+      {
+        "property": "chart",
+        "title": "ਚਾਰਟ"
+      },
+      {
+        "property": "pages",
+        "title": "ਪੰਨੇ"
+      },
+      {
+        "property": "recent",
+        "title": "ਹਾਲੀਆ ਗਤੀਵਿਧੀ"
+      },
+      {
+        "property": "preferences",
+        "title": "ਤਰਜੀਹਾਂ"
+      }
+    ]
+  }
+}

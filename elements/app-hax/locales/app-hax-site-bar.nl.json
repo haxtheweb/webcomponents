@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} wordt klaargemaakt om te downloaden",
   "optionsFor": "Opties voor {title}",
   "copySiteTitle": "{title} kopiëren?",
+  "copySiteMessage": "Maakt een nieuwe site met dezelfde pagina's, bestanden en instellingen, genaamd \"{title} (copy)\". Het origineel verandert niet.",
   "copySiteConfirm": "Site kopiëren",
   "archiveSiteTitle": "{title} archiveren?",
   "archiveSiteMessage": "{title} verdwijnt uit je actieve sites. Je kunt het op elk moment herstellen of downloaden via Gearchiveerd.",

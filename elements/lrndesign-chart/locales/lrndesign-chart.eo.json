@@ -2,10 +2,11 @@
   "barChart": "Datumoj · Stangodiagramo",
   "lineChart": "Datumoj · Liniodiagramo",
   "pieChart": "Datumoj · Cirkla diagramo",
-  "showDataTable": "Montri datumtabelon",
-  "downloadData": "Elŝuti datumojn (.csv)",
-  "series": "Serio {n}",
   "barChartLabel": "stangodiagramo",
   "lineChartLabel": "liniodiagramo",
-  "pieChartLabel": "cirkla diagramo"
+  "pieChartLabel": "cirkla diagramo",
+  "showDataTable": "Montri datumtabelon",
+  "dataTable": "Datumtabelo",
+  "downloadData": "Elŝuti datumojn (.csv)",
+  "series": "Serio {n}"
 }

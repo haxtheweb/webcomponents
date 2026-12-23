@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mening oʻqishim",
+    "description": "Tashrif buyuruvchi shu sahifa, boʻlim yoki saytda nima qilganini koʻrsatuvchi panel."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Qamrov",
+        "description": "Shu sahifaga nisbatan qaysi sahifalarni qamrab oladi",
+        "options": {
+          "page": "Bu sahifa",
+          "parent": "Ota sahifa va uning quyi sahifalari",
+          "branch": "Shu tarmoq (ota sahifa va uning ostidagi hammasi)",
+          "children": "Shu sahifaning barcha quyi sahifalari",
+          "site": "Butun sayt"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Boshlangʻich koʻrinish",
+        "description": "Diagramma faoliyatni avval qanday guruhlaydi",
+        "options": {
+          "concepts": "Tushunchalar",
+          "tags": "Teglar",
+          "sections": "Bo‘limlar",
+          "activity": "Faoliyat",
+          "element": "Element",
+          "map": "Xarita"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Maqsad",
+        "description": "Radardagi maqsad halqasi, foizda (0 uni yashiradi)"
+      },
+      {
+        "property": "tiles",
+        "title": "Xulosa kataklari"
+      },
+      {
+        "property": "chart",
+        "title": "Diagramma"
+      },
+      {
+        "property": "pages",
+        "title": "Sahifalar"
+      },
+      {
+        "property": "recent",
+        "title": "So‘nggi faoliyat"
+      },
+      {
+        "property": "preferences",
+        "title": "Afzalliklar"
+      }
+    ]
+  }
+}

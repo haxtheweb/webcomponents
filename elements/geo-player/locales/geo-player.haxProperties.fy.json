@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kaarttriem",
+    "description": "Toant in triem mei kaartgegevens (KMZ of KML út Google Earth): elk plak deryn as in list, mei in downloadkeppeling. De ynteraktive kaart komt noch."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kaarttriem",
+        "description": "Upload of keppelje in .kmz- of .kml-triem."
+      },
+      {
+        "property": "label",
+        "title": "Kaartnamme",
+        "description": "Toand as de kop fan de kaart en foarlêzen troch skermlêzers."
+      },
+      {
+        "slot": "",
+        "title": "Beskriuwing",
+        "description": "Wat de kaart toant."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Triemformaat",
+        "description": "Lit op Automatysk stean om it út de triemnamme te lêzen.",
+        "options": {
+          "": "Automatysk",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "या पृष्ठाचा संदर्भ द्या",
+    "description": "या पृष्ठासाठी किंवा संपूर्ण साइटसाठी, साइटच्या माहितीवरून तयार केलेला कॉपी करण्यायोग्य APA, MLA, Chicago किंवा BibTeX संदर्भ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "कशाचा संदर्भ द्यायचा",
+        "description": "सध्याच्या पृष्ठाचा किंवा संपूर्ण साइटचा संदर्भ द्या",
+        "options": {
+          "page": "हे पान",
+          "site": "संपूर्ण साइट"
+        }
+      },
+      {
+        "property": "format",
+        "title": "मूलभूत शैली",
+        "description": "प्रथम दाखवली जाणारी शैली; अभ्यागत शैली बदलू शकतात",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

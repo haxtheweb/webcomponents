@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Penutup pelajaran",
+    "description": "Menutup pelajaran: apa yang diliputi, perkara utama, semakan dan ke mana seterusnya."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Perkara utama",
+        "description": "Apa yang perlu diingati, satu setiap item."
+      },
+      {
+        "slot": "",
+        "title": "Semakan",
+        "description": "Sesuatu untuk direnungkan, biasanya soalan refleksi kendiri."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Teks langkah seterusnya",
+        "description": "Kosong menggunakan tajuk pelajaran seterusnya."
+      },
+      {
+        "property": "nextLink",
+        "title": "Pautan langkah seterusnya",
+        "description": "Kosong pergi ke pelajaran seterusnya."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Pelajaran",
+        "description": "Halaman pelajaran lain untuk ditutup; kosong ialah pelajaran halaman ini."
+      }
+    ]
+  }
+}

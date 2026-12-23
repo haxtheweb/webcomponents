@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Lektionsübersicht",
+    "description": "Ein zusammenfassender Block mit Highlights am Anfang einer Lektion."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Lernziele",
+        "description": "Was Lernende können werden, jeweils ein Punkt."
+      },
+      {
+        "property": "needs",
+        "title": "Du brauchst",
+        "description": "Materialien, Konten oder Vorbereitungen, die bereitstehen sollten, jeweils ein Punkt."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Zeitschätzung ausblenden",
+        "description": "Ausblenden, wie lange die Lektion dauert und was sie enthält."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lektion",
+        "description": "Die Seite einer anderen Lektion, die beschrieben werden soll; leer steht für die Lektion dieser Seite."
+      }
+    ]
+  }
+}

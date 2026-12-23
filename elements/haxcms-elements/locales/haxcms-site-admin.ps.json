@@ -21,6 +21,8 @@
   "viewsDescription": "خوندي شوې پوښتنې چې د بلاکونو په توګه ښودل کیږي",
   "features": "ځانګړنې",
   "featuresDescription": "وړتیاوې فعال یا غیرفعال کړئ",
+  "plugins": "پلگ انونه",
+  "pluginsDescription": "د دې وېبپاڼې پلگ انونه فعال یا بند کړئ",
   "editor": "سمونګر",
   "editorDescription": "د تجربې کچه او د وسیلو پټه",
   "blocks": "بلاکونه",

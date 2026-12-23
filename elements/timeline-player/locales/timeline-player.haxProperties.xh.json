@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Isidlali somgca wexesha",
+    "description": "Iziganeko ngexesha, ngeendlela ezintathu: iibhendi ezirhuqwayo nesishwankathelo, isilayidi esinye isiganeko ngasinye, okanye uluhlu olulula. Iziganeko luluhlu olubhalayo, nganye inomhla nesihloko."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Isihloko",
+        "description": "Iboniswa kwintloko yomgca wexesha."
+      },
+      {
+        "property": "view",
+        "title": "Umbono",
+        "description": "Indlela ovuleka ngayo umgca wexesha: iibhendi ozirhuqayo, isilayidi esinye isiganeko ngasinye, okanye uluhlu olulula.",
+        "options": {
+          "bands": "Imitya",
+          "slides": "Izilayidi",
+          "list": "Uluhlu"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Iziganeko",
+        "description": "Uluhlu olunento enye isiganeko ngasinye. Qala into nganye ngomhla kwielementi ye-time, emva koko isihloko, emva koko nawuphi na umbhalo okanye umfanekiso."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Fihla intloko",
+        "description": "Shiya ngaphandle ifreyimu nentloko, komgca wexesha ongaphakathi kwenye ibhloko."
+      }
+    ]
+  }
+}

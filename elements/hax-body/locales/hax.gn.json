@@ -425,6 +425,9 @@
   "layout3-1": "2: ipeve ha ipo'ive",
   "linkAddress": "Joaju rendaguéra",
   "linkPlaceholder": "Emboja térã ehai peteĩ joaju",
+  "linkNewWindow": "Embojuruja ovetã pyahúpe",
+  "linkOpensNewWindow": "Ojeike ovetã pyahúpe",
+  "linkOptions": "Joajuha jeporavorã",
   "listsOnly": "Lista añoite",
   "moreFormats": "Hetave formato",
   "moreTools": "Hetave tembiporu",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ndaipóri tembiecharã ojojoguáva upe mboguasúre.",
   "includeTemplateFiles": "Emoinge marandurenda oipurúva",
   "includeTemplateFilesDescription": "Ombohasa ta'ãnga ha kuatia ojoajúva, omba'apo hag̃ua ambue ñanduti rendápe avei.",
+  "templateSavedIn": "Tembiecharã \"{title}\" oñeñongatúma ({where})",
+  "templateSavedInWithOneFile": "Tembiecharã \"{title}\" oñeñongatúma 1 marandurenda ndive ({where})",
+  "templateSavedInWithFiles": "Tembiecharã \"{title}\" oñeñongatúma {count} marandurenda ndive ({where})",
+  "templateSavedInWithoutFiles": "Tembiecharã \"{title}\" oñeñongatúma ({where}), ha katu ndaha'éi imarandurenda kuéra: {message}",
   "uploadTooLarge": "marandurenda ha'e {size} MB, ha ko ñanduti renda oguerahakuaa marandurenda {max} MB peve"
 }

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Isinyathelo somyalo",
+    "description": "Umyalo okumelwe usetshenziswe, okufanele ukubone uma usebenza, nokumele ukwenze uma ungasebenzi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Isihloko",
+        "description": "Okwenziwa yilesi sinyathelo, kuboniswa enhlokweni yaso."
+      },
+      {
+        "property": "command",
+        "title": "Umyalo",
+        "description": "Umyalo okumelwe usetshenziswe. Umbhalo ongenalutho; ukuhlukaniswa kwemigqa kuyagcinwa."
+      },
+      {
+        "property": "output",
+        "title": "Kufanele ubone",
+        "description": "Okuphrintwa umyalo uma usebenza. Shiya kungenalutho ukuze ufihle le ngxenye."
+      },
+      {
+        "slot": "",
+        "title": "Uma kungafani",
+        "description": "Okungazanywa uma umphumela uhlukile."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Moje učení",
+    "description": "Přehled toho, co návštěvník udělal na této stránce, v sekci nebo na webu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Rozsah",
+        "description": "Které stránky pokrývá vzhledem k této stránce",
+        "options": {
+          "page": "Tato stránka",
+          "parent": "Nadřazená stránka a její podstránky",
+          "branch": "Tato větev (nadřazená stránka a vše pod ní)",
+          "children": "Všechny podstránky této stránky",
+          "site": "Celý web"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Výchozí zobrazení",
+        "description": "Jak graf nejprve seskupí aktivitu",
+        "options": {
+          "concepts": "Pojmy",
+          "tags": "Štítky",
+          "sections": "Sekce",
+          "activity": "Aktivita",
+          "element": "Prvek",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Cíl",
+        "description": "Kruh cíle na radaru v procentech (0 ho skryje)"
+      },
+      {
+        "property": "tiles",
+        "title": "Souhrnné dlaždice"
+      },
+      {
+        "property": "chart",
+        "title": "Graf"
+      },
+      {
+        "property": "pages",
+        "title": "Stránky"
+      },
+      {
+        "property": "recent",
+        "title": "Nedávná aktivita"
+      },
+      {
+        "property": "preferences",
+        "title": "Předvolby"
+      }
+    ]
+  }
+}

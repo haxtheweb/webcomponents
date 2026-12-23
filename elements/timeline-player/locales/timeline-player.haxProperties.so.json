@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ciyaariyaha jadwalka waqtiga",
+    "description": "Dhacdooyinka waqtiga, saddex siyaabood: xadhko la jiidi karo oo leh dulmar, hal bog-muujin dhacdo kasta, ama liis caadi ah. Dhacdooyinku waa liis aad qorto, mid kasta oo leh taariikh iyo cinwaan."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Cinwaan",
+        "description": "Waxaa lagu muujiyaa madaxa jadwalka waqtiga."
+      },
+      {
+        "property": "view",
+        "title": "Muuqaal",
+        "description": "Sida jadwalka waqtigu u furmo: xadhko aad jiiddo, hal bog-muujin dhacdo kasta, ama liiska caadiga ah.",
+        "options": {
+          "bands": "Xariiqyo",
+          "slides": "Sleydhyo",
+          "list": "Liis"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Dhacdooyin",
+        "description": "Liis leh hal shay dhacdo kasta. Shay kasta ku bilow taariikh ku jirta curiye time, kadib cinwaan, kadib qoraal ama sawir kasta."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Qari madaxa",
+        "description": "Ka tag xuduudda iyo madaxa, jadwal waqti oo ku dhex jira qayb kale."
+      }
+    ]
+  }
+}

@@ -21,6 +21,8 @@
   "viewsDescription": "Gestoorde navrae wat as blokke gewys word",
   "features": "Funksies",
   "featuresDescription": "Skakel funksies aan of af",
+  "plugins": "Inproppe",
+  "pluginsDescription": "Skakel inproppe vir hierdie werf aan of af",
   "editor": "Redigeerder",
   "editorDescription": "Ervaringsvlak en nutsbalk",
   "blocks": "Blokke",

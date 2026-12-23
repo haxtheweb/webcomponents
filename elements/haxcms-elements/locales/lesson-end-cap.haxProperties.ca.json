@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tancament de la lliçó",
+    "description": "Tanca una lliçó: què s'ha tractat, els punts clau, un repàs i cap on continuar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Punts clau",
+        "description": "Què cal recordar, un per element."
+      },
+      {
+        "slot": "",
+        "title": "Repàs",
+        "description": "Alguna cosa sobre la qual reflexionar, normalment una pregunta d'autoreflexió."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Text del pas següent",
+        "description": "Buit fa servir el títol de la lliçó següent."
+      },
+      {
+        "property": "nextLink",
+        "title": "Enllaç del pas següent",
+        "description": "Buit porta a la lliçó següent."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lliçó",
+        "description": "La pàgina d'una altra lliçó que cal tancar; buit és la lliçó d'aquesta pàgina."
+      }
+    ]
+  }
+}

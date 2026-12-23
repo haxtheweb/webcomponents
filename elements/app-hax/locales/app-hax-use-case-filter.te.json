@@ -152,6 +152,7 @@
   "importKindQuiz": "క్విజ్‌లు",
   "importKindLink": "లింక్‌లు",
   "importKindFiles": "ఫైల్‌లు",
+  "noKitsMatchSearch": "\"{term}\"కు సరిపోయే Kit ఏదీ లేదు.",
   "clearSearch": "శోధనను క్లియర్ చేయండి",
   "showAllKits": "అన్ని కిట్‌లను చూపించు",
   "archivedSitesHeading": "ఆర్కైవ్ చేసిన సైట్‌లు",

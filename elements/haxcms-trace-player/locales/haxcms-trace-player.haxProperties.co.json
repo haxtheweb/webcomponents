@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Lettore di tracce",
+    "description": "Rilegge una traccia di u mutore HAXcms: i hook scattati è l'estensioni chì l'anu eseguiti, ogni duminiu di almacenamentu, u bloccu di u situ è a risposta. Paraguna duie tracce avvenimentu per avvenimentu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Schedariu di traccia",
+        "description": "Un'espurtazione NDJSON da a vista Traces di l'estensione di ghjurnale, o una traccia sola in JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transazzione",
+        "description": "L'id di a traccia da mustrà prima; a prima transazzione di u schedariu s'ellu hè viotu"
+      },
+      {
+        "property": "compareId",
+        "title": "Paragunà cù",
+        "description": "L'id di a traccia da paragunà in a vista Paragunà"
+      },
+      {
+        "property": "view",
+        "title": "Vista",
+        "description": "Viotu mostra a cronolugia, o a lista per quelli chì preferiscenu menu muvimentu",
+        "options": {
+          "": "Cronolugia (lista cù muvimentu riduttu)",
+          "timeline": "Cronulugia",
+          "list": "Lista",
+          "compare": "Paragunà"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Archivo de mapa",
+    "description": "Muestra un archivo de datos de mapa (KMZ o KML de Google Earth): todos sus lugares en una lista, con un enlace de descarga. El mapa interactivo llegará pronto."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Archivo de mapa",
+        "description": "Sube o enlaza un archivo .kmz o .kml."
+      },
+      {
+        "property": "label",
+        "title": "Nombre del mapa",
+        "description": "Se muestra como título del mapa y lo leen los lectores de pantalla."
+      },
+      {
+        "slot": "",
+        "title": "Descripción",
+        "description": "Lo que muestra el mapa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Formato de archivo",
+        "description": "Déjalo en Automático para detectarlo por el nombre del archivo.",
+        "options": {
+          "": "Automático",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

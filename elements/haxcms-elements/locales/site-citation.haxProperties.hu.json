@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Hivatkozás erre az oldalra",
+    "description": "Másolható APA-, MLA-, Chicago- vagy BibTeX-hivatkozás erre az oldalra vagy a teljes webhelyre, a webhely adataiból összeállítva"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Mire hivatkozzon",
+        "description": "Hivatkozás az aktuális oldalra vagy a teljes webhelyre",
+        "options": {
+          "page": "Ez az oldal",
+          "site": "Teljes webhely"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Alapértelmezett stílus",
+        "description": "Az elsőként látható stílus; a látogatók válthatnak",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

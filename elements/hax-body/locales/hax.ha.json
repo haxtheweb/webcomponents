@@ -425,6 +425,9 @@
   "layout3-1": "2: mafi faɗi & mafi kunkuntu",
   "linkAddress": "Adireshin hanyar haɗi",
   "linkPlaceholder": "Liƙa ko rubuta hanyar haɗi",
+  "linkNewWindow": "Buɗe a sabuwar taga",
+  "linkOpensNewWindow": "Yana buɗewa a sabuwar taga",
+  "linkOptions": "Zaɓuɓɓukan hanyar haɗi",
   "listsOnly": "Jeri kaɗai",
   "moreFormats": "Ƙarin tsare-tsare",
   "moreTools": "Ƙarin kayan aiki",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Babu samfurin da ya dace da wannan tacewa.",
   "includeTemplateFiles": "Haɗa fayilolin da yake amfani da su",
   "includeTemplateFilesDescription": "Yana kwafin hotuna da takardun da yake haɗawa da su, don ya yi aiki a wani shafi ma.",
+  "templateSavedIn": "An ajiye samfuri \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "An ajiye samfuri \"{title}\" tare da fayil 1 ({where})",
+  "templateSavedInWithFiles": "An ajiye samfuri \"{title}\" tare da fayiloli {count} ({where})",
+  "templateSavedInWithoutFiles": "An ajiye samfuri \"{title}\" ({where}), amma ba a ajiye fayilolinsa ba: {message}",
   "uploadTooLarge": "fayil ɗin {size} MB ne, kuma wannan shafi yana karɓar fayiloli har zuwa {max} MB"
 }

@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Ukufunda kwami",
+    "description": "Ideshibhodi yalokho isivakashi esikwenzile kuleli khasi, isigaba noma isayithi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ububanzi",
+        "description": "Imaphi amakhasi ehlanganisa wona, maqondana naleli khasi",
+        "options": {
+          "page": "Leli khasi",
+          "parent": "Ikhasi elingumzali namakhasi alo angaphansi",
+          "branch": "Leli gatsha (umzali nakho konke okungaphansi kwakhe)",
+          "children": "Wonke amakhasi angaphansi kwaleli khasi",
+          "site": "Isayithi lonke"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Ukubuka kokuqala",
+        "description": "Indlela ishadi eliqoqa ngayo umsebenzi kuqala",
+        "options": {
+          "concepts": "Imiqondo",
+          "tags": "Omaka",
+          "sections": "Izigaba",
+          "activity": "Umsebenzi",
+          "element": "I-elementi",
+          "map": "Imephu"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Inhloso",
+        "description": "Indandatho yenhloso ku-radar, ngamaphesenti (u-0 uyayifihla)"
+      },
+      {
+        "property": "tiles",
+        "title": "Amabhokisi okufingqa"
+      },
+      {
+        "property": "chart",
+        "title": "Ishadi"
+      },
+      {
+        "property": "pages",
+        "title": "Amakhasi"
+      },
+      {
+        "property": "recent",
+        "title": "Umsebenzi wakamuva"
+      },
+      {
+        "property": "preferences",
+        "title": "Okuncamelayo"
+      }
+    ]
+  }
+}

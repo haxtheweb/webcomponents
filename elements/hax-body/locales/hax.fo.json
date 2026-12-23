@@ -425,6 +425,9 @@
   "layout3-1": "2: breiðari & smalari",
   "linkAddress": "Leinkjabústaður",
   "linkPlaceholder": "Set inn ella skriva eitt leinki",
+  "linkNewWindow": "Lat upp í nýggjum glugga",
+  "linkOpensNewWindow": "Letur upp í nýggjum glugga",
+  "linkOptions": "Leinkjuval",
   "listsOnly": "Bert listar",
   "moreFormats": "Fleiri snið",
   "moreTools": "Fleiri amboð",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ongar skabelónir samsvara við hetta filtrið.",
   "includeTemplateFiles": "Tak við fílurnar, hon brúkar",
   "includeTemplateFilesDescription": "Avritar myndirnar og skjølini, hon leinkjar til, so hon virkar eisini á aðrari heimasíðu.",
+  "templateSavedIn": "Skabelónin \"{title}\" er goymd ({where})",
+  "templateSavedInWithOneFile": "Skabelónin \"{title}\" er goymd við 1 fílu ({where})",
+  "templateSavedInWithFiles": "Skabelónin \"{title}\" er goymd við {count} fílum ({where})",
+  "templateSavedInWithoutFiles": "Skabelónin \"{title}\" er goymd ({where}), men ikki fílurnar: {message}",
   "uploadTooLarge": "fílan er {size} MB, og henda heimasíðan tekur fílur upp til {max} MB"
 }

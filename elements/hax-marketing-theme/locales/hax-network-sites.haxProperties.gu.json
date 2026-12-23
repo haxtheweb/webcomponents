@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX નેટવર્ક સાઇટ્સ",
+    "description": "HAX નેટવર્કની દરેક સાઇટ કાર્ડ તરીકે, નેટવર્ક બારનાં પોતાનાં એનિમેટેડ આઇકન અને રંગો સાથે"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "કઈ સાઇટ્સ, ક્રમમાં (જગ્યાથી અલગ કરેલા id: web cloud try learn lab elements art psu); બધા માટે ખાલી રાખો"
+      }
+    ]
+  }
+}

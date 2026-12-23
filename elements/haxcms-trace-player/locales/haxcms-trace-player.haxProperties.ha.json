@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Mai kunna bin sawu",
+    "description": "Yana sake kunna sawun injin HAXcms: ƙugiyoyin da suka yi aiki da ƙarin kayan aiki da suka gudanar da su, kowane fagen ajiya, makullin gidan yanar gizo da amsa. Yana kwatanta sawu biyu lamari bayan lamari."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fayil ɗin sawu",
+        "description": "Fitarwar NDJSON daga ganin Traces na ƙarin kayan aikin rajista, ko sawu ɗaya a matsayin JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Ma'amala",
+        "description": "Id ɗin sawun da za a nuna da farko; ma'amala ta farko a fayil idan fanko ne"
+      },
+      {
+        "property": "compareId",
+        "title": "Kwatanta da",
+        "description": "Id ɗin sawun da za a kwatanta da shi a ganin Kwatanta"
+      },
+      {
+        "property": "view",
+        "title": "Duba",
+        "description": "Fanko yana nuna jadawalin lokaci, ko jeri ga masu karatu da suka fi son ƙarancin motsi",
+        "options": {
+          "": "Jadawalin lokaci (jeri idan an rage motsi)",
+          "timeline": "Jadawalin lokaci",
+          "list": "Jeri",
+          "compare": "Kwatanta"
+        }
+      }
+    ]
+  }
+}

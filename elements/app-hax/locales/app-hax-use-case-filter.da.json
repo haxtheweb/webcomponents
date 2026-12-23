@@ -152,6 +152,7 @@
   "importKindQuiz": "Quizzer",
   "importKindLink": "Links",
   "importKindFiles": "Filer",
+  "noKitsMatchSearch": "Ingen Kits matcher \"{term}\".",
   "clearSearch": "Ryd søgning",
   "showAllKits": "Vis alle kits",
   "archivedSitesHeading": "Arkiverede websteder",

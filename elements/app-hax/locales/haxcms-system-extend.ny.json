@@ -35,6 +35,8 @@
   "requiredHelp": "HAX ikufunika pulagini iyi; siingazimitsidwe.",
   "locked": "Imasungidwa yoyaka",
   "lockedHelp": "Kuyika uku kumasunga pulagini iyi yoyaka.",
+  "onEverywhere": "Yayatsidwa pa mawebusayiti onse",
+  "onEverywhereHelp": "HAXcms iyi imayiyatsa pa mawebusayiti onse, choncho woyang'anira dongosolo yekha ndi amene angayizimitse.",
   "blocked": "Yatsekedwa",
   "blockedHelp": "Kuyika uku sikulola pulagini iyi.",
   "missing": "Ikufunika {list}, yomwe sinaikidwe",

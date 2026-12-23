@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Ƙarshen darasi",
+    "description": "Yana rufe darasi: abin da aka koya, muhimman abubuwa, bincike da inda za a gaba."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Muhimman batutuwa",
+        "description": "Abin da za a tuna, ɗaya a kowanne."
+      },
+      {
+        "slot": "",
+        "title": "Bincike",
+        "description": "Wani abu don tunani, yawanci tambayar tunani a kai."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Rubutun mataki na gaba",
+        "description": "Idan fanko ne, ana amfani da taken darasi na gaba."
+      },
+      {
+        "property": "nextLink",
+        "title": "Hanyar haɗi ta mataki na gaba",
+        "description": "Idan fanko ne, yana zuwa darasi na gaba."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Darasi",
+        "description": "Shafin wani darasi da za a kammala; fanko shi ne darasin wannan shafi."
+      }
+    ]
+  }
+}

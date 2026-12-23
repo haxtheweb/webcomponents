@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Xəritə faylı",
+    "description": "Xəritə məlumatı faylını (Google Earth-dən KMZ və ya KML) göstərir: içindəki bütün yerlər siyahı şəklində, endirmə keçidi ilə. İnteraktiv xəritə tezliklə olacaq."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Xəritə faylı",
+        "description": ".kmz və ya .kml faylı yükləyin və ya ona keçid verin."
+      },
+      {
+        "property": "label",
+        "title": "Xəritənin adı",
+        "description": "Xəritənin başlığı kimi göstərilir və ekran oxuyucuları tərəfindən oxunur."
+      },
+      {
+        "slot": "",
+        "title": "Təsvir",
+        "description": "Xəritənin nə göstərdiyi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Fayl formatı",
+        "description": "Fayl adından oxunması üçün Avtomatik saxlayın.",
+        "options": {
+          "": "Avtomatik",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

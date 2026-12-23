@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Dawiya dersê",
+    "description": "Dersekê digire: çi hat nîqaşkirin, xalên sereke, kontrolek û piştre çûna ku derê."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Xalên sereke",
+        "description": "Çi divê were bîranîn, her yek cuda."
+      },
+      {
+        "slot": "",
+        "title": "Kontrol",
+        "description": "Tiştek ji bo ponijînê, bi gelemperî pirseke xwe-nirxandinê."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Nivîsa gava din",
+        "description": "Vala be, sernavê dersa din tê bikaranîn."
+      },
+      {
+        "property": "nextLink",
+        "title": "Girêdana gava din",
+        "description": "Vala be, diçe dersa din."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ders",
+        "description": "Rûpela dersek din ku were girtin; vala dersa vê rûpelê ye."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Nodarbības akcents",
+    "description": "Viens akcents nodarbības pārskatā."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikona",
+        "description": "Jēdzienu attēlojoša ikona."
+      },
+      {
+        "slot": "title",
+        "title": "Nosaukums",
+        "description": "Galvenais jēdziens īsumā."
+      },
+      {
+        "slot": "",
+        "title": "Apakšvirsraksts",
+        "description": "Papildu informācija."
+      },
+      {
+        "property": "smart",
+        "title": "Viedie dati",
+        "description": "Izmantojiet sistēmas kontekstu, lai informāciju aizpildītu dinamiski.",
+        "options": {
+          "": "- nav -",
+          "audio": "Audio skaits",
+          "images": "Attēli",
+          "objectives": "Mācību mērķi",
+          "pages": "Lapu skaits",
+          "playlists": "Atskaņošanas sarakstu skaits",
+          "readTime": "Aptuvenais lasīšanas laiks",
+          "selfChecks": "Interaktīvas aktivitātes",
+          "video": "Video skaits",
+          "videoLength": "Video garums",
+          "dataTables": "Datu tabulas"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Akcenta krāsa",
+        "description": "Ikonas akcenta krāsa."
+      },
+      {
+        "property": "disabled",
+        "title": "Atspējots",
+        "description": "Atspējot šo akcentu."
+      }
+    ]
+  }
+}

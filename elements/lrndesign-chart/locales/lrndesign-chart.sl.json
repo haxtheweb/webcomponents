@@ -2,10 +2,11 @@
   "barChart": "Podatki · Stolpčni grafikon",
   "lineChart": "Podatki · Črtni grafikon",
   "pieChart": "Podatki · Tortni grafikon",
-  "showDataTable": "Pokaži tabelo podatkov",
-  "downloadData": "Prenesi podatke (.csv)",
-  "series": "Serija {n}",
   "barChartLabel": "stolpčni grafikon",
   "lineChartLabel": "črtni grafikon",
-  "pieChartLabel": "tortni grafikon"
+  "pieChartLabel": "tortni grafikon",
+  "showDataTable": "Pokaži tabelo podatkov",
+  "dataTable": "Podatkovna tabela",
+  "downloadData": "Prenesi podatke (.csv)",
+  "series": "Serija {n}"
 }

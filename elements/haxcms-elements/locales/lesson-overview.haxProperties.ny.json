@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Chidule cha phunziro",
+    "description": "Chidule cha zofunika kumayambiriro kwa phunziro."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Zolinga",
+        "description": "Zomwe ophunzira adzatha kuchita, chimodzi pa chilichonse."
+      },
+      {
+        "property": "needs",
+        "title": "Mudzafunika",
+        "description": "Zipangizo, maakaunti kapena kukonzekera kofunikira, chimodzi pa chilichonse."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Bisani kuyerekeza kwa nthawi",
+        "description": "Bisani kuti phunziro limatenga nthawi yayitali bwanji ndi zomwe lili nazo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Phunziro",
+        "description": "Tsamba la phunziro lina loti lifotokozedwe; opanda kanthu ndi phunziro la tsambali."
+      }
+    ]
+  }
+}

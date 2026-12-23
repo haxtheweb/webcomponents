@@ -425,6 +425,9 @@
   "layout3-1": "2: lebih lebar & lebih sempit",
   "linkAddress": "Alamat tautan",
   "linkPlaceholder": "Tempel atau ketik tautan",
+  "linkNewWindow": "Buka di jendela baru",
+  "linkOpensNewWindow": "Terbuka di jendela baru",
+  "linkOptions": "Opsi tautan",
   "listsOnly": "Daftar saja",
   "moreFormats": "Format lainnya",
   "moreTools": "Alat lainnya",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Tidak ada templat yang cocok dengan filter itu.",
   "includeTemplateFiles": "Sertakan file yang digunakannya",
   "includeTemplateFilesDescription": "Menyalin gambar dan dokumen yang ditautkannya, sehingga juga berfungsi di situs lain.",
+  "templateSavedIn": "Templat \"{title}\" disimpan ({where})",
+  "templateSavedInWithOneFile": "Templat \"{title}\" disimpan dengan 1 file ({where})",
+  "templateSavedInWithFiles": "Templat \"{title}\" disimpan dengan {count} file ({where})",
+  "templateSavedInWithoutFiles": "Templat \"{title}\" disimpan ({where}), tetapi filenya tidak: {message}",
   "uploadTooLarge": "file berukuran {size} MB, dan situs ini menerima file hingga {max} MB"
 }

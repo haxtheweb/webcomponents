@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Kacamata masa depan",
+    "description": "Future Traveler melayang dengan kacamata menyala; klik dia untuk pergi ke zaman lain"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Baris di bawahnya"
+      },
+      {
+        "property": "hint",
+        "title": "Cara mengganti era"
+      },
+      {
+        "property": "era",
+        "title": "Era tempat dia mulai",
+        "options": {
+          "now": "Hari ini",
+          "steam": "1880-an, zaman uap",
+          "nouveau": "1900-an, keajaiban modern",
+          "deco": "1920-an yang riuh",
+          "wartime": "1940-an, poster garis belakang",
+          "tomorrow": "1960-an, dunia masa depan",
+          "rainbow": "1970-an, pelangi",
+          "stripes": "1980-an, gaya korporat",
+          "neon": "1980-an, cyberpunk",
+          "handheld": "Perangkat genggam, empat warna hijau",
+          "web": "1990-an, web awal",
+          "polygon": "Poligon 64-bit",
+          "flash": "2000-an, kartun web",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Sembunyikan deretan era"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Label tombol untuk pembaca layar"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Label untuk deretan era"
+      }
+    ]
+  }
+}

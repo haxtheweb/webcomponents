@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Komentovaihe",
+    "description": "Suoritettava komento, mitä pitäisi näkyä, kun se toimii, ja mitä tehdä, jos se ei toimi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Otsikko",
+        "description": "Mitä tämä vaihe tekee; näkyy otsikossa."
+      },
+      {
+        "property": "command",
+        "title": "Komento",
+        "description": "Suoritettava komento. Pelkkää tekstiä; rivinvaihdot säilyvät."
+      },
+      {
+        "property": "output",
+        "title": "Sinun pitäisi nähdä",
+        "description": "Mitä komento tulostaa, kun se toimii. Jätä tyhjäksi, jos haluat piilottaa tämän osan."
+      },
+      {
+        "slot": "",
+        "title": "Jos se ei täsmää",
+        "description": "Mitä kokeilla, kun tuloste on erilainen."
+      }
+    ]
+  }
+}

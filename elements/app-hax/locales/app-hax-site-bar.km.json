@@ -47,6 +47,7 @@
   "downloadPreparing": "កំពុងរៀបចំ {siteName} សម្រាប់ទាញយក",
   "optionsFor": "ជម្រើសសម្រាប់ {title}",
   "copySiteTitle": "ចម្លង {title}?",
+  "copySiteMessage": "បង្កើតគេហទំព័រថ្មីដែលមានទំព័រ ឯកសារ និងការកំណត់ដូចគ្នា ឈ្មោះ \"{title} (copy)\"។ ច្បាប់ដើមមិនផ្លាស់ប្តូរទេ។",
   "copySiteConfirm": "ចម្លងគេហទំព័រ",
   "archiveSiteTitle": "ទុក {title} ក្នុងបណ្ណសារ?",
   "archiveSiteMessage": "{title} នឹងចេញពីគេហទំព័រសកម្មរបស់អ្នក។ អ្នកអាចស្ដារ ឬទាញយកវាពី បណ្ណសារ នៅពេលណាក៏បាន។",

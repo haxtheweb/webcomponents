@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "ໄຟລ໌ແຜນທີ່",
+    "description": "ສະແດງໄຟລ໌ຂໍ້ມູນແຜນທີ່ (KMZ ຫຼື KML ຈາກ Google Earth): ທຸກສະຖານທີ່ໃນໄຟລ໌ເປັນລາຍການ, ພ້ອມລິ້ງດາວໂຫຼດ. ແຜນທີ່ແບບໂຕ້ຕອບກຳລັງຈະມາ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "ໄຟລ໌ແຜນທີ່",
+        "description": "ອັບໂຫຼດ ຫຼື ລິ້ງໄຟລ໌ .kmz ຫຼື .kml."
+      },
+      {
+        "property": "label",
+        "title": "ຊື່ແຜນທີ່",
+        "description": "ສະແດງເປັນຫົວຂໍ້ຂອງແຜນທີ່ ແລະ ອ່ານໂດຍໂປຣແກຣມອ່ານໜ້າຈໍ."
+      },
+      {
+        "slot": "",
+        "title": "ຄຳອະທິບາຍ",
+        "description": "ສິ່ງທີ່ແຜນທີ່ສະແດງ."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "ຮູບແບບໄຟລ໌",
+        "description": "ປະເປັນອັດຕະໂນມັດເພື່ອອ່ານຈາກຊື່ໄຟລ໌.",
+        "options": {
+          "": "ອັດຕະໂນມັດ",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

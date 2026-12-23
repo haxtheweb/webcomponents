@@ -2,10 +2,11 @@
   "barChart": "דאַטן · באַלקן־דיאַגראַם",
   "lineChart": "דאַטן · ליניע־דיאַגראַם",
   "pieChart": "דאַטן · קרייַז־דיאַגראַם",
-  "showDataTable": "ווײַזן די דאַטן־טאַבעלע",
-  "downloadData": "אראפּלאָדן דאַטן (.csv)",
-  "series": "סעריע {n}",
   "barChartLabel": "סטרײַפֿן־דיאַגראַם",
   "lineChartLabel": "ליניע־דיאַגראַם",
-  "pieChartLabel": "פּײַ־דיאַגראַם"
+  "pieChartLabel": "פּײַ־דיאַגראַם",
+  "showDataTable": "ווײַזן די דאַטן־טאַבעלע",
+  "dataTable": "דאַטן־טאַבעלע",
+  "downloadData": "אראפּלאָדן דאַטן (.csv)",
+  "series": "סעריע {n}"
 }

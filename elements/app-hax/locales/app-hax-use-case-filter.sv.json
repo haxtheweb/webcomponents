@@ -152,6 +152,7 @@
   "importKindQuiz": "Quiz",
   "importKindLink": "Länkar",
   "importKindFiles": "Filer",
+  "noKitsMatchSearch": "Inga Kits matchar \"{term}\".",
   "clearSearch": "Rensa sökning",
   "showAllKits": "Visa alla kit",
   "archivedSitesHeading": "Arkiverade webbplatser",

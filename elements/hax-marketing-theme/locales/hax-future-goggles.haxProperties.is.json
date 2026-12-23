@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Framtíðargleraugu",
+    "description": "Future Traveler svífur með lýsandi gleraugu; smelltu á hann til að ferðast til annars tíma"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Lína undir honum"
+      },
+      {
+        "property": "hint",
+        "title": "Hvernig skipt er um tímabil"
+      },
+      {
+        "property": "era",
+        "title": "Tímabilið sem hann byrjar í",
+        "options": {
+          "now": "Í dag",
+          "steam": "Gufuöld 1880",
+          "nouveau": "Nútímaundur 1900",
+          "deco": "Þriðji áratugurinn 1920",
+          "wartime": "Heimavígstöðvaveggspjald 1940",
+          "tomorrow": "Heimur morgundagsins 1960",
+          "rainbow": "Regnbogi 1970",
+          "stripes": "Fyrirtækjastíll 1980",
+          "neon": "Netpönk 1980",
+          "handheld": "Handtæki, fjórir grænir litir",
+          "web": "Fyrstu ár vefsins 1990",
+          "polygon": "64 bita marghyrningar",
+          "flash": "Vefteiknimynd 2000",
+          "terminal": "Skipanalína"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Fela röð tímabila"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Hnappamerki fyrir skjálesara"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Merki fyrir röð tímabila"
+      }
+    ]
+  }
+}

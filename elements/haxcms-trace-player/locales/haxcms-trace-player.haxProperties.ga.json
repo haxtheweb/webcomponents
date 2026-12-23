@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Seinnteoir rianta",
+    "description": "Athsheinneann sé rian d'inneall HAXcms: na crúcaí a spreagadh agus na breiseáin a rith iad, gach scóip stórála, glas an tsuímh agus an freagra. Cuireann sé dhá rian i gcomparáid, imeacht ar imeacht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Comhad riain",
+        "description": "Easpórtáil NDJSON ó amharc Traces an bhreiseáin loga, nó rian amháin mar JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Idirbheart",
+        "description": "Aitheantas an riain le taispeáint ar dtús; an chéad idirbheart sa chomhad má tá sé folamh"
+      },
+      {
+        "property": "compareId",
+        "title": "Cuir i gcomparáid le",
+        "description": "Aitheantas an riain le cur i gcomparáid san amharc Comparáid"
+      },
+      {
+        "property": "view",
+        "title": "Amharc",
+        "description": "Taispeánann folamh an amlíne, nó an liosta do léitheoirí ar fearr leo níos lú gluaiseachta",
+        "options": {
+          "": "Amlíne (liosta le gluaiseacht laghdaithe)",
+          "timeline": "Amlíne",
+          "list": "Liosta",
+          "compare": "Comparáid"
+        }
+      }
+    ]
+  }
+}

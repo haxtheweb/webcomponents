@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} wird zum Download vorbereitet",
   "optionsFor": "Optionen für {title}",
   "copySiteTitle": "{title} kopieren?",
+  "copySiteMessage": "Erstellt eine neue Website mit denselben Seiten, Dateien und Einstellungen namens „{title} (copy)“. Das Original bleibt unverändert.",
   "copySiteConfirm": "Website kopieren",
   "archiveSiteTitle": "{title} archivieren?",
   "archiveSiteMessage": "{title} wird aus deinen aktiven Websites entfernt. Du kannst sie jederzeit unter „Archiviert“ wiederherstellen oder herunterladen.",

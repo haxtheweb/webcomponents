@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "课程概览",
+    "description": "摆拉课程开头个亮点摘要。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "目标",
+        "description": "学习者会得做啥，每项一条。"
+      },
+      {
+        "property": "needs",
+        "title": "侬需要",
+        "description": "要准备好个材料、账号或者设置，每项一条。"
+      },
+      {
+        "property": "hideEstimate",
+        "title": "囥脱估计辰光",
+        "description": "囥脱课程要几化辰光搭里向有啥。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "课",
+        "description": "要介绍个另外一课个页面；空牢就是本页个课。"
+      }
+    ]
+  }
+}

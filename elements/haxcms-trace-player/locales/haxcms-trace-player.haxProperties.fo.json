@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Sporingarspælari",
+    "description": "Spælir eitt spor úr HAXcms-motorinum: krókarnar, sum vórðu loystir, og íbøturnar, ið koyrdu teir, hvørt goymsluøki, lásið á heimasíðuni og svarið. Samanber tvey spor hending fyri hending."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Sporfíla",
+        "description": "Ein NDJSON-útflutningur úr Traces-sýningini hjá log-íbótini, ella eitt spor sum JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Viðgerð",
+        "description": "Spor-id at vísa fyrst; fyrsta flutningin í fíluni, tá tómt"
+      },
+      {
+        "property": "compareId",
+        "title": "Samanber við",
+        "description": "Spor-id at samanbera við í samanberingarsýningini"
+      },
+      {
+        "property": "view",
+        "title": "Sýni",
+        "description": "Tómt vísir tíðarlinjuna, ella listan til lesarar, ið heldur vilja hava minni rørslu",
+        "options": {
+          "": "Tíðarlinja (listi við minni rørslu)",
+          "timeline": "Tíðarlinja",
+          "list": "Listi",
+          "compare": "Samanber"
+        }
+      }
+    ]
+  }
+}

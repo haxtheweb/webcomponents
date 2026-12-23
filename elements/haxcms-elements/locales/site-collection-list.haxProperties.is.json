@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Snjallsafn",
+    "description": "Safn byggt á gögnum úr lýsiskrá vefsins."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Yfirsíða",
+        "description": "Takmarka niðurstöður við atriði undir þessari yfirsíðu."
+      },
+      {
+        "property": "tags",
+        "title": "Merki",
+        "description": "Sía eftir merkjum (aðskilin með kommum)."
+      },
+      {
+        "property": "pageType",
+        "title": "Síðugerð",
+        "description": "Sía eftir gerð síðu."
+      },
+      {
+        "property": "published",
+        "title": "Útgáfustaða",
+        "description": "Sía eftir útgáfustöðu."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Staða falið í valmyndum",
+        "description": "Sía eftir stöðu falið í valmyndum."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Tengd atriði",
+        "description": "Sía eftir tengdum atriðum."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Raða eftir",
+        "options": {
+          "title": "Titill",
+          "metadata.updated": "Dagsetning uppfærslu",
+          "metadata.created": "Dagsetning stofnunar",
+          "order": "Röð"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Hámark",
+        "description": "Takmarka fjölda niðurstaðna."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Leysa upp snjallsafn",
+        "description": "Breyta í safnlista til beinnar breytingar; atriði hætta að uppfærast sjálfkrafa frá upprunasíðum."
+      }
+    ]
+  }
+}

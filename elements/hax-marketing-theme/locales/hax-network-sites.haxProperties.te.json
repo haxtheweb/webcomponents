@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX నెట్‌వర్క్ సైట్‌లు",
+    "description": "HAX నెట్‌వర్క్‌లోని ప్రతి సైట్ కార్డ్‌గా, నెట్‌వర్క్ బార్ సొంత యానిమేటెడ్ చిహ్నాలు, రంగులతో"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "ఏ సైట్‌లు, క్రమంలో (ఖాళీతో వేరు చేసిన id లు: web cloud try learn lab elements art psu); అన్నింటికీ ఖాళీగా వదలండి"
+      }
+    ]
+  }
+}

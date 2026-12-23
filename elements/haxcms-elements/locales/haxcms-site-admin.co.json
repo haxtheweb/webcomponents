@@ -21,6 +21,8 @@
   "viewsDescription": "Ricerche arregistrate mostre cum'è blocchi",
   "features": "Funzioni",
   "featuresDescription": "Attiva o disattiva e funzioni",
+  "plugins": "Estensioni",
+  "pluginsDescription": "Attivà o disattivà estensioni per stu situ",
   "editor": "Editore",
   "editorDescription": "Livellu d'sperienza è barra d'strumenti",
   "blocks": "Blocchi",

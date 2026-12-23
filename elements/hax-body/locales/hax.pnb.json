@@ -425,6 +425,9 @@
   "layout3-1": "2: ہور چوڑا تے ہور پتلا",
   "linkAddress": "لنک دا پتہ",
   "linkPlaceholder": "لنک پیسٹ کرو یا لکھو",
+  "linkNewWindow": "نویں ونڈو وچ کھولو",
+  "linkOpensNewWindow": "نویں ونڈو وچ کھلدا اے",
+  "linkOptions": "لنک دے اختیار",
   "listsOnly": "صرف فہرستاں",
   "moreFormats": "ہور فارمیٹ",
   "moreTools": "ہور اوزار",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "کوئی ٹیمپلیٹ ایس فلٹر نال نہیں رلدا۔",
   "includeTemplateFiles": "اوہ فائلاں شامل کرو جو ایہہ ورتدا اے",
   "includeTemplateFilesDescription": "جیہڑیاں تصویراں تے دستاویزاں نال ایہہ لنک کردا اے اوہناں دی کاپی بݨاندا اے، تاں جو ایہہ کسے ہور سائٹ اُتے وی چلے۔",
+  "templateSavedIn": "ٹیمپلیٹ \"{title}\" سانبھیا گیا ({where})",
+  "templateSavedInWithOneFile": "ٹیمپلیٹ \"{title}\" 1 فائل نال سانبھیا گیا ({where})",
+  "templateSavedInWithFiles": "ٹیمپلیٹ \"{title}\" {count} فائلاں نال سانبھیا گیا ({where})",
+  "templateSavedInWithoutFiles": "ٹیمپلیٹ \"{title}\" سانبھیا گیا ({where})، پر ایہدیاں فائلاں نہیں: {message}",
   "uploadTooLarge": "فائل {size} MB دی اے، تے ایہہ سائٹ {max} MB تک دیاں فائلاں لیندی اے"
 }

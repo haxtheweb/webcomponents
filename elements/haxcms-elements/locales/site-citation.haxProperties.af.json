@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Haal hierdie bladsy aan",
+    "description": "Kopieerbare APA-, MLA-, Chicago- of BibTeX-aanhaling vir hierdie bladsy of die hele werf, gebou uit werfinligting"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Wat om aan te haal",
+        "description": "Haal die huidige bladsy of die hele werf aan",
+        "options": {
+          "page": "Hierdie bladsy",
+          "site": "Hele werf"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Verstekstyl",
+        "description": "Styl wat eerste gewys word; besoekers kan style wissel",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

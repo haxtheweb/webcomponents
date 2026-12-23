@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Taƙaitaccen bayani na darasi",
+    "description": "Taƙaitaccen sashe na manyan abubuwa a farkon darasi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Manufofi",
+        "description": "Abin da ɗalibai za su iya yi, ɗaya a kowanne."
+      },
+      {
+        "property": "needs",
+        "title": "Za ka buƙaci",
+        "description": "Kayan aiki, asusu ko shiri da za a tanada, ɗaya a kowanne."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ɓoye kimanin lokaci",
+        "description": "Ɓoye tsawon lokacin darasi da abin da ke cikinsa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Darasi",
+        "description": "Shafin wani darasi da za a bayyana; fanko shi ne darasin wannan shafi."
+      }
+    ]
+  }
+}

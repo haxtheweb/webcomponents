@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "የትእዛዝ ደረጃ",
+    "description": "የሚሄድ ትእዛዝ፣ ሲሠራ ምን ማየት እንዳለብዎ እና ካልሠራ ምን ማድረግ እንዳለብዎ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "ርዕስ",
+        "description": "ይህ ደረጃ ምን እንደሚያደርግ፣ በራስጌው ላይ ይታያል።"
+      },
+      {
+        "property": "command",
+        "title": "ትዕዛዝ",
+        "description": "የሚሄደው ትእዛዝ። ተራ ጽሑፍ፤ የመስመር ክፍፍሎች ይጠበቃሉ።"
+      },
+      {
+        "property": "output",
+        "title": "ማየት ያለብዎት",
+        "description": "ትእዛዙ ሲሠራ የሚያሳየው። ይህን ክፍል ለመደበቅ ባዶ ይተዉ።"
+      },
+      {
+        "slot": "",
+        "title": "ካልተዛመደ",
+        "description": "ውጤቱ ሲለይ ምን መሞከር እንዳለበት።"
+      }
+    ]
+  }
+}

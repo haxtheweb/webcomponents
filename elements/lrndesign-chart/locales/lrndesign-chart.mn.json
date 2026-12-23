@@ -2,10 +2,11 @@
   "barChart": "Өгөгдөл · Баганан диаграм",
   "lineChart": "Өгөгдөл · Шугаман диаграм",
   "pieChart": "Өгөгдөл · Дугуй диаграм",
-  "showDataTable": "Өгөгдлийн хүснэгт харуулах",
-  "downloadData": "Өгөгдөл татах (.csv)",
-  "series": "Цуваа {n}",
   "barChartLabel": "тэгш өнцөгт диаграм",
   "lineChartLabel": "шугаман диаграм",
-  "pieChartLabel": "бялуун диаграм"
+  "pieChartLabel": "бялуун диаграм",
+  "showDataTable": "Өгөгдлийн хүснэгт харуулах",
+  "dataTable": "Өгөгдлийн хүснэгт",
+  "downloadData": "Өгөгдөл татах (.csv)",
+  "series": "Цуваа {n}"
 }

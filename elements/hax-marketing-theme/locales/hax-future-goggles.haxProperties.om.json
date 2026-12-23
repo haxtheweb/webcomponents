@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Burcuqqoo egeree",
+    "description": "Future Traveler burcuqqoo ibsu waliin bololi'a; gara yeroo biraatti imaluuf isa cuqaasi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Sarara isa jala"
+      },
+      {
+        "property": "hint",
+        "title": "Akkamitti bara jijjiiran"
+      },
+      {
+        "property": "era",
+        "title": "Bara inni irraa jalqabu",
+        "options": {
+          "now": "Har'a",
+          "steam": "Bara 1880moota, bara hurkaa",
+          "nouveau": "Bara 1900moota, dinqii ammayyaa",
+          "deco": "Bara 1920moota ho'aa",
+          "wartime": "Bara 1940moota, poostara dirree duubaa",
+          "tomorrow": "Bara 1960moota, addunyaa borii",
+          "rainbow": "Bara 1970moota, sabbata waaqaa",
+          "stripes": "Bara 1980moota, dhaabbataa",
+          "neon": "Bara 1980moota, saayberpaankii",
+          "handheld": "Meeshaa harkaa, magariisa afur",
+          "web": "Bara 1990moota, weebii jalqabaa",
+          "polygon": "Poligonii bitii 64",
+          "flash": "Bara 2000moota, kaartuunii weebii",
+          "terminal": "Teerminaala"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Tarree baraa dhoksi"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Asxaa qabduu dubbistoota iskiriiniif"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Asxaa tarree baraa"
+      }
+    ]
+  }
+}

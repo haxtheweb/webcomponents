@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Toekomsbril",
+    "description": "Die Future Traveler sweef met sy bril aan die gloei; klik op hom om na 'n ander tydperk te reis"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Reël onder hom"
+      },
+      {
+        "property": "hint",
+        "title": "Hoe om die era te verander"
+      },
+      {
+        "property": "era",
+        "title": "Era waarin hy begin",
+        "options": {
+          "now": "Vandag",
+          "steam": "1880's stoomera",
+          "nouveau": "1900's moderne wonder",
+          "deco": "1920's dol twintigs",
+          "wartime": "1940's tuisfrontplakkaat",
+          "tomorrow": "1960's wêreld van môre",
+          "rainbow": "1970's reënboog",
+          "stripes": "1980's korporatief",
+          "neon": "1980's kuberpunk",
+          "handheld": "Handtoestel, vier groenes",
+          "web": "1990's vroeë web",
+          "polygon": "64-bis-poligone",
+          "flash": "2000's webstrokiesprent",
+          "terminal": "Terminaal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Versteek die ry eras"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knoppie-etiket vir skermlesers"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etiket vir die ry eras"
+      }
+    ]
+  }
+}

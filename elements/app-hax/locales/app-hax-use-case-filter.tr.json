@@ -152,6 +152,7 @@
   "importKindQuiz": "Sınavlar",
   "importKindLink": "Bağlantılar",
   "importKindFiles": "Dosyalar",
+  "noKitsMatchSearch": "\"{term}\" ile eşleşen Kit yok.",
   "clearSearch": "Aramayı temizle",
   "showAllKits": "Tüm Kitleri göster",
   "archivedSitesHeading": "Arşivlenmiş siteler",

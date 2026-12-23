@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Céim ordaithe",
+    "description": "Ordú le rith, cad ba cheart duit a fheiceáil nuair a oibríonn sé, agus cad atá le déanamh mura n-oibríonn."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Teideal",
+        "description": "Cad a dhéanann an chéim seo, léirithe ina ceanntásc."
+      },
+      {
+        "property": "command",
+        "title": "Ordú",
+        "description": "An t-ordú le rith. Gnáth-théacs; coinnítear briseadh línte."
+      },
+      {
+        "property": "output",
+        "title": "Ba cheart duit a fheiceáil",
+        "description": "Cad a phriontálann an t-ordú nuair a oibríonn sé. Fág folamh é chun an chuid seo a cheilt."
+      },
+      {
+        "slot": "",
+        "title": "Mura bhfuil sé ag teacht leis",
+        "description": "Cad is fiú a thriail nuair atá an t-aschur difriúil."
+      }
+    ]
+  }
+}

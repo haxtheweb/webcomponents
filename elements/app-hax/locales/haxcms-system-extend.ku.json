@@ -35,6 +35,8 @@
   "requiredHelp": "HAX pêdiviya vê pêvekê heye; nayê girtin.",
   "locked": "Vekirî tê hiştin",
   "lockedHelp": "Ev bicihkirin vê pêvekê her vekirî dihêle.",
+  "onEverywhere": "Ji bo hemû malperan çalak e",
+  "onEverywhereHelp": "Ev HAXcms wê ji bo hemû malperan çalak dike, loma tenê rêveberê pergalê dikare wê neçalak bike.",
   "blocked": "Astengkirî",
   "blockedHelp": "Ev bicihkirin destûrê nade vê pêvekê.",
   "missing": "Pêdiviya {list} heye, ku nehatiye sazkirin",

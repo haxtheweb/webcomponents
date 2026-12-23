@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Leshichtepunt",
+    "description": "Ien hichtepunt yn in lesoersjoch."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikoan",
+        "description": "Ikoan dat it begryp foarstelt."
+      },
+      {
+        "slot": "title",
+        "title": "Titel",
+        "description": "Haadbegryp yn ien eachopslach."
+      },
+      {
+        "slot": "",
+        "title": "Undertitel",
+        "description": "Oanfoljend detail."
+      },
+      {
+        "property": "smart",
+        "title": "Tûke gegevens",
+        "description": "Brûk de systeemkontekst om details dynamysk yn te stellen.",
+        "options": {
+          "": "- gjin -",
+          "audio": "Oantal audiofragminten",
+          "images": "Ôfbyldings",
+          "objectives": "Leardoelen",
+          "pages": "Oantal siden",
+          "playlists": "Oantal ôfspyllisten",
+          "readTime": "Skatte lêstiid",
+          "selfChecks": "Ynteraktive aktiviteiten",
+          "video": "Oantal fideo's",
+          "videoLength": "Fideolingte",
+          "dataTables": "Datatabellen"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Aksintkleur",
+        "description": "Aksintkleur foar it ikoan."
+      },
+      {
+        "property": "disabled",
+        "title": "Utskeakele",
+        "description": "Skeakelje dit hichtepunt út."
+      }
+    ]
+  }
+}

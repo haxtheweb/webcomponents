@@ -47,6 +47,7 @@
   "downloadPreparing": "Ikukonza {siteName} kuti itsitsidwe",
   "optionsFor": "Zosankha za {title}",
   "copySiteTitle": "Kopera {title}?",
+  "copySiteMessage": "Imapanga tsamba latsopano lokhala ndi masamba, mafayilo ndi makonzedwe omwewo, lotchedwa \"{title} (copy)\". Loyamba silisintha.",
   "copySiteConfirm": "Koperani webusayiti",
   "archiveSiteTitle": "Sunga {title}?",
   "archiveSiteMessage": "{title} ichoka pa mawebusayiti anu ogwira ntchito. Mungathe kuyibwezeretsa kapena kuyitsitsa kuchokera ku Zosungidwa nthawi iliyonse.",

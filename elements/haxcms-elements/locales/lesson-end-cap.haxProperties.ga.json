@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Críoch an cheachta",
+    "description": "Críochnaíonn sé ceacht: cad a clúdaíodh, príomhphointí, seiceáil agus cá rachfar ina dhiaidh sin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Príomhphointí",
+        "description": "Cad atá le coinneáil i gcuimhne, ceann an ceann."
+      },
+      {
+        "slot": "",
+        "title": "Seiceáil",
+        "description": "Rud éigin le machnamh air, ceist féinmhachnaimh de ghnáth."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Téacs na chéad chéime eile",
+        "description": "Úsáideann folamh teideal an chéad cheachta eile."
+      },
+      {
+        "property": "nextLink",
+        "title": "Nasc na chéad chéime eile",
+        "description": "Téann folamh go dtí an chéad cheacht eile."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ceacht",
+        "description": "Leathanach ceachta eile le críochnú; is é ceacht an leathanaigh seo é má tá sé folamh."
+      }
+    ]
+  }
+}

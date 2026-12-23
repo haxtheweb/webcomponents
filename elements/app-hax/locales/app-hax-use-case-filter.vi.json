@@ -152,6 +152,7 @@
   "importKindQuiz": "Bài kiểm tra",
   "importKindLink": "Liên kết",
   "importKindFiles": "Tệp",
+  "noKitsMatchSearch": "Không có Kit nào khớp với \"{term}\".",
   "clearSearch": "Xóa tìm kiếm",
   "showAllKits": "Hiện tất cả Kit",
   "archivedSitesHeading": "Trang đã lưu trữ",

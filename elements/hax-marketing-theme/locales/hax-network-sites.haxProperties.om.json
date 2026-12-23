@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Marsariitiiwwan neetworkii HAX",
+    "description": "Saayitii neetworkii HAX hunda akka kaardiitti, mallattoolee socho'anii fi halluu baarii neetworkii waliin"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Saayitoota kam, tartiibaan (id iddoo duwwaan addaan ba'an: web cloud try learn lab elements art psu); hundaaf duwwaa dhiisi"
+      }
+    ]
+  }
+}

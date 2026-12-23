@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "የትምህርት ጎላ ያለ ነጥብ",
+    "description": "በትምህርት አጠቃላይ እይታ ውስጥ አንድ ጎላ ያለ ነጥብ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "አዶ",
+        "description": "ጽንሰ-ሐሳቡን የሚወክል አዶ።"
+      },
+      {
+        "slot": "title",
+        "title": "ርዕስ",
+        "description": "በአጭር እይታ ዋናው ጽንሰ-ሐሳብ።"
+      },
+      {
+        "slot": "",
+        "title": "ንዑስ ርዕስ",
+        "description": "ተጨማሪ ዝርዝር።"
+      },
+      {
+        "property": "smart",
+        "title": "ብልህ ውሂብ",
+        "description": "ዝርዝሮችን በተለዋዋጭ ለመሙላት የሥርዓቱን አውድ ይጠቀሙ።",
+        "options": {
+          "": "- ምንም -",
+          "audio": "የድምጽ ብዛት",
+          "images": "ምስሎች",
+          "objectives": "የትምህርት ዓላማዎች",
+          "pages": "የገጽ ብዛት",
+          "playlists": "የአጫዋች ዝርዝር ብዛት",
+          "readTime": "የተገመተ የንባብ ጊዜ",
+          "selfChecks": "መስተጋብራዊ እንቅስቃሴዎች",
+          "video": "የቪዲዮ ብዛት",
+          "videoLength": "የቪዲዮ ርዝመት",
+          "dataTables": "የመረጃ ሠንጠረዦች"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "የአጽንዖት ቀለም",
+        "description": "ለአዶው የአጽንዖት ቀለም።"
+      },
+      {
+        "property": "disabled",
+        "title": "ተሰናክሏል",
+        "description": "ይህን ጎላ ያለ ነጥብ አሰናክል።"
+      }
+    ]
+  }
+}

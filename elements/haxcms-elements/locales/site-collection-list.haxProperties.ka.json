@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "ჭკვიანი კოლექცია",
+    "description": "საიტის მანიფესტის მონაცემებით შედგენილი კოლექცია."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "მშობელი",
+        "description": "შედეგების შეზღუდვა ამ მშობელი გვერდის ელემენტებით."
+      },
+      {
+        "property": "tags",
+        "title": "ტეგები",
+        "description": "ფილტრი ჭდეებით (გამოყოფილი მძიმეებით)."
+      },
+      {
+        "property": "pageType",
+        "title": "გვერდის ტიპი",
+        "description": "ფილტრი გვერდის ტიპით."
+      },
+      {
+        "property": "published",
+        "title": "გამოქვეყნების სტატუსი",
+        "description": "ფილტრი გამოქვეყნების სტატუსით."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "მენიუებში დამალვის სტატუსი",
+        "description": "ფილტრი მენიუებში დამალვის სტატუსით."
+      },
+      {
+        "property": "relatedItems",
+        "title": "დაკავშირებული ელემენტები",
+        "description": "ფილტრი დაკავშირებული ელემენტებით."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "დალაგება",
+        "options": {
+          "title": "სათაური",
+          "metadata.updated": "განახლების თარიღი",
+          "metadata.created": "შექმნის თარიღი",
+          "order": "რიგითობა"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "ლიმიტი",
+        "description": "შედეგების რაოდენობის შეზღუდვა."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "ჭკვიანი კოლექციის გამოყოფა",
+        "description": "კოლექციის სიად გარდაქმნა პირდაპირი რედაქტირებისთვის; ელემენტები აღარ განახლდება წყარო გვერდებიდან."
+      }
+    ]
+  }
+}

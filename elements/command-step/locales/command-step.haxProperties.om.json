@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tarkaanfii ajajaa",
+    "description": "Ajaja hojjechiifamu, yeroo hojjetu maal arguu akka qabdu, fi yoo hin hojjenne maal gochuu akka qabdu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Mata-duree",
+        "description": "Tarkaanfiin kun maal akka hojjetu, mata duree isaa irratti mul'ata."
+      },
+      {
+        "property": "command",
+        "title": "Ajaja",
+        "description": "Ajaja hojjechiifamu. Barreeffama salphaa; cicciitni sararaa ni eegama."
+      },
+      {
+        "property": "output",
+        "title": "Waan argitu",
+        "description": "Ajajni yeroo hojjetu maal akka agarsiisu. Kutaa kana dhoksuuf duwwaa dhiisi."
+      },
+      {
+        "slot": "",
+        "title": "Yoo walsimuu baate",
+        "description": "Yeroo bu'aan garaagarummaa qabaatu maal akka yaalamu."
+      }
+    ]
+  }
+}

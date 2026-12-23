@@ -47,6 +47,7 @@
   "downloadPreparing": "Припрема {siteName} за преузимање",
   "optionsFor": "Опције за {title}",
   "copySiteTitle": "Копирати {title}?",
+  "copySiteMessage": "Прави нови сајт са истим страницама, датотекама и подешавањима под називом „{title} (copy)“. Оригинал се не мења.",
   "copySiteConfirm": "Копирај сајт",
   "archiveSiteTitle": "Архивирати {title}?",
   "archiveSiteMessage": "{title} напушта ваше активне сајтове. Можете га у било ком тренутку вратити или преузети из Архивираних.",

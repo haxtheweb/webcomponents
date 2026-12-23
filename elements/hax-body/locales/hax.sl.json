@@ -425,6 +425,9 @@
   "layout3-1": "2: širši in ožji",
   "linkAddress": "Naslov povezave",
   "linkPlaceholder": "Prilepite ali vnesite povezavo",
+  "linkNewWindow": "Odpri v novem oknu",
+  "linkOpensNewWindow": "Odpre se v novem oknu",
+  "linkOptions": "Možnosti povezave",
   "listsOnly": "Samo seznami",
   "moreFormats": "Več oblik",
   "moreTools": "Več orodij",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Temu filtru ne ustreza nobena predloga.",
   "includeTemplateFiles": "Vključi datoteke, ki jih uporablja",
   "includeTemplateFilesDescription": "Kopira slike in dokumente, na katere se povezuje, da deluje tudi na drugem spletnem mestu.",
+  "templateSavedIn": "Predloga »{title}« je shranjena ({where})",
+  "templateSavedInWithOneFile": "Predloga »{title}« je shranjena z 1 datoteko ({where})",
+  "templateSavedInWithFiles": "Predloga »{title}« je shranjena, število datotek: {count} ({where})",
+  "templateSavedInWithoutFiles": "Predloga »{title}« je shranjena ({where}), njene datoteke pa ne: {message}",
   "uploadTooLarge": "datoteka ima {size} MB, to spletno mesto pa sprejema datoteke do {max} MB"
 }

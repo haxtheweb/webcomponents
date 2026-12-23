@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "هوښیاره ټولګه",
+    "description": "د وېبپاڼې د مانیفېسټ له معلوماتو جوړه ټولګه."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "مور پاڼه",
+        "description": "پایلې د دې مورنۍ پاڼې توکو ته محدودې کړئ."
+      },
+      {
+        "property": "tags",
+        "title": "ټګونه",
+        "description": "د ټاګونو له مخې فلټر کړئ (په کامه جلا)."
+      },
+      {
+        "property": "pageType",
+        "title": "د پاڼې ډول",
+        "description": "د پاڼې د ډول له مخې فلټر کړئ."
+      },
+      {
+        "property": "published",
+        "title": "د خپرېدو حالت",
+        "description": "د خپرېدو د حالت له مخې فلټر کړئ."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "په مېنوګانو کې د پټوالي حالت",
+        "description": "په مېنوګانو کې د پټوالي د حالت له مخې فلټر کړئ."
+      },
+      {
+        "property": "relatedItems",
+        "title": "اړوند توکي",
+        "description": "د اړوندو توکو له مخې فلټر کړئ."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "ترتیب د",
+        "options": {
+          "title": "سرلیک",
+          "metadata.updated": "د نوي کولو نېټه",
+          "metadata.created": "د جوړولو نېټه",
+          "order": "ترتیب"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "حد",
+        "description": "د پایلو شمېر محدود کړئ."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "هوښیاره ټولګه جلا کړئ",
+        "description": "د مستقیم سمون لپاره یې د ټولګې لېست ته واړوئ؛ توکي به نور له سرچینې پاڼو څخه پخپله نه نوي کېږي."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "引用此页面",
+    "description": "可复制的 APA、MLA、Chicago 或 BibTeX 引用，针对此页面或整个站点，根据站点信息生成"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "引用什么",
+        "description": "引用当前页面或整个站点",
+        "options": {
+          "page": "此页面",
+          "site": "整个站点"
+        }
+      },
+      {
+        "property": "format",
+        "title": "默认样式",
+        "description": "首先显示的样式；访客可以切换",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "2: whānui ake & whāiti ake",
   "linkAddress": "Wāhitau hononga",
   "linkPlaceholder": "Whakapiri, patohia rānei he hononga",
+  "linkNewWindow": "Whakatuwhera i tētahi matapihi hou",
+  "linkOpensNewWindow": "Ka tuwhera i tētahi matapihi hou",
+  "linkOptions": "Kōwhiringa hono",
   "listsOnly": "Ngā rārangi anake",
   "moreFormats": "Ētahi atu hōputu",
   "moreTools": "Ētahi atu utauta",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Kāore he tauira e hāngai ana ki taua tātari.",
   "includeTemplateFiles": "Whakauru i ngā kōnae e whakamahia ana e ia",
   "includeTemplateFilesDescription": "Ka tārua i ngā atahanga me ngā tuhinga e hono ana ia, kia mahi ai ki tētahi atu pae hoki.",
+  "templateSavedIn": "Kua tiakina te tauira \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "Kua tiakina te tauira \"{title}\" me te kōnae 1 ({where})",
+  "templateSavedInWithFiles": "Kua tiakina te tauira \"{title}\" me ngā kōnae {count} ({where})",
+  "templateSavedInWithoutFiles": "Kua tiakina te tauira \"{title}\" ({where}), engari kāore ōna kōnae: {message}",
   "uploadTooLarge": "he {size} MB te kōnae, ā, ka whakaae tēnei pae ki ngā kōnae tae noa ki te {max} MB"
 }

@@ -2,10 +2,11 @@
   "barChart": "Daataa · Chaartii bar",
   "lineChart": "Daataa · Chaartii sararaa",
   "pieChart": "Daataa · Chaartii pay",
-  "showDataTable": "Gabatee daataa agarsiisi",
-  "downloadData": "Daataa buusi (.csv)",
-  "series": "Tartiiba {n}",
   "barChartLabel": "chaartii utubaa",
   "lineChartLabel": "chaartii sarara",
-  "pieChartLabel": "chaartii geengoo"
+  "pieChartLabel": "chaartii geengoo",
+  "showDataTable": "Gabatee daataa agarsiisi",
+  "dataTable": "Gabatee deetaa",
+  "downloadData": "Daataa buusi (.csv)",
+  "series": "Tartiiba {n}"
 }

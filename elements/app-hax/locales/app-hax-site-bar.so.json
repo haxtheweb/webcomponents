@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} waa la diyaarinayaa si loo soo dejiyo",
   "optionsFor": "Doorashooyinka {title}",
   "copySiteTitle": "Koobiyee {title}?",
+  "copySiteMessage": "Waxay samaysaa shabakad cusub oo leh isla bogagga, faylasha iyo dejinta, laguna magacaabo \"{title} (copy)\". Asalka isma beddelo.",
   "copySiteConfirm": "Koobiyee goobta",
   "archiveSiteTitle": "Kaydi {title}?",
   "archiveSiteMessage": "{title} wuxuu ka baxayaa goobahaaga firfircoon. Waqti kasta waad ka soo celin kartaa ama ka soo dejin kartaa Kaydsan.",

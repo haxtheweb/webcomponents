@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kommandotrin",
+    "description": "En kommando at køre, hvad du bør se, når den virker, og hvad du kan gøre, hvis den ikke gør."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Hvad dette trin gør, vist i overskriften."
+      },
+      {
+        "property": "command",
+        "title": "Kommando",
+        "description": "Kommandoen, der skal køres. Ren tekst; linjeskift bevares."
+      },
+      {
+        "property": "output",
+        "title": "Du burde se",
+        "description": "Hvad kommandoen udskriver, når den virker. Lad feltet være tomt for at skjule denne del."
+      },
+      {
+        "slot": "",
+        "title": "Hvis det ikke passer",
+        "description": "Hvad man kan prøve, når resultatet er anderledes."
+      }
+    ]
+  }
+}

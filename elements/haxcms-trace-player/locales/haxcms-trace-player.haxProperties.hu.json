@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Nyomkövetés-lejátszó",
+    "description": "Visszajátssza a HAXcms motor nyomkövetését: a lefutott hookokat és az őket futtató bővítményeket, minden tárolási hatókört, a webhely zárolását és a választ. Két nyomkövetést eseményenként hasonlít össze."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Nyomkövetési fájl",
+        "description": "NDJSON-export a naplóbővítmény Traces nézetéből, vagy egyetlen nyomkövetés JSON-ként"
+      },
+      {
+        "property": "traceId",
+        "title": "Tranzakció",
+        "description": "Az elsőként megjelenő nyomkövetés azonosítója; üresen a fájl első tranzakciója"
+      },
+      {
+        "property": "compareId",
+        "title": "Összehasonlítás ezzel",
+        "description": "Az Összehasonlítás nézetben összevetendő nyomkövetés azonosítója"
+      },
+      {
+        "property": "view",
+        "title": "Nézet",
+        "description": "Üresen az idővonalat mutatja, vagy a listát azoknak, akik kevesebb mozgást szeretnének",
+        "options": {
+          "": "Idővonal (lista csökkentett mozgásnál)",
+          "timeline": "Idővonal",
+          "list": "Lista",
+          "compare": "Összehasonlítás"
+        }
+      }
+    ]
+  }
+}

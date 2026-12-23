@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "我个学习",
+    "description": "显示访客拉搿个页面、栏目或者站点做过啥个面板。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "范围",
+        "description": "相对搿个页面包括阿里眼页面",
+        "options": {
+          "page": "搿只页面",
+          "parent": "上级页面搭伊个子页面",
+          "branch": "搿个分支（上级页面搭下头所有内容）",
+          "children": "搿个页面下头所有子页面",
+          "site": "整个站点"
+        }
+      },
+      {
+        "property": "view",
+        "title": "起始视图",
+        "description": "图表开始辰光哪能拿活动分组",
+        "options": {
+          "concepts": "概念",
+          "tags": "标签",
+          "sections": "章节",
+          "activity": "活动",
+          "element": "元素",
+          "map": "地图"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "目标",
+        "description": "雷达图浪个目标环，百分比（0 就囥脱）"
+      },
+      {
+        "property": "tiles",
+        "title": "摘要方块"
+      },
+      {
+        "property": "chart",
+        "title": "图表"
+      },
+      {
+        "property": "pages",
+        "title": "页面"
+      },
+      {
+        "property": "recent",
+        "title": "最近个活动"
+      },
+      {
+        "property": "preferences",
+        "title": "偏好设置"
+      }
+    ]
+  }
+}

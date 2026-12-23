@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ħarsa ġenerali lejn il-lezzjoni",
+    "description": "Blokk ta' sommarju b'punti ewlenin fil-bidu ta' lezzjoni."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Għanijiet",
+        "description": "X'se jkunu jistgħu jagħmlu l-istudenti, wieħed kull darba."
+      },
+      {
+        "property": "needs",
+        "title": "Ikollok bżonn",
+        "description": "Materjali, kontijiet jew tħejjija li għandhom ikunu lesti, wieħed kull darba."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Aħbi l-istima tal-ħin",
+        "description": "Aħbi kemm iddum il-lezzjoni u x'fiha."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lezzjoni",
+        "description": "Il-paġna ta' lezzjoni oħra li trid tiġi deskritta; vojt hija l-lezzjoni ta' din il-paġna."
+      }
+    ]
+  }
+}

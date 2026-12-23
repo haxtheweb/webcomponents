@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Sitera hesa síðuna",
+    "description": "APA-, MLA-, Chicago- ella BibTeX-ávísing til hesa síðuna ella alla heimasíðuna, sum kann avritast, gjørd úr upplýsingum um heimasíðuna"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Hvat skal siterast",
+        "description": "Sitera verandi síðu ella alla heimasíðuna",
+        "options": {
+          "page": "Henda síðan",
+          "site": "Øll heimasíðan"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Standardstílur",
+        "description": "Stílurin, ið verður vístur fyrst; vitjandi kunnu skifta stíl",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

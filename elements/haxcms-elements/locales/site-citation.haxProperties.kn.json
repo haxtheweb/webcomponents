@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ಈ ಪುಟವನ್ನು ಉಲ್ಲೇಖಿಸಿ",
+    "description": "ಈ ಪುಟ ಅಥವಾ ಸಂಪೂರ್ಣ ಸೈಟ್‌ಗಾಗಿ, ಸೈಟ್ ಮಾಹಿತಿಯಿಂದ ರಚಿಸಿದ ನಕಲಿಸಬಹುದಾದ APA, MLA, Chicago ಅಥವಾ BibTeX ಉಲ್ಲೇಖ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ಯಾವುದನ್ನು ಉಲ್ಲೇಖಿಸಬೇಕು",
+        "description": "ಪ್ರಸ್ತುತ ಪುಟ ಅಥವಾ ಸಂಪೂರ್ಣ ಸೈಟ್ ಅನ್ನು ಉಲ್ಲೇಖಿಸಿ",
+        "options": {
+          "page": "ಈ ಪುಟ",
+          "site": "ಸಂಪೂರ್ಣ ಸೈಟ್"
+        }
+      },
+      {
+        "property": "format",
+        "title": "ಪೂರ್ವನಿಯೋಜಿತ ಶೈಲಿ",
+        "description": "ಮೊದಲು ತೋರಿಸುವ ಶೈಲಿ; ಸಂದರ್ಶಕರು ಶೈಲಿಯನ್ನು ಬದಲಾಯಿಸಬಹುದು",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

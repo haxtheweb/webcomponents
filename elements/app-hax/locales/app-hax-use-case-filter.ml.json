@@ -152,6 +152,7 @@
   "importKindQuiz": "ക്വിസുകൾ",
   "importKindLink": "ലിങ്കുകൾ",
   "importKindFiles": "ഫയലുകൾ",
+  "noKitsMatchSearch": "\"{term}\" എന്നതുമായി യോജിക്കുന്ന Kit ഇല്ല.",
   "clearSearch": "തിരയൽ മായ്ക്കുക",
   "showAllKits": "എല്ലാ കിറ്റുകളും കാണിക്കുക",
   "archivedSitesHeading": "ആർക്കൈവ് ചെയ്ത സൈറ്റുകൾ",

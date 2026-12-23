@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Iz pleyeri",
+    "description": "HAXcms dvigateli izini qayta ijro etadi: ishga tushgan ilgaklar va ularni bajargan plaginlar, har bir saqlash doirasi, sayt qulfi va javob. Ikki izni voqeama-voqea taqqoslaydi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Iz fayli",
+        "description": "Jurnal plaginining Traces koʻrinishidan NDJSON eksporti yoki JSON koʻrinishidagi bitta iz"
+      },
+      {
+        "property": "traceId",
+        "title": "Tranzaksiya",
+        "description": "Avval koʻrsatiladigan iz identifikatori; boʻsh boʻlsa, fayldagi birinchi tranzaksiya"
+      },
+      {
+        "property": "compareId",
+        "title": "Taqqoslash",
+        "description": "Taqqoslash koʻrinishida taqqoslanadigan iz identifikatori"
+      },
+      {
+        "property": "view",
+        "title": "Ko‘rinish",
+        "description": "Boʻsh boʻlsa, vaqt chizigʻi, kamroq harakatni afzal koʻradigan oʻquvchilar uchun esa roʻyxat koʻrsatiladi",
+        "options": {
+          "": "Vaqt chizigʻi (harakat kamaytirilganda roʻyxat)",
+          "timeline": "Xronologiya",
+          "list": "Ro‘yxat",
+          "compare": "Taqqoslash"
+        }
+      }
+    ]
+  }
+}

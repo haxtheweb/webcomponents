@@ -425,6 +425,9 @@
   "layout3-1": "2: rộng hơn và hẹp hơn",
   "linkAddress": "Địa chỉ liên kết",
   "linkPlaceholder": "Dán hoặc nhập liên kết",
+  "linkNewWindow": "Mở trong cửa sổ mới",
+  "linkOpensNewWindow": "Mở trong cửa sổ mới",
+  "linkOptions": "Tùy chọn liên kết",
   "listsOnly": "Chỉ danh sách",
   "moreFormats": "Thêm định dạng",
   "moreTools": "Thêm công cụ",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Không có mẫu nào khớp bộ lọc đó.",
   "includeTemplateFiles": "Kèm các tệp nó sử dụng",
   "includeTemplateFilesDescription": "Sao chép hình ảnh và tài liệu mà nó liên kết, để nó cũng hoạt động trên trang web khác.",
+  "templateSavedIn": "Đã lưu mẫu \"{title}\" ({where})",
+  "templateSavedInWithOneFile": "Đã lưu mẫu \"{title}\" với 1 tệp ({where})",
+  "templateSavedInWithFiles": "Đã lưu mẫu \"{title}\" với {count} tệp ({where})",
+  "templateSavedInWithoutFiles": "Đã lưu mẫu \"{title}\" ({where}), nhưng không lưu được các tệp của mẫu: {message}",
   "uploadTooLarge": "tệp có dung lượng {size} MB, còn trang web này chỉ nhận tệp tối đa {max} MB"
 }

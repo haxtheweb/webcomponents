@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Hamuq pacha gafas",
+    "description": "Future Traveler gafasnin k'ancharichkaptin tuytuchkan; huk pachaman rinaykipaq payta ñit'iy"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Uranpi siq'i"
+      },
+      {
+        "property": "hint",
+        "title": "Imaynatam mit'a tikrakun"
+      },
+      {
+        "property": "era",
+        "title": "Maymantam qallarin chay mit'a",
+        "options": {
+          "now": "Kunan",
+          "steam": "1880 watakuna, wapsi mit'a",
+          "nouveau": "1900 watakuna, musuq musphana",
+          "deco": "1920 watakuna, ch'aqwa watakuna",
+          "wartime": "1940 watakuna, wasi yanapay p'anqa",
+          "tomorrow": "1960 watakuna, paqarin pacha",
+          "rainbow": "1970 watakuna, k'uychi",
+          "stripes": "1980 watakuna, impresa hina",
+          "neon": "1980 watakuna, cyberpunk",
+          "handheld": "Makipi apana, tawa q'umir",
+          "web": "1990 watakuna, ñawpaq web",
+          "polygon": "64-bit achka k'uchuyuq",
+          "flash": "2000 watakuna, web siq'i kuyuq",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Mit'akunap siq'inta pakay"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Pantalla ñawinchaqkunapaq ñit'inap sutin"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Mit'akunap siq'inpa sutin"
+      }
+    ]
+  }
+}

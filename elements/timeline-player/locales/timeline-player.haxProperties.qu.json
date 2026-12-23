@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Pacha siq'i pukllachiq",
+    "description": "Pachapi ruraykuna, kimsa hinamanta: chutana chumpikuna qhawariywan, sapa ruraypaq huk rikuchina, utaq ch'uya sutisuyu. Ruraykunaqa qam qillqasqayki sutisuyum, sapankam p'unchawniyuq umayuqpas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Suti",
+        "description": "Pacha siq'ip umanpi rikuchisqa."
+      },
+      {
+        "property": "view",
+        "title": "Qhawana",
+        "description": "Imaynatam pacha siq'i kichakun: chutasqayki chumpikuna, sapa ruraypaq huk rikuchina, utaq ch'uya sutisuyu.",
+        "options": {
+          "bands": "Chumpikuna",
+          "slides": "Rikuchina p'anqakuna",
+          "list": "Sinri"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Ruwaykuna",
+        "description": "Sapa ruraypaq hukniyuq sutisuyu. Sapankata time elementopi p'unchawwan qallariy, chaymanta uma, chaymanta ima qillqapas siq'ipas."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Umata pakay",
+        "description": "Marcota umatapas saqiy, huk bloque ukupi pacha siq'ipaq."
+      }
+    ]
+  }
+}

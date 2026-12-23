@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Cierre de la lección",
+    "description": "Cierra una lección: lo que se vio, los puntos clave, un repaso y qué sigue."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Puntos clave",
+        "description": "Lo que hay que recordar, uno por elemento."
+      },
+      {
+        "slot": "",
+        "title": "Repaso",
+        "description": "Algo sobre lo que reflexionar, normalmente una pregunta de autorreflexión."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Texto del siguiente paso",
+        "description": "Vacío usa el título de la siguiente lección."
+      },
+      {
+        "property": "nextLink",
+        "title": "Enlace del siguiente paso",
+        "description": "Vacío lleva a la siguiente lección."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lección",
+        "description": "La página de otra lección que cerrar; vacío es la lección de esta página."
+      }
+    ]
+  }
+}

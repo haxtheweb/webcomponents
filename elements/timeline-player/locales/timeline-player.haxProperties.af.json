@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Tydlynspeler",
+    "description": "Gebeure in tyd, op drie maniere: sleepbare bande met 'n oorsig, een skyfie per gebeurtenis, of 'n gewone lys. Die gebeure is 'n lys wat jy skryf, elk met 'n datum en 'n opskrif."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titel",
+        "description": "Gewys in die tydlyn se opskrif."
+      },
+      {
+        "property": "view",
+        "title": "Aansig",
+        "description": "Hoe die tydlyn oopmaak: bande wat jy sleep, een skyfie per gebeurtenis, of die gewone lys.",
+        "options": {
+          "bands": "Bande",
+          "slides": "Skyfies",
+          "list": "Lys"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Gebeurtenisse",
+        "description": "'n Lys met een item per gebeurtenis. Begin elke item met 'n datum in 'n time-element, dan 'n opskrif, dan enige teks of beeld."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Versteek opskrif",
+        "description": "Laat die raam en opskrif weg, vir 'n tydlyn binne 'n ander blok."
+      }
+    ]
+  }
+}

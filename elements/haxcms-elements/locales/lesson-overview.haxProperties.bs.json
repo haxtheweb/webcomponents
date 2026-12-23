@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Pregled lekcije",
+    "description": "Sažetak s istaknutim stavkama na početku lekcije."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Ciljevi",
+        "description": "Šta će učenici moći raditi, po jedno u stavci."
+      },
+      {
+        "property": "needs",
+        "title": "Trebat će vam",
+        "description": "Materijali, računi ili pripreme koje treba imati spremne, po jedno u stavci."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Sakrij procjenu vremena",
+        "description": "Sakrij koliko lekcija traje i šta sadrži."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lekcija",
+        "description": "Stranica druge lekcije koju treba opisati; prazno je lekcija ove stranice."
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Kay p'anqata riqsichiy",
+    "description": "Kay p'anqapaq utaq tukuy rutipaq APA, MLA, Chicago utaq BibTeX riqsichiy, iskaychanapaq, rutip willayninmanta ruwasqa"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Imatam riqsichina",
+        "description": "Kunan p'anqata utaq tukuy rutita riqsichiy",
+        "options": {
+          "page": "Kay p'anqa",
+          "site": "Llapan kiti"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Kikin rikch'ay",
+        "description": "Ñawpaqta rikuchisqa rikch'ay; watukuqkuna tikrayta atinku",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

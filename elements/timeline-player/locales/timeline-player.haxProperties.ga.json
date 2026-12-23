@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Seinnteoir amlíne",
+    "description": "Imeachtaí in am, ar thrí bhealach: bandaí is féidir a tharraingt le forbhreathnú, sleamhnán amháin in aghaidh an imeachta, nó liosta simplí. Is liosta a scríobhann tú na himeachtaí, gach ceann le dáta agus ceannteideal."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Teideal",
+        "description": "Léirithe i gceanntásc na hamlíne."
+      },
+      {
+        "property": "view",
+        "title": "Amharc",
+        "description": "Conas a osclaíonn an amlíne: bandaí a tharraingíonn tú, sleamhnán amháin in aghaidh an imeachta, nó an liosta simplí.",
+        "options": {
+          "bands": "Bandaí",
+          "slides": "Sleamhnáin",
+          "list": "Liosta"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Imeachtaí",
+        "description": "Liosta le mír amháin in aghaidh an imeachta. Tosaigh gach mír le dáta in eilimint time, ansin ceannteideal, ansin téacs nó íomhá ar bith."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Ceil an ceanntásc",
+        "description": "Fág an fráma agus an ceanntásc ar lár, d'amlíne laistigh de bhloc eile."
+      }
+    ]
+  }
+}

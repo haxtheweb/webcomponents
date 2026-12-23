@@ -47,6 +47,7 @@
   "downloadPreparing": "Priprema {siteName} za preuzimanje",
   "optionsFor": "Mogućnosti za {title}",
   "copySiteTitle": "Kopirati {title}?",
+  "copySiteMessage": "Stvara novo web-mjesto s istim stranicama, datotekama i postavkama pod nazivom „{title} (copy)”. Izvornik se ne mijenja.",
   "copySiteConfirm": "Kopiraj web-mjesto",
   "archiveSiteTitle": "Arhivirati {title}?",
   "archiveSiteMessage": "{title} napušta vaša aktivna web-mjesta. U bilo kojem trenutku možete ga vratiti ili preuzeti iz Arhiviranih.",

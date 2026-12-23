@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Zaman xətti pleyeri",
+    "description": "Zamanda hadisələr, üç üsulla: ümumi baxışlı sürüklənən zolaqlar, hər hadisəyə bir slayd və ya sadə siyahı. Hadisələr sizin yazdığınız siyahıdır, hər birinin tarixi və başlığı var."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Başlıq",
+        "description": "Zaman xəttinin başlığında göstərilir."
+      },
+      {
+        "property": "view",
+        "title": "Görünüş",
+        "description": "Zaman xəttinin necə açıldığı: sürüklədiyiniz zolaqlar, hər hadisəyə bir slayd və ya sadə siyahı.",
+        "options": {
+          "bands": "Zolaqlar",
+          "slides": "Slaydlar",
+          "list": "Siyahı"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Hadisələr",
+        "description": "Hər hadisəyə bir element olan siyahı. Hər elementə time elementində tarixlə başlayın, sonra başlıq, sonra istənilən mətn və ya şəkil."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Başlığı gizlət",
+        "description": "Başqa blokun içindəki zaman xətti üçün çərçivəni və başlığı çıxarır."
+      }
+    ]
+  }
+}

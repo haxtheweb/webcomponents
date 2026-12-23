@@ -425,6 +425,9 @@
   "layout3-1": "2: поширока и потесна",
   "linkAddress": "Адреса на врската",
   "linkPlaceholder": "Залепете или напишете врска",
+  "linkNewWindow": "Отвори во нов прозорец",
+  "linkOpensNewWindow": "Се отвора во нов прозорец",
+  "linkOptions": "Опции за врската",
   "listsOnly": "Само листи",
   "moreFormats": "Повеќе формати",
   "moreTools": "Повеќе алатки",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Ниеден шаблон не одговара на тој филтер.",
   "includeTemplateFiles": "Вклучи ги датотеките што ги користи",
   "includeTemplateFilesDescription": "Ги копира сликите и документите кон кои води, за да работи и на друг сајт.",
+  "templateSavedIn": "Шаблонот „{title}“ е зачуван ({where})",
+  "templateSavedInWithOneFile": "Шаблонот „{title}“ е зачуван со 1 датотека ({where})",
+  "templateSavedInWithFiles": "Шаблонот „{title}“ е зачуван со {count} датотеки ({where})",
+  "templateSavedInWithoutFiles": "Шаблонот „{title}“ е зачуван ({where}), но не и неговите датотеки: {message}",
   "uploadTooLarge": "датотеката е {size} MB, а овој сајт прима датотеки до {max} MB"
 }

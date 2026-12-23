@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tallaabada amarka",
+    "description": "Amar la socodsiiyo, waxa aad arki lahayd marka uu shaqeeyo, iyo waxa la sameeyo haddii uusan shaqayn."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Cinwaan",
+        "description": "Waxa ay tallaabadani samayso, oo lagu muujiyo madaxeeda."
+      },
+      {
+        "property": "command",
+        "title": "Amar",
+        "description": "Amarka la socodsiinayo. Qoraal caadi ah; kala-goynta sadarrada waa la ilaaliyaa."
+      },
+      {
+        "property": "output",
+        "title": "Waa inaad aragtaa",
+        "description": "Waxa uu amarku soo saaro marka uu shaqeeyo. Ka tag madhan si aad qaybtan u qariso."
+      },
+      {
+        "slot": "",
+        "title": "Haddii aysan u dhigmin",
+        "description": "Waxa la isku dayo marka natiijadu ka duwan tahay."
+      }
+    ]
+  }
+}

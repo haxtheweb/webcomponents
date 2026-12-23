@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Smart na koleksyon",
+    "description": "Koleksyong binuo mula sa data ng manifest ng site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Parent",
+        "description": "Limitahan ang mga resulta sa mga item na may ganitong parent."
+      },
+      {
+        "property": "tags",
+        "title": "Mga Tag",
+        "description": "I-filter ayon sa mga tag (pinaghihiwalay ng kuwit)."
+      },
+      {
+        "property": "pageType",
+        "title": "Uri ng pahina",
+        "description": "I-filter ayon sa uri ng pahina."
+      },
+      {
+        "property": "published",
+        "title": "Status ng pag-publish",
+        "description": "I-filter ayon sa status ng paglalathala."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status na nakatago sa mga menu",
+        "description": "I-filter ayon sa status na nakatago sa mga menu."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Mga kaugnay na item",
+        "description": "I-filter ayon sa mga kaugnay na item."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Ayusin ayon sa",
+        "options": {
+          "title": "Pamagat",
+          "metadata.updated": "Petsa ng pag-update",
+          "metadata.created": "Petsa ng paggawa",
+          "order": "Pagkakasunod"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limitasyon",
+        "description": "Limitahan ang bilang ng mga resulta."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Ihiwalay ang smart na koleksyon",
+        "description": "I-convert sa Listahan ng Koleksyon para direktang i-edit; hihinto sa awtomatikong pag-update ang mga item mula sa mga pinagmulang pahina."
+      }
+    ]
+  }
+}

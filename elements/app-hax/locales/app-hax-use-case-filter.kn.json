@@ -152,6 +152,7 @@
   "importKindQuiz": "ರಸಪ್ರಶ್ನೆಗಳು",
   "importKindLink": "ಲಿಂಕ್‌ಗಳು",
   "importKindFiles": "ಫೈಲ್‌ಗಳು",
+  "noKitsMatchSearch": "\"{term}\" ಗೆ ಹೊಂದುವ Kit ಯಾವುದೂ ಇಲ್ಲ.",
   "clearSearch": "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ",
   "showAllKits": "ಎಲ್ಲಾ ಕಿಟ್‌ಗಳನ್ನು ತೋರಿಸಿ",
   "archivedSitesHeading": "ಆರ್ಕೈವ್ ಮಾಡಿದ ಸೈಟ್‌ಗಳು",

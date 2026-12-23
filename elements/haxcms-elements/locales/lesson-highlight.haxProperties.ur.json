@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "سبق کی نمایاں بات",
+    "description": "سبق کے جائزے میں ایک نمایاں بات۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "آئیکن",
+        "description": "تصور کی نمائندگی کرنے والا آئیکن۔"
+      },
+      {
+        "slot": "title",
+        "title": "عنوان",
+        "description": "ایک نظر میں بنیادی تصور۔"
+      },
+      {
+        "slot": "",
+        "title": "ذیلی عنوان",
+        "description": "اضافی تفصیل۔"
+      },
+      {
+        "property": "smart",
+        "title": "اسمارٹ ڈیٹا",
+        "description": "تفصیلات خودکار طور پر بھرنے کے لیے سسٹم کا سیاق استعمال کریں۔",
+        "options": {
+          "": "- کوئی نہیں -",
+          "audio": "آڈیو کی تعداد",
+          "images": "تصاویر",
+          "objectives": "سیکھنے کے مقاصد",
+          "pages": "صفحات کی تعداد",
+          "playlists": "پلے لسٹس کی تعداد",
+          "readTime": "پڑھنے کا تخمینی وقت",
+          "selfChecks": "انٹرایکٹو سرگرمیاں",
+          "video": "ویڈیوز کی تعداد",
+          "videoLength": "ویڈیو کا دورانیہ",
+          "dataTables": "ڈیٹا ٹیبلز"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "نمایاں رنگ",
+        "description": "آئیکن کا نمایاں رنگ۔"
+      },
+      {
+        "property": "disabled",
+        "title": "غیر فعال",
+        "description": "یہ نمایاں بات غیر فعال کریں۔"
+      }
+    ]
+  }
+}

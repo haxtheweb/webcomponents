@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Viittaa tähän sivuun",
+    "description": "Kopioitava APA-, MLA-, Chicago- tai BibTeX-viite tähän sivuun tai koko sivustoon, koottu sivuston tiedoista"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Mihin viitataan",
+        "description": "Viittaa nykyiseen sivuun tai koko sivustoon",
+        "options": {
+          "page": "Tämä sivu",
+          "site": "Koko sivusto"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Oletustyyli",
+        "description": "Ensin näytettävä tyyli; kävijät voivat vaihtaa sitä",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

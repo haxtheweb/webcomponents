@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Timeline player",
+    "description": "Mga pangyayari sa panahon, sa tatlong paraan: mga band na nahihila na may pangkalahatang tanaw, isang slide bawat pangyayari, o simpleng listahan. Ang mga pangyayari ay listahang isinusulat mo, bawat isa ay may petsa at heading."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Pamagat",
+        "description": "Ipinapakita sa header ng timeline."
+      },
+      {
+        "property": "view",
+        "title": "Tingnan",
+        "description": "Kung paano nagbubukas ang timeline: mga band na hinihila mo, isang slide bawat pangyayari, o ang simpleng listahan.",
+        "options": {
+          "bands": "Mga banda",
+          "slides": "Mga slide",
+          "list": "Listahan"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Mga event",
+        "description": "Isang listahang may isang item bawat pangyayari. Simulan ang bawat item sa petsa sa isang time element, saka heading, saka anumang teksto o larawan."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Itago ang header",
+        "description": "Alisin ang frame at header, para sa timeline sa loob ng ibang block."
+      }
+    ]
+  }
+}

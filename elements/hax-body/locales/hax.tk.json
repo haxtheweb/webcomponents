@@ -425,6 +425,9 @@
   "layout3-1": "2: has giň we has dar",
   "linkAddress": "Baglanyşyk salgysy",
   "linkPlaceholder": "Baglanyşygy goýuň ýa-da ýazyň",
+  "linkNewWindow": "Täze penjirede açmak",
+  "linkOpensNewWindow": "Täze penjirede açylýar",
+  "linkOptions": "Baglanyşyk opsiýalary",
   "listsOnly": "Diňe sanawlar",
   "moreFormats": "Köp format",
   "moreTools": "Köp gural",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Bu süzgüçe gabat gelýän şablon ýok.",
   "includeTemplateFiles": "Ulanýan faýllaryny goş",
   "includeTemplateFilesDescription": "Salgylanýan suratlaryny we resminamalaryny göçürýär, şeýlelikde ol başga saýtda hem işleýär.",
+  "templateSavedIn": "\"{title}\" şablony saklandy ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" şablony 1 faýl bilen saklandy ({where})",
+  "templateSavedInWithFiles": "\"{title}\" şablony {count} faýl bilen saklandy ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" şablony saklandy ({where}), ýöne faýllary saklanmady: {message}",
   "uploadTooLarge": "faýl {size} MB, bu saýt bolsa {max} MB çenli faýllary kabul edýär"
 }

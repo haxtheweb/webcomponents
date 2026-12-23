@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Panoramica della lezione",
+    "description": "Un blocco riassuntivo di punti salienti all'inizio di una lezione."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Obiettivi",
+        "description": "Cosa sapranno fare gli studenti, uno per elemento."
+      },
+      {
+        "property": "needs",
+        "title": "Ti servirà",
+        "description": "Materiali, account o preparativi da avere pronti, uno per elemento."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Nascondi la stima del tempo",
+        "description": "Nascondi quanto dura la lezione e cosa contiene."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Lezione",
+        "description": "La pagina di un'altra lezione da descrivere; vuoto indica la lezione di questa pagina."
+      }
+    ]
+  }
+}

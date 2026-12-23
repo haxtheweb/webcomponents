@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kaartlêer",
+    "description": "Wys 'n kaartdatalêer (KMZ of KML van Google Earth): elke plek daarin as 'n lys, met 'n aflaaiskakel. Die interaktiewe kaart kom nog."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kaartlêer",
+        "description": "Laai 'n .kmz- of .kml-lêer op of skakel daarna."
+      },
+      {
+        "property": "label",
+        "title": "Kaartnaam",
+        "description": "Gewys as die kaart se opskrif en deur skermlesers gelees."
+      },
+      {
+        "slot": "",
+        "title": "Beskrywing",
+        "description": "Wat die kaart wys."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Lêerformaat",
+        "description": "Laat op Outomaties om dit uit die lêernaam te lees.",
+        "options": {
+          "": "Outomaties",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

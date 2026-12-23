@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Slimme collectie",
+    "description": "Collectie opgebouwd uit het sitemanifest."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Bovenliggend",
+        "description": "Beperk resultaten tot items met deze bovenliggende pagina."
+      },
+      {
+        "property": "tags",
+        "title": "Tags",
+        "description": "Filter op tags (gescheiden door komma's)."
+      },
+      {
+        "property": "pageType",
+        "title": "Paginatype",
+        "description": "Filter op paginatype."
+      },
+      {
+        "property": "published",
+        "title": "Publicatiestatus",
+        "description": "Filter op publicatiestatus."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Status verborgen in menu's",
+        "description": "Filter op de status verborgen in menu's."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Gerelateerde items",
+        "description": "Filter op gerelateerde items."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sorteren op",
+        "options": {
+          "title": "Titel",
+          "metadata.updated": "Datum bijgewerkt",
+          "metadata.created": "Datum gemaakt",
+          "order": "Volgorde"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Limiet",
+        "description": "Beperk het aantal resultaten."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Slimme collectie loskoppelen",
+        "description": "Zet om naar een Collectielijst om direct te bewerken; items worden niet meer automatisch bijgewerkt vanaf de bronpagina's."
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "2: più larga e più stretta",
   "linkAddress": "Indirizzo del link",
   "linkPlaceholder": "Incolla o digita un link",
+  "linkNewWindow": "Apri in una nuova finestra",
+  "linkOpensNewWindow": "Si apre in una nuova finestra",
+  "linkOptions": "Opzioni del link",
   "listsOnly": "Solo elenchi",
   "moreFormats": "Altri formati",
   "moreTools": "Altri strumenti",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Nessun modello corrisponde al filtro.",
   "includeTemplateFiles": "Includi i file che usa",
   "includeTemplateFilesDescription": "Copia le immagini e i documenti a cui rimanda, così funziona anche su un altro sito.",
+  "templateSavedIn": "Modello \"{title}\" salvato ({where})",
+  "templateSavedInWithOneFile": "Modello \"{title}\" salvato con 1 file ({where})",
+  "templateSavedInWithFiles": "Modello \"{title}\" salvato con {count} file ({where})",
+  "templateSavedInWithoutFiles": "Modello \"{title}\" salvato ({where}), ma non i suoi file: {message}",
   "uploadTooLarge": "il file è di {size} MB e questo sito accetta file fino a {max} MB"
 }

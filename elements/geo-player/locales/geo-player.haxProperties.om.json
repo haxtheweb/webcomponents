@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Faayilii kaartaa",
+    "description": "Faayilii deetaa kaartaa (KMZ ykn KML kan Google Earth) agarsiisa: bakka isa keessa jiru hunda akka tarreetti, geessituu buufachuu waliin. Kaartaan walqunnamsiisaan dhufaa jira."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Faayilii kaartaa",
+        "description": "Faayilii .kmz ykn .kml olfe'i ykn itti geessi."
+      },
+      {
+        "property": "label",
+        "title": "Maqaa kaartaa",
+        "description": "Akka mata duree kaartaatti mul'ata, dubbistoonni iskiriinii ni dubbisu."
+      },
+      {
+        "slot": "",
+        "title": "Ibsa",
+        "description": "Kaartichi maal agarsiisa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Unka faayilii",
+        "description": "Maqaa faayilii irraa akka dubbifamu Ofumaan irratti dhiisi.",
+        "options": {
+          "": "Ofumaan",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

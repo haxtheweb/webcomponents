@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Kivutio cha somo",
+    "description": "Kivutio kimoja ndani ya muhtasari wa somo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Aikoni",
+        "description": "Aikoni inayowakilisha dhana."
+      },
+      {
+        "slot": "title",
+        "title": "Kichwa",
+        "description": "Dhana kuu kwa mtazamo mmoja."
+      },
+      {
+        "slot": "",
+        "title": "Kichwa kidogo",
+        "description": "Maelezo ya ziada."
+      },
+      {
+        "property": "smart",
+        "title": "Data mahiri",
+        "description": "Tumia muktadha wa mfumo kujaza maelezo kiotomatiki.",
+        "options": {
+          "": "- hakuna -",
+          "audio": "Idadi ya sauti",
+          "images": "Picha",
+          "objectives": "Malengo ya kujifunza",
+          "pages": "Idadi ya kurasa",
+          "playlists": "Idadi ya orodha za kucheza",
+          "readTime": "Makadirio ya muda wa kusoma",
+          "selfChecks": "Shughuli shirikishi",
+          "video": "Idadi ya video",
+          "videoLength": "Urefu wa video",
+          "dataTables": "Jedwali data"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Rangi ya msisitizo",
+        "description": "Rangi ya msisitizo ya aikoni."
+      },
+      {
+        "property": "disabled",
+        "title": "Imezimwa",
+        "description": "Zima kivutio hiki."
+      }
+    ]
+  }
+}

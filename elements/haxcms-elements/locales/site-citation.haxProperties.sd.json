@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "هن صفحي جو حوالو ڏيو",
+    "description": "هن صفحي يا سڄي سائيٽ لاءِ APA، MLA، Chicago يا BibTeX حوالو جيڪو ڪاپي ٿي سگهي، سائيٽ جي معلومات مان ٺهيل"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ڇا جو حوالو ڏجي",
+        "description": "موجوده صفحي يا سڄي سائيٽ جو حوالو ڏيو",
+        "options": {
+          "page": "هي صفحو",
+          "site": "سڄي سائيٽ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "طئي ٿيل انداز",
+        "description": "پهريان ڏيکاريل انداز؛ گهمندڙ انداز بدلائي سگهن ٿا",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

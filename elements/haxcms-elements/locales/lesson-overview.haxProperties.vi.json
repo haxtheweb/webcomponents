@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Tổng quan bài học",
+    "description": "Khối tóm tắt các điểm nhấn ở đầu bài học."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Mục tiêu",
+        "description": "Những gì người học sẽ làm được, mỗi mục một điều."
+      },
+      {
+        "property": "needs",
+        "title": "Bạn sẽ cần",
+        "description": "Tài liệu, tài khoản hoặc phần chuẩn bị cần có sẵn, mỗi mục một điều."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ẩn thời gian ước tính",
+        "description": "Ẩn thời lượng và nội dung của bài học."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Bài học",
+        "description": "Trang của một bài học khác cần mô tả; để trống là bài học của trang này."
+      }
+    ]
+  }
+}

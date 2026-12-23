@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Tixraac boggan",
+    "description": "Tixraac APA, MLA, Chicago ama BibTeX ah oo la koobi karo, boggan ama shabakadda oo dhan, laga sameeyay macluumaadka shabakadda"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Waxa la tixraacayo",
+        "description": "Tixraac bogga hadda ama shabakadda oo dhan",
+        "options": {
+          "page": "Boggan",
+          "site": "Goobta oo dhan"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Qaabka caadiga ah",
+        "description": "Qaabka marka hore la muujiyo; booqdayaashu way beddeli karaan",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

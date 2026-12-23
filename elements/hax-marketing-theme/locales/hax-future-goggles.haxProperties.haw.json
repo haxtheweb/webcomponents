@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Makaaniani o ka wā e hiki mai ana",
+    "description": "Ke lana nei ka Future Traveler me kona makaaniani ʻālohilohi; kaomi iā ia e huakaʻi i kekahi wā ʻē aʻe"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Laina ma lalo ona"
+      },
+      {
+        "property": "hint",
+        "title": "Pehea e loli ai i ke au"
+      },
+      {
+        "property": "era",
+        "title": "Ke au e hoʻomaka ai ʻo ia",
+        "options": {
+          "now": "Kēia lā",
+          "steam": "Nā makahiki 1880, ke au māhu",
+          "nouveau": "Nā makahiki 1900, he mea kupaianaha hou",
+          "deco": "Nā makahiki 1920 walaʻau",
+          "wartime": "Nā makahiki 1940, pelaha o ka home",
+          "tomorrow": "Nā makahiki 1960, ka honua o ka lā ʻapōpō",
+          "rainbow": "Nā makahiki 1970, ānuenue",
+          "stripes": "Nā makahiki 1980, ʻano hui",
+          "neon": "Nā makahiki 1980, cyberpunk",
+          "handheld": "Mea paʻa lima, ʻehā ʻōmaʻomaʻo",
+          "web": "Nā makahiki 1990, ka pūnaewele mua",
+          "polygon": "Nā huinalehulehu 64-bit",
+          "flash": "Nā makahiki 2000, kiʻi kaha pūnaewele",
+          "terminal": "Kikowaena kauoha"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Hūnā i ka lālani au"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Lepili pihi no nā mea heluhelu pale kaʻaʻike"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Lepili no ka lālani au"
+      }
+    ]
+  }
+}

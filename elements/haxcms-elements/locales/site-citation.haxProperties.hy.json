@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Մեջբերել այս էջը",
+    "description": "Պատճենվող APA, MLA, Chicago կամ BibTeX հղում այս էջի կամ ամբողջ կայքի համար՝ կազմված կայքի տվյալներից"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ինչ մեջբերել",
+        "description": "Մեջբերել ընթացիկ էջը կամ ամբողջ կայքը",
+        "options": {
+          "page": "Այս էջը",
+          "site": "Ամբողջ կայքը"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Լռելյայն ոճ",
+        "description": "Առաջինը ցուցադրվող ոճը. այցելուները կարող են փոխել այն",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

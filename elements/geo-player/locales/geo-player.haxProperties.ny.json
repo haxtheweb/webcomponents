@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Fayilo ya mapu",
+    "description": "Imasonyeza fayilo ya data ya mapu (KMZ kapena KML kuchokera ku Google Earth): malo aliwonse omwe ali mmenemo monga mndandanda, ndi ulalo wotsitsa. Mapu olumikizana akubwera."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Fayilo ya mapu",
+        "description": "Kwezani kapena lumikizani fayilo ya .kmz kapena .kml."
+      },
+      {
+        "property": "label",
+        "title": "Dzina la mapu",
+        "description": "Limasonyezedwa ngati mutu wa mapu ndipo limawerengedwa ndi zowerenga zenera."
+      },
+      {
+        "slot": "",
+        "title": "Kufotokozera",
+        "description": "Zomwe mapu amasonyeza."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Mtundu wa fayilo",
+        "description": "Siyani pa Zokha kuti iwerengedwe kuchokera ku dzina la fayilo.",
+        "options": {
+          "": "Zokha",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

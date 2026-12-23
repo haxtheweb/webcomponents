@@ -35,6 +35,8 @@
   "requiredHelp": "HAX bu plaginə ehtiyac duyur; onu bağlamaq olmaz.",
   "locked": "Açıq saxlanılır",
   "lockedHelp": "Bu yerləşdirmə bu plagini açıq saxlayır.",
+  "onEverywhere": "Bütün saytlar üçün aktivdir",
+  "onEverywhereHelp": "Bu HAXcms onu bütün saytlar üçün aktiv edir, ona görə yalnız sistem administratoru onu söndürə bilər.",
   "blocked": "Bloklanıb",
   "blockedHelp": "Bu yerləşdirmə bu plaginə icazə vermir.",
   "missing": "{list} tələb edir, lakin quraşdırılmayıb",

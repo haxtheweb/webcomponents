@@ -425,6 +425,9 @@
   "layout3-1": "2：较宽和较窄",
   "linkAddress": "链接地址",
   "linkPlaceholder": "粘贴或输入链接",
+  "linkNewWindow": "在新窗口中打开",
+  "linkOpensNewWindow": "在新窗口中打开",
+  "linkOptions": "链接选项",
   "listsOnly": "仅列表",
   "moreFormats": "更多格式",
   "moreTools": "更多工具",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "没有符合该筛选条件的模板。",
   "includeTemplateFiles": "包含其使用的文件",
   "includeTemplateFilesDescription": "复制其链接的图片和文档，使其在其他站点上也能使用。",
+  "templateSavedIn": "模板“{title}”已保存（{where}）",
+  "templateSavedInWithOneFile": "模板“{title}”已保存，含 1 个文件（{where}）",
+  "templateSavedInWithFiles": "模板“{title}”已保存，含 {count} 个文件（{where}）",
+  "templateSavedInWithoutFiles": "模板“{title}”已保存（{where}），但其文件未保存：{message}",
   "uploadTooLarge": "文件大小为 {size} MB，而此站点接受的文件最大为 {max} MB"
 }

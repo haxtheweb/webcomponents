@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Nutikas kogu",
+    "description": "Saidi manifesti andmetest koostatud kogu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Ülemleht",
+        "description": "Piira tulemusi üksustega, millel on see ülemleht."
+      },
+      {
+        "property": "tags",
+        "title": "Sildid",
+        "description": "Filtreeri siltide järgi (komadega eraldatud)."
+      },
+      {
+        "property": "pageType",
+        "title": "Lehe tüüp",
+        "description": "Filtreeri lehe tüübi järgi."
+      },
+      {
+        "property": "published",
+        "title": "Avaldamise olek",
+        "description": "Filtreeri avaldamise oleku järgi."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Menüüdes peidetud olek",
+        "description": "Filtreeri menüüdes peidetud oleku järgi."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Seotud üksused",
+        "description": "Filtreeri seotud üksuste järgi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Sordi",
+        "options": {
+          "title": "Pealkiri",
+          "metadata.updated": "Uuendamise kuupäev",
+          "metadata.created": "Loomise kuupäev",
+          "order": "Järjekord"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Piirang",
+        "description": "Piira tulemuste arvu."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Lahuta nutikas kogu",
+        "description": "Teisenda otse muudetavaks koguloendiks; üksusi ei uuendata enam lähtelehtedelt automaatselt."
+      }
+    ]
+  }
+}

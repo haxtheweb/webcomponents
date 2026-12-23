@@ -425,6 +425,9 @@
   "layout3-1": "2: වඩා පුළුල් සහ වඩා පටු",
   "linkAddress": "සබැඳි ලිපිනය",
   "linkPlaceholder": "සබැඳියක් අලවන්න හෝ ටයිප් කරන්න",
+  "linkNewWindow": "නව කවුළුවක විවෘත කරන්න",
+  "linkOpensNewWindow": "නව කවුළුවක විවෘත වේ",
+  "linkOptions": "සබැඳි විකල්ප",
   "listsOnly": "ලැයිස්තු පමණි",
   "moreFormats": "තවත් ආකෘති",
   "moreTools": "තවත් මෙවලම්",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "එම පෙරහනට ගැළපෙන සැකිලි නැත.",
   "includeTemplateFiles": "එය භාවිත කරන ගොනු ඇතුළත් කරන්න",
   "includeTemplateFilesDescription": "එය සම්බන්ධ කරන රූප සහ ලේඛන පිටපත් කරයි, එවිට එය වෙනත් අඩවියකද ක්‍රියා කරයි.",
+  "templateSavedIn": "\"{title}\" අච්චුව සුරැකිණි ({where})",
+  "templateSavedInWithOneFile": "\"{title}\" අච්චුව ගොනු 1ක් සමඟ සුරැකිණි ({where})",
+  "templateSavedInWithFiles": "\"{title}\" අච්චුව ගොනු {count}ක් සමඟ සුරැකිණි ({where})",
+  "templateSavedInWithoutFiles": "\"{title}\" අච්චුව සුරැකිණි ({where}), නමුත් එහි ගොනු නොවේ: {message}",
   "uploadTooLarge": "ගොනුව {size} MB වේ, මෙම අඩවිය {max} MB දක්වා ගොනු භාර ගනී"
 }

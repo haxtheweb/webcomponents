@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "我的学习",
+    "description": "显示访客在此页面、栏目或站点上做过什么的面板。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "范围",
+        "description": "相对于此页面涵盖哪些页面",
+        "options": {
+          "page": "此页面",
+          "parent": "父页面及其子页面",
+          "branch": "此分支（父页面及其下的所有内容）",
+          "children": "此页面下的所有子页面",
+          "site": "整个站点"
+        }
+      },
+      {
+        "property": "view",
+        "title": "起始视图",
+        "description": "图表最初如何对活动分组",
+        "options": {
+          "concepts": "概念",
+          "tags": "标签",
+          "sections": "章节",
+          "activity": "活动",
+          "element": "元素",
+          "map": "地图"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "目标",
+        "description": "雷达图上的目标环，百分比（0 表示隐藏）"
+      },
+      {
+        "property": "tiles",
+        "title": "摘要方块"
+      },
+      {
+        "property": "chart",
+        "title": "图表"
+      },
+      {
+        "property": "pages",
+        "title": "页面"
+      },
+      {
+        "property": "recent",
+        "title": "最近活动"
+      },
+      {
+        "property": "preferences",
+        "title": "偏好设置"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Buyruq qadami",
+    "description": "Ishga tushiriladigan buyruq, u ishlaganda nimani koʻrishingiz kerakligi va ishlamasa nima qilish kerakligi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Sarlavha",
+        "description": "Bu qadam nima qiladi; sarlavhasida koʻrsatiladi."
+      },
+      {
+        "property": "command",
+        "title": "Buyruq",
+        "description": "Ishga tushiriladigan buyruq. Oddiy matn; qator uzilishlari saqlanadi."
+      },
+      {
+        "property": "output",
+        "title": "Siz ko‘rishingiz kerak",
+        "description": "Buyruq ishlaganda nima chiqaradi. Bu qismni yashirish uchun boʻsh qoldiring."
+      },
+      {
+        "slot": "",
+        "title": "Agar mos kelmasa",
+        "description": "Natija boshqacha boʻlganda nimani sinab koʻrish mumkin."
+      }
+    ]
+  }
+}

@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} ýüklemäge taýýarlanýar",
   "optionsFor": "{title} üçin opsiýalar",
   "copySiteTitle": "{title} göçürilsinmi?",
+  "copySiteMessage": "Şol bir sahypalar, faýllar we sazlamalar bilen \"{title} (copy)\" atly täze saýt döredýär. Asyl nusga üýtgemeýär.",
   "copySiteConfirm": "Saýty göçür",
   "archiveSiteTitle": "{title} arhiwlensinmi?",
   "archiveSiteMessage": "{title} işjeň saýtlaryňyzdan aýrylýar. Ony islendik wagt Arhiwlenenler bölüminden dikeldip ýa-da ýükläp alyp bilersiňiz.",

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Gelejek äýnegi",
+    "description": "Future Traveler äýnegi ýagtylyp howada ýüzýär; başga döwre syýahat etmek üçin oňa basyň"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Onuň aşagyndaky setir"
+      },
+      {
+        "property": "hint",
+        "title": "Döwri nädip çalyşmaly"
+      },
+      {
+        "property": "era",
+        "title": "Onuň başlaýan döwri",
+        "options": {
+          "now": "Şu gün",
+          "steam": "1880-nji ýyllar, bug döwri",
+          "nouveau": "1900-nji ýyllar, häzirki zaman gudraty",
+          "deco": "1920-nji ýyllar, joşgunly ýigriminji ýyllar",
+          "wartime": "1940-njy ýyllar, yzky front plakaty",
+          "tomorrow": "1960-njy ýyllar, ertirki dünýä",
+          "rainbow": "1970-nji ýyllar, älemgoşar",
+          "stripes": "1980-nji ýyllar, korporatiw",
+          "neon": "1980-nji ýyllar, kiberpank",
+          "handheld": "El konsoly, dört ýaşyl",
+          "web": "1990-njy ýyllar, irki web",
+          "polygon": "64 bitli poligonlar",
+          "flash": "2000-nji ýyllar, web multfilmi",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Döwürler hataryny gizle"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Ekran okaýjylar üçin düwme belligi"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Döwürler hatarynyň belligi"
+      }
+    ]
+  }
+}

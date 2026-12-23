@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Àkópọ̀ ẹ̀kọ́",
+    "description": "Àkópọ̀ àwọn kókó pàtàkì ní ìbẹ̀rẹ̀ ẹ̀kọ́."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Àwọn èrò",
+        "description": "Ohun tí àwọn akẹ́kọ̀ọ́ máa lè ṣe, ọ̀kan nínú ọ̀kọ̀ọ̀kan."
+      },
+      {
+        "property": "needs",
+        "title": "Ìwọ yóò nílò",
+        "description": "Àwọn ohun èlò, àkáǹtì tàbí ìmúrasílẹ̀ tó yẹ kó wà, ọ̀kan nínú ọ̀kọ̀ọ̀kan."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Fi ìfojúbù àkókò pamọ́",
+        "description": "Fi bí ẹ̀kọ́ ṣe pẹ́ tó àti ohun tó wà nínú rẹ̀ pamọ́."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Ẹ̀kọ́",
+        "description": "Ojú-ewé ẹ̀kọ́ mìíràn tí a máa ṣàpèjúwe; òfo ni ẹ̀kọ́ ojú-ewé yìí."
+      }
+    ]
+  }
+}

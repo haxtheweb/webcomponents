@@ -21,6 +21,8 @@
   "viewsDescription": "እንደ ብሎኮች የሚታዩ የተቀመጡ ጥያቄዎች",
   "features": "ባህሪያት",
   "featuresDescription": "ችሎታዎችን አብራ ወይም አጥፋ",
+  "plugins": "ተሰኪዎች",
+  "pluginsDescription": "ለዚህ ድረ-ገጽ ተሰኪዎችን ያብሩ ወይም ያጥፉ",
   "editor": "አርታዒ",
   "editorDescription": "የልምድ ደረጃ እና የመሣሪያ አሞሌ",
   "blocks": "ብሎኮች",

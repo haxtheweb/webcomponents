@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Pamokos pabaiga",
+    "description": "Užbaigia pamoką: kas aptarta, svarbiausi dalykai, pasitikrinimas ir kur toliau."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Svarbiausi dalykai",
+        "description": "Ką verta įsiminti, po vieną punkte."
+      },
+      {
+        "slot": "",
+        "title": "Pasitikrinimas",
+        "description": "Apie ką pamąstyti, dažniausiai savirefleksijos klausimas."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Kito žingsnio tekstas",
+        "description": "Tuščia naudoja kitos pamokos pavadinimą."
+      },
+      {
+        "property": "nextLink",
+        "title": "Kito žingsnio nuoroda",
+        "description": "Tuščia veda į kitą pamoką."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Pamoka",
+        "description": "Kitos pamokos, kurią reikia užbaigti, puslapis; tuščia reiškia šio puslapio pamoką."
+      }
+    ]
+  }
+}

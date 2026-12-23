@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Pemutar lini masa",
+    "description": "Peristiwa dalam waktu, dengan tiga cara: pita yang dapat digeser dengan ikhtisar, satu slide per peristiwa, atau daftar biasa. Peristiwa adalah daftar yang Anda tulis, masing-masing dengan tanggal dan judul."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Judul",
+        "description": "Ditampilkan di header lini masa."
+      },
+      {
+        "property": "view",
+        "title": "Tampilan",
+        "description": "Cara lini masa dibuka: pita yang Anda geser, satu slide per peristiwa, atau daftar biasa.",
+        "options": {
+          "bands": "Pita",
+          "slides": "Slide",
+          "list": "Daftar"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Event",
+        "description": "Daftar dengan satu butir per peristiwa. Mulai setiap butir dengan tanggal dalam elemen time, lalu judul, lalu teks atau gambar apa pun."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Sembunyikan header",
+        "description": "Hilangkan bingkai dan header, untuk lini masa di dalam blok lain."
+      }
+    ]
+  }
+}

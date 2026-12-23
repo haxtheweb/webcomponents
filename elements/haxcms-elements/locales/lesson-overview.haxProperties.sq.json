@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Përmbledhje e mësimit",
+    "description": "Një bllok përmbledhës me pika kryesore në fillim të mësimit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Objektivat",
+        "description": "Çfarë do të jenë në gjendje të bëjnë nxënësit, nga një."
+      },
+      {
+        "property": "needs",
+        "title": "Do t'ju duhet",
+        "description": "Materiale, llogari ose përgatitje për t'i pasur gati, nga një."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Fshih vlerësimin e kohës",
+        "description": "Fshih sa zgjat mësimi dhe çfarë përmban."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Mësim",
+        "description": "Faqja e një mësimi tjetër për t'u përshkruar; bosh është mësimi i kësaj faqeje."
+      }
+    ]
+  }
+}

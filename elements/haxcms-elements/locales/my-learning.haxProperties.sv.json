@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mitt lärande",
+    "description": "Översikt över vad besökaren har gjort på den här sidan, avsnittet eller webbplatsen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Omfattning",
+        "description": "Vilka sidor den omfattar, i förhållande till den här sidan",
+        "options": {
+          "page": "Den här sidan",
+          "parent": "Överordnad sida och dess undersidor",
+          "branch": "Den här grenen (överordnad sida och allt under den)",
+          "children": "Alla undersidor till den här sidan",
+          "site": "Hela webbplatsen"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Startvy",
+        "description": "Hur diagrammet grupperar aktivitet först",
+        "options": {
+          "concepts": "Begrepp",
+          "tags": "Taggar",
+          "sections": "Avsnitt",
+          "activity": "Aktivitet",
+          "element": "Element",
+          "map": "Karta"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Mål",
+        "description": "Målring på radarn, i procent (0 döljer den)"
+      },
+      {
+        "property": "tiles",
+        "title": "Sammanfattningsrutor"
+      },
+      {
+        "property": "chart",
+        "title": "Diagram"
+      },
+      {
+        "property": "pages",
+        "title": "Sidor"
+      },
+      {
+        "property": "recent",
+        "title": "Senaste aktivitet"
+      },
+      {
+        "property": "preferences",
+        "title": "Inställningar"
+      }
+    ]
+  }
+}

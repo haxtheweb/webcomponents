@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Punct important al lecției",
+    "description": "Un singur punct important dintr-o prezentare a lecției."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Pictogramă",
+        "description": "Pictograma care reprezintă conceptul."
+      },
+      {
+        "slot": "title",
+        "title": "Titlu",
+        "description": "Conceptul principal dintr-o privire."
+      },
+      {
+        "slot": "",
+        "title": "Subtitlu",
+        "description": "Detalii suplimentare."
+      },
+      {
+        "property": "smart",
+        "title": "Date inteligente",
+        "description": "Folosește contextul sistemului pentru a completa detaliile dinamic.",
+        "options": {
+          "": "- niciunul -",
+          "audio": "Număr de fișiere audio",
+          "images": "Imagini",
+          "objectives": "Obiective de învățare",
+          "pages": "Număr de pagini",
+          "playlists": "Număr de liste de redare",
+          "readTime": "Timp de citire estimat",
+          "selfChecks": "Activități interactive",
+          "video": "Număr de videoclipuri",
+          "videoLength": "Durata videoclipurilor",
+          "dataTables": "Tabele de date"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Culoare de accent",
+        "description": "Culoarea de accent pentru pictogramă."
+      },
+      {
+        "property": "disabled",
+        "title": "Dezactivat",
+        "description": "Dezactivează acest punct important."
+      }
+    ]
+  }
+}

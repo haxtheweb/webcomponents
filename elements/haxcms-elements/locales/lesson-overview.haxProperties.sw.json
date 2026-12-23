@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Muhtasari wa somo",
+    "description": "Sehemu ya muhtasari wa vivutio mwanzoni mwa somo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Malengo",
+        "description": "Kile wanafunzi wataweza kufanya, kimoja kila kipengee."
+      },
+      {
+        "property": "needs",
+        "title": "Utahitaji",
+        "description": "Nyenzo, akaunti au maandalizi ya kuwa tayari, kimoja kila kipengee."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Ficha makadirio ya muda",
+        "description": "Ficha somo linachukua muda gani na lina nini."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Somo",
+        "description": "Ukurasa wa somo lingine la kueleza; tupu ni somo la ukurasa huu."
+      }
+    ]
+  }
+}

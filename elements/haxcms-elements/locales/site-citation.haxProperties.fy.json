@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Sitearje dizze side",
+    "description": "Kopiearbere APA-, MLA-, Chicago- of BibTeX-ferwizing foar dizze side of de hiele webside, makke út de sideynformaasje"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Wat te sitearjen",
+        "description": "Sitearje de hjoeddeiske side of de hiele webside",
+        "options": {
+          "page": "Dizze side",
+          "site": "Hiele webstek"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Standertstyl",
+        "description": "Styl dy't earst toand wurdt; besikers kinne fan styl wikselje",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

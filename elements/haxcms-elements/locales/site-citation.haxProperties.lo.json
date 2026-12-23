@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "ອ້າງອີງໜ້ານີ້",
+    "description": "ການອ້າງອີງ APA, MLA, Chicago ຫຼື BibTeX ທີ່ກັອບປີ້ໄດ້ ສຳລັບໜ້ານີ້ ຫຼື ທັງເວັບໄຊ, ສ້າງຈາກຂໍ້ມູນເວັບໄຊ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "ສິ່ງທີ່ຈະອ້າງອີງ",
+        "description": "ອ້າງອີງໜ້າປັດຈຸບັນ ຫຼື ທັງເວັບໄຊ",
+        "options": {
+          "page": "ໜ້ານີ້",
+          "site": "ທັງເວັບໄຊ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "ຮູບແບບເລີ່ມຕົ້ນ",
+        "description": "ຮູບແບບທີ່ສະແດງກ່ອນ; ຜູ້ເຂົ້າຊົມປ່ຽນໄດ້",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

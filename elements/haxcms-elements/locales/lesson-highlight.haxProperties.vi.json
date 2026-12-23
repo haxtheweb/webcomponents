@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Điểm nhấn bài học",
+    "description": "Một điểm nhấn trong phần tổng quan bài học."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Biểu tượng",
+        "description": "Biểu tượng đại diện cho khái niệm."
+      },
+      {
+        "slot": "title",
+        "title": "Tiêu đề",
+        "description": "Khái niệm chính trong nháy mắt."
+      },
+      {
+        "slot": "",
+        "title": "Phụ đề",
+        "description": "Chi tiết bổ sung."
+      },
+      {
+        "property": "smart",
+        "title": "Dữ liệu thông minh",
+        "description": "Dùng ngữ cảnh hệ thống để điền chi tiết một cách tự động.",
+        "options": {
+          "": "- không có -",
+          "audio": "Số tệp âm thanh",
+          "images": "Hình ảnh",
+          "objectives": "Mục tiêu học tập",
+          "pages": "Số trang",
+          "playlists": "Số danh sách phát",
+          "readTime": "Thời gian đọc ước tính",
+          "selfChecks": "Hoạt động tương tác",
+          "video": "Số video",
+          "videoLength": "Thời lượng video",
+          "dataTables": "Bảng dữ liệu"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Màu nhấn",
+        "description": "Màu nhấn cho biểu tượng."
+      },
+      {
+        "property": "disabled",
+        "title": "Vô hiệu hóa",
+        "description": "Tắt điểm nhấn này."
+      }
+    ]
+  }
+}

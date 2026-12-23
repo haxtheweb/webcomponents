@@ -47,6 +47,7 @@
   "downloadPreparing": "Gør {siteName} klar til download",
   "optionsFor": "Indstillinger for {title}",
   "copySiteTitle": "Kopiér {title}?",
+  "copySiteMessage": "Laver et nyt websted med de samme sider, filer og indstillinger, kaldet \"{title} (copy)\". Originalen ændres ikke.",
   "copySiteConfirm": "Kopiér websted",
   "archiveSiteTitle": "Arkivér {title}?",
   "archiveSiteMessage": "{title} fjernes fra dine aktive websteder. Du kan til enhver tid gendanne eller downloade det fra Arkiveret.",

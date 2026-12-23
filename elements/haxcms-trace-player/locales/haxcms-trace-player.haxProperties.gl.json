@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Reprodutor de trazas",
+    "description": "Reproduce unha traza do motor de HAXcms: os hooks que se activaron e os complementos que os executaron, cada ámbito de almacenamento, o bloqueo do sitio e a resposta. Compara dúas trazas evento por evento."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Ficheiro de traza",
+        "description": "Unha exportación NDJSON da vista Traces do complemento de rexistro, ou unha soa traza en JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transacción",
+        "description": "O id da traza que se mostra primeiro; se está baleiro, a primeira transacción do ficheiro"
+      },
+      {
+        "property": "compareId",
+        "title": "Comparar con",
+        "description": "O id da traza coa que comparar na vista Comparar"
+      },
+      {
+        "property": "view",
+        "title": "Vista",
+        "description": "Baleiro mostra a liña de tempo, ou a lista para quen prefire menos movemento",
+        "options": {
+          "": "Liña de tempo (lista con movemento reducido)",
+          "timeline": "Liña do tempo",
+          "list": "Lista",
+          "compare": "Comparar"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Datoteka karte",
+    "description": "Prikazuje datoteku s podacima karte (KMZ ili KML iz Google Eartha): sva mjesta u njoj kao popis, s poveznicom za preuzimanje. Interaktivna karta tek stiže."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Datoteka karte",
+        "description": "Prenesite datoteku .kmz ili .kml ili navedite poveznicu na nju."
+      },
+      {
+        "property": "label",
+        "title": "Naziv karte",
+        "description": "Prikazuje se kao naslov karte i čitaju ga čitači zaslona."
+      },
+      {
+        "slot": "",
+        "title": "Opis",
+        "description": "Što karta prikazuje."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Format datoteke",
+        "description": "Ostavite na Automatski da se očita iz naziva datoteke.",
+        "options": {
+          "": "Automatski",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

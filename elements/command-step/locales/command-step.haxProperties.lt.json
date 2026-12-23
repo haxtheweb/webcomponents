@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Komandos žingsnis",
+    "description": "Komanda, kurią reikia paleisti, ką turėtumėte matyti, kai ji veikia, ir ką daryti, jei neveikia."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Pavadinimas",
+        "description": "Ką daro šis žingsnis; rodoma antraštėje."
+      },
+      {
+        "property": "command",
+        "title": "Komanda",
+        "description": "Komanda, kurią reikia paleisti. Paprastas tekstas; eilučių lūžiai išlaikomi."
+      },
+      {
+        "property": "output",
+        "title": "Turėtumėte matyti",
+        "description": "Ką komanda išveda, kai veikia. Palikite tuščią, kad šią dalį paslėptumėte."
+      },
+      {
+        "slot": "",
+        "title": "Jei nesutampa",
+        "description": "Ką išbandyti, kai rezultatas kitoks."
+      }
+    ]
+  }
+}

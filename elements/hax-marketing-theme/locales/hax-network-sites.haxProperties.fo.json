@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Síður í HAX-netverkinum",
+    "description": "Allar heimasíður í HAX-netinum sum kort, við egnu livandi ímyndunum og litunum hjá netlinjuni"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Hvørjar heimasíður, í raðfylgju (id skild við millumrúmi: web cloud try learn lab elements art psu); lat vera tómt fyri allar"
+      }
+    ]
+  }
+}

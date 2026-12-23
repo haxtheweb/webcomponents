@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Mi aprendizaje",
+    "description": "Panel con lo que el visitante ha hecho en esta página, sección o sitio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Alcance",
+        "description": "Qué páginas abarca, con respecto a esta página",
+        "options": {
+          "page": "Esta página",
+          "parent": "Página superior y sus subpáginas",
+          "branch": "Esta rama (la página superior y todo lo que contiene)",
+          "children": "Todas las subpáginas de esta página",
+          "site": "Sitio completo"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Vista inicial",
+        "description": "Cómo agrupa primero la actividad el gráfico",
+        "options": {
+          "concepts": "Conceptos",
+          "tags": "Etiquetas",
+          "sections": "Secciones",
+          "activity": "Actividad",
+          "element": "Elemento",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Objetivo",
+        "description": "Anillo de objetivo en el radar, en porcentaje (0 lo oculta)"
+      },
+      {
+        "property": "tiles",
+        "title": "Recuadros de resumen"
+      },
+      {
+        "property": "chart",
+        "title": "Gráfico"
+      },
+      {
+        "property": "pages",
+        "title": "Páginas"
+      },
+      {
+        "property": "recent",
+        "title": "Actividad reciente"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferencias"
+      }
+    ]
+  }
+}

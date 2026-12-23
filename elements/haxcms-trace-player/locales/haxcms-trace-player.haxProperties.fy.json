@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Trace-spiler",
+    "description": "Spilet in trace fan de HAXcms-motor ôf: de hooks dy't ôfgien binne en de plugins dy't se útfierden, elk opslachberik, it sideslot en it antwurd. Ferliket twa traces barren foar barren."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Tracetriem",
+        "description": "In NDJSON-eksport út de Traces-werjefte fan de log-plugin, of ien trace as JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksje",
+        "description": "De trace-id om earst te toanen; de earste transaksje yn de triem as it leech is"
+      },
+      {
+        "property": "compareId",
+        "title": "Ferlykje mei",
+        "description": "De trace-id om mei te fergelykjen yn de werjefte Fergelykje"
+      },
+      {
+        "property": "view",
+        "title": "Werjefte",
+        "description": "Leech toant de tiidline, of de list foar lêzers dy't leaver minder beweging hawwe",
+        "options": {
+          "": "Tiidline (list by minder beweging)",
+          "timeline": "Tiidline",
+          "list": "List",
+          "compare": "Ferlykje"
+        }
+      }
+    ]
+  }
+}

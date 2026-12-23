@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Энэ хуудсыг эшлэх",
+    "description": "Энэ хуудас эсвэл бүх сайтад зориулж сайтын мэдээллээс бүтээсэн, хуулж болох APA, MLA, Chicago эсвэл BibTeX эшлэл"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Юуг эшлэх",
+        "description": "Одоогийн хуудас эсвэл бүх сайтыг эшлэх",
+        "options": {
+          "page": "Энэ хуудас",
+          "site": "Бүх сайт"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Үндсэн хэв маяг",
+        "description": "Эхэнд харагдах хэв маяг; зочид солих боломжтой",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Citer denne side",
+    "description": "Kopierbar APA-, MLA-, Chicago- eller BibTeX-henvisning til denne side eller hele webstedet, bygget ud fra webstedets oplysninger"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Hvad der skal citeres",
+        "description": "Citer den aktuelle side eller hele webstedet",
+        "options": {
+          "page": "Denne side",
+          "site": "Hele webstedet"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Standardstil",
+        "description": "Stil, der vises først; besøgende kan skifte stil",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Miramira akoranga",
+    "description": "He miramira kotahi i roto i te tirohanga akoranga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ata tohu",
+        "description": "Ata tohu e tohu ana i te ariā."
+      },
+      {
+        "slot": "title",
+        "title": "Taitara",
+        "description": "Te ariā matua i te tirohanga tuatahi."
+      },
+      {
+        "slot": "",
+        "title": "Taitara iti",
+        "description": "He taipitopito anō."
+      },
+      {
+        "property": "smart",
+        "title": "Raraunga atamai",
+        "description": "Whakamahia te horopaki pūnaha hei whakakī aunoa i ngā taipitopito.",
+        "options": {
+          "": "- kore -",
+          "audio": "Tatau oro",
+          "images": "Ngā whakaahua",
+          "objectives": "Whāinga ako",
+          "pages": "Tatau whārangi",
+          "playlists": "Tatau rārangi pūrei",
+          "readTime": "Wā pānui i whakatauhia",
+          "selfChecks": "Ngohe taunekeneke",
+          "video": "Tatau ataata",
+          "videoLength": "Roa ataata",
+          "dataTables": "Ngā tēpu raraunga"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Tae arotahi",
+        "description": "Tae arotahi mō te ata tohu."
+      },
+      {
+        "property": "disabled",
+        "title": "Kua monokia",
+        "description": "Monokia tēnei miramira."
+      }
+    ]
+  }
+}

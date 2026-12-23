@@ -425,6 +425,9 @@
   "layout3-1": "2: mai lată și mai îngustă",
   "linkAddress": "Adresa legăturii",
   "linkPlaceholder": "Lipește sau scrie o legătură",
+  "linkNewWindow": "Deschide într-o fereastră nouă",
+  "linkOpensNewWindow": "Se deschide într-o fereastră nouă",
+  "linkOptions": "Opțiuni link",
   "listsOnly": "Doar liste",
   "moreFormats": "Mai multe formate",
   "moreTools": "Mai multe instrumente",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Niciun șablon nu corespunde filtrului.",
   "includeTemplateFiles": "Includeți fișierele pe care le folosește",
   "includeTemplateFilesDescription": "Copiază imaginile și documentele la care face legătura, ca să funcționeze și pe alt site.",
+  "templateSavedIn": "Șablonul „{title}” a fost salvat ({where})",
+  "templateSavedInWithOneFile": "Șablonul „{title}” a fost salvat cu 1 fișier ({where})",
+  "templateSavedInWithFiles": "Șablonul „{title}” a fost salvat cu {count} fișiere ({where})",
+  "templateSavedInWithoutFiles": "Șablonul „{title}” a fost salvat ({where}), dar nu și fișierele lui: {message}",
   "uploadTooLarge": "fișierul are {size} MB, iar acest site acceptă fișiere de până la {max} MB"
 }

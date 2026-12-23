@@ -152,6 +152,7 @@
   "importKindQuiz": "កម្រងសំណួរ",
   "importKindLink": "តំណ",
   "importKindFiles": "ឯកសារ",
+  "noKitsMatchSearch": "គ្មាន Kit ត្រូវនឹង \"{term}\" ទេ។",
   "clearSearch": "សម្អាតការស្វែងរក",
   "showAllKits": "បង្ហាញ Kit ទាំងអស់",
   "archivedSitesHeading": "គេហទំព័រដែលបានទុកក្នុងបណ្ណសារ",

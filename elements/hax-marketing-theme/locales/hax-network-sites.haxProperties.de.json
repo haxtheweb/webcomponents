@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Websites im HAX-Netzwerk",
+    "description": "Jede Website im HAX-Netzwerk als Karte, mit den animierten Symbolen und Farben der Netzwerkleiste"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Welche Websites, in Reihenfolge (IDs durch Leerzeichen getrennt: web cloud try learn lab elements art psu); leer lassen für alle"
+      }
+    ]
+  }
+}

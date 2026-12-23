@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Player de urme",
+    "description": "Redă o urmă a motorului HAXcms: hook-urile declanșate și pluginurile care le-au rulat, fiecare domeniu de stocare, blocarea site-ului și răspunsul. Compară două urme eveniment cu eveniment."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fișier de urmă",
+        "description": "Un export NDJSON din vizualizarea Traces a pluginului de jurnal sau o singură urmă ca JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Tranzacție",
+        "description": "Id-ul urmei afișate prima; dacă e gol, prima tranzacție din fișier"
+      },
+      {
+        "property": "compareId",
+        "title": "Comparați cu",
+        "description": "Id-ul urmei cu care se compară în vizualizarea Comparare"
+      },
+      {
+        "property": "view",
+        "title": "Vizualizare",
+        "description": "Gol afișează cronologia sau lista, pentru cititorii care preferă mai puțină mișcare",
+        "options": {
+          "": "Cronologie (listă la mișcare redusă)",
+          "timeline": "Cronologie",
+          "list": "Listă",
+          "compare": "Comparați"
+        }
+      }
+    ]
+  }
+}

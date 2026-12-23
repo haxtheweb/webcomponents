@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Trosolwg o'r wers",
+    "description": "Bloc crynodeb o uchafbwyntiau ar ddechrau gwers."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Amcanion",
+        "description": "Beth fydd dysgwyr yn gallu ei wneud, un yr un."
+      },
+      {
+        "property": "needs",
+        "title": "Bydd angen",
+        "description": "Deunyddiau, cyfrifon neu baratoadau i'w cael yn barod, un yr un."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Cuddio'r amcangyfrif amser",
+        "description": "Cuddio pa mor hir yw'r wers a beth sydd ynddi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Gwers",
+        "description": "Tudalen gwers arall i'w disgrifio; gwag yw gwers y dudalen hon."
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "2: кеңірек және тарырақ",
   "linkAddress": "Сілтеме мекенжайы",
   "linkPlaceholder": "Сілтемені қойыңыз немесе теріңіз",
+  "linkNewWindow": "Жаңа терезеде ашу",
+  "linkOpensNewWindow": "Жаңа терезеде ашылады",
+  "linkOptions": "Сілтеме параметрлері",
   "listsOnly": "Тек тізімдер",
   "moreFormats": "Көбірек пішім",
   "moreTools": "Көбірек құрал",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Бұл сүзгіге сәйкес үлгі жоқ.",
   "includeTemplateFiles": "Ол пайдаланатын файлдарды қосу",
   "includeTemplateFilesDescription": "Ол сілтеме жасайтын суреттер мен құжаттарды көшіреді, сондықтан басқа сайтта да жұмыс істейді.",
+  "templateSavedIn": "«{title}» үлгісі сақталды ({where})",
+  "templateSavedInWithOneFile": "«{title}» үлгісі 1 файлмен сақталды ({where})",
+  "templateSavedInWithFiles": "«{title}» үлгісі {count} файлмен сақталды ({where})",
+  "templateSavedInWithoutFiles": "«{title}» үлгісі сақталды ({where}), бірақ файлдары сақталмады: {message}",
   "uploadTooLarge": "файл көлемі {size} МБ, ал бұл сайт {max} МБ-қа дейінгі файлдарды қабылдайды"
 }

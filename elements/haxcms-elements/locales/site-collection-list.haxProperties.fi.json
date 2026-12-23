@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "Älykäs kokoelma",
+    "description": "Kokoelma, joka on koottu sivuston manifestin tiedoista."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "Yläsivu",
+        "description": "Rajaa tulokset kohteisiin, joilla on tämä yläsivu."
+      },
+      {
+        "property": "tags",
+        "title": "Tunnisteet",
+        "description": "Suodata tunnisteilla (pilkuilla eroteltuina)."
+      },
+      {
+        "property": "pageType",
+        "title": "Sivun tyyppi",
+        "description": "Suodata sivutyypin mukaan."
+      },
+      {
+        "property": "published",
+        "title": "Julkaisutila",
+        "description": "Suodata julkaisutilan mukaan."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "Piilotettu valikoista -tila",
+        "description": "Suodata Piilotettu valikoista -tilan mukaan."
+      },
+      {
+        "property": "relatedItems",
+        "title": "Liittyvät kohteet",
+        "description": "Suodata liittyvien kohteiden mukaan."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "Lajitteluperuste",
+        "options": {
+          "title": "Otsikko",
+          "metadata.updated": "Päivityspäivä",
+          "metadata.created": "Luontipäivä",
+          "order": "Järjestys"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "Raja",
+        "description": "Rajaa tulosten määrää."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "Irrota älykäs kokoelma",
+        "description": "Muunna kokoelmaluetteloksi, jota voi muokata suoraan; kohteet eivät enää päivity lähdesivuilta."
+      }
+    ]
+  }
+}

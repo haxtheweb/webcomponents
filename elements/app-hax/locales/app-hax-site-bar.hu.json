@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName} előkészítése letöltésre",
   "optionsFor": "{title} beállításai",
   "copySiteTitle": "Másolja ezt: {title}?",
+  "copySiteMessage": "Új webhelyet készít ugyanazokkal az oldalakkal, fájlokkal és beállításokkal „{title} (copy)” néven. Az eredeti nem változik.",
   "copySiteConfirm": "Webhely másolása",
   "archiveSiteTitle": "Archiválja ezt: {title}?",
   "archiveSiteMessage": "{title} kikerül az aktív webhelyei közül. Bármikor visszaállíthatja vagy letöltheti az Archivált részből.",

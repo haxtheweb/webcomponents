@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "내 학습",
+    "description": "방문자가 이 페이지, 섹션 또는 사이트에서 한 일을 보여 주는 대시보드입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "범위",
+        "description": "이 페이지를 기준으로 포함할 페이지",
+        "options": {
+          "page": "이 페이지",
+          "parent": "상위 페이지와 그 하위 페이지",
+          "branch": "이 가지(상위 페이지와 그 아래 모두)",
+          "children": "이 페이지 아래의 모든 하위 페이지",
+          "site": "전체 사이트"
+        }
+      },
+      {
+        "property": "view",
+        "title": "시작 보기",
+        "description": "차트에서 처음에 활동을 묶는 방식",
+        "options": {
+          "concepts": "개념",
+          "tags": "태그",
+          "sections": "섹션",
+          "activity": "활동",
+          "element": "요소",
+          "map": "지도"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "목표",
+        "description": "레이더의 목표 고리(퍼센트, 0이면 숨김)"
+      },
+      {
+        "property": "tiles",
+        "title": "요약 타일"
+      },
+      {
+        "property": "chart",
+        "title": "차트"
+      },
+      {
+        "property": "pages",
+        "title": "페이지"
+      },
+      {
+        "property": "recent",
+        "title": "최근 활동"
+      },
+      {
+        "property": "preferences",
+        "title": "환경설정"
+      }
+    ]
+  }
+}

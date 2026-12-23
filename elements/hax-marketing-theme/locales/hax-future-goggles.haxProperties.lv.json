@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Nākotnes brilles",
+    "description": "Future Traveler lidinās ar izgaismotām brillēm; noklikšķiniet uz viņa, lai ceļotu uz citu laiku"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rinda zem viņa"
+      },
+      {
+        "property": "hint",
+        "title": "Kā mainīt laikmetu"
+      },
+      {
+        "property": "era",
+        "title": "Laikmets, kurā viņš sāk",
+        "options": {
+          "now": "Šodien",
+          "steam": "1880. gadi, tvaika laikmets",
+          "nouveau": "1900. gadi, modernais brīnums",
+          "deco": "1920. gadi, trakie divdesmitie",
+          "wartime": "1940. gadi, aizmugures plakāts",
+          "tomorrow": "1960. gadi, rītdienas pasaule",
+          "rainbow": "1970. gadi, varavīksne",
+          "stripes": "1980. gadi, korporatīvais stils",
+          "neon": "1980. gadi, kiberpanks",
+          "handheld": "Rokas konsole, četri zaļie toņi",
+          "web": "1990. gadi, agrīnais tīmeklis",
+          "polygon": "64 bitu daudzstūri",
+          "flash": "2000. gadi, tīmekļa animācija",
+          "terminal": "Terminālis"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Paslēpt laikmetu rindu"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Pogas uzraksts ekrāna lasītājiem"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Laikmetu rindas uzraksts"
+      }
+    ]
+  }
+}

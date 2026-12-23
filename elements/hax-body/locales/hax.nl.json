@@ -425,6 +425,9 @@
   "layout3-1": "2: breder & smaller",
   "linkAddress": "Linkadres",
   "linkPlaceholder": "Plak of typ een link",
+  "linkNewWindow": "Openen in nieuw venster",
+  "linkOpensNewWindow": "Opent in nieuw venster",
+  "linkOptions": "Linkopties",
   "listsOnly": "Alleen lijsten",
   "moreFormats": "Meer opmaak",
   "moreTools": "Meer tools",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Geen sjablonen voldoen aan dat filter.",
   "includeTemplateFiles": "De gebruikte bestanden meenemen",
   "includeTemplateFilesDescription": "Kopieert de afbeeldingen en documenten waarnaar het linkt, zodat het ook op een andere site werkt.",
+  "templateSavedIn": "Sjabloon \"{title}\" opgeslagen ({where})",
+  "templateSavedInWithOneFile": "Sjabloon \"{title}\" opgeslagen met 1 bestand ({where})",
+  "templateSavedInWithFiles": "Sjabloon \"{title}\" opgeslagen met {count} bestanden ({where})",
+  "templateSavedInWithoutFiles": "Sjabloon \"{title}\" opgeslagen ({where}), maar de bestanden niet: {message}",
   "uploadTooLarge": "het bestand is {size} MB en deze site accepteert bestanden tot {max} MB"
 }

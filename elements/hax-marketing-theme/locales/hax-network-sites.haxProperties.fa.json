@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "سایت‌های شبکهٔ HAX",
+    "description": "همهٔ سایت‌های شبکهٔ HAX به‌صورت کارت، با نمادهای متحرک و رنگ‌های خود نوار شبکه"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "کدام سایت‌ها و به چه ترتیب (شناسه‌ها جدا با فاصله: web cloud try learn lab elements art psu)؛ برای همه خالی بگذارید"
+      }
+    ]
+  }
+}

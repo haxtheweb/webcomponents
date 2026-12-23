@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Kókó pàtàkì ẹ̀kọ́",
+    "description": "Kókó pàtàkì kan ṣoṣo nínú àkópọ̀ ẹ̀kọ́."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Àmì",
+        "description": "Àmì tí ó dúró fún èrò náà."
+      },
+      {
+        "slot": "title",
+        "title": "Àkọlé",
+        "description": "Èrò àkọ́kọ́ ní ìwòfìrí."
+      },
+      {
+        "slot": "",
+        "title": "Àkọlé kékeré",
+        "description": "Àlàyé àfikún."
+      },
+      {
+        "property": "smart",
+        "title": "Dátà ọlọ́gbọ́n",
+        "description": "Lo àyíká ètò láti fi àwọn ẹ̀kúnrẹ́rẹ́ kún un fúnra rẹ̀.",
+        "options": {
+          "": "- kò sí -",
+          "audio": "Iye ohùn",
+          "images": "Àwọn àwòrán",
+          "objectives": "Àwọn àfojúsùn ẹ̀kọ́",
+          "pages": "Iye ojú-ewé",
+          "playlists": "Iye àtòjọ orin",
+          "readTime": "Àkókò kíkà tí a fojú bù",
+          "selfChecks": "Àwọn iṣẹ́ aláfọwọ́kàn",
+          "video": "Iye fídíò",
+          "videoLength": "Gígùn fídíò",
+          "dataTables": "Àwọn táìlì dátà"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Àwọ̀ ìtẹnumọ́",
+        "description": "Àwọ̀ ìtẹnumọ́ fún àmì náà."
+      },
+      {
+        "property": "disabled",
+        "title": "Àìṣiṣẹ́",
+        "description": "Pa kókó pàtàkì yìí."
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Pemutar jejak",
+    "description": "Memutar ulang jejak mesin HAXcms: hook yang dipicu dan plugin yang menjalankannya, setiap cakupan penyimpanan, kunci situs, dan respons. Membandingkan dua jejak per peristiwa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "File jejak",
+        "description": "Ekspor NDJSON dari tampilan Traces plugin log, atau satu jejak dalam JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Transaksi",
+        "description": "Id jejak yang ditampilkan pertama; jika kosong, transaksi pertama dalam file"
+      },
+      {
+        "property": "compareId",
+        "title": "Bandingkan dengan",
+        "description": "Id jejak untuk dibandingkan dalam tampilan Bandingkan"
+      },
+      {
+        "property": "view",
+        "title": "Tampilan",
+        "description": "Jika kosong, menampilkan lini masa, atau daftar bagi pembaca yang lebih suka sedikit gerakan",
+        "options": {
+          "": "Lini masa (daftar saat gerakan dikurangi)",
+          "timeline": "Linimasa",
+          "list": "Daftar",
+          "compare": "Bandingkan"
+        }
+      }
+    ]
+  }
+}

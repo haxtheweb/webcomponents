@@ -47,6 +47,7 @@
   "downloadPreparing": "Preparazione di {siteName} per il download",
   "optionsFor": "Opzioni per {title}",
   "copySiteTitle": "Copiare {title}?",
+  "copySiteMessage": "Crea un nuovo sito con le stesse pagine, gli stessi file e le stesse impostazioni, chiamato \"{title} (copy)\". L'originale non viene modificato.",
   "copySiteConfirm": "Copia sito",
   "archiveSiteTitle": "Archiviare {title}?",
   "archiveSiteMessage": "{title} esce dai tuoi siti attivi. Puoi ripristinarlo o scaricarlo da Archiviati in qualsiasi momento.",

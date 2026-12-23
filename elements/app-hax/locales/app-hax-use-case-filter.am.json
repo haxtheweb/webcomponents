@@ -152,6 +152,7 @@
   "importKindQuiz": "ፈተናዎች",
   "importKindLink": "አገናኞች",
   "importKindFiles": "ፋይሎች",
+  "noKitsMatchSearch": "ከ\"{term}\" ጋር የሚዛመድ Kit የለም።",
   "clearSearch": "ፍለጋን አጽዳ",
   "showAllKits": "ሁሉንም ኪቶች አሳይ",
   "archivedSitesHeading": "በማህደር የተቀመጡ ድረ ገጾች",

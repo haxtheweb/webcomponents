@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "It-tagħlim tiegħi",
+    "description": "Pannell ta' x'għamel il-viżitatur f'din il-paġna, taqsima jew sit."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ambitu",
+        "description": "Liema paġni jkopri, meta mqabbel ma' din il-paġna",
+        "options": {
+          "page": "Din il-paġna",
+          "parent": "Paġna ġenitur u s-sottopaġni tagħha",
+          "branch": "Din il-fergħa (il-paġna ġenitur u kollox taħtha)",
+          "children": "Is-sottopaġni kollha ta' din il-paġna",
+          "site": "Is-sit kollu"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Dehra inizjali",
+        "description": "Kif iċ-ċart tiġbor l-attività l-ewwel",
+        "options": {
+          "concepts": "Kunċetti",
+          "tags": "Tikketti",
+          "sections": "Taqsimiet",
+          "activity": "Attività",
+          "element": "Element",
+          "map": "Mappa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Għan",
+        "description": "Ċirku tal-mira fuq ir-radar, f'perċentwal (0 jaħbih)"
+      },
+      {
+        "property": "tiles",
+        "title": "Kaxxi ta' sommarju"
+      },
+      {
+        "property": "chart",
+        "title": "Grafika"
+      },
+      {
+        "property": "pages",
+        "title": "Paġni"
+      },
+      {
+        "property": "recent",
+        "title": "Attività reċenti"
+      },
+      {
+        "property": "preferences",
+        "title": "Preferenzi"
+      }
+    ]
+  }
+}

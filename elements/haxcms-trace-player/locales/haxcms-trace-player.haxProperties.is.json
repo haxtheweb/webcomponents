@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Rakningarspilari",
+    "description": "Spilar rakningu úr HAXcms-vélinni: krókana sem virkjuðust og viðbæturnar sem keyrðu þá, hvert geymslusvið, veflæsinguna og svarið. Ber saman tvær rakningar atburð fyrir atburð."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Rakningarskrá",
+        "description": "NDJSON-útflutningur úr Traces-sýn log-viðbótarinnar, eða ein rakning sem JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Færsla",
+        "description": "Auðkenni rakningar sem sýna á fyrst; fyrsta færslan í skránni ef autt"
+      },
+      {
+        "property": "compareId",
+        "title": "Bera saman við",
+        "description": "Auðkenni rakningar til að bera saman við í samanburðarsýn"
+      },
+      {
+        "property": "view",
+        "title": "Sýn",
+        "description": "Autt sýnir tímalínuna, eða listann fyrir lesendur sem kjósa minni hreyfingu",
+        "options": {
+          "": "Tímalína (listi við minni hreyfingu)",
+          "timeline": "Tímalína",
+          "list": "Listi",
+          "compare": "Bera saman"
+        }
+      }
+    ]
+  }
+}

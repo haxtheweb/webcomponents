@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Matakin umarni",
+    "description": "Umarnin da za a gudanar, abin da ya kamata ka gani idan ya yi aiki, da abin da za ka yi idan bai yi ba."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Take",
+        "description": "Abin da wannan mataki yake yi, ana nuna shi a kansa."
+      },
+      {
+        "property": "command",
+        "title": "Umarni",
+        "description": "Umarnin da za a gudanar. Rubutu kawai; ana riƙe karyewar layi."
+      },
+      {
+        "property": "output",
+        "title": "Ya kamata ka ga",
+        "description": "Abin da umarnin ke nunawa idan ya yi aiki. Bar shi fanko don ɓoye wannan sashe."
+      },
+      {
+        "slot": "",
+        "title": "Idan bai dace ba",
+        "description": "Abin da za a gwada idan sakamakon ya bambanta."
+      }
+    ]
+  }
+}

@@ -2,10 +2,11 @@
   "barChart": "Idatha · Itshathi yemivalo",
   "lineChart": "Idatha · Itshathi yomgca",
   "pieChart": "Idatha · Itshathi ye-pie",
-  "showDataTable": "Bonisa itheyibhile yedatha",
-  "downloadData": "Khuphela idatha (.csv)",
-  "series": "Uluhlu {n}",
   "barChartLabel": "itshathi yeembaleki",
   "lineChartLabel": "itshathi yomgca",
-  "pieChartLabel": "itshathi yepayi"
+  "pieChartLabel": "itshathi yepayi",
+  "showDataTable": "Bonisa itheyibhile yedatha",
+  "dataTable": "Itheyibhile yedatha",
+  "downloadData": "Khuphela idatha (.csv)",
+  "series": "Uluhlu {n}"
 }

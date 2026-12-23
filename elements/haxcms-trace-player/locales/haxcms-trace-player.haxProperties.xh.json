@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Isidlali somkhondo",
+    "description": "Sidlala kwakhona umkhondo weinjini yeHAXcms: iihook ezivuliweyo neeplagi eziziqhubileyo, umda ngamnye wokugcina, isitshixo sesayithi nempendulo. Sithelekisa imikhondo emibini isiganeko ngesiganeko."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Ifayile yomkhondo",
+        "description": "Ukuthunyelwa kweNDJSON okuvela kumboniso weTraces weplagi yelogi, okanye umkhondo omnye njengeJSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Intengiselwano",
+        "description": "I-id yomkhondo emele iboniswe kuqala; intengiselwano yokuqala kwifayile xa kungenanto"
+      },
+      {
+        "property": "compareId",
+        "title": "Thelekisa no",
+        "description": "I-id yomkhondo wokuthelekisa kumboniso othi Thelekisa"
+      },
+      {
+        "property": "view",
+        "title": "Umbono",
+        "description": "Okungenanto kubonisa umgca wexesha, okanye uluhlu lwabafundi abathanda intshukumo encinci",
+        "options": {
+          "": "Umgca wexesha (uluhlu xa intshukumo incitshisiwe)",
+          "timeline": "Umgca wexesha",
+          "list": "Uluhlu",
+          "compare": "Thelekisa"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Bu səhifəyə istinad et",
+    "description": "Bu səhifə və ya bütün sayt üçün sayt məlumatlarından yaradılmış, kopyalana bilən APA, MLA, Chicago və ya BibTeX istinadı"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Nəyə istinad edilməli",
+        "description": "Cari səhifəyə və ya bütün sayta istinad et",
+        "options": {
+          "page": "Bu səhifə",
+          "site": "Bütün sayt"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Standart üslub",
+        "description": "İlk göstərilən üslub; ziyarətçilər onu dəyişə bilər",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

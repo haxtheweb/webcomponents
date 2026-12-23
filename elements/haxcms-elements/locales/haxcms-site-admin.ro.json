@@ -21,6 +21,8 @@
   "viewsDescription": "Interogări salvate afișate ca blocuri",
   "features": "Funcționalități",
   "featuresDescription": "Activați sau dezactivați funcționalități",
+  "plugins": "Pluginuri",
+  "pluginsDescription": "Activează sau dezactivează pluginuri pentru acest site",
   "editor": "Editor",
   "editorDescription": "Nivel de experiență și bară de instrumente",
   "blocks": "Blocuri",

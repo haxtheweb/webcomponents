@@ -152,6 +152,7 @@
   "importKindQuiz": "Kvízy",
   "importKindLink": "Odkazy",
   "importKindFiles": "Súbory",
+  "noKitsMatchSearch": "Výrazu „{term}“ nezodpovedajú žiadne Kits.",
   "clearSearch": "Vymazať hľadanie",
   "showAllKits": "Zobraziť všetky súpravy",
   "archivedSitesHeading": "Archivované stránky",

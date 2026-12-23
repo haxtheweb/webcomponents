@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Dars sharhi",
+    "description": "Dars boshidagi muhim jihatlarning qisqacha bloki."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Maqsadlar",
+        "description": "Oʻquvchilar nima qila olishadi, har biri alohida."
+      },
+      {
+        "property": "needs",
+        "title": "Sizga kerak bo‘ladi",
+        "description": "Tayyor turishi kerak boʻlgan materiallar, hisoblar yoki tayyorgarlik, har biri alohida."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Vaqt bahosini yashirish",
+        "description": "Dars qancha davom etishi va nimalardan iboratligini yashirish."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Dars",
+        "description": "Tavsiflanadigan boshqa dars sahifasi; boʻsh boʻlsa, shu sahifaning darsi."
+      }
+    ]
+  }
+}

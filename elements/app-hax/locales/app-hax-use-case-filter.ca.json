@@ -152,6 +152,7 @@
   "importKindQuiz": "Qüestionaris",
   "importKindLink": "Enllaços",
   "importKindFiles": "Fitxers",
+  "noKitsMatchSearch": "Cap Kit coincideix amb \"{term}\".",
   "clearSearch": "Esborra la cerca",
   "showAllKits": "Mostra tots els kits",
   "archivedSitesHeading": "Llocs arxivats",

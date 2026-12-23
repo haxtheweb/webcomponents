@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Leksjonsoversikt",
+    "description": "En oppsummerende blokk med høydepunkter øverst i en leksjon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "objectives",
+        "title": "Læringsmål",
+        "description": "Hva de lærende vil kunne gjøre, ett per punkt."
+      },
+      {
+        "property": "needs",
+        "title": "Du trenger",
+        "description": "Materiell, kontoer eller oppsett som bør være klart, ett per punkt."
+      },
+      {
+        "property": "hideEstimate",
+        "title": "Skjul tidsanslaget",
+        "description": "Skjul hvor lang tid leksjonen tar og hva den inneholder."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Leksjon",
+        "description": "Siden til en annen leksjon som skal beskrives; tomt er leksjonen på denne siden."
+      }
+    ]
+  }
+}

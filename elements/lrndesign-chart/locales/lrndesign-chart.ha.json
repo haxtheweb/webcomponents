@@ -2,10 +2,11 @@
   "barChart": "Bayanai · Zanen ginshiƙi",
   "lineChart": "Bayanai · Zanen layi",
   "pieChart": "Bayanai · Zanen da'ira",
-  "showDataTable": "Nuna teburin bayanai",
-  "downloadData": "Zazzage bayanai (.csv)",
-  "series": "Jeri {n}",
   "barChartLabel": "taswirar sanduna",
   "lineChartLabel": "taswirar layi",
-  "pieChartLabel": "taswirar da'ira"
+  "pieChartLabel": "taswirar da'ira",
+  "showDataTable": "Nuna teburin bayanai",
+  "dataTable": "Teburin bayanai",
+  "downloadData": "Zazzage bayanai (.csv)",
+  "series": "Jeri {n}"
 }

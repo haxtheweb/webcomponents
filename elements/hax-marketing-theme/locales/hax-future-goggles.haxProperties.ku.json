@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Berçavka pêşerojê",
+    "description": "Future Traveler bi berçavka ronîkirî li hewa ye; li wî bitikîne da ku biçî demeke din"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rêza li jêr wî"
+      },
+      {
+        "property": "hint",
+        "title": "Serdem çawa tê guhertin"
+      },
+      {
+        "property": "era",
+        "title": "Serdema ku ew jê dest pê dike",
+        "options": {
+          "now": "Îro",
+          "steam": "Salên 1880, serdema hilmê",
+          "nouveau": "Salên 1900, ecêba nûjen",
+          "deco": "Salên 1920, bîstên bi deng",
+          "wartime": "Salên 1940, postera eniya malê",
+          "tomorrow": "Salên 1960, cîhana sibê",
+          "rainbow": "Salên 1970, keskesor",
+          "stripes": "Salên 1980, pargîdanî",
+          "neon": "Salên 1980, sîberpunk",
+          "handheld": "Amûra destan, çar kesk",
+          "web": "Salên 1990, weba destpêkê",
+          "polygon": "Poligonên 64-bit",
+          "flash": "Salên 2000, kartona webê",
+          "terminal": "Termînal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Rêza serdeman veşêre"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Etîketa bişkokê ji bo xwendevanên ekranê"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etîketa rêza serdeman"
+      }
+    ]
+  }
+}

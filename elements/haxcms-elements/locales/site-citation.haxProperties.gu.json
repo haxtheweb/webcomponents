@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "આ પૃષ્ઠનો સંદર્ભ આપો",
+    "description": "આ પૃષ્ઠ કે આખી સાઇટ માટે, સાઇટની માહિતીમાંથી બનેલો કૉપિ કરી શકાય તેવો APA, MLA, Chicago કે BibTeX સંદર્ભ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "શાનો સંદર્ભ આપવો",
+        "description": "વર્તમાન પૃષ્ઠ કે આખી સાઇટનો સંદર્ભ આપો",
+        "options": {
+          "page": "આ પેજ",
+          "site": "આખી સાઇટ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "ડિફૉલ્ટ શૈલી",
+        "description": "પહેલાં દેખાતી શૈલી; મુલાકાતીઓ શૈલી બદલી શકે છે",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

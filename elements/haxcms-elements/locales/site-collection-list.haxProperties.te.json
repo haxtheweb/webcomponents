@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "స్మార్ట్ సేకరణ",
+    "description": "సైట్ మానిఫెస్ట్ డేటా నుండి తయారైన సేకరణ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "పేరెంట్",
+        "description": "ఫలితాలను ఈ పేరెంట్ పేజీ ఉన్న అంశాలకు పరిమితం చేయండి."
+      },
+      {
+        "property": "tags",
+        "title": "ట్యాగ్‌లు",
+        "description": "ట్యాగ్‌ల ప్రకారం వడపోయండి (కామాలతో వేరు చేసినవి)."
+      },
+      {
+        "property": "pageType",
+        "title": "పేజీ రకం",
+        "description": "పేజీ రకం ప్రకారం వడపోయండి."
+      },
+      {
+        "property": "published",
+        "title": "ప్రచురణ స్థితి",
+        "description": "ప్రచురణ స్థితి ప్రకారం వడపోయండి."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "మెనూలలో దాచిన స్థితి",
+        "description": "మెనూలలో దాచిన స్థితి ప్రకారం వడపోయండి."
+      },
+      {
+        "property": "relatedItems",
+        "title": "సంబంధిత అంశాలు",
+        "description": "సంబంధిత అంశాల ప్రకారం వడపోయండి."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "క్రమబద్ధీకరించు",
+        "options": {
+          "title": "శీర్షిక",
+          "metadata.updated": "నవీకరించిన తేదీ",
+          "metadata.created": "సృష్టించిన తేదీ",
+          "order": "క్రమం"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "పరిమితి",
+        "description": "ఫలితాల సంఖ్యను పరిమితం చేయండి."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "స్మార్ట్ సేకరణను విడదీయండి",
+        "description": "నేరుగా సవరించడానికి సేకరణ జాబితాగా మార్చండి; అంశాలు ఇకపై మూల పేజీల నుండి ఆటోమేటిక్‌గా నవీకరించబడవు."
+      }
+    ]
+  }
+}

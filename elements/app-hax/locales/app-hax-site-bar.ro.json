@@ -47,6 +47,7 @@
   "downloadPreparing": "Se pregătește {siteName} pentru descărcare",
   "optionsFor": "Opțiuni pentru {title}",
   "copySiteTitle": "Copiați {title}?",
+  "copySiteMessage": "Creează un site nou cu aceleași pagini, fișiere și setări, numit „{title} (copy)”. Originalul nu se modifică.",
   "copySiteConfirm": "Copiați site-ul",
   "archiveSiteTitle": "Arhivați {title}?",
   "archiveSiteMessage": "{title} iese din site-urile active. Îl puteți restaura sau descărca din Arhivate oricând.",

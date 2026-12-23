@@ -2,10 +2,11 @@
   "barChart": "Datos · Gráfico de barras",
   "lineChart": "Datos · Gráfico de líneas",
   "pieChart": "Datos · Gráfico circular",
-  "showDataTable": "Mostrar tabla de datos",
-  "downloadData": "Descargar datos (.csv)",
-  "series": "Serie {n}",
   "barChartLabel": "gráfico de barras",
   "lineChartLabel": "gráfico de líneas",
-  "pieChartLabel": "gráfico circular"
+  "pieChartLabel": "gráfico circular",
+  "showDataTable": "Mostrar tabla de datos",
+  "dataTable": "Tabla de datos",
+  "downloadData": "Descargar datos (.csv)",
+  "series": "Serie {n}"
 }

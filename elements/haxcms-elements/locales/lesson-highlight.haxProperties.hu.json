@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Lecke kiemelése",
+    "description": "Egyetlen kiemelés a lecke áttekintésében."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "A fogalmat jelölő ikon."
+      },
+      {
+        "slot": "title",
+        "title": "Cím",
+        "description": "A fő fogalom röviden."
+      },
+      {
+        "slot": "",
+        "title": "Alcím",
+        "description": "További részlet."
+      },
+      {
+        "property": "smart",
+        "title": "Intelligens adatok",
+        "description": "A részletek dinamikus kitöltése a rendszer környezetéből.",
+        "options": {
+          "": "- nincs -",
+          "audio": "Hanganyagok száma",
+          "images": "Képek",
+          "objectives": "Tanulási célok",
+          "pages": "Oldalak száma",
+          "playlists": "Lejátszási listák száma",
+          "readTime": "Becsült olvasási idő",
+          "selfChecks": "Interaktív feladatok",
+          "video": "Videók száma",
+          "videoLength": "Videó hossza",
+          "dataTables": "Adattáblák"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Kiemelőszín",
+        "description": "Az ikon kiemelőszíne."
+      },
+      {
+        "property": "disabled",
+        "title": "Letiltva",
+        "description": "A kiemelés letiltása."
+      }
+    ]
+  }
+}

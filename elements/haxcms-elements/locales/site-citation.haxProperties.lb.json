@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Dës Säit zitéieren",
+    "description": "Kopéierbaart APA-, MLA-, Chicago- oder BibTeX-Zitat fir dës Säit oder déi ganz Websäit, aus den Informatioune vun der Websäit"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Wat zitéiert gëtt",
+        "description": "Déi aktuell Säit oder déi ganz Websäit zitéieren",
+        "options": {
+          "page": "Dës Säit",
+          "site": "Ganz Websäit"
+        }
+      },
+      {
+        "property": "format",
+        "title": "Standardstil",
+        "description": "Stil, deen als Éischt gewise gëtt; Besicher kënnen de Stil wiesselen",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

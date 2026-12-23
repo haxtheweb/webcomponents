@@ -152,6 +152,7 @@
   "importKindQuiz": "ແບບທົດສອບ",
   "importKindLink": "ລິ້ງ",
   "importKindFiles": "ໄຟລ໌",
+  "noKitsMatchSearch": "ບໍ່ມີ Kit ທີ່ກົງກັບ \"{term}\".",
   "clearSearch": "ລຶບການຊອກຫາ",
   "showAllKits": "ສະແດງຊຸດທັງໝົດ",
   "archivedSitesHeading": "ເວັບໄຊທີ່ເກັບໄວ້",

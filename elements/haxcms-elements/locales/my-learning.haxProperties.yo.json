@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Ẹ̀kọ́ mi",
+    "description": "Pátákó ohun tí àlejò ti ṣe lórí ojú-ewé, apá tàbí sáìtì yìí."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Ààlà",
+        "description": "Àwọn ojú-ewé wo ló kó pọ̀, ní ìfiwéra pẹ̀lú ojú-ewé yìí",
+        "options": {
+          "page": "Ojú-ìwé yìí",
+          "parent": "Ojú-ewé òbí àti àwọn ọmọ rẹ̀",
+          "branch": "Ẹ̀ka yìí (òbí àti gbogbo ohun tó wà lábẹ́ rẹ̀)",
+          "children": "Gbogbo ojú-ewé ọmọ lábẹ́ ojú-ewé yìí",
+          "site": "Gbogbo sáìtì"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Ìwò ìbẹ̀rẹ̀",
+        "description": "Bí àtẹ náà ṣe ń kó iṣẹ́ jọ ní ìbẹ̀rẹ̀",
+        "options": {
+          "concepts": "Àwọn èròjà ìmọ̀",
+          "tags": "Tágì",
+          "sections": "Àwọn apá",
+          "activity": "Iṣẹ́ ṣíṣe",
+          "element": "Èròjà",
+          "map": "Máàpù"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Àfojúsùn",
+        "description": "Òrùka àfojúsùn lórí rédà, ní ìdá ọgọ́rùn-ún (0 ń fi í pamọ́)"
+      },
+      {
+        "property": "tiles",
+        "title": "Àwọn àpótí àkópọ̀"
+      },
+      {
+        "property": "chart",
+        "title": "Àtẹ"
+      },
+      {
+        "property": "pages",
+        "title": "Àwọn ojú-ìwé"
+      },
+      {
+        "property": "recent",
+        "title": "Ìgbòkègbodò àìpẹ́"
+      },
+      {
+        "property": "preferences",
+        "title": "Àwọn ààyò"
+      }
+    ]
+  }
+}

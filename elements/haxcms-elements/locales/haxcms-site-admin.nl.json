@@ -21,6 +21,8 @@
   "viewsDescription": "Opgeslagen query's weergegeven als blokken",
   "features": "Functies",
   "featuresDescription": "Schakel mogelijkheden in of uit",
+  "plugins": "Plug-ins",
+  "pluginsDescription": "Zet plug-ins aan of uit voor deze site",
   "editor": "Editor",
   "editorDescription": "Ervaringsniveau en werkbalk",
   "blocks": "Blokken",

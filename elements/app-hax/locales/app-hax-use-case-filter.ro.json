@@ -152,6 +152,7 @@
   "importKindQuiz": "Chestionare",
   "importKindLink": "Linkuri",
   "importKindFiles": "Fișiere",
+  "noKitsMatchSearch": "Niciun Kit nu se potrivește cu „{term}”.",
   "clearSearch": "Ștergeți căutarea",
   "showAllKits": "Afișați toate kiturile",
   "archivedSitesHeading": "Site-uri arhivate",

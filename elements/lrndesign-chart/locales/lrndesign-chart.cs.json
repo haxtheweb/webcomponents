@@ -2,10 +2,11 @@
   "barChart": "Data · Sloupcový graf",
   "lineChart": "Data · Spojnicový graf",
   "pieChart": "Data · Výsečový graf",
-  "showDataTable": "Zobrazit tabulku dat",
-  "downloadData": "Stáhnout data (.csv)",
-  "series": "Řada {n}",
   "barChartLabel": "sloupcový graf",
   "lineChartLabel": "spojnicový graf",
-  "pieChartLabel": "koláčový graf"
+  "pieChartLabel": "koláčový graf",
+  "showDataTable": "Zobrazit tabulku dat",
+  "dataTable": "Datová tabulka",
+  "downloadData": "Stáhnout data (.csv)",
+  "series": "Řada {n}"
 }

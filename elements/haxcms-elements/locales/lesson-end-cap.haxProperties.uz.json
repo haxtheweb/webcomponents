@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Dars yakuni",
+    "description": "Darsni yakunlaydi: nimalar oʻtildi, asosiy fikrlar, tekshiruv va keyin qayerga borish."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Asosiy fikrlar",
+        "description": "Esda qoladigan narsalar, har biri alohida."
+      },
+      {
+        "slot": "",
+        "title": "Tekshiruv",
+        "description": "Oʻylab koʻriladigan narsa, odatda oʻz-oʻzini tahlil qilish savoli."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Keyingi qadam matni",
+        "description": "Boʻsh boʻlsa, keyingi dars nomi ishlatiladi."
+      },
+      {
+        "property": "nextLink",
+        "title": "Keyingi qadam havolasi",
+        "description": "Boʻsh boʻlsa, keyingi darsga olib boradi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Dars",
+        "description": "Yakunlanadigan boshqa dars sahifasi; boʻsh boʻlsa, shu sahifaning darsi."
+      }
+    ]
+  }
+}

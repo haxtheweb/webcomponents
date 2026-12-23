@@ -47,6 +47,7 @@
   "downloadPreparing": "{siteName}-г татахад бэлдэж байна",
   "optionsFor": "{title}-ийн сонголтууд",
   "copySiteTitle": "{title}-г хуулах уу?",
+  "copySiteMessage": "Ижил хуудас, файл, тохиргоотой \"{title} (copy)\" нэртэй шинэ сайт үүсгэнэ. Эх сайт өөрчлөгдөхгүй.",
   "copySiteConfirm": "Сайт хуулах",
   "archiveSiteTitle": "{title}-г архивлах уу?",
   "archiveSiteMessage": "{title} таны идэвхтэй сайтуудаас гарна. Та үүнийг Архивласан хэсгээс хүссэн үедээ сэргээх эсвэл татаж болно.",

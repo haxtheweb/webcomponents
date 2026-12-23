@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "Leksjonshøydepunkt",
+    "description": "Ett enkelt høydepunkt i en leksjonsoversikt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "Ikon",
+        "description": "Ikon som representerer konseptet."
+      },
+      {
+        "slot": "title",
+        "title": "Tittel",
+        "description": "Hovedkonsept i korte trekk."
+      },
+      {
+        "slot": "",
+        "title": "Undertittel",
+        "description": "Tilleggsdetaljer."
+      },
+      {
+        "property": "smart",
+        "title": "Smarte data",
+        "description": "Bruk systemkonteksten til å fylle inn detaljer dynamisk.",
+        "options": {
+          "": "- ingen -",
+          "audio": "Antall lydfiler",
+          "images": "Bilder",
+          "objectives": "Læringsmål",
+          "pages": "Antall sider",
+          "playlists": "Antall spillelister",
+          "readTime": "Beregnet lesetid",
+          "selfChecks": "Interaktive aktiviteter",
+          "video": "Antall videoer",
+          "videoLength": "Videolengde",
+          "dataTables": "Datatabeller"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "Aksentfarge",
+        "description": "Aksentfarge for ikonet."
+      },
+      {
+        "property": "disabled",
+        "title": "Deaktivert",
+        "description": "Deaktiver dette høydepunktet."
+      }
+    ]
+  }
+}

@@ -152,6 +152,7 @@
   "importKindQuiz": "Testid",
   "importKindLink": "Lingid",
   "importKindFiles": "Failid",
+  "noKitsMatchSearch": "Otsingule „{term}“ ei vasta ükski Kit.",
   "clearSearch": "Tühjenda otsing",
   "showAllKits": "Näita kõiki komplekte",
   "archivedSitesHeading": "Arhiveeritud saidid",

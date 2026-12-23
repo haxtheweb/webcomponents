@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "Kartes fails",
+    "description": "Rāda kartes datu failu (KMZ vai KML no Google Earth): visas tajā esošās vietas sarakstā, ar lejupielādes saiti. Interaktīvā karte vēl top."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "Kartes fails",
+        "description": "Augšupielādējiet .kmz vai .kml failu vai norādiet saiti uz to."
+      },
+      {
+        "property": "label",
+        "title": "Kartes nosaukums",
+        "description": "Tiek rādīts kā kartes virsraksts, un to nolasa ekrāna lasītāji."
+      },
+      {
+        "slot": "",
+        "title": "Apraksts",
+        "description": "Ko karte parāda."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Faila formāts",
+        "description": "Atstājiet “Automātiski”, lai to noteiktu pēc faila nosaukuma.",
+        "options": {
+          "": "Automātisks",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

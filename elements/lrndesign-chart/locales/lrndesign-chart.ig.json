@@ -2,10 +2,11 @@
   "barChart": "Data · Eserese mkpanaka",
   "lineChart": "Data · Eserese ahịrị",
   "pieChart": "Data · Eserese okirikiri",
-  "showDataTable": "Gosi tebụl data",
-  "downloadData": "Budata data (.csv)",
-  "series": "Usoro {n}",
   "barChartLabel": "eserese mgbidi",
   "lineChartLabel": "eserese ahịrị",
-  "pieChartLabel": "eserese okirikiri"
+  "pieChartLabel": "eserese okirikiri",
+  "showDataTable": "Gosi tebụl data",
+  "dataTable": "Tebụl data",
+  "downloadData": "Budata data (.csv)",
+  "series": "Usoro {n}"
 }

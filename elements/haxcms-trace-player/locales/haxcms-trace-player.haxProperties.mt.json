@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Plejer tat-traċċi",
+    "description": "Jerġa' jdoqq traċċa tal-magna HAXcms: il-hooks li nxtegħlu u l-estensjonijiet li ħaddmuhom, kull ambitu ta' ħażna, il-lock tas-sit u r-risposta. Iqabbel żewġ traċċi avveniment b'avveniment."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fajl tat-traċċa",
+        "description": "Esportazzjoni NDJSON mid-dehra Traces tal-estensjoni tal-log, jew traċċa waħda bħala JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Tranżazzjoni",
+        "description": "L-id tat-traċċa li tintwera l-ewwel; l-ewwel tranżazzjoni fil-fajl meta tkun vojta"
+      },
+      {
+        "property": "compareId",
+        "title": "Qabbel ma'",
+        "description": "L-id tat-traċċa biex tqabbel magħha fid-dehra Qabbel"
+      },
+      {
+        "property": "view",
+        "title": "Veduta",
+        "description": "Vojt juri l-kronoloġija, jew il-lista għal qarrejja li jippreferu inqas moviment",
+        "options": {
+          "": "Kronoloġija (lista b'moviment imnaqqas)",
+          "timeline": "Kronoloġija",
+          "list": "Lista",
+          "compare": "Qabbel"
+        }
+      }
+    ]
+  }
+}

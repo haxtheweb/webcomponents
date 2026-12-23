@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "HAX ネットワークのサイト",
+    "description": "HAX ネットワークのすべてのサイトを、ネットワークバーと同じ動くアイコンと色のカードで表示します"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "表示するサイトとその順序（スペース区切りの ID: web cloud try learn lab elements art psu）。空にするとすべて表示します"
+      }
+    ]
+  }
+}

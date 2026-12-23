@@ -152,6 +152,7 @@
   "importKindQuiz": "Vasvrae",
   "importKindLink": "Skakels",
   "importKindFiles": "Lêers",
+  "noKitsMatchSearch": "Geen Kits pas by \"{term}\" nie.",
   "clearSearch": "Vee soektog uit",
   "showAllKits": "Wys alle Kits",
   "archivedSitesHeading": "Geargiveerde werwe",

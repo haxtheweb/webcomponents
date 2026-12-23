@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Takomstbril",
+    "description": "De Future Traveler sweeft mei syn bril oan; klik op him om nei in oare tiid te reizgjen"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Rigel ûnder him"
+      },
+      {
+        "property": "hint",
+        "title": "Hoe't men fan tiidrek wikselt"
+      },
+      {
+        "property": "era",
+        "title": "Tiidrek dêr't er yn begjint",
+        "options": {
+          "now": "Hjoed",
+          "steam": "Stoomtiidrek, jierren 1880",
+          "nouveau": "Modern wûnder, jierren 1900",
+          "deco": "Wylde jierren tweintich, 1920",
+          "wartime": "Thúsfrontposter, jierren 1940",
+          "tomorrow": "Wrâld fan moarn, jierren 1960",
+          "rainbow": "Reinbôge, jierren 1970",
+          "stripes": "Saaklik, jierren 1980",
+          "neon": "Cyberpunk, jierren 1980",
+          "handheld": "Handheld, fjouwer grientinten",
+          "web": "It iere web, jierren 1990",
+          "polygon": "64-bits polygoanen",
+          "flash": "Webtekenfilm, jierren 2000",
+          "terminal": "Terminal"
+        }
+      },
+      {
+        "property": "noEras",
+        "title": "Ferbergje de rige tiidrekken"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "travelLabel",
+        "title": "Knopetiket foar skermlêzers"
+      },
+      {
+        "property": "erasLabel",
+        "title": "Etiket foar de rige tiidrekken"
+      }
+    ]
+  }
+}

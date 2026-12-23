@@ -21,6 +21,8 @@
   "viewsDescription": "Goymdar fyrispurningar vístar sum blokkar",
   "features": "Funktiónir",
   "featuresDescription": "Slá evnir til ella frá",
+  "plugins": "Íbøtur",
+  "pluginsDescription": "Tendra ella sløkk íbøtur fyri hesa heimasíðuna",
   "editor": "Ritstjóri",
   "editorDescription": "Royndarstig og amboðsrók",
   "blocks": "Blokkar",

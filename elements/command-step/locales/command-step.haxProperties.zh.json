@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "命令步骤",
+    "description": "要运行的命令、成功时应看到的结果，以及不成功时该怎么办。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "标题",
+        "description": "此步骤的作用，显示在标题栏中。"
+      },
+      {
+        "property": "command",
+        "title": "命令",
+        "description": "要运行的命令。纯文本；保留换行。"
+      },
+      {
+        "property": "output",
+        "title": "你应该看到",
+        "description": "命令成功时输出的内容。留空可隐藏此部分。"
+      },
+      {
+        "slot": "",
+        "title": "如果不一致",
+        "description": "输出不同时可以尝试的办法。"
+      }
+    ]
+  }
+}

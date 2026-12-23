@@ -21,6 +21,8 @@
   "viewsDescription": "Blok olarak gösterilen kayıtlı sorgular",
   "features": "Özellikler",
   "featuresDescription": "Özellikleri açın veya kapatın",
+  "plugins": "Eklentiler",
+  "pluginsDescription": "Bu sitenin eklentilerini açın veya kapatın",
   "editor": "Düzenleyici",
   "editorDescription": "Deneyim düzeyi ve araç çubuğu",
   "blocks": "Bloklar",

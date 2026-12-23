@@ -1,0 +1,36 @@
+{
+  "gizmo": {
+    "title": "Chosewera cha njira",
+    "description": "Chimaseweranso njira ya injini ya HAXcms: ma hook omwe anayamba ndi mapulagini omwe anawayendetsa, malo aliwonse osungira, loko ya webusayiti ndi yankho. Chimayerekeza njira ziwiri chochitika ndi chochitika."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "src",
+        "title": "Fayilo ya njira",
+        "description": "Kutumiza kwa NDJSON kuchokera ku mawonekedwe a Traces a pulagini ya zolembedwa, kapena njira imodzi ngati JSON"
+      },
+      {
+        "property": "traceId",
+        "title": "Ntchito",
+        "description": "Id ya njira yosonyeza koyamba; ntchito yoyamba mufayilo ngati palibe kanthu"
+      },
+      {
+        "property": "compareId",
+        "title": "Yerekezerani ndi",
+        "description": "Id ya njira yoyerekeza m'mawonekedwe a Yerekezani"
+      },
+      {
+        "property": "view",
+        "title": "Mawonekedwe",
+        "description": "Opanda kanthu amasonyeza mzere wa nthawi, kapena mndandanda kwa owerenga omwe amakonda kuyenda pang'ono",
+        "options": {
+          "": "Mzere wa nthawi (mndandanda kuyenda kukachepetsedwa)",
+          "timeline": "Ndandanda ya nthawi",
+          "list": "Mndandanda",
+          "compare": "Yerekezani"
+        }
+      }
+    ]
+  }
+}

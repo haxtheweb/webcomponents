@@ -152,6 +152,7 @@
   "importKindQuiz": "Κουίζ",
   "importKindLink": "Σύνδεσμοι",
   "importKindFiles": "Αρχεία",
+  "noKitsMatchSearch": "Κανένα Kit δεν ταιριάζει με «{term}».",
   "clearSearch": "Εκκαθάριση αναζήτησης",
   "showAllKits": "Εμφάνιση όλων των κιτ",
   "archivedSitesHeading": "Αρχειοθετημένοι ιστότοποι",

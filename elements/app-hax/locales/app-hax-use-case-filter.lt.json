@@ -152,6 +152,7 @@
   "importKindQuiz": "Testai",
   "importKindLink": "Nuorodos",
   "importKindFiles": "Failai",
+  "noKitsMatchSearch": "Nėra Kit, atitinkančių „{term}“.",
   "clearSearch": "Išvalyti paiešką",
   "showAllKits": "Rodyti visus rinkinius",
   "archivedSitesHeading": "Archyvuotos svetainės",

@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Əmr addımı",
+    "description": "İcra ediləcək əmr, işlədikdə nə görməli olduğunuz və işləmədikdə nə etməli olduğunuz."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Başlıq",
+        "description": "Bu addımın nə etdiyi; başlığında göstərilir."
+      },
+      {
+        "property": "command",
+        "title": "Əmr",
+        "description": "İcra ediləcək əmr. Sadə mətn; sətir keçidləri saxlanılır."
+      },
+      {
+        "property": "output",
+        "title": "Görməli olduğunuz",
+        "description": "İşlədikdə əmrin nə çıxardığı. Bu hissəni gizlətmək üçün boş buraxın."
+      },
+      {
+        "slot": "",
+        "title": "Uyğun gəlmirsə",
+        "description": "Nəticə fərqli olduqda nəyi yoxlamaq olar."
+      }
+    ]
+  }
+}

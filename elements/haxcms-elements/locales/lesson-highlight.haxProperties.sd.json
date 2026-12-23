@@ -1,0 +1,55 @@
+{
+  "gizmo": {
+    "title": "سبق جي نمايان ڳالهه",
+    "description": "سبق جي جائزي ۾ هڪ نمايان ڳالهه."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "icon",
+        "title": "آئڪن",
+        "description": "تصور جي نمائندگي ڪندڙ آئڪن."
+      },
+      {
+        "slot": "title",
+        "title": "عنوان",
+        "description": "هڪ نظر ۾ بنيادي تصور."
+      },
+      {
+        "slot": "",
+        "title": "ذيلي عنوان",
+        "description": "اضافي تفصيل."
+      },
+      {
+        "property": "smart",
+        "title": "سمارٽ ڊيٽا",
+        "description": "تفصيل متحرڪ طور ڀرڻ لاءِ سسٽم جي حوالي کي استعمال ڪريو.",
+        "options": {
+          "": "- ڪو نه -",
+          "audio": "آڊيو جو تعداد",
+          "images": "تصويرون",
+          "objectives": "سکيا جا مقصد",
+          "pages": "صفحن جو تعداد",
+          "playlists": "پلي لسٽن جو تعداد",
+          "readTime": "پڙهڻ جو اندازاً وقت",
+          "selfChecks": "انٽرايڪٽو سرگرميون",
+          "video": "وڊيوز جو تعداد",
+          "videoLength": "وڊيو جي ڊيگهه",
+          "dataTables": "ڊيٽا ٽيبل"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "accentColor",
+        "title": "نمايان رنگ",
+        "description": "آئڪن لاءِ نمايان رنگ."
+      },
+      {
+        "property": "disabled",
+        "title": "غير فعال",
+        "description": "هي نمايان ڳالهه غير فعال ڪريو."
+      }
+    ]
+  }
+}

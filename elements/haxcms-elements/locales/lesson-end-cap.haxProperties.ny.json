@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Mapeto a phunziro",
+    "description": "Amatseka phunziro: zomwe zaphunziridwa, mfundo zazikulu, kuunika ndi kopita kenako."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "points",
+        "title": "Mfundo zazikulu",
+        "description": "Zoyenera kukumbukira, chimodzi pa chilichonse."
+      },
+      {
+        "slot": "",
+        "title": "Kuunika",
+        "description": "Chinthu choganizira, nthawi zambiri funso lodziunika."
+      },
+      {
+        "property": "nextLabel",
+        "title": "Mawu a gawo lotsatira",
+        "description": "Ngati palibe kanthu amagwiritsa ntchito mutu wa phunziro lotsatira."
+      },
+      {
+        "property": "nextLink",
+        "title": "Ulalo wa gawo lotsatira",
+        "description": "Ngati palibe kanthu amapita ku phunziro lotsatira."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "lesson",
+        "title": "Phunziro",
+        "description": "Tsamba la phunziro lina loti litsirizidwe; opanda kanthu ndi phunziro la tsambali."
+      }
+    ]
+  }
+}

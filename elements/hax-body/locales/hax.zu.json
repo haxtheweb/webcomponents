@@ -425,6 +425,9 @@
   "layout3-1": "2: okubanzi kakhulu nokuncane kakhulu",
   "linkAddress": "Ikheli lesixhumanisi",
   "linkPlaceholder": "Namathisela noma uthayiphe isixhumanisi",
+  "linkNewWindow": "Vula ewindini elisha",
+  "linkOpensNewWindow": "Ivuleka ewindini elisha",
+  "linkOptions": "Izinketho zesixhumanisi",
   "listsOnly": "Uhlu kuphela",
   "moreFormats": "Amafomethi engeziwe",
   "moreTools": "Amathuluzi engeziwe",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Awekho amathempulethi afana nalesi sihlungi.",
   "includeTemplateFiles": "Faka amafayela eyisebenzisayo",
   "includeTemplateFilesDescription": "Ikopisha izithombe namadokhumenti exhumene nawo, ukuze isebenze nakwelinye isayithi.",
+  "templateSavedIn": "Isifanekiso \"{title}\" silondoloziwe ({where})",
+  "templateSavedInWithOneFile": "Isifanekiso \"{title}\" silondolozwe nefayela eli-1 ({where})",
+  "templateSavedInWithFiles": "Isifanekiso \"{title}\" silondolozwe namafayela angu-{count} ({where})",
+  "templateSavedInWithoutFiles": "Isifanekiso \"{title}\" silondoloziwe ({where}), kodwa hhayi amafayela aso: {message}",
   "uploadTooLarge": "ifayela lingu-{size} MB, futhi leli sayithi lamukela amafayela afika ku-{max} MB"
 }

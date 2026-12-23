@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "دې پاڼې ته حواله ورکړئ",
+    "description": "د دې پاڼې یا ټولې وېبپاڼې لپاره د APA، MLA، Chicago یا BibTeX د کاپي وړ حواله، د وېبپاڼې له معلوماتو جوړه"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "څه ته حواله ورکړل شي",
+        "description": "اوسنۍ پاڼې یا ټولې وېبپاڼې ته حواله ورکړئ",
+        "options": {
+          "page": "دا پاڼه",
+          "site": "ټول سایټ"
+        }
+      },
+      {
+        "property": "format",
+        "title": "اصلي سبک",
+        "description": "هغه سبک چې لومړی ښودل کېږي؛ لیدونکي یې بدلولی شي",
+        "options": {
+          "apa": "APA",
+          "mla": "MLA",
+          "chicago": "Chicago",
+          "bibtex": "BibTeX"
+        }
+      }
+    ]
+  }
+}

@@ -425,6 +425,9 @@
   "layout3-1": "2: širi i uži",
   "linkAddress": "Adresa poveznice",
   "linkPlaceholder": "Zalijepite ili upišite poveznicu",
+  "linkNewWindow": "Otvori u novom prozoru",
+  "linkOpensNewWindow": "Otvara se u novom prozoru",
+  "linkOptions": "Opcije poveznice",
   "listsOnly": "Samo popisi",
   "moreFormats": "Više oblika",
   "moreTools": "Više alata",
@@ -497,5 +500,9 @@
   "noTemplatesMatch": "Nijedan predložak ne odgovara tom filtru.",
   "includeTemplateFiles": "Uključi datoteke koje koristi",
   "includeTemplateFilesDescription": "Kopira slike i dokumente na koje povezuje, kako bi radio i na drugom web-mjestu.",
+  "templateSavedIn": "Predložak „{title}” spremljen ({where})",
+  "templateSavedInWithOneFile": "Predložak „{title}” spremljen s 1 datotekom ({where})",
+  "templateSavedInWithFiles": "Predložak „{title}” spremljen, broj datoteka: {count} ({where})",
+  "templateSavedInWithoutFiles": "Predložak „{title}” spremljen ({where}), ali ne i njegove datoteke: {message}",
   "uploadTooLarge": "datoteka ima {size} MB, a ovo web-mjesto prima datoteke do {max} MB"
 }

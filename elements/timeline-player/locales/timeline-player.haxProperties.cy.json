@@ -1,0 +1,37 @@
+{
+  "gizmo": {
+    "title": "Chwaraewr llinell amser",
+    "description": "Digwyddiadau mewn amser, mewn tair ffordd: bandiau i'w llusgo gyda throsolwg, un sleid i bob digwyddiad, neu restr blaen. Rhestr rydych chi'n ei hysgrifennu yw'r digwyddiadau, pob un â dyddiad a phennawd."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Teitl",
+        "description": "I'w weld ym mhennyn y llinell amser."
+      },
+      {
+        "property": "view",
+        "title": "Golwg",
+        "description": "Sut mae'r llinell amser yn agor: bandiau rydych chi'n eu llusgo, un sleid i bob digwyddiad, neu'r rhestr blaen.",
+        "options": {
+          "bands": "Bandiau",
+          "slides": "Sleidiau",
+          "list": "Rhestr"
+        }
+      },
+      {
+        "slot": "",
+        "title": "Digwyddiadau",
+        "description": "Rhestr gydag un eitem i bob digwyddiad. Dechreuwch bob eitem â dyddiad mewn elfen time, yna pennawd, yna unrhyw destun neu ddelwedd."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "hideBlockHeader",
+        "title": "Cuddio'r pennyn",
+        "description": "Hepgor y ffrâm a'r pennyn, ar gyfer llinell amser y tu mewn i floc arall."
+      }
+    ]
+  }
+}

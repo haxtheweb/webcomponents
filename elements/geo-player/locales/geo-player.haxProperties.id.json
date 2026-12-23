@@ -1,0 +1,39 @@
+{
+  "gizmo": {
+    "title": "File peta",
+    "description": "Menampilkan file data peta (KMZ atau KML dari Google Earth): semua tempat di dalamnya sebagai daftar, dengan tautan unduh. Peta interaktif segera hadir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "source",
+        "title": "File peta",
+        "description": "Unggah atau tautkan file .kmz atau .kml."
+      },
+      {
+        "property": "label",
+        "title": "Nama peta",
+        "description": "Ditampilkan sebagai judul peta dan dibaca oleh pembaca layar."
+      },
+      {
+        "slot": "",
+        "title": "Deskripsi",
+        "description": "Apa yang ditunjukkan peta."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "type",
+        "title": "Format file",
+        "description": "Biarkan Otomatis agar dikenali dari nama file.",
+        "options": {
+          "": "Otomatis",
+          "kmz": "KMZ",
+          "kml": "KML",
+          "geojson": "GeoJSON",
+          "gpx": "GPX"
+        }
+      }
+    ]
+  }
+}

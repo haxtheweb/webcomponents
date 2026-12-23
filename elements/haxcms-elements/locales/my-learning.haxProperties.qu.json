@@ -1,0 +1,60 @@
+{
+  "gizmo": {
+    "title": "Yachayniy",
+    "description": "Kay p'anqapi, rakipi utaq rutipi watukuqpa rurasqanmanta rikuchiq."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "scope",
+        "title": "Chiqan",
+        "description": "Mayqin p'anqakunatam hap'in, kay p'anqawan tupachisqa",
+        "options": {
+          "page": "Kay p'anqa",
+          "parent": "Mama p'anqa, wawankunapas",
+          "branch": "Kay k'allma (mama p'anqa, uranpi llapan kaqpas)",
+          "children": "Kay p'anqap uranpi llapan wawakuna",
+          "site": "Tukuy ruti"
+        }
+      },
+      {
+        "property": "view",
+        "title": "Qallariy qhaway",
+        "description": "Imaynatam siq'i rurayta ñawpaqta huñun",
+        "options": {
+          "concepts": "Yuyaykuna",
+          "tags": "Tagkuna",
+          "sections": "T'aqakuna",
+          "activity": "Ruray",
+          "element": "Elemento",
+          "map": "Mapa"
+        }
+      },
+      {
+        "property": "goal",
+        "title": "Munay",
+        "description": "Radarpi taripana muyu, pachakmanta (0 nisqaqa pakan)"
+      },
+      {
+        "property": "tiles",
+        "title": "Pisiyachisqa tawakuchukuna"
+      },
+      {
+        "property": "chart",
+        "title": "Siq'i"
+      },
+      {
+        "property": "pages",
+        "title": "Panqakuna"
+      },
+      {
+        "property": "recent",
+        "title": "Qayna ruwaykuna"
+      },
+      {
+        "property": "preferences",
+        "title": "Munasqakuna"
+      }
+    ]
+  }
+}

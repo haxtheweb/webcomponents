@@ -21,6 +21,8 @@
   "viewsDescription": "Vistaðar fyrirspurnir birtar sem blokkir",
   "features": "Eiginleikar",
   "featuresDescription": "Kveiktu eða slökktu á eiginleikum",
+  "plugins": "Viðbætur",
+  "pluginsDescription": "Kveiktu eða slökktu á viðbótum fyrir þennan vef",
   "editor": "Ritill",
   "editorDescription": "Reynslustig og tækjastika",
   "blocks": "Blokkir",

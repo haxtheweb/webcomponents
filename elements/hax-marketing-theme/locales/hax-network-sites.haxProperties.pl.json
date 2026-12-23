@@ -1,0 +1,14 @@
+{
+  "gizmo": {
+    "title": "Witryny sieci HAX",
+    "description": "Wszystkie witryny sieci HAX jako karty, z animowanymi ikonami i kolorami paska sieci"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "sites",
+        "title": "Które witryny i w jakiej kolejności (identyfikatory oddzielone spacjami: web cloud try learn lab elements art psu); puste oznacza wszystkie"
+      }
+    ]
+  }
+}

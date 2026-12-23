@@ -1,0 +1,64 @@
+{
+  "gizmo": {
+    "title": "ස්මාර්ට් එකතුව",
+    "description": "අඩවි මැනිෆෙස්ට් දත්ත වලින් සෑදූ එකතුවක්."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "parent",
+        "title": "මාපිය",
+        "description": "ප්‍රතිඵල මෙම මව් පිටුව ඇති අයිතමවලට සීමා කරන්න."
+      },
+      {
+        "property": "tags",
+        "title": "ටැග",
+        "description": "ටැග් අනුව පෙරන්න (කොමා වලින් වෙන් කළ)."
+      },
+      {
+        "property": "pageType",
+        "title": "පිටු වර්ගය",
+        "description": "පිටු වර්ගය අනුව පෙරන්න."
+      },
+      {
+        "property": "published",
+        "title": "ප්‍රකාශන තත්ත්වය",
+        "description": "ප්‍රකාශන තත්ත්වය අනුව පෙරන්න."
+      },
+      {
+        "property": "hideInMenu",
+        "title": "මෙනු තුළ සැඟවූ තත්ත්වය",
+        "description": "මෙනු තුළ සැඟවූ තත්ත්වය අනුව පෙරන්න."
+      },
+      {
+        "property": "relatedItems",
+        "title": "අදාළ අයිතම",
+        "description": "අදාළ අයිතම අනුව පෙරන්න."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "sort",
+        "title": "අනුපිළිවෙළ",
+        "options": {
+          "title": "මාතෘකාව",
+          "metadata.updated": "යාවත්කාලීන කළ දිනය",
+          "metadata.created": "සෑදූ දිනය",
+          "order": "අනුපිළිවෙල"
+        }
+      },
+      {
+        "property": "limit",
+        "title": "සීමාව",
+        "description": "ප්‍රතිඵල ගණන සීමා කරන්න."
+      }
+    ],
+    "developer": [
+      {
+        "property": "breakSmartCollection",
+        "title": "ස්මාර්ට් එකතුව වෙන් කරන්න",
+        "description": "සෘජුව සංස්කරණය කිරීමට එකතු ලැයිස්තුවක් බවට පත් කරන්න; අයිතම මූල පිටු වලින් ස්වයංක්‍රීයව යාවත්කාලීන වීම නවතී."
+      }
+    ]
+  }
+}

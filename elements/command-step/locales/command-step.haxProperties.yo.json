@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Ìgbésẹ̀ àṣẹ",
+    "description": "Àṣẹ kan láti ṣiṣẹ́, ohun tó yẹ kí o rí nígbà tó bá ṣiṣẹ́, àti ohun tí o máa ṣe tí kò bá ṣiṣẹ́."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Àkọlé",
+        "description": "Ohun tí ìgbésẹ̀ yìí ń ṣe, tí a fi hàn ní orí rẹ̀."
+      },
+      {
+        "property": "command",
+        "title": "Àṣẹ",
+        "description": "Àṣẹ tí a máa ṣiṣẹ́. Ọ̀rọ̀ lásán; a ń pa àwọn ìlà mọ́."
+      },
+      {
+        "property": "output",
+        "title": "O yẹ kí o rí",
+        "description": "Ohun tí àṣẹ náà ń tẹ̀ jáde nígbà tó bá ṣiṣẹ́. Fi sílẹ̀ ní òfo láti fi apá yìí pamọ́."
+      },
+      {
+        "slot": "",
+        "title": "Bí kò bá bá a mu",
+        "description": "Ohun tí a lè gbìyànjú nígbà tí àbájáde bá yàtọ̀."
+      }
+    ]
+  }
+}

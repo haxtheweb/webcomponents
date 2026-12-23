@@ -1,0 +1,30 @@
+{
+  "gizmo": {
+    "title": "Pas cu comandă",
+    "description": "O comandă de rulat, ce ar trebui să vezi când funcționează și ce să faci dacă nu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "title",
+        "title": "Titlu",
+        "description": "Ce face acest pas, afișat în antet."
+      },
+      {
+        "property": "command",
+        "title": "Comandă",
+        "description": "Comanda de rulat. Text simplu; întreruperile de rând se păstrează."
+      },
+      {
+        "property": "output",
+        "title": "Ar trebui să vezi",
+        "description": "Ce afișează comanda când funcționează. Lasă gol pentru a ascunde această parte."
+      },
+      {
+        "slot": "",
+        "title": "Dacă nu corespunde",
+        "description": "Ce să încerci când rezultatul este diferit."
+      }
+    ]
+  }
+}
