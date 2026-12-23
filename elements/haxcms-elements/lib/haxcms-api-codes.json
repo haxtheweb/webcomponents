@@ -25,7 +25,8 @@
         "refresh token validation failed",
         "haxcms_refresh_token:invalid",
         "invalid_jwt",
-        "invalid_session"
+        "invalid_session",
+        "invalid, expired or revoked token"
       ]
     },
     {
@@ -42,7 +43,8 @@
         "authenticated site access is required for this endpoint",
         "authorization bearer token (?:or basic credentials )?(?:is|are) required(?: for this endpoint)?",
         "missing_jwt",
-        "unauthorized"
+        "unauthorized",
+        "sign in to vote in this poll"
       ]
     },
     {
@@ -139,7 +141,11 @@
         "system admin route requires system dashboard access",
         "admin access required",
         "not_authorized",
-        "cross_origin"
+        "cross_origin",
+        "access_denied",
+        "only site editors can .+",
+        "(?:feedback|votes) can only be sent from this site",
+        "this token may not call(?: .*)?"
       ]
     },
     {
