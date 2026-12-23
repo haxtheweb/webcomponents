@@ -266,7 +266,7 @@ describe("haxcms-files-admin-dialog embed action", () => {
     expect(inserts).to.deep.equal([
       [
         "image-gallery",
-        '<media-image source="files/a.png" alt="a.png"></media-image><media-image source="files/b.jpg" alt="b.jpg"></media-image>',
+        '<media-image source="files/a.png" alt=""></media-image><media-image source="files/b.jpg" alt=""></media-image>',
         { mode: "grid" },
       ],
     ]);
@@ -281,8 +281,8 @@ describe("haxcms-files-admin-dialog embed action", () => {
     expect(el.shadowRoot.querySelector(".choice")).to.not.exist;
     expect(hides).to.equal(1);
     expect(inserts).to.deep.equal([
-      ["media-image", "", { source: "files/a.png", alt: "a.png" }],
-      ["media-image", "", { source: "files/c.pdf", alt: "c.pdf" }],
+      ["media-image", "", { source: "files/a.png", alt: "" }],
+      ["media-image", "", { source: "files/c.pdf", alt: "" }],
     ]);
   });
 });
@@ -760,7 +760,7 @@ describe("haxcms-files-admin-dialog haxtheweb/issues#3542", () => {
       detail: { message: "Could not upload x.svg: File type not allowed" },
     });
     expect(el.errorMessage).to.equal(
-      "Could not upload x.svg: File type not allowed. This site accepts: png, jpg. Accepted file types are set in System Settings, Media, Accepted file formats.",
+      "Could not upload x.svg: File type not allowed. This site accepts: png, jpg. A system administrator can change which file types are accepted.",
     );
     el.nodeId = "item-1";
     el.addFiles({ files: [] });

@@ -92,6 +92,8 @@ export const HaxUiAdminShell = [
       gap: var(--hax-ui-gap-md);
       width: 100%;
       height: var(--hax-ui-row-height);
+      /* a menu taller than the dialog scrolls; its rows keep their height */
+      flex-shrink: 0;
       padding: 0 var(--hax-ui-gap-md);
       border-radius: var(--hax-ui-radius);
       color: var(--hax-ui-text);
@@ -179,7 +181,10 @@ export const HaxUiAdminShell = [
     .rail-item.sub {
       height: auto;
       min-height: calc(var(--hax-ui-row-height) - 4px);
-      padding: 2px var(--hax-ui-gap-md);
+      /* tight, so the longest names fit on one line beside a count */
+      gap: 6px;
+      padding-block: 2px;
+      padding-inline: var(--hax-ui-gap-md) 4px;
       font-size: var(--hax-ui-admin-font-size-xs);
     }
     .rail-item.sub simple-icon-lite {

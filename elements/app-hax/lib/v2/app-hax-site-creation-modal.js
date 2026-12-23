@@ -476,10 +476,19 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           min-height: 24px;
           cursor: pointer;
           list-style: none;
+          /* a line of text with a chevron, not the DDD accordion heading */
+          padding: 0;
+          background: none;
+          filter: none;
+          font-size: inherit;
+          font-weight: inherit;
           color: var(--hax-ui-text);
           border-radius: var(--hax-ui-radius);
           --simple-icon-width: 16px;
           --simple-icon-height: 16px;
+        }
+        details.fact-disclosure summary::after {
+          content: none;
         }
         details.fact-disclosure summary::-webkit-details-marker {
           display: none;

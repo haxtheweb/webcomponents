@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
 import "../map-menu.js";
 
@@ -160,3 +160,41 @@ describe('Test Desktop Responsiveness', () => {
       expect(hidden).to.equal(true);
     })
 }) */
+
+// haxtheweb/issues#3559 S2: a full bar squeezed "About" to a letter a line
+describe("map-menu across the top with more pages than fit", () => {
+  it("goes on to a second row and keeps every title on one line", async () => {
+    const titles =
+      "Coffee Talk,About,Schedule,Handouts,Resources,People,Contact";
+    const element = await fixture(
+      html`<map-menu
+        is-flex
+        is-horizontal
+        style="width: 420px"
+        .data="${titles.split(",").map((title, order) => ({
+          id: `i${order}`,
+          title,
+          slug: title,
+          location: "",
+          parent: null,
+          indent: 0,
+          order,
+          metadata: {},
+        }))}"
+      ></map-menu>`,
+    );
+    let items = [];
+    await waitUntil(() => {
+      items = Array.from(
+        element.shadowRoot.querySelectorAll("map-menu-item"),
+      ).filter((i) => i.getBoundingClientRect().width > 0);
+      return items.length === 7;
+    }, "the menu is drawn");
+    const heights = items.map((i) => i.getBoundingClientRect().height);
+    expect(Math.max(...heights) - Math.min(...heights)).to.be.below(2);
+    const tops = new Set(
+      items.map((i) => Math.round(i.getBoundingClientRect().top)),
+    );
+    expect(tops.size).to.be.above(1);
+  });
+});

@@ -458,6 +458,8 @@ export function looksLikeEmail(text) {
   const n = text.length;
   const at = text.indexOf("@", 1);
   if (at < 1) return false;
+  // a web address may hold an "@" (a profile, a CDN version)
+  if (/[/\\:]/.test(text.slice(0, at))) return false;
   let wsCount = 0;
   let p = -1;
   for (let i = 0; i < n; i++) {

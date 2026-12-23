@@ -968,6 +968,9 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
     }
     // ensure we had a positive response
     if (e.detail.xhr.status === 200) {
+      // a file dropped on the page: whatever lists the site's files reads
+      // them again (hax-tray-files)
+      globalThis.dispatchEvent(new CustomEvent("hax-file-uploaded"));
       try {
         // convert response to object
         let response = JSON.parse(e.detail.xhr.response);

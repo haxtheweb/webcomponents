@@ -236,6 +236,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
     }
     this._say(this.t.trashRestored.replace("{title}", () => title));
     store.playSound("success");
+    const position = this.entries.findIndex((e) => e.id === entry.id);
     // the menu, Structure and the page list read the site again from source
     globalThis.dispatchEvent(
       new CustomEvent("haxcms-trigger-update", {
@@ -246,6 +247,24 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
       }),
     );
     await this.load();
+    await this._focusRow(position);
+  }
+
+  /**
+   * The row that was acted on is gone: focus the one that took its place,
+   * else the last, else the text that says the trash is empty.
+   */
+  async _focusRow(position) {
+    await this.updateComplete;
+    const buttons = this.shadowRoot.querySelectorAll(
+      "[data-trash-id] .actions button:first-child",
+    );
+    const target =
+      buttons[Math.min(Math.max(position, 0), buttons.length - 1)] ||
+      this.shadowRoot.querySelector(".hax-ui-empty");
+    if (target) {
+      target.focus();
+    }
   }
 
   async _purge(entry) {
@@ -260,6 +279,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
     if (!confirmed) {
       return;
     }
+    const position = this.entries.findIndex((e) => e.id === entry.id);
     this.busy = entry.id;
     let ok = false;
     try {
@@ -276,6 +296,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
       ok ? "" : "danger",
     );
     await this.load();
+    await this._focusRow(position);
   }
 
   async _emptyAll() {
@@ -303,6 +324,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
       ok ? "" : "danger",
     );
     await this.load();
+    await this._focusRow(0);
   }
 
   _when(seconds) {
@@ -417,7 +439,7 @@ class HAXCMSTrashDialog extends HAXCMSI18NMixin(LitElement) {
           ? html`<ul aria-label="${this.t.trash}">
               ${this.entries.map((entry) => this._renderEntry(entry))}
             </ul>`
-          : html`<p class="hax-ui-empty">${this.t.trashEmpty}</p>`
+          : html`<p class="hax-ui-empty" tabindex="-1">${this.t.trashEmpty}</p>`
       }`;
   }
 }

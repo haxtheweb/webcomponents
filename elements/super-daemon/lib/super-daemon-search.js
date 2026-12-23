@@ -246,7 +246,7 @@ export class SuperDaemonSearch extends I18NMixin(SimpleColors) {
         @focus="${this.fieldFocus}"
         @blur="${this.fieldFocusLoss}"
         .value="${this.value}"
-        label="${this.t.filterCommands || "Filter commands"}"
+        label="${this.programPlaceholder || this.t.filterCommands}"
         type="text"
         auto-validate=""
         ?autofocus="${!this.noAutofocus}"

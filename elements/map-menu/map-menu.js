@@ -89,8 +89,22 @@ class MapMenu extends SchemaBehaviors(LitElement) {
           padding: var(--map-menu-parent-padding);
           margin: var(--map-menu-parent-margin);
           display: inline-flex;
+          flex-wrap: wrap;
           justify-content: center;
           align-items: flex-start;
+        }
+        /* a full bar goes on to a second row. Items squeezed to fit instead
+           broke their words into single letters */
+        :host([is-flex][is-horizontal])
+          map-menu-builder
+          .wrapper
+          > map-menu-item,
+        :host([is-flex][is-horizontal])
+          map-menu-builder
+          .wrapper
+          > map-menu-submenu {
+          flex-shrink: 0;
+          max-width: min(100%, 280px);
         }
 
         :host([is-flex]) map-menu-builder map-menu-item,

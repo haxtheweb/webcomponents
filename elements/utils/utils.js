@@ -1582,6 +1582,27 @@ async function nodeToHaxElement(node, eventName = "insert-element") {
         //console.warn(node.attributes[attribute].name, node.attributes[attribute].value);
       }
     }
+    // a node made in a parsed document (a template, pasted HTML) is not the
+    // live element yet: it has the attributes but none of the properties they
+    // set, so read those from the attributes or they are lost
+    const definition = customElements.get(nodeTag);
+    if (definition && !(node instanceof definition)) {
+      Array.from(node.attributes).forEach(({ name, value }) => {
+        const property = dashToCamel(name);
+        if (
+          ["class", "style", "id"].includes(name) ||
+          !Object.prototype.hasOwnProperty.call(tmpProps, property) ||
+          typeof props[property] !== "undefined"
+        ) {
+          return;
+        }
+        if (tmpProps[property].type === Boolean) {
+          props[property] = true;
+        } else if (value !== "" || keepsEmptyAttribute(name)) {
+          props[property] = value;
+        }
+      });
+    }
   } else {
     // much easier case, usually just in primatives
     for (let attribute in node.attributes) {

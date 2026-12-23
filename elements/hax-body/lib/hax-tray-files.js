@@ -126,6 +126,9 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     this.__uploadedReset = setTimeout(() => {
       this.__uploaded = 0;
     }, 5000);
+    this._reloadSoon();
+  }
+  _reloadSoon() {
     clearTimeout(this.__debounce);
     this.__debounce = setTimeout(() => {
       if (this.isSiteFiles) this._load();
@@ -133,6 +136,8 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
   }
   connectedCallback() {
     super.connectedCallback();
+    this.__onUploaded = () => this._reloadSoon();
+    globalThis.addEventListener("hax-file-uploaded", this.__onUploaded);
     // the sources: every media app in the store, the site's files first pick
     this.__appListDisposer = autorun(() => {
       const list = toJS(HAXStore.appList) || [];
@@ -146,6 +151,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     });
   }
   disconnectedCallback() {
+    globalThis.removeEventListener("hax-file-uploaded", this.__onUploaded);
     clearTimeout(this.__debounce);
     clearTimeout(this.__uploadedReset);
     if (this.__appListDisposer) {

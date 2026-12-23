@@ -793,7 +793,11 @@ class HAXCMSAllowedBlocksUI extends HaxcmsAdminSectionMixin(
       .replace("{selected}", () => on)
       .replace("{total}", () => toggleable.length);
     return html`
-      <details class="block-category" data-group="${key}">
+      <details
+        class="block-category"
+        data-group="${key}"
+        ?open="${!!this.blockFilter}"
+      >
         <summary class="block-category-title">
           <span class="summary-leading">
             <simple-icon-lite

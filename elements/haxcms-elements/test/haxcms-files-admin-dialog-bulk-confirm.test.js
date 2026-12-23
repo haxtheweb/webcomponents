@@ -1,6 +1,7 @@
 // Bulk file action confirmation (haxtheweb/issues#3121)
 import { fixture, expect, html } from "@open-wc/testing";
 import "../lib/core/haxcms-files-admin-dialog.js";
+import { store } from "../lib/core/haxcms-site-store.js";
 import { answerAdminDialogs } from "./fixtures/admin-dialog-answers.js";
 
 describe("haxcms-files-admin-dialog bulk confirmation", () => {
@@ -78,5 +79,34 @@ describe("haxcms-files-admin-dialog bulk confirmation", () => {
     await el._onBulkDuplicate(rows(5));
     expect(prompts.length).to.equal(0);
     expect(ran).to.deep.equal([5]);
+  });
+});
+
+// haxtheweb/issues#3559 S5
+describe("haxcms-files-admin-dialog delete names the pages in use", () => {
+  let manifest;
+  let el;
+  beforeEach(async () => {
+    manifest = store.manifest;
+    store.manifest = {
+      items: [
+        { id: "a", title: "Home", metadata: { files: ["u1"] } },
+        { id: "b", title: "About", metadata: { files: ["u1", "u2"] } },
+        { id: "c", title: "Empty", metadata: {} },
+      ],
+    };
+    el = await fixture(
+      html`<haxcms-files-admin-dialog></haxcms-files-admin-dialog>`,
+    );
+  });
+  afterEach(() => {
+    store.manifest = manifest;
+  });
+
+  it("lists them, and says nothing for a file no page uses", () => {
+    expect(el._usedOnText([{ uuid: "u2" }])).to.contain("About");
+    expect(el._usedOnText([{ uuid: "u1" }])).to.contain("Home, About");
+    expect(el._usedOnText([{ uuid: "u3" }])).to.equal("");
+    expect(el._usedOnText([{ name: "no-uuid.png" }])).to.equal("");
   });
 });

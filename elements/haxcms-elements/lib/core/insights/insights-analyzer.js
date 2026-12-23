@@ -335,11 +335,14 @@ function toSeconds(value) {
   return n > 0 ? Math.floor(n) : null;
 }
 
+/** the calendar day where the person reading is, as YYYY-MM-DD */
 function isoDay(seconds) {
   if (seconds === null || seconds === undefined) {
     return null;
   }
-  return new Date(seconds * 1000).toISOString().substring(0, 10);
+  const d = new Date(seconds * 1000);
+  const two = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
 }
 
 function isTrue(value) {

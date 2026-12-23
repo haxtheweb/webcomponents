@@ -1178,3 +1178,30 @@ describe("Utils test", () => {
     });
   });
 });
+
+// haxtheweb/issues#3559 S29: using a template dropped csv-file, source, alt
+describe("nodeToHaxElement on a parsed block that is not live yet", () => {
+  class ParsedBlock extends HTMLElement {
+    static get properties() {
+      return {
+        csvFile: { type: String, attribute: "csv-file" },
+        accentColor: { type: String },
+        published: { type: Boolean },
+        alt: { type: String },
+      };
+    }
+  }
+  customElements.define("parsed-block-test", ParsedBlock);
+
+  it("keeps the settings its attributes hold", async () => {
+    const doc = new DOMParser().parseFromString(
+      '<parsed-block-test csv-file="files/a.csv" published="" alt="" data-x="1"></parsed-block-test>',
+      "text/html",
+    );
+    const el = await nodeToHaxElement(doc.body.firstElementChild, null);
+    expect(el.properties.csvFile).to.equal("files/a.csv");
+    expect(el.properties.published).to.equal(true);
+    expect(el.properties.alt).to.equal("");
+    expect(el.properties["data-x"]).to.equal("1");
+  });
+});

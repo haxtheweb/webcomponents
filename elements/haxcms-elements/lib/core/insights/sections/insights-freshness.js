@@ -700,7 +700,10 @@ class InsightsFreshness extends I18NMixin(LitElement) {
     const rows = sec.bulkSaves || [];
     const fmtTime = (s) => {
       try {
-        return new Date(s * 1000).toISOString().substring(11, 16);
+        const d = new Date(s * 1000);
+        return [d.getHours(), d.getMinutes()]
+          .map((n) => String(n).padStart(2, "0"))
+          .join(":");
       } catch {
         return "";
       }

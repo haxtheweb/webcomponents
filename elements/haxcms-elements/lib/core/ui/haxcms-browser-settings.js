@@ -92,6 +92,9 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       pref_reading_dim: "Text dimming",
       pref_reading_texture: "Texture",
       pref_reading_textureStrength: "Texture strength",
+      pref_reading_bionic: "Bold word starts",
+      pref_reading_voice: "Read aloud voice",
+      pref_reading_autoNext: "Keep reading to the next page",
       pref_media_audioDescription: "Audio description",
       pref_media_transcriptPlacement: "Transcript and narration place",
       pref_slide_deck_narrationSpeed: "Narrated slides speed",
@@ -245,13 +248,18 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
   }
   _clear(item) {
     const label = this._label(item.key);
+    const at = Array.from(
+      this.shadowRoot.querySelectorAll("button[data-key]"),
+    ).findIndex((b) => b.getAttribute("data-key") === item.key);
     clearPreference(item.key);
     this.refresh();
     this._status = this.t.cleared.replace("{setting}", label);
     // focus stays in the list: the next Clear, or Clear all when it is empty
     this.updateComplete.then(() => {
+      // the row that took its place, so pressing again clears the next one
+      const left = this.shadowRoot.querySelectorAll("button[data-key]");
       const next =
-        this.shadowRoot.querySelector("button[data-key]") ||
+        left[Math.min(Math.max(at, 0), left.length - 1)] ||
         this.shadowRoot.querySelector("#clear-all");
       if (next) {
         next.focus();

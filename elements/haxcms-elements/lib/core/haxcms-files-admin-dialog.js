@@ -186,7 +186,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       scaledTo: "Scaled to {size}",
       uploadTypesAccepted: "This site accepts: {types}.",
       uploadTypesSetting:
-        "Accepted file types are set in System Settings, Media, Accepted file formats.",
+        "A system administrator can change which file types are accepted.",
+      compressSkipped: "The image is already as small as this level makes it",
+      compressSkippedMany:
+        "{count} images are already as small as this level makes them",
       scaleSkippedOne:
         "Nothing was scaled: the image is already {size} or smaller",
       scaleSkippedMany:
@@ -217,7 +220,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       renamed: "Renamed",
       selectedFilesCount: "{count} selected files",
       deleteConfirm: "Delete {label}? This cannot be undone.",
+      deleteUsedOnePage:
+        "It is used on {pages}, which will show it as missing.",
+      deleteUsedPages:
+        "They are used on these pages, which will show them as missing: {pages}.",
+      deleteUsedMore: "{pages} and {count} more",
       deleteFilesTitle: "Delete files",
+      deleteFileTitle: "Delete file",
       renameFilesTitle: "Rename files",
       renameFileTitle: "Rename file",
       replaceOriginalsTitle: "Replace original files",
@@ -236,7 +245,8 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       unableToEmbed: "Unable to embed: no active page editor found.",
       insertedSkipped:
         "Inserted {count} file(s); skipped {skipped} without a public URL.",
-      insertedIntoPage: "Inserted {count} file(s) into page",
+      insertedIntoPage: "Inserted {count} files into page",
+      insertedIntoPageOne: "Inserted 1 file into page",
       type: "Type",
       extension: "Extension",
       extensionPlaceholder: "e.g. png",
@@ -2267,6 +2277,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         next.delete(this._rowKey(row));
         this.selectedRows = next;
       }
+      if (op === "rename" || op === "convert-jpg") {
+        this.__renamed = true;
+      }
       let message = this.t.fileOperationComplete;
       if (op === "delete") message = this.t.fileDeleted;
       else if (op === "rename") message = this.t.fileRenamed;
@@ -2293,6 +2306,17 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         d &&
         d.data &&
         (d.data.skipped > 0 || d.data.scaled === 0);
+      // compressing can leave a file as it was; say so
+      const bytes = (r) => parseInt(r && r.size, 10) || 0;
+      const same =
+        op === "compress" &&
+        d &&
+        d.data &&
+        bytes(d.data.file) > 0 &&
+        bytes(d.data.file) >= bytes(row);
+      if (same) {
+        message = this.t.compressSkipped;
+      }
       if (skipped) {
         message = this.t.scaleSkippedOne.replace("{size}", () =>
           this._scaleLabel(options.size),
@@ -2300,7 +2324,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       }
       if (!silent) this._msg(message);
       if (!skipRefresh) await this.refreshFiles();
-      return { ok: true, message, skipped: !!skipped };
+      return { ok: true, message, skipped: !!(skipped || same) };
     } catch {
       this.errorMessage = this.t.fileOperationFailed;
       if (!silent) this._msg(this.errorMessage, true);
@@ -2540,7 +2564,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           skipRefresh: true,
         }),
       this.t.compressedLevel.replace("{level}", () => normalizedLevel),
-      { refreshMedia: true },
+      {
+        refreshMedia: true,
+        skipped: (count) =>
+          count === 1
+            ? this.t.compressSkipped
+            : this.t.compressSkippedMany.replace("{count}", () => count),
+      },
     );
   }
   async _onBulkDuplicate(rows) {
@@ -2585,15 +2615,62 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       },
       this.t.renamed,
     );
+    // the prompt has closed and the list was drawn again: back to the file
+    await this.updateComplete;
+    const row = this.shadowRoot.querySelector(
+      `[data-action="select-row"][data-row-key="${CSS.escape(this._rowKey(rows[0]))}"]`,
+    );
+    if (row) {
+      row.focus();
+    }
+  }
+  /**
+   * Which pages show these files, for the delete prompt: each page keeps the
+   * uuids of the files in its content (metadata.files). "" when none do.
+   */
+  _usedOnText(rows) {
+    const uuids = new Set(rows.map((r) => this._s(r.uuid)).filter(Boolean));
+    const manifest = toJS(store.manifest);
+    const items =
+      manifest && Array.isArray(manifest.items) ? manifest.items : [];
+    const titles = items
+      .filter(
+        (item) =>
+          item.metadata &&
+          Array.isArray(item.metadata.files) &&
+          item.metadata.files.some((f) =>
+            uuids.has(this._s(f && f.uuid ? f.uuid : f)),
+          ),
+      )
+      .map((item) => item.title);
+    if (titles.length === 0) {
+      return "";
+    }
+    const shown = titles.slice(0, 5).join(", ");
+    const pages =
+      titles.length > 5
+        ? this.t.deleteUsedMore
+            .replace("{pages}", () => shown)
+            .replace("{count}", () => titles.length - 5)
+        : shown;
+    return (
+      rows.length === 1 && titles.length === 1
+        ? this.t.deleteUsedOnePage
+        : this.t.deleteUsedPages
+    ).replace("{pages}", () => pages);
   }
   async _onBulkDelete(rows) {
     const label =
       rows.length === 1
         ? rows[0].path
         : this.t.selectedFilesCount.replace("{count}", () => rows.length);
+    const used = this._usedOnText(rows);
     const confirmed = await adminConfirm({
-      title: this.t.deleteFilesTitle,
-      message: this.t.deleteConfirm.replace("{label}", () => label),
+      title:
+        rows.length === 1 ? this.t.deleteFileTitle : this.t.deleteFilesTitle,
+      message:
+        this.t.deleteConfirm.replace("{label}", () => label) +
+        (used ? ` ${used}` : ""),
       confirmLabel: this.t.deleteAction,
       cancelLabel: this.t.cancel,
       danger: true,
@@ -2676,19 +2753,45 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   /**
+   * Renaming a file changed the pages that show it on the server. Editing the
+   * copy of the page loaded before that would save the old name back, so the
+   * page is read again first (haxtheweb/issues#3559 S53).
+   */
+  async _reloadRenamedPage(timeout = 3000) {
+    if (!this.__renamed || store.editMode) {
+      return;
+    }
+    this.__renamed = false;
+    const before = store.activeItemContent;
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-trigger-update-node", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: true,
+      }),
+    );
+    const start = Date.now();
+    while (store.activeItemContent === before && Date.now() - start < timeout) {
+      await new Promise((r) => globalThis.requestAnimationFrame(() => r()));
+    }
+  }
+
+  /**
    * Bulk-aware insert-into-page. Single file: unchanged behavior (one
    * `insertLogicFromValues` call). Multiple images: caller has already
    * chosen gallery vs. standalone via the hax-file-actions select
    * (`insert:gallery` / `insert:standalone`); mixed/non-image multi
    * selections loop `insertLogicFromValues` once per file.
    */
-  _onBulkInsert(rows, mode) {
+  async _onBulkInsert(rows, mode) {
     const insertable = rows.filter((r) => r && r.publicUrl);
     const skipped = rows.length - insertable.length;
     if (insertable.length === 0) {
       this._msg(this.t.noPublicUrl, true);
       return;
     }
+    await this._reloadRenamedPage();
     store.editMode = true;
     globalThis.dispatchEvent(
       new CustomEvent("simple-modal-hide", {
@@ -2707,7 +2810,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         const innerHTML = insertable
           .map(
             (row) =>
-              `<media-image source="${this._attr(this._contentSource(row))}" alt="${this._attr(row.name || "")}"></media-image>`,
+              `<media-image source="${this._attr(this._contentSource(row))}" alt=""></media-image>`,
           )
           .join("");
         HAXStore.activeHaxBody.haxInsert("image-gallery", innerHTML, {
@@ -2721,7 +2824,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         insertable.forEach((row) => {
           HAXStore.activeHaxBody.haxInsert("media-image", "", {
             source: this._contentSource(row),
-            alt: row.name || "",
+            alt: "",
           });
         });
       } else {
@@ -2731,7 +2834,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           // the event goes out from the page being edited: this dialog
           // has closed, and an event from a closed dialog reaches no one
           HAXStore.insertLogicFromValues(
-            { source: this._contentSource(row), title: row.name },
+            // an image's title becomes its alt text, and a file name
+            // describes nothing: leave it empty for the page check to ask
+            // for, as an image dropped on the page does
+            {
+              source: this._contentSource(row),
+              title: this._isImg(row) ? "" : row.name,
+            },
             HAXStore.activeHaxBody,
           );
         });
@@ -2745,7 +2854,12 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         );
       } else {
         this._msg(
-          this.t.insertedIntoPage.replace("{count}", () => insertable.length),
+          insertable.length === 1
+            ? this.t.insertedIntoPageOne
+            : this.t.insertedIntoPage.replace(
+                "{count}",
+                () => insertable.length,
+              ),
         );
       }
     });

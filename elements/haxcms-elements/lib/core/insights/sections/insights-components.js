@@ -339,7 +339,12 @@ class InsightsComponents extends I18NMixin(LitElement) {
       </h3>
       ${
         rows.length
-          ? html`<div class="tbl-wrap">
+          ? html`<div
+                class="tbl-wrap"
+                role="region"
+                tabindex="0"
+                aria-label="${caption}"
+              >
                 <table class="tags ${key}">
                   <caption class="sr-only">
                     ${caption}

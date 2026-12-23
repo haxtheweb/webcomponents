@@ -141,7 +141,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
       exportCsv: "Export CSV",
       density: "Row density",
       densityCompact: "Compact",
-      densityDefault: "Comfortable",
+      densityDefault: "Default",
       densityRoomy: "Roomy",
       scanning: "Scanning {done} of {total}…",
       loadingRules: "Loading rules…",

@@ -52,6 +52,7 @@ class InsightsCadence extends I18NMixin(LitElement) {
       keyNumbers: "Key numbers",
       flow: "Flow",
       flowNote: "of the five parts, across {n} lessons",
+      flowNoteOne: "of the five parts, across 1 lesson",
       cadences: "Lessons that close",
       cadencesNote: "end on an authentic cadence",
       rests: "Rests",
@@ -168,7 +169,10 @@ class InsightsCadence extends I18NMixin(LitElement) {
               ${this._kpi(
                 this.t.flow,
                 `${a.flow}%`,
-                this._fmt(this.t.flowNote, { n: lessons }),
+                this._fmt(
+                  lessons === 1 ? this.t.flowNoteOne : this.t.flowNote,
+                  { n: lessons },
+                ),
                 a.flow < 60 ? "warning" : "",
               )}
               ${this._kpi(
