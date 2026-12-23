@@ -140,4 +140,48 @@ describe("focus keeper", () => {
     expect(keeper.timer).to.equal(null);
     expect(document.activeElement).to.equal(document.body);
   });
+
+  it("leaves alone a control that code focused and then let go", async () => {
+    release = keepFocus();
+    const el = await fixture(
+      html`<div><button id="a">A</button><input id="b" /></div>`,
+    );
+    const a = el.querySelector("#a");
+    const b = el.querySelector("#b");
+    a.focus();
+    await sendKeys({ press: "Shift" });
+    const keeper = globalThis.HAXFocusKeeper;
+    // Shift did nothing to the button it was pressed on either
+    a.blur();
+    await Promise.resolve();
+    expect(keeper.timer).to.equal(null);
+    a.focus();
+    await sendKeys({ press: "Shift" });
+    b.focus();
+    keeper._check();
+    expect(keeper.record.el).to.equal(b);
+    b.blur();
+    await Promise.resolve();
+    expect(keeper.timer).to.equal(null);
+    expect(document.activeElement).to.equal(document.body);
+  });
+
+  it("still brings back a control nobody pressed when it is moved", async () => {
+    release = keepFocus();
+    const el = await fixture(
+      html`<div>
+        <button id="a">A</button>
+        <p><button id="b">B</button></p>
+      </div>`,
+    );
+    const a = el.querySelector("#a");
+    const b = el.querySelector("#b");
+    a.focus();
+    await sendKeys({ press: "Shift" });
+    const keeper = globalThis.HAXFocusKeeper;
+    b.focus();
+    keeper._check();
+    el.prepend(b.parentNode);
+    await back(() => deepActiveElement() === b);
+  });
 });

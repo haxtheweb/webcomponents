@@ -19,7 +19,8 @@
  *  4. a last resort the page registers (the Edit button)
  *
  * A screen that places focus itself is left alone: this only acts when
- * nothing else did.
+ * nothing else did. So is code that focuses a control nobody pressed and then
+ * calls blur() on it: that focus was let go on purpose, not lost.
  */
 
 const CHECK_EVERY = 150;
@@ -154,6 +155,7 @@ class FocusKeeper {
     this.timer = null;
     this._pressed = this._pressed.bind(this);
     this._check = this._check.bind(this);
+    this._left = this._left.bind(this);
   }
 
   start() {
@@ -163,12 +165,14 @@ class FocusKeeper {
         passive: true,
       }),
     );
+    globalThis.addEventListener("focusout", this._left, true);
   }
 
   stop() {
     ["pointerdown", "keydown"].forEach((type) =>
       globalThis.removeEventListener(type, this._pressed, { capture: true }),
     );
+    globalThis.removeEventListener("focusout", this._left, true);
     this._disarm();
   }
 
@@ -193,10 +197,56 @@ class FocusKeeper {
       el,
       chain: chainOf(el),
       identity: identityOf(el),
+      // Tab, Shift and typing do nothing to a control that would lose it focus
+      pressed:
+        e.type === "pointerdown" || ["Enter", " ", "Escape"].includes(e.key)
+          ? el
+          : null,
       at: Date.now(),
       lostAt: 0,
     };
     this.timer = globalThis.setInterval(this._check, CHECK_EVERY);
+  }
+
+  /**
+   * Focus left a control for nowhere. Chromium also says so when the control
+   * is removed, moved, disabled or hidden, so look again once that is done.
+   */
+  _left(e) {
+    const record = this.record;
+    const el = e.composedPath ? e.composedPath()[0] : e.target;
+    if (
+      !this.timer ||
+      !record ||
+      e.relatedTarget ||
+      !el ||
+      el.nodeType !== 1 ||
+      el === record.pressed
+    ) {
+      return;
+    }
+    const chain = chainOf(el);
+    const seen = [];
+    const moves = new globalThis.MutationObserver((list) => seen.push(...list));
+    chain.forEach((node) => {
+      if (node.parentNode) {
+        moves.observe(node.parentNode, { childList: true });
+      }
+    });
+    globalThis.queueMicrotask(() => {
+      const moved = seen
+        .concat(moves.takeRecords())
+        .some((m) => Array.from(m.removedNodes).some((n) => chain.includes(n)));
+      moves.disconnect();
+      if (
+        !moved &&
+        this.record === record &&
+        isLost(deepActiveElement()) &&
+        canFocus(el)
+      ) {
+        this._disarm();
+      }
+    });
   }
 
   /** the editor places the caret in the page's own content itself */
