@@ -94,6 +94,7 @@ const STATUS_GROUP_KEYS = {
     "git-installed",
   ],
   directories: [
+    "disk-space",
     "installation-state",
     "config-directory",
     "config-directory-path",
