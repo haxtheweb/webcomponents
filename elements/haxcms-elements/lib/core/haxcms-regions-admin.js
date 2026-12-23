@@ -17,7 +17,11 @@ import { store } from "./haxcms-site-store.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./utils/haxcms-site-api-registry.js";
 import { HAXCMSI18NMixin } from "./utils/HAXCMSI18NMixin.js";
 import { adminConfirm } from "./admin/haxcms-admin-confirm.js";
-import { REGION_LABELS, fetchRegionContent } from "./utils/site-regions.js";
+import {
+  REGION_LABELS,
+  fetchRegionContent,
+  drawnRegions,
+} from "./utils/site-regions.js";
 
 // characters of a record's text shown on each side of a search match
 const SNIPPET_CONTEXT = 60;
@@ -371,24 +375,7 @@ class HAXCMSRegionsAdmin extends HAXCMSI18NMixin(LitElement) {
    * Null when none are found (a theme with no regions, or no page yet).
    */
   _findDrawn() {
-    const names = new Set();
-    const walk = (root, depth) => {
-      if (!root || depth > 12) {
-        return;
-      }
-      root.querySelectorAll("*").forEach((el) => {
-        if (el.tagName === "SITE-REGION") {
-          const name = el.name || el.getAttribute("name");
-          if (name) {
-            names.add(name);
-          }
-        }
-        if (el.shadowRoot && el !== this) {
-          walk(el.shadowRoot, depth + 1);
-        }
-      });
-    };
-    walk(globalThis.document, 0);
+    const names = drawnRegions(this);
     // a theme on screen that draws none of them draws none: "Add on the
     // page" would close settings onto nothing (haxtheweb/issues#3542 A14).
     // With no theme to look at (a test page, the dashboard) it is not known.

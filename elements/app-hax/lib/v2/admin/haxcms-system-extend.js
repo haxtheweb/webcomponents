@@ -76,6 +76,11 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       view: { type: String, reflect: true },
       /** whose plugins: the system's (System settings) or one site's (Site settings) */
       scope: { type: String, reflect: true },
+      /**
+       * the region names the site's theme draws (a Set), so an enable choice
+       * of a region it doesn't draw is warned about; null when not known
+       */
+      drawnRegions: { attribute: false },
       /** the backend to call; AppHaxAPI when unset. Site settings passes the site adapter */
       api: { attribute: false },
       items: { state: true },
@@ -218,6 +223,10 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       everySite: "Turn it on for every site instead",
       everySiteHint:
         "It does its work site by site, so turned on for the system alone it sets nothing up on your sites. Each site can turn it off again.",
+      regionNotDrawn:
+        "This site's theme has no “{region}” region, so this won't show on the site. It will if you change to a theme that has one.",
+      regionPickOther:
+        "This site's theme has no “{region}” region, so this won't show there. It does have: {list}.",
       everySiteOnly:
         "It does its work site by site, so this turns it on for every site. Each site can turn it off again.",
       everySiteResult: "On for {on} of {total} sites",
@@ -779,6 +788,14 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
    * ---------------------------------------------------------------- */
 
   /**
+   * Whether its settings form is offered here: it has one, and this scope
+   * saves it (spec/03 settingsEditable; a backend that says nothing does).
+   */
+  _hasSettings(p) {
+    return !!p.settingsForm && p.settingsEditable !== false;
+  }
+
+  /**
    * An active plugin with a settings form or a screen can be configured, and
    * so can one that is on but inactive with a settings form: it is often
    * waiting on a setting (an API key), and its page is where that is filled.
@@ -788,9 +805,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       return false;
     }
     if (p.status === "active") {
-      return !!(p.settingsForm || (p.admin && p.admin.screen));
+      return !!(this._hasSettings(p) || (p.admin && p.admin.screen));
     }
-    return p.status === "inactive" && !!p.settingsForm;
+    return p.status === "inactive" && this._hasSettings(p);
   }
 
   /** the list by admin.yaml panel.group; ungrouped plugins come last */
@@ -1351,32 +1368,73 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       : { plugin: id };
   }
 
+  /** what an enable choice is set to: what was picked, else its default */
+  _choiceValue(id, f) {
+    const given = this._choices[id] || {};
+    return Object.prototype.hasOwnProperty.call(given, f.property)
+      ? given[f.property]
+      : f.default;
+  }
+
+  /**
+   * A warning when a `region` choice is set to a region this site's theme
+   * doesn't draw: the plugin would be on with nothing to see.
+   */
+  _regionWarning(id, f) {
+    const options = f.options || {};
+    const value = this._choiceValue(id, f);
+    if (
+      f.property !== "region" ||
+      f.inputMethod !== "select" ||
+      !(this.drawnRegions instanceof Set) ||
+      !value ||
+      this.drawnRegions.has(value)
+    ) {
+      return "";
+    }
+    const drawn = Object.keys(options).filter((k) => this.drawnRegions.has(k));
+    return (drawn.length ? this.t.regionPickOther : this.t.regionNotDrawn)
+      .replace("{region}", () => options[value] || value)
+      .replace("{list}", () => drawn.map((k) => options[k]).join(", "));
+  }
+
   /** one enable choice as a simple-fields field, seeded with its default */
   _renderChoice(id, f) {
     const type =
       { boolean: "checkbox", select: "select" }[f.inputMethod] || "text";
-    const given = this._choices[id] || {};
-    const value = Object.prototype.hasOwnProperty.call(given, f.property)
-      ? given[f.property]
-      : f.default;
+    const value = this._choiceValue(id, f);
+    const warning = this._regionWarning(id, f);
     return html`<simple-fields-field
-      class="hax-ui-simple-field"
-      type="${type}"
-      label="${f.title || f.property}"
-      description="${f.description || ""}"
-      .options="${type === "select" ? f.options || {} : undefined}"
-      .value="${type === "checkbox" ? !!value : value === undefined || value === null ? "" : value}"
-      @value-changed="${(e) => {
-        let next = e.detail ? e.detail.value : undefined;
-        if (type === "checkbox") {
-          next = !!next;
+        class="hax-ui-simple-field"
+        type="${type}"
+        label="${f.title || f.property}"
+        description="${f.description || ""}"
+        .options="${type === "select" ? f.options || {} : undefined}"
+        .value="${type === "checkbox" ? !!value : value === undefined || value === null ? "" : value}"
+        @value-changed="${(e) => {
+          let next = e.detail ? e.detail.value : undefined;
+          if (type === "checkbox") {
+            next = !!next;
+          }
+          this._choices = {
+            ...this._choices,
+            [id]: { ...(this._choices[id] || {}), [f.property]: next },
+          };
+        }}"
+      ></simple-fields-field>
+      <div role="status">
+        ${
+          warning
+            ? html`<div
+                class="hax-ui-callout"
+                data-tone="warning"
+                data-testid="haxcms-system-extend-region-warning"
+              >
+                <p>${warning}</p>
+              </div>`
+            : nothing
         }
-        this._choices = {
-          ...this._choices,
-          [id]: { ...(this._choices[id] || {}), [f.property]: next },
-        };
-      }}"
-    ></simple-fields-field>`;
+      </div>`;
   }
 
   /** the choices asked for the plugins being turned on, and every site */

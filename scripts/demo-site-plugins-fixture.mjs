@@ -83,6 +83,7 @@ for (const id of fs.readdirSync(dir).sort()) {
     staticCapable: m.staticCapable === true,
     dependencies: Array.isArray(m.dependencies) ? m.dependencies : [],
     suggests: Array.isArray(m.suggests) ? m.suggests : [],
+    settingsScope: m.settingsScope || "system",
     enableScopes: Array.isArray(m.enableScopes)
       ? m.enableScopes
       : ["site", "system"],

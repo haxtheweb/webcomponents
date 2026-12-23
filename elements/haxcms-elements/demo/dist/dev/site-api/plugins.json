@@ -21,6 +21,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -40,6 +41,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -60,6 +62,7 @@
       "staticCapable": true,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "site",
       "enableScopes": [
         "site"
       ]
@@ -78,6 +81,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -97,6 +101,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -117,6 +122,7 @@
       "staticCapable": true,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site"
       ]
@@ -135,6 +141,7 @@
       "staticCapable": true,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "site",
       "enableScopes": [
         "site"
       ]
@@ -153,6 +160,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -173,6 +181,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -193,6 +202,7 @@
       "staticCapable": true,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site"
       ]
@@ -212,6 +222,7 @@
       "staticCapable": true,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site"
       ],
@@ -247,6 +258,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -266,6 +278,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -285,6 +298,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"
@@ -304,6 +318,7 @@
       "staticCapable": false,
       "dependencies": [],
       "suggests": [],
+      "settingsScope": "system",
       "enableScopes": [
         "site",
         "system"

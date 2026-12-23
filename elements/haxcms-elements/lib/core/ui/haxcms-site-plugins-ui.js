@@ -12,6 +12,10 @@
  * Every call reaches this site's plugin routes, so a change is for this
  * site only; what the host keeps on, locks or blocks can't be changed here.
  *
+ * A plugin can place a region (remix-button's footer button), so the page
+ * behind reads its regions again after a save, and a choice of a region the
+ * theme doesn't draw is warned about before it.
+ *
  * Unsaved changes are reported to the admin dialog like any other
  * section's, so leaving the section asks first.
  */
@@ -19,6 +23,8 @@ import { LitElement, html, css } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { dispatchAdminSectionState } from "../admin/HaxcmsAdminSectionMixin.js";
 import { sitePluginsApi } from "../utils/haxcms-site-plugins-api.js";
+import { drawnRegions } from "../utils/site-regions.js";
+import { store } from "../haxcms-site-store.js";
 import "@haxtheweb/app-hax/lib/v2/admin/haxcms-system-extend.js";
 
 export class HAXCMSSitePluginsUI extends I18NMixin(LitElement) {
@@ -29,8 +35,11 @@ export class HAXCMSSitePluginsUI extends I18NMixin(LitElement) {
   static get styles() {
     return [
       css`
+        /* lined up with the shell's section header, as other sections are */
         :host {
           display: block;
+          box-sizing: border-box;
+          padding: var(--ddd-spacing-4, 16px) var(--ddd-spacing-5, 20px);
         }
         .intro {
           margin: 0 0 var(--ddd-spacing-3, 12px);
@@ -57,6 +66,7 @@ export class HAXCMSSitePluginsUI extends I18NMixin(LitElement) {
         ).href + "/../",
     });
     this.__api = sitePluginsApi();
+    this.__onChanged = () => store.loadRegionRecords(true);
     this.__onDirty = (e) => {
       // the Extend screen draws its own Review and save; the dialog only
       // needs to know there are unsaved changes before it leaves the section
@@ -72,10 +82,15 @@ export class HAXCMSSitePluginsUI extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    // the theme behind the dialog; with none on screen it is not known
+    const drawn = drawnRegions(this);
+    this.__drawnRegions = drawn.size || store.themeElement ? drawn : null;
+    globalThis.addEventListener("haxcms-plugins-changed", this.__onChanged);
     this.addEventListener("haxcms-extend-dirty", this.__onDirty);
   }
 
   disconnectedCallback() {
+    globalThis.removeEventListener("haxcms-plugins-changed", this.__onChanged);
     this.removeEventListener("haxcms-extend-dirty", this.__onDirty);
     super.disconnectedCallback();
   }
@@ -87,6 +102,7 @@ export class HAXCMSSitePluginsUI extends I18NMixin(LitElement) {
         view="plugins"
         scope="site"
         .api="${this.__api}"
+        .drawnRegions="${this.__drawnRegions}"
       ></haxcms-system-extend>
     `;
   }
