@@ -199,8 +199,24 @@ writeJSON(rootFile, root);
 fs.writeFileSync(path.join(WC, ".version"), version);
 stampRepos(["webcomponents"], version);
 
-git(["add", "-A", "lerna.json", "package.json", ".version", "elements"]);
+git([
+  "add",
+  "-A",
+  "lerna.json",
+  "package.json",
+  ".version",
+  "elements",
+  "tools",
+]);
 git(["commit", "-m", `v${version}`]);
+// The tree was clean before the bump, so anything left now is part of the
+// bump that the add above missed. Stop before the tag: npm publishes the tag.
+const left = git(["status", "--porcelain"]);
+if (left) {
+  die(
+    `the version commit missed these files, so v${version} was not tagged or pushed:\n${left}`,
+  );
+}
 git(["tag", "-a", `v${version}`, "-m", `v${version}`]);
 console.log(`committed and tagged v${version}`);
 if (push) {
