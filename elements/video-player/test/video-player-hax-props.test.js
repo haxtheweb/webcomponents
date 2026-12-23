@@ -31,6 +31,7 @@ const COVERED = [
   "source",
   "mediaTitle",
   "thumbnailSrc",
+  "track",
   "tracks",
   "startTime",
   "endTime",

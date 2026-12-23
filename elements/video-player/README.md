@@ -245,9 +245,10 @@ The HAX configuration panel exposes:
 | `source` | Source (`haxupload`) | URL for the media. |
 | `mediaTitle` | Title | Title shown below the video. |
 | `thumbnailSrc` | Poster image (`haxupload`) | Poster image URL. |
+| `track` | Closed captions (`haxupload`) | Single caption file. Shown only when the video has `track` and no `tracks`. |
+| `tracks` | Text tracks (`array`) | Track files with `src`, `label`, `srclang`, `kind`. Shown in every other case, since the player ignores `track` once `tracks` has entries. |
 
-Advanced settings: `tracks` (array of track files with `src`, `label`,
-`srclang`, `kind`), `startTime`, `endTime`, `learningMode`, `hideYoutubeLink`,
+Advanced settings: `startTime`, `endTime`, `learningMode`, `hideYoutubeLink`,
 `linkable`, `hideTimestamps`, `hideTranscript`, and `audioDescriptionSource`.
 
 ## Demo

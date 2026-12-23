@@ -1281,7 +1281,26 @@ class VideoPlayer extends IntersectionObserverMixin(
       mediaSourceUpdated: "haxmediaSourceUpdated",
       progressiveEnhancement: "haxprogressiveEnhancement",
       editModeChanged: "haxeditModeChanged",
+      setupActiveElementForm: "haxsetupActiveElementForm",
     };
+  }
+  /**
+   * Offer the caption setting this video uses: content saved with a single
+   * `track` edits that file, everything else edits the `tracks` list. The
+   * player ignores `track` once `tracks` has entries, so offering both would
+   * let an added track hide the captions already there. A schema without
+   * `tracks` (audio-player) always keeps its `track` field.
+   */
+  haxsetupActiveElementForm(props) {
+    const configure = props?.settings?.configure;
+    if (!configure?.some((field) => field.property === "tracks")) {
+      return;
+    }
+    const unused = this.track && !this.tracks?.length ? "tracks" : "track";
+    // a new array: the one passed in is shared by every video on the page
+    props.settings.configure = configure.filter(
+      (field) => field.property !== unused,
+    );
   }
   /**
    * Hook for HAX progressive enhancement: links to the media and its text

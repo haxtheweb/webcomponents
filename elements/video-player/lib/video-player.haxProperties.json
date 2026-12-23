@@ -73,6 +73,16 @@
         "validationType": "url"
       },
       {
+        "property": "track",
+        "title": "Closed captions",
+        "description": "The URL for the captions file. To add more languages, clear this, select the video again and list every file in Text tracks.",
+        "inputMethod": "haxupload",
+        "noCamera": true,
+        "noVoiceRecord": true,
+        "noScreenRecord": true,
+        "validationType": "url"
+      },
+      {
         "property": "tracks",
         "title": "Text tracks",
         "description": "Closed captions, subtitles, descriptions, and other text tracks for the video.",
