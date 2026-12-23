@@ -1,7 +1,7 @@
 {
   "source": {
     "repo": "https://github.com/haxtheweb/haxcms-plugins",
-    "commit": "e2b2a84cd681fb3af21e6289466ecd5b89a5568b",
+    "commit": "f11945331db99c8d32bc927bfe897104961669b3",
     "path": "optional-plugins/*/plugin.yaml",
     "generator": "scripts/demo-site-plugins-fixture.mjs"
   },
@@ -20,7 +20,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "dailymotion",
@@ -35,7 +39,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "feeds",
@@ -51,7 +59,10 @@
       ],
       "staticCapable": true,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site"
+      ]
     },
     {
       "id": "flickr",
@@ -66,7 +77,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "giphy",
@@ -81,7 +96,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "glossary",
@@ -97,7 +116,10 @@
       ],
       "staticCapable": true,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site"
+      ]
     },
     {
       "id": "google-analytics",
@@ -112,7 +134,10 @@
       ],
       "staticCapable": true,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site"
+      ]
     },
     {
       "id": "log",
@@ -127,7 +152,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "nasa",
@@ -143,7 +172,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "network-bar",
@@ -159,7 +192,10 @@
       ],
       "staticCapable": true,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site"
+      ]
     },
     {
       "id": "remix-button",
@@ -176,6 +212,9 @@
       "staticCapable": true,
       "dependencies": [],
       "suggests": [],
+      "enableScopes": [
+        "site"
+      ],
       "enableOptions": [
         {
           "property": "region",
@@ -207,7 +246,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "unsplash",
@@ -222,7 +265,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "vimeo",
@@ -237,7 +284,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     },
     {
       "id": "youtube",
@@ -252,7 +303,11 @@
       ],
       "staticCapable": false,
       "dependencies": [],
-      "suggests": []
+      "suggests": [],
+      "enableScopes": [
+        "site",
+        "system"
+      ]
     }
   ],
   "settings": {

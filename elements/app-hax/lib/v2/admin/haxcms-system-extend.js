@@ -29,6 +29,13 @@
  * can't be turned off here, blocked plugins and hidden helpers are left out
  * of the list (a helper is still named where something requires it), and
  * there is no "every site" choice.
+ *
+ * Each list holds only what can be turned on where it is shown (spec/03,
+ * enableScopes and offered): the system screen leaves out plugins that are
+ * turned on site by site, a site's leaves out system-only ones and those
+ * this deployment does not offer its sites. One already on there stays
+ * listed so it can be turned off. A site-by-site plugin with everySite is
+ * on the system screen only to be turned on for every site.
  */
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
@@ -168,6 +175,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       blockedHelp: "This deployment does not allow this plugin.",
       missing: "Needs {list}, which is not installed",
       missingShort: "Missing {list}",
+      needsElsewhere: "Needs {list}, which can't be turned on here",
       dependedOn: "{list} depends on it. Turn that off first.",
       requires: "Requires",
       requiredBy: "Required by",
@@ -210,6 +218,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       everySite: "Turn it on for every site instead",
       everySiteHint:
         "It does its work site by site, so turned on for the system alone it sets nothing up on your sites. Each site can turn it off again.",
+      everySiteOnly:
+        "It does its work site by site, so this turns it on for every site. Each site can turn it off again.",
       everySiteResult: "On for {on} of {total} sites",
       saving: "Saving…",
       stepWaiting: "Waiting",
@@ -974,6 +984,23 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     return [...new Set(out)];
   }
 
+  /** what it requires (all the way down) that is off and can't be turned on here */
+  _outOfReach(id, seen = new Set()) {
+    const byId = this._byId();
+    const out = [];
+    seen.add(id);
+    this._deps(byId[id] || {}).forEach((d) => {
+      if (seen.has(d) || !byId[d] || this._isOn(d)) {
+        return;
+      }
+      if (!this._canTurnOn(byId[d])) {
+        out.push(d);
+      }
+      out.push(...this._outOfReach(d, seen));
+    });
+    return [...new Set(out)];
+  }
+
   _title(id) {
     const p = this._byId()[id];
     return p && p.title ? p.title : id;
@@ -1006,6 +1033,15 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       if (missing.length) {
         return {
           reason: this.t.missing.replace("{list}", () => missing.join(", ")),
+          tone: "stop",
+        };
+      }
+      const outOfReach = this._outOfReach(p.id);
+      if (outOfReach.length) {
+        return {
+          reason: this.t.needsElsewhere.replace("{list}", () =>
+            this._list(outOfReach),
+          ),
           tone: "stop",
         };
       }
@@ -1156,7 +1192,9 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
             target &&
             !this._isOn(s) &&
             !target.blocked &&
-            this._missing(s).length === 0
+            this._canTurnOn(target) &&
+            this._missing(s).length === 0 &&
+            this._outOfReach(s).length === 0
           ) {
             out[s] = [...(out[s] || []), id];
           }
@@ -1246,9 +1284,37 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     return this.scope === "site" && !!p && p.scope === "system";
   }
 
-  /** a site's list leaves out blocked plugins and hidden helpers (spec/03) */
+  /** whether its enableScopes include a scope (both when it says nothing) */
+  _inScope(p, scope) {
+    return (
+      !Array.isArray(p.enableScopes) ||
+      !p.enableScopes.length ||
+      p.enableScopes.includes(scope)
+    );
+  }
+
+  /** whether the backend would turn it on from this screen (spec/03) */
+  _canTurnOn(p) {
+    if (this.scope === "site") {
+      return this._inScope(p, "site") && p.offered !== false;
+    }
+    return this._inScope(p, "system") || p.everySite === true;
+  }
+
+  /**
+   * What the list shows: what can be turned on here, and what is on here
+   * already (an older record can still be turned off). A site's list also
+   * leaves out blocked plugins and hidden helpers (spec/03).
+   */
   _listed(p) {
-    return this.scope !== "site" || (!p.blocked && p.hidden !== true);
+    if (this.scope !== "site") {
+      return this._canTurnOn(p) || !!p.enabled;
+    }
+    return (
+      !p.blocked &&
+      p.hidden !== true &&
+      (this._canTurnOn(p) || (!!p.enabled && !this._onEverywhere(p)))
+    );
   }
 
   /** whether the plugin does its work site by site (spec/03, Every site) */
@@ -1260,13 +1326,23 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     return !!(p && p.everySite === true);
   }
 
+  /** on the system screen, a plugin that can only be on for every site */
+  _onlyEverySite(id) {
+    return (
+      this._offersEverySite(id) && !this._inScope(this._byId()[id], "system")
+    );
+  }
+
   /**
    * What an enable call sends: the plugin, its enable choices (left out ones
    * take their defaults on the backend) or, when the person chose it,
    * everySite, which turns it on site by site instead of for the system.
    */
   _enableBody(id) {
-    if (this._everySite[id] && this._offersEverySite(id)) {
+    if (
+      this._onlyEverySite(id) ||
+      (this._everySite[id] && this._offersEverySite(id))
+    ) {
       return { plugin: id, everySite: true };
     }
     const options = this._choices[id];
@@ -1312,14 +1388,16 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       return nothing;
     }
     return asking.map((id) => {
-      const every = !!this._everySite[id];
+      const only = this._onlyEverySite(id);
+      const every = only || !!this._everySite[id];
       const label = this.t.everySite;
       return html`<h4>
           ${this.t.choicesFor.replace("{title}", () => this._title(id))}
         </h4>
         <div class="choices">
+          ${only ? html`<p>${this.t.everySiteOnly}</p>` : nothing}
           ${
-            this._offersEverySite(id)
+            this._offersEverySite(id) && !only
               ? html`<ul class="changes">
                   <li>
                     <button

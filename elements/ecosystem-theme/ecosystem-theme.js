@@ -89,6 +89,27 @@ function adoptEcosystemPageSheet(on, embed) {
 }
 
 /**
+ * What the theme reads of the site's outline, as plain objects. The store's
+ * pages are observable and a site can have thousands, so only these fields
+ * are read, never a copy of everything in them (haxtheweb/issues#3550).
+ * @param {Object|null} manifest the store's manifest
+ * @returns {Array<Object>}
+ */
+function outlineOf(manifest) {
+  const items = manifest && manifest.items ? manifest.items : [];
+  return items
+    .filter((item) => item)
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      slug: item.slug,
+      parent: item.parent,
+      description: item.description,
+      metadata: { ecosystem: toJS(item.metadata?.ecosystem) },
+    }));
+}
+
+/**
  * `ecosystem-theme`
  * The hax.cloud theme: the HAX ecosystem as a website, and a plain sidebar
  * theme anywhere else. Its places are regions (haxtheweb/issues#3408), so
@@ -212,14 +233,14 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
     });
     this._disposers.push(
       autorun(() => {
-        const m = toJS(store.manifest);
-        const items = m && m.items ? m.items : [];
-        const meta = (m && m.metadata) || {};
-        const site = meta.site || {};
+        const m = store.manifest;
+        const items = outlineOf(m);
+        const title = (m && m.title) || "";
+        const domain = String(m?.metadata?.site?.domain || "");
         Promise.resolve().then(() => {
           this._items = items;
-          this._title = (m && m.title) || "";
-          this._domain = String(site.domain || "").replace(/^https?:\/\//, "");
+          this._title = title;
+          this._domain = domain.replace(/^https?:\/\//, "");
         });
       }),
       autorun(() => {
@@ -234,6 +255,20 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       }),
     );
     globalThis.addEventListener("hashchange", this._onHash);
+  }
+
+  /**
+   * Before the first draw, on the server and in the browser: whether the
+   * site places a web in a region (theme.variables.web in site.json). The
+   * placed web is only found once its region is drawn, and until then the
+   * page would lay out as a site without one and jump when it arrives
+   * (haxtheweb/issues#3550). What the regions hold decides from then on.
+   */
+  willUpdate(changed) {
+    if (super.willUpdate) super.willUpdate(changed);
+    if (!this.hasUpdated && !this._web) {
+      this._hasWeb = store.manifest?.metadata?.theme?.variables?.web === true;
+    }
   }
 
   /**
@@ -710,6 +745,16 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           font-size: var(--ddd-font-size-xs);
           line-height: 1.5;
         }
+        /* a page that stands on its own never shows the web, from the first
+           paint on (_syncWeb hides it too, once its code runs) */
+        site-region.noweb > .site-region-wrapper:has(ecosystem-web) {
+          display: none;
+        }
+        /* the web's place on the page until its code arrives */
+        site-region ecosystem-web:not(:defined) {
+          display: block;
+          min-height: 100vh;
+        }
         site-region ecosystem-web {
           --ddd-theme-primary: var(--ddd-theme-default-nittanyNavy);
         }
@@ -972,7 +1017,10 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
             ? html`<h1 class="visually-hidden">${this._active.title}</h1>`
             : ""
         }
-        <site-region name="contentTop"></site-region>
+        <site-region
+          name="contentTop"
+          class="${this._standalone() ? "noweb" : ""}"
+        ></site-region>
         <div class="layout">
           ${
             embed
@@ -1073,8 +1121,8 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
       return this._crumbList(this._outlineTrail());
     }
     if (!last || String(last.path || "").replace(/^\//, "") !== slug) {
-      // the web has not said where it is yet
-      return "";
+      // the web has not said where it is yet: where the outline has the page
+      return this._crumbList(this._outlineTrail());
     }
     return this._crumbList(t);
   }
