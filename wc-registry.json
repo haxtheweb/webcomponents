@@ -47,6 +47,7 @@
   "app-hax-scroll-button": "@haxtheweb/app-hax/lib/v2/app-hax-scroll-button.js",
   "app-hax-search-results": "@haxtheweb/app-hax/lib/v2/app-hax-search-results.js",
   "app-hax-simple-hat-progress": "@haxtheweb/app-hax/lib/v2/app-hax-simple-hat-progress.js",
+  "app-hax-site-address-modal": "@haxtheweb/app-hax/lib/v2/app-hax-site-address-modal.js",
   "app-hax-site-bar": "@haxtheweb/app-hax/lib/v2/app-hax-site-bar.js",
   "app-hax-site-creation-modal": "@haxtheweb/app-hax/lib/v2/app-hax-site-creation-modal.js",
   "app-hax-site-details": "@haxtheweb/app-hax/lib/v2/app-hax-site-details.js",

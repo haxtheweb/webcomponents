@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "elementsScanned": 266,
+    "elementsScanned": 273,
     "elementsWithTranslations": 193,
-    "translationFilesFound": 56115,
+    "translationFilesFound": 56116,
     "languagesSupported": [
       "af",
       "am",
@@ -318,7 +318,8 @@
       "yo",
       "zh",
       "zu"
-    ]
+    ],
+    ["en"]
   ],
   "manifest": {
     "a.haxProperties": 0,
@@ -353,6 +354,7 @@
     "app-hax-scroll-button": 1,
     "app-hax-search-results": 1,
     "app-hax-simple-hat-progress": 1,
+    "app-hax-site-address-modal": 2,
     "app-hax-site-bar": 1,
     "app-hax-site-creation-modal": 1,
     "app-hax-site-details": 1,

@@ -524,6 +524,16 @@
       "tags": []
     },
     {
+      "tag": "app-hax-site-address-modal",
+      "title": "",
+      "description": "Changes the address (folder name) a site is served from, after saying what that breaks (haxtheweb/issues#3548) The server owns the rules: every name typed is sent to checkSiteRename, which answers the machine name it becomes and why it can't be used. Nothing is changed until a usable name is give...",
+      "package": "@haxtheweb/app-hax",
+      "import": "@haxtheweb/app-hax/lib/v2/app-hax-site-address-modal.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "app-hax-site-bar",
       "title": "",
       "description": "",
