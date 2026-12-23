@@ -1533,6 +1533,11 @@ export class AppHaxBackendAPI extends LitElement {
       ) {
         buildData.build.choices = choices;
       }
+      // the Kit's plugins the person kept checked; an empty list turns none on
+      const plugins = toJS(store.skeletonPlugins);
+      if (Array.isArray(plugins)) {
+        buildData.build.plugins = plugins;
+      }
       return buildData;
     }
     return buildData;

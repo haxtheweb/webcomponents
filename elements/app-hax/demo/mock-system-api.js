@@ -30,6 +30,8 @@
  *   ?demo-notify=toast add a finished job notification that toasts
  *   ?demo-waypoints=off  offer no Waypoints ("Where it goes" stays hidden);
  *                      =fail makes GitHub Pages fail once to show Try again
+ *   ?demo-kit-plugins=fail  creating from the Club Website Kit leaves its first
+ *                      plugin off, to show the success step's note
  *   ?demo-jwt-ttl=sec  access token lifetime (default 900; jwt-login refreshes
  *                      proactively 60s before exp, so try 75)
  *   ?demo-fail=a,b     force failures: "refresh" (refresh 401s), "logout"
@@ -356,6 +358,19 @@
       }
     }
     siteItems(state).push(JSON.parse(JSON.stringify(created.data)));
+    // the Kit plugins kept checked (haxtheweb/issues#3521); the club Kit
+    // asks for some. ?demo-kit-plugins=fail refuses the first one
+    const wanted = (req.body && req.body.build && req.body.build.plugins) || [];
+    if (wanted.length) {
+      const refuseFirst =
+        new URLSearchParams(globalThis.location.search).get(
+          "demo-kit-plugins",
+        ) === "fail";
+      created.data.plugins = {
+        enabled: refuseFirst ? wanted.slice(1) : wanted,
+        skipped: refuseFirst ? [{ id: wanted[0], reason: "refused" }] : [],
+      };
+    }
     return [200, created];
   });
   route("GET", "/sites/{siteName}", "siteInfoGet", USER, async (req) => {
