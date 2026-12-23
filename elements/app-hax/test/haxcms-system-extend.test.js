@@ -606,6 +606,27 @@ describe("haxcms-system-extend: on a site, only what works there", () => {
     // a backend from before the field
     expect(el._configurable(on)).to.be.true;
   });
+
+  it("says who sets an API key the site can't save", async () => {
+    const el = await fixture(
+      html`<haxcms-system-extend scope="site"></haxcms-system-extend>`,
+    );
+    const key = { key: "settings.apiKey", message: "Set Flickr API key" };
+    expect(el._needText({ settingsEditable: false }, key)).to.equal(
+      "Set Flickr API key. Only a system administrator can do this.",
+    );
+    // where the setting is saved here, or the need isn't a setting
+    expect(el._needText({ settingsEditable: true }, key)).to.equal(
+      "Set Flickr API key",
+    );
+    expect(el._needText({}, key)).to.equal("Set Flickr API key");
+    expect(
+      el._needText(
+        { settingsEditable: false },
+        { key: "backend.process", message: "Needs a process" },
+      ),
+    ).to.equal("Needs a process");
+  });
 });
 
 describe("haxcms-system-extend: suppliers", () => {

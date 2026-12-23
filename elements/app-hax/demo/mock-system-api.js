@@ -872,9 +872,7 @@
       description: "Interactive cards from a public API.",
       version: "0.1.0",
       enabled: true,
-      unmet: [
-        { key: "settings.apiKey", message: "Add an API key in its settings" },
-      ],
+      unmet: [{ key: "settings.apiKey", message: "Set API key" }],
     },
     {
       id: "stripe-buy-button",

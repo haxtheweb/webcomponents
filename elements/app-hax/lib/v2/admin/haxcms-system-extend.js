@@ -223,6 +223,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       everySite: "Turn it on for every site instead",
       everySiteHint:
         "It does its work site by site, so turned on for the system alone it sets nothing up on your sites. Each site can turn it off again.",
+      systemMustSet: "{need}. Only a system administrator can do this.",
       regionNotDrawn:
         "This site's theme has no “{region}” region, so this won't show on the site. It will if you change to a theme that has one.",
       regionPickOther:
@@ -793,6 +794,18 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
    */
   _hasSettings(p) {
     return !!p.settingsForm && p.settingsEditable !== false;
+  }
+
+  /**
+   * What an unmet requirement asks for. A setting this scope can't save (an
+   * API key, on a site) says who can.
+   */
+  _needText(p, u) {
+    const need = u.message || u.key;
+    return String(u.key || "").startsWith("settings.") &&
+      p.settingsEditable === false
+      ? this.t.systemMustSet.replace("{need}", () => need)
+      : need;
   }
 
   /**
@@ -1753,7 +1766,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
               icon="${HaxUiAdminIcons.warning}"
               aria-hidden="true"
             ></simple-icon-lite
-            >${u.message || u.key}</span
+            >${this._needText(p, u)}</span
           >`,
         );
       });
