@@ -11,9 +11,8 @@
  *   elements/haxcms-elements/demo/dist/dev/site-api/plugins.json
  *
  * Only plugins a site would list are written: the shipped optional plugins,
- * leaving out hidden helpers and the platform importers (`implements:
- * import.platform`), which are system-level (whether a manifest should say
- * where a plugin may be turned on is open in haxtheweb/issues#3506).
+ * leaving out hidden helpers and those the manifest turns on for the whole
+ * system only (`enableScopes: [system]`, the importers).
  * The on/off states the demo starts in are not in this file; they live in
  * elements/haxcms-elements/lib/core/utils/haxcms-demo-site-plugins.js.
  *
@@ -57,9 +56,9 @@ try {
   commit = "";
 }
 
-const implementsName = (i) => (typeof i === "string" ? i : i && i.name);
-const isPlatformImporter = (m) =>
-  (m.implements || []).map(implementsName).includes("import.platform");
+// no enableScopes means both
+const forSites = (m) =>
+  !Array.isArray(m.enableScopes) || m.enableScopes.includes("site");
 
 const dir = path.join(pluginsDir, "optional-plugins");
 const plugins = [];
@@ -70,7 +69,7 @@ for (const id of fs.readdirSync(dir).sort()) {
     continue;
   }
   const m = parse(fs.readFileSync(file, "utf8")) || {};
-  if (m.hidden === true || isPlatformImporter(m)) {
+  if (m.hidden === true || !forSites(m)) {
     continue;
   }
   const entry = {
@@ -84,6 +83,9 @@ for (const id of fs.readdirSync(dir).sort()) {
     staticCapable: m.staticCapable === true,
     dependencies: Array.isArray(m.dependencies) ? m.dependencies : [],
     suggests: Array.isArray(m.suggests) ? m.suggests : [],
+    enableScopes: Array.isArray(m.enableScopes)
+      ? m.enableScopes
+      : ["site", "system"],
   };
   if (Array.isArray(m.enableOptions) && m.enableOptions.length) {
     entry.enableOptions = m.enableOptions;
