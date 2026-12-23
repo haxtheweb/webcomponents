@@ -49,6 +49,11 @@ import {
   WAYPOINT_POLL_MS,
   WAYPOINT_JOB_FINISHED,
 } from "./app-hax-waypoints.js";
+import {
+  kitPluginIds,
+  kitPluginRows,
+  kitPluginsToSend,
+} from "./app-hax-kit-plugins.js";
 
 export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
   static get tag() {
@@ -113,6 +118,17 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       stepOf: "Step {step} of {total}",
       kitQuestions: "This Kit asks",
       kitChoiceRequired: 'Answer "{label}" to create this site',
+      kitPlugins: "Plugins this Kit turns on",
+      kitPluginsHelp:
+        "Uncheck any you don't want. You can change these later in Site Settings, Plugins.",
+      pluginEverywhere: "Already on for every site.",
+      pluginNeededBy: "Needed by {list}.",
+      pluginMissing: "Not installed here, so it can't be turned on.",
+      pluginUnavailable: "This HAXcms doesn't offer it to sites.",
+      pluginRequires: "Needs {list}, which can't be turned on here.",
+      pluginsNotOn: "Your site is ready, but these plugins aren't on:",
+      pluginRefused: "HAXcms could not turn it on.",
+      openSitePlugins: "Open this site's plugins",
       whereItGoes: "Where it goes",
       setUpForYou: "Set up for you",
       alsoPublishTo: "Also publish to",
@@ -185,6 +201,14 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     };
     // Used to decide if we should write `name=` into the URL
     this.__defaultSiteName = "";
+    // the plugins this Kit asks for (haxtheweb/issues#3521): the installed
+    // plugins once known (undefined until then, null when the list could not
+    // be read), the ones the person unchecked, and what createSite answered
+    this._pluginRegistry = undefined;
+    this._pluginsOff = [];
+    this._pluginsSkipped = [];
+    // bumped on open and close, so a late answer is dropped
+    this._pluginRun = 0;
     // where it goes: the Waypoints the backend allows for this Kit, the
     // optional ones the person ticked, and one job per Waypoint after create
     this.waypoints = [];
@@ -239,6 +263,9 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       blockNames: { type: Object },
       kind: { type: String },
       demoLink: { type: String },
+      _pluginRegistry: { type: Array, state: true },
+      _pluginsOff: { type: Array, state: true },
+      _pluginsSkipped: { type: Array, state: true },
       waypoints: { type: Array, attribute: false },
       waypointPicks: { type: Array, attribute: false },
       waypointJobs: { type: Object, attribute: false },
@@ -1031,6 +1058,60 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           }
         }
 
+        /* the plugins a Kit turns on: one to a line, with what each does or
+           why it can't be changed under its name */
+        .kit-plugins .wp-items {
+          flex-direction: column;
+        }
+        .kit-plugins .wp-pick {
+          padding-block: var(--hax-ui-gap);
+        }
+        .kit-plugins .kit-fixed {
+          border-color: transparent;
+          background-color: var(--hax-ui-sunken);
+        }
+        .kit-plugins .kit-fixed simple-fields-field {
+          background-color: transparent;
+          --simple-fields-background-color: transparent;
+          --simple-fields-color: var(--hax-ui-text-muted);
+          --simple-fields-disabled-color: var(--hax-ui-text-muted);
+          --simple-fields-disabled-opacity: 1;
+        }
+        .kit-plugin-about {
+          flex-basis: 100%;
+          padding-inline-start: var(--hax-ui-gap);
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
+        }
+        .kit-plugin-about strong {
+          font-weight: var(--ddd-font-weight-medium, 500);
+          color: var(--hax-ui-text);
+        }
+        /* the ones that weren't turned on, once the site is made */
+        .kit-plugin-results {
+          align-self: stretch;
+          margin-top: var(--hax-ui-gap-lg);
+          font-size: var(--hax-ui-admin-font-size);
+          color: var(--hax-ui-text);
+          text-align: start;
+        }
+        .kit-plugin-results p {
+          margin: 0;
+        }
+        .kit-plugin-results dl.wp-results {
+          margin: var(--hax-ui-gap) 0;
+        }
+        .kit-plugin-results a {
+          display: inline-block;
+          padding: 3px 0;
+          color: var(--hax-ui-text);
+          text-decoration: underline;
+        }
+        .kit-plugin-results a:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
+        }
+
         /* the success step's addresses: edit here, then one line per
            Waypoint following its job */
         dl.wp-results {
@@ -1335,6 +1416,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this._traveler = null;
     // kept so tests can wait for the answer instead of sleeping
     this._waypointsLoaded = this._loadWaypoints();
+    this._pluginsLoaded = this._loadKitPlugins();
 
     // Prevent body scrolling while modal is open
     document.body.style.overflow = "hidden";
@@ -1428,6 +1510,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.skeletonData = null;
     this.skeletonMachineName = null;
     this._resetWaypoints();
+    this._resetKitPlugins();
     this._clearUseCaseUrlParams();
 
     const returnFocus = this._takeReturnFocus();
@@ -1469,6 +1552,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
     this.themeElement = "";
     this.skeletonData = null;
     this._resetWaypoints();
+    this._resetKitPlugins();
     this._clearUseCaseUrlParams();
 
     const returnFocus = this._takeReturnFocus();
@@ -1781,6 +1865,202 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         })}
       </fieldset>
     `;
+  }
+
+  /**
+   * The plugins this Kit asks for. Only a Kit the backend resolves by name
+   * can turn plugins on, so nothing else offers them.
+   */
+  _kitPluginIds() {
+    const build = this.skeletonData && this.skeletonData.build;
+    if (
+      !build ||
+      (build.structure || "from-skeleton") !== "from-skeleton" ||
+      !(this.skeletonMachineName || this._extractSkeletonMachineName())
+    ) {
+      return [];
+    }
+    return kitPluginIds(this.skeletonData);
+  }
+
+  /** forget the Kit's plugins and drop a lookup still answering */
+  _resetKitPlugins() {
+    this._pluginRun++;
+    this._pluginRegistry = undefined;
+    this._pluginsOff = [];
+    this._pluginsSkipped = [];
+  }
+
+  /**
+   * Read which plugins are installed, so the Kit's can be named and the ones
+   * that can't be turned on say why. A backend with no plugins offers
+   * nothing; one that fails to answer still shows what the Kit asks for.
+   */
+  async _loadKitPlugins() {
+    this._resetKitPlugins();
+    const run = this._pluginRun;
+    const api = store && store.AppHaxAPI ? store.AppHaxAPI : null;
+    if (
+      this._kitPluginIds().length === 0 ||
+      !api ||
+      typeof api.supportsCall !== "function" ||
+      typeof api.makeCall !== "function" ||
+      !api.supportsCall("listSystemPlugins")
+    ) {
+      return;
+    }
+    let response = null;
+    try {
+      response = await api.makeCall("listSystemPlugins");
+    } catch {
+      response = null;
+    }
+    // the dialog closed, opened again or moved past naming meanwhile
+    if (run !== this._pluginRun || !this.open || this.currentStep !== 1) {
+      return;
+    }
+    this._pluginRegistry =
+      !refused(response) && Array.isArray(response.data) ? response.data : null;
+  }
+
+  /** the Kit's plugins to show, or none until the backend has answered */
+  _kitPluginRows() {
+    return this._pluginRegistry === undefined
+      ? []
+      : kitPluginRows(
+          this._kitPluginIds(),
+          this._pluginRegistry,
+          this._pluginsOff,
+        );
+  }
+
+  _toggleKitPlugin(id, on) {
+    // the field also reports the value it was drawn with; one that can't be
+    // changed only ever reports that
+    const row = this._kitPluginRows().find((r) => r.id === id);
+    if (!row || row.fixed || row.on === on) {
+      return;
+    }
+    const rest = this._pluginsOff.filter((v) => v !== id);
+    this._pluginsOff = on ? rest : [...rest, id];
+  }
+
+  /** why a plugin's checkbox can't be changed, or "" */
+  _kitPluginNote(row) {
+    const notes = {
+      everywhere: this.t.pluginEverywhere,
+      needed: this.t.pluginNeededBy,
+      missing: this.t.pluginMissing,
+      unavailable: this.t.pluginUnavailable,
+      requires: this.t.pluginRequires,
+    };
+    return (notes[row.state] || "").replace("{list}", () =>
+      row.list.join(", "),
+    );
+  }
+
+  renderKitPlugins() {
+    const rows = this._kitPluginRows().filter((r) => !r.hidden);
+    if (!rows.length) {
+      return "";
+    }
+    return html`
+      <fieldset class="wp-goes kit-plugins" aria-describedby="kit-plugins-help">
+        <legend class="form-label" id="kit-plugins-label">
+          ${this.t.kitPlugins}
+        </legend>
+        <div class="wp-items" role="list" aria-labelledby="kit-plugins-label">
+          ${rows.map((row) => {
+            const note = this._kitPluginNote(row);
+            return html`<div
+              class="wp-chip wp-pick ${row.on && !row.fixed ? "on" : ""} ${row.fixed ? "kit-fixed" : ""}"
+              role="listitem"
+              data-plugin="${row.id}"
+            >
+              <simple-fields-field
+                type="checkbox"
+                label="${row.title}"
+                ?disabled=${row.fixed}
+                .value=${row.on}
+                @value-changed=${(e) => {
+                  e.stopPropagation();
+                  this._toggleKitPlugin(row.id, e.detail.value === true);
+                }}
+              ></simple-fields-field>
+              ${
+                note || row.description
+                  ? html`<span class="kit-plugin-about"
+                      >${note ? html`<strong>${note}</strong> ` : ""}${
+                        row.description
+                      }</span
+                    >`
+                  : ""
+              }
+            </div>`;
+          })}
+        </div>
+        <p class="wp-hint" id="kit-plugins-help">${this.t.kitPluginsHelp}</p>
+      </fieldset>
+    `;
+  }
+
+  /**
+   * The success step's note on plugins createSite could not turn on. The
+   * site is made either way.
+   */
+  renderKitPluginResults() {
+    if (!this._pluginsSkipped.length) {
+      return "";
+    }
+    return html`<div class="kit-plugin-results" role="status">
+      <p>${this.t.pluginsNotOn}</p>
+      <dl class="wp-results">
+        ${this._pluginsSkipped.map(
+          (s) =>
+            html`<dt>${s.title}</dt>
+              <dd>${s.note}</dd>`,
+        )}
+      </dl>
+      <a
+        href="${sanitizeURLValue(this._sitePluginsAddress(), "")}"
+        target="_blank"
+        rel="noopener"
+        >${this.t.openSitePlugins}</a
+      >
+    </div>`;
+  }
+
+  /** the new site's own Plugins screen (Site Settings, Plugins) */
+  _sitePluginsAddress() {
+    try {
+      const url = new URL(this.siteUrl, globalThis.location.href);
+      url.searchParams.set("admin", "admin-plugins");
+      return url.href;
+    } catch {
+      return "";
+    }
+  }
+
+  /** read createSite's data.plugins.skipped into what the person is told */
+  _readKitPluginResult(createResponse) {
+    const skipped = createResponse?.plugins?.skipped;
+    const title = (id) =>
+      (this._pluginRegistry || []).find((p) => p && p.id === id)?.title || id;
+    this._pluginsSkipped = (Array.isArray(skipped) ? skipped : [])
+      .filter((s) => s && typeof s.id === "string")
+      .map((s) => {
+        let note = this.t.pluginRefused;
+        if (s.reason === "not-installed") {
+          note = this.t.pluginMissing;
+        } else if (s.reason === "blocked") {
+          note = this.t.pluginUnavailable;
+        } else if (Array.isArray(s.dependencies) && s.dependencies.length) {
+          note = this.t.pluginRequires.replace("{list}", () =>
+            s.dependencies.map(title).join(", "),
+          );
+        }
+        return { title: title(s.id), note };
+      });
   }
 
   /**
@@ -2404,6 +2684,11 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       store.skeletonMachineName =
         this.skeletonMachineName || this._extractSkeletonMachineName();
       store.skeletonChoices = this._choicePayload();
+      // left out until the person could see them: the Kit's own list then
+      store.skeletonPlugins =
+        this._pluginRegistry !== undefined && this._kitPluginIds().length
+          ? kitPluginsToSend(this._kitPluginRows())
+          : null;
       // a theme answer is the site's theme
       this._kitChoices().forEach((c) => {
         const a = store.skeletonChoices[c.id];
@@ -2419,6 +2704,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       store.importBuild = null;
       store.skeletonMachineName = null;
       store.skeletonChoices = null;
+      store.skeletonPlugins = null;
     }
     store.site.theme = this.themeElement || "polaris-flex-theme"; // Use selected theme
 
@@ -2557,6 +2843,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       this._suitUp();
       // the site exists: set up where it goes, one job per Waypoint
       this._startWaypointJobs(createResponse);
+      this._readKitPluginResult(createResponse);
 
       // Update hat progress to show 100% completion
       const hatProgress = this.shadowRoot.querySelector(
@@ -3069,7 +3356,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
           ${this.errorMessage || ""}
         </div>
       </div>
-      ${this.renderWaypoints()}
+      ${this.renderWaypoints()} ${this.renderKitPlugins()}
     `;
   }
 
@@ -3129,7 +3416,7 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
         <p class="success-subtitle">
           ${this.t.newSiteReady.replace("{siteName}", () => this.siteName)}
         </p>
-        ${this.renderWaypointResults()}
+        ${this.renderKitPluginResults()} ${this.renderWaypointResults()}
       </div>
     `;
   }

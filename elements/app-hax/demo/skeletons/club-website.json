@@ -15,6 +15,14 @@
   "site": {
     "name": "club-website",
     "description": "Roaring Readers, a book club for readers of every pace.",
+    "plugins": [
+      "comments",
+      "comments-store",
+      "site-announcement",
+      "page-feedback",
+      "lti",
+      "events"
+    ],
     "theme": "polaris-flex-theme",
     "settings": {
       "lang": "en-US",
