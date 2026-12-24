@@ -52,7 +52,7 @@ function parentOf(node) {
 }
 
 // composed: is ancestor the node itself or one of its ancestors?
-function holds(ancestor, node) {
+export function holds(ancestor, node) {
   for (let n = node; n; n = parentOf(n)) {
     if (n === ancestor) return true;
   }

@@ -459,21 +459,12 @@ export class SortingQuestion extends QuestionElement {
             >`,
         )}
       </fieldset>
-      ${
-        cards
-          ? html`<div
-              class="sr-only"
-              id="move-status"
-              role="status"
-              aria-live="polite"
-            >
-              ${this._moveStatus}
-            </div>`
-          : nothing
-      }
+      <div class="sr-only" id="move-status" role="status" aria-live="polite">
+        ${this._moveStatus}
+      </div>
     `;
   }
-  // card layout: say where a moved card ended up
+  // say where a moved option ended up
   _optionMoved(e) {
     const d = e.detail || {};
     this._moveStatus = this.t.movedToPosition

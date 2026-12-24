@@ -1947,7 +1947,7 @@ class A11yMediaPlayer extends SchemaBehaviors(
                   ?hidden="${this.responsiveSize === "xs"}"
                 ></simple-range-input>
               </div>
-              <span aria-live="polite" class="play-status control-bar">
+              <span class="play-status control-bar">
                 <span id="statbar">${this.status}</span>
               </span>
             </div>
@@ -2009,7 +2009,7 @@ class A11yMediaPlayer extends SchemaBehaviors(
                 ></simple-icon-lite>
               </button>
             </div>
-            <div id="transcript" aria-live="polite">
+            <div id="transcript">
               <a
                 id="transcript-desc"
                 class="sr-only"
