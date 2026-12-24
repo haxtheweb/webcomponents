@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Doel",
-        "description": "Nummer van het UN SDG."
+        "description": "Welk van de 17 Duurzame Ontwikkelingsdoelen van de VN wordt getoond."
       },
       {
         "property": "colorOnly",

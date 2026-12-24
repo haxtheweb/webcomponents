@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "この項目を並べ替え",
+  "reorderThisItem": "この項目を上または下に移動",
   "up": "上へ",
   "down": "下へ",
   "showItemFields": "この項目のすべてのフィールドを表示",
   "hideItemFields": "この項目のフィールドを隠す",
-  "copyThisItem": "この項目をコピー",
-  "remove": "削除"
+  "copyThisItem": "この項目を複製",
+  "remove": "この項目を削除"
 }

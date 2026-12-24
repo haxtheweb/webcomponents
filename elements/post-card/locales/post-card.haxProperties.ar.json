@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "إلى",
-        "description": "إلى من ستُرسل؟"
+        "description": "الشخص الموجّهة إليه البطاقة."
       },
       {
         "property": "from",
         "title": "من",
-        "description": "من أنت؟"
+        "description": "اسمك بصفتك مرسل البطاقة."
       },
       {
         "property": "message",
         "title": "الرسالة",
-        "description": "ماذا تريد أن تقول؟"
+        "description": "الرسالة المكتوبة على ظهر البطاقة."
       },
       {
         "property": "postMarkLocations",
         "title": "مختومة من",
-        "description": "من أين أُرسلت هذه البطاقة؟"
+        "description": "الأماكن على ختم البريد، مثل باريس - روما."
       },
       {
         "property": "photoSrc",
         "title": "مصدر الصورة الرئيسية",
-        "description": "أين توجد صورتك؟"
+        "description": "الصورة على وجه البطاقة."
       },
       {
         "property": "stampSrc",
         "title": "مصدر صورة الطابع",
-        "description": "أين توجد صورتك؟"
+        "description": "الصورة على الطابع."
       }
     ]
   }

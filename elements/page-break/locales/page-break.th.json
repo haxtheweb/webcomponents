@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "หน้านี้ถูกล็อก ปลดล็อกก่อนเพื่อแก้ไข",
   "pageLockedUnlockToChangePublishStatus": "หน้านี้ถูกล็อก ปลดล็อกก่อนเพื่อเปลี่ยนสถานะการเผยแพร่",
   "pageLockedUnlockToDelete": "หน้านี้ถูกล็อก ปลดล็อกก่อนเพื่อลบ",
-  "pageSettings": "การตั้งค่าหน้า",
+  "pageSettings": "รายละเอียดหน้า",
   "published": "เผยแพร่แล้ว",
   "draft": "ฉบับร่าง",
   "locked": "ล็อกอยู่",

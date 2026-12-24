@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tekstkop.",
+        "description": "Tekst over de afbeelding, in een balk die lezers kunnen verbergen.",
         "title": "Bijschrift"
       }
     ]

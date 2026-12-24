@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "Denne side er låst. Lås den op først for at redigere.",
   "pageLockedUnlockToChangePublishStatus": "Denne side er låst. Lås den op først for at ændre publiceringsstatus.",
   "pageLockedUnlockToDelete": "Denne side er låst. Lås den op først for at slette.",
-  "pageSettings": "Sideindstillinger",
+  "pageSettings": "Sidens detaljer",
   "published": "Udgivet",
   "draft": "Kladde",
   "locked": "Låst",

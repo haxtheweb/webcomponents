@@ -1,7 +1,7 @@
 {
   "providerApiKey": "คีย์ API ของ {provider}",
   "status": "สถานะ",
-  "skeletons": "โครงร่างไซต์",
+  "skeletons": "ชุดเริ่มต้น",
   "themes": "ธีม",
   "blocks": "บล็อก",
   "integrations": "การเชื่อมต่อ",

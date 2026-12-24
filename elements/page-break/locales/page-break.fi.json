@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "Tämä sivu on lukittu. Avaa lukitus ensin muokataksesi.",
   "pageLockedUnlockToChangePublishStatus": "Tämä sivu on lukittu. Avaa lukitus ensin muuttaaksesi julkaisutilaa.",
   "pageLockedUnlockToDelete": "Tämä sivu on lukittu. Avaa lukitus ensin poistaaksesi.",
-  "pageSettings": "Sivun asetukset",
+  "pageSettings": "Sivun tiedot",
   "published": "Julkaistu",
   "draft": "Luonnos",
   "locked": "Lukittu",

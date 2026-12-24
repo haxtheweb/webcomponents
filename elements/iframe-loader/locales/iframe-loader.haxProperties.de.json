@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ressourcen-URL",
-        "description": "Ressourcen-URL."
+        "description": "Adresse der einzubettenden Webseite."
       },
       {
         "property": "height",
         "title": "Höhe",
-        "description": "Höhe des iframes."
+        "description": "Höhe der eingebetteten Seite."
       },
       {
         "property": "width",
         "title": "Breite",
-        "description": "Breite des iframes."
+        "description": "Breite der eingebetteten Seite."
       }
     ],
     "advanced": [

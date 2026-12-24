@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Criando site...",
   "siteCreatedExclaim": "Site criado!",
   "closeModal": "Fechar modal",
-  "siteNameRequired": "O nome do site é obrigatório",
+  "siteNameRequired": "Digite um nome para o site.",
   "siteNameMinLength": "O nome do site deve ter pelo menos 3 caracteres",
   "siteNameMaxLength": "O nome do site deve ter menos de 50 caracteres",
   "siteNameInvalidCharacters": "O nome do site só pode conter letras, números, espaços, hifens e sublinhados",

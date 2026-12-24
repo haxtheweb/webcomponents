@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "Ez az oldal zárolva van. A szerkesztéshez előbb oldd fel.",
   "pageLockedUnlockToChangePublishStatus": "Ez az oldal zárolva van. A közzétételi állapot módosításához előbb oldd fel.",
   "pageLockedUnlockToDelete": "Ez az oldal zárolva van. A törléshez előbb oldd fel.",
-  "pageSettings": "Oldalbeállítások",
+  "pageSettings": "Oldal részletei",
   "published": "Közzétéve",
   "draft": "Piszkozat",
   "locked": "Zárolva",

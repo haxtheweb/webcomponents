@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL ресурса",
-        "description": "URL ресурса."
+        "description": "Ссылка на канал Discord (discord.com/channels/…), который будет показан как живой виджет."
       }
     ],
     "advanced": [

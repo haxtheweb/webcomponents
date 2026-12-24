@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "리소스 URL",
-        "description": "리소스 URL입니다."
+        "description": "실시간 위젯으로 표시할 Discord 채널 링크(discord.com/channels/…)."
       }
     ],
     "advanced": [

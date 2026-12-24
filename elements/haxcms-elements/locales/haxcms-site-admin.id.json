@@ -67,7 +67,7 @@
   "reportsOverviewDescription": "Kesehatan situs dan apa yang perlu diperbaiki selanjutnya, diperiksa di browser Anda.",
   "reportsAccessibility": "Aksesibilitas",
   "reportsAccessibilityDescription": "Teks alternatif gambar, judul, keterangan, dan kontras.",
-  "reportsContent": "Konten",
+  "reportsContent": "Kesehatan konten",
   "reportsContentDescription": "Panjang, struktur, dan keterbacaan setiap halaman.",
   "reportsLinks": "Tautan",
   "reportsLinksDescription": "Tautan antarhalaman, teks tautan, dan sematan.",

@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "このページはロックされています。編集するには先にロックを解除してください。",
   "pageLockedUnlockToChangePublishStatus": "このページはロックされています。公開状態を変更するには先にロックを解除してください。",
   "pageLockedUnlockToDelete": "このページはロックされています。削除するには先にロックを解除してください。",
-  "pageSettings": "ページ設定",
+  "pageSettings": "ページの詳細",
   "published": "公開済み",
   "draft": "下書き",
   "locked": "ロック中",

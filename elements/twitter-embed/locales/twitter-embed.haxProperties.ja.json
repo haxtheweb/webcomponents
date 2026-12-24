@@ -1,6 +1,6 @@
 {
   "gizmo": {
-    "title": "Twitter (X) 埋め込み",
+    "title": "X (Twitter)",
     "description": "Xのツイートを文脈の中に埋め込みます。"
   },
   "settings": {

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Bron-URL",
-        "description": "Bron-URL."
+        "description": "Link naar het Discord-kanaal (discord.com/channels/…) om als livewidget te tonen."
       }
     ],
     "advanced": [

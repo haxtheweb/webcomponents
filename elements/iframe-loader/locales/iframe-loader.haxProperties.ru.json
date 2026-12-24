@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ресурса",
-        "description": "URL ресурса."
+        "description": "Адрес веб-страницы для встраивания."
       },
       {
         "property": "height",
         "title": "Высота",
-        "description": "Высота iframe."
+        "description": "Высота встроенной страницы."
       },
       {
         "property": "width",
         "title": "Ширина",
-        "description": "Ширина iframe."
+        "description": "Ширина встроенной страницы."
       }
     ],
     "advanced": [

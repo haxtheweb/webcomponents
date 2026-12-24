@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "이 페이지는 잠겨 있습니다. 편집하려면 먼저 잠금을 해제하세요.",
   "pageLockedUnlockToChangePublishStatus": "이 페이지는 잠겨 있습니다. 게시 상태를 변경하려면 먼저 잠금을 해제하세요.",
   "pageLockedUnlockToDelete": "이 페이지는 잠겨 있습니다. 삭제하려면 먼저 잠금을 해제하세요.",
-  "pageSettings": "페이지 설정",
+  "pageSettings": "페이지 세부 정보",
   "published": "게시됨",
   "draft": "초안",
   "locked": "잠김",

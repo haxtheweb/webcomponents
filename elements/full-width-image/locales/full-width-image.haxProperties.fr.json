@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Titre textuel.",
+        "description": "Texte affiché sur l'image, dans un bandeau que les lecteurs peuvent masquer.",
         "title": "Légende"
       }
     ]

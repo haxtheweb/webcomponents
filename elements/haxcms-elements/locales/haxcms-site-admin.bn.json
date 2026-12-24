@@ -67,7 +67,7 @@
   "reportsOverviewDescription": "সাইটের স্বাস্থ্য এবং এরপর কী ঠিক করতে হবে, আপনার ব্রাউজারে যাচাই করা।",
   "reportsAccessibility": "অ্যাক্সেসিবিলিটি",
   "reportsAccessibilityDescription": "ছবির alt টেক্সট, শিরোনাম, ক্যাপশন ও কনট্রাস্ট।",
-  "reportsContent": "কনটেন্ট",
+  "reportsContent": "কনটেন্টের স্বাস্থ্য",
   "reportsContentDescription": "প্রতিটি পৃষ্ঠার দৈর্ঘ্য, কাঠামো ও পাঠযোগ্যতা।",
   "reportsLinks": "লিংক",
   "reportsLinksDescription": "পৃষ্ঠাগুলোর মধ্যে লিংক, লিংক টেক্সট ও এমবেড।",

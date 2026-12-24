@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "جارٍ إنشاء الموقع...",
   "siteCreatedExclaim": "تم إنشاء الموقع!",
   "closeModal": "إغلاق النافذة",
-  "siteNameRequired": "اسم الموقع مطلوب",
+  "siteNameRequired": "أدخل اسمًا للموقع.",
   "siteNameMinLength": "يجب أن يتكون اسم الموقع من 3 أحرف على الأقل",
   "siteNameMaxLength": "يجب أن يكون اسم الموقع أقل من 50 حرفًا",
   "siteNameInvalidCharacters": "يمكن أن يحتوي اسم الموقع على أحرف وأرقام ومسافات وشرطات وشرطات سفلية فقط",

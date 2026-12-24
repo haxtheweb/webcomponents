@@ -67,7 +67,7 @@
   "reportsOverviewDescription": "Стан сайту та що виправити далі, перевірено у вашому браузері.",
   "reportsAccessibility": "Доступність",
   "reportsAccessibilityDescription": "Альтернативний текст зображень, заголовки, субтитри та контраст.",
-  "reportsContent": "Контент",
+  "reportsContent": "Стан вмісту",
   "reportsContentDescription": "Довжина, структура та читабельність кожної сторінки.",
   "reportsLinks": "Посилання",
   "reportsLinksDescription": "Посилання між сторінками, текст посилань і вбудовування.",

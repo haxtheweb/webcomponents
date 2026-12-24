@@ -67,7 +67,7 @@
   "reportsOverviewDescription": "A webhely állapota és a következő javítandó dolgok, a böngészőben ellenőrizve.",
   "reportsAccessibility": "Akadálymentesség",
   "reportsAccessibilityDescription": "Képek alternatív szövege, címsorok, feliratok és kontraszt.",
-  "reportsContent": "Tartalom",
+  "reportsContent": "Tartalom állapota",
   "reportsContentDescription": "Minden oldal hossza, szerkezete és olvashatósága.",
   "reportsLinks": "Linkek",
   "reportsLinksDescription": "Oldalak közti hivatkozások, hivatkozásszöveg és beágyazások.",

@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Gepubliceerd",
-        "description": "Niet-gepubliceerde pagina's zijn verborgen voor eindgebruikers."
+        "description": "Bezoekers zien alleen gepubliceerde pagina's. Als je de publicatie ongedaan maakt, worden deze pagina en alle onderliggende pagina's verborgen voor bezoekers, ook in menu's; ingelogde redacteuren zien ze nog steeds."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Pagina vergrendelen",
-        "description": "Vergrendel of ontgrendel alle elementen op deze pagina."
+        "description": "Voorkomt wijzigingen aan deze pagina (inhoud, publicatiestatus, verwijderen) totdat ze wordt ontgrendeld. Verandert niet wie de pagina kan zien."
       },
       {
         "property": "overridePathauto",

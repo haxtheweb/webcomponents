@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Foliensatz",
-    "description": "Einen importierten PowerPoint-Foliensatz Folie für Folie präsentieren, mit Sprechernotizen."
+    "description": "Eine importierte PowerPoint-Präsentation Folie für Folie zeigen, mit Sprechernotizen und optional pro Folie aufgenommener Erzählung."
   },
   "settings": {
     "configure": [

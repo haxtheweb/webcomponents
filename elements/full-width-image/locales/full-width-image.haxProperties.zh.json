@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "文本标题。",
+        "description": "显示在图片上方横条中的文字，读者可以隐藏该横条。",
         "title": "说明文字"
       }
     ]

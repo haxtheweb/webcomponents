@@ -31,7 +31,7 @@
   "addContent": "添加内容",
   "quiz": "测验",
   "practice": "练习",
-  "questionType": "识别热点",
+  "questionType": "热点",
   "attemptsUsed": "第 {used} 次尝试，共 {max} 次",
   "showDirections": "显示说明",
   "hideDirections": "隐藏说明",

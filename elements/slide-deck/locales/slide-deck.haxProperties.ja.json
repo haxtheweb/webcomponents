@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "スライドデッキ",
-    "description": "インポートしたPowerPointのスライドを、発表者ノート付きで1枚ずつ発表します。"
+    "description": "取り込んだ PowerPoint をスライドごとに表示します。発表者ノートのほか、スライドごとに録音したナレーションも付けられます。"
   },
   "settings": {
     "configure": [

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "リソースURL",
-        "description": "リソースURL。"
+        "description": "ライブウィジェットとして表示する Discord チャンネルのリンク (discord.com/channels/…)。"
       }
     ],
     "advanced": [

@@ -31,7 +31,7 @@
   "addContent": "내용 추가",
   "quiz": "퀴즈",
   "practice": "연습",
-  "questionType": "핫스팟 찾기",
+  "questionType": "핫스팟",
   "attemptsUsed": "시도 {used}/{max}",
   "showDirections": "안내 보기",
   "hideDirections": "안내 숨기기",

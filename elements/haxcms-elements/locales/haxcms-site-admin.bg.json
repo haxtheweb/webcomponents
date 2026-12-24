@@ -67,7 +67,7 @@
   "reportsOverviewDescription": "Състоянието на сайта и какво да поправите следващо, проверено във вашия браузър.",
   "reportsAccessibility": "Достъпност",
   "reportsAccessibilityDescription": "Алтернативен текст на изображения, заглавия, надписи и контраст.",
-  "reportsContent": "Съдържание",
+  "reportsContent": "Състояние на съдържанието",
   "reportsContentDescription": "Дължина, структура и четимост на всяка страница.",
   "reportsLinks": "Връзки",
   "reportsLinksDescription": "Връзки между страници, текст на връзките и вграждания.",

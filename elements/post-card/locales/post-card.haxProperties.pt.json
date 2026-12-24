@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Para",
-        "description": "Para quem é?"
+        "description": "A pessoa a quem o cartão é endereçado."
       },
       {
         "property": "from",
         "title": "De",
-        "description": "Quem é você?"
+        "description": "Seu nome, como remetente do cartão."
       },
       {
         "property": "message",
         "title": "Mensagem",
-        "description": "O que você quer dizer?"
+        "description": "A mensagem no verso do cartão."
       },
       {
         "property": "postMarkLocations",
         "title": "Carimbo postal de",
-        "description": "De onde este cartão foi enviado?"
+        "description": "Lugares no carimbo postal, como Paris - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Origem da foto principal",
-        "description": "Onde está a sua foto?"
+        "description": "A foto na frente do cartão."
       },
       {
         "property": "stampSrc",
         "title": "Origem da foto do selo",
-        "description": "Onde está a sua foto?"
+        "description": "A imagem do selo."
       }
     ]
   }

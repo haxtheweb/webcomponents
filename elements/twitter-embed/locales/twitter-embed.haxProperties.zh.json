@@ -1,6 +1,6 @@
 {
   "gizmo": {
-    "title": "Twitter (X) 嵌入",
+    "title": "X (Twitter)",
     "description": "在上下文中嵌入来自 X 的推文。"
   },
   "settings": {

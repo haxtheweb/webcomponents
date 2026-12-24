@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Aan",
-        "description": "Voor wie is dit?"
+        "description": "De persoon aan wie de kaart is gericht."
       },
       {
         "property": "from",
         "title": "Van",
-        "description": "Wie ben je?"
+        "description": "Je naam, als afzender van de kaart."
       },
       {
         "property": "message",
         "title": "Bericht",
-        "description": "Wat wil je zeggen?"
+        "description": "Het berichtje op de achterkant van de kaart."
       },
       {
         "property": "postMarkLocations",
         "title": "Afgestempeld in",
-        "description": "Waarvandaan is deze kaart verstuurd?"
+        "description": "Plaatsen op het poststempel, zoals Parijs - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Bron van hoofdfoto",
-        "description": "Waar staat je foto?"
+        "description": "De foto op de voorkant van de kaart."
       },
       {
         "property": "stampSrc",
         "title": "Bron van postzegelfoto",
-        "description": "Waar staat je foto?"
+        "description": "De afbeelding op de postzegel."
       }
     ]
   }

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Bron-URL",
-        "description": "Bron-URL."
+        "description": "Adres van de webpagina die je wilt insluiten."
       },
       {
         "property": "height",
         "title": "Hoogte",
-        "description": "Hoogte van het iframe."
+        "description": "Hoogte van de ingesloten pagina."
       },
       {
         "property": "width",
         "title": "Breedte",
-        "description": "Breedte van het iframe."
+        "description": "Breedte van de ingesloten pagina."
       }
     ],
     "advanced": [

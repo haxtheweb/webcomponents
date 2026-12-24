@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL della risorsa",
-        "description": "URL della risorsa."
+        "description": "Indirizzo della pagina web da incorporare."
       },
       {
         "property": "height",
         "title": "Altezza",
-        "description": "Altezza dell'iframe."
+        "description": "Altezza della pagina incorporata."
       },
       {
         "property": "width",
         "title": "Larghezza",
-        "description": "Larghezza dell'iframe."
+        "description": "Larghezza della pagina incorporata."
       }
     ],
     "advanced": [

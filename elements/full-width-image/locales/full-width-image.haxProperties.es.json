@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Encabezado de texto.",
+        "description": "Texto que se muestra sobre la imagen, en una banda que los lectores pueden ocultar.",
         "title": "Pie de foto"
       }
     ]

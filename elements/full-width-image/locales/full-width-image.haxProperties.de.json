@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Überschriftentext.",
+        "description": "Text über dem Bild, in einem Streifen, den Leser ausblenden können.",
         "title": "Bildunterschrift"
       }
     ]

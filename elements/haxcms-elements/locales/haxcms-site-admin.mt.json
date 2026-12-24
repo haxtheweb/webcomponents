@@ -67,7 +67,7 @@
   "reportsOverviewDescription": "Is-saħħa tas-sit u x’għandu jissewwa wara, ikkontrollata fil-browser tiegħek.",
   "reportsAccessibility": "Aċċessibbiltà",
   "reportsAccessibilityDescription": "Test alternattiv tal-immaġini, intestaturi, sottotitli u kuntrast.",
-  "reportsContent": "Kontenut",
+  "reportsContent": "Saħħa tal-kontenut",
   "reportsContentDescription": "It-tul, l-istruttura u l-leġibbiltà ta’ kull paġna.",
   "reportsLinks": "Ħoloq",
   "reportsLinksDescription": "Ħoloq bejn il-paġni, test tal-ħoloq u embeds.",

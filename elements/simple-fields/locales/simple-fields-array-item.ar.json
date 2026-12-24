@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "إعادة ترتيب هذا العنصر",
+  "reorderThisItem": "نقل هذا العنصر إلى أعلى أو أسفل",
   "up": "لأعلى",
   "down": "لأسفل",
   "showItemFields": "إظهار كل حقول هذا العنصر",
   "hideItemFields": "إخفاء حقول هذا العنصر",
-  "copyThisItem": "نسخ هذا العنصر",
-  "remove": "إزالة"
+  "copyThisItem": "تكرار هذا العنصر",
+  "remove": "إزالة هذا العنصر"
 }

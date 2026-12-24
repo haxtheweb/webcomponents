@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Para",
-        "description": "¿A quién va dirigida?"
+        "description": "La persona a la que va dirigida la postal."
       },
       {
         "property": "from",
         "title": "De",
-        "description": "¿Quién eres?"
+        "description": "Tu nombre, como remitente de la postal."
       },
       {
         "property": "message",
         "title": "Mensaje",
-        "description": "¿Qué quieres decir?"
+        "description": "La nota del reverso de la postal."
       },
       {
         "property": "postMarkLocations",
         "title": "Matasellos de",
-        "description": "¿Desde dónde se envió esta postal?"
+        "description": "Lugares del matasellos, como París - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Origen de la foto principal",
-        "description": "¿Dónde se encuentra tu foto?"
+        "description": "La foto del anverso de la postal."
       },
       {
         "property": "stampSrc",
         "title": "Origen de la foto del sello",
-        "description": "¿Dónde se encuentra tu foto?"
+        "description": "La imagen del sello."
       }
     ]
   }

@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "الهدف",
-        "description": "رقم UN SDG."
+        "description": "أي من أهداف الأمم المتحدة السبعة عشر للتنمية المستدامة تريد عرضه."
       },
       {
         "property": "colorOnly",

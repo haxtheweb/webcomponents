@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL المورد",
-        "description": "URL المورد."
+        "description": "عنوان صفحة الويب المراد تضمينها."
       },
       {
         "property": "height",
         "title": "الارتفاع",
-        "description": "ارتفاع iframe."
+        "description": "ارتفاع الصفحة المضمّنة."
       },
       {
         "property": "width",
         "title": "العرض",
-        "description": "عرض iframe."
+        "description": "عرض الصفحة المضمّنة."
       }
     ],
     "advanced": [

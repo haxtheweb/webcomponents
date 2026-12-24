@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "사이트 생성 중...",
   "siteCreatedExclaim": "사이트가 생성되었습니다!",
   "closeModal": "모달 닫기",
-  "siteNameRequired": "사이트 이름은 필수입니다",
+  "siteNameRequired": "사이트 이름을 입력하세요.",
   "siteNameMinLength": "사이트 이름은 3자 이상이어야 합니다",
   "siteNameMaxLength": "사이트 이름은 50자 미만이어야 합니다",
   "siteNameInvalidCharacters": "사이트 이름에는 문자, 숫자, 공백, 하이픈, 밑줄만 사용할 수 있습니다",
