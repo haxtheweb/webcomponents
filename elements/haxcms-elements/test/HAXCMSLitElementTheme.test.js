@@ -3,7 +3,8 @@
 // register a thin test subclass and fixture that. This exercises the real
 // mobx autoruns (editMode / trayStatus / activeItemContent), the theme-ready
 // gate, the WCAG skip-link, and disconnect cleanup.
-import { fixture, expect, html } from "@open-wc/testing";
+import { sendKeys } from "@web/test-runner-commands";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { css } from "lit";
 import { HAXCMSLitElementTheme } from "../lib/core/HAXCMSLitElementTheme.js";
 import { store } from "../lib/core/haxcms-site-store.js";
@@ -320,44 +321,135 @@ describe("HAXCMSLitElementTheme page-wide stylesheet and design systems", () => 
   });
 });
 
-// a click on a heading copies a link to it. Pointing at the heading must not
-// draw into it: an icon inserted on hover rewrapped long headings and made
-// the ones with a "horz" design treatment 36px taller, moving the page.
-describe("HAXCMSLitElementTheme heading anchor links", () => {
-  const hover = (node, type) =>
-    node.dispatchEvent(new PointerEvent(type, { bubbles: false }));
-
-  it("marks a hovered heading as a click target and unmarks it on leave", async () => {
+// WCAG 2.1.1: copying a heading's link is a button, not a click on the
+// heading. Showing it must not move the page: an icon inserted on hover once
+// rewrapped long headings and made the ones with a "horz" treatment 36px
+// taller.
+describe("HAXCMSLitElementTheme heading copy link", () => {
+  // the theme hides its content, and so refuses focus, until it is ready
+  const ready = async (el) => {
+    await el.updateComplete;
+    await waitUntil(() => getComputedStyle(el).visibility === "visible");
+  };
+  const page = async (content, width = "auto") => {
     const el = await fixture(
-      html`<test-haxcms-lit-theme
-        ><h2 id="h2-one">A heading</h2></test-haxcms-lit-theme
+      html`<test-haxcms-lit-theme style="display:block;width:${width};"
+        >${content}</test-haxcms-lit-theme
       >`,
     );
-    await el.updateComplete;
+    await ready(el);
     el.__refreshHeadingListeners();
-    const heading = el.querySelector("h2");
-    hover(heading, "pointerenter");
-    expect(heading.classList.contains("haxcms-copyable")).to.equal(true);
-    expect(getComputedStyle(heading).cursor).to.equal("pointer");
-    hover(heading, "pointerleave");
-    expect(heading.classList.contains("haxcms-copyable")).to.equal(false);
+    return el;
+  };
+  const button = (heading) => heading.shadowRoot?.querySelector("button");
+
+  // a theme shares its edit mode with every other through the store
+  afterEach(() => {
+    store.editMode = false;
   });
 
-  it("draws nothing into a hovered heading", async () => {
-    const el = await fixture(
-      html`<test-haxcms-lit-theme
-        ><h2 id="h2-two">A heading</h2></test-haxcms-lit-theme
-      >`,
-    );
-    await el.updateComplete;
-    expect(store.themeStyleElement.textContent).to.include(".haxcms-copyable");
-    expect(store.themeStyleElement.textContent).to.not.match(
-      /\.haxcms-copyable[^{,]*::(before|after)/,
-    );
-    el.__refreshHeadingListeners();
+  it("has a named button that copies the heading's link", async () => {
+    const el = await page(html`<h2 id="h2-one">A heading</h2>`);
     const heading = el.querySelector("h2");
-    hover(heading, "pointerenter");
-    expect(getComputedStyle(heading, "::after").content).to.equal("none");
+    expect(button(heading).getAttribute("aria-label")).to.equal(
+      "Copy link to A heading",
+    );
+    let target;
+    el.copyLink = (node) => (target = node);
+    button(heading).focus();
+    await sendKeys({ press: "Enter" });
+    // compared here: chai would print both elements, and never finish
+    expect(target === heading).to.equal(true);
+  });
+
+  it("does nothing when the heading itself is clicked", async () => {
+    const el = await page(html`<h2 id="h2-two">A heading</h2>`);
+    let copied = false;
+    el.copyLink = () => (copied = true);
+    el.querySelector("h2").click();
+    expect(copied).to.equal(false);
+  });
+
+  it("leaves the page's markup and the heading's name alone", async () => {
+    const el = await page(html`<h3 id="h3-one">A <em>heading</em></h3>`);
+    const heading = el.querySelector("h3");
+    expect(heading.textContent).to.equal("A heading");
+    expect(heading.querySelector("button")).to.equal(null);
+    // the heading a screen reader meets holds the text and not the button
+    const said = heading.shadowRoot.querySelector('[role="heading"]');
+    expect(said.getAttribute("aria-level")).to.equal("3");
+    expect(said.contains(button(heading))).to.equal(false);
+    expect(heading.getAttribute("role")).to.equal("none");
+  });
+
+  it("links to the section when only that has an id", async () => {
+    const el = await page(
+      html`<section id="part"><h2>Part</h2></section>
+        <h2>No id</h2>`,
+    );
+    const [part, none] = el.querySelectorAll("h2");
+    let target;
+    el.copyLink = (node) => (target = node);
+    button(part).click();
+    expect(target.id).to.equal("part");
+    expect(none.shadowRoot).to.equal(null);
+  });
+
+  it("adds no button inside a link", async () => {
+    const el = await page(html`<a href="#x"><h2 id="h2-in">In a link</h2></a>`);
+    expect(el.querySelector("h2").shadowRoot).to.equal(null);
+  });
+
+  it("gives content that arrives later its buttons", async () => {
+    const el = await page(html`<p>First</p>`);
+    const section = document.createElement("section");
+    section.innerHTML = '<h2 id="h2-late">Late</h2>';
+    el.append(section);
+    await waitUntil(() => !!button(el.querySelector("h2")));
+  });
+
+  // page-break does this to set a heading's level
+  it("is still a heading after it is swapped for a copy", async () => {
+    const el = await page(html`<h2 id="h2-swap">Swapped</h2>`);
+    const old = el.querySelector("h2");
+    const copy = document.createElement("h3");
+    for (const { name, value } of old.attributes) {
+      copy.setAttribute(name, value);
+    }
+    copy.append(...old.childNodes);
+    old.replaceWith(copy);
+    await waitUntil(() => !!button(copy));
+    expect(
+      copy.shadowRoot
+        .querySelector('[role="heading"]')
+        .getAttribute("aria-level"),
+    ).to.equal("3");
+  });
+
+  it("touches nothing in the editor, where content is saved from", async () => {
+    const el = await page(html`<p>First</p>`);
+    const body = document.createElement("hax-body");
+    body.innerHTML = '<h2 id="h2-edit">Being edited</h2>';
+    el.append(body);
+    el.__refreshHeadingListeners();
+    el.editMode = true;
+    el.insertAdjacentHTML("beforeend", '<h2 id="h2-mode">In edit mode</h2>');
+    el.__refreshHeadingListeners();
+    el.querySelectorAll("h2").forEach((heading) => {
+      expect(heading.hasAttribute("role")).to.equal(false);
+      expect(heading.shadowRoot).to.equal(null);
+    });
+    // back on the page, its own headings have their buttons
+    el.editMode = false;
+    await waitUntil(() => !!button(el.querySelector("#h2-mode")));
+  });
+
+  it("can run again on the same page", async () => {
+    const el = await page(html`<h2 id="h2-again">Again</h2>`);
+    el.__refreshHeadingListeners();
+    expect(
+      el.querySelector("h2").shadowRoot.querySelectorAll("button").length,
+    ).to.equal(1);
   });
 
   it("keeps a long heading and the content after it where they were", async () => {
@@ -369,17 +461,21 @@ describe("HAXCMSLitElementTheme heading anchor links", () => {
         <p>Next block</p></test-haxcms-lit-theme
       >`,
     );
-    await el.updateComplete;
-    el.__refreshHeadingListeners();
+    await ready(el);
     const heading = el.querySelector("h2");
     const next = el.querySelector("p");
-    const before = {
-      height: heading.getBoundingClientRect().height,
-      next: next.getBoundingClientRect().top,
-    };
-    hover(heading, "pointerenter");
-    expect(heading.getBoundingClientRect().height).to.equal(before.height);
-    expect(next.getBoundingClientRect().top).to.equal(before.next);
+    const measure = () => [
+      heading.getBoundingClientRect().height,
+      next.getBoundingClientRect().top,
+    ];
+    const before = measure();
+    el.__refreshHeadingListeners();
+    button(heading).focus();
+    expect(heading.shadowRoot.activeElement?.localName).to.equal("button");
+    expect(measure()).to.deep.equal(before);
+    expect(button(heading).getBoundingClientRect().right).to.be.at.most(
+      heading.getBoundingClientRect().right,
+    );
   });
 });
 

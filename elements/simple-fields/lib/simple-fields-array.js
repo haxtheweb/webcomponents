@@ -142,7 +142,7 @@ class SimpleFieldsArray extends I18NMixin(
         >
         </simple-toolbar-button>
       </div>
-      <div id="item-fields" aria-live="polite" part="items">
+      <div id="item-fields" part="items">
         <slot></slot>
         <simple-toolbar-button
           id="add"

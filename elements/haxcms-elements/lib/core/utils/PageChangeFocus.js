@@ -16,8 +16,9 @@
  *
  * Focus is only ever taken from the control that was used, or from nowhere.
  * Any key press, pointer press or scroll, focus moved by something else, or
- * the editor opening ends it. Someone using a mouse sees no change: no focus
- * ring and no scrolling.
+ * the editor opening ends it. A page made in the editor opens for editing, so
+ * its title is left alone: focus there cut off "Page created". Someone using a
+ * mouse sees no change: no focus ring and no scrolling.
  */
 import { holds } from "./FocusNotObscured.js";
 
@@ -87,9 +88,15 @@ function focusWithoutTabStop(el) {
  * @param {HTMLElement} theme the active theme
  * @param {Function} getTitle returns the active page's title
  * @param {Function} getFallback returns where to go in a theme with no h1
+ * @param {Function} isOpeningEditor returns true while the page waits to be edited
  * @returns {Function} stops it
  */
-export function focusNewPage(theme, getTitle, getFallback) {
+export function focusNewPage(
+  theme,
+  getTitle,
+  getFallback,
+  isOpeningEditor = () => false,
+) {
   const started = Date.now();
   const from = deepActive();
   const controller = new AbortController();
@@ -126,7 +133,9 @@ export function focusNewPage(theme, getTitle, getFallback) {
       stop();
       return;
     }
-    if (!focused || isNowhere(active)) {
+    if (isOpeningEditor()) {
+      // editMode is next, and ends this
+    } else if (!focused || isNowhere(active)) {
       const target = pick(waited);
       if (target) {
         focusWithoutTabStop(target);

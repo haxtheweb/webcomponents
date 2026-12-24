@@ -1369,6 +1369,16 @@ export function normalizeClipboardHTML(html) {
     li.removeChild(p);
   });
 
+  // A heading copied from a published HAX page: its role was handed to its copy
+  // link's shadow root there, and here it has to be a heading again
+  fragment
+    .querySelectorAll(
+      ["h1", "h2", "h3", "h4", "h5", "h6"]
+        .map((tag) => `${tag}[role="none"]`)
+        .join(),
+    )
+    .forEach((heading) => heading.removeAttribute("role"));
+
   // Remove Google Docs role="text" and generated class names
   fragment.querySelectorAll('[role="text"]').forEach((el) => {
     el.removeAttribute("role");
