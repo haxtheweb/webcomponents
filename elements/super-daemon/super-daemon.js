@@ -1156,12 +1156,33 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
     return a;
   }
   /**
+   * the caret or selection inside an editable element
+   * @param {Element|null} el
+   * @returns {Range|null} a copy that follows later edits, or null
+   */
+  _caretIn(el) {
+    if (!el || !el.isContentEditable) return null;
+    const root = el.getRootNode();
+    const sel = root.getSelection
+      ? root.getSelection()
+      : globalThis.getSelection();
+    if (!sel || !sel.rangeCount) return null;
+    const range = sel.getRangeAt(0);
+    return el.contains(range.commonAncestorContainer)
+      ? range.cloneRange()
+      : null;
+  }
+  /**
    * Accessibility (WCAG 2.4.3): closing Merlin returns focus to what had it
-   * before Merlin opened, unless what was chosen moved focus somewhere else
+   * before Merlin opened, unless what was chosen moved focus somewhere else.
+   * Focus alone leaves an editable area without a caret, so what is typed
+   * next goes nowhere: the caret goes back to where it was, too.
    */
   _restoreFocus() {
     const back = this.__returnFocus;
+    const range = this.__returnRange;
     this.__returnFocus = null;
+    this.__returnRange = null;
     if (!back) return;
     requestAnimationFrame(() => {
       const now = this._deepActiveElement();
@@ -1178,9 +1199,42 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
         now === globalThis.document.body ||
         now === globalThis.document.documentElement;
       if (lost && back.isConnected && typeof back.focus === "function") {
+        // a chosen command may have placed the caret; focus() would drop it
+        const caret = this._caretIn(back) || range;
         back.focus({ preventScroll: true });
+        this._restoreCaret(back, caret);
+      } else if (now === back && !this._caretPlaced(back)) {
+        // the dialog gave the focus back itself
+        this._restoreCaret(back, range);
       }
     });
+  }
+  /**
+   * Whether an editable element has a caret someone placed: not missing, and
+   * not the one at the very start that focus alone gives
+   * @param {Element} el
+   * @returns {Boolean}
+   */
+  _caretPlaced(el) {
+    const range = this._caretIn(el);
+    if (!range) return false;
+    const at = range.startContainer;
+    return range.startOffset > 0 || (at !== el && at !== el.firstChild);
+  }
+  /**
+   * Put the caret back in an editable element
+   * @param {Element} el
+   * @param {Range|null} range from _caretIn
+   */
+  _restoreCaret(el, range) {
+    if (!range || !el.contains(range.commonAncestorContainer)) return;
+    const root = el.getRootNode();
+    const sel = root.getSelection
+      ? root.getSelection()
+      : globalThis.getSelection();
+    if (!sel) return;
+    sel.removeAllRanges();
+    sel.addRange(range);
   }
   filterItems(items, context) {
     let tmpItems = items.filter((item) => {
@@ -1960,6 +2014,7 @@ class SuperDaemon extends I18NMixin(SimpleColors) {
       const current = this._deepActiveElement();
       this.__returnFocus =
         current && current !== globalThis.document.body ? current : null;
+      this.__returnRange = this._caretIn(this.__returnFocus);
     }
   }
   updated(changedProperties) {

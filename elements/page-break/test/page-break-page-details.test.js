@@ -58,6 +58,63 @@ describe("page-break: page details in edit mode", () => {
     await leaveEditMode(el);
   });
 
+  describe("the callout gives way to work in the page", () => {
+    let page, el, text;
+    const work = (type) =>
+      text.dispatchEvent(new Event(type, { bubbles: true, composed: true }));
+    beforeEach(async () => {
+      page = await fixture(
+        html`<div>
+          <page-break title="Work"></page-break>
+          <p>Words</p>
+        </div>`,
+      );
+      el = page.querySelector("page-break");
+      text = page.querySelector("p");
+      await enterEditMode(el);
+    });
+    afterEach(() => leaveEditMode(el));
+
+    ["pointerdown", "beforeinput"].forEach((type) => {
+      it(`${type} in the text before it opens skips it, for now`, async () => {
+        work(type);
+        await waitUntil(() => el._pdPhase === "open", "band did not open");
+        await waitUntil(() => el._pdPhase === "", "reveal did not settle", {
+          timeout: 5000,
+        });
+        expect(calloutOpen(el)).to.equal(false);
+        expect(readPreference(PAGE_DETAILS_INTRO_KEY, false)).to.equal(false);
+        // the next edit offers it again
+        await leaveEditMode(el);
+        await enterEditMode(el);
+        await waitUntil(() => callout(el), "callout did not open", {
+          timeout: 4000,
+        });
+      });
+
+      it(`${type} in the text closes it, for now`, async () => {
+        await waitUntil(() => callout(el), "callout did not open", {
+          timeout: 4000,
+        });
+        work(type);
+        await el.updateComplete;
+        expect(calloutOpen(el)).to.equal(false);
+        expect(readPreference(PAGE_DETAILS_INTRO_KEY, false)).to.equal(false);
+      });
+    });
+
+    it("a press on the callout itself leaves it open", async () => {
+      await waitUntil(() => callout(el), "callout did not open", {
+        timeout: 4000,
+      });
+      callout(el).dispatchEvent(
+        new Event("pointerdown", { bubbles: true, composed: true }),
+      );
+      await el.updateComplete;
+      expect(calloutOpen(el)).to.equal(true);
+    });
+  });
+
   it("holds, opens, then explains page details once", async () => {
     const el = await fixture(html`<page-break title="Reveal"></page-break>`);
     await enterEditMode(el);
