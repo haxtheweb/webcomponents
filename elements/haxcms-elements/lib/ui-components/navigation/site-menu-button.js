@@ -4,6 +4,7 @@
  */
 import { LitElement, html, css } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import { DDDPulseEffectSuper } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -43,7 +44,20 @@ class SiteMenuButton extends HAXCMSI18NMixin(
           color: var(--site-menu-button-link-color);
           text-decoration: var(--site-menu-button-link-decoration, underline);
         }
-        button {
+        a:focus {
+          outline: none;
+        }
+        /* a span, not a button: a button in a link is invalid, and was read
+           out as "button link". The font and color are the ones a button gives
+           what a theme slots in here */
+        .control {
+          box-sizing: border-box;
+          font: 400 13.3333px Arial;
+          letter-spacing: normal;
+          word-spacing: normal;
+          text-align: center;
+          text-transform: none;
+          color: ButtonText;
           display: flex;
           cursor: pointer;
           transition:
@@ -64,18 +78,18 @@ class SiteMenuButton extends HAXCMSI18NMixin(
           padding: 0;
           margin: 0;
         }
-        button:hover,
-        button:focus,
-        button:active {
+        .control:hover,
+        a:focus .control,
+        a:active .control {
           outline: 2px solid var(--site-menu-button-button-hover-color, inherit);
           background-color: var(
             --site-menu-button-button-hover-background-color,
             inherit
           );
         }
-        button:hover simple-icon-lite,
-        button:focus simple-icon-lite,
-        button:active simple-icon-lite {
+        .control:hover simple-icon-lite,
+        a:focus .control simple-icon-lite,
+        a:active .control simple-icon-lite {
           color: var(--site-menu-button-button-hover-color, inherit);
         }
         simple-icon-lite {
@@ -93,7 +107,7 @@ class SiteMenuButton extends HAXCMSI18NMixin(
         /* direction-label: a small "Previous" / "Next" under the arrow, so
            the button says what it does without hovering. Hidden on small
            screens, where themes show their compact buttons */
-        button.has-direction {
+        .control.has-direction {
           flex-direction: column;
           gap: var(--ddd-spacing-1);
         }
@@ -110,16 +124,16 @@ class SiteMenuButton extends HAXCMSI18NMixin(
             )
           );
         }
-        button:hover .direction,
-        button:focus .direction,
-        button:active .direction {
+        .control:hover .direction,
+        a:focus .control .direction,
+        a:active .control .direction {
           color: var(--site-menu-button-button-hover-color, inherit);
         }
         @media (max-width: 599.98px) {
           .direction {
             display: none;
           }
-          button.has-direction {
+          .control.has-direction {
             gap: 0;
           }
         }
@@ -139,7 +153,7 @@ class SiteMenuButton extends HAXCMSI18NMixin(
 
         /* a focus ring that reads on light and dark surfaces; outlines also
            survive forced colors, where box-shadows and backgrounds vanish */
-        button:focus-visible {
+        a:focus-visible .control {
           outline: 2px solid
             var(
               --site-menu-button-focus-color,
@@ -268,22 +282,23 @@ class SiteMenuButton extends HAXCMSI18NMixin(
   }
   // render function
   render() {
+    // with nowhere to go it is a link that is turned off, still with a name
+    const href =
+      this.disabled || this.link === undefined || this.link === null
+        ? undefined
+        : sanitizeURLValue(this.link, "");
     return html`
       <a
-        @focusout="${this.__letGoOfLabel}"
-        tabindex="-1"
-        ?disabled="${this.disabled}"
-        aria-disabled="${this.disabled}"
+        id="menulink"
+        href="${ifDefined(href)}"
+        role="${ifDefined(href === undefined ? "link" : undefined)}"
+        aria-disabled="${href === undefined ? "true" : "false"}"
         aria-label="${ifDefined(this.__accessibleLabel)}"
         .part="${this.editMode ? `edit-mode-active link` : `link`}"
+        @focusout="${this.__letGoOfLabel}"
       >
-        <button
-          id="menulink"
-          noink
-          ?disabled="${this.disabled}"
-          ?raised="${this.raised}"
-          aria-label="${ifDefined(this.__accessibleLabel)}"
-          class="${this.__showDirection ? "has-direction" : ""}"
+        <span
+          class="control ${this.__showDirection ? "has-direction" : ""}"
           .part="${this.editMode ? `edit-mode-active button` : `button`}"
         >
           <slot name="prefix" @slotchange="${this.__syncSlottedText}"></slot>
@@ -296,7 +311,7 @@ class SiteMenuButton extends HAXCMSI18NMixin(
               : ``
           }
           <slot name="suffix" @slotchange="${this.__syncSlottedText}"></slot>
-        </button>
+        </span>
       </a>
       ${
         !this.hideLabel && this.__saidLabel
@@ -477,9 +492,6 @@ class SiteMenuButton extends HAXCMSI18NMixin(
       if (propName == "type") {
         this._typeChanged(this[propName], oldValue);
       }
-      if (propName == "link") {
-        this._linkChanged(this[propName]);
-      }
       if (propName == "label") {
         this.dispatchEvent(
           new CustomEvent(`${propName}-changed`, {
@@ -506,13 +518,6 @@ class SiteMenuButton extends HAXCMSI18NMixin(
   __letGoOfLabel() {
     clearTimeout(this.__labelTimer);
     this.__saidLabel = this.label;
-  }
-  _linkChanged(newValue) {
-    if (newValue == null) {
-      this.shadowRoot.querySelector("a").removeAttribute("href");
-    } else {
-      this.shadowRoot.querySelector("a").setAttribute("href", newValue);
-    }
   }
   _typeChanged(newValue) {
     // icon/position/direction are derived in willUpdate; this only

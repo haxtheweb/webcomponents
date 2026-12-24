@@ -1,4 +1,4 @@
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 
 import "../image-inspector.js";
 
@@ -48,6 +48,19 @@ describe("image-inspector defaults", () => {
 });
 
 describe("image-inspector rendering", () => {
+  it("names the viewer, which takes focus", async () => {
+    const el = await fixture(
+      html`<image-inspector src="${SRC}"></image-inspector>`,
+    );
+    const viewer = el.shadowRoot.querySelector("img-pan-zoom");
+    await waitUntil(() => viewer.viewer && viewer.viewer.canvas);
+    const canvas = viewer.viewer.canvas;
+    await waitUntil(() => canvas.hasAttribute("role"));
+    expect(canvas.tabIndex).to.equal(0);
+    expect(canvas.getAttribute("role")).to.equal("application");
+    expect(canvas.getAttribute("aria-label")).to.equal(el.t.imageViewer);
+  });
+
   it("renders the toolbar with labeled controls around the viewer", async () => {
     const el = await fixture(
       html`<image-inspector src="${SRC}"></image-inspector>`,

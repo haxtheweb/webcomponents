@@ -37,6 +37,7 @@ import {
   timelineSteps,
   searchNodes,
   degree,
+  arrowMap,
 } from "./lib/ecosystem-model.js";
 
 /** Glyphs by icon name, shared by every ecosystem-web on the page. */
@@ -189,6 +190,8 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
     this._panel = "";
     this._q = "";
     this._qAct = 0;
+    this._atTile = "";
+    this._ringed = "";
     this._editing = false;
     this._presenting = false;
     this._srcTab = "mmd";
@@ -244,6 +247,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       schema: "Schema contracts",
       rel: "Relationships",
       dragHint: "Drag to pan · pinch or Ctrl + scroll to zoom",
+      tileKeys: "Arrow keys go from tile to tile",
       prerelease: "Pre-release",
       planned: "Planned",
       gap: "Gap",
@@ -426,6 +430,8 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       _panel: { type: String, state: true },
       _q: { type: String, state: true },
       _qAct: { type: Number, state: true },
+      _atTile: { type: String, state: true },
+      _ringed: { type: String, state: true },
       _editing: { type: Boolean, state: true },
       _presenting: { type: Boolean, state: true },
       _srcTab: { type: String, state: true },
@@ -572,7 +578,8 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
         }
         button:focus-visible,
         a:focus-visible,
-        .node:focus-visible {
+        .node:focus-visible,
+        .lift .node.ringed {
           outline: var(--ddd-focus-ring);
           outline-offset: var(--ddd-focus-offset);
         }
@@ -674,6 +681,12 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
           border: var(--ddd-border-xs);
           border-color: var(--line);
         }
+        /* no arrow keys on a phone; the drawing still says it (aria-describedby) */
+        @media (hover: none) {
+          .zoomhint .keys {
+            display: none;
+          }
+        }
         .edge {
           fill: none;
           stroke-linecap: round;
@@ -771,7 +784,8 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
           opacity: 0;
         }
         .node.sel .halo,
-        .node:focus-visible .halo {
+        .node:focus-visible .halo,
+        .lift .node.ringed .halo {
           opacity: 1;
         }
         .node .lb {
@@ -2320,11 +2334,79 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
     if (this._moved) return;
     this.select(id);
   }
+  /** Keys on a tile: Enter or Space selects, arrows go to the next tile. */
   _tileKey(e, id) {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       this.select(id);
+      return;
     }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (!/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(e.key)) return;
+    // the page doesn't scroll and a tour doesn't step
+    e.preventDefault();
+    e.stopPropagation();
+    const shown = this._shownTiles();
+    const to =
+      e.key === "Home"
+        ? shown[0]
+        : e.key === "End"
+          ? shown[shown.length - 1]
+          : this._M.nodes.get(this._arrows(shown).get(id)[e.key]);
+    if (to) this._focusTile(to);
+  }
+  /** Where the arrow keys go, kept until other tiles are shown. */
+  _arrows(shown) {
+    const key = `${this.web}:${shown.map((n) => n.id).join()}`;
+    if (!this._arrowsFor || this._arrowsFor.key !== key)
+      this._arrowsFor = { key, map: arrowMap(shown) };
+    return this._arrowsFor.map;
+  }
+  /** The tiles on screen, hub first (the ones a tour has not reached are out). */
+  _shownTiles() {
+    const vis = visibleAt(this._steps(), this.step);
+    return [...this._M.nodes.values()]
+      .filter((n) => !vis || vis.has(n.id))
+      .sort((a, b) => a.tier - b.tier);
+  }
+  /**
+   * The drawing is one Tab stop: the tile last focused, else the one selected,
+   * else the hub. Arrow keys do the rest.
+   */
+  _tabTile() {
+    const shown = this._shownTiles();
+    const has = (id) => id && shown.some((n) => n.id === id);
+    if (has(this._atTile)) return this._atTile;
+    if (has(this.node)) return this.node;
+    return shown.length ? shown[0].id : "";
+  }
+  _tileFocus(e, id) {
+    this._atTile = id;
+    // the scrim over a selected web would dim the focus ring, so the copy
+    // above it carries one too
+    this._ringed = e.currentTarget.matches(":focus-visible") ? id : "";
+  }
+  async _focusTile(n) {
+    this._atTile = n.id;
+    await this.updateComplete;
+    const tile = this.renderRoot.querySelector(
+      `.nodes .node[data-id="${globalThis.CSS.escape(n.id)}"]`,
+    );
+    if (!tile) return;
+    tile.focus({ preventScroll: true });
+    // zoomed in, the next tile can be out of the picture
+    const c = this._cam;
+    const edge = c ? c.w * 0.08 : 0;
+    if (
+      c &&
+      (n.x < c.x + edge ||
+        n.x > c.x + c.w - edge ||
+        n.y < c.y + edge ||
+        n.y > c.y + c.w - edge)
+    )
+      this._camTo({ x: n.x - c.w / 2, y: n.y - c.w / 2, w: c.w });
+    // and on a phone the drawing itself can be partly off the screen
+    tile.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   _tileOpen(n) {
     if (this._canOpen(n)) this.openWeb(n.web);
@@ -2814,7 +2896,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
     const doc = globalThis.document;
     if (!doc.fullscreenElement && this._presenting) this.present(false);
   }
-  /** Keys: / searches; arrows step a tour; + - 0 zoom; Escape leaves full screen. */
+  /** Keys: / searches; arrows step a tour (on a tile, _tileKey has them); + - 0 zoom; Escape leaves full screen. */
   _key(e) {
     const path = e.composedPath ? e.composedPath() : [];
     const typing = path.some(
@@ -3053,7 +3135,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       .catch(() => {});
     return null;
   }
-  _tile(n, vis, rel, ghost, reads, hits) {
+  _tile(n, vis, rel, ghost, reads, hits, tab) {
     const t = n.tier;
     const sizes = this._M.geo.sizes;
     const s = sizes[t] != null ? sizes[t] : sizes[sizes.length - 1];
@@ -3071,6 +3153,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
       rel.has(n.id) ? "rel" : "",
       vis && !vis.has(n.id) ? "off" : "",
       hits && hits.has(n.id) ? "match" : "",
+      ghost && this._ringed === n.id ? "ringed" : "",
     ];
     const r = reads ? reads.get(n.id) : null;
     if (reads) cls.push(`lens-${r ? r.band : "na"}`);
@@ -3096,9 +3179,9 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
     if (ghost)
       return svg`<g class="${cn}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})" style="${style}">${body}</g>`;
     return svg`<g class="${cn}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})" style="${style}"
-      data-web="${this.web}" data-id="${n.id}" tabindex="${vis && !vis.has(n.id) ? -1 : 0}" role="button" aria-pressed="${this.node === n.id ? "true" : "false"}"
+      data-web="${this.web}" data-id="${n.id}" tabindex="${n.id === tab ? 0 : -1}" role="button" aria-pressed="${this.node === n.id ? "true" : "false"}"
       aria-label="${n.label}${open ? `, ${this.t.open} ${this._webName(n.web)}` : ""}"
-      @click="${() => this._tileClick(n.id)}" @dblclick="${() => this._tileOpen(n)}" @keydown="${(e) => this._tileKey(e, n.id)}">
+      @click="${() => this._tileClick(n.id)}" @dblclick="${() => this._tileOpen(n)}" @keydown="${(e) => this._tileKey(e, n.id)}" @focus="${(e) => this._tileFocus(e, n.id)}" @blur="${() => (this._ringed = "")}">
       <circle class="hit" r="${Math.max(h + 4, 14).toFixed(1)}"></circle>
       ${body}
     </g>`;
@@ -3119,10 +3202,19 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
     // a selected tile dims the rest with one scrim and redraws itself, its
     // neighbours and their connections above it: a handful of elements
     // change instead of every tile and connection in the web
-    const ghosts = ordered.filter((n) => rel.has(n.id) && n.id !== this.node);
-    if (this.node && M.nodes.has(this.node))
-      ghosts.push(M.nodes.get(this.node));
+    // the selected tile goes above its neighbours, the focused one above all
+    const ids = new Set(rel);
+    [this.node, this.node && this._ringed].forEach((id) => {
+      ids.delete(id);
+      if (M.nodes.has(id)) ids.add(id);
+    });
+    const above = [...ids].slice(-2);
+    const ghosts = [
+      ...ordered.filter((n) => ids.has(n.id) && !above.includes(n.id)),
+      ...above.map((id) => M.nodes.get(id)),
+    ];
     const reads = this._readings();
+    const tab = this._tabTile();
     const hits = this._q ? new Set(this._hits().map((n) => n.id)) : null;
     const netCls = [
       "net",
@@ -3139,6 +3231,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
         class="${netCls}"
         role="group"
         aria-label="${this._webTitle(this.web)}"
+        aria-describedby="tilekeys"
         @pointerdown="${this._down}"
         @pointermove="${this._move}"
         @pointerup="${this._up}"
@@ -3161,7 +3254,7 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
           ${repeat(
             ordered,
             (n) => `${this.web}:${n.id}`,
-            (n) => this._tile(n, vis, rel, false, reads, hits),
+            (n) => this._tile(n, vis, rel, false, reads, hits, tab),
           )}
         </g>
         <rect
@@ -3185,7 +3278,11 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
           )}
         </g>
       </svg>
-      <p class="hint zoomhint">${this.t.dragHint}</p>
+      <p class="hint zoomhint">
+        ${this.t.dragHint}<span class="keys">
+          · <span id="tilekeys">${this.t.tileKeys}</span></span
+        >
+      </p>
       <div class="mapctl">
         <button
           type="button"

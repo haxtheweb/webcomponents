@@ -10,8 +10,8 @@ describe("site-menu-button renamed by its own press", () => {
     slug: title.toLowerCase(),
   }));
   let el;
-  const button = () => el.shadowRoot.querySelector("button");
-  const name = () => button().getAttribute("aria-label");
+  const link = () => el.shadowRoot.querySelector("a");
+  const name = () => link().getAttribute("aria-label");
 
   beforeEach(async () => {
     el = await fixture(html`<site-menu-button type="next"></site-menu-button>`);
@@ -22,14 +22,12 @@ describe("site-menu-button renamed by its own press", () => {
 
   it("keeps its name until focus moves on, but goes to the new page", async () => {
     expect(name()).to.equal("Two");
-    button().focus();
+    link().focus();
     el.activeRouterManifestIndex = 1;
     await el.updateComplete;
     expect(name()).to.equal("Two");
-    expect(el.shadowRoot.querySelector("a").getAttribute("href")).to.equal(
-      "three",
-    );
-    button().blur();
+    expect(link().getAttribute("href")).to.equal("three");
+    link().blur();
     await el.updateComplete;
     expect(name()).to.equal("Three");
   });
@@ -38,5 +36,35 @@ describe("site-menu-button renamed by its own press", () => {
     el.activeRouterManifestIndex = 1;
     await el.updateComplete;
     expect(name()).to.equal("Three");
+  });
+
+  it("is one link, and no link to follow on the last page", async () => {
+    expect(el.shadowRoot.querySelector("button")).to.equal(null);
+    expect(link().tabIndex).to.equal(0);
+    expect(link().hasAttribute("role")).to.equal(false);
+    el.activeRouterManifestIndex = 2;
+    await el.updateComplete;
+    expect(link().hasAttribute("href")).to.equal(false);
+    expect(link().getAttribute("role")).to.equal("link");
+    expect(link().getAttribute("aria-disabled")).to.equal("true");
+  });
+
+  it("has a role for its name before the site is loaded", async () => {
+    const early = await fixture(
+      html`<site-menu-button type="next"></site-menu-button>`,
+    );
+    early.routerManifest = undefined;
+    early.link = null;
+    await early.updateComplete;
+    expect(early.shadowRoot.querySelector("a").getAttribute("role")).to.equal(
+      "link",
+    );
+    await expect(early).to.be.accessible();
+  });
+
+  it("follows no link while the page is edited", async () => {
+    el.editMode = true;
+    await el.updateComplete;
+    expect(link().hasAttribute("href")).to.equal(false);
   });
 });

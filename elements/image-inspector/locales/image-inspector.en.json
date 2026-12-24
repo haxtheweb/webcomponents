@@ -4,5 +4,6 @@
   "rotateRight": "Rotate right",
   "mirrorImage": "Mirror image",
   "openInNewWindow": "Open in new window",
-  "imageTools": "Image tools"
+  "imageTools": "Image tools",
+  "imageViewer": "Image: arrow keys move, plus and minus zoom"
 }
