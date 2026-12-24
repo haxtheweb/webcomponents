@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "ಸಂಪನ್ಮೂಲ URL",
-        "description": "ಸಂಪನ್ಮೂಲ URL."
+        "description": "ಎಂಬೆಡ್ ಮಾಡಬೇಕಾದ ವೆಬ್ ಪುಟದ ವಿಳಾಸ."
       },
       {
         "property": "height",
         "title": "ಎತ್ತರ",
-        "description": "Iframe ಎತ್ತರ."
+        "description": "ಎಂಬೆಡ್ ಮಾಡಿದ ಪುಟದ ಎತ್ತರ."
       },
       {
         "property": "width",
         "title": "ಅಗಲ",
-        "description": "Iframe ಅಗಲ."
+        "description": "ಎಂಬೆಡ್ ಮಾಡಿದ ಪುಟದ ಅಗಲ."
       }
     ],
     "advanced": [

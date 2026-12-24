@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Tilfeingis-URL",
-        "description": "Tilfeingis-URL."
+        "description": "Adressan á vevsíðuni, sum skal skjótast inn."
       },
       {
         "property": "height",
         "title": "Hædd",
-        "description": "Hædd á iframe."
+        "description": "Hæddin á innskotnu síðuni."
       },
       {
         "property": "width",
         "title": "Breidd",
-        "description": "Breidd á iframe."
+        "description": "Breiddin á innskotnu síðuni."
       }
     ],
     "advanced": [

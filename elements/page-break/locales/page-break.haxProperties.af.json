@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Gepubliseer",
-        "description": "Ongepubliseerde bladsye is vir eindgebruikers versteek."
+        "description": "Besoekers sien slegs gepubliseerde bladsye. As jy publikasie terugtrek, word hierdie bladsy en elke bladsy daaronder vir besoekers versteek, ook in kieslyste; aangemelde redigeerders sien dit steeds."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Sluit bladsy",
-        "description": "Sluit of ontsluit alle elemente op hierdie bladsy."
+        "description": "Keer veranderinge aan hierdie bladsy (inhoud, publikasiestatus, skrapping) totdat dit ontsluit word. Verander nie wie dit kan sien nie."
       },
       {
         "property": "overridePathauto",

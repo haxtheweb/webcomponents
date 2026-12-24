@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL Rauemi",
-        "description": "URL rauemi."
+        "description": "Te wāhitau o te whārangi tukutuku hei tāmau."
       },
       {
         "property": "height",
         "title": "Teitei",
-        "description": "Teitei o te iframe."
+        "description": "Te teitei o te whārangi kua tāmaua."
       },
       {
         "property": "width",
         "title": "Whānui",
-        "description": "Whānui o te iframe."
+        "description": "Te whānui o te whārangi kua tāmaua."
       }
     ],
     "advanced": [

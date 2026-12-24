@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL tài nguyên",
-        "description": "URL tài nguyên."
+        "description": "Địa chỉ của trang web cần nhúng."
       },
       {
         "property": "height",
         "title": "Chiều cao",
-        "description": "Chiều cao iframe."
+        "description": "Chiều cao của trang được nhúng."
       },
       {
         "property": "width",
         "title": "Chiều rộng",
-        "description": "Chiều rộng iframe."
+        "description": "Chiều rộng của trang được nhúng."
       }
     ],
     "advanced": [

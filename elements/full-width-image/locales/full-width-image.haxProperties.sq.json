@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Titulli i tekstit.",
+        "description": "Teksti që shfaqet mbi imazh, në një brez që lexuesit mund ta fshehin.",
         "title": "Legjenda"
       }
     ]

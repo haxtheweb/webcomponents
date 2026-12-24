@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "资源 URL",
-        "description": "资源 URL。"
+        "description": "Discord 频道链接（discord.com/channels/…），显示为实时小组件。"
       }
     ],
     "advanced": [

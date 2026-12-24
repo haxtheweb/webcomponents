@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kimə",
-        "description": "Bu kimə gedir?"
+        "description": "Kartın ünvanlandığı şəxs."
       },
       {
         "property": "from",
         "title": "Kimdən",
-        "description": "Siz kimsiniz?"
+        "description": "Kartı göndərən kimi sizin adınız."
       },
       {
         "property": "message",
         "title": "Mesaj",
-        "description": "Nə demək istəyirsiniz?"
+        "description": "Kartın arxasındakı qeyd."
       },
       {
         "property": "postMarkLocations",
         "title": "Poçt möhürü yeri",
-        "description": "Bu kart haradan göndərilib?"
+        "description": "Poçt möhüründəki yerlər, məsələn, Paris - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Əsas foto mənbəyi",
-        "description": "Fotonuz harada yerləşir?"
+        "description": "Kartın ön üzündəki foto."
       },
       {
         "property": "stampSrc",
         "title": "Marka fotosu mənbəyi",
-        "description": "Fotonuz harada yerləşir?"
+        "description": "Markanın üzərindəki şəkil."
       }
     ]
   }

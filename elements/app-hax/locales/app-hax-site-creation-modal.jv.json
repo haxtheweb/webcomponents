@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Nggawe Situs...",
   "siteCreatedExclaim": "Situs Wis Digawe!",
   "closeModal": "Tutup modal",
-  "siteNameRequired": "Jeneng situs kudu diisi",
+  "siteNameRequired": "Ketik jeneng kanggo situs iki.",
   "siteNameMinLength": "Jeneng situs paling sethithik 3 karakter",
   "siteNameMaxLength": "Jeneng situs kudu kurang saka 50 karakter",
   "siteNameInvalidCharacters": "Jeneng situs mung bisa ngemot aksara, angka, spasi, tandha hubung, lan garis ngisor",

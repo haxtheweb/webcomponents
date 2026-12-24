@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Pārkārtot šo vienumu",
+  "reorderThisItem": "Pārvietot šo vienumu uz augšu vai uz leju",
   "up": "Uz augšu",
   "down": "Uz leju",
   "showItemFields": "Rādīt visus šī vienuma laukus",
   "hideItemFields": "Paslēpt šī vienuma laukus",
-  "copyThisItem": "Kopēt šo vienumu",
-  "remove": "Noņemt"
+  "copyThisItem": "Dublēt šo vienumu",
+  "remove": "Noņemt šo vienumu"
 }

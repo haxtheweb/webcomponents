@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL Qabeenyaa",
-        "description": "URL qabeenyaa."
+        "description": "Teessoo fuula weebii keessa galfamuu."
       },
       {
         "property": "height",
         "title": "Dheerina",
-        "description": "Dheerina iframe."
+        "description": "Olka'iinsa fuula keessa galfamee."
       },
       {
         "property": "width",
         "title": "Bal'ina",
-        "description": "Bal'ina iframe."
+        "description": "Bal'ina fuula keessa galfamee."
       }
     ],
     "advanced": [

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL ng Resource",
-        "description": "URL ng resource."
+        "description": "Link ng Discord channel (discord.com/channels/…) na ipapakita bilang live na widget."
       }
     ],
     "advanced": [

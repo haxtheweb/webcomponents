@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Нөөцийн URL",
-        "description": "Нөөцийн URL."
+        "description": "Оруулах вэб хуудасны хаяг."
       },
       {
         "property": "height",
         "title": "Өндөр",
-        "description": "Iframe-ийн өндөр."
+        "description": "Оруулсан хуудасны өндөр."
       },
       {
         "property": "width",
         "title": "Өргөн",
-        "description": "Iframe-ийн өргөн."
+        "description": "Оруулсан хуудасны өргөн."
       }
     ],
     "advanced": [

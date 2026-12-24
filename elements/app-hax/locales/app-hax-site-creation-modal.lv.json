@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Izveido vietni...",
   "siteCreatedExclaim": "Vietne izveidota!",
   "closeModal": "Aizvērt modālo logu",
-  "siteNameRequired": "Vietnes nosaukums ir obligāts",
+  "siteNameRequired": "Ievadiet vietnes nosaukumu.",
   "siteNameMinLength": "Vietnes nosaukumā jābūt vismaz 3 rakstzīmēm",
   "siteNameMaxLength": "Vietnes nosaukumā jābūt mazāk nekā 50 rakstzīmēm",
   "siteNameInvalidCharacters": "Vietnes nosaukumā drīkst būt tikai burti, cipari, atstarpes, defises un pasvītras",

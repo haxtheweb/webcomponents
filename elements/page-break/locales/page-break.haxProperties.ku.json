@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Weşandî",
-        "description": "Rûpelên neweşandî ji bikarhênerên dawî re veşartî ne."
+        "description": "Mêvan tenê rûpelên weşandî dibînin. Rakirina weşanê vê rûpelê û hemû rûpelên di bin wê de ji mêvanan vedişêre, di menuyan de jî; edîtorên têketî hîn jî wê dibînin."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Rûpelê kilît bike",
-        "description": "Hemû hêmanên li ser vê rûpelê kilît bike an veke."
+        "description": "Heta ku kilîda wê neyê vekirin, rê li ber guhertinên vê rûpelê (naverok, rewşa weşanê, jêbirin) digire. Naguherîne ka kî dikare wê bibîne."
       },
       {
         "property": "overridePathauto",

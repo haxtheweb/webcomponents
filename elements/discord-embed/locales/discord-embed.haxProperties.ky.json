@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Ресурстун URL дареги",
-        "description": "Ресурстун URL дареги."
+        "description": "Түз виджет катары көрсөтүлүүчү Discord каналынын шилтемеси (discord.com/channels/…)."
       }
     ],
     "advanced": [

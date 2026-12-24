@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Endurraða þessu atriði",
+  "reorderThisItem": "Færa þetta atriði upp eða niður",
   "up": "Upp",
   "down": "Niður",
   "showItemFields": "Sýna alla reiti fyrir þetta atriði",
   "hideItemFields": "Fela reiti fyrir þetta atriði",
-  "copyThisItem": "Afrita þetta atriði",
-  "remove": "Fjarlægja"
+  "copyThisItem": "Tvítaka þetta atriði",
+  "remove": "Fjarlægja þetta atriði"
 }

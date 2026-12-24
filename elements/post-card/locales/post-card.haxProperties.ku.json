@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Ji bo",
-        "description": "Ev ji bo kê diçe?"
+        "description": "Kesê ku kart jê re hatiye nivîsandin."
       },
       {
         "property": "from",
         "title": "Ji",
-        "description": "Tu kî yî?"
+        "description": "Navê te, wekî şandiyarê kartê."
       },
       {
         "property": "message",
         "title": "Peyam",
-        "description": "Tu dixwazî çi bibêjî?"
+        "description": "Nota li pişta kartê."
       },
       {
         "property": "postMarkLocations",
         "title": "Mohra Postê Ji",
-        "description": "Ev kart ji ku hate şandin?"
+        "description": "Cihên li ser mora posteyê, wekî Parîs - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Çavkaniya Wêneyê Sereke",
-        "description": "Wêneyê te li ku ye?"
+        "description": "Wêneya li pêşiya kartê."
       },
       {
         "property": "stampSrc",
         "title": "Çavkaniya Wêneyê Pûlê",
-        "description": "Wêneyê te li ku ye?"
+        "description": "Wêneya li ser pûlê."
       }
     ]
   }

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "რესურსის URL",
-        "description": "რესურსის URL."
+        "description": "Discord-ის არხის ბმული (discord.com/channels/…), რომელიც ცოცხალ ვიჯეტად გამოჩნდება."
       }
     ],
     "advanced": [

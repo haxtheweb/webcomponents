@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL resursă",
-        "description": "URL-ul resursei."
+        "description": "Linkul canalului Discord (discord.com/channels/…) de afișat ca widget live."
       }
     ],
     "advanced": [

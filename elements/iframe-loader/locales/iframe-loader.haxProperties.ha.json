@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL na Albarkatu",
-        "description": "URL na albarkatu."
+        "description": "Adireshin shafin yanar gizo da za a saka."
       },
       {
         "property": "height",
         "title": "Tsawo",
-        "description": "Tsawon iframe."
+        "description": "Tsayin shafin da aka saka."
       },
       {
         "property": "width",
         "title": "Faɗi",
-        "description": "Faɗin iframe."
+        "description": "Faɗin shafin da aka saka."
       }
     ],
     "advanced": [

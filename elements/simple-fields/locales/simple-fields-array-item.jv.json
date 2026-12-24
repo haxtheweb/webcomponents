@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Ganti urutan item iki",
+  "reorderThisItem": "Pindhah item iki munggah utawa mudhun",
   "up": "Munggah",
   "down": "Mudhun",
   "showItemFields": "Tuduhaké kabèh kolom kanggo item iki",
   "hideItemFields": "Dhelikaké kolom kanggo item iki",
-  "copyThisItem": "Salin item iki",
-  "remove": "Busak"
+  "copyThisItem": "Gandakake item iki",
+  "remove": "Busak item iki"
 }

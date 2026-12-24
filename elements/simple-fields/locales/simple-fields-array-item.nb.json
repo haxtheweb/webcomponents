@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Endre rekkefølge på dette elementet",
+  "reorderThisItem": "Flytt dette elementet opp eller ned",
   "up": "Opp",
   "down": "Ned",
   "showItemFields": "Vis alle felter for dette elementet",
   "hideItemFields": "Skjul felter for dette elementet",
-  "copyThisItem": "Kopier dette elementet",
-  "remove": "Fjern"
+  "copyThisItem": "Dupliser dette elementet",
+  "remove": "Fjern dette elementet"
 }

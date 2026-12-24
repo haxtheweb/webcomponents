@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "An wallafa",
-        "description": "Shafukan da ba a wallafa ba suna ɓoye ga masu amfani."
+        "description": "Baƙi suna ganin shafukan da aka wallafa ne kawai. Janye wallafa yana ɓoye wannan shafi da kowane shafi da ke ƙarƙashinsa daga baƙi, har da a cikin menu; editocin da suka shiga har yanzu suna ganinsa."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Kulle shafi",
-        "description": "Kulle ko buɗe dukan abubuwan da ke wannan shafi."
+        "description": "Hana canje-canje ga wannan shafi (abun ciki, matsayin wallafa, sharewa) har sai an buɗe shi. Ba ya canza wanda zai iya ganinsa."
       },
       {
         "property": "overridePathauto",

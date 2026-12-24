@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Mục tiêu",
-        "description": "Số hiệu UN SDG."
+        "description": "Mục tiêu nào trong 17 Mục tiêu Phát triển Bền vững của Liên Hợp Quốc sẽ được hiển thị."
       },
       {
         "property": "colorOnly",

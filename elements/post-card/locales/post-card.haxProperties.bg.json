@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "До",
-        "description": "До кого е предназначена?"
+        "description": "Човекът, до когото е адресирана картичката."
       },
       {
         "property": "from",
         "title": "От",
-        "description": "Кой сте вие?"
+        "description": "Вашето име като подател на картичката."
       },
       {
         "property": "message",
         "title": "Съобщение",
-        "description": "Какво искате да кажете?"
+        "description": "Посланието на гърба на картичката."
       },
       {
         "property": "postMarkLocations",
         "title": "Пощенско клеймо от",
-        "description": "Откъде е изпратена картичката?"
+        "description": "Местата на пощенското клеймо, например Париж - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Източник на основната снимка",
-        "description": "Къде се намира снимката ви?"
+        "description": "Снимката на лицевата страна на картичката."
       },
       {
         "property": "stampSrc",
         "title": "Източник на снимката на марката",
-        "description": "Къде се намира снимката ви?"
+        "description": "Картинката на пощенската марка."
       }
     ]
   }

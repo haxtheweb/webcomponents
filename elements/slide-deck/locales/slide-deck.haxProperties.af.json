@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Skyfiestel",
-    "description": "Bied 'n ingevoerde PowerPoint-skyfiestel skyfie vir skyfie aan, met sprekersnotas."
+    "description": "Bied 'n ingevoerde PowerPoint-skyfiestel skyfie vir skyfie aan, met sprekersnotas en opsionele vertelling wat per skyfie opgeneem is."
   },
   "settings": {
     "configure": [

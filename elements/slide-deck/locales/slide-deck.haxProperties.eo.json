@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Lumbilda prezentaĵo",
-    "description": "Prezenti importitan PowerPoint-prezentaĵon lumbildon post lumbildo, kun notoj de la parolanto."
+    "description": "Prezenti importitan PowerPoint-prezentaĵon lumbildon post lumbildo, kun notoj de la parolanto kaj nedeviga rakontado registrita por ĉiu lumbildo."
   },
   "settings": {
     "configure": [

@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Teksto antraštė.",
+        "description": "Ant vaizdo rodomas tekstas juostoje, kurią skaitytojai gali paslėpti.",
         "title": "Paaiškinimas"
       }
     ]

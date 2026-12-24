@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL del recurs",
-        "description": "URL del recurs."
+        "description": "Adreça de la pàgina web que vols incrustar."
       },
       {
         "property": "height",
         "title": "Alçada",
-        "description": "Alçada de l'iframe."
+        "description": "Alçada de la pàgina incrustada."
       },
       {
         "property": "width",
         "title": "Amplada",
-        "description": "Amplada de l'iframe."
+        "description": "Amplada de la pàgina incrustada."
       }
     ],
     "advanced": [

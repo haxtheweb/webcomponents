@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Mencipta Laman...",
   "siteCreatedExclaim": "Laman Dicipta!",
   "closeModal": "Tutup modal",
-  "siteNameRequired": "Nama laman diperlukan",
+  "siteNameRequired": "Masukkan nama untuk laman ini.",
   "siteNameMinLength": "Nama laman mestilah sekurang-kurangnya 3 aksara",
   "siteNameMaxLength": "Nama laman mestilah kurang daripada 50 aksara",
   "siteNameInvalidCharacters": "Nama laman hanya boleh mengandungi huruf, nombor, ruang, sempang dan garis bawah",

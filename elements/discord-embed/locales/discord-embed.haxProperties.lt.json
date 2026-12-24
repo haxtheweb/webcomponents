@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Ištekliaus URL",
-        "description": "Ištekliaus URL."
+        "description": "Discord kanalo nuoroda (discord.com/channels/…), rodoma kaip tiesioginis valdiklis."
       }
     ],
     "advanced": [

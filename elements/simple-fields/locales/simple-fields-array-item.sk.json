@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Zmeniť poradie tejto položky",
+  "reorderThisItem": "Posunúť túto položku nahor alebo nadol",
   "up": "Hore",
   "down": "Dole",
   "showItemFields": "Zobraziť všetky polia tejto položky",
   "hideItemFields": "Skryť polia tejto položky",
-  "copyThisItem": "Kopírovať túto položku",
-  "remove": "Odstrániť"
+  "copyThisItem": "Duplikovať túto položku",
+  "remove": "Odstrániť túto položku"
 }

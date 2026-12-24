@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Oppretter nettsted...",
   "siteCreatedExclaim": "Nettsted opprettet!",
   "closeModal": "Lukk dialogboks",
-  "siteNameRequired": "Nettstedsnavn er påkrevd",
+  "siteNameRequired": "Skriv inn et navn på nettstedet.",
   "siteNameMinLength": "Nettstedsnavnet må ha minst 3 tegn",
   "siteNameMaxLength": "Nettstedsnavnet må ha færre enn 50 tegn",
   "siteNameInvalidCharacters": "Nettstedsnavnet kan bare inneholde bokstaver, tall, mellomrom, bindestreker og understreker",

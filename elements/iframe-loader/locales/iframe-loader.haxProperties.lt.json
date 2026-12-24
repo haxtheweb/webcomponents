@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ištekliaus URL",
-        "description": "Ištekliaus URL."
+        "description": "Įterpiamo tinklalapio adresas."
       },
       {
         "property": "height",
         "title": "Aukštis",
-        "description": "Iframe aukštis."
+        "description": "Įterpto puslapio aukštis."
       },
       {
         "property": "width",
         "title": "Plotis",
-        "description": "Iframe plotis."
+        "description": "Įterpto puslapio plotis."
       }
     ],
     "advanced": [

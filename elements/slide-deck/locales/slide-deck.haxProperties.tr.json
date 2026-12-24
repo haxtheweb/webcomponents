@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Slayt destesi",
-    "description": "İçe aktarılan bir PowerPoint sunusunu konuşmacı notlarıyla slayt slayt sunun."
+    "description": "İçe aktarılan bir PowerPoint sunusunu konuşmacı notları ve her slayt için isteğe bağlı kaydedilmiş anlatımla slayt slayt sunun."
   },
   "settings": {
     "configure": [

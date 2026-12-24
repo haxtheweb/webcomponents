@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Dëst Element nei uerdnen",
+  "reorderThisItem": "Dëst Element erop oder erof réckelen",
   "up": "Erop",
   "down": "Erof",
   "showItemFields": "All Felder fir dëst Element weisen",
   "hideItemFields": "Felder fir dëst Element verstoppen",
-  "copyThisItem": "Dëst Element kopéieren",
-  "remove": "Ewechhuelen"
+  "copyThisItem": "Dëst Element duplizéieren",
+  "remove": "Dëst Element ewechhuelen"
 }

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "የሀብት URL",
-        "description": "የሀብት URL።"
+        "description": "እንደ ቀጥታ ምግብር የሚታይ የDiscord ቻናል አገናኝ (discord.com/channels/…)።"
       }
     ],
     "advanced": [

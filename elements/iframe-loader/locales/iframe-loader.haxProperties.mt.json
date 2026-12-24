@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL tar-riżorsa",
-        "description": "URL tar-riżorsa."
+        "description": "L-indirizz tal-paġna web li trid tinkorpora."
       },
       {
         "property": "height",
         "title": "Għoli",
-        "description": "L-għoli tal-iframe."
+        "description": "L-għoli tal-paġna inkorporata."
       },
       {
         "property": "width",
         "title": "Wisa'",
-        "description": "Il-wisa' tal-iframe."
+        "description": "Il-wisa' tal-paġna inkorporata."
       }
     ],
     "advanced": [

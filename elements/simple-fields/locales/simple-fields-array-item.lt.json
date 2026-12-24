@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Pertvarkyti šį elementą",
+  "reorderThisItem": "Perkelti šį elementą aukštyn arba žemyn",
   "up": "Aukštyn",
   "down": "Žemyn",
   "showItemFields": "Rodyti visus šio elemento laukus",
   "hideItemFields": "Slėpti šio elemento laukus",
-  "copyThisItem": "Kopijuoti šį elementą",
-  "remove": "Pašalinti"
+  "copyThisItem": "Dubliuoti šį elementą",
+  "remove": "Pašalinti šį elementą"
 }

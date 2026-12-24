@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Çeşmäniň URL-i",
-        "description": "Çeşmäniň URL-i."
+        "description": "Janly widjet hökmünde görkeziljek Discord kanalynyň baglanyşygy (discord.com/channels/…)."
       }
     ],
     "advanced": [

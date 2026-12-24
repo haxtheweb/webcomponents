@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Athordaigh an mhír seo",
+  "reorderThisItem": "Bog an mhír seo suas nó síos",
   "up": "Suas",
   "down": "Síos",
   "showItemFields": "Taispeáin gach réimse don mhír seo",
   "hideItemFields": "Folaigh réimsí don mhír seo",
-  "copyThisItem": "Cóipeáil an mhír seo",
-  "remove": "Bain"
+  "copyThisItem": "Dúblaigh an mhír seo",
+  "remove": "Bain an mhír seo"
 }

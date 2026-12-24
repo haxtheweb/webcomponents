@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Predstavitev",
-    "description": "Predstavite uvoženo predstavitev PowerPoint prosojnico za prosojnico, z opombami govornika."
+    "description": "Predstavite uvoženo predstavitev PowerPoint prosojnico za prosojnico, z opombami govornika in neobvezno pripovedjo, posneto za vsako prosojnico."
   },
   "settings": {
     "configure": [

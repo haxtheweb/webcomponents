@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Duke krijuar sajtin...",
   "siteCreatedExclaim": "Sajti u krijua!",
   "closeModal": "Mbyll dritaren",
-  "siteNameRequired": "Emri i sajtit është i detyrueshëm",
+  "siteNameRequired": "Shkruaj një emër për sajtin.",
   "siteNameMinLength": "Emri i sajtit duhet të ketë të paktën 3 karaktere",
   "siteNameMaxLength": "Emri i sajtit duhet të ketë më pak se 50 karaktere",
   "siteNameInvalidCharacters": "Emri i sajtit mund të përmbajë vetëm shkronja, numra, hapësira, viza dhe nënvija",

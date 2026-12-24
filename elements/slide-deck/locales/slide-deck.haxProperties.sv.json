@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Bildspel",
-    "description": "Visa en importerad PowerPoint-presentation bild för bild, med talaranteckningar."
+    "description": "Visa en importerad PowerPoint-presentation bild för bild, med talaranteckningar och valfri berättarröst inspelad för varje bild."
   },
   "settings": {
     "configure": [

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Hulpbron-URL",
-        "description": "Hulpbron-URL."
+        "description": "Skakel na 'n Discord-kanaal (discord.com/channels/…) om as 'n lewendige legstuk te wys."
       }
     ],
     "advanced": [

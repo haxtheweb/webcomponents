@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "وسیلے کا URL",
-        "description": "وسیلے کا URL۔"
+        "description": "Discord چینل کا لنک (discord.com/channels/…) جسے لائیو ویجیٹ کے طور پر دکھانا ہے۔"
       }
     ],
     "advanced": [

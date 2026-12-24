@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "文字标题。",
+        "description": "显示辣图片浪个文字，摆辣一条读者可以隐藏个横条里。",
         "title": "说明文字"
       }
     ]

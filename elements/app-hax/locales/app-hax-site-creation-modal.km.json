@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "កំពុងបង្កើតគេហទំព័រ...",
   "siteCreatedExclaim": "បានបង្កើតគេហទំព័រ!",
   "closeModal": "បិទផ្ទាំង",
-  "siteNameRequired": "ត្រូវការឈ្មោះគេហទំព័រ",
+  "siteNameRequired": "បញ្ចូលឈ្មោះសម្រាប់គេហទំព័រ។",
   "siteNameMinLength": "ឈ្មោះគេហទំព័រត្រូវមានយ៉ាងហោចណាស់ 3 តួអក្សរ",
   "siteNameMaxLength": "ឈ្មោះគេហទំព័រត្រូវតិចជាង 50 តួអក្សរ",
   "siteNameInvalidCharacters": "ឈ្មោះគេហទំព័រអាចមានតែអក្សរ លេខ ដកឃ្លា សញ្ញាដាច់ និងសញ្ញាគូសក្រោមប៉ុណ្ណោះ",

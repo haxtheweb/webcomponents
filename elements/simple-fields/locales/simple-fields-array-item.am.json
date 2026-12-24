@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "ይህን ንጥል እንደገና አደራጅ",
+  "reorderThisItem": "ይህን ንጥል ወደ ላይ ወይም ወደ ታች አንቀሳቅስ",
   "up": "ወደ ላይ",
   "down": "ወደ ታች",
   "showItemFields": "ለዚህ ንጥል ሁሉንም መስኮች አሳይ",
   "hideItemFields": "ለዚህ ንጥል መስኮችን ደብቅ",
-  "copyThisItem": "ይህን ንጥል ቅዳ",
-  "remove": "አስወግድ"
+  "copyThisItem": "ይህን ንጥል አባዛ",
+  "remove": "ይህን ንጥል አስወግድ"
 }

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL Sumber Daya",
-        "description": "URL sumber daya."
+        "description": "Alamat kaca web sing arep disematake."
       },
       {
         "property": "height",
         "title": "Dhuwur",
-        "description": "Dhuwure iframe."
+        "description": "Dhuwure kaca sing disematake."
       },
       {
         "property": "width",
         "title": "Amba",
-        "description": "Ambane iframe."
+        "description": "Ambane kaca sing disematake."
       }
     ],
     "advanced": [

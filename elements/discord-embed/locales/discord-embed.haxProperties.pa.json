@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "ਸਰੋਤ URL",
-        "description": "ਸਰੋਤ URL।"
+        "description": "ਲਾਈਵ ਵਿਜੇਟ ਵਜੋਂ ਦਿਖਾਉਣ ਲਈ Discord ਚੈਨਲ ਦਾ ਲਿੰਕ (discord.com/channels/…)।"
       }
     ],
     "advanced": [

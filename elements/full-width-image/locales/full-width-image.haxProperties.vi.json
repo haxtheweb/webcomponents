@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tiêu đề văn bản.",
+        "description": "Văn bản hiển thị trên hình ảnh, trong một dải mà người đọc có thể ẩn.",
         "title": "Chú thích"
       }
     ]

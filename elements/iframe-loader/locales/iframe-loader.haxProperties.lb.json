@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ressource-URL",
-        "description": "Ressource-URL."
+        "description": "Adress vun der Websäit, déi agebett gëtt."
       },
       {
         "property": "height",
         "title": "Héicht",
-        "description": "Héicht vum iframe."
+        "description": "Héicht vun der agebetter Säit."
       },
       {
         "property": "width",
         "title": "Breet",
-        "description": "Breet vum iframe."
+        "description": "Breet vun der agebetter Säit."
       }
     ],
     "advanced": [

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Oan",
-        "description": "Foar wa is dizze kaart?"
+        "description": "De persoan oan wa't de kaart rjochte is."
       },
       {
         "property": "from",
         "title": "Fan",
-        "description": "Wa binne jo?"
+        "description": "Jo namme, as ôfstjoerder fan de kaart."
       },
       {
         "property": "message",
         "title": "Berjocht",
-        "description": "Wat wolle jo sizze?"
+        "description": "It berjocht op de efterkant fan de kaart."
       },
       {
         "property": "postMarkLocations",
         "title": "Poststimpel fan",
-        "description": "Wêr wei is dizze kaart ferstjoerd?"
+        "description": "Plakken op it poststimpel, lykas Parys - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Boarne fan de haadfoto",
-        "description": "Wêr stiet jo foto?"
+        "description": "De foto op de foarkant fan de kaart."
       },
       {
         "property": "stampSrc",
         "title": "Boarne fan de postsegelfoto",
-        "description": "Wêr stiet jo foto?"
+        "description": "De ôfbylding op de postsegel."
       }
     ]
   }

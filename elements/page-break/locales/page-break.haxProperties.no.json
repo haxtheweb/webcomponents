@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publisert",
-        "description": "Upubliserte sider er skjult for sluttbrukere."
+        "description": "Besøkende ser bare publiserte sider. Hvis du avpubliserer siden, skjules den og alle sidene under den for besøkende, også i menyer; innloggede redaktører ser dem fortsatt."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Lås siden",
-        "description": "Lås eller lås opp alle elementer på denne siden."
+        "description": "Stopp endringer på denne siden (innhold, publiseringsstatus, sletting) til den låses opp. Dette endrer ikke hvem som kan se den."
       },
       {
         "property": "overridePathauto",

@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Slaidu kopa",
-    "description": "Prezentēt importētu PowerPoint prezentāciju slaidu pa slaidam ar runātāja piezīmēm."
+    "description": "Rādiet importētu PowerPoint prezentāciju slaidu pa slaidam ar runātāja piezīmēm un neobligātu katram slaidam ierakstītu stāstījumu."
   },
   "settings": {
     "configure": [

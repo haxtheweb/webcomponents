@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "ਇਸ ਆਈਟਮ ਦਾ ਕ੍ਰਮ ਬਦਲੋ",
+  "reorderThisItem": "ਇਸ ਆਈਟਮ ਨੂੰ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਲਿਜਾਓ",
   "up": "ਉੱਪਰ",
   "down": "ਹੇਠਾਂ",
   "showItemFields": "ਇਸ ਆਈਟਮ ਦੇ ਸਾਰੇ ਖੇਤਰ ਦਿਖਾਓ",
   "hideItemFields": "ਇਸ ਆਈਟਮ ਦੇ ਖੇਤਰ ਲੁਕਾਓ",
-  "copyThisItem": "ਇਹ ਆਈਟਮ ਕਾਪੀ ਕਰੋ",
-  "remove": "ਹਟਾਓ"
+  "copyThisItem": "ਇਸ ਆਈਟਮ ਦੀ ਨਕਲ ਬਣਾਓ",
+  "remove": "ਇਹ ਆਈਟਮ ਹਟਾਓ"
 }

@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Berrordenatu elementu hau",
+  "reorderThisItem": "Mugitu elementu hau gora edo behera",
   "up": "Gora",
   "down": "Behera",
   "showItemFields": "Erakutsi elementu honen eremu guztiak",
   "hideItemFields": "Ezkutatu elementu honen eremuak",
-  "copyThisItem": "Kopiatu elementu hau",
-  "remove": "Kendu"
+  "copyThisItem": "Bikoiztu elementu hau",
+  "remove": "Kendu elementu hau"
 }

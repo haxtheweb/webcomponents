@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "ግብ",
-        "description": "የUN SDG ቁጥር።"
+        "description": "ከ17ቱ የተባበሩት መንግሥታት ዘላቂ የልማት ግቦች የትኛው እንደሚታይ።"
       },
       {
         "property": "colorOnly",

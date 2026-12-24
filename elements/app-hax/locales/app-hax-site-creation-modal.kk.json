@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Сайт жасалуда...",
   "siteCreatedExclaim": "Сайт жасалды!",
   "closeModal": "Модальды терезені жабу",
-  "siteNameRequired": "Сайт атауы міндетті",
+  "siteNameRequired": "Сайттың атауын енгізіңіз.",
   "siteNameMinLength": "Сайт атауы кемінде 3 таңбадан тұруы керек",
   "siteNameMaxLength": "Сайт атауы 50 таңбадан аз болуы керек",
   "siteNameInvalidCharacters": "Сайт атауында тек әріптер, сандар, бос орындар, дефистер және астын сызу белгілері болуы мүмкін",

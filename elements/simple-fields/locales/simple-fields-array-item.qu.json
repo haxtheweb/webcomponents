@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Kay kaqta hukmanta ch'uyanchay",
+  "reorderThisItem": "Kay kaqta wichayman utaq urayman astay",
   "up": "Hanaq",
   "down": "Uray",
   "showItemFields": "Kay kaqpa llapan pampankunata rikuchiy",
   "hideItemFields": "Kay kaqpa pampankunata pakay",
-  "copyThisItem": "Kay kaqta kikinchay",
-  "remove": "Hurquy"
+  "copyThisItem": "Kay kaqta iskaychay",
+  "remove": "Kay kaqta hurquy"
 }

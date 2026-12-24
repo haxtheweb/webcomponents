@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Til",
-        "description": "Til hvers fer þetta?"
+        "description": "Manneskjan sem kortið er stílað á."
       },
       {
         "property": "from",
         "title": "Frá",
-        "description": "Hver ert þú?"
+        "description": "Nafnið þitt, sem sendandi kortsins."
       },
       {
         "property": "message",
         "title": "Skilaboð",
-        "description": "Hvað viltu segja?"
+        "description": "Skilaboðin aftan á kortinu."
       },
       {
         "property": "postMarkLocations",
         "title": "Póststimplað frá",
-        "description": "Hvaðan var þetta kort sent?"
+        "description": "Staðir á póststimplinum, til dæmis París - Róm."
       },
       {
         "property": "photoSrc",
         "title": "Uppruni aðalmyndar",
-        "description": "Hvar er myndin þín staðsett?"
+        "description": "Ljósmyndin framan á kortinu."
       },
       {
         "property": "stampSrc",
         "title": "Uppruni frímerkjamyndar",
-        "description": "Hvar er myndin þín staðsett?"
+        "description": "Myndin á frímerkinu."
       }
     ]
   }

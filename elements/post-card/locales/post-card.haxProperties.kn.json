@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ಗೆ",
-        "description": "ಇದು ಯಾರಿಗೆ ಹೋಗುತ್ತಿದೆ?"
+        "description": "ಕಾರ್ಡ್ ಯಾರಿಗೆ ಬರೆಯಲಾಗಿದೆಯೋ ಆ ವ್ಯಕ್ತಿ."
       },
       {
         "property": "from",
         "title": "ಇಂದ",
-        "description": "ನೀವು ಯಾರು?"
+        "description": "ಕಾರ್ಡ್ ಕಳುಹಿಸುವವರಾಗಿ ನಿಮ್ಮ ಹೆಸರು."
       },
       {
         "property": "message",
         "title": "ಸಂದೇಶ",
-        "description": "ನೀವು ಏನು ಹೇಳಲು ಬಯಸುತ್ತೀರಿ?"
+        "description": "ಕಾರ್ಡ್‌ನ ಹಿಂಭಾಗದಲ್ಲಿರುವ ಟಿಪ್ಪಣಿ."
       },
       {
         "property": "postMarkLocations",
         "title": "ಅಂಚೆ ಮುದ್ರೆಯ ಸ್ಥಳ",
-        "description": "ಈ ಕಾರ್ಡ್ ಎಲ್ಲಿಂದ ಕಳುಹಿಸಲಾಗಿದೆ?"
+        "description": "ಅಂಚೆ ಮುದ್ರೆಯ ಮೇಲಿನ ಸ್ಥಳಗಳು, ಉದಾಹರಣೆಗೆ ಪ್ಯಾರಿಸ್ - ರೋಮ್."
       },
       {
         "property": "photoSrc",
         "title": "ಮುಖ್ಯ ಫೋಟೋದ ಮೂಲ",
-        "description": "ನಿಮ್ಮ ಫೋಟೋ ಎಲ್ಲಿದೆ?"
+        "description": "ಕಾರ್ಡ್‌ನ ಮುಂಭಾಗದಲ್ಲಿರುವ ಫೋಟೋ."
       },
       {
         "property": "stampSrc",
         "title": "ಅಂಚೆಚೀಟಿ ಫೋಟೋದ ಮೂಲ",
-        "description": "ನಿಮ್ಮ ಫೋಟೋ ಎಲ್ಲಿದೆ?"
+        "description": "ಅಂಚೆಚೀಟಿಯ ಮೇಲಿನ ಚಿತ್ರ."
       }
     ]
   }

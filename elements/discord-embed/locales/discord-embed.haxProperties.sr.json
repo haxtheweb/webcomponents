@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL ресурса",
-        "description": "URL ресурса."
+        "description": "Веза ка Discord каналу (discord.com/channels/…) који ће се приказати као виџет уживо."
       }
     ],
     "advanced": [

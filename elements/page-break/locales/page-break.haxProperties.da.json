@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Udgivet",
-        "description": "Ikke-udgivne sider er skjult for slutbrugere."
+        "description": "Besøgende ser kun udgivne sider. Hvis du ophæver udgivelsen, skjules denne side og alle sider under den for besøgende, også i menuer; redaktører, der er logget ind, kan stadig se dem."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Lås side",
-        "description": "Lås eller lås op for alle elementer på denne side."
+        "description": "Stop ændringer af denne side (indhold, udgivelsesstatus, sletning), indtil den låses op. Det ændrer ikke, hvem der kan se den."
       },
       {
         "property": "overridePathauto",

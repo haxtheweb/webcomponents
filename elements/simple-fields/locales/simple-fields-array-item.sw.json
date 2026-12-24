@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Panga upya kipengee hiki",
+  "reorderThisItem": "Sogeza kipengee hiki juu au chini",
   "up": "Juu",
   "down": "Chini",
   "showItemFields": "Onyesha sehemu zote za kipengee hiki",
   "hideItemFields": "Ficha sehemu za kipengee hiki",
-  "copyThisItem": "Nakili kipengee hiki",
-  "remove": "Ondoa"
+  "copyThisItem": "Rudufu kipengee hiki",
+  "remove": "Ondoa kipengee hiki"
 }

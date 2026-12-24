@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "سائيٽ ٺهي رهي آهي...",
   "siteCreatedExclaim": "سائيٽ ٺهي وئي!",
   "closeModal": "موڊل بند ڪريو",
-  "siteNameRequired": "سائيٽ جو نالو لازمي آهي",
+  "siteNameRequired": "سائيٽ لاءِ نالو داخل ڪريو.",
   "siteNameMinLength": "سائيٽ جو نالو گهٽ ۾ گهٽ 3 اکرن جو هجڻ گهرجي",
   "siteNameMaxLength": "سائيٽ جو نالو 50 اکرن کان گهٽ هجڻ گهرجي",
   "siteNameInvalidCharacters": "سائيٽ جي نالي ۾ صرف اکر، انگ، خال، هائيفن ۽ انڊر اسڪور ٿي سگهن ٿا",

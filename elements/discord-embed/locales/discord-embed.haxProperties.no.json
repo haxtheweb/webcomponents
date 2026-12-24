@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Ressurs-URL",
-        "description": "Ressurs-URL."
+        "description": "Lenke til en Discord-kanal (discord.com/channels/…) som vises som en direkteoppdatert widget."
       }
     ],
     "advanced": [

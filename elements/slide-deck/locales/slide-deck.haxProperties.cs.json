@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Prezentace",
-    "description": "Prezentujte importovanou prezentaci PowerPoint snímek po snímku s poznámkami řečníka."
+    "description": "Prezentujte importovanou prezentaci PowerPoint snímek po snímku s poznámkami řečníka a volitelným komentářem nahraným k jednotlivým snímkům."
   },
   "settings": {
     "configure": [

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL auðlindar",
-        "description": "URL auðlindar."
+        "description": "Tengill á Discord-rás (discord.com/channels/…) til að sýna sem lifandi græju."
       }
     ],
     "advanced": [

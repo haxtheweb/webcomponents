@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Slaydlar to‘plami",
-    "description": "Import qilingan PowerPoint taqdimotini ma’ruzachi qaydlari bilan slaydma-slayd namoyish qilish."
+    "description": "Import qilingan PowerPoint taqdimotini maʼruzachi qaydlari va ixtiyoriy ravishda har bir slayd uchun yozilgan ovozli izoh bilan slaydma-slayd namoyish qilish."
   },
   "settings": {
     "configure": [

@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "ဆိုက် ဖန်တီးနေသည်...",
   "siteCreatedExclaim": "ဆိုက် ဖန်တီးပြီးပါပြီ!",
   "closeModal": "မော်ဒယ်ကို ပိတ်ရန်",
-  "siteNameRequired": "ဆိုက်အမည် လိုအပ်သည်",
+  "siteNameRequired": "ဆိုက်အတွက် အမည်တစ်ခု ထည့်ပါ။",
   "siteNameMinLength": "ဆိုက်အမည်သည် အနည်းဆုံး စာလုံး ၃ လုံး ရှိရမည်",
   "siteNameMaxLength": "ဆိုက်အမည်သည် စာလုံး ၅၀ အောက် ဖြစ်ရမည်",
   "siteNameInvalidCharacters": "ဆိုက်အမည်တွင် စာလုံးများ၊ ဂဏန်းများ၊ space များ၊ တုံးတိုများနှင့် underscore များသာ ပါဝင်နိုင်သည်",

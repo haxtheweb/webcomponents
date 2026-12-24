@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Dib u habee shaygan",
+  "reorderThisItem": "Shaygan kor ama hoos u dhaqaaji",
   "up": "Kor",
   "down": "Hoos",
   "showItemFields": "Muuji dhammaan goobaha shaygan",
   "hideItemFields": "Qari goobaha shaygan",
-  "copyThisItem": "Koobi shaygan",
-  "remove": "Ka saar"
+  "copyThisItem": "Nuqul ka samee shaygan",
+  "remove": "Ka saar shaygan"
 }

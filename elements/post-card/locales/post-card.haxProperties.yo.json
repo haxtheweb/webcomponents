@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Sí",
-        "description": "Ta ni èyí ń lọ sọ́dọ̀ rẹ̀?"
+        "description": "Ẹni tí a kọ káàdì náà sí."
       },
       {
         "property": "from",
         "title": "Láti",
-        "description": "Ta ni ọ́?"
+        "description": "Orúkọ rẹ, gẹ́gẹ́ bí olùfiránṣẹ́ káàdì náà."
       },
       {
         "property": "message",
         "title": "Ìfiránṣẹ́",
-        "description": "Kí ni o fẹ́ sọ?"
+        "description": "Ọ̀rọ̀ tó wà lẹ́yìn káàdì náà."
       },
       {
         "property": "postMarkLocations",
         "title": "Tí a fi òǹtẹ̀ lù láti",
-        "description": "Ibo ni a ti fi káàdì yìí ránṣẹ́?"
+        "description": "Àwọn ibi tó wà lórí òǹtẹ̀ ìfìwéránṣẹ́, bíi Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Orísun Fọ́tò Àkọ́kọ́",
-        "description": "Ibo ni fọ́tò rẹ wà?"
+        "description": "Fọ́tò tó wà níwájú káàdì náà."
       },
       {
         "property": "stampSrc",
         "title": "Orísun Fọ́tò Òǹtẹ̀",
-        "description": "Ibo ni fọ́tò rẹ wà?"
+        "description": "Àwòrán tó wà lórí sítáǹbù náà."
       }
     ]
   }

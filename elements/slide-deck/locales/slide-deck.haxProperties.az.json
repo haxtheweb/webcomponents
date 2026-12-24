@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Slayd dəsti",
-    "description": "İdxal edilmiş PowerPoint təqdimatını məruzəçi qeydləri ilə slayd-slayd təqdim edin."
+    "description": "İdxal edilmiş PowerPoint təqdimatını məruzəçi qeydləri və istəyə görə hər slayd üçün yazılmış səsli şərhlə slayd-slayd təqdim edin."
   },
   "settings": {
     "configure": [

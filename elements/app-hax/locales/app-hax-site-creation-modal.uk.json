@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Створення сайту...",
   "siteCreatedExclaim": "Сайт створено!",
   "closeModal": "Закрити вікно",
-  "siteNameRequired": "Назва сайту обов'язкова",
+  "siteNameRequired": "Введіть назву сайту.",
   "siteNameMinLength": "Назва сайту має містити щонайменше 3 символи",
   "siteNameMaxLength": "Назва сайту має містити менше 50 символів",
   "siteNameInvalidCharacters": "Назва сайту може містити лише літери, цифри, пробіли, дефіси та підкреслення",

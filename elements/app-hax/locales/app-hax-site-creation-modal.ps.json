@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "سایټ جوړېږي...",
   "siteCreatedExclaim": "سایټ جوړ شو!",
   "closeModal": "مودال وتړئ",
-  "siteNameRequired": "د سایټ نوم اړین دی",
+  "siteNameRequired": "د سایټ لپاره نوم دننه کړئ.",
   "siteNameMinLength": "د سایټ نوم باید لږ تر لږه ۳ توري ولري",
   "siteNameMaxLength": "د سایټ نوم باید له ۵۰ تورو کم وي",
   "siteNameInvalidCharacters": "د سایټ نوم یوازې توري، شمېرې، تشې ځایونه، هایفنونه او انډرسکورونه لرلی شي",

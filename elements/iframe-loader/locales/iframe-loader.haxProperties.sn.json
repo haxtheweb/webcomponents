@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL yeZviwanikwa",
-        "description": "URL yeZviwanikwa."
+        "description": "Kero yepeji rewebhu rekuisa mukati."
       },
       {
         "property": "height",
         "title": "Kureba",
-        "description": "Kureba kweiframe."
+        "description": "Kureba kwepeji rakaiswa mukati."
       },
       {
         "property": "width",
         "title": "Upamhi",
-        "description": "Upamhi hweiframe."
+        "description": "Upamhi hwepeji rakaiswa mukati."
       }
     ],
     "advanced": [

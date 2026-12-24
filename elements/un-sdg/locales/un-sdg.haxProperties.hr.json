@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Cilj",
-        "description": "Broj UN SDG cilja."
+        "description": "Koji od 17 UN-ovih ciljeva održivog razvoja prikazati."
       },
       {
         "property": "colorOnly",

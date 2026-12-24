@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "بنام",
-        "description": "یہ کس کو جا رہا ہے؟"
+        "description": "وہ شخص جس کے نام کارڈ ہے۔"
       },
       {
         "property": "from",
         "title": "منجانب",
-        "description": "آپ کون ہیں؟"
+        "description": "کارڈ بھیجنے والے کے طور پر آپ کا نام۔"
       },
       {
         "property": "message",
         "title": "پیغام",
-        "description": "آپ کیا کہنا چاہتے ہیں؟"
+        "description": "کارڈ کی پشت پر لکھا پیغام۔"
       },
       {
         "property": "postMarkLocations",
         "title": "ڈاک مہر کا مقام",
-        "description": "یہ کارڈ کہاں سے بھیجا گیا؟"
+        "description": "ڈاک کی مہر پر درج مقامات، جیسے پیرس - روم۔"
       },
       {
         "property": "photoSrc",
         "title": "مرکزی تصویر کا ماخذ",
-        "description": "آپ کی تصویر کہاں موجود ہے؟"
+        "description": "کارڈ کے سامنے والی تصویر۔"
       },
       {
         "property": "stampSrc",
         "title": "ٹکٹ کی تصویر کا ماخذ",
-        "description": "آپ کی تصویر کہاں موجود ہے؟"
+        "description": "ڈاک ٹکٹ پر موجود تصویر۔"
       }
     ]
   }

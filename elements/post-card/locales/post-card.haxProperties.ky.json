@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Кимге",
-        "description": "Бул кимге жөнөтүлөт?"
+        "description": "Открытка арналган адам."
       },
       {
         "property": "from",
         "title": "Кимден",
-        "description": "Сиз кимсиз?"
+        "description": "Открытканы жөнөтүүчү катары сиздин атыңыз."
       },
       {
         "property": "message",
         "title": "Билдирүү",
-        "description": "Эмне айткыңыз келет?"
+        "description": "Открытканын артындагы жазуу."
       },
       {
         "property": "postMarkLocations",
         "title": "Почта мөөрү кайдан",
-        "description": "Бул карта кайдан жөнөтүлгөн?"
+        "description": "Почта мөөрүндөгү жерлер, мисалы, Париж - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Негизги сүрөттүн булагы",
-        "description": "Сүрөтүңүз кайда жайгашкан?"
+        "description": "Открытканын бет жагындагы фото."
       },
       {
         "property": "stampSrc",
         "title": "Марканын сүрөтүнүн булагы",
-        "description": "Сүрөтүңүз кайда жайгашкан?"
+        "description": "Почта маркасындагы сүрөт."
       }
     ]
   }

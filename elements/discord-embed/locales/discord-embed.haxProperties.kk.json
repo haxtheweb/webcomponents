@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Ресурс URL-і",
-        "description": "Ресурс URL-і."
+        "description": "Тікелей виджет ретінде көрсетілетін Discord арнасының сілтемесі (discord.com/channels/…)."
       }
     ],
     "advanced": [

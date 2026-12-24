@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Teksta virsraksts.",
+        "description": "Teksts virs attēla joslā, ko lasītāji var paslēpt.",
         "title": "Paraksts"
       }
     ]

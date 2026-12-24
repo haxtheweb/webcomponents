@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Për",
-        "description": "Për kë është?"
+        "description": "Personi të cilit i drejtohet kartolina."
       },
       {
         "property": "from",
         "title": "Nga",
-        "description": "Kush jeni ju?"
+        "description": "Emri juaj, si dërguesi i kartolinës."
       },
       {
         "property": "message",
         "title": "Mesazhi",
-        "description": "Çfarë doni të thoni?"
+        "description": "Shënimi në anën e pasme të kartolinës."
       },
       {
         "property": "postMarkLocations",
         "title": "Vula postare nga",
-        "description": "Nga u dërgua kjo kartolinë?"
+        "description": "Vendet në vulën postare, si p.sh. Paris - Romë."
       },
       {
         "property": "photoSrc",
         "title": "Burimi i fotos kryesore",
-        "description": "Ku ndodhet fotoja juaj?"
+        "description": "Fotoja në anën e përparme të kartolinës."
       },
       {
         "property": "stampSrc",
         "title": "Burimi i fotos së pullës",
-        "description": "Ku ndodhet fotoja juaj?"
+        "description": "Fotografia në pullë."
       }
     ]
   }

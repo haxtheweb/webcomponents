@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "До",
-        "description": "До кого оди ова?"
+        "description": "Лицето на кое му е упатена картичката."
       },
       {
         "property": "from",
         "title": "Од",
-        "description": "Кој сте вие?"
+        "description": "Вашето име, како испраќач на картичката."
       },
       {
         "property": "message",
         "title": "Порака",
-        "description": "Што сакате да кажете?"
+        "description": "Пораката на задната страна од картичката."
       },
       {
         "property": "postMarkLocations",
         "title": "Поштенски жиг од",
-        "description": "Од каде е испратена оваа картичка?"
+        "description": "Места на поштенскиот жиг, како Париз - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Извор на главната фотографија",
-        "description": "Каде се наоѓа вашата фотографија?"
+        "description": "Фотографијата на предната страна од картичката."
       },
       {
         "property": "stampSrc",
         "title": "Извор на фотографијата на марката",
-        "description": "Каде се наоѓа вашата фотографија?"
+        "description": "Сликата на поштенската марка."
       }
     ]
   }

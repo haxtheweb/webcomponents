@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "වෙත",
-        "description": "මෙය යවන්නේ කාටද?"
+        "description": "පත යොමු කර ඇති පුද්ගලයා."
       },
       {
         "property": "from",
         "title": "වෙතින්",
-        "description": "ඔබ කවුද?"
+        "description": "පත යවන්නා ලෙස ඔබේ නම."
       },
       {
         "property": "message",
         "title": "පණිවිඩය",
-        "description": "ඔබට කීමට අවශ්‍ය කුමක්ද?"
+        "description": "පතේ පිටුපස ඇති සටහන."
       },
       {
         "property": "postMarkLocations",
         "title": "තැපැල් මුද්‍රාව තැබූ ස්ථානය",
-        "description": "මෙම පත එවා ඇත්තේ කොහේ සිටද?"
+        "description": "තැපැල් මුද්‍රාවේ ඇති ස්ථාන, උදාහරණයක් ලෙස පැරිස් - රෝමය."
       },
       {
         "property": "photoSrc",
         "title": "ප්‍රධාන ඡායාරූප මූලාශ්‍රය",
-        "description": "ඔබේ ඡායාරූපය පිහිටා ඇත්තේ කොහේද?"
+        "description": "පතේ ඉදිරිපස ඇති ඡායාරූපය."
       },
       {
         "property": "stampSrc",
         "title": "මුද්දර ඡායාරූප මූලාශ්‍රය",
-        "description": "ඔබේ ඡායාරූපය පිහිටා ඇත්තේ කොහේද?"
+        "description": "මුද්දරයේ ඇති පින්තූරය."
       }
     ]
   }

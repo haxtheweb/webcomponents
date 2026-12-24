@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kwa",
-        "description": "Likupita kwa ndani?"
+        "description": "Munthu amene khadi likupita kwa iye."
       },
       {
         "property": "from",
         "title": "Kuchokera",
-        "description": "Ndinu ndani?"
+        "description": "Dzina lanu, monga wotumiza khadi."
       },
       {
         "property": "message",
         "title": "Uthenga",
-        "description": "Mukufuna kunena chiyani?"
+        "description": "Uthenga wa kumbuyo kwa khadi."
       },
       {
         "property": "postMarkLocations",
         "title": "Sitampu ya Kumene Lachokera",
-        "description": "Khadili latumizidwa kuchokera kuti?"
+        "description": "Malo a pa chidindo cha positi, monga Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Gwero la Chithunzi Chachikulu",
-        "description": "Chithunzi chanu chili kuti?"
+        "description": "Chithunzi cha kutsogolo kwa khadi."
       },
       {
         "property": "stampSrc",
         "title": "Gwero la Chithunzi cha Sitampu",
-        "description": "Chithunzi chanu chili kuti?"
+        "description": "Chithunzi cha pa sitampa."
       }
     ]
   }

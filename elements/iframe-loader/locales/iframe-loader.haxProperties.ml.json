@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "ഉറവിട URL",
-        "description": "ഉറവിട URL."
+        "description": "ഉൾച്ചേർക്കേണ്ട വെബ് പേജിന്റെ വിലാസം."
       },
       {
         "property": "height",
         "title": "ഉയരം",
-        "description": "Iframe ഉയരം."
+        "description": "ഉൾച്ചേർത്ത പേജിന്റെ ഉയരം."
       },
       {
         "property": "width",
         "title": "വീതി",
-        "description": "Iframe വീതി."
+        "description": "ഉൾച്ചേർത്ത പേജിന്റെ വീതി."
       }
     ],
     "advanced": [

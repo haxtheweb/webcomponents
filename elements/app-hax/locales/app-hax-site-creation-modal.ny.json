@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Tikupanga Webusayiti...",
   "siteCreatedExclaim": "Webusayiti Yapangidwa!",
   "closeModal": "Tsekani zenera",
-  "siteNameRequired": "Dzina la webusayiti likufunika",
+  "siteNameRequired": "Lowetsani dzina la webusayiti.",
   "siteNameMinLength": "Dzina la webusayiti liyenera kukhala ndi zilembo zosachepera 3",
   "siteNameMaxLength": "Dzina la webusayiti liyenera kukhala ndi zilembo zosakwana 50",
   "siteNameInvalidCharacters": "Dzina la webusayiti lingakhale ndi zilembo, manambala, mipata, mizere yolumikiza, ndi mizere ya pansi zokha",

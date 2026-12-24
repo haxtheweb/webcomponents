@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Rongazve chinhu ichi",
+  "reorderThisItem": "Endesa chinhu ichi kumusoro kana pasi",
   "up": "Kumusoro",
   "down": "Pasi",
   "showItemFields": "Ratidza minda yese yechinhu ichi",
   "hideItemFields": "Vanza minda yechinhu ichi",
-  "copyThisItem": "Kopa chinhu ichi",
-  "remove": "Bvisa"
+  "copyThisItem": "Dzokorora chinhu ichi",
+  "remove": "Bvisa chinhu ichi"
 }

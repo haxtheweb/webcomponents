@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL של המשאב",
-        "description": "URL של המשאב."
+        "description": "הכתובת של דף האינטרנט להטמעה."
       },
       {
         "property": "height",
         "title": "גובה",
-        "description": "גובה ה-iframe."
+        "description": "גובה הדף המוטמע."
       },
       {
         "property": "width",
         "title": "רוחב",
-        "description": "רוחב ה-iframe."
+        "description": "רוחב הדף המוטמע."
       }
     ],
     "advanced": [

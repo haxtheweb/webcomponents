@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ya Rasilimali",
-        "description": "URL ya rasilimali."
+        "description": "Anwani ya ukurasa wa wavuti wa kupachika."
       },
       {
         "property": "height",
         "title": "Urefu",
-        "description": "Urefu wa iframe."
+        "description": "Urefu wa ukurasa uliopachikwa."
       },
       {
         "property": "width",
         "title": "Upana",
-        "description": "Upana wa iframe."
+        "description": "Upana wa ukurasa uliopachikwa."
       }
     ],
     "advanced": [

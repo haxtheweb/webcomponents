@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Resursa URL",
-        "description": "Resursa URL."
+        "description": "Discord kanāla saite (discord.com/channels/…), ko rādīt kā tiešraides logrīku."
       }
     ],
     "advanced": [

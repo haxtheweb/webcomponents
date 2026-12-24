@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ຊັບພະຍາກອນ",
-        "description": "URL ຊັບພະຍາກອນ."
+        "description": "ທີ່ຢູ່ຂອງໜ້າເວັບທີ່ຈະຝັງ."
       },
       {
         "property": "height",
         "title": "ຄວາມສູງ",
-        "description": "ຄວາມສູງຂອງ iframe."
+        "description": "ຄວາມສູງຂອງໜ້າທີ່ຝັງ."
       },
       {
         "property": "width",
         "title": "ຄວາມກວ້າງ",
-        "description": "ຄວາມກວ້າງຂອງ iframe."
+        "description": "ຄວາມກວ້າງຂອງໜ້າທີ່ຝັງ."
       }
     ],
     "advanced": [

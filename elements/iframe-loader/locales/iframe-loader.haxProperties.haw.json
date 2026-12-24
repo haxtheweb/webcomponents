@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL Kumuwaiwai",
-        "description": "URL kumuwaiwai."
+        "description": "Ka helu wahi o ka ʻaoʻao pūnaewele e hoʻokomo ai."
       },
       {
         "property": "height",
         "title": "Kiʻekiʻe",
-        "description": "Kiʻekiʻe iframe."
+        "description": "Ke kiʻekiʻe o ka ʻaoʻao i hoʻokomo ʻia."
       },
       {
         "property": "width",
         "title": "Ākea",
-        "description": "Ākea iframe."
+        "description": "Ka laulā o ka ʻaoʻao i hoʻokomo ʻia."
       }
     ],
     "advanced": [

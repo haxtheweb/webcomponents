@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Nye",
-        "description": "Onye ka nke a na-aga?"
+        "description": "Onye e zigaara kaadị ahụ."
       },
       {
         "property": "from",
         "title": "Site n'aka",
-        "description": "Ị bụ onye?"
+        "description": "Aha gị, dị ka onye na-ezipụ kaadị ahụ."
       },
       {
         "property": "message",
         "title": "Ozi",
-        "description": "Gịnị ka ị chọrọ ikwu?"
+        "description": "Ozi dị n'azụ kaadị ahụ."
       },
       {
         "property": "postMarkLocations",
         "title": "Akara Post Sitere",
-        "description": "Ebee ka e si zipụ kaadị a?"
+        "description": "Ebe ndị dị na akara nzipu ozi, dị ka Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Isi Mmalite Foto Bụ Isi",
-        "description": "Ebee ka foto gị dị?"
+        "description": "Foto dị n'ihu kaadị ahụ."
       },
       {
         "property": "stampSrc",
         "title": "Isi Mmalite Foto Stampụ",
-        "description": "Ebee ka foto gị dị?"
+        "description": "Foto dị na stampụ ahụ."
       }
     ]
   }

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ول",
-        "description": "ایہہ کیہدے ول جا رہیا اے؟"
+        "description": "جیہدے ناں کارڈ لکھیا گیا اے۔"
       },
       {
         "property": "from",
         "title": "ولوں",
-        "description": "تسیں کون او؟"
+        "description": "تہاڈا ناں، کارڈ گھلن والے وجوں۔"
       },
       {
         "property": "message",
         "title": "سنیہا",
-        "description": "تسیں کیہ کہݨا چاہندے او؟"
+        "description": "کارڈ دے پچھلے پاسے لکھیا سنیہا۔"
       },
       {
         "property": "postMarkLocations",
         "title": "ڈاک مہر دی تھاں",
-        "description": "ایہہ کارڈ کتھوں گھلیا گیا؟"
+        "description": "ڈاک دی مُہر اُتلیاں تھاواں، جیویں پیرس - روم۔"
       },
       {
         "property": "photoSrc",
         "title": "مکھ فوٹو دا سرچشمہ",
-        "description": "تہاڈی فوٹو کتھے اے؟"
+        "description": "کارڈ دے سامنے والی فوٹو۔"
       },
       {
         "property": "stampSrc",
         "title": "ٹکٹ فوٹو دا سرچشمہ",
-        "description": "تہاڈی فوٹو کتھے اے؟"
+        "description": "ڈاک ٹکٹ اُتلی تصویر۔"
       }
     ]
   }

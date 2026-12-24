@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Textrubrik.",
+        "description": "Text som visas över bilden, i ett fält som läsarna kan dölja.",
         "title": "Bildtext"
       }
     ]

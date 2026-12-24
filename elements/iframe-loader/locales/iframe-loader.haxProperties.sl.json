@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL vira",
-        "description": "URL vira."
+        "description": "Naslov spletne strani, ki jo želite vdelati."
       },
       {
         "property": "height",
         "title": "Višina",
-        "description": "Višina iframe."
+        "description": "Višina vdelane strani."
       },
       {
         "property": "width",
         "title": "Širina",
-        "description": "Širina iframe."
+        "description": "Širina vdelane strani."
       }
     ],
     "advanced": [

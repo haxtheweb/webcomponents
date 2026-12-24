@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "د سرچینې URL",
-        "description": "د سرچینې URL."
+        "description": "د هغې وېب پاڼې پته چې ورګډېږي."
       },
       {
         "property": "height",
         "title": "لوړوالی",
-        "description": "د iframe لوړوالی."
+        "description": "د ورګډې شوې پاڼې لوړوالی."
       },
       {
         "property": "width",
         "title": "پلنوالی",
-        "description": "د iframe پلنوالی."
+        "description": "د ورګډې شوې پاڼې پلنوالی."
       }
     ],
     "advanced": [

@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Rikuchisqa",
-        "description": "Mana rikuchisqa rapikuna ruraqkunamanta pakasqa kanku."
+        "description": "Watukuqkunaqa uyaychasqa panqakunallatam rikunku. Uyaychayta qichuyqa kay panqata, uranpi llapan panqakunatapas watukuqkunamanta pakan, menukunapipas; yaykusqa editorkunaqa rikunkuraqmi."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Rapita wichq'ay",
-        "description": "Kay rapipi llapan elementokunata wichq'ay utaq kichay."
+        "description": "Kay panqapi tikraykunata hark'ay (ukhunpi kaq, uyaychay kaynin, qulluy) kichasqa kanankama. Pi rikuyta atisqanqa manam tikrakunchu."
       },
       {
         "property": "overridePathauto",

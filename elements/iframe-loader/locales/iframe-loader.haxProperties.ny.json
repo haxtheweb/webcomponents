@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ya Gwero",
-        "description": "URL ya gwero."
+        "description": "Adilesi ya tsamba la webusayiti loti liikidwe mkati."
       },
       {
         "property": "height",
         "title": "Kutalika",
-        "description": "Kutalika kwa iframe."
+        "description": "Kutalika kwa tsamba loikidwa mkati."
       },
       {
         "property": "width",
         "title": "M'lifupi",
-        "description": "M'lifupi mwa iframe."
+        "description": "M'lifupi mwa tsamba loikidwa mkati."
       }
     ],
     "advanced": [

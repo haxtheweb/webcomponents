@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Prerazporedi ta element",
+  "reorderThisItem": "Premakni ta element gor ali dol",
   "up": "Gor",
   "down": "Dol",
   "showItemFields": "Pokaži vsa polja tega elementa",
   "hideItemFields": "Skrij polja tega elementa",
-  "copyThisItem": "Kopiraj ta element",
-  "remove": "Odstrani"
+  "copyThisItem": "Podvoji ta element",
+  "remove": "Odstrani ta element"
 }

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Baliabidearen URLa",
-        "description": "Baliabidearen URLa."
+        "description": "Kapsulatu beharreko web-orriaren helbidea."
       },
       {
         "property": "height",
         "title": "Altuera",
-        "description": "Iframearen altuera."
+        "description": "Kapsulatutako orriaren altuera."
       },
       {
         "property": "width",
         "title": "Zabalera",
-        "description": "Iframearen zabalera."
+        "description": "Kapsulatutako orriaren zabalera."
       }
     ],
     "advanced": [

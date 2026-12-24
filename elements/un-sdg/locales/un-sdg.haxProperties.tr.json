@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Amaç",
-        "description": "UN SDG numarası."
+        "description": "BM'nin 17 Sürdürülebilir Kalkınma Amacından hangisinin gösterileceği."
       },
       {
         "property": "colorOnly",

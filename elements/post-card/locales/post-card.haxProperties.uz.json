@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kimga",
-        "description": "Bu kimga yuboriladi?"
+        "description": "Otkritka kimga atalgan boʻlsa, oʻsha kishi."
       },
       {
         "property": "from",
         "title": "Kimdan",
-        "description": "Siz kimsiz?"
+        "description": "Otkritka yuboruvchisi sifatida sizning ismingiz."
       },
       {
         "property": "message",
         "title": "Xabar",
-        "description": "Nima demoqchisiz?"
+        "description": "Otkritka orqasidagi yozuv."
       },
       {
         "property": "postMarkLocations",
         "title": "Pochta muhri joyi",
-        "description": "Bu otkritka qayerdan yuborilgan?"
+        "description": "Pochta tamgʻasidagi joylar, masalan, Parij - Rim."
       },
       {
         "property": "photoSrc",
         "title": "Asosiy rasm manbasi",
-        "description": "Rasmingiz qayerda joylashgan?"
+        "description": "Otkritkaning old tomonidagi surat."
       },
       {
         "property": "stampSrc",
         "title": "Marka rasmi manbasi",
-        "description": "Rasmingiz qayerda joylashgan?"
+        "description": "Markadagi rasm."
       }
     ]
   }

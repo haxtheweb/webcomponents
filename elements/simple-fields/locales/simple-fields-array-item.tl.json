@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Muling ayusin ang item na ito",
+  "reorderThisItem": "Ilipat ang item na ito pataas o pababa",
   "up": "Pataas",
   "down": "Pababa",
   "showItemFields": "Ipakita ang lahat ng field para sa item na ito",
   "hideItemFields": "Itago ang mga field para sa item na ito",
-  "copyThisItem": "Kopyahin ang item na ito",
-  "remove": "Alisin"
+  "copyThisItem": "I-duplicate ang item na ito",
+  "remove": "Alisin ang item na ito"
 }

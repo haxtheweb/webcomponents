@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Ustvarjanje spletnega mesta ...",
   "siteCreatedExclaim": "Spletno mesto ustvarjeno!",
   "closeModal": "Zapri modalno okno",
-  "siteNameRequired": "Ime spletnega mesta je obvezno",
+  "siteNameRequired": "Vnesite ime spletišča.",
   "siteNameMinLength": "Ime spletnega mesta mora imeti vsaj 3 znake",
   "siteNameMaxLength": "Ime spletnega mesta mora imeti manj kot 50 znakov",
   "siteNameInvalidCharacters": "Ime spletnega mesta lahko vsebuje samo črke, številke, presledke, vezaje in podčrtaje",

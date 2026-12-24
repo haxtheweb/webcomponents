@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "重排搿只项目",
+  "reorderThisItem": "拿搿只项目往上或者往下移",
   "up": "上",
   "down": "下",
   "showItemFields": "显示搿项个所有字段",
   "hideItemFields": "隐藏搿项个字段",
-  "copyThisItem": "复制搿只项目",
-  "remove": "移脱"
+  "copyThisItem": "复制一份搿只项目",
+  "remove": "移脱搿只项目"
 }

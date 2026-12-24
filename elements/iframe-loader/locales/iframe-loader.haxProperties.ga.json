@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL na hAcmhainne",
-        "description": "URL na hacmhainne."
+        "description": "Seoladh an leathanaigh gréasáin atá le leabú."
       },
       {
         "property": "height",
         "title": "Airde",
-        "description": "Airde an iframe."
+        "description": "Airde an leathanaigh leabaithe."
       },
       {
         "property": "width",
         "title": "Leithead",
-        "description": "Leithead an iframe."
+        "description": "Leithead an leathanaigh leabaithe."
       }
     ],
     "advanced": [

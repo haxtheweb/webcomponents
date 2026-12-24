@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Kan maxxanfame",
-        "description": "Fuulonni hin maxxanfamne fayyadamtoota irraa dhokatu."
+        "description": "Daawwattoonni fuulota maxxanfaman qofa argu. Maxxansa irraa kaasuun fuula kana fi fuulota isa jala jiran hunda, baafata dabalatee, daawwattoota jalaa dhoksa; gulaaltonni seenan ammallee ni argu."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Fuula cufi",
-        "description": "Wantoota fuula kana irra jiran hunda cufi ykn bani."
+        "description": "Hanga hiikamutti jijjiirama fuula kanaa (qabiyyee, haala maxxansaa, haquu) dhorki. Eenyu akka arguu danda'u hin jijjiiru."
       },
       {
         "property": "overridePathauto",

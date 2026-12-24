@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Сайт үүсгэж байна...",
   "siteCreatedExclaim": "Сайт үүслээ!",
   "closeModal": "Цонхыг хаах",
-  "siteNameRequired": "Сайтын нэр шаардлагатай",
+  "siteNameRequired": "Сайтын нэрийг оруулна уу.",
   "siteNameMinLength": "Сайтын нэр дор хаяж 3 тэмдэгттэй байх ёстой",
   "siteNameMaxLength": "Сайтын нэр 50-аас бага тэмдэгттэй байх ёстой",
   "siteNameInvalidCharacters": "Сайтын нэр зөвхөн үсэг, тоо, хоосон зай, зураас, доогуур зураас агуулж болно",

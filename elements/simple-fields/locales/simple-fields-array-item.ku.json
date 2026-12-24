@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Rêza vî tiştî biguherîne",
+  "reorderThisItem": "Vî tiştî bibe jor an jêr",
   "up": "Jor",
   "down": "Jêr",
   "showItemFields": "Hemû qadên vê hêmanê nîşan bide",
   "hideItemFields": "Qadên vê hêmanê veşêre",
-  "copyThisItem": "Vî tiştî kopî bike",
-  "remove": "Rake"
+  "copyThisItem": "Vî tiştî dubare bike",
+  "remove": "Vî tiştî rake"
 }

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "የሀብት URL",
-        "description": "የሀብት URL።"
+        "description": "የሚካተተው ድረ-ገጽ አድራሻ።"
       },
       {
         "property": "height",
         "title": "ቁመት",
-        "description": "የiframe ቁመት።"
+        "description": "የተካተተው ገጽ ቁመት።"
       },
       {
         "property": "width",
         "title": "ስፋት",
-        "description": "የiframe ስፋት።"
+        "description": "የተካተተው ገጽ ስፋት።"
       }
     ],
     "advanced": [

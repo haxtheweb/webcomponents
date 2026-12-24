@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ресурсу",
-        "description": "URL ресурсу."
+        "description": "Адреса вебсторінки, яку потрібно вбудувати."
       },
       {
         "property": "height",
         "title": "Висота",
-        "description": "Висота iframe."
+        "description": "Висота вбудованої сторінки."
       },
       {
         "property": "width",
         "title": "Ширина",
-        "description": "Ширина iframe."
+        "description": "Ширина вбудованої сторінки."
       }
     ],
     "advanced": [

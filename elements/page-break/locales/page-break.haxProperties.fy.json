@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publisearre",
-        "description": "Net-publisearre siden binne ferburgen foar einbrûkers."
+        "description": "Besikers sjogge allinnich publisearre siden. As jo de publikaasje ynlûke, wurde dizze side en alle siden derûnder ferburgen foar besikers, ek yn menu's; oanmelde bewurkers sjogge him noch wol."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Side beskoattelje",
-        "description": "Alle eleminten op dizze side beskoattelje of ûntskoattelje."
+        "description": "Feroarings oan dizze side (ynhâld, publikaasjestatus, wiskjen) tsjinhâlde oant er ûntskoattele is. Feroaret net wa't him sjen kin."
       },
       {
         "property": "overridePathauto",

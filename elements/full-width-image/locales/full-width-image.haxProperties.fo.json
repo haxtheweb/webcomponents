@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tekstyvirskrift.",
+        "description": "Tekstur, sum verður vístur oman á myndini í einum bandi, ið lesarar kunnu fjala.",
         "title": "Myndatekstur"
       }
     ]

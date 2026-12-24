@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Resurs URL-i",
-        "description": "Resurs URL-i."
+        "description": "Yerləşdiriləcək veb səhifənin ünvanı."
       },
       {
         "property": "height",
         "title": "Hündürlük",
-        "description": "Iframe hündürlüyü."
+        "description": "Yerləşdirilmiş səhifənin hündürlüyü."
       },
       {
         "property": "width",
         "title": "En",
-        "description": "Iframe eni."
+        "description": "Yerləşdirilmiş səhifənin eni."
       }
     ],
     "advanced": [

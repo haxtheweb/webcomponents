@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Skaidrių rinkinys",
-    "description": "Pristatyti importuotą PowerPoint pristatymą skaidrė po skaidrės su pranešėjo pastabomis."
+    "description": "Rodykite importuotą PowerPoint pristatymą skaidrė po skaidrės su pranešėjo pastabomis ir pasirenkamu kiekvienos skaidrės įgarsinimu."
   },
   "settings": {
     "configure": [

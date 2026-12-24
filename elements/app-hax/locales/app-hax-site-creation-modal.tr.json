@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Site Oluşturuluyor...",
   "siteCreatedExclaim": "Site Oluşturuldu!",
   "closeModal": "Pencereyi kapat",
-  "siteNameRequired": "Site adı gereklidir",
+  "siteNameRequired": "Site için bir ad girin.",
   "siteNameMinLength": "Site adı en az 3 karakter olmalıdır",
   "siteNameMaxLength": "Site adı 50 karakterden kısa olmalıdır",
   "siteNameInvalidCharacters": "Site adı yalnızca harf, rakam, boşluk, kısa çizgi ve alt çizgi içerebilir",

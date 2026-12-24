@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Aildrefnu'r eitem hon",
+  "reorderThisItem": "Symud yr eitem hon i fyny neu i lawr",
   "up": "I fyny",
   "down": "I lawr",
   "showItemFields": "Dangos pob maes ar gyfer yr eitem hon",
   "hideItemFields": "Cuddio meysydd yr eitem hon",
-  "copyThisItem": "Copïo'r eitem hon",
-  "remove": "Tynnu"
+  "copyThisItem": "Dyblygu'r eitem hon",
+  "remove": "Tynnu'r eitem hon"
 }

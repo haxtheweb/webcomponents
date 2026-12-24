@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Sake tsara wannan abu",
+  "reorderThisItem": "Matsar da wannan abu sama ko ƙasa",
   "up": "Sama",
   "down": "Ƙasa",
   "showItemFields": "Nuna duk filayen wannan abu",
   "hideItemFields": "Ɓoye filayen wannan abu",
-  "copyThisItem": "Kwafi wannan abu",
-  "remove": "Cire"
+  "copyThisItem": "Yi kwafin wannan abu",
+  "remove": "Cire wannan abu"
 }

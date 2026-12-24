@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "وسیلے کا URL",
-        "description": "وسیلے کا URL۔"
+        "description": "ایمبیڈ کیے جانے والے ویب صفحے کا پتا۔"
       },
       {
         "property": "height",
         "title": "اونچائی",
-        "description": "Iframe کی اونچائی۔"
+        "description": "ایمبیڈ کیے گئے صفحے کی اونچائی۔"
       },
       {
         "property": "width",
         "title": "چوڑائی",
-        "description": "Iframe کی چوڑائی۔"
+        "description": "ایمبیڈ کیے گئے صفحے کی چوڑائی۔"
       }
     ],
     "advanced": [

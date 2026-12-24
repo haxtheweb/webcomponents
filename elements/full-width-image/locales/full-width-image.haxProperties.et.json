@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tekstipealkiri.",
+        "description": "Pildi peal ribal kuvatav tekst, mille lugejad saavad peita.",
         "title": "Pildiallkiri"
       }
     ]

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "I-URL Yensiza",
-        "description": "I-URL yensiza."
+        "description": "Ikheli lekhasi lewebhu elizoshumekwa."
       },
       {
         "property": "height",
         "title": "Ubude",
-        "description": "Ubude be-iframe."
+        "description": "Ukuphakama kwekhasi elishumekiwe."
       },
       {
         "property": "width",
         "title": "Ububanzi",
-        "description": "Ububanzi be-iframe."
+        "description": "Ububanzi bekhasi elishumekiwe."
       }
     ],
     "advanced": [

@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "साइट तयार होत आहे...",
   "siteCreatedExclaim": "साइट तयार झाली!",
   "closeModal": "मोडल बंद करा",
-  "siteNameRequired": "साइटचे नाव आवश्यक आहे",
+  "siteNameRequired": "साइटसाठी नाव प्रविष्ट करा.",
   "siteNameMinLength": "साइटचे नाव किमान 3 अक्षरांचे असले पाहिजे",
   "siteNameMaxLength": "साइटचे नाव 50 अक्षरांपेक्षा कमी असले पाहिजे",
   "siteNameInvalidCharacters": "साइटच्या नावात फक्त अक्षरे, संख्या, रिक्त जागा, हायफन आणि अंडरस्कोर असू शकतात",

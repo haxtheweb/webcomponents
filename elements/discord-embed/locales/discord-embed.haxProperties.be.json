@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL рэсурсу",
-        "description": "URL рэсурсу."
+        "description": "Спасылка на канал Discord (discord.com/channels/…), які будзе паказвацца як жывы віджэт."
       }
     ],
     "advanced": [

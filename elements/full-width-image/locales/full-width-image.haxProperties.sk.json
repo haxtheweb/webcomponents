@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Textový nadpis.",
+        "description": "Text zobrazený cez obrázok v páse, ktorý môžu čitatelia skryť.",
         "title": "Popisok"
       }
     ]

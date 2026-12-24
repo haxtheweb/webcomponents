@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Qed jinħoloq is-sit...",
   "siteCreatedExclaim": "Is-Sit Inħoloq!",
   "closeModal": "Agħlaq il-modal",
-  "siteNameRequired": "L-isem tas-sit huwa meħtieġ",
+  "siteNameRequired": "Daħħal isem għas-sit.",
   "siteNameMinLength": "L-isem tas-sit irid ikun ta' mill-inqas 3 karattri",
   "siteNameMaxLength": "L-isem tas-sit irid ikun inqas minn 50 karattru",
   "siteNameInvalidCharacters": "L-isem tas-sit jista' jkun fih biss ittri, numri, spazji, sing u underscores",

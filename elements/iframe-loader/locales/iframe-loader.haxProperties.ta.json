@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "வள URL",
-        "description": "வள URL."
+        "description": "உட்பொதிக்க வேண்டிய வலைப்பக்கத்தின் முகவரி."
       },
       {
         "property": "height",
         "title": "உயரம்",
-        "description": "Iframe உயரம்."
+        "description": "உட்பொதிக்கப்பட்ட பக்கத்தின் உயரம்."
       },
       {
         "property": "width",
         "title": "அகலம்",
-        "description": "Iframe அகலம்."
+        "description": "உட்பொதிக்கப்பட்ட பக்கத்தின் அகலம்."
       }
     ],
     "advanced": [

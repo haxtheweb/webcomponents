@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Ki",
-        "description": "Ka haere tēnei ki a wai?"
+        "description": "Te tangata ka tukuna atu nei te kāri ki a ia."
       },
       {
         "property": "from",
         "title": "Nā",
-        "description": "Ko wai koe?"
+        "description": "Tō ingoa, hei kaituku o te kāri."
       },
       {
         "property": "message",
         "title": "Karere",
-        "description": "He aha tāu e hiahia ana ki te kī?"
+        "description": "Te karere kei muri o te kāri."
       },
       {
         "property": "postMarkLocations",
         "title": "Tohu Poutāpeta Nō",
-        "description": "I tukuna mai tēnei kāri i hea?"
+        "description": "Ngā wāhi kei te tohu poutāpeta, pērā i Parī - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Pūtake Whakaahua Matua",
-        "description": "Kei hea tō whakaahua?"
+        "description": "Te whakaahua kei mua o te kāri."
       },
       {
         "property": "stampSrc",
         "title": "Pūtake Whakaahua Pane Kuini",
-        "description": "Kei hea tō whakaahua?"
+        "description": "Te pikitia kei te pane kuīni."
       }
     ]
   }

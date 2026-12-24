@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "हा आयटम पुनर्क्रमित करा",
+  "reorderThisItem": "हा आयटम वर किंवा खाली हलवा",
   "up": "वर",
   "down": "खाली",
   "showItemFields": "या घटकासाठी सर्व फील्ड दाखवा",
   "hideItemFields": "या घटकासाठी फील्ड लपवा",
-  "copyThisItem": "हा आयटम कॉपी करा",
-  "remove": "काढा"
+  "copyThisItem": "या आयटमची प्रत तयार करा",
+  "remove": "हा आयटम काढा"
 }

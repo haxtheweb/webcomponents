@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ressurs-URL",
-        "description": "Ressurs-URL."
+        "description": "Adressen til nettsiden som skal bygges inn."
       },
       {
         "property": "height",
         "title": "Høyde",
-        "description": "Høyde på iframe."
+        "description": "Høyden på den innebygde siden."
       },
       {
         "property": "width",
         "title": "Bredde",
-        "description": "Bredde på iframe."
+        "description": "Bredden på den innebygde siden."
       }
     ],
     "advanced": [

@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Besedilni naslov.",
+        "description": "Besedilo, prikazano čez sliko, v pasu, ki ga bralci lahko skrijejo.",
         "title": "Napis"
       }
     ]

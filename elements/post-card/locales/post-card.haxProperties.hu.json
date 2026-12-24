@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Címzett",
-        "description": "Kinek szól?"
+        "description": "A személy, akinek a képeslap szól."
       },
       {
         "property": "from",
         "title": "Feladó",
-        "description": "Ki vagy?"
+        "description": "A neved, a képeslap feladójaként."
       },
       {
         "property": "message",
         "title": "Üzenet",
-        "description": "Mit szeretnél mondani?"
+        "description": "Az üzenet a képeslap hátoldalán."
       },
       {
         "property": "postMarkLocations",
         "title": "Postabélyegző helye",
-        "description": "Honnan küldték ezt a lapot?"
+        "description": "A postabélyegzőn szereplő helyek, például Párizs - Róma."
       },
       {
         "property": "photoSrc",
         "title": "Fő fotó forrása",
-        "description": "Hol található a fotód?"
+        "description": "A fénykép a képeslap előlapján."
       },
       {
         "property": "stampSrc",
         "title": "Bélyegfotó forrása",
-        "description": "Hol található a fotód?"
+        "description": "A bélyegen látható kép."
       }
     ]
   }

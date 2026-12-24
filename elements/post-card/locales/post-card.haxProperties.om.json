@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Gara",
-        "description": "Kun eenyuuf ergama?"
+        "description": "Nama kaardichi teessoo isaatiin ergamu."
       },
       {
         "property": "from",
         "title": "Irraa",
-        "description": "Ati eenyu?"
+        "description": "Maqaa kee, akka ergaa kaardichaatti."
       },
       {
         "property": "message",
         "title": "Ergaa",
-        "description": "Maal jechuu barbaadda?"
+        "description": "Yaadannoo dugda kaardichaa irra jiru."
       },
       {
         "property": "postMarkLocations",
         "title": "Chaappaa Poostaa Bakka Irraa",
-        "description": "Kaardiin kun eessaa ergame?"
+        "description": "Bakkeewwan chaappaa poostaa irra jiran, kan akka Paaris - Roomaa."
       },
       {
         "property": "photoSrc",
         "title": "Madda Suuraa Ijoo",
-        "description": "Suuraan kee eessa jira?"
+        "description": "Suuraa fuuldura kaardichaa irra jiru."
       },
       {
         "property": "stampSrc",
         "title": "Madda Suuraa Chaappaa",
-        "description": "Suuraan kee eessa jira?"
+        "description": "Suuraa teembirii irra jiru."
       }
     ]
   }

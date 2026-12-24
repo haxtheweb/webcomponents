@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Erőforrás URL-je",
-        "description": "Az erőforrás URL-je."
+        "description": "Élő widgetként megjelenítendő Discord-csatorna hivatkozása (discord.com/channels/…)."
       }
     ],
     "advanced": [

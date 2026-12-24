@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Inaunda Tovuti...",
   "siteCreatedExclaim": "Tovuti Imeundwa!",
   "closeModal": "Funga dirisha",
-  "siteNameRequired": "Jina la tovuti linahitajika",
+  "siteNameRequired": "Weka jina la tovuti.",
   "siteNameMinLength": "Jina la tovuti lazima liwe na angalau herufi 3",
   "siteNameMaxLength": "Jina la tovuti lazima liwe na herufi chini ya 50",
   "siteNameInvalidCharacters": "Jina la tovuti linaweza kuwa na herufi, nambari, nafasi, vistari, na mistari ya chini pekee",

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL-ja e burimit",
-        "description": "URL-ja e burimit."
+        "description": "Adresa e faqes së internetit që do të përfshihet."
       },
       {
         "property": "height",
         "title": "Lartësia",
-        "description": "Lartësia e iframe-it."
+        "description": "Lartësia e faqes së përfshirë."
       },
       {
         "property": "width",
         "title": "Gjerësia",
-        "description": "Gjerësia e iframe-it."
+        "description": "Gjerësia e faqes së përfshirë."
       }
     ],
     "advanced": [

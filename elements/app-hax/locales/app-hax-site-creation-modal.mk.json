@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Се создава сајт...",
   "siteCreatedExclaim": "Сајтот е создаден!",
   "closeModal": "Затвори го модалниот прозорец",
-  "siteNameRequired": "Името на сајтот е задолжително",
+  "siteNameRequired": "Внесете име за сајтот.",
   "siteNameMinLength": "Името на сајтот мора да има најмалку 3 знаци",
   "siteNameMaxLength": "Името на сајтот мора да има помалку од 50 знаци",
   "siteNameInvalidCharacters": "Името на сајтот може да содржи само букви, бројки, празни места, цртички и долни црти",

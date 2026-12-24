@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Sắp xếp lại mục này",
+  "reorderThisItem": "Di chuyển mục này lên hoặc xuống",
   "up": "Lên",
   "down": "Xuống",
   "showItemFields": "Hiện tất cả các trường của mục này",
   "hideItemFields": "Ẩn các trường của mục này",
-  "copyThisItem": "Sao chép mục này",
-  "remove": "Xóa"
+  "copyThisItem": "Nhân bản mục này",
+  "remove": "Gỡ bỏ mục này"
 }

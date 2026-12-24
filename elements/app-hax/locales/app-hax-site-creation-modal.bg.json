@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Създаване на сайт...",
   "siteCreatedExclaim": "Сайтът е създаден!",
   "closeModal": "Затваряне на прозореца",
-  "siteNameRequired": "Името на сайта е задължително",
+  "siteNameRequired": "Въведете име на сайта.",
   "siteNameMinLength": "Името на сайта трябва да е поне 3 знака",
   "siteNameMaxLength": "Името на сайта трябва да е по-кратко от 50 знака",
   "siteNameInvalidCharacters": "Името на сайта може да съдържа само букви, цифри, интервали, тирета и долни черти",

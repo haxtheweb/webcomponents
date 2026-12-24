@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL Sumber",
-        "description": "URL sumber."
+        "description": "Alamat halaman web untuk dibenamkan."
       },
       {
         "property": "height",
         "title": "Ketinggian",
-        "description": "Ketinggian iframe."
+        "description": "Ketinggian halaman terbenam."
       },
       {
         "property": "width",
         "title": "Lebar",
-        "description": "Lebar iframe."
+        "description": "Lebar halaman terbenam."
       }
     ],
     "advanced": [

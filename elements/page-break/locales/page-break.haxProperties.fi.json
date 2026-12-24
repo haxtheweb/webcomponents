@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Julkaistu",
-        "description": "Julkaisemattomat sivut on piilotettu loppukäyttäjiltä."
+        "description": "Vierailijat näkevät vain julkaistut sivut. Julkaisun peruminen piilottaa tämän sivun ja kaikki sen alasivut vierailijoilta, myös valikoista; kirjautuneet muokkaajat näkevät sen edelleen."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Lukitse sivu",
-        "description": "Lukitse tai avaa kaikki tämän sivun elementit."
+        "description": "Estä tämän sivun muutokset (sisältö, julkaisutila, poistaminen), kunnes lukitus avataan. Ei vaikuta siihen, kuka sivun näkee."
       },
       {
         "property": "overridePathauto",

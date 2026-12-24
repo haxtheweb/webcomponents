@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL Sumber Daya",
-        "description": "URL sumber daya."
+        "description": "Link saluran Discord (discord.com/channels/…) sing ditampilake minangka widget langsung."
       }
     ],
     "advanced": [

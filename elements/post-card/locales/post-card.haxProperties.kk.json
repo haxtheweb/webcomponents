@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Кімге",
-        "description": "Бұл кімге жіберіледі?"
+        "description": "Ашықхат арналған адам."
       },
       {
         "property": "from",
         "title": "Кімнен",
-        "description": "Сіз кімсіз?"
+        "description": "Ашықхатты жіберуші ретіндегі атыңыз."
       },
       {
         "property": "message",
         "title": "Хабар",
-        "description": "Не айтқыңыз келеді?"
+        "description": "Ашықхаттың артындағы жазба."
       },
       {
         "property": "postMarkLocations",
         "title": "Пошта мөрі",
-        "description": "Бұл ашықхат қайдан жіберілді?"
+        "description": "Пошта мөріндегі орындар, мысалы, Париж - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Негізгі фото дереккөзі",
-        "description": "Фотоңыз қай жерде орналасқан?"
+        "description": "Ашықхаттың алдыңғы бетіндегі фото."
       },
       {
         "property": "stampSrc",
         "title": "Марка фотосының дереккөзі",
-        "description": "Фотоңыз қай жерде орналасқан?"
+        "description": "Пошта маркасындағы сурет."
       }
     ]
   }

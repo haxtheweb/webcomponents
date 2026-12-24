@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Saidi loomine...",
   "siteCreatedExclaim": "Sait loodud!",
   "closeModal": "Sulge modaalaken",
-  "siteNameRequired": "Saidi nimi on kohustuslik",
+  "siteNameRequired": "Sisesta saidi nimi.",
   "siteNameMinLength": "Saidi nimes peab olema vähemalt 3 märki",
   "siteNameMaxLength": "Saidi nimes peab olema alla 50 märgi",
   "siteNameInvalidCharacters": "Saidi nimi võib sisaldada ainult tähti, numbreid, tühikuid, sidekriipse ja alakriipse",

@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Bu öğeyi yeniden sırala",
+  "reorderThisItem": "Bu öğeyi yukarı veya aşağı taşı",
   "up": "Yukarı",
   "down": "Aşağı",
   "showItemFields": "Bu öğenin tüm alanlarını göster",
   "hideItemFields": "Bu öğenin alanlarını gizle",
-  "copyThisItem": "Bu öğeyi kopyala",
-  "remove": "Kaldır"
+  "copyThisItem": "Bu öğeyi çoğalt",
+  "remove": "Bu öğeyi kaldır"
 }

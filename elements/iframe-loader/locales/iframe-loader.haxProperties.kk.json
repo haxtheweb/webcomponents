@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ресурс URL-і",
-        "description": "Ресурс URL-і."
+        "description": "Ендірілетін веб-беттің мекенжайы."
       },
       {
         "property": "height",
         "title": "Биіктігі",
-        "description": "Iframe биіктігі."
+        "description": "Ендірілген беттің биіктігі."
       },
       {
         "property": "width",
         "title": "Ені",
-        "description": "Iframe ені."
+        "description": "Ендірілген беттің ені."
       }
     ],
     "advanced": [

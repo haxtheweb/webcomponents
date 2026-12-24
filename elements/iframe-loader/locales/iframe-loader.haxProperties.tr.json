@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Kaynak URL'si",
-        "description": "Kaynak URL'si."
+        "description": "Gömülecek web sayfasının adresi."
       },
       {
         "property": "height",
         "title": "Yükseklik",
-        "description": "Iframe yüksekliği."
+        "description": "Gömülü sayfanın yüksekliği."
       },
       {
         "property": "width",
         "title": "Genişlik",
-        "description": "Iframe genişliği."
+        "description": "Gömülü sayfanın genişliği."
       }
     ],
     "advanced": [

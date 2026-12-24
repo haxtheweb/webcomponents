@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Alıcı",
-        "description": "Bu kime gidiyor?"
+        "description": "Kartın gönderildiği kişi."
       },
       {
         "property": "from",
         "title": "Gönderen",
-        "description": "Siz kimsiniz?"
+        "description": "Kartı gönderen kişi olarak adınız."
       },
       {
         "property": "message",
         "title": "Mesaj",
-        "description": "Ne söylemek istiyorsunuz?"
+        "description": "Kartın arkasındaki not."
       },
       {
         "property": "postMarkLocations",
         "title": "Posta Damgası Yeri",
-        "description": "Bu kart nereden gönderildi?"
+        "description": "Posta damgasındaki yerler, örneğin Paris - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Ana Fotoğraf Kaynağı",
-        "description": "Fotoğrafınız nerede bulunuyor?"
+        "description": "Kartın ön yüzündeki fotoğraf."
       },
       {
         "property": "stampSrc",
         "title": "Pul Fotoğrafı Kaynağı",
-        "description": "Fotoğrafınız nerede bulunuyor?"
+        "description": "Puldaki resim."
       }
     ]
   }

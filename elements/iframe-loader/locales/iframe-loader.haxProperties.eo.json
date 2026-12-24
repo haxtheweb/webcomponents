@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL de rimedo",
-        "description": "URL de rimedo."
+        "description": "Adreso de la enkorpigota retpaĝo."
       },
       {
         "property": "height",
         "title": "Alteco",
-        "description": "Alteco de iframe."
+        "description": "Alteco de la enkorpigita paĝo."
       },
       {
         "property": "width",
         "title": "Larĝo",
-        "description": "Larĝo de iframe."
+        "description": "Larĝo de la enkorpigita paĝo."
       }
     ],
     "advanced": [

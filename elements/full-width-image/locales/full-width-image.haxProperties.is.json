@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Textafyrirsögn.",
+        "description": "Texti sem birtist yfir myndinni, í borða sem lesendur geta falið.",
         "title": "Myndatexti"
       }
     ]

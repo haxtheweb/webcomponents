@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL של המשאב",
-        "description": "URL של המשאב."
+        "description": "קישור לערוץ Discord (discord.com/channels/…) שיוצג כווידג׳ט חי."
       }
     ],
     "advanced": [

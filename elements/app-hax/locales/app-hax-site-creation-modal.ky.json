@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Сайт түзүлүүдө...",
   "siteCreatedExclaim": "Сайт түзүлдү!",
   "closeModal": "Модалдык терезени жабуу",
-  "siteNameRequired": "Сайттын аты талап кылынат",
+  "siteNameRequired": "Сайттын атын киргизиңиз.",
   "siteNameMinLength": "Сайттын аты кеминде 3 белгиден турушу керек",
   "siteNameMaxLength": "Сайттын аты 50 белгиден аз болушу керек",
   "siteNameInvalidCharacters": "Сайттын аты тамгаларды, сандарды, боштуктарды, дефистерди жана астын сызууларды гана камтый алат",

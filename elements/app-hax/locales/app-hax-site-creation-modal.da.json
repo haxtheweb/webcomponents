@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Opretter websted...",
   "siteCreatedExclaim": "Websted oprettet!",
   "closeModal": "Luk dialog",
-  "siteNameRequired": "Webstedsnavn er påkrævet",
+  "siteNameRequired": "Indtast et navn til webstedet.",
   "siteNameMinLength": "Webstedsnavnet skal være på mindst 3 tegn",
   "siteNameMaxLength": "Webstedsnavnet skal være på færre end 50 tegn",
   "siteNameInvalidCharacters": "Webstedsnavnet må kun indeholde bogstaver, tal, mellemrum, bindestreger og understregninger",

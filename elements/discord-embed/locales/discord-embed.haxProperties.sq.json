@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL-ja e burimit",
-        "description": "URL-ja e burimit."
+        "description": "Lidhja e kanalit Discord (discord.com/channels/…) që do të shfaqet si miniaplikacion i drejtpërdrejtë."
       }
     ],
     "advanced": [

@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Kupapashiwe",
-        "description": "Amakhasi angapapashwanga afihliwe kubasebenzisi bokugqibela."
+        "description": "Iindwendwe zibona kuphela amaphepha apapashiweyo. Ukurhoxisa upapasho kufihlela iindwendwe eli phepha nawo onke amaphepha angaphantsi kwalo, kuquka nakwiimenyu; abahleli abangenileyo basalibona."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Tshixa ikhasi",
-        "description": "Tshixa okanye vula zonke izinto kweli khasi."
+        "description": "Nqanda utshintsho kweli phepha (umxholo, imeko yopapasho, ukucinywa) de livulwe. Akutshintshi ukuba ngubani onokulibona."
       },
       {
         "property": "overridePathauto",

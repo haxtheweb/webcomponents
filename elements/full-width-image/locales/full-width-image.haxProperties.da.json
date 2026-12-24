@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Overskriftstekst.",
+        "description": "Tekst, der vises over billedet i et bånd, som læserne kan skjule.",
         "title": "Billedtekst"
       }
     ]

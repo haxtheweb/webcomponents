@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "ድረ-ገጽ በመፍጠር ላይ...",
   "siteCreatedExclaim": "ድረ-ገጹ ተፈጥሯል!",
   "closeModal": "መስኮቱን ዝጋ",
-  "siteNameRequired": "የድረ-ገጽ ስም ያስፈልጋል",
+  "siteNameRequired": "ለጣቢያው ስም ያስገቡ።",
   "siteNameMinLength": "የድረ-ገጽ ስም ቢያንስ 3 ቁምፊዎች መሆን አለበት",
   "siteNameMaxLength": "የድረ-ገጽ ስም ከ50 ቁምፊዎች ያነሰ መሆን አለበት",
   "siteNameInvalidCharacters": "የድረ-ገጽ ስም ፊደላትን፣ ቁጥሮችን፣ ክፍተቶችን፣ ሰረዞችን እና የታች ሰረዞችን ብቻ ሊይዝ ይችላል",

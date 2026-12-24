@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Кому",
-        "description": "Кому адресовано?"
+        "description": "Людина, якій адресовано листівку."
       },
       {
         "property": "from",
         "title": "Від кого",
-        "description": "Хто ви?"
+        "description": "Ваше ім'я як відправника листівки."
       },
       {
         "property": "message",
         "title": "Повідомлення",
-        "description": "Що ви хочете сказати?"
+        "description": "Текст на звороті листівки."
       },
       {
         "property": "postMarkLocations",
         "title": "Поштовий штемпель",
-        "description": "Звідки надіслано цю листівку?"
+        "description": "Місця на поштовому штемпелі, наприклад Париж - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Джерело головного фото",
-        "description": "Де розміщено ваше фото?"
+        "description": "Фото на лицьовому боці листівки."
       },
       {
         "property": "stampSrc",
         "title": "Джерело фото марки",
-        "description": "Де розміщено ваше фото?"
+        "description": "Зображення на марці."
       }
     ]
   }

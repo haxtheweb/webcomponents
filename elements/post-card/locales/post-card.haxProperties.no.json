@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Til",
-        "description": "Hvem skal dette til?"
+        "description": "Personen kortet er adressert til."
       },
       {
         "property": "from",
         "title": "Fra",
-        "description": "Hvem er du?"
+        "description": "Navnet ditt, som avsender av kortet."
       },
       {
         "property": "message",
         "title": "Melding",
-        "description": "Hva vil du si?"
+        "description": "Meldingen på baksiden av kortet."
       },
       {
         "property": "postMarkLocations",
         "title": "Poststemplet i",
-        "description": "Hvor ble dette kortet sendt fra?"
+        "description": "Steder på poststempelet, for eksempel Paris - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Kilde for hovedbilde",
-        "description": "Hvor ligger bildet ditt?"
+        "description": "Bildet på forsiden av kortet."
       },
       {
         "property": "stampSrc",
         "title": "Kilde for frimerkebilde",
-        "description": "Hvor ligger bildet ditt?"
+        "description": "Bildet på frimerket."
       }
     ]
   }

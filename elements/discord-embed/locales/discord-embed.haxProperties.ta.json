@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "வள URL",
-        "description": "வள URL."
+        "description": "நேரடி விட்ஜெட்டாகக் காட்ட வேண்டிய Discord சேனல் இணைப்பு (discord.com/channels/…)."
       }
     ],
     "advanced": [

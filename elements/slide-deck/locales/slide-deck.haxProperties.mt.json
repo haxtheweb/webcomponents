@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Sett ta' slajds",
-    "description": "Ippreżenta sett ta' PowerPoint importat slajd b'slajd, b'noti tal-kelliem."
+    "description": "Ippreżenta sett ta' slajds PowerPoint importat slajd b'slajd, b'noti tal-kelliem u narrazzjoni mhux obbligatorja rrekordjata għal kull slajd."
   },
   "settings": {
     "configure": [

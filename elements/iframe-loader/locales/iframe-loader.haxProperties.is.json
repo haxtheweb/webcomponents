@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL auðlindar",
-        "description": "URL auðlindar."
+        "description": "Vefslóð síðunnar sem á að fella inn."
       },
       {
         "property": "height",
         "title": "Hæð",
-        "description": "Hæð iframe."
+        "description": "Hæð innfelldu síðunnar."
       },
       {
         "property": "width",
         "title": "Breidd",
-        "description": "Breidd iframe."
+        "description": "Breidd innfelldu síðunnar."
       }
     ],
     "advanced": [

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Til",
-        "description": "Hvør skal hava hetta?"
+        "description": "Persónurin, sum kortið er stílað til."
       },
       {
         "property": "from",
         "title": "Frá",
-        "description": "Hvør ert tú?"
+        "description": "Navn títt sum sendari av kortinum."
       },
       {
         "property": "message",
         "title": "Boð",
-        "description": "Hvat vilt tú siga?"
+        "description": "Boðini aftan á kortinum."
       },
       {
         "property": "postMarkLocations",
         "title": "Poststemplað frá",
-        "description": "Hvaðani var hetta kortið sent?"
+        "description": "Støð á poststemplinum, til dømis Paris - Rom."
       },
       {
         "property": "photoSrc",
         "title": "Kelda til høvuðsmynd",
-        "description": "Hvar er myndin hjá tær?"
+        "description": "Myndin framman á kortinum."
       },
       {
         "property": "stampSrc",
         "title": "Kelda til frímerkjamynd",
-        "description": "Hvar er myndin hjá tær?"
+        "description": "Myndin á frímerkinum."
       }
     ]
   }

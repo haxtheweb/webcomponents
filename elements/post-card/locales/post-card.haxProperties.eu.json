@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Nori",
-        "description": "Nori bidaltzen zaio?"
+        "description": "Txartela zein pertsonari zuzenduta dagoen."
       },
       {
         "property": "from",
         "title": "Nork",
-        "description": "Nor zara?"
+        "description": "Zure izena, txartelaren bidaltzaile gisa."
       },
       {
         "property": "message",
         "title": "Mezua",
-        "description": "Zer esan nahi duzu?"
+        "description": "Txartelaren atzealdeko oharra."
       },
       {
         "property": "postMarkLocations",
         "title": "Posta-zigiluaren jatorria",
-        "description": "Nondik bidali zen txartel hau?"
+        "description": "Posta-markako lekuak, adibidez Paris - Erroma."
       },
       {
         "property": "photoSrc",
         "title": "Argazki nagusiaren iturburua",
-        "description": "Non dago zure argazkia?"
+        "description": "Txartelaren aurrealdeko argazkia."
       },
       {
         "property": "stampSrc",
         "title": "Zigiluaren argazkiaren iturburua",
-        "description": "Non dago zure argazkia?"
+        "description": "Zigiluko irudia."
       }
     ]
   }

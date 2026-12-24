@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Pukyu URL",
-        "description": "Pukyupa URL-nin."
+        "description": "Ukhunman churana web panqap direccionnin."
       },
       {
         "property": "height",
         "title": "Sayaynin",
-        "description": "Iframepa sayaynin."
+        "description": "Ukhunman churasqa panqap sayaynin."
       },
       {
         "property": "width",
         "title": "Kinraynin",
-        "description": "Iframepa kinraynin."
+        "description": "Ukhunman churasqa panqap kinraynin."
       }
     ],
     "advanced": [

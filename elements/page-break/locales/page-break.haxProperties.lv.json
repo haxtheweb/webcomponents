@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publicēts",
-        "description": "Nepublicētās lapas ir paslēptas no galalietotājiem."
+        "description": "Apmeklētāji redz tikai publicētās lapas. Atceļot publicēšanu, šī lapa un visas zem tās esošās lapas tiek paslēptas no apmeklētājiem, arī izvēlnēs; redaktori, kas ir pieteikušies, to joprojām redz."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Bloķēt lapu",
-        "description": "Bloķēt vai atbloķēt visus šīs lapas elementus."
+        "description": "Neļaut mainīt šo lapu (saturu, publicēšanas statusu, dzēšanu), līdz tā tiek atbloķēta. Tas nemaina to, kas lapu var redzēt."
       },
       {
         "property": "overridePathauto",

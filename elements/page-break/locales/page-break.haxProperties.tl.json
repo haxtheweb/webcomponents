@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Nai-publish",
-        "description": "Nakatago sa mga end user ang mga hindi nai-publish na pahina."
+        "description": "Mga nai-publish na pahina lang ang nakikita ng mga bisita. Kapag inalis sa pag-publish, matatago sa mga bisita ang pahinang ito at ang bawat pahina sa ilalim nito, pati sa mga menu; makikita pa rin ito ng mga naka-log in na editor."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "I-lock ang pahina",
-        "description": "I-lock o i-unlock ang lahat ng elemento sa pahinang ito."
+        "description": "Pigilan ang mga pagbabago sa pahinang ito (nilalaman, katayuan ng pag-publish, pagbura) hanggang i-unlock ito. Hindi nito binabago kung sino ang makakakita nito."
       },
       {
         "property": "overridePathauto",

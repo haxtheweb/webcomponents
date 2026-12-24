@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Zvakaburitswa",
-        "description": "Mapeji asina kuburitswa anovigwa kuvashandisi."
+        "description": "Vashanyi vanoona mapeji akaburitswa chete. Kubvisa kuburitswa kunovanzira vashanyi peji ino nemapeji ese ari pasi payo, kusanganisira mumamenyu; vapepeti vakapinda vachiri kuiona."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Kiya peji",
-        "description": "Kiya kana kuvhura zvinhu zvose zviri papeji iyi."
+        "description": "Dzivirira shanduko papeji ino (zvirimo, mamiriro ekuburitswa, kudzimwa) kusvikira yakiyinurwa. Hazvichinje kuti ndiani anogona kuiona."
       },
       {
         "property": "overridePathauto",

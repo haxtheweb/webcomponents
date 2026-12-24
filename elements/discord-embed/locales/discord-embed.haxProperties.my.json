@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "အရင်းအမြစ် URL",
-        "description": "အရင်းအမြစ် URL။"
+        "description": "တိုက်ရိုက် ဝစ်ဂျက်အဖြစ် ပြသရန် Discord ချန်နယ် လင့်ခ် (discord.com/channels/…)။"
       }
     ],
     "advanced": [

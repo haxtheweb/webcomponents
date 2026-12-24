@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL ຊັບພະຍາກອນ",
-        "description": "URL ຊັບພະຍາກອນ."
+        "description": "ລິ້ງຊ່ອງ Discord (discord.com/channels/…) ທີ່ຈະສະແດງເປັນວິດເຈັດສົດ."
       }
     ],
     "advanced": [

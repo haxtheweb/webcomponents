@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tekstualni naslov.",
+        "description": "Tekst prikazan preko slike, u traci koju čitatelji mogu sakriti.",
         "title": "Opis slike"
       }
     ]

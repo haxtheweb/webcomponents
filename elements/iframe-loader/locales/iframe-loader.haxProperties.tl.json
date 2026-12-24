@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ng Resource",
-        "description": "URL ng resource."
+        "description": "Address ng web page na ie-embed."
       },
       {
         "property": "height",
         "title": "Taas",
-        "description": "Taas ng iframe."
+        "description": "Taas ng naka-embed na pahina."
       },
       {
         "property": "width",
         "title": "Lapad",
-        "description": "Lapad ng iframe."
+        "description": "Lapad ng naka-embed na pahina."
       }
     ],
     "advanced": [

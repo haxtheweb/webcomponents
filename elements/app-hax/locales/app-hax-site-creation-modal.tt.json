@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Сайт булдырыла...",
   "siteCreatedExclaim": "Сайт булдырылды!",
   "closeModal": "Модаль тәрәзәне ябу",
-  "siteNameRequired": "Сайт исеме кирәк",
+  "siteNameRequired": "Сайтка исем кертегез.",
   "siteNameMinLength": "Сайт исеме ким дигәндә 3 символдан торырга тиеш",
   "siteNameMaxLength": "Сайт исеме 50 символдан кыскарак булырга тиеш",
   "siteNameInvalidCharacters": "Сайт исемендә хәрефләр, саннар, бушлыклар, сызыкчалар һәм аскы сызыклар гына була ала",

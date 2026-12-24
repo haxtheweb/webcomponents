@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Gunea sortzen...",
   "siteCreatedExclaim": "Gunea sortu da!",
   "closeModal": "Itxi leihoa",
-  "siteNameRequired": "Gunearen izena derrigorrezkoa da",
+  "siteNameRequired": "Idatzi gunearen izena.",
   "siteNameMinLength": "Gunearen izenak gutxienez 3 karaktere izan behar ditu",
   "siteNameMaxLength": "Gunearen izenak 50 karaktere baino gutxiago izan behar ditu",
   "siteNameInvalidCharacters": "Gunearen izenak letrak, zenbakiak, zuriuneak, marratxoak eta azpimarrak soilik izan ditzake",

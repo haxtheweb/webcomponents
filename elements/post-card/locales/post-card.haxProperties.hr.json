@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Za",
-        "description": "Kome je namijenjena?"
+        "description": "Osoba kojoj je razglednica upućena."
       },
       {
         "property": "from",
         "title": "Od",
-        "description": "Tko ste vi?"
+        "description": "Vaše ime kao pošiljatelja razglednice."
       },
       {
         "property": "message",
         "title": "Poruka",
-        "description": "Što želite reći?"
+        "description": "Poruka na poleđini razglednice."
       },
       {
         "property": "postMarkLocations",
         "title": "Poštanski žig iz",
-        "description": "Odakle je ova razglednica poslana?"
+        "description": "Mjesta na poštanskom žigu, na primjer Pariz - Rim."
       },
       {
         "property": "photoSrc",
         "title": "Izvor glavne fotografije",
-        "description": "Gdje se nalazi vaša fotografija?"
+        "description": "Fotografija na prednjoj strani razglednice."
       },
       {
         "property": "stampSrc",
         "title": "Izvor fotografije marke",
-        "description": "Gdje se nalazi vaša fotografija?"
+        "description": "Slika na poštanskoj marki."
       }
     ]
   }

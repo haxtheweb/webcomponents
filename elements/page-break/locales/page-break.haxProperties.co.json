@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publicata",
-        "description": "E pagine micca publicate sò piattate à l'utilizatori finali."
+        "description": "I visitatori vedenu solu e pagine publicate. S'è vo ne cacciate a publicazione, sta pagina è tutte quelle chì sò sottu sò piattate à i visitatori, ancu in i menu; l'editori cunnessi a vedenu sempre."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Bloccà a pagina",
-        "description": "Bloccà o sbluccà tutti l'elementi di sta pagina."
+        "description": "Impedisce i cambiamenti à sta pagina (cuntenutu, statu di publicazione, sguassatura) finu à ch'ella sia sbluccata. Ùn cambia micca quale a pò vede."
       },
       {
         "property": "overridePathauto",

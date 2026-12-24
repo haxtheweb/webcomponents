@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Birt",
-        "description": "Óbirtar síður eru faldar fyrir endanotendum."
+        "description": "Gestir sjá aðeins birtar síður. Ef birting er tekin af felur það þessa síðu og allar undirsíður hennar fyrir gestum, einnig í valmyndum; innskráðir ritstjórar sjá hana áfram."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Læsa síðu",
-        "description": "Læsa eða aflæsa öllum einingum á þessari síðu."
+        "description": "Koma í veg fyrir breytingar á þessari síðu (efni, birtingarstaða, eyðing) þar til hún er aflæst. Breytir ekki hverjir geta séð hana."
       },
       {
         "property": "overridePathauto",

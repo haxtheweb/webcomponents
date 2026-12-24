@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL ya Gwero",
-        "description": "URL ya gwero."
+        "description": "Ulalo wa tchanelo cha Discord (discord.com/channels/…) woti uwonetsedwe ngati widget yamoyo."
       }
     ],
     "advanced": [

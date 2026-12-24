@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Szöveges címsor.",
+        "description": "A kép fölött, az olvasók által elrejthető sávban megjelenő szöveg.",
         "title": "Képaláírás"
       }
     ]

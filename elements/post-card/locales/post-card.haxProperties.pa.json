@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ਵੱਲ",
-        "description": "ਇਹ ਕਿਸ ਨੂੰ ਜਾ ਰਿਹਾ ਹੈ?"
+        "description": "ਜਿਸ ਵਿਅਕਤੀ ਦੇ ਨਾਮ ਕਾਰਡ ਲਿਖਿਆ ਗਿਆ ਹੈ।"
       },
       {
         "property": "from",
         "title": "ਵੱਲੋਂ",
-        "description": "ਤੁਸੀਂ ਕੌਣ ਹੋ?"
+        "description": "ਕਾਰਡ ਭੇਜਣ ਵਾਲੇ ਵਜੋਂ ਤੁਹਾਡਾ ਨਾਮ।"
       },
       {
         "property": "message",
         "title": "ਸੁਨੇਹਾ",
-        "description": "ਤੁਸੀਂ ਕੀ ਕਹਿਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+        "description": "ਕਾਰਡ ਦੇ ਪਿਛਲੇ ਪਾਸੇ ਦਾ ਸੁਨੇਹਾ।"
       },
       {
         "property": "postMarkLocations",
         "title": "ਡਾਕ ਮੋਹਰ ਕਿੱਥੋਂ",
-        "description": "ਇਹ ਕਾਰਡ ਕਿੱਥੋਂ ਭੇਜਿਆ ਗਿਆ ਸੀ?"
+        "description": "ਡਾਕ ਮੋਹਰ ਉੱਤੇ ਥਾਵਾਂ, ਜਿਵੇਂ ਪੈਰਿਸ - ਰੋਮ।"
       },
       {
         "property": "photoSrc",
         "title": "ਮੁੱਖ ਫੋਟੋ ਸਰੋਤ",
-        "description": "ਤੁਹਾਡੀ ਫੋਟੋ ਕਿੱਥੇ ਸਥਿਤ ਹੈ?"
+        "description": "ਕਾਰਡ ਦੇ ਸਾਹਮਣੇ ਵਾਲੇ ਪਾਸੇ ਦੀ ਫੋਟੋ।"
       },
       {
         "property": "stampSrc",
         "title": "ਟਿਕਟ ਫੋਟੋ ਸਰੋਤ",
-        "description": "ਤੁਹਾਡੀ ਫੋਟੋ ਕਿੱਥੇ ਸਥਿਤ ਹੈ?"
+        "description": "ਡਾਕ ਟਿਕਟ ਉੱਤੇ ਤਸਵੀਰ।"
       }
     ]
   }

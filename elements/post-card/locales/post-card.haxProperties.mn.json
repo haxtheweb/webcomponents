@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Хэнд",
-        "description": "Үүнийг хэнд илгээх вэ?"
+        "description": "Картыг хүлээн авах хүн."
       },
       {
         "property": "from",
         "title": "Хэнээс",
-        "description": "Та хэн бэ?"
+        "description": "Картыг илгээгчийн хувьд таны нэр."
       },
       {
         "property": "message",
         "title": "Мессеж",
-        "description": "Та юу хэлмээр байна?"
+        "description": "Картын ар талын бичвэр."
       },
       {
         "property": "postMarkLocations",
         "title": "Шуудангийн тамга дарсан газар",
-        "description": "Энэ картыг хаанаас илгээсэн бэ?"
+        "description": "Шуудангийн тэмдэг дээрх газрууд, жишээ нь Парис - Ром."
       },
       {
         "property": "photoSrc",
         "title": "Үндсэн зургийн эх сурвалж",
-        "description": "Таны зураг хаана байна вэ?"
+        "description": "Картын нүүрэн талын зураг."
       },
       {
         "property": "stampSrc",
         "title": "Маркийн зургийн эх сурвалж",
-        "description": "Таны зураг хаана байна вэ?"
+        "description": "Марк дээрх зураг."
       }
     ]
   }

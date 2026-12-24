@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "রিসোর্স URL",
-        "description": "রিসোর্স URL।"
+        "description": "লাইভ উইজেট হিসেবে দেখানোর জন্য Discord চ্যানেলের লিংক (discord.com/channels/…)।"
       }
     ],
     "advanced": [

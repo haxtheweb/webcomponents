@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Per a",
-        "description": "A qui va adreçada?"
+        "description": "La persona a qui va adreçada la postal."
       },
       {
         "property": "from",
         "title": "De",
-        "description": "Qui ets?"
+        "description": "El teu nom, com a remitent de la postal."
       },
       {
         "property": "message",
         "title": "Missatge",
-        "description": "Què vols dir?"
+        "description": "La nota del dors de la postal."
       },
       {
         "property": "postMarkLocations",
         "title": "Matasegells de",
-        "description": "Des d'on s'ha enviat aquesta postal?"
+        "description": "Llocs del matasegells, com ara París - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Font de la foto principal",
-        "description": "On és la teva foto?"
+        "description": "La foto de la part frontal de la postal."
       },
       {
         "property": "stampSrc",
         "title": "Font de la foto del segell",
-        "description": "On és la teva foto?"
+        "description": "La imatge del segell."
       }
     ]
   }

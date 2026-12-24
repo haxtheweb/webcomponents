@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Loo dirayo",
-        "description": "Yaa loo dirayaa?"
+        "description": "Qofka kaarka loo diray."
       },
       {
         "property": "from",
         "title": "Ka yimid",
-        "description": "Yaad tahay?"
+        "description": "Magacaaga, ahaan qofka kaarka soo diray."
       },
       {
         "property": "message",
         "title": "Fariin",
-        "description": "Maxaad rabtaa inaad tiraahdo?"
+        "description": "Fariinta ku qoran kaarka gadaashiisa."
       },
       {
         "property": "postMarkLocations",
         "title": "Shaambada Laga Diray",
-        "description": "Xaggee laga soo diray kaarkan?"
+        "description": "Meelaha ku qoran shaabadda boostada, sida Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Isha Sawirka Ugu Weyn",
-        "description": "Xaggee ku yaal sawirkaagu?"
+        "description": "Sawirka ku yaal kaarka hortiisa."
       },
       {
         "property": "stampSrc",
         "title": "Isha Sawirka Tigidhka",
-        "description": "Xaggee ku yaal sawirkaagu?"
+        "description": "Sawirka ku yaal tigidhka boostada."
       }
     ]
   }

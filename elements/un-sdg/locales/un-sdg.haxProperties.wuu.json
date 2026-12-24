@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "目标",
-        "description": "UN SDG 编号。"
+        "description": "显示联合国 17 只可持续发展目标里个哪一只。"
       },
       {
         "property": "colorOnly",

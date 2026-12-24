@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kepada",
-        "description": "Untuk siapa kartu ini?"
+        "description": "Orang yang dituju kartu ini."
       },
       {
         "property": "from",
         "title": "Dari",
-        "description": "Siapa Anda?"
+        "description": "Nama Anda, sebagai pengirim kartu."
       },
       {
         "property": "message",
         "title": "Pesan",
-        "description": "Apa yang ingin Anda sampaikan?"
+        "description": "Pesan di bagian belakang kartu."
       },
       {
         "property": "postMarkLocations",
         "title": "Cap Pos Dari",
-        "description": "Dari mana kartu ini dikirim?"
+        "description": "Tempat pada cap pos, misalnya Paris - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Sumber Foto Utama",
-        "description": "Di mana lokasi foto Anda?"
+        "description": "Foto di bagian depan kartu."
       },
       {
         "property": "stampSrc",
         "title": "Sumber Foto Perangko",
-        "description": "Di mana lokasi foto Anda?"
+        "description": "Gambar pada prangko."
       }
     ]
   }

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ເຖິງ",
-        "description": "ສົ່ງເຖິງໃຜ?"
+        "description": "ຜູ້ທີ່ບັດນີ້ສົ່ງເຖິງ."
       },
       {
         "property": "from",
         "title": "ຈາກ",
-        "description": "ທ່ານແມ່ນໃຜ?"
+        "description": "ຊື່ຂອງທ່ານ ໃນຖານະຜູ້ສົ່ງບັດ."
       },
       {
         "property": "message",
         "title": "ຂໍ້ຄວາມ",
-        "description": "ທ່ານຢາກເວົ້າຫຍັງ?"
+        "description": "ຂໍ້ຄວາມດ້ານຫຼັງຂອງບັດ."
       },
       {
         "property": "postMarkLocations",
         "title": "ປະທັບຕາໄປສະນີຈາກ",
-        "description": "ບັດນີ້ຖືກສົ່ງມາຈາກໃສ?"
+        "description": "ສະຖານທີ່ໃນກາໄປສະນີ ເຊັ່ນ ປາຣີ - ໂຣມ."
       },
       {
         "property": "photoSrc",
         "title": "ແຫຼ່ງຮູບພາບຫຼັກ",
-        "description": "ຮູບພາບຂອງທ່ານຢູ່ໃສ?"
+        "description": "ຮູບຖ່າຍດ້ານໜ້າຂອງບັດ."
       },
       {
         "property": "stampSrc",
         "title": "ແຫຼ່ງຮູບພາບສະແຕມ",
-        "description": "ຮູບພາບຂອງທ່ານຢູ່ໃສ?"
+        "description": "ຮູບພາບໃນສະແຕມ."
       }
     ]
   }

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Zuwa",
-        "description": "Zuwa ga wa wannan zai tafi?"
+        "description": "Mutumin da aka aika wa katin."
       },
       {
         "property": "from",
         "title": "Daga",
-        "description": "Kai wane ne?"
+        "description": "Sunanka, a matsayin mai aika katin."
       },
       {
         "property": "message",
         "title": "Saƙo",
-        "description": "Me kake so ka faɗa?"
+        "description": "Saƙon da ke bayan katin."
       },
       {
         "property": "postMarkLocations",
         "title": "An Buga Hatimi Daga",
-        "description": "Daga ina aka aiko wannan katin?"
+        "description": "Wuraren da ke kan hatimin gidan waya, kamar Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Tushen Babban Hoto",
-        "description": "Ina hotonka yake?"
+        "description": "Hoton da ke gaban katin."
       },
       {
         "property": "stampSrc",
         "title": "Tushen Hoton Kan Sarki",
-        "description": "Ina hotonka yake?"
+        "description": "Hoton da ke kan tambarin gidan waya."
       }
     ]
   }

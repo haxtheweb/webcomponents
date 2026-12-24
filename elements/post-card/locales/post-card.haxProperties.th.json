@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ถึง",
-        "description": "ส่งถึงใคร?"
+        "description": "บุคคลที่การ์ดนี้จ่าหน้าถึง"
       },
       {
         "property": "from",
         "title": "จาก",
-        "description": "คุณคือใคร?"
+        "description": "ชื่อของคุณในฐานะผู้ส่งการ์ด"
       },
       {
         "property": "message",
         "title": "ข้อความ",
-        "description": "คุณต้องการจะพูดอะไร?"
+        "description": "ข้อความด้านหลังการ์ด"
       },
       {
         "property": "postMarkLocations",
         "title": "ประทับตราไปรษณีย์จาก",
-        "description": "การ์ดนี้ส่งมาจากที่ไหน?"
+        "description": "สถานที่บนตราประทับไปรษณีย์ เช่น ปารีส - โรม"
       },
       {
         "property": "photoSrc",
         "title": "แหล่งที่มาของรูปภาพหลัก",
-        "description": "รูปภาพของคุณอยู่ที่ไหน?"
+        "description": "รูปถ่ายด้านหน้าการ์ด"
       },
       {
         "property": "stampSrc",
         "title": "แหล่งที่มาของรูปแสตมป์",
-        "description": "รูปภาพของคุณอยู่ที่ไหน?"
+        "description": "รูปภาพบนแสตมป์"
       }
     ]
   }
