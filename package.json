@@ -53,6 +53,7 @@
     "lint:runtime-deps": "node scripts/runtime-deps-check.mjs",
     "lint:html-templates": "node scripts/html-template-check.mjs",
     "lint:locale-urls": "node scripts/locale-url-check.mjs",
+    "translation-sources": "node scripts/translation-sources.mjs",
     "lint:dead-code": "node scripts/dead-code-check.mjs",
     "coverage-sweep": "node scripts/coverage-sweep.mjs",
     "lint:vision": "node scripts/vision-pairs-check.mjs",

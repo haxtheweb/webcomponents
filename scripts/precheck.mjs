@@ -115,6 +115,16 @@ const CONFIG = {
       args: ["scripts/locale-url-check.mjs"],
     },
     {
+      // Rewording English leaves every translation of it on the old meaning,
+      // and nothing about the files shows it. Advisory: a feature PR only
+      // changes English, and the translation pass clears the list.
+      label: "Translations made from older English",
+      args: ["scripts/translation-sources.mjs", "--strict"],
+      changedFiles:
+        /^elements\/[^/]+\/(?:locales\/.+\.en|lib\/.+\.haxProperties)\.json$/,
+      blocking: false,
+    },
+    {
       // Dead code knip cannot see: eager imports of tags the file never
       // renders, _private methods nothing calls, unminified vendor copies
       // nothing loads. We don't tree shake, so it all ships. Advisory; known
