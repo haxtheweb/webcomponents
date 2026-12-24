@@ -6,7 +6,10 @@ import { html, css, svg } from "lit";
 import { whenIdle } from "@haxtheweb/utils/lib/idle.js";
 // draw the art when the character is this close to the screen (px)
 const IN_VIEW_MARGIN = 400;
-import { SimpleColors } from "@haxtheweb/simple-colors/simple-colors.js";
+import {
+  SimpleColors,
+  SimpleColorsStyles,
+} from "@haxtheweb/simple-colors/simple-colors.js";
 import {
   encodeCharacter,
   decodeCharacter,
@@ -553,6 +556,19 @@ class RpgCharacter extends SimpleColors {
   /**
    * LitElement style callback
    */
+  /**
+   * First paint of a server render (haxtheweb/issues#3431): a drawn page
+   * holds the character's space and the art comes after hydration, so the
+   * color palette (52 KB) is left out of each character on the page.
+   */
+  static get ssrStyles() {
+    if (!this.elementStyles && typeof this.finalize === "function") {
+      this.finalize();
+    }
+    return (this.elementStyles || []).filter(
+      (style) => style !== SimpleColorsStyles,
+    );
+  }
   static get styles() {
     // support for using in other classes
     let styles = [];

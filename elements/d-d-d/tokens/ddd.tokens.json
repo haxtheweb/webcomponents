@@ -1332,7 +1332,11 @@
         },
         "navigation": {
           "$type": "fontFamily",
-          "$value": ["Roboto Condensed", "sans-serif"],
+          "$value": [
+            "Roboto Condensed",
+            "Roboto Condensed Fallback",
+            "sans-serif"
+          ],
           "$description": "navigation font",
           "$extensions": {
             "org.haxtheweb.ddd": {

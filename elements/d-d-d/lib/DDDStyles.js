@@ -599,7 +599,10 @@ export const DDDVariables = css`
     /*fonts*/
     --ddd-font-primary: "Roboto", "Franklin Gothic Medium", Tahoma, sans-serif;
     --ddd-font-secondary: "Roboto Slab", serif;
-    --ddd-font-navigation: "Roboto Condensed", sans-serif; /* navigation font */
+    /* the Fallback is a font the device has, sized to match, for the time
+       before the navigation font loads (lib/fonts/roboto-condensed) */
+    --ddd-font-navigation:
+      "Roboto Condensed", "Roboto Condensed Fallback", sans-serif; /* navigation font */
     --ddd-font-mono:
       ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
       "Courier New", monospace; /* code, keyboard input, tabular data */

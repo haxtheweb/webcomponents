@@ -65,6 +65,43 @@ export function composeBuildJs(buildJs, minifiedCheck) {
   );
 }
 
+// the built wc-autoload.js, the one file every site loads from its CDN no
+// matter how old the site's own build.js is
+export const AUTOLOAD_FILE = "@haxtheweb/wc-autoload/wc-autoload.js";
+const CHECK_START = "// The build cache check.";
+
+// the cache check alone, without the loader globals part above it
+// (dynamic-import-registry.js covers those for modules)
+export function cacheCheckSource(source) {
+  const start = source.indexOf(CHECK_START);
+  if (start === -1) {
+    throw new Error("cache-check.js has no line: " + CHECK_START);
+  }
+  return source.slice(start);
+}
+
+// wc-autoload.js without a stamp, so stamping twice gives the same file and
+// the build ID never depends on the last one
+export function unstampAutoload(js) {
+  return js.startsWith("globalThis.HAXAutoloadBuild=") && js.includes(CHECK_END)
+    ? js.slice(js.indexOf(CHECK_END) + CHECK_END.length).replace(/^\n/, "")
+    : js;
+}
+
+// wc-autoload.js = its build ID and address + minified cache check + the file
+export function stampAutoload(js, id, minifiedCheck) {
+  if (!/^[0-9a-f]+$/.test(id)) {
+    throw new Error("build ID must be lowercase hex: " + id);
+  }
+  return (
+    `globalThis.HAXAutoloadBuild={id:"${id}",url:import.meta.url};` +
+    minifiedCheck.trim() +
+    CHECK_END +
+    "\n" +
+    unstampAutoload(js)
+  );
+}
+
 // copies of build.js that demos load; kept byte-identical to build.js (gulp
 // writes them when it stamps the build ID, build-magic-script.mjs when the
 // cache check changes) so demos run the magic script that ships

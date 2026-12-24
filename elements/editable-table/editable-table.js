@@ -7,7 +7,11 @@ import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 import { editBehaviors } from "./lib/editable-table-behaviors.js";
 import "./lib/editable-table-display.js";
-import "./lib/editable-table-edit.js";
+
+const EDITOR_TAG = "editable-table-edit";
+// the editor (toolbars, rich text, menus) is most of this element's code and
+// only someone editing sees it, so it loads the first time a table is edited
+const loadEditor = () => import("./lib/editable-table-edit.js");
 
 /**
  * `editable-table`
@@ -100,7 +104,7 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
         ?condensed="${this.condensed}"
         .data="${this.data}"
         ?disabled="${this.disabled}"
-        ?hidden="${this.editMode}"
+        ?hidden="${this.editMode && this._editorReady}"
         ?hide-block-header="${this.hideBlockHeader}"
         ?downloadable="${this.downloadable}"
         ?filter="${this.filter}"
@@ -115,10 +119,9 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
         <slot></slot>
       </editable-table-display>
       ${
-        // drawn by a server, only the table shows: the editor (toolbars,
-        // menus, row and column controls) is hidden until editing and was
-        // most of the drawn page; the browser draws it as before
-        isServer && !this.editMode
+        // only the table shows until it is edited: the editor is drawn once
+        // its code is in, and stays (hidden) between edits
+        !this._editorReady
           ? nothing
           : html`
               <editable-table-edit
@@ -242,7 +245,15 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
     return {
       preProcessNodeToContent: "haxpreProcessNodeToContent",
       activeElementChanged: "haxactiveElementChanged",
+      editModeChanged: "haxeditModeChanged",
     };
+  }
+  // the page is being edited: get the editor now, so a click on the table
+  // doesn't wait for it
+  haxeditModeChanged(val) {
+    if (val) {
+      this._loadEditor();
+    }
   }
   // about to convert to content, ensure we are no longer the editable-table
   async haxpreProcessNodeToContent(node) {
@@ -280,6 +291,8 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
     this.rubricMode = false;
     this.rubricType = "";
     this.hideBlockHeader = false;
+    // the editor has been asked for and its code is in
+    this._editorReady = false;
   }
   static get properties() {
     return {
@@ -336,9 +349,55 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
     if (super.willUpdate) {
       super.willUpdate(changedProperties);
     }
+    // a server only ever draws the table
+    if (this.editMode && !isServer) {
+      this._loadEditor();
+    }
     if (changedProperties.has("rubricMode")) {
       this.typeof = this.rubricMode ? "oer:Rubric" : undefined;
     }
+  }
+
+  /**
+   * Load the editor's code, once, then draw it. The table stays in view until
+   * then, and if the code can't be loaded.
+   * @returns {Promise|undefined} settles when it is in, or could not be
+   */
+  _loadEditor() {
+    if (this._editorReady) {
+      return undefined;
+    }
+    if (globalThis.customElements.get(EDITOR_TAG)) {
+      this._editorReady = true;
+      this.requestUpdate();
+      return undefined;
+    }
+    if (!this.__editorLoading) {
+      this.__editorLoading = loadEditor()
+        .then(() => {
+          this._editorReady = true;
+          this.requestUpdate();
+        })
+        .catch((e) => {
+          console.warn("editable-table: the editor could not load", e);
+        })
+        .finally(() => {
+          this.__editorLoading = null;
+        });
+    }
+    return this.__editorLoading;
+  }
+
+  /**
+   * An update that starts editing is complete once the editor is drawn
+   */
+  async getUpdateComplete() {
+    const result = await super.getUpdateComplete();
+    if (this.editMode && this.__editorLoading) {
+      await this.__editorLoading;
+      return super.getUpdateComplete();
+    }
+    return result;
   }
 
   get display() {
@@ -388,17 +447,16 @@ class EditableTable extends editBehaviors(SchemaBehaviors(DDD)) {
    * makes toggle focusable
    */
   focus() {
-    let query = this.editMode
-        ? "editable-table-edit"
-        : "editable-table-display",
-      target =
-        this.shadowRoot && this.shadowRoot.querySelector(query)
-          ? this.shadowRoot.querySelector(query)
-          : undefined;
-    if (target)
-      setTimeout(function () {
-        target.focus();
-      }, 1);
+    // the half that shows may still be on its way (the editor, the first
+    // time a table is edited), so it is looked for once it is drawn
+    this.updateComplete.then(() => {
+      const target = this.editMode && this.editor ? this.editor : this.display;
+      if (target) {
+        setTimeout(() => {
+          target.focus();
+        }, 1);
+      }
+    });
   }
   /**
    * Toggles between edit-mode and display mode.

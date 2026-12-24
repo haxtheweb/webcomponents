@@ -614,6 +614,8 @@ describe("editable-table HAX hooks", () => {
   });
 
   it("sync copies known properties from the editor and rejects arbitrary ones", async () => {
+    element.editMode = true;
+    await element.updateComplete;
     const editor = element.editor;
     editor.caption = "Synced via editor";
     element.sync("caption");
@@ -624,6 +626,8 @@ describe("editable-table HAX hooks", () => {
   });
 
   it("handles cell-changed events with a HaxStore stub", async () => {
+    element.editMode = true;
+    await element.updateComplete;
     const ignoreCalls = [];
     globalThis.HaxStore = {
       instance: {

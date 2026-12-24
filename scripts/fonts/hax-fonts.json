@@ -1,5 +1,5 @@
 {
-  "$comment": "Fonts HAX serves itself instead of loading from Google Fonts. scripts/vendor-fonts.mjs fetches each pinned Fontsource package and writes elements/d-d-d/lib/fonts (CSS, woff2 subsets, license), its registry and d-d-d/third-party.json. Variable families take one axis ('wght', or 'standard' for every axis); static ones the weights listed. italic: ship italic files too (only where some code asks for italics). Licenses must be OFL-1.1 or Apache-2.0.",
+  "$comment": "Fonts HAX serves itself instead of loading from Google Fonts. scripts/vendor-fonts.mjs fetches each pinned Fontsource package and writes elements/d-d-d/lib/fonts (CSS, woff2 subsets, license), its registry and d-d-d/third-party.json. Variable families take one axis ('wght', or 'standard' for every axis); static ones the weights listed. italic: ship italic files too (only where some code asks for italics). fallback: faces drawn from fonts devices already have, sized to match the family, as '<family> Fallback' for the time before it loads (a later face wins where its font is there). Licenses must be OFL-1.1 or Apache-2.0.",
   "families": [
     {
       "family": "Abril Fatface",
@@ -230,7 +230,37 @@
       "package": "@fontsource-variable/roboto-condensed",
       "version": "5.3.0",
       "axis": "wght",
-      "italic": true
+      "italic": true,
+      "fallback": [
+        {
+          "local": ["Roboto", "Roboto-Regular"],
+          "weight": "100 500",
+          "size-adjust": "88.66%",
+          "ascent-override": "104.64%",
+          "descent-override": "27.54%"
+        },
+        {
+          "local": ["Roboto Bold", "Roboto-Bold"],
+          "weight": "600 900",
+          "size-adjust": "88.85%",
+          "ascent-override": "104.42%",
+          "descent-override": "27.48%"
+        },
+        {
+          "local": ["Arial", "Liberation Sans"],
+          "weight": "100 500",
+          "size-adjust": "88.28%",
+          "ascent-override": "105.09%",
+          "descent-override": "27.66%"
+        },
+        {
+          "local": ["Arial Bold", "Arial-BoldMT", "Liberation Sans Bold"],
+          "weight": "600 900",
+          "size-adjust": "83.46%",
+          "ascent-override": "111.16%",
+          "descent-override": "29.25%"
+        }
+      ]
     },
     {
       "family": "Roboto Mono",

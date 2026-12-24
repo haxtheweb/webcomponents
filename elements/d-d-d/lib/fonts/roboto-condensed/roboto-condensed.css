@@ -126,3 +126,47 @@
   src: url(./roboto-condensed-latin-wght-italic.woff2) format("woff2-variations");
   unicode-range: U+0000,U+0002,U+000D,U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02BC,U+02C6,U+02DA,U+02DC,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD;
 }
+
+@font-face {
+  font-family: "Roboto Condensed Fallback";
+  font-style: normal;
+  font-weight: 100 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 88.66%;
+  ascent-override: 104.64%;
+  descent-override: 27.54%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Roboto Condensed Fallback";
+  font-style: normal;
+  font-weight: 600 900;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 88.85%;
+  ascent-override: 104.42%;
+  descent-override: 27.48%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Roboto Condensed Fallback";
+  font-style: normal;
+  font-weight: 100 500;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 88.28%;
+  ascent-override: 105.09%;
+  descent-override: 27.66%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Roboto Condensed Fallback";
+  font-style: normal;
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 83.46%;
+  ascent-override: 111.16%;
+  descent-override: 29.25%;
+  line-gap-override: 0%;
+}

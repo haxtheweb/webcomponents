@@ -52,7 +52,7 @@
           typeof value.namedItem === "function" ||
           value.window === value
         );
-      } catch (e) {
+      } catch {
         // a frame from another site refuses to be read
         return true;
       }
@@ -61,7 +61,9 @@
       var value = g[names[i]];
       g[names[i]] = fromPage(value) ? undefined : value;
     }
-  } catch (e) {}
+  } catch {
+    // the page loads without this step
+  }
 })(globalThis);
 // The build cache check.
 //
@@ -84,26 +86,59 @@
 //   same refresh and one reload: the backstop for anything the ID misses.
 // - No ID (an unstamped development copy), no storage, or no fetch: the page
 //   loads exactly as before. Nothing here may stop the loader below it.
+//
+// It runs in two places. At the top of build.js, and, stamped by the same gulp
+// task, at the top of the built wc-autoload.js. A published site carries its
+// own copy of build.js, which stays as old as the site's last publish (the
+// oldest have no check at all), so it can't tell that the CDN's files moved
+// on. Every one of them loads wc-autoload.js from the CDN, so the check there
+// always knows the build it came with. For that to hold, a CDN that caches
+// build/ for a long time leaves build.js, wc-registry.json and
+// wc-autoload.js uncached.
+// Each keeps its own record: a copy of build.js older than the CDN would
+// otherwise see the newer ID and refresh on every page. Where both notice the
+// same deploy, build.js does the refresh and settles both records.
 (function (g) {
   try {
     var doc = g.document;
-    var id = g.HAXCDNBuildId || "";
-    // the same CDN base the loader below picks
-    var base = new URL(g.__appCDN || g.WCGlobalCDNPath || "./", doc.baseURI)
-      .href;
+    // set by the stamp in wc-autoload.js, right before this runs there
+    var auto = g.HAXAutoloadBuild || null;
+    delete g.HAXAutoloadBuild;
+    var id = (auto ? auto.id : g.HAXCDNBuildId) || "";
+    // the same CDN base the loader below picks; wc-autoload.js is at
+    // build/es6/node_modules/@haxtheweb/wc-autoload/ under it
+    var base = auto
+      ? new URL("../../../../../", auto.url).href
+      : new URL(g.__appCDN || g.WCGlobalCDNPath || "./", doc.baseURI).href;
     var build = base + "build/";
-    var key = "hax-cdn-build:" + base;
-    var src = (doc.currentScript && doc.currentScript.src) || "";
+    var autoKey = "hax-cdn-autoload:" + base;
+    var key = auto ? autoKey : "hax-cdn-build:" + base;
+    var src = auto
+      ? auto.url
+      : (doc.currentScript && doc.currentScript.src) || "";
+    // what the check in build.js is doing on this page, for wc-autoload.js
+    var first = (auto && g.HAXCDNBuildCheck) || null;
+    if (first && first.base !== base) {
+      first = null;
+    }
+    var mine = { base: base, id: id, busy: false };
+    if (!auto) {
+      g.HAXCDNBuildCheck = mine;
+    }
     var store = g.localStorage;
     var seen = null;
     // a page loads hundreds of modules; keep their timing entries so the
     // list of what was loaded is complete
     try {
       g.performance.setResourceTimingBufferSize(3000);
-    } catch (e) {}
+    } catch {
+      // the page loads without this step
+    }
     try {
       seen = JSON.parse(store.getItem(key) || "null");
-    } catch (e) {}
+    } catch {
+      // the page loads without this step
+    }
     var urls = seen && Array.isArray(seen.u) ? seen.u : [];
     var pending = seen && Array.isArray(seen.p) ? seen.p : [];
     var tries = (seen && seen.n) || 0;
@@ -118,7 +153,9 @@
             out.push(r.name.split("#")[0]);
           }
         });
-      } catch (e) {}
+      } catch {
+        // the page loads without this step
+      }
       return out;
     };
     var unique = function (list) {
@@ -140,7 +177,9 @@
           record.n = tries;
         }
         store.setItem(key, JSON.stringify(record));
-      } catch (e) {}
+      } catch {
+        // the page loads without this step
+      }
     };
     // fetch past the cache, which replaces the cached copy; answers with the
     // files that could not be fetched. A few at a time: hundreds at once is
@@ -184,7 +223,7 @@
     var early = function () {
       try {
         return g.performance.now() < 20000;
-      } catch (e) {
+      } catch {
         return false;
       }
     };
@@ -196,22 +235,46 @@
           g.sessionStorage.setItem(flag, "1");
           return true;
         }
-      } catch (e) {}
+      } catch {
+        // the page loads without this step
+      }
       return false;
     };
+    // build.js refreshed everything for this build: wc-autoload.js, which
+    // comes with the same one, has nothing left to do for it
+    var settleAuto = function () {
+      try {
+        var other = JSON.parse(store.getItem(autoKey) || "null");
+        if (other && other.i !== id) {
+          other.i = id;
+          delete other.p;
+          delete other.n;
+          store.setItem(autoKey, JSON.stringify(other));
+        }
+      } catch {
+        // the page loads without this step
+      }
+    };
     var renew = function (list, reload, reason) {
-      busy = true;
+      busy = mine.busy = true;
       return refresh(list).then(function (failed) {
-        busy = false;
+        busy = mine.busy = false;
         pending = failed;
         save();
+        if (!auto && !failed.length) {
+          settleAuto();
+        }
         if (reload && early() && reloadOnce(reason)) {
           g.location.reload();
         }
       });
     };
     if (id && store) {
-      if (seen && seen.i && seen.i !== id) {
+      if (seen && seen.i !== id && first && first.busy && first.id === id) {
+        // build.js is on it and settles this record when it is done. Until
+        // then the old ID stays, so the next page tries again if it can't
+        busy = true;
+      } else if (seen && seen.i && seen.i !== id) {
         renew(urls.concat(loaded()), true, id);
       } else if (pending.length) {
         tries++;
@@ -236,6 +299,7 @@
         if (
           doc.visibilityState !== "visible" ||
           busy ||
+          first ||
           !src ||
           Date.now() - checked < 300000
         ) {
@@ -247,7 +311,9 @@
             return r.ok ? r.text() : "";
           })
           .then(function (text) {
-            var m = /HAXCDNBuildId="([0-9a-f]+)"/.exec(text);
+            var m = /HAX(?:CDNBuildId=|AutoloadBuild=\{id:)"([0-9a-f]+)"/.exec(
+              text,
+            );
             if (m && m[1] !== id && !busy) {
               id = m[1];
               renew(urls.concat(loaded()), false, id);
@@ -256,7 +322,11 @@
           .catch(function () {});
       });
     }
-    // the backstop: a built module that fails to link
+    // the backstop: a built module that fails to link. Once per page: build.js
+    // listens already where it has this check
+    if (first) {
+      return;
+    }
     var linkError =
       /provide an export|does not provide|import not found|binding name/i;
     var heal = function (extra) {
@@ -284,7 +354,9 @@
       if (m) {
         try {
           extra.push(new URL(m[1], file).href);
-        } catch (x) {}
+        } catch {
+          // the page loads without this step
+        }
       }
       heal(extra);
     });
@@ -294,5 +366,7 @@
         heal([]);
       }
     });
-  } catch (e) {}
+  } catch {
+    // the page loads without this step
+  }
 })(globalThis);
