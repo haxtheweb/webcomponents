@@ -484,6 +484,48 @@ describe("json-outline-schema behaviors", () => {
       expect(tree[0].children.map((i) => i.id)).to.deep.equal(["team"]);
       expect(tree[0].children[0].order).to.equal(0);
     });
+    it("nests odd outlines the way it always has", async () => {
+      const el = await fixture(
+        html`<json-outline-schema></json-outline-schema>`,
+      );
+      const item = (id, parent, order) => ({ id, parent, order });
+      const items = [
+        item("a", null, 0),
+        item("", null, 1),
+        item("under-empty", "", 0),
+        item("a", null, 2),
+        item("kid", "a", 5),
+        item("orphan", "gone", 7),
+        item("loop-1", "loop-2", 3),
+        item("loop-2", "loop-1", 3),
+      ];
+      const tree = el.unflattenItems(items);
+      // a page with an empty id keeps its place and never becomes the tree
+      expect(tree.map((i) => i.id)).to.deep.equal(["a", "", "a"]);
+      expect(tree[1].children).to.equal(undefined);
+      // two pages with one id each get the children, in arrays of their own
+      expect(tree[0].children).to.deep.equal([items[4]]);
+      expect(tree[2].children).to.deep.equal([items[4]]);
+      expect(tree[0].children).to.not.equal(tree[2].children);
+      // what no top page reaches is left alone
+      expect(items.slice(5).map((i) => i.order)).to.deep.equal([7, 3, 3]);
+    });
+    it("reads each item's parent a fixed number of times, however long the outline", async () => {
+      const el = await fixture(
+        html`<json-outline-schema></json-outline-schema>`,
+      );
+      let reads = 0;
+      const items = Array.from({ length: 500 }, (_, i) => ({
+        id: `p${i}`,
+        order: i,
+        get parent() {
+          reads++;
+          return i ? `p${Math.floor((i - 1) / 5)}` : null;
+        },
+      }));
+      expect(el.unflattenItems(items).length).to.equal(1);
+      expect(reads).to.be.below(items.length * 5);
+    });
     it("converts items into an html hierarchy", async () => {
       const el = await fixture(
         html`<json-outline-schema></json-outline-schema>`,

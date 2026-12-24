@@ -79,6 +79,20 @@ describe("ecosystem-model", () => {
     });
   });
 
+  it("places a web's tiles only when its geo is read, and once", () => {
+    const webs = buildWebs({
+      webs: { main: { mmd: MMD, json: {} }, other: { mmd: MMD, json: {} } },
+    });
+    const main = webs.main.nodes.get("b");
+    expect(main.x).to.equal(undefined);
+    const geo = webs.main.geo;
+    expect(geo.width).to.be.above(0);
+    expect(main.x).to.be.a("number");
+    expect(webs.main.geo).to.equal(geo);
+    // the web nobody opened is not placed
+    expect(webs.other.nodes.get("b").x).to.equal(undefined);
+  });
+
   it("lets a portal borrow its look from its home web", () => {
     const webs = buildWebs({
       order: ["main", "sub"],
