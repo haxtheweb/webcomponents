@@ -84,6 +84,15 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
         .none:empty {
           display: none;
         }
+        #block-count {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
         #inputfilter {
           margin: 0;
           padding: 0;
@@ -180,6 +189,7 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
       recent: "Recent",
       popular: "Popular",
       noBlocksMatch: 'No blocks match "{text}"',
+      blocksShown: "Blocks shown: {count}",
       beta: "Beta",
       deprecated: "Deprecated",
     };
@@ -326,6 +336,16 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
   render() {
     const filteredPopularList = this._filterAuxList(this.popularGizmoList);
     const filteredRecentList = this._filterAuxList(this.recentGizmoList);
+    // a block can be in Recent, Popular and its category: count it once
+    const shown = this.like
+      ? new Set(
+          [
+            ...(this.filtered || []),
+            ...filteredPopularList,
+            ...filteredRecentList,
+          ].map((gizmo) => gizmo.tag),
+        ).size
+      : 0;
     return html`${
       this.hidden
         ? ``
@@ -545,6 +565,12 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                     </simple-button-grid>
                   </a11y-collapse>`,
               )}
+            <!-- filtering says how many are left; none has its own line -->
+            <span id="block-count" role="status"
+              >${
+                shown ? this.t.blocksShown.replace("{count}", () => shown) : ""
+              }</span
+            >
             <p class="none" role="status">
               ${
                 this.like &&

@@ -4,6 +4,7 @@
  */
 import { LitElement, html } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { focusFirstBlock, hasCaret } from "./utils/EditorFocus.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/jwt-login/jwt-login.js";
@@ -2759,10 +2760,36 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // an ordinary change: undo takes it back to the saved page, and the
     // copy is kept again from here
     body.importContent(draft.value);
+    this._focusRestored(body);
     store.toast(
       this.t.restoredUnsavedEdits.replace("{title}", () => title),
       4000,
       { fire: true, hat: "edit", tone: "info" },
+    );
+  }
+  /**
+   * Restoring replaces the block that had focus: give it to the first block
+   * of what came back, unless the person has already gone somewhere
+   * (WCAG 2.4.3)
+   * @param {HTMLElement} body the hax-body
+   */
+  async _focusRestored(body) {
+    await this._bodySettled(body);
+    await focusFirstBlock(
+      () => body,
+      () => {
+        // the dialog gives focus back to the editing area, but the caret
+        // went with the blocks that were replaced
+        let at = globalThis.document.activeElement;
+        while (at && at !== body && at.shadowRoot?.activeElement) {
+          at = at.shadowRoot.activeElement;
+        }
+        return (
+          this.editMode &&
+          (at === globalThis.document.body ||
+            ((at === body || body.contains(at)) && !hasCaret(body)))
+        );
+      },
     );
   }
   /**

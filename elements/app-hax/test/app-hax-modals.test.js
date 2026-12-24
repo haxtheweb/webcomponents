@@ -226,6 +226,25 @@ describe("app-hax-site-login", () => {
     expect(prompt.classList.contains("failed")).to.equal(true);
   });
 
+  it("a wrong password puts focus in Username (WCAG 2.4.3)", async () => {
+    const el = await fixture(html`<app-hax-site-login></app-hax-site-login>`);
+    el.username = "btopro";
+    el.hidePassword = false;
+    await el.updateComplete;
+    el.shadowRoot.querySelector("#password").focus();
+    const appEl = store.appEl;
+    store.appEl = { playSound: () => {} };
+    el._jwtLoginFailed({ detail: { status: 403 } });
+    store.appEl = appEl;
+    await waitUntil(
+      () =>
+        el.shadowRoot.activeElement &&
+        el.shadowRoot.activeElement.id === "username",
+      "focus did not reach Username",
+    );
+    expect(el.errorMSG).to.equal(el.t.invalidUsernameOrPassword);
+  });
+
   it("has correct tag name", () => {
     const el = document.createElement("app-hax-site-login");
     expect(el.constructor.tag).to.equal("app-hax-site-login");

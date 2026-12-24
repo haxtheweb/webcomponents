@@ -94,9 +94,6 @@
     }
   },
   "elements/app-hax/lib/v2/app-hax-search-results.js": {
-    "haxtheweb-leaks/autorun-in-constructor": {
-      "count": 3
-    },
     "haxtheweb-url/unsanitized-url-sink": {
       "count": 1
     }

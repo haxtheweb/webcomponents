@@ -2112,18 +2112,24 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
         // if we get new data source, trigger a rebuild of the site list
         try {
           const results = await api.makeCall("getSitesList");
-          if (results && results.data) {
+          if (results && results.data && results.data.items) {
             store.manifest = results.data;
+            store.sitesFailed = 0;
+          } else {
+            store.sitesFailed += 1;
           }
         } catch (e) {
           void e;
-          // Fail quietly and avoid uncaught promise errors in the dashboard shell.
+          // no uncaught promise error in the dashboard shell: the sites
+          // section says the list could not be loaded
+          store.sitesFailed += 1;
         }
       } else if (
         toJS(store.appReady) &&
         !toJS(store.isLoggedIn) &&
         !authTesting
       ) {
+        store.sitesFailed = 0;
         this.login();
       }
     });

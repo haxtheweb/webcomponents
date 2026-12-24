@@ -7,6 +7,8 @@
   "nextSites": "Next sites",
   "viewNextSites": "View next sites in the carousel",
   "sitesShown": "Sites shown: {count}",
+  "sitesFailed": "Your sites could not be loaded.",
+  "tryAgain": "Try again",
   "noResults": "No results",
   "noResultsCreateNewSite": "No results, Create a new site!",
   "noArchivedSites": "No archived sites"

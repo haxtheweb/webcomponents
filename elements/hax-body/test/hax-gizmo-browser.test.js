@@ -34,6 +34,24 @@ describe("hax-gizmo-browser", () => {
     expect(icon.getAttribute("icon")).to.equal("hax:admin-search");
   });
 
+  it("filtering says how many blocks are left, each counted once", async () => {
+    const count = () =>
+      el.shadowRoot.querySelector("#block-count").textContent.trim();
+    const quote = { tag: "block-quote", title: "Quote", tags: ["Text"] };
+    el.filtered = [quote, { tag: "p", title: "Paragraph", tags: ["Text"] }];
+    el.popularGizmoList = [quote];
+    await el.updateComplete;
+    expect(count(), "quiet until something is typed").to.equal("");
+    el.like = "quote";
+    el.filtered = [quote];
+    await el.updateComplete;
+    expect(count()).to.equal("Blocks shown: 1");
+    el.like = "zzz";
+    el.filtered = [];
+    await el.updateComplete;
+    expect(count(), "no match has its own message").to.equal("");
+  });
+
   it("has an after-filter slot for the tray's upload box", () => {
     const toolbar = el.shadowRoot.querySelector(".toolbar-inner");
     const slot = el.shadowRoot.querySelector('slot[name="after-filter"]');

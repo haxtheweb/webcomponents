@@ -5,6 +5,7 @@
 import { html, css } from "lit";
 import "./ui/app-hax-user-menu-toggle.js";
 import { adminPrompt } from "./admin/haxcms-admin-confirm.js";
+import { focusFirstBlock } from "./utils/EditorFocus.js";
 import { store } from "./haxcms-site-store.js";
 import { REGION_LABELS } from "./utils/site-regions.js";
 import {
@@ -2978,6 +2979,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       currentPageLower: "current page",
       allThemesUnlockedSpeech:
         "All terrible, hidden and legacy themes unlocked. You must choose, but choose wisely.",
+      gettingStartedPickTask: "Getting started: pick a task",
       welcomeProgramDismissed:
         "Welcome program dismissed. You can always open search and commands by pressing Alt+Shift or clicking the search bar.",
       noActivePageFound: "No active page found",
@@ -6427,7 +6429,11 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
         SuperDaemonInstance._resolveShortcutLabel(createPageOption.shortcut);
     }
     SuperDaemonInstance.defineOption({
-      i18n: { context: this, title: "showGettingStartedTasks" },
+      i18n: {
+        context: this,
+        title: "showGettingStartedTasks",
+        "value.placeholder": "gettingStartedPickTask",
+      },
       title: this.t.showGettingStartedTasks,
       icon: "hax:hax2022",
       tags: [
@@ -6444,6 +6450,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
       priority: 2000, // Low priority to appear at bottom
       value: {
         name: "Show getting started tasks",
+        // names the field it opens on, so it isn't just "Filter commands"
+        placeholder: this.t.gettingStartedPickTask,
         machineName: "welcome",
         operation: "welcome",
         context: "CMS",
@@ -9118,7 +9126,16 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
           if (!tray) {
             return;
           }
-          if (tray.trayDetail === detail) {
+          const inside = tray.shadowRoot && tray.shadowRoot.activeElement;
+          if (
+            focus &&
+            tray.trayDetail === detail &&
+            !tray.collapsed &&
+            !inside
+          ) {
+            // open, but the person is elsewhere (Blocks can open with a new
+            // page): take them to it. Pressed from inside, it closes
+          } else if (tray.trayDetail === detail) {
             tray.collapsed = !tray.collapsed;
           } else {
             tray.trayDetail = detail;
@@ -12829,8 +12846,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
     // drawn: focus waits for its first block instead of settling on Save
     // (haxtheweb/issues#3559 S79)
     if (editing && !pressed) {
-      const start = Date.now();
-      const waiting = () => {
+      const lost = () => {
         const at = globalThis.document.activeElement;
         return (
           store.editMode &&
@@ -12838,16 +12854,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
             (at === this && this.shadowRoot.activeElement?.id === "editbutton"))
         );
       };
-      const block = () =>
-        HAXStore.activeHaxBody &&
-        HAXStore.activeHaxBody.querySelector(
-          ":scope > [contenteditable='true']",
-        );
-      while (waiting() && !block() && Date.now() - start < 4000) {
-        await new Promise((resolve) => setTimeout(resolve, 100));
-      }
-      if (waiting() && block()) {
-        block().focus({ preventScroll: true });
+      if (await focusFirstBlock(() => HAXStore.activeHaxBody, lost)) {
         return;
       }
     }
