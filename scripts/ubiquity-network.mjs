@@ -442,7 +442,7 @@ async function cmdLanded() {
       console.log(
         `${once ? "NOT YET" : "ERROR"}: ${version} has not landed at:\n` +
           pending.map((p) => `  ${p}`).join("\n") +
-          (once
+          (once || only
             ? ""
             : "\nOnce it has, run: node scripts/ubiquity-network.mjs satellites --version " +
               version),
@@ -503,7 +503,20 @@ function cmdSatellites() {
       return 1;
     }
     try {
-      run(dir, "git", ["pull", "origin", entry.branch]);
+      // what STEP 1.5 stamped into praw (and any local edit, which goes out
+      // with the release anyway) is committed first: git refuses to pull over
+      // uncommitted changes to a file that also changed on GitHub
+      if (git(dir, ["status", "--porcelain"])) {
+        run(dir, "git", ["add", "-A"]);
+        run(dir, "git", ["commit", "-m", "ubiquity publish"]);
+      }
+      run(dir, "git", [
+        "pull",
+        "--no-rebase",
+        "--no-edit",
+        "origin",
+        entry.branch,
+      ]);
       if (entry.refresh === "haxsite") {
         // the site's managed files from the haxcms-nodejs this release built,
         // and the magic script (build.js, build-haxcms.js) it loads with

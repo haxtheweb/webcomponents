@@ -421,3 +421,119 @@ test("UBIQUITY_RESUME starts at the named repo, a schema mid-loop, 6 or satellit
   );
   assert.match(firstLine("a/b"), /UBIQUITY_RESUME=a\/b is not a repo name/);
 });
+
+test("version_and_tag: runs once, and leaves a repo that has the tag alone", () => {
+  const git = (tagged, later) =>
+    `case "$1" in tag) [ -n "${tagged}" ] && echo v26.12.0;; rev-list) echo ${later};; esac; exit 0`;
+  const fresh = runHelpers("version_and_tag echo BUMPED", { git: git("", 0) });
+  assert.match(fresh.out, /BUMPED[\s\S]*RETURNED/);
+
+  const again = runHelpers("version_and_tag echo BUMPED", { git: git("y", 0) });
+  assert.equal(again.status, 0);
+  assert.doesNotMatch(again.out, /BUMPED|NOTE/);
+  assert.match(again.out, /kit-schema is already tagged v26\.12\.0/);
+
+  const fixed = runHelpers("version_and_tag echo BUMPED", { git: git("y", 2) });
+  assert.match(fixed.out, /2 commit\(s\) came after v26\.12\.0/);
+  assert.match(fixed.out, /git tag -f -a v26\.12\.0/);
+
+  const failed = runHelpers("version_and_tag false", { git: git("", 0) });
+  assert.equal(failed.status, 1);
+  assert.match(failed.out, /could not be versioned and tagged v26\.12\.0/);
+  // every place that versions or tags goes through it
+  PUSH.slice(PUSH.search(/^## STEP 5 /m))
+    .split("\n")
+    .filter((l) => /^\s*[^#]*(commit-and-tag-version|git tag -a)/.test(l))
+    .forEach((l) => assert.match(l, /^\s*version_and_tag /, l));
+});
+
+test("install_deps: installs only when node_modules is stale, from the repo's own lockfile", () => {
+  const npm = (ls) => `[ "$1" = ls ] && exit ${ls}; echo "npm $*"`;
+  const lock = (file) => `[ "$3" = "${file}" ] && exit 0; exit 1`;
+  const yarn = 'echo "yarn $*"';
+  const current = runHelpers("install_deps", { npm: npm(0), yarn });
+  assert.equal(current.out.trim(), "RETURNED");
+  const run = (file) =>
+    runHelpers("install_deps", { npm: npm(1), yarn, git: lock(file) }).out;
+  assert.match(run("package-lock.json"), /^npm ci$/m);
+  assert.match(run("yarn.lock"), /^yarn install --frozen-lockfile$/m);
+  assert.match(run("none"), /^npm install --no-package-lock$/m);
+  const broken = runHelpers("install_deps", { npm: "exit 1", git: "exit 1" });
+  assert.equal(broken.status, 1);
+  assert.match(broken.out, /dependencies of kit-schema did not install/);
+});
+
+test("the schema tests stop the release, and are run before anything is pushed", () => {
+  const tests = [...PUSH.matchAll(/^\s*npm test\b.*$/gm)];
+  assert.equal(tests.length, 2);
+  tests.forEach((m) => assert.match(m[0], /npm test \|\| stop /));
+  assert.ok(tests[0].index < PUSH.search(/^## STEP 5 /m));
+  // both lists name the same repos
+  const early = PUSH.match(/^for repo in (.*); do$/m)[1].split(" ");
+  const late = PUSH.match(/^for spec in (.*); do$/m)[1]
+    .split(" ")
+    .map((s) => s.split(":")[0]);
+  assert.deepEqual(early, late);
+});
+
+test("a stop while waiting on npm for haxcms-nodejs resumes at 6, not at the last schema", () => {
+  const step6 = PUSH.slice(PUSH.indexOf("# STEP 6 "));
+  assert.ok(step6.indexOf("UBIQUITY_AT=6") > -1);
+  assert.ok(step6.indexOf("UBIQUITY_AT=6") < step6.indexOf(" landed "));
+});
+
+test("satellites commits stamped files before pulling, so an upstream change to the repo does not stop it", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ubiquity-sat-"));
+  const git = (dir, ...args) => {
+    const r = spawnSync("git", args, { cwd: dir, encoding: "utf8" });
+    assert.equal(r.status, 0, `git ${args.join(" ")}: ${r.stderr}`);
+    return r.stdout.trim();
+  };
+  const setup = (dir) => {
+    git(dir, "config", "user.name", "t");
+    git(dir, "config", "user.email", "t@example.com");
+    git(dir, "config", "commit.gpgsign", "false");
+    git(dir, "config", "tag.gpgsign", "false");
+  };
+  const lines = (a, z) => `${a}\n${"same\n".repeat(12)}${z}\n`;
+  const origin = path.join(root, "origin.git");
+  const art = path.join(root, "art");
+  const other = path.join(root, "other");
+  git(root, "init", "-q", "--bare", "-b", "main", origin);
+  git(root, "clone", "-q", origin, art);
+  setup(art);
+  git(art, "checkout", "-q", "-B", "main");
+  fs.writeFileSync(path.join(art, "index.txt"), lines("a", "z"));
+  git(art, "add", "-A");
+  git(art, "commit", "-qm", "one");
+  git(art, "push", "-q", "origin", "main");
+  git(root, "clone", "-q", origin, other);
+  setup(other);
+  fs.writeFileSync(path.join(other, "index.txt"), lines("a", "upstream"));
+  git(other, "commit", "-qam", "upstream");
+  git(other, "push", "-q", "origin", "main");
+  // stamped here by the release, in the same file
+  fs.writeFileSync(path.join(art, "index.txt"), lines("stamped", "z"));
+  const r = spawnSync(
+    process.execPath,
+    [
+      path.join(WC, "scripts", "ubiquity-network.mjs"),
+      "satellites",
+      "--version",
+      "26.12.0",
+      "--only",
+      "art",
+    ],
+    {
+      encoding: "utf8",
+      env: Object.assign({}, process.env, { HAXTHEWEB_ROOT: root }),
+    },
+  );
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(
+    git(origin, "show", "main:index.txt") + "\n",
+    lines("stamped", "upstream"),
+  );
+  assert.equal(git(origin, "tag", "-l"), "v26.12.0");
+  fs.rmSync(root, { recursive: true, force: true });
+});
