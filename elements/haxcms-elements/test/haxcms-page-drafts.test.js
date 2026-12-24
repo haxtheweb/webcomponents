@@ -6,6 +6,7 @@ import {
   stopPageDraft,
   flushPageDraft,
   markPageDraftSaved,
+  markPageDraftUnsaved,
   pageDraftSending,
   keepBodyOnReread,
   pageDraftReread,
@@ -247,6 +248,30 @@ describe("HAXCMSPageDrafts", () => {
       "<p>sent and typed since</p>",
     );
     body.edit("<p>sent</p>");
+    expect(pageDraftDiffers()).to.equal(false);
+  });
+
+  it("a save that failed leaves the page it was opened with unsaved", async () => {
+    // opened again while the save was going out, with what was being saved
+    body = fakeBody("<p>never stored</p>");
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    expect(pageDraftDiffers()).to.equal(false);
+    expect(markPageDraftUnsaved("site", "another-page")).to.equal(false);
+    expect(pageDraftDiffers()).to.equal(false);
+    expect(markPageDraftUnsaved("site", "item-1")).to.equal(true);
+    expect(pageDraftDiffers()).to.equal(true);
+    await waitUntil(
+      async () => (await readPageDraft("site", "item-1")) !== null,
+      "a copy is kept again",
+    );
+    // reading the page again does not turn it into the saved one
+    expect(
+      keepBodyOnReread(body, "<p>old</p>", "<p>never stored</p>"),
+    ).to.equal(true);
+    expect(body.textContent).to.equal("never stored");
+    expect(pageDraftDiffers()).to.equal(true);
+    // the next save that lands settles it
+    await markPageDraftSaved("site", "item-1", pageDraftSending());
     expect(pageDraftDiffers()).to.equal(false);
   });
 
