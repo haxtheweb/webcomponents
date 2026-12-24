@@ -160,6 +160,14 @@
       "deploy": "Vercel: hax.cloud, built from haxcms-nodejs main and webcomponents master, so it goes after the release is public"
     },
     {
+      "repo": "mcp",
+      "branch": "main",
+      "phase": "satellite",
+      "versionFile": "package.json",
+      "tag": "direct",
+      "deploy": "Vercel: mcp.hax.cloud (the HAX connector), whose build reads haxcms-nodejs main and webcomponents, so it goes after the release is public; server.json, its MCP Registry entry, is stamped by release-references and published by hand with its mcp-registry workflow"
+    },
+    {
       "repo": "rpg-me",
       "branch": "main",
       "phase": "satellite",
