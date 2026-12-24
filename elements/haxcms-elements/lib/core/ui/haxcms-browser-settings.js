@@ -83,6 +83,7 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       group_other: "Other",
       pref_hax_darkMode: "Dark mode",
       pref_hax_sound: "Sounds",
+      pref_hax_language: "Workbench language",
       pref_hax_travelerEra: "Future Traveler's era",
       pref_reading_size: "Text size",
       pref_reading_font: "Typeface",
@@ -197,6 +198,17 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       const era = HAX_TRAVELER_ERAS.find((e) => e.id === v);
       if (era) {
         return era.label;
+      }
+    }
+    // a language by its name, in the language the page is in
+    if (key === "hax.language") {
+      try {
+        return new Intl.DisplayNames(
+          [globalThis.document.documentElement.lang || "en"],
+          { type: "language" },
+        ).of(v);
+      } catch {
+        return v;
       }
     }
     if (key === "goggles.lens" && this.t["value_lens_" + v]) {

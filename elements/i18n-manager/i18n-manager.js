@@ -69,6 +69,8 @@ class I18NManager extends LitElement {
     this.locales = new Set([]);
     // translation manifest (lazy loaded when needed)
     this.translationManifest = null;
+    // code -> code whose files it reads (nn -> nb), from the manifest
+    this.languageAliases = {};
     this.manifestLoaded = false;
     this.manifestLoading = false;
   }
@@ -258,11 +260,25 @@ class I18NManager extends LitElement {
     return detail;
   }
   /**
-   * Register a localization with the manager
+   * Register a localization with the manager.
+   *
+   * An element has one namespace of its own. Strings it gets from somewhere
+   * else (a theme's reading settings come from HAXcms, an upload field's from
+   * simple-fields) are translated in that place's files: register those with
+   * `keys`, the names of just those strings, next to the element's own
+   * registration. Only `keys` are ever set from that namespace, so nothing
+   * else in it can replace the element's own words.
    */
   registerLocalization(detail) {
     // ensure no dual registration of context; meaning same object twice
     if (
+      (detail.context &&
+        Array.isArray(detail.keys) &&
+        this.elements.filter((e) => {
+          return (
+            e.context === detail.context && e.namespace === detail.namespace
+          );
+        }).length === 0) ||
       (!detail.context &&
         this.elements.filter((e) => {
           return e.namespace === detail.namespace;
@@ -336,10 +352,16 @@ class I18NManager extends LitElement {
    * Lazy load the translation manifest only when needed (non-English language)
    */
   async loadTranslationManifest() {
-    if (this.manifestLoaded || this.manifestLoading) {
+    if (this.manifestLoaded) {
       return this.translationManifest;
     }
-
+    // everyone asking while it is on its way waits for the one request
+    if (!this.manifestLoading) {
+      this.__manifestRequest = this._requestTranslationManifest();
+    }
+    return this.__manifestRequest || this.translationManifest;
+  }
+  async _requestTranslationManifest() {
     this.manifestLoading = true;
     try {
       const manifestUrl = new URL(
@@ -350,6 +372,11 @@ class I18NManager extends LitElement {
       if (response.ok) {
         const data = await response.json();
         this.translationManifest = expandTranslationManifest(data);
+        this.languageAliases = data.aliases || {};
+        this.translatedLanguages =
+          data._meta && Array.isArray(data._meta.languagesSupported)
+            ? data._meta.languagesSupported
+            : [];
         this.manifestLoaded = true;
       } else {
         console.warn(
@@ -382,6 +409,47 @@ class I18NManager extends LitElement {
     );
   }
   /**
+   * The code whose translation files a language reads. A code that shares
+   * another's files (`nn` reads `nb`, `fil-PH` reads `tl`) gives that code;
+   * any other is returned as it is. Needs the manifest, so it changes nothing
+   * until that is loaded.
+   */
+  resolveLanguage(lang) {
+    if (typeof lang !== "string") {
+      return lang;
+    }
+    const code = lang.toLowerCase().replace(/_/g, "-");
+    return (
+      this.languageAliases[code] ||
+      this.languageAliases[code.split("-")[0]] ||
+      lang
+    );
+  }
+  /**
+   * The first of these languages HAX is translated into, in the order given
+   * (a browser's `navigator.languages`), or English when none is. English
+   * needs no files, so nothing is fetched when it comes first.
+   * @param {Array} languages language codes, most wanted first
+   * @returns {Promise<String>} one of the codes given, or "en"
+   */
+  async matchLanguage(languages = []) {
+    for (const lang of languages) {
+      if (typeof lang !== "string" || !lang) {
+        continue;
+      }
+      if (!this.needsManifest(lang)) {
+        return lang;
+      }
+      await this.loadTranslationManifest();
+      const code = this.resolveLanguage(lang);
+      const known = this.translatedLanguages || [];
+      if (known.includes(code) || known.includes(code.split("-")[0])) {
+        return lang;
+      }
+    }
+    return FALLBACK_LANG;
+  }
+  /**
    * Determine if we need to load the manifest for this language
    */
   needsManifest(language) {
@@ -412,6 +480,10 @@ class I18NManager extends LitElement {
    * Return language file for a specific context
    */
   async loadNamespaceFile(ns, lang = this.lang) {
+    if (this.needsManifest(lang) && !this.manifestLoaded) {
+      await this.loadTranslationManifest();
+    }
+    lang = this.resolveLanguage(lang);
     const langPieces = lang.split("-");
     let nsMatch = this.elements.filter((el) => {
       return el.namespace === ns;
@@ -419,11 +491,6 @@ class I18NManager extends LitElement {
     // Use the first match for namespace info, multiple elements can share the same namespace
     if (nsMatch && nsMatch.length >= 1) {
       const el = nsMatch[0];
-
-      // Load manifest if needed (only for non-English)
-      if (this.needsManifest(lang) && !this.manifestLoaded) {
-        await this.loadTranslationManifest();
-      }
 
       // Check manifest first to avoid unnecessary requests
       const supportsExact = this.hasTranslation(ns, lang);
@@ -479,16 +546,30 @@ class I18NManager extends LitElement {
     }
   }
   /**
+   * The element's strings with the ones from `data` set: all of them, or
+   * only its `keys` when it takes just those from this namespace.
+   */
+  _withStrings(el, data) {
+    const t = { ...el.context.t };
+    const ids = Array.isArray(el.keys) ? el.keys : Object.keys(data || {});
+    ids.forEach((id) => {
+      if (data && id in data) {
+        t[id] = data[id];
+      }
+    });
+    return t;
+  }
+  /**
    * trigger an update of the language after loading everything
    */
   async updateLanguage(lang) {
     if (lang) {
-      const langPieces = lang.split("-");
-
       // Load manifest if needed (only for non-English)
       if (this.needsManifest(lang) && !this.manifestLoaded) {
         await this.loadTranslationManifest();
       }
+      lang = this.resolveLanguage(lang);
+      const langPieces = lang.split("-");
       // get all exact matches as well as partial matches using manifest
       const processList = this.elements.filter((el) => {
         try {
@@ -554,7 +635,9 @@ class I18NManager extends LitElement {
           // verify we have a context
           if (el.context) {
             // reset to the fallback language t value
-            el.context.t = { ...el.context._t };
+            el.context.t = Array.isArray(el.keys)
+              ? this._withStrings(el, el.context._t)
+              : { ...el.context._t };
             // support a forced update / function to run when it finishes
             if (el.updateCallback) {
               el.context[el.updateCallback]();
@@ -602,12 +685,8 @@ class I18NManager extends LitElement {
         if (this.fetchTargets[fetchTarget]) {
           if (el.context) {
             let data = this.fetchTargets[fetchTarget];
-            if (data) {
-              for (let id in data) {
-                el.context.t[id] = data[id];
-              }
-            }
-            el.context.t = { ...el.context.t };
+            // a new object, so reactive elements notice the change
+            el.context.t = this._withStrings(el, data);
             // support a forced update / function to run when it finishes
             if (el.updateCallback) {
               el.context[el.updateCallback]();
@@ -620,16 +699,8 @@ class I18NManager extends LitElement {
             await this._fetchJsonTarget(fetchTarget);
           if (el.context) {
             let data = this.fetchTargets[fetchTarget];
-            // set values
-            if (data) {
-              for (let id in data) {
-                el.context.t[id] = data[id];
-              }
-            }
-            // spread can generate notify statements in downstream elements
-            // this probably makes updateCallback irrelevant in reactive
-            // projects like LitElement but just to be double sure
-            el.context.t = { ...el.context.t };
+            // a new object, so reactive elements notice the change
+            el.context.t = this._withStrings(el, data);
             // support a forced update / function to run when it finishes
             if (el.updateCallback && el.context) {
               el.context[el.updateCallback]();

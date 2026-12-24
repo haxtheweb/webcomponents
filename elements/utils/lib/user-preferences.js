@@ -133,6 +133,16 @@ export const HAX_PREFERENCES = {
     schema: NAME,
     legacy: [text("hax-future-traveler-era")],
   },
+  // the workbench's language; none follows the browser. A site keeps its own
+  "hax.language": {
+    group: "display",
+    sync: "person",
+    default: "",
+    schema: {
+      type: "string",
+      pattern: "^([A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*)?$",
+    },
+  },
   // reading: every theme that offers Text settings (HAXCMSReadingSettingsMixin)
   "reading.size": {
     group: "reading",

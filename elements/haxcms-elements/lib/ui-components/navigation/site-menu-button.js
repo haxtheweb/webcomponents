@@ -418,9 +418,11 @@ class SiteMenuButton extends HAXCMSI18NMixin(
         this.direction = "";
       }
     }
-    // link/label derive from type/activeRouterManifestIndex/routerManifest
+    // link/label derive from type/activeRouterManifestIndex/routerManifest,
+    // and the "no page" labels from the translations
     if (
-      (changedProperties.has("type") ||
+      (changedProperties.has("t") ||
+        changedProperties.has("type") ||
         changedProperties.has("activeRouterManifestIndex") ||
         changedProperties.has("routerManifest")) &&
       this.routerManifest

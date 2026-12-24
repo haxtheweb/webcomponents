@@ -1,3 +1,4 @@
+import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { fixture, expect, html, oneEvent } from "@open-wc/testing";
 import "../lib/hax-upload-field.js";
 
@@ -143,5 +144,20 @@ describe("hax-upload-field compact and label-hidden", () => {
     const e = await oneEvent(el, "value-changed");
     expect(e.detail.value).to.equal("files/b.png");
     expect(el.value).to.equal("files/b.png");
+  });
+
+  it("translates its own words from hax and the rest from simple-fields", async () => {
+    const el = await fixture(html`<hax-upload-field></hax-upload-field>`);
+    const [first, second] = I18NManagerStore.elements.filter(
+      (e) => e.context === el,
+    );
+    expect(first.namespace).to.equal("simple-fields");
+    expect(second.namespace).to.equal("hax");
+    expect(second.localesPath).to.contain("/hax-body/");
+    expect(second.keys).to.include.members(["whereUpload", "dropMediaHereOr"]);
+    const english = await (
+      await fetch(new URL("../locales/hax.en.json", import.meta.url))
+    ).json();
+    expect(second.keys.filter((k) => !(k in english))).to.deep.equal([]);
   });
 });

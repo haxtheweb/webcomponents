@@ -13,5 +13,10 @@
   "sendHelpSite": "Opens a new issue on this site's repository. You can review it before it is sent.",
   "sendHelpHax": "Opens a new issue in haxtheweb/issues. You can review it before it is sent.",
   "already": "Already reported?",
-  "picked": "Picked: {what}"
+  "picked": "Picked: {what}",
+  "move": "Move this panel",
+  "moveHelp": "Drag to move. Arrow keys move it too; Home puts it back.",
+  "collapse": "Collapse this panel",
+  "expand": "Expand this panel",
+  "lensesOff": "The lenses are off, so the page works as usual. Turn the lenses on to pick parts of the page."
 }

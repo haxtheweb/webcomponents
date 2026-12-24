@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "elementsScanned": 273,
+    "elementsScanned": 266,
     "elementsWithTranslations": 193,
     "translationFilesFound": 56116,
     "languagesSupported": [
@@ -108,6 +108,14 @@
       "zh",
       "zu"
     ]
+  },
+  "aliases": {
+    "iw": "he",
+    "in": "id",
+    "jw": "jv",
+    "nn": "nb",
+    "fil": "tl",
+    "ji": "yi"
   },
   "languageSets": [
     [

@@ -12,16 +12,24 @@ import { HaxUiDialogTitlebar } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
+import {
+  PREFERENCE_EVENT,
+  clearPreference,
+  readPreference,
+  writePreference,
+} from "@haxtheweb/utils/lib/user-preferences.js";
 
 /** the views, in order; Character only shows for someone signed in */
-export const MY_SETTINGS_VIEWS = ["character", "privacy", "saved"];
+export const MY_SETTINGS_VIEWS = ["character", "privacy", "language", "saved"];
 
 /**
  * `haxcms-my-settings`
  * My Settings: what HAX keeps about the person using it, in one place.
  * Character is their avatar (rpg-character-builder; Save stores it and
  * every menu toggle for them updates); Privacy holds their choices for
- * third-party services (privacy-choices); Saved on this browser lists every
+ * third-party services (privacy-choices); Language is the one the workbench
+ * is shown in, the browser's unless they pick one (`hax.language`; a site
+ * keeps its own); Saved on this browser lists every
  * setting HAX remembers here, each with Clear, and Clear all
  * (haxcms-browser-settings). Each view loads the first time it is shown.
  * Save and Clear all (after a danger confirm) close the dialog and confirm
@@ -50,6 +58,12 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       views: "Show",
       character: "Character",
       privacy: "Privacy",
+      language: "Language",
+      workbenchLanguage: "Workbench language",
+      languageHelp:
+        "The workbench follows your browser's language unless you pick one here. Each site keeps its own language, set in its SEO settings.",
+      languageFollowing: "Following your browser's language.",
+      useBrowserLanguage: "Use my browser's language",
       savedOnThisBrowser: "Saved on this browser",
       save: "Save",
       cancel: "Cancel",
@@ -68,6 +82,12 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       discardChanges: "Discard changes",
       keepEditing: "Keep editing",
     };
+    this._language = readPreference("hax.language", "");
+    this._onPreference = (e) => {
+      if (e.detail && e.detail.key === "hax.language") {
+        this._language = readPreference("hax.language", "");
+      }
+    };
     this._onWillClose = this._onWillClose.bind(this);
     this._onKeydown = this._onKeydown.bind(this);
     this.registerLocalization({
@@ -80,7 +100,7 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
   static get properties() {
     return {
       ...super.properties,
-      /** which view shows: "character", "privacy" or "saved"; the first
+      /** which view shows: one of MY_SETTINGS_VIEWS; the first
        * one there is when unset */
       view: { type: String, reflect: true },
       /** drawn as a dialog's body: the view scrolls, its action bar stays */
@@ -91,10 +111,12 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       avatarCode: { type: String, attribute: "avatar-code" },
       _loaded: { type: Object, state: true },
       _builder: { type: Object, state: true },
+      _language: { type: String, state: true },
     };
   }
   connectedCallback() {
     super.connectedCallback();
+    globalThis.addEventListener(PREFERENCE_EVENT, this._onPreference);
     if (this.inDialog) {
       // the dialog is modal (no backdrop close); Escape still closes it
       globalThis.addEventListener("keydown", this._onKeydown, true);
@@ -102,6 +124,7 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
     }
   }
   disconnectedCallback() {
+    globalThis.removeEventListener(PREFERENCE_EVENT, this._onPreference);
     globalThis.removeEventListener("keydown", this._onKeydown, true);
     globalThis.removeEventListener(
       "simple-modal-will-close",
@@ -205,6 +228,8 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       await this._newBuilder();
     } else if (view === "privacy") {
       await import("@haxtheweb/privacy-choices/privacy-choices.js");
+    } else if (view === "language") {
+      await import("../haxcms-language-picker.js");
     } else {
       await import("./haxcms-browser-settings.js");
     }
@@ -371,6 +396,37 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
         .panel[hidden] {
           display: none;
         }
+        .panel > .language {
+          flex: 0 0 auto;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--hax-ui-gap-lg);
+          padding: var(--hax-ui-gap-lg);
+          /* room for the picker's list inside the dialog */
+          min-height: 420px;
+          box-sizing: border-box;
+        }
+        .language p {
+          margin: var(--ddd-spacing-0);
+          max-width: 60ch;
+          color: var(--hax-ui-text-muted);
+          font-size: var(--hax-ui-admin-font-size);
+          line-height: 1.45;
+        }
+        .language haxcms-language-picker {
+          width: 100%;
+          max-width: 420px;
+          --haxcms-language-picker-font-size: var(--hax-ui-admin-font-size);
+          --haxcms-language-picker-option-font-size: var(
+            --hax-ui-admin-font-size
+          );
+          --haxcms-language-picker-label-size: var(--hax-ui-admin-font-size);
+          --haxcms-language-picker-input-height: var(--hax-ui-field-height);
+          --haxcms-language-picker-border: 1px solid;
+          --haxcms-language-picker-border-color: var(--hax-ui-line-strong);
+          --haxcms-language-picker-radius: var(--hax-ui-radius);
+        }
       `,
     ];
   }
@@ -378,11 +434,13 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
     const icons = {
       character: HaxUiAdminIcons.author,
       privacy: HaxUiAdminIcons.lock,
+      language: HaxUiAdminIcons.language,
       saved: HaxUiAdminIcons.advanced,
     };
     const labels = {
       character: this.t.character,
       privacy: this.t.privacy,
+      language: this.t.language,
       saved: this.t.savedOnThisBrowser,
     };
     return html`<div class="wrap">
@@ -426,6 +484,49 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
       )}
     </div>`;
   }
+  // the picked language applies as soon as it is picked, like every setting
+  // here; app-hax listens for it (lib/v2/workbench-language.js)
+  _pickLanguage(e) {
+    writePreference("hax.language", e.detail.value || "");
+  }
+  _useBrowserLanguage() {
+    clearPreference("hax.language");
+    this.updateComplete.then(() => {
+      const input = this.shadowRoot.querySelector("haxcms-language-picker");
+      if (input && input.shadowRoot) {
+        input.shadowRoot.querySelector("input").focus();
+      }
+    });
+  }
+  _renderLanguage() {
+    return html`<div class="language">
+      <p>${this.t.languageHelp}</p>
+      <haxcms-language-picker
+        name="workbench-language"
+        label="${this.t.workbenchLanguage}"
+        include-regions="none"
+        popular-first
+        .value="${this._language || ""}"
+        @value-changed="${this._pickLanguage}"
+      ></haxcms-language-picker>
+      ${
+        this._language
+          ? html`<button
+              type="button"
+              class="hax-ui-btn"
+              data-testid="haxcms-my-settings-browser-language"
+              @click="${this._useBrowserLanguage}"
+            >
+              <simple-icon-lite
+                icon="${HaxUiAdminIcons.refresh}"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              ${this.t.useBrowserLanguage}
+            </button>`
+          : html`<p>${this.t.languageFollowing}</p>`
+      }
+    </div>`;
+  }
   _renderView(view) {
     if (view === "character") {
       return this._builder || "";
@@ -437,6 +538,9 @@ export class HaxcmsMySettings extends I18NMixin(DDDSuper(LitElement)) {
         @privacy-choices-withdrawn="${() =>
           this._done(this.t.privacyWithdrawn, { keepOpen: true })}"
       ></privacy-choices>`;
+    }
+    if (view === "language") {
+      return this._renderLanguage();
     }
     return html`<haxcms-browser-settings
       ?in-dialog="${this.inDialog}"
@@ -454,7 +558,7 @@ if (!globalThis.customElements.get(HaxcmsMySettings.tag)) {
  * Open My Settings in a dialog (the user menu and Merlin, on the dashboard
  * and in the editor)
  * @param {EventTarget} origin what opened it; focus returns there
- * @param {object} options { title, view: "character" | "privacy" | "saved",
+ * @param {object} options { title, view: one of MY_SETTINGS_VIEWS,
  *   userName, avatarCode (the Character view is theirs), saveLabel,
  *   cancelLabel, styles: extra dialog styles (the editor passes its site
  *   admin frame) }

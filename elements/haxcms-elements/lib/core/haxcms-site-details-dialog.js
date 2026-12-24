@@ -102,6 +102,21 @@ class HAXCMSSiteDetailsDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     }
   }
 
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    // translations arrived: name the fields again, values stay as they are
+    if (changedProperties.has("t") && this.groups.length > 0) {
+      this.groups = this._buildDetailsGroups();
+      if (store.manifest) {
+        this.homePageItemsList = this._buildHomePageItemsList(
+          toJS(store.manifest),
+        );
+      }
+    }
+  }
+
   static get styles() {
     return [
       super.styles,

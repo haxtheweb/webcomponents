@@ -155,9 +155,15 @@
   "uploading": "Uploading…",
   "renameFileTitle": "Rename file",
   "uploadTypesAccepted": "This site accepts: {types}.",
-  "uploadTypesSetting": "Accepted file types are set in System Settings, Media, Accepted file formats.",
+  "uploadTypesSetting": "A system administrator can change which file types are accepted.",
   "scaleSkippedOne": "Nothing was scaled: the image is already {size} or smaller",
   "scaleSkippedMany": "Nothing was scaled: {count} images are already {size} or smaller",
   "scaleSkippedSome": "{count} already {size} or smaller, left as they were",
-  "deleteUsedPagesOneFile": "It is used on these pages, which will show it as missing: {pages}."
+  "deleteUsedPagesOneFile": "It is used on these pages, which will show it as missing: {pages}.",
+  "compressSkipped": "The image is already as small as this level makes it",
+  "compressSkippedMany": "{count} images are already as small as this level makes them",
+  "deleteUsedOnePage": "It is used on {pages}, which will show it as missing.",
+  "deleteUsedPages": "They are used on these pages, which will show them as missing: {pages}.",
+  "deleteUsedMore": "{pages} and {count} more",
+  "deleteFileTitle": "Delete file"
 }

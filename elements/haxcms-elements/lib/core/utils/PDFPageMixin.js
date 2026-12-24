@@ -9,6 +9,7 @@ import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
 import { toJS } from "mobx";
 import { exportFileName } from "./export-file-name.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 export const PDFPageMixin = function (SuperClass) {
   return class extends HAXCMSI18NMixin(SuperClass) {
@@ -16,6 +17,7 @@ export const PDFPageMixin = function (SuperClass) {
       super();
       this.t.downloadPdf = "Download PDF";
       this.t.downloadingPdfPleaseWait = "Downloading PDF, please wait";
+      keepSharedStrings(this);
       this.__pdfLoading = false;
       this.dispatchEvent(
         new CustomEvent("super-daemon-define-option", {

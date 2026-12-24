@@ -7,9 +7,14 @@ import "@haxtheweb/haxcms-elements/lib/core/ui/app-hax-user-menu-toggle.js";
 import { toJS, autorun } from "mobx";
 import { safeNavigateHref } from "@haxtheweb/utils/utils.js";
 import {
+  PREFERENCE_EVENT,
   readPreference,
   writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+import {
+  WORKBENCH_LANGUAGE_KEY,
+  applyWorkbenchLanguage,
+} from "./lib/v2/workbench-language.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
@@ -369,6 +374,18 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
 
   connectedCallback() {
     super.connectedCallback();
+    // the workbench is in the language picked in My Settings, else the
+    // browser's; a pick (or clearing it) shows right away
+    applyWorkbenchLanguage();
+    globalThis.addEventListener(
+      PREFERENCE_EVENT,
+      (e) => {
+        if (e.detail && e.detail.key === WORKBENCH_LANGUAGE_KEY) {
+          applyWorkbenchLanguage();
+        }
+      },
+      { signal: this.windowControllers.signal },
+    );
     // archiving or restoring a site redraws its card: focus goes to what
     // is left near it (haxtheweb/issues#3559 S16)
     if (!this.__releaseFocus) {
@@ -1971,6 +1988,15 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);
+    }
+    // the sign-in dialog can open before the translations are here: its
+    // title was handed over then, so name it again
+    if (changedProperties.has("t") && this.signInOpen) {
+      const old = changedProperties.get("t");
+      const modal = globalThis.SimpleModal && globalThis.SimpleModal.instance;
+      if (old && modal && modal.title === old.loginToHax) {
+        modal.title = this.t.loginToHax;
+      }
     }
     // update the store as these get set via entrypoint of the app
     // but used downstream in calls

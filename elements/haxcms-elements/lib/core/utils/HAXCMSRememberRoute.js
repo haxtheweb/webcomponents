@@ -10,6 +10,7 @@ import {
   localStorageSet,
 } from "@haxtheweb/utils/lib/storage.js";
 import { safeNavigateHref } from "@haxtheweb/utils/lib/sanitize.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 const HAXCMSRememberRoute = function (SuperClass) {
   return class extends HAXCMSI18NMixin(SuperClass) {
@@ -20,6 +21,7 @@ const HAXCMSRememberRoute = function (SuperClass) {
       this.__disposer = this.__disposer ? this.__disposer : [];
       this.t.resumeMessage = resumeMessage;
       this.t.resume = "Resume";
+      keepSharedStrings(this);
       this.__disposer.push(
         autorun((_reaction) => {
           const _mobx_val_0 = toJS(

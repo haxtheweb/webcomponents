@@ -15,5 +15,10 @@
   "discardCharacterTitle": "Discard your character changes?",
   "discardCharacterMessage": "Your character has changes that are not saved. Closing now leaves it as it was.",
   "discardChanges": "Discard changes",
-  "keepEditing": "Keep editing"
+  "keepEditing": "Keep editing",
+  "language": "Language",
+  "workbenchLanguage": "Workbench language",
+  "languageHelp": "The workbench follows your browser's language unless you pick one here. Each site keeps its own language, set in its SEO settings.",
+  "languageFollowing": "Following your browser's language.",
+  "useBrowserLanguage": "Use my browser's language"
 }

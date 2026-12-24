@@ -19,6 +19,7 @@ const SAVED = encodeCharacter({ base: 1, hair: 3, hat: 2 });
 const DRAWN = {
   character: "rpg-character-builder",
   privacy: "privacy-choices",
+  language: "haxcms-language-picker",
   saved: "haxcms-browser-settings",
 };
 
@@ -42,8 +43,13 @@ describe("haxcms-my-settings", () => {
     expect(customElements.get("haxcms-browser-settings")).to.exist;
   });
 
-  it("opens on the person's character: Character, Privacy, Saved on this browser", async () => {
-    expect(MY_SETTINGS_VIEWS).to.deep.equal(["character", "privacy", "saved"]);
+  it("opens on the person's character: Character, Privacy, Language, Saved on this browser", async () => {
+    expect(MY_SETTINGS_VIEWS).to.deep.equal([
+      "character",
+      "privacy",
+      "language",
+      "saved",
+    ]);
     const el = await fixture(
       html`<haxcms-my-settings user-name="ada"></haxcms-my-settings>`,
     );
@@ -53,6 +59,7 @@ describe("haxcms-my-settings", () => {
     expect(labels).to.deep.equal([
       "Character",
       "Privacy",
+      "Language",
       "Saved on this browser",
     ]);
     expect(
@@ -260,11 +267,35 @@ describe("haxcms-my-settings", () => {
       new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
     );
     await el.updateComplete;
-    expect(el.view).to.equal("saved");
-    expect(el.shadowRoot.activeElement.id).to.equal("show-saved");
+    expect(el.view).to.equal("language");
+    expect(el.shadowRoot.activeElement.id).to.equal("show-language");
     expect(
       el.shadowRoot.querySelector("#show-privacy").getAttribute("tabindex"),
     ).to.equal("-1");
+  });
+
+  it("remembers a picked workbench language, and goes back to the browser's", async () => {
+    const el = await fixture(
+      html`<haxcms-my-settings view="language"></haxcms-my-settings>`,
+    );
+    const picker = el.shadowRoot.querySelector("haxcms-language-picker");
+    const back = () =>
+      el.shadowRoot.querySelector(
+        '[data-testid="haxcms-my-settings-browser-language"]',
+      );
+    expect(picker.value).to.equal("");
+    expect(back()).to.equal(null);
+    picker.dispatchEvent(
+      new CustomEvent("value-changed", { detail: { value: "fr" } }),
+    );
+    await el.updateComplete;
+    expect(readPreference("hax.language")).to.equal("fr");
+    expect(picker.value).to.equal("fr");
+    back().click();
+    await el.updateComplete;
+    expect(readPreference("hax.language", "")).to.equal("");
+    expect(picker.value).to.equal("");
+    expect(back()).to.equal(null);
   });
 
   it("opens in a dialog on the view asked for", async () => {

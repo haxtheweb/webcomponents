@@ -57,6 +57,7 @@ import {
 } from "./reading-aids.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "../ui/haxcms-read-aloud-bar.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 // space kept between the panel, its button and the window edge
 const GAP = 8;
@@ -522,6 +523,7 @@ const HAXCMSReadingSettingsMixin = function (SuperClass) {
       if (!this.t.close) {
         this.t.close = "Close";
       }
+      keepSharedStrings(this);
     }
 
     static get properties() {

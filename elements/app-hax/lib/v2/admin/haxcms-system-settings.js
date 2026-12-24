@@ -574,6 +574,18 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     super.disconnectedCallback();
   }
 
+  willUpdate(changedProperties) {
+    if (super.willUpdate) {
+      super.willUpdate(changedProperties);
+    }
+    // translations arrive after the constructor built the panels: name them
+    // again. Only the words change; staged and loaded values are untouched
+    if (changedProperties.has("t")) {
+      this.panelList = this._buildPanels();
+      this.panelMap = this._buildPanelMap(this.panelList);
+    }
+  }
+
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);

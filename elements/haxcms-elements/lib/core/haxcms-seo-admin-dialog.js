@@ -692,6 +692,10 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     if (super.willUpdate) {
       super.willUpdate(changedProperties);
     }
+    // translations arrived: name the fields again, values stay as they are
+    if (changedProperties.has("t") && this.groups.length > 0) {
+      this.groups = this._buildSeoGroups();
+    }
     // the editor picks the group (seo or author) before the section shows;
     // open that one if it changes after the groups were built
     if (
