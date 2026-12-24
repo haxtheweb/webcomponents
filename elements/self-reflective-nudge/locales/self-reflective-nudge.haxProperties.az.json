@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Daxiletmə növü",
         "description": "Tələbənin işlərinin necə getdiyini bildirmə üsulu. Hər ikisi 0-dan 4-ə qədər şkaladan istifadə edir (qiymət: F=0, D=1, C=2, B=3, A=4; əhval: çox aşağı=0-dan əla=4-ə qədər).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Sual",
         "description": "Tələbə üçün sual. Daxiletmə növü üçün defolt dəyərdən istifadə etmək üçün boş buraxın."
       },
       {
+        "property": "nudges",
         "title": "Yönləndirmələr",
         "description": "Bir sıra cavablar üçün göstərilən rəy. İlk uyğun gələn aralıq istifadə olunur."
       }

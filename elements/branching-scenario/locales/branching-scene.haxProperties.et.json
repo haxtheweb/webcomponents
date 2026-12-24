@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Stseeni ID",
         "description": "Millele valikud viitavad: link kujul # ja see ID viib selle stseenini. Tähed, numbrid ja sidekriipsud."
       },
       {
+        "property": "heading",
         "title": "Pealkiri",
         "description": "Stseeni pealkiri."
       },
       {
+        "property": "ending",
         "title": "Lõpp",
         "description": "Kas see stseen lõpetab tee ja kuidas see lõppes.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Punktid",
         "description": "Punktid selle lõpuni jõudmise eest. Stsenaariumi kõrgeim lõpupunktisumma on maksimum."
       }

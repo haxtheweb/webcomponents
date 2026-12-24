@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Ang label ng side note."
       },
       {
+        "property": "icon",
         "title": "Icon",
         "description": "Ang icon ng side note."
       },
       {
+        "slot": "",
         "title": "Nilalaman",
         "description": "Nilalaman ng side note."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kulay",
         "description": "Ang kulay na ipinangkukulay sa side note."
       }

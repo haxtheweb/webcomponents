@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Nome deste exercicio, mostrado na súa cabeceira."
       },
       {
+        "property": "operations",
         "title": "Operacións",
         "description": "Que tipos de problemas se preguntan. O alumnado pode desactivar calquera deles antes de comezar.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Número máis pequeno",
         "description": "O número máis pequeno usado nun problema. Números enteiros, 0 ou máis."
       },
       {
+        "property": "max",
         "title": "Número máis grande",
         "description": "O número máis grande usado nun problema. As respostas e os divisores das divisións tamén quedan neste intervalo."
       },
       {
+        "property": "count",
         "title": "Número de problemas",
         "description": "Cantos problemas hai nunha partida (de 1 a 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Límite de tempo",
         "description": "Segundos permitidos para unha partida completa. 0 significa sen temporizador, que é o predeterminado: os exercicios cronometrados fan fallar ao alumnado que precisa máis tempo. Cando se define, o alumnado aínda pode desactivar o temporizador para si."
       },
       {
+        "property": "accentColor",
         "title": "Cor de realce",
         "description": "Cor da etiqueta da cabeceira e dos botóns. Déixao baleiro para seguir o tema."
       }

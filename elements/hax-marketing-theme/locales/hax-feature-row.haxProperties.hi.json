@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "छोटा लेबल"
       },
       {
+        "property": "heading",
         "title": "शीर्षक"
       },
       {
+        "property": "image",
         "title": "चित्र"
       },
       {
+        "property": "alt",
         "title": "चित्र क्या दिखाता है"
       },
       {
+        "property": "flip",
         "title": "चित्र दाईं ओर"
       },
       {
+        "property": "color",
         "title": "छाया का रंग (DDD नाम, खाली होने पर पैलेट का पालन)"
       }
     ]

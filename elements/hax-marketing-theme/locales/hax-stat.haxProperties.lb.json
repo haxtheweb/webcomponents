@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Zuel, bis wou gezielt gëtt"
       },
       {
+        "property": "prefix",
         "title": "Virun der Zuel"
       },
       {
+        "property": "suffix",
         "title": "No der Zuel"
       },
       {
+        "property": "value",
         "title": "Wierder amplaz vun enger Zuel"
       },
       {
+        "property": "label",
         "title": "Wat se zielt"
-      },
-      {
-        "title": "Adress vun der Geschicht op hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

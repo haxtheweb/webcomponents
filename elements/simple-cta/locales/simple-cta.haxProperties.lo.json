@@ -21,6 +21,7 @@
         "description": "ເຊື່ອງໄອຄອນທີ່ໃຊ້ເນັ້ນຂໍ້ຄວາມ"
       },
       {
+        "property": "appearance",
         "title": "ຮູບລັກສະນະ",
         "description": "ປຸ່ມເດັ່ນຊັດຫຼາຍປານໃດ.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ຂະໜາດ",
         "description": "ຂະໜາດປຸ່ມ.",
         "options": {

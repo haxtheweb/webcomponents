@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ʻIkepili hoʻohālikelike (JSON)"
       },
       {
+        "property": "a",
         "title": "Id kahua hana hema"
       },
       {
+        "property": "b",
         "title": "Id kahua hana ʻākau"
       }
     ]

@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Ikonoa"
       },
       {
+        "property": "label",
         "title": "Etiketa"
       }
     ]

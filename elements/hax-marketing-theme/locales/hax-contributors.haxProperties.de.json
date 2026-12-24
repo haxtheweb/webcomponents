@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Personenliste (JSON)"
       },
       {
+        "property": "show",
         "title": "Ansicht: landed, lab oder code"
       },
       {
+        "property": "limit",
         "title": "Höchstzahl angezeigter Personen (0 = alle)"
       }
     ]

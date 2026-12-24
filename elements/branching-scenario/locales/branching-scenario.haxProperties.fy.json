@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Namme fan it senario, toand yn de koptekst."
       },
       {
+        "property": "start",
         "title": "Startsêne",
         "description": "Sêne-id fan de sêne dêr't learlingen begjinne. Lit leech om by de earste sêne te begjinnen."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksintkleur",
         "description": "Opsjonele kleur foar it kopteksttsjip, de knoppen en de râne fan in kar."
       }

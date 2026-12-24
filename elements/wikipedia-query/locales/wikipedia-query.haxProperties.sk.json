@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Názov článku",
         "description": "Slovo, ktoré sa má vyhľadať na Wikipédii."
       },
       {
+        "property": "hideTitle",
         "title": "Skryť názov",
         "description": "Či sa má vykresliť názov článku."
       },
       {
+        "property": "language",
         "title": "Jazyk",
         "description": "Jazyk článku.",
         "options": {

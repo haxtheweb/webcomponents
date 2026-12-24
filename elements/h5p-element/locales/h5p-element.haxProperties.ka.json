@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P ფაილი",
         "description": "ატვირთეთ ან მიუთითეთ .h5p ფაილი. ის ბრაუზერში იხსნება; H5P სერვერი საჭირო არ არის."
       }

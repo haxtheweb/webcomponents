@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Ta'ãnga papapy",
         "description": "Papapy térã teraguã mbyky ta'ãngape g̃uarã, techapyrã 1.3"
       },
       {
+        "property": "description",
         "title": "Ñemombe'u",
         "description": "Ta'ãnga ñemombe'u mbyky"
       }

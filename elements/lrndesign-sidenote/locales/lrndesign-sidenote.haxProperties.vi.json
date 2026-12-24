@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nhãn",
         "description": "Nhãn của ghi chú bên lề."
       },
       {
+        "property": "icon",
         "title": "Biểu tượng",
         "description": "Biểu tượng của ghi chú bên lề."
       },
       {
+        "slot": "",
         "title": "Nội dung",
         "description": "Nội dung của ghi chú bên lề."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Màu",
         "description": "Màu tô cho ghi chú bên lề."
       }

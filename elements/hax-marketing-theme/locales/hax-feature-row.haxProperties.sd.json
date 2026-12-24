@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ننڍو ليبل"
       },
       {
+        "property": "heading",
         "title": "سرخي"
       },
       {
+        "property": "image",
         "title": "تصوير"
       },
       {
+        "property": "alt",
         "title": "تصوير ڇا ڏيکاري ٿي"
       },
       {
+        "property": "flip",
         "title": "تصوير ساڄي پاسي"
       },
       {
+        "property": "color",
         "title": "پاڇي جو رنگ (DDD نالو، خالي پيليٽ جي پيروي ڪري)"
       }
     ]

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "எண்ண வேண்டிய எண்"
       },
       {
+        "property": "prefix",
         "title": "எண்ணுக்கு முன்"
       },
       {
+        "property": "suffix",
         "title": "எண்ணுக்குப் பின்"
       },
       {
+        "property": "value",
         "title": "எண்ணுக்குப் பதிலாகச் சொற்கள்"
       },
       {
+        "property": "label",
         "title": "அது எதை எண்ணுகிறது"
-      },
-      {
-        "title": "hax.cloud-இல் கதை முகவரி (stories/ee450a19)"
       },
       {
         "property": "story",

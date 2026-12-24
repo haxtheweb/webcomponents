@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "নিবন্ধের নাম",
         "description": "উইকিপিডিয়ায় অনুসন্ধানের জন্য শব্দ।"
       },
       {
+        "property": "hideTitle",
         "title": "শিরোনাম লুকান",
         "description": "নিবন্ধের শিরোনাম রেন্ডার করা হবে কি না।"
       },
       {
+        "property": "language",
         "title": "ভাষা",
         "description": "নিবন্ধের ভাষা।",
         "options": {

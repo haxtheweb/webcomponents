@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Siapa ini"
       },
       {
+        "property": "preset",
         "title": "Jenis karakter"
       },
       {
+        "property": "seed",
         "title": "Seed karakter"
       },
       {
+        "property": "color",
         "title": "Warna panggung (nama DDD)"
       },
       {
+        "property": "link",
         "title": "Tujuan tombol"
       },
       {
+        "property": "label",
         "title": "Teks tombol"
       }
     ]

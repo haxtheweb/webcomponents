@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "العنوان",
         "description": "اسم السيناريو، يُعرض في ترويسته."
       },
       {
+        "property": "start",
         "title": "مشهد البداية",
         "description": "معرّف المشهد الذي يبدأ منه المتعلمون. اتركه فارغًا للبدء من المشهد الأول."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "لون التمييز",
         "description": "لون اختياري لشارة الترويسة والأزرار وحافة الخيار."
       }

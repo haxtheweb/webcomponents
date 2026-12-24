@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "메모",
         "description": "각주 텍스트."
       },
       {
+        "property": "noPreview",
         "title": "미리 보기 없음",
         "description": "독자가 번호에 마우스를 올리거나 포커스를 두어도 메모를 표시하지 않습니다."
       }

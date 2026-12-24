@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Мітка",
         "description": "Мітка бічної нотатки."
       },
       {
+        "property": "icon",
         "title": "Піктограма",
         "description": "Піктограма бічної нотатки."
       },
       {
+        "slot": "",
         "title": "Вміст",
         "description": "Вміст бічної нотатки."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Колір",
         "description": "Колір, у який тоновано бічну нотатку."
       }

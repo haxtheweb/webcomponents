@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Өсөлтийн өгөгдөл",
         "description": "Өсөлтийн JSON файлуудыг агуулсан хавтасны URL (PRAW тэдгээрийг hax.cloud/data/growth/ дээр нийтэлдэг)."
       },
       {
+        "property": "view",
         "title": "Эхний харагдац",
         "description": "Аль харагдац эхэлж нээгдэх.",
         "options": {

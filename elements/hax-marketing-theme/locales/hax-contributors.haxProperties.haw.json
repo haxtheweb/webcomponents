@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Waihona papa inoa (JSON)"
       },
       {
+        "property": "show",
         "title": "Nānaina: landed, lab a i ʻole code"
       },
       {
+        "property": "limit",
         "title": "Ka nui loa o nā kānaka e hōʻike ai (ʻo 0 nā mea a pau)"
       }
     ]

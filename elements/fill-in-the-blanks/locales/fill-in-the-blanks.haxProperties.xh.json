@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Okusongekayo",
         "description": "Bonisa lo mbuzo njengomgca ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ekufutshane."
       },
       {
+        "property": "collapsed",
         "title": "Qala kusongiwe",
         "description": "Xa kusongekayo, qala njengomgca ovaliweyo obonisa umbuzo kunye nemeko yawo kuphela."
       },

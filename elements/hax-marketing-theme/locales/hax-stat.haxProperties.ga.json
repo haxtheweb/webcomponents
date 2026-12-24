@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Uimhir le comhaireamh suas chuici"
       },
       {
+        "property": "prefix",
         "title": "Roimh an uimhir"
       },
       {
+        "property": "suffix",
         "title": "Tar éis na huimhreach"
       },
       {
+        "property": "value",
         "title": "Focail in ionad uimhreach"
       },
       {
+        "property": "label",
         "title": "Cad a chomhaireann sé"
-      },
-      {
-        "title": "Seoladh an scéil ar hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

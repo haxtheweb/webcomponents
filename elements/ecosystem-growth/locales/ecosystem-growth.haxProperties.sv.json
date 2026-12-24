@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Tillväxtdata",
         "description": "URL till mappen som innehåller JSON-filerna med tillväxtdata (PRAW publicerar dem på hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Första vyn",
         "description": "Vilken vy som öppnas först.",
         "options": {

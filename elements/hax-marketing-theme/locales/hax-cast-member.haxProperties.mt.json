@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Min hu dan"
       },
       {
+        "property": "preset",
         "title": "Tip ta' karattru"
       },
       {
+        "property": "seed",
         "title": "Żerriegħa tal-karattru"
       },
       {
+        "property": "color",
         "title": "Kulur tal-palk (isem DDD)"
       },
       {
+        "property": "link",
         "title": "Fejn tmur il-buttuna"
       },
       {
+        "property": "label",
         "title": "Test tal-buttuna"
       }
     ]

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "লেবেল",
         "description": "পার্শ্ব নোটের লেবেল।"
       },
       {
+        "property": "icon",
         "title": "আইকন",
         "description": "পার্শ্ব নোটের আইকন।"
       },
       {
+        "slot": "",
         "title": "কনটেন্ট",
         "description": "পার্শ্ব নোটের কনটেন্ট।"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "রং",
         "description": "যে রঙে পার্শ্ব নোট রাঙানো হয়।"
       }

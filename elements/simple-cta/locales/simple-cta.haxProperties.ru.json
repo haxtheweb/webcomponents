@@ -21,6 +21,7 @@
         "description": "Скрыть значок, выделяющий текст"
       },
       {
+        "property": "appearance",
         "title": "Внешний вид",
         "description": "Насколько выделяется кнопка.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Размер",
         "description": "Размер кнопки.",
         "options": {

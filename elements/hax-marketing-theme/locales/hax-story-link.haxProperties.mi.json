@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Te wāhi e haere ai",
         "options": {
           "cloud": "hax.cloud, te kōrero",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Wāhitau i taua pae (ko te āhua o tētahi kōrero i hax.cloud ko stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "He aha te kaupapa"
       },
       {
+        "property": "compact",
         "title": "Maramara iti"
       },
       {
+        "property": "named",
         "title": "Whakaaturia te kaupapa i roto i te pātene"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Naam vir die groep wat skermlesers aankondig, soos Wenke of Wat is nuut."
       },
       {
+        "slot": "",
         "title": "Notas",
         "description": "Die stopnotas in die groep. Instruksiekaarte, kantnotas en geraamde aanhalings kan ook bygevoeg word."
       }

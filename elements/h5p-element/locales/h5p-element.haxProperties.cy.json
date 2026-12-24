@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ffeil H5P",
         "description": "Uwchlwythwch neu cysylltwch ffeil .h5p. Caiff ei dadbacio yn y porwr; nid oes angen gweinydd H5P."
       }

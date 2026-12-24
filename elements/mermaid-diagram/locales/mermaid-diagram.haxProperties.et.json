@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Pealkiri",
         "description": "Kuvatakse diagrammi kohal ja kasutatakse selle nimena."
       },
       {
+        "property": "code",
         "title": "Diagrammi lähtekood",
         "description": "Mermaidi tekst, näiteks: flowchart TD ja seejärel üks rida iga lingi kohta, nagu A[Draft] --> B{Ready?}. Noole sildistamiseks lisa selle järele |silt|. Joonis uueneb kirjutamise ajal."
       },
       {
+        "property": "description",
         "title": "Tekstiline alternatiiv",
         "description": "Kirjelda, mida diagramm näitab, inimestele, kes seda näha ei saa. Vooskeemi puhul jäta tühjaks, et selle sammud loetletaks sinu eest."
       },
       {
+        "slot": "caption",
         "title": "Pildiallkiri",
         "description": "Valikuline allkiri, mis kuvatakse diagrammi all."
       },
       {
+        "property": "showSource",
         "title": "Näita lähtekoodi",
         "description": "Näita diagrammi teksti joonise kõrval."
       },
       {
+        "property": "showDescription",
         "title": "Näita tekstilist alternatiivi",
         "description": "Näita tekstilist alternatiivi joonise all. See on ekraanilugejatele alati kättesaadav."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Lähtefail",
         "description": ".mmd-faili aadress, mis joonistatakse ülaltoodud teksti asemel (https või tee sellel saidil)."
       },
       {
+        "property": "accentColor",
         "title": "Rõhuvärv",
         "description": "Päise ikoonikiibi värv."
       }

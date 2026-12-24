@@ -16,6 +16,7 @@
         "description": "Tuleta rõhuvärv automaatselt sildi tekstist."
       },
       {
+        "property": "variant",
         "title": "Tähendus",
         "description": "Anna sildile tähendusega värv. Neutraalse sildi jaoks jäta tühjaks.",
         "options": {

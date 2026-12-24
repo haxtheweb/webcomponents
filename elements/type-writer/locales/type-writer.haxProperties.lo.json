@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "ຂໍ້ຄວາມ",
         "description": "ຂໍ້ຄວາມທີ່ຈະພິມອອກມາເມື່ອອົງປະກອບເລື່ອນເຂົ້າມາໃນມຸມມອງ."
       },
       {
+        "property": "typing",
         "title": "ກຳລັງພິມ",
         "description": "ສະແດງເຄີເຊີທີ່ກະພິບ; ອົງປະກອບຕັ້ງຄ່ານີ້ໃນຂະນະທີ່ມັນພິມ."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "ຄວາມລ່າຊ້າ",
         "description": "ມິນລິວິນາທີທີ່ລໍຖ້າກ່ອນເລີ່ມພິມ."
       },
       {
+        "property": "cursorDuration",
         "title": "ໄລຍະເວລາເຄີເຊີ",
         "description": "ມິນລິວິນາທີທີ່ເຄີເຊີຍັງກະພິບຫຼັງຈາກພິມຂໍ້ຄວາມແລ້ວ."
       },
       {
+        "property": "speed",
         "title": "ຄວາມໄວ",
         "description": "ມິນລິວິນາທີຕໍ່ຕົວອັກສອນ; ຕົວເລກນ້ອຍພິມໄວກວ່າ."
       }

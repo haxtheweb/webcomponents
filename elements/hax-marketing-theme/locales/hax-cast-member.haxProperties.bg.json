@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Кой е това"
       },
       {
+        "property": "preset",
         "title": "Тип персонаж"
       },
       {
+        "property": "seed",
         "title": "Зърно на персонажа"
       },
       {
+        "property": "color",
         "title": "Цвят на сцената (име от DDD)"
       },
       {
+        "property": "link",
         "title": "Къде води бутонът"
       },
       {
+        "property": "label",
         "title": "Текст на бутона"
       }
     ]

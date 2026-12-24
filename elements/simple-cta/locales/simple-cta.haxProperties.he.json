@@ -21,6 +21,7 @@
         "description": "הסתרת הסמל המשמש להדגשת הטקסט"
       },
       {
+        "property": "appearance",
         "title": "מראה",
         "description": "כמה הדגשה יש לכפתור.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "גודל",
         "description": "גודל הכפתור.",
         "options": {

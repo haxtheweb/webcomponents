@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID adegan",
         "description": "Panggonan pilihan nggandheng: pranala menyang # banjur ID iki tumuju adegan iki. Aksara, angka lan tandha pisah."
       },
       {
+        "property": "heading",
         "title": "Irah-irahan",
         "description": "Irah-irahan adegan."
       },
       {
+        "property": "ending",
         "title": "Pungkasan",
         "description": "Apa adegan iki mungkasi dalan, lan kepiye asile.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Skor",
         "description": "Skor kanggo tekan pungkasan iki. Skor pungkasan paling dhuwur ing skenario dadi maksimal."
       }

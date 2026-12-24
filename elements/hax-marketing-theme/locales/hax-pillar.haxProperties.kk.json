@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Атауы"
       },
       {
+        "property": "phrase",
         "title": "Тіркес"
       },
       {
+        "property": "icon",
         "title": "Белгіше"
       },
       {
+        "property": "color",
         "title": "Түс (DDD атауы)"
       },
       {
+        "property": "order",
         "title": "Қай тірек, 1-ден 7-ге дейін"
       },
       {
+        "property": "compact",
         "title": "Шағын карточка"
       },
       {
+        "property": "link",
         "title": "Атау қайда орналасады"
       }
     ]

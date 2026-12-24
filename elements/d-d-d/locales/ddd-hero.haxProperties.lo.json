@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ຮູບພາບ ຫຼື ວິດີໂອ",
         "description": "ໄຟລ໌ JPG, PNG, WebP, GIF, MP4 ຫຼື WebM."
       },
       {
+        "property": "alt",
         "title": "ຂໍ້ຄວາມທາງເລືອກ",
         "description": "ອະທິບາຍຮູບພາບ. ປະໄວ້ຫວ່າງເມື່ອມັນເປັນພຽງການຕົກແຕ່ງ."
       },
       {
+        "property": "heading",
         "title": "ຫົວຂໍ້",
         "description": "ຫົວຂໍ້ທີ່ສະແດງຢູ່ເທິງສື່. ປະໄວ້ຫວ່າງຖ້າບໍ່ຕ້ອງການ."
       },
       {
+        "slot": "",
         "title": "ຂໍ້ຄວາມ",
         "description": "ຂໍ້ຄວາມທີ່ສະແດງຢູ່ລຸ່ມຫົວຂໍ້, ເທິງສື່."
       },
       {
+        "property": "fullWidth",
         "title": "ເຕັມຄວາມກວ້າງ",
         "description": "ຂະຫຍາຍຈາກຂອບຫາຂອບ ແທນທີ່ຈະຢູ່ໃນຖັນເນື້ອຫາ."
       },
       {
+        "property": "height",
         "title": "ຄວາມສູງ",
         "options": {
           "tall": "ສູງ",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "ການຈັດກອບ",
         "description": "ຮູບພາບວາງຢູ່ແນວໃດໃນແຕ່ລະຂະໜາດໜ້າຈໍ"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "ການຈາງ",
         "description": "ສີທີ່ວາງທັບສື່. ເມື່ອມີຫົວຂໍ້ ຫຼື ຂໍ້ຄວາມຈະມີສະເໝີ, ເພື່ອໃຫ້ຂໍ້ຄວາມຍັງອ່ານໄດ້.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "ຕຳແໜ່ງຂໍ້ຄວາມ",
         "options": {
           "bottom": "ລຸ່ມ",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "ຈຸດໂຟກັສຕາມແນວນອນ",
         "description": "ສ່ວນຂອງຮູບພາບທີ່ຍັງເຫັນຢູ່ເມື່ອຖືກຕັດ, ຈາກ 0 (ຊ້າຍ) ຫາ 100 (ຂວາ)."
       },
       {
+        "property": "focalY",
         "title": "ຈຸດໂຟກັສຕາມແນວຕັ້ງ",
         "description": "ສ່ວນຂອງຮູບພາບທີ່ຍັງເຫັນຢູ່ເມື່ອຖືກຕັດ, ຈາກ 0 (ເທິງ) ຫາ 100 (ລຸ່ມ)."
       }

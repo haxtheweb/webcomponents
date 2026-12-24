@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID-ga muuqaalka",
         "description": "Waxa doorashooyinku ku xirmaan: link u socda # oo ay ku xigto id-gan wuxuu u horseedaa muuqaalkan. Xarfo, tirooyin iyo jiitimo."
       },
       {
+        "property": "heading",
         "title": "Cinwaan",
         "description": "Cinwaanka muuqaalka."
       },
       {
+        "property": "ending",
         "title": "Dhammaad",
         "description": "Haddii muuqaalkani dhammeeyo waddo, iyo sida ay ku dhammaatay.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Dhibcaha",
         "description": "Dhibcaha gaaritaanka dhammaadkan. Dhibcaha dhammaadka ugu sarreeya ee xaaladdu waa kuwa ugu badan."
       }

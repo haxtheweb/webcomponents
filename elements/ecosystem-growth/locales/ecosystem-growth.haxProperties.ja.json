@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "成長データ",
         "description": "成長データの JSON ファイルを置いたフォルダーの URL (PRAW は hax.cloud/data/growth/ で公開しています)。"
       },
       {
+        "property": "view",
         "title": "最初のビュー",
         "description": "最初に開くビュー。",
         "options": {

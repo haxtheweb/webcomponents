@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Vertailudata (JSON)"
       },
       {
+        "property": "a",
         "title": "Vasemman alustan tunnus"
       },
       {
+        "property": "b",
         "title": "Oikean alustan tunnus"
       }
     ]

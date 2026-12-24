@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Nadpis"
       },
       {
+        "property": "link",
         "title": "Kam vedie tlačidlo"
       },
       {
+        "property": "label",
         "title": "Text tlačidla"
       },
       {
+        "property": "left",
         "title": "Semienko ľavej postavy"
       },
       {
+        "property": "right",
         "title": "Semienko pravej postavy"
       }
     ]

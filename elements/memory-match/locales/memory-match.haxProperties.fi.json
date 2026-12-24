@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Otsikko",
         "description": "Otsakkeessa näytettävä tehtävänanto, esimerkiksi: Yhdistä termi sen tehtävään."
       },
       {
+        "property": "pairs",
         "title": "Parit",
         "description": "Jokainen pari on kaksi yhteen kuuluvaa korttia, yleensä termi ja sen merkitys. Puolella on oltava tekstiä, kuva tai molemmat."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Korostusväri",
         "description": "Valinnainen väri otsakemerkille, korttien selkäpuolille ja painikkeelle."
       }

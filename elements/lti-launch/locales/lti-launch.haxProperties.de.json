@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Name des Tools. Er wird in der Kopfzeile und auf der Schaltfläche angezeigt."
       },
       {
+        "property": "description",
         "title": "Beschreibung",
         "description": "Was Lernende im Tool tun, über der Schaltfläche angezeigt."
       },
       {
+        "property": "launchUrl",
         "title": "Start-URL",
         "description": "Adresse des Tools. Es muss eine vollständige Adresse sein, die mit https:// oder http:// beginnt."
       },
       {
+        "property": "display",
         "title": "Öffnen in",
         "description": "Ein neues Fenster funktioniert mit jedem Tool. Auf dieser Seite funktioniert nur mit Tools, die das Einbetten in eine andere Website erlauben.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI-Anmelde-URL",
         "description": "Nur LTI 1.3: die Adresse des Tools zum Start der Anmeldung. Damit, mit einer Client-ID und einer Deployment-ID sendet die Schaltfläche eine LTI-Anmeldeanfrage, statt einen einfachen Link zu öffnen. Zum Abschließen des Starts wird der LTI-Dienst dieser Website benötigt."
       },
       {
+        "property": "clientId",
         "title": "LTI-Client-ID",
         "description": "Die Client-ID, die das Tool dieser Website gegeben hat. Eine öffentliche Kennung, kein Geheimnis: Trage hier niemals Schlüssel oder Geheimnisse ein."
       },
       {
+        "property": "deploymentId",
         "title": "LTI-Deployment-ID",
         "description": "Die Deployment-ID, die das Tool dieser Website gegeben hat. Eine öffentliche Kennung, kein Geheimnis."
       },
       {
+        "property": "issuer",
         "title": "LTI-Aussteller",
         "description": "Die Adresse, die diese Website gegenüber dem Tool identifiziert. Leer lassen, um die Adresse der Website zu verwenden, auf der die Seite liegt."
       },
       {
+        "property": "embedHeight",
         "title": "Höhe auf der Seite",
         "description": "Höhe des Tools, wenn es auf dieser Seite geöffnet wird, in Pixeln (200 bis 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Akzentfarbe",
         "description": "Farbe des Kopfzeilen-Chips und der Schaltfläche. Leer lassen, um dem Theme zu folgen."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI-Anmeldehinweis",
         "description": "Ein undurchsichtiger Wert, mit dem der LTI-Dienst dieser Website die lernende Person erkennt. Wird normalerweise von der Website über das Ereignis lti-launch-request geliefert statt hier gespeichert. Niemals ein Passwort oder Schlüssel."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI-Nachrichtenhinweis",
         "description": "Ein undurchsichtiger Wert, mit dem der LTI-Dienst dieser Website diesen Start erkennt. Wird normalerweise von der Website geliefert statt hier gespeichert."
       }

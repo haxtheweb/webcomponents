@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fayil ɗin jerin sunaye (JSON)"
       },
       {
+        "property": "show",
         "title": "Duba: landed, lab ko code"
       },
       {
+        "property": "limit",
         "title": "Mafi yawan mutanen da za a nuna (0 duka ne)"
       }
     ]

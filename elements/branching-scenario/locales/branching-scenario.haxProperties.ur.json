@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "منظرنامے کا نام، اس کے ہیڈر میں دکھایا جاتا ہے۔"
       },
       {
+        "property": "start",
         "title": "آغازی منظر",
         "description": "اس منظر کی ID جہاں سے سیکھنے والے شروع کرتے ہیں۔ پہلے منظر سے شروع کرنے کے لیے خالی چھوڑیں۔"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "نمایاں رنگ",
         "description": "ہیڈر چِپ، بٹنوں اور انتخاب کے کنارے کا اختیاری رنگ۔"
       }

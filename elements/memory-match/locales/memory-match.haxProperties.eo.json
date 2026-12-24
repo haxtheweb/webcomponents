@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "La instrukcio montrata en la kapo, ekzemple: Kongruigu la terminon kun ĝia tasko."
       },
       {
+        "property": "pairs",
         "title": "Paroj",
         "description": "Ĉiu paro estas du kartoj, kiuj apartenas kune, kutime termino kaj ĝia signifo. Flanko bezonas tekston, bildon aŭ ambaŭ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akcenta koloro",
         "description": "Nedeviga koloro por la kapa ĉipo, la kartaj dorsoj kaj la butono."
       }

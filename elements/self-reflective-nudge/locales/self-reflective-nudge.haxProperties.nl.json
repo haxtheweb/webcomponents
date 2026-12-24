@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Invoertype",
         "description": "Hoe de student aangeeft hoe het gaat. Beide gebruiken een schaal van 0 tot 4 (cijfer: F=0, D=1, C=2, B=3, A=4; stemming: zeer laag=0 tot geweldig=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Vraag",
         "description": "Vraag voor de student. Laat leeg om de standaardwaarde voor het invoertype te gebruiken."
       },
       {
+        "property": "nudges",
         "title": "Aanmoedigingen",
         "description": "Feedback die wordt getoond voor een bereik van antwoorden. Het eerste overeenkomende bereik wordt gebruikt."
       }

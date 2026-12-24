@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Naslov"
       },
       {
+        "property": "link",
         "title": "Kamo vodi gumb"
       },
       {
+        "property": "label",
         "title": "Tekst gumba"
       },
       {
+        "property": "left",
         "title": "Sjeme lijevog lika"
       },
       {
+        "property": "right",
         "title": "Sjeme desnog lika"
       }
     ]

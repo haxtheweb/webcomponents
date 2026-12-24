@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ഇത് ആരാണ്"
       },
       {
+        "property": "preset",
         "title": "കഥാപാത്ര തരം"
       },
       {
+        "property": "seed",
         "title": "കഥാപാത്ര സീഡ്"
       },
       {
+        "property": "color",
         "title": "സ്റ്റേജ് നിറം (DDD പേര്)"
       },
       {
+        "property": "link",
         "title": "ബട്ടൺ പോകുന്നിടം"
       },
       {
+        "property": "label",
         "title": "ബട്ടൺ ടെക്സ്റ്റ്"
       }
     ]

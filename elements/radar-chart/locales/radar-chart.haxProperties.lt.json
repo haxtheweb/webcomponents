@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pavadinimas",
         "description": "Diagramos antraštė; taip pat naudojama kaip jos prieinamas pavadinimas."
       },
       {
+        "property": "maxScore",
         "title": "Didžiausias rezultatas",
         "description": "Didžiausia skalės reikšmė."
       },
       {
+        "property": "categories",
         "title": "Kategorijos",
         "description": "Po vieną kategoriją eilutėje. Reikia bent 3."
       },
       {
+        "property": "scores",
         "title": "Rezultatai",
         "description": "Kableliais atskirti skaičiai, po vieną kiekvienai kategorijai ta pačia tvarka."
       },
       {
+        "property": "targetScores",
         "title": "Tiksliniai rezultatai",
         "description": "Kableliais atskirti skaičiai, po vieną kiekvienai kategorijai ta pačia tvarka."
       },
       {
+        "property": "showLegend",
         "title": "Rodyti legendą",
         "description": "Rodyti legendą su rezultatų ir tikslų pavadinimais."
       },
       {
+        "property": "compact",
         "title": "Kompaktiška",
         "description": "Mažesnė diagrama be etikečių, legendos ar duomenų lentelės. Užveskite pelę ant taško, kad pamatytumėte jo reikšmes."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Rezultatų etiketė",
         "description": "Rezultatų etiketė legendoje ir lentelėje."
       },
       {
+        "property": "targetLabel",
         "title": "Tikslų etiketė",
         "description": "Tikslų etiketė legendoje ir lentelėje."
       }

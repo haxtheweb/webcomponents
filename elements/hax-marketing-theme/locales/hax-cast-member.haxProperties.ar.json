@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "من هذا"
       },
       {
+        "property": "preset",
         "title": "نوع الشخصية"
       },
       {
+        "property": "seed",
         "title": "بذرة الشخصية"
       },
       {
+        "property": "color",
         "title": "لون المسرح (اسم DDD)"
       },
       {
+        "property": "link",
         "title": "وجهة الزر"
       },
       {
+        "property": "label",
         "title": "نص الزر"
       }
     ]

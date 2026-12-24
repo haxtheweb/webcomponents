@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ປ້າຍ",
         "description": "ປ້າຍຂອງບັນທຶກຂ້າງ."
       },
       {
+        "property": "icon",
         "title": "ໄອຄອນ",
         "description": "ໄອຄອນຂອງບັນທຶກຂ້າງ."
       },
       {
+        "slot": "",
         "title": "ເນື້ອຫາ",
         "description": "ເນື້ອຫາຂອງບັນທຶກຂ້າງ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ສີ",
         "description": "ສີທີ່ໃຊ້ແຕ້ມບັນທຶກຂ້າງ."
       }

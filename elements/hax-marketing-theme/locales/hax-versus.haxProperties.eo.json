@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Titolo"
       },
       {
+        "property": "link",
         "title": "Kien la butono iras"
       },
       {
+        "property": "label",
         "title": "Butona teksto"
       },
       {
+        "property": "left",
         "title": "Semo de la maldekstra rolulo"
       },
       {
+        "property": "right",
         "title": "Semo de la dekstra rolulo"
       }
     ]

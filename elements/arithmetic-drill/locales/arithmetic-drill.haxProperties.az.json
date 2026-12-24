@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlıq",
         "description": "Bu məşqin adı, başlığında göstərilir."
       },
       {
+        "property": "operations",
         "title": "Əməliyyatlar",
         "description": "Hansı növ məsələlərin veriləcəyi. Öyrənənlər başlamazdan əvvəl bunlardan istənilənini söndürə bilər.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Ən kiçik ədəd",
         "description": "Məsələdə istifadə olunan ən kiçik ədəd. Tam ədədlər, 0 və ya daha çox."
       },
       {
+        "property": "max",
         "title": "Ən böyük ədəd",
         "description": "Məsələdə istifadə olunan ən böyük ədəd. Bölmənin cavabları və bölənlər də bu aralıqda qalır."
       },
       {
+        "property": "count",
         "title": "Məsələlərin sayı",
         "description": "Bir turda neçə məsələ var (1-dən 100-ə qədər)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Vaxt limiti",
         "description": "Bütün tur üçün ayrılan saniyələr. 0 taymer olmaması deməkdir və bu standartdır: vaxtlı məşqlər daha çox vaxta ehtiyacı olan öyrənənləri uğursuz edir. Təyin edildikdə öyrənənlər yenə də taymeri özləri üçün söndürə bilər."
       },
       {
+        "property": "accentColor",
         "title": "Vurğu rəngi",
         "description": "Başlıq nişanının və düymələrin rəngi. Mövzuya uyğun olması üçün boş saxlayın."
       }

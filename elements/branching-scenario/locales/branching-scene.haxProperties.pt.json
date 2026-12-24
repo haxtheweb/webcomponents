@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id da cena",
         "description": "O destino das escolhas: um link para # seguido deste id leva a esta cena. Letras, números e hífens."
       },
       {
+        "property": "heading",
         "title": "Título",
         "description": "Título da cena."
       },
       {
+        "property": "ending",
         "title": "Final",
         "description": "Se esta cena encerra um caminho, e como terminou.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Pontuação",
         "description": "Pontuação por alcançar este final. A maior pontuação de final no cenário é o máximo."
       }

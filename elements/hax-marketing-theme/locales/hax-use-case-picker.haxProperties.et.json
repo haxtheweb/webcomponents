@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX-i aadress brauseris",
         "description": "Kus link avaneb; sellele lisatakse ?skeleton= ja &name="
       },
       {
+        "property": "exclude",
         "title": "Välja jäetavad alustussaidid",
         "description": "Masinanimed, komadega eraldatud"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Alustussaitide loend",
         "description": "Skeletiloendi aadress (vorming, mida app-hax loeb)"
       }

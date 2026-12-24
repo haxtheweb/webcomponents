@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Pozadí obrázku",
         "description": "Pozadí za kreslenými obrázky. Automaticky se přidá jen tehdy, když by kresba byla na stránce špatně vidět, například tmavé čáry v tmavém režimu.",
         "options": {

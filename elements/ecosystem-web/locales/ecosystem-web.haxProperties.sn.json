@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data rewebhu",
         "description": "URL yeJSON bundle yemawebhu (yakavakwa muPRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Webhu",
         "description": "ID yewebhu yekuratidza kutanga; main ndiyo webhu yehurongwa."
       },
       {
+        "property": "node",
         "title": "Tile yakasarudzwa",
         "description": "ID yetile yekusarudza kana webhu yavhurika."
       },
       {
+        "property": "tour",
         "title": "Kushanya",
         "description": "ID yekushanya kwekutangira."
       },
       {
+        "property": "listView",
         "title": "Tanga mumaonero erondedzero",
         "description": "Ratidza webhu semarondedzero akaiswa mukati panzvimbo pemufananidzo."
       },
       {
+        "property": "compact",
         "title": "Mufananidzo chete",
         "description": "Ratidza mufananidzo chete, semufananidzo: pasina musoro, kushanya, ruzivo kana bhawa renhanho."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Verenga ne",
         "description": "Tanga netile yese ichiverengwa nechiyero chimwe.",
         "options": {

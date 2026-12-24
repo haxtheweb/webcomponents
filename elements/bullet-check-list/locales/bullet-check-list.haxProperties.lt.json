@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pavadinimas",
         "description": "Sąrašo pavadinimas. Garsiai perskaitomas kaip žymimųjų langelių grupės etiketė."
       },
       {
+        "property": "items",
         "title": "Punktai",
         "description": "Kiekvienas punktas yra žymimasis langelis. Pažymėtų ar išjungtų punktų skaitytojai pakeisti negali."
       },
       {
+        "property": "ordered",
         "title": "Numeruotas",
         "description": "Rodyti numeruotą sąrašą vietoj sąrašo su ženkleliais."
       },
       {
+        "property": "status",
         "title": "Būsena",
         "description": "Pakeičia spalvas, kad atitiktų stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Saugojimo ID",
         "description": "Unikalus ID, naudojamas skaitytojo pažangai jo įrenginyje įsiminti. Sugeneruojamas automatiškai; keiskite tik norėdami bendrinti pažangą tarp sąrašų arba pradėti iš naujo."
       }

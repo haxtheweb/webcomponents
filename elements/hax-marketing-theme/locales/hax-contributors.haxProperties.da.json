@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Deltagerfil (JSON)"
       },
       {
+        "property": "show",
         "title": "Visning: landed, lab eller code"
       },
       {
+        "property": "limit",
         "title": "Højst antal personer at vise (0 er alle)"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ပုံ နံပါတ်",
         "description": "ပုံအတွက် နံပါတ် သို့မဟုတ် တံဆိပ်တို၊ ဥပမာ 1.3"
       },
       {
+        "property": "description",
         "title": "ဖော်ပြချက်",
         "description": "ပုံ၏ ဖော်ပြချက်တို"
       }

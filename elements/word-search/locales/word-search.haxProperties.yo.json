@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Àkọlé",
         "description": "Ohun tí a ní kí àwọn akẹ́kọ̀ọ́ wá, tí a fihàn nínú àkọlé."
       },
       {
+        "property": "words",
         "title": "Àwọn ọ̀rọ̀",
         "description": "Àwọn ọ̀rọ̀ láti fi pamọ́. A fi àyè àti àmì-ìdánudúró sílẹ̀ kúrò nínú àwọ̀n. A ń ṣe àkójọ àwọn ọ̀rọ̀ tí kò bá a mu nígbà tí o ń ṣàtúnṣe, a sì fi wọ́n sílẹ̀ fún àwọn akẹ́kọ̀ọ́."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Ìwọ̀n àwọ̀n",
         "description": "Lẹ́tà fún ẹ̀gbẹ́ kọ̀ọ̀kan, 4 sí 16. Fi sílẹ̀ ní òfo láti bá ọ̀rọ̀ tó gùn jù mu (títí dé 12). Ju 12 lọ ń yí lọ sẹ́gbẹ̀ẹ́ lórí fóònù."
       },
       {
+        "property": "diagonal",
         "title": "Àwọn ọ̀rọ̀ onídàgẹ̀rẹ̀",
         "description": "Tún fi àwọn ọ̀rọ̀ pamọ́ ní ìdàgẹ̀rẹ̀. Ó le jù."
       },
       {
+        "property": "backwards",
         "title": "Àwọn ọ̀rọ̀ ìfàsẹ́yìn",
         "description": "Tún fi àwọn ọ̀rọ̀ tí a kọ ní ìfàsẹ́yìn pamọ́. Ó le jù."
       },
       {
+        "property": "accentColor",
         "title": "Àwọ̀ ìtẹnumọ́",
         "description": "Àwọ̀ àṣàyàn fún chip àkọlé, lẹ́tà àkọ́kọ́ tí a yàn àti bọ́tìnnì."
       }

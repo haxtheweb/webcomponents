@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Titulu"
       },
       {
+        "property": "link",
         "title": "Induve và u buttone"
       },
       {
+        "property": "label",
         "title": "Testu di u buttone"
       },
       {
+        "property": "left",
         "title": "Sumente di u persunaghju di manca"
       },
       {
+        "property": "right",
         "title": "Sumente di u persunaghju di diritta"
       }
     ]

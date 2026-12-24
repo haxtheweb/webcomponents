@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pealkiri",
         "description": "Mida õppijatel palutakse leida, kuvatakse päises."
       },
       {
+        "property": "words",
         "title": "Sõnad",
         "description": "Peidetavad sõnad. Tühikud ja kirjavahemärgid jäetakse ruudustikust välja. Sõnad, mis ei mahu, loetletakse muutmise ajal ja jäetakse õppijate jaoks välja."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Ruudustiku suurus",
         "description": "Tähti külje kohta, 4 kuni 16. Jäta tühjaks, et sobitada kõige pikema sõnaga (kuni 12). Üle 12 kerib telefonis külgsuunas."
       },
       {
+        "property": "diagonal",
         "title": "Diagonaalsed sõnad",
         "description": "Peida sõnu ka diagonaalselt. Raskem."
       },
       {
+        "property": "backwards",
         "title": "Tagurpidi sõnad",
         "description": "Peida ka tagurpidi kirjutatud sõnu. Raskem."
       },
       {
+        "property": "accentColor",
         "title": "Rõhuvärv",
         "description": "Valikuline värv päise sildile, valitud esimesele tähele ja nupule."
       }

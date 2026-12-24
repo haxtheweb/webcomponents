@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID ìran",
         "description": "Ohun tí àwọn àṣàyàn ń so mọ́: ìjápọ̀ sí # tí id yìí tẹ̀lé yóò yọrí sí ìran yìí. Lẹ́tà, nọ́mbà àti àmì ìdákọ."
       },
       {
+        "property": "heading",
         "title": "Àkọlé",
         "description": "Àkọlé ìran náà."
       },
       {
+        "property": "ending",
         "title": "Ìparí",
         "description": "Bóyá ìran yìí ń parí ọ̀nà kan, àti bí ó ṣe yọrí.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Àmì",
         "description": "Àmì fún dídé ìparí yìí. Àmì ìparí tó ga jù nínú ìṣẹ̀lẹ̀ náà ni òpin."
       }

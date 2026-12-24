@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "فهرست جو نالو. چيڪ باڪسن جي گروپ جي ليبل طور بلند آواز ۾ پڙهيو وڃي ٿو."
       },
       {
+        "property": "items",
         "title": "شيون",
         "description": "هر شيءِ هڪ چيڪ باڪس آهي. چيڪ ٿيل يا بند ٿيل شيون پڙهندڙ بدلائي نٿا سگهن."
       },
       {
+        "property": "ordered",
         "title": "انگن وارو",
         "description": "بلٽ واري بدران انگن واري فهرست ڏيکاريو."
       },
       {
+        "property": "status",
         "title": "حالت",
         "description": "رنگن کي stop-note سان ملائڻ لاءِ بدلائي ٿو.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "اسٽوريج id",
         "description": "پڙهندڙ جي پيش رفت سندس ڊوائيس تي ياد رکڻ لاءِ منفرد id. پاڻمرادو ٺهيل؛ رڳو فهرستن جي وچ ۾ پيش رفت ونڊڻ يا نئين سر شروع ڪرڻ لاءِ بدلايو."
       }

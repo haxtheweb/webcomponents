@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Wat het getal meet."
       },
       {
+        "property": "value",
         "title": "Waarde",
         "description": "Het getal. Een gewoon getal wordt gegroepeerd volgens de paginataal; al het andere wordt getoond zoals geschreven."
       },
       {
+        "property": "change",
         "title": "Verandering",
         "description": "Hoe het veranderde, in woorden, zoals 6% deze periode."
       },
       {
+        "property": "trend",
         "title": "Richting",
         "description": "Of de verandering omhoog of omlaag gaat.",
         "options": {

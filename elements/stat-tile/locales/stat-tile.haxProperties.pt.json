@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Rótulo",
         "description": "O que o número mede."
       },
       {
+        "property": "value",
         "title": "Valor",
         "description": "O número. Um número simples é agrupado conforme o idioma da página; qualquer outra coisa aparece como escrita."
       },
       {
+        "property": "change",
         "title": "Variação",
         "description": "Como mudou, em palavras, como 6% neste período."
       },
       {
+        "property": "trend",
         "title": "Direção",
         "description": "Se a variação é para cima ou para baixo.",
         "options": {

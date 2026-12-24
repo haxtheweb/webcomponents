@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiqueta",
         "description": "O que mide o número."
       },
       {
+        "property": "value",
         "title": "Valor",
         "description": "O número. Un número simple agrúpase segundo o idioma da páxina; calquera outra cousa móstrase tal como está escrita."
       },
       {
+        "property": "change",
         "title": "Cambio",
         "description": "Como cambiou, en palabras, como 6% este trimestre."
       },
       {
+        "property": "trend",
         "title": "Dirección",
         "description": "Se o cambio é cara arriba ou cara abaixo.",
         "options": {

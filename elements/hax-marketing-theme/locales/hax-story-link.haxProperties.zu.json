@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Lapho iya khona",
         "options": {
           "cloud": "hax.cloud, indaba",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Ikheli kuleyo sayithi (indaba ku-hax.cloud ibukeka njenge-stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Lokho emayelana nakho"
       },
       {
+        "property": "compact",
         "title": "I-chip encane"
       },
       {
+        "property": "named",
         "title": "Bonisa lokho emayelana nakho enkinobhweni"
       }
     ]

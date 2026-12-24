@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Slika",
         "description": "Slika, na katero učenci postavljajo oznake."
       },
       {
+        "property": "alt",
         "title": "Nadomestno besedilo",
         "description": "Opiše sliko za ljudi, ki je ne vidijo. Ne izdajte, kam spadajo oznake."
       },
       {
+        "property": "mediaTitle",
         "title": "Naslov slike",
         "description": "Kratek viden naslov slike, prikazan nad njo."
       },
       {
+        "property": "question",
         "title": "Vprašanje",
         "description": "Kaj morajo učenci narediti z oznakami."
       },
       {
+        "property": "answers",
         "title": "Oznake in območja",
         "description": "Vsak element je oznaka, ki jo učenci lahko postavijo. Oznaki dajte ime območja, da se njeno območje pojavi na sliki; oznaka brez imena območja je odvečna in ne spada nikamor. Številke območij so odstotki slike."
       },
       {
+        "slot": "caption",
         "title": "Napis",
         "description": "Izbirni napis, prikazan pod sliko."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Poskusi",
         "description": "Kolikokrat lahko učenec preveri. 0 pomeni neomejeno."
       },
       {
+        "property": "randomize",
         "title": "Premešaj oznake",
         "description": "Ob vsakem obisku prikaži oznake v drugem vrstnem redu."
       },
       {
+        "property": "collapsible",
         "title": "Zložljivo",
         "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Odpiranje enega zapre druga zložljiva vprašanja ob njem."
       },
       {
+        "property": "collapsed",
         "title": "Začni zloženo",
         "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje."
       },
       {
+        "property": "gradingFormat",
         "title": "Oblika ocenjevanja",
         "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotek, dokončanje)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Učni cilj",
         "description": "OER Schema: učni cilj, povezan s tem preverjanjem."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Ime kviza",
         "description": "Ime kviza za identifikacijo xAPI v analitičnih sistemih."
       },
       {
+        "property": "forCourse",
         "title": "Tečaj",
         "description": "OER Schema: tečaj, ki mu je to preverjanje namenjeno."
       }

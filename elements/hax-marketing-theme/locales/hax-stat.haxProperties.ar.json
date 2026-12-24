@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "الرقم الذي يُعدّ حتى يبلغه"
       },
       {
+        "property": "prefix",
         "title": "قبل الرقم"
       },
       {
+        "property": "suffix",
         "title": "بعد الرقم"
       },
       {
+        "property": "value",
         "title": "كلمات بدلًا من رقم"
       },
       {
+        "property": "label",
         "title": "ما يعدّه"
-      },
-      {
-        "title": "عنوان القصة على hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

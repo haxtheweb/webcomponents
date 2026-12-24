@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Oznaka",
         "description": "Kaj število meri."
       },
       {
+        "property": "value",
         "title": "Vrednost",
         "description": "Število. Navadno število se združi glede na jezik strani; vse drugo se prikaže, kot je zapisano."
       },
       {
+        "property": "change",
         "title": "Sprememba",
         "description": "Kako se je spremenilo, z besedami, na primer 6 % ta semester."
       },
       {
+        "property": "trend",
         "title": "Smer",
         "description": "Ali je sprememba navzgor ali navzdol.",
         "options": {

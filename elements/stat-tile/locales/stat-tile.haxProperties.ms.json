@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Apa yang diukur oleh nombor."
       },
       {
+        "property": "value",
         "title": "Nilai",
         "description": "Nombor. Nombor biasa dikumpulkan mengikut bahasa halaman; selain itu dipaparkan seperti yang ditulis."
       },
       {
+        "property": "change",
         "title": "Perubahan",
         "description": "Cara ia berubah, dalam perkataan, seperti 6% penggal ini."
       },
       {
+        "property": "trend",
         "title": "Arah",
         "description": "Sama ada perubahan itu naik atau turun.",
         "options": {

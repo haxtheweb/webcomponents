@@ -21,6 +21,7 @@
         "description": "إخفاء الأيقونة المستخدمة لتمييز النص"
       },
       {
+        "property": "appearance",
         "title": "المظهر",
         "description": "مقدار إبراز الزر.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "الحجم",
         "description": "حجم الزر.",
         "options": {

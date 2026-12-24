@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Makalanyň ady",
         "description": "Wikipediýada gözlemek üçin söz."
       },
       {
+        "property": "hideTitle",
         "title": "Sözbaşy gizle",
         "description": "Makalanyň sözbaşysyny görkezmeli ýa-da ýok."
       },
       {
+        "property": "language",
         "title": "Dil",
         "description": "Makalanyň dili.",
         "options": {

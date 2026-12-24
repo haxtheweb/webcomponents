@@ -21,6 +21,7 @@
         "description": "Huna i te ata e whakamahia ana hei whakanui i te kuputuhi"
       },
       {
+        "property": "appearance",
         "title": "Āhua",
         "description": "Te kaha o te aro ki te pātene.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Rahi",
         "description": "Te rahi o te pātene.",
         "options": {

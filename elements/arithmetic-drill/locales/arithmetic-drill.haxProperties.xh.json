@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Igama lolu qheliselo, eliboniswa kwisihloko salo."
       },
       {
+        "property": "operations",
         "title": "Imisebenzi",
         "description": "Ziziphi iintlobo zeengxaki ezibuzwayo. Abafundi bangacima nayiphi na kuzo ngaphambi kokuqala.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Elona nani lincinci",
         "description": "Elona nani lincinci elisetyenziswa kwingxaki. Amanani apheleleyo, 0 okanye ngaphezulu."
       },
       {
+        "property": "max",
         "title": "Elona nani likhulu",
         "description": "Elona nani likhulu elisetyenziswa kwingxaki. Iimpendulo zokwahlula nezahluli nazo zihlala kolu luhlu."
       },
       {
+        "property": "count",
         "title": "Inani leengxaki",
         "description": "Zingaphi iingxaki ezikumjikelo omnye (1 ukuya ku-100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Umda wexesha",
         "description": "Imizuzwana evumelekileyo yomjikelo wonke. 0 kuthetha akukho sibali-xesha, nto leyo emiselweyo: uqheliselo olunexesha luyabahlula abafundi abafuna ixesha elingakumbi. Xa lisetiwe, abafundi basenokusicima isibali-xesha ngokwabo."
       },
       {
+        "property": "accentColor",
         "title": "Umbala wogxininiso",
         "description": "Umbala wetshiphu yesihloko namaqhosha. Shiya kungenanto ukulandela umxholo."
       }

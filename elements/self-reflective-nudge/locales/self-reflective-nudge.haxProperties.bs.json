@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Vrsta unosa",
         "description": "Kako učenik izvještava kako mu ide. Oba koriste skalu od 0 do 4 (ocjena: F=0, D=1, C=2, B=3, A=4; raspoloženje: vrlo nisko=0 do odlično=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pitanje",
         "description": "Pitanje za učenika. Ostavite prazno da se koristi zadana vrijednost za vrstu unosa."
       },
       {
+        "property": "nudges",
         "title": "Podsticaji",
         "description": "Povratna informacija prikazana za raspon odgovora. Koristi se prvi odgovarajući raspon."
       }

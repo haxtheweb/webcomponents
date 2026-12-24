@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "成长数据",
         "description": "放成长 JSON 文件个文件夹个 URL（PRAW 拿伊拉发布在 hax.cloud/data/growth/）。"
       },
       {
+        "property": "view",
         "title": "第一个视图",
         "description": "先打开哪一个视图。",
         "options": {

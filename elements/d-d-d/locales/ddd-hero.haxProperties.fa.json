@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "تصویر یا ویدیو",
         "description": "یک فایل JPG، PNG، WebP، GIF، MP4 یا WebM."
       },
       {
+        "property": "alt",
         "title": "متن جایگزین",
         "description": "تصویر را توصیف کنید. اگر فقط تزئینی است خالی بگذارید."
       },
       {
+        "property": "heading",
         "title": "سرعنوان",
         "description": "سرعنوانی که روی رسانه نمایش داده می‌شود. برای هیچ، خالی بگذارید."
       },
       {
+        "slot": "",
         "title": "متن",
         "description": "متنی که زیر سرعنوان، روی رسانه نمایش داده می‌شود."
       },
       {
+        "property": "fullWidth",
         "title": "تمام‌عرض",
         "description": "از لبه تا لبه گسترده شود به‌جای قرار گرفتن در ستون محتوا."
       },
       {
+        "property": "height",
         "title": "ارتفاع",
         "options": {
           "tall": "بلند",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "کادربندی",
         "description": "عکس در هر اندازهٔ صفحه چگونه قرار می‌گیرد"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "محوشدگی",
         "description": "رنگی که روی رسانه قرار می‌گیرد. اگر سرعنوان یا متن باشد همیشه یکی هست، تا متن خوانا بماند.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "جایگاه متن",
         "options": {
           "bottom": "پایین",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "نقطهٔ کانونی افقی",
         "description": "بخشی از تصویر که هنگام برش در دید می‌ماند، از ۰ (چپ) تا ۱۰۰ (راست)."
       },
       {
+        "property": "focalY",
         "title": "نقطهٔ کانونی عمودی",
         "description": "بخشی از تصویر که هنگام برش در دید می‌ماند، از ۰ (بالا) تا ۱۰۰ (پایین)."
       }

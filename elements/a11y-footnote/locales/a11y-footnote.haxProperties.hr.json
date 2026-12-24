@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Bilješka",
         "description": "Tekst fusnote."
       },
       {
+        "property": "noPreview",
         "title": "Bez pregleda",
         "description": "Ne prikazuj bilješku kad čitatelj zadrži pokazivač na broju ili ga fokusira."
       }

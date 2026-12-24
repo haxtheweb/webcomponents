@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "כתובת HAX בדפדפן",
         "description": "לאן הקישור נפתח; מתווספים לו ‎?skeleton=‎ ו־‎&name=‎"
       },
       {
+        "property": "exclude",
         "title": "אתרי פתיחה להשמטה",
         "description": "שמות מכונה, מופרדים בפסיקים"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "רשימת אתרי פתיחה",
         "description": "כתובת רשימת השלדים (הפורמט ש־app-hax קורא)"
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Cinwaanka HAX ee browser-ka",
         "description": "Meesha link-gu ka furmo; waxaa lagu darayaa ?skeleton= iyo &name="
       },
       {
+        "property": "exclude",
         "title": "Goobaha bilowga ee laga reebayo",
         "description": "Magacyada mashiinka, oo hakad lagu kala saaray"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Liiska goobaha bilowga",
         "description": "Cinwaanka liiska skeleton-ka (qaabka uu akhriyo app-hax)"
       }

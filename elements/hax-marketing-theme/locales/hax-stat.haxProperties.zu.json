@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Inombolo okufanele kubalwe kuze kufike kuyo"
       },
       {
+        "property": "prefix",
         "title": "Ngaphambi kwenombolo"
       },
       {
+        "property": "suffix",
         "title": "Ngemva kwenombolo"
       },
       {
+        "property": "value",
         "title": "Amagama esikhundleni senombolo"
       },
       {
+        "property": "label",
         "title": "Lokho ekubalayo"
-      },
-      {
-        "title": "Ikheli lendaba ku-hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

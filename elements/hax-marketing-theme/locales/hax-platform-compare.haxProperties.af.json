@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Vergelykingsdata (JSON)"
       },
       {
+        "property": "a",
         "title": "Linkerplatform-ID"
       },
       {
+        "property": "b",
         "title": "Regterplatform-ID"
       }
     ]

@@ -16,6 +16,7 @@
         "description": "የአጽንዖት ቀለሙን ከመለያው ጽሑፍ በራስ-ሰር አውጣ።"
       },
       {
+        "property": "variant",
         "title": "ትርጉም",
         "description": "ለመለያው የትርጉም ቀለም ይስጡት። ለገለልተኛ መለያ ባዶ ይተዉት።",
         "options": {

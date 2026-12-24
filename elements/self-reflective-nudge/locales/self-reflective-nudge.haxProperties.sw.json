@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Aina ya ingizo",
         "description": "Jinsi mwanafunzi anavyoripoti anavyoendelea. Zote mbili hutumia kipimo cha 0 hadi 4 (daraja: F=0, D=1, C=2, B=3, A=4; hali: chini sana=0 hadi bora kabisa=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Swali",
         "description": "Swali kwa mwanafunzi. Acha tupu ili kutumia chaguo-msingi la aina ya ingizo."
       },
       {
+        "property": "nudges",
         "title": "Vichocheo",
         "description": "Maoni yanayoonyeshwa kwa safu ya majibu. Safu ya kwanza inayolingana ndiyo hutumika."
       }

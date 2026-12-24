@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Nhamba yemufananidzo",
         "description": "Nhamba kana zita pfupi remufananidzo, semuenzaniso 1.3"
       },
       {
+        "property": "description",
         "title": "Tsananguro",
         "description": "Tsananguro pfupi yemufananidzo"
       }

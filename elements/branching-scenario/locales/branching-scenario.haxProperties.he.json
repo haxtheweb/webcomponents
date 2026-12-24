@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "כותרת",
         "description": "שם התרחיש, מוצג בכותרת שלו."
       },
       {
+        "property": "start",
         "title": "סצנת פתיחה",
         "description": "מזהה הסצנה שממנה הלומדים מתחילים. השאירו ריק כדי להתחיל בסצנה הראשונה."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "צבע הדגשה",
         "description": "צבע אופציונלי לתג הכותרת, לכפתורים ולשולי הבחירה."
       }

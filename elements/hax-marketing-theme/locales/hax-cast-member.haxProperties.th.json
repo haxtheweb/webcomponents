@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "นี่คือใคร"
       },
       {
+        "property": "preset",
         "title": "ประเภทตัวละคร"
       },
       {
+        "property": "seed",
         "title": "ค่า seed ของตัวละคร"
       },
       {
+        "property": "color",
         "title": "สีเวที (ชื่อ DDD)"
       },
       {
+        "property": "link",
         "title": "ปลายทางของปุ่ม"
       },
       {
+        "property": "label",
         "title": "ข้อความบนปุ่ม"
       }
     ]

@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Afbeelding",
         "description": "De afbeelding die leerlingen doorzoeken."
       },
       {
+        "property": "alt",
         "title": "Alternatieve tekst",
         "description": "Beschrijft de afbeelding voor mensen die haar niet kunnen zien. Wordt nooit als titel getoond."
       },
       {
+        "property": "mediaTitle",
         "title": "Titel",
         "description": "Een korte zichtbare titel boven de afbeelding."
       },
       {
+        "property": "question",
         "title": "Vraag",
         "description": "Wat leerlingen in de afbeelding moeten vinden."
       },
       {
+        "property": "answers",
         "title": "Antwoorden",
         "description": "Elk antwoord is een benoemd ovaal op de afbeelding. Positie en grootte zijn percentages van de afbeelding, gemeten vanaf de linkerbovenhoek. Tijdens het bewerken is elk antwoord op de afbeelding omlijnd."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pogingen",
         "description": "Hoe vaak een leerling het kan proberen. 0 betekent onbeperkt."
       },
       {
+        "property": "maxMisses",
         "title": "Toegestane missers",
         "description": "Hoeveel missers een poging beëindigen. 0 betekent onbeperkt, en leerlingen krijgen een knop Afronden."
       },
       {
+        "property": "collapsible",
         "title": "Inklapbaar",
         "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
       },
       {
+        "property": "collapsed",
         "title": "Ingeklapt beginnen",
         "description": "Als ze inklapbaar is, begin dan als een gesloten rij die alleen de vraag en de status toont."
       },
       {
+        "property": "gradingFormat",
         "title": "Beoordelingsformaat",
         "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Leerdoel",
         "description": "OER Schema: leerdoel dat bij deze toets hoort."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naam van de quiz",
         "description": "Quiznaam die wordt doorgegeven ter identificatie van dit item in xAPI-gestuurde omgevingen"
       },
       {
+        "property": "forCourse",
         "title": "Cursus",
         "description": "OER Schema: cursus waarvoor deze toets bedoeld is."
       }

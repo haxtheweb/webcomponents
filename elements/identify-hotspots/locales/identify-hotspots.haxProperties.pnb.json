@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "تصویر",
         "description": "اوہ تصویر جیہدے وچ سکھن والے لبھدے نیں۔"
       },
       {
+        "property": "alt",
         "title": "متبادل ٹیکسٹ",
         "description": "اوہناں لوکاں لئی تصویر دا بیان جیہڑے ایہنوں نہیں ویکھ سکدے۔ ایہہ کدی سرناویں دے طور تے نہیں وکھدا۔"
       },
       {
+        "property": "mediaTitle",
         "title": "سرناواں",
         "description": "تصویر دے اتے وکھن والا نکا سرناواں۔"
       },
       {
+        "property": "question",
         "title": "سوال",
         "description": "سکھن والیاں نوں تصویر وچ کیہ لبھن لئی کہیا جاندا اے۔"
       },
       {
+        "property": "answers",
         "title": "جواب",
         "description": "ہر جواب تصویر تے اک ناں والا انڈاکار اے۔ تھاں تے سائز تصویر دے فیصد نیں، اوہدے اتلے کھبے کونے توں ناپے۔ ایڈٹنگ ویلے، ہر جواب دا خاکہ تصویر تے وکھدا اے۔"
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "کوششاں",
         "description": "سکھن والا کنی واری کوشش کر سکدا اے۔ 0 دا مطلب بے حد۔"
       },
       {
+        "property": "maxMisses",
         "title": "اجازت والیاں کھنجاں",
         "description": "کنیاں کھنجاں کوشش مکاندیاں نیں۔ 0 دا مطلب بے حد، تے سکھن والیاں نوں مکاؤ بٹن ملدا اے۔"
       },
       {
+        "property": "collapsible",
         "title": "سمیٹن جوگ",
         "description": "ایس سوال نوں کھلن تے بند ہون والی قطار دے طور تے وکھاؤ۔ اک کھولن تے نال دے ہور سمیٹن جوگ سوال بند ہو جاندے نیں۔"
       },
       {
+        "property": "collapsed",
         "title": "سمیٹیا شروع کرو",
         "description": "سمیٹن جوگ ہون تے، بند قطار دے طور تے شروع کرو جیہڑی صرف سوال تے اوہدی حالت وکھاندی اے۔"
       },
       {
+        "property": "gradingFormat",
         "title": "گریڈنگ فارمیٹ",
         "description": "OER Schema: ایس جانچ لئی گریڈنگ فارمیٹ (جیویں نمبر، اکھر، فیصد، مکمل ہونا)۔"
       },
       {
+        "property": "hasLearningObjective",
         "title": "سکھن دا مقصد",
         "description": "OER Schema: ایس جانچ نال جڑیا سکھن دا مقصد۔"
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "کوئز دا ناں",
         "description": "xAPI والے ماحولاں وچ ایس آئٹم دی پچھان لئی دتا کوئز ناں"
       },
       {
+        "property": "forCourse",
         "title": "کورس",
         "description": "OER Schema: اوہ کورس جیہدے لئی ایہہ جانچ اے۔"
       }

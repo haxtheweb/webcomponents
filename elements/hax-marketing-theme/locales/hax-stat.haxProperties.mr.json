@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "मोजायची संख्या"
       },
       {
+        "property": "prefix",
         "title": "संख्येपूर्वी"
       },
       {
+        "property": "suffix",
         "title": "संख्येनंतर"
       },
       {
+        "property": "value",
         "title": "संख्येऐवजी शब्द"
       },
       {
+        "property": "label",
         "title": "ते काय मोजते"
-      },
-      {
-        "title": "hax.cloud वरील कथेचा पत्ता (stories/ee450a19)"
       },
       {
         "property": "story",

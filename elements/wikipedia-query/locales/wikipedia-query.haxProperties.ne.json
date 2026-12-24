@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "लेखको नाम",
         "description": "विकिपिडियामा खोज्न शब्द।"
       },
       {
+        "property": "hideTitle",
         "title": "शीर्षक लुकाउनुहोस्",
         "description": "लेखको शीर्षक देखाउने वा नदेखाउने।"
       },
       {
+        "property": "language",
         "title": "भाषा",
         "description": "लेखको भाषा।",
         "options": {

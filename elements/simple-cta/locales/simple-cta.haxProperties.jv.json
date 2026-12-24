@@ -21,6 +21,7 @@
         "description": "Dhelikake lambang sing dienggo kanggo aksen teks"
       },
       {
+        "property": "appearance",
         "title": "Tampilan",
         "description": "Sepira kuwate penekanan tombol.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Ukuran",
         "description": "Ukuran tombol.",
         "options": {

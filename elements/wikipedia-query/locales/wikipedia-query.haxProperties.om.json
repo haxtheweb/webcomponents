@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Maqaa barreeffamaa",
         "description": "Jechoota Wikipedia irratti barbaadu."
       },
       {
+        "property": "hideTitle",
         "title": "Mata duree dhoksuu",
         "description": "Mata duree barreeffama agarsiisuu ykn dhoksuu."
       },
       {
+        "property": "language",
         "title": "Afaan",
         "description": "Afaan barreeffamaa.",
         "options": {

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "نام"
       },
       {
+        "property": "phrase",
         "title": "جملہ"
       },
       {
+        "property": "icon",
         "title": "آئیکن"
       },
       {
+        "property": "color",
         "title": "رنگ (DDD نام)"
       },
       {
+        "property": "order",
         "title": "کون سا ستون، 1 سے 7"
       },
       {
+        "property": "compact",
         "title": "چھوٹا کارڈ"
       },
       {
+        "property": "link",
         "title": "نام کہاں جاتا ہے"
       }
     ]

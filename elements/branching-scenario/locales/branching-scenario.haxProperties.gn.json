@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Téra",
         "description": "Jehasa réra, ojehechaukáva iñakãme."
       },
       {
+        "property": "start",
         "title": "Escena ñepyrũrã",
         "description": "Escena id temimbo'ekuéra oñepyrũhápe. Eheja nandi eñepyrũ hag̃ua escena peteĩhápe."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
         "description": "Sa'y ojeiporavokuaáva iñakã chip, botõkuéra ha peteĩ jeporavo rembe'ýpe g̃uarã."
       }

@@ -16,6 +16,7 @@
         "description": "Automatycznie wyznaczaj kolor akcentu na podstawie tekstu etykiety."
       },
       {
+        "property": "variant",
         "title": "Znaczenie",
         "description": "Nadaj tagowi kolor znaczeniowy. Pozostaw puste dla neutralnego tagu.",
         "options": {

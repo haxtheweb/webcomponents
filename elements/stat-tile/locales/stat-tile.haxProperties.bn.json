@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "লেবেল",
         "description": "সংখ্যাটি কী মাপে।"
       },
       {
+        "property": "value",
         "title": "মান",
         "description": "সংখ্যাটি। একটি সাধারণ সংখ্যা পাতার ভাষা অনুযায়ী গোষ্ঠীবদ্ধ হয়; অন্য যেকোনো কিছু যেভাবে লেখা সেভাবেই দেখায়।"
       },
       {
+        "property": "change",
         "title": "পরিবর্তন",
         "description": "কীভাবে বদলেছে, কথায়, যেমন এই টার্মে 6%।"
       },
       {
+        "property": "trend",
         "title": "দিক",
         "description": "পরিবর্তনটি ঊর্ধ্বমুখী না নিম্নমুখী।",
         "options": {

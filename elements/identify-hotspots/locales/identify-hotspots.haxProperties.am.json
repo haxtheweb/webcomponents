@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ምስል",
         "description": "ተማሪዎች የሚፈልጉበት ሥዕል።"
       },
       {
+        "property": "alt",
         "title": "አማራጭ ጽሑፍ",
         "description": "ማየት ለማይችሉ ሰዎች ሥዕሉን ይገልጻል። እንደ ርዕስ በጭራሽ አይታይም።"
       },
       {
+        "property": "mediaTitle",
         "title": "ርዕስ",
         "description": "ከሥዕሉ በላይ የሚታይ አጭር የሚታይ ርዕስ።"
       },
       {
+        "property": "question",
         "title": "ጥያቄ",
         "description": "ተማሪዎች በሥዕሉ ውስጥ እንዲያገኙ የሚጠየቁት።"
       },
       {
+        "property": "answers",
         "title": "መልሶች",
         "description": "እያንዳንዱ መልስ በሥዕሉ ላይ የተሰየመ ሞላላ ነው። አቀማመጥ እና መጠን ከላይኛው ግራ ጥግ የሚለኩ የሥዕሉ በመቶዎች ናቸው። በአርትዖት ጊዜ እያንዳንዱ መልስ በሥዕሉ ላይ ይከበባል።"
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "ሙከራዎች",
         "description": "አንድ ተማሪ ስንት ጊዜ መሞከር እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።"
       },
       {
+        "property": "maxMisses",
         "title": "የተፈቀዱ ስህተቶች",
         "description": "ስንት ስህተቶች ሙከራን እንደሚያበቁ። 0 ማለት ያልተገደበ ማለት ነው፣ እና ተማሪዎች የጨርስ አዝራር ያገኛሉ።"
       },
       {
+        "property": "collapsible",
         "title": "ሊታጠፍ የሚችል",
         "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።"
       },
       {
+        "property": "collapsed",
         "title": "ታጥፎ ይጀምር",
         "description": "ሊታጠፍ የሚችል ሲሆን ጥያቄውን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።"
       },
       {
+        "property": "gradingFormat",
         "title": "የውጤት አሰጣጥ ቅርጸት",
         "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።"
       },
       {
+        "property": "hasLearningObjective",
         "title": "የመማር ዓላማ",
         "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።"
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "የፈተናው ስም",
         "description": "ይህን ንጥል ለመለየት በ xAPI በሚመሩ አካባቢዎች ጥቅም ላይ እንዲውል የሚተላለፍ የፈተና ስም"
       },
       {
+        "property": "forCourse",
         "title": "ኮርስ",
         "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።"
       }

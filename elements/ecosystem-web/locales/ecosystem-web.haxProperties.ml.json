@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "വല ഡാറ്റ",
         "description": "വലകളുടെ JSON ബണ്ടിലിന്റെ URL (PRAW-ൽ നിർമ്മിച്ചത്, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "വല",
         "description": "ആദ്യം കാണിക്കേണ്ട വലയുടെ id; main എന്നത് ഇക്കോസിസ്റ്റം വലയാണ്."
       },
       {
+        "property": "node",
         "title": "തിരഞ്ഞെടുത്ത ടൈൽ",
         "description": "വല തുറക്കുമ്പോൾ തിരഞ്ഞെടുക്കേണ്ട ടൈലിന്റെ id."
       },
       {
+        "property": "tour",
         "title": "ടൂർ",
         "description": "ആരംഭിക്കേണ്ട ടൂറിന്റെ id."
       },
       {
+        "property": "listView",
         "title": "പട്ടിക കാഴ്ചയിൽ ആരംഭിക്കുക",
         "description": "ചിത്രത്തിന് പകരം വല അടുക്കിയ പട്ടികകളായി കാണിക്കുക."
       },
       {
+        "property": "compact",
         "title": "ചിത്രം മാത്രം",
         "description": "ചിത്രം മാത്രം ഒരു ഫിഗറായി കാണിക്കുക: തലക്കെട്ട്, ടൂറുകൾ, വിശദാംശങ്ങൾ, ഘട്ട ബാർ ഇല്ല."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "വായിക്കുന്നത്",
         "description": "ഓരോ ടൈലും ഒരു അളവുകോൽ പ്രകാരം വായിച്ച് ആരംഭിക്കുക.",
         "options": {

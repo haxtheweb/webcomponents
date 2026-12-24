@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "అది వెళ్లే చోటు",
         "options": {
           "cloud": "hax.cloud, కథ",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "ఆ సైట్‌లోని చిరునామా (hax.cloudలో కథ stories/ee450a19 లాగా ఉంటుంది)"
       },
       {
+        "property": "about",
         "title": "అది దేని గురించి"
       },
       {
+        "property": "compact",
         "title": "చిన్న చిప్"
       },
       {
+        "property": "named",
         "title": "అది దేని గురించో బటన్‌లో చూపు"
       }
     ]

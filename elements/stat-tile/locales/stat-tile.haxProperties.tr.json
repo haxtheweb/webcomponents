@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Sayının neyi ölçtüğü."
       },
       {
+        "property": "value",
         "title": "Değer",
         "description": "Sayı. Düz bir sayı sayfa diline göre gruplanır; diğer her şey yazıldığı gibi gösterilir."
       },
       {
+        "property": "change",
         "title": "Değişim",
         "description": "Nasıl değiştiği, kelimelerle, örneğin bu dönem %6."
       },
       {
+        "property": "trend",
         "title": "Yön",
         "description": "Değişimin artış mı azalış mı olduğu.",
         "options": {

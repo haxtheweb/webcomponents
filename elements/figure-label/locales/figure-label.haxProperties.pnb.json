@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "تصویر نمبر",
         "description": "تصویر لئی نمبر یا نکا لیبل، جیویں 1.3"
       },
       {
+        "property": "description",
         "title": "تفصیل",
         "description": "تصویر دی نکی تفصیل"
       }

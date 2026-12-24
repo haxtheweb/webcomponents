@@ -21,6 +21,7 @@
         "description": "Skrýt ikonu zvýrazňující text"
       },
       {
+        "property": "appearance",
         "title": "Vzhled",
         "description": "Jak výrazné tlačítko je.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Velikost",
         "description": "Velikost tlačítka.",
         "options": {

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "यह कौन है"
       },
       {
+        "property": "preset",
         "title": "पात्र का प्रकार"
       },
       {
+        "property": "seed",
         "title": "पात्र सीड"
       },
       {
+        "property": "color",
         "title": "मंच का रंग (DDD नाम)"
       },
       {
+        "property": "link",
         "title": "बटन कहाँ ले जाता है"
       },
       {
+        "property": "label",
         "title": "बटन का टेक्स्ट"
       }
     ]

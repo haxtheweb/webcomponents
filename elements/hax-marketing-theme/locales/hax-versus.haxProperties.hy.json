@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Վերնագիր"
       },
       {
+        "property": "link",
         "title": "Ուր է տանում կոճակը"
       },
       {
+        "property": "label",
         "title": "Կոճակի տեքստ"
       },
       {
+        "property": "left",
         "title": "Ձախ կերպարի սերմ"
       },
       {
+        "property": "right",
         "title": "Աջ կերպարի սերմ"
       }
     ]

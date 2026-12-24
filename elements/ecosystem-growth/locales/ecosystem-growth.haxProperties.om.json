@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Daataa guddinaa",
         "description": "URL maqaa kuusaa faayiloota JSON guddinaa qabuu (PRAW hax.cloud/data/growth/ irratti maxxansa)."
       },
       {
+        "property": "view",
         "title": "Mul'ata jalqabaa",
         "description": "Mul'ata kam dura banama.",
         "options": {

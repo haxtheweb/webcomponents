@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Заголовок",
         "description": "Заголовок диаграммы; также используется как её доступное имя."
       },
       {
+        "property": "maxScore",
         "title": "Максимальный балл",
         "description": "Наибольшее значение шкалы."
       },
       {
+        "property": "categories",
         "title": "Категории",
         "description": "По одной категории в строке. Нужно минимум 3."
       },
       {
+        "property": "scores",
         "title": "Баллы",
         "description": "Числа через запятую, по одному на категорию в том же порядке."
       },
       {
+        "property": "targetScores",
         "title": "Целевые баллы",
         "description": "Числа через запятую, по одному на категорию в том же порядке."
       },
       {
+        "property": "showLegend",
         "title": "Показывать легенду",
         "description": "Показывать легенду с названиями баллов и целей."
       },
       {
+        "property": "compact",
         "title": "Компактно",
         "description": "Уменьшенная диаграмма без подписей, легенды и таблицы данных. Наведите на точку, чтобы увидеть её значения."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Подпись баллов",
         "description": "Подпись баллов в легенде и таблице."
       },
       {
+        "property": "targetLabel",
         "title": "Подпись целей",
         "description": "Подпись целей в легенде и таблице."
       }

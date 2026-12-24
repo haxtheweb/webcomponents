@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulu",
         "description": "Nome di u scenariu, mustratu in u so capu."
       },
       {
+        "property": "start",
         "title": "Scena di partenza",
         "description": "ID di a scena induve principianu i studienti. Lasciate biotu per principià à a prima scena."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Culore d'accentu",
         "description": "Culore facultativu per l'etichetta di u capu, i buttoni è u bordu d'una scelta."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ไฟล์ H5P",
         "description": "อัปโหลดหรือลิงก์ไฟล์ .h5p ไฟล์จะถูกแตกในเบราว์เซอร์ ไม่ต้องใช้เซิร์ฟเวอร์ H5P"
       }

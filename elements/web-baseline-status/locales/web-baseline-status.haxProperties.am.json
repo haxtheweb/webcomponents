@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "የባህሪ ID",
         "description": "የድር ባህሪው ID፣ ለምሳሌ anchor-positioning። IDዎችን በ webstatus.dev ያግኙ፤ IDው የባህሪ ገጽ URL የመጨረሻ ክፍል ነው።"
       }

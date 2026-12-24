@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Mala oznaka"
       },
       {
+        "property": "heading",
         "title": "Naslov"
       },
       {
+        "property": "image",
         "title": "Slika"
       },
       {
+        "property": "alt",
         "title": "Što slika prikazuje"
       },
       {
+        "property": "flip",
         "title": "Slika s desne strane"
       },
       {
+        "property": "color",
         "title": "Boja sjene (DDD naziv, prazno prati paletu)"
       }
     ]

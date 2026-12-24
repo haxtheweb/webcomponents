@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Sayılacak sayı"
       },
       {
+        "property": "prefix",
         "title": "Sayıdan önce"
       },
       {
+        "property": "suffix",
         "title": "Sayıdan sonra"
       },
       {
+        "property": "value",
         "title": "Sayı yerine kelimeler"
       },
       {
+        "property": "label",
         "title": "Neyi saydığı"
-      },
-      {
-        "title": "hax.cloud'daki hikâye adresi (stories/ee450a19)"
       },
       {
         "property": "story",

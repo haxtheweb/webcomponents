@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Lambar da za a ƙirga zuwa"
       },
       {
+        "property": "prefix",
         "title": "Kafin lambar"
       },
       {
+        "property": "suffix",
         "title": "Bayan lambar"
       },
       {
+        "property": "value",
         "title": "Kalmomi maimakon lamba"
       },
       {
+        "property": "label",
         "title": "Abin da yake ƙirgawa"
-      },
-      {
-        "title": "Adireshin labari a hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "அது செல்லும் இடம்",
         "options": {
           "cloud": "hax.cloud, கதை",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "அந்தத் தளத்தில் உள்ள முகவரி (hax.cloud-இல் ஒரு கதை stories/ee450a19 போல இருக்கும்)"
       },
       {
+        "property": "about",
         "title": "அது எதைப் பற்றியது"
       },
       {
+        "property": "compact",
         "title": "சிறிய சில்லு"
       },
       {
+        "property": "named",
         "title": "அது எதைப் பற்றியது என்பதைப் பொத்தானில் காட்டு"
       }
     ]

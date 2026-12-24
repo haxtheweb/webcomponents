@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Nettdata",
         "description": "URL til JSON-pakken med nett (bygget i PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Nett",
         "description": "ID for nettet som skal vises først; main er økosystemnettet."
       },
       {
+        "property": "node",
         "title": "Valgt flis",
         "description": "ID for en flis som skal velges når nettet åpnes."
       },
       {
+        "property": "tour",
         "title": "Omvisning",
         "description": "ID for en omvisning å starte på."
       },
       {
+        "property": "listView",
         "title": "Start i listevisning",
         "description": "Vis nettet som nestede lister i stedet for tegningen."
       },
       {
+        "property": "compact",
         "title": "Bare tegning",
         "description": "Vis bare tegningen, som en figur: ingen overskrift, omvisninger, detaljer eller trinnlinje."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Les etter",
         "description": "Start med hver flis lest etter ett mål.",
         "options": {

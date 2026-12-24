@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Dapat diciutkan",
         "description": "Tampilkan pertanyaan ini sebagai baris yang dapat dibuka dan ditutup. Membuka satu pertanyaan akan menutup pertanyaan lain yang dapat diciutkan di sampingnya."
       },
       {
+        "property": "collapsed",
         "title": "Mulai dalam keadaan diciutkan",
         "description": "Jika dapat diciutkan, mulai sebagai baris tertutup yang hanya menampilkan pertanyaan dan statusnya."
       },

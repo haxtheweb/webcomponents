@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Kua kiʻi",
         "description": "Kua ma hope o nā kiʻi i kaha ʻia. Hoʻohui ʻo ʻAkomi i hoʻokahi wale nō ke paʻakikī ke ʻike ʻia ke kaha kiʻi ma ka ʻaoʻao, e like me nā laina pōʻeleʻele ma ke ʻano pōuliuli.",
         "options": {

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ifayile ye-H5P",
         "description": "Layisha okanye unxibelelanise ifayile ye-.h5p. Ivulwa kwibhrawuza; akufuneki seva ye-H5P."
       }

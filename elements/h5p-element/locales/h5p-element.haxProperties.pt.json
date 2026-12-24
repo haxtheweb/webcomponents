@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Arquivo H5P",
         "description": "Envie ou vincule um arquivo .h5p. Ele é descompactado no navegador; nenhum servidor H5P é necessário."
       }

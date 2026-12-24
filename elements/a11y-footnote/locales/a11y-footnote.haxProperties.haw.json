@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Moʻolelo",
         "description": "Ke kikokikona o ke kuhia ma lalo."
       },
       {
+        "property": "noPreview",
         "title": "ʻAʻohe nānā mua",
         "description": "Mai hōʻike i ka moʻolelo ke lele ka mea heluhelu a i ʻole kau i ka nānā ma ka helu."
       }

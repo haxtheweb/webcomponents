@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Groeidata",
         "description": "URL van die gids wat die groei-JSON-lêers bevat (PRAW publiseer dit by hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Eerste aansig",
         "description": "Watter aansig eerste oopmaak.",
         "options": {

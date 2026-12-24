@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Obraz",
         "description": "Obraz, na którym uczący się umieszczają etykiety."
       },
       {
+        "property": "alt",
         "title": "Tekst alternatywny",
         "description": "Opisuje obraz dla osób, które go nie widzą. Nie zdradzaj, gdzie trafiają etykiety."
       },
       {
+        "property": "mediaTitle",
         "title": "Tytuł obrazu",
         "description": "Krótki widoczny tytuł obrazu, wyświetlany nad nim."
       },
       {
+        "property": "question",
         "title": "Pytanie",
         "description": "Co uczący się mają zrobić z etykietami."
       },
       {
+        "property": "answers",
         "title": "Etykiety i strefy",
         "description": "Każda pozycja to etykieta, którą uczący się mogą umieścić. Nadaj etykiecie nazwę strefy, aby umieścić jej strefę na obrazie; etykieta bez nazwy strefy jest dodatkowa i nigdzie nie należy. Liczby stref to procenty obrazu."
       },
       {
+        "slot": "caption",
         "title": "Podpis",
         "description": "Opcjonalny podpis wyświetlany pod obrazem."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Próby",
         "description": "Ile razy uczący się może sprawdzić. 0 oznacza bez limitu."
       },
       {
+        "property": "randomize",
         "title": "Tasuj etykiety",
         "description": "Pokazuj etykiety w innej kolejności przy każdej wizycie."
       },
       {
+        "property": "collapsible",
         "title": "Zwijana",
         "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok."
       },
       {
+        "property": "collapsed",
         "title": "Zacznij zwinięte",
         "description": "Gdy jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego stan."
       },
       {
+        "property": "gradingFormat",
         "title": "Format oceniania",
         "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Cel kształcenia",
         "description": "OER Schema: cel kształcenia powiązany z tą oceną."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nazwa quizu",
         "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena."
       }

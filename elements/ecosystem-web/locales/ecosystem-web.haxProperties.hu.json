@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Hálóadatok",
         "description": "A hálók JSON-csomagjának URL-je (a PRAW-ban készül, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Háló",
         "description": "Az elsőként megjelenítendő háló azonosítója; a main az ökoszisztéma-háló."
       },
       {
+        "property": "node",
         "title": "Kiválasztott csempe",
         "description": "A háló megnyitásakor kiválasztandó csempe azonosítója."
       },
       {
+        "property": "tour",
         "title": "Bejárás",
         "description": "A kezdő bejárás azonosítója."
       },
       {
+        "property": "listView",
         "title": "Indítás listanézetben",
         "description": "A háló beágyazott listákként jelenik meg a rajz helyett."
       },
       {
+        "property": "compact",
         "title": "Csak a rajz",
         "description": "Csak a rajz jelenik meg ábraként: fejléc, bejárások, részletek és lépéssáv nélkül."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Olvasás szerint",
         "description": "Kezdéskor minden csempe egyetlen mérőszám szerint olvasható.",
         "options": {

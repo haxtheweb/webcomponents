@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Título do gráfico; também usado como nome acessível."
       },
       {
+        "property": "maxScore",
         "title": "Pontuação máxima",
         "description": "Maior valor da escala."
       },
       {
+        "property": "categories",
         "title": "Categorias",
         "description": "Uma categoria por linha. Precisa de pelo menos 3."
       },
       {
+        "property": "scores",
         "title": "Pontuações",
         "description": "Números separados por vírgula, um por categoria na mesma ordem."
       },
       {
+        "property": "targetScores",
         "title": "Pontuações-alvo",
         "description": "Números separados por vírgula, um por categoria na mesma ordem."
       },
       {
+        "property": "showLegend",
         "title": "Mostrar legenda",
         "description": "Mostrar uma legenda com as pontuações e os alvos."
       },
       {
+        "property": "compact",
         "title": "Compacto",
         "description": "Gráfico menor sem rótulos, legenda nem tabela de dados. Passe o mouse sobre um ponto para ver os valores."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Rótulo das pontuações",
         "description": "Rótulo das pontuações na legenda e na tabela."
       },
       {
+        "property": "targetLabel",
         "title": "Rótulo dos alvos",
         "description": "Rótulo dos alvos na legenda e na tabela."
       }

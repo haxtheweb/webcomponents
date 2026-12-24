@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Címsor"
       },
       {
+        "property": "link",
         "title": "Hová vezet a gomb"
       },
       {
+        "property": "label",
         "title": "Gomb szövege"
       },
       {
+        "property": "left",
         "title": "Bal oldali karakter kezdőértéke"
       },
       {
+        "property": "right",
         "title": "Jobb oldali karakter kezdőértéke"
       }
     ]

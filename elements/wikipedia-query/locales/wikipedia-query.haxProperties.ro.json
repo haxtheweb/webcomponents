@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Numele articolului",
         "description": "Cuvânt de căutat pe Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Ascunde titlul",
         "description": "Dacă se afișează sau nu titlul articolului."
       },
       {
+        "property": "language",
         "title": "Limba",
         "description": "Limba articolului.",
         "options": {

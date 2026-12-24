@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fitxer de llista (JSON)"
       },
       {
+        "property": "show",
         "title": "Vista: landed, lab o code"
       },
       {
+        "property": "limit",
         "title": "Nombre màxim de persones a mostrar (0 és totes)"
       }
     ]

@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Gambar",
         "description": "Gambar di galeri. Tidak diedit di sini: kerangka halaman menggunakannya untuk mengetahui blok mana yang dapat dijatuhkan ke dalamnya."
       }

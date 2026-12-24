@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID tax-xena",
         "description": "Għal xiex jorbtu l-għażliet: link għal # segwit minn dan l-ID iwassal għal din ix-xena. Ittri, numri u sing."
       },
       {
+        "property": "heading",
         "title": "Intestatura",
         "description": "Intestatura tax-xena."
       },
       {
+        "property": "ending",
         "title": "Tmiem",
         "description": "Jekk din ix-xena ttemmx triq, u kif spiċċat.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Punteġġ",
         "description": "Punteġġ talli tilħaq dan it-tmiem. L-ogħla punteġġ ta' tmiem fix-xenarju huwa l-massimu."
       }

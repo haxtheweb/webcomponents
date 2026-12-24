@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Contraíble",
         "description": "Mostra esta pregunta como unha fila que se abre e se pecha. Ao abrir unha, péchanse as outras preguntas contraíbles que están ao seu carón."
       },
       {
+        "property": "collapsed",
         "title": "Comezar contraída",
         "description": "Se é contraíble, comeza como unha fila pechada que só mostra a pregunta e o seu estado."
       },

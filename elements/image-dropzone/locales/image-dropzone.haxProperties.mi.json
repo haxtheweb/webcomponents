@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Atahanga",
         "description": "Te atahanga e whakanohoia ai e ngā ākonga ngā tapanga."
       },
       {
+        "property": "alt",
         "title": "Kuputuhi kē",
         "description": "Ka whakaahua i te atahanga mō te hunga kāore e kite. Kaua e whāki i te wāhi e haere ai ngā tapanga."
       },
       {
+        "property": "mediaTitle",
         "title": "Taitara atahanga",
         "description": "He taitara poto e kitea ana mō te atahanga, ka whakaaturia i runga ake."
       },
       {
+        "property": "question",
         "title": "Pātai",
         "description": "Te mea e tonoa ana ngā ākonga kia mahia ki ngā tapanga."
       },
       {
+        "property": "answers",
         "title": "Ngā tapanga me ngā rohe",
         "description": "He tapanga ia tūemi ka taea e ngā ākonga te whakanoho. Hoatu he ingoa rohe ki tētahi tapanga kia puta tōna rohe i te atahanga; ko te tapanga kāore he ingoa rohe he tāpiri kāore e tika ki hea. Ko ngā tau rohe he ōrau o te atahanga."
       },
       {
+        "slot": "caption",
         "title": "Tapanga",
         "description": "He tapanga kōwhiri ka whakaaturia i raro i te atahanga."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Ngā ngana",
         "description": "E hia ngā wā ka taea e te ākonga te arowhai. Ko te 0 te tikanga kāore he tepe."
       },
       {
+        "property": "randomize",
         "title": "Kōrapu ngā tapanga",
         "description": "Whakaaturia ngā tapanga ki tētahi raupapa rerekē i ia toronga."
       },
       {
+        "property": "collapsible",
         "title": "Ka taea te kōpaki",
         "description": "Whakaaturia tēnei pātai hei rārangi ka tuwhera, ka kati hoki. Ka kati te whakatuwhera i tētahi i ētahi atu pātai kōpaki i tōna taha."
       },
       {
+        "property": "collapsed",
         "title": "Tīmata kua kōpakina",
         "description": "Ina taea te kōpaki, tīmata hei rārangi kua kati e whakaatu ana i te pātai me tōna tūnga anake."
       },
       {
+        "property": "gradingFormat",
         "title": "Hōputu kōeke",
         "description": "OER Schema: hōputu kōeke mō tēnei aromatawai (hei tauira, ngā piro, te reta, te ōrau, te whakaoti)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Whāinga ako",
         "description": "OER Schema: te whāinga ako e hāngai ana ki tēnei aromatawai."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Ingoa o te pātaitai",
         "description": "Te ingoa pātaitai e whakamahia ana mō te tautohu xAPI i ngā pūnaha tātari."
       },
       {
+        "property": "forCourse",
         "title": "Akoranga",
         "description": "OER Schema: te akoranga e whakaritea ana tēnei aromatawai."
       }

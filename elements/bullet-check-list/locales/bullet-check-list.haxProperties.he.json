@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "כותרת",
         "description": "שם הרשימה. מוקרא כתווית של קבוצת תיבות הסימון."
       },
       {
+        "property": "items",
         "title": "פריטים",
         "description": "כל פריט הוא תיבת סימון. פריטים מסומנים או מושבתים לא ניתנים לשינוי על ידי הקוראים."
       },
       {
+        "property": "ordered",
         "title": "ממוספרת",
         "description": "הצגת רשימה ממוספרת במקום רשימת תבליטים."
       },
       {
+        "property": "status",
         "title": "מצב",
         "description": "משנה את הצבעים כך שיתאימו ל־stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "מזהה אחסון",
         "description": "מזהה ייחודי שמשמש לזכירת ההתקדמות של הקורא במכשיר שלו. נוצר אוטומטית; שנו רק כדי לשתף התקדמות בין רשימות או כדי להתחיל מחדש."
       }

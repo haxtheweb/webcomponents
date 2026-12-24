@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Wāhitau HAX i te pūtirotiro",
         "description": "Te wāhi e tuwhera ai te hono; ka tāpiria te ?skeleton= me te &name="
       },
       {
+        "property": "exclude",
         "title": "Ngā pae tīmatanga hei waiho",
         "description": "Ngā ingoa mīhini, wehea ki te piko"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Rārangi pae tīmatanga",
         "description": "Te wāhitau o te rārangi anga (te hōputu e pānuitia ana e app-hax)"
       }

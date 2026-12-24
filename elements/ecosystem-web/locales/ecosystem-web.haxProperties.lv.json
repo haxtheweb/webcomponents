@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Tīkla dati",
         "description": "Tīklu JSON pakotnes URL (veidots PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Tīkls",
         "description": "Vispirms rādāmā tīkla ID; main ir ekosistēmas tīkls."
       },
       {
+        "property": "node",
         "title": "Atlasītā flīze",
         "description": "Flīzes ID, kas jāatlasa, kad tīkls atveras."
       },
       {
+        "property": "tour",
         "title": "Tūre",
         "description": "Tūres ID, ar kuru sākt."
       },
       {
+        "property": "listView",
         "title": "Sākt saraksta skatā",
         "description": "Rādīt tīklu kā ligzdotus sarakstus, nevis zīmējumu."
       },
       {
+        "property": "compact",
         "title": "Tikai zīmējums",
         "description": "Rādīt tikai zīmējumu kā attēlu: bez galvenes, tūrēm, detaļām vai soļu joslas."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Lasīt pēc",
         "description": "Sākt ar to, ka katra flīze tiek nolasīta pēc viena rādītāja.",
         "options": {

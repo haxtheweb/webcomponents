@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "सानो लेबल"
       },
       {
+        "property": "heading",
         "title": "शीर्षक"
       },
       {
+        "property": "image",
         "title": "चित्र"
       },
       {
+        "property": "alt",
         "title": "चित्रले के देखाउँछ"
       },
       {
+        "property": "flip",
         "title": "दायाँपट्टि चित्र"
       },
       {
+        "property": "color",
         "title": "छायाको रङ (DDD नाम, खाली भए प्यालेट पछ्याउँछ)"
       }
     ]

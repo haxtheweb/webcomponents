@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Igama lesixhobo. Liboniswa kwisihloko nakwiqhosha."
       },
       {
+        "property": "description",
         "title": "Inkcazelo",
         "description": "Oko abafundi bakwenzayo kwisixhobo, kuboniswa ngaphezulu kweqhosha."
       },
       {
+        "property": "launchUrl",
         "title": "I-URL yokuqalisa",
         "description": "Idilesi yesixhobo. Kufuneka ibe yidilesi epheleleyo eqala nge-https:// okanye http://."
       },
       {
+        "property": "display",
         "title": "Vula kwi",
         "description": "Ifestile entsha isebenza nazo zonke izixhobo. Kweli phepha kusebenza kuphela nezixhobo ezivumela ukuboniswa ngaphakathi kwenye isayithi.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "I-URL yokungena ye-LTI",
         "description": "LTI 1.3 kuphela: idilesi yokuqalisa ukungena kwesixhobo. Ngale, i-ID yomthengi ne-ID yokusasaza, iqhosha lithumela isicelo sokungena se-LTI endaweni yokuvula ikhonkco eliqhelekileyo. Ukugqiba ukuqaliswa kufuna inkonzo ye-LTI yale sayithi."
       },
       {
+        "property": "clientId",
         "title": "I-ID yomthengi ye-LTI",
         "description": "I-ID yomthengi isixhobo esiyinike le sayithi. Isichongi sikawonke-wonke, ayiyonto eyimfihlo: ungaze ubeke izitshixo okanye iimfihlo apha."
       },
       {
+        "property": "deploymentId",
         "title": "I-ID yokusasaza ye-LTI",
         "description": "I-ID yokusasaza isixhobo esiyinike le sayithi. Isichongi sikawonke-wonke, ayiyonto eyimfihlo."
       },
       {
+        "property": "issuer",
         "title": "Umkhuphi we-LTI",
         "description": "Idilesi echonga le sayithi kwisixhobo. Shiya kungenanto ukusebenzisa idilesi yesayithi ekuyo iphepha."
       },
       {
+        "property": "embedHeight",
         "title": "Ukuphakama ephepheni",
         "description": "Ukuphakama kwesixhobo xa sivuleka kweli phepha, ngeepikseli (200 ukuya ku-2000)."
       },
       {
+        "property": "accentColor",
         "title": "Umbala wogxininiso",
         "description": "Umbala wetshiphu yesihloko neqhosha. Shiya kungenanto ukulandela umxholo."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "Ingcebiso yokungena ye-LTI",
         "description": "Ixabiso elingacacanga elisetyenziswa yinkonzo ye-LTI yale sayithi ukuqonda umfundi. Ngesiqhelo linikezelwa yisayithi ngesiganeko se-lti-launch-request kunokuba ligcinwe apha. Asingoze ligama lokugqitha okanye isitshixo."
       },
       {
+        "property": "ltiMessageHint",
         "title": "Ingcebiso yomyalezo ye-LTI",
         "description": "Ixabiso elingacacanga elisetyenziswa yinkonzo ye-LTI yale sayithi ukuqonda oku kuqaliswa. Ngesiqhelo linikezelwa yisayithi kunokuba ligcinwe apha."
       }

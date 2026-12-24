@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Сүлжээний өгөгдөл",
         "description": "Сүлжээнүүдийн JSON багцын URL (PRAW-д бүтээсэн, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Сүлжээ",
         "description": "Эхэлж харуулах сүлжээний id; main нь экосистемийн сүлжээ."
       },
       {
+        "property": "node",
         "title": "Сонгосон хавтан",
         "description": "Сүлжээ нээгдэхэд сонгох хавтангийн id."
       },
       {
+        "property": "tour",
         "title": "Аялал",
         "description": "Эхлэх аяллын id."
       },
       {
+        "property": "listView",
         "title": "Жагсаалт харагдацаар эхлэх",
         "description": "Сүлжээг зургийн оронд үүрлэсэн жагсаалт болгон харуулна."
       },
       {
+        "property": "compact",
         "title": "Зөвхөн зураг",
         "description": "Зөвхөн зургийг дүрслэл болгон харуулна: толгой, аялал, дэлгэрэнгүй, алхмын мөр байхгүй."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Уншилтын хэмжүүр",
         "description": "Бүх хавтанг нэг хэмжүүрээр уншиж эхэлнэ.",
         "options": {

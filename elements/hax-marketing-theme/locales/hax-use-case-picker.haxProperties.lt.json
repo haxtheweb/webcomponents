@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX naršyklėje adresas",
         "description": "Kur atidaroma nuoroda; prie jos pridedama ?skeleton= ir &name="
       },
       {
+        "property": "exclude",
         "title": "Praleidžiamos pradinės svetainės",
         "description": "Sisteminiai pavadinimai, atskirti kableliais"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Pradinių svetainių sąrašas",
         "description": "Skeletų sąrašo adresas (formatas, kurį skaito app-hax)"
       }

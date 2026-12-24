@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "ایہہ کتھے جاندا اے",
         "options": {
           "cloud": "hax.cloud، کہانی",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "اوس سائٹ تے پتہ (hax.cloud تے کہانی stories/ee450a19 ورگی وکھدی اے)"
       },
       {
+        "property": "about",
         "title": "ایہہ کس بارے اے"
       },
       {
+        "property": "compact",
         "title": "نکی چپ"
       },
       {
+        "property": "named",
         "title": "بٹن وچ وکھاؤ کہ ایہہ کس بارے اے"
       }
     ]

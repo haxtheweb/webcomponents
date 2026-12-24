@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Surat fony",
         "description": "Çyzylan suratlaryň aňyrsyndaky fon. Awtomatik diňe çyzgy sahypada kyn görünjek bolsa, meselem garaňky režimde garaňky çyzyklar, fon goşýar.",
         "options": {

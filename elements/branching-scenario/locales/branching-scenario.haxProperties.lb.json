@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Numm vum Szenario, a sengem Kapp ugewisen."
       },
       {
+        "property": "start",
         "title": "Startzeen",
         "description": "Zeen-ID vun der Zeen, bei där d'Léierender ufänken. Eidel loossen, fir bei der éischter Zeen unzefänken."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akzentfaarf",
         "description": "Optional Faarf fir de Kapp-Chip, d'Knäppercher an de Rand vun enger Wiel."
       }

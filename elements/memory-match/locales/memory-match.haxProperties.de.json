@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Die Aufgabenstellung in der Kopfzeile, zum Beispiel: Ordne den Begriff seiner Aufgabe zu."
       },
       {
+        "property": "pairs",
         "title": "Paare",
         "description": "Jedes Paar besteht aus zwei zusammengehörigen Karten, meist einem Begriff und seiner Bedeutung. Eine Seite braucht Text, ein Bild oder beides."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akzentfarbe",
         "description": "Optionale Farbe für den Kopfzeilen-Chip, die Kartenrückseiten und die Schaltfläche."
       }

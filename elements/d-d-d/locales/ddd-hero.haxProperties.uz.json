@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Tasvir yoki video",
         "description": "JPG, PNG, WebP, GIF, MP4 yoki WebM fayl."
       },
       {
+        "property": "alt",
         "title": "Muqobil matn",
         "description": "Tasvirni tavsiflang. Agar u faqat bezak bo‘lsa, bo‘sh qoldiring."
       },
       {
+        "property": "heading",
         "title": "Sarlavha",
         "description": "Media ustida ko‘rsatiladigan sarlavha. Kerak bo‘lmasa, bo‘sh qoldiring."
       },
       {
+        "slot": "",
         "title": "Matn",
         "description": "Sarlavha ostida, media ustida ko‘rsatiladigan matn."
       },
       {
+        "property": "fullWidth",
         "title": "To‘liq kenglik",
         "description": "Kontent ustunida turish o‘rniga chetdan chetgacha cho‘zilish."
       },
       {
+        "property": "height",
         "title": "Balandlik",
         "options": {
           "tall": "Baland",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kadrlash",
         "description": "Har bir ekran o‘lchamida rasm qanday joylashadi"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Qoplama",
         "description": "Media ustiga qo‘yiladigan rang. Sarlavha yoki matn bo‘lsa, u doim bo‘ladi, shunda matn o‘qiladigan bo‘lib qoladi.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Matn joylashuvi",
         "options": {
           "bottom": "Pastda",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Gorizontal fokus nuqtasi",
         "description": "Tasvir kesilganda ko‘rinishda qoladigan qismi, 0 (chap) dan 100 (o‘ng) gacha."
       },
       {
+        "property": "focalY",
         "title": "Vertikal fokus nuqtasi",
         "description": "Tasvir kesilganda ko‘rinishda qoladigan qismi, 0 (yuqori) dan 100 (past) gacha."
       }

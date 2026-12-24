@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "ਸਿਰਲੇਖ"
       },
       {
+        "property": "link",
         "title": "ਬਟਨ ਕਿੱਥੇ ਜਾਂਦਾ ਹੈ"
       },
       {
+        "property": "label",
         "title": "ਬਟਨ ਟੈਕਸਟ"
       },
       {
+        "property": "left",
         "title": "ਖੱਬਾ ਪਾਤਰ ਬੀਜ"
       },
       {
+        "property": "right",
         "title": "ਸੱਜਾ ਪਾਤਰ ਬੀਜ"
       }
     ]

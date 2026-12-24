@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Suti",
         "description": "Listap sutin. Casillakuna huñup etiquetan hina kunkawan ñawinchasqa."
       },
       {
+        "property": "items",
         "title": "Kaqkuna",
         "description": "Sapa kaq huk casilla. Señalasqa utaq wañuchisqa kaqkunataqa ñawinchaqkuna mana tikrayta atinkuchu."
       },
       {
+        "property": "ordered",
         "title": "Yupasqa",
         "description": "Puntoyuq lista rantinpi yupasqa listata rikuchiy."
       },
       {
+        "property": "status",
         "title": "Kaqnin",
         "description": "Llimp'ikunata stop-note nisqawan tupanankupaq tikran.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Waqaychana id",
         "description": "Ñawinchaqpa puriyninta equiponpi yuyarinapaq sapaq id. Kikillanmanta paqarichisqa; listakuna chawpipi puriyta rakinaykipaq utaq musuqmanta qallarinaykipaqlla tikray."
       }

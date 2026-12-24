@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Umbuzo",
         "description": "Oko abafundi babuzwa kona. Bhala igama lento eguquguqukayo kwizibiyeli ezigoso, njenge-{d}, ukubonisa ixabiso layo."
       },
       {
+        "property": "unit",
         "title": "Iyunithi",
         "description": "Iboniswa njengesicatshulwa ecaleni kwendawo yempendulo, umzekelo km/h."
       },
       {
+        "property": "answer",
         "title": "Impendulo",
         "description": "Inani elichanekileyo. Shiya kungenanto xa ifomula isonjulula impendulo."
       },
       {
+        "property": "formula",
         "title": "Ifomula",
         "description": "Isonjulula impendulo kwizinto eziguquguqukayo, umzekelo d / (t / 60). Ingasebenzisa + - * / ^, izibiyeli, sqrt() kunye ne-abs(). Isetyenziswa endaweni yempendulo xa isetiwe."
       },
       {
+        "property": "variables",
         "title": "Izinto eziguquguqukayo",
         "description": "Amanani asetyenziswa yifomula nombuzo. Ngalinye lithatha ixabiso phakathi kwelona lisezantsi nelona liphezulu, ngamanyathelo."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Ukunyamezela",
         "description": "Kude kangakanani kwimpendulo echanekileyo kusabalwa. 0 kuthetha ngqo, okanye kujikelezwe kwiindawo zedesimali ezingezantsi."
       },
       {
+        "property": "toleranceType",
         "title": "Uhlobo lokunyamezela",
         "description": "Ngokupheleleyo: dibanisa okanye uthabathe ukunyamezela. Ipesenti: dibanisa okanye uthabathe loo pesenti yempendulo echanekileyo.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Iindawo zedesimali",
         "description": "Abafundi bacelwa ukuba bajikeleze kwezi ndawo, kwaye impendulo iboniswa ijikelezwe kuzo. Shiya kungenanto ukuba akukho kujikeleza."
       },
       {
+        "property": "maxAttempts",
         "title": "Iinzame",
         "description": "Kangaphi umfundi anokujonga. 0 kuthetha akunamda."
       },
       {
+        "property": "reroll",
         "title": "Amanani amatsha kwinzame nganye",
         "description": "Khupha amaxabiso amatsha ezinto eziguquguqukayo ngalo lonke ixesha umfundi ezama kwakhona. Impendulo yakhe yangaphambili ayiboniswa xa ebuya, kuphela ukuba ebeyichanile na."
       },
       {
+        "property": "collapsible",
         "title": "Iyasongeka",
         "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo."
       },
       {
+        "property": "collapsed",
         "title": "Qala usongiwe",
         "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Igama lovavanyo",
         "description": "Igama lovavanyo elisetyenziselwa ukuchonga kwe-xAPI kwiinkqubo zohlalutyo."
       }

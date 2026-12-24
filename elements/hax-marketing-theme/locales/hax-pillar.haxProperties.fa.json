@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "نام"
       },
       {
+        "property": "phrase",
         "title": "عبارت"
       },
       {
+        "property": "icon",
         "title": "نماد"
       },
       {
+        "property": "color",
         "title": "رنگ (نام DDD)"
       },
       {
+        "property": "order",
         "title": "کدام ستون، ۱ تا ۷"
       },
       {
+        "property": "compact",
         "title": "کارت کوچک"
       },
       {
+        "property": "link",
         "title": "نام کجا قرار می‌گیرد"
       }
     ]

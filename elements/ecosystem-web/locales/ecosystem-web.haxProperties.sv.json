@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Nätdata",
         "description": "URL till JSON-paketet med nät (byggt i PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Nät",
         "description": "Id för nätet som visas först; main är ekosystemnätet."
       },
       {
+        "property": "node",
         "title": "Vald ruta",
         "description": "Id för en ruta som väljs när nätet öppnas."
       },
       {
+        "property": "tour",
         "title": "Rundtur",
         "description": "Id för en rundtur att börja på."
       },
       {
+        "property": "listView",
         "title": "Börja i listvy",
         "description": "Visa nätet som kapslade listor i stället för ritningen."
       },
       {
+        "property": "compact",
         "title": "Endast ritning",
         "description": "Visa bara ritningen, som en figur: ingen rubrik, rundturer, detaljer eller stegfält."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Läs efter",
         "description": "Börja med att alla rutor läses efter ett mått.",
         "options": {

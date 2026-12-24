@@ -16,6 +16,7 @@
         "description": "根据标签文字自动得出强调色。"
       },
       {
+        "property": "variant",
         "title": "含义",
         "description": "拨标签一个表示含义个颜色。中性标签就空辣海。",
         "options": {

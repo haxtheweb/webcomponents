@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "บันทึก",
         "description": "ข้อความของเชิงอรรถ"
       },
       {
+        "property": "noPreview",
         "title": "ไม่มีการแสดงตัวอย่าง",
         "description": "ไม่แสดงบันทึกเมื่อผู้อ่านวางเมาส์หรือโฟกัสที่ตัวเลข"
       }

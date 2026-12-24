@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P fájl",
         "description": "Töltsön fel vagy hivatkozzon egy .h5p fájlra. A böngészőben csomagolódik ki; nincs szükség H5P szerverre."
       }

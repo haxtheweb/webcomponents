@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Data ya ulinganisho (JSON)"
       },
       {
+        "property": "a",
         "title": "ID ya jukwaa la kushoto"
       },
       {
+        "property": "b",
         "title": "ID ya jukwaa la kulia"
       }
     ]

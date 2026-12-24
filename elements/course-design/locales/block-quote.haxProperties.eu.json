@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Markoduna",
         "description": "Marraztu aipua bloke-marko partekatuan, gainean ikono eta etiketa batekin, oharrekin eta jarraibide-txartelekin bat etor dadin."
       }

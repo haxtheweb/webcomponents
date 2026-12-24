@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "იარლიყი",
         "description": "რას ზომავს რიცხვი."
       },
       {
+        "property": "value",
         "title": "მნიშვნელობა",
         "description": "რიცხვი. ჩვეულებრივი რიცხვი გვერდის ენის მიხედვით ჯგუფდება; ნებისმიერი სხვა რამ ისე ჩანს, როგორც დაწერილია."
       },
       {
+        "property": "change",
         "title": "ცვლილება",
         "description": "როგორ შეიცვალა, სიტყვებით, მაგალითად 6% ამ სემესტრში."
       },
       {
+        "property": "trend",
         "title": "მიმართულება",
         "description": "ცვლილება ზემოთაა თუ ქვემოთ.",
         "options": {

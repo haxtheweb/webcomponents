@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titel",
         "description": "Wird über dem Diagramm angezeigt und als dessen Name verwendet."
       },
       {
+        "property": "code",
         "title": "Diagrammquelltext",
         "description": "Mermaid-Text, zum Beispiel: flowchart TD, dann eine Zeile pro Verbindung wie A[Draft] --> B{Ready?}. Füge |label| nach einem Pfeil hinzu, um ihn zu beschriften. Die Zeichnung aktualisiert sich beim Tippen."
       },
       {
+        "property": "description",
         "title": "Textalternative",
         "description": "Beschreibe, was das Diagramm zeigt, für Menschen, die es nicht sehen können. Bei einem Flussdiagramm leer lassen, um seine Schritte automatisch auflisten zu lassen."
       },
       {
+        "slot": "caption",
         "title": "Bildunterschrift",
         "description": "Optionale Bildunterschrift unter dem Diagramm."
       },
       {
+        "property": "showSource",
         "title": "Quelltext anzeigen",
         "description": "Den Diagrammtext neben der Zeichnung anzeigen."
       },
       {
+        "property": "showDescription",
         "title": "Textalternative anzeigen",
         "description": "Die Textalternative unter der Zeichnung anzeigen. Für Screenreader ist sie immer verfügbar."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Quelldatei",
         "description": "Adresse einer .mmd-Datei, die statt des Textes oben gezeichnet wird (https oder ein Pfad auf dieser Website)."
       },
       {
+        "property": "accentColor",
         "title": "Akzentfarbe",
         "description": "Farbe des Symbol-Chips in der Kopfzeile."
       }

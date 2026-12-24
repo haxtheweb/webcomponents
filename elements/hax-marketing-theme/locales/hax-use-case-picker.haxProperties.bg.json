@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Адрес на HAX в браузъра",
         "description": "Къде се отваря връзката; към нея се добавят ?skeleton= и &name="
       },
       {
+        "property": "exclude",
         "title": "Стартови сайтове за изключване",
         "description": "Машинни имена, разделени със запетая"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Списък със стартови сайтове",
         "description": "Адрес на списъка със скелети (форматът, който чете app-hax)"
       }

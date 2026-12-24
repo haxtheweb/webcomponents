@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Sonraí fáis",
         "description": "URL an fhillteáin ina bhfuil comhaid JSON an fháis (foilsíonn PRAW iad ag hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "An chéad amharc",
         "description": "Cén t-amharc a osclaítear ar dtús.",
         "options": {

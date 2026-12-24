@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P файл",
         "description": ".h5p файлыг байршуулах эсвэл холбоно уу. Хөтөч дээр задлагдана; H5P сервер шаардлагагүй."
       }

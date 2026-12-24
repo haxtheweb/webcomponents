@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Імя"
       },
       {
+        "property": "phrase",
         "title": "Фраза"
       },
       {
+        "property": "icon",
         "title": "Значок"
       },
       {
+        "property": "color",
         "title": "Колер (назва DDD)"
       },
       {
+        "property": "order",
         "title": "Якая апора, ад 1 да 7"
       },
       {
+        "property": "compact",
         "title": "Маленькая картка"
       },
       {
+        "property": "link",
         "title": "Дзе размяшчаецца назва"
       }
     ]

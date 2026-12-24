@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Jeneng klompok sing diwara-warakake pamaca layar, kayata Tips utawa Apa sing anyar."
       },
       {
+        "slot": "",
         "title": "Cathetan",
         "description": "Stop note ing klompok. Kertu instruksi, cathetan pinggir lan kutipan dibingkai uga bisa ditambahake."
       }

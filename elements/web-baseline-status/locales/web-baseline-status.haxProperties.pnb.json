@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "خوبی ID",
         "description": "ویب خوبی دا ID، مثال دے طور تے anchor-positioning۔ ID webstatus.dev تے لبھو؛ ID خوبی صفحے دے URL دا آخری حصہ اے۔"
       }

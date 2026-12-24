@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Navn"
       },
       {
+        "property": "phrase",
         "title": "Udtryk"
       },
       {
+        "property": "icon",
         "title": "Ikon"
       },
       {
+        "property": "color",
         "title": "Farve (DDD-navn)"
       },
       {
+        "property": "order",
         "title": "Hvilken søjle, 1 til 7"
       },
       {
+        "property": "compact",
         "title": "Lille kort"
       },
       {
+        "property": "link",
         "title": "Hvor navnet placeres"
       }
     ]

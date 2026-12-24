@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Өсу деректері",
         "description": "Өсу JSON файлдары сақталған қалтаның URL мекенжайы (PRAW оларды hax.cloud/data/growth/ мекенжайында жариялайды)."
       },
       {
+        "property": "view",
         "title": "Бірінші көрініс",
         "description": "Қай көрініс бірінші ашылады.",
         "options": {

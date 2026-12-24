@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "මාතෘකාව",
         "description": "සිද්ධියේ නම, එහි ශීර්ෂයේ පෙන්වයි."
       },
       {
+        "property": "start",
         "title": "ආරම්භක දර්ශනය",
         "description": "ඉගෙනුම්කරුවන් ආරම්භ කරන දර්ශනයේ දර්ශන id. පළමු දර්ශනයෙන් ආරම්භ කිරීමට හිස්ව තබන්න."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "උච්චාරණ වර්ණය",
         "description": "ශීර්ෂ චිපය, බොත්තම් සහ තේරීමක දාරය සඳහා විකල්ප වර්ණය."
       }

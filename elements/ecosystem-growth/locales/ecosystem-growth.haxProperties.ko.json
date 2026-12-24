@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "성장 데이터",
         "description": "성장 JSON 파일이 들어 있는 폴더의 URL (PRAW는 hax.cloud/data/growth/에 게시합니다)."
       },
       {
+        "property": "view",
         "title": "첫 화면",
         "description": "가장 먼저 열리는 보기입니다.",
         "options": {

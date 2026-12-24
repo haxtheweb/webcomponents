@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Ederede",
         "description": "Ederede a ga-apị mgbe ihe ahụ kpụgharịrị bata n'anya."
       },
       {
+        "property": "typing",
         "title": "Na-apị",
         "description": "Gosi cursor na-amụ amụ; ihe ahụ na-etọ nke a ka ọ na-apị."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Igbu oge",
         "description": "Millisekọnd a ga-echere tupu ịpị amalite."
       },
       {
+        "property": "cursorDuration",
         "title": "Ogologo oge cursor",
         "description": "Millisekọnd cursor ahụ na-aga n'ihu na-amụ amụ mgbe a pịchara ederede ahụ."
       },
       {
+        "property": "speed",
         "title": "Ọsọ",
         "description": "Millisekọnd kwa mkpụrụedemede; ọnụọgụ dị ala na-apị ngwa ngwa."
       }

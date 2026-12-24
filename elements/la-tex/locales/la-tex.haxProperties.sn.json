@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Kumashure kwemufananidzo",
         "description": "Kumashure kwemifananidzo yakadhirowewa. Otomatiki inowedzera chete kana mufananidzo uchizonetsa kuona papeji, semitsetse yerima murima.",
         "options": {

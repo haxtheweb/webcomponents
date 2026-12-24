@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Nhãn nhỏ"
       },
       {
+        "property": "heading",
         "title": "Tiêu đề"
       },
       {
+        "property": "image",
         "title": "Hình ảnh"
       },
       {
+        "property": "alt",
         "title": "Hình ảnh thể hiện gì"
       },
       {
+        "property": "flip",
         "title": "Hình ảnh ở bên phải"
       },
       {
+        "property": "color",
         "title": "Màu bóng (tên DDD, để trống theo bảng màu)"
       }
     ]

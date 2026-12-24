@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetă",
         "description": "Eticheta notei laterale."
       },
       {
+        "property": "icon",
         "title": "Pictogramă",
         "description": "Pictograma notei laterale."
       },
       {
+        "slot": "",
         "title": "Conținut",
         "description": "Conținutul notei laterale."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Culoare",
         "description": "Culoarea cu care este nuanțată nota laterală."
       }

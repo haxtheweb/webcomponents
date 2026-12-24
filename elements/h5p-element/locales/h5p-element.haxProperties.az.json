@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P faylı",
         "description": ".h5p faylını yükləyin və ya keçid verin. O, brauzerdə açılır; H5P serveri tələb olunmur."
       }

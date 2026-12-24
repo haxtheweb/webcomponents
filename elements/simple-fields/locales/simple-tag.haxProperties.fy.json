@@ -16,6 +16,7 @@
         "description": "Lei de aksintkleur automatysk ôf út de labeltekst."
       },
       {
+        "property": "variant",
         "title": "Betsjutting",
         "description": "Jou de tag in betsjuttingskleur. Lit leech foar in neutrale tag.",
         "options": {

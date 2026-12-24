@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Rhif i gyfrif i fyny ato"
       },
       {
+        "property": "prefix",
         "title": "Cyn y rhif"
       },
       {
+        "property": "suffix",
         "title": "Ar ôl y rhif"
       },
       {
+        "property": "value",
         "title": "Geiriau yn lle rhif"
       },
       {
+        "property": "label",
         "title": "Beth mae'n ei gyfrif"
-      },
-      {
-        "title": "Cyfeiriad y stori ar hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

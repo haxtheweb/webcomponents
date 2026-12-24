@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Otsikko",
         "description": "Tämän harjoituksen nimi, näytetään sen otsakkeessa."
       },
       {
+        "property": "operations",
         "title": "Laskutoimitukset",
         "description": "Millaisia tehtäviä kysytään. Oppijat voivat poistaa minkä tahansa näistä käytöstä ennen aloittamista.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Pienin luku",
         "description": "Pienin tehtävässä käytetty luku. Kokonaisluvut, 0 tai suurempi."
       },
       {
+        "property": "max",
         "title": "Suurin luku",
         "description": "Suurin tehtävässä käytetty luku. Myös jakolaskujen vastaukset ja jakajat pysyvät tällä välillä."
       },
       {
+        "property": "count",
         "title": "Tehtävien määrä",
         "description": "Montako tehtävää yhdellä kierroksella on (1–100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Aikaraja",
         "description": "Koko kierrokselle sallitut sekunnit. 0 tarkoittaa, ettei ajastinta ole, mikä on oletus: ajastetut harjoitukset pettävät oppijat, jotka tarvitsevat enemmän aikaa. Kun aikaraja on asetettu, oppijat voivat silti poistaa ajastimen käytöstä itseltään."
       },
       {
+        "property": "accentColor",
         "title": "Korostusväri",
         "description": "Otsakemerkin ja painikkeiden väri. Jätä tyhjäksi noudattaaksesi teemaa."
       }

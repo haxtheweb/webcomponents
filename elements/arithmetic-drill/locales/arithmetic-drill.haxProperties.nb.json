@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tittel",
         "description": "Navnet på denne drillen, vist i toppteksten."
       },
       {
+        "property": "operations",
         "title": "Regnearter",
         "description": "Hvilke typer oppgaver som stilles. Elevene kan slå av hvilke som helst av disse før de starter.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Minste tall",
         "description": "Det minste tallet som brukes i en oppgave. Heltall, 0 eller mer."
       },
       {
+        "property": "max",
         "title": "Største tall",
         "description": "Det største tallet som brukes i en oppgave. Svar og divisorer i divisjon holder seg også innenfor dette området."
       },
       {
+        "property": "count",
         "title": "Antall oppgaver",
         "description": "Hvor mange oppgaver det er i én runde (1 til 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Tidsgrense",
         "description": "Sekunder tillatt for en hel runde. 0 betyr ingen tidtaker, som er standard: tidsbegrensede driller svikter elever som trenger mer tid. Når den er satt, kan elevene fortsatt slå av tidtakeren for seg selv."
       },
       {
+        "property": "accentColor",
         "title": "Aksentfarge",
         "description": "Farge på toppetiketten og knappene. La stå tomt for å følge temaet."
       }

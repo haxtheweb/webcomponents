@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Títol",
         "description": "Es mostra a sobre del diagrama i s'utilitza com a nom."
       },
       {
+        "property": "code",
         "title": "Codi font del diagrama",
         "description": "Text Mermaid, per exemple: flowchart TD, i després una línia per enllaç com A[Draft] --> B{Ready?}. Afegeix |label| després d'una fletxa per etiquetar-la. El dibuix s'actualitza mentre escrius."
       },
       {
+        "property": "description",
         "title": "Alternativa textual",
         "description": "Descriu què mostra el diagrama per a les persones que no el poden veure. Deixa-ho buit en un diagrama de flux perquè se'n llistin els passos automàticament."
       },
       {
+        "slot": "caption",
         "title": "Peu",
         "description": "Peu opcional que es mostra sota el diagrama."
       },
       {
+        "property": "showSource",
         "title": "Mostra el codi font",
         "description": "Mostra el text del diagrama al costat del dibuix."
       },
       {
+        "property": "showDescription",
         "title": "Mostra l'alternativa textual",
         "description": "Mostra l'alternativa textual sota el dibuix. Sempre està disponible per als lectors de pantalla."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Fitxer font",
         "description": "Adreça d'un fitxer .mmd per dibuixar en lloc del text de dalt (https o un camí en aquest lloc)."
       },
       {
+        "property": "accentColor",
         "title": "Color d'èmfasi",
         "description": "Color de l'etiqueta de la icona a la capçalera."
       }

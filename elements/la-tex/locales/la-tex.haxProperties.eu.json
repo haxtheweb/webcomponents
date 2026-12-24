@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Irudiaren atzealdea",
         "description": "Marraztutako irudien atzeko planoa. Automatikoak orrian marrazkia ikusten zaila litzatekeenean bakarrik gehitzen du, adibidez lerro ilunak modu ilunean.",
         "options": {

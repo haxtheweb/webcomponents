@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Magac"
       },
       {
+        "property": "phrase",
         "title": "Weedh"
       },
       {
+        "property": "icon",
         "title": "Astaan"
       },
       {
+        "property": "color",
         "title": "Midab (magaca DDD)"
       },
       {
+        "property": "order",
         "title": "Tiirkee, 1 ilaa 7"
       },
       {
+        "property": "compact",
         "title": "Kaar yar"
       },
       {
+        "property": "link",
         "title": "Meesha magacu galayo"
       }
     ]

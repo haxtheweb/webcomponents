@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "নোট",
         "description": "পাদটীকার টেক্সট।"
       },
       {
+        "property": "noPreview",
         "title": "প্রিভিউ নেই",
         "description": "পাঠক সংখ্যার উপর হোভার বা ফোকাস করলে নোটটি দেখাবেন না।"
       }

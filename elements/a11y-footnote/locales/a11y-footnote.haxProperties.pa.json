@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "ਨੋਟ",
         "description": "ਫੁਟਨੋਟ ਦਾ ਟੈਕਸਟ।"
       },
       {
+        "property": "noPreview",
         "title": "ਕੋਈ ਝਲਕ ਨਹੀਂ",
         "description": "ਜਦੋਂ ਪਾਠਕ ਨੰਬਰ ਤੇ ਹੋਵਰ ਜਾਂ ਫੋਕਸ ਕਰੇ ਤਾਂ ਨੋਟ ਨਾ ਦਿਖਾਓ।"
       }

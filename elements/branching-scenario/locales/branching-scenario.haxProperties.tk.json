@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sözbaşy",
         "description": "Ssenariýanyň ady, sözbaşysynda görkezilýär."
       },
       {
+        "property": "start",
         "title": "Başlangyç sahna",
         "description": "Öwrenijileriň başlaýan sahnasynyň id-si. Birinji sahnadan başlamak üçin boş goýuň."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksent reňki",
         "description": "Sözbaşy nyşany, düwmeler we saýlawyň gyrasy üçin goşmaça reňk."
       }

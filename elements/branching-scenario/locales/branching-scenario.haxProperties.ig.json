@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Aha",
         "description": "Aha ọnọdụ ahụ, e gosiri n'isi ya."
       },
       {
+        "property": "start",
         "title": "Ihe nkiri mmalite",
         "description": "Id ihe nkiri ndị mmụta na-amalite na ya. Hapụ ya efu ka ịmalite n'ihe nkiri mbụ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Agba ntụpọ",
         "description": "Agba nhọrọ maka akara isi, bọtịnụ na ọnụ nhọrọ."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Үсеш мәгълүматлары",
         "description": "Үсеш JSON файллары саклана торган папканың URL'ы (PRAW аларны hax.cloud/data/growth/ адресында бастыра)."
       },
       {
+        "property": "view",
         "title": "Беренче күренеш",
         "description": "Кайсы күренеш беренче ачыла.",
         "options": {

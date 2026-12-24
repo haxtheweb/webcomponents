@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Kōnae H5P",
         "description": "Tukuake, honoa rānei he kōnae .h5p. Ka wetekōpia i te pūtirotiro; kāore he tūmau H5P e hiahiatia ana."
       }

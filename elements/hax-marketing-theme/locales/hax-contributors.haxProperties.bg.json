@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Файл със списък (JSON)"
       },
       {
+        "property": "show",
         "title": "Изглед: landed, lab или code"
       },
       {
+        "property": "limit",
         "title": "Максимален брой показвани хора (0 е всички)"
       }
     ]

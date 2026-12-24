@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ifayile yoluhlu (JSON)"
       },
       {
+        "property": "show",
         "title": "Imbonakalo: landed, lab okanye code"
       },
       {
+        "property": "limit",
         "title": "Elona nani labantu liboniswayo (0 lithetha bonke)"
       }
     ]

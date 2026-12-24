@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Заметка",
         "description": "Текст сноски."
       },
       {
+        "property": "noPreview",
         "title": "Без предпросмотра",
         "description": "Не показывать заметку при наведении или фокусе на номере."
       }

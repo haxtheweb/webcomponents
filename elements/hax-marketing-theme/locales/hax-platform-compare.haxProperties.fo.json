@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Samanberingardáta (JSON)"
       },
       {
+        "property": "a",
         "title": "Id á vinstra palli"
       },
       {
+        "property": "b",
         "title": "Id á høgra palli"
       }
     ]

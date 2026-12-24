@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Sunan maƙala",
         "description": "Kalmar da za a bincika a Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Ɓoye take",
         "description": "Ko za a nuna take maƙalar ko a'a."
       },
       {
+        "property": "language",
         "title": "Yare",
         "description": "Yaren maƙalar.",
         "options": {

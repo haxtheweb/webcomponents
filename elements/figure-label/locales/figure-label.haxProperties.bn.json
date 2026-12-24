@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "চিত্র নম্বর",
         "description": "চিত্রের নম্বর বা ছোট লেবেল, যেমন 1.3"
       },
       {
+        "property": "description",
         "title": "বর্ণনা",
         "description": "চিত্রের সংক্ষিপ্ত বর্ণনা"
       }

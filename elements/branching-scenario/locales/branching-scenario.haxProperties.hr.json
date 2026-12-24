@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Naziv scenarija, prikazan u njegovu zaglavlju."
       },
       {
+        "property": "start",
         "title": "Početni prizor",
         "description": "ID prizora od kojeg polaznici počinju. Ostavite prazno za početak od prvog prizora."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Naglasna boja",
         "description": "Neobavezna boja za oznaku u zaglavlju, gumbe i rub izbora."
       }

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Nome di l'articulu",
         "description": "Parolla da cercà in Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Nasconde u titulu",
         "description": "Se rende u titulu di l'articulu o no."
       },
       {
+        "property": "language",
         "title": "Lingua",
         "description": "A lingua di l'articulu.",
         "options": {

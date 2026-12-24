@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID sceny",
         "description": "Do czego prowadzą wybory: link do # z tym ID prowadzi do tej sceny. Litery, cyfry i myślniki."
       },
       {
+        "property": "heading",
         "title": "Nagłówek",
         "description": "Nagłówek sceny."
       },
       {
+        "property": "ending",
         "title": "Zakończenie",
         "description": "Czy ta scena kończy ścieżkę i jak się skończyła.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Wynik",
         "description": "Wynik za osiągnięcie tego zakończenia. Najwyższy wynik zakończenia w scenariuszu jest maksimum."
       }

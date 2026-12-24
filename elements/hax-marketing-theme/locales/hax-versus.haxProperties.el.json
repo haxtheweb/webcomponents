@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Επικεφαλίδα"
       },
       {
+        "property": "link",
         "title": "Πού οδηγεί το κουμπί"
       },
       {
+        "property": "label",
         "title": "Κείμενο κουμπιού"
       },
       {
+        "property": "left",
         "title": "Seed αριστερού χαρακτήρα"
       },
       {
+        "property": "right",
         "title": "Seed δεξιού χαρακτήρα"
       }
     ]

@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Kichwa"
       },
       {
+        "property": "link",
         "title": "Mahali kitufe kinapoelekea"
       },
       {
+        "property": "label",
         "title": "Maandishi ya kitufe"
       },
       {
+        "property": "left",
         "title": "Mbegu ya mhusika wa kushoto"
       },
       {
+        "property": "right",
         "title": "Mbegu ya mhusika wa kulia"
       }
     ]

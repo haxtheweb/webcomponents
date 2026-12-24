@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Liten etikett"
       },
       {
+        "property": "heading",
         "title": "Rubrik"
       },
       {
+        "property": "image",
         "title": "Bild"
       },
       {
+        "property": "alt",
         "title": "Vad bilden visar"
       },
       {
+        "property": "flip",
         "title": "Bild till höger"
       },
       {
+        "property": "color",
         "title": "Skuggfärg (DDD-namn, tomt följer paletten)"
       }
     ]

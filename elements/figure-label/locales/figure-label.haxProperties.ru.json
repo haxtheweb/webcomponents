@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Номер рисунка",
         "description": "Номер или короткая подпись рисунка, например 1.3"
       },
       {
+        "property": "description",
         "title": "Описание",
         "description": "Краткое описание рисунка"
       }

@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Was Lernende finden sollen, in der Kopfzeile angezeigt."
       },
       {
+        "property": "words",
         "title": "Wörter",
         "description": "Die zu versteckenden Wörter. Leerzeichen und Satzzeichen werden im Raster weggelassen. Wörter, die nicht passen, werden beim Bearbeiten aufgelistet und für Lernende weggelassen."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Rastergröße",
         "description": "Buchstaben pro Seite, 4 bis 16. Leer lassen, um es an das längste Wort anzupassen (bis 12). Mehr als 12 scrollt auf einem Smartphone seitlich."
       },
       {
+        "property": "diagonal",
         "title": "Diagonale Wörter",
         "description": "Wörter auch diagonal verstecken. Schwieriger."
       },
       {
+        "property": "backwards",
         "title": "Rückwärts-Wörter",
         "description": "Auch rückwärts geschriebene Wörter verstecken. Schwieriger."
       },
       {
+        "property": "accentColor",
         "title": "Akzentfarbe",
         "description": "Optionale Farbe für den Kopfzeilen-Chip, den gewählten ersten Buchstaben und die Schaltfläche."
       }

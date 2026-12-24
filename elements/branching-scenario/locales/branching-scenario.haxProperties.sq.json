@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulli",
         "description": "Emri i skenarit, i shfaqur në kokën e tij."
       },
       {
+        "property": "start",
         "title": "Skena fillestare",
         "description": "ID-ja e skenës ku fillojnë nxënësit. Lëre bosh për të filluar te skena e parë."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Ngjyra theksuese",
         "description": "Ngjyrë opsionale për etiketën e kokës, butonat dhe skajin e një zgjedhjeje."
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ilebhile",
         "description": "Oko kulinganiswa linani."
       },
       {
+        "property": "value",
         "title": "Ixabiso",
         "description": "Inani. Inani eliqhelekileyo liqokelelwa ngokolwimi lwephepha; nantoni na enye iboniswa njengoko ibhaliwe."
       },
       {
+        "property": "change",
         "title": "Utshintsho",
         "description": "Indlela elitshintshe ngayo, ngamagama, njenge-6% kule kota."
       },
       {
+        "property": "trend",
         "title": "Icala",
         "description": "Ingaba utshintsho luphezulu okanye luphantsi.",
         "options": {

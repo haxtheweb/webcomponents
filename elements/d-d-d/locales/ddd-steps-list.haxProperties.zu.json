@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Inkomba yesinyathelo",
         "description": "Bonisa izinyathelo njengomugqa omncane wezihloko okhombisa inqubekelaphambili. Okuqukethwe kwesinyathelo akuboniswa kulesi sakhiwo."
       },
       {
+        "property": "current",
         "title": "Isinyathelo samanje",
         "description": "Isinyathelo umfundi akuso, kubalwa kusuka ku-1. Izinyathelo zangaphambili ziboniswa njengeziqediwe. Kusetshenziswa yinkomba yesinyathelo."
       }

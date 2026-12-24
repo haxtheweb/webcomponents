@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Kichwa",
         "description": "Jina la zoezi hili, linaloonyeshwa kwenye kichwa chake."
       },
       {
+        "property": "operations",
         "title": "Operesheni",
         "description": "Aina za maswali zinazoulizwa. Wanafunzi wanaweza kuzima yoyote kati ya hizi kabla ya kuanza.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Namba ndogo zaidi",
         "description": "Namba ndogo zaidi inayotumika katika swali. Namba kamili, 0 au zaidi."
       },
       {
+        "property": "max",
         "title": "Namba kubwa zaidi",
         "description": "Namba kubwa zaidi inayotumika katika swali. Majibu ya kugawanya na vigawanyo pia hubaki ndani ya kiwango hiki."
       },
       {
+        "property": "count",
         "title": "Idadi ya maswali",
         "description": "Ni maswali mangapi yaliyo katika mzunguko mmoja (1 hadi 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Kikomo cha muda",
         "description": "Sekunde zinazoruhusiwa kwa mzunguko mzima. 0 inamaanisha hakuna kipima muda, ambayo ni chaguo-msingi: mazoezi yenye muda huwaangusha wanafunzi wanaohitaji muda zaidi. Kikiwekwa, wanafunzi bado wanaweza kuzima kipima muda wenyewe."
       },
       {
+        "property": "accentColor",
         "title": "Rangi ya msisitizo",
         "description": "Rangi ya kibandiko cha kichwa na vitufe. Acha tupu ili kufuata mandhari."
       }

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Magaca maqaalka",
         "description": "Erey aad Wikipedia u raadinayso."
       },
       {
+        "property": "hideTitle",
         "title": "Qari cinwaanka",
         "description": "Haddii ay cinwaanka maqaalka la bandhiginayo iyo in kale."
       },
       {
+        "property": "language",
         "title": "Luqadda",
         "description": "Luqadda maqaalka.",
         "options": {

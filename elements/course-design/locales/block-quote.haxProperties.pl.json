@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "W ramce",
         "description": "Rysuj cytat na wspólnej ramce bloku, z ikoną i etykietą nad nim, aby pasował do notatek i kart instrukcji."
       }

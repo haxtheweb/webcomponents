@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Tytuł",
         "description": "Wyświetlane nad diagramem i używane jako jego nazwa."
       },
       {
+        "property": "code",
         "title": "Źródło diagramu",
         "description": "Tekst Mermaid, np.: flowchart TD, a potem po jednym wierszu na połączenie, takie jak A[Draft] --> B{Ready?}. Dodaj |etykieta| po strzałce, aby ją opisać. Rysunek aktualizuje się podczas pisania."
       },
       {
+        "property": "description",
         "title": "Alternatywa tekstowa",
         "description": "Opisz, co pokazuje diagram, dla osób, które go nie widzą. Pozostaw puste przy schemacie blokowym, aby jego kroki zostały wypisane automatycznie."
       },
       {
+        "slot": "caption",
         "title": "Podpis",
         "description": "Opcjonalny podpis wyświetlany pod diagramem."
       },
       {
+        "property": "showSource",
         "title": "Pokaż źródło",
         "description": "Pokaż tekst diagramu obok rysunku."
       },
       {
+        "property": "showDescription",
         "title": "Pokaż alternatywę tekstową",
         "description": "Pokaż alternatywę tekstową pod rysunkiem. Jest zawsze dostępna dla czytników ekranu."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Plik źródłowy",
         "description": "Adres pliku .mmd do narysowania zamiast powyższego tekstu (https lub ścieżka w tej witrynie)."
       },
       {
+        "property": "accentColor",
         "title": "Kolor akcentu",
         "description": "Kolor etykiety ikony w nagłówku."
       }

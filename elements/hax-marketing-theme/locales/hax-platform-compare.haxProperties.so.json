@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Xogta isbarbardhigga (JSON)"
       },
       {
+        "property": "a",
         "title": "ID-ga madasha bidix"
       },
       {
+        "property": "b",
         "title": "ID-ga madasha midig"
       }
     ]

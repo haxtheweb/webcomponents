@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "누구인지"
       },
       {
+        "property": "preset",
         "title": "캐릭터 유형"
       },
       {
+        "property": "seed",
         "title": "캐릭터 시드"
       },
       {
+        "property": "color",
         "title": "무대 색상(DDD 이름)"
       },
       {
+        "property": "link",
         "title": "버튼 링크 대상"
       },
       {
+        "property": "label",
         "title": "버튼 텍스트"
       }
     ]

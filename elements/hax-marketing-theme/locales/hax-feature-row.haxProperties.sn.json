@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Zita diki"
       },
       {
+        "property": "heading",
         "title": "Musoro"
       },
       {
+        "property": "image",
         "title": "Mufananidzo"
       },
       {
+        "property": "alt",
         "title": "Zvinoratidzwa nemufananidzo"
       },
       {
+        "property": "flip",
         "title": "Mufananidzo kurudyi"
       },
       {
+        "property": "color",
         "title": "Ruvara rwemumvuri (zita reDDD, pasina chinhu rinotevera paleti)"
       }
     ]

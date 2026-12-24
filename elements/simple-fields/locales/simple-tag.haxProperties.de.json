@@ -16,6 +16,7 @@
         "description": "Die Akzentfarbe automatisch aus dem Beschriftungstext ableiten."
       },
       {
+        "property": "variant",
         "title": "Bedeutung",
         "description": "Gib dem Tag eine Bedeutungsfarbe. Leer lassen für ein neutrales Tag.",
         "options": {

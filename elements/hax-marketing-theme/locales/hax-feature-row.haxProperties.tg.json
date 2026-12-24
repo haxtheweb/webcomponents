@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Тамғаи хурд"
       },
       {
+        "property": "heading",
         "title": "Сарлавҳа"
       },
       {
+        "property": "image",
         "title": "Расм"
       },
       {
+        "property": "alt",
         "title": "Расм чиро нишон медиҳад"
       },
       {
+        "property": "flip",
         "title": "Расм дар тарафи рост"
       },
       {
+        "property": "color",
         "title": "Ранги соя (номи DDD, холӣ палитраро пайравӣ мекунад)"
       }
     ]

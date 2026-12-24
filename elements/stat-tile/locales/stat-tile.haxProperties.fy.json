@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Wat it getal mjit."
       },
       {
+        "property": "value",
         "title": "Wearde",
         "description": "It getal. In gewoan getal wurdt groepearre neffens de taal fan de side; al it oare wurdt toand sa't it skreaun is."
       },
       {
+        "property": "change",
         "title": "Feroaring",
         "description": "Hoe't it feroare is, yn wurden, lykas 6% dit semester."
       },
       {
+        "property": "trend",
         "title": "Rjochting",
         "description": "Oft de feroaring omheech of omleech is.",
         "options": {

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Musoro",
         "description": "Zita remamiriro, rinoratidzwa pamusoro pawo."
       },
       {
+        "property": "start",
         "title": "Chiitiko chekutanga",
         "description": "ID yechiitiko chinotangira vadzidzi. Siya pasina chinhu kuti utange pachiitiko chekutanga."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
         "description": "Ruvara rwesarudzo rwechip yemusoro, mabhatani nemucheto wesarudzo."
       }

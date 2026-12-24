@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Otsikko"
       },
       {
+        "property": "link",
         "title": "Mihin painike vie"
       },
       {
+        "property": "label",
         "title": "Painikkeen teksti"
       },
       {
+        "property": "left",
         "title": "Vasemman hahmon siemen"
       },
       {
+        "property": "right",
         "title": "Oikean hahmon siemen"
       }
     ]

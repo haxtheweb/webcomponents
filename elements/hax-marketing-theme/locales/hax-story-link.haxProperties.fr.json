@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Destination",
         "options": {
           "cloud": "hax.cloud, l'histoire",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adresse sur ce site (une histoire sur hax.cloud ressemble à stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "De quoi il s'agit"
       },
       {
+        "property": "compact",
         "title": "Petite pastille"
       },
       {
+        "property": "named",
         "title": "Afficher le sujet dans le bouton"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faịlụ H5P",
         "description": "Bulite ma ọ bụ jikọọ faịlụ .h5p. A na-emeghe ya na brawụza; a chọghị sava H5P."
       }

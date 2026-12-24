@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kuka tämä on"
       },
       {
+        "property": "preset",
         "title": "Hahmotyyppi"
       },
       {
+        "property": "seed",
         "title": "Hahmon siemen"
       },
       {
+        "property": "color",
         "title": "Näyttämön väri (DDD-nimi)"
       },
       {
+        "property": "link",
         "title": "Mihin painike vie"
       },
       {
+        "property": "label",
         "title": "Painikkeen teksti"
       }
     ]

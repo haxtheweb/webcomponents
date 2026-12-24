@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ਨਾਮ"
       },
       {
+        "property": "phrase",
         "title": "ਵਾਕੰਸ਼"
       },
       {
+        "property": "icon",
         "title": "ਆਈਕਨ"
       },
       {
+        "property": "color",
         "title": "ਰੰਗ (DDD ਨਾਮ)"
       },
       {
+        "property": "order",
         "title": "ਕਿਹੜਾ ਥੰਮ੍ਹ, 1 ਤੋਂ 7"
       },
       {
+        "property": "compact",
         "title": "ਛੋਟਾ ਕਾਰਡ"
       },
       {
+        "property": "link",
         "title": "ਨਾਮ ਕਿੱਥੇ ਜਾਂਦਾ ਹੈ"
       }
     ]

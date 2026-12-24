@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Piktogramo"
       },
       {
+        "property": "label",
         "title": "Etikedo"
       }
     ]

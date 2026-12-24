@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Te tau hei tatau atu ki"
       },
       {
+        "property": "prefix",
         "title": "I mua i te tau"
       },
       {
+        "property": "suffix",
         "title": "I muri i te tau"
       },
       {
+        "property": "value",
         "title": "He kupu hei whakakapi i te tau"
       },
       {
+        "property": "label",
         "title": "Te mea e tatauria ana"
-      },
-      {
-        "title": "Wāhitau kōrero i hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

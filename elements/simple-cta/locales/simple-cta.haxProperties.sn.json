@@ -21,6 +21,7 @@
         "description": "Vanza aikoni inoshandiswa kusimbisa mavara"
       },
       {
+        "property": "appearance",
         "title": "Chitarisiko",
         "description": "Kusimbiswa kwakadii kunoitwa bhatani.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Saizi",
         "description": "Saizi yebhatani.",
         "options": {

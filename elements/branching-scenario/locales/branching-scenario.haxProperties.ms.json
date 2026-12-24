@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tajuk",
         "description": "Nama senario, dipaparkan dalam pengepalanya."
       },
       {
+        "property": "start",
         "title": "Babak permulaan",
         "description": "ID babak tempat pelajar bermula. Biarkan kosong untuk bermula di babak pertama."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna pilihan untuk cip pengepala, butang dan tepi pilihan."
       }

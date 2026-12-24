@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Gunki"
       },
       {
+        "property": "label",
         "title": "Lakabi"
       }
     ]

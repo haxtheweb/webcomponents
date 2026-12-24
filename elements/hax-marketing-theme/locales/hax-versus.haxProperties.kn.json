@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "ಶೀರ್ಷಿಕೆ"
       },
       {
+        "property": "link",
         "title": "ಬಟನ್ ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ"
       },
       {
+        "property": "label",
         "title": "ಬಟನ್ ಪಠ್ಯ"
       },
       {
+        "property": "left",
         "title": "ಎಡ ಪಾತ್ರದ ಬೀಜ"
       },
       {
+        "property": "right",
         "title": "ಬಲ ಪಾತ್ರದ ಬೀಜ"
       }
     ]

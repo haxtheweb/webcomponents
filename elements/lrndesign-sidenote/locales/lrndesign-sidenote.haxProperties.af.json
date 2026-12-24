@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Die etiket van die kantnota."
       },
       {
+        "property": "icon",
         "title": "Ikoon",
         "description": "Die ikoon van die kantnota."
       },
       {
+        "slot": "",
         "title": "Inhoud",
         "description": "Inhoud van die kantnota."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kleur",
         "description": "Die kleur waarmee die kantnota getint word."
       }

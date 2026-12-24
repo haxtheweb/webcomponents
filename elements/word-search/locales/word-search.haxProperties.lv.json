@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Virsraksts",
         "description": "Kas izglītojamajiem jāatrod; tiek rādīts galvenē."
       },
       {
+        "property": "words",
         "title": "Vārdi",
         "description": "Paslēpjamie vārdi. Atstarpes un pieturzīmes režģī netiek iekļautas. Vārdi, kas neietilpst, rediģēšanas laikā tiek uzskaitīti un izglītojamajiem netiek rādīti."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Režģa izmērs",
         "description": "Burti katrā pusē, no 4 līdz 16. Atstājiet tukšu, lai pielāgotu garākajam vārdam (līdz 12). Vairāk nekā 12 tālrunī ritina uz sāniem."
       },
       {
+        "property": "diagonal",
         "title": "Diagonāli vārdi",
         "description": "Slēpt vārdus arī pa diagonāli. Grūtāk."
       },
       {
+        "property": "backwards",
         "title": "Otrādi rakstīti vārdi",
         "description": "Slēpt arī otrādi rakstītus vārdus. Grūtāk."
       },
       {
+        "property": "accentColor",
         "title": "Akcenta krāsa",
         "description": "Neobligāta krāsa galvenes etiķetei, izvēlētajam pirmajam burtam un pogai."
       }

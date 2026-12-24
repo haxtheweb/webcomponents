@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Şəkil",
         "description": "Öyrənənlərin axtardığı şəkil."
       },
       {
+        "property": "alt",
         "title": "Alternativ mətn",
         "description": "Şəkli görə bilməyən insanlar üçün təsvir edir. Heç vaxt başlıq kimi göstərilmir."
       },
       {
+        "property": "mediaTitle",
         "title": "Başlıq",
         "description": "Şəklin üstündə göstərilən qısa görünən başlıq."
       },
       {
+        "property": "question",
         "title": "Sual",
         "description": "Öyrənənlərdən şəkildə nəyi tapmaq tələb olunur."
       },
       {
+        "property": "answers",
         "title": "Cavablar",
         "description": "Hər cavab şəkildə adlandırılmış ovaldır. Mövqe və ölçü şəklin sol yuxarı küncündən ölçülən faizlərdir. Redaktə zamanı hər cavab şəkildə konturlanır."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Cəhdlər",
         "description": "Öyrənənin neçə dəfə cəhd edə biləcəyi. 0 limitsiz deməkdir."
       },
       {
+        "property": "maxMisses",
         "title": "İcazə verilən səhvlər",
         "description": "Neçə səhvin cəhdi bitirdiyi. 0 limitsiz deməkdir və öyrənənlər Bitir düyməsi alır."
       },
       {
+        "property": "collapsible",
         "title": "Yığıla bilən",
         "description": "Bu sualı açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır."
       },
       {
+        "property": "collapsed",
         "title": "Yığılmış başla",
         "description": "Yığıla bilən olduqda yalnız sualı və statusunu göstərən bağlı sətir kimi başla."
       },
       {
+        "property": "gradingFormat",
         "title": "Qiymətləndirmə formatı",
         "description": "OER Schema: bu qiymətləndirmə üçün qiymətləndirmə formatı (məsələn, xal, hərf, faiz, tamamlama)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Təlim məqsədi",
         "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli təlim məqsədi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testin adı",
         "description": "Bu elementin identifikasiyası üçün xAPI əsaslı mühitlərdə istifadə olunmaq üçün ötürülən test adı"
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs."
       }

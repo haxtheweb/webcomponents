@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Namba ya kuhesabu hadi"
       },
       {
+        "property": "prefix",
         "title": "Kabla ya namba"
       },
       {
+        "property": "suffix",
         "title": "Baada ya namba"
       },
       {
+        "property": "value",
         "title": "Maneno badala ya namba"
       },
       {
+        "property": "label",
         "title": "Inahesabu nini"
-      },
-      {
-        "title": "Anwani ya hadithi kwenye hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

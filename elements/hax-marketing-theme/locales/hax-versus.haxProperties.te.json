@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "శీర్షిక"
       },
       {
+        "property": "link",
         "title": "బటన్ వెళ్లే చోటు"
       },
       {
+        "property": "label",
         "title": "బటన్ టెక్స్ట్"
       },
       {
+        "property": "left",
         "title": "ఎడమ పాత్ర సీడ్"
       },
       {
+        "property": "right",
         "title": "కుడి పాత్ర సీడ్"
       }
     ]

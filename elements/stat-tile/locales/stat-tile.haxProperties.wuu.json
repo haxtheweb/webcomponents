@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "标签",
         "description": "迭个数字量个是啥。"
       },
       {
+        "property": "value",
         "title": "值",
         "description": "迭个数字。普通数字会按页面语言分组；别样个照写个显示。"
       },
       {
+        "property": "change",
         "title": "变化",
         "description": "用文字讲伊哪能变个，比方迭个学期 6%。"
       },
       {
+        "property": "trend",
         "title": "方向",
         "description": "变化是上升还是下降。",
         "options": {

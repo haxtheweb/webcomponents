@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Isem ix-xenarju, jidher fl-intestatura tiegħu."
       },
       {
+        "property": "start",
         "title": "Xena tal-bidu",
         "description": "ID tax-xena fejn jibdew l-istudenti. Ħallih vojt biex tibda mill-ewwel xena."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kulur tal-aċċent",
         "description": "Kulur fakultattiv għaċ-ċippa tal-intestatura, il-buttuni u t-tarf ta' għażla."
       }

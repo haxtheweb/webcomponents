@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Харьцуулалтын өгөгдөл (JSON)"
       },
       {
+        "property": "a",
         "title": "Зүүн платформын id"
       },
       {
+        "property": "b",
         "title": "Баруун платформын id"
       }
     ]

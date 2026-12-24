@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Zouklappbar",
         "description": "Dës Fro als Zeil weisen, déi sech opmécht an zougeet. Wann ee opgemaach gëtt, gi déi aner zouklappbar Froen niewendrun zougemaach."
       },
       {
+        "property": "collapsed",
         "title": "Zougeklappt ufänken",
         "description": "Wann zouklappbar, mat enger zouer Zeil ufänken, déi nëmmen d'Fro an hire Status weist."
       },

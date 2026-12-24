@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Obrázok",
         "description": "Obrázok, na ktorý študenti umiestňujú štítky."
       },
       {
+        "property": "alt",
         "title": "Alternatívny text",
         "description": "Opisuje obrázok pre ľudí, ktorí ho nevidia. Neprezrádzajte, kam štítky patria."
       },
       {
+        "property": "mediaTitle",
         "title": "Názov obrázka",
         "description": "Krátky viditeľný názov obrázka zobrazený nad ním."
       },
       {
+        "property": "question",
         "title": "Otázka",
         "description": "Čo majú študenti so štítkami urobiť."
       },
       {
+        "property": "answers",
         "title": "Štítky a zóny",
         "description": "Každá položka je štítok, ktorý môžu študenti umiestniť. Dajte štítku názov zóny, aby sa jeho zóna objavila na obrázku; štítok bez názvu zóny je navyše a nepatrí nikam. Čísla zón sú percentá obrázka."
       },
       {
+        "slot": "caption",
         "title": "Popisok",
         "description": "Voliteľný popisok zobrazený pod obrázkom."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pokusy",
         "description": "Koľkokrát môže študent kontrolovať. 0 znamená neobmedzene."
       },
       {
+        "property": "randomize",
         "title": "Zamiešať štítky",
         "description": "Pri každej návšteve zobraziť štítky v inom poradí."
       },
       {
+        "property": "collapsible",
         "title": "Zbaliteľné",
         "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej."
       },
       {
+        "property": "collapsed",
         "title": "Začať zbalené",
         "description": "Ak je zbaliteľná, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
       },
       {
+        "property": "gradingFormat",
         "title": "Formát hodnotenia",
         "description": "OER Schema: formát hodnotenia tohto hodnotenia (napr. body, známka, percentá, dokončenie)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Vzdelávací cieľ",
         "description": "OER Schema: vzdelávací cieľ spojený s týmto hodnotením."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Názov kvízu",
         "description": "Názov kvízu použitý na identifikáciu xAPI v analytických systémoch."
       },
       {
+        "property": "forCourse",
         "title": "Kurz",
         "description": "OER Schema: kurz, pre ktorý je toto hodnotenie určené."
       }

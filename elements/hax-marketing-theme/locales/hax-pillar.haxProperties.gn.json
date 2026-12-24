@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Téra"
       },
       {
+        "property": "phrase",
         "title": "Ñe'ẽjoapy"
       },
       {
+        "property": "icon",
         "title": "Ta'ãngachu'i"
       },
       {
+        "property": "color",
         "title": "Sa'y (DDD réra)"
       },
       {
+        "property": "order",
         "title": "Mba'e pilar, 1 guive 7 peve"
       },
       {
+        "property": "compact",
         "title": "Kárta michĩ"
       },
       {
+        "property": "link",
         "title": "Mamópa oho téra"
       }
     ]

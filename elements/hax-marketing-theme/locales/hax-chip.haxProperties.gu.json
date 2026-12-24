@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "આઇકન"
       },
       {
+        "property": "label",
         "title": "લેબલ"
       }
     ]

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Даныя сеткі",
         "description": "URL JSON-пакета сетак (сабраны ў PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Сетка",
         "description": "Ідэнтыфікатар сеткі для першага паказу; main — гэта сетка экасістэмы."
       },
       {
+        "property": "node",
         "title": "Выбраная плітка",
         "description": "Ідэнтыфікатар пліткі, якую трэба выбраць пры адкрыцці сеткі."
       },
       {
+        "property": "tour",
         "title": "Тур",
         "description": "Ідэнтыфікатар тура, з якога пачаць."
       },
       {
+        "property": "listView",
         "title": "Пачынаць у выглядзе спіса",
         "description": "Паказваць сетку як укладзеныя спісы замест малюнка."
       },
       {
+        "property": "compact",
         "title": "Толькі малюнак",
         "description": "Паказваць толькі малюнак, як ілюстрацыю: без загалоўка, тураў, падрабязнасцей і панэлі крокаў."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Паказчык",
         "description": "Пачынаць з таго, што кожная плітка чытаецца па адным паказчыку.",
         "options": {

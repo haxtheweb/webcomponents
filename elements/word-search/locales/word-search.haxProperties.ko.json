@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "제목",
         "description": "학습자에게 찾으라고 하는 것. 머리글에 표시됩니다."
       },
       {
+        "property": "words",
         "title": "단어",
         "description": "숨길 단어. 공백과 문장 부호는 격자에서 빠집니다. 맞지 않는 단어는 편집 중에 목록으로 표시되며 학습자에게는 제외됩니다."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "격자 크기",
         "description": "한 변의 글자 수, 4~16. 가장 긴 단어에 맞추려면 비워 두세요(최대 12). 12를 넘으면 휴대폰에서 옆으로 스크롤됩니다."
       },
       {
+        "property": "diagonal",
         "title": "대각선 단어",
         "description": "대각선으로도 단어를 숨깁니다. 더 어렵습니다."
       },
       {
+        "property": "backwards",
         "title": "거꾸로 된 단어",
         "description": "거꾸로 쓴 단어도 숨깁니다. 더 어렵습니다."
       },
       {
+        "property": "accentColor",
         "title": "강조 색상",
         "description": "머리글 칩, 선택한 첫 글자, 버튼에 쓸 색상(선택 사항)."
       }

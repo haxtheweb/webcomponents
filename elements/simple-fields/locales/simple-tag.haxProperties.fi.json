@@ -16,6 +16,7 @@
         "description": "Johda korostusväri automaattisesti nimiketekstistä."
       },
       {
+        "property": "variant",
         "title": "Merkitys",
         "description": "Anna tunnisteelle merkitysväri. Jätä tyhjäksi neutraalia tunnistetta varten.",
         "options": {

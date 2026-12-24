@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ラベル",
         "description": "サイドノートのラベル。"
       },
       {
+        "property": "icon",
         "title": "アイコン",
         "description": "サイドノートのアイコン。"
       },
       {
+        "slot": "",
         "title": "コンテンツ",
         "description": "サイドノートのコンテンツ。"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "色",
         "description": "サイドノートの色合い。"
       }

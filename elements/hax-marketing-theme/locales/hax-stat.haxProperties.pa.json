@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ਜਿਸ ਸੰਖਿਆ ਤੱਕ ਗਿਣਨਾ ਹੈ"
       },
       {
+        "property": "prefix",
         "title": "ਸੰਖਿਆ ਤੋਂ ਪਹਿਲਾਂ"
       },
       {
+        "property": "suffix",
         "title": "ਸੰਖਿਆ ਤੋਂ ਬਾਅਦ"
       },
       {
+        "property": "value",
         "title": "ਸੰਖਿਆ ਦੀ ਥਾਂ ਸ਼ਬਦ"
       },
       {
+        "property": "label",
         "title": "ਇਹ ਕੀ ਗਿਣਦਾ ਹੈ"
-      },
-      {
-        "title": "hax.cloud ਤੇ ਕਹਾਣੀ ਦਾ ਪਤਾ (stories/ee450a19)"
       },
       {
         "property": "story",

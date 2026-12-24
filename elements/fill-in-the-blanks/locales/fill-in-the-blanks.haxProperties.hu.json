@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Összecsukható",
         "description": "A kérdés megjelenítése nyitható és zárható sorként. Az egyik megnyitása bezárja a mellette lévő többi összecsukható kérdést."
       },
       {
+        "property": "collapsed",
         "title": "Induljon összecsukva",
         "description": "Ha összecsukható, zárt sorként indul, amely csak a kérdést és az állapotát mutatja."
       },

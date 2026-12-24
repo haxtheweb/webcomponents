@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ウェブのデータ",
         "description": "ウェブの JSON バンドルの URL（PRAW でビルドされた ecosystem-webs.json）。"
       },
       {
+        "property": "web",
         "title": "ウェブ",
         "description": "最初に表示するウェブの ID。main はエコシステムウェブです。"
       },
       {
+        "property": "node",
         "title": "選択するタイル",
         "description": "ウェブを開いたときに選択するタイルの ID。"
       },
       {
+        "property": "tour",
         "title": "ツアー",
         "description": "開始するツアーの ID。"
       },
       {
+        "property": "listView",
         "title": "リスト表示で開始",
         "description": "図の代わりに入れ子のリストとしてウェブを表示します。"
       },
       {
+        "property": "compact",
         "title": "図のみ",
         "description": "図だけを図版として表示します: ヘッダー、ツアー、詳細、ステップバーなし。"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "表示の基準",
         "description": "すべてのタイルを 1 つの指標で表示して開始します。",
         "options": {

@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Aŭdvidaĵoj",
         "description": "La videoj kaj sonaĵoj en la ludlisto. Ne redaktataj ĉi tie: la konturo de la paĝo uzas ilin por scii kiujn blokojn oni povas faligi enen."
       },

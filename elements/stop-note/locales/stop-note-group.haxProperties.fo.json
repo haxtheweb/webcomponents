@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Heiti",
         "description": "Navn á bólkinum, sum skíggjalesarar kunngera, sum Ráð ella Hvat er nýtt."
       },
       {
+        "slot": "",
         "title": "Notur",
         "description": "Stop notes í bólkinum. Vegleiðingarkort, síðunotur og innrammað sitat kunnu eisini leggjast afturat."
       }

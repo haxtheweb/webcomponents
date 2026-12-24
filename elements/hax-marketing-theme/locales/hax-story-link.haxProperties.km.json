@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "កន្លែងដែលវានាំទៅ",
         "options": {
           "cloud": "hax.cloud រឿង",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "អាសយដ្ឋាននៅលើគេហទំព័រនោះ (រឿងនៅលើ hax.cloud មើលទៅដូចជា stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "វានិយាយអំពីអ្វី"
       },
       {
+        "property": "compact",
         "title": "បន្ទះតូច"
       },
       {
+        "property": "named",
         "title": "បង្ហាញអ្វីដែលវានិយាយអំពីក្នុងប៊ូតុង"
       }
     ]

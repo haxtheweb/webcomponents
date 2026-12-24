@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Musoro",
         "description": "Musoro kana mubvunzo unoratidzwa pamusoro pecrossword."
       },
       {
+        "property": "answers",
         "title": "Mazwi",
         "description": "Izwi rimwe nerimwe nepfungwa yaro. Gridi inogadzirwa kubva murondedzero iyi: izwi rakareba zvikuru rinoiswa kutanga uye mamwe anoriyambuka pamavara akagovaniswa."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Kuedza",
         "description": "Kangani mudzidzi anogona kutarisa. 0 zvinoreva kusingaperi."
       },
       {
+        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
         "description": "Ruvara rwesarudzo rwechip yemusoro, izwi riri kushanda nemabhatani ezviito."
       },
       {
+        "property": "collapsible",
         "title": "Inopetwa",
         "description": "Ratidza crossword iyi semutsara unovhurika nekuvhara. Kuvhura imwe kunovhara mimwe mibvunzo inopetwa iri padhuze nayo."
       },
       {
+        "property": "collapsed",
         "title": "Tanga yakapetwa",
         "description": "Kana ichipetwa, tanga semutsara wakavharwa unoratidza musoro nemamiriro awo chete."
       },
       {
+        "property": "gradingFormat",
         "title": "Fomati yemamakisi",
         "description": "OER Schema: fomati yemamakisi eongororo iyi (semuenzaniso mapoinzi, tsamba, muzana, kupedza)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Chinangwa chekudzidza",
         "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Zita rekuyedzwa",
         "description": "Zita rekuyedzwa rinoshandiswa pakuzivisa xAPI muhurongwa hwekuongorora."
       },
       {
+        "property": "forCourse",
         "title": "Kosi",
         "description": "OER Schema: kosi iyo ongororo iyi yakagadzirirwa."
       }

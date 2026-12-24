@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "الوجهة",
         "options": {
           "cloud": "hax.cloud، القصة",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "العنوان على ذلك الموقع (القصة على hax.cloud تبدو مثل stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "موضوعه"
       },
       {
+        "property": "compact",
         "title": "شارة صغيرة"
       },
       {
+        "property": "named",
         "title": "إظهار الموضوع في الزر"
       }
     ]

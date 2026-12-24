@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Tajuk"
       },
       {
+        "property": "link",
         "title": "Destinasi butang"
       },
       {
+        "property": "label",
         "title": "Teks butang"
       },
       {
+        "property": "left",
         "title": "Benih watak kiri"
       },
       {
+        "property": "right",
         "title": "Benih watak kanan"
       }
     ]

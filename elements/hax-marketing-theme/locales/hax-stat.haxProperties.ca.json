@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Nombre fins on comptar"
       },
       {
+        "property": "prefix",
         "title": "Abans del nombre"
       },
       {
+        "property": "suffix",
         "title": "Després del nombre"
       },
       {
+        "property": "value",
         "title": "Paraules en lloc d'un nombre"
       },
       {
+        "property": "label",
         "title": "Què compta"
-      },
-      {
-        "title": "Adreça de la història a hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

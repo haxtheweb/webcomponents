@@ -21,6 +21,7 @@
         "description": "Skjul ikonet, der bruges til at fremhæve teksten"
       },
       {
+        "property": "appearance",
         "title": "Udseende",
         "description": "Hvor meget vægt knappen har.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Størrelse",
         "description": "Knapstørrelse.",
         "options": {

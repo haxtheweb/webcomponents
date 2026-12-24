@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tajuk",
         "description": "Nama latih tubi ini, dipaparkan dalam pengepalanya."
       },
       {
+        "property": "operations",
         "title": "Operasi",
         "description": "Jenis soalan yang ditanya. Pelajar boleh mematikan mana-mana daripadanya sebelum bermula.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Nombor terkecil",
         "description": "Nombor terkecil yang digunakan dalam soalan. Nombor bulat, 0 atau lebih."
       },
       {
+        "property": "max",
         "title": "Nombor terbesar",
         "description": "Nombor terbesar yang digunakan dalam soalan. Jawapan dan pembahagi bahagi juga kekal dalam julat ini."
       },
       {
+        "property": "count",
         "title": "Bilangan soalan",
         "description": "Berapa banyak soalan dalam satu pusingan (1 hingga 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Had masa",
         "description": "Saat yang dibenarkan untuk satu pusingan. 0 bermaksud tiada pemasa, iaitu lalai: latih tubi bermasa menggagalkan pelajar yang memerlukan lebih masa. Apabila ditetapkan, pelajar masih boleh mematikan pemasa untuk diri mereka sendiri."
       },
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna cip pengepala dan butang. Biarkan kosong untuk mengikut tema."
       }

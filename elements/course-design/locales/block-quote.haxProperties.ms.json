@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Berbingkai",
         "description": "Lukis petikan pada bingkai blok yang dikongsi, dengan ikon dan label di atasnya, supaya ia sepadan dengan nota dan kad arahan."
       }

@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Naslov"
       },
       {
+        "property": "link",
         "title": "Kuda vodi dugme"
       },
       {
+        "property": "label",
         "title": "Tekst dugmeta"
       },
       {
+        "property": "left",
         "title": "Sjeme lijevog lika"
       },
       {
+        "property": "right",
         "title": "Sjeme desnog lika"
       }
     ]

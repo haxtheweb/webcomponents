@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketa",
         "description": "Alboko oharraren etiketa."
       },
       {
+        "property": "icon",
         "title": "Ikonoa",
         "description": "Alboko oharraren ikonoa."
       },
       {
+        "slot": "",
         "title": "Edukia",
         "description": "Alboko oharraren edukia."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kolorea",
         "description": "Alboko oharra tindatzeko kolorea."
       }

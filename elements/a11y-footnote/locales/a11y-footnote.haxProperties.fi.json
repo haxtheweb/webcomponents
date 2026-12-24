@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Huomautus",
         "description": "Alaviitteen teksti."
       },
       {
+        "property": "noPreview",
         "title": "Ei esikatselua",
         "description": "Älä näytä huomautusta, kun lukija vie osoittimen numeron päälle tai kohdistaa siihen."
       }

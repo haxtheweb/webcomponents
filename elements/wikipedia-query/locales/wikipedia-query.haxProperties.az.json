@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Məqalə adı",
         "description": "Vikipediyada axtarılacaq söz."
       },
       {
+        "property": "hideTitle",
         "title": "Başlığı gizlət",
         "description": "Məqalənin başlığının göstərilib-göstərilməməsi."
       },
       {
+        "property": "language",
         "title": "Dil",
         "description": "Məqalənin dili.",
         "options": {

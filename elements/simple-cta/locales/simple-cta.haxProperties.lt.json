@@ -21,6 +21,7 @@
         "description": "Slėpti tekstą paryškinančią piktogramą"
       },
       {
+        "property": "appearance",
         "title": "Išvaizda",
         "description": "Kiek mygtukas išryškintas.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Dydis",
         "description": "Mygtuko dydis.",
         "options": {

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Navnîşana HAX di gerokê de",
         "description": "Girêdan li ku vedibe; ?skeleton= û &name= lê tên zêdekirin"
       },
       {
+        "property": "exclude",
         "title": "Malperên destpêkê yên ku derxîne",
         "description": "Navên makîneyê, bi bêhnokê veqetandî"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lîsteya malperên destpêkê",
         "description": "Navnîşana lîsteya skeletonan (formata ku app-hax dixwîne)"
       }

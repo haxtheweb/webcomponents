@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Eingabeart",
         "description": "Wie Lernende angeben, wie es für sie läuft. Beide verwenden eine Skala von 0 bis 4 (Note: F=0, D=1, C=2, B=3, A=4; Stimmung: sehr schlecht=0 bis großartig=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Frage",
         "description": "Frage an die Lernenden. Leer lassen, um den Standard für die Eingabeart zu verwenden."
       },
       {
+        "property": "nudges",
         "title": "Impulse",
         "description": "Rückmeldung, die für einen Bereich von Antworten angezeigt wird. Es wird der erste passende Bereich verwendet."
       }

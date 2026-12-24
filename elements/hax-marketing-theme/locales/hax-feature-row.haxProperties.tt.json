@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Кечкенә тамга"
       },
       {
+        "property": "heading",
         "title": "Башлык"
       },
       {
+        "property": "image",
         "title": "Рәсем"
       },
       {
+        "property": "alt",
         "title": "Рәсем нәрсә күрсәтә"
       },
       {
+        "property": "flip",
         "title": "Рәсем уң якта"
       },
       {
+        "property": "color",
         "title": "Күләгә төсе (DDD исеме, буш булса палитрага иярә)"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Yorliq",
         "description": "Ekran o‘quvchilari e’lon qiladigan guruh nomi, masalan Maslahatlar yoki Yangiliklar."
       },
       {
+        "slot": "",
         "title": "Eslatmalar",
         "description": "Guruhdagi eslatmalar. Ko‘rsatma kartalari, yon eslatmalar va ramkali iqtiboslarni ham qo‘shish mumkin."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Obere akara aha"
       },
       {
+        "property": "heading",
         "title": "Isiokwu"
       },
       {
+        "property": "image",
         "title": "Foto"
       },
       {
+        "property": "alt",
         "title": "Ihe foto ahụ na-egosi"
       },
       {
+        "property": "flip",
         "title": "Foto n'aka nri"
       },
       {
+        "property": "color",
         "title": "Agba onyinyo (aha DDD, efu na-eso paleti)"
       }
     ]

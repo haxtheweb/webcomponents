@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "லேபிள்",
         "description": "பக்கக் குறிப்பின் லேபிள்."
       },
       {
+        "property": "icon",
         "title": "ஐகான்",
         "description": "பக்கக் குறிப்பின் ஐகான்."
       },
       {
+        "slot": "",
         "title": "உள்ளடக்கம்",
         "description": "பக்கக் குறிப்பின் உள்ளடக்கம்."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "நிறம்",
         "description": "பக்கக் குறிப்புக்குச் சாயமிடப்படும் நிறம்."
       }

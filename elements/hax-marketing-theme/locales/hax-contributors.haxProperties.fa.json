@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "فایل فهرست (JSON)"
       },
       {
+        "property": "show",
         "title": "نما: landed، lab یا code"
       },
       {
+        "property": "limit",
         "title": "بیشترین تعداد افراد برای نمایش (۰ یعنی همه)"
       }
     ]

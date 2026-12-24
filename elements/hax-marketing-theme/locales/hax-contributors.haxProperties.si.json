@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "නාමාවලි ගොනුව (JSON)"
       },
       {
+        "property": "show",
         "title": "දසුන: landed, lab හෝ code"
       },
       {
+        "property": "limit",
         "title": "පෙන්වීමට උපරිම පුද්ගලයින් (0 යනු සියල්ලම)"
       }
     ]

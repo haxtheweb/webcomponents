@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Beschriftung",
         "description": "Was die Zahl misst."
       },
       {
+        "property": "value",
         "title": "Wert",
         "description": "Die Zahl. Eine einfache Zahl wird nach der Sprache der Seite gruppiert; alles andere wird wie geschrieben angezeigt."
       },
       {
+        "property": "change",
         "title": "Veränderung",
         "description": "Wie sie sich verändert hat, in Worten, etwa 6 % in diesem Semester."
       },
       {
+        "property": "trend",
         "title": "Richtung",
         "description": "Ob die Veränderung nach oben oder unten geht.",
         "options": {

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Дані мережі",
         "description": "URL JSON-пакета мереж (створюється в PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Мережа",
         "description": "ID мережі, яку показати першою; main — мережа екосистеми."
       },
       {
+        "property": "node",
         "title": "Вибрана плитка",
         "description": "ID плитки, яку вибрати під час відкриття мережі."
       },
       {
+        "property": "tour",
         "title": "Екскурсія",
         "description": "ID екскурсії, з якої почати."
       },
       {
+        "property": "listView",
         "title": "Почати у вигляді списку",
         "description": "Показувати мережу як вкладені списки замість малюнка."
       },
       {
+        "property": "compact",
         "title": "Лише малюнок",
         "description": "Показувати лише малюнок як ілюстрацію: без заголовка, екскурсій, деталей і смуги кроків."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Відображати за",
         "description": "Почати з відображення кожної плитки за одним показником.",
         "options": {

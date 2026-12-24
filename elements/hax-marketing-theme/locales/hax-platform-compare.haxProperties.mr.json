@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "तुलना डेटा (JSON)"
       },
       {
+        "property": "a",
         "title": "डावा प्लॅटफॉर्म id"
       },
       {
+        "property": "b",
         "title": "उजवा प्लॅटफॉर्म id"
       }
     ]

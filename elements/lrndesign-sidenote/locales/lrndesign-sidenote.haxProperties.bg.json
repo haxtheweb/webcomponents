@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Етикет",
         "description": "Етикетът на страничната бележка."
       },
       {
+        "property": "icon",
         "title": "Икона",
         "description": "Иконата на страничната бележка."
       },
       {
+        "slot": "",
         "title": "Съдържание",
         "description": "Съдържание на страничната бележка."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Цвят",
         "description": "Цветът, с който е оцветена страничната бележка."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Àmì kékeré"
       },
       {
+        "property": "heading",
         "title": "Àkọlé"
       },
       {
+        "property": "image",
         "title": "Àwòrán"
       },
       {
+        "property": "alt",
         "title": "Ohun tí àwòrán náà fihàn"
       },
       {
+        "property": "flip",
         "title": "Àwòrán ní ọ̀tún"
       },
       {
+        "property": "color",
         "title": "Àwọ̀ òjìji (orúkọ DDD, òfo ń tẹ̀lé àpò àwọ̀)"
       }
     ]

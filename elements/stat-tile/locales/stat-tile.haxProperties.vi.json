@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nhãn",
         "description": "Con số đo lường điều gì."
       },
       {
+        "property": "value",
         "title": "Giá trị",
         "description": "Con số. Số thường được nhóm theo ngôn ngữ của trang; mọi thứ khác hiển thị như đã viết."
       },
       {
+        "property": "change",
         "title": "Thay đổi",
         "description": "Mức thay đổi bằng lời, ví dụ 6% học kỳ này."
       },
       {
+        "property": "trend",
         "title": "Hướng",
         "description": "Thay đổi tăng hay giảm.",
         "options": {

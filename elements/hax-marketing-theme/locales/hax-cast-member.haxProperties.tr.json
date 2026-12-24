@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Bu kim"
       },
       {
+        "property": "preset",
         "title": "Karakter türü"
       },
       {
+        "property": "seed",
         "title": "Karakter tohumu"
       },
       {
+        "property": "color",
         "title": "Sahne rengi (DDD adı)"
       },
       {
+        "property": "link",
         "title": "Düğmenin gittiği yer"
       },
       {
+        "property": "label",
         "title": "Düğme metni"
       }
     ]

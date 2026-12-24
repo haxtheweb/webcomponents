@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kani waa ayo"
       },
       {
+        "property": "preset",
         "title": "Nooca shakhsiga"
       },
       {
+        "property": "seed",
         "title": "Abuurka shakhsiga"
       },
       {
+        "property": "color",
         "title": "Midabka masraxa (magaca DDD)"
       },
       {
+        "property": "link",
         "title": "Meesha badhanku u socdo"
       },
       {
+        "property": "label",
         "title": "Qoraalka badhanka"
       }
     ]

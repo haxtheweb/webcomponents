@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ಎಣಿಸಬೇಕಾದ ಸಂಖ್ಯೆ"
       },
       {
+        "property": "prefix",
         "title": "ಸಂಖ್ಯೆಯ ಮೊದಲು"
       },
       {
+        "property": "suffix",
         "title": "ಸಂಖ್ಯೆಯ ನಂತರ"
       },
       {
+        "property": "value",
         "title": "ಸಂಖ್ಯೆಯ ಬದಲಿಗೆ ಪದಗಳು"
       },
       {
+        "property": "label",
         "title": "ಅದು ಏನನ್ನು ಎಣಿಸುತ್ತದೆ"
-      },
-      {
-        "title": "hax.cloud ನಲ್ಲಿ ಕಥೆಯ ವಿಳಾಸ (stories/ee450a19)"
       },
       {
         "property": "story",

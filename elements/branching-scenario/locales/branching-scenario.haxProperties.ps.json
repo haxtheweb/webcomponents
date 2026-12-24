@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "سرلیک",
         "description": "د سناریو نوم، په سرلیک کې ښودل کېږي."
       },
       {
+        "property": "start",
         "title": "د پیل صحنه",
         "description": "د هغې صحنې id چې زده‌کوونکي پکې پیل کوي. د لومړۍ صحنې څخه د پیل لپاره یې تش پرېږدئ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "د ټینګار رنګ",
         "description": "د سرلیک چپ، تڼیو او د انتخاب د څنډې لپاره اختیاري رنګ."
       }

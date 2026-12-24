@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Pozadina slike",
         "description": "Pozadina iza nacrtanih slika. Automatski je dodaje samo kad bi crtež bio teško vidljiv na stranici, npr. tamne linije u tamnom načinu.",
         "options": {

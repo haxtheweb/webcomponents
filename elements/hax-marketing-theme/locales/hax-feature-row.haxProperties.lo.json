@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ປ້າຍນ້ອຍ"
       },
       {
+        "property": "heading",
         "title": "ຫົວຂໍ້"
       },
       {
+        "property": "image",
         "title": "ຮູບ"
       },
       {
+        "property": "alt",
         "title": "ຮູບສະແດງຫຍັງ"
       },
       {
+        "property": "flip",
         "title": "ຮູບຢູ່ເບື້ອງຂວາ"
       },
       {
+        "property": "color",
         "title": "ສີເງົາ (ຊື່ DDD, ຫວ່າງຈະຕາມຈານສີ)"
       }
     ]

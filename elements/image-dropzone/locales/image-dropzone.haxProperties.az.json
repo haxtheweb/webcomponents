@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Şəkil",
         "description": "Öyrənənlərin etiket yerləşdirdiyi şəkil."
       },
       {
+        "property": "alt",
         "title": "Alternativ mətn",
         "description": "Şəkli görə bilməyən insanlar üçün təsvir edir. Etiketlərin hara getdiyini açıqlamayın."
       },
       {
+        "property": "mediaTitle",
         "title": "Şəklin başlığı",
         "description": "Şəkil üçün onun üstündə göstərilən qısa görünən başlıq."
       },
       {
+        "property": "question",
         "title": "Sual",
         "description": "Öyrənənlərdən etiketlərlə nə etmək tələb olunur."
       },
       {
+        "property": "answers",
         "title": "Etiketlər və zonalar",
         "description": "Hər element öyrənənlərin yerləşdirə biləcəyi etiketdir. Zonasını şəkildə yerləşdirmək üçün etiketə zona adı verin; zona adı olmayan etiket heç yerə aid olmayan artıq etiketdir. Zona rəqəmləri şəklin faizləridir."
       },
       {
+        "slot": "caption",
         "title": "Başlıq yazısı",
         "description": "Şəklin altında göstərilən ixtiyari başlıq yazısı."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Cəhdlər",
         "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir."
       },
       {
+        "property": "randomize",
         "title": "Etiketləri qarışdır",
         "description": "Etiketləri hər ziyarətdə fərqli ardıcıllıqla göstər."
       },
       {
+        "property": "collapsible",
         "title": "Yığıla bilən",
         "description": "Bu sualı açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır."
       },
       {
+        "property": "collapsed",
         "title": "Yığılmış başla",
         "description": "Yığıla bilən olduqda yalnız sualı və statusunu göstərən bağlı sətir kimi başla."
       },
       {
+        "property": "gradingFormat",
         "title": "Qiymətləndirmə formatı",
         "description": "OER Schema: bu qiymətləndirmə üçün qiymətləndirmə formatı (məsələn, xal, hərf, faiz, tamamlama)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Təlim məqsədi",
         "description": "OER Schema: bu qiymətləndirmə ilə əlaqəli təlim məqsədi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testin adı",
         "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: bu qiymətləndirmənin nəzərdə tutulduğu kurs."
       }

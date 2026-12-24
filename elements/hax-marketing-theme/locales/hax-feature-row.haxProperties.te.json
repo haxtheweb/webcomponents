@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "చిన్న లేబుల్"
       },
       {
+        "property": "heading",
         "title": "శీర్షిక"
       },
       {
+        "property": "image",
         "title": "చిత్రం"
       },
       {
+        "property": "alt",
         "title": "చిత్రం ఏమి చూపుతుంది"
       },
       {
+        "property": "flip",
         "title": "కుడివైపు చిత్రం"
       },
       {
+        "property": "color",
         "title": "నీడ రంగు (DDD పేరు, ఖాళీ అయితే పాలెట్‌ను అనుసరిస్తుంది)"
       }
     ]

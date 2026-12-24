@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Me kornizë",
         "description": "Vizato citimin në kornizën e përbashkët të bllokut, me ikonë dhe etiketë sipër, që të përputhet me shënimet dhe kartat e udhëzimeve."
       }

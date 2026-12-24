@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Pastaba",
         "description": "Išnašos tekstas."
       },
       {
+        "property": "noPreview",
         "title": "Be peržiūros",
         "description": "Nerodyti pastabos, kai skaitytojas užveda pelę ant skaičiaus ar jį sufokusuoja."
       }

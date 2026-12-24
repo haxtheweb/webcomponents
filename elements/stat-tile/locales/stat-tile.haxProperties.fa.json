@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "برچسب",
         "description": "عدد چه چیزی را می‌سنجد."
       },
       {
+        "property": "value",
         "title": "مقدار",
         "description": "عدد. عدد ساده بر اساس زبان صفحه گروه‌بندی می‌شود؛ هر چیز دیگری همان‌طور که نوشته شده نمایش داده می‌شود."
       },
       {
+        "property": "change",
         "title": "تغییر",
         "description": "چگونه تغییر کرد، با واژه‌ها، مثلاً ۶٪ در این ترم."
       },
       {
+        "property": "trend",
         "title": "جهت",
         "description": "آیا تغییر رو به بالا است یا پایین.",
         "options": {

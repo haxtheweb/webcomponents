@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Názov"
       },
       {
+        "property": "phrase",
         "title": "Fráza"
       },
       {
+        "property": "icon",
         "title": "Ikona"
       },
       {
+        "property": "color",
         "title": "Farba (názov DDD)"
       },
       {
+        "property": "order",
         "title": "Ktorý pilier, 1 až 7"
       },
       {
+        "property": "compact",
         "title": "Malá karta"
       },
       {
+        "property": "link",
         "title": "Kam ide názov"
       }
     ]

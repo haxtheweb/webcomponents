@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Suti",
         "description": "Kay wakichiyp sutin, uma siq'inpi rikuchisqa."
       },
       {
+        "property": "operations",
         "title": "Ruraykuna",
         "description": "Ima laya sasachakuykunam tapukun. Yachaqaqkunaqa qallarinankupaq ñawpaqta mayqintapas wañuchiyta atinku.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Aswan huch'uy yupay",
         "description": "Sasachakuypi llamk'achisqa aswan huch'uy yupay. Hunt'asqa yupaykuna, 0 utaq aswan."
       },
       {
+        "property": "max",
         "title": "Aswan hatun yupay",
         "description": "Sasachakuypi llamk'achisqa aswan hatun yupay. Rakiy kutichiykuna rakiqkunapas kay saywapim qhipakunku."
       },
       {
+        "property": "count",
         "title": "Sasachakuykunap yupaynin",
         "description": "Huk puriypi hayk'a sasachakuykunam kan (1 manta 100 kama)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Pacha saywa",
         "description": "Llapan puriypaq saqisqa segundokuna. 0 niyta munan mana pacha tupuq, ñawpaqmanta kaqmi: pachawan wakichiykunaqa aswan pachata munaq yachaqaqkunata urmachin. Churasqa kaptinqa, yachaqaqkunaqa pacha tupuqta paykunapaq wañuchiyta atillankutaqmi."
       },
       {
+        "property": "accentColor",
         "title": "Sapaqchay llimp'i",
         "description": "Uma siq'i chip, ñit'inakunap llimp'in. Ch'usaqta saqiy rikchayta qatinanpaq."
       }

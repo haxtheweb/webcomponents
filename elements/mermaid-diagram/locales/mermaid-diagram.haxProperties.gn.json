@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Téra",
         "description": "Ojehechauka ta'ãngarysýi ári ha ojeipuru héra ramo."
       },
       {
+        "property": "code",
         "title": "Ta'ãngarysýi ypykue",
         "description": "Moñe'ẽrã Mermaid, techapyrã: flowchart TD, upéi peteĩ tysýi peteĩteĩ juajuhápe g̃uarã A[Draft] --> B{Ready?}-icha. Embojoapy |label| peteĩ hu'y rire emoĩ hag̃ua teraguã. Ta'ãngahaipy oñembopyahu rehai aja."
       },
       {
+        "property": "description",
         "title": "Moñe'ẽrã ambue",
         "description": "Emombe'u mba'épa ohechauka ta'ãngarysýi umi tapicha ndaikatúivape ohecha. Eheja nandi jeku'e ta'ãngarysýipe ojehai hag̃ua ndéve ijehasakuéra."
       },
       {
+        "slot": "caption",
         "title": "Ta'ãnga rehegua",
         "description": "Ta'ãnga rehegua ojeiporavokuaáva ojehechaukáva ta'ãngarysýi guýpe."
       },
       {
+        "property": "showSource",
         "title": "Ehechauka ypykue",
         "description": "Ehechauka ta'ãngarysýi moñe'ẽrã ta'ãngahaipy ykére."
       },
       {
+        "property": "showDescription",
         "title": "Ehechauka moñe'ẽrã ambue",
         "description": "Ehechauka moñe'ẽrã ambue ta'ãngahaipy guýpe. Oĩ meme mba'erechaha moñe'ẽhárape g̃uarã."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Ypykue marandurenda",
         "description": "Peteĩ marandurenda .mmd kundaharape oñeta'ãngahai hag̃ua moñe'ẽrã yvategua rendaguépe (https térã tape ko tendápe)."
       },
       {
+        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
         "description": "Ta'ãngachu'i chip sa'y iñakãme."
       }

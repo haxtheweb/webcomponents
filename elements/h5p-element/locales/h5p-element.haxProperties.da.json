@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-fil",
         "description": "Upload eller link til en .h5p-fil. Den pakkes ud i browseren; der kræves ingen H5P-server."
       }

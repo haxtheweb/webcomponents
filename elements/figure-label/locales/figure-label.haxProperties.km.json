@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "លេខរូបភាព",
         "description": "លេខ ឬស្លាកខ្លីសម្រាប់រូបភាព ឧ. 1.3"
       },
       {
+        "property": "description",
         "title": "ការពិពណ៌នា",
         "description": "ការពិពណ៌នាខ្លីនៃរូបភាព"
       }

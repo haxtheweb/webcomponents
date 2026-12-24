@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Oznaka",
         "description": "Oznaka bočne bilješke."
       },
       {
+        "property": "icon",
         "title": "Ikona",
         "description": "Ikona bočne bilješke."
       },
       {
+        "slot": "",
         "title": "Sadržaj",
         "description": "Sadržaj bočne bilješke."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Boja",
         "description": "Boja kojom je bočna bilješka obojena."
       }

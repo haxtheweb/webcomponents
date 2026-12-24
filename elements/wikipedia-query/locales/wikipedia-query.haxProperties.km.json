@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "ឈ្មោះអត្ថបទ",
         "description": "ពាក្យសម្រាប់ស្វែងរកនៅលើ Wikipedia។"
       },
       {
+        "property": "hideTitle",
         "title": "លាក់ចំណងជើង",
         "description": "ថាតើត្រូវបង្ហាញចំណងជើងអត្ថបទឬទេ។"
       },
       {
+        "property": "language",
         "title": "ភាសា",
         "description": "ភាសានៃអត្ថបទ។",
         "options": {

@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "အိုင်ကွန်"
       },
       {
+        "property": "label",
         "title": "တံဆိပ်"
       }
     ]

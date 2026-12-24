@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Датотека со список (JSON)"
       },
       {
+        "property": "show",
         "title": "Приказ: landed, lab или code"
       },
       {
+        "property": "limit",
         "title": "Најмногу луѓе за прикажување (0 значи сите)"
       }
     ]

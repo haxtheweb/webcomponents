@@ -21,6 +21,7 @@
         "description": "Мәтінді ерекшелеуге арналған белгішені жасыру"
       },
       {
+        "property": "appearance",
         "title": "Сыртқы түрі",
         "description": "Батырманың қаншалықты ерекшеленетіні.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Өлшем",
         "description": "Батырма өлшемі.",
         "options": {

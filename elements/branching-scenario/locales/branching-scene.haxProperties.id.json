@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID adegan",
         "description": "Tujuan tautan pilihan: tautan ke # diikuti ID ini mengarah ke adegan ini. Huruf, angka, dan tanda hubung."
       },
       {
+        "property": "heading",
         "title": "Judul",
         "description": "Judul adegan."
       },
       {
+        "property": "ending",
         "title": "Akhir",
         "description": "Apakah adegan ini mengakhiri jalur, dan bagaimana hasilnya.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Skor",
         "description": "Skor untuk mencapai akhir ini. Skor akhir tertinggi dalam skenario menjadi nilai maksimum."
       }

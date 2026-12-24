@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Auðkenni eiginleika",
         "description": "Auðkenni vefeiginleikans, til dæmis anchor-positioning. Finndu auðkenni á webstatus.dev; auðkennið er síðasti hluti URL síðu eiginleikans."
       }

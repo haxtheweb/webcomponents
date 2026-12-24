@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Lloji i hyrjes",
         "description": "Si raporton studenti se si po ia del. Të dyja përdorin një shkallë nga 0 në 4 (nota: F=0, D=1, C=2, B=3, A=4; gjendja: shumë keq=0 deri te shkëlqyeshëm=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pyetja",
         "description": "Pyetja për studentin. Lëre bosh për të përdorur parazgjedhjen e llojit të hyrjes."
       },
       {
+        "property": "nudges",
         "title": "Shtysat",
         "description": "Reagimi i shfaqur për një varg përgjigjesh. Përdoret vargu i parë që përputhet."
       }

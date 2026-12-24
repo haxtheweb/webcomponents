@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cím",
         "description": "A gyakorlat neve, a fejlécében jelenik meg."
       },
       {
+        "property": "operations",
         "title": "Műveletek",
         "description": "Milyen feladatok szerepeljenek. A tanulók kezdés előtt bármelyiket kikapcsolhatják.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Legkisebb szám",
         "description": "A feladatokban használt legkisebb szám. Egész szám, 0 vagy több."
       },
       {
+        "property": "max",
         "title": "Legnagyobb szám",
         "description": "A feladatokban használt legnagyobb szám. Az osztás eredményei és osztói is ebben a tartományban maradnak."
       },
       {
+        "property": "count",
         "title": "Feladatok száma",
         "description": "Hány feladat legyen egy körben (1–100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Időkorlát",
         "description": "Egy teljes körre engedélyezett másodpercek. A 0 azt jelenti, hogy nincs időzítő, ez az alapértelmezés: az időre menő gyakorlatok cserben hagyják azokat a tanulókat, akiknek több idő kell. Ha be van állítva, a tanulók maguknak továbbra is kikapcsolhatják az időzítőt."
       },
       {
+        "property": "accentColor",
         "title": "Kiemelőszín",
         "description": "A fejléccímke és a gombok színe. Hagyja üresen, hogy a témát kövesse."
       }

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Larawan o video",
         "description": "Isang JPG, PNG, WebP, GIF, MP4 o WebM na file."
       },
       {
+        "property": "alt",
         "title": "Alternatibong teksto",
         "description": "Ilarawan ang larawan. Iwanang blangko kung dekorasyon lang ito."
       },
       {
+        "property": "heading",
         "title": "Heading",
         "description": "Heading na ipinapakita sa ibabaw ng media. Iwanang blangko kung wala."
       },
       {
+        "slot": "",
         "title": "Teksto",
         "description": "Tekstong ipinapakita sa ilalim ng heading, sa ibabaw ng media."
       },
       {
+        "property": "fullWidth",
         "title": "Buong lapad",
         "description": "Umabot mula gilid hanggang gilid sa halip na nasa column ng nilalaman."
       },
       {
+        "property": "height",
         "title": "Taas",
         "options": {
           "tall": "Mataas",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Framing",
         "description": "Kung paano nakapuwesto ang larawan sa bawat laki ng screen"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Fade",
         "description": "Kulay na nakapatong sa media. Kapag may heading o teksto, palaging mayroon, para manatiling nababasa ang teksto.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Posisyon ng teksto",
         "options": {
           "bottom": "Ibaba",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Focal point pahalang",
         "description": "Bahagi ng larawan na nananatiling nakikita kapag na-crop, mula 0 (kaliwa) hanggang 100 (kanan)."
       },
       {
+        "property": "focalY",
         "title": "Focal point pababa",
         "description": "Bahagi ng larawan na nananatiling nakikita kapag na-crop, mula 0 (itaas) hanggang 100 (ibaba)."
       }

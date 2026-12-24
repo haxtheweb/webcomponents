@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Mata-duree",
         "description": "Dayaagiraamii ol mul'ata, akka maqaa isaattis fayyada."
       },
       {
+        "property": "code",
         "title": "Madda dayaagiraamii",
         "description": "Barreeffama Mermaid, fakkeenyaaf: flowchart TD, achiis walqunnamtii tokkoof sarara tokko kan akka A[Draft] --> B{Ready?}. Maqaa kennuuf xiyya booda |label| dabali. Yeroo barreessitu fakkiin ni haaromfama."
       },
       {
+        "property": "description",
         "title": "Barreeffama bakka bu'aa",
         "description": "Namoota arguu hin dandeenyeef waan dayaagiraamiin agarsiisu ibsi. Tarkaanfiiwwan isaa akka siif tarreeffamaniif chaartii yaa'insaa irratti duwwaa dhiisi."
       },
       {
+        "slot": "caption",
         "title": "Ibsa suuraa",
         "description": "Ibsa suuraa filannoo dayaagiraamii jala mul'atu."
       },
       {
+        "property": "showSource",
         "title": "Madda agarsiisi",
         "description": "Barreeffama dayaagiraamii fakkii cinaatti agarsiisi."
       },
       {
+        "property": "showDescription",
         "title": "Barreeffama bakka bu'aa agarsiisi",
         "description": "Barreeffama bakka bu'aa fakkii jalatti agarsiisi. Dubbistoota iskiriiniitiif yeroo hunda ni argama."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Faayilii maddaa",
         "description": "Teessoo faayilii .mmd barreeffama olitti jiru mannaa kaafamu (https ykn karaa marsariitii kana irratti)."
       },
       {
+        "property": "accentColor",
         "title": "Halluu calaqqee",
         "description": "Halluu chip mallattoo mata-duree keessaa."
       }

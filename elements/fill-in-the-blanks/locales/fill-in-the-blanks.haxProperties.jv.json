@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Bisa dilipat",
         "description": "Tampilake pitakon iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji bakal nutup pitakon bisa dilipat liyane ing sandhinge."
       },
       {
+        "property": "collapsed",
         "title": "Wiwit kanthi dilipat",
         "description": "Yen bisa dilipat, wiwit minangka baris sing ditutup lan mung nuduhake pitakon lan statuse."
       },

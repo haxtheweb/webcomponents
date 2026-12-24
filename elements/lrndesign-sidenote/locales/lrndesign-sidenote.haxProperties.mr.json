@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "लेबल",
         "description": "बाजूच्या टीपेचे लेबल."
       },
       {
+        "property": "icon",
         "title": "चिन्ह",
         "description": "बाजूच्या टीपेचे चिन्ह."
       },
       {
+        "slot": "",
         "title": "मजकूर",
         "description": "बाजूच्या टीपेचा मजकूर."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "रंग",
         "description": "बाजूच्या टीपेला दिलेली रंगछटा."
       }

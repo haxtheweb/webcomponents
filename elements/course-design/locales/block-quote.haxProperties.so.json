@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Jir leh",
         "description": "Ku sawir xigashada jirka block-ga ee la wadaago, oo leh astaan iyo calaamad korkeeda, si ay ula jaan qaaddo qoraallada iyo kaarardka tilmaamaha."
       }

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ምስል ወይም ቪዲዮ",
         "description": "JPG፣ PNG፣ WebP፣ GIF፣ MP4 ወይም WebM ፋይል።"
       },
       {
+        "property": "alt",
         "title": "አማራጭ ጽሑፍ",
         "description": "ምስሉን ይግለጹ። ለማስጌጥ ብቻ ከሆነ ባዶ ይተዉት።"
       },
       {
+        "property": "heading",
         "title": "ርዕስ",
         "description": "በሚዲያው ላይ የሚታይ ርዕስ። ለምንም ባዶ ይተዉት።"
       },
       {
+        "slot": "",
         "title": "ጽሑፍ",
         "description": "ከርዕሱ ስር፣ በሚዲያው ላይ የሚታይ ጽሑፍ።"
       },
       {
+        "property": "fullWidth",
         "title": "ሙሉ ስፋት",
         "description": "በይዘት አምዱ ውስጥ ከመቀመጥ ይልቅ ከጠርዝ እስከ ጠርዝ ይዘርጋ።"
       },
       {
+        "property": "height",
         "title": "ቁመት",
         "options": {
           "tall": "ረጅም",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "ክፈፍ ማስተካከያ",
         "description": "ፎቶው በእያንዳንዱ የማያ ገጽ መጠን እንዴት እንደሚቀመጥ"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "ማደብዘዝ",
         "description": "በሚዲያው ላይ የሚደረብ ቀለም። ርዕስ ወይም ጽሑፍ ሲኖር ጽሑፉ እንዲነበብ ሁልጊዜ አንድ አለ።",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "የጽሑፍ አቀማመጥ",
         "options": {
           "bottom": "ታች",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "የትኩረት ነጥብ በአግድም",
         "description": "ሲከረከም በእይታ የሚቆየው የምስሉ ክፍል፣ ከ0 (ግራ) እስከ 100 (ቀኝ)።"
       },
       {
+        "property": "focalY",
         "title": "የትኩረት ነጥብ በቁልቁል",
         "description": "ሲከረከም በእይታ የሚቆየው የምስሉ ክፍል፣ ከ0 (ላይ) እስከ 100 (ታች)።"
       }

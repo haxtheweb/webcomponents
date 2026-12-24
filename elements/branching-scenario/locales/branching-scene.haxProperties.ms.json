@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID babak",
         "description": "Sasaran pautan pilihan: pautan ke # diikuti ID ini membawa ke babak ini. Huruf, nombor dan sempang."
       },
       {
+        "property": "heading",
         "title": "Tajuk",
         "description": "Tajuk babak."
       },
       {
+        "property": "ending",
         "title": "Pengakhiran",
         "description": "Sama ada babak ini menamatkan laluan, dan bagaimana kesudahannya.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Skor",
         "description": "Skor untuk mencapai pengakhiran ini. Skor pengakhiran tertinggi dalam senario ialah maksimum."
       }

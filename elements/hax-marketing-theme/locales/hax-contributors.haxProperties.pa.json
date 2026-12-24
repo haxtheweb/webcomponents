@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ਸੂਚੀ ਫ਼ਾਈਲ (JSON)"
       },
       {
+        "property": "show",
         "title": "ਦ੍ਰਿਸ਼: landed, lab ਜਾਂ code"
       },
       {
+        "property": "limit",
         "title": "ਵੱਧ ਤੋਂ ਵੱਧ ਦਿਖਾਉਣ ਵਾਲੇ ਲੋਕ (0 ਮਤਲਬ ਸਾਰੇ)"
       }
     ]

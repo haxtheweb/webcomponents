@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Bildebakgrunn",
         "description": "Bakgrunn bak tegnede bilder. Automatisk legger til en bare når tegningen ville vært vanskelig å se på siden, for eksempel mørke linjer i mørk modus.",
         "options": {

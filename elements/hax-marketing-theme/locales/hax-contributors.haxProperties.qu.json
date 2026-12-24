@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Suti lista willañiqi (JSON)"
       },
       {
+        "property": "show",
         "title": "Qhaway: landed, lab utaq code"
       },
       {
+        "property": "limit",
         "title": "Rikuchinapaq aswan achka runakuna (0 llapanmi)"
       }
     ]

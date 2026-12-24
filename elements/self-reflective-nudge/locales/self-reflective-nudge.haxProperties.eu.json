@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Sarreraren mota",
         "description": "Ikasleak nola doakion adierazteko modua. Biek 0tik 4rako eskala erabiltzen dute (nota: F=0, D=1, C=2, B=3, A=4; aldartea: oso baxua=0 eta bikaina=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Galdera",
         "description": "Ikasleari egiten zaion galdera. Utzi hutsik sarrera motaren lehenetsia erabiltzeko."
       },
       {
+        "property": "nudges",
         "title": "Bultzadak",
         "description": "Erantzun-tarte baterako erakusten den iritzia. Bat datorren lehen tartea erabiltzen da."
       }

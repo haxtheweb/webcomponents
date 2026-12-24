@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Anteckning",
         "description": "Fotnotens text."
       },
       {
+        "property": "noPreview",
         "title": "Ingen förhandsvisning",
         "description": "Visa inte anteckningen när en läsare hovrar över eller fokuserar siffran."
       }

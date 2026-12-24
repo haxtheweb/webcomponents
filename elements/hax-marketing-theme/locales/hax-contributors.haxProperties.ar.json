@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ملف القائمة (JSON)"
       },
       {
+        "property": "show",
         "title": "العرض: landed أو lab أو code"
       },
       {
+        "property": "limit",
         "title": "أقصى عدد من الأشخاص للعرض (0 يعني الكل)"
       }
     ]

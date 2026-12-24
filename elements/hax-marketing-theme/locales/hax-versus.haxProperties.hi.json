@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "शीर्षक"
       },
       {
+        "property": "link",
         "title": "बटन कहाँ ले जाता है"
       },
       {
+        "property": "label",
         "title": "बटन का टेक्स्ट"
       },
       {
+        "property": "left",
         "title": "बाएँ पात्र का सीड"
       },
       {
+        "property": "right",
         "title": "दाएँ पात्र का सीड"
       }
     ]

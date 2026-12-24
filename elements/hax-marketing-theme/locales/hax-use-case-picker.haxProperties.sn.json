@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Kero yeHAX mubrowser",
         "description": "Panovhurika link; inowedzerwa ?skeleton= ne &name="
       },
       {
+        "property": "exclude",
         "title": "Masaiti ekutanga ekusiya",
         "description": "Mazita emuchina, akaparadzaniswa nekoma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Rondedzero yemasaiti ekutanga",
         "description": "Kero yerondedzero yemaskeleton (fomati inoverengwa ne app-hax)"
       }

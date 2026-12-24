@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P failas",
         "description": "Įkelkite .h5p failą arba pateikite nuorodą į jį. Jis išpakuojamas naršyklėje; H5P serverio nereikia."
       }

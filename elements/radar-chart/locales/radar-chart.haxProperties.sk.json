@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Názov",
         "description": "Nadpis grafu; používa sa aj ako jeho prístupný názov."
       },
       {
+        "property": "maxScore",
         "title": "Maximálne skóre",
         "description": "Najvyššia hodnota na stupnici."
       },
       {
+        "property": "categories",
         "title": "Kategórie",
         "description": "Jedna kategória na riadok. Potrebné aspoň 3."
       },
       {
+        "property": "scores",
         "title": "Skóre",
         "description": "Čísla oddelené čiarkou, jedno pre každú kategóriu v rovnakom poradí."
       },
       {
+        "property": "targetScores",
         "title": "Cieľové skóre",
         "description": "Čísla oddelené čiarkou, jedno pre každú kategóriu v rovnakom poradí."
       },
       {
+        "property": "showLegend",
         "title": "Zobraziť legendu",
         "description": "Zobraziť legendu s názvami skóre a cieľov."
       },
       {
+        "property": "compact",
         "title": "Kompaktný",
         "description": "Menší graf bez označení, legendy a tabuľky údajov. Hodnoty uvidíte po prejdení myšou na bod."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Označenie skóre",
         "description": "Označenie skóre v legende a tabuľke."
       },
       {
+        "property": "targetLabel",
         "title": "Označenie cieľa",
         "description": "Označenie cieľov v legende a tabuľke."
       }

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ಶೀರ್ಷಿಕೆ",
         "description": "ಚಾರ್ಟ್‌ನ ಶೀರ್ಷಿಕೆ; ಅದರ ಪ್ರವೇಶಸಾಧ್ಯ ಹೆಸರಾಗಿಯೂ ಬಳಸಲಾಗುತ್ತದೆ."
       },
       {
+        "property": "maxScore",
         "title": "ಗರಿಷ್ಠ ಅಂಕ",
         "description": "ಮಾಪಕದಲ್ಲಿನ ಅತಿ ಹೆಚ್ಚಿನ ಮೌಲ್ಯ."
       },
       {
+        "property": "categories",
         "title": "ವರ್ಗಗಳು",
         "description": "ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ವರ್ಗ. ಕನಿಷ್ಠ 3 ಬೇಕು."
       },
       {
+        "property": "scores",
         "title": "ಅಂಕಗಳು",
         "description": "ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿದ ಸಂಖ್ಯೆಗಳು, ಅದೇ ಕ್ರಮದಲ್ಲಿ ಪ್ರತಿ ವರ್ಗಕ್ಕೆ ಒಂದು."
       },
       {
+        "property": "targetScores",
         "title": "ಗುರಿ ಅಂಕಗಳು",
         "description": "ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿದ ಸಂಖ್ಯೆಗಳು, ಅದೇ ಕ್ರಮದಲ್ಲಿ ಪ್ರತಿ ವರ್ಗಕ್ಕೆ ಒಂದು."
       },
       {
+        "property": "showLegend",
         "title": "ಸಂಕೇತಸೂಚಿ ತೋರಿಸಿ",
         "description": "ಅಂಕಗಳು ಮತ್ತು ಗುರಿಗಳನ್ನು ಹೆಸರಿಸುವ ಸಂಕೇತಸೂಚಿ ತೋರಿಸಿ."
       },
       {
+        "property": "compact",
         "title": "ಸಂಕ್ಷಿಪ್ತ",
         "description": "ಲೇಬಲ್‌ಗಳು, ಸಂಕೇತಸೂಚಿ ಅಥವಾ ಡೇಟಾ ಕೋಷ್ಟಕ ಇಲ್ಲದ ಚಿಕ್ಕ ಚಾರ್ಟ್. ಮೌಲ್ಯಗಳನ್ನು ನೋಡಲು ಬಿಂದುವಿನ ಮೇಲೆ ಹೋವರ್ ಮಾಡಿ."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "ಅಂಕದ ಲೇಬಲ್",
         "description": "ಅಂಕಗಳಿಗೆ ಸಂಕೇತಸೂಚಿ ಮತ್ತು ಕೋಷ್ಟಕ ಲೇಬಲ್."
       },
       {
+        "property": "targetLabel",
         "title": "ಗುರಿಯ ಲೇಬಲ್",
         "description": "ಗುರಿಗಳಿಗೆ ಸಂಕೇತಸೂಚಿ ಮತ್ತು ಕೋಷ್ಟಕ ಲೇಬಲ್."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Tipo de entrada",
         "description": "Cómo indica el estudiante cómo le va. Ambos usan una escala de 0 a 4 (nota: F=0, D=1, C=2, B=3, A=4; estado de ánimo: muy bajo=0 a excelente=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pregunta",
         "description": "Pregunta para el estudiante. Déjalo vacío para usar el valor predeterminado del tipo de entrada."
       },
       {
+        "property": "nudges",
         "title": "Empujones",
         "description": "Comentarios que se muestran para un rango de respuestas. Se usa el primer rango que coincida."
       }

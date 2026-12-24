@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etikett",
         "description": "Vad talet mäter."
       },
       {
+        "property": "value",
         "title": "Värde",
         "description": "Talet. Ett vanligt tal grupperas enligt sidans språk; allt annat visas som det skrivits."
       },
       {
+        "property": "change",
         "title": "Förändring",
         "description": "Hur det förändrades, i ord, till exempel 6 % den här terminen."
       },
       {
+        "property": "trend",
         "title": "Riktning",
         "description": "Om förändringen är uppåt eller nedåt.",
         "options": {

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "文字",
         "description": "元素滚动到视野里以后要打出来个文字。"
       },
       {
+        "property": "typing",
         "title": "打字中",
         "description": "显示闪烁个光标；元素打字个辰光会设迭个。"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "延迟",
         "description": "开始打字之前要等个毫秒数。"
       },
       {
+        "property": "cursorDuration",
         "title": "光标持续时间",
         "description": "文字打好以后光标继续闪个毫秒数。"
       },
       {
+        "property": "speed",
         "title": "速度",
         "description": "每个字符个毫秒数；数字越小打得越快。"
       }

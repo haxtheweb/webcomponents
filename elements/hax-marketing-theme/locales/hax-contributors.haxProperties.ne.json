@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "रोस्टर फाइल (JSON)"
       },
       {
+        "property": "show",
         "title": "दृश्य: landed, lab वा code"
       },
       {
+        "property": "limit",
         "title": "देखाउने अधिकतम मानिस (0 भनेको सबै)"
       }
     ]

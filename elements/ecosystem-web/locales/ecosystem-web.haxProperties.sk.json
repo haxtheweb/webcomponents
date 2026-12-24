@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dáta siete",
         "description": "URL balíka sietí JSON (vytvorený v PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Sieť",
         "description": "ID siete, ktorá sa zobrazí ako prvá; main je sieť ekosystému."
       },
       {
+        "property": "node",
         "title": "Vybraná dlaždica",
         "description": "ID dlaždice, ktorá sa vyberie pri otvorení siete."
       },
       {
+        "property": "tour",
         "title": "Prehliadka",
         "description": "ID prehliadky, ktorou sa začne."
       },
       {
+        "property": "listView",
         "title": "Začať v zobrazení zoznamu",
         "description": "Zobraziť sieť ako vnorené zoznamy namiesto kresby."
       },
       {
+        "property": "compact",
         "title": "Iba kresba",
         "description": "Zobraziť iba kresbu ako obrázok: bez záhlavia, prehliadok, podrobností či panela krokov."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Čítať podľa",
         "description": "Začať s každou dlaždicou čítanou podľa jednej metriky.",
         "options": {

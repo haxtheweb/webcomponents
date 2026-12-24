@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Файл H5P",
         "description": "Качете или посочете връзка към файл .h5p. Той се разархивира в браузъра; не е нужен H5P сървър."
       }

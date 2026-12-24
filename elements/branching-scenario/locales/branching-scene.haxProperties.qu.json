@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Rikhuriyp id-nin",
         "description": "Akllaykunap t'inkisqan: # nisqaman kay id-wan t'inkiqa kay rikhuriymanmi apan. Siq'ikuna, yupaykuna, guionkuna."
       },
       {
+        "property": "heading",
         "title": "Uma siq'i",
         "description": "Rikhuriyp uma siq'in."
       },
       {
+        "property": "ending",
         "title": "Tukukuy",
         "description": "Kay rikhuriychus huk ñanta tukuchin, imaynataq tukurqan.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Puntaje",
         "description": "Kay tukukuyman chayasqamanta puntaje. Escenariopi aswan hatun tukukuy puntajeqa aswan hatun kaqmi."
       }

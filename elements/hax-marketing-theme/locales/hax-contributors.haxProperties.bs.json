@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Datoteka spiska (JSON)"
       },
       {
+        "property": "show",
         "title": "Prikaz: landed, lab ili code"
       },
       {
+        "property": "limit",
         "title": "Najviše ljudi za prikaz (0 znači svi)"
       }
     ]

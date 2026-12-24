@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ਜਾਲ ਡਾਟਾ",
         "description": "ਜਾਲਾਂ ਦੇ JSON ਬੰਡਲ ਦਾ URL (PRAW ਵਿੱਚ ਬਣਿਆ, ecosystem-webs.json)।"
       },
       {
+        "property": "web",
         "title": "ਜਾਲ",
         "description": "ਪਹਿਲਾਂ ਦਿਖਾਉਣ ਵਾਲੇ ਜਾਲ ਦਾ ID; main ਈਕੋਸਿਸਟਮ ਜਾਲ ਹੈ।"
       },
       {
+        "property": "node",
         "title": "ਚੁਣੀ ਟਾਈਲ",
         "description": "ਜਾਲ ਖੁੱਲ੍ਹਣ ਤੇ ਚੁਣਨ ਵਾਲੀ ਟਾਈਲ ਦਾ ID।"
       },
       {
+        "property": "tour",
         "title": "ਦੌਰਾ",
         "description": "ਸ਼ੁਰੂ ਕਰਨ ਵਾਲੇ ਦੌਰੇ ਦਾ ID।"
       },
       {
+        "property": "listView",
         "title": "ਸੂਚੀ ਦ੍ਰਿਸ਼ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰੋ",
         "description": "ਜਾਲ ਨੂੰ ਡਰਾਇੰਗ ਦੀ ਬਜਾਏ ਅੰਦਰੂਨੀ ਸੂਚੀਆਂ ਵਜੋਂ ਦਿਖਾਓ।"
       },
       {
+        "property": "compact",
         "title": "ਸਿਰਫ਼ ਡਰਾਇੰਗ",
         "description": "ਸਿਰਫ਼ ਡਰਾਇੰਗ ਨੂੰ ਚਿੱਤਰ ਵਜੋਂ ਦਿਖਾਓ: ਕੋਈ ਸਿਰਲੇਖ, ਦੌਰੇ, ਵੇਰਵੇ ਜਾਂ ਕਦਮ ਪੱਟੀ ਨਹੀਂ।"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "ਇਸ ਅਨੁਸਾਰ ਪੜ੍ਹੋ",
         "description": "ਹਰ ਟਾਈਲ ਨੂੰ ਇੱਕ ਮਾਪ ਅਨੁਸਾਰ ਪੜ੍ਹ ਕੇ ਸ਼ੁਰੂ ਕਰੋ।",
         "options": {

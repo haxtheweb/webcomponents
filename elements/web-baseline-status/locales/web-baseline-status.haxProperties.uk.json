@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID функції",
         "description": "ID вебфункції, наприклад anchor-positioning. Шукайте ID на webstatus.dev; ID — це остання частина URL сторінки функції."
       }

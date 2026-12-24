@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P datoteka",
         "description": "Otpremite ili povežite .h5p datoteku. Raspakuje se u pregledniku; H5P server nije potreban."
       }

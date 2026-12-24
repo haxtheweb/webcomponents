@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Billeder",
         "description": "Billederne i galleriet. Redigeres ikke her: sideoversigten bruger dem til at vide, hvilke blokke der kan slippes ind."
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Số cần đếm tới"
       },
       {
+        "property": "prefix",
         "title": "Trước con số"
       },
       {
+        "property": "suffix",
         "title": "Sau con số"
       },
       {
+        "property": "value",
         "title": "Chữ thay cho con số"
       },
       {
+        "property": "label",
         "title": "Nó đếm gì"
-      },
-      {
-        "title": "Địa chỉ câu chuyện trên hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

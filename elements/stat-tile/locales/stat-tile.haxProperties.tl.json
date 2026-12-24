@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Kung ano ang sinusukat ng numero."
       },
       {
+        "property": "value",
         "title": "Halaga",
         "description": "Ang numero. Ang simpleng numero ay pinapangkat ayon sa wika ng pahina; ipinapakita ang iba pa gaya ng pagkakasulat."
       },
       {
+        "property": "change",
         "title": "Pagbabago",
         "description": "Kung paano ito nagbago, sa mga salita, tulad ng 6% ngayong termino."
       },
       {
+        "property": "trend",
         "title": "Direksyon",
         "description": "Kung pataas o pababa ang pagbabago.",
         "options": {

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Kuva tai video",
         "description": "JPG-, PNG-, WebP-, GIF-, MP4- tai WebM-tiedosto."
       },
       {
+        "property": "alt",
         "title": "Vaihtoehtoinen teksti",
         "description": "Kuvaile kuva. Jätä tyhjäksi, jos se on pelkkää koristetta."
       },
       {
+        "property": "heading",
         "title": "Otsikko",
         "description": "Median päällä näytettävä otsikko. Jätä tyhjäksi, jos et halua otsikkoa."
       },
       {
+        "slot": "",
         "title": "Teksti",
         "description": "Otsikon alla median päällä näytettävä teksti."
       },
       {
+        "property": "fullWidth",
         "title": "Koko leveys",
         "description": "Ulotu reunasta reunaan sisältösarakkeen sijaan."
       },
       {
+        "property": "height",
         "title": "Korkeus",
         "options": {
           "tall": "Korkea",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Rajaus",
         "description": "Miten kuva asettuu kullakin näyttökoolla"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Häivytys",
         "description": "Median päälle asetettu väri. Kun mukana on otsikko tai tekstiä, sellainen on aina, jotta teksti pysyy luettavana.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Tekstin sijainti",
         "options": {
           "bottom": "Alhaalla",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Polttopiste vaakasuunnassa",
         "description": "Kuvan osa, joka pysyy näkyvissä rajattaessa, 0:sta (vasen) 100:aan (oikea)."
       },
       {
+        "property": "focalY",
         "title": "Polttopiste pystysuunnassa",
         "description": "Kuvan osa, joka pysyy näkyvissä rajattaessa, 0:sta (ylä) 100:aan (ala)."
       }

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Irudia edo bideoa",
         "description": "JPG, PNG, WebP, GIF, MP4 edo WebM fitxategi bat."
       },
       {
+        "property": "alt",
         "title": "Testu alternatiboa",
         "description": "Deskribatu irudia. Utzi hutsik apaingarria besterik ez denean."
       },
       {
+        "property": "heading",
         "title": "Izenburua",
         "description": "Multimediaren gainean erakusten den izenburua. Utzi hutsik bat ere ez izateko."
       },
       {
+        "slot": "",
         "title": "Testua",
         "description": "Izenburuaren azpian, multimediaren gainean erakusten den testua."
       },
       {
+        "property": "fullWidth",
         "title": "Zabalera osoa",
         "description": "Ertzetik ertzera zabaldu edukiaren zutabean egon beharrean."
       },
       {
+        "property": "height",
         "title": "Altuera",
         "options": {
           "tall": "Altua",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Enkoadraketa",
         "description": "Nola kokatzen den argazkia pantaila-tamaina bakoitzean"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Iluntzea",
         "description": "Multimediaren gainean jarritako kolorea. Izenburu edo testua badago, beti dago bat, testua irakurgarri izan dadin.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Testuaren posizioa",
         "options": {
           "bottom": "Behean",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Foku-puntua zeharka",
         "description": "Irudia moztean ikusgai geratzen den zatia, 0tik (ezkerra) 100era (eskuina)."
       },
       {
+        "property": "focalY",
         "title": "Foku-puntua behera",
         "description": "Irudia moztean ikusgai geratzen den zatia, 0tik (goian) 100era (behean)."
       }

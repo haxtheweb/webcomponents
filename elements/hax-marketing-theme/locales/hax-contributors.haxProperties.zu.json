@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ifayela lohlu lwamagama (JSON)"
       },
       {
+        "property": "show",
         "title": "Ukubuka: landed, lab noma code"
       },
       {
+        "property": "limit",
         "title": "Inani eliphezulu labantu okufanele baboniswe (0 kusho bonke)"
       }
     ]

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "لسٹ فائل (JSON)"
       },
       {
+        "property": "show",
         "title": "ویو: landed، lab یا code"
       },
       {
+        "property": "limit",
         "title": "ودھ توں ودھ وکھان والے لوک (0 مطلب سارے)"
       }
     ]

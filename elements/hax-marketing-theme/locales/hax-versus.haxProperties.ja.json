@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "見出し"
       },
       {
+        "property": "link",
         "title": "ボタンのリンク先"
       },
       {
+        "property": "label",
         "title": "ボタンのテキスト"
       },
       {
+        "property": "left",
         "title": "左のキャラクターのシード"
       },
       {
+        "property": "right",
         "title": "右のキャラクターのシード"
       }
     ]

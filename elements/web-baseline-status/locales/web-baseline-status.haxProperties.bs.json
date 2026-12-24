@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID funkcije",
         "description": "ID web funkcije, na primjer anchor-positioning. ID-ove pronađite na webstatus.dev; ID je posljednji dio URL-a stranice funkcije."
       }

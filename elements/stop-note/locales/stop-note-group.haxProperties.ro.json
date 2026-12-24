@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetă",
         "description": "Numele grupului anunțat de cititoarele de ecran, de exemplu Sfaturi sau Noutăți."
       },
       {
+        "slot": "",
         "title": "Note",
         "description": "Notele stop din grup. Se pot adăuga și fișe de instrucțiuni, note laterale și citate încadrate."
       }

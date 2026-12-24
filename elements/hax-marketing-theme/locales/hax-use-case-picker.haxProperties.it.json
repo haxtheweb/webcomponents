@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Indirizzo di HAX nel browser",
         "description": "Dove si apre il link; gli vengono aggiunti ?skeleton= e &name="
       },
       {
+        "property": "exclude",
         "title": "Siti iniziali da escludere",
         "description": "Nomi macchina, separati da virgole"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Elenco dei siti iniziali",
         "description": "Indirizzo dell'elenco degli skeleton (il formato letto da app-hax)"
       }

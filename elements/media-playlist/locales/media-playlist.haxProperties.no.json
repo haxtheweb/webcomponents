@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Medier",
         "description": "Videoene og lyden i spillelisten. Redigeres ikke her: sideoversikten bruker dette for å vite hvilke blokker som kan slippes inn."
       },

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etîket",
         "description": "Etîketa nota kêlekê."
       },
       {
+        "property": "icon",
         "title": "Îkon",
         "description": "Îkona nota kêlekê."
       },
       {
+        "slot": "",
         "title": "Naverok",
         "description": "Naveroka nota kêlekê."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Reng",
         "description": "Rengê ku nota kêlekê pê tê rengkirin."
       }

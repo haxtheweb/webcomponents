@@ -21,6 +21,7 @@
         "description": "Ocultar a icona usada para destacar o texto"
       },
       {
+        "property": "appearance",
         "title": "Aparencia",
         "description": "Canto énfase ten o botón.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Tamaño",
         "description": "Tamaño do botón.",
         "options": {

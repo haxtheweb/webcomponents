@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ubani lo"
       },
       {
+        "property": "preset",
         "title": "Uhlobo lomlingiswa"
       },
       {
+        "property": "seed",
         "title": "Imbewu yomlingiswa"
       },
       {
+        "property": "color",
         "title": "Umbala wesiteji (igama le-DDD)"
       },
       {
+        "property": "link",
         "title": "Lapho inkinobho iya khona"
       },
       {
+        "property": "label",
         "title": "Umbhalo wenkinobho"
       }
     ]

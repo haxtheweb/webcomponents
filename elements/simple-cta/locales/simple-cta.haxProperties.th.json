@@ -21,6 +21,7 @@
         "description": "ซ่อนไอคอนที่ใช้เน้นข้อความ"
       },
       {
+        "property": "appearance",
         "title": "ลักษณะ",
         "description": "ระดับการเน้นของปุ่ม",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ขนาด",
         "description": "ขนาดปุ่ม",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Naam van de groep die schermlezers aankondigen, zoals Tips of Wat is er nieuw."
       },
       {
+        "slot": "",
         "title": "Notities",
         "description": "De stop notes in de groep. Instructiekaarten, kanttekeningen en omkaderde citaten kunnen ook worden toegevoegd."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "File ng roster (JSON)"
       },
       {
+        "property": "show",
         "title": "View: landed, lab o code"
       },
       {
+        "property": "limit",
         "title": "Pinakamaraming taong ipapakita (0 ay lahat)"
       }
     ]

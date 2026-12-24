@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Impawu"
       },
       {
+        "property": "label",
         "title": "Ilebhile"
       }
     ]

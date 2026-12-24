@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "ທີ່ຢູ່ HAX ໃນບຣາວເຊີ",
         "description": "ບ່ອນທີ່ລິ້ງເປີດ; ມັນຈະຖືກເພີ່ມ ?skeleton= ແລະ &name="
       },
       {
+        "property": "exclude",
         "title": "ເວັບໄຊເລີ່ມຕົ້ນທີ່ຈະປະໄວ້",
         "description": "ຊື່ເຄື່ອງ, ຂັ້ນດ້ວຍຈຸດ"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "ລາຍການເວັບໄຊເລີ່ມຕົ້ນ",
         "description": "ທີ່ຢູ່ຂອງລາຍການໂຄງ (ຮູບແບບທີ່ app-hax ອ່ານ)"
       }

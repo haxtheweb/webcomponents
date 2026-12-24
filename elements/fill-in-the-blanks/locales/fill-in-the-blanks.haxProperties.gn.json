@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Mbokirirĩ ikatúva",
         "description": "Ehechauka ko porandu peteĩ tysýi ojeipe'a ha ojejokóva. Embojurúvo peteĩ, ojejokóta ambue porandu mbokirirĩ ikatúva hi'ags̃ýva."
       },
       {
+        "property": "collapsed",
         "title": "Eñepyrũ mbokirirĩme",
         "description": "Oĩrõ mbokirirĩ ikatúva, oñepyrũ tysýi ojejokóvaramo ohechaukáva añoite porandu ha hembiapo."
       },

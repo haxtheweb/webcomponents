@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Kiʻi a i ʻole wikiō",
         "description": "He waihona JPG, PNG, WebP, GIF, MP4 a i ʻole WebM."
       },
       {
+        "property": "alt",
         "title": "Kikokikona pani",
         "description": "E wehewehe i ke kiʻi. E waiho hakahaka inā he hoʻonani wale nō."
       },
       {
+        "property": "heading",
         "title": "Poʻo",
         "description": "Poʻo i hōʻike ʻia ma luna o ka media. E waiho hakahaka no ka ʻole."
       },
       {
+        "slot": "",
         "title": "Kikokikona",
         "description": "Kikokikona i hōʻike ʻia ma lalo o ke poʻo, ma luna o ka media."
       },
       {
+        "property": "fullWidth",
         "title": "Laulā piha",
         "description": "E holo mai kekahi lihi a i kekahi lihi ma kahi o ka noho ʻana ma ke kolamu ʻike."
       },
       {
+        "property": "height",
         "title": "Kiʻekiʻe",
         "options": {
           "tall": "Kiʻekiʻe",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Hoʻopahu kiʻi",
         "description": "Pehea e noho ai ke kiʻi ma kēlā me kēia nui pakuhi"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Mae",
         "description": "Waihoʻoluʻu i uhi ʻia ma luna o ka media. Me ke poʻo a i ʻole kikokikona aia mau ia, i hiki ke heluhelu ʻia ke kikokikona.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Kūlana kikokikona",
         "options": {
           "bottom": "Lalo",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Kiko kikowaena ākeʻa",
         "description": "Ka ʻāpana o ke kiʻi e noho ʻike ʻia ke ʻoki ʻia, mai 0 (hema) a i 100 (ʻākau)."
       },
       {
+        "property": "focalY",
         "title": "Kiko kikowaena i lalo",
         "description": "Ka ʻāpana o ke kiʻi e noho ʻike ʻia ke ʻoki ʻia, mai 0 (luna) a i 100 (lalo)."
       }

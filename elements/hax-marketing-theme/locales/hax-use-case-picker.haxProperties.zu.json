@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Ikheli le-HAX kusiphequluli",
         "description": "Lapho isixhumanisi sivuleka khona; sengezelwa u-?skeleton= no-&name="
       },
       {
+        "property": "exclude",
         "title": "Amasayithi okuqala okufanele ashiywe ngaphandle",
         "description": "Amagama omshini, ahlukaniswe ngokhefana"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Uhlu lwamasayithi okuqala",
         "description": "Ikheli lohlu lwamathambo (ifomethi i-app-hax eyifundayo)"
       }

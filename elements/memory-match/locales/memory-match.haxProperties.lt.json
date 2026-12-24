@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pavadinimas",
         "description": "Antraštėje rodoma užduotis, pavyzdžiui: Suporuokite sąvoką su jos paskirtimi."
       },
       {
+        "property": "pairs",
         "title": "Poros",
         "description": "Kiekviena pora – dvi kartu priklausančios kortelės, paprastai sąvoka ir jos reikšmė. Pusei reikia teksto, paveikslėlio arba abiejų."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akcento spalva",
         "description": "Pasirinktinė antraštės žymės, kortelių nugarėlių ir mygtuko spalva."
       }

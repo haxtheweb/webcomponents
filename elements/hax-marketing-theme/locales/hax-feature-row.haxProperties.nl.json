@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Klein label"
       },
       {
+        "property": "heading",
         "title": "Kop"
       },
       {
+        "property": "image",
         "title": "Afbeelding"
       },
       {
+        "property": "alt",
         "title": "Wat de afbeelding toont"
       },
       {
+        "property": "flip",
         "title": "Afbeelding rechts"
       },
       {
+        "property": "color",
         "title": "Schaduwkleur (DDD-naam, leeg volgt het palet)"
       }
     ]

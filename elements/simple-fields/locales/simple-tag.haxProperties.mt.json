@@ -16,6 +16,7 @@
         "description": "Oħroġ il-kulur tal-enfasi mit-test tat-tikketta awtomatikament."
       },
       {
+        "property": "variant",
         "title": "Tifsira",
         "description": "Agħti lit-tikketta kulur b'tifsira. Ħallih vojt għal tikketta newtrali.",
         "options": {

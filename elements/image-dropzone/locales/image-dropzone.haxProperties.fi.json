@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kuva",
         "description": "Kuva, jolle oppijat sijoittavat tunnisteet."
       },
       {
+        "property": "alt",
         "title": "Vaihtoehtoinen teksti",
         "description": "Kuvailee kuvan niille, jotka eivät näe sitä. Älä paljasta, mihin tunnisteet kuuluvat."
       },
       {
+        "property": "mediaTitle",
         "title": "Kuvan otsikko",
         "description": "Lyhyt näkyvä otsikko kuvalle, näytetään sen yläpuolella."
       },
       {
+        "property": "question",
         "title": "Kysymys",
         "description": "Mitä oppijoita pyydetään tekemään tunnisteilla."
       },
       {
+        "property": "answers",
         "title": "Tunnisteet ja alueet",
         "description": "Jokainen kohde on tunniste, jonka oppijat voivat sijoittaa. Anna tunnisteelle alueen nimi, niin sen alue tulee kuvaan; tunniste ilman alueen nimeä on ylimääräinen, joka ei kuulu mihinkään. Alueiden luvut ovat prosentteja kuvasta."
       },
       {
+        "slot": "caption",
         "title": "Kuvateksti",
         "description": "Valinnainen kuvateksti kuvan alla."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Yritykset",
         "description": "Montako kertaa oppija voi tarkistaa. 0 tarkoittaa rajoittamatonta."
       },
       {
+        "property": "randomize",
         "title": "Sekoita tunnisteet",
         "description": "Näytä tunnisteet eri järjestyksessä joka käynnillä."
       },
       {
+        "property": "collapsible",
         "title": "Kutistettava",
         "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset."
       },
       {
+        "property": "collapsed",
         "title": "Aloita kutistettuna",
         "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan."
       },
       {
+        "property": "gradingFormat",
         "title": "Arviointimuoto",
         "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Oppimistavoite",
         "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Tietovisan nimi",
         "description": "Tietovisan nimi, jota käytetään xAPI-tunnistukseen analytiikkajärjestelmissä."
       },
       {
+        "property": "forCourse",
         "title": "Kurssi",
         "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu."
       }

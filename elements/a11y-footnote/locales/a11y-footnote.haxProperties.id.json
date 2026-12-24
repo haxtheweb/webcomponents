@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Catatan",
         "description": "Teks catatan kaki."
       },
       {
+        "property": "noPreview",
         "title": "Tanpa pratinjau",
         "description": "Jangan tampilkan catatan saat pembaca mengarahkan kursor atau fokus ke angkanya."
       }

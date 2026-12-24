@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Atahanga, ataata rānei",
         "description": "He kōnae JPG, PNG, WebP, GIF, MP4, WebM rānei."
       },
       {
+        "property": "alt",
         "title": "Kuputuhi kē",
         "description": "Whakaahuatia te atahanga. Waiho kia wātea mēnā he whakapaipai noa iho."
       },
       {
+        "property": "heading",
         "title": "Upoko",
         "description": "Te upoko ka whakaaturia ki runga i te pāpāho. Waiho kia wātea mēnā kāore."
       },
       {
+        "slot": "",
         "title": "Kuputuhi",
         "description": "Te kuputuhi ka whakaaturia i raro i te upoko, ki runga i te pāpāho."
       },
       {
+        "property": "fullWidth",
         "title": "Whānui katoa",
         "description": "Toro atu mai i te tapa ki te tapa, kaua e noho ki te tīwae ihirangi."
       },
       {
+        "property": "height",
         "title": "Teitei",
         "options": {
           "tall": "Teitei",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Tāpare",
         "description": "Te āhua o te noho a te whakaahua i ia rahi mata"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Memeha",
         "description": "He tae ka whakatakotoria ki runga i te pāpāho. Mēnā he upoko, he kuputuhi rānei, ka noho tonu he tae, kia māmā tonu te pānui i te kuputuhi.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Tūranga kuputuhi",
         "options": {
           "bottom": "Raro",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Pūwāhi arotahi whakapae",
         "description": "Te wāhanga o te atahanga ka noho kitea ina kokotia, mai i te 0 (mauī) ki te 100 (matau)."
       },
       {
+        "property": "focalY",
         "title": "Pūwāhi arotahi whakararo",
         "description": "Te wāhanga o te atahanga ka noho kitea ina kokotia, mai i te 0 (runga) ki te 100 (raro)."
       }

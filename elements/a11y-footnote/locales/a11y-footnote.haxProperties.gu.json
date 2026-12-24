@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "નોંધ",
         "description": "પાદટીપનું લખાણ."
       },
       {
+        "property": "noPreview",
         "title": "પૂર્વાવલોકન નહીં",
         "description": "વાચક સંખ્યા પર હોવર કે ફોકસ કરે ત્યારે નોંધ બતાવશો નહીં."
       }

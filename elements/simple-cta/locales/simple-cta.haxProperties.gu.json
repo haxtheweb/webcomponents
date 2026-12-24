@@ -21,6 +21,7 @@
         "description": "ટેક્સ્ટને ઉભારવા માટે વપરાતો આઇકન છુપાવો"
       },
       {
+        "property": "appearance",
         "title": "દેખાવ",
         "description": "બટન પર કેટલો ભાર છે.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "કદ",
         "description": "બટનનું કદ.",
         "options": {

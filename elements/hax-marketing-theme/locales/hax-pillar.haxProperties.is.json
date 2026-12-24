@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nafn"
       },
       {
+        "property": "phrase",
         "title": "Orðasamband"
       },
       {
+        "property": "icon",
         "title": "Tákn"
       },
       {
+        "property": "color",
         "title": "Litur (DDD-heiti)"
       },
       {
+        "property": "order",
         "title": "Hvaða stoð, 1 til 7"
       },
       {
+        "property": "compact",
         "title": "Lítið spjald"
       },
       {
+        "property": "link",
         "title": "Hvar heitið fer"
       }
     ]

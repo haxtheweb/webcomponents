@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX-in-die-blaaier-adres",
         "description": "Waar die skakel oopmaak; ?skeleton= en &name= word bygevoeg"
       },
       {
+        "property": "exclude",
         "title": "Beginwebwerwe om uit te laat",
         "description": "Masjienname, kommageskei"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Beginwebwerflys",
         "description": "Adres van die skeletlys (die formaat wat app-hax lees)"
       }

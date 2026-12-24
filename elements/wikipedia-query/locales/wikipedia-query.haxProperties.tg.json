@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Номи мақола",
         "description": "Калима барои ҷустуҷӯ дар Википедиа."
       },
       {
+        "property": "hideTitle",
         "title": "Пинҳон кардани сарлавҳа",
         "description": "Оё сарлавҳаи мақола нишон дода шавад ё не."
       },
       {
+        "property": "language",
         "title": "Забон",
         "description": "Забони мақола.",
         "options": {

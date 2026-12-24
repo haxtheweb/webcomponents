@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kush është ky"
       },
       {
+        "property": "preset",
         "title": "Lloji i personazhit"
       },
       {
+        "property": "seed",
         "title": "Fara e personazhit"
       },
       {
+        "property": "color",
         "title": "Ngjyra e skenës (emër DDD)"
       },
       {
+        "property": "link",
         "title": "Ku të çon butoni"
       },
       {
+        "property": "label",
         "title": "Teksti i butonit"
       }
     ]

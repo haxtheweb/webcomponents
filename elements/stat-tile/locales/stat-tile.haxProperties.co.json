@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetta",
         "description": "Ciò chì u numeru misura."
       },
       {
+        "property": "value",
         "title": "Valore",
         "description": "U numeru. Un numeru simplice hè raggruppatu secondu a lingua di a pagina; tuttu u restu si mostra cum'ellu hè scrittu."
       },
       {
+        "property": "change",
         "title": "Cambiamentu",
         "description": "Cumu hà cambiatu, in parolle, per esempiu 6% stu semestru."
       },
       {
+        "property": "trend",
         "title": "Direzzione",
         "description": "S'è u cambiamentu hè in sù o in giò.",
         "options": {

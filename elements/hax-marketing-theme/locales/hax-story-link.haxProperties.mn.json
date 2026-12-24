@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Хаашаа очих",
         "options": {
           "cloud": "hax.cloud, түүх",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Тэр сайт дээрх хаяг (hax.cloud дээрх түүх stories/ee450a19 шиг харагдана)"
       },
       {
+        "property": "about",
         "title": "Юуны тухай"
       },
       {
+        "property": "compact",
         "title": "Жижиг шошго"
       },
       {
+        "property": "named",
         "title": "Юуны тухай болохыг товчинд харуулах"
       }
     ]

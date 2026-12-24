@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P dosyası",
         "description": "Bir .h5p dosyası yükleyin veya bağlayın. Tarayıcıda açılır; H5P sunucusu gerekmez."
       }

@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Repliable",
         "description": "Affiche cette question sous forme de ligne qui s'ouvre et se ferme. L'ouverture d'une question ferme les autres questions repliables voisines."
       },
       {
+        "property": "collapsed",
         "title": "Commencer replié",
         "description": "Si repliable, commence sous forme de ligne fermée n'affichant que la question et son statut."
       },

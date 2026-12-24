@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "문서 이름",
         "description": "위키피디아에서 검색할 단어입니다."
       },
       {
+        "property": "hideTitle",
         "title": "제목 숨기기",
         "description": "문서의 제목을 표시할지 여부입니다."
       },
       {
+        "property": "language",
         "title": "언어",
         "description": "문서의 언어입니다.",
         "options": {

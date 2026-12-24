@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Nome da lista. Lese en voz alta como etiqueta do grupo de caixas de verificación."
       },
       {
+        "property": "items",
         "title": "Elementos",
         "description": "Cada elemento é unha caixa de verificación. Os lectores non poden cambiar os elementos marcados ou desactivados."
       },
       {
+        "property": "ordered",
         "title": "Numerada",
         "description": "Mostrar unha lista numerada en vez dunha con viñetas."
       },
       {
+        "property": "status",
         "title": "Estado",
         "description": "Cambia as cores para que coincidan con stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Id de almacenamento",
         "description": "Id único usado para lembrar o progreso do lector no seu dispositivo. Xérase automaticamente; cámbiao só para compartir progreso entre listas ou para comezar de cero."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Väike silt"
       },
       {
+        "property": "heading",
         "title": "Pealkiri"
       },
       {
+        "property": "image",
         "title": "Pilt"
       },
       {
+        "property": "alt",
         "title": "Mida pilt näitab"
       },
       {
+        "property": "flip",
         "title": "Pilt paremal"
       },
       {
+        "property": "color",
         "title": "Varju värv (DDD nimi, tühi järgib paletti)"
       }
     ]

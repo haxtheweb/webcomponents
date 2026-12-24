@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Funso",
         "description": "Zomwe ophunzira afunsidwa. Lembani dzina la chosintha m'mabulaketi opindika, monga {d}, kuti muwonetse mtengo wake."
       },
       {
+        "property": "unit",
         "title": "Muyeso",
         "description": "Imawonetsedwa ngati zolemba pambali pa malo a yankho, mwachitsanzo km/h."
       },
       {
+        "property": "answer",
         "title": "Yankho",
         "description": "Nambala yolondola. Siyani chopanda kanthu ngati fomula ikuwerengera yankho."
       },
       {
+        "property": "formula",
         "title": "Fomula",
         "description": "Imawerengera yankho kuchokera ku zosintha, mwachitsanzo d / (t / 60). Ingagwiritse ntchito + - * / ^, mabulaketi, sqrt() ndi abs(). Imagwiritsidwa ntchito m'malo mwa yankho ikakhazikitsidwa."
       },
       {
+        "property": "variables",
         "title": "Zosintha",
         "description": "Manambala omwe fomula ndi funso amagwiritsa ntchito. Iliyonse imatenga mtengo pakati pa wotsika ndi wokwera kwambiri, m'masitepe."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Malire olekerera",
         "description": "Kutalika kotani kuchokera ku yankho lenileni komwe kumavomerezedwabe. 0 imatanthauza lenileni, kapena lozunguliridwa ku malo a desimali ali m'munsimu."
       },
       {
+        "property": "toleranceType",
         "title": "Mtundu wa malire olekerera",
         "description": "Weniweni: kuphatikiza kapena kuchotsa malire olekerera. Peresenti: kuphatikiza kapena kuchotsa peresenti imeneyo ya yankho lenileni.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Malo a desimali",
         "description": "Ophunzira afunsidwa kuzungulira ku malo ochuluka awa, ndipo yankho limawonetsedwa lozunguliridwa kotero. Siyani chopanda kanthu kuti pasakhale kuzungulira."
       },
       {
+        "property": "maxAttempts",
         "title": "Kuyesa",
         "description": "Kangati wophunzira angayang'ane. 0 imatanthauza mopanda malire."
       },
       {
+        "property": "reroll",
         "title": "Manambala atsopano poyesa kulikonse",
         "description": "Bweretsani mitengo yatsopano ya zosintha nthawi iliyonse wophunzira akayesanso. Yankho lawo lam'mbuyo silidzawonetsedwa akabwerera, kokha ngati analondola."
       },
       {
+        "property": "collapsible",
         "title": "Yopindika",
         "description": "Onetsani funsoli ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika omwe ali pafupi nalo."
       },
       {
+        "property": "collapsed",
         "title": "Yambani mopindidwa",
         "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa womwe umawonetsa funso ndi momwe lilili kokha."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Dzina la mayeso",
         "description": "Dzina la mayeso logwiritsidwa ntchito pozindikiritsa xAPI m'machitidwe owunika."
       }

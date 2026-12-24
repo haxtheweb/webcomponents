@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Ghi chú",
         "description": "Nội dung của chú thích."
       },
       {
+        "property": "noPreview",
         "title": "Không xem trước",
         "description": "Không hiển thị ghi chú khi người đọc di chuột hoặc đặt tiêu điểm vào số."
       }

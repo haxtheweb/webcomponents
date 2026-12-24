@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "معرّف الميزة",
         "description": "معرّف ميزة الويب، مثل anchor-positioning. اعثر على المعرّفات في webstatus.dev؛ المعرّف هو الجزء الأخير من URL صفحة الميزة."
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Аты"
       },
       {
+        "property": "phrase",
         "title": "Сөз айкашы"
       },
       {
+        "property": "icon",
         "title": "Сөлөкөт"
       },
       {
+        "property": "color",
         "title": "Түс (DDD аталышы)"
       },
       {
+        "property": "order",
         "title": "Кайсы түркүк, 1ден 7ге чейин"
       },
       {
+        "property": "compact",
         "title": "Кичине карта"
       },
       {
+        "property": "link",
         "title": "Аталыш кайда жайгашат"
       }
     ]

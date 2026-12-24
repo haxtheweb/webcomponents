@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Imagini",
         "description": "Imaginile din galerie. Nu se editează aici: structura paginii o folosește pentru a ști ce blocuri pot fi plasate în ea."
       }

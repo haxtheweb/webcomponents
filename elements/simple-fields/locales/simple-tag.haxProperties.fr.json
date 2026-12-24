@@ -16,6 +16,7 @@
         "description": "Déduire automatiquement la couleur d'accent du texte du libellé."
       },
       {
+        "property": "variant",
         "title": "Signification",
         "description": "Donnez à l'étiquette une couleur de signification. Laissez vide pour une étiquette neutre.",
         "options": {

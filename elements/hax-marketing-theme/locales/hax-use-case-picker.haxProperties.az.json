@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Brauzerdə HAX ünvanı",
         "description": "Keçidin açıldığı yer; ona ?skeleton= və &name= əlavə olunur"
       },
       {
+        "property": "exclude",
         "title": "Çıxarılacaq başlanğıc saytlar",
         "description": "Maşın adları, vergüllə ayrılmış"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Başlanğıc saytlar siyahısı",
         "description": "Skelet siyahısının ünvanı (app-hax-ın oxuduğu format)"
       }

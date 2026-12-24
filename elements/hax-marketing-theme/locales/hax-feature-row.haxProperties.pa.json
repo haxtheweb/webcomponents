@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ਛੋਟਾ ਲੇਬਲ"
       },
       {
+        "property": "heading",
         "title": "ਸਿਰਲੇਖ"
       },
       {
+        "property": "image",
         "title": "ਤਸਵੀਰ"
       },
       {
+        "property": "alt",
         "title": "ਤਸਵੀਰ ਕੀ ਦਿਖਾਉਂਦੀ ਹੈ"
       },
       {
+        "property": "flip",
         "title": "ਤਸਵੀਰ ਸੱਜੇ ਪਾਸੇ"
       },
       {
+        "property": "color",
         "title": "ਪਰਛਾਵੇਂ ਦਾ ਰੰਗ (DDD ਨਾਮ, ਖਾਲੀ ਤਾਂ ਪੈਲੇਟ ਅਨੁਸਾਰ)"
       }
     ]

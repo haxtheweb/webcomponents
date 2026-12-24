@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Cholemba",
         "description": "Zolemba za mawu am'munsi."
       },
       {
+        "property": "noPreview",
         "title": "Palibe chithunzithunzi",
         "description": "Musawonetse cholemba pamene wowerenga ayika cholozera kapena kuyang'ana nambala."
       }

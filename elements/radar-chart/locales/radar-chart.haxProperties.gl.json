@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Título do gráfico; tamén se usa como o seu nome accesible."
       },
       {
+        "property": "maxScore",
         "title": "Puntuación máxima",
         "description": "Valor máis alto da escala."
       },
       {
+        "property": "categories",
         "title": "Categorías",
         "description": "Unha categoría por liña. Precisa polo menos 3."
       },
       {
+        "property": "scores",
         "title": "Puntuacións",
         "description": "Números separados por comas, un por categoría na mesma orde."
       },
       {
+        "property": "targetScores",
         "title": "Puntuacións obxectivo",
         "description": "Números separados por comas, un por categoría na mesma orde."
       },
       {
+        "property": "showLegend",
         "title": "Mostrar a lenda",
         "description": "Mostrar unha lenda que nomea as puntuacións e os obxectivos."
       },
       {
+        "property": "compact",
         "title": "Compacto",
         "description": "Gráfico máis pequeno sen etiquetas, lenda nin táboa de datos. Pasa o rato por un punto para ver os seus valores."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etiqueta das puntuacións",
         "description": "Etiqueta da lenda e da táboa para as puntuacións."
       },
       {
+        "property": "targetLabel",
         "title": "Etiqueta do obxectivo",
         "description": "Etiqueta da lenda e da táboa para os obxectivos."
       }

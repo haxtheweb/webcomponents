@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Siyahı faylı (JSON)"
       },
       {
+        "property": "show",
         "title": "Görünüş: landed, lab və ya code"
       },
       {
+        "property": "limit",
         "title": "Göstəriləcək maksimum insan sayı (0 hamısıdır)"
       }
     ]

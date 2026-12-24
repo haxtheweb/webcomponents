@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketė",
         "description": "Ką matuoja skaičius."
       },
       {
+        "property": "value",
         "title": "Reikšmė",
         "description": "Skaičius. Paprastas skaičius suskirstomas pagal puslapio kalbą; visa kita rodoma taip, kaip parašyta."
       },
       {
+        "property": "change",
         "title": "Pokytis",
         "description": "Kaip jis pasikeitė, žodžiais, pvz., 6% šį semestrą."
       },
       {
+        "property": "trend",
         "title": "Kryptis",
         "description": "Ar pokytis didėjantis, ar mažėjantis.",
         "options": {

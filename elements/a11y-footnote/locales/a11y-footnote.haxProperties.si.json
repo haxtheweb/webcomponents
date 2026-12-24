@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "සටහන",
         "description": "පාදසටහනේ පෙළ."
       },
       {
+        "property": "noPreview",
         "title": "පෙරදසුනක් නැත",
         "description": "පාඨකයෙකු අංකය මත සැරිසරන විට හෝ නාභිගත කරන විට සටහන නොපෙන්වන්න."
       }

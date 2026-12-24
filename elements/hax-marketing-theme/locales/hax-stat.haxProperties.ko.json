@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "세어 올라갈 숫자"
       },
       {
+        "property": "prefix",
         "title": "숫자 앞"
       },
       {
+        "property": "suffix",
         "title": "숫자 뒤"
       },
       {
+        "property": "value",
         "title": "숫자 대신 쓸 단어"
       },
       {
+        "property": "label",
         "title": "세는 대상"
-      },
-      {
-        "title": "hax.cloud의 이야기 주소(stories/ee450a19)"
       },
       {
         "property": "story",

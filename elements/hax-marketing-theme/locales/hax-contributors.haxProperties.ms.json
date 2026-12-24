@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fail senarai nama (JSON)"
       },
       {
+        "property": "show",
         "title": "Paparan: landed, lab atau code"
       },
       {
+        "property": "limit",
         "title": "Bilangan maksimum orang untuk dipaparkan (0 ialah semua)"
       }
     ]

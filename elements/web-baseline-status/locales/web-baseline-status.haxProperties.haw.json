@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID hiʻohiʻona",
         "description": "ID o ka hiʻohiʻona pūnaewele, no ka laʻana anchor-positioning. E ʻimi i nā ID ma webstatus.dev; ʻo ka ID ka ʻāpana hope o ka URL o ka ʻaoʻao hiʻohiʻona."
       }

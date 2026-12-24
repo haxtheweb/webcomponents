@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id della scena",
         "description": "A cosa puntano le scelte: un link a # seguito da questo id porta a questa scena. Lettere, numeri e trattini."
       },
       {
+        "property": "heading",
         "title": "Titolo",
         "description": "Titolo della scena."
       },
       {
+        "property": "ending",
         "title": "Finale",
         "description": "Se questa scena conclude un percorso, e com'è andata.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Punteggio",
         "description": "Punteggio per aver raggiunto questo finale. Il punteggio più alto tra i finali dello scenario è il massimo."
       }

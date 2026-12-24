@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Anwani ya HAX kwenye kivinjari",
         "description": "Mahali kiungo kinapofunguka; kinaongezewa ?skeleton= na &name="
       },
       {
+        "property": "exclude",
         "title": "Tovuti za kuanzia za kuacha nje",
         "description": "Majina ya mashine, yaliyotenganishwa kwa koma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Orodha ya tovuti za kuanzia",
         "description": "Anwani ya orodha ya mifupa (muundo ambao app-hax husoma)"
       }

@@ -21,6 +21,7 @@
         "description": "Թաքցնել տեքստը շեշտադրող պատկերակը"
       },
       {
+        "property": "appearance",
         "title": "Տեսք",
         "description": "Որքան շեշտված է կոճակը։",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Չափ",
         "description": "Կոճակի չափը։",
         "options": {

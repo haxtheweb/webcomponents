@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Wouhi en féiert",
         "options": {
           "cloud": "hax.cloud, d'Geschicht",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adress op där Websäit (eng Geschicht op hax.cloud gesäit aus wéi stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Wouriwwer et geet"
       },
       {
+        "property": "compact",
         "title": "Klengen Chip"
       },
       {
+        "property": "named",
         "title": "Am Knäppchen weisen, wouriwwer et geet"
       }
     ]

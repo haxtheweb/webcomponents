@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dátà ìdàgbàsókè",
         "description": "URL fódà tó ní àwọn fáìlì JSON ìdàgbàsókè (PRAW ń tẹ̀ wọ́n jáde ní hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Ìwò àkọ́kọ́",
         "description": "Ìwò wo ni yóò ṣí kọ́kọ́.",
         "options": {

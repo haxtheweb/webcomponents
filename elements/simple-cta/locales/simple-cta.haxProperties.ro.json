@@ -21,6 +21,7 @@
         "description": "Ascunde pictograma folosită pentru a accentua textul"
       },
       {
+        "property": "appearance",
         "title": "Aspect",
         "description": "Cât de accentuat este butonul.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Dimensiune",
         "description": "Dimensiunea butonului.",
         "options": {

@@ -16,6 +16,7 @@
         "description": "Rengê balkêş bi otomatîkî ji nivîsa etîketê derxe."
       },
       {
+        "property": "variant",
         "title": "Wate",
         "description": "Rengekî wateyê bide etîketê. Ji bo etîketeke bêalî vala bihêle.",
         "options": {

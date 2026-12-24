@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Jämförelsedata (JSON)"
       },
       {
+        "property": "a",
         "title": "Vänster plattforms-id"
       },
       {
+        "property": "b",
         "title": "Höger plattforms-id"
       }
     ]

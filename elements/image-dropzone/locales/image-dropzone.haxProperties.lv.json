@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Attēls",
         "description": "Attēls, uz kura izglītojamie novieto etiķetes."
       },
       {
+        "property": "alt",
         "title": "Alternatīvais teksts",
         "description": "Apraksta attēlu cilvēkiem, kuri to nevar redzēt. Neatklājiet, kur jānovieto etiķetes."
       },
       {
+        "property": "mediaTitle",
         "title": "Attēla virsraksts",
         "description": "Īss redzams attēla virsraksts, kas tiek rādīts virs tā."
       },
       {
+        "property": "question",
         "title": "Jautājums",
         "description": "Kas izglītojamajiem jādara ar etiķetēm."
       },
       {
+        "property": "answers",
         "title": "Etiķetes un zonas",
         "description": "Katrs vienums ir etiķete, ko izglītojamie var novietot. Piešķiriet etiķetei zonas nosaukumu, lai tās zona parādītos attēlā; etiķete bez zonas nosaukuma ir lieka un nekur nepieder. Zonu skaitļi ir procentos no attēla."
       },
       {
+        "slot": "caption",
         "title": "Paraksts",
         "description": "Neobligāts paraksts, kas tiek rādīts zem attēla."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Mēģinājumi",
         "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti."
       },
       {
+        "property": "randomize",
         "title": "Jaukt etiķetes",
         "description": "Rādīt etiķetes katrā apmeklējumā citā secībā."
       },
       {
+        "property": "collapsible",
         "title": "Sakļaujams",
         "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi."
       },
       {
+        "property": "collapsed",
         "title": "Sākt sakļautu",
         "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu."
       },
       {
+        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
         "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
         "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testa nosaukums",
         "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās."
       },
       {
+        "property": "forCourse",
         "title": "Kurss",
         "description": "OER Schema: kurss, kuram šis vērtējums paredzēts."
       }

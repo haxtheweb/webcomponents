@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Nome do cenário, mostrado no cabeçalho."
       },
       {
+        "property": "start",
         "title": "Cena inicial",
         "description": "Id da cena em que os alunos começam. Deixe vazio para começar na primeira cena."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Cor de destaque",
         "description": "Cor opcional para o chip do cabeçalho, os botões e a borda de uma escolha."
       }

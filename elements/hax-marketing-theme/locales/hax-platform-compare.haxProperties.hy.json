@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Համեմատության տվյալներ (JSON)"
       },
       {
+        "property": "a",
         "title": "Ձախ հարթակի ID"
       },
       {
+        "property": "b",
         "title": "Աջ հարթակի ID"
       }
     ]

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teksto",
         "description": "Ang tekstong ita-type kapag na-scroll na sa view ang element."
       },
       {
+        "property": "typing",
         "title": "Nagta-type",
         "description": "Ipakita ang kumikislap na cursor; itinatakda ito ng element habang nagta-type."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Antala",
         "description": "Mga millisecond na hihintayin bago magsimulang mag-type."
       },
       {
+        "property": "cursorDuration",
         "title": "Tagal ng cursor",
         "description": "Mga millisecond na patuloy na kumikislap ang cursor pagkatapos ma-type ang teksto."
       },
       {
+        "property": "speed",
         "title": "Bilis",
         "description": "Mga millisecond bawat karakter; mas mabilis mag-type ang mas mababang numero."
       }

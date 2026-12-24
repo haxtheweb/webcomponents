@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Tikketta",
         "description": "It-tikketta tan-nota tal-ġenb."
       },
       {
+        "property": "icon",
         "title": "Ikona",
         "description": "L-ikona tan-nota tal-ġenb."
       },
       {
+        "slot": "",
         "title": "Kontenut",
         "description": "Kontenut tan-nota tal-ġenb."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kulur",
         "description": "Il-kulur li bih tiġi mlewna n-nota tal-ġenb."
       }

@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Recolhível",
         "description": "Mostra esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado."
       },
       {
+        "property": "collapsed",
         "title": "Iniciar recolhida",
         "description": "Quando recolhível, começa como uma linha fechada que mostra apenas a pergunta e seu status."
       },

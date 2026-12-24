@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "ਟੈਕਸਟ",
         "description": "ਐਲੀਮੈਂਟ ਦੇ ਦਿਖਣ ਤੇ ਟਾਈਪ ਹੋਣ ਵਾਲਾ ਟੈਕਸਟ।"
       },
       {
+        "property": "typing",
         "title": "ਟਾਈਪਿੰਗ",
         "description": "ਝਪਕਦਾ ਕਰਸਰ ਦਿਖਾਓ; ਟਾਈਪ ਕਰਦੇ ਸਮੇਂ ਐਲੀਮੈਂਟ ਇਹ ਸੈੱਟ ਕਰਦਾ ਹੈ।"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "ਦੇਰੀ",
         "description": "ਟਾਈਪਿੰਗ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਉਡੀਕ ਦੇ ਮਿਲੀਸਕਿੰਟ।"
       },
       {
+        "property": "cursorDuration",
         "title": "ਕਰਸਰ ਦੀ ਮਿਆਦ",
         "description": "ਟੈਕਸਟ ਟਾਈਪ ਹੋਣ ਤੋਂ ਬਾਅਦ ਕਰਸਰ ਕਿੰਨੇ ਮਿਲੀਸਕਿੰਟ ਝਪਕਦਾ ਰਹਿੰਦਾ ਹੈ।"
       },
       {
+        "property": "speed",
         "title": "ਗਤੀ",
         "description": "ਹਰ ਅੱਖਰ ਲਈ ਮਿਲੀਸਕਿੰਟ; ਘੱਟ ਸੰਖਿਆ ਤੇਜ਼ ਟਾਈਪ ਕਰਦੀ ਹੈ।"
       }

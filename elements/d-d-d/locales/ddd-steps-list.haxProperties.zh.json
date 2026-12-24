@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "步骤指示器",
         "description": "将步骤显示为标记进度的紧凑标题行。此布局不显示步骤内容。"
       },
       {
+        "property": "current",
         "title": "当前步骤",
         "description": "读者所在的步骤，从 1 开始计数。之前的步骤显示为已完成。由步骤指示器使用。"
       }

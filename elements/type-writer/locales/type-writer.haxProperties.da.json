@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "Teksten, der skal skrives ud, når elementet ruller ind i visningen."
       },
       {
+        "property": "typing",
         "title": "Skriver",
         "description": "Vis den blinkende markør; elementet sætter dette, mens det skriver."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Forsinkelse",
         "description": "Millisekunder at vente, før skrivningen starter."
       },
       {
+        "property": "cursorDuration",
         "title": "Markørens varighed",
         "description": "Millisekunder, markøren bliver ved med at blinke, efter teksten er skrevet."
       },
       {
+        "property": "speed",
         "title": "Hastighed",
         "description": "Millisekunder pr. tegn; lavere tal skriver hurtigere."
       }

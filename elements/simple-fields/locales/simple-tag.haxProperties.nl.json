@@ -16,6 +16,7 @@
         "description": "Leid de accentkleur automatisch af uit de labeltekst."
       },
       {
+        "property": "variant",
         "title": "Betekenis",
         "description": "Geef de tag een betekeniskleur. Laat leeg voor een neutrale tag.",
         "options": {

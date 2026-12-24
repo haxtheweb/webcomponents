@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Chilembo chaching'ono"
       },
       {
+        "property": "heading",
         "title": "Mutu"
       },
       {
+        "property": "image",
         "title": "Chithunzi"
       },
       {
+        "property": "alt",
         "title": "Zomwe chithunzi chikuwonetsa"
       },
       {
+        "property": "flip",
         "title": "Chithunzi kumanja"
       },
       {
+        "property": "color",
         "title": "Mtundu wa mthunzi (dzina la DDD, chopanda kanthu chimatsatira mitundu)"
       }
     ]

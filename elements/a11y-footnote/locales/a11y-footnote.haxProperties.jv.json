@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Cathetan",
         "description": "Teks cathetan sikil."
       },
       {
+        "property": "noPreview",
         "title": "Tanpa pratinjau",
         "description": "Aja tampilake cathetan nalika pamaca nglayang utawa fokus ing nomer."
       }

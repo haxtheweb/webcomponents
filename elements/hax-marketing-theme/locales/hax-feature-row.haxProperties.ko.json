@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "작은 레이블"
       },
       {
+        "property": "heading",
         "title": "제목"
       },
       {
+        "property": "image",
         "title": "그림"
       },
       {
+        "property": "alt",
         "title": "그림이 보여 주는 것"
       },
       {
+        "property": "flip",
         "title": "그림을 오른쪽에"
       },
       {
+        "property": "color",
         "title": "그림자 색상(DDD 이름, 비우면 팔레트를 따름)"
       }
     ]

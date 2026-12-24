@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Comhad H5P",
         "description": "Uaslódáil nó nasc comhad .h5p. Díphacáiltear sa bhrabhsálaí é; níl freastalaí H5P de dhíth."
       }

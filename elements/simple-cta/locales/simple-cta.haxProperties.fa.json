@@ -21,6 +21,7 @@
         "description": "پنهان کردن نمادی که برای تأکید متن استفاده می‌شود"
       },
       {
+        "property": "appearance",
         "title": "ظاهر",
         "description": "دکمه چقدر برجسته باشد.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "اندازه",
         "description": "اندازهٔ دکمه.",
         "options": {

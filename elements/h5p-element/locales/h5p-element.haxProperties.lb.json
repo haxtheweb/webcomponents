@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-Fichier",
         "description": "Luet en .h5p-Fichier erop oder verlinkt en. E gëtt am Browser ausgepakt; keen H5P-Server ass néideg."
       }

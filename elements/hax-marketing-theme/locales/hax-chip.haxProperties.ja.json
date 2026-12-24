@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "アイコン"
       },
       {
+        "property": "label",
         "title": "ラベル"
       }
     ]

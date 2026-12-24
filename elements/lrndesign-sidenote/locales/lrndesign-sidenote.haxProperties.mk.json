@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Етикета",
         "description": "Етикетата на страничната белешка."
       },
       {
+        "property": "icon",
         "title": "Икона",
         "description": "Иконата на страничната белешка."
       },
       {
+        "slot": "",
         "title": "Содржина",
         "description": "Содржината на страничната белешка."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Боја",
         "description": "Бојата со која е обоена страничната белешка."
       }

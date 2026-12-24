@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Virsraksts",
         "description": "Virsraksts vai jautājums, kas tiek rādīts virs krustvārdu mīklas."
       },
       {
+        "property": "answers",
         "title": "Vārdi",
         "description": "Katrs vārds un tā norāde. Režģis tiek ģenerēts no šī saraksta: garākais vārds tiek novietots pirmais, un pārējie to krusto pa kopīgiem burtiem."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Mēģinājumi",
         "description": "Cik reižu izglītojamais var pārbaudīt. 0 nozīmē neierobežoti."
       },
       {
+        "property": "accentColor",
         "title": "Akcenta krāsa",
         "description": "Neobligāta krāsa galvenes etiķetei, aktīvajam vārdam un darbību pogām."
       },
       {
+        "property": "collapsible",
         "title": "Sakļaujams",
         "description": "Rādīt šo krustvārdu mīklu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi."
       },
       {
+        "property": "collapsed",
         "title": "Sākt sakļautu",
         "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai virsrakstu un statusu."
       },
       {
+        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
         "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
         "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testa nosaukums",
         "description": "Testa nosaukums, ko izmanto xAPI identifikācijai analītikas sistēmās."
       },
       {
+        "property": "forCourse",
         "title": "Kurss",
         "description": "OER Schema: kurss, kuram šis vērtējums paredzēts."
       }

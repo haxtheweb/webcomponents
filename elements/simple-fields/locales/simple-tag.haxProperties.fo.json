@@ -16,6 +16,7 @@
         "description": "Avleið dámlitin sjálvvirkið úr heitistekstinum."
       },
       {
+        "property": "variant",
         "title": "Týdningur",
         "description": "Gev frámerkinum ein týdningarlit. Lat vera tómt fyri eitt hjálutt frámerki.",
         "options": {

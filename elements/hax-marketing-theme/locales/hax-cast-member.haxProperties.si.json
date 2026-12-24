@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "මේ කවුද"
       },
       {
+        "property": "preset",
         "title": "චරිත වර්ගය"
       },
       {
+        "property": "seed",
         "title": "චරිත බීජය"
       },
       {
+        "property": "color",
         "title": "වේදිකා වර්ණය (DDD නම)"
       },
       {
+        "property": "link",
         "title": "බොත්තම යන තැන"
       },
       {
+        "property": "label",
         "title": "බොත්තම් පෙළ"
       }
     ]

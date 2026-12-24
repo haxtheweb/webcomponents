@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Адреса HAX у браузері",
         "description": "Де відкривається посилання; до нього додаються ?skeleton= і &name="
       },
       {
+        "property": "exclude",
         "title": "Стартові сайти, які слід пропустити",
         "description": "Машинні назви через кому"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Список стартових сайтів",
         "description": "Адреса списку каркасів (формат, який читає app-hax)"
       }

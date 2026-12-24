@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adressa á HAX í kaganum",
         "description": "Hvar leinkið letst upp; ?skeleton= og &name= verða løgd afturat"
       },
       {
+        "property": "exclude",
         "title": "Byrjanarsíður at lata vera",
         "description": "Maskinnøvn, skild við komma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Listi yvir byrjanarsíður",
         "description": "Adressa á skeletlistanum (sniðið, sum app-hax lesur)"
       }

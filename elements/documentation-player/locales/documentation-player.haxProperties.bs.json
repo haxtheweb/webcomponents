@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Datoteka s podacima dokumentacije",
         "description": "Podaci dokumentacije koji dolaze s elementom (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Scenarij vodiča",
         "description": "Scenarij animacije koji dolazi s elementom (tag.motion.json). Opcionalno."
       },
       {
+        "property": "videoSrc",
         "title": "Video tutorijal",
         "description": "Kratak video o elementu (YouTube, Vimeo ili video datoteka). Zamjenjuje video iz podataka dokumentacije."
       },
       {
+        "property": "tab",
         "title": "Otvori na kartici",
         "description": "Koja se kartica prva prikazuje.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Automatski pokreni vodič",
         "description": "Pokreni vodič čim se plejer prikaže. Zanemaruje se kad čitalac preferira smanjeno kretanje."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Tema vodiča",
         "description": "Za elemente s više vodiča, koja se tema prva otvara (na primjer add-blocks). Ostavite prazno za glavni."
       },
       {
+        "property": "demoHref",
         "title": "Link na demonstraciju uživo",
         "description": "Kuda vodi dugme Otvori izvor demonstracije. Zadano je demo folder u repozitoriju."
       },
       {
+        "property": "docsHref",
         "title": "Link na dokumentaciju",
         "description": "Kuda vodi dugme pune dokumentacije, na primjer odgovarajuća Learn HAX stranica."
       }

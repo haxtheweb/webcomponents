@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Xogta korriinka",
         "description": "URL-ka galka haya faylasha JSON ee korriinka (PRAW wuxuu ku daabacaa hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Muuqaalka koowaad",
         "description": "Muuqaalka marka hore furmaya.",
         "options": {

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Quale hè"
       },
       {
+        "property": "preset",
         "title": "Tipu di persunaghju"
       },
       {
+        "property": "seed",
         "title": "Sumente di u persunaghju"
       },
       {
+        "property": "color",
         "title": "Culore di a scena (nome DDD)"
       },
       {
+        "property": "link",
         "title": "Induve và u buttone"
       },
       {
+        "property": "label",
         "title": "Testu di u buttone"
       }
     ]

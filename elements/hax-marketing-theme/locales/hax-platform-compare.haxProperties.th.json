@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ข้อมูลการเปรียบเทียบ (JSON)"
       },
       {
+        "property": "a",
         "title": "id แพลตฟอร์มด้านซ้าย"
       },
       {
+        "property": "b",
         "title": "id แพลตฟอร์มด้านขวา"
       }
     ]

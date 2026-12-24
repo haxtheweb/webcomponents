@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Syötteen tyyppi",
         "description": "Miten opiskelija kertoo, miten hänellä menee. Molemmissa käytetään asteikkoa 0–4 (arvosana: F=0, D=1, C=2, B=3, A=4; mieliala: erittäin huono=0 – erinomainen=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Kysymys",
         "description": "Opiskelijalle esitettävä kysymys. Jätä tyhjäksi, jos haluat käyttää syötteen tyypin oletusta."
       },
       {
+        "property": "nudges",
         "title": "Vinkit",
         "description": "Palaute, joka näytetään vastausvälille. Käytetään ensimmäistä täsmäävää väliä."
       }

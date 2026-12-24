@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "נתוני הרשת",
         "description": "כתובת URL של חבילת JSON של רשתות (נבנית ב־PRAW, ‏ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "רשת",
         "description": "מזהה הרשת שתוצג ראשונה; main היא רשת המערכת."
       },
       {
+        "property": "node",
         "title": "אריח נבחר",
         "description": "מזהה של אריח שייבחר כשהרשת נפתחת."
       },
       {
+        "property": "tour",
         "title": "סיור",
         "description": "מזהה של סיור שבו להתחיל."
       },
       {
+        "property": "listView",
         "title": "להתחיל בתצוגת רשימה",
         "description": "הצגת הרשת כרשימות מקוננות במקום הציור."
       },
       {
+        "property": "compact",
         "title": "ציור בלבד",
         "description": "הצגת הציור בלבד, כאיור: בלי כותרת, סיורים, פרטים או סרגל שלבים."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "קריאה לפי",
         "description": "להתחיל כשכל אריח נקרא לפי מדד אחד.",
         "options": {

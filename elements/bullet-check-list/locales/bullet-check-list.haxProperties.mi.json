@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Taitara",
         "description": "Te ingoa o te rārangi. Ka pānuitia ā-waha hei tapanga mō te rōpū pouaka taki."
       },
       {
+        "property": "items",
         "title": "Ngā tūemi",
         "description": "He pouaka taki ia tūemi. Kāore e taea e ngā kaipānui te panoni i ngā tūemi kua tohua, kua monokia rānei."
       },
       {
+        "property": "ordered",
         "title": "Kua tauhia",
         "description": "Whakaaturia he rārangi tau, kaua he rārangi matatā."
       },
       {
+        "property": "status",
         "title": "Tūnga",
         "description": "Ka huri i ngā tae kia hāngai ki te stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID rokiroki",
         "description": "He ID ahurei hei mahara i te ahunga whakamua o te kaipānui ki tōna pūrere. Ka waihangatia aunoatia; panonitia anake hei tiri i te ahunga whakamua i waenga i ngā rārangi, hei tīmata hou rānei."
       }

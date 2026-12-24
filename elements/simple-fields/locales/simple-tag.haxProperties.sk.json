@@ -16,6 +16,7 @@
         "description": "Automaticky odvodiť zvýrazňujúcu farbu z textu označenia."
       },
       {
+        "property": "variant",
         "title": "Význam",
         "description": "Dajte štítku významovú farbu. Pre neutrálny štítok nechajte prázdne.",
         "options": {

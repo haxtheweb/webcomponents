@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Тамға",
         "description": "Тамғаи қайди канорӣ."
       },
       {
+        "property": "icon",
         "title": "Нишона",
         "description": "Нишонаи қайди канорӣ."
       },
       {
+        "slot": "",
         "title": "Мундариҷа",
         "description": "Мундариҷаи қайди канорӣ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Ранг",
         "description": "Ранге, ки қайди канорӣ бо он ранг карда мешавад."
       }

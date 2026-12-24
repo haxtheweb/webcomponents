@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Sonraí an ghréasáin",
         "description": "URL an bheartáin JSON de ghréasáin (tógtha in PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Gréasán",
         "description": "Aitheantas an ghréasáin le taispeáint ar dtús; is é main gréasán an éiceachórais."
       },
       {
+        "property": "node",
         "title": "Tíl roghnaithe",
         "description": "Aitheantas tíle le roghnú nuair a osclaíonn an gréasán."
       },
       {
+        "property": "tour",
         "title": "Turas",
         "description": "Aitheantas turais le tosú air."
       },
       {
+        "property": "listView",
         "title": "Tosaigh in amharc liosta",
         "description": "Taispeáin an gréasán mar liostaí neadaithe in ionad na líníochta."
       },
       {
+        "property": "compact",
         "title": "Líníocht amháin",
         "description": "Taispeáin an líníocht amháin, mar fhíor: gan ceanntásc, turais, sonraí ná barra céime."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Léite de réir",
         "description": "Tosaigh le gach tíl léite de réir tomhais amháin.",
         "options": {

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID golygfa",
         "description": "Yr hyn y mae dewisiadau'n cysylltu ag ef: mae dolen i # wedi'i dilyn gan yr ID hwn yn arwain at yr olygfa hon. Llythrennau, rhifau a chysylltnodau."
       },
       {
+        "property": "heading",
         "title": "Pennawd",
         "description": "Pennawd yr olygfa."
       },
       {
+        "property": "ending",
         "title": "Diweddglo",
         "description": "A yw'r olygfa hon yn gorffen llwybr, a sut y trodd allan.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Sgôr",
         "description": "Sgôr am gyrraedd y diweddglo hwn. Sgôr y diweddglo uchaf yn y senario yw'r uchafswm."
       }

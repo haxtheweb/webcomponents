@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Label catatan samping."
       },
       {
+        "property": "icon",
         "title": "Ikon",
         "description": "Ikon catatan samping."
       },
       {
+        "slot": "",
         "title": "Konten",
         "description": "Konten catatan samping."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna",
         "description": "Warna rona catatan samping."
       }

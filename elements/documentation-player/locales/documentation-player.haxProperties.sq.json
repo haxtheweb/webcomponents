@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Skedari i të dhënave të dokumentacionit",
         "description": "Të dhënat e dokumentacionit që vijnë me elementin (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Storyboard-i i udhëzimit",
         "description": "Storyboard-i i lëvizjes që vjen me elementin (tag.motion.json). Opsional."
       },
       {
+        "property": "videoSrc",
         "title": "Video-udhëzues",
         "description": "Një video e shkurtër për elementin (YouTube, Vimeo ose skedar video). Zëvendëson videon te të dhënat e dokumentacionit."
       },
       {
+        "property": "tab",
         "title": "Hap në skedën",
         "description": "Cila skedë shfaqet e para.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Udhëzim me luajtje automatike",
         "description": "Nis udhëzimin sapo të shfaqet luajtësi. Shpërfillet kur lexuesi preferon lëvizje të reduktuar."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Tema e udhëzimit",
         "description": "Për elementet me disa udhëzime, cila temë hapet e para (për shembull add-blocks). Lëre bosh për atë kryesoren."
       },
       {
+        "property": "demoHref",
         "title": "Lidhja e demonstrimit të drejtpërdrejtë",
         "description": "Ku të çon butoni Open demo source. Si parazgjedhje dosja demo në repository."
       },
       {
+        "property": "docsHref",
         "title": "Lidhja e dokumentacionit",
         "description": "Ku të çon butoni i dokumentacionit të plotë, për shembull faqja përkatëse e Learn HAX."
       }

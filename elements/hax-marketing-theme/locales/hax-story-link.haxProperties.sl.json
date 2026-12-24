@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kam vodi",
         "options": {
           "cloud": "hax.cloud, zgodba",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Naslov na tem spletišču (zgodba na hax.cloud je videti kot stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "O čem gre"
       },
       {
+        "property": "compact",
         "title": "Majhna značka"
       },
       {
+        "property": "named",
         "title": "Prikaži v gumbu, o čem gre"
       }
     ]

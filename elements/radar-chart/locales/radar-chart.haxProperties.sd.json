@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "چارٽ جي سرخي؛ ان جي رسائي لائق نالي طور به استعمال ٿئي ٿي."
       },
       {
+        "property": "maxScore",
         "title": "وڌ ۾ وڌ اسڪور",
         "description": "پيماني تي سڀ کان وڏو قدر."
       },
       {
+        "property": "categories",
         "title": "زمرا",
         "description": "هر سٽ ۾ هڪ زمرو. گهٽ ۾ گهٽ 3 گهرجن."
       },
       {
+        "property": "scores",
         "title": "اسڪور",
         "description": "ڪاما سان الڳ انگ، ساڳي ترتيب ۾ هر زمري لاءِ هڪ."
       },
       {
+        "property": "targetScores",
         "title": "ٽارگيٽ اسڪور",
         "description": "ڪاما سان الڳ انگ، ساڳي ترتيب ۾ هر زمري لاءِ هڪ."
       },
       {
+        "property": "showLegend",
         "title": "ليجنڊ ڏيکاريو",
         "description": "اسڪورن ۽ ٽارگيٽن جا نالا ڏيندڙ ليجنڊ ڏيکاريو."
       },
       {
+        "property": "compact",
         "title": "مختصر",
         "description": "ليبلن، ليجنڊ يا ڊيٽا جدول کان سواءِ ننڍو چارٽ. ڪنهن پوائنٽ جا قدر ڏسڻ لاءِ ان تي هوور ڪريو."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "اسڪور ليبل",
         "description": "اسڪورن لاءِ ليجنڊ ۽ جدول ليبل."
       },
       {
+        "property": "targetLabel",
         "title": "ٽارگيٽ ليبل",
         "description": "ٽارگيٽن لاءِ ليجنڊ ۽ جدول ليبل."
       }

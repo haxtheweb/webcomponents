@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Sahne kimliği",
         "description": "Seçeneklerin bağlandığı şey: # ve ardından bu kimliğe giden bir bağlantı bu sahneye götürür. Harfler, rakamlar ve tireler."
       },
       {
+        "property": "heading",
         "title": "Başlık",
         "description": "Sahnenin başlığı."
       },
       {
+        "property": "ending",
         "title": "Son",
         "description": "Bu sahnenin bir yolu bitirip bitirmediği ve nasıl sonuçlandığı.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Puan",
         "description": "Bu sona ulaşmanın puanı. Senaryodaki en yüksek son puanı maksimumdur."
       }

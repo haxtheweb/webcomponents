@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ໄຟລ໌ລາຍຊື່ (JSON)"
       },
       {
+        "property": "show",
         "title": "ມຸມມອງ: landed, lab ຫຼື code"
       },
       {
+        "property": "limit",
         "title": "ຈຳນວນຄົນສູງສຸດທີ່ຈະສະແດງ (0 ແມ່ນທັງໝົດ)"
       }
     ]

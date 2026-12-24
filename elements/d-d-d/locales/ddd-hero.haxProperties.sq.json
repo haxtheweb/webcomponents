@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Imazh ose video",
         "description": "Një skedar JPG, PNG, WebP, GIF, MP4 ose WebM."
       },
       {
+        "property": "alt",
         "title": "Tekst alternativ",
         "description": "Përshkruaje imazhin. Lëre bosh kur është vetëm dekor."
       },
       {
+        "property": "heading",
         "title": "Titulli",
         "description": "Titulli i shfaqur mbi mediat. Lëre bosh për asnjë."
       },
       {
+        "slot": "",
         "title": "Tekst",
         "description": "Teksti i shfaqur nën titull, mbi mediat."
       },
       {
+        "property": "fullWidth",
         "title": "Gjerësi e plotë",
         "description": "Shtrihu nga skaji në skaj në vend që të rrish në kolonën e përmbajtjes."
       },
       {
+        "property": "height",
         "title": "Lartësia",
         "options": {
           "tall": "I lartë",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kuadrimi",
         "description": "Si qëndron fotoja në çdo madhësi ekrani"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Zbehje",
         "description": "Ngjyra e vendosur mbi mediat. Me titull ose tekst ka gjithmonë një, që teksti të mbetet i lexueshëm.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Pozicioni i tekstit",
         "options": {
           "bottom": "Poshtë",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Pika e fokusit horizontalisht",
         "description": "Pjesa e imazhit që mbetet e dukshme kur pritet, nga 0 (majtas) deri në 100 (djathtas)."
       },
       {
+        "property": "focalY",
         "title": "Pika e fokusit vertikalisht",
         "description": "Pjesa e imazhit që mbetet e dukshme kur pritet, nga 0 (lart) deri në 100 (poshtë)."
       }

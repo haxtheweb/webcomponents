@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Tko je to"
       },
       {
+        "property": "preset",
         "title": "Vrsta lika"
       },
       {
+        "property": "seed",
         "title": "Sjeme lika"
       },
       {
+        "property": "color",
         "title": "Boja pozornice (DDD naziv)"
       },
       {
+        "property": "link",
         "title": "Kamo vodi gumb"
       },
       {
+        "property": "label",
         "title": "Tekst gumba"
       }
     ]

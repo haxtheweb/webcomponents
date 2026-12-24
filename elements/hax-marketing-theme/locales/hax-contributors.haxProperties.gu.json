@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "રોસ્ટર ફાઇલ (JSON)"
       },
       {
+        "property": "show",
         "title": "દૃશ્ય: landed, lab અથવા code"
       },
       {
+        "property": "limit",
         "title": "બતાવવાના મહત્તમ લોકો (0 એટલે બધા)"
       }
     ]

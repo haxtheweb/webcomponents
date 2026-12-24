@@ -13,7 +13,8 @@
  *
  *   node scripts/translation-sources.mjs             list strings to retranslate
  *   node scripts/translation-sources.mjs --json      the same, for a tool to read
- *   node scripts/translation-sources.mjs --strict    exit 1 if there are any
+ *   node scripts/translation-sources.mjs --strict    exit 1 if there are any, or
+ *       a translated setting names no property, attribute or slot to check it by
  *   node scripts/translation-sources.mjs <files>     only these English files
  *   node scripts/translation-sources.mjs --record    after translating: remember
  *       the English now. A string stays listed while any language still has the
@@ -54,10 +55,9 @@ export function strings(node, prefix = "", out = new Map()) {
     out.set(prefix, node);
   } else if (Array.isArray(node)) {
     node.forEach((item, i) => {
-      const name = IDENTITY.map((id) => item?.[id]).find(
-        (value) => typeof value === "string" && value,
-      );
-      strings(item, `${prefix}[${name || i}]`, out);
+      // the default slot is named "", so it goes by "slot"
+      const field = IDENTITY.find((id) => typeof item?.[id] === "string");
+      strings(item, `${prefix}[${field ? item[field] || field : i}]`, out);
     });
   } else if (node && typeof node === "object") {
     Object.keys(node).forEach((key) => {
@@ -117,6 +117,7 @@ export function compare(root, only = null) {
   const stale = [];
   const current = {};
   const uncovered = [];
+  const unnamed = [];
   findNamespaces(root).forEach((entry, namespace) => {
     if (!entry.languages.size) {
       return;
@@ -140,6 +141,9 @@ export function compare(root, only = null) {
     current[namespace] = {};
     [...translated].sort().forEach((key) => {
       const text = english.get(key);
+      if (text === undefined && /^settings\.\w+\[\d+\]/.test(key)) {
+        unnamed.push({ namespace, key });
+      }
       if (typeof text !== "string" || !text.trim()) {
         return;
       }
@@ -157,7 +161,7 @@ export function compare(root, only = null) {
       }
     });
   });
-  return { stale, current, uncovered };
+  return { stale, current, uncovered, unnamed };
 }
 
 /** Files as they are on the base branch, in one git process. */
@@ -250,7 +254,7 @@ export function record(root, base, keep = new Set()) {
   return { waiting, updated: stale.length - waiting.length };
 }
 
-function summary(stale) {
+function summary(stale, unnamed) {
   if (!process.env.GITHUB_STEP_SUMMARY) {
     return;
   }
@@ -274,6 +278,16 @@ function summary(stale) {
         ? ["", "| Namespace | Key | English now |", "| --- | --- | --- |"]
         : []),
       ...rows,
+      ...(unnamed.length
+        ? [
+            "",
+            `${unnamed.length} translated setting(s) cannot be checked: the locale entry has no property, attribute or slot.`,
+            "",
+            ...unnamed
+              .slice(0, 50)
+              .map(({ namespace, key }) => `- ${cell(`${namespace}:${key}`)}`),
+          ]
+        : []),
       "",
     ].join("\n"),
   );
@@ -308,7 +322,10 @@ function main(argv) {
     );
     return 0;
   }
-  const { stale, uncovered } = compare(root, files.size ? files : null);
+  const { stale, uncovered, unnamed } = compare(
+    root,
+    files.size ? files : null,
+  );
   if (flags.has("--json")) {
     console.log(JSON.stringify(stale, null, 2));
   } else {
@@ -318,14 +335,19 @@ function main(argv) {
     console.log(
       `translation-sources: ${stale.length} string(s) translated from older English`,
     );
+    unnamed.forEach(({ namespace, key }) =>
+      console.log(
+        `  cannot check ${namespace}:${key}: give the locale entry the property, attribute or slot it translates`,
+      ),
+    );
     if (uncovered.length && !files.size) {
       console.log(
         `Not covered, English is inside the element's JS: ${uncovered.length} namespace(s)`,
       );
     }
   }
-  summary(stale);
-  return flags.has("--strict") && stale.length ? 1 : 0;
+  summary(stale, unnamed);
+  return flags.has("--strict") && stale.length + unnamed.length ? 1 : 0;
 }
 
 if (

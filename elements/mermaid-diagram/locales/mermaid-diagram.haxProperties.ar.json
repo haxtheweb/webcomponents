@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "العنوان",
         "description": "يظهر فوق المخطط ويُستخدم اسمًا له."
       },
       {
+        "property": "code",
         "title": "مصدر المخطط",
         "description": "نص Mermaid، مثل: flowchart TD، ثم سطر لكل رابط مثل A[Draft] --> B{Ready?}. أضف |label| بعد السهم لتسميته. يتحدّث الرسم أثناء الكتابة."
       },
       {
+        "property": "description",
         "title": "بديل نصي",
         "description": "صف ما يعرضه المخطط لمن لا يستطيعون رؤيته. اتركه فارغًا في المخطط الانسيابي لتُسرد خطواته لك."
       },
       {
+        "slot": "caption",
         "title": "التعليق",
         "description": "تعليق اختياري يظهر أسفل المخطط."
       },
       {
+        "property": "showSource",
         "title": "إظهار المصدر",
         "description": "اعرض نص المخطط بجانب الرسم."
       },
       {
+        "property": "showDescription",
         "title": "إظهار البديل النصي",
         "description": "اعرض البديل النصي أسفل الرسم. وهو متاح دائمًا لقارئات الشاشة."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "ملف المصدر",
         "description": "عنوان ملف .mmd لرسمه بدلًا من النص أعلاه (https أو مسار على هذا الموقع)."
       },
       {
+        "property": "accentColor",
         "title": "لون التمييز",
         "description": "لون شارة الأيقونة في الترويسة."
       }

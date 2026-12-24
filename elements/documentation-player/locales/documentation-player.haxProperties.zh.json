@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "文档数据文件",
         "description": "随元素一起提供的文档数据（lib/tag.docs.json）。"
       },
       {
+        "property": "motionSrc",
         "title": "演练故事板",
         "description": "随元素一起提供的动效故事板（tag.motion.json）。可选。"
       },
       {
+        "property": "videoSrc",
         "title": "视频教程",
         "description": "关于该元素的短视频（YouTube、Vimeo 或视频文件）。会覆盖文档数据中的视频。"
       },
       {
+        "property": "tab",
         "title": "打开时的标签页",
         "description": "最先显示哪个标签页。",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "自动播放演练",
         "description": "播放器一显示就开始演练。读者偏好减少动效时会忽略此设置。"
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "演练主题",
         "description": "对于有多个演练的元素，最先打开哪个主题（例如 add-blocks）。留空则使用主演练。"
       },
       {
+        "property": "demoHref",
         "title": "实时演示链接",
         "description": "“打开演示源码”按钮指向的位置。默认为仓库中的 demo 文件夹。"
       },
       {
+        "property": "docsHref",
         "title": "文档链接",
         "description": "完整文档按钮指向的位置，例如对应的 Learn HAX 页面。"
       }

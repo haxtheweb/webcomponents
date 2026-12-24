@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Kichwa",
         "description": "Jina la hali, linaloonyeshwa kwenye kichwa chake."
       },
       {
+        "property": "start",
         "title": "Tukio la kuanzia",
         "description": "ID ya tukio ambalo wanafunzi huanzia. Acha tupu kuanza kwenye tukio la kwanza."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rangi ya msisitizo",
         "description": "Rangi ya hiari ya kibandiko cha kichwa, vitufe na ukingo wa chaguo."
       }

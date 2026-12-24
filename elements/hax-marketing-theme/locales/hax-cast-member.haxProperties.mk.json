@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Кој е ова"
       },
       {
+        "property": "preset",
         "title": "Тип на лик"
       },
       {
+        "property": "seed",
         "title": "Семе на ликот"
       },
       {
+        "property": "color",
         "title": "Боја на сцената (DDD име)"
       },
       {
+        "property": "link",
         "title": "Каде води копчето"
       },
       {
+        "property": "label",
         "title": "Текст на копчето"
       }
     ]

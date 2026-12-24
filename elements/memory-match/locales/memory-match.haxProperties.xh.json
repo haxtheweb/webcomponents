@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Umyalelo oboniswa kwisihloko, umzekelo: Dibanisa igama nomsebenzi walo."
       },
       {
+        "property": "pairs",
         "title": "Izibini",
         "description": "Isibini ngasinye ngamakhadi amabini ahambelanayo, ngesiqhelo igama nentsingiselo yalo. Icala lifuna isicatshulwa, umfanekiso, okanye zombini."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Umbala wogxininiso",
         "description": "Umbala ongakhethwa wetshiphu yesihloko, umva wamakhadi neqhosha."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetta",
         "description": "Nome del gruppo annunciato dai lettori di schermo, come Suggerimenti o Novità."
       },
       {
+        "slot": "",
         "title": "Note",
         "description": "Le stop note del gruppo. Si possono aggiungere anche schede di istruzioni, note a margine e citazioni con cornice."
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mata-duree",
         "description": "Maqaa haala fakkeessaa, mata-duree isaa keessatti kan mul'atu."
       },
       {
+        "property": "start",
         "title": "Taatee jalqabaa",
         "description": "ID taatee barattoonni irraa jalqaban. Taatee jalqabaa irraa jalqabuuf duwwaa dhiisi."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Halluu calaqqee",
         "description": "Halluu filannoo mallattoo mata-duree, qabduuwwanii fi qarqara filannoof."
       }

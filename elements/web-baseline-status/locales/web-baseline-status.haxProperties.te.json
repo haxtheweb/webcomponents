@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ఫీచర్ ID",
         "description": "వెబ్ ఫీచర్ ID, ఉదాహరణకు anchor-positioning. webstatus.devలో IDలను కనుగొనండి; ID అనేది ఫీచర్ పేజీ URL చివరి భాగం."
       }

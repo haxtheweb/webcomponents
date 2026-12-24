@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tittel",
         "description": "Hva elevene blir bedt om å finne, vist i toppteksten."
       },
       {
+        "property": "words",
         "title": "Ord",
         "description": "Ordene som skal skjules. Mellomrom og tegnsetting utelates fra rutenettet. Ord som ikke får plass, listes opp mens du redigerer og utelates for elevene."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Rutenettstørrelse",
         "description": "Bokstaver per side, 4 til 16. La stå tomt for å tilpasse det lengste ordet (opptil 12). Mer enn 12 ruller sidelengs på en telefon."
       },
       {
+        "property": "diagonal",
         "title": "Diagonale ord",
         "description": "Skjul også ord diagonalt. Vanskeligere."
       },
       {
+        "property": "backwards",
         "title": "Baklengs ord",
         "description": "Skjul også ord skrevet baklengs. Vanskeligere."
       },
       {
+        "property": "accentColor",
         "title": "Aksentfarge",
         "description": "Valgfri farge for toppetiketten, den valgte første bokstaven og knappen."
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "نام سناریو، که در سرصفحه‌اش نمایش داده می‌شود."
       },
       {
+        "property": "start",
         "title": "صحنهٔ آغازین",
         "description": "شناسهٔ صحنه‌ای که یادگیرندگان از آن شروع می‌کنند. برای شروع از صحنهٔ اول خالی بگذارید."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "رنگ تأکیدی",
         "description": "رنگ اختیاری برای برچسب سرصفحه، دکمه‌ها و لبهٔ گزینه."
       }

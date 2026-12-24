@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiqueta",
         "description": "Nome do grupo que anuncian os lectores de pantalla, como Consellos ou Novidades."
       },
       {
+        "slot": "",
         "title": "Notas",
         "description": "As notas de alto do grupo. Tamén se poden engadir fichas de instrucións, notas laterais e citas enmarcadas."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Cine este"
       },
       {
+        "property": "preset",
         "title": "Tipul personajului"
       },
       {
+        "property": "seed",
         "title": "Seed-ul personajului"
       },
       {
+        "property": "color",
         "title": "Culoarea scenei (nume DDD)"
       },
       {
+        "property": "link",
         "title": "Unde duce butonul"
       },
       {
+        "property": "label",
         "title": "Textul butonului"
       }
     ]

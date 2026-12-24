@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ນີ້ແມ່ນໃຜ"
       },
       {
+        "property": "preset",
         "title": "ປະເພດຕົວລະຄອນ"
       },
       {
+        "property": "seed",
         "title": "Seed ຂອງຕົວລະຄອນ"
       },
       {
+        "property": "color",
         "title": "ສີເວທີ (ຊື່ DDD)"
       },
       {
+        "property": "link",
         "title": "ບ່ອນທີ່ປຸ່ມໄປ"
       },
       {
+        "property": "label",
         "title": "ຂໍ້ຄວາມປຸ່ມ"
       }
     ]

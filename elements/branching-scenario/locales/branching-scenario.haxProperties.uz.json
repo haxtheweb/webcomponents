@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sarlavha",
         "description": "Ssenariy nomi, sarlavhasida ko‘rsatiladi."
       },
       {
+        "property": "start",
         "title": "Boshlang‘ich sahna",
         "description": "O‘quvchilar boshlaydigan sahna ID si. Birinchi sahnadan boshlash uchun bo‘sh qoldiring."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Urg‘u rangi",
         "description": "Sarlavha belgisi, tugmalar va tanlov chetining ixtiyoriy rangi."
       }

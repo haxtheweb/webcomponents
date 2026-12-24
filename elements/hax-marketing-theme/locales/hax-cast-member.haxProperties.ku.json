@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ev kî ye"
       },
       {
+        "property": "preset",
         "title": "Celebê karakterê"
       },
       {
+        "property": "seed",
         "title": "Tova karakterê"
       },
       {
+        "property": "color",
         "title": "Rengê sehneyê (navê DDD)"
       },
       {
+        "property": "link",
         "title": "Bişkok diçe ku derê"
       },
       {
+        "property": "label",
         "title": "Nivîsa bişkokê"
       }
     ]

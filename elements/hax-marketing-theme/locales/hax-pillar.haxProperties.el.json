@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Όνομα"
       },
       {
+        "property": "phrase",
         "title": "Φράση"
       },
       {
+        "property": "icon",
         "title": "Εικονίδιο"
       },
       {
+        "property": "color",
         "title": "Χρώμα (όνομα DDD)"
       },
       {
+        "property": "order",
         "title": "Ποιος πυλώνας, 1 έως 7"
       },
       {
+        "property": "compact",
         "title": "Μικρή κάρτα"
       },
       {
+        "property": "link",
         "title": "Πού μπαίνει το όνομα"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Marandurenda H5P",
         "description": "Ejupi térã embojoaju peteĩ marandurenda .h5p. Oñembosarambi kundahárape; ndojeikotevẽi servidor H5P."
       }

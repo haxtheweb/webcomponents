@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ʻO wai kēia"
       },
       {
+        "property": "preset",
         "title": "ʻAno kanaka keaka"
       },
       {
+        "property": "seed",
         "title": "Hua kanaka keaka"
       },
       {
+        "property": "color",
         "title": "Waihoʻoluʻu kahua (inoa DDD)"
       },
       {
+        "property": "link",
         "title": "Ma hea e hele ai ke pihi"
       },
       {
+        "property": "label",
         "title": "Kikokikona pihi"
       }
     ]

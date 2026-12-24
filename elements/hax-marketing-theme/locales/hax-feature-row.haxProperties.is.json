@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Lítið merki"
       },
       {
+        "property": "heading",
         "title": "Fyrirsögn"
       },
       {
+        "property": "image",
         "title": "Mynd"
       },
       {
+        "property": "alt",
         "title": "Hvað myndin sýnir"
       },
       {
+        "property": "flip",
         "title": "Mynd til hægri"
       },
       {
+        "property": "color",
         "title": "Skuggalitur (DDD-heiti, autt fylgir litaspjaldinu)"
       }
     ]

@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "სათაური"
       },
       {
+        "property": "link",
         "title": "სად მიდის ღილაკი"
       },
       {
+        "property": "label",
         "title": "ღილაკის ტექსტი"
       },
       {
+        "property": "left",
         "title": "მარცხენა პერსონაჟის საწყისი მნიშვნელობა"
       },
       {
+        "property": "right",
         "title": "მარჯვენა პერსონაჟის საწყისი მნიშვნელობა"
       }
     ]

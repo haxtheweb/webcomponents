@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "이름"
       },
       {
+        "property": "phrase",
         "title": "문구"
       },
       {
+        "property": "icon",
         "title": "아이콘"
       },
       {
+        "property": "color",
         "title": "색상(DDD 이름)"
       },
       {
+        "property": "order",
         "title": "어느 기둥인지, 1~7"
       },
       {
+        "property": "compact",
         "title": "작은 카드"
       },
       {
+        "property": "link",
         "title": "이름 위치"
       }
     ]

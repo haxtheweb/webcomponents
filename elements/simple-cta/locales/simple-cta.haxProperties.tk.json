@@ -21,6 +21,7 @@
         "description": "Teksti bezemek üçin ulanylýan nyşany gizle"
       },
       {
+        "property": "appearance",
         "title": "Daşky görnüş",
         "description": "Düwmäniň näçe ünsi çekýändigi.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Ölçeg",
         "description": "Düwmäniň ölçegi.",
         "options": {

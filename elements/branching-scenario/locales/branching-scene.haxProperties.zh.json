@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "场景 ID",
         "description": "选项链接的目标：指向 # 加此 ID 的链接会通往此场景。可使用字母、数字和连字符。"
       },
       {
+        "property": "heading",
         "title": "标题",
         "description": "场景的标题。"
       },
       {
+        "property": "ending",
         "title": "结局",
         "description": "此场景是否结束一条路径，以及结果如何。",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "得分",
         "description": "到达此结局的得分。情景中最高的结局得分即为满分。"
       }

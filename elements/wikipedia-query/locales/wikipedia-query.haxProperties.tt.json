@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Мәкалә исеме",
         "description": "Википедиядә эзләү өчен сүз."
       },
       {
+        "property": "hideTitle",
         "title": "Башлыкны яшер",
         "description": "Мәкаләнең башлыгын күрсәтү-күрсәтмәү."
       },
       {
+        "property": "language",
         "title": "Тел",
         "description": "Мәкаләнең теле.",
         "options": {

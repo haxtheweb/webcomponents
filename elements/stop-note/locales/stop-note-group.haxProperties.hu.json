@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Címke",
         "description": "A csoport neve, amelyet a képernyőolvasók bemondanak, például Tippek vagy Újdonságok."
       },
       {
+        "slot": "",
         "title": "Megjegyzések",
         "description": "A csoport stop note-jai. Utasításkártyák, széljegyzetek és keretezett idézetek is hozzáadhatók."
       }

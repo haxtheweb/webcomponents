@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "जिस संख्या तक गिनना है"
       },
       {
+        "property": "prefix",
         "title": "संख्या से पहले"
       },
       {
+        "property": "suffix",
         "title": "संख्या के बाद"
       },
       {
+        "property": "value",
         "title": "संख्या के बजाय शब्द"
       },
       {
+        "property": "label",
         "title": "यह क्या गिनता है"
-      },
-      {
-        "title": "hax.cloud पर कहानी का पता (stories/ee450a19)"
       },
       {
         "property": "story",

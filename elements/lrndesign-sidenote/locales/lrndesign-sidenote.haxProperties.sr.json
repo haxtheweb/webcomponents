@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ознака",
         "description": "Ознака бочне белешке."
       },
       {
+        "property": "icon",
         "title": "Икона",
         "description": "Икона бочне белешке."
       },
       {
+        "slot": "",
         "title": "Садржај",
         "description": "Садржај бочне белешке."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Боја",
         "description": "Боја којом је бочна белешка обојена."
       }

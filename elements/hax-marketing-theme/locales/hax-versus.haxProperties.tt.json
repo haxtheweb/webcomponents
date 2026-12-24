@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Башлык"
       },
       {
+        "property": "link",
         "title": "Төймә кая алып бара"
       },
       {
+        "property": "label",
         "title": "Төймә тексты"
       },
       {
+        "property": "left",
         "title": "Сул персонаж орлыгы"
       },
       {
+        "property": "right",
         "title": "Уң персонаж орлыгы"
       }
     ]

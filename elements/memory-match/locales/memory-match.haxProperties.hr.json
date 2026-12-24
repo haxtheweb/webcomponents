@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Upit prikazan u zaglavlju, npr.: Uparite pojam s njegovom ulogom."
       },
       {
+        "property": "pairs",
         "title": "Parovi",
         "description": "Svaki par su dvije karte koje pripadaju zajedno, obično pojam i njegovo značenje. Strana treba tekst, sliku ili oboje."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Naglasna boja",
         "description": "Neobavezna boja za oznaku u zaglavlju, poleđine karata i gumb."
       }

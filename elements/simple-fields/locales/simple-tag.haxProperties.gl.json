@@ -16,6 +16,7 @@
         "description": "Obter automaticamente a cor de realce a partir do texto da etiqueta."
       },
       {
+        "property": "variant",
         "title": "Significado",
         "description": "Dálle á etiqueta unha cor con significado. Déixao baleiro para unha etiqueta neutra.",
         "options": {

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Гарчиг",
         "description": "Графикийн гарчиг; хүртээмжтэй нэр болгон ч ашиглагдана."
       },
       {
+        "property": "maxScore",
         "title": "Дээд оноо",
         "description": "Хэмжүүрийн хамгийн их утга."
       },
       {
+        "property": "categories",
         "title": "Ангиллууд",
         "description": "Мөр бүрт нэг ангилал. Дор хаяж 3 шаардлагатай."
       },
       {
+        "property": "scores",
         "title": "Оноо",
         "description": "Таслалаар тусгаарласан тоонууд, ангилал бүрт нэгийг ижил дарааллаар."
       },
       {
+        "property": "targetScores",
         "title": "Зорилтот оноо",
         "description": "Таслалаар тусгаарласан тоонууд, ангилал бүрт нэгийг ижил дарааллаар."
       },
       {
+        "property": "showLegend",
         "title": "Тайлбар харуулах",
         "description": "Оноо болон зорилтыг нэрлэсэн тайлбар харуулна."
       },
       {
+        "property": "compact",
         "title": "Нягт",
         "description": "Шошго, тайлбар, өгөгдлийн хүснэгтгүй жижиг график. Утгыг харахын тулд цэг дээр хулгана аваачна уу."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Онооны шошго",
         "description": "Оноонд зориулсан тайлбар болон хүснэгтийн шошго."
       },
       {
+        "property": "targetLabel",
         "title": "Зорилтын шошго",
         "description": "Зорилтод зориулсан тайлбар болон хүснэгтийн шошго."
       }

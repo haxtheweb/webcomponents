@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "До какого числа считать"
       },
       {
+        "property": "prefix",
         "title": "Перед числом"
       },
       {
+        "property": "suffix",
         "title": "После числа"
       },
       {
+        "property": "value",
         "title": "Слова вместо числа"
       },
       {
+        "property": "label",
         "title": "Что считается"
-      },
-      {
-        "title": "Адрес истории на hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

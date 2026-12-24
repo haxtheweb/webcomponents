@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Ime tega drila, prikazano v glavi."
       },
       {
+        "property": "operations",
         "title": "Operacije",
         "description": "Katere vrste nalog se zastavljajo. Učenci lahko katero koli od njih izklopijo pred začetkom.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Najmanjše število",
         "description": "Najmanjše število, uporabljeno v nalogi. Cela števila, 0 ali več."
       },
       {
+        "property": "max",
         "title": "Največje število",
         "description": "Največje število, uporabljeno v nalogi. Rezultati deljenja in delitelji prav tako ostanejo v tem obsegu."
       },
       {
+        "property": "count",
         "title": "Število nalog",
         "description": "Koliko nalog je v enem krogu (1 do 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Časovna omejitev",
         "description": "Število sekund za cel krog. 0 pomeni brez časovnika, kar je privzeto: časovno omejeni drili so nepravični do učencev, ki potrebujejo več časa. Če je nastavljen, si ga učenci še vedno lahko izklopijo."
       },
       {
+        "property": "accentColor",
         "title": "Poudarjalna barva",
         "description": "Barva značke v glavi in gumbov. Pustite prazno, da sledi temi."
       }

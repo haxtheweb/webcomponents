@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Tittel",
         "description": "Vises over diagrammet og brukes som navnet."
       },
       {
+        "property": "code",
         "title": "Diagramkilde",
         "description": "Mermaid-tekst, for eksempel: flowchart TD, deretter én linje per kobling, som A[Draft] --> B{Ready?}. Legg til |etikett| etter en pil for å merke den. Tegningen oppdateres mens du skriver."
       },
       {
+        "property": "description",
         "title": "Tekstalternativ",
         "description": "Beskriv hva diagrammet viser for dem som ikke kan se det. La stå tomt på et flytdiagram for å få trinnene listet opp for deg."
       },
       {
+        "slot": "caption",
         "title": "Bildetekst",
         "description": "Valgfri bildetekst som vises under diagrammet."
       },
       {
+        "property": "showSource",
         "title": "Vis kilden",
         "description": "Vis diagramteksten ved siden av tegningen."
       },
       {
+        "property": "showDescription",
         "title": "Vis tekstalternativet",
         "description": "Vis tekstalternativet under tegningen. Det er alltid tilgjengelig for skjermlesere."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Kildefil",
         "description": "Adressen til en .mmd-fil som skal tegnes i stedet for teksten ovenfor (https eller en sti på dette nettstedet)."
       },
       {
+        "property": "accentColor",
         "title": "Aksentfarge",
         "description": "Farge på ikonbrikken i toppteksten."
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Число, до което да се брои"
       },
       {
+        "property": "prefix",
         "title": "Преди числото"
       },
       {
+        "property": "suffix",
         "title": "След числото"
       },
       {
+        "property": "value",
         "title": "Думи вместо число"
       },
       {
+        "property": "label",
         "title": "Какво брои"
-      },
-      {
-        "title": "Адрес на историята в hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

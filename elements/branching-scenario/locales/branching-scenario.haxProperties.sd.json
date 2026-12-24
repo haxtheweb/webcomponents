@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "منظرنامي جو نالو، ان جي هيڊر ۾ ڏيکاريل."
       },
       {
+        "property": "start",
         "title": "شروعاتي منظر",
         "description": "ان منظر جي id جتان سکندڙ شروع ڪن ٿا. پهرين منظر کان شروع ڪرڻ لاءِ خالي ڇڏيو."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "نمايان رنگ",
         "description": "هيڊر چپ، بٽڻن ۽ چونڊ جي ڪناري لاءِ اختياري رنگ."
       }

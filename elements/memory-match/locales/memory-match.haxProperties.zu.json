@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Umyalelo oboniswa esihlokweni, isibonelo: Faniselanisa igama nomsebenzi walo."
       },
       {
+        "property": "pairs",
         "title": "Amapheya",
         "description": "Ipheya ngalinye lingamakhadi amabili ahambisanayo, ngokuvamile igama nencazelo yalo. Uhlangothi ludinga umbhalo, isithombe, noma kokubili."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Umbala wokugcizelela",
         "description": "Umbala ongakhethwa we-chip yesihloko, ingemuva lamakhadi nenkinobho."
       }

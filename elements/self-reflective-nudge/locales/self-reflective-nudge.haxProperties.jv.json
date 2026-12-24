@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Jinis input",
         "description": "Carane siswa nglaporake kahanane. Loro-lorone nganggo skala 0 nganti 4 (nilai: F=0, D=1, C=2, B=3, A=4; swasana: banget kurang=0 nganti apik banget=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pitakon",
         "description": "Pitakon kanggo siswa. Kosongna kanggo nggunakake standar miturut jinis input."
       },
       {
+        "property": "nudges",
         "title": "Dorongan",
         "description": "Umpan balik sing ditampilake kanggo sawetara wangsulan. Rentang pisanan sing cocog sing digunakake."
       }

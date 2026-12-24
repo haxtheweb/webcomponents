@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Dürlenýän",
         "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkez. Birini açmak ýanyndaky beýleki dürlenýän soraglary ýapýar."
       },
       {
+        "property": "collapsed",
         "title": "Dürlenen ýagdaýda başla",
         "description": "Dürlenýän bolanda, diňe soragy we onuň ýagdaýyny görkezýän ýapyk setir hökmünde başlaýar."
       },

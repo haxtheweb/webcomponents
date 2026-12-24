@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Opskrif vir die grafiek; ook as sy toeganklike naam gebruik."
       },
       {
+        "property": "maxScore",
         "title": "Maksimum telling",
         "description": "Hoogste waarde op die skaal."
       },
       {
+        "property": "categories",
         "title": "Kategorieë",
         "description": "Een kategorie per reël. Benodig ten minste 3."
       },
       {
+        "property": "scores",
         "title": "Tellings",
         "description": "Kommageskeide getalle, een per kategorie in dieselfde volgorde."
       },
       {
+        "property": "targetScores",
         "title": "Teikentellings",
         "description": "Kommageskeide getalle, een per kategorie in dieselfde volgorde."
       },
       {
+        "property": "showLegend",
         "title": "Wys legende",
         "description": "Wys 'n legende wat die tellings en die teikens benoem."
       },
       {
+        "property": "compact",
         "title": "Kompak",
         "description": "Kleiner grafiek sonder etikette, legende of datatabel. Beweeg oor 'n punt om sy waardes te sien."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Telling-etiket",
         "description": "Legende- en tabeletiket vir die tellings."
       },
       {
+        "property": "targetLabel",
         "title": "Teiken-etiket",
         "description": "Legende- en tabeletiket vir die teikens."
       }

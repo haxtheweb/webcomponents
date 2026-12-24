@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id de la scène",
         "description": "Ce vers quoi pointent les choix : un lien vers # suivi de cet id mène à cette scène. Lettres, chiffres et tirets."
       },
       {
+        "property": "heading",
         "title": "Titre",
         "description": "Titre de la scène."
       },
       {
+        "property": "ending",
         "title": "Fin",
         "description": "Si cette scène termine un chemin, et comment il s'est terminé.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Score",
         "description": "Score pour avoir atteint cette fin. Le score de fin le plus élevé du scénario est le maximum."
       }

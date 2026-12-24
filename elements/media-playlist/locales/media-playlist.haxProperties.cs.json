@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Média",
         "description": "Videa a zvuk v seznamu skladeb. Zde se neupravují: osnova stránky je používá, aby věděla, které bloky lze vložit."
       },

@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Slike",
         "description": "Slike u galeriji. Ne uređuje se ovdje: struktura stranice koristi ovo da zna koji se blokovi mogu ispustiti unutra."
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Numărul până la care se numără"
       },
       {
+        "property": "prefix",
         "title": "Înainte de număr"
       },
       {
+        "property": "suffix",
         "title": "După număr"
       },
       {
+        "property": "value",
         "title": "Cuvinte în locul unui număr"
       },
       {
+        "property": "label",
         "title": "Ce numără"
-      },
-      {
-        "title": "Adresa poveștii pe hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

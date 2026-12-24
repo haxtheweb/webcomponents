@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Cím",
         "description": "A diagram fölött jelenik meg, és a neveként szolgál."
       },
       {
+        "property": "code",
         "title": "Diagram forrása",
         "description": "Mermaid szöveg, például: flowchart TD, majd kapcsolatonként egy sor, például A[Draft] --> B{Ready?}. Egy nyíl címkézéséhez írjon utána |label| szöveget. A rajz gépelés közben frissül."
       },
       {
+        "property": "description",
         "title": "Szöveges alternatíva",
         "description": "Írja le, mit mutat a diagram azok számára, akik nem látják. Folyamatábránál hagyja üresen, és a lépései automatikusan listázódnak."
       },
       {
+        "slot": "caption",
         "title": "Képaláírás",
         "description": "Opcionális képaláírás a diagram alatt."
       },
       {
+        "property": "showSource",
         "title": "Forrás megjelenítése",
         "description": "A diagram szövegének megjelenítése a rajz mellett."
       },
       {
+        "property": "showDescription",
         "title": "Szöveges alternatíva megjelenítése",
         "description": "A szöveges alternatíva megjelenítése a rajz alatt. A képernyőolvasók számára mindig elérhető."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Forrásfájl",
         "description": "Egy .mmd fájl címe, amelyet a fenti szöveg helyett kell megrajzolni (https vagy egy útvonal ezen a webhelyen)."
       },
       {
+        "property": "accentColor",
         "title": "Kiemelőszín",
         "description": "A fejlécben lévő ikoncímke színe."
       }

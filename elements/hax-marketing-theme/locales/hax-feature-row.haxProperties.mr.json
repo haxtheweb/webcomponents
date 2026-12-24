@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "लहान लेबल"
       },
       {
+        "property": "heading",
         "title": "शीर्षक"
       },
       {
+        "property": "image",
         "title": "चित्र"
       },
       {
+        "property": "alt",
         "title": "चित्र काय दाखवते"
       },
       {
+        "property": "flip",
         "title": "चित्र उजवीकडे"
       },
       {
+        "property": "color",
         "title": "सावलीचा रंग (DDD नाव, रिकामे असल्यास पॅलेटनुसार)"
       }
     ]

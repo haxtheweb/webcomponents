@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ցուցակի ֆայլ (JSON)"
       },
       {
+        "property": "show",
         "title": "Տեսք՝ landed, lab կամ code"
       },
       {
+        "property": "limit",
         "title": "Ցուցադրվող մարդկանց առավելագույն քանակը (0՝ բոլորը)"
       }
     ]

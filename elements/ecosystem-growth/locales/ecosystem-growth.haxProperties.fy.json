@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Groeigegevens",
         "description": "URL fan de map mei de JSON-bestannen oer de groei (PRAW publisearret se op hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Earste werjefte",
         "description": "Hokker werjefte as earste iepene wurdt.",
         "options": {

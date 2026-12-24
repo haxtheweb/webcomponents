@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Musoro",
         "description": "Musoro wechati; unoshandiswawo sezita rayo rinowanikwa."
       },
       {
+        "property": "maxScore",
         "title": "Mamakisi epamusoro",
         "description": "Kukosha kwepamusoro pachiyero."
       },
       {
+        "property": "categories",
         "title": "Mapoka",
         "description": "Boka rimwe pamutsara. Inoda angangoita 3."
       },
       {
+        "property": "scores",
         "title": "Mamakisi",
         "description": "Nhamba dzakaparadzaniswa nekoma, imwe paboka muhurongwa hwakafanana."
       },
       {
+        "property": "targetScores",
         "title": "Mamakisi ekunangwa",
         "description": "Nhamba dzakaparadzaniswa nekoma, imwe paboka muhurongwa hwakafanana."
       },
       {
+        "property": "showLegend",
         "title": "Ratidza tsananguro",
         "description": "Ratidza tsananguro inotumidza mamakisi nezvinangwa."
       },
       {
+        "property": "compact",
         "title": "Yakadzvanyirwa",
         "description": "Chati diki isina mazita, tsananguro kana tafura yedata. Isa mbeva papoinzi kuti uone kukosha kwayo."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Zita remamakisi",
         "description": "Zita retsananguro netafura remamakisi."
       },
       {
+        "property": "targetLabel",
         "title": "Zita rechinangwa",
         "description": "Zita retsananguro netafura rezvinangwa."
       }

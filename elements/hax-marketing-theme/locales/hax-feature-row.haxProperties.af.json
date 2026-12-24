@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Klein etiket"
       },
       {
+        "property": "heading",
         "title": "Opskrif"
       },
       {
+        "property": "image",
         "title": "Prent"
       },
       {
+        "property": "alt",
         "title": "Wat die prent wys"
       },
       {
+        "property": "flip",
         "title": "Prent aan die regterkant"
       },
       {
+        "property": "color",
         "title": "Skaduwee-kleur (DDD-naam, leeg volg die palet)"
       }
     ]

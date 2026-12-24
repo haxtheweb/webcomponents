@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Encadrée",
         "description": "Dessiner la citation dans le cadre de bloc commun, avec une icône et un libellé au-dessus, pour qu'elle corresponde aux notes et aux fiches d'instructions."
       }

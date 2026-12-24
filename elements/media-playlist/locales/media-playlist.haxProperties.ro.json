@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Media",
         "description": "Videoclipurile și sunetul din lista de redare. Nu se editează aici: structura paginii o folosește pentru a ști ce blocuri pot fi plasate în ea."
       },

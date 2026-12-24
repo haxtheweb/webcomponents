@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Image ou vidéo",
         "description": "Un fichier JPG, PNG, WebP, GIF, MP4 ou WebM."
       },
       {
+        "property": "alt",
         "title": "Texte alternatif",
         "description": "Décrivez l'image. Laissez vide si elle est purement décorative."
       },
       {
+        "property": "heading",
         "title": "Titre",
         "description": "Titre affiché sur le média. Laissez vide pour aucun."
       },
       {
+        "slot": "",
         "title": "Texte",
         "description": "Texte affiché sous le titre, sur le média."
       },
       {
+        "property": "fullWidth",
         "title": "Pleine largeur",
         "description": "S'étendre d'un bord à l'autre au lieu de rester dans la colonne de contenu."
       },
       {
+        "property": "height",
         "title": "Hauteur",
         "options": {
           "tall": "Haute",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Cadrage",
         "description": "Position de la photo selon chaque taille d'écran"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Fondu",
         "description": "Couleur posée sur le média. Avec un titre ou du texte, il y en a toujours une, pour que le texte reste lisible.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Position du texte",
         "options": {
           "bottom": "En bas",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Point focal horizontal",
         "description": "Partie de l'image qui reste visible lorsqu'elle est recadrée, de 0 (gauche) à 100 (droite)."
       },
       {
+        "property": "focalY",
         "title": "Point focal vertical",
         "description": "Partie de l'image qui reste visible lorsqu'elle est recadrée, de 0 (haut) à 100 (bas)."
       }

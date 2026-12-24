@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Ebe ọ na-aga",
         "options": {
           "cloud": "hax.cloud, akụkọ ahụ",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adreesị na saịtị ahụ (akụkọ na hax.cloud dị ka stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Ihe ọ bụ banyere"
       },
       {
+        "property": "compact",
         "title": "Obere chip"
       },
       {
+        "property": "named",
         "title": "Gosi ihe ọ bụ banyere na bọtịnụ"
       }
     ]

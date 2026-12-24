@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "ဆောင်းပါးအမည်",
         "description": "ဝီကီပီးဒီးယားတွင် ရှာဖွေရမည့် စကားလုံး."
       },
       {
+        "property": "hideTitle",
         "title": "ခေါင်းစဉ်ကို ဖျောက်ပါ",
         "description": "ဆောင်းပါး၏ ခေါင်းစဉ်ကို ပြသမည် မဟုတ်မည်ကို ဆိုသည်."
       },
       {
+        "property": "language",
         "title": "ဘာသာစကား",
         "description": "ဆောင်းပါး၏ ဘာသာစကား.",
         "options": {

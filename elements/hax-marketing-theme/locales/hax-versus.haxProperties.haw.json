@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Poʻo"
       },
       {
+        "property": "link",
         "title": "Ma hea e hele ai ke pihi"
       },
       {
+        "property": "label",
         "title": "Kikokikona pihi"
       },
       {
+        "property": "left",
         "title": "Hua kanaka keaka hema"
       },
       {
+        "property": "right",
         "title": "Hua kanaka keaka ʻākau"
       }
     ]

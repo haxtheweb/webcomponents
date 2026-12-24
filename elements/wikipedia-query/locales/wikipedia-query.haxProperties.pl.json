@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Nazwa artykułu",
         "description": "Słowo do wyszukania w Wikipedii."
       },
       {
+        "property": "hideTitle",
         "title": "Ukryj tytuł",
         "description": "Czy wyświetlać tytuł artykułu, czy nie."
       },
       {
+        "property": "language",
         "title": "Język",
         "description": "Język artykułu.",
         "options": {

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "જાળ ડેટા",
         "description": "જાળના JSON બંડલનું URL (PRAW માં બનેલું, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "જાળ",
         "description": "પહેલાં બતાવવાની જાળનું id; main એ ઇકોસિસ્ટમ જાળ છે."
       },
       {
+        "property": "node",
         "title": "પસંદ કરેલી ટાઇલ",
         "description": "જાળ ખૂલે ત્યારે પસંદ કરવાની ટાઇલનું id."
       },
       {
+        "property": "tour",
         "title": "પ્રવાસ",
         "description": "જેનાથી શરૂ કરવાનું છે તે પ્રવાસનું id."
       },
       {
+        "property": "listView",
         "title": "યાદી દૃશ્યમાં શરૂ કરો",
         "description": "જાળને ચિત્રને બદલે નેસ્ટેડ યાદીઓ તરીકે બતાવો."
       },
       {
+        "property": "compact",
         "title": "ફક્ત ચિત્ર",
         "description": "ફક્ત ચિત્ર, આકૃતિ તરીકે બતાવો: મથાળું, પ્રવાસ, વિગતો અથવા પગલાં પટ્ટી નહીં."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "આ મુજબ વાંચો",
         "description": "દરેક ટાઇલને એક માપદંડ પ્રમાણે વાંચીને શરૂ કરો.",
         "options": {

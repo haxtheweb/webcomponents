@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Straipsnio pavadinimas",
         "description": "Žodis, kurio ieškoti Vikipedijoje."
       },
       {
+        "property": "hideTitle",
         "title": "Slėpti pavadinimą",
         "description": "Ar rodyti straipsnio pavadinimą."
       },
       {
+        "property": "language",
         "title": "Kalba",
         "description": "Straipsnio kalba.",
         "options": {

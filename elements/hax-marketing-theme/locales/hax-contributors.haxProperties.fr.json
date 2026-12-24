@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fichier de liste (JSON)"
       },
       {
+        "property": "show",
         "title": "Vue : landed, lab ou code"
       },
       {
+        "property": "limit",
         "title": "Nombre maximal de personnes à afficher (0 pour toutes)"
       }
     ]

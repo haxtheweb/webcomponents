@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Label kecil"
       },
       {
+        "property": "heading",
         "title": "Judul"
       },
       {
+        "property": "image",
         "title": "Gambar"
       },
       {
+        "property": "alt",
         "title": "Apa yang ditampilkan gambar"
       },
       {
+        "property": "flip",
         "title": "Gambar di sebelah kanan"
       },
       {
+        "property": "color",
         "title": "Warna bayangan (nama DDD, kosong mengikuti palet)"
       }
     ]

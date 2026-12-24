@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Pamagat",
         "description": "Ang pamagat o tanong na ipinapakita sa itaas ng crossword."
       },
       {
+        "property": "answers",
         "title": "Mga salita",
         "description": "Bawat salita at ang clue nito. Ginagawa ang grid mula sa listahang ito: unang inilalagay ang pinakamahabang salita at tinatawid ito ng iba sa magkaparehong titik."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Mga pagsubok",
         "description": "Ilang beses makakapag-check ang isang mag-aaral. Ang 0 ay walang limitasyon."
       },
       {
+        "property": "accentColor",
         "title": "Kulay ng accent",
         "description": "Opsyonal na kulay para sa header chip, aktibong salita at mga action button."
       },
       {
+        "property": "collapsible",
         "title": "Nako-collapse",
         "description": "Ipakita ang crossword na ito bilang hanay na bumubukas at sumasara. Ang pagbukas ng isa ay nagsasara sa ibang nako-collapse na tanong sa tabi nito."
       },
       {
+        "property": "collapsed",
         "title": "Magsimulang naka-collapse",
         "description": "Kapag nako-collapse, magsimula bilang saradong hanay na nagpapakita lang ng pamagat at status nito."
       },
       {
+        "property": "gradingFormat",
         "title": "Format ng pagmamarka",
         "description": "OER Schema: format ng pagmamarka para sa pagtatasang ito (hal. puntos, letra, porsyento, pagkumpleto)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Layunin sa pag-aaral",
         "description": "OER Schema: layunin sa pag-aaral na kaugnay ng pagtatasang ito."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Pangalan ng pagsusulit",
         "description": "Pangalan ng pagsusulit na ginagamit para sa xAPI identification sa mga analytics system."
       },
       {
+        "property": "forCourse",
         "title": "Kurso",
         "description": "OER Schema: kursong para sa pagtatasang ito."
       }

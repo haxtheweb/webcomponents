@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faịlụ ndepụta aha (JSON)"
       },
       {
+        "property": "show",
         "title": "Nlele: landed, lab ma ọ bụ code"
       },
       {
+        "property": "limit",
         "title": "Ọnụọgụ mmadụ kacha ọtụtụ a ga-egosi (0 bụ ha niile)"
       }
     ]

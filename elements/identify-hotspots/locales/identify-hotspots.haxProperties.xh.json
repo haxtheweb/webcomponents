@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Umfanekiso",
         "description": "Umfanekiso abafundi abawukhangelayo."
       },
       {
+        "property": "alt",
         "title": "Isicatshulwa esingenye indlela",
         "description": "Ichaza umfanekiso kubantu abangakwaziyo ukuwubona. Ayizange iboniswe njengesihloko."
       },
       {
+        "property": "mediaTitle",
         "title": "Isihloko",
         "description": "Isihloko esifutshane esibonakalayo esiboniswa ngaphezulu komfanekiso."
       },
       {
+        "property": "question",
         "title": "Umbuzo",
         "description": "Oko abafundi bacelwa ukuba bakufumane kumfanekiso."
       },
       {
+        "property": "answers",
         "title": "Iimpendulo",
         "description": "Impendulo nganye yi-oval enegama kumfanekiso. Indawo nobungakanani ziipesenti zomfanekiso, zilinganiswa ukusuka kwikona yawo ephezulu ekhohlo. Ngelixa kuhlelwa, yonke impendulo ichazwa kumfanekiso."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Iinzame",
         "description": "Kangaphi umfundi anokuzama. 0 kuthetha akunamda."
       },
       {
+        "property": "maxMisses",
         "title": "Ukuphosa okuvumelekileyo",
         "description": "Kungakanani ukuphosa okuphelisa inzame. 0 kuthetha akunamda, kwaye abafundi bafumana iqhosha lokugqiba."
       },
       {
+        "property": "collapsible",
         "title": "Iyasongeka",
         "description": "Bonisa lo mbuzo njengomqolo ovulekayo novalekayo. Ukuvula omnye kuvala eminye imibuzo esongekayo ecaleni kwawo."
       },
       {
+        "property": "collapsed",
         "title": "Qala usongiwe",
         "description": "Xa isongeka, qala njengomqolo ovaliweyo obonisa umbuzo nesimo sawo kuphela."
       },
       {
+        "property": "gradingFormat",
         "title": "Ifomathi yokumaka",
         "description": "OER Schema: ifomathi yokumaka yolu vavanyo (umz. amanqaku, unobumba, ipesenti, ukugqitywa)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Injongo yokufunda",
         "description": "OER Schema: injongo yokufunda enxulumene nolu vavanyo."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Igama lovavanyo",
         "description": "Igama lovavanyo eligqithiselwayo ukuze lisetyenziswe kwiindawo eziqhutywa yi-xAPI ukuchonga le nto"
       },
       {
+        "property": "forCourse",
         "title": "Ikhosi",
         "description": "OER Schema: ikhosi olu vavanyo lwenzelwe yona."
       }

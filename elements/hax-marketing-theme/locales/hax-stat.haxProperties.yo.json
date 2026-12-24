@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Nọ́mbà tí a ó kà dé"
       },
       {
+        "property": "prefix",
         "title": "Ṣáájú nọ́mbà náà"
       },
       {
+        "property": "suffix",
         "title": "Lẹ́yìn nọ́mbà náà"
       },
       {
+        "property": "value",
         "title": "Ọ̀rọ̀ dípò nọ́mbà"
       },
       {
+        "property": "label",
         "title": "Ohun tí ó ń kà"
-      },
-      {
-        "title": "Àdírẹ́sì ìtàn lórí hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

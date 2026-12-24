@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mutu",
         "description": "Funso lowonetsedwa pamutu, mwachitsanzo: Fananitsani liwu ndi ntchito yake."
       },
       {
+        "property": "pairs",
         "title": "Awiriawiri",
         "description": "Awiriawiri aliwonse ndi makadi awiri ogwirizana, nthawi zambiri liwu ndi tanthauzo lake. Mbali iliyonse ikufunika zolemba, chithunzi, kapena zonse ziwiri."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Mtundu wowonetsa",
         "description": "Mtundu wosankha wa chizindikiro cha pamutu, kumbuyo kwa makadi ndi batani."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Teraguã",
         "description": "Aty réra mba'erechaha moñe'ẽhára omomarandúva, Ñemoñe'ẽ térã Mba'e pyahu-icha."
       },
       {
+        "slot": "",
         "title": "Jehaipy",
         "description": "Jehaipy pyta atýpe. Tape kárta, jehaipy ykegua ha jehe'ijey marco reheve ikatu avei oñembojoapy."
       }

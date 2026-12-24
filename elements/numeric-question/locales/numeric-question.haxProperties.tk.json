@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Sorag",
         "description": "Öwrenijilerden näme soralýar. Bahasyny görkezmek üçin üýtgeýäniň adyny {d} ýaly figuraly ýaýlarda ýazyň."
       },
       {
+        "property": "unit",
         "title": "Birlik",
         "description": "Jogap meýdanynyň ýanynda tekst hökmünde görkezilýär, meselem km/h."
       },
       {
+        "property": "answer",
         "title": "Jogap",
         "description": "Dogry san. Jogaby formula hasaplaýan bolsa boş goýuň."
       },
       {
+        "property": "formula",
         "title": "Formula",
         "description": "Jogaby üýtgeýänlerden hasaplaýar, meselem d / (t / 60). + - * / ^, ýaýlar, sqrt() we abs() ulanyp bolýar. Bellenen bolsa, jogabyň ýerine ulanylýar."
       },
       {
+        "property": "variables",
         "title": "Üýtgeýänler",
         "description": "Formulanyň we soragyň ulanýan sanlary. Her biri iň pes we iň ýokary bahasynyň arasynda ädimler bilen baha alýar."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Rugsat berlen çäk",
         "description": "Takyk jogapdan näçe uzaklykda henizem hasaba alynýar. 0 takyk ýa-da aşakdaky onluk belgilere çenli tegeleklenen diýmegi aňladýar."
       },
       {
+        "property": "toleranceType",
         "title": "Çäk görnüşi",
         "description": "Absolýut: çägi goşmak ýa-da aýyrmak. Göterim: takyk jogabyň şol göterimini goşmak ýa-da aýyrmak.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Onluk belgiler",
         "description": "Öwrenijilerden şu sany belgä çenli tegeleklemek soralýar we jogap şoňa çenli tegeleklenip görkezilýär. Tegeleklemezlik üçin boş goýuň."
       },
       {
+        "property": "maxAttempts",
         "title": "Synanyşyklar",
         "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar."
       },
       {
+        "property": "reroll",
         "title": "Her synanyşykda täze sanlar",
         "description": "Öwreniji her gezek gaýtadan synanyşanda üýtgeýänleriň täze bahalaryny saýla. Şonda olar gaýdyp gelende öňki jogaby görkezilmeýär, diňe dogry jogap berendigi görkezilýär."
       },
       {
+        "property": "collapsible",
         "title": "Ýygnalýan",
         "description": "Bu soragy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar."
       },
       {
+        "property": "collapsed",
         "title": "Ýygnalan görnüşde başla",
         "description": "Ýygnalýan bolanda, diňe soragy we ýagdaýy görkezilýän ýapyk setir hökmünde başla."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testiň ady",
         "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady."
       }

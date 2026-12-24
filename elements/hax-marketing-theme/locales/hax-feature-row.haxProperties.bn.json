@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ছোট লেবেল"
       },
       {
+        "property": "heading",
         "title": "শিরোনাম"
       },
       {
+        "property": "image",
         "title": "ছবি"
       },
       {
+        "property": "alt",
         "title": "ছবিটি কী দেখায়"
       },
       {
+        "property": "flip",
         "title": "ছবি ডানদিকে"
       },
       {
+        "property": "color",
         "title": "ছায়ার রং (DDD নাম, খালি রাখলে প্যালেট অনুসরণ করে)"
       }
     ]

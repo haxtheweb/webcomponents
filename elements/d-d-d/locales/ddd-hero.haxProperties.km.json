@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "រូបភាព ឬវីដេអូ",
         "description": "ឯកសារ JPG, PNG, WebP, GIF, MP4 ឬ WebM។"
       },
       {
+        "property": "alt",
         "title": "អត្ថបទជំនួស",
         "description": "ពិពណ៌នារូបភាព។ ទុកទទេ ពេលវាគ្រាន់តែជាការតុបតែង។"
       },
       {
+        "property": "heading",
         "title": "ចំណងជើង",
         "description": "ចំណងជើងបង្ហាញពីលើមេឌៀ។ ទុកទទេបើមិនចង់មាន។"
       },
       {
+        "slot": "",
         "title": "អត្ថបទ",
         "description": "អត្ថបទបង្ហាញក្រោមចំណងជើង ពីលើមេឌៀ។"
       },
       {
+        "property": "fullWidth",
         "title": "ទទឹងពេញ",
         "description": "លាតពីគែមមួយទៅគែមមួយ ជំនួសការស្ថិតក្នុងជួរឈរខ្លឹមសារ។"
       },
       {
+        "property": "height",
         "title": "កម្ពស់",
         "options": {
           "tall": "ខ្ពស់",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "ការដាក់ស៊ុម",
         "description": "របៀបដែលរូបថតស្ថិតនៅតាមទំហំអេក្រង់នីមួយៗ"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "ស្រទាប់ពណ៌",
         "description": "ពណ៌ដាក់ពីលើមេឌៀ។ ពេលមានចំណងជើង ឬអត្ថបទ វាតែងតែមានមួយ ដើម្បីឱ្យអត្ថបទនៅតែអានបាន។",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "ទីតាំងអត្ថបទ",
         "options": {
           "bottom": "ខាងក្រោម",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "ចំណុចផ្ដោតផ្ដេក",
         "description": "ផ្នែកនៃរូបភាពដែលនៅតែមើលឃើញពេលវាត្រូវកាត់ ពី 0 (ឆ្វេង) ដល់ 100 (ស្ដាំ)។"
       },
       {
+        "property": "focalY",
         "title": "ចំណុចផ្ដោតបញ្ឈរ",
         "description": "ផ្នែកនៃរូបភាពដែលនៅតែមើលឃើញពេលវាត្រូវកាត់ ពី 0 (លើ) ដល់ 100 (ក្រោម)។"
       }

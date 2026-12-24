@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adresa HAX v prohlížeči",
         "description": "Kam se odkaz otevře; přidá se k němu ?skeleton= a &name="
       },
       {
+        "property": "exclude",
         "title": "Startovní weby k vynechání",
         "description": "Strojové názvy oddělené čárkou"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Seznam startovních webů",
         "description": "Adresa seznamu kostr (ve formátu, který čte app-hax)"
       }

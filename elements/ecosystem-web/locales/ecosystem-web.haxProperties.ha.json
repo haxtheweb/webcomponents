@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Bayanan yanar",
         "description": "URL na tarin JSON na yanar gizo (an gina a PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Yanar",
         "description": "Id na yanar da za a nuna da farko; main ita ce yanar tsarin."
       },
       {
+        "property": "node",
         "title": "Tayil da aka zaɓa",
         "description": "Id na tayil da za a zaɓa idan yanar ta buɗe."
       },
       {
+        "property": "tour",
         "title": "Rangadi",
         "description": "Id na rangadin da za a fara da shi."
       },
       {
+        "property": "listView",
         "title": "Fara a duban jeri",
         "description": "Nuna yanar a matsayin jeri a cikin jeri maimakon zane."
       },
       {
+        "property": "compact",
         "title": "Zane kawai",
         "description": "Nuna zane kawai, a matsayin hoto: babu kai, rangadi, bayanai ko sandar matakai."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Karanta bisa",
         "description": "Fara da kowane tayil an karanta shi bisa ma'auni ɗaya.",
         "options": {

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Obraz lub wideo",
         "description": "Plik JPG, PNG, WebP, GIF, MP4 lub WebM."
       },
       {
+        "property": "alt",
         "title": "Tekst alternatywny",
         "description": "Opisz obraz. Pozostaw puste, jeśli jest tylko dekoracją."
       },
       {
+        "property": "heading",
         "title": "Nagłówek",
         "description": "Nagłówek wyświetlany na multimediach. Pozostaw puste, jeśli ma go nie być."
       },
       {
+        "slot": "",
         "title": "Tekst",
         "description": "Tekst wyświetlany pod nagłówkiem, na multimediach."
       },
       {
+        "property": "fullWidth",
         "title": "Pełna szerokość",
         "description": "Rozciągnij od krawędzi do krawędzi zamiast w kolumnie treści."
       },
       {
+        "property": "height",
         "title": "Wysokość",
         "options": {
           "tall": "Wysoki",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kadrowanie",
         "description": "Jak zdjęcie układa się przy każdym rozmiarze ekranu"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Przyciemnienie",
         "description": "Kolor nałożony na multimedia. Przy nagłówku lub tekście zawsze jakiś jest, aby tekst był czytelny.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Położenie tekstu",
         "options": {
           "bottom": "Dół",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Punkt centralny w poziomie",
         "description": "Część obrazu, która pozostaje widoczna po przycięciu, od 0 (lewa) do 100 (prawa)."
       },
       {
+        "property": "focalY",
         "title": "Punkt centralny w pionie",
         "description": "Część obrazu, która pozostaje widoczna po przycięciu, od 0 (góra) do 100 (dół)."
       }

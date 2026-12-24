@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Bildhannergrond",
         "description": "Hannergrond hannert gezeechente Biller. Automatesch setzt een nëmmen derbäi, wann d'Zeechnung op der Säit schwéier ze gesinn wier, wéi donkel Linnen am donkele Modus.",
         "options": {

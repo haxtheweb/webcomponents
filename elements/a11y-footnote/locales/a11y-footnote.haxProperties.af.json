@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nota",
         "description": "Die teks van die voetnoot."
       },
       {
+        "property": "noPreview",
         "title": "Geen voorskou",
         "description": "Moenie die nota wys wanneer 'n leser oor die nommer beweeg of daarop fokus nie."
       }

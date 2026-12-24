@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Зургийн дугаар",
         "description": "Зургийн дугаар эсвэл богино шошго, жишээ нь 1.3"
       },
       {
+        "property": "description",
         "title": "Тайлбар",
         "description": "Зургийн богино тайлбар"
       }

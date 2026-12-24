@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "O que se lle pide ao alumnado que atope, mostrado na cabeceira."
       },
       {
+        "property": "words",
         "title": "Palabras",
         "description": "As palabras que agochar. Os espazos e a puntuación quedan fóra da grella. As palabras que non caben lístanse mentres editas e quedan fóra para o alumnado."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Tamaño da grella",
         "description": "Letras por lado, de 4 a 16. Déixao baleiro para axustar á palabra máis longa (ata 12). Máis de 12 desprázase de lado nun móbil."
       },
       {
+        "property": "diagonal",
         "title": "Palabras en diagonal",
         "description": "Agochar tamén palabras en diagonal. Máis difícil."
       },
       {
+        "property": "backwards",
         "title": "Palabras do revés",
         "description": "Agochar tamén palabras escritas do revés. Máis difícil."
       },
       {
+        "property": "accentColor",
         "title": "Cor de realce",
         "description": "Cor opcional para a etiqueta da cabeceira, a primeira letra escollida e o botón."
       }

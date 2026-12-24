@@ -16,6 +16,7 @@
         "description": "Derivar a cor de destaque automaticamente do texto do rótulo."
       },
       {
+        "property": "variant",
         "title": "Significado",
         "description": "Dê à tag uma cor de significado. Deixe vazio para uma tag neutra.",
         "options": {

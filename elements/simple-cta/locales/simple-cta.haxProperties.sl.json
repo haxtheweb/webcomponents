@@ -21,6 +21,7 @@
         "description": "Skrij ikono, ki poudarja besedilo"
       },
       {
+        "property": "appearance",
         "title": "Videz",
         "description": "Kako močno je gumb poudarjen.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Velikost",
         "description": "Velikost gumba.",
         "options": {

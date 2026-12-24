@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Хөтөч дээрх HAX-ийн хаяг",
         "description": "Холбоос хаана нээгдэх; ?skeleton= болон &name= нэмэгдэнэ"
       },
       {
+        "property": "exclude",
         "title": "Хасах эхлэлийн сайтууд",
         "description": "Машин нэрс, таслалаар тусгаарласан"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Эхлэлийн сайтын жагсаалт",
         "description": "Араг ясны жагсаалтын хаяг (app-hax уншдаг формат)"
       }

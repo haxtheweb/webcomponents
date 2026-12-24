@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ვინ არის ეს"
       },
       {
+        "property": "preset",
         "title": "პერსონაჟის ტიპი"
       },
       {
+        "property": "seed",
         "title": "პერსონაჟის საწყისი მნიშვნელობა"
       },
       {
+        "property": "color",
         "title": "სცენის ფერი (DDD სახელი)"
       },
       {
+        "property": "link",
         "title": "სად მიდის ღილაკი"
       },
       {
+        "property": "label",
         "title": "ღილაკის ტექსტი"
       }
     ]

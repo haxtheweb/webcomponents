@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "記事名",
         "description": "Wikipediaで検索する単語。"
       },
       {
+        "property": "hideTitle",
         "title": "タイトルを非表示",
         "description": "記事のタイトルを表示するかどうか。"
       },
       {
+        "property": "language",
         "title": "言語",
         "description": "記事の言語。",
         "options": {

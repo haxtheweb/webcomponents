@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Surat ýa-da wideo",
         "description": "JPG, PNG, WebP, GIF, MP4 ýa-da WebM faýly."
       },
       {
+        "property": "alt",
         "title": "Alternatiw tekst",
         "description": "Suraty beýan ediň. Diňe bezeg bolsa boş goýuň."
       },
       {
+        "property": "heading",
         "title": "Sözbaşy",
         "description": "Mediýanyň üstünde görkezilýän sözbaşy. Gerek däl bolsa boş goýuň."
       },
       {
+        "slot": "",
         "title": "Tekst",
         "description": "Sözbaşynyň aşagynda, mediýanyň üstünde görkezilýän tekst."
       },
       {
+        "property": "fullWidth",
         "title": "Doly giňlik",
         "description": "Mazmun sütüninde oturmagyň ýerine gyradan gyra uzap git."
       },
       {
+        "property": "height",
         "title": "Beýiklik",
         "options": {
           "tall": "Beýik",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Çarçuwalamak",
         "description": "Suratyň her ekran ölçeginde nähili ýerleşýändigi"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Öçgünlik",
         "description": "Mediýanyň üstüne ýaýran reňk. Sözbaşy ýa-da tekst bolanda elmydama bar, şonuň üçin tekst okalýar.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Tekstiň ýeri",
         "options": {
           "bottom": "Aşak",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Keseligine fokus nokady",
         "description": "Surat kesilende görünýän bölegi, 0-dan (çep) 100-e (sag) çenli."
       },
       {
+        "property": "focalY",
         "title": "Dikligine fokus nokady",
         "description": "Surat kesilende görünýän bölegi, 0-dan (ýokary) 100-e (aşak) çenli."
       }

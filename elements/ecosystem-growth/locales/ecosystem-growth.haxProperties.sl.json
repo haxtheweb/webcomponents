@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Podatki o rasti",
         "description": "URL mape z datotekami JSON o rasti (PRAW jih objavlja na hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Prvi pogled",
         "description": "Kateri pogled se odpre prvi.",
         "options": {

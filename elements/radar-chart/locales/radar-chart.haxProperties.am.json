@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ርዕስ",
         "description": "የገበታው ርዕስ፤ እንደ ተደራሽ ስሙም ያገለግላል።"
       },
       {
+        "property": "maxScore",
         "title": "ከፍተኛ ውጤት",
         "description": "በመለኪያው ላይ ከፍተኛው እሴት።"
       },
       {
+        "property": "categories",
         "title": "ምድቦች",
         "description": "በአንድ መስመር አንድ ምድብ። ቢያንስ 3 ያስፈልጋል።"
       },
       {
+        "property": "scores",
         "title": "ውጤቶች",
         "description": "በኮማ የተለዩ ቁጥሮች፣ በተመሳሳይ ቅደም ተከተል ለአንድ ምድብ አንድ።"
       },
       {
+        "property": "targetScores",
         "title": "የዒላማ ውጤቶች",
         "description": "በኮማ የተለዩ ቁጥሮች፣ በተመሳሳይ ቅደም ተከተል ለአንድ ምድብ አንድ።"
       },
       {
+        "property": "showLegend",
         "title": "መግለጫ አሳይ",
         "description": "ውጤቶቹን እና ዒላማዎቹን የሚሰይም መግለጫ አሳይ።"
       },
       {
+        "property": "compact",
         "title": "የታመቀ",
         "description": "መለያዎች፣ መግለጫ ወይም የመረጃ ሠንጠረዥ የሌለው ትንሽ ገበታ። እሴቶቹን ለማየት በነጥብ ላይ ያንዣብቡ።"
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "የውጤት መለያ",
         "description": "ለውጤቶቹ የመግለጫ እና የሠንጠረዥ መለያ።"
       },
       {
+        "property": "targetLabel",
         "title": "የዒላማ መለያ",
         "description": "ለዒላማዎቹ የመግለጫ እና የሠንጠረዥ መለያ።"
       }

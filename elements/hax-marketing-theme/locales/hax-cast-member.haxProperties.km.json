@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "នេះជានរណា"
       },
       {
+        "property": "preset",
         "title": "ប្រភេទតួអង្គ"
       },
       {
+        "property": "seed",
         "title": "គ្រាប់ពូជតួអង្គ"
       },
       {
+        "property": "color",
         "title": "ពណ៌ឆាក (ឈ្មោះ DDD)"
       },
       {
+        "property": "link",
         "title": "កន្លែងដែលប៊ូតុងនាំទៅ"
       },
       {
+        "property": "label",
         "title": "អត្ថបទប៊ូតុង"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Indicatore di passi",
         "description": "Mustrà i passi cum'è una linea compatta di tituli chì marca u prugressu. U cuntenutu di i passi ùn hè micca mustratu in sta dispusizione."
       },
       {
+        "property": "current",
         "title": "Passu attuale",
         "description": "U passu induve hè u lettore, cuntendu da 1. I passi precedenti si mostranu cum'è compii. Adupratu da l'indicatore di passi."
       }

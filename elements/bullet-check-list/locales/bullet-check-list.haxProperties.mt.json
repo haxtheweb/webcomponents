@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Isem il-lista. Jinqara b'leħen għoli bħala t-tikketta tal-grupp ta' kaxxi tal-immarkar."
       },
       {
+        "property": "items",
         "title": "Elementi",
         "description": "Kull element huwa kaxxa tal-immarkar. Elementi mmarkati jew diżattivati ma jistgħux jinbidlu mill-qarrejja."
       },
       {
+        "property": "ordered",
         "title": "Numerata",
         "description": "Uri lista numerata minflok waħda b'bullets."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Jibdel il-kuluri biex jaqblu ma' stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID tal-ħażna",
         "description": "ID uniku użat biex jiftakar il-progress tal-qarrej fuq l-apparat tiegħu. Iġġenerat awtomatikament; ibdlu biss biex taqsam il-progress bejn listi jew biex tibda mill-ġdid."
       }

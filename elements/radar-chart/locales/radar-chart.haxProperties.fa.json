@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "سرعنوان نمودار؛ به‌عنوان نام دسترس‌پذیر آن هم به کار می‌رود."
       },
       {
+        "property": "maxScore",
         "title": "بیشترین امتیاز",
         "description": "بالاترین مقدار روی مقیاس."
       },
       {
+        "property": "categories",
         "title": "دسته‌ها",
         "description": "در هر خط یک دسته. دست‌کم ۳ لازم است."
       },
       {
+        "property": "scores",
         "title": "امتیازها",
         "description": "اعداد جداشده با کاما، یکی برای هر دسته به همان ترتیب."
       },
       {
+        "property": "targetScores",
         "title": "امتیازهای هدف",
         "description": "اعداد جداشده با کاما، یکی برای هر دسته به همان ترتیب."
       },
       {
+        "property": "showLegend",
         "title": "نمایش راهنما",
         "description": "راهنمایی نمایش بده که امتیازها و هدف‌ها را نام می‌برد."
       },
       {
+        "property": "compact",
         "title": "فشرده",
         "description": "نمودار کوچک‌تر بدون برچسب، راهنما یا جدول داده. برای دیدن مقادیر یک نقطه، نشانگر را روی آن ببرید."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "برچسب امتیاز",
         "description": "برچسب راهنما و جدول برای امتیازها."
       },
       {
+        "property": "targetLabel",
         "title": "برچسب هدف",
         "description": "برچسب راهنما و جدول برای هدف‌ها."
       }

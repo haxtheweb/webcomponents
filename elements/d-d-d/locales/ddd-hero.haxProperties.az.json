@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Şəkil və ya video",
         "description": "JPG, PNG, WebP, GIF, MP4 və ya WebM faylı."
       },
       {
+        "property": "alt",
         "title": "Alternativ mətn",
         "description": "Şəkli təsvir edin. Yalnız bəzək olduqda boş saxlayın."
       },
       {
+        "property": "heading",
         "title": "Başlıq",
         "description": "Media üzərində göstərilən başlıq. Lazım deyilsə boş saxlayın."
       },
       {
+        "slot": "",
         "title": "Mətn",
         "description": "Başlığın altında, media üzərində göstərilən mətn."
       },
       {
+        "property": "fullWidth",
         "title": "Tam en",
         "description": "Məzmun sütununda durmaq əvəzinə kənardan kənara uzan."
       },
       {
+        "property": "height",
         "title": "Hündürlük",
         "options": {
           "tall": "Hündür",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kadrlama",
         "description": "Fotonun hər ekran ölçüsündə necə yerləşdiyi"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Solğunlaşma",
         "description": "Media üzərinə çəkilən rəng. Başlıq və ya mətn olduqda həmişə biri var ki, mətn oxunaqlı qalsın.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Mətnin mövqeyi",
         "options": {
           "bottom": "Aşağı",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Üfüqi fokus nöqtəsi",
         "description": "Şəkil kəsildikdə görünüşdə qalan hissəsi, 0-dan (sol) 100-ə (sağ) qədər."
       },
       {
+        "property": "focalY",
         "title": "Şaquli fokus nöqtəsi",
         "description": "Şəkil kəsildikdə görünüşdə qalan hissəsi, 0-dan (yuxarı) 100-ə (aşağı) qədər."
       }

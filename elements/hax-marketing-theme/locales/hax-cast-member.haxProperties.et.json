@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kes see on"
       },
       {
+        "property": "preset",
         "title": "Tegelase tüüp"
       },
       {
+        "property": "seed",
         "title": "Tegelase seeme"
       },
       {
+        "property": "color",
         "title": "Lava värv (DDD nimi)"
       },
       {
+        "property": "link",
         "title": "Kuhu nupp viib"
       },
       {
+        "property": "label",
         "title": "Nupu tekst"
       }
     ]

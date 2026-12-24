@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Suti",
         "description": "Escenariop sutin, uma siq'inpi rikuchisqa."
       },
       {
+        "property": "start",
         "title": "Qallariy rikhuriy",
         "description": "Yachaqaqkuna qallarisqanku rikhuriyp id-nin. Ch'usaqta saqiy ñawpaq rikhuriypi qallarinanpaq."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Sapaqchay llimp'i",
         "description": "Uma siq'i chip, ñit'inakuna, akllaypa patanpaq munaspa churana llimp'i."
       }

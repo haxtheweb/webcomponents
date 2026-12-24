@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Notatka",
         "description": "Treść przypisu."
       },
       {
+        "property": "noPreview",
         "title": "Bez podglądu",
         "description": "Nie pokazuj notatki, gdy czytelnik najedzie na numer lub ustawi na nim fokus."
       }

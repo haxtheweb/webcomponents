@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Ösüş maglumatlary",
         "description": "Ösüş JSON faýllaryny saklaýan bukjanyň URL-i (PRAW olary hax.cloud/data/growth/ salgysynda çap edýär)."
       },
       {
+        "property": "view",
         "title": "Ilkinji görnüş",
         "description": "Haýsy görnüş ilki açylýar.",
         "options": {

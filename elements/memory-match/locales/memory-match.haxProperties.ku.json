@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sernav",
         "description": "Daxwaza ku di serî de tê nîşandan, wek: Têgehê bi karê wê re li hev bîne."
       },
       {
+        "property": "pairs",
         "title": "Cot",
         "description": "Her cot du kart in ku bi hev re ne, bi gelemperî têgehek û wateya wê. Aliyek nivîs, wêne an herduyan hewce dike."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rengê balkêş",
         "description": "Rengê vebijarkî ji bo çîpa serî, pişta kartan û bişkokê."
       }

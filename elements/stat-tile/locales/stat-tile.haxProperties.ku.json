@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etîket",
         "description": "Hejmar çi dipîve."
       },
       {
+        "property": "value",
         "title": "Nirx",
         "description": "Hejmar. Hejmareke sade li gorî zimanê rûpelê tê komkirin; her tiştê din wekî ku hatiye nivîsîn xuya dike."
       },
       {
+        "property": "change",
         "title": "Guhertin",
         "description": "Çawa guheriye, bi peyvan, wek 6% vê wergerê."
       },
       {
+        "property": "trend",
         "title": "Alî",
         "description": "Gelo guhertin ber bi jor an jêr ve ye.",
         "options": {

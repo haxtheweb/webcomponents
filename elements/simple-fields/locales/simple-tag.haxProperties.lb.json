@@ -16,6 +16,7 @@
         "description": "D'Akzentfaarf automatesch aus dem Etiketttext ofleeden."
       },
       {
+        "property": "variant",
         "title": "Bedeitung",
         "description": "Gitt dem Tag eng Bedeitungsfaarf. Eidel loossen fir en neutralen Tag.",
         "options": {

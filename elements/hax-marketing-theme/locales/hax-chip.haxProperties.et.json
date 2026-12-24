@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Ikoon"
       },
       {
+        "property": "label",
         "title": "Silt"
       }
     ]

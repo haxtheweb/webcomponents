@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "ملاحظة",
         "description": "نص الحاشية."
       },
       {
+        "property": "noPreview",
         "title": "بلا معاينة",
         "description": "لا تعرض الملاحظة عندما يمرّر القارئ المؤشر فوق الرقم أو يركّز عليه."
       }

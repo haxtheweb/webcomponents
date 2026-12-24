@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Isithombe",
         "description": "Isithombe abafundi abafaka kuso amalebula."
       },
       {
+        "property": "alt",
         "title": "Umbhalo ongenye indlela",
         "description": "Ichaza isithombe kubantu abangakwazi ukusibona. Ungadaluli ukuthi amalebula aya kuphi."
       },
       {
+        "property": "mediaTitle",
         "title": "Isihloko sesithombe",
         "description": "Isihloko esifushane esibonakalayo sesithombe, esiboniswa ngaphezulu kwaso."
       },
       {
+        "property": "question",
         "title": "Umbuzo",
         "description": "Lokho abafundi abacelwa ukuthi bakwenze ngamalebula."
       },
       {
+        "property": "answers",
         "title": "Amalebula nezindawo",
         "description": "Into ngayinye iyilebula abafundi abangayibeka. Nika ilebula igama lendawo ukuze ubeke indawo yayo esithombeni; ilebula engenalo igama lendawo iyinto eyengeziwe engeyona yandawo. Izinombolo zezindawo zingamaphesenti esithombe."
       },
       {
+        "slot": "caption",
         "title": "Okushiwo ngesithombe",
         "description": "Okushiwo ngesithombe okungakhethwa okuboniswa ngaphansi kwesithombe."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Imizamo",
         "description": "Izikhathi umfundi angahlola ngazo. U-0 usho ukuthi akunamkhawulo."
       },
       {
+        "property": "randomize",
         "title": "Shova amalebula",
         "description": "Bonisa amalebula ngokulandelana okuhlukile njalo uma kuvakashelwa."
       },
       {
+        "property": "collapsible",
         "title": "Iyagoqeka",
         "description": "Bonisa lo mbuzo njengomugqa ovuleka futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eseduze nawo."
       },
       {
+        "property": "collapsed",
         "title": "Qala kugoqiwe",
         "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela."
       },
       {
+        "property": "gradingFormat",
         "title": "Ifomethi yokumaka",
         "description": "OER Schema: ifomethi yokumaka yalokhu kuhlola (isb. amaphuzu, uhlamvu, amaphesenti, ukuqedwa)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Inhloso yokufunda",
         "description": "OER Schema: inhloso yokufunda ehlobene nalokhu kuhlola."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Igama lequizi",
         "description": "Igama lequizi elisetshenziselwa ukuhlonza kwe-xAPI ezinhlelweni zokuhlaziya."
       },
       {
+        "property": "forCourse",
         "title": "Isifundo",
         "description": "OER Schema: isifundo lokhu kuhlola okuhloselwe sona."
       }

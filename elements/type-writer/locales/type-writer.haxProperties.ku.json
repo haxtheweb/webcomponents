@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Nivîs",
         "description": "Nivîsa ku dema hêman tê nav dîtinê tê nivîsîn."
       },
       {
+        "property": "typing",
         "title": "Tê nivîsîn",
         "description": "Nîşankera ku dibiriqe nîşan bide; hêman vê dema dinivîse diyar dike."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Derengî",
         "description": "Mîlîçirkeyên ji bo li bendê mayînê berî ku nivîsîn dest pê bike."
       },
       {
+        "property": "cursorDuration",
         "title": "Dema nîşankerê",
         "description": "Mîlîçirkeyên ku nîşanker piştî nivîsîna nivîsê dibiriqe."
       },
       {
+        "property": "speed",
         "title": "Lez",
         "description": "Mîlîçirke ji bo her tîpê; hejmarên kêmtir zûtir dinivîsin."
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Yr hyn y mae'r rhif yn ei fesur."
       },
       {
+        "property": "value",
         "title": "Gwerth",
         "description": "Y rhif. Mae rhif plaen yn cael ei grwpio ar gyfer iaith y dudalen; dangosir unrhyw beth arall fel y'i hysgrifennwyd."
       },
       {
+        "property": "change",
         "title": "Newid",
         "description": "Sut y newidiodd, mewn geiriau, fel 6% y tymor hwn."
       },
       {
+        "property": "trend",
         "title": "Cyfeiriad",
         "description": "A yw'r newid i fyny neu i lawr.",
         "options": {

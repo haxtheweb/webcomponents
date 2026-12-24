@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Kichik yorliq"
       },
       {
+        "property": "heading",
         "title": "Sarlavha"
       },
       {
+        "property": "image",
         "title": "Rasm"
       },
       {
+        "property": "alt",
         "title": "Rasm nimani ko‘rsatadi"
       },
       {
+        "property": "flip",
         "title": "Rasm o‘ngda"
       },
       {
+        "property": "color",
         "title": "Soya rangi (DDD nomi, bo‘sh bo‘lsa palitraga ergashadi)"
       }
     ]

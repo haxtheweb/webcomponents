@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Hazkunde-datuak",
         "description": "Hazkunde-datuen JSON fitxategiak dituen karpetaren URLa (PRAWek hax.cloud/data/growth/ helbidean argitaratzen ditu)."
       },
       {
+        "property": "view",
         "title": "Lehen ikuspegia",
         "description": "Zein ikuspegi irekitzen den lehenik.",
         "options": {

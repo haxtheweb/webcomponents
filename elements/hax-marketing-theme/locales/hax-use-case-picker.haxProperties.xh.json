@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Idilesi ye-HAX kwibhrawuza",
         "description": "Apho ikhonkco livuleka khona; lifumana ?skeleton= kunye ne-&name= ezongeziweyo"
       },
       {
+        "property": "exclude",
         "title": "Iisayithi zokuqala ezishiywa ngaphandle",
         "description": "Amagama oomatshini, ahlulwe ngeekoma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Uluhlu lweesayithi zokuqala",
         "description": "Idilesi yoluhlu lwamathambo (ifomathi efundwa yi-app-hax)"
       }

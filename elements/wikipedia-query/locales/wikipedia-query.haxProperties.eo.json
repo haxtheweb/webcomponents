@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Artikola nomo",
         "description": "Vorto por serĉi en Vikipedio."
       },
       {
+        "property": "hideTitle",
         "title": "Kaŝi titolon",
         "description": "Ĉu montri la titolon de la artikolo aŭ ne."
       },
       {
+        "property": "language",
         "title": "Lingvo",
         "description": "La lingvo de la artikolo.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "הערה",
         "description": "הטקסט של הערת השוליים."
       },
       {
+        "property": "noPreview",
         "title": "ללא תצוגה מקדימה",
         "description": "לא להציג את ההערה כשקורא מרחף מעל המספר או מתמקד בו."
       }

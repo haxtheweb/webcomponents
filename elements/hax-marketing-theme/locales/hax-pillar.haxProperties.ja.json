@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "名前"
       },
       {
+        "property": "phrase",
         "title": "フレーズ"
       },
       {
+        "property": "icon",
         "title": "アイコン"
       },
       {
+        "property": "color",
         "title": "色（DDD 名）"
       },
       {
+        "property": "order",
         "title": "どの柱か（1～7）"
       },
       {
+        "property": "compact",
         "title": "小さなカード"
       },
       {
+        "property": "link",
         "title": "名前の位置"
       }
     ]

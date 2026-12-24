@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Rasmlar",
         "description": "Galereyadagi rasmlar. Bu yerda tahrirlanmaydi: sahifa tuzilmasi ichiga qaysi bloklarni tashlash mumkinligini bilish uchun undan foydalanadi."
       }

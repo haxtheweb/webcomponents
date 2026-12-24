@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mata-duree",
         "description": "Maqaa shaakala kanaa, mata-duree isaa keessatti kan mul'atu."
       },
       {
+        "property": "operations",
         "title": "Hojiiwwan",
         "description": "Gosoota rakkoolee gaafataman. Barattoonni osoo hin jalqabin dura kanneen keessaa kamiyyuu dhaamsuu danda'u.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Lakkoofsa xiqqaa",
         "description": "Lakkoofsa xiqqaa rakkoo keessatti fayyadamu. Lakkoofsota guutuu, 0 ykn isaa ol."
       },
       {
+        "property": "max",
         "title": "Lakkoofsa guddaa",
         "description": "Lakkoofsa guddaa rakkoo keessatti fayyadamu. Deebiiwwan qoodaa fi qoodduun daangaa kana keessa turu."
       },
       {
+        "property": "count",
         "title": "Baay'ina rakkoolee",
         "description": "Marsaa tokko keessatti rakkoolee meeqatu jira (1 hanga 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Daangaa yeroo",
         "description": "Sekondii marsaa guutuuf hayyamaman. 0 jechuun sa'aatiin lakkaa'u hin jiru, kunis durtii dha: shaakalli yeroon daangeffame barattoota yeroo dabalataa barbaadan ni miidha. Yeroo kaa'amu, barattoonni ammallee ofii isaaniif sa'aatii lakkaa'u dhaamsuu danda'u."
       },
       {
+        "property": "accentColor",
         "title": "Halluu calaqqee",
         "description": "Halluu mallattoo mata-duree fi qabduuwwanii. Dhaabbii hordofuuf duwwaa dhiisi."
       }

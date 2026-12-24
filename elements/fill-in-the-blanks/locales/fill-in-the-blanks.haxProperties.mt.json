@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Jista' jikkollassa",
         "description": "Uri din il-mistoqsija bħala ringiela li tinfetaħ u tissakkar. Meta tiftaħ waħda, jingħalqu l-mistoqsijiet l-oħra li jistgħu jikkollassaw ħdejha."
       },
       {
+        "property": "collapsed",
         "title": "Ibda kkollassat",
         "description": "Meta tista' tikkollassa, ibda bħala ringiela magħluqa li turi biss il-mistoqsija u l-istatus tagħha."
       },

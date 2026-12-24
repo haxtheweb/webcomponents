@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Ainm an ailt",
         "description": "Focal chun cuardach a dhéanamh ar Vicipéid."
       },
       {
+        "property": "hideTitle",
         "title": "Folaigh an teideal",
         "description": "Cé acu teideal an ailt a thaispeáint nó nach bhfuil."
       },
       {
+        "property": "language",
         "title": "Teanga",
         "description": "Teanga an ailt.",
         "options": {

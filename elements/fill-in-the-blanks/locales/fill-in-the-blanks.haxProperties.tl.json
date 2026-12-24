@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Natitiklop",
         "description": "Ipakita ang tanong na ito bilang hilera na nagbubukas at nagsasara. Kapag may binuksan, magsasara ang iba pang natitiklop na tanong sa tabi nito."
       },
       {
+        "property": "collapsed",
         "title": "Magsimula na nakatiklop",
         "description": "Kapag natitiklop, magsimula bilang saradong hilera na nagpapakita lamang ng tanong at ng status nito."
       },

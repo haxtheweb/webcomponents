@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Slika",
         "description": "Slika, ki jo učenci preiskujejo."
       },
       {
+        "property": "alt",
         "title": "Nadomestno besedilo",
         "description": "Opiše sliko za ljudi, ki je ne vidijo. Nikoli ni prikazan kot naslov."
       },
       {
+        "property": "mediaTitle",
         "title": "Naslov",
         "description": "Kratek viden naslov, prikazan nad sliko."
       },
       {
+        "property": "question",
         "title": "Vprašanje",
         "description": "Kaj morajo učenci najti na sliki."
       },
       {
+        "property": "answers",
         "title": "Odgovori",
         "description": "Vsak odgovor je poimenovan oval na sliki. Položaj in velikost sta odstotka slike, merjeno od zgornjega levega kota. Med urejanjem je vsak odgovor na sliki obrobljen."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Poskusi",
         "description": "Kolikokrat lahko učenec poskusi. 0 pomeni neomejeno."
       },
       {
+        "property": "maxMisses",
         "title": "Dovoljene zgrešitve",
         "description": "Koliko zgrešitev konča poskus. 0 pomeni neomejeno, učenci pa dobijo gumb Končaj."
       },
       {
+        "property": "collapsible",
         "title": "Zložljivo",
         "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Odpiranje enega zapre druga zložljiva vprašanja ob njem."
       },
       {
+        "property": "collapsed",
         "title": "Začni zloženo",
         "description": "Ko je zložljivo, začni kot zaprta vrstica, ki prikazuje le vprašanje in njegovo stanje."
       },
       {
+        "property": "gradingFormat",
         "title": "Oblika ocenjevanja",
         "description": "OER Schema: oblika ocenjevanja za to preverjanje (npr. točke, ocena, odstotek, dokončanje)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Učni cilj",
         "description": "OER Schema: učni cilj, povezan s tem preverjanjem."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Ime kviza",
         "description": "Ime kviza, posredovano za uporabo v okoljih xAPI za identifikacijo tega elementa"
       },
       {
+        "property": "forCourse",
         "title": "Tečaj",
         "description": "OER Schema: tečaj, ki mu je to preverjanje namenjeno."
       }

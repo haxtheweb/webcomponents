@@ -21,6 +21,7 @@
         "description": "Piilota tekstiä korostava kuvake"
       },
       {
+        "property": "appearance",
         "title": "Ulkoasu",
         "description": "Kuinka paljon painikkeella on painoarvoa.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Koko",
         "description": "Painikkeen koko.",
         "options": {

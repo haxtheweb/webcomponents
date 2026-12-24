@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiqueta",
         "description": "Yupay imatam tupun."
       },
       {
+        "property": "value",
         "title": "Chanin",
         "description": "Yupay. Ch'uya yupayqa p'anqap siminman hina huñusqa; huk kaqkunataq qillqasqa hinalla rikuchikun."
       },
       {
+        "property": "change",
         "title": "Tikray",
         "description": "Imaynatam tikrarqan, simikunapi, kay periodopi 6% hina."
       },
       {
+        "property": "trend",
         "title": "Ñan",
         "description": "Tikrayqa hanaqmanchus uraqmanchus.",
         "options": {

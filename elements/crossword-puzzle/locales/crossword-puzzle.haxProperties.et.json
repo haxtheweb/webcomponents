@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Pealkiri",
         "description": "Ristsõna kohal kuvatav pealkiri või küsimus."
       },
       {
+        "property": "answers",
         "title": "Sõnad",
         "description": "Iga sõna ja selle vihje. Ruudustik genereeritakse sellest loendist: kõige pikem sõna paigutatakse esimesena ja teised ristuvad sellega ühiste tähtede kohal."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Katsed",
         "description": "Mitu korda õppija saab kontrollida. 0 tähendab piiramatut."
       },
       {
+        "property": "accentColor",
         "title": "Rõhuvärv",
         "description": "Valikuline värv päise sildile, aktiivsele sõnale ja toimingunuppudele."
       },
       {
+        "property": "collapsible",
         "title": "Kokkupandav",
         "description": "Näita seda ristsõna reana, mis avaneb ja sulgub. Ühe avamine sulgeb kõrvalolevad teised kokkupandavad küsimused."
       },
       {
+        "property": "collapsed",
         "title": "Alusta kokkupandult",
         "description": "Kokkupandavana alusta suletud reana, mis näitab ainult pealkirja ja olekut."
       },
       {
+        "property": "gradingFormat",
         "title": "Hindamisvorming",
         "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Õpieesmärk",
         "description": "OER Schema: selle hindamisega seotud õpieesmärk."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Viktoriini nimi",
         "description": "Viktoriini nimi, mida kasutatakse xAPI-tuvastuseks analüütikasüsteemides."
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus, mille jaoks see hindamine on mõeldud."
       }

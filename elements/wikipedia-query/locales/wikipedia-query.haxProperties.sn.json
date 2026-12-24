@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Zita rechinyorwa",
         "description": "Shoko rekutsvaka paWikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Vanza musoro",
         "description": "Kana musoro wechinyorwa unofanirwa kuratidzwa kana kwete."
       },
       {
+        "property": "language",
         "title": "Mutaura",
         "description": "Mutaura wechinyorwa.",
         "options": {

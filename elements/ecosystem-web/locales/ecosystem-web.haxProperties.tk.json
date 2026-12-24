@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Tor maglumatlary",
         "description": "Torlaryň JSON toplumynyň URL-i (PRAW-da gurlan, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Tor",
         "description": "Ilki görkezilmeli toruň id-si; main ekoulgam torudyr."
       },
       {
+        "property": "node",
         "title": "Saýlanan plitka",
         "description": "Tor açylanda saýlanmaly plitkanyň id-si."
       },
       {
+        "property": "tour",
         "title": "Gezelenç",
         "description": "Başlanmaly gezelenjiň id-si."
       },
       {
+        "property": "listView",
         "title": "Sanaw görnüşinde başla",
         "description": "Tory çyzgynyň ýerine içki sanawlar hökmünde görkez."
       },
       {
+        "property": "compact",
         "title": "Diňe çyzgy",
         "description": "Diňe çyzgyny surat hökmünde görkez: sözbaşy, gezelençler, jikme-jiklikler ýa-da ädim zolagy ýok."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Okalyşy",
         "description": "Ähli plitkalary bir ölçeg boýunça okap başla.",
         "options": {

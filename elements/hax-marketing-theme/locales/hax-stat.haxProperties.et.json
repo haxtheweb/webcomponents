@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Arv, milleni loendada"
       },
       {
+        "property": "prefix",
         "title": "Enne arvu"
       },
       {
+        "property": "suffix",
         "title": "Pärast arvu"
       },
       {
+        "property": "value",
         "title": "Sõnad arvu asemel"
       },
       {
+        "property": "label",
         "title": "Mida see loendab"
-      },
-      {
-        "title": "Loo aadress saidil hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

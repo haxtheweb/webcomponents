@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Miðlar",
         "description": "Myndskeiðin og hljóðið í spilunarlistanum. Ekki breytt hér: yfirlit síðunnar notar þetta til að vita hvaða kubbum má sleppa inn í."
       },

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "واڌاري جي ڊيٽا",
         "description": "ان فولڊر جو URL جنهن ۾ واڌاري جون JSON فائلون آهن (PRAW انهن کي hax.cloud/data/growth/ تي شايع ڪري ٿو)."
       },
       {
+        "property": "view",
         "title": "پهريون منظر",
         "description": "ڪهڙو منظر پهريان کلي ٿو.",
         "options": {

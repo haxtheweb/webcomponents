@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Moñe'ẽrã",
         "description": "Moñe'ẽrã ojehaitaha pehẽ oike jehechápe."
       },
       {
+        "property": "typing",
         "title": "Ohai",
         "description": "Ehechauka cursor ohesapéva; pehẽ omoĩ kóva ohai aja."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Ñembopuku",
         "description": "Milisegundo oha'arõ hag̃ua jehai oñepyrũ mboyve."
       },
       {
+        "property": "cursorDuration",
         "title": "Cursor puku",
         "description": "Milisegundo cursor ohesape meme moñe'ẽrã ojehai rire."
       },
       {
+        "property": "speed",
         "title": "Pya'e",
         "description": "Milisegundo peteĩteĩ taípe; papapy michĩvéva ohai pya'eve."
       }

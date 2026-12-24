@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "တံဆိပ်ငယ်"
       },
       {
+        "property": "heading",
         "title": "ခေါင်းစီး"
       },
       {
+        "property": "image",
         "title": "ပုံ"
       },
       {
+        "property": "alt",
         "title": "ပုံက ပြသည့်အရာ"
       },
       {
+        "property": "flip",
         "title": "ညာဘက်ရှိ ပုံ"
       },
       {
+        "property": "color",
         "title": "အရိပ်အရောင် (DDD အမည်၊ အလွတ်ဆိုလျှင် အရောင်စုကို လိုက်သည်)"
       }
     ]

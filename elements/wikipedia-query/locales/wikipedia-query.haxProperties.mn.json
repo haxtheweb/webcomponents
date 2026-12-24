@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Нийтлэлийн нэр",
         "description": "Википедиагаас хайх үг."
       },
       {
+        "property": "hideTitle",
         "title": "Гарчиг нуух",
         "description": "Нийтлэлийн гарчгийг харуулах эсэх."
       },
       {
+        "property": "language",
         "title": "Хэл",
         "description": "Нийтлэлийн хэл.",
         "options": {

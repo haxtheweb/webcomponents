@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Maza etiķete"
       },
       {
+        "property": "heading",
         "title": "Virsraksts"
       },
       {
+        "property": "image",
         "title": "Attēls"
       },
       {
+        "property": "alt",
         "title": "Ko attēls rāda"
       },
       {
+        "property": "flip",
         "title": "Attēls pa labi"
       },
       {
+        "property": "color",
         "title": "Ēnas krāsa (DDD nosaukums, tukšs seko paletei)"
       }
     ]

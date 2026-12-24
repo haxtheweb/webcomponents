@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id kiʻina",
         "description": "Ka mea e loulou ai nā koho: alakaʻi ka loulou i # a ukali ʻia e kēia id i kēia kiʻina. Nā hua palapala, nā helu a me nā kaha."
       },
       {
+        "property": "heading",
         "title": "Poʻo",
         "description": "Poʻo o ke kiʻina."
       },
       {
+        "property": "ending",
         "title": "Hopena",
         "description": "Inā hoʻopau kēia kiʻina i kekahi ala, a pehea i hopena ai.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Helu",
         "description": "Ka helu no ka hiki ʻana i kēia hopena. ʻO ka helu hopena kiʻekiʻe loa ma ka hanana ka nui loa."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Quen é"
       },
       {
+        "property": "preset",
         "title": "Tipo de personaxe"
       },
       {
+        "property": "seed",
         "title": "Semente do personaxe"
       },
       {
+        "property": "color",
         "title": "Cor do escenario (nome DDD)"
       },
       {
+        "property": "link",
         "title": "A onde leva o botón"
       },
       {
+        "property": "label",
         "title": "Texto do botón"
       }
     ]

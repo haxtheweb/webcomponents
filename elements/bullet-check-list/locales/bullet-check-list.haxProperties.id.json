@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judul",
         "description": "Nama daftar. Dibacakan sebagai label grup kotak centang."
       },
       {
+        "property": "items",
         "title": "Item",
         "description": "Setiap item adalah kotak centang. Item yang dicentang atau dinonaktifkan tidak dapat diubah oleh pembaca."
       },
       {
+        "property": "ordered",
         "title": "Bernomor",
         "description": "Tampilkan daftar bernomor alih-alih berpoin."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Mengubah warna agar sesuai dengan stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID penyimpanan",
         "description": "ID unik untuk mengingat kemajuan pembaca di perangkatnya. Dibuat otomatis; ubah hanya untuk berbagi kemajuan antardaftar atau untuk memulai dari awal."
       }

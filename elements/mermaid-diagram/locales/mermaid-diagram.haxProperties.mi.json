@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Taitara",
         "description": "Ka whakaaturia i runga ake i te hoahoa, ā, ka whakamahia hei ingoa mōna."
       },
       {
+        "property": "code",
         "title": "Pūtake hoahoa",
         "description": "Kuputuhi Mermaid, hei tauira: flowchart TD, kātahi kotahi te rārangi mō ia hono pērā i A[Draft] --> B{Ready?}. Tāpirihia te |label| i muri i tētahi pere hei tapanga. Ka whakahoutia te tuhinga i a koe e patopato ana."
       },
       {
+        "property": "description",
         "title": "Kuputuhi kē",
         "description": "Whakaahuatia te mea e whakaaturia ana e te hoahoa mō te hunga kāore e kite. Waiho kia wātea i tētahi tūtohi rere kia whakarārangitia ōna hipanga mōu."
       },
       {
+        "slot": "caption",
         "title": "Tapanga",
         "description": "He tapanga kōwhiri ka whakaaturia i raro i te hoahoa."
       },
       {
+        "property": "showSource",
         "title": "Whakaatu i te pūtake",
         "description": "Whakaaturia te kuputuhi hoahoa i te taha o te tuhinga."
       },
       {
+        "property": "showDescription",
         "title": "Whakaatu i te kuputuhi kē",
         "description": "Whakaaturia te kuputuhi kē i raro i te tuhinga. E wātea ana i ngā wā katoa ki ngā kaipānui mata."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Kōnae pūtake",
         "description": "Te wāhitau o tētahi kōnae .mmd hei tuhi hei whakakapi i te kuputuhi i runga ake (https, he ara rānei i tēnei pae)."
       },
       {
+        "property": "accentColor",
         "title": "Tae arotahi",
         "description": "Te tae o te maramara ata i te pane."
       }

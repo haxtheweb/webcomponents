@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Téra",
         "description": "Ko jehekombo'e réra, ojehechaukáva iñakãme."
       },
       {
+        "property": "operations",
         "title": "Tembiapokuéra",
         "description": "Mba'eichagua apañuãipa oñeporandu. Temimbo'ekuéra ikatu ombogue oimeraẽva oñepyrũ mboyve.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Papapy michĩvéva",
         "description": "Papapy michĩvéva ojeipurúva peteĩ apañuãime. Papapy henyhẽva, 0 térã hetave."
       },
       {
+        "property": "max",
         "title": "Papapy tuichavéva",
         "description": "Papapy tuichavéva ojeipurúva peteĩ apañuãime. Mboja'opy mbohovái ha mboja'oha opyta avei ko ñemboja'ípe."
       },
       {
+        "property": "count",
         "title": "Mboy apañuãi",
         "description": "Mboy apañuãipa oĩ peteĩ ñembosaráipe (1 guive 100 peve)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Ára ñemboja'i",
         "description": "Aravo'ive oñemoneĩva peteĩ ñembosarái henyhẽvape g̃uarã. 0 he'ise ndaipóri aravopapaha, upéva ha'e ypy: jehekombo'e aravopapaha reheve omoñapytĩ temimbo'ekuéra oikotevẽvéva ára. Oñemoĩramo, temimbo'ekuéra ikatu gueteri ombogue aravopapaha ijupe g̃uarã."
       },
       {
+        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
         "description": "Iñakã chip ha botõkuéra sa'y. Eheja nandi emoirũ hag̃ua téma."
       }

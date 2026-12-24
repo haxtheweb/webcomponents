@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adres HAX w przeglądarce",
         "description": "Gdzie otwiera się link; dodawane są do niego ?skeleton= i &name="
       },
       {
+        "property": "exclude",
         "title": "Witryny startowe do pominięcia",
         "description": "Nazwy maszynowe, oddzielone przecinkami"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista witryn startowych",
         "description": "Adres listy szkieletów (w formacie odczytywanym przez app-hax)"
       }

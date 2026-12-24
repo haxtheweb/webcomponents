@@ -16,6 +16,7 @@
         "description": "Atera nabarmentze kolorea etiketaren testutik automatikoki."
       },
       {
+        "property": "variant",
         "title": "Esanahia",
         "description": "Eman etiketari esanahi-kolore bat. Utzi hutsik etiketa neutro baterako.",
         "options": {

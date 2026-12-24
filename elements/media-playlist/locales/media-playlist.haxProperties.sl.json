@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Mediji",
         "description": "Videoposnetki in zvok na seznamu predvajanja. Tukaj se ne ureja: oris strani to uporablja, da ve, katere bloke je mogoče spustiti vanjo."
       },

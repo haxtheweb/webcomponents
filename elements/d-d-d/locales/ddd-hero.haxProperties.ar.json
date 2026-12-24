@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "صورة أو فيديو",
         "description": "ملف JPG أو PNG أو WebP أو GIF أو MP4 أو WebM."
       },
       {
+        "property": "alt",
         "title": "نص بديل",
         "description": "صف الصورة. اتركه فارغًا إذا كانت للزينة فقط."
       },
       {
+        "property": "heading",
         "title": "العنوان",
         "description": "عنوان يظهر فوق الوسائط. اتركه فارغًا لعدم إظهار عنوان."
       },
       {
+        "slot": "",
         "title": "نص",
         "description": "نص يظهر تحت العنوان، فوق الوسائط."
       },
       {
+        "property": "fullWidth",
         "title": "عرض كامل",
         "description": "امتد من حافة إلى حافة بدلًا من البقاء ضمن عمود المحتوى."
       },
       {
+        "property": "height",
         "title": "الارتفاع",
         "options": {
           "tall": "طويل",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "التأطير",
         "description": "كيف تتموضع الصورة في كل حجم شاشة"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "التلاشي",
         "description": "لون يوضع فوق الوسائط. مع وجود عنوان أو نص يوجد دائمًا لون، كي يبقى النص مقروءًا.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "موضع النص",
         "options": {
           "bottom": "أسفل",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "نقطة التركيز أفقيًا",
         "description": "جزء الصورة الذي يبقى ظاهرًا عند قصها، من 0 (يسار) إلى 100 (يمين)."
       },
       {
+        "property": "focalY",
         "title": "نقطة التركيز عموديًا",
         "description": "جزء الصورة الذي يبقى ظاهرًا عند قصها، من 0 (أعلى) إلى 100 (أسفل)."
       }

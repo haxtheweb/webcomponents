@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Δεδομένα σύγκρισης (JSON)"
       },
       {
+        "property": "a",
         "title": "Αναγνωριστικό αριστερής πλατφόρμας"
       },
       {
+        "property": "b",
         "title": "Αναγνωριστικό δεξιάς πλατφόρμας"
       }
     ]

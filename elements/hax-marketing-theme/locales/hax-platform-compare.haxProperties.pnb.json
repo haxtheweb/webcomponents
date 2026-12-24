@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "مقابلہ ڈیٹا (JSON)"
       },
       {
+        "property": "a",
         "title": "کھبے پلیٹ فارم دا ID"
       },
       {
+        "property": "b",
         "title": "سجے پلیٹ فارم دا ID"
       }
     ]

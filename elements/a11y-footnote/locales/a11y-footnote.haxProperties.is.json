@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Athugasemd",
         "description": "Texti neðanmálsgreinarinnar."
       },
       {
+        "property": "noPreview",
         "title": "Engin forskoðun",
         "description": "Ekki sýna athugasemdina þegar lesandi bendir á eða setur fókus á töluna."
       }

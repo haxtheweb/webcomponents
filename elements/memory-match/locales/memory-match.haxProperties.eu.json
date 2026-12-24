@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Izenburua",
         "description": "Goiburuan erakusten den enuntziatua, adibidez: Lotu terminoa bere egitekoarekin."
       },
       {
+        "property": "pairs",
         "title": "Bikoteak",
         "description": "Bikote bakoitza elkarrekin doazen bi karta dira, normalean termino bat eta haren esanahia. Alde batek testua, irudia edo biak behar ditu."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Azentu-kolorea",
         "description": "Aukerako kolorea goiburuko txartelerako, karten atzealdeetarako eta botoirako."
       }

@@ -21,6 +21,7 @@
         "description": "Fshih ikonën që përdoret për të theksuar tekstin"
       },
       {
+        "property": "appearance",
         "title": "Pamja",
         "description": "Sa theks ka butoni.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Madhësia",
         "description": "Madhësia e butonit.",
         "options": {

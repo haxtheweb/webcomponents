@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titre",
         "description": "Nom de cet exercice, affiché dans son en-tête."
       },
       {
+        "property": "operations",
         "title": "Opérations",
         "description": "Les types de problèmes posés. Les apprenants peuvent désactiver chacun d'eux avant de commencer.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Plus petit nombre",
         "description": "Le plus petit nombre utilisé dans un problème. Nombres entiers, 0 ou plus."
       },
       {
+        "property": "max",
         "title": "Plus grand nombre",
         "description": "Le plus grand nombre utilisé dans un problème. Les résultats et diviseurs des divisions restent aussi dans cette plage."
       },
       {
+        "property": "count",
         "title": "Nombre de problèmes",
         "description": "Combien de problèmes compte une série (de 1 à 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Limite de temps",
         "description": "Secondes accordées pour une série entière. 0 signifie pas de minuteur, ce qui est la valeur par défaut : les exercices chronométrés pénalisent les apprenants qui ont besoin de plus de temps. Si elle est définie, les apprenants peuvent quand même désactiver le minuteur pour eux-mêmes."
       },
       {
+        "property": "accentColor",
         "title": "Couleur d'accent",
         "description": "Couleur de la pastille d'en-tête et des boutons. Laissez vide pour suivre le thème."
       }

@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Zbaliteľné",
         "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej."
       },
       {
+        "property": "collapsed",
         "title": "Začať zbalené",
         "description": "Ak je otázka zbaliteľná, začne ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
       },

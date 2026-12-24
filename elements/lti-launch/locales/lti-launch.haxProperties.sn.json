@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Musoro",
         "description": "Zita remudziyo. Rinoratidzwa pamusoro nepabhatani."
       },
       {
+        "property": "description",
         "title": "Tsananguro",
         "description": "Zvinoitwa nevadzidzi mumudziyo, zvinoratidzwa pamusoro pebhatani."
       },
       {
+        "property": "launchUrl",
         "title": "URL yekutanga",
         "description": "Kero yemudziyo. Inofanira kuva kero yakazara inotanga ne https:// kana http://."
       },
       {
+        "property": "display",
         "title": "Vhura mu",
         "description": "Hwindo idzva rinoshanda nemudziyo wese. Papeji iri rinoshanda chete nemidziyo inobvumira kuratidzwa mukati meimwe saiti.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "URL yekupinda yeLTI",
         "description": "LTI 1.3 chete: kero yekutanga kupinda yemudziyo. Nayo, client ID ne deployment ID bhatani rinotumira chikumbiro chekupinda cheLTI panzvimbo pekuvhura link yakapusa. Kupedzisa kutanga kunoda sevhisi yeLTI yesaiti iyi."
       },
       {
+        "property": "clientId",
         "title": "LTI client ID",
         "description": "Client ID yakapihwa saiti iyi nemudziyo. Chiziviso cheruzhinji, kwete chakavanzika: usambofa wakaisa makiyi kana zvakavanzika pano."
       },
       {
+        "property": "deploymentId",
         "title": "LTI deployment ID",
         "description": "Deployment ID yakapihwa saiti iyi nemudziyo. Chiziviso cheruzhinji, kwete chakavanzika."
       },
       {
+        "property": "issuer",
         "title": "LTI issuer",
         "description": "Kero inozivisa saiti iyi kumudziyo. Siya pasina chinhu kuti ushandise kero yesaiti iripo peji."
       },
       {
+        "property": "embedHeight",
         "title": "Kureba papeji",
         "description": "Kureba kwemudziyo kana wavhurika papeji iri, mumapixel (200 kusvika 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
         "description": "Ruvara rwechip yemusoro nebhatani. Siya pasina chinhu kuti utevere theme."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "Chiratidzo chekupinda cheLTI",
         "description": "Kukosha kusinganzwisisike kunoshandiswa nesevhisi yeLTI yesaiti iyi kuziva mudzidzi. Kazhinji kunopihwa nesaiti kuburikidza nechiitiko che lti-launch-request pane kuchengetedzwa pano. Haisi pasiwedhi kana kiyi."
       },
       {
+        "property": "ltiMessageHint",
         "title": "Chiratidzo chemeseji cheLTI",
         "description": "Kukosha kusinganzwisisike kunoshandiswa nesevhisi yeLTI yesaiti iyi kuziva kutanga uku. Kazhinji kunopihwa nesaiti pane kuchengetedzwa pano."
       }

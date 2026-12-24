@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Inesakhelo",
         "description": "Zoba isicatshulwa kwisakhelo sebhloko ekwabelwana ngaso, nempawu nelebhile ngaphezulu kwaso, ukuze sihambelane namanqaku namakhadi emiyalelo."
       }

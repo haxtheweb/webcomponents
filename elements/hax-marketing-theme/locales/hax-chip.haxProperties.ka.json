@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "ხატულა"
       },
       {
+        "property": "label",
         "title": "იარლიყი"
       }
     ]

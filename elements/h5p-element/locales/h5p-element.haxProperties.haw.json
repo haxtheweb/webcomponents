@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Waihona H5P",
         "description": "E hoʻouka a i ʻole e loulou i kahi waihona .h5p. Wehe ʻia ma ka polokalamu kele; ʻaʻole pono kekahi kikowaena H5P."
       }

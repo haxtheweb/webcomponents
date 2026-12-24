@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Хто гэта"
       },
       {
+        "property": "preset",
         "title": "Тып персанажа"
       },
       {
+        "property": "seed",
         "title": "Зерне персанажа"
       },
       {
+        "property": "color",
         "title": "Колер сцэны (назва DDD)"
       },
       {
+        "property": "link",
         "title": "Куды вядзе кнопка"
       },
       {
+        "property": "label",
         "title": "Тэкст кнопкі"
       }
     ]

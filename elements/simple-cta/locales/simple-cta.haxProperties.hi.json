@@ -21,6 +21,7 @@
         "description": "टेक्स्ट को उभारने वाला आइकन छिपाएँ"
       },
       {
+        "property": "appearance",
         "title": "रूप",
         "description": "बटन पर कितना ज़ोर हो।",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "आकार",
         "description": "बटन का आकार।",
         "options": {

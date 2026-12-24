@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "מזהה סצנה",
         "description": "למה בחירות מקשרות: קישור ל־# ואחריו המזהה הזה מוביל לסצנה הזו. אותיות, ספרות ומקפים."
       },
       {
+        "property": "heading",
         "title": "כותרת",
         "description": "כותרת הסצנה."
       },
       {
+        "property": "ending",
         "title": "סוף",
         "description": "האם הסצנה הזו מסיימת מסלול, ואיך הוא הסתיים.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "ניקוד",
         "description": "הניקוד על הגעה לסוף הזה. הניקוד הגבוה ביותר מבין הסופים בתרחיש הוא המקסימום."
       }

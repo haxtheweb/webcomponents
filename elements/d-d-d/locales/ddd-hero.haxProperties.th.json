@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "รูปภาพหรือวิดีโอ",
         "description": "ไฟล์ JPG, PNG, WebP, GIF, MP4 หรือ WebM"
       },
       {
+        "property": "alt",
         "title": "ข้อความทางเลือก",
         "description": "อธิบายรูปภาพ เว้นว่างไว้หากเป็นเพียงการตกแต่ง"
       },
       {
+        "property": "heading",
         "title": "หัวข้อ",
         "description": "หัวข้อที่แสดงทับสื่อ เว้นว่างไว้หากไม่ต้องการ"
       },
       {
+        "slot": "",
         "title": "ข้อความ",
         "description": "ข้อความที่แสดงใต้หัวข้อ ทับสื่อ"
       },
       {
+        "property": "fullWidth",
         "title": "เต็มความกว้าง",
         "description": "แสดงจากขอบถึงขอบแทนการอยู่ในคอลัมน์เนื้อหา"
       },
       {
+        "property": "height",
         "title": "ความสูง",
         "options": {
           "tall": "สูง",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "การจัดเฟรม",
         "description": "การจัดวางรูปในแต่ละขนาดหน้าจอ"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "จาง",
         "description": "สีที่ซ้อนทับสื่อ เมื่อมีหัวข้อหรือข้อความจะมีเสมอ เพื่อให้ข้อความอ่านได้",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "ตำแหน่งข้อความ",
         "options": {
           "bottom": "ด้านล่าง",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "จุดโฟกัสแนวนอน",
         "description": "ส่วนของรูปภาพที่ยังมองเห็นเมื่อถูกครอบตัด ตั้งแต่ 0 (ซ้าย) ถึง 100 (ขวา)"
       },
       {
+        "property": "focalY",
         "title": "จุดโฟกัสแนวตั้ง",
         "description": "ส่วนของรูปภาพที่ยังมองเห็นเมื่อถูกครอบตัด ตั้งแต่ 0 (บน) ถึง 100 (ล่าง)"
       }

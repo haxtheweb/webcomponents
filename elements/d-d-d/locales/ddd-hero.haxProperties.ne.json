@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "छवि वा भिडियो",
         "description": "JPG, PNG, WebP, GIF, MP4 वा WebM फाइल।"
       },
       {
+        "property": "alt",
         "title": "वैकल्पिक पाठ",
         "description": "छविको वर्णन गर्नुहोस्। सजावट मात्र भए खाली छोड्नुहोस्।"
       },
       {
+        "property": "heading",
         "title": "शीर्षक",
         "description": "मिडियामाथि देखाइने शीर्षक। नचाहिए खाली छोड्नुहोस्।"
       },
       {
+        "slot": "",
         "title": "पाठ",
         "description": "शीर्षकमुनि, मिडियामाथि देखाइने पाठ।"
       },
       {
+        "property": "fullWidth",
         "title": "पूरा चौडाइ",
         "description": "सामग्री स्तम्भभित्र बस्नुको सट्टा किनारादेखि किनारासम्म फैलनुहोस्।"
       },
       {
+        "property": "height",
         "title": "उचाइ",
         "options": {
           "tall": "अग्लो",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "फ्रेमिङ",
         "description": "हरेक स्क्रिन आकारमा फोटो कसरी बस्छ"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "फिका",
         "description": "मिडियामाथि राखिएको रङ। शीर्षक वा पाठ भएमा सधैं एउटा हुन्छ, ताकि पाठ पढ्न मिलोस्।",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "पाठको स्थान",
         "options": {
           "bottom": "तल",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "तेर्सो फोकल बिन्दु",
         "description": "काट्दा देखिइरहने छविको भाग, 0 (बायाँ) देखि 100 (दायाँ) सम्म।"
       },
       {
+        "property": "focalY",
         "title": "ठाडो फोकल बिन्दु",
         "description": "काट्दा देखिइरहने छविको भाग, 0 (माथि) देखि 100 (तल) सम्म।"
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adresa HAX-a u pregledniku",
         "description": "Gdje se link otvara; dodaju mu se ?skeleton= i &name="
       },
       {
+        "property": "exclude",
         "title": "Početne stranice koje se izostavljaju",
         "description": "Mašinski nazivi, odvojeni zarezom"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista početnih stranica",
         "description": "Adresa liste kostura (format koji čita app-hax)"
       }

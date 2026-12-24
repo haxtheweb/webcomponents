@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Dirección de HAX en el navegador",
         "description": "Dónde se abre el enlace; se le añaden ?skeleton= y &name="
       },
       {
+        "property": "exclude",
         "title": "Sitios de inicio que excluir",
         "description": "Nombres de máquina, separados por comas"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista de sitios de inicio",
         "description": "Dirección de la lista de esqueletos (el formato que lee app-hax)"
       }

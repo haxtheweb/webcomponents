@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Augimo duomenys",
         "description": "Aplanko, kuriame yra augimo JSON failai, URL (PRAW juos skelbia adresu hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Pirmasis rodinys",
         "description": "Kuris rodinys atidaromas pirmas.",
         "options": {

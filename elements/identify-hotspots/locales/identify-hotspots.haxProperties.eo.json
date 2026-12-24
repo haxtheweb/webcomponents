@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Bildo",
         "description": "La bildo, kiun lernantoj traserĉas."
       },
       {
+        "property": "alt",
         "title": "Alternativa teksto",
         "description": "Priskribas la bildon por homoj, kiuj ne povas vidi ĝin. Ĝi neniam montriĝas kiel la titolo."
       },
       {
+        "property": "mediaTitle",
         "title": "Titolo",
         "description": "Mallonga videbla titolo montrata super la bildo."
       },
       {
+        "property": "question",
         "title": "Demando",
         "description": "Kion lernantoj devas trovi en la bildo."
       },
       {
+        "property": "answers",
         "title": "Respondoj",
         "description": "Ĉiu respondo estas nomita ovalo sur la bildo. Pozicio kaj grandeco estas procentoj de la bildo, mezuritaj de ĝia supra maldekstra angulo. Dum redaktado, ĉiu respondo estas konturita sur la bildo."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Provoj",
         "description": "Kiom da fojoj lernanto povas provi. 0 signifas senlime."
       },
       {
+        "property": "maxMisses",
         "title": "Permesitaj maltrafoj",
         "description": "Kiom da maltrafoj finas provon. 0 signifas senlime, kaj lernantoj ricevas butonon Fini."
       },
       {
+        "property": "collapsible",
         "title": "Faldebla",
         "description": "Montri ĉi tiun demandon kiel vicon, kiu malfermiĝas kaj fermiĝas. Malfermi unu fermas la aliajn faldeblajn demandojn apud ĝi."
       },
       {
+        "property": "collapsed",
         "title": "Komenci faldita",
         "description": "Se faldebla, komenci kiel fermita vico, kiu montras nur la demandon kaj ĝian staton."
       },
       {
+        "property": "gradingFormat",
         "title": "Taksada formato",
         "description": "OER Schema: taksada formato por ĉi tiu takso (ekz. poentoj, litero, procento, kompletigo)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Lerncelo",
         "description": "OER Schema: lerncelo asociita kun ĉi tiu takso."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nomo de la kvizo",
         "description": "Nomo de la kvizo transdonita por uzo en xAPI-bazitaj medioj por identigi ĉi tiun eron"
       },
       {
+        "property": "forCourse",
         "title": "Kurso",
         "description": "OER Schema: kurso, por kiu ĉi tiu takso estas celita."
       }

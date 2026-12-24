@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Pennawd"
       },
       {
+        "property": "link",
         "title": "Ble mae'r botwm yn mynd"
       },
       {
+        "property": "label",
         "title": "Testun y botwm"
       },
       {
+        "property": "left",
         "title": "Hedyn y cymeriad chwith"
       },
       {
+        "property": "right",
         "title": "Hedyn y cymeriad de"
       }
     ]

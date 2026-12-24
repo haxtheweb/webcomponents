@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "کس عدد تک گننا ہے"
       },
       {
+        "property": "prefix",
         "title": "عدد سے پہلے"
       },
       {
+        "property": "suffix",
         "title": "عدد کے بعد"
       },
       {
+        "property": "value",
         "title": "عدد کے بجائے الفاظ"
       },
       {
+        "property": "label",
         "title": "یہ کیا گنتا ہے"
-      },
-      {
-        "title": "hax.cloud پر کہانی کا پتہ (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "دا څوک دی"
       },
       {
+        "property": "preset",
         "title": "د کرکټر ډول"
       },
       {
+        "property": "seed",
         "title": "د کرکټر تخم"
       },
       {
+        "property": "color",
         "title": "د سټېج رنګ (DDD نوم)"
       },
       {
+        "property": "link",
         "title": "تڼۍ چېرته ځي"
       },
       {
+        "property": "label",
         "title": "د تڼۍ متن"
       }
     ]

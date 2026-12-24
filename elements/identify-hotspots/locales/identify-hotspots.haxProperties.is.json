@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Mynd",
         "description": "Myndin sem nemendur leita í."
       },
       {
+        "property": "alt",
         "title": "Textalýsing",
         "description": "Lýsir myndinni fyrir fólk sem sér hana ekki. Hún er aldrei sýnd sem titill."
       },
       {
+        "property": "mediaTitle",
         "title": "Titill",
         "description": "Stuttur sýnilegur titill sýndur fyrir ofan myndina."
       },
       {
+        "property": "question",
         "title": "Spurning",
         "description": "Hvað nemendur eru beðnir um að finna á myndinni."
       },
       {
+        "property": "answers",
         "title": "Svör",
         "description": "Hvert svar er nefndur sporöskjulaga reitur á myndinni. Staðsetning og stærð eru prósentur af myndinni, mældar frá efra vinstra horni hennar. Við breytingu er hvert svar afmarkað á myndinni."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Tilraunir",
         "description": "Hversu oft nemandi getur reynt. 0 þýðir ótakmarkað."
       },
       {
+        "property": "maxMisses",
         "title": "Leyfð feilskot",
         "description": "Hve mörg feilskot ljúka tilraun. 0 þýðir ótakmarkað, og nemendur fá hnappinn Ljúka."
       },
       {
+        "property": "collapsible",
         "title": "Fellanlegt",
         "description": "Sýna þessa spurningu sem röð sem opnast og lokast. Að opna eina lokar hinum fellanlegu spurningunum við hliðina."
       },
       {
+        "property": "collapsed",
         "title": "Byrja samanfellt",
         "description": "Þegar fellanlegt, byrja sem lokuð röð sem sýnir aðeins spurninguna og stöðu hennar."
       },
       {
+        "property": "gradingFormat",
         "title": "Einkunnasnið",
         "description": "OER Schema: einkunnasnið fyrir þetta námsmat (t.d. stig, bókstafur, prósenta, lokið)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Hæfniviðmið",
         "description": "OER Schema: hæfniviðmið tengt þessu námsmati."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Heiti prófsins",
         "description": "Heiti prófs sent inn til notkunar í xAPI-umhverfum til að auðkenna þetta atriði"
       },
       {
+        "property": "forCourse",
         "title": "Námskeið",
         "description": "OER Schema: námskeiðið sem þetta námsmat er ætlað fyrir."
       }

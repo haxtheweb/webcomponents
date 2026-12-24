@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adreso de HAX en la retumilo",
         "description": "Kie la ligilo malfermiĝas; ĝi ricevas aldonitajn ?skeleton= kaj &name="
       },
       {
+        "property": "exclude",
         "title": "Komencaj retejoj por ellasi",
         "description": "Maŝinaj nomoj, apartigitaj per komoj"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Listo de komencaj retejoj",
         "description": "Adreso de la skeleta listo (la formato, kiun app-hax legas)"
       }

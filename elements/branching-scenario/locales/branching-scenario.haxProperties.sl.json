@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Ime scenarija, prikazano v glavi."
       },
       {
+        "property": "start",
         "title": "Začetni prizor",
         "description": "ID prizora, na katerem učenci začnejo. Pustite prazno, da začnete s prvim prizorom."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Poudarjalna barva",
         "description": "Izbirna barva za značko v glavi, gumbe in rob izbire."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Müqayisə məlumatları (JSON)"
       },
       {
+        "property": "a",
         "title": "Sol platformanın id-si"
       },
       {
+        "property": "b",
         "title": "Sağ platformanın id-si"
       }
     ]

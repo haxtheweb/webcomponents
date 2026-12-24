@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Číslo obrázku",
         "description": "Číslo nebo krátké označení obrázku, např. 1.3"
       },
       {
+        "property": "description",
         "title": "Popis",
         "description": "Krátký popis obrázku"
       }

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Heiti",
         "description": "Yvirskrift á ritinum; eisini brúkt sum atkomuligt navn tess."
       },
       {
+        "property": "maxScore",
         "title": "Hægstu stig",
         "description": "Hægsta virðið á skalanum."
       },
       {
+        "property": "categories",
         "title": "Bólkar",
         "description": "Ein bólkur fyri hvørja linju. Krevur í minsta lagi 3."
       },
       {
+        "property": "scores",
         "title": "Stig",
         "description": "Tøl skild við komma, eitt fyri hvønn bólk í somu røð."
       },
       {
+        "property": "targetScores",
         "title": "Málstig",
         "description": "Tøl skild við komma, eitt fyri hvønn bólk í somu røð."
       },
       {
+        "property": "showLegend",
         "title": "Vís tekningaforkláring",
         "description": "Vís eina tekningaforkláring, ið nevnir stigini og málini."
       },
       {
+        "property": "compact",
         "title": "Tætt",
         "description": "Minni rit uttan heiti, tekningaforkláring ella dátutalvu. Hald músina yvir einum punkti fyri at síggja virðini."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Heiti á stigum",
         "description": "Heiti í tekningaforkláring og talvu fyri stigini."
       },
       {
+        "property": "targetLabel",
         "title": "Heiti á málum",
         "description": "Heiti í tekningaforkláring og talvu fyri málini."
       }

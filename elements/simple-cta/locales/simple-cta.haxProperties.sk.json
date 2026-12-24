@@ -21,6 +21,7 @@
         "description": "Skryť ikonu použitú na zvýraznenie textu"
       },
       {
+        "property": "appearance",
         "title": "Vzhľad",
         "description": "Ako veľmi je tlačidlo zdôraznené.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Veľkosť",
         "description": "Veľkosť tlačidla.",
         "options": {

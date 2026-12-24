@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Il-prompt muri fl-intestatura, pereżempju: Qabbel it-terminu mal-funzjoni tiegħu."
       },
       {
+        "property": "pairs",
         "title": "Pari",
         "description": "Kull par huwa żewġ karti li jmorru flimkien, normalment terminu u t-tifsira tiegħu. Naħa teħtieġ test, immaġni, jew it-tnejn."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kulur tal-aċċent",
         "description": "Kulur fakultattiv għaċ-ċippa tal-intestatura, wara l-karti u l-buttuna."
       }

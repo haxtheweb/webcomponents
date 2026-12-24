@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "כותרת",
         "description": "מוצג מעל התרשים ומשמש כשמו."
       },
       {
+        "property": "code",
         "title": "מקור התרשים",
         "description": "טקסט Mermaid, למשל: flowchart TD, ואז שורה אחת לכל קישור כמו A[Draft] --> B{Ready?}. הוסיפו |label| אחרי חץ כדי לתת לו תווית. הציור מתעדכן תוך כדי הקלדה."
       },
       {
+        "property": "description",
         "title": "חלופה טקסטואלית",
         "description": "תארו מה התרשים מראה עבור אנשים שלא יכולים לראות אותו. בתרשים זרימה, השאירו ריק כדי שהשלבים יפורטו עבורכם."
       },
       {
+        "slot": "caption",
         "title": "כיתוב",
         "description": "כיתוב אופציונלי שמוצג מתחת לתרשים."
       },
       {
+        "property": "showSource",
         "title": "הצגת המקור",
         "description": "הצגת טקסט התרשים ליד הציור."
       },
       {
+        "property": "showDescription",
         "title": "הצגת החלופה הטקסטואלית",
         "description": "הצגת החלופה הטקסטואלית מתחת לציור. היא תמיד זמינה לקוראי מסך."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "קובץ מקור",
         "description": "כתובת של קובץ ‎.mmd לציור במקום הטקסט שלמעלה (https או נתיב באתר הזה)."
       },
       {
+        "property": "accentColor",
         "title": "צבע הדגשה",
         "description": "צבע תג הסמל בכותרת."
       }

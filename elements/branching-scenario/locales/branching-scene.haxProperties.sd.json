@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "منظر id",
         "description": "چونڊون ڪنهن سان ڳنڍجن ٿيون: # ڏانهن لنڪ جنهن کان پوءِ هي id هجي هن منظر ڏانهن وٺي ٿي. اکر، انگ ۽ ڊيش."
       },
       {
+        "property": "heading",
         "title": "سرخي",
         "description": "منظر جي سرخي."
       },
       {
+        "property": "ending",
         "title": "انجام",
         "description": "ڇا هي منظر رستو ختم ڪري ٿو، ۽ نتيجو ڇا نڪتو.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "اسڪور",
         "description": "هن انجام تي پهچڻ جو اسڪور. منظرنامي ۾ سڀ کان وڏو انجام اسڪور وڌ ۾ وڌ آهي."
       }

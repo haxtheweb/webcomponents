@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Artikuluaren izena",
         "description": "Wikipedian bilatzeko hitza."
       },
       {
+        "property": "hideTitle",
         "title": "Ezkutatu izenburua",
         "description": "Artikuluaren izenburua erakutsi ala ez."
       },
       {
+        "property": "language",
         "title": "Hizkuntza",
         "description": "Artikuluaren hizkuntza.",
         "options": {

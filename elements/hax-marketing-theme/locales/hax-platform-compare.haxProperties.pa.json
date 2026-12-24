@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ਤੁਲਨਾ ਡਾਟਾ (JSON)"
       },
       {
+        "property": "a",
         "title": "ਖੱਬੇ ਪਲੇਟਫਾਰਮ ਦਾ ID"
       },
       {
+        "property": "b",
         "title": "ਸੱਜੇ ਪਲੇਟਫਾਰਮ ਦਾ ID"
       }
     ]

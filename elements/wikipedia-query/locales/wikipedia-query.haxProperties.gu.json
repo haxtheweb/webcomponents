@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "લેખનું નામ",
         "description": "વિકિપીડિયા પર શોધવા માટેનો શબ્દ."
       },
       {
+        "property": "hideTitle",
         "title": "શીર્ષક છુપાવો",
         "description": "લેખનું શીર્ષક દર્શાવવું કે નહીં."
       },
       {
+        "property": "language",
         "title": "ભાષા",
         "description": "લેખની ભાષા.",
         "options": {

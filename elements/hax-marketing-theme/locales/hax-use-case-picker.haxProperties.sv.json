@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adress till HAX i webbläsaren",
         "description": "Var länken öppnas; ?skeleton= och &name= läggs till"
       },
       {
+        "property": "exclude",
         "title": "Startwebbplatser att utelämna",
         "description": "Maskinnamn, kommaseparerade"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista över startwebbplatser",
         "description": "Adress till skelettlistan (formatet som app-hax läser)"
       }

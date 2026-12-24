@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Maža etiketė"
       },
       {
+        "property": "heading",
         "title": "Antraštė"
       },
       {
+        "property": "image",
         "title": "Paveikslėlis"
       },
       {
+        "property": "alt",
         "title": "Kas rodoma paveikslėlyje"
       },
       {
+        "property": "flip",
         "title": "Paveikslėlis dešinėje"
       },
       {
+        "property": "color",
         "title": "Šešėlio spalva (DDD pavadinimas, tuščia – pagal paletę)"
       }
     ]

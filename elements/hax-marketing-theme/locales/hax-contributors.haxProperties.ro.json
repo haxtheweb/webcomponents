@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fișier de listă (JSON)"
       },
       {
+        "property": "show",
         "title": "Vizualizare: landed, lab sau code"
       },
       {
+        "property": "limit",
         "title": "Numărul maxim de persoane afișate (0 înseamnă toate)"
       }
     ]

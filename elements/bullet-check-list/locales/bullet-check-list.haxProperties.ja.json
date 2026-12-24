@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "タイトル",
         "description": "リストの名前。チェックボックスのグループのラベルとして読み上げられます。"
       },
       {
+        "property": "items",
         "title": "項目",
         "description": "各項目はチェックボックスです。チェック済みまたは無効の項目は読者が変更できません。"
       },
       {
+        "property": "ordered",
         "title": "番号付き",
         "description": "箇条書きの代わりに番号付きリストを表示します。"
       },
       {
+        "property": "status",
         "title": "ステータス",
         "description": "色を stop-note に合わせて変更します。",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "保存用 ID",
         "description": "読者の進捗をデバイスに記憶するための一意の ID。自動生成されます。リスト間で進捗を共有する場合や、最初からやり直す場合にのみ変更してください。"
       }

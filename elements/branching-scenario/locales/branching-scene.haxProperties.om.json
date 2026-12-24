@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID taatee",
         "description": "Waan filannoowwan itti hidhaman: liinkiin gara # kan ID kana hordofu gara taatee kanaatti geessa. Qubeewwan, lakkoofsota fi sarara xiqqaa."
       },
       {
+        "property": "heading",
         "title": "Mata-duree",
         "description": "Mata-duree taatee."
       },
       {
+        "property": "ending",
         "title": "Xumura",
         "description": "Taateen kun karaa xumuruu fi akkamitti akka xumurame.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Qabxii",
         "description": "Qabxii xumura kana irra gahuuf. Qabxiin xumuraa olaanaan haala fakkeessaa keessaa isa guddaa dha."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Chinyorwa",
         "description": "Mavara etsanangudzo yepazasi."
       },
       {
+        "property": "noPreview",
         "title": "Hapana ongororo",
         "description": "Usaratidze chinyorwa kana muverengi akaisa mbeva kana pfungwa panhamba."
       }

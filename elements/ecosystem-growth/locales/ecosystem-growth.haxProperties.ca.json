@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dades de creixement",
         "description": "URL de la carpeta que conté els fitxers JSON de creixement (PRAW els publica a hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Primera vista",
         "description": "Quina vista s’obre primer.",
         "options": {

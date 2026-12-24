@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Ekran oxuyucularının elan etdiyi qrup adı, məsələn Məsləhətlər və ya Yeniliklər."
       },
       {
+        "slot": "",
         "title": "Qeydlər",
         "description": "Qrupdakı stop note-lar. Təlimat kartları, yan qeydlər və çərçivəli sitatlar da əlavə edilə bilər."
       }

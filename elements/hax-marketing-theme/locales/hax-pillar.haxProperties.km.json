@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ឈ្មោះ"
       },
       {
+        "property": "phrase",
         "title": "ឃ្លា"
       },
       {
+        "property": "icon",
         "title": "រូបតំណាង"
       },
       {
+        "property": "color",
         "title": "ពណ៌ (ឈ្មោះ DDD)"
       },
       {
+        "property": "order",
         "title": "សសរស្តម្ភមួយណា 1 ដល់ 7"
       },
       {
+        "property": "compact",
         "title": "កាតតូច"
       },
       {
+        "property": "link",
         "title": "កន្លែងដែលឈ្មោះស្ថិតនៅ"
       }
     ]

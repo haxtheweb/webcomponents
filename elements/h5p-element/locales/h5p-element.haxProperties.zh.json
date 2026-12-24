@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P 文件",
         "description": "上传或链接一个 .h5p 文件。它会在浏览器中解包；无需 H5P 服务器。"
       }

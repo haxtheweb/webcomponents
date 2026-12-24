@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Huyu ni nani"
       },
       {
+        "property": "preset",
         "title": "Aina ya mhusika"
       },
       {
+        "property": "seed",
         "title": "Mbegu ya mhusika"
       },
       {
+        "property": "color",
         "title": "Rangi ya jukwaa (jina la DDD)"
       },
       {
+        "property": "link",
         "title": "Mahali kitufe kinapoelekea"
       },
       {
+        "property": "label",
         "title": "Maandishi ya kitufe"
       }
     ]

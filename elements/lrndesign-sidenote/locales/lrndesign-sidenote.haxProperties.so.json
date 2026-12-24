@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Calaamad",
         "description": "Calaamadda qoraalka dhinaca."
       },
       {
+        "property": "icon",
         "title": "Astaan",
         "description": "Astaanta qoraalka dhinaca."
       },
       {
+        "slot": "",
         "title": "Nuxur",
         "description": "Nuxurka qoraalka dhinaca."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Midab",
         "description": "Midabka qoraalka dhinaca lagu tilmaamo."
       }

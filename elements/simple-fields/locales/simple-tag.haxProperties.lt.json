@@ -16,6 +16,7 @@
         "description": "Automatiškai nustatyti akcento spalvą pagal etiketės tekstą."
       },
       {
+        "property": "variant",
         "title": "Reikšmė",
         "description": "Suteikite žymai reikšmės spalvą. Palikite tuščią neutraliai žymai.",
         "options": {

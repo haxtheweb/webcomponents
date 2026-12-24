@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Suti",
         "description": "Gráficop uma siq'in; aypanalla sutin hinapas llamk'achisqa."
       },
       {
+        "property": "maxScore",
         "title": "Aswan hatun puntaje",
         "description": "Tupuypi aswan hatun chanin."
       },
       {
+        "property": "categories",
         "title": "Layakuna",
         "description": "Sapa siq'ipi huk laya. Aswan pisillaqa 3-ta munan."
       },
       {
+        "property": "scores",
         "title": "Puntajekuna",
         "description": "Comawan t'aqasqa yupaykuna, sapa layapaq huk kikin siq'ipi."
       },
       {
+        "property": "targetScores",
         "title": "Munasqa puntajekuna",
         "description": "Comawan t'aqasqa yupaykuna, sapa layapaq huk kikin siq'ipi."
       },
       {
+        "property": "showLegend",
         "title": "Leyendata rikuchiy",
         "description": "Puntajekunata munasqakunata sutichaq leyendata rikuchiy."
       },
       {
+        "property": "compact",
         "title": "Huch'uy",
         "description": "Mana etiquetayuq, leyendayuq, willay tablayuq huch'uy gráfico. Huk punto patapi ratonta purichiy chaninninkunata rikunaykipaq."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Puntaje etiqueta",
         "description": "Puntajekunapaq leyenda tabla etiqueta."
       },
       {
+        "property": "targetLabel",
         "title": "Munasqa etiqueta",
         "description": "Munasqakunapaq leyenda tabla etiqueta."
       }

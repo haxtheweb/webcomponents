@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "タイトル",
         "description": "ヘッダーに表示する指示（例: 用語とその役割を合わせよう）。"
       },
       {
+        "property": "pairs",
         "title": "ペア",
         "description": "各ペアは対になる 2 枚のカードで、通常は用語とその意味です。各面にはテキスト、画像、またはその両方が必要です。"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "アクセントカラー",
         "description": "ヘッダーのチップ、カードの裏面、ボタンの色（任意）。"
       }

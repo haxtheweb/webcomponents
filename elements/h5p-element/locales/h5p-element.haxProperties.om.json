@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faayilii H5P",
         "description": "Faayilii .h5p ol kaasi ykn liinkii godhi. Barbaadduu keessatti banama; sarvariin H5P hin barbaachisu."
       }

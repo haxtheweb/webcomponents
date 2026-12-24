@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Dokumentatsiooni andmefail",
         "description": "Elemendiga kaasas olevad dokumentatsiooniandmed (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Juhendi süžeeskeem",
         "description": "Elemendiga kaasas olev liikumise süžeeskeem (tag.motion.json). Valikuline."
       },
       {
+        "property": "videoSrc",
         "title": "Videoõpetus",
         "description": "Lühike video elemendi kohta (YouTube, Vimeo või videofail). Asendab dokumentatsiooniandmetes oleva video."
       },
       {
+        "property": "tab",
         "title": "Ava vahekaardil",
         "description": "Milline vahekaart kuvatakse esimesena.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Esita juhend automaatselt",
         "description": "Alusta juhendit kohe, kui pleier kuvatakse. Eiratakse, kui lugeja eelistab vähendatud liikumist."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Juhendi teema",
         "description": "Mitme juhendiga elementide puhul, milline teema esimesena avada (näiteks add-blocks). Põhijuhendi jaoks jäta tühjaks."
       },
       {
+        "property": "demoHref",
         "title": "Reaalajas demo link",
         "description": "Kuhu viib nupp Ava demo lähtekood. Vaikimisi hoidla demo kausta."
       },
       {
+        "property": "docsHref",
         "title": "Dokumentatsiooni link",
         "description": "Kuhu viib täieliku dokumentatsiooni nupp, näiteks vastavale Learn HAX-i lehele."
       }

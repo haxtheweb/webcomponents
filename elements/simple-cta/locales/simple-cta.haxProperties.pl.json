@@ -21,6 +21,7 @@
         "description": "Ukryj ikonę akcentującą tekst"
       },
       {
+        "property": "appearance",
         "title": "Wygląd",
         "description": "Jak mocno przycisk jest wyróżniony.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Rozmiar",
         "description": "Rozmiar przycisku.",
         "options": {

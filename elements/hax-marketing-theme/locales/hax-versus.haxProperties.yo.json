@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Àkọlé"
       },
       {
+        "property": "link",
         "title": "Ibi tí bọ́tìnnì ń lọ"
       },
       {
+        "property": "label",
         "title": "Ọ̀rọ̀ bọ́tìnnì"
       },
       {
+        "property": "left",
         "title": "Irúgbìn ẹ̀dá-ìtàn òsì"
       },
       {
+        "property": "right",
         "title": "Irúgbìn ẹ̀dá-ìtàn ọ̀tún"
       }
     ]

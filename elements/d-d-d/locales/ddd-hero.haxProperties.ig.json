@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Onyonyo ma ọ bụ vidiyo",
         "description": "Faịlụ JPG, PNG, WebP, GIF, MP4 ma ọ bụ WebM."
       },
       {
+        "property": "alt",
         "title": "Ederede nnọchi",
         "description": "Kọwaa onyonyo ahụ. Hapụ ya efu ma ọ bụrụ naanị ihe ịchọ mma."
       },
       {
+        "property": "heading",
         "title": "Isiokwu",
         "description": "Isiokwu e gosiri n'elu mgbasa ozi ahụ. Hapụ ya efu maka ọ dịghị."
       },
       {
+        "slot": "",
         "title": "Ederede",
         "description": "Ederede e gosiri n'okpuru isiokwu, n'elu mgbasa ozi ahụ."
       },
       {
+        "property": "fullWidth",
         "title": "Obosara zuru ezu",
         "description": "Gbatịa site n'otu nsọtụ ruo na nke ọzọ kama ịnọ n'ime kọlụm ọdịnaya."
       },
       {
+        "property": "height",
         "title": "Ogo",
         "options": {
           "tall": "Ogologo",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Nhazi okpokolo",
         "description": "Otu foto ahụ si anọ na nha ihuenyo ọ bụla"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Ịchapụ",
         "description": "Agba etinyere n'elu mgbasa ozi ahụ. Mgbe e nwere isiokwu ma ọ bụ ederede, a na-enwe otu mgbe niile, ka ederede ahụ nwee ike ịgụ.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Ọnọdụ ederede",
         "options": {
           "bottom": "Ala",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Ebe nlebara anya n'obosara",
         "description": "Akụkụ onyonyo na-anọgide na-ahụ anya mgbe a bechapụrụ ya, site na 0 (aka ekpe) ruo 100 (aka nri)."
       },
       {
+        "property": "focalY",
         "title": "Ebe nlebara anya n'ogologo",
         "description": "Akụkụ onyonyo na-anọgide na-ahụ anya mgbe a bechapụrụ ya, site na 0 (elu) ruo 100 (ala)."
       }

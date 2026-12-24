@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Liste dosyası (JSON)"
       },
       {
+        "property": "show",
         "title": "Görünüm: landed, lab veya code"
       },
       {
+        "property": "limit",
         "title": "Gösterilecek en fazla kişi (0 tümü)"
       }
     ]

@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Pavadinimas",
         "description": "Rodoma virš diagramos ir naudojama kaip jos pavadinimas."
       },
       {
+        "property": "code",
         "title": "Diagramos šaltinis",
         "description": "Mermaid tekstas, pavyzdžiui: flowchart TD, tada po vieną eilutę kiekvienai jungčiai, pvz., A[Draft] --> B{Ready?}. Po rodykle pridėkite |label|, kad ją pažymėtumėte. Piešinys atsinaujina jums rašant."
       },
       {
+        "property": "description",
         "title": "Tekstinė alternatyva",
         "description": "Aprašykite, ką rodo diagrama, tiems, kurie jos nemato. Struktūrinėje schemoje palikite tuščią, kad jos žingsniai būtų išvardyti už jus."
       },
       {
+        "slot": "caption",
         "title": "Paaiškinimas",
         "description": "Pasirinktinis paaiškinimas, rodomas po diagrama."
       },
       {
+        "property": "showSource",
         "title": "Rodyti šaltinį",
         "description": "Rodyti diagramos tekstą šalia piešinio."
       },
       {
+        "property": "showDescription",
         "title": "Rodyti tekstinę alternatyvą",
         "description": "Rodyti tekstinę alternatyvą po piešiniu. Ekrano skaitytuvams ji prieinama visada."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Šaltinio failas",
         "description": "Piešiamo .mmd failo adresas vietoj aukščiau esančio teksto (https arba kelias šioje svetainėje)."
       },
       {
+        "property": "accentColor",
         "title": "Akcento spalva",
         "description": "Piktogramos žymės antraštėje spalva."
       }

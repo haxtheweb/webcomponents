@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "സവിശേഷത ID",
         "description": "വെബ് സവിശേഷതയുടെ ID, ഉദാഹരണത്തിന് anchor-positioning. webstatus.dev-ൽ ID-കൾ കണ്ടെത്തുക; സവിശേഷത പേജ് URL-ന്റെ അവസാന ഭാഗമാണ് ID."
       }

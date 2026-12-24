@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID āhuatanga",
         "description": "Te ID o te āhuatanga tukutuku, hei tauira anchor-positioning. Kimihia ngā ID i webstatus.dev; ko te ID te wāhanga whakamutunga o te URL o tētahi whārangi āhuatanga."
       }

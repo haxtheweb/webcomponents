@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kiʻi",
         "description": "Ke kiʻi a nā haumāna e huli ai."
       },
       {
+        "property": "alt",
         "title": "Kikokikona pani",
         "description": "Wehewehe i ke kiʻi no ka poʻe hiki ʻole ke ʻike iā ia. ʻAʻole loa e hōʻike ʻia ma ke ʻano he poʻo inoa."
       },
       {
+        "property": "mediaTitle",
         "title": "Poʻo inoa",
         "description": "He poʻo inoa pōkole ʻike ʻia ma luna o ke kiʻi."
       },
       {
+        "property": "question",
         "title": "Nīnau",
         "description": "Ka mea i noi ʻia i nā haumāna e loaʻa ma ke kiʻi."
       },
       {
+        "property": "answers",
         "title": "Nā pane",
         "description": "He pōʻai lōʻihi inoa ʻia kēlā me kēia pane ma ke kiʻi. He pakeneka o ke kiʻi ke kūlana a me ka nui, ana ʻia mai kona kihi hema luna. ʻOiai e hoʻoponopono ana, kahakaha ʻia kēlā me kēia pane ma ke kiʻi."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Nā hoʻāʻo",
         "description": "ʻEhia manawa e hiki ai i kekahi haumāna ke hoʻāʻo. ʻO ka 0, palena ʻole."
       },
       {
+        "property": "maxMisses",
         "title": "Nā hala i ʻae ʻia",
         "description": "ʻEhia hala e hoʻopau ai i kekahi hoʻāʻo. ʻO ka 0, palena ʻole, a loaʻa i nā haumāna kahi pihi Hoʻopau."
       },
       {
+        "property": "collapsible",
         "title": "Hiki ke ʻōpiʻi",
         "description": "Hōʻike i kēia nīnau ma ke ʻano he lālani e wehe a pani ai. Ke wehe ʻia kekahi, pani ʻia nā nīnau ʻōpiʻi ʻē aʻe ma kona ʻaoʻao."
       },
       {
+        "property": "collapsed",
         "title": "Hoʻomaka me ka ʻōpiʻi",
         "description": "Ke hiki ke ʻōpiʻi, e hoʻomaka ma ke ʻano he lālani pani e hōʻike ana i ka nīnau a me kona kūlana wale nō."
       },
       {
+        "property": "gradingFormat",
         "title": "ʻAno kaha helu",
         "description": "OER Schema: ke ʻano kaha helu no kēia loiloi (e laʻa nā ʻai, hua palapala, pakeneka, pau ʻana)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Pahuhopu aʻo",
         "description": "OER Schema: ka pahuhopu aʻo e pili ana i kēia loiloi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Inoa o ka hoʻokolohua",
         "description": "Inoa hoʻokolohua i hāʻawi ʻia no ka hoʻohana ʻana ma nā kaiapuni xAPI no ka hōʻike ʻana i kēia mea"
       },
       {
+        "property": "forCourse",
         "title": "Papa",
         "description": "OER Schema: ka papa i manaʻo ʻia ai kēia loiloi."
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ad"
       },
       {
+        "property": "phrase",
         "title": "İfade"
       },
       {
+        "property": "icon",
         "title": "Simge"
       },
       {
+        "property": "color",
         "title": "Renk (DDD adı)"
       },
       {
+        "property": "order",
         "title": "Hangi sütun, 1 ile 7 arası"
       },
       {
+        "property": "compact",
         "title": "Küçük kart"
       },
       {
+        "property": "link",
         "title": "Adın gittiği yer"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P ファイル",
         "description": ".h5p ファイルをアップロードまたはリンクします。ブラウザー内で展開され、H5P サーバーは不要です。"
       }

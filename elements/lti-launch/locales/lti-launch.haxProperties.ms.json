@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tajuk",
         "description": "Nama alat. Ia dipaparkan dalam pengepala dan pada butang."
       },
       {
+        "property": "description",
         "title": "Keterangan",
         "description": "Apa yang dilakukan oleh pelajar dalam alat, dipaparkan di atas butang."
       },
       {
+        "property": "launchUrl",
         "title": "URL pelancaran",
         "description": "Alamat alat. Ia mesti alamat penuh yang bermula dengan https:// atau http://."
       },
       {
+        "property": "display",
         "title": "Buka dalam",
         "description": "Tetingkap baharu berfungsi dengan setiap alat. Pada halaman ini hanya berfungsi dengan alat yang membenarkan dirinya dipaparkan di dalam laman lain.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "URL log masuk LTI",
         "description": "LTI 1.3 sahaja: alamat permulaan log masuk alat. Dengan ini, ID klien dan ID pengerahan, butang menghantar permintaan log masuk LTI dan bukannya membuka pautan biasa. Menyelesaikan pelancaran memerlukan perkhidmatan LTI laman ini."
       },
       {
+        "property": "clientId",
         "title": "ID klien LTI",
         "description": "ID klien yang diberikan oleh alat kepada laman ini. Pengecam awam, bukan rahsia: jangan sekali-kali letakkan kunci atau rahsia di sini."
       },
       {
+        "property": "deploymentId",
         "title": "ID pengerahan LTI",
         "description": "ID pengerahan yang diberikan oleh alat kepada laman ini. Pengecam awam, bukan rahsia."
       },
       {
+        "property": "issuer",
         "title": "Pengeluar LTI",
         "description": "Alamat yang mengenal pasti laman ini kepada alat. Biarkan kosong untuk menggunakan alamat laman tempat halaman ini berada."
       },
       {
+        "property": "embedHeight",
         "title": "Ketinggian pada halaman",
         "description": "Ketinggian alat apabila ia dibuka pada halaman ini, dalam piksel (200 hingga 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna cip pengepala dan butang. Biarkan kosong untuk mengikut tema."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "Petunjuk log masuk LTI",
         "description": "Nilai legap yang digunakan oleh perkhidmatan LTI laman ini untuk mengenali pelajar. Biasanya dibekalkan oleh laman melalui peristiwa lti-launch-request dan bukannya disimpan di sini. Jangan sekali-kali kata laluan atau kunci."
       },
       {
+        "property": "ltiMessageHint",
         "title": "Petunjuk mesej LTI",
         "description": "Nilai legap yang digunakan oleh perkhidmatan LTI laman ini untuk mengenali pelancaran ini. Biasanya dibekalkan oleh laman dan bukannya disimpan di sini."
       }

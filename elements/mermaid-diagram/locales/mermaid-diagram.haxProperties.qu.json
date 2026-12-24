@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Suti",
         "description": "Diagramap hanaqninpi rikuchisqa, sutin hinataq llamk'achisqa."
       },
       {
+        "property": "code",
         "title": "Diagramap pukyun",
         "description": "Mermaid qillqa, kayhina: flowchart TD, chaymanta sapa t'inkipaq huk siq'i A[Draft] --> B{Ready?} hina. Huk wach'i qhipanpi |etiqueta| yapay etiquetanapaq. Siq'iyqa qillqachkaptiyki musuqchakun."
       },
       {
+        "property": "description",
         "title": "Qillqa rantin",
         "description": "Mana rikuyta atiqkunapaq diagrama imatachus rikuchisqanta willay. Ruray siq'ipi ch'usaqta saqiy thatkinkuna qampaq listasqa kananpaq."
       },
       {
+        "slot": "caption",
         "title": "Rikch'a willay",
         "description": "Diagramap uranpi munaspa rikuchina willay."
       },
       {
+        "property": "showSource",
         "title": "Pukyuta rikuchiy",
         "description": "Diagramap qillqanta siq'iypa waqtanpi rikuchiy."
       },
       {
+        "property": "showDescription",
         "title": "Qillqa rantinta rikuchiy",
         "description": "Qillqa rantinta siq'iyp uranpi rikuchiy. Pantalla ñawinchaqkunapaqqa sapa kutim kan."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Pukyu willañiqi",
         "description": "Hanaq qillqap rantinpi siq'inapaq .mmd willañiqip tiyanan (https utaq kay kitipi huk ñan)."
       },
       {
+        "property": "accentColor",
         "title": "Sapaqchay llimp'i",
         "description": "Uma siq'ipi icono chippa llimp'in."
       }

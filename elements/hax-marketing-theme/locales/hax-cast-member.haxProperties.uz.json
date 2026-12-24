@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Bu kim"
       },
       {
+        "property": "preset",
         "title": "Personaj turi"
       },
       {
+        "property": "seed",
         "title": "Personaj urug‘i"
       },
       {
+        "property": "color",
         "title": "Sahna rangi (DDD nomi)"
       },
       {
+        "property": "link",
         "title": "Tugma qayerga olib boradi"
       },
       {
+        "property": "label",
         "title": "Tugma matni"
       }
     ]

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Հոդվածի անվանում",
         "description": "Վիքիպեդիայում որոնելու բառ։"
       },
       {
+        "property": "hideTitle",
         "title": "Թաքցնել վերնագիրը",
         "description": "Արդյոք ցույց տալ հոդվածի վերնագիրը կամ ոչ։"
       },
       {
+        "property": "language",
         "title": "Լեզու",
         "description": "Հոդվածի լեզուն։",
         "options": {

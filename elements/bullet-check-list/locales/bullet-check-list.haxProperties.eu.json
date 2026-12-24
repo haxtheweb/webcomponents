@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Izenburua",
         "description": "Zerrendaren izena. Kontrol-laukien taldearen etiketa gisa ozen irakurtzen da."
       },
       {
+        "property": "items",
         "title": "Elementuak",
         "description": "Elementu bakoitza kontrol-lauki bat da. Irakurleek ezin dituzte markatutako edo desgaitutako elementuak aldatu."
       },
       {
+        "property": "ordered",
         "title": "Zenbakiduna",
         "description": "Erakutsi zerrenda zenbakidun bat buletdun baten ordez."
       },
       {
+        "property": "status",
         "title": "Egoera",
         "description": "Koloreak stop-note-ekin bat etortzeko aldatzen ditu.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Biltegiratze-IDa",
         "description": "Irakurlearen aurrerapena haren gailuan gogoratzeko erabiltzen den ID bakarra. Automatikoki sortua; aldatu soilik zerrenden artean aurrerapena partekatzeko edo hutsetik hasteko."
       }

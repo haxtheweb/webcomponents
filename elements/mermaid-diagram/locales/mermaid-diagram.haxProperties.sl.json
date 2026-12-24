@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Naslov",
         "description": "Prikazano nad diagramom in uporabljeno kot njegovo ime."
       },
       {
+        "property": "code",
         "title": "Vir diagrama",
         "description": "Besedilo Mermaid, na primer: flowchart TD, nato ena vrstica na povezavo, kot je A[Draft] --> B{Ready?}. Za puščico dodajte |label|, da jo označite. Risba se posodablja med tipkanjem."
       },
       {
+        "property": "description",
         "title": "Besedilna alternativa",
         "description": "Opišite, kaj diagram prikazuje, za ljudi, ki ga ne vidijo. Pri diagramu poteka pustite prazno, da se njegovi koraki navedejo samodejno."
       },
       {
+        "slot": "caption",
         "title": "Napis",
         "description": "Izbirni napis, prikazan pod diagramom."
       },
       {
+        "property": "showSource",
         "title": "Prikaži vir",
         "description": "Prikaži besedilo diagrama ob risbi."
       },
       {
+        "property": "showDescription",
         "title": "Prikaži besedilno alternativo",
         "description": "Prikaži besedilno alternativo pod risbo. Bralnikom zaslona je vedno na voljo."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Izvorna datoteka",
         "description": "Naslov datoteke .mmd, ki se nariše namesto zgornjega besedila (https ali pot na tem spletišču)."
       },
       {
+        "property": "accentColor",
         "title": "Poudarjalna barva",
         "description": "Barva značke ikone v glavi."
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Tệp dữ liệu tài liệu",
         "description": "Dữ liệu tài liệu đi kèm phần tử (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Kịch bản hướng dẫn",
         "description": "Kịch bản chuyển động đi kèm phần tử (tag.motion.json). Không bắt buộc."
       },
       {
+        "property": "videoSrc",
         "title": "Video hướng dẫn",
         "description": "Một video ngắn về phần tử (YouTube, Vimeo hoặc tệp video). Ghi đè video trong dữ liệu tài liệu."
       },
       {
+        "property": "tab",
         "title": "Mở ở tab",
         "description": "Tab nào hiển thị đầu tiên.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Tự động phát hướng dẫn",
         "description": "Bắt đầu hướng dẫn ngay khi trình phát hiển thị. Bỏ qua khi người đọc muốn giảm chuyển động."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Chủ đề hướng dẫn",
         "description": "Với các phần tử có nhiều hướng dẫn, chủ đề nào mở trước (ví dụ add-blocks). Để trống cho hướng dẫn chính."
       },
       {
+        "property": "demoHref",
         "title": "Liên kết demo trực tiếp",
         "description": "Nơi nút Mở mã nguồn demo dẫn tới. Mặc định là thư mục demo trong kho mã."
       },
       {
+        "property": "docsHref",
         "title": "Liên kết tài liệu",
         "description": "Nơi nút tài liệu đầy đủ dẫn tới, ví dụ trang Learn HAX tương ứng."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ñembojoja marandu (JSON)"
       },
       {
+        "property": "a",
         "title": "Plataforma asu gotyo id"
       },
       {
+        "property": "b",
         "title": "Plataforma akatúa gotyo id"
       }
     ]

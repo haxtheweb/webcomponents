@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Yan qeydin etiketi."
       },
       {
+        "property": "icon",
         "title": "İkon",
         "description": "Yan qeydin ikonu."
       },
       {
+        "slot": "",
         "title": "Məzmun",
         "description": "Yan qeydin məzmunu."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rəng",
         "description": "Yan qeydin çalarlandığı rəng."
       }

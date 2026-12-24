@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Pwy yw hwn"
       },
       {
+        "property": "preset",
         "title": "Math o gymeriad"
       },
       {
+        "property": "seed",
         "title": "Hedyn y cymeriad"
       },
       {
+        "property": "color",
         "title": "Lliw'r llwyfan (enw DDD)"
       },
       {
+        "property": "link",
         "title": "Ble mae'r botwm yn mynd"
       },
       {
+        "property": "label",
         "title": "Testun y botwm"
       }
     ]

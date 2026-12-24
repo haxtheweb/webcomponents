@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nom"
       },
       {
+        "property": "phrase",
         "title": "Frase"
       },
       {
+        "property": "icon",
         "title": "Icona"
       },
       {
+        "property": "color",
         "title": "Color (nom DDD)"
       },
       {
+        "property": "order",
         "title": "Quin pilar, de l'1 al 7"
       },
       {
+        "property": "compact",
         "title": "Targeta petita"
       },
       {
+        "property": "link",
         "title": "On va el nom"
       }
     ]

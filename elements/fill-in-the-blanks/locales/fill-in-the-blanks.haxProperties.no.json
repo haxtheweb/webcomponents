@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Sammenleggbar",
         "description": "Vis dette spørsmålet som en rad som kan åpnes og lukkes. Når du åpner ett, lukkes de andre sammenleggbare spørsmålene ved siden av."
       },
       {
+        "property": "collapsed",
         "title": "Start sammenlagt",
         "description": "Når sammenleggbar, start som en lukket rad som bare viser spørsmålet og statusen."
       },

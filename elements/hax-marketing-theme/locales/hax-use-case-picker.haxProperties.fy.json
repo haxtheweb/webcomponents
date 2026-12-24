@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adres fan HAX yn de browser",
         "description": "Wêr't de keppeling iepenet; der wurde ?skeleton= en &name= oan tafoege"
       },
       {
+        "property": "exclude",
         "title": "Startsiden om wei te litten",
         "description": "Masinenammen, skieden troch komma's"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "List mei startsiden",
         "description": "Adres fan de skeletlist (it formaat dat app-hax lêst)"
       }

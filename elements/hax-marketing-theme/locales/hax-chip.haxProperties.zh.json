@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "图标"
       },
       {
+        "property": "label",
         "title": "标签"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Inmatningstyp",
         "description": "Hur studenten rapporterar hur det går. Båda använder en skala från 0 till 4 (betyg: F=0, D=1, C=2, B=3, A=4; humör: mycket lågt=0 till utmärkt=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Fråga",
         "description": "Fråga till studenten. Lämna tomt för att använda standardvärdet för inmatningstypen."
       },
       {
+        "property": "nudges",
         "title": "Knuffar",
         "description": "Återkoppling som visas för ett intervall av svar. Det första matchande intervallet används."
       }

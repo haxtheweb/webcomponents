@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Görseller",
         "description": "Galerideki görseller. Burada düzenlenmez: sayfa ana hattı, içine hangi blokların bırakılabileceğini bilmek için bunu kullanır."
       }

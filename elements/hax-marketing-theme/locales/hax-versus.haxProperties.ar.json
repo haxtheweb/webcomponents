@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "العنوان"
       },
       {
+        "property": "link",
         "title": "وجهة الزر"
       },
       {
+        "property": "label",
         "title": "نص الزر"
       },
       {
+        "property": "left",
         "title": "بذرة الشخصية اليسرى"
       },
       {
+        "property": "right",
         "title": "بذرة الشخصية اليمنى"
       }
     ]

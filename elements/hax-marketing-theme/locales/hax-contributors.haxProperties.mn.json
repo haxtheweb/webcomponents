@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Жагсаалтын файл (JSON)"
       },
       {
+        "property": "show",
         "title": "Харагдац: landed, lab эсвэл code"
       },
       {
+        "property": "limit",
         "title": "Харуулах хамгийн олон хүн (0 бол бүгд)"
       }
     ]

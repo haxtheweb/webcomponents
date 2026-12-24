@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kas tai"
       },
       {
+        "property": "preset",
         "title": "Personažo tipas"
       },
       {
+        "property": "seed",
         "title": "Personažo sėkla"
       },
       {
+        "property": "color",
         "title": "Scenos spalva (DDD pavadinimas)"
       },
       {
+        "property": "link",
         "title": "Kur veda mygtukas"
       },
       {
+        "property": "label",
         "title": "Mygtuko tekstas"
       }
     ]

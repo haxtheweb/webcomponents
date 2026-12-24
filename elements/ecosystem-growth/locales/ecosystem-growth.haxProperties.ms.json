@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data pertumbuhan",
         "description": "URL folder yang menyimpan fail JSON pertumbuhan (PRAW menerbitkannya di hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Paparan pertama",
         "description": "Paparan yang dibuka dahulu.",
         "options": {

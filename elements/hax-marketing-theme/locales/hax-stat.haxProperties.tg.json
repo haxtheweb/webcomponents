@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Адад барои ҳисоб то он"
       },
       {
+        "property": "prefix",
         "title": "Пеш аз адад"
       },
       {
+        "property": "suffix",
         "title": "Пас аз адад"
       },
       {
+        "property": "value",
         "title": "Калимаҳо ба ҷои адад"
       },
       {
+        "property": "label",
         "title": "Чиро ҳисоб мекунад"
-      },
-      {
-        "title": "Суроғаи ҳикоя дар hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

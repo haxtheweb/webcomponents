@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Paveikslėlis arba vaizdo įrašas",
         "description": "JPG, PNG, WebP, GIF, MP4 arba WebM failas."
       },
       {
+        "property": "alt",
         "title": "Alternatyvusis tekstas",
         "description": "Aprašykite paveikslėlį. Palikite tuščią, jei jis tik dekoratyvinis."
       },
       {
+        "property": "heading",
         "title": "Antraštė",
         "description": "Antraštė, rodoma virš medijos. Palikite tuščią, jei nereikia."
       },
       {
+        "slot": "",
         "title": "Tekstas",
         "description": "Tekstas, rodomas po antrašte, virš medijos."
       },
       {
+        "property": "fullWidth",
         "title": "Visas plotis",
         "description": "Išsitempti nuo krašto iki krašto, o ne būti turinio stulpelyje."
       },
       {
+        "property": "height",
         "title": "Aukštis",
         "options": {
           "tall": "Aukšta",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kadravimas",
         "description": "Kaip nuotrauka atrodo kiekviename ekrano dydyje"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Užtamsinimas",
         "description": "Spalva, uždedama ant medijos. Kai yra antraštė ar tekstas, ji yra visada, kad tekstas liktų įskaitomas.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Teksto padėtis",
         "options": {
           "bottom": "Apačioje",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Židinio taškas horizontaliai",
         "description": "Paveikslėlio dalis, kuri lieka matoma jį apkirpus, nuo 0 (kairė) iki 100 (dešinė)."
       },
       {
+        "property": "focalY",
         "title": "Židinio taškas vertikaliai",
         "description": "Paveikslėlio dalis, kuri lieka matoma jį apkirpus, nuo 0 (viršus) iki 100 (apačia)."
       }

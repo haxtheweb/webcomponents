@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Наслов"
       },
       {
+        "property": "link",
         "title": "Каде води копчето"
       },
       {
+        "property": "label",
         "title": "Текст на копчето"
       },
       {
+        "property": "left",
         "title": "Семе на левиот лик"
       },
       {
+        "property": "right",
         "title": "Семе на десниот лик"
       }
     ]

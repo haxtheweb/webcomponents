@@ -21,6 +21,7 @@
         "description": "Qillqata sumaqchanapaq llamk'achisqa iconota pakay"
       },
       {
+        "property": "appearance",
         "title": "Rikch'ay",
         "description": "Ñit'ina hayk'a sapaqchasqam.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Sayay",
         "description": "Ñit'inap sayaynin.",
         "options": {

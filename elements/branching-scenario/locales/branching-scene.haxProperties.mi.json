@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID whakaaturanga",
         "description": "Te mea e hono ai ngā kōwhiringa: ko tētahi hono ki te # me tēnei ID i muri ka arahi ki tēnei whakaaturanga. Ngā pū, ngā tau me ngā tohuhono."
       },
       {
+        "property": "heading",
         "title": "Upoko",
         "description": "Te upoko o te whakaaturanga."
       },
       {
+        "property": "ending",
         "title": "Mutunga",
         "description": "Mēnā ka whakamutu tēnei whakaaturanga i tētahi ara, me te āhua o tōna mutunga.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Kaute",
         "description": "Te kaute mō te tae ki tēnei mutunga. Ko te kaute mutunga teitei rawa i te tauwhāiti te mōrahi."
       }

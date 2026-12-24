@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Umva womfanekiso",
         "description": "Umva ongemva kwemifanekiso ezotyiweyo. Okuzenzekelayo kongeza omnye kuphela xa umzobo unokuba nzima ukubonwa ephepheni, njengemigca emnyama kwimowudi emnyama.",
         "options": {

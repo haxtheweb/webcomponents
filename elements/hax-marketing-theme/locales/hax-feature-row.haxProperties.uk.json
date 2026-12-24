@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Маленька мітка"
       },
       {
+        "property": "heading",
         "title": "Заголовок"
       },
       {
+        "property": "image",
         "title": "Зображення"
       },
       {
+        "property": "alt",
         "title": "Що показує зображення"
       },
       {
+        "property": "flip",
         "title": "Зображення праворуч"
       },
       {
+        "property": "color",
         "title": "Колір тіні (назва DDD, порожнє — за палітрою)"
       }
     ]

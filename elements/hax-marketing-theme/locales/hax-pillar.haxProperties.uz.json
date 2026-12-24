@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nomi"
       },
       {
+        "property": "phrase",
         "title": "Ibora"
       },
       {
+        "property": "icon",
         "title": "Belgi"
       },
       {
+        "property": "color",
         "title": "Rang (DDD nomi)"
       },
       {
+        "property": "order",
         "title": "Qaysi ustun, 1 dan 7 gacha"
       },
       {
+        "property": "compact",
         "title": "Kichik karta"
       },
       {
+        "property": "link",
         "title": "Nom qayerda joylashadi"
       }
     ]

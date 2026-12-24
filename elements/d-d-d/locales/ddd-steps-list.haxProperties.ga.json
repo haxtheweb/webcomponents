@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Táscaire céime",
         "description": "Taispeáin na céimeanna mar ró dlúth teideal a mharcálann dul chun cinn. Ní thaispeántar ábhar na gcéimeanna sa leagan amach seo."
       },
       {
+        "property": "current",
         "title": "Céim reatha",
         "description": "An chéim ina bhfuil an léitheoir, ag comhaireamh ó 1. Taispeántar céimeanna níos luaithe mar chríochnaithe. Úsáideann an táscaire céime é."
       }

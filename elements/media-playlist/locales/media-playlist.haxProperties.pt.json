@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Mídia",
         "description": "Os vídeos e o áudio da playlist. Não é editado aqui: a estrutura da página usa isso para saber quais blocos podem ser soltos nela."
       },

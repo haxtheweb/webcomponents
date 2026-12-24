@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Nagłówek"
       },
       {
+        "property": "link",
         "title": "Dokąd prowadzi przycisk"
       },
       {
+        "property": "label",
         "title": "Tekst przycisku"
       },
       {
+        "property": "left",
         "title": "Ziarno lewej postaci"
       },
       {
+        "property": "right",
         "title": "Ziarno prawej postaci"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "図番号",
         "description": "図の番号または短いラベル（例: 1.3）"
       },
       {
+        "property": "description",
         "title": "説明",
         "description": "図の短い説明"
       }

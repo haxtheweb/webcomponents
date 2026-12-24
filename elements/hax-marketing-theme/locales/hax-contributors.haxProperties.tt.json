@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Исемлек файлы (JSON)"
       },
       {
+        "property": "show",
         "title": "Күренеш: landed, lab яки code"
       },
       {
+        "property": "limit",
         "title": "Күрсәтеләчәк кешеләрнең иң күп саны (0 — барысы)"
       }
     ]

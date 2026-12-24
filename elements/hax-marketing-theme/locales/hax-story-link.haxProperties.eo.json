@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kien ĝi iras",
         "options": {
           "cloud": "hax.cloud, la rakonto",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adreso en tiu retejo (rakonto ĉe hax.cloud aspektas kiel stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Pri kio ĝi temas"
       },
       {
+        "property": "compact",
         "title": "Malgranda ĉipo"
       },
       {
+        "property": "named",
         "title": "Montri en la butono, pri kio ĝi temas"
       }
     ]

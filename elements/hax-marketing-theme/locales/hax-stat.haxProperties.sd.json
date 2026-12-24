@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ڪهڙي انگ تائين ڳڻجي"
       },
       {
+        "property": "prefix",
         "title": "انگ کان اڳ"
       },
       {
+        "property": "suffix",
         "title": "انگ کان پوءِ"
       },
       {
+        "property": "value",
         "title": "انگ بدران لفظ"
       },
       {
+        "property": "label",
         "title": "اهو ڇا ڳڻي ٿو"
-      },
-      {
-        "title": "hax.cloud تي ڪهاڻي جو پتو (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teitl",
         "description": "Yr hyn y gofynnir i ddysgwyr ei ganfod, wedi'i ddangos yn y pennawd."
       },
       {
+        "property": "words",
         "title": "Geiriau",
         "description": "Y geiriau i'w cuddio. Mae bylchau ac atalnodi'n cael eu gadael allan o'r grid. Rhestrir geiriau nad ydynt yn ffitio tra byddwch yn golygu ac fe'u gadewir allan i ddysgwyr."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Maint y grid",
         "description": "Llythrennau fesul ochr, 4 i 16. Gadewch yn wag i ffitio'r gair hiraf (hyd at 12). Mae mwy na 12 yn sgrolio i'r ochr ar ffôn."
       },
       {
+        "property": "diagonal",
         "title": "Geiriau croeslinol",
         "description": "Cuddio geiriau'n groeslinol hefyd. Anoddach."
       },
       {
+        "property": "backwards",
         "title": "Geiriau tuag yn ôl",
         "description": "Cuddio geiriau wedi'u hysgrifennu tuag yn ôl hefyd. Anoddach."
       },
       {
+        "property": "accentColor",
         "title": "Lliw acen",
         "description": "Lliw dewisol ar gyfer sglodyn y pennawd, y llythyren gyntaf a ddewiswyd a'r botwm."
       }

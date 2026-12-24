@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Namme"
       },
       {
+        "property": "phrase",
         "title": "Sin"
       },
       {
+        "property": "icon",
         "title": "Ikoan"
       },
       {
+        "property": "color",
         "title": "Kleur (DDD-namme)"
       },
       {
+        "property": "order",
         "title": "Hokker pylder, 1 oant 7"
       },
       {
+        "property": "compact",
         "title": "Lytse kaart"
       },
       {
+        "property": "link",
         "title": "Wêr't de namme komt"
       }
     ]

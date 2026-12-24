@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Bilder",
         "description": "Bilderna i galleriet. Redigeras inte här: sidöversikten använder det för att veta vilka block som kan släppas i den."
       }

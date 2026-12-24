@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Images",
         "description": "Les images de la galerie. Non modifié ici : le plan de la page s'en sert pour savoir quels blocs peuvent y être déposés."
       }

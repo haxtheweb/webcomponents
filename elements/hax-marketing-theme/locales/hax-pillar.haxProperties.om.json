@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Maqaa"
       },
       {
+        "property": "phrase",
         "title": "Gaalee"
       },
       {
+        "property": "icon",
         "title": "Mallattoo"
       },
       {
+        "property": "color",
         "title": "Halluu (maqaa DDD)"
       },
       {
+        "property": "order",
         "title": "Utubaa kam, 1 hanga 7"
       },
       {
+        "property": "compact",
         "title": "Kaardii xiqqaa"
       },
       {
+        "property": "link",
         "title": "Maqaan eessa deema"
       }
     ]

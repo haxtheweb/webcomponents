@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Etiqueta petita"
       },
       {
+        "property": "heading",
         "title": "Encapçalament"
       },
       {
+        "property": "image",
         "title": "Imatge"
       },
       {
+        "property": "alt",
         "title": "Què mostra la imatge"
       },
       {
+        "property": "flip",
         "title": "Imatge a la dreta"
       },
       {
+        "property": "color",
         "title": "Color de l'ombra (nom DDD; en blanc segueix la paleta)"
       }
     ]

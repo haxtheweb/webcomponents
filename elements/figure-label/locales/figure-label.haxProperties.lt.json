@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Iliustracijos numeris",
         "description": "Iliustracijos numeris arba trumpa etiketė, pvz., 1.3"
       },
       {
+        "property": "description",
         "title": "Aprašymas",
         "description": "Trumpas iliustracijos aprašymas"
       }

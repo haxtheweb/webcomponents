@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "პატარა იარლიყი"
       },
       {
+        "property": "heading",
         "title": "სათაური"
       },
       {
+        "property": "image",
         "title": "სურათი"
       },
       {
+        "property": "alt",
         "title": "რას აჩვენებს სურათი"
       },
       {
+        "property": "flip",
         "title": "სურათი მარჯვნივ"
       },
       {
+        "property": "color",
         "title": "ჩრდილის ფერი (DDD სახელი, ცარიელი პალიტრას მიჰყვება)"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Opomba",
         "description": "Besedilo opombe."
       },
       {
+        "property": "noPreview",
         "title": "Brez predogleda",
         "description": "Ne prikaži opombe, ko bralec z miško preide čez številko ali jo izbere."
       }

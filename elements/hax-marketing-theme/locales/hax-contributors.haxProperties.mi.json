@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Kōnae rārangi ingoa (JSON)"
       },
       {
+        "property": "show",
         "title": "Tirohanga: landed, lab, code rānei"
       },
       {
+        "property": "limit",
         "title": "Te nuinga o ngā tāngata hei whakaatu (ko te 0 te katoa)"
       }
     ]

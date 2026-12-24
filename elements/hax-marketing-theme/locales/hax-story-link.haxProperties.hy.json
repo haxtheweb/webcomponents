@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Ուր է տանում",
         "options": {
           "cloud": "hax.cloud, պատմությունը",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Հասցեն այդ կայքում (hax.cloud-ում պատմությունն ունի այսպիսի տեսք՝ stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Ինչի մասին է"
       },
       {
+        "property": "compact",
         "title": "Փոքր չիպ"
       },
       {
+        "property": "named",
         "title": "Ցույց տալ, թե ինչի մասին է, կոճակում"
       }
     ]

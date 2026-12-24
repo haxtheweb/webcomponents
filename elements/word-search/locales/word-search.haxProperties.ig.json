@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Aha",
         "description": "Ihe a na-ajụ ndị mmụta ka ha chọta, e gosiri n'isi."
       },
       {
+        "property": "words",
         "title": "Okwu",
         "description": "Okwu a ga-ezo. A na-ahapụ oghere na akara edemede na grid. A na-edepụta okwu na-adabaghị mgbe ị na-edezi, a na-ahapụkwa ha maka ndị mmụta."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Nha grid",
         "description": "Mkpụrụedemede n'akụkụ ọ bụla, 4 ruo 16. Hapụ ya efu ka o kwekọọ n'okwu kacha ogologo (ruo 12). Karịa 12 na-akpụgharị n'akụkụ na ekwentị."
       },
       {
+        "property": "diagonal",
         "title": "Okwu n'akụkụ",
         "description": "Zoo kwa okwu n'akụkụ. Siri ike karịa."
       },
       {
+        "property": "backwards",
         "title": "Okwu azụ azụ",
         "description": "Zoo kwa okwu e dere azụ azụ. Siri ike karịa."
       },
       {
+        "property": "accentColor",
         "title": "Agba ntụpọ",
         "description": "Agba nhọrọ maka akara isi, mkpụrụedemede mbụ ahọpụtara na bọtịnụ."
       }

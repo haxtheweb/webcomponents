@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Heiti",
         "description": "Uppgávan víst í høvdinum, til dømis: Para hugtakið við uppgávu síni."
       },
       {
+        "property": "pairs",
         "title": "Pør",
         "description": "Hvørt par er tvey kort, sum hoyra saman, vanliga eitt hugtak og týdningur tess. Ein síða krevur tekst, mynd ella bæði."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Áherðslulitur",
         "description": "Valfríur litur til høvuðsmerkið, bakið á kortunum og knøttin."
       }

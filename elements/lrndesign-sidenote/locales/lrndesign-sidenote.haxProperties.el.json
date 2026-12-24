@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ετικέτα",
         "description": "Η ετικέτα της πλευρικής σημείωσης."
       },
       {
+        "property": "icon",
         "title": "Εικονίδιο",
         "description": "Το εικονίδιο της πλευρικής σημείωσης."
       },
       {
+        "slot": "",
         "title": "Περιεχόμενο",
         "description": "Περιεχόμενο της πλευρικής σημείωσης."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Χρώμα",
         "description": "Το χρώμα με το οποίο αποχρωματίζεται η πλευρική σημείωση."
       }

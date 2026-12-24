@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Tapanga iti"
       },
       {
+        "property": "heading",
         "title": "Upoko"
       },
       {
+        "property": "image",
         "title": "Pikitia"
       },
       {
+        "property": "alt",
         "title": "Te mea e whakaaturia ana e te pikitia"
       },
       {
+        "property": "flip",
         "title": "Pikitia ki te matau"
       },
       {
+        "property": "color",
         "title": "Tae ātārangi (ingoa DDD, ka whai te wātea i te papatae)"
       }
     ]

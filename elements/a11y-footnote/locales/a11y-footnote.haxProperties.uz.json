@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Eslatma",
         "description": "Izoh matni."
       },
       {
+        "property": "noPreview",
         "title": "Oldindan ko‘rishsiz",
         "description": "O‘quvchi raqam ustiga kursor olib borganda yoki fokus qo‘yganda eslatmani ko‘rsatmaslik."
       }

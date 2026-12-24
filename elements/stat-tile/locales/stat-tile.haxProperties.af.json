@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Wat die getal meet."
       },
       {
+        "property": "value",
         "title": "Waarde",
         "description": "Die getal. 'n Gewone getal word vir die bladsytaal gegroepeer; enigiets anders wys soos geskryf."
       },
       {
+        "property": "change",
         "title": "Verandering",
         "description": "Hoe dit verander het, in woorde, soos 6% hierdie kwartaal."
       },
       {
+        "property": "trend",
         "title": "Rigting",
         "description": "Of die verandering op of af is.",
         "options": {

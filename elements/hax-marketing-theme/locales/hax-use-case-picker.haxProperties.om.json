@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Teessoo HAX barbaadduu keessaa",
         "description": "Liinkichi eessatti akka banamu; ?skeleton= fi &name= itti dabalama"
       },
       {
+        "property": "exclude",
         "title": "Marsariitiiwwan jalqabaa hafan",
         "description": "Maqaa maashinii, qooddiidhaan gargar ba'an"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Tarree marsariitiiwwan jalqabaa",
         "description": "Teessoo tarree skeleton (bifa app-hax dubbisu)"
       }

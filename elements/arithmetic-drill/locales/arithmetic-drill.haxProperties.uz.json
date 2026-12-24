@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sarlavha",
         "description": "Mashq nomi, sarlavhasida ko‘rsatiladi."
       },
       {
+        "property": "operations",
         "title": "Amallar",
         "description": "Qaysi turdagi misollar so‘raladi. O‘quvchilar boshlashdan oldin istalganini o‘chirib qo‘yishi mumkin.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Eng kichik son",
         "description": "Misolda ishlatiladigan eng kichik son. Butun sonlar, 0 yoki undan katta."
       },
       {
+        "property": "max",
         "title": "Eng katta son",
         "description": "Misolda ishlatiladigan eng katta son. Bo‘lish javoblari va bo‘luvchilar ham shu oraliqda qoladi."
       },
       {
+        "property": "count",
         "title": "Misollar soni",
         "description": "Bir mashqdagi misollar soni (1 dan 100 gacha)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Vaqt chegarasi",
         "description": "Butun mashq uchun ajratilgan soniyalar. 0 taymer yo‘qligini bildiradi va bu standart: vaqtli mashqlar ko‘proq vaqt kerak bo‘lgan o‘quvchilarga qiyin. O‘rnatilganda ham o‘quvchilar taymerni o‘zlari uchun o‘chirishi mumkin."
       },
       {
+        "property": "accentColor",
         "title": "Urg‘u rangi",
         "description": "Sarlavha belgisi va tugmalar rangi. Mavzuga ergashish uchun bo‘sh qoldiring."
       }

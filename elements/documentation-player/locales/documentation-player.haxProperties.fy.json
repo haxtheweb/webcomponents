@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Dokumintaasjegegevensbestân",
         "description": "De dokumintaasjegegevens dy't mei it elemint meikomme (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Storyboard fan de rûnlieding",
         "description": "It bewegingsstoryboard dat mei it elemint meikomt (tag.motion.json). Opsjoneel."
       },
       {
+        "property": "videoSrc",
         "title": "Fideotutorial",
         "description": "In koarte fideo oer it elemint (YouTube, Vimeo of in fideobestân). Giet boppe de fideo yn de dokumintaasjegegevens."
       },
       {
+        "property": "tab",
         "title": "Iepenje op ljepper",
         "description": "Hokker ljepper earst toand wurdt.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Rûnlieding automatysk ôfspylje",
         "description": "De rûnlieding begjinne sa gau't de spiler ferskynt. Negearre as de lêzer leaver minder beweging hat."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Underwerp fan de rûnlieding",
         "description": "Foar eleminten mei ferskate rûnliedings, hokker ûnderwerp earst iepene wurdt (bygelyks add-blocks). Lit leech foar de wichtichste."
       },
       {
+        "property": "demoHref",
         "title": "Keppeling nei live demo",
         "description": "Wêr't de knop Demoboarne iepenje hinne giet. Standert de demomap yn de repository."
       },
       {
+        "property": "docsHref",
         "title": "Dokumintaasjekeppeling",
         "description": "Wêr't de knop foar de folsleine dokumintaasje hinne giet, bygelyks de passende Learn HAX-side."
       }

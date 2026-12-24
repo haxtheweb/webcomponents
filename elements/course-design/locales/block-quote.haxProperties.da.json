@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Indrammet",
         "description": "Tegn citatet på den fælles blokramme med et ikon og en etiket over, så det matcher noter og instruktionskort."
       }

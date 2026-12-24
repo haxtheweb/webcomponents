@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Uokvireno",
         "description": "Prikaži citat na zajedničkom okviru bloka, s ikonom i oznakom iznad, da odgovara bilješkama i karticama s uputstvima."
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Suti"
       },
       {
+        "property": "phrase",
         "title": "Rimay"
       },
       {
+        "property": "icon",
         "title": "Icono"
       },
       {
+        "property": "color",
         "title": "Llimp'i (DDD suti)"
       },
       {
+        "property": "order",
         "title": "Mayqin pilar, 1 manta 7 kama"
       },
       {
+        "property": "compact",
         "title": "Huch'uy tarjeta"
       },
       {
+        "property": "link",
         "title": "Suti maypichus rin"
       }
     ]

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titill",
         "description": "Heiti listans. Lesið upphátt sem merki hóps gátreitanna."
       },
       {
+        "property": "items",
         "title": "Atriði",
         "description": "Hvert atriði er gátreitur. Lesendur geta ekki breytt atriðum sem eru hökuð eða óvirk."
       },
       {
+        "property": "ordered",
         "title": "Númerað",
         "description": "Sýna númeraðan lista í stað punktalista."
       },
       {
+        "property": "status",
         "title": "Staða",
         "description": "Breytir litunum til samræmis við stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Auðkenni geymslu",
         "description": "Einkvæmt auðkenni sem notað er til að muna framvindu lesanda í tæki hans. Búið til sjálfkrafa; breyttu aðeins til að deila framvindu milli lista eða byrja upp á nýtt."
       }

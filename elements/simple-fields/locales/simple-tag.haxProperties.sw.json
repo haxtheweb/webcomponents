@@ -16,6 +16,7 @@
         "description": "Pata rangi ya msisitizo kutoka kwa maandishi ya lebo kiotomatiki."
       },
       {
+        "property": "variant",
         "title": "Maana",
         "description": "Ipe lebo rangi ya maana. Acha tupu kwa lebo isiyoegemea upande wowote.",
         "options": {

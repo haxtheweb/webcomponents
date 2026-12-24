@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Dades de la comparació (JSON)"
       },
       {
+        "property": "a",
         "title": "Id de la plataforma esquerra"
       },
       {
+        "property": "b",
         "title": "Id de la plataforma dreta"
       }
     ]

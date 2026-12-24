@@ -21,6 +21,7 @@
         "description": "Fihla i-icon esetyenziswa ukugxininisa umbhalo"
       },
       {
+        "property": "appearance",
         "title": "Inkangeleko",
         "description": "Ugxininiso olungakanani iqhosha elinalo.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Ubungakanani",
         "description": "Ubungakanani beqhosha.",
         "options": {

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Texti",
         "description": "Textinn sem á að vélrita þegar íhluturinn skrunast inn í sýn."
       },
       {
+        "property": "typing",
         "title": "Vélritun",
         "description": "Sýna blikkandi bendil; íhluturinn stillir þetta meðan hann vélritar."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Töf",
         "description": "Millisekúndur til að bíða áður en vélritun hefst."
       },
       {
+        "property": "cursorDuration",
         "title": "Tímalengd bendils",
         "description": "Millisekúndur sem bendillinn heldur áfram að blikka eftir að textinn hefur verið vélritaður."
       },
       {
+        "property": "speed",
         "title": "Hraði",
         "description": "Millisekúndur á staf; lægri tölur vélrita hraðar."
       }

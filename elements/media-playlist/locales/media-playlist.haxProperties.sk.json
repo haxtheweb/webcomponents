@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Médiá",
         "description": "Videá a zvuk v zozname skladieb. Tu sa neupravuje: štruktúra stránky to používa, aby vedela, ktoré bloky do nej možno pustiť."
       },

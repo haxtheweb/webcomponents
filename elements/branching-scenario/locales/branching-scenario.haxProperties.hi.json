@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "शीर्षक",
         "description": "परिदृश्य का नाम, इसके हेडर में दिखता है।"
       },
       {
+        "property": "start",
         "title": "प्रारंभिक दृश्य",
         "description": "उस दृश्य की id जिससे शिक्षार्थी शुरू करते हैं। पहले दृश्य से शुरू करने के लिए खाली छोड़ें।"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "एक्सेंट रंग",
         "description": "हेडर चिप, बटनों और विकल्प के किनारे के लिए वैकल्पिक रंग।"
       }

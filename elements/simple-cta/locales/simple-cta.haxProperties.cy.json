@@ -21,6 +21,7 @@
         "description": "Cuddio'r eicon a ddefnyddir i acennu testun"
       },
       {
+        "property": "appearance",
         "title": "Golwg",
         "description": "Faint o bwyslais sydd gan y botwm.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Maint",
         "description": "Maint y botwm.",
         "options": {

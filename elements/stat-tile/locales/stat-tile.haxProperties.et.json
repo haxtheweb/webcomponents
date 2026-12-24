@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Silt",
         "description": "Mida arv mõõdab."
       },
       {
+        "property": "value",
         "title": "Väärtus",
         "description": "Arv. Lihtne arv rühmitatakse lehe keele järgi; kõik muu kuvatakse nii, nagu on kirjutatud."
       },
       {
+        "property": "change",
         "title": "Muutus",
         "description": "Kuidas see muutus, sõnadega, näiteks 6% sel semestril."
       },
       {
+        "property": "trend",
         "title": "Suund",
         "description": "Kas muutus on üles või alla.",
         "options": {

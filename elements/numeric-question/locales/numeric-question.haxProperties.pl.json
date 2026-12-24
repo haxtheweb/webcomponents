@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Pytanie",
         "description": "O co pytani są uczący się. Wpisz nazwę zmiennej w nawiasach klamrowych, np. {d}, aby pokazać jej wartość."
       },
       {
+        "property": "unit",
         "title": "Jednostka",
         "description": "Wyświetlana jako tekst obok pola odpowiedzi, np. km/h."
       },
       {
+        "property": "answer",
         "title": "Odpowiedź",
         "description": "Poprawna liczba. Pozostaw puste, gdy odpowiedź oblicza wzór."
       },
       {
+        "property": "formula",
         "title": "Wzór",
         "description": "Oblicza odpowiedź ze zmiennych, np. d / (t / 60). Może używać + - * / ^, nawiasów, sqrt() i abs(). Gdy jest ustawiony, zastępuje odpowiedź."
       },
       {
+        "property": "variables",
         "title": "Zmienne",
         "description": "Liczby używane przez wzór i pytanie. Każda przyjmuje wartość między najmniejszą a największą, z krokiem."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Tolerancja",
         "description": "Jak daleko od dokładnej odpowiedzi wciąż się liczy. 0 oznacza dokładnie lub z zaokrągleniem do poniższej liczby miejsc po przecinku."
       },
       {
+        "property": "toleranceType",
         "title": "Typ tolerancji",
         "description": "Bezwzględna: plus minus tolerancja. Procentowa: plus minus tyle procent dokładnej odpowiedzi.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Miejsca po przecinku",
         "description": "Uczący się mają zaokrąglić do tylu miejsc, a odpowiedź jest pokazywana z takim zaokrągleniem. Pozostaw puste, aby nie zaokrąglać."
       },
       {
+        "property": "maxAttempts",
         "title": "Próby",
         "description": "Ile razy uczący się może sprawdzić. 0 oznacza bez limitu."
       },
       {
+        "property": "reroll",
         "title": "Nowe liczby przy każdej próbie",
         "description": "Losuj nowe wartości zmiennych przy każdej kolejnej próbie. Wcześniejsza odpowiedź nie jest wtedy pokazywana po powrocie, tylko to, czy była poprawna."
       },
       {
+        "property": "collapsible",
         "title": "Zwijana",
         "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok."
       },
       {
+        "property": "collapsed",
         "title": "Zacznij zwinięte",
         "description": "Gdy jest zwijane, zacznij od zamkniętego wiersza pokazującego tylko pytanie i jego stan."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nazwa quizu",
         "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych."
       }

@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "ශීර්ෂය"
       },
       {
+        "property": "link",
         "title": "බොත්තම යන තැන"
       },
       {
+        "property": "label",
         "title": "බොත්තම් පෙළ"
       },
       {
+        "property": "left",
         "title": "වම් චරිත බීජය"
       },
       {
+        "property": "right",
         "title": "දකුණු චරිත බීජය"
       }
     ]

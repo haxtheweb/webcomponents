@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Irudia",
         "description": "Ikasleek etiketak kokatzen dituzten irudia."
       },
       {
+        "property": "alt",
         "title": "Testu alternatiboa",
         "description": "Irudia deskribatzen du ikusi ezin dutenentzat. Ez esan etiketak non doazen."
       },
       {
+        "property": "mediaTitle",
         "title": "Irudiaren izenburua",
         "description": "Irudiaren izenburu labur ikusgai bat, haren gainean erakutsia."
       },
       {
+        "property": "question",
         "title": "Galdera",
         "description": "Ikasleei etiketekin egiteko eskatzen zaiena."
       },
       {
+        "property": "answers",
         "title": "Etiketak eta eremuak",
         "description": "Elementu bakoitza ikasleek koka dezaketen etiketa bat da. Eman etiketa bati eremu-izen bat haren eremua irudian jartzeko; eremu-izenik gabeko etiketa inon ez dagoen soberakina da. Eremuen zenbakiak irudiaren ehunekoak dira."
       },
       {
+        "slot": "caption",
         "title": "Irudi-oina",
         "description": "Irudiaren azpian erakusten den aukerako oina."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Saiakerak",
         "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du."
       },
       {
+        "property": "randomize",
         "title": "Nahastu etiketak",
         "description": "Erakutsi etiketak ordena desberdinean bisita bakoitzean."
       },
       {
+        "property": "collapsible",
         "title": "Tolesgarria",
         "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu."
       },
       {
+        "property": "collapsed",
         "title": "Hasi tolestuta",
         "description": "Tolesgarria denean, hasi galdera eta haren egoera soilik erakusten dituen errenkada itxi gisa."
       },
       {
+        "property": "gradingFormat",
         "title": "Kalifikazio-formatua",
         "description": "OER Schema: ebaluazio honen kalifikazio-formatua (adib. puntuak, letra, ehunekoa, osaketa)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Ikaskuntza-helburua",
         "description": "OER Schema: ebaluazio honekin lotutako ikaskuntza-helburua."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Galdetegiaren izena",
         "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena."
       },
       {
+        "property": "forCourse",
         "title": "Ikastaroa",
         "description": "OER Schema: ebaluazio hau zein ikastarorentzat den."
       }

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "Tekst, mis trükitakse välja, kui element vaatesse keritakse."
       },
       {
+        "property": "typing",
         "title": "Trükkimine",
         "description": "Näita vilkuvat kursorit; element määrab selle trükkimise ajal."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Viivitus",
         "description": "Millisekundid, mida oodata enne trükkimise algust."
       },
       {
+        "property": "cursorDuration",
         "title": "Kursori kestus",
         "description": "Millisekundid, mille jooksul kursor pärast teksti trükkimist edasi vilgub."
       },
       {
+        "property": "speed",
         "title": "Kiirus",
         "description": "Millisekundeid märgi kohta; väiksemad arvud trükivad kiiremini."
       }

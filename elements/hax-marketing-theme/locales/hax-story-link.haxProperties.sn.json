@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kwainoenda",
         "options": {
           "cloud": "hax.cloud, nyaya",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Kero pasaiti iyoyo (nyaya pa hax.cloud inoita se stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Zvainotaura nezvazvo"
       },
       {
+        "property": "compact",
         "title": "Chip diki"
       },
       {
+        "property": "named",
         "title": "Ratidza zvainotaura nezvazvo mubhatani"
       }
     ]

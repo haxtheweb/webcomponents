@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titre",
         "description": "Ce que les apprenants doivent trouver, affiché dans l'en-tête."
       },
       {
+        "property": "words",
         "title": "Mots",
         "description": "Les mots à cacher. Les espaces et la ponctuation sont exclus de la grille. Les mots qui ne tiennent pas sont listés pendant la modification et exclus pour les apprenants."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Taille de la grille",
         "description": "Lettres par côté, de 4 à 16. Laissez vide pour s'adapter au mot le plus long (jusqu'à 12). Au-delà de 12, la grille défile horizontalement sur un téléphone."
       },
       {
+        "property": "diagonal",
         "title": "Mots en diagonale",
         "description": "Cacher aussi des mots en diagonale. Plus difficile."
       },
       {
+        "property": "backwards",
         "title": "Mots à l'envers",
         "description": "Cacher aussi des mots écrits à l'envers. Plus difficile."
       },
       {
+        "property": "accentColor",
         "title": "Couleur d'accent",
         "description": "Couleur facultative pour la pastille d'en-tête, la première lettre choisie et le bouton."
       }

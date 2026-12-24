@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Имя"
       },
       {
+        "property": "phrase",
         "title": "Фраза"
       },
       {
+        "property": "icon",
         "title": "Значок"
       },
       {
+        "property": "color",
         "title": "Цвет (имя DDD)"
       },
       {
+        "property": "order",
         "title": "Какой принцип, от 1 до 7"
       },
       {
+        "property": "compact",
         "title": "Маленькая карточка"
       },
       {
+        "property": "link",
         "title": "Где размещается название"
       }
     ]

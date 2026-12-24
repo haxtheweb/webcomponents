@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Tirada loo tirinayo"
       },
       {
+        "property": "prefix",
         "title": "Tirada ka hor"
       },
       {
+        "property": "suffix",
         "title": "Tirada kadib"
       },
       {
+        "property": "value",
         "title": "Erayo halkii tiro"
       },
       {
+        "property": "label",
         "title": "Waxa ay tiriso"
-      },
-      {
-        "title": "Cinwaanka sheekada ee hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

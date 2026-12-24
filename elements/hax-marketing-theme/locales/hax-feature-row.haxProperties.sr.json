@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Мала ознака"
       },
       {
+        "property": "heading",
         "title": "Наслов"
       },
       {
+        "property": "image",
         "title": "Слика"
       },
       {
+        "property": "alt",
         "title": "Шта слика приказује"
       },
       {
+        "property": "flip",
         "title": "Слика десно"
       },
       {
+        "property": "color",
         "title": "Боја сенке (DDD назив, празно прати палету)"
       }
     ]

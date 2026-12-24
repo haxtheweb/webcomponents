@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Deltakerfil (JSON)"
       },
       {
+        "property": "show",
         "title": "Visning: landed, lab eller code"
       },
       {
+        "property": "limit",
         "title": "Maks antall personer å vise (0 er alle)"
       }
     ]

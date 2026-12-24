@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dátà àwọ̀n",
         "description": "URL àkójọ JSON àwọn àwọ̀n (tí a kọ́ nínú PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Àwọ̀n",
         "description": "ID àwọ̀n tí a ó kọ́kọ́ fihàn; main ni àwọ̀n ètò-àyíká."
       },
       {
+        "property": "node",
         "title": "Táìlì tí a yàn",
         "description": "ID táìlì kan láti yàn nígbà tí àwọ̀n bá ṣí."
       },
       {
+        "property": "tour",
         "title": "Ìrìn-àjò",
         "description": "ID ìrìn-àjò kan láti bẹ̀rẹ̀ lórí rẹ̀."
       },
       {
+        "property": "listView",
         "title": "Bẹ̀rẹ̀ nínú ìwò àkójọ",
         "description": "Fi àwọ̀n hàn gẹ́gẹ́ bí àwọn àkójọ inú-ara-wọn dípò àwòrán."
       },
       {
+        "property": "compact",
         "title": "Àwòrán nìkan",
         "description": "Fi àwòrán nìkan hàn, gẹ́gẹ́ bí àpẹẹrẹ: kò sí àkọlé, ìrìn-àjò, àlàyé tàbí ọ̀pá ìgbésẹ̀."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Kà á nípasẹ̀",
         "description": "Bẹ̀rẹ̀ pẹ̀lú gbogbo táìlì tí a kà nípasẹ̀ òṣùwọ̀n kan.",
         "options": {

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lepili",
         "description": "Ka lepili o ka moʻolelo ʻaoʻao."
       },
       {
+        "property": "icon",
         "title": "Kiʻi ikona",
         "description": "Ke kiʻi ikona o ka moʻolelo ʻaoʻao."
       },
       {
+        "slot": "",
         "title": "ʻIke",
         "description": "ʻIke o ka moʻolelo ʻaoʻao."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Waihoʻoluʻu",
         "description": "Ka waihoʻoluʻu e hoʻoʻano ʻia ai ka moʻolelo ʻaoʻao."
       }

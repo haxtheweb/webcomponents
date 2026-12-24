@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ชื่อเรื่อง",
         "description": "ชื่อของสถานการณ์ แสดงในส่วนหัว"
       },
       {
+        "property": "start",
         "title": "ฉากเริ่มต้น",
         "description": "id ของฉากที่ผู้เรียนเริ่มต้น เว้นว่างไว้เพื่อเริ่มที่ฉากแรก"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "สีเน้น",
         "description": "สีเสริมสำหรับชิปส่วนหัว ปุ่ม และขอบของตัวเลือก"
       }

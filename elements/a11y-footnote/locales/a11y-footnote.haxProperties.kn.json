@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "ಟಿಪ್ಪಣಿ",
         "description": "ಅಡಿಟಿಪ್ಪಣಿಯ ಪಠ್ಯ."
       },
       {
+        "property": "noPreview",
         "title": "ಮುನ್ನೋಟ ಇಲ್ಲ",
         "description": "ಓದುಗರು ಸಂಖ್ಯೆಯ ಮೇಲೆ ಹೋವರ್ ಅಥವಾ ಫೋಕಸ್ ಮಾಡಿದಾಗ ಟಿಪ್ಪಣಿ ತೋರಿಸಬೇಡಿ."
       }

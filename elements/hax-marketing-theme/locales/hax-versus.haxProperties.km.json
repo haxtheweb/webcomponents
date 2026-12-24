@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "ចំណងជើង"
       },
       {
+        "property": "link",
         "title": "កន្លែងដែលប៊ូតុងនាំទៅ"
       },
       {
+        "property": "label",
         "title": "អត្ថបទប៊ូតុង"
       },
       {
+        "property": "left",
         "title": "គ្រាប់ពូជតួអង្គខាងឆ្វេង"
       },
       {
+        "property": "right",
         "title": "គ្រាប់ពូជតួអង្គខាងស្ដាំ"
       }
     ]

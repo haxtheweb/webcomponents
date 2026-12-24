@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Diçe ku derê",
         "options": {
           "cloud": "hax.cloud, çîrok",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Navnîşana li ser wê malperê (çîrokek li ser hax.cloud wekî stories/ee450a19 xuya dike)"
       },
       {
+        "property": "about",
         "title": "Derbarê çi de ye"
       },
       {
+        "property": "compact",
         "title": "Çîpa biçûk"
       },
       {
+        "property": "named",
         "title": "Di bişkokê de nîşan bide ku derbarê çi de ye"
       }
     ]

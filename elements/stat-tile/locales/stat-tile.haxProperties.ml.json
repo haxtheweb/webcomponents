@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ലേബൽ",
         "description": "സംഖ്യ എന്ത് അളക്കുന്നു."
       },
       {
+        "property": "value",
         "title": "മൂല്യം",
         "description": "സംഖ്യ. ഒരു സാധാരണ സംഖ്യ പേജ് ഭാഷയ്ക്കനുസരിച്ച് ഗ്രൂപ്പ് ചെയ്യും; മറ്റെന്തും എഴുതിയപോലെ കാണിക്കും."
       },
       {
+        "property": "change",
         "title": "മാറ്റം",
         "description": "അത് എങ്ങനെ മാറി, വാക്കുകളിൽ, ഉദാഹരണത്തിന് ഈ ടേമിൽ 6%."
       },
       {
+        "property": "trend",
         "title": "ദിശ",
         "description": "മാറ്റം മുകളിലേക്കാണോ താഴേക്കാണോ.",
         "options": {

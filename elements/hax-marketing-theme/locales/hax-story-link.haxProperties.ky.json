@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Кайда алып барат",
         "options": {
           "cloud": "hax.cloud, окуя",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Ошол сайттагы дарек (hax.cloud'догу окуя stories/ee450a19 сыяктуу көрүнөт)"
       },
       {
+        "property": "about",
         "title": "Эмне жөнүндө"
       },
       {
+        "property": "compact",
         "title": "Кичине чип"
       },
       {
+        "property": "named",
         "title": "Баскычта эмне жөнүндө экенин көрсөтүү"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faili ya H5P",
         "description": "Pakia au unganisha faili ya .h5p. Inafunguliwa kwenye kivinjari; hakuna seva ya H5P inayohitajika."
       }

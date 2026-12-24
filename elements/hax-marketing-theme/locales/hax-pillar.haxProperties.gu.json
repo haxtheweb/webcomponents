@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "નામ"
       },
       {
+        "property": "phrase",
         "title": "વાક્ય"
       },
       {
+        "property": "icon",
         "title": "આઇકન"
       },
       {
+        "property": "color",
         "title": "રંગ (DDD નામ)"
       },
       {
+        "property": "order",
         "title": "કયો સ્તંભ, 1 થી 7"
       },
       {
+        "property": "compact",
         "title": "નાનું કાર્ડ"
       },
       {
+        "property": "link",
         "title": "નામ ક્યાં જાય છે"
       }
     ]

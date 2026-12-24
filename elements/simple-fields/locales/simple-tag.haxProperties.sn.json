@@ -16,6 +16,7 @@
         "description": "Tora ruvara rwekusimbisa kubva kumavara ezita zvega."
       },
       {
+        "property": "variant",
         "title": "Revo",
         "description": "Ipa tag ruvara rune revo. Siya pasina chinhu kuti ive tag isina divi.",
         "options": {

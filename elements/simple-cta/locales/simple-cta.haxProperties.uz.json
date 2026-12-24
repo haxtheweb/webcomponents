@@ -21,6 +21,7 @@
         "description": "Matnni bezash uchun ishlatiladigan belgini yashirish"
       },
       {
+        "property": "appearance",
         "title": "Ko‘rinish",
         "description": "Tugma qanchalik ajralib turadi.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "O‘lcham",
         "description": "Tugma o‘lchami.",
         "options": {

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Íomhá nó físeán",
         "description": "Comhad JPG, PNG, WebP, GIF, MP4 nó WebM."
       },
       {
+        "property": "alt",
         "title": "Téacs malartach",
         "description": "Déan cur síos ar an íomhá. Fág folamh í nuair nach bhfuil inti ach maisiú."
       },
       {
+        "property": "heading",
         "title": "Ceannteideal",
         "description": "Ceannteideal a thaispeántar thar na meáin. Fág folamh gan aon cheann."
       },
       {
+        "slot": "",
         "title": "Téacs",
         "description": "Téacs a thaispeántar faoin gceannteideal, thar na meáin."
       },
       {
+        "property": "fullWidth",
         "title": "Lánleithead",
         "description": "Rith ó imeall go himeall in ionad suí sa cholún ábhair."
       },
       {
+        "property": "height",
         "title": "Airde",
         "options": {
           "tall": "Ard",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Frámú",
         "description": "Conas a shuíonn an grianghraf ag gach méid scáileáin"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Céimniú",
         "description": "Dath leagtha thar na meáin. Le ceannteideal nó téacs bíonn ceann ann i gcónaí, ionas go bhfanann an téacs inléite.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Suíomh an téacs",
         "options": {
           "bottom": "Bun",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Pointe fócasach trasna",
         "description": "An chuid den íomhá a fhanann le feiceáil nuair a bhearrtar í, ó 0 (clé) go 100 (deas)."
       },
       {
+        "property": "focalY",
         "title": "Pointe fócasach síos",
         "description": "An chuid den íomhá a fhanann le feiceáil nuair a bhearrtar í, ó 0 (barr) go 100 (bun)."
       }

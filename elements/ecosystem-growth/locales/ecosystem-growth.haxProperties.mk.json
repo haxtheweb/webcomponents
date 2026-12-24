@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Податоци за раст",
         "description": "URL на папката што ги содржи JSON-датотеките за раст (PRAW ги објавува на hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Прв приказ",
         "description": "Кој приказ се отвора прв.",
         "options": {

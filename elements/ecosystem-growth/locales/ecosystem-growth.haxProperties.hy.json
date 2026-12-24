@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Աճի տվյալներ",
         "description": "Աճի JSON ֆայլերը պարունակող թղթապանակի URL-ը (PRAW-ը դրանք հրապարակում է hax.cloud/data/growth/ հասցեում)։"
       },
       {
+        "property": "view",
         "title": "Առաջին տեսք",
         "description": "Որ տեսքն է բացվում առաջինը։",
         "options": {

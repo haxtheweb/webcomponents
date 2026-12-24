@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Larawan",
         "description": "Ang larawang hinahanapan ng mga mag-aaral."
       },
       {
+        "property": "alt",
         "title": "Alternatibong teksto",
         "description": "Inilalarawan ang larawan para sa mga taong hindi nakakakita nito. Hindi ito kailanman ipinapakita bilang pamagat."
       },
       {
+        "property": "mediaTitle",
         "title": "Pamagat",
         "description": "Maikling nakikitang pamagat na ipinapakita sa itaas ng larawan."
       },
       {
+        "property": "question",
         "title": "Tanong",
         "description": "Kung ano ang ipinapahanap sa mga mag-aaral sa larawan."
       },
       {
+        "property": "answers",
         "title": "Mga sagot",
         "description": "Bawat sagot ay isang may-pangalang oval sa larawan. Ang posisyon at laki ay porsyento ng larawan, sinusukat mula sa kaliwang itaas na sulok nito. Habang nag-e-edit, naka-outline ang bawat sagot sa larawan."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Mga pagsubok",
         "description": "Ilang beses makakasubok ang isang mag-aaral. Ang 0 ay walang limitasyon."
       },
       {
+        "property": "maxMisses",
         "title": "Pinapayagang mintis",
         "description": "Ilang mintis ang tatapos sa isang pagsubok. Ang 0 ay walang limitasyon, at makakakuha ang mga mag-aaral ng button na Tapusin."
       },
       {
+        "property": "collapsible",
         "title": "Nako-collapse",
         "description": "Ipakita ang tanong na ito bilang hanay na bumubukas at sumasara. Ang pagbukas ng isa ay nagsasara sa ibang nako-collapse na tanong sa tabi nito."
       },
       {
+        "property": "collapsed",
         "title": "Magsimulang naka-collapse",
         "description": "Kapag nako-collapse, magsimula bilang saradong hanay na nagpapakita lang ng tanong at status nito."
       },
       {
+        "property": "gradingFormat",
         "title": "Format ng pagmamarka",
         "description": "OER Schema: format ng pagmamarka para sa pagtatasang ito (hal. puntos, letra, porsyento, pagkumpleto)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Layunin sa pag-aaral",
         "description": "OER Schema: layunin sa pag-aaral na kaugnay ng pagtatasang ito."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Pangalan ng pagsusulit",
         "description": "Pangalan ng pagsusulit na ipinapasa para gamitin sa mga xAPI-driven na kapaligiran para tukuyin ang item na ito"
       },
       {
+        "property": "forCourse",
         "title": "Kurso",
         "description": "OER Schema: kursong para sa pagtatasang ito."
       }

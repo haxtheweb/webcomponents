@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Маленькая подпись"
       },
       {
+        "property": "heading",
         "title": "Заголовок"
       },
       {
+        "property": "image",
         "title": "Картинка"
       },
       {
+        "property": "alt",
         "title": "Что показывает картинка"
       },
       {
+        "property": "flip",
         "title": "Картинка справа"
       },
       {
+        "property": "color",
         "title": "Цвет тени (имя DDD, пусто — по палитре)"
       }
     ]

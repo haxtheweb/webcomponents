@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Daneyên berhevdanê (JSON)"
       },
       {
+        "property": "a",
         "title": "ID-ya platforma çep"
       },
       {
+        "property": "b",
         "title": "ID-ya platforma rast"
       }
     ]

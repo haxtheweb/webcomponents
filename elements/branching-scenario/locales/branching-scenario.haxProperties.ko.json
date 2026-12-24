@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "제목",
         "description": "머리글에 표시되는 시나리오 이름."
       },
       {
+        "property": "start",
         "title": "시작 장면",
         "description": "학습자가 시작하는 장면의 ID. 첫 장면에서 시작하려면 비워 두세요."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "강조 색상",
         "description": "머리글 칩, 버튼, 선택지 테두리에 쓸 색상(선택 사항)."
       }

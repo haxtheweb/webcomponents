@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ចំណងជើង",
         "description": "ឈ្មោះសេណារីយ៉ូ បង្ហាញក្នុងក្បាលរបស់វា។"
       },
       {
+        "property": "start",
         "title": "ឈុតចាប់ផ្ដើម",
         "description": "id ឈុតនៃឈុតដែលអ្នករៀនចាប់ផ្ដើម។ ទុកទទេ ដើម្បីចាប់ផ្ដើមនៅឈុតដំបូង។"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ពណ៌សង្កត់",
         "description": "ពណ៌ស្រេចចិត្តសម្រាប់បន្ទះក្បាល ប៊ូតុង និងគែមនៃជម្រើស។"
       }

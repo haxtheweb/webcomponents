@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data netwọk",
         "description": "URL nke ngwugwu JSON nke netwọk (ewuru na PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Netwọk",
         "description": "Id netwọk a ga-ebu ụzọ gosi; main bụ netwọk usoro ahụ."
       },
       {
+        "property": "node",
         "title": "Taịlụ ahọpụtara",
         "description": "Id taịlụ a ga-ahọpụta mgbe netwọk ahụ meghere."
       },
       {
+        "property": "tour",
         "title": "Njem",
         "description": "Id njem a ga-amalite na ya."
       },
       {
+        "property": "listView",
         "title": "Malite na nlele ndepụta",
         "description": "Gosi netwọk ahụ dịka ndepụta ndị dị n'ime ibe ha kama eserese."
       },
       {
+        "property": "compact",
         "title": "Naanị eserese",
         "description": "Gosi naanị eserese ahụ, dịka ihe osise: enweghị isi, njem, nkọwa ma ọ bụ ogwe nzọụkwụ."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Gụọ site na",
         "description": "Malite na taịlụ ọ bụla a gụrụ site n'otu ihe nleba.",
         "options": {

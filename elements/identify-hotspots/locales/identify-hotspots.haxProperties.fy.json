@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Ofbylding",
         "description": "De ôfbylding dêr't learlingen yn sykje."
       },
       {
+        "property": "alt",
         "title": "Alternative tekst",
         "description": "Beskriuwt de ôfbylding foar minsken dy't him net sjen kinne. It wurdt nea as titel toand."
       },
       {
+        "property": "mediaTitle",
         "title": "Titel",
         "description": "In koarte sichtbere titel toand boppe de ôfbylding."
       },
       {
+        "property": "question",
         "title": "Fraach",
         "description": "Wat learlingen yn de ôfbylding fine moatte."
       },
       {
+        "property": "answers",
         "title": "Antwurden",
         "description": "Elk antwurd is in oval mei in namme op de ôfbylding. Posysje en grutte binne persintaazjes fan de ôfbylding, mjitten fan de hoeke linksboppe. By it bewurkjen wurdt elk antwurd op de ôfbylding omlijne."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pogingen",
         "description": "Hoefolle kear in learling besykje kin. 0 betsjut ûnbeheind."
       },
       {
+        "property": "maxMisses",
         "title": "Tastiene misses",
         "description": "Hoefolle misses in poging beëinigje. 0 betsjut ûnbeheind, en learlingen krije in knop Ofmeitsje."
       },
       {
+        "property": "collapsible",
         "title": "Ynklapber",
         "description": "Dizze fraach sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist."
       },
       {
+        "property": "collapsed",
         "title": "Ynklapt begjinne",
         "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de fraach en de status toant."
       },
       {
+        "property": "gradingFormat",
         "title": "Beoardielingsformaat",
         "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Leardoel",
         "description": "OER Schema: leardoel dat by dizze toetsing heart."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Namme fan de kwis",
         "description": "Kwisnamme dy't trochjûn wurdt foar gebrûk yn xAPI-stjoerde omjouwings om dit item te identifisearjen"
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is."
       }

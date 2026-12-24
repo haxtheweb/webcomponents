@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Kazalnik korakov",
         "description": "Prikaži korake kot strnjeno vrstico naslovov, ki označuje napredek. Vsebina korakov v tej postavitvi ni prikazana."
       },
       {
+        "property": "current",
         "title": "Trenutni korak",
         "description": "Korak, na katerem je bralec, šteto od 1. Prejšnji koraki so prikazani kot dokončani. Uporablja ga kazalnik korakov."
       }

@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Poʻo inoa",
         "description": "Ka mea i noi ʻia i nā haumāna e loaʻa, hōʻike ʻia ma ke poʻo."
       },
       {
+        "property": "words",
         "title": "Nā hua ʻōlelo",
         "description": "Nā hua ʻōlelo e hūnā ai. Waiho ʻia nā kikowā a me nā kaha kiko ma waho o ka mānoanoa. Papa inoa ʻia nā hua ʻōlelo komo ʻole ʻoiai ʻoe e hoʻoponopono ana a waiho ʻia no nā haumāna."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Nui mānoanoa",
         "description": "Nā hua palapala ma kēlā me kēia ʻaoʻao, 4 a i 16. E waiho hakahaka e kūpono i ka hua ʻōlelo lōʻihi loa (a hiki i 12). ʻOi aku ma mua o 12, kaʻa ʻaoʻao ma ke kelepona."
       },
       {
+        "property": "diagonal",
         "title": "Nā hua ʻōlelo hiō",
         "description": "Hūnā pū i nā hua ʻōlelo hiō. ʻOi aku ka paʻakikī."
       },
       {
+        "property": "backwards",
         "title": "Nā hua ʻōlelo i hope",
         "description": "Hūnā pū i nā hua ʻōlelo i kākau ʻia i hope. ʻOi aku ka paʻakikī."
       },
       {
+        "property": "accentColor",
         "title": "Waihoʻoluʻu koʻikoʻi",
         "description": "Waihoʻoluʻu koho no ka ʻāpana poʻo, ka hua palapala mua i koho ʻia a me ke pihi."
       }

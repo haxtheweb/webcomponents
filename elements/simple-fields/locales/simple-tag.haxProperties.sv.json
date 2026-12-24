@@ -16,6 +16,7 @@
         "description": "Härled accentfärgen automatiskt från etikettexten."
       },
       {
+        "property": "variant",
         "title": "Betydelse",
         "description": "Ge taggen en betydelsefärg. Lämna tomt för en neutral tagg.",
         "options": {

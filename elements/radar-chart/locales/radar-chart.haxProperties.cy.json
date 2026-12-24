@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teitl",
         "description": "Pennawd y siart; fe'i defnyddir hefyd fel ei enw hygyrch."
       },
       {
+        "property": "maxScore",
         "title": "Sgôr uchaf",
         "description": "Y gwerth uchaf ar y raddfa."
       },
       {
+        "property": "categories",
         "title": "Categorïau",
         "description": "Un categori fesul llinell. Angen o leiaf 3."
       },
       {
+        "property": "scores",
         "title": "Sgoriau",
         "description": "Rhifau wedi'u gwahanu gan atalnod, un fesul categori yn yr un drefn."
       },
       {
+        "property": "targetScores",
         "title": "Sgoriau targed",
         "description": "Rhifau wedi'u gwahanu gan atalnod, un fesul categori yn yr un drefn."
       },
       {
+        "property": "showLegend",
         "title": "Dangos allwedd",
         "description": "Dangos allwedd sy'n enwi'r sgoriau a'r targedau."
       },
       {
+        "property": "compact",
         "title": "Cryno",
         "description": "Siart llai heb labeli, allwedd na thabl data. Hofranwch dros bwynt i weld ei werthoedd."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Label sgôr",
         "description": "Label allwedd a thabl ar gyfer y sgoriau."
       },
       {
+        "property": "targetLabel",
         "title": "Label targed",
         "description": "Label allwedd a thabl ar gyfer y targedau."
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Zita"
       },
       {
+        "property": "phrase",
         "title": "Mutsara"
       },
       {
+        "property": "icon",
         "title": "Icon"
       },
       {
+        "property": "color",
         "title": "Ruvara (zita reDDD)"
       },
       {
+        "property": "order",
         "title": "Mbiru ipi, 1 kusvika 7"
       },
       {
+        "property": "compact",
         "title": "Kadhi diki"
       },
       {
+        "property": "link",
         "title": "Panoenda zita"
       }
     ]

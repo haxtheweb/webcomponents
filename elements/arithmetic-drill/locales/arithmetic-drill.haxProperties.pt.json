@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Nome deste exercício, mostrado no cabeçalho."
       },
       {
+        "property": "operations",
         "title": "Operações",
         "description": "Quais tipos de problema são propostos. Os alunos podem desativar qualquer um deles antes de começar.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Menor número",
         "description": "O menor número usado em um problema. Números inteiros, 0 ou mais."
       },
       {
+        "property": "max",
         "title": "Maior número",
         "description": "O maior número usado em um problema. Os resultados e divisores das divisões também ficam nesse intervalo."
       },
       {
+        "property": "count",
         "title": "Número de problemas",
         "description": "Quantos problemas há em uma rodada (1 a 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Limite de tempo",
         "description": "Segundos permitidos para uma rodada inteira. 0 significa sem cronômetro, que é o padrão: exercícios cronometrados prejudicam alunos que precisam de mais tempo. Quando definido, os alunos ainda podem desativar o cronômetro para si."
       },
       {
+        "property": "accentColor",
         "title": "Cor de destaque",
         "description": "Cor do chip do cabeçalho e dos botões. Deixe vazio para seguir o tema."
       }

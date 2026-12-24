@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Testo",
         "description": "Il testo da digitare quando l'elemento entra nella visuale."
       },
       {
+        "property": "typing",
         "title": "Digitazione",
         "description": "Mostra il cursore lampeggiante; l'elemento lo imposta mentre digita."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Ritardo",
         "description": "Millisecondi di attesa prima che inizi la digitazione."
       },
       {
+        "property": "cursorDuration",
         "title": "Durata del cursore",
         "description": "Millisecondi per cui il cursore continua a lampeggiare dopo che il testo è stato digitato."
       },
       {
+        "property": "speed",
         "title": "Velocità",
         "description": "Millisecondi per carattere; numeri più bassi digitano più velocemente."
       }

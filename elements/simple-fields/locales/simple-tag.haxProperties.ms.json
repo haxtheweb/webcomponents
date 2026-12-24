@@ -16,6 +16,7 @@
         "description": "Terbitkan warna aksen daripada teks label secara automatik."
       },
       {
+        "property": "variant",
         "title": "Makna",
         "description": "Berikan tag warna bermakna. Biarkan kosong untuk tag neutral.",
         "options": {

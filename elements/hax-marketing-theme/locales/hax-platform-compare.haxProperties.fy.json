@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ferlikingsgegevens (JSON)"
       },
       {
+        "property": "a",
         "title": "Id fan it linker platfoarm"
       },
       {
+        "property": "b",
         "title": "Id fan it rjochter platfoarm"
       }
     ]

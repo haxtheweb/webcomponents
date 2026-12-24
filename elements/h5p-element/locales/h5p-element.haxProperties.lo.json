@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ໄຟລ໌ H5P",
         "description": "ອັບໂຫຼດ ຫຼື ລິ້ງໄຟລ໌ .h5p. ມັນຖືກແຕກໄຟລ໌ໃນບຣາວເຊີ; ບໍ່ຕ້ອງການເຊີບເວີ H5P."
       }

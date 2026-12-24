@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Waar hij naartoe gaat",
         "options": {
           "cloud": "hax.cloud, het verhaal",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adres op die site (een verhaal op hax.cloud ziet eruit als stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Waar het over gaat"
       },
       {
+        "property": "compact",
         "title": "Kleine chip"
       },
       {
+        "property": "named",
         "title": "Toon in de knop waar het over gaat"
       }
     ]

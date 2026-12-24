@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "විශේෂාංග ID",
         "description": "වෙබ් විශේෂාංගයේ ID, උදාහරණයක් ලෙස anchor-positioning. webstatus.dev හි ID සොයා ගන්න; ID යනු විශේෂාංග පිටු URL එකක අවසාන කොටසයි."
       }

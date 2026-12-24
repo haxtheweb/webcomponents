@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ady"
       },
       {
+        "property": "phrase",
         "title": "Jümle"
       },
       {
+        "property": "icon",
         "title": "Ikonka"
       },
       {
+        "property": "color",
         "title": "Reňk (DDD ady)"
       },
       {
+        "property": "order",
         "title": "Haýsy sütün, 1-den 7-ä çenli"
       },
       {
+        "property": "compact",
         "title": "Kiçi kart"
       },
       {
+        "property": "link",
         "title": "Adyň ýerleşýän ýeri"
       }
     ]

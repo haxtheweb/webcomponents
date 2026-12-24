@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Multimedia",
         "description": "Os vídeos e o audio da lista de reprodución. Non se edita aquí: o esquema da páxina úsao para saber que bloques se poden soltar dentro."
       },

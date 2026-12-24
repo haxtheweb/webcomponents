@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "I-id yomboniso",
         "description": "Oko ukhetho lunxibelelana nako: ikhonkco eliya ku-# lilandelwa yile id likhokelela kulo mboniso. Oonobumba, amanani nezihlanganisi."
       },
       {
+        "property": "heading",
         "title": "Isihloko",
         "description": "Isihloko somboniso."
       },
       {
+        "property": "ending",
         "title": "Isiphelo",
         "description": "Ingaba lo mboniso uphelisa indlela, nokuba kuphume njani.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Amanqaku",
         "description": "Amanqaku okufikelela kwesi siphelo. Amanqaku aphezulu esiphelo kwimeko ngawona aphezulu."
       }

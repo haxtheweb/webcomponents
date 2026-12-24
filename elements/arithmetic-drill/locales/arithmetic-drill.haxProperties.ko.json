@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "제목",
         "description": "머리글에 표시되는 이 연습의 이름."
       },
       {
+        "property": "operations",
         "title": "연산",
         "description": "출제할 문제 종류. 학습자는 시작하기 전에 원하는 항목을 끌 수 있습니다.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "가장 작은 수",
         "description": "문제에 쓰이는 가장 작은 수. 0 이상의 정수."
       },
       {
+        "property": "max",
         "title": "가장 큰 수",
         "description": "문제에 쓰이는 가장 큰 수. 나눗셈의 답과 나누는 수도 이 범위 안에 있습니다."
       },
       {
+        "property": "count",
         "title": "문제 수",
         "description": "한 번에 나오는 문제 수(1~100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "제한 시간",
         "description": "한 번 전체에 허용되는 초. 0은 타이머 없음이며 기본값입니다. 시간 제한이 있는 연습은 시간이 더 필요한 학습자를 불리하게 합니다. 설정하더라도 학습자는 직접 타이머를 끌 수 있습니다."
       },
       {
+        "property": "accentColor",
         "title": "강조 색상",
         "description": "머리글 칩과 버튼의 색상. 테마를 따르려면 비워 두세요."
       }

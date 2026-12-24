@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Intestatura"
       },
       {
+        "property": "link",
         "title": "Fejn tmur il-buttuna"
       },
       {
+        "property": "label",
         "title": "Test tal-buttuna"
       },
       {
+        "property": "left",
         "title": "Żerriegħa tal-karattru tax-xellug"
       },
       {
+        "property": "right",
         "title": "Żerriegħa tal-karattru tal-lemin"
       }
     ]

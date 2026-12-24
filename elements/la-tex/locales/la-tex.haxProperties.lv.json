@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Attēla fons",
         "description": "Fons aiz zīmētiem attēliem. Automātiskais to pievieno tikai tad, ja zīmējums lapā būtu grūti saskatāms, piemēram, tumšas līnijas tumšajā režīmā.",
         "options": {

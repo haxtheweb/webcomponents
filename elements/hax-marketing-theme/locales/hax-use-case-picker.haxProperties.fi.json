@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX selaimessa -osoite",
         "description": "Missä linkki avautuu; siihen lisätään ?skeleton= ja &name="
       },
       {
+        "property": "exclude",
         "title": "Pois jätettävät aloitussivustot",
         "description": "Konenimet pilkuin eroteltuina"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Aloitussivustojen luettelo",
         "description": "Runkoluettelon osoite (muoto, jota app-hax lukee)"
       }

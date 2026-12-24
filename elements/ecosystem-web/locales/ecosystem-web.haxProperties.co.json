@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dati di a reta",
         "description": "URL di u pacchettu JSON di reti (custruitu in PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Reta",
         "description": "ID di a reta à mustrà prima; main hè a reta di l'ecusistema."
       },
       {
+        "property": "node",
         "title": "Casella selezziunata",
         "description": "ID d'una casella à selezziunà quandu a reta s'apre."
       },
       {
+        "property": "tour",
         "title": "Visita",
         "description": "ID d'una visita da principià."
       },
       {
+        "property": "listView",
         "title": "Principià in vista lista",
         "description": "Mustrà a reta cum'è liste annidate invece di u disegnu."
       },
       {
+        "property": "compact",
         "title": "Solu u disegnu",
         "description": "Mustrà solu u disegnu, cum'è figura: senza capu, visite, ditagli nè barra di passi."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Leghje per",
         "description": "Principià cù ogni casella letta secondu una misura.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data o růstu",
         "description": "URL složky se soubory JSON o růstu (PRAW je zveřejňuje na hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "První zobrazení",
         "description": "Které zobrazení se otevře jako první.",
         "options": {

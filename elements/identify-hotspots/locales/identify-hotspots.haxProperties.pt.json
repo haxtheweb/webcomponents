@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Imagem",
         "description": "A imagem em que os alunos procuram."
       },
       {
+        "property": "alt",
         "title": "Texto alternativo",
         "description": "Descreve a imagem para pessoas que não podem vê-la. Nunca é mostrado como título."
       },
       {
+        "property": "mediaTitle",
         "title": "Título",
         "description": "Um título curto visível mostrado acima da imagem."
       },
       {
+        "property": "question",
         "title": "Pergunta",
         "description": "O que os alunos devem encontrar na imagem."
       },
       {
+        "property": "answers",
         "title": "Respostas",
         "description": "Cada resposta é uma oval com nome na imagem. Posição e tamanho são porcentagens da imagem, medidas a partir do canto superior esquerdo. Durante a edição, todas as respostas aparecem contornadas na imagem."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Tentativas",
         "description": "Quantas vezes um aluno pode tentar. 0 significa ilimitado."
       },
       {
+        "property": "maxMisses",
         "title": "Erros permitidos",
         "description": "Quantos erros encerram uma tentativa. 0 significa ilimitado, e os alunos recebem um botão Concluir."
       },
       {
+        "property": "collapsible",
         "title": "Recolhível",
         "description": "Mostrar esta pergunta como uma linha que abre e fecha. Abrir uma fecha as outras perguntas recolhíveis ao lado."
       },
       {
+        "property": "collapsed",
         "title": "Começar recolhido",
         "description": "Quando recolhível, começar como uma linha fechada que mostra só a pergunta e o status."
       },
       {
+        "property": "gradingFormat",
         "title": "Formato de avaliação",
         "description": "OER Schema: formato de avaliação desta atividade avaliativa (por ex. pontos, letra, porcentagem, conclusão)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Objetivo de aprendizagem",
         "description": "OER Schema: objetivo de aprendizagem associado a esta avaliação."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nome do questionário",
         "description": "Nome do questionário repassado para identificar este item em ambientes baseados em xAPI"
       },
       {
+        "property": "forCourse",
         "title": "Curso",
         "description": "OER Schema: curso a que esta avaliação se destina."
       }

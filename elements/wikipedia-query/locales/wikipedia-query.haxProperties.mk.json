@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Име на статијата",
         "description": "Збор за пребарување на Википедија."
       },
       {
+        "property": "hideTitle",
         "title": "Сокриј наслов",
         "description": "Дали да се прикаже насловот на статијата."
       },
       {
+        "property": "language",
         "title": "Јазик",
         "description": "Јазикот на статијата.",
         "options": {

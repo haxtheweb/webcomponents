@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "یہ کون ہے"
       },
       {
+        "property": "preset",
         "title": "کردار کی قسم"
       },
       {
+        "property": "seed",
         "title": "کردار کا بیج"
       },
       {
+        "property": "color",
         "title": "اسٹیج کا رنگ (DDD نام)"
       },
       {
+        "property": "link",
         "title": "بٹن کہاں جاتا ہے"
       },
       {
+        "property": "label",
         "title": "بٹن کا متن"
       }
     ]

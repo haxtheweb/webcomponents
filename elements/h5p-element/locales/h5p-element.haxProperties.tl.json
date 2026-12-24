@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P file",
         "description": "Mag-upload o mag-link ng .h5p na file. Ina-unpack ito sa browser; hindi kailangan ng H5P server."
       }

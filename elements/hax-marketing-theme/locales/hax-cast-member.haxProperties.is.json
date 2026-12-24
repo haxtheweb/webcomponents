@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Hver þetta er"
       },
       {
+        "property": "preset",
         "title": "Tegund persónu"
       },
       {
+        "property": "seed",
         "title": "Fræ persónu"
       },
       {
+        "property": "color",
         "title": "Litur sviðs (DDD-heiti)"
       },
       {
+        "property": "link",
         "title": "Hvert hnappurinn vísar"
       },
       {
+        "property": "label",
         "title": "Texti hnapps"
       }
     ]

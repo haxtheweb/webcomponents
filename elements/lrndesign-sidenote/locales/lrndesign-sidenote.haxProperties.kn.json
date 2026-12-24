@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ಲೇಬಲ್",
         "description": "ಪಕ್ಕದ ಟಿಪ್ಪಣಿಯ ಲೇಬಲ್."
       },
       {
+        "property": "icon",
         "title": "ಐಕಾನ್",
         "description": "ಪಕ್ಕದ ಟಿಪ್ಪಣಿಯ ಐಕಾನ್."
       },
       {
+        "slot": "",
         "title": "ವಿಷಯ",
         "description": "ಪಕ್ಕದ ಟಿಪ್ಪಣಿಯ ವಿಷಯ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ಬಣ್ಣ",
         "description": "ಪಕ್ಕದ ಟಿಪ್ಪಣಿಗೆ ಹಚ್ಚುವ ಬಣ್ಣ."
       }

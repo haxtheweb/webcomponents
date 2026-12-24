@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nomo"
       },
       {
+        "property": "phrase",
         "title": "Frazo"
       },
       {
+        "property": "icon",
         "title": "Piktogramo"
       },
       {
+        "property": "color",
         "title": "Koloro (DDD-nomo)"
       },
       {
+        "property": "order",
         "title": "Kiu kolono, 1 ĝis 7"
       },
       {
+        "property": "compact",
         "title": "Malgranda karto"
       },
       {
+        "property": "link",
         "title": "Kie la nomo iras"
       }
     ]

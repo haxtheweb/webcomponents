@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Plegable",
         "description": "Mostra aquesta pregunta com una fila que s'obre i es tanca. En obrir-ne una es tanquen les altres preguntes plegables que hi ha al costat."
       },
       {
+        "property": "collapsed",
         "title": "Comença plegada",
         "description": "Quan és plegable, comença com una fila tancada que només mostra la pregunta i el seu estat."
       },

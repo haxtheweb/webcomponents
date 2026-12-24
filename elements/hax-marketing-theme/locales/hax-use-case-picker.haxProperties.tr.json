@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Tarayıcıdaki HAX adresi",
         "description": "Bağlantının açıldığı yer; ?skeleton= ve &name= eklenir"
       },
       {
+        "property": "exclude",
         "title": "Dışarıda bırakılacak başlangıç siteleri",
         "description": "Makine adları, virgülle ayrılmış"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Başlangıç sitesi listesi",
         "description": "İskelet listesinin adresi (app-hax'ın okuduğu biçim)"
       }

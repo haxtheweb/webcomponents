@@ -21,6 +21,7 @@
         "description": "Sakrij ikonu koja naglašava tekst"
       },
       {
+        "property": "appearance",
         "title": "Izgled",
         "description": "Koliko je dugme naglašeno.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Veličina",
         "description": "Veličina dugmeta.",
         "options": {

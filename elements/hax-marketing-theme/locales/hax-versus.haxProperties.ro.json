@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Titlu"
       },
       {
+        "property": "link",
         "title": "Unde duce butonul"
       },
       {
+        "property": "label",
         "title": "Textul butonului"
       },
       {
+        "property": "left",
         "title": "Seed-ul personajului din stânga"
       },
       {
+        "property": "right",
         "title": "Seed-ul personajului din dreapta"
       }
     ]

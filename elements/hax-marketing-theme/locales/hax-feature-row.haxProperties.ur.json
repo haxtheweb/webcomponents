@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "چھوٹا لیبل"
       },
       {
+        "property": "heading",
         "title": "سرخی"
       },
       {
+        "property": "image",
         "title": "تصویر"
       },
       {
+        "property": "alt",
         "title": "تصویر کیا دکھاتی ہے"
       },
       {
+        "property": "flip",
         "title": "تصویر دائیں جانب"
       },
       {
+        "property": "color",
         "title": "سائے کا رنگ (DDD نام، خالی ہو تو پیلیٹ کی پیروی)"
       }
     ]

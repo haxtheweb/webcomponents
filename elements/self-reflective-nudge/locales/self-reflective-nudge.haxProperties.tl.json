@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Uri ng input",
         "description": "Paano iniuulat ng mag-aaral ang kanyang lagay. Parehong gumagamit ng sukat na 0 hanggang 4 (marka: F=0, D=1, C=2, B=3, A=4; mood: napakababa=0 hanggang napakaganda=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Tanong",
         "description": "Tanong para sa mag-aaral. Iwanang walang laman para gamitin ang default ng uri ng input."
       },
       {
+        "property": "nudges",
         "title": "Mga paalala",
         "description": "Puna na ipinapakita para sa isang saklaw ng mga sagot. Ang unang tumutugmang saklaw ang ginagamit."
       }

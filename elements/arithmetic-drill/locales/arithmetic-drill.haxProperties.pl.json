@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tytuł",
         "description": "Nazwa tego ćwiczenia, widoczna w nagłówku."
       },
       {
+        "property": "operations",
         "title": "Działania",
         "description": "Jakie rodzaje zadań są zadawane. Uczący się mogą wyłączyć dowolne z nich przed startem.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Najmniejsza liczba",
         "description": "Najmniejsza liczba używana w zadaniu. Liczby całkowite, 0 lub więcej."
       },
       {
+        "property": "max",
         "title": "Największa liczba",
         "description": "Największa liczba używana w zadaniu. Wyniki dzielenia i dzielniki też mieszczą się w tym zakresie."
       },
       {
+        "property": "count",
         "title": "Liczba zadań",
         "description": "Ile zadań jest w jednej rundzie (od 1 do 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Limit czasu",
         "description": "Liczba sekund na całą rundę. 0 oznacza brak licznika i jest wartością domyślną: ćwiczenia na czas krzywdzą uczących się, którzy potrzebują więcej czasu. Gdy limit jest ustawiony, uczący się nadal mogą sami wyłączyć licznik."
       },
       {
+        "property": "accentColor",
         "title": "Kolor akcentu",
         "description": "Kolor etykiety nagłówka i przycisków. Pozostaw puste, aby użyć motywu."
       }

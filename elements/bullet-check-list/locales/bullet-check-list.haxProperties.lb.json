@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Numm vun der Lëscht. Gëtt als Bezeechnung vun der Grupp vu Kontrollkëschtercher virgelies."
       },
       {
+        "property": "items",
         "title": "Elementer",
         "description": "All Element ass e Kontrollkëschtchen. Ugekräizt oder desaktivéiert Elementer kënnen d'Lieser net änneren."
       },
       {
+        "property": "ordered",
         "title": "Nummeréiert",
         "description": "Eng nummeréiert Lëscht amplaz enger Lëscht mat Punkte weisen."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Ännert d'Faarwen, fir zu stop-note ze passen.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Späicher-ID",
         "description": "Eendeiteg ID, fir de Fortschrëtt vum Lieser op sengem Apparat ze späicheren. Automatesch generéiert; ännert se just, fir de Fortschrëtt tëscht Lëschten ze deelen oder fir nei unzefänken."
       }

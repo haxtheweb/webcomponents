@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "د نوملړ دوتنه (JSON)"
       },
       {
+        "property": "show",
         "title": "لید: landed، lab یا code"
       },
       {
+        "property": "limit",
         "title": "د ښودلو لپاره تر ټولو ډېر خلک (0 یعنې ټول)"
       }
     ]

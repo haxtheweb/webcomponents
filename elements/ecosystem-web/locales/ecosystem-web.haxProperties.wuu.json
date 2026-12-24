@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "网数据",
         "description": "网个 JSON 包个 URL（辣 PRAW 里构建，ecosystem-webs.json）。"
       },
       {
+        "property": "web",
         "title": "网",
         "description": "先显示个网个 id；main 就是生态网。"
       },
       {
+        "property": "node",
         "title": "选中个方块",
         "description": "网打开个辰光要选中个方块个 id。"
       },
       {
+        "property": "tour",
         "title": "导览",
         "description": "开始个导览个 id。"
       },
       {
+        "property": "listView",
         "title": "用列表视图开始",
         "description": "拿网显示成嵌套列表，勿用图画。"
       },
       {
+        "property": "compact",
         "title": "只要图画",
         "description": "只显示图画，当插图：呒没标题、导览、详情或者步骤栏。"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "按……看",
         "description": "开始辰光每个方块侪按一种度量看。",
         "options": {

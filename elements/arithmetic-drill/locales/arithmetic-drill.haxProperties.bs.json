@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Naziv ove vježbe, prikazan u zaglavlju."
       },
       {
+        "property": "operations",
         "title": "Operacije",
         "description": "Koje vrste zadataka se postavljaju. Učenici mogu isključiti bilo koju od njih prije početka.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Najmanji broj",
         "description": "Najmanji broj koji se koristi u zadatku. Cijeli brojevi, 0 ili više."
       },
       {
+        "property": "max",
         "title": "Najveći broj",
         "description": "Najveći broj koji se koristi u zadatku. Rezultati dijeljenja i djelioci također ostaju u ovom rasponu."
       },
       {
+        "property": "count",
         "title": "Broj zadataka",
         "description": "Koliko zadataka ima u jednoj rundi (od 1 do 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Vremensko ograničenje",
         "description": "Sekunde dozvoljene za cijelu rundu. 0 znači bez tajmera, što je zadano: vježbe s vremenskim ograničenjem obaraju učenike kojima treba više vremena. Kad je postavljeno, učenici i dalje mogu sami sebi isključiti tajmer."
       },
       {
+        "property": "accentColor",
         "title": "Akcentna boja",
         "description": "Boja oznake u zaglavlju i dugmadi. Ostavite prazno da prati temu."
       }

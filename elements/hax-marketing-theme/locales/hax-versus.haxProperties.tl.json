@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Heading"
       },
       {
+        "property": "link",
         "title": "Kung saan pupunta ang button"
       },
       {
+        "property": "label",
         "title": "Teksto ng button"
       },
       {
+        "property": "left",
         "title": "Seed ng kaliwang karakter"
       },
       {
+        "property": "right",
         "title": "Seed ng kanang karakter"
       }
     ]

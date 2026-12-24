@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nume"
       },
       {
+        "property": "phrase",
         "title": "Expresie"
       },
       {
+        "property": "icon",
         "title": "Pictogramă"
       },
       {
+        "property": "color",
         "title": "Culoare (nume DDD)"
       },
       {
+        "property": "order",
         "title": "Ce pilon, de la 1 la 7"
       },
       {
+        "property": "compact",
         "title": "Fișă mică"
       },
       {
+        "property": "link",
         "title": "Unde apare numele"
       }
     ]

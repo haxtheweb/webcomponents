@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ڄار ڊيٽا",
         "description": "ڄارن جي JSON بنڊل جو URL (PRAW ۾ ٺهيل، ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "ڄار",
         "description": "پهرين ڏيکارڻ لاءِ ڄار جي id؛ main ماحولياتي نظام جو ڄار آهي."
       },
       {
+        "property": "node",
         "title": "چونڊيل ٽائل",
         "description": "ڄار کلڻ وقت چونڊڻ لاءِ ٽائل جي id."
       },
       {
+        "property": "tour",
         "title": "دورو",
         "description": "شروع ڪرڻ لاءِ دوري جي id."
       },
       {
+        "property": "listView",
         "title": "فهرست ڏيک ۾ شروع ڪريو",
         "description": "ڊرائنگ بدران ڄار کي اندروني فهرستن طور ڏيکاريو."
       },
       {
+        "property": "compact",
         "title": "رڳو ڊرائنگ",
         "description": "رڳو ڊرائنگ ڏيکاريو، شڪل طور: نه هيڊر، نه دورا، نه تفصيل، نه قدم پٽي."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "پيماني موجب",
         "description": "هر ٽائل کي هڪ پيماني سان پڙهي شروع ڪريو.",
         "options": {

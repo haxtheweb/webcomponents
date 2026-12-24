@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Ցանցի տվյալներ",
         "description": "Ցանցերի JSON փաթեթի URL-ը (կառուցված PRAW-ում, ecosystem-webs.json)։"
       },
       {
+        "property": "web",
         "title": "Ցանց",
         "description": "Առաջինը ցուցադրվող ցանցի ID-ն. main-ը էկոհամակարգի ցանցն է։"
       },
       {
+        "property": "node",
         "title": "Ընտրված սալիկ",
         "description": "Սալիկի ID, որը պետք է ընտրվի ցանցը բացելիս։"
       },
       {
+        "property": "tour",
         "title": "Շրջայց",
         "description": "Շրջայցի ID, որով սկսել։"
       },
       {
+        "property": "listView",
         "title": "Սկսել ցանկի տեսքով",
         "description": "Ցույց տալ ցանցը որպես ներդրված ցանկեր՝ գծագրի փոխարեն։"
       },
       {
+        "property": "compact",
         "title": "Միայն գծագիրը",
         "description": "Ցույց տալ միայն գծագիրը որպես պատկեր՝ առանց վերնագրի, շրջայցերի, մանրամասների կամ քայլերի գոտու։"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Ըստ չափանիշի",
         "description": "Սկսել՝ յուրաքանչյուր սալիկ կարդալով մեկ չափանիշով։",
         "options": {

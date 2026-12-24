@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Okugoqekayo",
         "description": "Bonisa lombuzo njengomugqa ovulekayo futhi ovalekayo. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eseduze kwawo."
       },
       {
+        "property": "collapsed",
         "title": "Qala kugoqiwe",
         "description": "Uma kugoqekayo, qala njengomugqa ovaliwe obonisa umbuzo nesimo sawo kuphela."
       },

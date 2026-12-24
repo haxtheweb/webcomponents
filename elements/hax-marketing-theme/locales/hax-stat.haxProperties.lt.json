@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Skaičius, iki kurio didėti"
       },
       {
+        "property": "prefix",
         "title": "Prieš skaičių"
       },
       {
+        "property": "suffix",
         "title": "Po skaičiaus"
       },
       {
+        "property": "value",
         "title": "Žodžiai vietoj skaičiaus"
       },
       {
+        "property": "label",
         "title": "Ką jis skaičiuoja"
-      },
-      {
-        "title": "Istorijos adresas hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

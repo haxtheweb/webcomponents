@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Médias",
         "description": "Les vidéos et l'audio de la playlist. Non modifié ici : le plan de la page s'en sert pour savoir quels blocs peuvent y être déposés."
       },

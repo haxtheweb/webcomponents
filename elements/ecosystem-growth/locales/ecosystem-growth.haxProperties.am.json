@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "የእድገት ውሂብ",
         "description": "የእድገት JSON ፋይሎችን የያዘው አቃፊ URL (PRAW በ hax.cloud/data/growth/ ያትማቸዋል)።"
       },
       {
+        "property": "view",
         "title": "የመጀመሪያ እይታ",
         "description": "መጀመሪያ የሚከፈተው የትኛው እይታ ነው።",
         "options": {

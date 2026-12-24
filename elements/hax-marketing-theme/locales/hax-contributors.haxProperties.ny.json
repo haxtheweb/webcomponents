@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fayilo ya mayina (JSON)"
       },
       {
+        "property": "show",
         "title": "Mawonekedwe: landed, lab kapena code"
       },
       {
+        "property": "limit",
         "title": "Anthu ochuluka kwambiri owonetsa (0 ndi onse)"
       }
     ]

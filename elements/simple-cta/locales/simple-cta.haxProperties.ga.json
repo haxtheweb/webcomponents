@@ -21,6 +21,7 @@
         "description": "Folaigh an deilbhín a úsáidtear chun téacs a aiceannú"
       },
       {
+        "property": "appearance",
         "title": "Cuma",
         "description": "Cé mhéad béime atá ag an gcnaipe.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Méid",
         "description": "Méid an chnaipe.",
         "options": {

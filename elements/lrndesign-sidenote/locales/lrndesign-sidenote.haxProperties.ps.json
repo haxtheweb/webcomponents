@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "لیبل",
         "description": "د څنګ یادښت لیبل."
       },
       {
+        "property": "icon",
         "title": "انځورګوټی",
         "description": "د څنګ یادښت انځورګوټی."
       },
       {
+        "slot": "",
         "title": "منځپانګه",
         "description": "د څنګ یادښت منځپانګه."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "رنګ",
         "description": "هغه رنګ چې څنګ یادښت پرې رنګ کېږي."
       }

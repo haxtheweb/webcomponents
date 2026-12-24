@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Cé hé seo"
       },
       {
+        "property": "preset",
         "title": "Cineál carachtair"
       },
       {
+        "property": "seed",
         "title": "Síol an charachtair"
       },
       {
+        "property": "color",
         "title": "Dath an stáitse (ainm DDD)"
       },
       {
+        "property": "link",
         "title": "Cá dtéann an cnaipe"
       },
       {
+        "property": "label",
         "title": "Téacs an chnaipe"
       }
     ]

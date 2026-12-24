@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Àdírẹ́sì HAX nínú aṣàwákiri",
         "description": "Ibi tí ìjápọ̀ ń ṣí; a ń ṣàfikún ?skeleton= àti &name= sí i"
       },
       {
+        "property": "exclude",
         "title": "Àwọn ojú-òpó ìbẹ̀rẹ̀ láti fi sílẹ̀",
         "description": "Àwọn orúkọ ẹ̀rọ, tí a fi kọ́mà yà"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Àkójọ ojú-òpó ìbẹ̀rẹ̀",
         "description": "Àdírẹ́sì àkójọ egungun (fọ́ọ̀mù tí app-hax ń kà)"
       }

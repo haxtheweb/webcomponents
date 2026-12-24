@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Dzina la nkhani",
         "description": "Mawu ofufuza pa Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Bisa mutu",
         "description": "Kusiya kuti mutu wa nkhani uwonetsedwe kapena ayi."
       },
       {
+        "property": "language",
         "title": "Chiyankhulo",
         "description": "Chiyankhulo cha nkhaniyo.",
         "options": {

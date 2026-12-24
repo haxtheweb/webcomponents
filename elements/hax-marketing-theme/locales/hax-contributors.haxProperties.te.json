@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "రోస్టర్ ఫైల్ (JSON)"
       },
       {
+        "property": "show",
         "title": "వీక్షణ: landed, lab లేదా code"
       },
       {
+        "property": "limit",
         "title": "చూపించాల్సిన గరిష్ఠ వ్యక్తులు (0 అంటే అందరూ)"
       }
     ]

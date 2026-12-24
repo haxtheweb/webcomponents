@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Picha au video",
         "description": "Faili ya JPG, PNG, WebP, GIF, MP4 au WebM."
       },
       {
+        "property": "alt",
         "title": "Maandishi mbadala",
         "description": "Eleza picha. Acha tupu ikiwa ni pambo tu."
       },
       {
+        "property": "heading",
         "title": "Kichwa",
         "description": "Kichwa kinachoonyeshwa juu ya media. Acha tupu kwa kutokuwa na kichwa."
       },
       {
+        "slot": "",
         "title": "Maandishi",
         "description": "Maandishi yanayoonyeshwa chini ya kichwa, juu ya media."
       },
       {
+        "property": "fullWidth",
         "title": "Upana kamili",
         "description": "Enea ukingo hadi ukingo badala ya kukaa ndani ya safu wima ya maudhui."
       },
       {
+        "property": "height",
         "title": "Urefu",
         "options": {
           "tall": "Ndefu",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Uwekaji fremu",
         "description": "Jinsi picha inavyokaa kwa kila ukubwa wa skrini"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Fifisha",
         "description": "Rangi iliyowekwa juu ya media. Kukiwa na kichwa au maandishi huwa ipo kila wakati, ili maandishi yabaki yanasomeka.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Nafasi ya maandishi",
         "options": {
           "bottom": "Chini",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Sehemu ya kulenga kwa upana",
         "description": "Sehemu ya picha inayobaki ikionekana inapokatwa, kutoka 0 (kushoto) hadi 100 (kulia)."
       },
       {
+        "property": "focalY",
         "title": "Sehemu ya kulenga kwenda chini",
         "description": "Sehemu ya picha inayobaki ikionekana inapokatwa, kutoka 0 (juu) hadi 100 (chini)."
       }

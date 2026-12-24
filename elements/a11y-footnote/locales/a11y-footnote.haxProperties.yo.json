@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Àkọsílẹ̀",
         "description": "Ọ̀rọ̀ àkọsílẹ̀ ìsàlẹ̀ náà."
       },
       {
+        "property": "noPreview",
         "title": "Kò sí àyẹ̀wò ṣáájú",
         "description": "Má ṣe fi àkọsílẹ̀ náà hàn nígbà tí òǹkàwé bá rá lé tàbí fojú sí nọ́mbà náà."
       }

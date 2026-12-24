@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Numero della figura",
         "description": "Numero o breve etichetta per la figura, ad es. 1.3"
       },
       {
+        "property": "description",
         "title": "Descrizione",
         "description": "Breve descrizione della figura"
       }

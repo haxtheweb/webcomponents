@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Iwwerschrëft"
       },
       {
+        "property": "link",
         "title": "Wouhi de Knäppchen féiert"
       },
       {
+        "property": "label",
         "title": "Knäppchentext"
       },
       {
+        "property": "left",
         "title": "Seed vum lénke Personnage"
       },
       {
+        "property": "right",
         "title": "Seed vum rietse Personnage"
       }
     ]

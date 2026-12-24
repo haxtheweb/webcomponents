@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "لیبل",
         "description": "نمبر کیہ ناپدا اے۔"
       },
       {
+        "property": "value",
         "title": "قدر",
         "description": "نمبر۔ سادا نمبر صفحے دی بولی مطابق گروپ ہوندا اے؛ ہور کجھ وی جیویں لکھیا اے وکھدا اے۔"
       },
       {
+        "property": "change",
         "title": "بدلاؤ",
         "description": "ایہہ کیویں بدلیا، لفظاں وچ، جیویں ایس سمیسٹر 6%۔"
       },
       {
+        "property": "trend",
         "title": "سمت",
         "description": "کیہ بدلاؤ اتے اے یا ہیٹھاں۔",
         "options": {

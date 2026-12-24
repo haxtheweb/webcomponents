@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Nooca gelinta",
         "description": "Sida ardaygu u sheego xaaladdiisa. Labaduba waxay isticmaalaan cabbir 0 ilaa 4 (darajo: F=0, D=1, C=2, B=3, A=4; niyad: aad u liita=0 ilaa aad u wanaagsan=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Su'aal",
         "description": "Su'aal loogu talagalay ardayga. Ka tag madhan si loo isticmaalo qiimaha caadiga ah ee nooca gelinta."
       },
       {
+        "property": "nudges",
         "title": "Tilmaamo",
         "description": "Jawaab-celin lagu muujiyo kala duwanaansho jawaabo. Waxaa la isticmaalaa kala duwanaanshaha ugu horreeya ee ku habboon."
       }

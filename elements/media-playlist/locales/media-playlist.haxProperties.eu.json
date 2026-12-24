@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Multimedia",
         "description": "Erreprodukzio-zerrendako bideoak eta audioak. Hemen ez da editatzen: orriaren eskemak blokeak non jaregin daitezkeen jakiteko erabiltzen du."
       },

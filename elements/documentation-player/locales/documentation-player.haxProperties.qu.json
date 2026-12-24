@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Qillqakuna willay willañiqi",
         "description": "Elementowan hamuq qillqakuna willay (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Pusay storyboard",
         "description": "Elementowan hamuq kuyuy storyboard (tag.motion.json). Munaspalla."
       },
       {
+        "property": "videoSrc",
         "title": "Video yachachiy",
         "description": "Elementomanta huk pisi video (YouTube, Vimeo utaq video willañiqi). Qillqakuna willaypi kaq videota rantin."
       },
       {
+        "property": "tab",
         "title": "Pestañapi kichay",
         "description": "Mayqin pestañam ñawpaqta rikuchikun.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Pusayta kikillanmanta purichiy",
         "description": "Purichiq rikhuriqtinlla pusayta qallariy. Ñawinchaq pisi kuyuyta munaptinqa manam kasukunchu."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Pusay yachaywa",
         "description": "Achka pusayniyuq elementokunapaq, mayqin yachaywatam ñawpaqta kichana (kayhina add-blocks). Ch'usaqta saqiy hatun kaqpaq."
       },
       {
+        "property": "demoHref",
         "title": "Kawsaq rikuchiy t'inki",
         "description": "Rikuchiy pukyuta kichay ñit'ina maymanchus rin. Ñawpaqmanta repositoriopi demo q'ipiman."
       },
       {
+        "property": "docsHref",
         "title": "Qillqakuna t'inki",
         "description": "Hunt'asqa qillqakuna ñit'ina maymanchus rin, kayhina tupaq Learn HAX p'anqa."
       }

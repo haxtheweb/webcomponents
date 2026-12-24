@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P 파일",
         "description": ".h5p 파일을 업로드하거나 링크하세요. 브라우저에서 압축이 풀리므로 H5P 서버가 필요 없습니다."
       }

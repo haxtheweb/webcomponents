@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlık",
         "description": "Başlığında gösterilen senaryonun adı."
       },
       {
+        "property": "start",
         "title": "Başlangıç sahnesi",
         "description": "Öğrenenlerin başladığı sahnenin kimliği. İlk sahneden başlamak için boş bırakın."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Vurgu rengi",
         "description": "Başlık etiketi, düğmeler ve seçenek kenarı için isteğe bağlı renk."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Dokezo",
         "description": "Maandishi ya tanbihi."
       },
       {
+        "property": "noPreview",
         "title": "Hakuna hakiki",
         "description": "Usionyeshe dokezo msomaji anapoelea juu ya namba au kuilenga."
       }

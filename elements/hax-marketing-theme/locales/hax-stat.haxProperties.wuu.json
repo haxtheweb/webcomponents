@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "要数到个数字"
       },
       {
+        "property": "prefix",
         "title": "数字前头"
       },
       {
+        "property": "suffix",
         "title": "数字后头"
       },
       {
+        "property": "value",
         "title": "用文字代替数字"
       },
       {
+        "property": "label",
         "title": "伊数个是啥"
-      },
-      {
-        "title": "hax.cloud 上个故事地址（stories/ee450a19）"
       },
       {
         "property": "story",

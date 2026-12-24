@@ -16,6 +16,7 @@
         "description": "Lei die aksentkleur outomaties van die etiketteks af."
       },
       {
+        "property": "variant",
         "title": "Betekenis",
         "description": "Gee die etiket 'n betekeniskleur. Laat leeg vir 'n neutrale etiket.",
         "options": {

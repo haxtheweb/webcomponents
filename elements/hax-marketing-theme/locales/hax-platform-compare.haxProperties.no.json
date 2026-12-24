@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Sammenligningsdata (JSON)"
       },
       {
+        "property": "a",
         "title": "ID for venstre plattform"
       },
       {
+        "property": "b",
         "title": "ID for høyre plattform"
       }
     ]

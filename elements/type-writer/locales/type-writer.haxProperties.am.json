@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "ጽሑፍ",
         "description": "ኤለመንቱ ወደ እይታ ሲሸበለል የሚተየበው ጽሑፍ።"
       },
       {
+        "property": "typing",
         "title": "መተየብ",
         "description": "የሚብለጨለጨውን ጠቋሚ አሳይ፤ ኤለመንቱ በሚተይብበት ጊዜ ይህን ያዘጋጃል።"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "መዘግየት",
         "description": "መተየብ ከመጀመሩ በፊት የሚጠበቁ ሚሊሰከንዶች።"
       },
       {
+        "property": "cursorDuration",
         "title": "የጠቋሚ ቆይታ",
         "description": "ጽሑፉ ከተተየበ በኋላ ጠቋሚው መብለጭለጩን የሚቀጥልባቸው ሚሊሰከንዶች።"
       },
       {
+        "property": "speed",
         "title": "ፍጥነት",
         "description": "በአንድ ቁምፊ ሚሊሰከንዶች፤ ዝቅተኛ ቁጥሮች በፍጥነት ይተይባሉ።"
       }

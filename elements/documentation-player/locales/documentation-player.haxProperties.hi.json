@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "दस्तावेज़ डेटा फ़ाइल",
         "description": "एलिमेंट के साथ आने वाला दस्तावेज़ डेटा (lib/tag.docs.json)।"
       },
       {
+        "property": "motionSrc",
         "title": "walkthrough स्टोरीबोर्ड",
         "description": "एलिमेंट के साथ आने वाला मोशन स्टोरीबोर्ड (tag.motion.json)। वैकल्पिक।"
       },
       {
+        "property": "videoSrc",
         "title": "वीडियो ट्यूटोरियल",
         "description": "एलिमेंट के बारे में एक छोटा वीडियो (YouTube, Vimeo या वीडियो फ़ाइल)। दस्तावेज़ डेटा के वीडियो को ओवरराइड करता है।"
       },
       {
+        "property": "tab",
         "title": "इस टैब पर खोलें",
         "description": "कौन सा टैब पहले दिखता है।",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "walkthrough अपने आप चलाएँ",
         "description": "प्लेयर दिखते ही walkthrough शुरू करें। पाठक कम गति पसंद करे तो अनदेखा किया जाता है।"
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "walkthrough विषय",
         "description": "कई walkthrough वाले एलिमेंट के लिए, पहले कौन सा विषय खोलें (जैसे add-blocks)। मुख्य के लिए खाली छोड़ें।"
       },
       {
+        "property": "demoHref",
         "title": "लाइव डेमो लिंक",
         "description": "डेमो स्रोत खोलें बटन कहाँ ले जाता है। डिफ़ॉल्ट रूप से रिपॉज़िटरी में डेमो फ़ोल्डर।"
       },
       {
+        "property": "docsHref",
         "title": "दस्तावेज़ लिंक",
         "description": "पूरे दस्तावेज़ का बटन कहाँ ले जाता है, जैसे मेल खाता Learn HAX पेज।"
       }

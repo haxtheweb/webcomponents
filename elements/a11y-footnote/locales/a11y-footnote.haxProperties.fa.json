@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "یادداشت",
         "description": "متن پانویس."
       },
       {
+        "property": "noPreview",
         "title": "بدون پیش‌نمایش",
         "description": "وقتی خواننده روی عدد می‌رود یا فوکوس می‌کند، یادداشت را نشان نده."
       }

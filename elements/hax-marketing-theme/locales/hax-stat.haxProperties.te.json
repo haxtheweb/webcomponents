@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "లెక్కించాల్సిన సంఖ్య"
       },
       {
+        "property": "prefix",
         "title": "సంఖ్యకు ముందు"
       },
       {
+        "property": "suffix",
         "title": "సంఖ్య తర్వాత"
       },
       {
+        "property": "value",
         "title": "సంఖ్యకు బదులుగా పదాలు"
       },
       {
+        "property": "label",
         "title": "అది ఏమి లెక్కిస్తుంది"
-      },
-      {
-        "title": "hax.cloudలో కథ చిరునామా (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Tarmoq ma’lumotlari",
         "description": "Tarmoqlarning JSON to‘plami URL manzili (PRAW da qurilgan, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Tarmoq",
         "description": "Birinchi ko‘rsatiladigan tarmoq ID si; main — ekotizim tarmog‘i."
       },
       {
+        "property": "node",
         "title": "Tanlangan katak",
         "description": "Tarmoq ochilganda tanlanadigan katak ID si."
       },
       {
+        "property": "tour",
         "title": "Sayohat",
         "description": "Boshlanadigan sayohat ID si."
       },
       {
+        "property": "listView",
         "title": "Ro‘yxat ko‘rinishida boshlash",
         "description": "Tarmoqni chizma o‘rniga ichma-ich ro‘yxatlar sifatida ko‘rsatish."
       },
       {
+        "property": "compact",
         "title": "Faqat chizma",
         "description": "Faqat chizmani rasm sifatida ko‘rsatish: sarlavha, sayohatlar, tafsilotlar yoki bosqich paneli yo‘q."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "O‘lchov bo‘yicha",
         "description": "Har bir katakni bitta o‘lchov bo‘yicha o‘qib boshlash.",
         "options": {

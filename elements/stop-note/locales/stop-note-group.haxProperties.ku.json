@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etîket",
         "description": "Navê komê ku xwînerên ekranê ragihînin, wek Şîret an Çi nû ye."
       },
       {
+        "slot": "",
         "title": "Not",
         "description": "Notên rawestanê di komê de. Kartên rêwerzê, notên kêlekê û gotinên bi çarçove jî dikarin bên zêdekirin."
       }

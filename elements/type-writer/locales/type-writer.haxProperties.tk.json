@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "Element görnüşe girende ýazyljak tekst."
       },
       {
+        "property": "typing",
         "title": "Ýazylýar",
         "description": "Ýalpyldaýan kursory görkez; element ýazýarka muny belleýär."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Gijikdirme",
         "description": "Ýazmak başlamazdan öň garaşylýan millisekuntlar."
       },
       {
+        "property": "cursorDuration",
         "title": "Kursoryň dowamlylygy",
         "description": "Tekst ýazylandan soň kursoryň ýalpyldamagyny dowam edýän millisekuntlary."
       },
       {
+        "property": "speed",
         "title": "Tizlik",
         "description": "Her nyşan üçin millisekuntlar; kiçi sanlar has çalt ýazýar."
       }

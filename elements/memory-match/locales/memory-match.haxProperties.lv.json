@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Virsraksts",
         "description": "Uzdevums, kas tiek rādīts galvenē, piemēram: Savienojiet terminu ar tā funkciju."
       },
       {
+        "property": "pairs",
         "title": "Pāri",
         "description": "Katrs pāris ir divas kārtis, kas pieder kopā, parasti termins un tā nozīme. Pusei nepieciešams teksts, attēls vai abi."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akcenta krāsa",
         "description": "Neobligāta krāsa galvenes etiķetei, kāršu mugurpusei un pogai."
       }

@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Ta'ãngachu'i"
       },
       {
+        "property": "label",
         "title": "Teraguã"
       }
     ]

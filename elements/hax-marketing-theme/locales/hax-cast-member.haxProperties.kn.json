@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ಇವರು ಯಾರು"
       },
       {
+        "property": "preset",
         "title": "ಪಾತ್ರದ ಪ್ರಕಾರ"
       },
       {
+        "property": "seed",
         "title": "ಪಾತ್ರದ ಬೀಜ (seed)"
       },
       {
+        "property": "color",
         "title": "ವೇದಿಕೆ ಬಣ್ಣ (DDD ಹೆಸರು)"
       },
       {
+        "property": "link",
         "title": "ಬಟನ್ ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ"
       },
       {
+        "property": "label",
         "title": "ಬಟನ್ ಪಠ್ಯ"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "ബ്രൗസറിലെ HAX വിലാസം",
         "description": "ലിങ്ക് തുറക്കുന്നിടം; അതിൽ ?skeleton=, &name= എന്നിവ ചേർക്കും"
       },
       {
+        "property": "exclude",
         "title": "ഒഴിവാക്കേണ്ട സ്റ്റാർട്ടർ സൈറ്റുകൾ",
         "description": "മെഷീൻ പേരുകൾ, കോമ ഉപയോഗിച്ച് വേർതിരിച്ചത്"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "സ്റ്റാർട്ടർ സൈറ്റ് പട്ടിക",
         "description": "സ്കെലിറ്റൺ പട്ടികയുടെ വിലാസം (app-hax വായിക്കുന്ന ഫോർമാറ്റ്)"
       }

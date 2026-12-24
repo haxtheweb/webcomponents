@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "मजकूर",
         "description": "एलिमेंट दृश्यात स्क्रोल झाल्यावर टाइप करून दाखवायचा मजकूर."
       },
       {
+        "property": "typing",
         "title": "टाइप होत आहे",
         "description": "लुकलुकणारा कर्सर दाखवा; एलिमेंट टाइप करत असताना हे स्वतः सेट करतो."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "विलंब",
         "description": "टाइपिंग सुरू होण्यापूर्वी थांबायचे मिलिसेकंद."
       },
       {
+        "property": "cursorDuration",
         "title": "कर्सर कालावधी",
         "description": "मजकूर टाइप झाल्यानंतर कर्सर लुकलुकत राहतो ते मिलिसेकंद."
       },
       {
+        "property": "speed",
         "title": "वेग",
         "description": "प्रति अक्षर मिलिसेकंद; कमी संख्या जलद टाइप करतात."
       }

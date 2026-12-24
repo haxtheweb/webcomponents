@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ชื่อ"
       },
       {
+        "property": "phrase",
         "title": "วลี"
       },
       {
+        "property": "icon",
         "title": "ไอคอน"
       },
       {
+        "property": "color",
         "title": "สี (ชื่อ DDD)"
       },
       {
+        "property": "order",
         "title": "เสาหลักใด 1 ถึง 7"
       },
       {
+        "property": "compact",
         "title": "การ์ดเล็ก"
       },
       {
+        "property": "link",
         "title": "ตำแหน่งของชื่อ"
       }
     ]

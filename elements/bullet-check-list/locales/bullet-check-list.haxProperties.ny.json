@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mutu",
         "description": "Dzina la mndandanda. Limawerengedwa mokweza ngati chilembo cha gulu la mabokosi ochonga."
       },
       {
+        "property": "items",
         "title": "Zinthu",
         "description": "Chinthu chilichonse ndi bokosi lochonga. Zinthu zochongedwa kapena zoletsedwa sizingasinthidwe ndi owerenga."
       },
       {
+        "property": "ordered",
         "title": "Za manambala",
         "description": "Onetsani mndandanda wa manambala m'malo mwa wa madontho."
       },
       {
+        "property": "status",
         "title": "Momwe zilili",
         "description": "Imasintha mitundu kuti ifanane ndi stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID yosungira",
         "description": "ID yapadera yogwiritsidwa ntchito kukumbukira kupita patsogolo kwa owerenga pa chipangizo chawo. Imapangidwa yokha; isintheni kokha kuti mugawane kupita patsogolo pakati pa mindandanda kapena kuyambanso."
       }

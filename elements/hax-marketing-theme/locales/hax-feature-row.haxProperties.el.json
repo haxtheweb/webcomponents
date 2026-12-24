@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Μικρή ετικέτα"
       },
       {
+        "property": "heading",
         "title": "Επικεφαλίδα"
       },
       {
+        "property": "image",
         "title": "Εικόνα"
       },
       {
+        "property": "alt",
         "title": "Τι δείχνει η εικόνα"
       },
       {
+        "property": "flip",
         "title": "Εικόνα στα δεξιά"
       },
       {
+        "property": "color",
         "title": "Χρώμα σκιάς (όνομα DDD, κενό ακολουθεί την παλέτα)"
       }
     ]

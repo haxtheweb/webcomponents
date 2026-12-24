@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "פֿאַרגלײַך־דאַטן (JSON)"
       },
       {
+        "property": "a",
         "title": "לינקע פּלאַטפֿאָרמע id"
       },
       {
+        "property": "b",
         "title": "רעכטע פּלאַטפֿאָרמע id"
       }
     ]

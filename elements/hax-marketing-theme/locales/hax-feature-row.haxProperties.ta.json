@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "சிறிய லேபிள்"
       },
       {
+        "property": "heading",
         "title": "தலைப்பு"
       },
       {
+        "property": "image",
         "title": "படம்"
       },
       {
+        "property": "alt",
         "title": "படம் என்ன காட்டுகிறது"
       },
       {
+        "property": "flip",
         "title": "வலதுபுறம் படம்"
       },
       {
+        "property": "color",
         "title": "நிழல் நிறம் (DDD பெயர், காலியாக இருந்தால் தட்டைப் பின்பற்றும்)"
       }
     ]

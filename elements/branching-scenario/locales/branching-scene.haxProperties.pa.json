@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ਦ੍ਰਿਸ਼ ID",
         "description": "ਚੋਣਾਂ ਕਿਸ ਨਾਲ ਜੁੜਦੀਆਂ ਹਨ: # ਅਤੇ ਇਸ ID ਵਾਲਾ ਲਿੰਕ ਇਸ ਦ੍ਰਿਸ਼ ਤੇ ਲੈ ਜਾਂਦਾ ਹੈ। ਅੱਖਰ, ਅੰਕ ਅਤੇ ਹਾਈਫ਼ਨ।"
       },
       {
+        "property": "heading",
         "title": "ਸਿਰਲੇਖ",
         "description": "ਦ੍ਰਿਸ਼ ਦਾ ਸਿਰਲੇਖ।"
       },
       {
+        "property": "ending",
         "title": "ਅੰਤ",
         "description": "ਕੀ ਇਹ ਦ੍ਰਿਸ਼ ਕਿਸੇ ਰਾਹ ਨੂੰ ਖਤਮ ਕਰਦਾ ਹੈ, ਅਤੇ ਨਤੀਜਾ ਕਿਵੇਂ ਰਿਹਾ।",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "ਸਕੋਰ",
         "description": "ਇਸ ਅੰਤ ਤੇ ਪਹੁੰਚਣ ਦਾ ਸਕੋਰ। ਦ੍ਰਿਸ਼ਟਾਂਤ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਅੰਤ ਸਕੋਰ ਹੀ ਵੱਧ ਤੋਂ ਵੱਧ ਹੈ।"
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nosaukums"
       },
       {
+        "property": "phrase",
         "title": "Frāze"
       },
       {
+        "property": "icon",
         "title": "Ikona"
       },
       {
+        "property": "color",
         "title": "Krāsa (DDD nosaukums)"
       },
       {
+        "property": "order",
         "title": "Kurš pīlārs, no 1 līdz 7"
       },
       {
+        "property": "compact",
         "title": "Maza kartīte"
       },
       {
+        "property": "link",
         "title": "Kur atrodas nosaukums"
       }
     ]

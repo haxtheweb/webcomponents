@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Teraguã",
         "description": "Jehaipy ykegua teraguã."
       },
       {
+        "property": "icon",
         "title": "Ta'ãngachu'i",
         "description": "Jehaipy ykegua ta'ãngachu'i."
       },
       {
+        "slot": "",
         "title": "Tekoha",
         "description": "Jehaipy ykegua tekoha."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Sa'y",
         "description": "Sa'y oñemoĩva jehaipy ykeguápe."
       }

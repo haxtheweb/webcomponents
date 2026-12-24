@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teideal",
         "description": "Ainm an druil seo, taispeánta ina cheanntásc."
       },
       {
+        "property": "operations",
         "title": "Oibríochtaí",
         "description": "Na cineálacha fadhbanna a chuirtear. Is féidir le foghlaimeoirí aon cheann díobh seo a mhúchadh sula dtosaíonn siad.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "An uimhir is lú",
         "description": "An uimhir is lú a úsáidtear i bhfadhb. Slánuimhreacha, 0 nó níos mó."
       },
       {
+        "property": "max",
         "title": "An uimhir is mó",
         "description": "An uimhir is mó a úsáidtear i bhfadhb. Fanann freagraí roinnte agus roinnteoirí sa raon seo freisin."
       },
       {
+        "property": "count",
         "title": "Líon na bhfadhbanna",
         "description": "Cé mhéad fadhb atá i rith amháin (1 go 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Teorainn ama",
         "description": "Soicind ceadaithe do rith iomlán. Ciallaíonn 0 gan amadóir, an réamhshocrú: teipeann drillí amaithe ar fhoghlaimeoirí a bhfuil níos mó ama de dhíth orthu. Nuair a shocraítear é, is féidir le foghlaimeoirí an t-amadóir a mhúchadh dóibh féin fós."
       },
       {
+        "property": "accentColor",
         "title": "Dath aibhsithe",
         "description": "Dath shlis an cheanntáisc agus na gcnaipí. Fág folamh chun an téama a leanúint."
       }

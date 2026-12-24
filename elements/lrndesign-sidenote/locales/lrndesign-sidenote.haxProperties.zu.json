@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ilebula",
         "description": "Ilebula yenothi eseceleni."
       },
       {
+        "property": "icon",
         "title": "Isithonjana",
         "description": "Isithonjana senothi eseceleni."
       },
       {
+        "slot": "",
         "title": "Okuqukethwe",
         "description": "Okuqukethwe kwenothi eseceleni."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Umbala",
         "description": "Umbala inothi eseceleni elinombala wawo."
       }

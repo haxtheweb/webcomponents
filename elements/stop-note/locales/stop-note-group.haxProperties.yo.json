@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Àmì",
         "description": "Orúkọ fún ẹgbẹ́ náà tí àwọn olùka ojú-ìbòjú ń kéde, bí Àwọn ìmọ̀ràn tàbí Ohun tuntun."
       },
       {
+        "slot": "",
         "title": "Àwọn àkọsílẹ̀",
         "description": "Àwọn àkọsílẹ̀ ìdúró inú ẹgbẹ́ náà. A tún lè ṣàfikún àwọn káàdì ìtọ́ni, àkọsílẹ̀ ẹ̀gbẹ́ àti àyọlò ní férémù."
       }

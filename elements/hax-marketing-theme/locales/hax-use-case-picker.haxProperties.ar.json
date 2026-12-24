@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "عنوان HAX في المتصفح",
         "description": "المكان الذي يُفتح فيه الرابط؛ تُضاف إليه ?skeleton= و&name="
       },
       {
+        "property": "exclude",
         "title": "مواقع البداية المستبعدة",
         "description": "أسماء آلية، مفصولة بفواصل"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "قائمة مواقع البداية",
         "description": "عنوان قائمة الهياكل (الصيغة التي يقرؤها app-hax)"
       }

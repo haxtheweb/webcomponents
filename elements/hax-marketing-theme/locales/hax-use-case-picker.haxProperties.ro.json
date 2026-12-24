@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adresa HAX în browser",
         "description": "Unde se deschide linkul; i se adaugă ?skeleton= și &name="
       },
       {
+        "property": "exclude",
         "title": "Site-uri de pornire de omis",
         "description": "Nume de sistem, separate prin virgulă"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista site-urilor de pornire",
         "description": "Adresa listei de schelete (formatul pe care îl citește app-hax)"
       }

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "იარლიყი",
         "description": "გვერდითი შენიშვნის იარლიყი."
       },
       {
+        "property": "icon",
         "title": "ხატულა",
         "description": "გვერდითი შენიშვნის ხატულა."
       },
       {
+        "slot": "",
         "title": "შინაარსი",
         "description": "გვერდითი შენიშვნის შინაარსი."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ფერი",
         "description": "ფერი, რომლითაც გვერდითი შენიშვნა შეფერილია."
       }

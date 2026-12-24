@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Ọnụọgụ a ga-agụ ruo"
       },
       {
+        "property": "prefix",
         "title": "Tupu ọnụọgụ ahụ"
       },
       {
+        "property": "suffix",
         "title": "Mgbe ọnụọgụ ahụ gasịrị"
       },
       {
+        "property": "value",
         "title": "Okwu kama ọnụọgụ"
       },
       {
+        "property": "label",
         "title": "Ihe ọ na-agụ"
-      },
-      {
-        "title": "Adreesị akụkọ na hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Judhul",
         "description": "Ditampilake ing ndhuwur diagram lan dienggo minangka jenenge."
       },
       {
+        "property": "code",
         "title": "Sumber diagram",
         "description": "Teks Mermaid, contone: flowchart TD, banjur siji baris saben pranala kayata A[Draft] --> B{Ready?}. Tambah |label| sawise panah kanggo menehi label. Gambar dianyari nalika panjenengan ngetik."
       },
       {
+        "property": "description",
         "title": "Alternatif teks",
         "description": "Gambarake apa sing dituduhake diagram kanggo wong sing ora bisa ndeleng. Kosongake ing bagan alir supaya langkah-langkahe didhaptar otomatis."
       },
       {
+        "slot": "caption",
         "title": "Katrangan",
         "description": "Katrangan pilihan sing ditampilake ing sangisore diagram."
       },
       {
+        "property": "showSource",
         "title": "Tampilake sumber",
         "description": "Tampilake teks diagram ing sandhinge gambar."
       },
       {
+        "property": "showDescription",
         "title": "Tampilake alternatif teks",
         "description": "Tampilake alternatif teks ing sangisore gambar. Tansah kasedhiya kanggo pamaca layar."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Berkas sumber",
         "description": "Alamat berkas .mmd sing digambar tinimbang teks ing ndhuwur (https utawa path ing situs iki)."
       },
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna chip lambang ing judhul."
       }

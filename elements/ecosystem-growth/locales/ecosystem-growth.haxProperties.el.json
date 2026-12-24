@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Δεδομένα ανάπτυξης",
         "description": "URL του φακέλου που περιέχει τα αρχεία JSON ανάπτυξης (το PRAW τα δημοσιεύει στο hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Πρώτη προβολή",
         "description": "Ποια προβολή ανοίγει πρώτη.",
         "options": {

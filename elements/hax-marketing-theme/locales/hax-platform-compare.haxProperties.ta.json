@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ஒப்பீட்டுத் தரவு (JSON)"
       },
       {
+        "property": "a",
         "title": "இடது தள id"
       },
       {
+        "property": "b",
         "title": "வலது தள id"
       }
     ]

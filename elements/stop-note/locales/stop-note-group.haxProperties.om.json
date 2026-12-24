@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Maqaa",
         "description": "Maqaa garee dubbistoonni iskiriinii beeksisan, kan akka Gorsa ykn Maaltu haaraa."
       },
       {
+        "slot": "",
         "title": "Yaadannoowwan",
         "description": "Stop note garee keessa jiran. Kaardiiwwan qajeelfamaa, yaadannoowwan cinaa fi wabiiwwan gaaddisa qabanis dabalamuu danda'u."
       }

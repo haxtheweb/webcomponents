@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tiêu đề",
         "description": "Tên của tình huống, hiển thị ở phần đầu."
       },
       {
+        "property": "start",
         "title": "Cảnh bắt đầu",
         "description": "ID của cảnh mà người học bắt đầu. Để trống để bắt đầu ở cảnh đầu tiên."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Màu nhấn",
         "description": "Màu tùy chọn cho nhãn đầu, các nút và viền của một lựa chọn."
       }

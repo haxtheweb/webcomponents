@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Tapanga",
         "description": "Te mea e inea ana e te tau."
       },
       {
+        "property": "value",
         "title": "Uara",
         "description": "Te tau. Ka whakarōpūhia tētahi tau noa e ai ki te reo o te whārangi; ko ētahi atu ka whakaaturia pērā i te tuhinga."
       },
       {
+        "property": "change",
         "title": "Panoni",
         "description": "Te āhua o tōna panoni, ki ngā kupu, pērā i te 6% i tēnei wāhanga."
       },
       {
+        "property": "trend",
         "title": "Ahunga",
         "description": "Mēnā kei te piki, kei te heke rānei te panoni.",
         "options": {

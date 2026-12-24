@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Gittiği yer",
         "options": {
           "cloud": "hax.cloud, hikâye",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "O sitedeki adres (hax.cloud'daki bir hikâye stories/ee450a19 gibi görünür)"
       },
       {
+        "property": "about",
         "title": "Ne hakkında olduğu"
       },
       {
+        "property": "compact",
         "title": "Küçük çip"
       },
       {
+        "property": "named",
         "title": "Ne hakkında olduğunu düğmede göster"
       }
     ]

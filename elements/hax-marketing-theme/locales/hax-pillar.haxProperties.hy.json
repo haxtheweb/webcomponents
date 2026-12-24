@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Անուն"
       },
       {
+        "property": "phrase",
         "title": "Արտահայտություն"
       },
       {
+        "property": "icon",
         "title": "Պատկերակ"
       },
       {
+        "property": "color",
         "title": "Գույն (DDD անուն)"
       },
       {
+        "property": "order",
         "title": "Որ սյունը՝ 1-ից 7"
       },
       {
+        "property": "compact",
         "title": "Փոքր քարտ"
       },
       {
+        "property": "link",
         "title": "Որտեղ է գտնվում անունը"
       }
     ]

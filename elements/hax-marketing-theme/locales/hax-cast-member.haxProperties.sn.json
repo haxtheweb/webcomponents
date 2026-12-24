@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ndiani uyu"
       },
       {
+        "property": "preset",
         "title": "Rudzi rwemunhu"
       },
       {
+        "property": "seed",
         "title": "Mbeu yemunhu"
       },
       {
+        "property": "color",
         "title": "Ruvara rwechikuva (zita reDDD)"
       },
       {
+        "property": "link",
         "title": "Panoenda bhatani"
       },
       {
+        "property": "label",
         "title": "Mavara ebhatani"
       }
     ]

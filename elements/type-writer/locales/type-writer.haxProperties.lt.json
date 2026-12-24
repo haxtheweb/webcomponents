@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekstas",
         "description": "Tekstas, kuris bus išrašytas, kai elementas atsiras matomoje srityje."
       },
       {
+        "property": "typing",
         "title": "Rašoma",
         "description": "Rodyti mirksintį žymeklį; elementas tai nustato, kol rašo."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Delsa",
         "description": "Milisekundės, kurias laukti, kol prasidės rašymas."
       },
       {
+        "property": "cursorDuration",
         "title": "Žymeklio trukmė",
         "description": "Milisekundės, kurias žymeklis toliau mirksi išrašius tekstą."
       },
       {
+        "property": "speed",
         "title": "Greitis",
         "description": "Milisekundės vienam simboliui; mažesni skaičiai rašo greičiau."
       }

@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Gambar",
         "description": "Gambar papan siswa mapanake label."
       },
       {
+        "property": "alt",
         "title": "Teks alternatif",
         "description": "Nggambarake gambar kanggo wong sing ora bisa ndeleng. Aja nuduhake panggonan label."
       },
       {
+        "property": "mediaTitle",
         "title": "Judhul gambar",
         "description": "Judhul cendhak sing katon kanggo gambar, ditampilake ing ndhuwure."
       },
       {
+        "property": "question",
         "title": "Pitakon",
         "description": "Apa sing kudu ditindakake siswa karo label."
       },
       {
+        "property": "answers",
         "title": "Label lan zona",
         "description": "Saben item yaiku label sing bisa dipapanake siswa. Wenehi label jeneng zona kanggo mapanake zonane ing gambar; label tanpa jeneng zona yaiku luwihan sing ora duwe panggonan. Angka zona yaiku persen saka gambar."
       },
       {
+        "slot": "caption",
         "title": "Katrangan",
         "description": "Katrangan pilihan sing ditampilake ing sangisore gambar."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Upaya",
         "description": "Kaping pira siswa bisa mriksa. 0 tegese tanpa wates."
       },
       {
+        "property": "randomize",
         "title": "Acak label",
         "description": "Tampilake label ing urutan sing beda saben ngunjungi."
       },
       {
+        "property": "collapsible",
         "title": "Bisa dilempit",
         "description": "Tampilake pitakon iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji nutup pitakon lempitan liyane ing sandhinge."
       },
       {
+        "property": "collapsed",
         "title": "Wiwiti kalempit",
         "description": "Yen bisa dilempit, wiwiti minangka baris ketutup sing mung nampilake pitakon lan statuse."
       },
       {
+        "property": "gradingFormat",
         "title": "Format biji",
         "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Tujuan sinau",
         "description": "OER Schema: tujuan sinau sing gegandhengan karo penilaian iki."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Jeneng kuis",
         "description": "Jeneng kuis sing dienggo kanggo identifikasi xAPI ing sistem analitik."
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus sing dituju penilaian iki."
       }

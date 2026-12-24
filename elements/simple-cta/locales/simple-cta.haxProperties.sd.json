@@ -21,6 +21,7 @@
         "description": "متن کي نمايان ڪرڻ لاءِ استعمال ٿيل آئڪن لڪايو"
       },
       {
+        "property": "appearance",
         "title": "ظاهري شڪل",
         "description": "بٽڻ تي ڪيترو زور آهي.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ماپ",
         "description": "بٽڻ جي ماپ.",
         "options": {

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlık",
         "description": "Listenin adı. Onay kutusu grubunun etiketi olarak sesli okunur."
       },
       {
+        "property": "items",
         "title": "Öğeler",
         "description": "Her öğe bir onay kutusudur. İşaretli veya devre dışı öğeler okuyucular tarafından değiştirilemez."
       },
       {
+        "property": "ordered",
         "title": "Numaralı",
         "description": "Madde işaretli yerine numaralı bir liste göster."
       },
       {
+        "property": "status",
         "title": "Durum",
         "description": "Renkleri stop-note ile eşleşecek şekilde değiştirir.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Depolama kimliği",
         "description": "Okuyucu ilerlemesini cihazlarında hatırlamak için kullanılan benzersiz kimlik. Otomatik oluşturulur; yalnızca listeler arasında ilerlemeyi paylaşmak veya sıfırdan başlamak için değiştirin."
       }

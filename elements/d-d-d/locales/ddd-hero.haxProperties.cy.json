@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Delwedd neu fideo",
         "description": "Ffeil JPG, PNG, WebP, GIF, MP4 neu WebM."
       },
       {
+        "property": "alt",
         "title": "Testun amgen",
         "description": "Disgrifiwch y ddelwedd. Gadewch yn wag pan fydd yn addurn yn unig."
       },
       {
+        "property": "heading",
         "title": "Pennawd",
         "description": "Pennawd a ddangosir dros y cyfryngau. Gadewch yn wag am ddim."
       },
       {
+        "slot": "",
         "title": "Testun",
         "description": "Testun a ddangosir o dan y pennawd, dros y cyfryngau."
       },
       {
+        "property": "fullWidth",
         "title": "Lled llawn",
         "description": "Rhedeg o ymyl i ymyl yn lle eistedd yng ngholofn y cynnwys."
       },
       {
+        "property": "height",
         "title": "Uchder",
         "options": {
           "tall": "Tal",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Fframio",
         "description": "Sut mae'r llun yn eistedd ar bob maint sgrin"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Pylu",
         "description": "Lliw wedi'i osod dros y cyfryngau. Gyda phennawd neu destun mae un bob amser, fel bod y testun yn aros yn ddarllenadwy.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Safle'r testun",
         "options": {
           "bottom": "Gwaelod",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Canolbwynt ar draws",
         "description": "Y rhan o'r ddelwedd sy'n aros yn y golwg pan gaiff ei thocio, o 0 (chwith) i 100 (de)."
       },
       {
+        "property": "focalY",
         "title": "Canolbwynt i lawr",
         "description": "Y rhan o'r ddelwedd sy'n aros yn y golwg pan gaiff ei thocio, o 0 (top) i 100 (gwaelod)."
       }

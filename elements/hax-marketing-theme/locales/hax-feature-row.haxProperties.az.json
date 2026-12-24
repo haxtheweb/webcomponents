@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Kiçik etiket"
       },
       {
+        "property": "heading",
         "title": "Başlıq"
       },
       {
+        "property": "image",
         "title": "Şəkil"
       },
       {
+        "property": "alt",
         "title": "Şəklin nə göstərdiyi"
       },
       {
+        "property": "flip",
         "title": "Şəkil sağda"
       },
       {
+        "property": "color",
         "title": "Kölgə rəngi (DDD adı, boş olduqda palitranı izləyir)"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Shënim",
         "description": "Teksti i shënimit në fund."
       },
       {
+        "property": "noPreview",
         "title": "Pa parapamje",
         "description": "Mos e shfaq shënimin kur lexuesi kalon me miun ose fokuson numrin."
       }

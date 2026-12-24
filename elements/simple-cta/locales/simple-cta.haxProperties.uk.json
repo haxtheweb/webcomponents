@@ -21,6 +21,7 @@
         "description": "Приховати значок, що підкреслює текст"
       },
       {
+        "property": "appearance",
         "title": "Вигляд",
         "description": "Наскільки виразно виділено кнопку.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Розмір",
         "description": "Розмір кнопки.",
         "options": {

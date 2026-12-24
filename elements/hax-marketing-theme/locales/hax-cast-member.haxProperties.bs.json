@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ko je ovo"
       },
       {
+        "property": "preset",
         "title": "Vrsta lika"
       },
       {
+        "property": "seed",
         "title": "Sjeme lika"
       },
       {
+        "property": "color",
         "title": "Boja scene (DDD naziv)"
       },
       {
+        "property": "link",
         "title": "Kuda vodi dugme"
       },
       {
+        "property": "label",
         "title": "Tekst dugmeta"
       }
     ]

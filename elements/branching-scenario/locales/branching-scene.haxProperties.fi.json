@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Kohtauksen tunnus",
         "description": "Mihin valinnat linkittävät: linkki, jossa on # ja tämä tunnus, johtaa tähän kohtaukseen. Kirjaimia, numeroita ja yhdysmerkkejä."
       },
       {
+        "property": "heading",
         "title": "Otsikko",
         "description": "Kohtauksen otsikko."
       },
       {
+        "property": "ending",
         "title": "Loppu",
         "description": "Päättääkö tämä kohtaus polun, ja miten se päättyi.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Pisteet",
         "description": "Pisteet tähän loppuun pääsemisestä. Skenaarion suurin loppupistemäärä on maksimi."
       }

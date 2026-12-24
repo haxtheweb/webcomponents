@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Mubvunzo",
         "description": "Zvinobvunzwa vadzidzi. Nyora zita rechinoshanduka mumabhuraketi akakombama, se{d}, kuti uratidze kukosha kwacho."
       },
       {
+        "property": "unit",
         "title": "Chiyero",
         "description": "Chinoratidzwa semavara padivi penzvimbo yemhinduro, semuenzaniso km/h."
       },
       {
+        "property": "answer",
         "title": "Mhinduro",
         "description": "Nhamba yakarurama. Siya pasina chinhu kana fomura ichiverenga mhinduro."
       },
       {
+        "property": "formula",
         "title": "Fomura",
         "description": "Inoverenga mhinduro kubva pazvinoshanduka, semuenzaniso d / (t / 60). Inogona kushandisa + - * / ^, mabhuraketi, sqrt() ne abs(). Inoshandiswa panzvimbo pemhinduro kana yaiswa."
       },
       {
+        "property": "variables",
         "title": "Zvinoshanduka",
         "description": "Nhamba dzinoshandiswa nefomura nemubvunzo. Imwe neimwe inotora kukosha pakati pechidiki nechikuru, nematanho."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Muganhu wekukanganisa",
         "description": "Kuti kure zvakadii nemhinduro chaiyo kuchiri kuverengwa. 0 zvinoreva chaizvo, kana kutenderedzwa kunzvimbo dzedesimari dziri pazasi."
       },
       {
+        "property": "toleranceType",
         "title": "Rudzi rwemuganhu",
         "description": "Chaiyo: plus kana minus muganhu. Muzana: plus kana minus muzana iwoyo wemhinduro chaiyo.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Nzvimbo dzedesimari",
         "description": "Vadzidzi vanokumbirwa kutenderedza kunzvimbo dzakadai, uye mhinduro inoratidzwa yakatenderedzwa kwadziri. Siya pasina chinhu kuti pasave nekutenderedza."
       },
       {
+        "property": "maxAttempts",
         "title": "Kuedza",
         "description": "Kangani mudzidzi anogona kutarisa. 0 zvinoreva kusingaperi."
       },
       {
+        "property": "reroll",
         "title": "Nhamba itsva pakuedza kwese",
         "description": "Unza kukosha kutsva kwezvinoshanduka pese panoedza mudzidzi zvakare. Mhinduro yavo yekare haizoratidzwi kana vadzoka, chete kana vakarurama."
       },
       {
+        "property": "collapsible",
         "title": "Inopetwa",
         "description": "Ratidza mubvunzo uyu semutsara unovhurika nekuvhara. Kuvhura imwe kunovhara mimwe mibvunzo inopetwa iri padhuze nayo."
       },
       {
+        "property": "collapsed",
         "title": "Tanga yakapetwa",
         "description": "Kana ichipetwa, tanga semutsara wakavharwa unoratidza mubvunzo nemamiriro awo chete."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Zita rekuyedzwa",
         "description": "Zita rekuyedzwa rinoshandiswa pakuzivisa xAPI muhurongwa hwekuongorora."
       }

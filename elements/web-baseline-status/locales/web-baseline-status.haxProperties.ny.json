@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID ya chinthu",
         "description": "ID ya chinthu cha intaneti, mwachitsanzo anchor-positioning. Pezani ma ID pa webstatus.dev; ID ndi gawo lomaliza la URL ya tsamba la chinthucho."
       }

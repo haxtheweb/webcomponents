@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Piccula etichetta"
       },
       {
+        "property": "heading",
         "title": "Titulu"
       },
       {
+        "property": "image",
         "title": "Maghjina"
       },
       {
+        "property": "alt",
         "title": "Ciò chì mostra a maghjina"
       },
       {
+        "property": "flip",
         "title": "Maghjina à diritta"
       },
       {
+        "property": "color",
         "title": "Culore di l'ombra (nome DDD, biotu seguita a tavuletta)"
       }
     ]

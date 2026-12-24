@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Afbeelding of video",
         "description": "Een JPG-, PNG-, WebP-, GIF-, MP4- of WebM-bestand."
       },
       {
+        "property": "alt",
         "title": "Alternatieve tekst",
         "description": "Beschrijf de afbeelding. Laat leeg als ze alleen decoratief is."
       },
       {
+        "property": "heading",
         "title": "Kop",
         "description": "Kop die over de media wordt getoond. Laat leeg voor geen."
       },
       {
+        "slot": "",
         "title": "Tekst",
         "description": "Tekst die onder de kop, over de media wordt getoond."
       },
       {
+        "property": "fullWidth",
         "title": "Volledige breedte",
         "description": "Van rand tot rand lopen in plaats van in de inhoudskolom te staan."
       },
       {
+        "property": "height",
         "title": "Hoogte",
         "options": {
           "tall": "Hoog",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kadrering",
         "description": "Hoe de foto bij elk schermformaat staat"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Vervaging",
         "description": "Kleur die over de media ligt. Met een kop of tekst is er altijd een, zodat de tekst leesbaar blijft.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Tekstpositie",
         "options": {
           "bottom": "Onder",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Brandpunt horizontaal",
         "description": "Deel van de afbeelding dat zichtbaar blijft bij bijsnijden, van 0 (links) tot 100 (rechts)."
       },
       {
+        "property": "focalY",
         "title": "Brandpunt verticaal",
         "description": "Deel van de afbeelding dat zichtbaar blijft bij bijsnijden, van 0 (boven) tot 100 (onder)."
       }

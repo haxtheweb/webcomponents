@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "नाम"
       },
       {
+        "property": "phrase",
         "title": "वाक्यांश"
       },
       {
+        "property": "icon",
         "title": "आइकन"
       },
       {
+        "property": "color",
         "title": "रंग (DDD नाम)"
       },
       {
+        "property": "order",
         "title": "कौन सा स्तंभ, 1 से 7"
       },
       {
+        "property": "compact",
         "title": "छोटा कार्ड"
       },
       {
+        "property": "link",
         "title": "नाम कहाँ जाता है"
       }
     ]

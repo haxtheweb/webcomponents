@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fichier H5P",
         "description": "Envoyez ou liez un fichier .h5p. Il est décompressé dans le navigateur ; aucun serveur H5P n'est nécessaire."
       }

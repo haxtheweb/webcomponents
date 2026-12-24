@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Yaadannoo",
         "description": "Barreeffama yaadannoo jalaa."
       },
       {
+        "property": "noPreview",
         "title": "Duraan ilaaluun hin jiru",
         "description": "Yeroo dubbisaan lakkoofsa irra maawusii kaa'u ykn xiyyeeffatu yaadannoo hin agarsiisin."
       }

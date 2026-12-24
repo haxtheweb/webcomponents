@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Браузердегі HAX мекенжайы",
         "description": "Сілтеме қайда ашылады; оған ?skeleton= және &name= қосылады"
       },
       {
+        "property": "exclude",
         "title": "Шығарылатын бастапқы сайттар",
         "description": "Машиналық атаулар, үтірмен бөлінген"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Бастапқы сайттар тізімі",
         "description": "Қаңқалар тізімінің мекенжайы (app-hax оқитын пішім)"
       }

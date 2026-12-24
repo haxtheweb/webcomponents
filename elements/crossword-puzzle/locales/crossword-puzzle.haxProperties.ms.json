@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Tajuk",
         "description": "Tajuk atau soalan yang dipaparkan di atas silang kata."
       },
       {
+        "property": "answers",
         "title": "Perkataan",
         "description": "Setiap perkataan dan klunya. Grid dijana daripada senarai ini: perkataan terpanjang diletakkan dahulu dan yang lain menyilanginya pada huruf yang dikongsi."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Cubaan",
         "description": "Berapa kali pelajar boleh menyemak. 0 bermaksud tanpa had."
       },
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna pilihan untuk cip pengepala, perkataan aktif dan butang tindakan."
       },
       {
+        "property": "collapsible",
         "title": "Boleh dilipat",
         "description": "Tunjukkan silang kata ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh lipat lain di sebelahnya."
       },
       {
+        "property": "collapsed",
         "title": "Mula dalam keadaan dilipat",
         "description": "Apabila boleh dilipat, mula sebagai baris tertutup yang hanya menunjukkan tajuk dan statusnya."
       },
       {
+        "property": "gradingFormat",
         "title": "Format penggredan",
         "description": "OER Schema: format penggredan untuk penilaian ini (cth. mata, huruf, peratus, penyiapan)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Objektif pembelajaran",
         "description": "OER Schema: objektif pembelajaran yang dikaitkan dengan penilaian ini."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nama kuiz",
         "description": "Nama kuiz yang digunakan untuk pengenalan xAPI dalam sistem analitik."
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus yang dimaksudkan untuk penilaian ini."
       }

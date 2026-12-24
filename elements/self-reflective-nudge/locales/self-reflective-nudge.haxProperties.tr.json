@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Giriş türü",
         "description": "Öğrencinin nasıl gittiğini nasıl bildirdiği. İkisi de 0 ile 4 arasında bir ölçek kullanır (not: F=0, D=1, C=2, B=3, A=4; ruh hali: çok düşük=0, harika=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Soru",
         "description": "Öğrenciye sorulacak soru. Giriş türünün varsayılanını kullanmak için boş bırakın."
       },
       {
+        "property": "nudges",
         "title": "Hatırlatmalar",
         "description": "Bir yanıt aralığı için gösterilen geri bildirim. Eşleşen ilk aralık kullanılır."
       }

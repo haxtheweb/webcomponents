@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID yechiitiko",
         "description": "Zvinobatanidzwa nesarudzo: link ku # inoteverwa ne id iyi inotungamira kuchiitiko ichi. Mavara, nhamba nemahyphen."
       },
       {
+        "property": "heading",
         "title": "Musoro",
         "description": "Musoro wechiitiko."
       },
       {
+        "property": "ending",
         "title": "Magumo",
         "description": "Kana chiitiko ichi chichipedzisa nzira, uye kuti zvakazopera sei.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Mamakisi",
         "description": "Mamakisi ekusvika pamagumo aya. Mamakisi makuru emagumo mumamiriro ndiwo epamusoro."
       }

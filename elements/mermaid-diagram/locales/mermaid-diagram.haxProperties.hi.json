@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "शीर्षक",
         "description": "आरेख के ऊपर दिखाया जाता है और उसके नाम के रूप में उपयोग होता है।"
       },
       {
+        "property": "code",
         "title": "आरेख स्रोत",
         "description": "Mermaid टेक्स्ट, जैसे: flowchart TD, फिर हर लिंक के लिए एक पंक्ति जैसे A[Draft] --> B{Ready?}। किसी तीर को लेबल देने के लिए उसके बाद |label| जोड़ें। टाइप करते समय चित्र अपडेट होता है।"
       },
       {
+        "property": "description",
         "title": "टेक्स्ट विकल्प",
         "description": "जो लोग आरेख नहीं देख सकते उनके लिए बताएँ कि यह क्या दिखाता है। फ़्लोचार्ट पर खाली छोड़ें ताकि उसके चरण आपके लिए सूचीबद्ध हों।"
       },
       {
+        "slot": "caption",
         "title": "कैप्शन",
         "description": "आरेख के नीचे दिखाया गया वैकल्पिक कैप्शन।"
       },
       {
+        "property": "showSource",
         "title": "स्रोत दिखाएँ",
         "description": "चित्र के पास आरेख का टेक्स्ट दिखाएँ।"
       },
       {
+        "property": "showDescription",
         "title": "टेक्स्ट विकल्प दिखाएँ",
         "description": "चित्र के नीचे टेक्स्ट विकल्प दिखाएँ। यह स्क्रीन रीडरों के लिए हमेशा उपलब्ध रहता है।"
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "स्रोत फ़ाइल",
         "description": "ऊपर के टेक्स्ट के बजाय बनाने के लिए .mmd फ़ाइल का पता (https या इस साइट पर पथ)।"
       },
       {
+        "property": "accentColor",
         "title": "एक्सेंट रंग",
         "description": "हेडर में आइकन चिप का रंग।"
       }

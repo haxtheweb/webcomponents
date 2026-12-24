@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sarlavha",
         "description": "Sarlavhada ko‘rsatiladigan topshiriq, masalan: Atamani uning vazifasi bilan moslang."
       },
       {
+        "property": "pairs",
         "title": "Juftliklar",
         "description": "Har bir juftlik bir-biriga tegishli ikki karta, odatda atama va uning ma’nosi. Har bir tomonda matn, tasvir yoki ikkalasi bo‘lishi kerak."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Urg‘u rangi",
         "description": "Sarlavha belgisi, kartalar orqasi va tugma uchun ixtiyoriy rang."
       }

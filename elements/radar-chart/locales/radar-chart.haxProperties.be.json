@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Загаловак",
         "description": "Загаловак дыяграмы; таксама выкарыстоўваецца як яе даступная назва."
       },
       {
+        "property": "maxScore",
         "title": "Максімальны бал",
         "description": "Найвышэйшае значэнне на шкале."
       },
       {
+        "property": "categories",
         "title": "Катэгорыі",
         "description": "Адна катэгорыя ў радку. Патрэбна мінімум 3."
       },
       {
+        "property": "scores",
         "title": "Балы",
         "description": "Лікі праз коску, па адным на катэгорыю ў тым жа парадку."
       },
       {
+        "property": "targetScores",
         "title": "Мэтавыя балы",
         "description": "Лікі праз коску, па адным на катэгорыю ў тым жа парадку."
       },
       {
+        "property": "showLegend",
         "title": "Паказаць легенду",
         "description": "Паказаць легенду з назвамі балаў і мэтаў."
       },
       {
+        "property": "compact",
         "title": "Кампактная",
         "description": "Меншая дыяграма без подпісаў, легенды і табліцы даных. Навядзіце на кропку, каб убачыць яе значэнні."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Метка балаў",
         "description": "Метка балаў у легендзе і табліцы."
       },
       {
+        "property": "targetLabel",
         "title": "Метка мэтаў",
         "description": "Метка мэтаў у легендзе і табліцы."
       }

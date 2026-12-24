@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Skedari i listës (JSON)"
       },
       {
+        "property": "show",
         "title": "Pamja: landed, lab ose code"
       },
       {
+        "property": "limit",
         "title": "Numri maksimal i njerëzve për t'u shfaqur (0 është të gjithë)"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Maqaa xiqqaa"
       },
       {
+        "property": "heading",
         "title": "Mata-duree"
       },
       {
+        "property": "image",
         "title": "Fakkii"
       },
       {
+        "property": "alt",
         "title": "Waan fakkiin agarsiisu"
       },
       {
+        "property": "flip",
         "title": "Fakkii gara mirgaa"
       },
       {
+        "property": "color",
         "title": "Halluu gaaddisaa (maqaa DDD, duwwaan paleetii hordofa)"
       }
     ]

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlık",
         "description": "Grafiğin başlığı; erişilebilir adı olarak da kullanılır."
       },
       {
+        "property": "maxScore",
         "title": "Maksimum puan",
         "description": "Ölçekteki en yüksek değer."
       },
       {
+        "property": "categories",
         "title": "Kategoriler",
         "description": "Her satıra bir kategori. En az 3 gerekir."
       },
       {
+        "property": "scores",
         "title": "Puanlar",
         "description": "Virgülle ayrılmış sayılar, aynı sırayla her kategori için bir tane."
       },
       {
+        "property": "targetScores",
         "title": "Hedef puanlar",
         "description": "Virgülle ayrılmış sayılar, aynı sırayla her kategori için bir tane."
       },
       {
+        "property": "showLegend",
         "title": "Göstergeyi göster",
         "description": "Puanları ve hedefleri adlandıran bir gösterge göster."
       },
       {
+        "property": "compact",
         "title": "Kompakt",
         "description": "Etiket, gösterge veya veri tablosu olmayan daha küçük grafik. Değerlerini görmek için bir noktanın üzerine gelin."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Puan etiketi",
         "description": "Puanlar için gösterge ve tablo etiketi."
       },
       {
+        "property": "targetLabel",
         "title": "Hedef etiketi",
         "description": "Hedefler için gösterge ve tablo etiketi."
       }

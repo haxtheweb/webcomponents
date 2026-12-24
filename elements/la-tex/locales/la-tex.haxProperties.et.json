@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Pildi taust",
         "description": "Taust joonistatud piltide taga. Automaatne lisab selle ainult siis, kui joonist oleks lehel raske näha, näiteks tumedad jooned tumedas režiimis.",
         "options": {

@@ -16,6 +16,7 @@
         "description": "Udled accentfarven automatisk fra etiketteksten."
       },
       {
+        "property": "variant",
         "title": "Betydning",
         "description": "Giv tagget en betydningsfarve. Lad være tom for et neutralt tag.",
         "options": {

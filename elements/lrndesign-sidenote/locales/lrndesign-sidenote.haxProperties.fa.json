@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "برچسب",
         "description": "برچسب یادداشت کناری."
       },
       {
+        "property": "icon",
         "title": "نماد",
         "description": "نماد یادداشت کناری."
       },
       {
+        "slot": "",
         "title": "محتوا",
         "description": "محتوای یادداشت کناری."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "رنگ",
         "description": "رنگی که یادداشت کناری با آن رنگ‌آمیزی می‌شود."
       }

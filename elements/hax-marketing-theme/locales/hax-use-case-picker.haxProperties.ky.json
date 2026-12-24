@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Браузердеги HAX дареги",
         "description": "Шилтеме ачылган жер; ага ?skeleton= жана &name= кошулат"
       },
       {
+        "property": "exclude",
         "title": "Чыгарылып салына турган баштапкы сайттар",
         "description": "Машина аталыштары, үтүр менен бөлүнгөн"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Баштапкы сайттар тизмеси",
         "description": "Скелеттер тизмесинин дареги (app-hax окуган формат)"
       }

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Yan notun etiketi."
       },
       {
+        "property": "icon",
         "title": "Simge",
         "description": "Yan notun simgesi."
       },
       {
+        "slot": "",
         "title": "İçerik",
         "description": "Yan notun içeriği."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Renk",
         "description": "Yan notun renk tonu."
       }

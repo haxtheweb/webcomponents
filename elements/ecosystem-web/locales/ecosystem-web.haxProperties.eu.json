@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Sarearen datuak",
         "description": "Sareen JSON sortaren URLa (PRAW-en eraikia, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Sarea",
         "description": "Lehenik erakutsi beharreko sarearen IDa; main ekosistemaren sarea da."
       },
       {
+        "property": "node",
         "title": "Hautatutako lauza",
         "description": "Sarea irekitzean hautatu beharreko lauza baten IDa."
       },
       {
+        "property": "tour",
         "title": "Bisita",
         "description": "Hasteko bisita baten IDa."
       },
       {
+        "property": "listView",
         "title": "Hasi zerrenda-ikuspegian",
         "description": "Erakutsi sarea zerrenda habiaratu gisa marrazkiaren ordez."
       },
       {
+        "property": "compact",
         "title": "Marrazkia soilik",
         "description": "Erakutsi marrazkia bakarrik, irudi gisa: goibururik, bisitarik, xehetasunik edo urrats-barrarik gabe."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Irakurketa-irizpidea",
         "description": "Hasi lauza guztiak neurri bakar baten arabera irakurrita.",
         "options": {

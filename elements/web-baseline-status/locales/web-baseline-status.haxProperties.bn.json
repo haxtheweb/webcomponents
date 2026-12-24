@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ফিচার ID",
         "description": "ওয়েব ফিচারের ID, যেমন anchor-positioning। webstatus.dev-এ ID খুঁজুন; ID হলো একটি ফিচার পাতার URL-এর শেষ অংশ।"
       }

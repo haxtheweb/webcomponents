@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nota",
         "description": "Teks nota kaki."
       },
       {
+        "property": "noPreview",
         "title": "Tiada pratonton",
         "description": "Jangan tunjukkan nota apabila pembaca melayang atau memfokus pada nombor."
       }

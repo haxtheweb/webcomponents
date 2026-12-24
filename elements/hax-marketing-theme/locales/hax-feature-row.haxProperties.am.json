@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ትንሽ መለያ"
       },
       {
+        "property": "heading",
         "title": "ርዕስ"
       },
       {
+        "property": "image",
         "title": "ሥዕል"
       },
       {
+        "property": "alt",
         "title": "ሥዕሉ የሚያሳየው"
       },
       {
+        "property": "flip",
         "title": "ሥዕል በቀኝ በኩል"
       },
       {
+        "property": "color",
         "title": "የጥላ ቀለም (የ DDD ስም፣ ባዶ ከሆነ ቤተ-ቀለሙን ይከተላል)"
       }
     ]

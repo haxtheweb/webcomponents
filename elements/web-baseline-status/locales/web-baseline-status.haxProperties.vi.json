@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID tính năng",
         "description": "ID của tính năng web, ví dụ anchor-positioning. Tìm ID tại webstatus.dev; ID là phần cuối của URL trang tính năng."
       }

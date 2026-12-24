@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P faýly",
         "description": ".h5p faýlyny ýükläň ýa-da baglaň. Ol brauzerde açylýar; H5P serweri gerek däl."
       }

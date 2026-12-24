@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ki ez"
       },
       {
+        "property": "preset",
         "title": "Karaktertípus"
       },
       {
+        "property": "seed",
         "title": "Karakter kezdőértéke"
       },
       {
+        "property": "color",
         "title": "Színpad színe (DDD név)"
       },
       {
+        "property": "link",
         "title": "Hová vezet a gomb"
       },
       {
+        "property": "label",
         "title": "Gomb szövege"
       }
     ]

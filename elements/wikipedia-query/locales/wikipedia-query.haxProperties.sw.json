@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Jina la makala",
         "description": "Neno la kutafuta kwenye Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Ficha kichwa",
         "description": "Kama kichwa cha makala kionyeshe au la."
       },
       {
+        "property": "language",
         "title": "Lugha",
         "description": "Lugha ya makala.",
         "options": {

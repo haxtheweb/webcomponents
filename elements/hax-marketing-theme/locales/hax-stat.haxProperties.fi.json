@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Luku, johon lasketaan"
       },
       {
+        "property": "prefix",
         "title": "Ennen lukua"
       },
       {
+        "property": "suffix",
         "title": "Luvun jälkeen"
       },
       {
+        "property": "value",
         "title": "Sanat luvun sijaan"
       },
       {
+        "property": "label",
         "title": "Mitä se laskee"
-      },
-      {
-        "title": "Tarinan osoite hax.cloudissa (stories/ee450a19)"
       },
       {
         "property": "story",

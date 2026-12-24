@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Palyginimo duomenys (JSON)"
       },
       {
+        "property": "a",
         "title": "Kairiosios platformos ID"
       },
       {
+        "property": "b",
         "title": "Dešiniosios platformos ID"
       }
     ]

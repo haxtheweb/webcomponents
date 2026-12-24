@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "ലേഖനത്തിന്റെ പേര്",
         "description": "വിക്കിപീഡിയയിൽ തിരയാനുള്ള വാക്ക്."
       },
       {
+        "property": "hideTitle",
         "title": "തലക്കെട്ട് മറയ്ക്കുക",
         "description": "ലേഖനത്തിന്റെ തലക്കെട്ട് കാണിക്കണമോ എന്ന്."
       },
       {
+        "property": "language",
         "title": "ഭാഷ",
         "description": "ലേഖനത്തിന്റെ ഭാഷ.",
         "options": {

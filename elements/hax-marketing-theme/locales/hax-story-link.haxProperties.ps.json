@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "چېرته ځي",
         "options": {
           "cloud": "hax.cloud، کیسه",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "پر هغه سایټ پته (په hax.cloud کې کیسه داسې ښکاري لکه stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "د څه په اړه ده"
       },
       {
+        "property": "compact",
         "title": "کوچنی چپ"
       },
       {
+        "property": "named",
         "title": "په تڼۍ کې وښیاست چې د څه په اړه ده"
       }
     ]

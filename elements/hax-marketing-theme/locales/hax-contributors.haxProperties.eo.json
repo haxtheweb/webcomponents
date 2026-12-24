@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Listodosiero (JSON)"
       },
       {
+        "property": "show",
         "title": "Vido: landed, lab aŭ code"
       },
       {
+        "property": "limit",
         "title": "Plej multe da homoj por montri (0 estas ĉiuj)"
       }
     ]

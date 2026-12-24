@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "כותרת",
         "description": "ההנחיה שמוצגת בכותרת, למשל: התאימו את המונח לתפקיד שלו."
       },
       {
+        "property": "pairs",
         "title": "זוגות",
         "description": "כל זוג הוא שני קלפים ששייכים זה לזה, בדרך כלל מונח והמשמעות שלו. צד צריך טקסט, תמונה או את שניהם."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "צבע הדגשה",
         "description": "צבע אופציונלי לתג הכותרת, לגב הקלפים ולכפתור."
       }

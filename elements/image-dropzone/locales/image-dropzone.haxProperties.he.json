@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "תמונה",
         "description": "התמונה שעליה הלומדים מניחים תוויות."
       },
       {
+        "property": "alt",
         "title": "טקסט חלופי",
         "description": "מתאר את התמונה עבור אנשים שלא יכולים לראות אותה. אל תסגירו לאן התוויות הולכות."
       },
       {
+        "property": "mediaTitle",
         "title": "כותרת התמונה",
         "description": "כותרת קצרה גלויה לתמונה, שמוצגת מעליה."
       },
       {
+        "property": "question",
         "title": "שאלה",
         "description": "מה הלומדים מתבקשים לעשות עם התוויות."
       },
       {
+        "property": "answers",
         "title": "תוויות ואזורים",
         "description": "כל פריט הוא תווית שהלומדים יכולים להניח. תנו לתווית שם אזור כדי למקם את האזור שלה על התמונה; תווית בלי שם אזור היא עודפת ולא שייכת לשום מקום. מספרי האזורים הם אחוזים מהתמונה."
       },
       {
+        "slot": "caption",
         "title": "כיתוב",
         "description": "כיתוב אופציונלי שמוצג מתחת לתמונה."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "ניסיונות",
         "description": "כמה פעמים לומד יכול לבדוק. 0 פירושו ללא הגבלה."
       },
       {
+        "property": "randomize",
         "title": "ערבוב תוויות",
         "description": "הצגת התוויות בסדר שונה בכל ביקור."
       },
       {
+        "property": "collapsible",
         "title": "מתקפל",
         "description": "הצגת השאלה כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה."
       },
       {
+        "property": "collapsed",
         "title": "להתחיל מקופל",
         "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את השאלה ואת המצב שלה."
       },
       {
+        "property": "gradingFormat",
         "title": "שיטת ציון",
         "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "מטרת למידה",
         "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "שם הבוחן",
         "description": "שם הבוחן שמשמש לזיהוי xAPI במערכות ניתוח נתונים."
       },
       {
+        "property": "forCourse",
         "title": "קורס",
         "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו."
       }

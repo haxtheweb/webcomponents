@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dati di crescita",
         "description": "URL della cartella che contiene i file JSON di crescita (PRAW li pubblica su hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Prima vista",
         "description": "Quale vista si apre per prima.",
         "options": {

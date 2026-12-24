@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titolo",
         "description": "Mostrato sopra il diagramma e usato come suo nome."
       },
       {
+        "property": "code",
         "title": "Sorgente del diagramma",
         "description": "Testo Mermaid, ad esempio: flowchart TD, poi una riga per collegamento come A[Draft] --> B{Ready?}. Aggiungi |label| dopo una freccia per etichettarla. Il disegno si aggiorna mentre scrivi."
       },
       {
+        "property": "description",
         "title": "Alternativa testuale",
         "description": "Descrivi cosa mostra il diagramma per chi non può vederlo. Lascia vuoto in un diagramma di flusso per avere i passaggi elencati automaticamente."
       },
       {
+        "slot": "caption",
         "title": "Didascalia",
         "description": "Didascalia facoltativa mostrata sotto il diagramma."
       },
       {
+        "property": "showSource",
         "title": "Mostra il sorgente",
         "description": "Mostra il testo del diagramma accanto al disegno."
       },
       {
+        "property": "showDescription",
         "title": "Mostra l'alternativa testuale",
         "description": "Mostra l'alternativa testuale sotto il disegno. È sempre disponibile per i lettori di schermo."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "File sorgente",
         "description": "Indirizzo di un file .mmd da disegnare al posto del testo sopra (https o un percorso su questo sito)."
       },
       {
+        "property": "accentColor",
         "title": "Colore di accento",
         "description": "Colore dell'etichetta con icona nell'intestazione."
       }

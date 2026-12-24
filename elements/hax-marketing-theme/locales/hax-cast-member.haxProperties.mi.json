@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ko wai tēnei"
       },
       {
+        "property": "preset",
         "title": "Momo kiripuaki"
       },
       {
+        "property": "seed",
         "title": "Kākano kiripuaki"
       },
       {
+        "property": "color",
         "title": "Tae atamira (ingoa DDD)"
       },
       {
+        "property": "link",
         "title": "Te wāhi e haere ai te pātene"
       },
       {
+        "property": "label",
         "title": "Kuputuhi pātene"
       }
     ]

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Jelenetazonosító",
         "description": "Amire a választások hivatkoznak: a # jelből és ebből az azonosítóból álló hivatkozás erre a jelenetre vezet. Betűk, számok és kötőjelek."
       },
       {
+        "property": "heading",
         "title": "Címsor",
         "description": "A jelenet címsora."
       },
       {
+        "property": "ending",
         "title": "Befejezés",
         "description": "Lezár-e ez a jelenet egy utat, és hogyan végződött.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Pontszám",
         "description": "Pontszám ennek a befejezésnek az eléréséért. A forgatókönyv legmagasabb befejezési pontszáma a maximum."
       }

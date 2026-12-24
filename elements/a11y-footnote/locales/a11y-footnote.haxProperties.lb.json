@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Notiz",
         "description": "Den Text vun der Foussnot."
       },
       {
+        "property": "noPreview",
         "title": "Keng Virschau",
         "description": "D'Notiz net weisen, wann e Lieser mat der Maus iwwer d'Zuel fiert oder se fokusséiert."
       }

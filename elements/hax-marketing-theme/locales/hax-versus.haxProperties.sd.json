@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "سرخي"
       },
       {
+        "property": "link",
         "title": "بٽڻ ڪٿي وڃي ٿو"
       },
       {
+        "property": "label",
         "title": "بٽڻ جو متن"
       },
       {
+        "property": "left",
         "title": "کاٻي ڪردار جو seed"
       },
       {
+        "property": "right",
         "title": "ساڄي ڪردار جو seed"
       }
     ]

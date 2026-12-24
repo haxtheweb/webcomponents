@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "د پرتلې معلومات (JSON)"
       },
       {
+        "property": "a",
         "title": "د کیڼ پلاتفورم id"
       },
       {
+        "property": "b",
         "title": "د ښي پلاتفورم id"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Ominaisuuden tunnus",
         "description": "Verkko-ominaisuuden tunnus, esimerkiksi anchor-positioning. Löydät tunnukset osoitteesta webstatus.dev; tunnus on ominaisuussivun URL-osoitteen viimeinen osa."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fajl H5P",
         "description": "Tella' jew orbot fajl .h5p. Jinfetaħ fil-browser; l-ebda server H5P mhu meħtieġ."
       }

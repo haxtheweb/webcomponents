@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "I-ID yesigcawu",
         "description": "Lokho ukukhetha okuxhuma kukho: isixhumanisi ku-# esilandelwa yile id siholela kulesi sigcawu. Izinhlamvu, izinombolo namahayifeni."
       },
       {
+        "property": "heading",
         "title": "Isihloko",
         "description": "Isihloko sesigcawu."
       },
       {
+        "property": "ending",
         "title": "Isiphetho",
         "description": "Ukuthi lesi sigcawu siqeda indlela yini, nokuthi kuphume kanjani.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Amaphuzu",
         "description": "Amaphuzu okufinyelela kulesi siphetho. Amaphuzu aphezulu kakhulu esiphetho esimweni ayisamba esiphezulu."
       }

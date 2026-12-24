@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kam vedie",
         "options": {
           "cloud": "hax.cloud, príbeh",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adresa na danej stránke (príbeh na hax.cloud vyzerá ako stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "O čom to je"
       },
       {
+        "property": "compact",
         "title": "Malý štítok"
       },
       {
+        "property": "named",
         "title": "Zobraziť v tlačidle, o čom to je"
       }
     ]

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Rosterbestand (JSON)"
       },
       {
+        "property": "show",
         "title": "Weergave: landed, lab of code"
       },
       {
+        "property": "limit",
         "title": "Maximaal aantal te tonen mensen (0 is iedereen)"
       }
     ]

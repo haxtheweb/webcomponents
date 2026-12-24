@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "රූපය හෝ වීඩියෝව",
         "description": "JPG, PNG, WebP, GIF, MP4 හෝ WebM ගොනුවක්."
       },
       {
+        "property": "alt",
         "title": "විකල්ප පෙළ",
         "description": "රූපය විස්තර කරන්න. එය සැරසිල්ලක් පමණක් නම් හිස්ව තබන්න."
       },
       {
+        "property": "heading",
         "title": "ශීර්ෂය",
         "description": "මාධ්‍ය මත පෙන්වන ශීර්ෂය. කිසිවක් නොමැති නම් හිස්ව තබන්න."
       },
       {
+        "slot": "",
         "title": "පෙළ",
         "description": "ශීර්ෂයට පහළින්, මාධ්‍ය මත පෙන්වන පෙළ."
       },
       {
+        "property": "fullWidth",
         "title": "සම්පූර්ණ පළල",
         "description": "අන්තර්ගත තීරුවේ සිටිනවා වෙනුවට දාරයේ සිට දාරයට විහිදෙන්න."
       },
       {
+        "property": "height",
         "title": "උස",
         "options": {
           "tall": "උස",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "රාමුගත කිරීම",
         "description": "එක් එක් තිර ප්‍රමාණයේ ඡායාරූපය පිහිටන ආකාරය"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "මැකීම",
         "description": "මාධ්‍ය මත තබන වර්ණය. ශීර්ෂයක් හෝ පෙළක් ඇති විට සැමවිටම එකක් ඇති බැවින් පෙළ කියවිය හැකිව පවතී.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "පෙළ පිහිටීම",
         "options": {
           "bottom": "පහළ",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "හරස් නාභි ලක්ෂ්‍යය",
         "description": "රූපය කපන විට පෙනෙන්නට පවතින කොටස, 0 (වම) සිට 100 (දකුණ) දක්වා."
       },
       {
+        "property": "focalY",
         "title": "සිරස් නාභි ලක්ෂ්‍යය",
         "description": "රූපය කපන විට පෙනෙන්නට පවතින කොටස, 0 (ඉහළ) සිට 100 (පහළ) දක්වා."
       }

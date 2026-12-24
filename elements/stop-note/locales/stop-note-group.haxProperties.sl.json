@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Oznaka",
         "description": "Ime skupine, ki ga napovejo bralniki zaslona, na primer Nasveti ali Kaj je novega."
       },
       {
+        "slot": "",
         "title": "Opombe",
         "description": "Opombe stop v skupini. Dodate lahko tudi kartice z navodili, stranske opombe in uokvirjene citate."
       }

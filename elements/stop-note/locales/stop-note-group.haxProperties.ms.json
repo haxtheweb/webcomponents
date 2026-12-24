@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Nama kumpulan yang diumumkan oleh pembaca skrin, seperti Petua atau Apa yang baharu."
       },
       {
+        "slot": "",
         "title": "Nota",
         "description": "Stop note dalam kumpulan. Kad arahan, nota sisi dan petikan berbingkai juga boleh ditambah."
       }

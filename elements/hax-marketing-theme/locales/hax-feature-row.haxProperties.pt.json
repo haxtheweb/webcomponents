@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Rótulo pequeno"
       },
       {
+        "property": "heading",
         "title": "Título"
       },
       {
+        "property": "image",
         "title": "Imagem"
       },
       {
+        "property": "alt",
         "title": "O que a imagem mostra"
       },
       {
+        "property": "flip",
         "title": "Imagem à direita"
       },
       {
+        "property": "color",
         "title": "Cor da sombra (nome DDD; em branco segue a paleta)"
       }
     ]

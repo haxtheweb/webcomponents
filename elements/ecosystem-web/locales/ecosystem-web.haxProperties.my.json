@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ကွန်ရက် ဒေတာ",
         "description": "ကွန်ရက်များ၏ JSON အစုအဝေး URL (PRAW တွင် တည်ဆောက်ထားသော ecosystem-webs.json)။"
       },
       {
+        "property": "web",
         "title": "ကွန်ရက်",
         "description": "ပထမဆုံးပြမည့် ကွန်ရက်၏ ID; main သည် ဂေဟစနစ်ကွန်ရက် ဖြစ်သည်။"
       },
       {
+        "property": "node",
         "title": "ရွေးထားသော အကွက်",
         "description": "ကွန်ရက် ပွင့်လာသည့်အခါ ရွေးမည့် အကွက်၏ ID။"
       },
       {
+        "property": "tour",
         "title": "လှည့်လည်ကြည့်ရှုမှု",
         "description": "စတင်မည့် လှည့်လည်ကြည့်ရှုမှု၏ ID။"
       },
       {
+        "property": "listView",
         "title": "စာရင်းမြင်ကွင်းဖြင့် စတင်ရန်",
         "description": "ကွန်ရက်ကို ပုံဆွဲအစား အဆင့်ဆင့်စာရင်းများအဖြစ် ပြပါ။"
       },
       {
+        "property": "compact",
         "title": "ပုံဆွဲသာ",
         "description": "ပုံဆွဲကိုသာ ပုံအဖြစ် ပြပါ: ခေါင်းစီး၊ လှည့်လည်ကြည့်ရှုမှု၊ အသေးစိတ် သို့မဟုတ် အဆင့်ဘား မပါ။"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "ဖတ်ရှုရန် တိုင်းတာချက်",
         "description": "အကွက်တိုင်းကို တိုင်းတာချက်တစ်ခုဖြင့် ဖတ်ရှုလျက် စတင်ပါ။",
         "options": {

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Чагыштыру мәгълүматлары (JSON)"
       },
       {
+        "property": "a",
         "title": "Сул платформа ID'ы"
       },
       {
+        "property": "b",
         "title": "Уң платформа ID'ы"
       }
     ]

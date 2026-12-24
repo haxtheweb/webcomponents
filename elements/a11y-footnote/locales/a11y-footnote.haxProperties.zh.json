@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "注释",
         "description": "脚注的文本。"
       },
       {
+        "property": "noPreview",
         "title": "无预览",
         "description": "读者悬停或聚焦在数字上时不显示注释。"
       }

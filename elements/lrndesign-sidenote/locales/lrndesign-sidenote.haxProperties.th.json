@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ป้ายกำกับ",
         "description": "ป้ายกำกับของบันทึกข้าง"
       },
       {
+        "property": "icon",
         "title": "ไอคอน",
         "description": "ไอคอนของบันทึกข้าง"
       },
       {
+        "slot": "",
         "title": "เนื้อหา",
         "description": "เนื้อหาของบันทึกข้าง"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "สี",
         "description": "สีที่ใช้แต้มบันทึกข้าง"
       }

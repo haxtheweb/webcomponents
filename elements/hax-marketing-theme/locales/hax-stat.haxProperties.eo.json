@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Nombro ĝis kiu kalkuli"
       },
       {
+        "property": "prefix",
         "title": "Antaŭ la nombro"
       },
       {
+        "property": "suffix",
         "title": "Post la nombro"
       },
       {
+        "property": "value",
         "title": "Vortoj anstataŭ nombro"
       },
       {
+        "property": "label",
         "title": "Kion ĝi kalkulas"
-      },
-      {
-        "title": "Rakonta adreso ĉe hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

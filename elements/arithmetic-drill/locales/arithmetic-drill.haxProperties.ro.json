@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Numele acestui exercițiu, afișat în antet."
       },
       {
+        "property": "operations",
         "title": "Operații",
         "description": "Ce tipuri de probleme sunt puse. Cursanții pot dezactiva oricare dintre ele înainte de a începe.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Cel mai mic număr",
         "description": "Cel mai mic număr folosit într-o problemă. Numere întregi, 0 sau mai mult."
       },
       {
+        "property": "max",
         "title": "Cel mai mare număr",
         "description": "Cel mai mare număr folosit într-o problemă. Rezultatele împărțirilor și împărțitorii rămân și ei în acest interval."
       },
       {
+        "property": "count",
         "title": "Numărul de probleme",
         "description": "Câte probleme sunt într-o rundă (de la 1 la 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Limită de timp",
         "description": "Secunde permise pentru o rundă întreagă. 0 înseamnă fără cronometru, care este valoarea implicită: exercițiile cronometrate îi dezavantajează pe cursanții care au nevoie de mai mult timp. Când este setată, cursanții pot totuși opri cronometrul pentru ei înșiși."
       },
       {
+        "property": "accentColor",
         "title": "Culoare de accent",
         "description": "Culoarea etichetei din antet și a butoanelor. Lăsați gol pentru a urma tema."
       }

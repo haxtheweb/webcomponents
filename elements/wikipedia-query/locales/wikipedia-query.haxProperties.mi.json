@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Ingoa tuhinga",
         "description": "Te kupu hei rapu i te Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Huna te taitara",
         "description": "Me whakaatu rānei te taitara o te tuhinga."
       },
       {
+        "property": "language",
         "title": "Reo",
         "description": "Te reo o te tuhinga.",
         "options": {

@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Titre"
       },
       {
+        "property": "link",
         "title": "Destination du bouton"
       },
       {
+        "property": "label",
         "title": "Texte du bouton"
       },
       {
+        "property": "left",
         "title": "Graine du personnage de gauche"
       },
       {
+        "property": "right",
         "title": "Graine du personnage de droite"
       }
     ]

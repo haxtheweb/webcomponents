@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Schedariu H5P",
         "description": "Caricate o ligate un schedariu .h5p. Hè scumpressatu in u navigatore; ùn ci vole micca servitore H5P."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Giriş görnüşi",
         "description": "Talyp işleriniň nähili barýandygyny nädip habar berýär. Ikisi hem 0-dan 4-e çenli şkalany ulanýar (baha: F=0, D=1, C=2, B=3, A=4; keýp: gaty pes=0, ajaýyp=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Sorag",
         "description": "Talyp üçin sorag. Giriş görnüşiniň demirgazyk bahasyny ulanmak üçin boş goýuň."
       },
       {
+        "property": "nudges",
         "title": "Ýatlatmalar",
         "description": "Jogaplaryň aralygy üçin görkezilýän gaýtargy. Ilkinji gabat gelýän aralyk ulanylýar."
       }

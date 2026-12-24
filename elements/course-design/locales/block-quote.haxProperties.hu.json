@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Keretezett",
         "description": "Az idézet a közös blokk-kereten jelenik meg, fölötte ikonnal és címkével, így illeszkedik a megjegyzésekhez és az utasításkártyákhoz."
       }

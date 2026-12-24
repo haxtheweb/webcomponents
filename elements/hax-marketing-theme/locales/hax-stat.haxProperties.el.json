@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Αριθμός μέχρι τον οποίο μετρά"
       },
       {
+        "property": "prefix",
         "title": "Πριν από τον αριθμό"
       },
       {
+        "property": "suffix",
         "title": "Μετά τον αριθμό"
       },
       {
+        "property": "value",
         "title": "Λέξεις αντί για αριθμό"
       },
       {
+        "property": "label",
         "title": "Τι μετρά"
-      },
-      {
-        "title": "Διεύθυνση ιστορίας στο hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

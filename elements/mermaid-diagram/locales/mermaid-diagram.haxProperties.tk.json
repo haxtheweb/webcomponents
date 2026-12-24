@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Sözbaşy",
         "description": "Diagrammanyň üstünde görkezilýär we onuň ady hökmünde ulanylýar."
       },
       {
+        "property": "code",
         "title": "Diagrammanyň çeşmesi",
         "description": "Mermaid teksti, meselem: flowchart TD, soňra her baglanyşyk üçin bir setir, meselem A[Draft] --> B{Ready?}. Belgilemek üçin okdan soň |label| goşuň. Çyzgy ýazýan wagtyňyz täzelenýär."
       },
       {
+        "property": "description",
         "title": "Alternatiw tekst",
         "description": "Diagrammanyň näme görkezýändigini görüp bilmeýänler üçin beýan ediň. Blok-shemada onuň ädimleriniň siziň üçin sanawlanmagy üçin boş goýuň."
       },
       {
+        "slot": "caption",
         "title": "Ýazgy",
         "description": "Diagrammanyň aşagynda görkezilýän goşmaça ýazgy."
       },
       {
+        "property": "showSource",
         "title": "Çeşmäni görkez",
         "description": "Diagramma tekstini çyzgynyň ýanynda görkez."
       },
       {
+        "property": "showDescription",
         "title": "Alternatiw teksti görkez",
         "description": "Alternatiw teksti çyzgynyň aşagynda görkez. Ol ekran okaýjylary üçin elmydama elýeterli."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Çeşme faýly",
         "description": "Ýokardaky tekstiň ýerine çyzylmaly .mmd faýlynyň salgysy (https ýa-da bu saýtdaky ýol)."
       },
       {
+        "property": "accentColor",
         "title": "Aksent reňki",
         "description": "Sözbaşydaky ikonka nyşanynyň reňki."
       }

@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titel",
         "description": "Vises over diagrammet og bruges som dets navn."
       },
       {
+        "property": "code",
         "title": "Diagramkilde",
         "description": "Mermaid-tekst, for eksempel: flowchart TD, derefter én linje pr. forbindelse som A[Draft] --> B{Ready?}. Tilføj |label| efter en pil for at give den en etiket. Tegningen opdateres, mens du skriver."
       },
       {
+        "property": "description",
         "title": "Tekstalternativ",
         "description": "Beskriv, hvad diagrammet viser, for personer, der ikke kan se det. Lad være tom på et rutediagram for at få dets trin listet for dig."
       },
       {
+        "slot": "caption",
         "title": "Billedtekst",
         "description": "Valgfri billedtekst vist under diagrammet."
       },
       {
+        "property": "showSource",
         "title": "Vis kilden",
         "description": "Vis diagramteksten ved siden af tegningen."
       },
       {
+        "property": "showDescription",
         "title": "Vis tekstalternativet",
         "description": "Vis tekstalternativet under tegningen. Det er altid tilgængeligt for skærmlæsere."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Kildefil",
         "description": "Adressen på en .mmd-fil, der skal tegnes i stedet for teksten ovenfor (https eller en sti på dette websted)."
       },
       {
+        "property": "accentColor",
         "title": "Accentfarve",
         "description": "Farve på ikonmærket i overskriften."
       }

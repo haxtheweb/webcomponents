@@ -21,6 +21,7 @@
         "description": "Sembunyikan ikon yang digunakan untuk menyerikan teks"
       },
       {
+        "property": "appearance",
         "title": "Penampilan",
         "description": "Sejauh mana butang ditonjolkan.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Saiz",
         "description": "Saiz butang.",
         "options": {

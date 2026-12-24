@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "لیبل",
         "description": "شمېره څه اندازه کوي."
       },
       {
+        "property": "value",
         "title": "ارزښت",
         "description": "شمېره. ساده شمېره د پاڼې د ژبې له مخې ډله کېږي؛ نور هر څه لکه څنګه چې لیکل شوي ښودل کېږي."
       },
       {
+        "property": "change",
         "title": "بدلون",
         "description": "څنګه بدل شو، په کلمو کې، لکه په دې سمسټر کې 6%."
       },
       {
+        "property": "trend",
         "title": "لوری",
         "description": "آیا بدلون پورته دی که ښکته.",
         "options": {

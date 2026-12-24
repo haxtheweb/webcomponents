@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Žingsnių indikatorius",
         "description": "Rodyti žingsnius kaip kompaktišką pavadinimų eilutę, žyminčią pažangą. Šiame išdėstyme žingsnių turinys nerodomas."
       },
       {
+        "property": "current",
         "title": "Dabartinis žingsnis",
         "description": "Žingsnis, kuriame yra skaitytojas, skaičiuojant nuo 1. Ankstesni žingsniai rodomi kaip atlikti. Naudojamas žingsnių indikatoriaus."
       }

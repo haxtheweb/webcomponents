@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "الاسم"
       },
       {
+        "property": "phrase",
         "title": "العبارة"
       },
       {
+        "property": "icon",
         "title": "الأيقونة"
       },
       {
+        "property": "color",
         "title": "اللون (اسم DDD)"
       },
       {
+        "property": "order",
         "title": "أي ركيزة، من 1 إلى 7"
       },
       {
+        "property": "compact",
         "title": "بطاقة صغيرة"
       },
       {
+        "property": "link",
         "title": "موضع الاسم"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "អាសយដ្ឋាន HAX ក្នុងកម្មវិធីរុករក",
         "description": "កន្លែងដែលតំណបើក; វាត្រូវបានបន្ថែម ?skeleton= និង &name="
       },
       {
+        "property": "exclude",
         "title": "គេហទំព័រចាប់ផ្ដើមដែលត្រូវទុកចោល",
         "description": "ឈ្មោះម៉ាស៊ីន បំបែកដោយក្បៀស"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "បញ្ជីគេហទំព័រចាប់ផ្ដើម",
         "description": "អាសយដ្ឋាននៃបញ្ជីគ្រោងឆ្អឹង (ទម្រង់ដែល app-hax អាន)"
       }

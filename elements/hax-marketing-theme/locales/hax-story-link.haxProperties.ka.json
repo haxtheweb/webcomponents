@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "სად მიდის",
         "options": {
           "cloud": "hax.cloud, ისტორია",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "მისამართი იმ საიტზე (ისტორია hax.cloud-ზე ასე გამოიყურება: stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "რის შესახებაა"
       },
       {
+        "property": "compact",
         "title": "პატარა ჩიპი"
       },
       {
+        "property": "named",
         "title": "ღილაკში ჩვენება, რის შესახებაა"
       }
     ]

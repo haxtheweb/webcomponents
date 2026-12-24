@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titel",
         "description": "Toand boppe it diagram en brûkt as syn namme."
       },
       {
+        "property": "code",
         "title": "Diagramboarne",
         "description": "Mermaid-tekst, bygelyks: flowchart TD, dan ien rigel per keppeling lykas A[Draft] --> B{Ready?}. Foegje |label| ta nei in pylk om him in label te jaan. De tekening wurdt bywurke wylst jo typje."
       },
       {
+        "property": "description",
         "title": "Tekstalternatyf",
         "description": "Beskriuw wat it diagram toant foar minsken dy't it net sjen kinne. Lit leech by in streamdiagram om de stappen foar jo opsomje te litten."
       },
       {
+        "slot": "caption",
         "title": "Byskrift",
         "description": "Opsjoneel byskrift ûnder it diagram."
       },
       {
+        "property": "showSource",
         "title": "De boarne sjen litte",
         "description": "De diagramtekst neist de tekening sjen litte."
       },
       {
+        "property": "showDescription",
         "title": "It tekstalternatyf sjen litte",
         "description": "It tekstalternatyf ûnder de tekening sjen litte. It is altyd beskikber foar skermlêzers."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Boarnebestân",
         "description": "Adres fan in .mmd-bestân om te tekenjen ynstee fan de tekst hjirboppe (https of in paad op dizze side)."
       },
       {
+        "property": "accentColor",
         "title": "Aksintkleur",
         "description": "Kleur fan it ikoantsjip yn de koptekst."
       }

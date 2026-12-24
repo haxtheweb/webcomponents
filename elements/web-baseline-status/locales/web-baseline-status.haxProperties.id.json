@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID fitur",
         "description": "ID fitur web, misalnya anchor-positioning. Temukan ID di webstatus.dev; ID adalah bagian terakhir dari URL halaman fitur."
       }

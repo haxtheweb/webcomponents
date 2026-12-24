@@ -16,6 +16,7 @@
         "description": "Si toos ah uga soo saar midabka xoojinta qoraalka calaamadda."
       },
       {
+        "property": "variant",
         "title": "Macne",
         "description": "Sii summadda midab macne leh. Ka tag madhan summad dhexdhexaad ah.",
         "options": {

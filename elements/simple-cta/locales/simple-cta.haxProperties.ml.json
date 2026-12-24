@@ -21,6 +21,7 @@
         "description": "ടെക്സ്റ്റിന് ആക്സന്റ് നൽകാൻ ഉപയോഗിക്കുന്ന ഐക്കൺ മറയ്ക്കുക"
       },
       {
+        "property": "appearance",
         "title": "രൂപം",
         "description": "ബട്ടണിന് എത്ര ഊന്നൽ.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "വലുപ്പം",
         "description": "ബട്ടൺ വലുപ്പം.",
         "options": {

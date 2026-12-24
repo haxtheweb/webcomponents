@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Sklopivo",
         "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranjem jednog zatvaraju se ostala sklopiva pitanja pored njega."
       },
       {
+        "property": "collapsed",
         "title": "Počni sklopljeno",
         "description": "Kada je sklopivo, počinje kao zatvoren red koji prikazuje samo pitanje i njegov status."
       },

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Mała etykieta"
       },
       {
+        "property": "heading",
         "title": "Nagłówek"
       },
       {
+        "property": "image",
         "title": "Obraz"
       },
       {
+        "property": "alt",
         "title": "Co pokazuje obraz"
       },
       {
+        "property": "flip",
         "title": "Obraz po prawej"
       },
       {
+        "property": "color",
         "title": "Kolor cienia (nazwa DDD, puste podąża za paletą)"
       }
     ]

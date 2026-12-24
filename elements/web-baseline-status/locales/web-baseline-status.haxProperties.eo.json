@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID de trajto",
         "description": "ID de la reta trajto, ekzemple anchor-positioning. Trovu ID-ojn ĉe webstatus.dev; la ID estas la lasta parto de la URL de trajta paĝo."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teitl",
         "description": "Enw'r dril hwn, wedi'i ddangos yn ei bennawd."
       },
       {
+        "property": "operations",
         "title": "Gweithrediadau",
         "description": "Pa fathau o broblemau a ofynnir. Gall dysgwyr ddiffodd unrhyw rai o'r rhain cyn dechrau.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Rhif lleiaf",
         "description": "Y rhif lleiaf a ddefnyddir mewn problem. Rhifau cyfan, 0 neu fwy."
       },
       {
+        "property": "max",
         "title": "Rhif mwyaf",
         "description": "Y rhif mwyaf a ddefnyddir mewn problem. Mae atebion rhannu a rhanwyr yn aros yn yr ystod hon hefyd."
       },
       {
+        "property": "count",
         "title": "Nifer y problemau",
         "description": "Faint o broblemau sydd mewn un rownd (1 i 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Terfyn amser",
         "description": "Eiliadau a ganiateir ar gyfer rownd gyfan. Mae 0 yn golygu dim amserydd, sef y diofyn: mae driliau wedi'u hamseru'n methu dysgwyr sydd angen mwy o amser. Pan gaiff ei osod, gall dysgwyr ddal i ddiffodd yr amserydd drostynt eu hunain."
       },
       {
+        "property": "accentColor",
         "title": "Lliw acen",
         "description": "Lliw sglodyn y pennawd a'r botymau. Gadewch yn wag i ddilyn y thema."
       }

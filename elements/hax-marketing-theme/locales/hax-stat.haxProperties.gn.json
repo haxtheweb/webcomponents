@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Papapy oñembopapa hag̃ua peve"
       },
       {
+        "property": "prefix",
         "title": "Papapy mboyve"
       },
       {
+        "property": "suffix",
         "title": "Papapy rire"
       },
       {
+        "property": "value",
         "title": "Ñe'ẽ papapy rendaguépe"
       },
       {
+        "property": "label",
         "title": "Mba'épa oipapa"
-      },
-      {
-        "title": "Tembiasakue kundaharape hax.cloud-pe (stories/ee450a19)"
       },
       {
         "property": "story",

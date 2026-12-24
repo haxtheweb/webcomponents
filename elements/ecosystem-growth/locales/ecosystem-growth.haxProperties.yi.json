@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "װוּקס־דאַטן",
         "description": "URL פֿון דעם פֿאָלדער װאָס האַלט די װוּקס־JSON־טעקעס (PRAW פֿאַרעפֿנטלעכט זיי בײַ hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "ערשטער אָנבליק",
         "description": "װעלכער אָנבליק עפֿנט זיך ערשט.",
         "options": {

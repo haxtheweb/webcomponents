@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Қайд",
         "description": "Матни эзоҳи поёнӣ."
       },
       {
+        "property": "noPreview",
         "title": "Бе пешнамоиш",
         "description": "Вақте хонанда ба рақам курсор мебарад ё фокус мекунад, қайдро нишон надиҳед."
       }

@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Дүрс"
       },
       {
+        "property": "label",
         "title": "Шошго"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Etiketë e vogël"
       },
       {
+        "property": "heading",
         "title": "Titulli"
       },
       {
+        "property": "image",
         "title": "Foto"
       },
       {
+        "property": "alt",
         "title": "Çfarë tregon fotoja"
       },
       {
+        "property": "flip",
         "title": "Fotoja djathtas"
       },
       {
+        "property": "color",
         "title": "Ngjyra e hijes (emër DDD, bosh ndjek paletën)"
       }
     ]

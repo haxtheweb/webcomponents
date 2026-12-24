@@ -21,6 +21,7 @@
         "description": "ጽሑፍን ለማጉላት የሚያገለግለውን አዶ ደብቅ"
       },
       {
+        "property": "appearance",
         "title": "መልክ",
         "description": "አዝራሩ ምን ያህል አጽንዖት እንዳለው።",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "መጠን",
         "description": "የአዝራር መጠን።",
         "options": {

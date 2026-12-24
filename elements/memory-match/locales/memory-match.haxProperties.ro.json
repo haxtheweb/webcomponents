@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Cerința afișată în antet, de exemplu: Asociați termenul cu rolul său."
       },
       {
+        "property": "pairs",
         "title": "Perechi",
         "description": "Fiecare pereche este formată din două cărți care se potrivesc, de obicei un termen și sensul său. O parte are nevoie de text, de o imagine sau de ambele."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Culoare de accent",
         "description": "Culoare opțională pentru eticheta din antet, spatele cărților și buton."
       }

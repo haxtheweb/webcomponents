@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Tasvir",
         "description": "O‘quvchilar yorliqlarni joylashtiradigan tasvir."
       },
       {
+        "property": "alt",
         "title": "Muqobil matn",
         "description": "Tasvirni ko‘ra olmaydigan odamlar uchun tavsiflaydi. Yorliqlar qayerga borishini oshkor qilmang."
       },
       {
+        "property": "mediaTitle",
         "title": "Tasvir sarlavhasi",
         "description": "Tasvir ustida ko‘rsatiladigan qisqa sarlavha."
       },
       {
+        "property": "question",
         "title": "Savol",
         "description": "O‘quvchilardan yorliqlar bilan nima qilish so‘raladi."
       },
       {
+        "property": "answers",
         "title": "Yorliqlar va hududlar",
         "description": "Har bir band — o‘quvchilar joylashtira oladigan yorliq. Hududini tasvirga qo‘yish uchun yorliqqa hudud nomini bering; hudud nomi yo‘q yorliq hech qayerga tegishli bo‘lmagan ortiqcha yorliqdir. Hudud raqamlari tasvirning foizlarida."
       },
       {
+        "slot": "caption",
         "title": "Izoh",
         "description": "Tasvir ostida ko‘rsatiladigan ixtiyoriy izoh."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Urinishlar",
         "description": "O‘quvchi necha marta tekshira oladi. 0 cheklanmagan degani."
       },
       {
+        "property": "randomize",
         "title": "Yorliqlarni aralashtirish",
         "description": "Har tashrifda yorliqlarni boshqa tartibda ko‘rsatish."
       },
       {
+        "property": "collapsible",
         "title": "Yig‘iladigan",
         "description": "Bu savolni ochilib-yopiladigan qator sifatida ko‘rsatish. Birini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
       },
       {
+        "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
         "description": "Yig‘iladigan bo‘lsa, faqat savol va holatni ko‘rsatadigan yopiq qator sifatida boshlanadi."
       },
       {
+        "property": "gradingFormat",
         "title": "Baholash formati",
         "description": "OER Schema: bu baholash uchun baholash formati (masalan, ballar, harf, foiz, bajarilganlik)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "O‘quv maqsadi",
         "description": "OER Schema: bu baholash bilan bog‘liq o‘quv maqsadi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Test nomi",
         "description": "Tahlil tizimlarida xAPI identifikatsiyasi uchun ishlatiladigan test nomi."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: bu baholash mo‘ljallangan kurs."
       }

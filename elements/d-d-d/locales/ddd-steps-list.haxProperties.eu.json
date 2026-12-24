@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Urrats-adierazlea",
         "description": "Erakutsi urratsak aurrerapena markatzen duen izenburu-errenkada trinko gisa. Urratsen edukia ez da diseinu honetan erakusten."
       },
       {
+        "property": "current",
         "title": "Uneko urratsa",
         "description": "Irakurlea zein urratsetan dagoen, 1etik zenbatzen hasita. Aurreko urratsak osatuta agertzen dira. Urrats-adierazleak erabiltzen du."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "তুলনার ডেটা (JSON)"
       },
       {
+        "property": "a",
         "title": "বাম প্ল্যাটফর্মের id"
       },
       {
+        "property": "b",
         "title": "ডান প্ল্যাটফর্মের id"
       }
     ]

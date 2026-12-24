@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Αριθμός εικόνας",
         "description": "Αριθμός ή σύντομη ετικέτα της εικόνας, π.χ. 1.3"
       },
       {
+        "property": "description",
         "title": "Περιγραφή",
         "description": "Σύντομη περιγραφή της εικόνας"
       }

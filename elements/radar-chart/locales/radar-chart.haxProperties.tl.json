@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pamagat",
         "description": "Heading para sa chart; ginagamit din bilang accessible na pangalan nito."
       },
       {
+        "property": "maxScore",
         "title": "Pinakamataas na iskor",
         "description": "Pinakamataas na halaga sa scale."
       },
       {
+        "property": "categories",
         "title": "Mga kategorya",
         "description": "Isang kategorya bawat linya. Kailangan ng hindi bababa sa 3."
       },
       {
+        "property": "scores",
         "title": "Mga iskor",
         "description": "Mga numerong pinaghihiwalay ng kuwit, isa bawat kategorya sa parehong pagkakasunod-sunod."
       },
       {
+        "property": "targetScores",
         "title": "Mga target na iskor",
         "description": "Mga numerong pinaghihiwalay ng kuwit, isa bawat kategorya sa parehong pagkakasunod-sunod."
       },
       {
+        "property": "showLegend",
         "title": "Ipakita ang alamat",
         "description": "Ipakita ang alamat na nagpapangalan sa mga iskor at target."
       },
       {
+        "property": "compact",
         "title": "Siksik",
         "description": "Mas maliit na chart na walang label, alamat o data table. I-hover ang isang punto para makita ang mga halaga nito."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Label ng iskor",
         "description": "Label ng alamat at table para sa mga iskor."
       },
       {
+        "property": "targetLabel",
         "title": "Label ng target",
         "description": "Label ng alamat at table para sa mga target."
       }

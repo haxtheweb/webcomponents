@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Nama grup yang diumumkan pembaca layar, seperti Tips atau Yang baru."
       },
       {
+        "slot": "",
         "title": "Catatan",
         "description": "Stop note dalam grup. Kartu instruksi, catatan samping, dan kutipan berbingkai juga dapat ditambahkan."
       }

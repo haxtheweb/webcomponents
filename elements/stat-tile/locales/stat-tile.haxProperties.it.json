@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetta",
         "description": "Cosa misura il numero."
       },
       {
+        "property": "value",
         "title": "Valore",
         "description": "Il numero. Un numero semplice viene formattato secondo la lingua della pagina; qualsiasi altra cosa appare così come scritta."
       },
       {
+        "property": "change",
         "title": "Variazione",
         "description": "Come è cambiato, a parole, ad esempio 6% questo semestre."
       },
       {
+        "property": "trend",
         "title": "Direzione",
         "description": "Se la variazione è in aumento o in diminuzione.",
         "options": {

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "מזהה תכונה",
         "description": "מזהה תכונת הרשת, למשל anchor-positioning. מוצאים מזהים ב־webstatus.dev; המזהה הוא החלק האחרון בכתובת URL של דף תכונה."
       }

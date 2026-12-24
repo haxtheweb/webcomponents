@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Kép vagy videó",
         "description": "JPG, PNG, WebP, GIF, MP4 vagy WebM fájl."
       },
       {
+        "property": "alt",
         "title": "Helyettesítő szöveg",
         "description": "Írja le a képet. Hagyja üresen, ha csak díszítés."
       },
       {
+        "property": "heading",
         "title": "Címsor",
         "description": "A média fölött megjelenő címsor. Hagyja üresen, ha nem kell."
       },
       {
+        "slot": "",
         "title": "Szöveg",
         "description": "A címsor alatt, a média fölött megjelenő szöveg."
       },
       {
+        "property": "fullWidth",
         "title": "Teljes szélesség",
         "description": "Széltől szélig ér a tartalomoszlop helyett."
       },
       {
+        "property": "height",
         "title": "Magasság",
         "options": {
           "tall": "Magas",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Képkivágás",
         "description": "Hogyan helyezkedik el a fotó az egyes képernyőméreteken"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Elhalványítás",
         "description": "A médiára fektetett szín. Címsor vagy szöveg esetén mindig van, hogy a szöveg olvasható maradjon.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Szöveg helyzete",
         "options": {
           "bottom": "Alul",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Fókuszpont vízszintesen",
         "description": "A kép azon része, amely körülvágáskor látható marad, 0-tól (bal) 100-ig (jobb)."
       },
       {
+        "property": "focalY",
         "title": "Fókuszpont függőlegesen",
         "description": "A kép azon része, amely körülvágáskor látható marad, 0-tól (fent) 100-ig (lent)."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Zerrenda-fitxategia (JSON)"
       },
       {
+        "property": "show",
         "title": "Ikuspegia: landed, lab edo code"
       },
       {
+        "property": "limit",
         "title": "Erakutsi beharreko pertsona kopuru maximoa (0 = guztiak)"
       }
     ]

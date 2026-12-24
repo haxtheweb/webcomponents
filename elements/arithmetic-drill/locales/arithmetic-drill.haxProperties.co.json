@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulu",
         "description": "Nome di st'eserciziu, mustratu in u so capu."
       },
       {
+        "property": "operations",
         "title": "Operazioni",
         "description": "Chì tipi di prublemi sò dumandati. I studienti ponu spegne unu qualunque di questi nanzu di principià.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Numeru u più chjucu",
         "description": "U numeru u più chjucu adupratu in un prublema. Numeri sani, 0 o più."
       },
       {
+        "property": "max",
         "title": "Numeru u più grande",
         "description": "U numeru u più grande adupratu in un prublema. I risultati di divisione è i divisori fermanu dinò in sta gamma."
       },
       {
+        "property": "count",
         "title": "Numeru di prublemi",
         "description": "Quanti prublemi ci sò in un giru (da 1 à 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Limitu di tempu",
         "description": "Seconde permesse per un giru sanu. 0 vole dì senza cronometru, ciò chì hè u predefinitu: l'esercizii à tempu penalizeghjanu i studienti chì anu bisognu di più tempu. Quand'ellu hè definitu, i studienti ponu sempre spegne u cronometru per elli stessi."
       },
       {
+        "property": "accentColor",
         "title": "Culore d'accentu",
         "description": "Culore di l'etichetta di u capu è di i buttoni. Lasciate biotu per seguità u tema."
       }

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID ya chochitika",
         "description": "Zomwe zisankho zimalumikizana nazo: ulalo wopita ku # wotsatiridwa ndi ID iyi umatsogolera ku chochitika ichi. Zilembo, manambala ndi makansalu."
       },
       {
+        "property": "heading",
         "title": "Mutu",
         "description": "Mutu wa chochitika."
       },
       {
+        "property": "ending",
         "title": "Mathero",
         "description": "Ngati chochitika ichi chimathetsa njira, ndi momwe zinathera.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Zigoli",
         "description": "Zigoli zofika ku mathero awa. Zigoli zapamwamba kwambiri za mathero mu nkhaniyo ndizo zochuluka kwambiri."
       }

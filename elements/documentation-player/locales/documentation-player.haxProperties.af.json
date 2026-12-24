@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Dokumentasiedatalêer",
         "description": "Die dokumentasiedata wat saam met die element gelewer word (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Deurloop-storiebord",
         "description": "Die bewegingstoriebord wat saam met die element gelewer word (tag.motion.json). Opsioneel."
       },
       {
+        "property": "videoSrc",
         "title": "Videotutoriaal",
         "description": "'n Kort video oor die element (YouTube, Vimeo of 'n videolêer). Oorheers die video in die dokumentasiedata."
       },
       {
+        "property": "tab",
         "title": "Maak oop op oortjie",
         "description": "Watter oortjie eerste wys.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Speel deurloop outomaties",
         "description": "Begin die deurloop sodra die speler wys. Geïgnoreer wanneer die leser verminderde beweging verkies."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Deurloop-onderwerp",
         "description": "Vir elemente met verskeie deurlope, watter onderwerp eerste oopgemaak word (byvoorbeeld add-blocks). Laat leeg vir die hoofeen."
       },
       {
+        "property": "demoHref",
         "title": "Regstreekse demo-skakel",
         "description": "Waarheen die Maak demobron oop-knoppie gaan. Verstek is die demo-vouer in die bewaarplek."
       },
       {
+        "property": "docsHref",
         "title": "Dokumentasieskakel",
         "description": "Waarheen die volle dokumentasie-knoppie gaan, byvoorbeeld die ooreenstemmende Learn HAX-bladsy."
       }

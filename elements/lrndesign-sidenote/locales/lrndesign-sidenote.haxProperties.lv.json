@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiķete",
         "description": "Sānu piezīmes etiķete."
       },
       {
+        "property": "icon",
         "title": "Ikona",
         "description": "Sānu piezīmes ikona."
       },
       {
+        "slot": "",
         "title": "Saturs",
         "description": "Sānu piezīmes saturs."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Krāsa",
         "description": "Krāsa, kādā ir iekrāsota sānu piezīme."
       }

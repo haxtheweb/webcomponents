@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Toneel-ID",
         "description": "Waarna keuses skakel: 'n skakel na # gevolg deur hierdie ID lei na hierdie toneel. Letters, syfers en koppeltekens."
       },
       {
+        "property": "heading",
         "title": "Opskrif",
         "description": "Opskrif van die toneel."
       },
       {
+        "property": "ending",
         "title": "Einde",
         "description": "Of hierdie toneel 'n pad beëindig, en hoe dit uitgedraai het.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Telling",
         "description": "Telling vir die bereiking van hierdie einde. Die hoogste eindtelling in die scenario is die maksimum."
       }

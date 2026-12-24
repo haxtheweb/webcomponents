@@ -21,6 +21,7 @@
         "description": "Текстти белгилөө үчүн колдонулган сөлөкөттү жашыруу"
       },
       {
+        "property": "appearance",
         "title": "Көрүнүшү",
         "description": "Баскыч канчалык басым жасалат.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Өлчөм",
         "description": "Баскычтын өлчөмү.",
         "options": {

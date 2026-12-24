@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Antraštė"
       },
       {
+        "property": "link",
         "title": "Kur veda mygtukas"
       },
       {
+        "property": "label",
         "title": "Mygtuko tekstas"
       },
       {
+        "property": "left",
         "title": "Kairiojo personažo sėkla"
       },
       {
+        "property": "right",
         "title": "Dešiniojo personažo sėkla"
       }
     ]

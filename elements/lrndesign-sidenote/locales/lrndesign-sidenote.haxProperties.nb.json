@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etikett",
         "description": "Etiketten til sidenotatet."
       },
       {
+        "property": "icon",
         "title": "Ikon",
         "description": "Ikonet til sidenotatet."
       },
       {
+        "slot": "",
         "title": "Innhold",
         "description": "Innholdet i sidenotatet."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Farge",
         "description": "Fargen sidenotatet tones med."
       }

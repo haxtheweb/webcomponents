@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Apa sing diukur angka iki."
       },
       {
+        "property": "value",
         "title": "Nilai",
         "description": "Angkane. Angka biasa diklompokake miturut basa kaca; liyane ditampilake kaya sing ditulis."
       },
       {
+        "property": "change",
         "title": "Owahan",
         "description": "Kepiye owahe, nganggo tembung, kayata 6% semester iki."
       },
       {
+        "property": "trend",
         "title": "Arah",
         "description": "Apa owahane munggah utawa mudhun.",
         "options": {

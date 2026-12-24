@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data ya mtandao",
         "description": "URL ya kifurushi cha JSON cha mitandao (kimejengwa katika PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Mtandao",
         "description": "ID ya mtandao wa kuonyesha kwanza; main ni mtandao wa mfumo ikolojia."
       },
       {
+        "property": "node",
         "title": "Kigae kilichochaguliwa",
         "description": "ID ya kigae cha kuchagua mtandao unapofunguka."
       },
       {
+        "property": "tour",
         "title": "Ziara",
         "description": "ID ya ziara ya kuanzia."
       },
       {
+        "property": "listView",
         "title": "Anza katika mwonekano wa orodha",
         "description": "Onyesha mtandao kama orodha zilizo ndani ya nyingine badala ya mchoro."
       },
       {
+        "property": "compact",
         "title": "Mchoro tu",
         "description": "Onyesha mchoro tu, kama kielelezo: bila kichwa, ziara, maelezo au upau wa hatua."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Soma kwa",
         "description": "Anza na kila kigae kikisomwa kwa kipimo kimoja.",
         "options": {

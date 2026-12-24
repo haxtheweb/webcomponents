@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tiêu đề",
         "description": "Lời nhắc hiển thị ở phần đầu, ví dụ: Ghép thuật ngữ với chức năng của nó."
       },
       {
+        "property": "pairs",
         "title": "Cặp",
         "description": "Mỗi cặp là hai thẻ thuộc về nhau, thường là một thuật ngữ và nghĩa của nó. Mỗi mặt cần văn bản, hình ảnh hoặc cả hai."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Màu nhấn",
         "description": "Màu tùy chọn cho nhãn đầu, mặt sau thẻ và nút."
       }

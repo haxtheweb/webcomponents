@@ -21,6 +21,7 @@
         "description": "Amaga la icona utilitzada per destacar el text"
       },
       {
+        "property": "appearance",
         "title": "Aparença",
         "description": "Quant d'èmfasi té el botó.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Mida",
         "description": "Mida del botó.",
         "options": {

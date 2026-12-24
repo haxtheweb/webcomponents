@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Stapyndikator",
         "description": "De stappen sjen litte as in kompakte rige titels dy't de fuortgong markearret. De ynhâld fan de stappen wurdt yn dizze yndieling net toand."
       },
       {
+        "property": "current",
         "title": "Hjoeddeiske stap",
         "description": "De stap dêr't de lêzer by is, telle fan 1 ôf. Eardere stappen wurde as foltôge toand. Brûkt troch de stapyndikator."
       }

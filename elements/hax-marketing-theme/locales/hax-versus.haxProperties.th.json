@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "หัวข้อ"
       },
       {
+        "property": "link",
         "title": "ปลายทางของปุ่ม"
       },
       {
+        "property": "label",
         "title": "ข้อความบนปุ่ม"
       },
       {
+        "property": "left",
         "title": "ค่า seed ของตัวละครด้านซ้าย"
       },
       {
+        "property": "right",
         "title": "ค่า seed ของตัวละครด้านขวา"
       }
     ]

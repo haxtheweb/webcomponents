@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "د ځانګړنې ID",
         "description": "د وېب ځانګړنې ID، د بېلګې په توګه anchor-positioning. IDs په webstatus.dev کې ومومئ؛ ID د ځانګړنې د پاڼې د URL وروستۍ برخه ده."
       }

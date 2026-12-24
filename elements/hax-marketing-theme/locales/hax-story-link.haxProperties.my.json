@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "သွားမည့်နေရာ",
         "options": {
           "cloud": "hax.cloud၊ ဇာတ်လမ်း",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "ထိုဆိုက်ပေါ်ရှိ လိပ်စာ (hax.cloud ရှိ ဇာတ်လမ်းသည် stories/ee450a19 ကဲ့သို့ ဖြစ်သည်)"
       },
       {
+        "property": "about",
         "title": "အကြောင်းအရာ"
       },
       {
+        "property": "compact",
         "title": "chip ငယ်"
       },
       {
+        "property": "named",
         "title": "ခလုတ်တွင် အကြောင်းအရာကို ပြရန်"
       }
     ]

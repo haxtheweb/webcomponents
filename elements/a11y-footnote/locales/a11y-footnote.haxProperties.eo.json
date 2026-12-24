@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Noto",
         "description": "La teksto de la piednoto."
       },
       {
+        "property": "noPreview",
         "title": "Sen antaŭvido",
         "description": "Ne montri la noton, kiam leganto ŝvebas super aŭ fokusas la nombron."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Mamópa oho",
         "options": {
           "cloud": "hax.cloud, tembiasakue",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Kundaharape upe tendápe (peteĩ tembiasakue hax.cloud-pe ojogua stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Mba'e rehepa oñe'ẽ"
       },
       {
+        "property": "compact",
         "title": "Chip michĩ"
       },
       {
+        "property": "named",
         "title": "Ehechauka botõme mba'e rehepa oñe'ẽ"
       }
     ]

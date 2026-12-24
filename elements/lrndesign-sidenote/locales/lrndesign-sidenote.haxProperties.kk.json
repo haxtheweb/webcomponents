@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Белгі",
         "description": "Бүйір ескертпенің белгісі."
       },
       {
+        "property": "icon",
         "title": "Белгіше",
         "description": "Бүйір ескертпенің белгішесі."
       },
       {
+        "slot": "",
         "title": "Мазмұн",
         "description": "Бүйір ескертпенің мазмұны."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Түс",
         "description": "Бүйір ескертпе боялатын түс."
       }

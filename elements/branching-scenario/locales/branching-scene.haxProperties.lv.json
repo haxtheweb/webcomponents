@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Ainas ID",
         "description": "Uz ko norāda izvēles: saite uz #, kam seko šis ID, ved uz šo ainu. Burti, cipari un defises."
       },
       {
+        "property": "heading",
         "title": "Virsraksts",
         "description": "Ainas virsraksts."
       },
       {
+        "property": "ending",
         "title": "Beigas",
         "description": "Vai šī aina noslēdz ceļu un kā tas beidzās.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Rezultāts",
         "description": "Rezultāts par šo beigu sasniegšanu. Augstākais beigu rezultāts scenārijā ir maksimums."
       }

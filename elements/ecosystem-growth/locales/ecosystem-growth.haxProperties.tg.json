@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Маълумоти рушд",
         "description": "URL-и ҷузвдоне, ки файлҳои JSON-и рушдро дорад (PRAW онҳоро дар hax.cloud/data/growth/ нашр мекунад)."
       },
       {
+        "property": "view",
         "title": "Намуди аввал",
         "description": "Кадом намуд аввал кушода мешавад.",
         "options": {

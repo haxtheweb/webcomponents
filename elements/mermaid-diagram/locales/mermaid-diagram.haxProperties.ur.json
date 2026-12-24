@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "عنوان",
         "description": "خاکے کے اوپر دکھایا جاتا ہے اور اس کے نام کے طور پر استعمال ہوتا ہے۔"
       },
       {
+        "property": "code",
         "title": "خاکے کا سورس",
         "description": "Mermaid متن، مثلاً: flowchart TD، پھر ہر لنک کے لیے ایک سطر جیسے A[Draft] --> B{Ready?}۔ تیر پر لیبل لگانے کے لیے اس کے بعد |label| شامل کریں۔ ٹائپ کرتے ہی ڈرائنگ اپ ڈیٹ ہوتی ہے۔"
       },
       {
+        "property": "description",
         "title": "متبادل متن",
         "description": "ان لوگوں کے لیے بیان کریں کہ خاکہ کیا دکھاتا ہے جو اسے نہیں دیکھ سکتے۔ فلو چارٹ پر خالی چھوڑیں تاکہ اس کے مراحل آپ کے لیے فہرست ہو جائیں۔"
       },
       {
+        "slot": "caption",
         "title": "عنوانِ تصویر",
         "description": "خاکے کے نیچے دکھایا جانے والا اختیاری عنوان۔"
       },
       {
+        "property": "showSource",
         "title": "سورس دکھائیں",
         "description": "ڈرائنگ کے ساتھ خاکے کا متن دکھائیں۔"
       },
       {
+        "property": "showDescription",
         "title": "متبادل متن دکھائیں",
         "description": "ڈرائنگ کے نیچے متبادل متن دکھائیں۔ یہ اسکرین ریڈرز کے لیے ہمیشہ دستیاب ہے۔"
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "سورس فائل",
         "description": "اوپر کے متن کے بجائے بنائی جانے والی .mmd فائل کا پتہ (https یا اس سائٹ پر کوئی راستہ)۔"
       },
       {
+        "property": "accentColor",
         "title": "نمایاں رنگ",
         "description": "ہیڈر میں آئیکن چِپ کا رنگ۔"
       }

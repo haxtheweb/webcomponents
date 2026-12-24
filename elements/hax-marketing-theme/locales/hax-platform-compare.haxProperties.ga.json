@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Sonraí comparáide (JSON)"
       },
       {
+        "property": "a",
         "title": "Aitheantas an ardáin chlé"
       },
       {
+        "property": "b",
         "title": "Aitheantas an ardáin dheis"
       }
     ]

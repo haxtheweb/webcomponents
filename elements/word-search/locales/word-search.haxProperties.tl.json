@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pamagat",
         "description": "Kung ano ang ipinapahanap sa mga mag-aaral, ipinapakita sa header."
       },
       {
+        "property": "words",
         "title": "Mga salita",
         "description": "Ang mga salitang itatago. Hindi isinasama sa grid ang mga espasyo at bantas. Inililista habang nag-e-edit ka ang mga salitang hindi kasya at hindi isinasama para sa mga mag-aaral."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Laki ng grid",
         "description": "Mga titik bawat gilid, 4 hanggang 16. Iwanang blangko para magkasya sa pinakamahabang salita (hanggang 12). Kapag higit sa 12, nag-i-scroll patagilid sa telepono."
       },
       {
+        "property": "diagonal",
         "title": "Mga pahilis na salita",
         "description": "Magtago rin ng mga salitang pahilis. Mas mahirap."
       },
       {
+        "property": "backwards",
         "title": "Mga pabaligtad na salita",
         "description": "Magtago rin ng mga salitang nakasulat nang pabaligtad. Mas mahirap."
       },
       {
+        "property": "accentColor",
         "title": "Kulay ng accent",
         "description": "Opsyonal na kulay para sa header chip, napiling unang titik at button."
       }

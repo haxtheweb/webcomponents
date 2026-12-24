@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "תווית",
         "description": "התווית של הערת הצד."
       },
       {
+        "property": "icon",
         "title": "סמל",
         "description": "הסמל של הערת הצד."
       },
       {
+        "slot": "",
         "title": "תוכן",
         "description": "התוכן של הערת הצד."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "צבע",
         "description": "הצבע שבו הערת הצד צבועה."
       }

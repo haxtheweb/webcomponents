@@ -16,6 +16,7 @@
         "description": "Halluu calaqqee barreeffama maqaa irraa ofumaan argadhu."
       },
       {
+        "property": "variant",
         "title": "Hiika",
         "description": "Mallattootiif halluu hiikaa kenni. Mallattoo giddu-galeessaaf duwwaa dhiisi.",
         "options": {

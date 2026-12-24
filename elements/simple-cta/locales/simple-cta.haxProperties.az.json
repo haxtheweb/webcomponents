@@ -21,6 +21,7 @@
         "description": "Mətni vurğulamaq üçün istifadə olunan ikonu gizlət"
       },
       {
+        "property": "appearance",
         "title": "Görünüş",
         "description": "Düymənin nə qədər vurğulandığı.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Ölçü",
         "description": "Düymənin ölçüsü.",
         "options": {

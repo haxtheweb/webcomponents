@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "பட்டியல் கோப்பு (JSON)"
       },
       {
+        "property": "show",
         "title": "காட்சி: landed, lab அல்லது code"
       },
       {
+        "property": "limit",
         "title": "காட்ட வேண்டிய அதிகபட்ச நபர்கள் (0 என்றால் அனைவரும்)"
       }
     ]

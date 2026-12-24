@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "નાનું લેબલ"
       },
       {
+        "property": "heading",
         "title": "મથાળું"
       },
       {
+        "property": "image",
         "title": "ચિત્ર"
       },
       {
+        "property": "alt",
         "title": "ચિત્ર શું બતાવે છે"
       },
       {
+        "property": "flip",
         "title": "જમણી બાજુ ચિત્ર"
       },
       {
+        "property": "color",
         "title": "પડછાયાનો રંગ (DDD નામ, ખાલી હોય તો પૅલેટને અનુસરે છે)"
       }
     ]

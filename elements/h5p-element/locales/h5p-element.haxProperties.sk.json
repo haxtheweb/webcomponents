@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Súbor H5P",
         "description": "Nahrajte alebo prepojte súbor .h5p. Rozbalí sa v prehliadači; server H5P nie je potrebný."
       }

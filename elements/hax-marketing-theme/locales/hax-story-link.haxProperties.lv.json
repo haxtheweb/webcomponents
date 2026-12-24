@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kur tā ved",
         "options": {
           "cloud": "hax.cloud, stāsts",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adrese šajā vietnē (stāsts vietnē hax.cloud izskatās šādi: stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Par ko tas ir"
       },
       {
+        "property": "compact",
         "title": "Mazs žetons"
       },
       {
+        "property": "named",
         "title": "Rādīt pogā, par ko tas ir"
       }
     ]

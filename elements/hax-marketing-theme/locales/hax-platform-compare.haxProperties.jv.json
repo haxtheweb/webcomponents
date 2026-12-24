@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Data perbandingan (JSON)"
       },
       {
+        "property": "a",
         "title": "ID platform kiwa"
       },
       {
+        "property": "b",
         "title": "ID platform tengen"
       }
     ]

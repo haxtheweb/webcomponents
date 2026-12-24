@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Nama artikel",
         "description": "Perkataan untuk dicari di Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Sembunyikan tajuk",
         "description": "Sama ada untuk memaparkan tajuk artikel."
       },
       {
+        "property": "language",
         "title": "Bahasa",
         "description": "Bahasa artikel.",
         "options": {

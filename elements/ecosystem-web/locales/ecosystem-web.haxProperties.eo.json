@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Retaj datumoj",
         "description": "URL de la JSON-pakaĵo de retoj (konstruita en PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Reto",
         "description": "Identigilo de la reto por montri unue; main estas la ekosistema reto."
       },
       {
+        "property": "node",
         "title": "Elektita kahelo",
         "description": "Identigilo de kahelo por elekti, kiam la reto malfermiĝas."
       },
       {
+        "property": "tour",
         "title": "Gvidata vizito",
         "description": "Identigilo de gvidata vizito por komenci."
       },
       {
+        "property": "listView",
         "title": "Komenci en lista vido",
         "description": "Montri la reton kiel nestitajn listojn anstataŭ la desegnaĵon."
       },
       {
+        "property": "compact",
         "title": "Nur desegnaĵo",
         "description": "Montri nur la desegnaĵon, kiel figuron: sen kapo, gvidataj vizitoj, detaloj aŭ paŝobreto."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Legi laŭ",
         "description": "Komenci kun ĉiu kahelo legata laŭ unu mezuro.",
         "options": {

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Slóð HAX í vafranum",
         "description": "Hvar tengillinn opnast; ?skeleton= og &name= er bætt við hann"
       },
       {
+        "property": "exclude",
         "title": "Upphafsvefir til að sleppa",
         "description": "Vélarheiti, aðskilin með kommum"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Listi upphafsvefja",
         "description": "Slóð beinagrindalistans (sniðið sem app-hax les)"
       }

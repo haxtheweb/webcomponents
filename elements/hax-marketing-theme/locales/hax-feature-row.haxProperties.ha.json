@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Ƙaramin lakabi"
       },
       {
+        "property": "heading",
         "title": "Kanun labari"
       },
       {
+        "property": "image",
         "title": "Hoto"
       },
       {
+        "property": "alt",
         "title": "Abin da hoton ke nunawa"
       },
       {
+        "property": "flip",
         "title": "Hoto a dama"
       },
       {
+        "property": "color",
         "title": "Launin inuwa (sunan DDD, idan babu komai yana bin palette)"
       }
     ]

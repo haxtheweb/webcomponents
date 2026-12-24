@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Text",
         "description": "Der Text, der getippt wird, sobald das Element in den sichtbaren Bereich scrollt."
       },
       {
+        "property": "typing",
         "title": "Tippt",
         "description": "Den blinkenden Cursor anzeigen; das Element setzt dies, während es tippt."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Verzögerung",
         "description": "Millisekunden Wartezeit, bevor das Tippen beginnt."
       },
       {
+        "property": "cursorDuration",
         "title": "Cursordauer",
         "description": "Millisekunden, die der Cursor nach dem Tippen weiterblinkt."
       },
       {
+        "property": "speed",
         "title": "Geschwindigkeit",
         "description": "Millisekunden pro Zeichen; kleinere Zahlen tippen schneller."
       }

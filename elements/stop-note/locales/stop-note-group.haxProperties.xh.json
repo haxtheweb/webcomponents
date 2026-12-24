@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ilebhile",
         "description": "Igama leqela elibhengezwa ngabafundi besikrini, njenge-Iingcebiso okanye Yintoni entsha."
       },
       {
+        "slot": "",
         "title": "Amanqaku",
         "description": "Amanqaku okuyeka"
       }

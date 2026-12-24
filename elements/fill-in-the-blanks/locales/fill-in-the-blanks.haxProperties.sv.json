@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Hopfällbar",
         "description": "Visa frågan som en rad som kan öppnas och stängas. När en öppnas stängs de andra hopfällbara frågorna bredvid."
       },
       {
+        "property": "collapsed",
         "title": "Starta hopfälld",
         "description": "När den är hopfällbar startar den som en stängd rad som bara visar frågan och dess status."
       },

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Kichwa",
         "description": "Kichwa cha chati; pia kinatumika kama jina lake linalofikika."
       },
       {
+        "property": "maxScore",
         "title": "Alama ya juu zaidi",
         "description": "Thamani ya juu zaidi kwenye kipimo."
       },
       {
+        "property": "categories",
         "title": "Kategoria",
         "description": "Kategoria moja kwa kila mstari. Inahitaji angalau 3."
       },
       {
+        "property": "scores",
         "title": "Alama",
         "description": "Namba zilizotenganishwa kwa koma, moja kwa kila kategoria kwa mpangilio ule ule."
       },
       {
+        "property": "targetScores",
         "title": "Alama lengwa",
         "description": "Namba zilizotenganishwa kwa koma, moja kwa kila kategoria kwa mpangilio ule ule."
       },
       {
+        "property": "showLegend",
         "title": "Onyesha ufunguo",
         "description": "Onyesha ufunguo unaotaja alama na malengo."
       },
       {
+        "property": "compact",
         "title": "Fupi",
         "description": "Chati ndogo isiyo na lebo, ufunguo wala jedwali la data. Elea juu ya nukta kuona thamani zake."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Lebo ya alama",
         "description": "Lebo ya ufunguo na jedwali kwa alama."
       },
       {
+        "property": "targetLabel",
         "title": "Lebo ya lengo",
         "description": "Lebo ya ufunguo na jedwali kwa malengo."
       }

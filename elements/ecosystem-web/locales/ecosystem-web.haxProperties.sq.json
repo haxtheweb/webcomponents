@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Të dhënat e rrjetit",
         "description": "URL e paketës JSON të rrjeteve (ndërtuar në PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Rrjeti",
         "description": "ID-ja e rrjetit për t'u shfaqur i pari; main është rrjeti i ekosistemit."
       },
       {
+        "property": "node",
         "title": "Pllaka e zgjedhur",
         "description": "ID-ja e një pllake për t'u zgjedhur kur hapet rrjeti."
       },
       {
+        "property": "tour",
         "title": "Turi",
         "description": "ID-ja e një turi për të filluar."
       },
       {
+        "property": "listView",
         "title": "Fillo në pamjen listë",
         "description": "Shfaqe rrjetin si lista të ndërfutura në vend të vizatimit."
       },
       {
+        "property": "compact",
         "title": "Vetëm vizatimi",
         "description": "Shfaq vetëm vizatimin, si figurë: pa kokë, ture, detaje ose shirit hapash."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Lexo sipas",
         "description": "Fillo me çdo pllakë të lexuar sipas një mase.",
         "options": {

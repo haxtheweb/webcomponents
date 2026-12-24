@@ -21,6 +21,7 @@
         "description": "It ikoan ferbergje dat brûkt wurdt om tekst te aksintuearjen"
       },
       {
+        "property": "appearance",
         "title": "Uterlik",
         "description": "Hoefolle klam de knop hat.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Grutte",
         "description": "Knopgrutte.",
         "options": {

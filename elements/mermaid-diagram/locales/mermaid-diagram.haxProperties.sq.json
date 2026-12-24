@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titulli",
         "description": "Shfaqet mbi diagramin dhe përdoret si emri i tij."
       },
       {
+        "property": "code",
         "title": "Burimi i diagramit",
         "description": "Tekst Mermaid, për shembull: flowchart TD, pastaj një rresht për çdo lidhje si A[Draft] --> B{Ready?}. Shto |label| pas një shigjete për t'i vënë etiketë. Vizatimi përditësohet ndërsa shkruan."
       },
       {
+        "property": "description",
         "title": "Alternativë tekstuale",
         "description": "Përshkruaj çfarë tregon diagrami për njerëzit që nuk mund ta shohin. Lëre bosh në një flowchart që hapat e tij të listohen për ty."
       },
       {
+        "slot": "caption",
         "title": "Legjenda",
         "description": "Legjendë opsionale e shfaqur nën diagram."
       },
       {
+        "property": "showSource",
         "title": "Shfaq burimin",
         "description": "Shfaq tekstin e diagramit pranë vizatimit."
       },
       {
+        "property": "showDescription",
         "title": "Shfaq alternativën tekstuale",
         "description": "Shfaq alternativën tekstuale nën vizatim. Është gjithmonë e disponueshme për lexuesit e ekranit."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Skedari burim",
         "description": "Adresa e një skedari .mmd për t'u vizatuar në vend të tekstit më sipër (https ose shteg në këtë sajt)."
       },
       {
+        "property": "accentColor",
         "title": "Ngjyra theksuese",
         "description": "Ngjyra e etiketës së ikonës në kokë."
       }

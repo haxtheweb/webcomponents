@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Наслов",
         "description": "Наслов или питање приказано изнад укрштенице."
       },
       {
+        "property": "answers",
         "title": "Речи",
         "description": "Свака реч и њен појам. Мрежа се генерише из ове листе: најдужа реч се поставља прва, а остале је укрштају на заједничким словима."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Покушаји",
         "description": "Колико пута ученик може да провери. 0 значи неограничено."
       },
       {
+        "property": "accentColor",
         "title": "Акцентна боја",
         "description": "Опциона боја за ознаку у заглављу, активну реч и дугмад за радње."
       },
       {
+        "property": "collapsible",
         "title": "Склопиво",
         "description": "Прикажи ову укрштеницу као ред који се отвара и затвара. Отварање једног затвара друга склопива питања поред њега."
       },
       {
+        "property": "collapsed",
         "title": "Почни склопљено",
         "description": "Када је склопиво, почни као затворен ред који приказује само наслов и статус."
       },
       {
+        "property": "gradingFormat",
         "title": "Формат оцењивања",
         "description": "OER Schema: формат оцењивања за ову проверу знања (нпр. бодови, слово, проценат, завршетак)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Циљ учења",
         "description": "OER Schema: циљ учења повезан са овом провером знања."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Назив квиза",
         "description": "Назив квиза који се користи за xAPI идентификацију у аналитичким системима."
       },
       {
+        "property": "forCourse",
         "title": "Курс",
         "description": "OER Schema: курс коме је ова провера знања намењена."
       }

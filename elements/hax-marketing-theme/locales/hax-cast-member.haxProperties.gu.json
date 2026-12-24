@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "આ કોણ છે"
       },
       {
+        "property": "preset",
         "title": "પાત્રનો પ્રકાર"
       },
       {
+        "property": "seed",
         "title": "પાત્ર સીડ"
       },
       {
+        "property": "color",
         "title": "સ્ટેજ રંગ (DDD નામ)"
       },
       {
+        "property": "link",
         "title": "બટન ક્યાં જાય છે"
       },
       {
+        "property": "label",
         "title": "બટન લખાણ"
       }
     ]

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "레이블",
         "description": "곁주의 레이블."
       },
       {
+        "property": "icon",
         "title": "아이콘",
         "description": "곁주의 아이콘."
       },
       {
+        "slot": "",
         "title": "내용",
         "description": "곁주의 내용."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "색상",
         "description": "곁주에 입힐 색조."
       }

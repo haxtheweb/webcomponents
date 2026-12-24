@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ετικέτα",
         "description": "Τι μετρά ο αριθμός."
       },
       {
+        "property": "value",
         "title": "Τιμή",
         "description": "Ο αριθμός. Ένας απλός αριθμός ομαδοποιείται σύμφωνα με τη γλώσσα της σελίδας· οτιδήποτε άλλο εμφανίζεται όπως γράφτηκε."
       },
       {
+        "property": "change",
         "title": "Μεταβολή",
         "description": "Πώς άλλαξε, με λέξεις, όπως 6% αυτό το εξάμηνο."
       },
       {
+        "property": "trend",
         "title": "Κατεύθυνση",
         "description": "Αν η μεταβολή είναι άνοδος ή κάθοδος.",
         "options": {

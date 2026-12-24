@@ -21,6 +21,7 @@
         "description": "Metni vurgulamak için kullanılan simgeyi gizle"
       },
       {
+        "property": "appearance",
         "title": "Görünüm",
         "description": "Düğmenin ne kadar vurgulandığı.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Boyut",
         "description": "Düğme boyutu.",
         "options": {

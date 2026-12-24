@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "레이블",
         "description": "숫자가 측정하는 것."
       },
       {
+        "property": "value",
         "title": "값",
         "description": "숫자. 일반 숫자는 페이지 언어에 맞게 자릿수 구분되고, 그 밖의 값은 입력한 그대로 표시됩니다."
       },
       {
+        "property": "change",
         "title": "변화",
         "description": "어떻게 변했는지 말로 표현. 예: 이번 학기 6%."
       },
       {
+        "property": "trend",
         "title": "방향",
         "description": "변화가 상승인지 하락인지.",
         "options": {

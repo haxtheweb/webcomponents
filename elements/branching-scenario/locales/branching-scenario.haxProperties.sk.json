@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Názov",
         "description": "Názov scenára, zobrazený v jeho záhlaví."
       },
       {
+        "property": "start",
         "title": "Úvodná scéna",
         "description": "ID scény, na ktorej študenti začínajú. Ak chcete začať prvou scénou, nechajte prázdne."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Farba zvýraznenia",
         "description": "Voliteľná farba štítka v záhlaví, tlačidiel a okraja voľby."
       }

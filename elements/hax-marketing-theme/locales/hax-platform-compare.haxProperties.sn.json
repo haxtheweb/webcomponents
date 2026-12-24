@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Data rekuenzanisa (JSON)"
       },
       {
+        "property": "a",
         "title": "ID yepuratifomu yekuruboshwe"
       },
       {
+        "property": "b",
         "title": "ID yepuratifomu yekurudyi"
       }
     ]

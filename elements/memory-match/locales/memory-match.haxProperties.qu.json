@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Suti",
         "description": "Uma siq'ipi rikuchisqa mañakuy, kayhina: Simita llamk'ayninwan tupachiy."
       },
       {
+        "property": "pairs",
         "title": "Yanantinkuna",
         "description": "Sapa yanantin kuska kaq iskay tarjetakuna, sapa kutilla huk simi sut'inchayninwan. Huk ladoqa qillqata, rikch'ata utaq iskayninta munan."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Sapaqchay llimp'i",
         "description": "Uma siq'i chip, tarjetakunap qhipan, ñit'inapaq munaspa churana llimp'i."
       }

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "متن",
         "description": "هغه متن چې د عنصر له ښکاره کېدو وروسته ټایپ کېږي."
       },
       {
+        "property": "typing",
         "title": "ټایپ روان دی",
         "description": "ځلېدونکی کرسر ښکاره کړئ؛ عنصر دا د ټایپ پر مهال ټاکي."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "ځنډ",
         "description": "د ټایپ له پیل مخکې د انتظار ملي‌ثانیې."
       },
       {
+        "property": "cursorDuration",
         "title": "د کرسر موده",
         "description": "هغه ملي‌ثانیې چې کرسر د متن له ټایپ وروسته ځلېږي."
       },
       {
+        "property": "speed",
         "title": "چټکتیا",
         "description": "د هر توري ملي‌ثانیې؛ کمې شمېرې چټک ټایپ کوي."
       }

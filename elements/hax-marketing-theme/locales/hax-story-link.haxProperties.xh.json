@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Apho liya khona",
         "options": {
           "cloud": "hax.cloud, ibali",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Idilesi kuloo sayithi (ibali kwi-hax.cloud lijongeka njenge-stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Ingantoni"
       },
       {
+        "property": "compact",
         "title": "Itshiphu encinci"
       },
       {
+        "property": "named",
         "title": "Bonisa ukuba ingantoni kwiqhosha"
       }
     ]

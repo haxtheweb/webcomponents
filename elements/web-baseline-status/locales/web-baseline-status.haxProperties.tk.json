@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Aýratynlyk ID-si",
         "description": "Web aýratynlygynyň ID-si, meselem anchor-positioning. ID-leri webstatus.dev-de tapyň; ID aýratynlyk sahypasynyň URL-iniň soňky bölegidir."
       }

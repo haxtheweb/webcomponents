@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Billede",
         "description": "Billedet, deltagerne placerer etiketter på."
       },
       {
+        "property": "alt",
         "title": "Alternativ tekst",
         "description": "Beskriver billedet for personer, der ikke kan se det. Afslør ikke, hvor etiketterne skal placeres."
       },
       {
+        "property": "mediaTitle",
         "title": "Billedtitel",
         "description": "En kort synlig titel for billedet, vist over det."
       },
       {
+        "property": "question",
         "title": "Spørgsmål",
         "description": "Hvad deltagerne bliver bedt om at gøre med etiketterne."
       },
       {
+        "property": "answers",
         "title": "Etiketter og zoner",
         "description": "Hvert punkt er en etiket, deltagerne kan placere. Giv en etiket et zonenavn for at sætte dens zone på billedet; en etiket uden zonenavn er en ekstra, der ikke hører nogen steder. Zonetal er procenter af billedet."
       },
       {
+        "slot": "caption",
         "title": "Billedtekst",
         "description": "Valgfri billedtekst vist under billedet."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Forsøg",
         "description": "Hvor mange gange en deltager kan tjekke. 0 betyder ubegrænset."
       },
       {
+        "property": "randomize",
         "title": "Bland etiketter",
         "description": "Vis etiketterne i en ny rækkefølge ved hvert besøg."
       },
       {
+        "property": "collapsible",
         "title": "Sammenklappelig",
         "description": "Vis dette spørgsmål som en række, der åbner og lukker. Når ét åbnes, lukkes de andre sammenklappelige spørgsmål ved siden af."
       },
       {
+        "property": "collapsed",
         "title": "Start sammenklappet",
         "description": "Når det er sammenklappeligt, startes det som en lukket række, der kun viser spørgsmålet og dets status."
       },
       {
+        "property": "gradingFormat",
         "title": "Bedømmelsesformat",
         "description": "OER Schema: bedømmelsesformat for denne opgave (f.eks. point, bogstavkarakter, procent, gennemførelse)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Læringsmål",
         "description": "OER Schema: læringsmål knyttet til denne opgave."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Quizzens navn",
         "description": "Quiznavn, der bruges til xAPI-identifikation i analysesystemer."
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: det kursus, denne opgave er beregnet til."
       }

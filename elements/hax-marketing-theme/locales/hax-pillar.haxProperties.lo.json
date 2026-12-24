@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ຊື່"
       },
       {
+        "property": "phrase",
         "title": "ວະລີ"
       },
       {
+        "property": "icon",
         "title": "ໄອຄອນ"
       },
       {
+        "property": "color",
         "title": "ສີ (ຊື່ DDD)"
       },
       {
+        "property": "order",
         "title": "ເສົາຫຼັກໃດ, 1 ຫາ 7"
       },
       {
+        "property": "compact",
         "title": "ບັດນ້ອຍ"
       },
       {
+        "property": "link",
         "title": "ບ່ອນທີ່ຊື່ຢູ່"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Malgranda etikedo"
       },
       {
+        "property": "heading",
         "title": "Titolo"
       },
       {
+        "property": "image",
         "title": "Bildo"
       },
       {
+        "property": "alt",
         "title": "Kion la bildo montras"
       },
       {
+        "property": "flip",
         "title": "Bildo dekstre"
       },
       {
+        "property": "color",
         "title": "Ombra koloro (DDD-nomo, malplena sekvas la paletron)"
       }
     ]

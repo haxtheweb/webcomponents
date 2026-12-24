@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Podatki primerjave (JSON)"
       },
       {
+        "property": "a",
         "title": "ID leve platforme"
       },
       {
+        "property": "b",
         "title": "ID desne platforme"
       }
     ]

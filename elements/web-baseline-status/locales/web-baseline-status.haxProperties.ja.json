@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "機能 ID",
         "description": "Web 機能の ID（例: anchor-positioning）。ID は webstatus.dev で調べられます。機能ページの URL の最後の部分が ID です。"
       }

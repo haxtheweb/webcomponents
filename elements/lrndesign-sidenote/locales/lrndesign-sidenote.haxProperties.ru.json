@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Подпись",
         "description": "Подпись боковой заметки."
       },
       {
+        "property": "icon",
         "title": "Значок",
         "description": "Значок боковой заметки."
       },
       {
+        "slot": "",
         "title": "Содержимое",
         "description": "Содержимое боковой заметки."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Цвет",
         "description": "Цвет, которым тонирована боковая заметка."
       }

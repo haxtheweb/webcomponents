@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Gerahmt",
         "description": "Das Zitat im gemeinsamen Blockrahmen mit Symbol und Beschriftung darüber darstellen, passend zu Notizen und Anleitungskarten."
       }

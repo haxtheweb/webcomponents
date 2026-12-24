@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "קעפּל"
       },
       {
+        "property": "link",
         "title": "װוּהין דער קנעפּל גייט"
       },
       {
+        "property": "label",
         "title": "קנעפּל־טעקסט"
       },
       {
+        "property": "left",
         "title": "לינקער פּערסאָנאַזש־זאָמען"
       },
       {
+        "property": "right",
         "title": "רעכטער פּערסאָנאַזש־זאָמען"
       }
     ]

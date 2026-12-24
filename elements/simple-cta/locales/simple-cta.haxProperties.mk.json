@@ -21,6 +21,7 @@
         "description": "Скриј ја иконата што се користи за акцент на текстот"
       },
       {
+        "property": "appearance",
         "title": "Изглед",
         "description": "Колку е нагласено копчето.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Големина",
         "description": "Големина на копчето.",
         "options": {

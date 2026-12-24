@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ainm"
       },
       {
+        "property": "phrase",
         "title": "Frása"
       },
       {
+        "property": "icon",
         "title": "Deilbhín"
       },
       {
+        "property": "color",
         "title": "Dath (ainm DDD)"
       },
       {
+        "property": "order",
         "title": "Cén colún, 1 go 7"
       },
       {
+        "property": "compact",
         "title": "Cárta beag"
       },
       {
+        "property": "link",
         "title": "Cá dtéann an t-ainm"
       }
     ]

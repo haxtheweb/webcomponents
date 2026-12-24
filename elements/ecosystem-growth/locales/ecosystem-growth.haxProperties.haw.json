@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ʻIkepili ulu",
         "description": "URL o ka waihona e paʻa ana i nā faila JSON ulu (hoʻopuka ʻo PRAW iā lākou ma hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Hiʻohiʻona mua",
         "description": "ʻO ka hiʻohiʻona hea e wehe mua ai.",
         "options": {

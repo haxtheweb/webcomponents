@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Makale adı",
         "description": "Wikipedia'da aramak için kelime."
       },
       {
+        "property": "hideTitle",
         "title": "Başlığı gizle",
         "description": "Makalenin başlığının görüntülenip görüntülenmeyeceği."
       },
       {
+        "property": "language",
         "title": "Dil",
         "description": "Makalenin dili.",
         "options": {

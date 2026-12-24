@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "တိုးတက်မှုဒေတာ",
         "description": "တိုးတက်မှု JSON ဖိုင်များ ပါဝင်သော ဖိုင်တွဲ၏ URL (PRAW က ၎င်းတို့ကို hax.cloud/data/growth/ တွင် ထုတ်ဝေသည်)။"
       },
       {
+        "property": "view",
         "title": "ပထမမြင်ကွင်း",
         "description": "မည်သည့်မြင်ကွင်းကို ပထမဆုံးဖွင့်မည်နည်း။",
         "options": {

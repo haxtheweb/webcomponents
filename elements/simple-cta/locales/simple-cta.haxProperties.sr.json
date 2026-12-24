@@ -21,6 +21,7 @@
         "description": "Сакриј иконицу која наглашава текст"
       },
       {
+        "property": "appearance",
         "title": "Изглед",
         "description": "Колико је дугме наглашено.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Величина",
         "description": "Величина дугмета.",
         "options": {

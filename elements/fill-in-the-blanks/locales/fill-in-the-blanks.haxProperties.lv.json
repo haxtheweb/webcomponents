@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Sakļaujams",
         "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, pārējie blakus esošie sakļaujamie jautājumi aizveras."
       },
       {
+        "property": "collapsed",
         "title": "Sākt sakļautu",
         "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kurā redzams tikai jautājums un tā statuss."
       },

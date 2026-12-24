@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "장면 ID",
         "description": "선택지가 연결하는 대상: # 뒤에 이 ID를 붙인 링크가 이 장면으로 이어집니다. 문자, 숫자, 하이픈을 쓸 수 있습니다."
       },
       {
+        "property": "heading",
         "title": "제목",
         "description": "장면의 제목."
       },
       {
+        "property": "ending",
         "title": "결말",
         "description": "이 장면이 경로를 끝내는지, 그리고 결과가 어땠는지.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "점수",
         "description": "이 결말에 도달했을 때의 점수. 시나리오에서 가장 높은 결말 점수가 최고점입니다."
       }

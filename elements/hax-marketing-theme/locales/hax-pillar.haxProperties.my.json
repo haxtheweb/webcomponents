@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "အမည်"
       },
       {
+        "property": "phrase",
         "title": "စကားစု"
       },
       {
+        "property": "icon",
         "title": "အိုင်ကွန်"
       },
       {
+        "property": "color",
         "title": "အရောင် (DDD အမည်)"
       },
       {
+        "property": "order",
         "title": "မည်သည့်မဏ္ဍိုင်၊ 1 မှ 7"
       },
       {
+        "property": "compact",
         "title": "ကတ်ငယ်"
       },
       {
+        "property": "link",
         "title": "အမည် ထားမည့်နေရာ"
       }
     ]

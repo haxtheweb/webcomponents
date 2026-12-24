@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pamagat",
         "description": "Pangalan ng senaryo, ipinapakita sa header nito."
       },
       {
+        "property": "start",
         "title": "Panimulang eksena",
         "description": "Id ng eksena kung saan nagsisimula ang mga mag-aaral. Iwanang blangko para magsimula sa unang eksena."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kulay ng accent",
         "description": "Opsyonal na kulay para sa header chip, mga button at gilid ng pagpipilian."
       }

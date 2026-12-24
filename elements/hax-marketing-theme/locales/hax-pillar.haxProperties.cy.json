@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Enw"
       },
       {
+        "property": "phrase",
         "title": "Ymadrodd"
       },
       {
+        "property": "icon",
         "title": "Eicon"
       },
       {
+        "property": "color",
         "title": "Lliw (enw DDD)"
       },
       {
+        "property": "order",
         "title": "Pa golofn, 1 i 7"
       },
       {
+        "property": "compact",
         "title": "Cerdyn bach"
       },
       {
+        "property": "link",
         "title": "Ble mae'r enw'n mynd"
       }
     ]

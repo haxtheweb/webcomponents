@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Miðlar",
         "description": "Sjónbondini og ljóðið í spælilistanum. Verður ikki rættað her: síðuyvirlitið nýtir tað at vita, hvørjar blokkar kunnu sleppast inn."
       },

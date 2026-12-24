@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "קובץ H5P",
         "description": "העלו או קשרו קובץ ‎.h5p. הוא נפרס בדפדפן; אין צורך בשרת H5P."
       }

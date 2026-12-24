@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pealkiri",
         "description": "Loendi nimi. Loetakse ette märkeruutude rühma sildina."
       },
       {
+        "property": "items",
         "title": "Üksused",
         "description": "Iga üksus on märkeruut. Märgitud või keelatud üksusi lugejad muuta ei saa."
       },
       {
+        "property": "ordered",
         "title": "Nummerdatud",
         "description": "Näita täpploendi asemel nummerdatud loendit."
       },
       {
+        "property": "status",
         "title": "Olek",
         "description": "Muudab värvid stop-note'iga sobivaks.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Salvestuse ID",
         "description": "Unikaalne ID, mida kasutatakse lugeja edenemise meelespidamiseks tema seadmes. Genereeritakse automaatselt; muuda seda ainult edenemise jagamiseks loendite vahel või puhtalt lehelt alustamiseks."
       }

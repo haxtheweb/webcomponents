@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Искәрмә",
         "description": "Искәрмә тексты."
       },
       {
+        "property": "noPreview",
         "title": "Алдан карау юк",
         "description": "Укучы сан өстенә курсор китергәндә яки фокус куйганда искәрмәне күрсәтмәү."
       }

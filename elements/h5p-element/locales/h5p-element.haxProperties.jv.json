@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Berkas H5P",
         "description": "Unggah utawa gandhengake berkas .h5p. Dibukak ing browser; ora butuh server H5P."
       }

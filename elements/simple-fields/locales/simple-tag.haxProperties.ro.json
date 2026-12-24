@@ -16,6 +16,7 @@
         "description": "Derivă automat culoarea de accent din textul etichetei."
       },
       {
+        "property": "variant",
         "title": "Semnificație",
         "description": "Dați etichetei o culoare cu semnificație. Lăsați gol pentru o etichetă neutră.",
         "options": {

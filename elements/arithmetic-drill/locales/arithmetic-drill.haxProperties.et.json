@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pealkiri",
         "description": "Selle harjutuse nimi, kuvatakse päises."
       },
       {
+        "property": "operations",
         "title": "Tehted",
         "description": "Milliseid ülesandeid küsitakse. Õppijad saavad enne alustamist neist mis tahes välja lülitada.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Väikseim arv",
         "description": "Väikseim ülesandes kasutatav arv. Täisarvud, 0 või rohkem."
       },
       {
+        "property": "max",
         "title": "Suurim arv",
         "description": "Suurim ülesandes kasutatav arv. Ka jagamise vastused ja jagajad jäävad sellesse vahemikku."
       },
       {
+        "property": "count",
         "title": "Ülesannete arv",
         "description": "Mitu ülesannet on ühes voorus (1 kuni 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Ajapiirang",
         "description": "Kogu vooru jaoks lubatud sekundid. 0 tähendab taimerita, mis on vaikimisi: ajastatud harjutused jätavad hätta õppijad, kes vajavad rohkem aega. Kui see on määratud, saavad õppijad taimeri ikkagi enda jaoks välja lülitada."
       },
       {
+        "property": "accentColor",
         "title": "Rõhuvärv",
         "description": "Päise sildi ja nuppude värv. Jäta tühjaks, et järgida kujundust."
       }

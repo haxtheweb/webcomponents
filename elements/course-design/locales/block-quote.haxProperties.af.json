@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Geraam",
         "description": "Teken die aanhaling op die gedeelde blokraam, met 'n ikoon en etiket daarbo, sodat dit by notas en instruksiekaarte pas."
       }

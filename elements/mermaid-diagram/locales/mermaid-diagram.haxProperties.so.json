@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Cinwaan",
         "description": "Wuxuu ka muuqdaa jaantuska korkiisa waxaana loo isticmaalaa magaciisa."
       },
       {
+        "property": "code",
         "title": "Isha jaantuska",
         "description": "Qoraal Mermaid, tusaale: flowchart TD, kadibna hal sadar link kasta sida A[Draft] --> B{Ready?}. Ku dar |label| fallaadh kadib si aad calaamad u siiso. Sawirku wuu cusboonaadaa inta aad qorayso."
       },
       {
+        "property": "description",
         "title": "Beddel qoraal ah",
         "description": "Sharax waxa jaantusku muujinayo dadka aan arki karin. Flowchart-ka ka tag madhan si tallaabooyinkiisa laguugu taxo."
       },
       {
+        "slot": "caption",
         "title": "Qoraal sharraxaad",
         "description": "Qoraal sharraxaad ikhtiyaari ah oo ka muuqda jaantuska hoostiisa."
       },
       {
+        "property": "showSource",
         "title": "Muuji isha",
         "description": "Muuji qoraalka jaantuska sawirka agtiisa."
       },
       {
+        "property": "showDescription",
         "title": "Muuji beddelka qoraalka",
         "description": "Muuji beddelka qoraalka sawirka hoostiisa. Had iyo jeer waa u diyaar akhriyeyaasha shaashadda."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Faylka isha",
         "description": "Cinwaanka fayl .mmd ah oo la sawirayo halkii qoraalka sare (https ama waddo goobtan ku taal)."
       },
       {
+        "property": "accentColor",
         "title": "Midabka xoojinta",
         "description": "Midabka chip-ka astaanta ee madaxa."
       }

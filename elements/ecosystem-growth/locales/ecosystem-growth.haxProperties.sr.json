@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Подаци о расту",
         "description": "URL фасцикле која садржи JSON датотеке о расту (PRAW их објављује на hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Први приказ",
         "description": "Који се приказ први отвара.",
         "options": {

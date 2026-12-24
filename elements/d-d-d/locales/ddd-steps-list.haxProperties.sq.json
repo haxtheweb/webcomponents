@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Treguesi i hapave",
         "description": "Shfaq hapat si një rresht kompakt titujsh që shënon përparimin. Përmbajtja e hapave nuk shfaqet në këtë paraqitje."
       },
       {
+        "property": "current",
         "title": "Hapi aktual",
         "description": "Hapi ku ndodhet lexuesi, duke numëruar nga 1. Hapat e mëparshëm shfaqen si të përfunduar. Përdoret nga treguesi i hapave."
       }

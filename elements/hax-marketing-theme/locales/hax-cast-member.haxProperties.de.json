@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Wer das ist"
       },
       {
+        "property": "preset",
         "title": "Figurentyp"
       },
       {
+        "property": "seed",
         "title": "Figuren-Seed"
       },
       {
+        "property": "color",
         "title": "Bühnenfarbe (DDD-Name)"
       },
       {
+        "property": "link",
         "title": "Wohin die Schaltfläche führt"
       },
       {
+        "property": "label",
         "title": "Schaltflächentext"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "I-ID yophawu",
         "description": "I-ID yophawu lwewebhu, umzekelo anchor-positioning. Fumana ii-ID kwi-webstatus.dev; i-ID yinxalenye yokugqibela ye-URL yephepha lophawu."
       }

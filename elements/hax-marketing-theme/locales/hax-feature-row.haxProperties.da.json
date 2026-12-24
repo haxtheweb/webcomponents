@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Lille etiket"
       },
       {
+        "property": "heading",
         "title": "Overskrift"
       },
       {
+        "property": "image",
         "title": "Billede"
       },
       {
+        "property": "alt",
         "title": "Hvad billedet viser"
       },
       {
+        "property": "flip",
         "title": "Billede til højre"
       },
       {
+        "property": "color",
         "title": "Skyggefarve (DDD-navn, tom følger paletten)"
       }
     ]

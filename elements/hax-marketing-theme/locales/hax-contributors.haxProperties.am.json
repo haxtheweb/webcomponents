@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "የዝርዝር ፋይል (JSON)"
       },
       {
+        "property": "show",
         "title": "እይታ፦ landed፣ lab ወይም code"
       },
       {
+        "property": "limit",
         "title": "የሚታዩ ከፍተኛ ሰዎች ብዛት (0 ሁሉም ነው)"
       }
     ]

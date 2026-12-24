@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Gambar atau video",
         "description": "File JPG, PNG, WebP, GIF, MP4, atau WebM."
       },
       {
+        "property": "alt",
         "title": "Teks alternatif",
         "description": "Jelaskan gambarnya. Biarkan kosong jika hanya hiasan."
       },
       {
+        "property": "heading",
         "title": "Judul",
         "description": "Judul yang ditampilkan di atas media. Biarkan kosong jika tidak ada."
       },
       {
+        "slot": "",
         "title": "Teks",
         "description": "Teks yang ditampilkan di bawah judul, di atas media."
       },
       {
+        "property": "fullWidth",
         "title": "Lebar penuh",
         "description": "Membentang dari tepi ke tepi alih-alih berada di kolom konten."
       },
       {
+        "property": "height",
         "title": "Tinggi",
         "options": {
           "tall": "Tinggi",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Pembingkaian",
         "description": "Posisi foto di setiap ukuran layar"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Pudar",
         "description": "Warna yang dilapiskan di atas media. Jika ada judul atau teks, lapisan ini selalu ada agar teks tetap terbaca.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Posisi teks",
         "options": {
           "bottom": "Bawah",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Titik fokus mendatar",
         "description": "Bagian gambar yang tetap terlihat saat dipangkas, dari 0 (kiri) sampai 100 (kanan)."
       },
       {
+        "property": "focalY",
         "title": "Titik fokus menurun",
         "description": "Bagian gambar yang tetap terlihat saat dipangkas, dari 0 (atas) sampai 100 (bawah)."
       }

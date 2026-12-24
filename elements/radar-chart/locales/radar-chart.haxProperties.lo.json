@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ຫົວຂໍ້",
         "description": "ຫົວຂໍ້ສຳລັບແຜນພູມ; ໃຊ້ເປັນຊື່ທີ່ເຂົ້າເຖິງໄດ້ຂອງມັນນຳ."
       },
       {
+        "property": "maxScore",
         "title": "ຄະແນນສູງສຸດ",
         "description": "ຄ່າສູງສຸດໃນມາດຕາສ່ວນ."
       },
       {
+        "property": "categories",
         "title": "ໝວດໝູ່",
         "description": "ໜຶ່ງໝວດໝູ່ຕໍ່ແຖວ. ຕ້ອງມີຢ່າງໜ້ອຍ 3."
       },
       {
+        "property": "scores",
         "title": "ຄະແນນ",
         "description": "ຕົວເລກຂັ້ນດ້ວຍຈຸດ, ໜຶ່ງຕົວຕໍ່ໝວດໝູ່ຕາມລຳດັບດຽວກັນ."
       },
       {
+        "property": "targetScores",
         "title": "ຄະແນນເປົ້າໝາຍ",
         "description": "ຕົວເລກຂັ້ນດ້ວຍຈຸດ, ໜຶ່ງຕົວຕໍ່ໝວດໝູ່ຕາມລຳດັບດຽວກັນ."
       },
       {
+        "property": "showLegend",
         "title": "ສະແດງຄຳອະທິບາຍສັນຍາລັກ",
         "description": "ສະແດງຄຳອະທິບາຍສັນຍາລັກທີ່ບອກຊື່ຄະແນນ ແລະ ເປົ້າໝາຍ."
       },
       {
+        "property": "compact",
         "title": "ກະທັດຮັດ",
         "description": "ແຜນພູມນ້ອຍກວ່າ ບໍ່ມີປ້າຍ, ຄຳອະທິບາຍສັນຍາລັກ ຫຼື ຕາຕະລາງຂໍ້ມູນ. ວາງເມົ້າເທິງຈຸດເພື່ອເບິ່ງຄ່າຂອງມັນ."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "ປ້າຍຄະແນນ",
         "description": "ປ້າຍຄຳອະທິບາຍສັນຍາລັກ ແລະ ຕາຕະລາງສຳລັບຄະແນນ."
       },
       {
+        "property": "targetLabel",
         "title": "ປ້າຍເປົ້າໝາຍ",
         "description": "ປ້າຍຄຳອະທິບາຍສັນຍາລັກ ແລະ ຕາຕະລາງສຳລັບເປົ້າໝາຍ."
       }

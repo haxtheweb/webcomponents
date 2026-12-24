@@ -16,6 +16,7 @@
         "description": "Jupuk werna aksen saka teks label kanthi otomatis."
       },
       {
+        "property": "variant",
         "title": "Teges",
         "description": "Wenehi tag warna teges. Kosongake kanggo tag netral.",
         "options": {

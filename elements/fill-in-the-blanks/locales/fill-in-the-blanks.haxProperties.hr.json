@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Sažimanje",
         "description": "Prikaži ovo pitanje kao redak koji se otvara i zatvara. Otvaranjem jednog zatvaraju se ostala pitanja koja se mogu sažimati uz njega."
       },
       {
+        "property": "collapsed",
         "title": "Započni sažeto",
         "description": "Kada se može sažimati, započni kao zatvoreni redak koji prikazuje samo pitanje i njegov status."
       },

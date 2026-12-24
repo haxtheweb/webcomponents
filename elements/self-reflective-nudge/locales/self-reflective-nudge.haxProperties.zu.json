@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Uhlobo lokufaka",
         "description": "Indlela umfundi abika ngayo ukuthi wenza kanjani. Kokubili kusebenzisa isikali esingu-0 kuya ku-4 (izinga: F=0, D=1, C=2, B=3, A=4; isimo sengqondo: phansi kakhulu=0 kuya kuhle kakhulu=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Umbuzo",
         "description": "Umbuzo womfundi. Yiyeke ingenalutho ukuze kusetshenziswe okuzenzakalelayo kohlobo lokufaka."
       },
       {
+        "property": "nudges",
         "title": "Izikhumbuzo",
         "description": "Impendulo eboniswa ebangeni lezimpendulo. Kusetshenziswa ibanga lokuqala elifanayo."
       }

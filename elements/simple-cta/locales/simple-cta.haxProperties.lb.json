@@ -21,6 +21,7 @@
         "description": "Den Ikon verstoppen, deen den Text akzentuéiert"
       },
       {
+        "property": "appearance",
         "title": "Ausgesinn",
         "description": "Wéi staark de Knäppchen ervirgehuewe gëtt.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Gréisst",
         "description": "Gréisst vum Knäppchen.",
         "options": {

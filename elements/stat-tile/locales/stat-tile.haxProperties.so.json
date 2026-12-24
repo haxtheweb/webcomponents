@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Calaamad",
         "description": "Waxa tiradu cabbirto."
       },
       {
+        "property": "value",
         "title": "Qiime",
         "description": "Tirada. Tiro caadi ah waxaa loo kooxeeyaa luqadda bogga; wax kale sida loo qoray ayuu u muuqdaa."
       },
       {
+        "property": "change",
         "title": "Isbeddel",
         "description": "Sida ay isu beddeshay, erayo ahaan, sida 6% xilligan."
       },
       {
+        "property": "trend",
         "title": "Jihada",
         "description": "Haddii isbeddelku kor yahay ama hoos.",
         "options": {

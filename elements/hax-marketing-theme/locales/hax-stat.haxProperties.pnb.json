@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "جس نمبر تک گننا اے"
       },
       {
+        "property": "prefix",
         "title": "نمبر توں پہلاں"
       },
       {
+        "property": "suffix",
         "title": "نمبر توں بعد"
       },
       {
+        "property": "value",
         "title": "نمبر دی تھاں لفظ"
       },
       {
+        "property": "label",
         "title": "ایہہ کیہ گندا اے"
-      },
-      {
-        "title": "hax.cloud تے کہانی دا پتہ (stories/ee450a19)"
       },
       {
         "property": "story",

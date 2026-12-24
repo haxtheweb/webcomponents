@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Wat leerlingen moeten vinden, getoond in de kop."
       },
       {
+        "property": "words",
         "title": "Woorden",
         "description": "De woorden om te verbergen. Spaties en leestekens worden uit het rooster weggelaten. Woorden die niet passen worden tijdens het bewerken opgesomd en voor leerlingen weggelaten."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Roostergrootte",
         "description": "Letters per zijde, 4 tot 16. Laat leeg om het langste woord te laten passen (tot 12). Meer dan 12 scrolt op een telefoon zijwaarts."
       },
       {
+        "property": "diagonal",
         "title": "Diagonale woorden",
         "description": "Verberg woorden ook diagonaal. Moeilijker."
       },
       {
+        "property": "backwards",
         "title": "Achterstevoren woorden",
         "description": "Verberg ook woorden die achterstevoren zijn geschreven. Moeilijker."
       },
       {
+        "property": "accentColor",
         "title": "Accentkleur",
         "description": "Optionele kleur voor het kopetiket, de gekozen eerste letter en de knop."
       }

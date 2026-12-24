@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Isithombe noma ividiyo",
         "description": "Ifayela le-JPG, PNG, WebP, GIF, MP4 noma WebM."
       },
       {
+        "property": "alt",
         "title": "Umbhalo ongenye indlela",
         "description": "Chaza isithombe. Shiya kungenalutho uma singumhlobiso nje."
       },
       {
+        "property": "heading",
         "title": "Isihloko",
         "description": "Isihloko esiboniswa phezu kwemidiya. Shiya kungenalutho uma ungasifuni."
       },
       {
+        "slot": "",
         "title": "Umbhalo",
         "description": "Umbhalo oboniswa ngaphansi kwesihloko, phezu kwemidiya."
       },
       {
+        "property": "fullWidth",
         "title": "Ububanzi obugcwele",
         "description": "Yelula kusuka emaphethelweni kuya emaphethelweni esikhundleni sokuhlala kukholomu yokuqukethwe."
       },
       {
+        "property": "height",
         "title": "Ukuphakama",
         "options": {
           "tall": "Kude",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Ukufaka ohlakeni",
         "description": "Ukuthi isithombe sihlala kanjani kusayizi ngamunye wesikrini"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Ukufiphala",
         "description": "Umbala obekwe phezu kwemidiya. Uma kunesihloko noma umbhalo uhlala ukhona njalo, ukuze umbhalo uhlale ufundeka.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Indawo yombhalo",
         "options": {
           "bottom": "Phansi",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Iphuzu lokugxila ngokunqamula",
         "description": "Ingxenye yesithombe ehlala ibonakala uma sinqunywa, kusuka ku-0 (kwesokunxele) kuya ku-100 (kwesokudla)."
       },
       {
+        "property": "focalY",
         "title": "Iphuzu lokugxila ngokwehla",
         "description": "Ingxenye yesithombe ehlala ibonakala uma sinqunywa, kusuka ku-0 (phezulu) kuya ku-100 (phansi)."
       }

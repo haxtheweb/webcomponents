@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Sözbaşy"
       },
       {
+        "property": "link",
         "title": "Düwmäniň nirä alyp barýandygy"
       },
       {
+        "property": "label",
         "title": "Düwmäniň teksti"
       },
       {
+        "property": "left",
         "title": "Çep gahrymanyň seed-i"
       },
       {
+        "property": "right",
         "title": "Sag gahrymanyň seed-i"
       }
     ]

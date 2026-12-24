@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Not",
         "description": "Nivîsa jêrenotê."
       },
       {
+        "property": "noPreview",
         "title": "Pêşdîtin tune",
         "description": "Dema xwîner li ser hejmarê disekine an fokus dide, notê nîşan nede."
       }

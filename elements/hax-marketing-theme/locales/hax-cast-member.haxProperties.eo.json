@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kiu ĉi tio estas"
       },
       {
+        "property": "preset",
         "title": "Tipo de rolulo"
       },
       {
+        "property": "seed",
         "title": "Semo de rolulo"
       },
       {
+        "property": "color",
         "title": "Sceneja koloro (DDD-nomo)"
       },
       {
+        "property": "link",
         "title": "Kien la butono iras"
       },
       {
+        "property": "label",
         "title": "Butona teksto"
       }
     ]

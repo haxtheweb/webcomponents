@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Zenbatu beharreko zenbakia"
       },
       {
+        "property": "prefix",
         "title": "Zenbakiaren aurretik"
       },
       {
+        "property": "suffix",
         "title": "Zenbakiaren ondoren"
       },
       {
+        "property": "value",
         "title": "Hitzak zenbaki baten ordez"
       },
       {
+        "property": "label",
         "title": "Zer zenbatzen duen"
-      },
-      {
-        "title": "Istorioaren helbidea hax.cloud-en (stories/ee450a19)"
       },
       {
         "property": "story",

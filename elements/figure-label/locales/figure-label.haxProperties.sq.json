@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Numri i figurës",
         "description": "Numër ose etiketë e shkurtër për figurën, p.sh. 1.3"
       },
       {
+        "property": "description",
         "title": "Përshkrimi",
         "description": "Përshkrim i shkurtër i figurës"
       }

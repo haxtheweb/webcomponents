@@ -16,6 +16,7 @@
         "description": "Automatski izvedi boju naglaska iz teksta oznake."
       },
       {
+        "property": "variant",
         "title": "Značenje",
         "description": "Dajte oznaci boju sa značenjem. Ostavite prazno za neutralnu oznaku.",
         "options": {

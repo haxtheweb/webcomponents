@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "Tekst koji se ispisuje kad se element pomakne u prikaz."
       },
       {
+        "property": "typing",
         "title": "Tipkanje",
         "description": "Prikaži treptajući pokazivač; element to postavlja dok tipka."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Odgoda",
         "description": "Milisekunde čekanja prije početka tipkanja."
       },
       {
+        "property": "cursorDuration",
         "title": "Trajanje pokazivača",
         "description": "Milisekunde koliko pokazivač nastavlja treptati nakon ispisa teksta."
       },
       {
+        "property": "speed",
         "title": "Brzina",
         "description": "Milisekunde po znaku; manji brojevi tipkaju brže."
       }

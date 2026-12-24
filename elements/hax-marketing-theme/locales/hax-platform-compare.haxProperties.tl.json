@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Data ng paghahambing (JSON)"
       },
       {
+        "property": "a",
         "title": "Id ng kaliwang platform"
       },
       {
+        "property": "b",
         "title": "Id ng kanang platform"
       }
     ]

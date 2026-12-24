@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Waarheen dit gaan",
         "options": {
           "cloud": "hax.cloud, die storie",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adres op daardie webwerf ('n storie op hax.cloud lyk soos stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Waaroor dit gaan"
       },
       {
+        "property": "compact",
         "title": "Klein skyfie"
       },
       {
+        "property": "named",
         "title": "Wys waaroor dit gaan in die knoppie"
       }
     ]

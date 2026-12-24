@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Huch'uy etiqueta"
       },
       {
+        "property": "heading",
         "title": "Uma siq'i"
       },
       {
+        "property": "image",
         "title": "Rikch'a"
       },
       {
+        "property": "alt",
         "title": "Rikch'a imatam rikuchin"
       },
       {
+        "property": "flip",
         "title": "Rikch'a pañapi"
       },
       {
+        "property": "color",
         "title": "Llantup llimp'in (DDD suti, ch'usaqqa llimp'ikunata qatin)"
       }
     ]

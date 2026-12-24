@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "제목",
         "description": "목록 이름. 체크 상자 그룹의 레이블로 읽힙니다."
       },
       {
+        "property": "items",
         "title": "항목",
         "description": "각 항목은 체크 상자입니다. 체크되었거나 비활성화된 항목은 독자가 바꿀 수 없습니다."
       },
       {
+        "property": "ordered",
         "title": "번호 매기기",
         "description": "글머리 기호 목록 대신 번호 매기기 목록으로 표시합니다."
       },
       {
+        "property": "status",
         "title": "상태",
         "description": "stop-note에 맞게 색상을 바꿉니다.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "저장소 ID",
         "description": "독자의 기기에 진행 상황을 기억하는 데 쓰는 고유 ID. 자동으로 생성됩니다. 목록 간에 진행 상황을 공유하거나 새로 시작할 때만 바꾸세요."
       }

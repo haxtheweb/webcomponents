@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nota",
         "description": "O texto da nota de rodapé."
       },
       {
+        "property": "noPreview",
         "title": "Sem pré-visualização",
         "description": "Não mostrar a nota quando o leitor passar o mouse ou colocar o foco no número."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-fil",
         "description": "Ladda upp eller länka en .h5p-fil. Den packas upp i webbläsaren; ingen H5P-server behövs."
       }

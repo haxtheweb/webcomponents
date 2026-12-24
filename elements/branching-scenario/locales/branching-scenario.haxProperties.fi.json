@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Otsikko",
         "description": "Skenaarion nimi, näytetään sen otsakkeessa."
       },
       {
+        "property": "start",
         "title": "Aloituskohtaus",
         "description": "Sen kohtauksen tunnus, josta oppijat aloittavat. Jätä tyhjäksi aloittaaksesi ensimmäisestä kohtauksesta."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Korostusväri",
         "description": "Valinnainen väri otsakemerkille, painikkeille ja valinnan reunalle."
       }

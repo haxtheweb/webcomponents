@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "لیبل",
         "description": "عدد کیا ناپتا ہے۔"
       },
       {
+        "property": "value",
         "title": "قدر",
         "description": "عدد۔ سادہ عدد صفحے کی زبان کے مطابق گروپ ہوتا ہے؛ باقی سب ویسے ہی دکھتا ہے جیسے لکھا گیا۔"
       },
       {
+        "property": "change",
         "title": "تبدیلی",
         "description": "یہ کیسے بدلا، الفاظ میں، جیسے اس ٹرم میں 6%۔"
       },
       {
+        "property": "trend",
         "title": "سمت",
         "description": "تبدیلی اوپر ہے یا نیچے۔",
         "options": {

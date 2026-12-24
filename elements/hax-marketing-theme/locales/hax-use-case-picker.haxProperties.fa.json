@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "نشانی HAX در مرورگر",
         "description": "پیوند کجا باز می‌شود؛ ?skeleton= و &name= به آن افزوده می‌شود"
       },
       {
+        "property": "exclude",
         "title": "سایت‌های آغازین برای کنار گذاشتن",
         "description": "نام‌های ماشینی، جداشده با کاما"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "فهرست سایت‌های آغازین",
         "description": "نشانی فهرست اسکلت‌ها (قالبی که app-hax می‌خواند)"
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Bildbakgrund",
         "description": "Bakgrund bakom ritade bilder. Automatiskt lägger bara till en när ritningen skulle vara svår att se på sidan, till exempel mörka linjer i mörkt läge.",
         "options": {

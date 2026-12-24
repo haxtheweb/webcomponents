@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Numm vum Tool. E gëtt am Kapp an um Knäppchen gewisen."
       },
       {
+        "property": "description",
         "title": "Beschreiwung",
         "description": "Wat d'Léierender am Tool maachen, iwwer dem Knäppchen gewisen."
       },
       {
+        "property": "launchUrl",
         "title": "Start-URL",
         "description": "Adress vum Tool. Et muss eng komplett Adress sinn, déi mat https:// oder http:// ufänkt."
       },
       {
+        "property": "display",
         "title": "Opmaachen an",
         "description": "Eng nei Fënster funktionéiert mat all Tool. Op dëser Säit funktionéiert just mat Tools, déi et erlaben, an enger anerer Websäit gewisen ze ginn.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI-Umeldungs-URL",
         "description": "Just LTI 1.3: d'Adress fir d'Umeldungsinitiatioun vum Tool. Mat dëser, enger Client-ID an enger Deployment-ID schéckt de Knäppchen eng LTI-Umeldungsufro amplaz en einfache Link opzemaachen. Fir de Start ofzeschléissen, brauch et den LTI-Service vun dëser Websäit."
       },
       {
+        "property": "clientId",
         "title": "LTI-Client-ID",
         "description": "D'Client-ID, déi d'Tool dëser Websäit ginn huet. En ëffentlechen Identifiant, kee Geheimnis: setzt hei ni Schlësselen oder Geheimnisser an."
       },
       {
+        "property": "deploymentId",
         "title": "LTI-Deployment-ID",
         "description": "D'Deployment-ID, déi d'Tool dëser Websäit ginn huet. En ëffentlechen Identifiant, kee Geheimnis."
       },
       {
+        "property": "issuer",
         "title": "LTI-Aussteller",
         "description": "D'Adress, déi dës Websäit beim Tool identifizéiert. Eidel loossen, fir d'Adress vun der Websäit ze benotzen, op där d'Säit ass."
       },
       {
+        "property": "embedHeight",
         "title": "Héicht op der Säit",
         "description": "Héicht vum Tool, wann et op dëser Säit opgeet, a Pixel (200 bis 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Akzentfaarf",
         "description": "Faarf vum Kapp-Chip a vum Knäppchen. Eidel loossen, fir dem Thema ze verfollegen."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI-Umeldungshiweis",
         "description": "En opaken Wäert, deen den LTI-Service vun dëser Websäit benotzt, fir de Léierenden z'erkennen. Normalerweis vun der Websäit iwwer den Event lti-launch-request geliwwert amplaz hei gespäichert. Ni e Passwuert oder e Schlëssel."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI-Messagehiweis",
         "description": "En opaken Wäert, deen den LTI-Service vun dëser Websäit benotzt, fir dëse Start z'erkennen. Normalerweis vun der Websäit geliwwert amplaz hei gespäichert."
       }

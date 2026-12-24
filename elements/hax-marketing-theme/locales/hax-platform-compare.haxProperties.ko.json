@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "비교 데이터(JSON)"
       },
       {
+        "property": "a",
         "title": "왼쪽 플랫폼 ID"
       },
       {
+        "property": "b",
         "title": "오른쪽 플랫폼 ID"
       }
     ]

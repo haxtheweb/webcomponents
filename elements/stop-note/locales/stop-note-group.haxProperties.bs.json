@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Oznaka",
         "description": "Naziv grupe koji čitači ekrana najavljuju, npr. Savjeti ili Šta je novo."
       },
       {
+        "slot": "",
         "title": "Bilješke",
         "description": "Istaknute bilješke u grupi. Mogu se dodati i kartice s uputstvima, bočne bilješke i uokvireni citati."
       }

@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Mai ƙunsuwa",
         "description": "Nuna wannan tambaya a matsayin jere da ke buɗewa da rufewa. Buɗe ɗaya yana rufe sauran tambayoyi masu ƙunsuwa da ke kusa da shi."
       },
       {
+        "property": "collapsed",
         "title": "Fara a ƙunshe",
         "description": "Idan mai ƙunsuwa ne, fara a matsayin rufaffen jere da ke nuna tambaya da matsayinta kawai."
       },

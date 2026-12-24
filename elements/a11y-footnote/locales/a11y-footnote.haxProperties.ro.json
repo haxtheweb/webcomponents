@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Notă",
         "description": "Textul notei de subsol."
       },
       {
+        "property": "noPreview",
         "title": "Fără previzualizare",
         "description": "Nu afișați nota când un cititor trece cu mouse-ul sau focalizează numărul."
       }

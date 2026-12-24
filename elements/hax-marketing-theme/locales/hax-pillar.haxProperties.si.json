@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "නම"
       },
       {
+        "property": "phrase",
         "title": "වාක්‍ය ඛණ්ඩය"
       },
       {
+        "property": "icon",
         "title": "නිරූපකය"
       },
       {
+        "property": "color",
         "title": "වර්ණය (DDD නම)"
       },
       {
+        "property": "order",
         "title": "කුමන කුළුණද, 1 සිට 7 දක්වා"
       },
       {
+        "property": "compact",
         "title": "කුඩා කාඩ්පත"
       },
       {
+        "property": "link",
         "title": "නම යන තැන"
       }
     ]

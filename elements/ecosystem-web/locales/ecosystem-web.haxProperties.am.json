@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "የድር መረጃ",
         "description": "የድሮቹ የ JSON ጥቅል URL (በ PRAW የተገነባ፣ ecosystem-webs.json)።"
       },
       {
+        "property": "web",
         "title": "ድር",
         "description": "መጀመሪያ የሚታየው ድር ID፤ main የሥነ-ምህዳሩ ድር ነው።"
       },
       {
+        "property": "node",
         "title": "የተመረጠ ሰድር",
         "description": "ድሩ ሲከፈት የሚመረጠው ሰድር ID።"
       },
       {
+        "property": "tour",
         "title": "ጉብኝት",
         "description": "የሚጀመርበት ጉብኝት ID።"
       },
       {
+        "property": "listView",
         "title": "በዝርዝር እይታ ጀምር",
         "description": "ድሩን ከሥዕሉ ይልቅ እንደ ተደራራቢ ዝርዝሮች አሳይ።"
       },
       {
+        "property": "compact",
         "title": "ሥዕል ብቻ",
         "description": "ሥዕሉን ብቻ እንደ ምስል አሳይ፦ ራስጌ፣ ጉብኝቶች፣ ዝርዝሮች ወይም የደረጃ አሞሌ የለም።"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "የሚነበበው በ",
         "description": "እያንዳንዱ ሰድር በአንድ መለኪያ ተነብቦ ይጀምር።",
         "options": {

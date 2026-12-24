@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "עטיקעט",
         "description": "דער עטיקעט פֿון דער זײַט־נאָטיץ."
       },
       {
+        "property": "icon",
         "title": "אײַקאָן",
         "description": "דער אײַקאָן פֿון דער זײַט־נאָטיץ."
       },
       {
+        "slot": "",
         "title": "אינהאַלט",
         "description": "אינהאַלט פֿון דער זײַט־נאָטיץ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "פֿאַרב",
         "description": "די פֿאַרב מיט װעלכער די זײַט־נאָטיץ איז באַפֿאַרבט."
       }

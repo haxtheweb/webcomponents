@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Overskrift"
       },
       {
+        "property": "link",
         "title": "Hvor knappen går"
       },
       {
+        "property": "label",
         "title": "Knappetekst"
       },
       {
+        "property": "left",
         "title": "Figurfrø til venstre"
       },
       {
+        "property": "right",
         "title": "Figurfrø til høyre"
       }
     ]

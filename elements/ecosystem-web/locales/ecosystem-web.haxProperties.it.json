@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dati della rete",
         "description": "URL del bundle JSON delle reti (creato in PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Rete",
         "description": "Id della rete da mostrare per prima; main è la rete dell'ecosistema."
       },
       {
+        "property": "node",
         "title": "Riquadro selezionato",
         "description": "Id di un riquadro da selezionare all'apertura della rete."
       },
       {
+        "property": "tour",
         "title": "Tour",
         "description": "Id di un tour da cui iniziare."
       },
       {
+        "property": "listView",
         "title": "Inizia in vista elenco",
         "description": "Mostra la rete come elenchi annidati invece che come disegno."
       },
       {
+        "property": "compact",
         "title": "Solo disegno",
         "description": "Mostra solo il disegno, come figura: niente intestazione, tour, dettagli o barra dei passaggi."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Leggi per",
         "description": "Inizia con ogni riquadro letto secondo un'unica misura.",
         "options": {

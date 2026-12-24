@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "ခေါင်းစီး"
       },
       {
+        "property": "link",
         "title": "ခလုတ် သွားမည့်နေရာ"
       },
       {
+        "property": "label",
         "title": "ခလုတ် စာသား"
       },
       {
+        "property": "left",
         "title": "ဘယ်ဘက် ဇာတ်ကောင် seed"
       },
       {
+        "property": "right",
         "title": "ညာဘက် ဇာတ်ကောင် seed"
       }
     ]

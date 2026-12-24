@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "આકૃતિ ક્રમાંક",
         "description": "આકૃતિ માટે ક્રમાંક અથવા ટૂંકું લેબલ, દા.ત. 1.3"
       },
       {
+        "property": "description",
         "title": "વર્ણન",
         "description": "આકૃતિનું ટૂંકું વર્ણન"
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Fons de la imatge",
         "description": "Fons darrere de les imatges dibuixades. Automàtic n'afegeix un només quan el dibuix es veuria malament a la pàgina, com ara línies fosques en mode fosc.",
         "options": {

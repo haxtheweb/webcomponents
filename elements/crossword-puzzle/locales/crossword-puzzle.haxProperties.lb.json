@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Titel",
         "description": "Den Titel oder d'Fro iwwer dem Kräizwuerträtsel."
       },
       {
+        "property": "answers",
         "title": "Wierder",
         "description": "All Wuert a säin Hiweis. D'Gitter gëtt aus dëser Lëscht generéiert: dat längste Wuert gëtt als éischt placéiert, an déi aner kräizen et op gemeinsame Buschtawen."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Versich",
         "description": "Wéi oft e Léierende kontrolléiere kann. 0 heescht onbegrenzt."
       },
       {
+        "property": "accentColor",
         "title": "Akzentfaarf",
         "description": "Optional Faarf fir de Kapp-Chip, dat aktiivt Wuert an d'Aktiounsknäppercher."
       },
       {
+        "property": "collapsible",
         "title": "Zouklappbar",
         "description": "Dëst Kräizwuerträtsel als Zeil weisen, déi op- an zougeet. Wann een opgeet, ginn déi aner zouklappbar Froen dernieft zou."
       },
       {
+        "property": "collapsed",
         "title": "Zougeklappt ufänken",
         "description": "Wann zouklappbar, als zou Zeil ufänken, déi just den Titel a säi Status weist."
       },
       {
+        "property": "gradingFormat",
         "title": "Bewäertungsformat",
         "description": "OER Schema: Bewäertungsformat fir dës Evaluatioun (z. B. Punkten, Buschtaf, Prozent, Ofschloss)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Léierzil",
         "description": "OER Schema: Léierzil, dat mat dëser Evaluatioun verbonnen ass."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Numm vum Quiz",
         "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer."
       },
       {
+        "property": "forCourse",
         "title": "Cours",
         "description": "OER Schema: Cours, fir deen dës Evaluatioun geduecht ass."
       }

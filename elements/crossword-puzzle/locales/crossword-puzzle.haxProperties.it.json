@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Titolo",
         "description": "Il titolo o la domanda mostrati sopra il cruciverba."
       },
       {
+        "property": "answers",
         "title": "Parole",
         "description": "Ogni parola e la sua definizione. La griglia è generata da questo elenco: la parola più lunga viene inserita per prima e le altre la incrociano su lettere comuni."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Tentativi",
         "description": "Quante volte uno studente può verificare. 0 significa illimitato."
       },
       {
+        "property": "accentColor",
         "title": "Colore di accento",
         "description": "Colore facoltativo per l'etichetta dell'intestazione, la parola attiva e i pulsanti di azione."
       },
       {
+        "property": "collapsible",
         "title": "Comprimibile",
         "description": "Mostra questo cruciverba come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto."
       },
       {
+        "property": "collapsed",
         "title": "Inizia compresso",
         "description": "Se comprimibile, inizia come riga chiusa che mostra solo il titolo e il suo stato."
       },
       {
+        "property": "gradingFormat",
         "title": "Formato di valutazione",
         "description": "OER Schema: formato di valutazione per questa verifica (ad es. punti, lettera, percentuale, completamento)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Obiettivo di apprendimento",
         "description": "OER Schema: obiettivo di apprendimento associato a questa verifica."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nome del quiz",
         "description": "Nome del quiz usato per l'identificazione xAPI nei sistemi di analisi."
       },
       {
+        "property": "forCourse",
         "title": "Corso",
         "description": "OER Schema: corso a cui è destinata questa verifica."
       }

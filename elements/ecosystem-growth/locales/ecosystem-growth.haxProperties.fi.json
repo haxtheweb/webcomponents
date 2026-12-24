@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kasvutiedot",
         "description": "Sen kansion URL, jossa kasvua kuvaavat JSON-tiedostot ovat (PRAW julkaisee ne osoitteessa hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Ensimmäinen näkymä",
         "description": "Mikä näkymä avautuu ensin.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ラベル",
         "description": "スクリーンリーダーが読み上げるグループの名前（例: ヒント、新着情報）。"
       },
       {
+        "slot": "",
         "title": "ノート",
         "description": "グループ内のストップノート。説明カード、サイドノート、枠付き引用も追加できます。"
       }

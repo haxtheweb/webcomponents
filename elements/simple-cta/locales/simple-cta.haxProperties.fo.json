@@ -21,6 +21,7 @@
         "description": "Fjal ikonið, ið verður nýtt til at framhevja tekst"
       },
       {
+        "property": "appearance",
         "title": "Útsjónd",
         "description": "Hvussu nógv áherðsla knøtturin hevur.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Stødd",
         "description": "Stødd á knøtti.",
         "options": {

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "பெயர்"
       },
       {
+        "property": "phrase",
         "title": "சொற்றொடர்"
       },
       {
+        "property": "icon",
         "title": "ஐகான்"
       },
       {
+        "property": "color",
         "title": "நிறம் (DDD பெயர்)"
       },
       {
+        "property": "order",
         "title": "எந்தத் தூண், 1 முதல் 7 வரை"
       },
       {
+        "property": "compact",
         "title": "சிறிய அட்டை"
       },
       {
+        "property": "link",
         "title": "பெயர் செல்லும் இடம்"
       }
     ]

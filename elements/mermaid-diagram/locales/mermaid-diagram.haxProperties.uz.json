@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Sarlavha",
         "description": "Diagramma ustida ko‘rsatiladi va uning nomi sifatida ishlatiladi."
       },
       {
+        "property": "code",
         "title": "Diagramma manbasi",
         "description": "Mermaid matni, masalan: flowchart TD, so‘ng har bir bog‘lanish uchun bitta qator, masalan A[Draft] --> B{Ready?}. Strelkaga yorliq qo‘yish uchun undan keyin |label| qo‘shing. Chizma siz yozgan sari yangilanadi."
       },
       {
+        "property": "description",
         "title": "Matnli muqobil",
         "description": "Diagramma nimani ko‘rsatishini uni ko‘ra olmaydigan odamlar uchun tavsiflang. Blok-sxemada bosqichlar siz uchun ro‘yxatlanishi uchun bo‘sh qoldiring."
       },
       {
+        "slot": "caption",
         "title": "Izoh",
         "description": "Diagramma ostida ko‘rsatiladigan ixtiyoriy izoh."
       },
       {
+        "property": "showSource",
         "title": "Manbani ko‘rsatish",
         "description": "Diagramma matnini chizma yonida ko‘rsatish."
       },
       {
+        "property": "showDescription",
         "title": "Matnli muqobilni ko‘rsatish",
         "description": "Matnli muqobilni chizma ostida ko‘rsatish. U ekran o‘quvchilari uchun doim mavjud."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Manba fayli",
         "description": "Yuqoridagi matn o‘rniga chiziladigan .mmd fayl manzili (https yoki shu saytdagi yo‘l)."
       },
       {
+        "property": "accentColor",
         "title": "Urg‘u rangi",
         "description": "Sarlavhadagi belgi chipining rangi."
       }

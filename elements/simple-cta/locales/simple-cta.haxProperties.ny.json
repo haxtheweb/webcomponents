@@ -21,6 +21,7 @@
         "description": "Bisani chizindikiro chogwiritsidwa ntchito kukongoletsa mawu"
       },
       {
+        "property": "appearance",
         "title": "Mawonekedwe",
         "description": "Kutsindika kwa batani.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Kukula",
         "description": "Kukula kwa batani.",
         "options": {

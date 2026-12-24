@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "መለያ",
         "description": "የጎን ማስታወሻው መለያ።"
       },
       {
+        "property": "icon",
         "title": "አዶ",
         "description": "የጎን ማስታወሻው አዶ።"
       },
       {
+        "slot": "",
         "title": "ይዘት",
         "description": "የጎን ማስታወሻው ይዘት።"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ቀለም",
         "description": "የጎን ማስታወሻው የሚቀባበት ቀለም።"
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ርዕስ",
         "description": "በራስጌው ውስጥ የሚታየው የሁኔታው ስም።"
       },
       {
+        "property": "start",
         "title": "የመጀመሪያ ትዕይንት",
         "description": "ተማሪዎች የሚጀምሩበት ትዕይንት ID። በመጀመሪያው ትዕይንት ለመጀመር ባዶ ይተዉት።"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "የማድመቂያ ቀለም",
         "description": "ለራስጌ ቺፕ፣ ለአዝራሮች እና ለምርጫ ጠርዝ አማራጭ ቀለም።"
       }

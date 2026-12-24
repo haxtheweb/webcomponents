@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Identigilo de sceno",
         "description": "Al kio elektoj ligas: ligilo al # sekvata de ĉi tiu identigilo kondukas al ĉi tiu sceno. Literoj, ciferoj kaj streketoj."
       },
       {
+        "property": "heading",
         "title": "Titolo",
         "description": "Titolo de la sceno."
       },
       {
+        "property": "ending",
         "title": "Fino",
         "description": "Ĉu ĉi tiu sceno finas vojon, kaj kiel ĝi rezultis.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Poentoj",
         "description": "Poentoj por atingi ĉi tiun finon. La plej alta fina poentaro en la scenaro estas la maksimumo."
       }

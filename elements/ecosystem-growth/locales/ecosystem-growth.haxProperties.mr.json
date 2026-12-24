@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "वाढ डेटा",
         "description": "वाढीच्या JSON फायली असलेल्या फोल्डरचा URL (PRAW त्या hax.cloud/data/growth/ येथे प्रकाशित करते)."
       },
       {
+        "property": "view",
         "title": "पहिले दृश्य",
         "description": "कोणते दृश्य आधी उघडते.",
         "options": {

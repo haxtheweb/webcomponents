@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Maymanchus rin",
         "options": {
           "cloud": "hax.cloud, willakuy",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Chay kitipi tiyana (hax.cloud nisqapi willakuyqa stories/ee450a19 hinam)"
       },
       {
+        "property": "about",
         "title": "Imamantataq"
       },
       {
+        "property": "compact",
         "title": "Huch'uy chip"
       },
       {
+        "property": "named",
         "title": "Ñit'inapi imamantachus kasqanta rikuchiy"
       }
     ]

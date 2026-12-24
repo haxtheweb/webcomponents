@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "레이블",
         "description": "화면 낭독기가 읽어 주는 그룹 이름. 예: 팁, 새로운 기능."
       },
       {
+        "slot": "",
         "title": "메모",
         "description": "그룹 안의 중지 메모. 안내 카드, 곁주, 테두리 있는 인용도 추가할 수 있습니다."
       }

@@ -16,6 +16,7 @@
         "description": "Thola umbala wokugcizelela embhalweni welebula ngokuzenzakalelayo."
       },
       {
+        "property": "variant",
         "title": "Incazelo",
         "description": "Nika umaka umbala wencazelo. Shiya kungenalutho kumaka ongathathi hlangothi.",
         "options": {

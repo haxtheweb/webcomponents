@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Immaġni jew vidjo",
         "description": "Fajl JPG, PNG, WebP, GIF, MP4 jew WebM."
       },
       {
+        "property": "alt",
         "title": "Test alternattiv",
         "description": "Iddeskrivi l-immaġni. Ħallih vojt meta tkun biss dekorazzjoni."
       },
       {
+        "property": "heading",
         "title": "Intestatura",
         "description": "Intestatura murija fuq il-midja. Ħalliha vojta għal xejn."
       },
       {
+        "slot": "",
         "title": "Test",
         "description": "Test muri taħt l-intestatura, fuq il-midja."
       },
       {
+        "property": "fullWidth",
         "title": "Wisa' sħiħ",
         "description": "Imtedd minn tarf għal tarf minflok ma joqgħod fil-kolonna tal-kontenut."
       },
       {
+        "property": "height",
         "title": "Għoli",
         "options": {
           "tall": "Għoli",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Ikkwadrar",
         "description": "Kif jidher ir-ritratt f'kull daqs tal-iskrin"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Sfumatura",
         "description": "Kulur imqiegħed fuq il-midja. B'intestatura jew test dejjem ikun hemm wieħed, biex it-test jibqa' jinqara.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Pożizzjoni tat-test",
         "options": {
           "bottom": "Isfel",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Punt fokali orizzontali",
         "description": "Parti mill-immaġni li tibqa' tidher meta tinqata', minn 0 (xellug) sa 100 (lemin)."
       },
       {
+        "property": "focalY",
         "title": "Punt fokali vertikali",
         "description": "Parti mill-immaġni li tibqa' tidher meta tinqata', minn 0 (fuq) sa 100 (isfel)."
       }

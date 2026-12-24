@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Izenburua",
         "description": "Diagramaren izenburua; haren izen irisgarri gisa ere erabiltzen da."
       },
       {
+        "property": "maxScore",
         "title": "Gehienezko puntuazioa",
         "description": "Eskalaren baliorik altuena."
       },
       {
+        "property": "categories",
         "title": "Kategoriak",
         "description": "Kategoria bat lerro bakoitzeko. Gutxienez 3 behar dira."
       },
       {
+        "property": "scores",
         "title": "Puntuazioak",
         "description": "Komaz bereizitako zenbakiak, bat kategoria bakoitzeko ordena berean."
       },
       {
+        "property": "targetScores",
         "title": "Helburu-puntuazioak",
         "description": "Komaz bereizitako zenbakiak, bat kategoria bakoitzeko ordena berean."
       },
       {
+        "property": "showLegend",
         "title": "Erakutsi legenda",
         "description": "Erakutsi puntuazioak eta helburuak izendatzen dituen legenda."
       },
       {
+        "property": "compact",
         "title": "Trinkoa",
         "description": "Diagrama txikiagoa etiketarik, legendarik edo datu-taularik gabe. Pasatu sagua puntu baten gainetik haren balioak ikusteko."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Puntuazioaren etiketa",
         "description": "Puntuazioen legenda- eta taula-etiketa."
       },
       {
+        "property": "targetLabel",
         "title": "Helburuaren etiketa",
         "description": "Helburuen legenda- eta taula-etiketa."
       }

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Pitanje",
         "description": "Šta se od učenika traži. Napišite naziv varijable u vitičastim zagradama, kao {d}, da prikažete njenu vrijednost."
       },
       {
+        "property": "unit",
         "title": "Jedinica",
         "description": "Prikazuje se kao tekst pored polja za odgovor, na primjer km/h."
       },
       {
+        "property": "answer",
         "title": "Odgovor",
         "description": "Tačan broj. Ostavite prazno kad formula izračunava odgovor."
       },
       {
+        "property": "formula",
         "title": "Formula",
         "description": "Izračunava odgovor iz varijabli, na primjer d / (t / 60). Može koristiti + - * / ^, zagrade, sqrt() i abs(). Kad je postavljena, koristi se umjesto odgovora."
       },
       {
+        "property": "variables",
         "title": "Varijable",
         "description": "Brojevi koje koriste formula i pitanje. Svaki uzima vrijednost između svog najmanjeg i najvećeg, u koracima."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Tolerancija",
         "description": "Koliko daleko od tačnog odgovora se još priznaje. 0 znači tačno, ili zaokruženo na decimale ispod."
       },
       {
+        "property": "toleranceType",
         "title": "Vrsta tolerancije",
         "description": "Apsolutna: plus ili minus tolerancija. Postotak: plus ili minus taj postotak tačnog odgovora.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Decimale",
         "description": "Od učenika se traži da zaokruže na ovoliko decimala, a odgovor se prikazuje tako zaokružen. Ostavite prazno za bez zaokruživanja."
       },
       {
+        "property": "maxAttempts",
         "title": "Pokušaji",
         "description": "Koliko puta učenik može provjeriti. 0 znači neograničeno."
       },
       {
+        "property": "reroll",
         "title": "Novi brojevi pri svakom pokušaju",
         "description": "Generiši nove vrijednosti varijabli svaki put kad učenik pokuša ponovo. Njegov raniji odgovor se tada ne prikazuje kad se vrati, samo da li je bio tačan."
       },
       {
+        "property": "collapsible",
         "title": "Sklopivo",
         "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara druga sklopiva pitanja pored njega."
       },
       {
+        "property": "collapsed",
         "title": "Počni sklopljeno",
         "description": "Kad je sklopivo, počni kao zatvoreni red koji prikazuje samo pitanje i status."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naziv kviza",
         "description": "Naziv kviza koji se koristi za xAPI identifikaciju u analitičkim sistemima."
       }

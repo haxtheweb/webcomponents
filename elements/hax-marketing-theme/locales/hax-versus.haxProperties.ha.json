@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Kanun labari"
       },
       {
+        "property": "link",
         "title": "Inda maɓallin ke zuwa"
       },
       {
+        "property": "label",
         "title": "Rubutun maɓalli"
       },
       {
+        "property": "left",
         "title": "Irin halin hagu"
       },
       {
+        "property": "right",
         "title": "Irin halin dama"
       }
     ]

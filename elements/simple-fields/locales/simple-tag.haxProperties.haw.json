@@ -16,6 +16,7 @@
         "description": "E kiʻi ʻakomi i ka waihoʻoluʻu kiko mai ke kikokikona lepili."
       },
       {
+        "property": "variant",
         "title": "Manaʻo",
         "description": "E hāʻawi i ka lepili i waihoʻoluʻu manaʻo. E waiho hakahaka no ka lepili kūwaena.",
         "options": {

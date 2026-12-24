@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lakabi",
         "description": "Abin da lambar ke aunawa."
       },
       {
+        "property": "value",
         "title": "Ƙima",
         "description": "Lambar. Ana tara lamba mai sauƙi bisa harshen shafin; duk wani abu kuma ana nuna shi kamar yadda aka rubuta."
       },
       {
+        "property": "change",
         "title": "Canji",
         "description": "Yadda ya canza, a kalmomi, kamar 6% a wannan zangon karatu."
       },
       {
+        "property": "trend",
         "title": "Alƙibla",
         "description": "Ko canjin sama ne ko ƙasa.",
         "options": {

@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titlu",
         "description": "Murija fuq id-dijagramma u użata bħala isimha."
       },
       {
+        "property": "code",
         "title": "Sors tad-dijagramma",
         "description": "Test Mermaid, pereżempju: flowchart TD, imbagħad linja waħda għal kull link bħal A[Draft] --> B{Ready?}. Żid |label| wara vleġġa biex tittikkettjaha. It-tpinġija tiġi aġġornata hekk kif tikteb."
       },
       {
+        "property": "description",
         "title": "Alternattiva testwali",
         "description": "Iddeskrivi x'turi d-dijagramma għal nies li ma jistgħux jarawha. Ħallih vojt fuq flowchart biex il-passi tiegħu jiġu elenkati għalik."
       },
       {
+        "slot": "caption",
         "title": "Didaskalija",
         "description": "Didaskalija fakultattiva murija taħt id-dijagramma."
       },
       {
+        "property": "showSource",
         "title": "Uri s-sors",
         "description": "Uri t-test tad-dijagramma ħdejn it-tpinġija."
       },
       {
+        "property": "showDescription",
         "title": "Uri l-alternattiva testwali",
         "description": "Uri l-alternattiva testwali taħt it-tpinġija. Hija dejjem disponibbli għall-qarrejja tal-iskrin."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Fajl tas-sors",
         "description": "Indirizz ta' fajl .mmd li jitpinġa minflok it-test ta' hawn fuq (https jew mogħdija fuq dan is-sit)."
       },
       {
+        "property": "accentColor",
         "title": "Kulur tal-aċċent",
         "description": "Kulur taċ-ċippa tal-ikona fl-intestatura."
       }

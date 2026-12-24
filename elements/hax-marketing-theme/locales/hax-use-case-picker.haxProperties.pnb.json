@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "براؤزر وچ HAX دا پتہ",
         "description": "لنک کتھے کھلدا اے؛ ایہدے وچ ?skeleton= تے &name= جوڑے جاندے نیں"
       },
       {
+        "property": "exclude",
         "title": "چھڈن والیاں شروعاتی سائٹاں",
         "description": "مشین ناں، کومے نال وکھرے"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "شروعاتی سائٹ لسٹ",
         "description": "سکیلیٹن لسٹ دا پتہ (اوہ فارمیٹ جیہڑا app-hax پڑھدا اے)"
       }

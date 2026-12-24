@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Addım göstəricisi",
         "description": "Addımları irəliləyişi qeyd edən yığcam başlıqlar sırası kimi göstər. Bu tərtibatda addımların məzmunu göstərilmir."
       },
       {
+        "property": "current",
         "title": "Cari addım",
         "description": "Oxucunun olduğu addım, 1-dən sayılaraq. Əvvəlki addımlar tamamlanmış kimi göstərilir. Addım göstəricisi tərəfindən istifadə olunur."
       }

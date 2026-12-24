@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Naslov grafikona; koristi se i kao njegov pristupačni naziv."
       },
       {
+        "property": "maxScore",
         "title": "Najveći rezultat",
         "description": "Najviša vrijednost na ljestvici."
       },
       {
+        "property": "categories",
         "title": "Kategorije",
         "description": "Jedna kategorija po retku. Potrebne su barem 3."
       },
       {
+        "property": "scores",
         "title": "Rezultati",
         "description": "Brojevi odvojeni zarezom, po jedan za svaku kategoriju istim redoslijedom."
       },
       {
+        "property": "targetScores",
         "title": "Ciljni rezultati",
         "description": "Brojevi odvojeni zarezom, po jedan za svaku kategoriju istim redoslijedom."
       },
       {
+        "property": "showLegend",
         "title": "Prikaži legendu",
         "description": "Prikaži legendu koja imenuje rezultate i ciljeve."
       },
       {
+        "property": "compact",
         "title": "Kompaktno",
         "description": "Manji grafikon bez oznaka, legende i podatkovne tablice. Zadržite pokazivač na točki da vidite njezine vrijednosti."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Oznaka rezultata",
         "description": "Oznaka u legendi i tablici za rezultate."
       },
       {
+        "property": "targetLabel",
         "title": "Oznaka cilja",
         "description": "Oznaka u legendi i tablici za ciljeve."
       }

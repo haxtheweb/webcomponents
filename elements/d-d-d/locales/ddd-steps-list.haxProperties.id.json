@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Indikator langkah",
         "description": "Tampilkan langkah sebagai baris judul ringkas yang menandai kemajuan. Isi langkah tidak ditampilkan dalam tata letak ini."
       },
       {
+        "property": "current",
         "title": "Langkah saat ini",
         "description": "Langkah tempat pembaca berada, dihitung dari 1. Langkah sebelumnya ditampilkan sebagai selesai. Digunakan oleh indikator langkah."
       }

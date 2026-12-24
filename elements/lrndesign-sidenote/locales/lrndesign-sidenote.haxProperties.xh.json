@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ilebhile",
         "description": "Ilebhile yenqaku elisecaleni."
       },
       {
+        "property": "icon",
         "title": "Impawu",
         "description": "Impawu yenqaku elisecaleni."
       },
       {
+        "slot": "",
         "title": "Umxholo",
         "description": "Umxholo wenqaku elisecaleni."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Umbala",
         "description": "Umbala onikwa inqaku elisecaleni."
       }

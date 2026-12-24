@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Igama lenqaku",
         "description": "Igama elingasetshenziselwa ukusesha ku-Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Fihla isihloko",
         "description": "Noma kufanele sikhombiswe isihloko senqaku noma cha."
       },
       {
+        "property": "language",
         "title": "Ulimi",
         "description": "Ulimi lwesiqikili.",
         "options": {

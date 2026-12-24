@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Bild oder Video",
         "description": "E JPG-, PNG-, WebP-, GIF-, MP4- oder WebM-Fichier."
       },
       {
+        "property": "alt",
         "title": "Alternativen Text",
         "description": "Beschreift d'Bild. Eidel loossen, wann et just Dekoratioun ass."
       },
       {
+        "property": "heading",
         "title": "Iwwerschrëft",
         "description": "Iwwerschrëft iwwer de Medien. Eidel loossen fir keng."
       },
       {
+        "slot": "",
         "title": "Text",
         "description": "Text ënner der Iwwerschrëft, iwwer de Medien."
       },
       {
+        "property": "fullWidth",
         "title": "Ganz Breet",
         "description": "Vu Rand zu Rand goen amplaz an der Inhaltskolonn ze sinn."
       },
       {
+        "property": "height",
         "title": "Héicht",
         "options": {
           "tall": "Héich",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Bildausschnëtt",
         "description": "Wéi d'Foto bei all Schiermgréisst sëtzt"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Iwwerbliedung",
         "description": "Faarf iwwer de Medien. Mat enger Iwwerschrëft oder Text gëtt et ëmmer eng, sou datt den Text liesbar bleift.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Textpositioun",
         "options": {
           "bottom": "Ënnen",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Fokuspunkt horizontal",
         "description": "Deel vum Bild, deen ze gesi bleift, wann et zougeschnidde gëtt, vun 0 (lénks) bis 100 (riets)."
       },
       {
+        "property": "focalY",
         "title": "Fokuspunkt vertikal",
         "description": "Deel vum Bild, deen ze gesi bleift, wann et zougeschnidde gëtt, vun 0 (uewen) bis 100 (ënnen)."
       }

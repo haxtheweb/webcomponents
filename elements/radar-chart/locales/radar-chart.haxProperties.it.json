@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "Titolo del grafico; usato anche come suo nome accessibile."
       },
       {
+        "property": "maxScore",
         "title": "Punteggio massimo",
         "description": "Valore più alto della scala."
       },
       {
+        "property": "categories",
         "title": "Categorie",
         "description": "Una categoria per riga. Ne servono almeno 3."
       },
       {
+        "property": "scores",
         "title": "Punteggi",
         "description": "Numeri separati da virgole, uno per categoria nello stesso ordine."
       },
       {
+        "property": "targetScores",
         "title": "Punteggi obiettivo",
         "description": "Numeri separati da virgole, uno per categoria nello stesso ordine."
       },
       {
+        "property": "showLegend",
         "title": "Mostra legenda",
         "description": "Mostra una legenda che nomina i punteggi e gli obiettivi."
       },
       {
+        "property": "compact",
         "title": "Compatto",
         "description": "Grafico più piccolo senza etichette, legenda o tabella dati. Passa sopra un punto per vederne i valori."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etichetta dei punteggi",
         "description": "Etichetta della legenda e della tabella per i punteggi."
       },
       {
+        "property": "targetLabel",
         "title": "Etichetta degli obiettivi",
         "description": "Etichetta della legenda e della tabella per gli obiettivi."
       }

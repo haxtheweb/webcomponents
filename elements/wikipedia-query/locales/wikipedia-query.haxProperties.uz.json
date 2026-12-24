@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Maqola nomi",
         "description": "Vikipediyada qidirish uchun so'z."
       },
       {
+        "property": "hideTitle",
         "title": "Sarlavhani yashirish",
         "description": "Maqolaning sarlavhasi ko'rsatiladimi yoki yo'qmi."
       },
       {
+        "property": "language",
         "title": "Til",
         "description": "Maqolaning tili.",
         "options": {

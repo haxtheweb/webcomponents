@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "لیکھ دا ناں",
         "description": "وکیپیڈیا تے کھوج لئی شبد۔"
       },
       {
+        "property": "hideTitle",
         "title": "سرونام لکاؤ",
         "description": "لیکھ دا سرونام وکھاؤنا اے جاں نہیں۔"
       },
       {
+        "property": "language",
         "title": "بولی",
         "description": "لیکھ دی بولی۔",
         "options": {

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-fail",
         "description": "Laadi üles või lingi .h5p-fail. See pakitakse lahti brauseris; H5P-serverit pole vaja."
       }

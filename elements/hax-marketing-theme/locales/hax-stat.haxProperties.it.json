@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Numero fino a cui contare"
       },
       {
+        "property": "prefix",
         "title": "Prima del numero"
       },
       {
+        "property": "suffix",
         "title": "Dopo il numero"
       },
       {
+        "property": "value",
         "title": "Parole al posto di un numero"
       },
       {
+        "property": "label",
         "title": "Cosa conta"
-      },
-      {
-        "title": "Indirizzo della storia su hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

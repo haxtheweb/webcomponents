@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ဤသူမှာ မည်သူလဲ"
       },
       {
+        "property": "preset",
         "title": "ဇာတ်ကောင် အမျိုးအစား"
       },
       {
+        "property": "seed",
         "title": "ဇာတ်ကောင် seed"
       },
       {
+        "property": "color",
         "title": "စင်မြင့် အရောင် (DDD အမည်)"
       },
       {
+        "property": "link",
         "title": "ခလုတ် သွားမည့်နေရာ"
       },
       {
+        "property": "label",
         "title": "ခလုတ် စာသား"
       }
     ]

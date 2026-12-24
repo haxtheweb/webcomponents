@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cinwaan",
         "description": "Magaca xaaladda, oo ka muuqda madaxeeda."
       },
       {
+        "property": "start",
         "title": "Muuqaalka bilowga",
         "description": "ID-ga muuqaalka ardaydu ka bilaabaan. Ka tag madhan si aad uga bilowdo muuqaalka ugu horreeya."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Midabka xoojinta",
         "description": "Midab ikhtiyaari ah oo loogu talagalay chip-ka madaxa, badhamada iyo geeska doorashada."
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Name des Szenarios, in seiner Kopfzeile angezeigt."
       },
       {
+        "property": "start",
         "title": "Startszene",
         "description": "Szenen-ID der Szene, mit der Lernende beginnen. Leer lassen, um mit der ersten Szene zu beginnen."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akzentfarbe",
         "description": "Optionale Farbe für den Kopfzeilen-Chip, die Schaltflächen und den Rand einer Wahl."
       }

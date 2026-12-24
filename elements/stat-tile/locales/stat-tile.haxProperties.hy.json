@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Պիտակ",
         "description": "Ինչ է չափում թիվը։"
       },
       {
+        "property": "value",
         "title": "Արժեք",
         "description": "Թիվը։ Պարզ թիվը խմբավորվում է էջի լեզվի համաձայն. մնացած ամեն ինչ ցուցադրվում է ինչպես գրված է։"
       },
       {
+        "property": "change",
         "title": "Փոփոխություն",
         "description": "Ինչպես է այն փոխվել՝ բառերով, օրինակ՝ 6% այս կիսամյակում։"
       },
       {
+        "property": "trend",
         "title": "Ուղղություն",
         "description": "Արդյոք փոփոխությունը վեր է, թե վար։",
         "options": {

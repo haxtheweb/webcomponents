@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ຂໍ້ມູນການປຽບທຽບ (JSON)"
       },
       {
+        "property": "a",
         "title": "ID ແພລັດຟອມເບື້ອງຊ້າຍ"
       },
       {
+        "property": "b",
         "title": "ID ແພລັດຟອມເບື້ອງຂວາ"
       }
     ]

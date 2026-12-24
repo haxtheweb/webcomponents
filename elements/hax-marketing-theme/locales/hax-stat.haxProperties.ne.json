@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "गन्ने लक्ष्य सङ्ख्या"
       },
       {
+        "property": "prefix",
         "title": "सङ्ख्याअघि"
       },
       {
+        "property": "suffix",
         "title": "सङ्ख्यापछि"
       },
       {
+        "property": "value",
         "title": "सङ्ख्याको सट्टा शब्दहरू"
       },
       {
+        "property": "label",
         "title": "यसले के गन्छ"
-      },
-      {
-        "title": "hax.cloud मा कथाको ठेगाना (stories/ee450a19)"
       },
       {
         "property": "story",

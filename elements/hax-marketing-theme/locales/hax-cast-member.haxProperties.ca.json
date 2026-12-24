@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Qui és"
       },
       {
+        "property": "preset",
         "title": "Tipus de personatge"
       },
       {
+        "property": "seed",
         "title": "Llavor del personatge"
       },
       {
+        "property": "color",
         "title": "Color de l'escenari (nom DDD)"
       },
       {
+        "property": "link",
         "title": "On porta el botó"
       },
       {
+        "property": "label",
         "title": "Text del botó"
       }
     ]

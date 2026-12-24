@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Media",
         "description": "Video dan audio di daftar putar. Tidak diedit di sini: kerangka halaman menggunakannya untuk mengetahui blok mana yang dapat dijatuhkan ke dalamnya."
       },

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "તે ક્યાં જાય છે",
         "options": {
           "cloud": "hax.cloud, વાર્તા",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "તે સાઇટ પરનું સરનામું (hax.cloud પરની વાર્તા stories/ee450a19 જેવી દેખાય છે)"
       },
       {
+        "property": "about",
         "title": "તે શેના વિશે છે"
       },
       {
+        "property": "compact",
         "title": "નાની ચિપ"
       },
       {
+        "property": "named",
         "title": "તે શેના વિશે છે તે બટનમાં બતાવો"
       }
     ]

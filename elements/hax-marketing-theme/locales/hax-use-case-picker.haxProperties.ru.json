@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Адрес HAX в браузере",
         "description": "Куда ведёт ссылка; к ней добавляются ?skeleton= и &name="
       },
       {
+        "property": "exclude",
         "title": "Исключаемые стартовые сайты",
         "description": "Системные имена через запятую"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Список стартовых сайтов",
         "description": "Адрес списка шаблонов (в формате, который читает app-hax)"
       }

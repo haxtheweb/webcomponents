@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "سرخی"
       },
       {
+        "property": "link",
         "title": "بٹن کہاں جاتا ہے"
       },
       {
+        "property": "label",
         "title": "بٹن کا متن"
       },
       {
+        "property": "left",
         "title": "بائیں کردار کا بیج"
       },
       {
+        "property": "right",
         "title": "دائیں کردار کا بیج"
       }
     ]

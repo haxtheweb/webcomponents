@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Musoro",
         "description": "Inoratidzwa pamusoro pedhayagiramu uye inoshandiswa sezita rayo."
       },
       {
+        "property": "code",
         "title": "Kodhi yedhayagiramu",
         "description": "Mavara eMermaid, semuenzaniso: flowchart TD, wobva wanyora mutsara mumwe pa link yakaita sa A[Draft] --> B{Ready?}. Wedzera |label| mushure memuseve kuti uupe zita. Mufananidzo unogadziridzwa paunonyora."
       },
       {
+        "property": "description",
         "title": "Imwe nzira yemavara",
         "description": "Tsanangura zvinoratidzwa nedhayagiramu kuvanhu vasingagoni kuiona. Siya pasina chinhu paflowchart kuti matanho ayo anyorwe kwauri."
       },
       {
+        "slot": "caption",
         "title": "Zita remufananidzo",
         "description": "Zita risingamanikidzwe rinoratidzwa pasi pedhayagiramu."
       },
       {
+        "property": "showSource",
         "title": "Ratidza kodhi",
         "description": "Ratidza mavara edhayagiramu padivi pemufananidzo."
       },
       {
+        "property": "showDescription",
         "title": "Ratidza imwe nzira yemavara",
         "description": "Ratidza imwe nzira yemavara pasi pemufananidzo. Inogara iripo kuvaverengi veskrini."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Faira rekodhi",
         "description": "Kero yefaira re.mmd rekudhirowa panzvimbo pemavara ari pamusoro (https kana nzira pasaiti iyi)."
       },
       {
+        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
         "description": "Ruvara rwechip yeicon pamusoro."
       }

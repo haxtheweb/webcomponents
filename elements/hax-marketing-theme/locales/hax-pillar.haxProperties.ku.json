@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nav"
       },
       {
+        "property": "phrase",
         "title": "Hevok"
       },
       {
+        "property": "icon",
         "title": "Îkon"
       },
       {
+        "property": "color",
         "title": "Reng (navê DDD)"
       },
       {
+        "property": "order",
         "title": "Kîjan stûn, 1 heta 7"
       },
       {
+        "property": "compact",
         "title": "Karta biçûk"
       },
       {
+        "property": "link",
         "title": "Nav diçe ku derê"
       }
     ]

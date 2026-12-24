@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nazwa"
       },
       {
+        "property": "phrase",
         "title": "Hasło"
       },
       {
+        "property": "icon",
         "title": "Ikona"
       },
       {
+        "property": "color",
         "title": "Kolor (nazwa DDD)"
       },
       {
+        "property": "order",
         "title": "Który filar, od 1 do 7"
       },
       {
+        "property": "compact",
         "title": "Mała karta"
       },
       {
+        "property": "link",
         "title": "Gdzie trafia nazwa"
       }
     ]

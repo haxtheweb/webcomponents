@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Inayokunjika",
         "description": "Onyesha swali hili kama safu inayofunguka na kufungwa. Kufungua moja hufunga maswali mengine yanayokunjika yaliyo kando yake."
       },
       {
+        "property": "collapsed",
         "title": "Anza ikiwa imekunjwa",
         "description": "Inapokunjika, huanza kama safu iliyofungwa inayoonyesha swali na hali yake pekee."
       },

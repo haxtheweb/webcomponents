@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "عددی که تا آن شمرده شود"
       },
       {
+        "property": "prefix",
         "title": "پیش از عدد"
       },
       {
+        "property": "suffix",
         "title": "پس از عدد"
       },
       {
+        "property": "value",
         "title": "واژه‌ها به‌جای عدد"
       },
       {
+        "property": "label",
         "title": "چه چیزی را می‌شمارد"
-      },
-      {
-        "title": "نشانی داستان در hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

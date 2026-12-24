@@ -21,6 +21,7 @@
         "description": "ಪಠ್ಯವನ್ನು ಅಲಂಕರಿಸಲು ಬಳಸುವ ಐಕಾನ್ ಮರೆಮಾಡಿ"
       },
       {
+        "property": "appearance",
         "title": "ಗೋಚರತೆ",
         "description": "ಬಟನ್‌ಗೆ ಎಷ್ಟು ಒತ್ತು ಇದೆ.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ಗಾತ್ರ",
         "description": "ಬಟನ್ ಗಾತ್ರ.",
         "options": {

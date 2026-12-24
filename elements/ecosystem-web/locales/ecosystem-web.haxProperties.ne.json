@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "जाल डाटा",
         "description": "जालहरूको JSON बन्डलको URL (PRAW मा बनेको, ecosystem-webs.json)।"
       },
       {
+        "property": "web",
         "title": "जाल",
         "description": "पहिले देखाउने जालको ID; main भनेको इकोसिस्टम जाल हो।"
       },
       {
+        "property": "node",
         "title": "छानिएको टाइल",
         "description": "जाल खुल्दा छान्ने टाइलको ID।"
       },
       {
+        "property": "tour",
         "title": "भ्रमण",
         "description": "सुरु गर्ने भ्रमणको ID।"
       },
       {
+        "property": "listView",
         "title": "सूची दृश्यमा सुरु गर्नुहोस्",
         "description": "जाललाई चित्रको सट्टा नेस्टेड सूचीको रूपमा देखाउनुहोस्।"
       },
       {
+        "property": "compact",
         "title": "चित्र मात्र",
         "description": "चित्र मात्र, आकृतिको रूपमा देखाउनुहोस्: हेडर, भ्रमण, विवरण वा चरण पट्टी छैन।"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "यसअनुसार पढिएको",
         "description": "हरेक टाइल एउटै मापदण्डअनुसार पढेर सुरु गर्नुहोस्।",
         "options": {

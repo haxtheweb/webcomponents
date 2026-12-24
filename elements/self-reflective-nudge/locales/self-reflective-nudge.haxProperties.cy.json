@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Math o fewnbwn",
         "description": "Sut mae'r myfyriwr yn adrodd sut mae'n gwneud. Mae'r ddau'n defnyddio graddfa 0 i 4 (gradd: F=0, D=1, C=2, B=3, A=4; hwyliau: isel iawn=0 i wych=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Anogwr",
         "description": "Cwestiwn i'r myfyriwr. Gadewch yn wag i ddefnyddio'r rhagosodiad ar gyfer y math o fewnbwn."
       },
       {
+        "property": "nudges",
         "title": "Hwbiau",
         "description": "Adborth a ddangosir ar gyfer ystod o ymatebion. Defnyddir yr ystod gyntaf sy'n cyfateb."
       }

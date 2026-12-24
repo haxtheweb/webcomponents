@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ficheiro H5P",
         "description": "Sube ou liga un ficheiro .h5p. Descomprímese no navegador; non se precisa servidor H5P."
       }

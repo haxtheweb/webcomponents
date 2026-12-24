@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Induve và",
         "options": {
           "cloud": "hax.cloud, a storia",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Indirizzu nant'à quellu situ (una storia nant'à hax.cloud s'assumiglia à stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Di chì si tratta"
       },
       {
+        "property": "compact",
         "title": "Chip chjucu"
       },
       {
+        "property": "named",
         "title": "Mustrà di chì si tratta in u buttone"
       }
     ]

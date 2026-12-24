@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Titel",
         "description": "De titel of fraach toand boppe it krúswurd."
       },
       {
+        "property": "answers",
         "title": "Wurden",
         "description": "Elk wurd en syn omskriuwing. It rooster wurdt generearre út dizze list: it langste wurd wurdt earst pleatst en de oaren krúse it op dielde letters."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pogingen",
         "description": "Hoefolle kear in learling kontrolearje kin. 0 betsjut ûnbeheind."
       },
       {
+        "property": "accentColor",
         "title": "Aksintkleur",
         "description": "Opsjonele kleur foar it kopteksttsjip, it aktive wurd en de aksjeknoppen."
       },
       {
+        "property": "collapsible",
         "title": "Ynklapber",
         "description": "Dit krúswurd sjen litte as in rige dy't iepen en ticht giet. As jo der ien iepenje, slute de oare ynklapbere fragen dêrneist."
       },
       {
+        "property": "collapsed",
         "title": "Ynklapt begjinne",
         "description": "As it ynklapber is, begjinne as in sletten rige dy't allinnich de titel en de status toant."
       },
       {
+        "property": "gradingFormat",
         "title": "Beoardielingsformaat",
         "description": "OER Schema: beoardielingsformaat foar dizze toetsing (bgl. punten, letter, persintaazje, foltôging)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Leardoel",
         "description": "OER Schema: leardoel dat by dizze toetsing heart."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Namme fan de kwis",
         "description": "Kwisnamme dy't brûkt wurdt foar xAPI-identifikaasje yn analysesystemen."
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus dêr't dizze toetsing foar bedoeld is."
       }

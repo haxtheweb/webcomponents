@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID scény",
         "description": "Na co volby odkazují: odkaz na # následovaný tímto ID vede na tuto scénu. Písmena, číslice a pomlčky."
       },
       {
+        "property": "heading",
         "title": "Nadpis",
         "description": "Nadpis scény."
       },
       {
+        "property": "ending",
         "title": "Konec",
         "description": "Zda tato scéna ukončuje cestu a jak dopadla.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Skóre",
         "description": "Skóre za dosažení tohoto konce. Nejvyšší skóre konce ve scénáři je maximum."
       }

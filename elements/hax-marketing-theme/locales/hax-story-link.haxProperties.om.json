@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Eessa akka deemu",
         "options": {
           "cloud": "hax.cloud, seenaa",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Teessoo marsariitii sana irratti (seenaan hax.cloud irratti akka stories/ee450a19 fakkaata)"
       },
       {
+        "property": "about",
         "title": "Waa'ee maalii akka ta'e"
       },
       {
+        "property": "compact",
         "title": "Chip xiqqaa"
       },
       {
+        "property": "named",
         "title": "Waa'ee maalii akka ta'e qabduu keessatti agarsiisi"
       }
     ]

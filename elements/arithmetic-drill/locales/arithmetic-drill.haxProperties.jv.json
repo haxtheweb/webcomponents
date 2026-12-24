@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judhul",
         "description": "Jeneng latihan iki, ditampilake ing judhule."
       },
       {
+        "property": "operations",
         "title": "Operasi",
         "description": "Jinis soal sing ditakokake. Siswa bisa mateni apa wae sadurunge miwiti.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Angka paling cilik",
         "description": "Angka paling cilik sing dienggo ing soal. Angka wutuh, 0 utawa luwih."
       },
       {
+        "property": "max",
         "title": "Angka paling gedhe",
         "description": "Angka paling gedhe sing dienggo ing soal. Wangsulan pembagian lan pambagi uga tetep ing jangkauan iki."
       },
       {
+        "property": "count",
         "title": "Cacahe soal",
         "description": "Pira soal ing siji puteran (1 nganti 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Watesan wektu",
         "description": "Detik sing diidini kanggo siji puteran. 0 tegese tanpa timer, iki gawane: latihan nganggo wektu ngrugekake siswa sing butuh wektu luwih. Yen disetel, siswa isih bisa mateni timer kanggo awake dhewe."
       },
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna chip judhul lan tombol. Kosongake kanggo ngetutake tema."
       }

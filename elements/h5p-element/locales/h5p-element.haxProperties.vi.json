@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Tệp H5P",
         "description": "Tải lên hoặc liên kết một tệp .h5p. Nó được giải nén trong trình duyệt; không cần máy chủ H5P."
       }

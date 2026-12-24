@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Kiʻi ikona"
       },
       {
+        "property": "label",
         "title": "Lepili"
       }
     ]

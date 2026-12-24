@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Başlık",
         "description": "Diyagramın üstünde gösterilir ve adı olarak kullanılır."
       },
       {
+        "property": "code",
         "title": "Diyagram kaynağı",
         "description": "Mermaid metni, örneğin: flowchart TD, ardından her bağlantı için A[Draft] --> B{Ready?} gibi bir satır. Bir oku etiketlemek için okun ardına |label| ekleyin. Çizim siz yazdıkça güncellenir."
       },
       {
+        "property": "description",
         "title": "Metin alternatifi",
         "description": "Diyagramın ne gösterdiğini göremeyen kişiler için açıklayın. Akış şemasında adımların sizin için listelenmesi için boş bırakın."
       },
       {
+        "slot": "caption",
         "title": "Altyazı",
         "description": "Diyagramın altında gösterilen isteğe bağlı altyazı."
       },
       {
+        "property": "showSource",
         "title": "Kaynağı göster",
         "description": "Diyagram metnini çizimin yanında göster."
       },
       {
+        "property": "showDescription",
         "title": "Metin alternatifini göster",
         "description": "Metin alternatifini çizimin altında göster. Ekran okuyucular için her zaman kullanılabilir."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Kaynak dosya",
         "description": "Yukarıdaki metin yerine çizilecek bir .mmd dosyasının adresi (https veya bu sitedeki bir yol)."
       },
       {
+        "property": "accentColor",
         "title": "Vurgu rengi",
         "description": "Başlıktaki simge etiketinin rengi."
       }

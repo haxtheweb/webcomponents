@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Plik danych dokumentacji",
         "description": "Dane dokumentacji dostarczane z elementem (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Scenorys omówienia",
         "description": "Scenorys animacji dostarczany z elementem (tag.motion.json). Opcjonalny."
       },
       {
+        "property": "videoSrc",
         "title": "Samouczek wideo",
         "description": "Krótkie wideo o elemencie (YouTube, Vimeo lub plik wideo). Zastępuje wideo z danych dokumentacji."
       },
       {
+        "property": "tab",
         "title": "Otwórz na karcie",
         "description": "Która karta jest widoczna jako pierwsza.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Automatyczne odtwarzanie omówienia",
         "description": "Rozpocznij omówienie, gdy tylko pojawi się odtwarzacz. Ignorowane, gdy czytelnik preferuje ograniczony ruch."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Temat omówienia",
         "description": "Dla elementów z kilkoma omówieniami: który temat otworzyć najpierw (np. add-blocks). Pozostaw puste dla głównego."
       },
       {
+        "property": "demoHref",
         "title": "Link do demo na żywo",
         "description": "Dokąd prowadzi przycisk Otwórz źródło demo. Domyślnie folder demo w repozytorium."
       },
       {
+        "property": "docsHref",
         "title": "Link do dokumentacji",
         "description": "Dokąd prowadzi przycisk pełnej dokumentacji, np. odpowiednia strona Learn HAX."
       }

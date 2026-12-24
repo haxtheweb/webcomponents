@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Imkoniyat ID si",
         "description": "Veb-imkoniyat ID si, masalan anchor-positioning. ID larni webstatus.dev da toping; ID imkoniyat sahifasi URL manzilining oxirgi qismi."
       }

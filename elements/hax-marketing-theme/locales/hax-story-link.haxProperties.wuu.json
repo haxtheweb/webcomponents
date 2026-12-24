@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "去啥地方",
         "options": {
           "cloud": "hax.cloud，故事",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "迭个网站上个地址（hax.cloud 上个故事像 stories/ee450a19）"
       },
       {
+        "property": "about",
         "title": "讲个是啥"
       },
       {
+        "property": "compact",
         "title": "小标签"
       },
       {
+        "property": "named",
         "title": "辣按钮里显示讲个是啥"
       }
     ]

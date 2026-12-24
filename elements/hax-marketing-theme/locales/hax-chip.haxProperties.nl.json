@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Pictogram"
       },
       {
+        "property": "label",
         "title": "Label"
       }
     ]

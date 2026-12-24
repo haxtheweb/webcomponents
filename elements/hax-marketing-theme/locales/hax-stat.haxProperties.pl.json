@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Liczba, do której odliczać"
       },
       {
+        "property": "prefix",
         "title": "Przed liczbą"
       },
       {
+        "property": "suffix",
         "title": "Po liczbie"
       },
       {
+        "property": "value",
         "title": "Słowa zamiast liczby"
       },
       {
+        "property": "label",
         "title": "Co liczy"
-      },
-      {
-        "title": "Adres historii na hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

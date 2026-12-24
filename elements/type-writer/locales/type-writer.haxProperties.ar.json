@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "نص",
         "description": "النص المراد كتابته بمجرد تمرير العنصر إلى مجال الرؤية."
       },
       {
+        "property": "typing",
         "title": "الكتابة",
         "description": "إظهار المؤشر الوامض؛ يعيّنه العنصر أثناء الكتابة."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "التأخير",
         "description": "المللي ثانية للانتظار قبل بدء الكتابة."
       },
       {
+        "property": "cursorDuration",
         "title": "مدة المؤشر",
         "description": "المللي ثانية التي يواصل فيها المؤشر الوميض بعد كتابة النص."
       },
       {
+        "property": "speed",
         "title": "السرعة",
         "description": "مللي ثانية لكل حرف؛ الأرقام الأصغر تكتب أسرع."
       }

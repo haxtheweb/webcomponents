@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ലേബൽ",
         "description": "പാർശ്വക്കുറിപ്പിന്റെ ലേബൽ."
       },
       {
+        "property": "icon",
         "title": "ഐക്കൺ",
         "description": "പാർശ്വക്കുറിപ്പിന്റെ ഐക്കൺ."
       },
       {
+        "slot": "",
         "title": "ഉള്ളടക്കം",
         "description": "പാർശ്വക്കുറിപ്പിന്റെ ഉള്ളടക്കം."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "നിറം",
         "description": "പാർശ്വക്കുറിപ്പിന് നൽകുന്ന നിറഭേദം."
       }

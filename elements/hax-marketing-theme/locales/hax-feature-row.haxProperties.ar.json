@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "تسمية صغيرة"
       },
       {
+        "property": "heading",
         "title": "العنوان"
       },
       {
+        "property": "image",
         "title": "الصورة"
       },
       {
+        "property": "alt",
         "title": "ما تعرضه الصورة"
       },
       {
+        "property": "flip",
         "title": "الصورة على اليمين"
       },
       {
+        "property": "color",
         "title": "لون الظل (اسم DDD، الفارغ يتبع لوحة الألوان)"
       }
     ]

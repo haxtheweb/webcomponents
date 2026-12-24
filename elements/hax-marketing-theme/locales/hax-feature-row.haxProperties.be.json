@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Маленькая метка"
       },
       {
+        "property": "heading",
         "title": "Загаловак"
       },
       {
+        "property": "image",
         "title": "Малюнак"
       },
       {
+        "property": "alt",
         "title": "Што паказвае малюнак"
       },
       {
+        "property": "flip",
         "title": "Малюнак справа"
       },
       {
+        "property": "color",
         "title": "Колер ценю (назва DDD, пуста — па палітры)"
       }
     ]

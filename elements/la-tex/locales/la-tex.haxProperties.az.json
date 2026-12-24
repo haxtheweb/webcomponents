@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Şəkil fonu",
         "description": "Çəkilmiş şəkillərin arxasındakı fon. Avtomatik yalnız rəsm səhifədə çətin görünəcəksə fon əlavə edir, məsələn qaranlıq rejimdə tünd xətlər.",
         "options": {

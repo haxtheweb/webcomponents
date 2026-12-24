@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id na fage",
         "description": "Abin da zaɓuɓɓuka ke haɗuwa da shi: mahaɗi zuwa # sannan wannan id yana kai wa wannan fage. Haruffa, lambobi da layuka."
       },
       {
+        "property": "heading",
         "title": "Kanun labari",
         "description": "Kanun labarin fage."
       },
       {
+        "property": "ending",
         "title": "Ƙarshe",
         "description": "Ko wannan fage yana kawo ƙarshen hanya, da yadda ya ƙare.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Maki",
         "description": "Maki don kai wa wannan ƙarshe. Mafi girman makin ƙarshe a cikin yanayin shi ne matsakaicin."
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ලේබලය",
         "description": "අංකය මනින දේ."
       },
       {
+        "property": "value",
         "title": "අගය",
         "description": "අංකය. සරල අංකයක් පිටුවේ භාෂාව අනුව සමූහගත කරයි; වෙනත් ඕනෑම දෙයක් ලියා ඇති පරිදි පෙන්වයි."
       },
       {
+        "property": "change",
         "title": "වෙනස",
         "description": "එය වෙනස් වූ ආකාරය, වචන වලින්, උදා: මෙම වාරයේ 6%."
       },
       {
+        "property": "trend",
         "title": "දිශාව",
         "description": "වෙනස ඉහළටද පහළටද යන්න.",
         "options": {

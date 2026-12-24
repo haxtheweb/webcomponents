@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ngubani lo"
       },
       {
+        "property": "preset",
         "title": "Uhlobo lomlinganiswa"
       },
       {
+        "property": "seed",
         "title": "Imbewu yomlinganiswa"
       },
       {
+        "property": "color",
         "title": "Umbala weqonga (igama le-DDD)"
       },
       {
+        "property": "link",
         "title": "Apho iqhosha liya khona"
       },
       {
+        "property": "label",
         "title": "Isicatshulwa seqhosha"
       }
     ]

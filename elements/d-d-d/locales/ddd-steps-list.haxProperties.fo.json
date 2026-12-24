@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Stigvísir",
         "description": "Vís stigini sum eina tætta røð av heitum, sum merkir framgongd. Innihaldið í stigunum verður ikki víst í hesi uppsetingini."
       },
       {
+        "property": "current",
         "title": "Núverandi stig",
         "description": "Stigið, sum lesarin er á, talt frá 1. Fyrri stig verða víst sum liðug. Brúkt av stigvísinum."
       }

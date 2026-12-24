@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Кичине энбелги"
       },
       {
+        "property": "heading",
         "title": "Аталыш"
       },
       {
+        "property": "image",
         "title": "Сүрөт"
       },
       {
+        "property": "alt",
         "title": "Сүрөт эмнени көрсөтөт"
       },
       {
+        "property": "flip",
         "title": "Сүрөт оң жакта"
       },
       {
+        "property": "color",
         "title": "Көлөкөнүн түсү (DDD аталышы, бош болсо палитраны ээрчийт)"
       }
     ]

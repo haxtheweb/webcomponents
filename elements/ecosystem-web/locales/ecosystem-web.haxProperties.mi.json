@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Raraunga tukutuku",
         "description": "Te URL o te paihere JSON o ngā tukutuku (i hangaia i PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Tukutuku",
         "description": "Te ID o te tukutuku hei whakaatu tuatahi; ko main te tukutuku pūnaha rauropi."
       },
       {
+        "property": "node",
         "title": "Taera kua tīpakohia",
         "description": "Te ID o tētahi taera hei tīpako ina tuwhera te tukutuku."
       },
       {
+        "property": "tour",
         "title": "Haerenga",
         "description": "Te ID o tētahi haerenga hei tīmata."
       },
       {
+        "property": "listView",
         "title": "Tīmata i te tirohanga rārangi",
         "description": "Whakaaturia te tukutuku hei rārangi kōhanga, kaua hei tuhinga."
       },
       {
+        "property": "compact",
         "title": "Tuhinga anake",
         "description": "Whakaaturia te tuhinga anake, hei whakaahua: kāore he pane, he haerenga, he taipitopito, he pae hipanga rānei."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Pānui mā",
         "description": "Tīmata me te pānui o ia taera mā te ine kotahi.",
         "options": {

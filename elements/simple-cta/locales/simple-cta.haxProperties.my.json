@@ -21,6 +21,7 @@
         "description": "စာသားကို accent ပေးရန် သုံးသော အိုင်ကွန်ကို ဝှက်ရန်"
       },
       {
+        "property": "appearance",
         "title": "အသွင်အပြင်",
         "description": "ခလုတ်တွင် ရှိသော အလေးပေးမှု ပမာဏ။",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "အရွယ်အစား",
         "description": "ခလုတ် အရွယ်အစား။",
         "options": {

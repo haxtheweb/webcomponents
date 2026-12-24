@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Метка",
         "description": "Метка бакавой нататкі."
       },
       {
+        "property": "icon",
         "title": "Значок",
         "description": "Значок бакавой нататкі."
       },
       {
+        "slot": "",
         "title": "Змесціва",
         "description": "Змесціва бакавой нататкі."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Колер",
         "description": "Колер, якім адценена бакавая нататка."
       }

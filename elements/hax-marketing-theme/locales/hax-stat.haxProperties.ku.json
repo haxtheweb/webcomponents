@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Hejmara ku heta wê bijmêre"
       },
       {
+        "property": "prefix",
         "title": "Berî hejmarê"
       },
       {
+        "property": "suffix",
         "title": "Piştî hejmarê"
       },
       {
+        "property": "value",
         "title": "Peyv li şûna hejmarê"
       },
       {
+        "property": "label",
         "title": "Çi dijmêre"
-      },
-      {
-        "title": "Navnîşana çîrokê li ser hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

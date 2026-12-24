@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Zita",
         "description": "Zvinoyerwa nenhamba."
       },
       {
+        "property": "value",
         "title": "Kukosha",
         "description": "Nhamba. Nhamba yakapusa inorongwa zvichienderana nemutauro wepeji; chimwe chinhu chinoratidzwa sezvachakanyorwa."
       },
       {
+        "property": "change",
         "title": "Shanduko",
         "description": "Kuchinja kwayakaita, nemazwi, se6% temu ino."
       },
       {
+        "property": "trend",
         "title": "Nzira",
         "description": "Kana shanduko iri kumusoro kana pasi.",
         "options": {

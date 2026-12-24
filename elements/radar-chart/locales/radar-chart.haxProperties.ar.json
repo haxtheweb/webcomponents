@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "العنوان",
         "description": "عنوان المخطط؛ يُستخدم أيضًا كاسمه الميسَّر."
       },
       {
+        "property": "maxScore",
         "title": "أعلى نتيجة",
         "description": "أعلى قيمة على المقياس."
       },
       {
+        "property": "categories",
         "title": "الفئات",
         "description": "فئة واحدة في كل سطر. يتطلب 3 على الأقل."
       },
       {
+        "property": "scores",
         "title": "النتائج",
         "description": "أرقام مفصولة بفواصل، رقم لكل فئة بالترتيب نفسه."
       },
       {
+        "property": "targetScores",
         "title": "النتائج المستهدفة",
         "description": "أرقام مفصولة بفواصل، رقم لكل فئة بالترتيب نفسه."
       },
       {
+        "property": "showLegend",
         "title": "إظهار مفتاح الرموز",
         "description": "اعرض مفتاح رموز يسمّي النتائج والأهداف."
       },
       {
+        "property": "compact",
         "title": "مضغوط",
         "description": "مخطط أصغر بلا تسميات أو مفتاح رموز أو جدول بيانات. مرّر المؤشر فوق نقطة لرؤية قيمها."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "تسمية النتيجة",
         "description": "تسمية النتائج في مفتاح الرموز والجدول."
       },
       {
+        "property": "targetLabel",
         "title": "تسمية الهدف",
         "description": "تسمية الأهداف في مفتاح الرموز والجدول."
       }

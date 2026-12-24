@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX אינעם בלעטערער אַדרעס",
         "description": "װוּ דער לינק עפֿנט זיך; ער באַקומט ?skeleton= און &name= צוגעלייגט"
       },
       {
+        "property": "exclude",
         "title": "אָנהייב־זײַטלעך אַרויסצולאָזן",
         "description": "מאַשין־נעמען, אָפּגעטיילט מיט קאָמעס"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "רשימה פֿון אָנהייב־זײַטלעך",
         "description": "אַדרעס פֿון דער סקעלעט־רשימה (דער פֿאָרמאַט װאָס app-hax לייענט)"
       }

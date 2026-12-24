@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etykieta",
         "description": "Etykieta notatki na marginesie."
       },
       {
+        "property": "icon",
         "title": "Ikona",
         "description": "Ikona notatki na marginesie."
       },
       {
+        "slot": "",
         "title": "Treść",
         "description": "Treść notatki na marginesie."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kolor",
         "description": "Kolor, którym zabarwiona jest notatka na marginesie."
       }

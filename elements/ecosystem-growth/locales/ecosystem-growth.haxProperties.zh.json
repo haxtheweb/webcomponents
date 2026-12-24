@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "增长数据",
         "description": "存放增长 JSON 文件的文件夹 URL（PRAW 将其发布在 hax.cloud/data/growth/）。"
       },
       {
+        "property": "view",
         "title": "初始视图",
         "description": "最先打开哪个视图。",
         "options": {

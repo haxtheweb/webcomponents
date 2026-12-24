@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "వ్యాసం పేరు",
         "description": "వికీపీడియాలో వెతకడానికి పదం."
       },
       {
+        "property": "hideTitle",
         "title": "శీర్షికను దాచు",
         "description": "వ్యాసం యొక్క శీర్షికను ప్రదర్శించాలా వద్దా."
       },
       {
+        "property": "language",
         "title": "భాష",
         "description": "వ్యాసం యొక్క భాష.",
         "options": {

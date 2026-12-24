@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "名簿ファイル（JSON）"
       },
       {
+        "property": "show",
         "title": "表示: landed、lab、code"
       },
       {
+        "property": "limit",
         "title": "表示する最大人数（0 はすべて）"
       }
     ]

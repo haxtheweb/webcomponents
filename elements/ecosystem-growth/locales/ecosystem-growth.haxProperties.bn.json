@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "বৃদ্ধির ডেটা",
         "description": "বৃদ্ধির JSON ফাইলগুলো রাখা ফোল্ডারের URL (PRAW এগুলো hax.cloud/data/growth/-এ প্রকাশ করে)।"
       },
       {
+        "property": "view",
         "title": "প্রথম ভিউ",
         "description": "কোন ভিউ প্রথমে খুলবে।",
         "options": {

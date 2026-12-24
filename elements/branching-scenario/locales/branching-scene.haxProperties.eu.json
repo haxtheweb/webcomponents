@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Eszenaren IDa",
         "description": "Aukerek zer lotzen duten: # eta ID hau duen esteka batek eszena honetara darama. Letrak, zenbakiak eta marratxoak."
       },
       {
+        "property": "heading",
         "title": "Izenburua",
         "description": "Eszenaren izenburua."
       },
       {
+        "property": "ending",
         "title": "Amaiera",
         "description": "Eszena honek bide bat amaitzen duen, eta nola atera zen.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Puntuazioa",
         "description": "Amaiera honetara iristeagatiko puntuazioa. Agertokiko amaierarik altuenaren puntuazioa da gehienezkoa."
       }

@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Ta'ãnga",
         "description": "Ta'ãnga temimbo'ekuéra omoĩhápe teraguã."
       },
       {
+        "property": "alt",
         "title": "Moñe'ẽrã ambue",
         "description": "Omombe'u ta'ãnga umi tapicha ndaikatúivape ohecha. Ani remombe'u mamópa oho teraguãkuéra."
       },
       {
+        "property": "mediaTitle",
         "title": "Ta'ãnga réra",
         "description": "Peteĩ téra mbyky ojehecháva ta'ãngape g̃uarã, ojehechaukáva ijyvatégui."
       },
       {
+        "property": "question",
         "title": "Porandu",
         "description": "Mba'épa ojejerure temimbo'ekuérape ojapo hag̃ua teraguã reheve."
       },
       {
+        "property": "answers",
         "title": "Teraguã ha tenda",
         "description": "Peteĩteĩ mba'e ha'e teraguã temimbo'ekuéra ikatúva omoĩ. Eme'ẽ peteĩ teraguãme tenda réra emoĩ hag̃ua hendápe ta'ãngápe; teraguã ndoguerekóiva tenda réra ha'e hembýva ndoikéiva mamovépe. Tenda papapy ha'e ta'ãnga porcentaje."
       },
       {
+        "slot": "caption",
         "title": "Ta'ãnga rehegua",
         "description": "Ta'ãnga rehegua ojeiporavokuaáva ojehechaukáva ta'ãnga guýpe."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Ñeha'ãkuéra",
         "description": "Mboy jey temimbo'e ikatu ohechajey. 0 he'ise ndaipóri ñemboja'i."
       },
       {
+        "property": "randomize",
         "title": "Embojehe'a teraguãkuéra",
         "description": "Ehechauka teraguãkuéra ambue ñemohendápe peteĩteĩ jeikévo."
       },
       {
+        "property": "collapsible",
         "title": "Ikatúva oñemboty",
         "description": "Ehechauka ko porandu tysýi ramo ojepe'a ha oñembotýva. Peteĩ jepe'a omboty ambue porandu ikatúva oñemboty hi'ykére oĩva."
       },
       {
+        "property": "collapsed",
         "title": "Eñepyrũ oñembotývo",
         "description": "Ikatúramo oñemboty, eñepyrũ tysýi oñembotýva ramo ohechaukáva porandu ha hekotee añoite."
       },
       {
+        "property": "gradingFormat",
         "title": "Kytã reko",
         "description": "OER Schema: kytã reko ko jeha'ãme g̃uarã (techapyrã kytã, tai, porcentaje, ñemohu'ã)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Jehekombo'e jehupytyrã",
         "description": "OER Schema: jehekombo'e jehupytyrã ojoajúva ko jeha'ã rehe."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Porandupy réra",
         "description": "Porandupy réra ojeipurúva xAPI jehechakuaápe análisis sistema-pe."
       },
       {
+        "property": "forCourse",
         "title": "Curso",
         "description": "OER Schema: curso ko jeha'ã oñembosako'ihápe."
       }

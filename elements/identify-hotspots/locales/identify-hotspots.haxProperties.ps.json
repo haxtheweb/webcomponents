@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "انځور",
         "description": "هغه انځور چې زده‌کوونکي پکې لټون کوي."
       },
       {
+        "property": "alt",
         "title": "بدیل متن",
         "description": "انځور د هغو خلکو لپاره بیانوي چې نشي لیدلی. هېڅکله د سرلیک په توګه نه ښودل کېږي."
       },
       {
+        "property": "mediaTitle",
         "title": "سرلیک",
         "description": "یو لنډ ښکاره سرلیک چې د انځور پورته ښودل کېږي."
       },
       {
+        "property": "question",
         "title": "پوښتنه",
         "description": "له زده‌کوونکو غوښتل کېږي چې په انځور کې څه ومومي."
       },
       {
+        "property": "answers",
         "title": "ځوابونه",
         "description": "هر ځواب په انځور کې یو نوم لرونکی بیضوي دی. ځای او اندازه د انځور سلنې دي، له پورتني کیڼ کونج څخه اندازه کېږي. د سمون پر وخت، هر ځواب په انځور کې کرښه کېږي."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "هڅې",
         "description": "زده‌کوونکی څو ځله هڅه کولی شي. 0 یعنې نامحدود."
       },
       {
+        "property": "maxMisses",
         "title": "اجازه لرونکې خطاګانې",
         "description": "څو خطاګانې یوه هڅه پای ته رسوي. 0 یعنې نامحدود، او زده‌کوونکي د پای تڼۍ ترلاسه کوي."
       },
       {
+        "property": "collapsible",
         "title": "ټولېدونکی",
         "description": "دا پوښتنه د داسې قطار په توګه ښکاره کړئ چې خلاصېږي او بندېږي. د یوه خلاصول د څنګ نورې ټولېدونکې پوښتنې بندوي."
       },
       {
+        "property": "collapsed",
         "title": "ټول شوی پیل کړئ",
         "description": "کله چې ټولېدونکی وي، د بند قطار په توګه پیل شي چې یوازې پوښتنه او حالت یې ښيي."
       },
       {
+        "property": "gradingFormat",
         "title": "د نمره ورکولو بڼه",
         "description": "OER Schema: د دې ارزونې د نمره ورکولو بڼه (لکه نمرې، توری، سلنه، بشپړول)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "د زده‌کړې موخه",
         "description": "OER Schema: د دې ارزونې اړوند د زده‌کړې موخه."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "د ازموینې نوم",
         "description": "د ازموینې نوم چې د xAPI پر بنسټ چاپېریالونو کې د دې توکي د پېژندنې لپاره لېږدول کېږي"
       },
       {
+        "property": "forCourse",
         "title": "کورس",
         "description": "OER Schema: هغه کورس چې دا ارزونه ورته ټاکل شوې."
       }

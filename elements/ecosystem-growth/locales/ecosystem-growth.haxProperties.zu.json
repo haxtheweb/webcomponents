@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Idatha yokukhula",
         "description": "I-URL yefolda ephethe amafayela e-JSON okukhula (i-PRAW iwashicilela ku-hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Ukubuka kokuqala",
         "description": "Ukuthi yikuphi ukubuka okuvuleka kuqala.",
         "options": {

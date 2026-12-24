@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "标题",
         "description": "要求学习者找什么，显示在标题中。"
       },
       {
+        "property": "words",
         "title": "单词",
         "description": "要隐藏的单词。空格和标点不会放入网格。放不下的单词会在编辑时列出，并对学习者隐藏。"
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "网格大小",
         "description": "每边的字母数，4 到 16。留空则适应最长的单词（最多 12）。超过 12 时在手机上需要横向滚动。"
       },
       {
+        "property": "diagonal",
         "title": "斜向单词",
         "description": "也斜向隐藏单词。更难。"
       },
       {
+        "property": "backwards",
         "title": "反向单词",
         "description": "也隐藏反向书写的单词。更难。"
       },
       {
+        "property": "accentColor",
         "title": "强调色",
         "description": "标题标签、所选首字母和按钮的可选颜色。"
       }

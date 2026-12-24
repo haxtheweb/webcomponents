@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "명단 파일(JSON)"
       },
       {
+        "property": "show",
         "title": "보기: landed, lab 또는 code"
       },
       {
+        "property": "limit",
         "title": "표시할 최대 인원(0은 전체)"
       }
     ]

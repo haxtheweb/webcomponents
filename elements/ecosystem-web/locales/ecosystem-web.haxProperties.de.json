@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Netzdaten",
         "description": "URL des JSON-Bundles mit Netzen (in PRAW erstellt, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Netz",
         "description": "ID des zuerst angezeigten Netzes; main ist das Ökosystem-Netz."
       },
       {
+        "property": "node",
         "title": "Ausgewählte Kachel",
         "description": "ID einer Kachel, die beim Öffnen des Netzes ausgewählt wird."
       },
       {
+        "property": "tour",
         "title": "Tour",
         "description": "ID einer Tour, mit der begonnen wird."
       },
       {
+        "property": "listView",
         "title": "In Listenansicht starten",
         "description": "Das Netz als verschachtelte Listen statt als Zeichnung anzeigen."
       },
       {
+        "property": "compact",
         "title": "Nur Zeichnung",
         "description": "Nur die Zeichnung als Abbildung zeigen: ohne Kopfzeile, Touren, Details oder Schrittleiste."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Lesen nach",
         "description": "Mit allen Kacheln nach einem Maß gelesen starten.",
         "options": {

@@ -16,6 +16,7 @@
         "description": "Obté automàticament el color d'accent a partir del text de l'etiqueta."
       },
       {
+        "property": "variant",
         "title": "Significat",
         "description": "Dona a l'etiqueta un color amb significat. Deixa-ho buit per a una etiqueta neutra.",
         "options": {

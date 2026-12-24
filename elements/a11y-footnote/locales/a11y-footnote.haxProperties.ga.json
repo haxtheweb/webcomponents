@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nóta",
         "description": "Téacs na fonóta."
       },
       {
+        "property": "noPreview",
         "title": "Gan réamhamharc",
         "description": "Ná taispeáin an nóta nuair a ainlíonn léitheoir thar an uimhir nó a dhíríonn sé uirthi."
       }

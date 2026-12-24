@@ -21,6 +21,7 @@
         "description": "Oculta el icono usado para acentuar el texto"
       },
       {
+        "property": "appearance",
         "title": "Apariencia",
         "description": "Cuánto énfasis tiene el botón.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Tamaño",
         "description": "Tamaño del botón.",
         "options": {

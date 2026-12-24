@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Note",
         "description": "Fodnotens tekst."
       },
       {
+        "property": "noPreview",
         "title": "Ingen forhåndsvisning",
         "description": "Vis ikke noten, når en læser holder musen over eller fokuserer på tallet."
       }

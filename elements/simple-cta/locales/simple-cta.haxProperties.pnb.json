@@ -21,6 +21,7 @@
         "description": "متن نوں نمایاں کرن والا آئیکن لُکاؤ"
       },
       {
+        "property": "appearance",
         "title": "شکل",
         "description": "بٹن تے کنا زور اے۔",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "سائز",
         "description": "بٹن دا سائز۔",
         "options": {

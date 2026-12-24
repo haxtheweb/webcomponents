@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Ahendatav",
         "description": "Näita seda küsimust real, mida saab avada ja sulgeda. Ühe avamine sulgeb teised selle kõrval olevad ahendatavad küsimused."
       },
       {
+        "property": "collapsed",
         "title": "Alusta ahendatuna",
         "description": "Kui küsimus on ahendatav, algab see suletud reana, mis näitab ainult küsimust ja selle olekut."
       },

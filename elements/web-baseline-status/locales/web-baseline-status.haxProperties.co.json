@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID di a funzione",
         "description": "ID di a funzione web, per esempiu anchor-positioning. Truvate l'ID nant'à webstatus.dev; l'ID hè l'ultima parte di l'URL d'una pagina di funzione."
       }

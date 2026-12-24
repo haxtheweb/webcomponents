@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Pavadinimas"
       },
       {
+        "property": "phrase",
         "title": "Frazė"
       },
       {
+        "property": "icon",
         "title": "Piktograma"
       },
       {
+        "property": "color",
         "title": "Spalva (DDD pavadinimas)"
       },
       {
+        "property": "order",
         "title": "Kuris ramstis, nuo 1 iki 7"
       },
       {
+        "property": "compact",
         "title": "Maža kortelė"
       },
       {
+        "property": "link",
         "title": "Kur rodomas pavadinimas"
       }
     ]

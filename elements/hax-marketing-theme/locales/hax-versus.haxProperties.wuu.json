@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "标题"
       },
       {
+        "property": "link",
         "title": "按钮去个地方"
       },
       {
+        "property": "label",
         "title": "按钮文字"
       },
       {
+        "property": "left",
         "title": "左边角色种子"
       },
       {
+        "property": "right",
         "title": "右边角色种子"
       }
     ]

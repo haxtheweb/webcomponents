@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Text",
         "description": "Textul de tastat odată ce elementul ajunge în vizualizare."
       },
       {
+        "property": "typing",
         "title": "Tastare",
         "description": "Afișați cursorul care clipește; elementul setează aceasta în timp ce tastează."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Întârziere",
         "description": "Milisecunde de așteptat înainte de începerea tastării."
       },
       {
+        "property": "cursorDuration",
         "title": "Durata cursorului",
         "description": "Milisecunde în care cursorul continuă să clipească după ce textul a fost tastat."
       },
       {
+        "property": "speed",
         "title": "Viteză",
         "description": "Milisecunde pe caracter; numerele mai mici tastează mai repede."
       }

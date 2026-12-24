@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "נאָמען"
       },
       {
+        "property": "phrase",
         "title": "פֿראַזע"
       },
       {
+        "property": "icon",
         "title": "אײַקאָן"
       },
       {
+        "property": "color",
         "title": "פֿאַרב (DDD נאָמען)"
       },
       {
+        "property": "order",
         "title": "װעלכער זײַל, 1 ביז 7"
       },
       {
+        "property": "compact",
         "title": "קליין קאַרטל"
       },
       {
+        "property": "link",
         "title": "װוּ דער נאָמען גייט"
       }
     ]

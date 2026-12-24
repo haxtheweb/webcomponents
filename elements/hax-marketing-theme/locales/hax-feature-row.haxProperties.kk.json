@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Шағын белгі"
       },
       {
+        "property": "heading",
         "title": "Тақырып"
       },
       {
+        "property": "image",
         "title": "Сурет"
       },
       {
+        "property": "alt",
         "title": "Суретте не көрсетілген"
       },
       {
+        "property": "flip",
         "title": "Сурет оң жақта"
       },
       {
+        "property": "color",
         "title": "Көлеңке түсі (DDD атауы, бос болса палитраға сәйкес)"
       }
     ]

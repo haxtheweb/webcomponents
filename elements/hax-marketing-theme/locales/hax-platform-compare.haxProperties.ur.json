@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "موازنہ ڈیٹا (JSON)"
       },
       {
+        "property": "a",
         "title": "بائیں پلیٹ فارم کی ID"
       },
       {
+        "property": "b",
         "title": "دائیں پلیٹ فارم کی ID"
       }
     ]

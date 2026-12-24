@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ስም"
       },
       {
+        "property": "phrase",
         "title": "ሐረግ"
       },
       {
+        "property": "icon",
         "title": "አዶ"
       },
       {
+        "property": "color",
         "title": "ቀለም (የ DDD ስም)"
       },
       {
+        "property": "order",
         "title": "የትኛው ምሰሶ፣ ከ1 እስከ 7"
       },
       {
+        "property": "compact",
         "title": "ትንሽ ካርድ"
       },
       {
+        "property": "link",
         "title": "ስሙ የሚቀመጥበት"
       }
     ]

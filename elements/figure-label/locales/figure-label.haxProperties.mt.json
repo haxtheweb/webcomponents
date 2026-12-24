@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Numru tal-figura",
         "description": "Numru jew tikketta qasira għall-figura, eż. 1.3"
       },
       {
+        "property": "description",
         "title": "Deskrizzjoni",
         "description": "Deskrizzjoni qasira tal-figura"
       }

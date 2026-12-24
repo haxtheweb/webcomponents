@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Skedari H5P",
         "description": "Ngarko ose lidh një skedar .h5p. Hapet në shfletues; nuk nevojitet server H5P."
       }

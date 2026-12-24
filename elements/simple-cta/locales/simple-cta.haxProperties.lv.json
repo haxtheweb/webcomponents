@@ -21,6 +21,7 @@
         "description": "Paslēpt teksta izcelšanai izmantoto ikonu"
       },
       {
+        "property": "appearance",
         "title": "Izskats",
         "description": "Cik izcelta ir poga.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Izmērs",
         "description": "Pogas izmērs.",
         "options": {

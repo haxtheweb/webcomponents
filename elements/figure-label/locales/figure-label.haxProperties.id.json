@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Nomor gambar",
         "description": "Nomor atau label singkat untuk gambar, mis. 1.3"
       },
       {
+        "property": "description",
         "title": "Deskripsi",
         "description": "Deskripsi singkat gambar"
       }

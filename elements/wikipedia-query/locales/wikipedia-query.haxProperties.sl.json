@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Ime članka",
         "description": "Beseda za iskanje na Wikipediji."
       },
       {
+        "property": "hideTitle",
         "title": "Skrij naslov",
         "description": "Ali naj se prikaže naslov članka."
       },
       {
+        "property": "language",
         "title": "Jezik",
         "description": "Jezik članka.",
         "options": {

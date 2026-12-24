@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Myndanummar",
         "description": "Nummar ella stutt heiti á myndini, t.d. 1.3"
       },
       {
+        "property": "description",
         "title": "Lýsing",
         "description": "Stutt lýsing av myndini"
       }

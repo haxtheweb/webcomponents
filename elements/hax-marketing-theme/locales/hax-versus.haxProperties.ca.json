@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Encapçalament"
       },
       {
+        "property": "link",
         "title": "On porta el botó"
       },
       {
+        "property": "label",
         "title": "Text del botó"
       },
       {
+        "property": "left",
         "title": "Llavor del personatge esquerre"
       },
       {
+        "property": "right",
         "title": "Llavor del personatge dret"
       }
     ]

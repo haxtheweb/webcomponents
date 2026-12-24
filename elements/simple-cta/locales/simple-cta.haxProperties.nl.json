@@ -21,6 +21,7 @@
         "description": "Het pictogram verbergen dat de tekst accentueert"
       },
       {
+        "property": "appearance",
         "title": "Uiterlijk",
         "description": "Hoeveel nadruk de knop heeft.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Grootte",
         "description": "Knopgrootte.",
         "options": {

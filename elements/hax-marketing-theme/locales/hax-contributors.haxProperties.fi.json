@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Nimilistatiedosto (JSON)"
       },
       {
+        "property": "show",
         "title": "Näkymä: landed, lab tai code"
       },
       {
+        "property": "limit",
         "title": "Näytettävien ihmisten enimmäismäärä (0 = kaikki)"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adireshin HAX a burauza",
         "description": "Inda mahaɗin ke buɗewa; ana ƙara masa ?skeleton= da &name="
       },
       {
+        "property": "exclude",
         "title": "Shafukan farawa da za a bari",
         "description": "Sunayen na'ura, an raba da waƙafi"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Jerin shafukan farawa",
         "description": "Adireshin jerin skeleton (tsarin da app-hax ke karantawa)"
       }

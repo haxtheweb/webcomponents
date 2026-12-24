@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Otsikko",
         "description": "Työkalun nimi. Näytetään otsakkeessa ja painikkeessa."
       },
       {
+        "property": "description",
         "title": "Kuvaus",
         "description": "Mitä oppijat tekevät työkalussa, näytetään painikkeen yläpuolella."
       },
       {
+        "property": "launchUrl",
         "title": "Käynnistys-URL",
         "description": "Työkalun osoite. Sen on oltava täydellinen osoite, joka alkaa https:// tai http://."
       },
       {
+        "property": "display",
         "title": "Avaa kohteessa",
         "description": "Uusi ikkuna toimii kaikkien työkalujen kanssa. Tällä sivulla toimii vain työkaluilla, jotka sallivat näyttämisen toisen sivuston sisällä.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI-kirjautumis-URL",
         "description": "Vain LTI 1.3: työkalun kirjautumisen aloitusosoite. Tämän, asiakastunnuksen ja käyttöönottotunnuksen kanssa painike lähettää LTI-kirjautumispyynnön tavallisen linkin avaamisen sijaan. Käynnistyksen viimeistely vaatii tämän sivuston LTI-palvelun."
       },
       {
+        "property": "clientId",
         "title": "LTI-asiakastunnus",
         "description": "Asiakastunnus, jonka työkalu antoi tälle sivustolle. Julkinen tunniste, ei salaisuus: älä koskaan laita tähän avaimia tai salaisuuksia."
       },
       {
+        "property": "deploymentId",
         "title": "LTI-käyttöönottotunnus",
         "description": "Käyttöönottotunnus, jonka työkalu antoi tälle sivustolle. Julkinen tunniste, ei salaisuus."
       },
       {
+        "property": "issuer",
         "title": "LTI-myöntäjä",
         "description": "Osoite, joka tunnistaa tämän sivuston työkalulle. Jätä tyhjäksi käyttääksesi sen sivuston osoitetta, jolla sivu on."
       },
       {
+        "property": "embedHeight",
         "title": "Korkeus sivulla",
         "description": "Työkalun korkeus, kun se avautuu tälle sivulle, pikseleinä (200–2000)."
       },
       {
+        "property": "accentColor",
         "title": "Korostusväri",
         "description": "Otsakemerkin ja painikkeen väri. Jätä tyhjäksi noudattaaksesi teemaa."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI-kirjautumisvihje",
         "description": "Läpinäkymätön arvo, jolla tämän sivuston LTI-palvelu tunnistaa oppijan. Yleensä sivusto antaa sen lti-launch-request-tapahtuman kautta sen sijaan, että se tallennettaisiin tänne. Ei koskaan salasana tai avain."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI-viestivihje",
         "description": "Läpinäkymätön arvo, jolla tämän sivuston LTI-palvelu tunnistaa tämän käynnistyksen. Yleensä sivusto antaa sen sen sijaan, että se tallennettaisiin tänne."
       }

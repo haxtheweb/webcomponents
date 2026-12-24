@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titill",
         "description": "Heiti atburðarásarinnar, sýnt í haus hennar."
       },
       {
+        "property": "start",
         "title": "Upphafsatriði",
         "description": "Auðkenni atriðisins sem nemendur byrja á. Skildu eftir autt til að byrja á fyrsta atriðinu."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Áherslulitur",
         "description": "Valfrjáls litur fyrir haus-merkið, hnappana og brún vals."
       }

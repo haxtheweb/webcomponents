@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Typ vstupu",
         "description": "Jak student uvádí, jak se mu daří. Oba způsoby používají stupnici 0 až 4 (známka: F=0, D=1, C=2, B=3, A=4; nálada: velmi špatná=0 až skvělá=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Otázka",
         "description": "Otázka pro studenta. Ponechte prázdné, chcete-li použít výchozí text pro daný typ vstupu."
       },
       {
+        "property": "nudges",
         "title": "Podněty",
         "description": "Zpětná vazba zobrazená pro rozsah odpovědí. Použije se první odpovídající rozsah."
       }

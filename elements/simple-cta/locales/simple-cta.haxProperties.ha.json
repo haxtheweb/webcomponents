@@ -21,6 +21,7 @@
         "description": "Ɓoye gunkin da ake amfani da shi don ƙawata rubutu"
       },
       {
+        "property": "appearance",
         "title": "Kamanni",
         "description": "Yawan fifikon da maɓallin yake da shi.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Girma",
         "description": "Girman maɓalli.",
         "options": {

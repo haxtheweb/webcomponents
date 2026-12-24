@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Oznaka",
         "description": "Oznaka stranske opombe."
       },
       {
+        "property": "icon",
         "title": "Ikona",
         "description": "Ikona stranske opombe."
       },
       {
+        "slot": "",
         "title": "Vsebina",
         "description": "Vsebina stranske opombe."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Barva",
         "description": "Barva, s katero je obarvana stranska opomba."
       }

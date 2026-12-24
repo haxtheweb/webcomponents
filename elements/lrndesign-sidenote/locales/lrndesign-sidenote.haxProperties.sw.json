@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lebo",
         "description": "Lebo ya dokezo la pembeni."
       },
       {
+        "property": "icon",
         "title": "Ikoni",
         "description": "Ikoni ya dokezo la pembeni."
       },
       {
+        "slot": "",
         "title": "Maudhui",
         "description": "Maudhui ya dokezo la pembeni."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rangi",
         "description": "Rangi ambayo dokezo la pembeni limetiwa."
       }

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Suuraa ykn viidiyoo",
         "description": "Faayilii JPG, PNG, WebP, GIF, MP4 ykn WebM."
       },
       {
+        "property": "alt",
         "title": "Barreeffama bakka bu'aa",
         "description": "Suuraa ibsi. Yoo faayaa qofa ta'e duwwaa dhiisi."
       },
       {
+        "property": "heading",
         "title": "Mata-duree",
         "description": "Mata-duree miidiyaa irratti mul'atu. Yoo hin barbaachifne duwwaa dhiisi."
       },
       {
+        "slot": "",
         "title": "Barreeffama",
         "description": "Barreeffama mata-duree jalatti, miidiyaa irratti mul'atu."
       },
       {
+        "property": "fullWidth",
         "title": "Bal'ina guutuu",
         "description": "Utubaa qabiyyee keessa taa'uu mannaa qarqara irraa hanga qarqaraatti diriiri."
       },
       {
+        "property": "height",
         "title": "Dheerina",
         "options": {
           "tall": "Dheeraa",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Gaaddisa keessa galchuu",
         "description": "Hamma iskiriinii tokkoon tokkoon irratti suuraan akkamitti akka taa'u"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Dhabamuu",
         "description": "Halluu miidiyaa irra kaa'ame. Yeroo mata-dureen ykn barreeffamni jiru yeroo hunda tokko jira, akka barreeffamni dubbifamaa ta'ee hafuuf.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Bakka barreeffamaa",
         "options": {
           "bottom": "Gadi",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Qabxii xiyyeeffannaa gara ceesaa",
         "description": "Kutaa suuraa yeroo muramu mul'atee hafu, 0 (bitaa) irraa hanga 100 (mirga)."
       },
       {
+        "property": "focalY",
         "title": "Qabxii xiyyeeffannaa gara gadii",
         "description": "Kutaa suuraa yeroo muramu mul'atee hafu, 0 (gubbaa) irraa hanga 100 (jala)."
       }

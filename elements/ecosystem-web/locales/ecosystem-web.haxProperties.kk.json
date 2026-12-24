@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Желі деректері",
         "description": "Желілердің JSON жинағының URL мекенжайы (PRAW-да құрылған, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Желі",
         "description": "Бірінші көрсетілетін желінің id-і; main — экожүйе желісі."
       },
       {
+        "property": "node",
         "title": "Таңдалған тақта",
         "description": "Желі ашылғанда таңдалатын тақтаның id-і."
       },
       {
+        "property": "tour",
         "title": "Тур",
         "description": "Басталатын турдың id-і."
       },
       {
+        "property": "listView",
         "title": "Тізім көрінісінде бастау",
         "description": "Желіні сызбаның орнына кірістірілген тізімдер ретінде көрсету."
       },
       {
+        "property": "compact",
         "title": "Тек сызба",
         "description": "Тек сызбаны сурет ретінде көрсету: тақырыпша, турлар, мәліметтер немесе қадам жолағы жоқ."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Өлшемі бойынша",
         "description": "Әр тақтаны бір өлшеммен көрсетіп бастау.",
         "options": {

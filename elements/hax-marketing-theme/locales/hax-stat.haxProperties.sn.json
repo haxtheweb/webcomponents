@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Nhamba yekuverenga kusvika"
       },
       {
+        "property": "prefix",
         "title": "Pamberi penhamba"
       },
       {
+        "property": "suffix",
         "title": "Mushure menhamba"
       },
       {
+        "property": "value",
         "title": "Mazwi panzvimbo penhamba"
       },
       {
+        "property": "label",
         "title": "Zvainoverenga"
-      },
-      {
-        "title": "Kero yenyaya pa hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

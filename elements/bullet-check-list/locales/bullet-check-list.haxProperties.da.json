@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Listens navn. Læses højt som etiket for gruppen af afkrydsningsfelter."
       },
       {
+        "property": "items",
         "title": "Punkter",
         "description": "Hvert punkt er et afkrydsningsfelt. Afkrydsede eller deaktiverede punkter kan ikke ændres af læserne."
       },
       {
+        "property": "ordered",
         "title": "Nummereret",
         "description": "Vis en nummereret liste i stedet for en punktopstilling."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Ændrer farverne, så de matcher stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Lager-id",
         "description": "Unikt id, der bruges til at huske læserens fremskridt på enheden. Genereres automatisk; ændr det kun for at dele fremskridt mellem lister eller for at starte forfra."
       }

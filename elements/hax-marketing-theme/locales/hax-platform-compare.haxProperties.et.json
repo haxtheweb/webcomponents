@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Võrdlusandmed (JSON)"
       },
       {
+        "property": "a",
         "title": "Vasaku platvormi ID"
       },
       {
+        "property": "b",
         "title": "Parema platvormi ID"
       }
     ]

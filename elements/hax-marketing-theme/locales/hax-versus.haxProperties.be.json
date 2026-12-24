@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Загаловак"
       },
       {
+        "property": "link",
         "title": "Куды вядзе кнопка"
       },
       {
+        "property": "label",
         "title": "Тэкст кнопкі"
       },
       {
+        "property": "left",
         "title": "Зерне левага персанажа"
       },
       {
+        "property": "right",
         "title": "Зерне правага персанажа"
       }
     ]

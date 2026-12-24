@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Kenmerk-ID",
         "description": "ID van die webkenmerk, byvoorbeeld anchor-positioning. Vind ID's by webstatus.dev; die ID is die laaste deel van 'n kenmerkbladsy se URL."
       }

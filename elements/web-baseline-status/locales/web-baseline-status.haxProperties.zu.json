@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "I-ID yesici",
         "description": "I-ID yesici sewebhu, isibonelo anchor-positioning. Thola ama-ID ku-webstatus.dev; i-ID iyingxenye yokugcina ye-URL yekhasi lesici."
       }

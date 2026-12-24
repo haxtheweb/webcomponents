@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "웹 데이터",
         "description": "웹 묶음 JSON의 URL(PRAW에서 빌드, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "웹",
         "description": "먼저 표시할 웹의 ID. main은 생태계 웹입니다."
       },
       {
+        "property": "node",
         "title": "선택된 타일",
         "description": "웹이 열릴 때 선택할 타일의 ID."
       },
       {
+        "property": "tour",
         "title": "둘러보기",
         "description": "시작할 둘러보기의 ID."
       },
       {
+        "property": "listView",
         "title": "목록 보기로 시작",
         "description": "웹을 그림 대신 중첩 목록으로 표시합니다."
       },
       {
+        "property": "compact",
         "title": "그림만",
         "description": "머리글, 둘러보기, 세부 정보, 단계 바 없이 그림만 도판으로 표시합니다."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "보기 기준",
         "description": "모든 타일을 한 가지 기준으로 보며 시작합니다.",
         "options": {

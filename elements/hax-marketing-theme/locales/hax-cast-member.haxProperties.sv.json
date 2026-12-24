@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Vem det här är"
       },
       {
+        "property": "preset",
         "title": "Karaktärstyp"
       },
       {
+        "property": "seed",
         "title": "Karaktärsfrö"
       },
       {
+        "property": "color",
         "title": "Scenfärg (DDD-namn)"
       },
       {
+        "property": "link",
         "title": "Vart knappen går"
       },
       {
+        "property": "label",
         "title": "Knapptext"
       }
     ]

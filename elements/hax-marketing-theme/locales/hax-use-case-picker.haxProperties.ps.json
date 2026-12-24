@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "په براوزر کې د HAX پته",
         "description": "لینک چېرته پرانیستل کېږي؛ ?skeleton= او &name= ورته زیاتېږي"
       },
       {
+        "property": "exclude",
         "title": "پیلیز سایټونه چې پرېښودل شي",
         "description": "ماشیني نومونه، په کامې بېل شوي"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "د پیلیزو سایټونو لېست",
         "description": "د skeleton لېست پته (هغه بڼه چې app-hax یې لولي)"
       }

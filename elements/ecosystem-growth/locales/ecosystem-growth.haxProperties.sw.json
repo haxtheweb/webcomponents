@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data ya ukuaji",
         "description": "URL ya folda inayoshikilia faili za JSON za ukuaji (PRAW huzichapisha kwenye hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Mwonekano wa kwanza",
         "description": "Mwonekano upi unafunguka kwanza.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Myndanúmer",
         "description": "Númer eða stutt merki fyrir myndina, t.d. 1.3"
       },
       {
+        "property": "description",
         "title": "Lýsing",
         "description": "Stutt lýsing á myndinni"
       }

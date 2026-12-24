@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Гарчиг"
       },
       {
+        "property": "link",
         "title": "Товч хаашаа очих"
       },
       {
+        "property": "label",
         "title": "Товчны текст"
       },
       {
+        "property": "left",
         "title": "Зүүн дүрийн үр"
       },
       {
+        "property": "right",
         "title": "Баруун дүрийн үр"
       }
     ]

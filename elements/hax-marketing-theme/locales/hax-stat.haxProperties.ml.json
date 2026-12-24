@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "എണ്ണേണ്ട സംഖ്യ"
       },
       {
+        "property": "prefix",
         "title": "സംഖ്യയ്ക്ക് മുമ്പ്"
       },
       {
+        "property": "suffix",
         "title": "സംഖ്യയ്ക്ക് ശേഷം"
       },
       {
+        "property": "value",
         "title": "സംഖ്യയ്ക്ക് പകരം വാക്കുകൾ"
       },
       {
+        "property": "label",
         "title": "ഇത് എന്ത് എണ്ണുന്നു"
-      },
-      {
-        "title": "hax.cloud-ലെ കഥയുടെ വിലാസം (stories/ee450a19)"
       },
       {
         "property": "story",

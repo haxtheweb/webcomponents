@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Lambar hoto",
         "description": "Lamba ko gajeren lakabi don hoton, misali 1.3"
       },
       {
+        "property": "description",
         "title": "Bayani",
         "description": "Gajeren bayanin hoton"
       }

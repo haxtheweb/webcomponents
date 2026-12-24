@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Stapaanwyser",
         "description": "Wys die stappe as 'n kompakte ry titels wat vordering aandui. Stapinhoud word nie in hierdie uitleg gewys nie."
       },
       {
+        "property": "current",
         "title": "Huidige stap",
         "description": "Die stap waarop die leser is, getel van 1. Vroeëre stappe wys as voltooi. Gebruik deur die stapaanwyser."
       }

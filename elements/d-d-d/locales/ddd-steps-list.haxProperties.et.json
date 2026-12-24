@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Sammunäidik",
         "description": "Näita samme kompaktse pealkirjareana, mis märgib edenemist. Selles paigutuses sammude sisu ei kuvata."
       },
       {
+        "property": "current",
         "title": "Praegune samm",
         "description": "Samm, mille juures lugeja on, loendades 1-st. Varasemad sammud kuvatakse lõpetatuna. Kasutab sammunäidik."
       }

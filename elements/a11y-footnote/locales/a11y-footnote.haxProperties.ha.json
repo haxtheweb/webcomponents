@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Bayani",
         "description": "Rubutun bayanin ƙasa."
       },
       {
+        "property": "noPreview",
         "title": "Babu samfoti",
         "description": "Kada ka nuna bayanin idan mai karatu ya shawagi ko ya mayar da hankali kan lambar."
       }

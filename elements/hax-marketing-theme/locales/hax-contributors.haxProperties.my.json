@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "အမည်စာရင်းဖိုင် (JSON)"
       },
       {
+        "property": "show",
         "title": "မြင်ကွင်း: landed၊ lab သို့မဟုတ် code"
       },
       {
+        "property": "limit",
         "title": "ပြသမည့် အများဆုံးလူဦးရေ (0 ဆိုလျှင် အားလုံး)"
       }
     ]

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etykieta",
         "description": "Co mierzy liczba."
       },
       {
+        "property": "value",
         "title": "Wartość",
         "description": "Liczba. Zwykła liczba jest grupowana według języka strony; wszystko inne wyświetla się tak, jak zapisano."
       },
       {
+        "property": "change",
         "title": "Zmiana",
         "description": "Jak się zmieniła, słowami, np. 6% w tym semestrze."
       },
       {
+        "property": "trend",
         "title": "Kierunek",
         "description": "Czy zmiana jest w górę, czy w dół.",
         "options": {

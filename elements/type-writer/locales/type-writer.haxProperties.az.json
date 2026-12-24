@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Mətn",
         "description": "Element görünüşə sürüşdükdə yazılacaq mətn."
       },
       {
+        "property": "typing",
         "title": "Yazılır",
         "description": "Yanıb-sönən kursoru göstər; element yazarkən bunu özü təyin edir."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Gecikmə",
         "description": "Yazma başlamazdan əvvəl gözləmə millisaniyələri."
       },
       {
+        "property": "cursorDuration",
         "title": "Kursorun müddəti",
         "description": "Mətn yazıldıqdan sonra kursorun yanıb-sönməyə davam etdiyi millisaniyələr."
       },
       {
+        "property": "speed",
         "title": "Sürət",
         "description": "Hər simvol üçün millisaniyələr; kiçik ədədlər daha sürətli yazır."
       }

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Heiti greinar",
         "description": "Orð til að leita á Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Fela titil",
         "description": "Hvort eigi að birta titil greinar eða ekki."
       },
       {
+        "property": "language",
         "title": "Tungumál",
         "description": "Tungumál greinar.",
         "options": {

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ស្លាកតូច"
       },
       {
+        "property": "heading",
         "title": "ចំណងជើង"
       },
       {
+        "property": "image",
         "title": "រូបភាព"
       },
       {
+        "property": "alt",
         "title": "អ្វីដែលរូបភាពបង្ហាញ"
       },
       {
+        "property": "flip",
         "title": "រូបភាពនៅខាងស្ដាំ"
       },
       {
+        "property": "color",
         "title": "ពណ៌ស្រមោល (ឈ្មោះ DDD ទទេធ្វើតាមក្ដារពណ៌)"
       }
     ]

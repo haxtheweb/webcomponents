@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Artikelnumm",
         "description": "Wuert fir op Wikipedia ze sichen."
       },
       {
+        "property": "hideTitle",
         "title": "Titel verstoppen",
         "description": "Ob den Titel vum Artikel ugewise gëtt oder net."
       },
       {
+        "property": "language",
         "title": "Sprooch",
         "description": "D'Sprooch vum Artikel.",
         "options": {

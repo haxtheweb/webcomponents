@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nimiö",
         "description": "Ryhmän nimi, jonka ruudunlukijat ilmoittavat, kuten Vinkit tai Uutta."
       },
       {
+        "slot": "",
         "title": "Huomautukset",
         "description": "Ryhmän stop notet. Myös ohjekortteja, sivuhuomautuksia ja kehystettyjä lainauksia voi lisätä."
       }

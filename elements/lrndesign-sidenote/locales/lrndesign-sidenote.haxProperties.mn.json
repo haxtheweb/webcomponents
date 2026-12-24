@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Шошго",
         "description": "Хажуугийн тэмдэглэлийн шошго."
       },
       {
+        "property": "icon",
         "title": "Дүрс",
         "description": "Хажуугийн тэмдэглэлийн дүрс."
       },
       {
+        "slot": "",
         "title": "Агуулга",
         "description": "Хажуугийн тэмдэглэлийн агуулга."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Өнгө",
         "description": "Хажуугийн тэмдэглэлийн өнгө аяс."
       }

@@ -21,6 +21,7 @@
         "description": "באַהאַלט דעם איקאָן וואָס באַטאָנט דעם טעקסט"
       },
       {
+        "property": "appearance",
         "title": "אויסזען",
         "description": "װיפֿל טראָפּ דער קנעפּל האָט.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "גרייס",
         "description": "קנעפּל־גרייס.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Të dhënat e rritjes",
         "description": "URL e dosjes që mban skedarët JSON të rritjes (PRAW i publikon në hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Pamja e parë",
         "description": "Cila pamje hapet e para.",
         "options": {

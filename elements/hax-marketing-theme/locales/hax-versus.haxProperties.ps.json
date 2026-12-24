@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "سرلیک"
       },
       {
+        "property": "link",
         "title": "تڼۍ چېرته ځي"
       },
       {
+        "property": "label",
         "title": "د تڼۍ متن"
       },
       {
+        "property": "left",
         "title": "د کیڼ کرکټر تخم"
       },
       {
+        "property": "right",
         "title": "د ښي کرکټر تخم"
       }
     ]

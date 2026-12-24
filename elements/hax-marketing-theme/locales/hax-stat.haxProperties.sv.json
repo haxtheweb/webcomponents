@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Tal att räkna upp till"
       },
       {
+        "property": "prefix",
         "title": "Före talet"
       },
       {
+        "property": "suffix",
         "title": "Efter talet"
       },
       {
+        "property": "value",
         "title": "Ord i stället för ett tal"
       },
       {
+        "property": "label",
         "title": "Vad det räknar"
-      },
-      {
-        "title": "Berättelsens adress på hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",
