@@ -20,6 +20,7 @@ import {
 } from "./utils/HAXCMSEditModeContentStyles.js";
 import { applyFromStore } from "./utils/storeApply.js";
 import { watchFocusNotObscured } from "./utils/FocusNotObscured.js";
+import { focusNewPage } from "./utils/PageChangeFocus.js";
 import { HAXCMSInPlaceDrafts } from "./utils/HAXCMSInPlaceDrafts.js";
 import {
   fetchThemeSettings,
@@ -386,6 +387,12 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     }
     e.preventDefault();
     link.focus();
+  }
+  __stopPageFocus() {
+    if (this.__pageFocus) {
+      this.__pageFocus();
+      this.__pageFocus = null;
+    }
   }
   __skipLinkClick(e) {
     if (e.defaultPrevented || !this.shadowRoot) {
@@ -1074,6 +1081,7 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
       this.__stopFocusNotObscured();
       this.__stopFocusNotObscured = null;
     }
+    this.__stopPageFocus();
     if (this.__designSystemRestyle) {
       globalThis.removeEventListener(
         "design-system-active-changed",
@@ -1128,6 +1136,17 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
           oldValue &&
           this._location &&
           oldValue.pathname === this._location.pathname;
+        // WCAG 2.4.3: focus goes to the new page with the person. Not on the
+        // first load, where the store's location starts out empty, and a
+        // #hash link has its own place to go
+        if (oldValue?.pathname && !samePage && !globalThis.location.hash) {
+          this.__stopPageFocus();
+          this.__pageFocus = focusNewPage(
+            this,
+            () => store.activeTitle,
+            () => this.__skipLinkTarget(""),
+          );
+        }
         if (
           !samePage &&
           this.HAXCMSThemeSettings.locationStartViewTransition &&

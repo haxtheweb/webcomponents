@@ -1,5 +1,6 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { executeServerCommand, setViewport } from "@web/test-runner-commands";
+import { ifDefined } from "lit/directives/if-defined.js";
 import "../sorting-question.js";
 import {
   deviceActor,
@@ -15,7 +16,7 @@ const board = (layout) =>
     html`<sorting-question
       id="plants"
       question="How a plant grows"
-      layout="${layout}"
+      layout="${ifDefined(layout)}"
       .randomize=${false}
     >
       ${LABELS.map(
@@ -73,7 +74,10 @@ describe("sorting-question card layout", () => {
     await el.updateComplete;
     expect(el.layout).to.equal(undefined);
     expect(el.hasAttribute("layout")).to.equal(false);
-    expect(el.shadowRoot.querySelector("#move-status")).to.equal(null);
+    // nothing to say until an option is moved
+    const status = el.shadowRoot.querySelector("#move-status");
+    expect(status.getAttribute("role")).to.equal("status");
+    expect(status.textContent.trim()).to.equal("");
     const option = el.getOptions()[0];
     await option.updateComplete;
     expect(option.hasAttribute("layout")).to.equal(false);
@@ -97,6 +101,15 @@ describe("sorting-question card layout", () => {
     await el.updateComplete;
     await option.updateComplete;
     expect(option.hasAttribute("layout")).to.equal(false);
+  });
+
+  it("announces a move in the default list too", async () => {
+    const el = await ready(await board());
+    await press(el, 0, "downArrow");
+    await el.updateComplete;
+    expect(
+      el.shadowRoot.querySelector("#move-status").textContent.trim(),
+    ).to.equal("Seed moved to position 2 of 4");
   });
 
   it("renders a wrapping row of image cards", async () => {

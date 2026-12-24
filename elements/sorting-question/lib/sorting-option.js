@@ -139,7 +139,8 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
         )
       : [];
   }
-  // cards at either end have nowhere further to go; rows keep both arrows
+  // options at either end have nowhere further to go: cards disable that
+  // button, rows keep both arrows
   _syncEnds(parent) {
     const cards = this._cards(parent);
     cards.forEach((card, i) => {
@@ -149,22 +150,26 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
       }
     });
   }
-  // what the card says, for button names and the move announcement
-  _cardLabel() {
-    return typeof this.textContent === "string"
-      ? this.textContent.replace(/\s+/g, " ").trim()
-      : "";
+  // what the option says (or shows, for an image alone), for button names
+  // and the move announcement
+  _optionLabel() {
+    const text =
+      typeof this.textContent === "string"
+        ? this.textContent.replace(/\s+/g, " ").trim()
+        : "";
+    const image = text ? null : this.querySelector("img[alt]");
+    return image ? image.getAttribute("alt").trim() : text;
   }
-  // after a card changed place: refresh the end buttons and tell the
-  // question so it can announce the new position
-  _cardMoved() {
+  // after an option was moved: refresh the end buttons and tell the
+  // question so it can announce the position
+  _optionMoved() {
     const cards = this._cards(this.parentNode);
     this._syncEnds(this.parentNode);
     this.dispatchEvent(
       new CustomEvent("sorting-option-moved", {
         bubbles: true,
         detail: {
-          label: this._cardLabel(),
+          label: this._optionLabel(),
           position: cards.indexOf(this) + 1,
           total: cards.length,
         },
@@ -183,7 +188,7 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
     } else {
       this.parentNode.insertBefore(this, other);
     }
-    this._cardMoved();
+    this._optionMoved();
     this.updateComplete.then(() => {
       // the same button, or the other one when this card reached an end
       const id =
@@ -228,7 +233,7 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
           ? over.nextElementSibling
           : over,
       );
-      this._cardMoved();
+      this._optionMoved();
     }
   }
 
@@ -317,34 +322,27 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
       return;
     }
     if (!this.disabled) {
-      let parent = this.parentNode;
+      const down = target.getAttribute("id") === "downArrow";
+      const other = down
+        ? this.nextElementSibling
+        : this.previousElementSibling;
       //set new index
-      if (target.getAttribute("id") === "downArrow") {
-        if (
-          this.nextElementSibling &&
-          this.nextElementSibling.tagName === "SORTING-OPTION"
-        ) {
-          let ref = parent.insertBefore(this.nextElementSibling, this);
-          // focus the inner button of the moved option's arrow control,
-          // matching the upArrow branch below; the arrow host itself has
-          // no delegatesFocus so focusing it drops keyboard focus
-          ref.shadowRoot
-            .querySelector("#downArrow")
-            .shadowRoot.querySelector("button")
-            .focus();
+      if (other && other.tagName === "SORTING-OPTION") {
+        if (down) {
+          this.parentNode.insertBefore(other, this);
+        } else {
+          this.parentNode.insertBefore(this, other);
         }
-      } else {
-        if (
-          this.previousElementSibling &&
-          this.previousElementSibling.tagName === "SORTING-OPTION"
-        ) {
-          let ref = parent.insertBefore(this, this.previousElementSibling);
-          ref.shadowRoot
-            .querySelector("#upArrow")
-            .shadowRoot.querySelector("button")
-            .focus();
-        }
+        // focus stays with the option that was moved, so pressing again
+        // moves it again. The arrow host has no delegatesFocus, so its
+        // button takes focus
+        this.shadowRoot
+          .querySelector(down ? "#downArrow" : "#upArrow")
+          .shadowRoot.querySelector("button")
+          .focus();
       }
+      // at either end nothing moves: the position is still said
+      this._optionMoved();
       // give a ghosting effect on move
       this.style.backgroundColor = "var(--ddd-status-answered-bg)";
       setTimeout(() => {
@@ -546,7 +544,7 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
   // the card layout: the slot (image and label), the result once checked,
   // then a move earlier and a move later button on every card
   renderCard() {
-    const label = this._cardLabel();
+    const label = this._optionLabel();
     const earlier = label
       ? `${this.t.moveEarlier}: ${label}`
       : this.t.moveEarlier;
@@ -591,6 +589,11 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
     if (this.layout === "cards") {
       return this.renderCard();
     }
+    const label = this._optionLabel();
+    const up = label ? `${this.t.moveOptionUp}: ${label}` : this.t.moveOptionUp;
+    const down = label
+      ? `${this.t.moveOptionDown}: ${label}`
+      : this.t.moveOptionDown;
     return html`
       <div class="feedback-container">
         ${
@@ -614,6 +617,7 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
           ?disabled="${this.disabled}"
           icon="arrow-upward"
           @click="${this.arrowSort}"
+          label="${up}"
           title="${this.t.moveOptionUp}"
         ></simple-icon-button-lite>
         <simple-icon-button-lite
@@ -621,6 +625,7 @@ export class SortingOption extends I18NMixin(DDDSuper(LitElement)) {
           ?disabled="${this.disabled}"
           icon="arrow-downward"
           @click="${this.arrowSort}"
+          label="${down}"
           title="${this.t.moveOptionDown}"
         ></simple-icon-button-lite>
       </div>

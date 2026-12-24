@@ -453,6 +453,23 @@ describe("a11y-media-player track loading", () => {
     expect(el.cues.length).to.equal(50);
   });
 
+  it("the running time and the transcript are not live regions", async () => {
+    // both show the time while it plays: a live region had a screen reader
+    // say each second over the recording
+    const el = await fixture(
+      html`<a11y-media-player><video></video></a11y-media-player>`,
+    );
+    await el.updateComplete;
+    for (const id of ["statbar", "loading"]) {
+      const time = el.shadowRoot.querySelector(`#${id}`);
+      expect(time, id).to.exist;
+      expect(
+        time.closest("[aria-live], [role=status], [role=alert], [role=log]"),
+        id,
+      ).to.equal(null);
+    }
+  });
+
   it("the seek slider gets the media duration as soon as it is known", async () => {
     const el = await fixture(
       html`<a11y-media-player><video></video></a11y-media-player>`,

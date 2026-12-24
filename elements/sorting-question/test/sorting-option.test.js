@@ -258,6 +258,59 @@ describe("sorting-option (lib/sorting-option.js)", () => {
     expect(active.tagName).to.equal("BUTTON");
   });
 
+  it("keeps focus on the option that was moved, so it can keep going", async () => {
+    // the option that was swapped with used to get focus, so a second press
+    // moved that one back up instead
+    const { parent, options } = await buildBoard();
+    const [alpha] = options;
+    alpha.arrowSortCallback(fakeTarget("downArrow"));
+    expect(globalThis.document.activeElement).to.equal(alpha);
+    globalThis.document.activeElement.arrowSortCallback(
+      fakeTarget("downArrow"),
+    );
+    expect(labels(parent).join("|")).to.equal("Beta|Gamma|Alpha");
+    expect(globalThis.document.activeElement).to.equal(alpha);
+    alpha.arrowSortCallback(fakeTarget("upArrow"));
+    expect(labels(parent).join("|")).to.equal("Beta|Alpha|Gamma");
+    expect(globalThis.document.activeElement).to.equal(alpha);
+    parent.remove();
+  });
+
+  it("names the item in each arrow, and an image by its alt text", async () => {
+    const name = (el, id) =>
+      el.shadowRoot
+        .querySelector(`#${id}`)
+        .shadowRoot.querySelector("button")
+        .getAttribute("aria-label");
+    const text = await fixture(html`<sorting-option>Step</sorting-option>`);
+    expect(name(text, "upArrow")).to.equal(
+      "Select to move option up in order: Step",
+    );
+    expect(name(text, "downArrow")).to.equal(
+      "Select to move option down in order: Step",
+    );
+    const image = await fixture(
+      html`<sorting-option
+        ><img alt="A seed" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+      /></sorting-option>`,
+    );
+    expect(name(image, "upArrow")).to.equal(
+      "Select to move option up in order: A seed",
+    );
+  });
+
+  it("says where the option is after each press, ends included", async () => {
+    const { parent, options } = await buildBoard();
+    const said = [];
+    parent.addEventListener("sorting-option-moved", (e) =>
+      said.push(`${e.detail.label} ${e.detail.position}/${e.detail.total}`),
+    );
+    options[1].arrowSortCallback(fakeTarget("downArrow"));
+    options[1].arrowSortCallback(fakeTarget("downArrow"));
+    expect(said).to.deep.equal(["Beta 3/3", "Beta 3/3"]);
+    parent.remove();
+  });
+
   it("creates its shadow root with delegatesFocus", async () => {
     // the delegatesFocus option must be set through the static
     // shadowRootOptions getter; assigning it in the constructor is too late
