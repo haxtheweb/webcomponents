@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "ಸಂಪನ್ಮೂಲ URL",
-        "description": "ಸಂಪನ್ಮೂಲ URL."
+        "description": "ಲೈವ್ ವಿಜೆಟ್ ಆಗಿ ತೋರಿಸಬೇಕಾದ Discord ಚಾನಲ್ ಲಿಂಕ್ (discord.com/channels/…)."
       }
     ],
     "advanced": [

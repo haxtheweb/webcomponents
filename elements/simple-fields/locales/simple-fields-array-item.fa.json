@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "تغییر ترتیب این مورد",
+  "reorderThisItem": "جابه‌جایی این مورد به بالا یا پایین",
   "up": "بالا",
   "down": "پایین",
   "showItemFields": "نمایش همهٔ فیلدهای این مورد",
   "hideItemFields": "پنهان کردن فیلدهای این مورد",
-  "copyThisItem": "کپی این مورد",
-  "remove": "حذف"
+  "copyThisItem": "تکثیر این مورد",
+  "remove": "حذف این مورد"
 }

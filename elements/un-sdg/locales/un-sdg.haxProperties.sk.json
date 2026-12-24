@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Cieľ",
-        "description": "Číslo UN SDG."
+        "description": "Ktorý zo 17 cieľov udržateľného rozvoja OSN sa má zobraziť."
       },
       {
         "property": "colorOnly",

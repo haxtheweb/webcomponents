@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL-ka Kheyraadka",
-        "description": "URL-ka kheyraadka."
+        "description": "Ciwaanka bogga shabakadda ee la dhex gelinayo."
       },
       {
         "property": "height",
         "title": "Dherer",
-        "description": "Dhererka iframe-ka."
+        "description": "Dhererka bogga la dhex geliyay."
       },
       {
         "property": "width",
         "title": "Ballac",
-        "description": "Ballaca iframe-ka."
+        "description": "Ballaca bogga la dhex geliyay."
       }
     ],
     "advanced": [

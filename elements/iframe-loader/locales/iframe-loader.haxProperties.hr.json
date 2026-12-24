@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL resursa",
-        "description": "URL resursa."
+        "description": "Adresa web-stranice koju želite ugraditi."
       },
       {
         "property": "height",
         "title": "Visina",
-        "description": "Visina iframea."
+        "description": "Visina ugrađene stranice."
       },
       {
         "property": "width",
         "title": "Širina",
-        "description": "Širina iframea."
+        "description": "Širina ugrađene stranice."
       }
     ],
     "advanced": [

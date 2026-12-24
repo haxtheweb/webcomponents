@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Skapar webbplats...",
   "siteCreatedExclaim": "Webbplats skapad!",
   "closeModal": "Stäng dialogrutan",
-  "siteNameRequired": "Webbplatsnamn krävs",
+  "siteNameRequired": "Ange ett namn på webbplatsen.",
   "siteNameMinLength": "Webbplatsnamnet måste innehålla minst 3 tecken",
   "siteNameMaxLength": "Webbplatsnamnet måste innehålla färre än 50 tecken",
   "siteNameInvalidCharacters": "Webbplatsnamnet får bara innehålla bokstäver, siffror, mellanslag, bindestreck och understreck",

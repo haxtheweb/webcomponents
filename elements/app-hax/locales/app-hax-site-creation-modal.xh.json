@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Kwenziwa iSayithi...",
   "siteCreatedExclaim": "ISayithi Yenziwe!",
   "closeModal": "Vala ifestile",
-  "siteNameRequired": "Igama lesayithi liyafuneka",
+  "siteNameRequired": "Faka igama lesayithi.",
   "siteNameMinLength": "Igama lesayithi kufuneka libe noonobumba aba-3 ubuncinane",
   "siteNameMaxLength": "Igama lesayithi kufuneka libe ngaphantsi koonobumba abangama-50",
   "siteNameInvalidCharacters": "Igama lesayithi linokuqulatha oonobumba, amanani, izithuba, izinqumli kunye nemigca engezantsi kuphela",

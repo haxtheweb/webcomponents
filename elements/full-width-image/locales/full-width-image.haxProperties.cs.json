@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Textový nadpis.",
+        "description": "Text zobrazený přes obrázek v pruhu, který mohou čtenáři skrýt.",
         "title": "Popisek"
       }
     ]

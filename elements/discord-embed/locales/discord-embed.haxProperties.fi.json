@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Resurssin URL",
-        "description": "Resurssin URL."
+        "description": "Discord-kanavan linkki (discord.com/channels/…), joka näytetään reaaliaikaisena widgetinä."
       }
     ],
     "advanced": [

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "به",
-        "description": "این برای چه کسی است؟"
+        "description": "کسی که کارت خطاب به اوست."
       },
       {
         "property": "from",
         "title": "از",
-        "description": "شما چه کسی هستید؟"
+        "description": "نام شما، به‌عنوان فرستندهٔ کارت."
       },
       {
         "property": "message",
         "title": "پیام",
-        "description": "چه می‌خواهید بگویید؟"
+        "description": "یادداشت پشت کارت."
       },
       {
         "property": "postMarkLocations",
         "title": "مهر پستی از",
-        "description": "این کارت از کجا فرستاده شده است؟"
+        "description": "مکان‌های روی مُهر پستی، مانند پاریس - رم."
       },
       {
         "property": "photoSrc",
         "title": "منبع عکس اصلی",
-        "description": "عکس شما کجاست؟"
+        "description": "عکس روی کارت."
       },
       {
         "property": "stampSrc",
         "title": "منبع عکس تمبر",
-        "description": "عکس شما کجاست؟"
+        "description": "تصویر روی تمبر."
       }
     ]
   }

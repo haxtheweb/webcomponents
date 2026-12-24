@@ -31,7 +31,7 @@
   "addContent": "เพิ่มเนื้อหา",
   "quiz": "แบบทดสอบ",
   "practice": "ฝึกฝน",
-  "questionType": "ระบุจุด",
+  "questionType": "ฮอตสปอต",
   "attemptsUsed": "ครั้งที่ {used} จาก {max}",
   "showDirections": "แสดงคำชี้แจง",
   "hideDirections": "ซ่อนคำชี้แจง",

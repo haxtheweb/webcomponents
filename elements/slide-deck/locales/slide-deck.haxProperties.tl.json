@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Slide deck",
-    "description": "Ipresenta nang slide por slide ang na-import na PowerPoint deck, kasama ang mga tala ng tagapagsalita."
+    "description": "Ipresenta nang slide por slide ang na-import na PowerPoint deck, kasama ang mga tala ng tagapagsalita at opsyonal na pagsasalaysay na nire-record sa bawat slide."
   },
   "settings": {
     "configure": [

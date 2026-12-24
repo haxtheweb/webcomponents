@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ресурс URL адресы",
-        "description": "Ресурс URL адресы."
+        "description": "Урнаштырыла торган веб-битнең адресы."
       },
       {
         "property": "height",
         "title": "Биеклек",
-        "description": "Iframe биеклеге."
+        "description": "Урнаштырылган битнең биеклеге."
       },
       {
         "property": "width",
         "title": "Киңлек",
-        "description": "Iframe киңлеге."
+        "description": "Урнаштырылган битнең киңлеге."
       }
     ],
     "advanced": [

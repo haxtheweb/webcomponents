@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "వనరు URL",
-        "description": "వనరు URL."
+        "description": "పొందుపరచాల్సిన వెబ్ పేజీ చిరునామా."
       },
       {
         "property": "height",
         "title": "ఎత్తు",
-        "description": "Iframe ఎత్తు."
+        "description": "పొందుపరిచిన పేజీ ఎత్తు."
       },
       {
         "property": "width",
         "title": "వెడల్పు",
-        "description": "Iframe వెడల్పు."
+        "description": "పొందుపరిచిన పేజీ వెడల్పు."
       }
     ],
     "advanced": [

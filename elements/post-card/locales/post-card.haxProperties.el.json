@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Προς",
-        "description": "Σε ποιον απευθύνεται;"
+        "description": "Το άτομο στο οποίο απευθύνεται η κάρτα."
       },
       {
         "property": "from",
         "title": "Από",
-        "description": "Ποιος είστε;"
+        "description": "Το όνομά σας, ως αποστολέα της κάρτας."
       },
       {
         "property": "message",
         "title": "Μήνυμα",
-        "description": "Τι θέλετε να πείτε;"
+        "description": "Το σημείωμα στο πίσω μέρος της κάρτας."
       },
       {
         "property": "postMarkLocations",
         "title": "Σφραγίδα από",
-        "description": "Από πού στάλθηκε αυτή η κάρτα;"
+        "description": "Τοποθεσίες στη σφραγίδα του ταχυδρομείου, όπως Παρίσι - Ρώμη."
       },
       {
         "property": "photoSrc",
         "title": "Πηγή κύριας φωτογραφίας",
-        "description": "Πού βρίσκεται η φωτογραφία σας;"
+        "description": "Η φωτογραφία στην μπροστινή όψη της κάρτας."
       },
       {
         "property": "stampSrc",
         "title": "Πηγή φωτογραφίας γραμματοσήμου",
-        "description": "Πού βρίσκεται η φωτογραφία σας;"
+        "description": "Η εικόνα στο γραμματόσημο."
       }
     ]
   }

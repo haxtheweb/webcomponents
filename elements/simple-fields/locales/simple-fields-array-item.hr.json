@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Promijeni redoslijed ove stavke",
+  "reorderThisItem": "Pomakni ovu stavku gore ili dolje",
   "up": "Gore",
   "down": "Dolje",
   "showItemFields": "Prikaži sva polja ove stavke",
   "hideItemFields": "Sakrij polja ove stavke",
-  "copyThisItem": "Kopiraj ovu stavku",
-  "remove": "Ukloni"
+  "copyThisItem": "Dupliciraj ovu stavku",
+  "remove": "Ukloni ovu stavku"
 }

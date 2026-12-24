@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL del recurs",
-        "description": "URL del recurs."
+        "description": "Enllaç del canal de Discord (discord.com/channels/…) que es mostrarà com a giny en directe."
       }
     ],
     "advanced": [

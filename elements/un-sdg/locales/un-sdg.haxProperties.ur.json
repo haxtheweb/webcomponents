@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "ہدف",
-        "description": "UN SDG نمبر۔"
+        "description": "اقوام متحدہ کے 17 پائیدار ترقیاتی اہداف میں سے کون سا دکھانا ہے۔"
       },
       {
         "property": "colorOnly",

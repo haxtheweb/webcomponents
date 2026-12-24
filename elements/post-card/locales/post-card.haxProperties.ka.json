@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ვის",
-        "description": "ვის ეგზავნება ეს?"
+        "description": "ადამიანი, რომელსაც ბარათი ეგზავნება."
       },
       {
         "property": "from",
         "title": "ვისგან",
-        "description": "ვინ ხართ?"
+        "description": "თქვენი სახელი, როგორც ბარათის გამომგზავნის."
       },
       {
         "property": "message",
         "title": "შეტყობინება",
-        "description": "რისი თქმა გსურთ?"
+        "description": "წარწერა ბარათის უკანა მხარეს."
       },
       {
         "property": "postMarkLocations",
         "title": "საფოსტო შტემპელი",
-        "description": "საიდან გამოიგზავნა ეს ბარათი?"
+        "description": "ადგილები საფოსტო შტამპზე, მაგალითად, პარიზი - რომი."
       },
       {
         "property": "photoSrc",
         "title": "მთავარი ფოტოს წყარო",
-        "description": "სად მდებარეობს თქვენი ფოტო?"
+        "description": "ფოტო ბარათის წინა მხარეს."
       },
       {
         "property": "stampSrc",
         "title": "მარკის ფოტოს წყარო",
-        "description": "სად მდებარეობს თქვენი ფოტო?"
+        "description": "სურათი მარკაზე."
       }
     ]
   }

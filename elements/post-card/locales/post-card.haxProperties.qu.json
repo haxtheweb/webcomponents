@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Pimanmi",
-        "description": "Pimanmi richkan?"
+        "description": "Pimanmi tarjeta apachisqa."
       },
       {
         "property": "from",
         "title": "Pimantam",
-        "description": "Pitaq kanki?"
+        "description": "Sutiyki, tarjetata apachiq hina."
       },
       {
         "property": "message",
         "title": "Willay",
-        "description": "Imatataq niyta munanki?"
+        "description": "Tarjetap qhipanpi willakuy."
       },
       {
         "property": "postMarkLocations",
         "title": "Maymanta sellasqa",
-        "description": "Maymantataq kay tarjeta apachisqa karqa?"
+        "description": "Correo sellopi llaqtakuna, París - Roma hina."
       },
       {
         "property": "photoSrc",
         "title": "Hatun foto pukyu",
-        "description": "Maypitaq fotoyki kachkan?"
+        "description": "Tarjetap ñawpaqninpi foto."
       },
       {
         "property": "stampSrc",
         "title": "Sello foto pukyu",
-        "description": "Maypitaq fotoyki kachkan?"
+        "description": "Estampillapi siq'i."
       }
     ]
   }

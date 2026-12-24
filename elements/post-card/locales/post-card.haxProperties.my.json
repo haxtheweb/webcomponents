@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "သို့",
-        "description": "မည်သူ့ထံ ပို့မည်နည်း?"
+        "description": "ကတ်ကို လိပ်မူထားသူ။"
       },
       {
         "property": "from",
         "title": "မှ",
-        "description": "သင် မည်သူနည်း?"
+        "description": "ကတ်ပေးပို့သူအဖြစ် သင့်အမည်။"
       },
       {
         "property": "message",
         "title": "မက်ဆေ့ချ်",
-        "description": "သင် ဘာပြောချင်သနည်း?"
+        "description": "ကတ်နောက်ကျောရှိ စာတို။"
       },
       {
         "property": "postMarkLocations",
         "title": "စာတိုက်တံဆိပ် နေရာ",
-        "description": "ဤကတ်ကို မည်သည့်နေရာမှ ပို့ခဲ့သနည်း?"
+        "description": "စာတိုက်တံဆိပ်တုံးပေါ်ရှိ နေရာများ၊ ဥပမာ ပါရီ - ရောမ။"
       },
       {
         "property": "photoSrc",
         "title": "အဓိက ဓာတ်ပုံ ရင်းမြစ်",
-        "description": "သင့်ဓာတ်ပုံ မည်သည့်နေရာတွင် ရှိသနည်း?"
+        "description": "ကတ်ရှေ့ဘက်ရှိ ဓာတ်ပုံ။"
       },
       {
         "property": "stampSrc",
         "title": "တံဆိပ်ခေါင်း ဓာတ်ပုံ ရင်းမြစ်",
-        "description": "သင့်ဓာတ်ပုံ မည်သည့်နေရာတွင် ရှိသနည်း?"
+        "description": "တံဆိပ်ခေါင်းပေါ်ရှိ ပုံ။"
       }
     ]
   }

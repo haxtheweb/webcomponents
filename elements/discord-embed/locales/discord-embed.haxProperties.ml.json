@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "ഉറവിട URL",
-        "description": "ഉറവിട URL."
+        "description": "തത്സമയ വിജറ്റായി കാണിക്കാനുള്ള Discord ചാനൽ ലിങ്ക് (discord.com/channels/…)."
       }
     ],
     "advanced": [

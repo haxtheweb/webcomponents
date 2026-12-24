@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Ginagawa ang Site...",
   "siteCreatedExclaim": "Nagawa ang Site!",
   "closeModal": "Isara ang modal",
-  "siteNameRequired": "Kinakailangan ang pangalan ng site",
+  "siteNameRequired": "Maglagay ng pangalan para sa site.",
   "siteNameMinLength": "Dapat hindi bababa sa 3 character ang pangalan ng site",
   "siteNameMaxLength": "Dapat mas kaunti sa 50 character ang pangalan ng site",
   "siteNameInvalidCharacters": "Mga titik, numero, espasyo, gitling, at underscore lang ang maaaring nasa pangalan ng site",

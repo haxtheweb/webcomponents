@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kam",
-        "description": "Kam jis skirtas?"
+        "description": "Asmuo, kuriam skirtas atvirukas."
       },
       {
         "property": "from",
         "title": "Nuo",
-        "description": "Kas jūs?"
+        "description": "Jūsų, kaip atviruko siuntėjo, vardas."
       },
       {
         "property": "message",
         "title": "Žinutė",
-        "description": "Ką norite pasakyti?"
+        "description": "Žinutė kitoje atviruko pusėje."
       },
       {
         "property": "postMarkLocations",
         "title": "Pašto žymeklis iš",
-        "description": "Iš kur buvo išsiųstas šis atvirukas?"
+        "description": "Vietos pašto antspaude, pvz., Paryžius - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Pagrindinės nuotraukos šaltinis",
-        "description": "Kur yra jūsų nuotrauka?"
+        "description": "Nuotrauka priekinėje atviruko pusėje."
       },
       {
         "property": "stampSrc",
         "title": "Pašto ženklo nuotraukos šaltinis",
-        "description": "Kur yra jūsų nuotrauka?"
+        "description": "Paveikslėlis ant pašto ženklo."
       }
     ]
   }

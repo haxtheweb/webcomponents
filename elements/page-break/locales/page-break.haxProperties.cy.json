@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Wedi'i chyhoeddi",
-        "description": "Mae tudalennau heb eu cyhoeddi wedi'u cuddio rhag defnyddwyr terfynol."
+        "description": "Dim ond tudalennau wedi'u cyhoeddi y mae ymwelwyr yn eu gweld. Mae dadgyhoeddi'n cuddio'r dudalen hon a phob tudalen oddi tani rhag ymwelwyr, gan gynnwys mewn dewislenni; mae golygyddion sydd wedi mewngofnodi yn dal i'w gweld."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Cloi'r dudalen",
-        "description": "Cloi neu ddatgloi pob elfen ar y dudalen hon."
+        "description": "Atal newidiadau i'r dudalen hon (cynnwys, statws cyhoeddi, dileu) nes iddi gael ei datgloi. Nid yw'n newid pwy all ei gweld."
       },
       {
         "property": "overridePathauto",

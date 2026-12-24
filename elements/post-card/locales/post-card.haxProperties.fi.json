@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Vastaanottaja",
-        "description": "Kenelle tämä lähetetään?"
+        "description": "Henkilö, jolle kortti on osoitettu."
       },
       {
         "property": "from",
         "title": "Lähettäjä",
-        "description": "Kuka olet?"
+        "description": "Nimesi kortin lähettäjänä."
       },
       {
         "property": "message",
         "title": "Viesti",
-        "description": "Mitä haluat sanoa?"
+        "description": "Viesti kortin kääntöpuolella."
       },
       {
         "property": "postMarkLocations",
         "title": "Postileima",
-        "description": "Mistä tämä kortti lähetettiin?"
+        "description": "Postileiman paikat, esimerkiksi Pariisi - Rooma."
       },
       {
         "property": "photoSrc",
         "title": "Pääkuvan lähde",
-        "description": "Missä kuvasi sijaitsee?"
+        "description": "Kortin etupuolen valokuva."
       },
       {
         "property": "stampSrc",
         "title": "Postimerkkikuvan lähde",
-        "description": "Missä kuvasi sijaitsee?"
+        "description": "Postimerkin kuva."
       }
     ]
   }

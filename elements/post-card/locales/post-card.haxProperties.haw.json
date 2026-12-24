@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Iā",
-        "description": "Iā wai kēia e hele ai?"
+        "description": "Ke kanaka e hoʻouna ʻia ai ke kāleka."
       },
       {
         "property": "from",
         "title": "Mai",
-        "description": "ʻO wai ʻoe?"
+        "description": "Kou inoa, ʻo ka mea hoʻouna o ke kāleka."
       },
       {
         "property": "message",
         "title": "Leka",
-        "description": "He aha kāu e makemake ai e ʻōlelo?"
+        "description": "Ka leka pōkole ma ke kua o ke kāleka."
       },
       {
         "property": "postMarkLocations",
         "title": "Kaha Leka Mai",
-        "description": "Mai hea mai i hoʻouna ʻia ai kēia kāleka?"
+        "description": "Nā wahi ma ke kuni leka, e like me Palika - Loma."
       },
       {
         "property": "photoSrc",
         "title": "Kumu Kiʻi Nui",
-        "description": "Aia i hea kāu kiʻi?"
+        "description": "Ke kiʻi ma ke alo o ke kāleka."
       },
       {
         "property": "stampSrc",
         "title": "Kumu Kiʻi Pōʻoleka",
-        "description": "Aia i hea kāu kiʻi?"
+        "description": "Ke kiʻi ma ke poʻoleka."
       }
     ]
   }

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ohun-èlò",
-        "description": "URL ohun-èlò."
+        "description": "Àdírẹ́sì ojú-ìwé wẹ́ẹ̀bù tí a fẹ́ fi sínú."
       },
       {
         "property": "height",
         "title": "Gíga",
-        "description": "Gíga iframe."
+        "description": "Gíga ojú-ìwé tí a fi sínú."
       },
       {
         "property": "width",
         "title": "Ìbú",
-        "description": "Ìbú iframe."
+        "description": "Ìbú ojú-ìwé tí a fi sínú."
       }
     ],
     "advanced": [

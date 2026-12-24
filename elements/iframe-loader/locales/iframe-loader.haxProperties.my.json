@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "အရင်းအမြစ် URL",
-        "description": "အရင်းအမြစ် URL။"
+        "description": "ထည့်သွင်းပြသမည့် ဝဘ်စာမျက်နှာ၏ လိပ်စာ။"
       },
       {
         "property": "height",
         "title": "အမြင့်",
-        "description": "Iframe အမြင့်။"
+        "description": "ထည့်သွင်းပြသသော စာမျက်နှာ၏ အမြင့်။"
       },
       {
         "property": "width",
         "title": "အကျယ်",
-        "description": "Iframe အကျယ်။"
+        "description": "ထည့်သွင်းပြသသော စာမျက်နှာ၏ အကျယ်။"
       }
     ],
     "advanced": [

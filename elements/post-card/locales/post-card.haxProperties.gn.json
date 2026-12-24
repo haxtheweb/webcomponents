@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Mávape",
-        "description": "¿Mávapepa oho ko'ã?"
+        "description": "Tapicha oñemondohápe kuatia'atã."
       },
       {
         "property": "from",
         "title": "Mávagui",
-        "description": "¿Mávapa nde?"
+        "description": "Nde réra, kuatia'atã mondohára ramo."
       },
       {
         "property": "message",
         "title": "Marandu",
-        "description": "¿Mba'épa reipota ere?"
+        "description": "Marandu oĩva kuatia'atã atukupépe."
       },
       {
         "property": "postMarkLocations",
         "title": "Moõgui oñemondo",
-        "description": "¿Moõguipa oñemondo ko kuatia'atã?"
+        "description": "Tenda oĩva correo sello-pe, techapyrã París - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Ta'ãnga tenondegua ypykue",
-        "description": "¿Moõpa oĩ nde ta'ãnga?"
+        "description": "Ta'ãnga oĩva kuatia'atã renondépe."
       },
       {
         "property": "stampSrc",
         "title": "Sello ta'ãnga ypykue",
-        "description": "¿Moõpa oĩ nde ta'ãnga?"
+        "description": "Ta'ãnga oĩva estampíllape."
       }
     ]
   }

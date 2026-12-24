@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tekstoverskrift.",
+        "description": "Tekst som vises over bildet, i et felt leserne kan skjule.",
         "title": "Bildetekst"
       }
     ]

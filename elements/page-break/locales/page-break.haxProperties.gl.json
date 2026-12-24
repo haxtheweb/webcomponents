@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publicada",
-        "description": "As páxinas non publicadas ocúltanse aos usuarios finais."
+        "description": "Os visitantes só ven as páxinas publicadas. Ao retirar a publicación, esta páxina e todas as que están baixo ela ocúltanse aos visitantes, tamén nos menús; os editores con sesión iniciada seguen véndoa."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Bloquear a páxina",
-        "description": "Bloquear ou desbloquear todos os elementos desta páxina."
+        "description": "Impide os cambios nesta páxina (contido, estado de publicación, eliminación) ata que se desbloquee. Non cambia quen pode vela."
       },
       {
         "property": "overridePathauto",

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "À",
-        "description": "À quale hè destinata?"
+        "description": "A persona à quale hè indirizzata a cartulina."
       },
       {
         "property": "from",
         "title": "Da",
-        "description": "Quale site?"
+        "description": "U vostru nome, cum'è mittente di a cartulina."
       },
       {
         "property": "message",
         "title": "Messaghju",
-        "description": "Chì vulete dì?"
+        "description": "U missaghju à u daretu di a cartulina."
       },
       {
         "property": "postMarkLocations",
         "title": "Timbru pustale di",
-        "description": "Da induve hè stata mandata sta cartulina?"
+        "description": "Lochi nant'à u timbru pustale, cum'è Parigi - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Fonte di a foto principale",
-        "description": "Induve si trova a vostra foto?"
+        "description": "A foto nant'à u davanti di a cartulina."
       },
       {
         "property": "stampSrc",
         "title": "Fonte di a foto di u francubollu",
-        "description": "Induve si trova a vostra foto?"
+        "description": "L'imaghjina nant'à u francubollu."
       }
     ]
   }

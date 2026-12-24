@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "संसाधन URL",
-        "description": "संसाधन URL."
+        "description": "एम्बेड करायच्या वेब पृष्ठाचा पत्ता."
       },
       {
         "property": "height",
         "title": "उंची",
-        "description": "Iframe ची उंची."
+        "description": "एम्बेड केलेल्या पृष्ठाची उंची."
       },
       {
         "property": "width",
         "title": "रुंदी",
-        "description": "Iframe ची रुंदी."
+        "description": "एम्बेड केलेल्या पृष्ठाची रुंदी."
       }
     ],
     "advanced": [

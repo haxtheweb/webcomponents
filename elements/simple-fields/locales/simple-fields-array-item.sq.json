@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Rirendit këtë element",
+  "reorderThisItem": "Zhvendose këtë element lart ose poshtë",
   "up": "Lart",
   "down": "Poshtë",
   "showItemFields": "Shfaq të gjitha fushat për këtë element",
   "hideItemFields": "Fshih fushat për këtë element",
-  "copyThisItem": "Kopjo këtë element",
-  "remove": "Hiq"
+  "copyThisItem": "Dyfisho këtë element",
+  "remove": "Hiqe këtë element"
 }

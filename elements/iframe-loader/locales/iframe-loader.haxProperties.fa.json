@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL منبع",
-        "description": "URL منبع."
+        "description": "نشانی صفحهٔ وبی که جاسازی می‌شود."
       },
       {
         "property": "height",
         "title": "ارتفاع",
-        "description": "ارتفاع iframe."
+        "description": "ارتفاع صفحهٔ جاسازی‌شده."
       },
       {
         "property": "width",
         "title": "عرض",
-        "description": "عرض iframe."
+        "description": "عرض صفحهٔ جاسازی‌شده."
       }
     ],
     "advanced": [

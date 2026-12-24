@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ڏانهن",
-        "description": "هي ڪنهن ڏانهن وڃي رهيو آهي؟"
+        "description": "اهو ماڻهو جنهن جي نالي ڪارڊ آهي."
       },
       {
         "property": "from",
         "title": "کان",
-        "description": "توهان ڪير آهيو؟"
+        "description": "ڪارڊ موڪليندڙ طور توهان جو نالو."
       },
       {
         "property": "message",
         "title": "پيغام",
-        "description": "توهان ڇا چوڻ چاهيو ٿا؟"
+        "description": "ڪارڊ جي پوئين پاسي لکيل پيغام."
       },
       {
         "property": "postMarkLocations",
         "title": "پوسٽ مارڪ جي جاءِ",
-        "description": "هي ڪارڊ ڪٿان موڪليو ويو؟"
+        "description": "ٽپال جي مهر تي لکيل هنڌ، جيئن پيرس - روم."
       },
       {
         "property": "photoSrc",
         "title": "مکيه فوٽو جو ذريعو",
-        "description": "توهان جو فوٽو ڪٿي آهي؟"
+        "description": "ڪارڊ جي اڳئين پاسي وارو فوٽو."
       },
       {
         "property": "stampSrc",
         "title": "اسٽامپ فوٽو جو ذريعو",
-        "description": "توهان جو فوٽو ڪٿي آهي؟"
+        "description": "ٽپال جي ٽڪلي تي تصوير."
       }
     ]
   }

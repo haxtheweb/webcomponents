@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL рэсурсу",
-        "description": "URL рэсурсу."
+        "description": "Адрас вэб-старонкі, якую трэба ўбудаваць."
       },
       {
         "property": "height",
         "title": "Вышыня",
-        "description": "Вышыня iframe."
+        "description": "Вышыня ўбудаванай старонкі."
       },
       {
         "property": "width",
         "title": "Шырыня",
-        "description": "Шырыня iframe."
+        "description": "Шырыня ўбудаванай старонкі."
       }
     ],
     "advanced": [

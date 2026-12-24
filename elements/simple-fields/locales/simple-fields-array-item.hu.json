@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Elem átrendezése",
+  "reorderThisItem": "Elem mozgatása felfelé vagy lefelé",
   "up": "Fel",
   "down": "Le",
   "showItemFields": "Az elem összes mezőjének megjelenítése",
   "hideItemFields": "Az elem mezőinek elrejtése",
-  "copyThisItem": "Elem másolása",
-  "remove": "Eltávolítás"
+  "copyThisItem": "Elem megkettőzése",
+  "remove": "Elem eltávolítása"
 }

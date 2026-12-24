@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "ਸਰੋਤ URL",
-        "description": "ਸਰੋਤ URL।"
+        "description": "ਏਮਬੈੱਡ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਵੈੱਬ ਪੰਨੇ ਦਾ ਪਤਾ।"
       },
       {
         "property": "height",
         "title": "ਉਚਾਈ",
-        "description": "Iframe ਦੀ ਉਚਾਈ।"
+        "description": "ਏਮਬੈੱਡ ਕੀਤੇ ਪੰਨੇ ਦੀ ਉਚਾਈ।"
       },
       {
         "property": "width",
         "title": "ਚੌੜਾਈ",
-        "description": "Iframe ਦੀ ਚੌੜਾਈ।"
+        "description": "ਏਮਬੈੱਡ ਕੀਤੇ ਪੰਨੇ ਦੀ ਚੌੜਾਈ।"
       }
     ],
     "advanced": [

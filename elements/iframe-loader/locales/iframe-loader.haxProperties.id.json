@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL Sumber Daya",
-        "description": "URL sumber daya."
+        "description": "Alamat halaman web yang akan disematkan."
       },
       {
         "property": "height",
         "title": "Tinggi",
-        "description": "Tinggi iframe."
+        "description": "Tinggi halaman yang disematkan."
       },
       {
         "property": "width",
         "title": "Lebar",
-        "description": "Lebar iframe."
+        "description": "Lebar halaman yang disematkan."
       }
     ],
     "advanced": [

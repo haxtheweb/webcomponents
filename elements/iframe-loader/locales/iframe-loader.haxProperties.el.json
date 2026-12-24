@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL πόρου",
-        "description": "URL πόρου."
+        "description": "Διεύθυνση της ιστοσελίδας προς ενσωμάτωση."
       },
       {
         "property": "height",
         "title": "Ύψος",
-        "description": "Ύψος iframe."
+        "description": "Ύψος της ενσωματωμένης σελίδας."
       },
       {
         "property": "width",
         "title": "Πλάτος",
-        "description": "Πλάτος iframe."
+        "description": "Πλάτος της ενσωματωμένης σελίδας."
       }
     ],
     "advanced": [

@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Στόχος",
-        "description": "Αριθμός UN SDG."
+        "description": "Ποιος από τους 17 Στόχους Βιώσιμης Ανάπτυξης του ΟΗΕ θα εμφανίζεται."
       },
       {
         "property": "colorOnly",

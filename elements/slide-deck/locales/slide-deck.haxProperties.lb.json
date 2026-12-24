@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Slide-Deck",
-    "description": "Eng importéiert PowerPoint-Presentatioun Slide fir Slide mat Riednernotizen presentéieren."
+    "description": "Eng importéiert PowerPoint-Presentatioun Slide fir Slide presentéieren, mat Riednernotizen an, wann Dir wëllt, enger opgehollter Narratioun pro Slide."
   },
   "settings": {
     "configure": [

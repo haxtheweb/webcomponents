@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Resursa URL",
-        "description": "Resursa URL."
+        "description": "Iegulstamās tīmekļa lapas adrese."
       },
       {
         "property": "height",
         "title": "Augstums",
-        "description": "Iframe augstums."
+        "description": "Iegultās lapas augstums."
       },
       {
         "property": "width",
         "title": "Platums",
-        "description": "Iframe platums."
+        "description": "Iegultās lapas platums."
       }
     ],
     "advanced": [

@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Đã xuất bản",
-        "description": "Các trang chưa xuất bản bị ẩn với người dùng cuối."
+        "description": "Khách truy cập chỉ thấy các trang đã xuất bản. Hủy xuất bản sẽ ẩn trang này và mọi trang bên dưới nó khỏi khách truy cập, kể cả trong menu; người biên tập đã đăng nhập vẫn thấy."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Khóa trang",
-        "description": "Khóa hoặc mở khóa tất cả phần tử trên trang này."
+        "description": "Ngăn thay đổi trang này (nội dung, trạng thái xuất bản, xóa) cho đến khi được mở khóa. Không thay đổi việc ai có thể xem trang."
       },
       {
         "property": "overridePathauto",

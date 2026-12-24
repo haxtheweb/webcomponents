@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Järjestä tämä kohde uudelleen",
+  "reorderThisItem": "Siirrä tätä kohdetta ylös tai alas",
   "up": "Ylös",
   "down": "Alas",
   "showItemFields": "Näytä kaikki tämän kohteen kentät",
   "hideItemFields": "Piilota tämän kohteen kentät",
-  "copyThisItem": "Kopioi tämä kohde",
-  "remove": "Poista"
+  "copyThisItem": "Monista tämä kohde",
+  "remove": "Poista tämä kohde"
 }

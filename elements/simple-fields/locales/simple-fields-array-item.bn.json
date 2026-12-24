@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "এই আইটেমের ক্রম বদলান",
+  "reorderThisItem": "এই আইটেমটি উপরে বা নিচে সরান",
   "up": "উপরে",
   "down": "নিচে",
   "showItemFields": "এই আইটেমের সব ফিল্ড দেখান",
   "hideItemFields": "এই আইটেমের ফিল্ড লুকান",
-  "copyThisItem": "এই আইটেম কপি করুন",
-  "remove": "সরান"
+  "copyThisItem": "এই আইটেমের প্রতিলিপি তৈরি করুন",
+  "remove": "এই আইটেমটি সরিয়ে দিন"
 }

@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Bu elementin yerini dəyiş",
+  "reorderThisItem": "Bu elementi yuxarı və ya aşağı köçür",
   "up": "Yuxarı",
   "down": "Aşağı",
   "showItemFields": "Bu elementin bütün sahələrini göstər",
   "hideItemFields": "Bu elementin sahələrini gizlət",
-  "copyThisItem": "Bu elementi kopyala",
-  "remove": "Sil"
+  "copyThisItem": "Bu elementin surətini yarat",
+  "remove": "Bu elementi sil"
 }

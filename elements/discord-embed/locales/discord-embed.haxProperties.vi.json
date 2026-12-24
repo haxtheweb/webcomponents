@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL tài nguyên",
-        "description": "URL tài nguyên."
+        "description": "Liên kết kênh Discord (discord.com/channels/…) để hiển thị dưới dạng tiện ích trực tiếp."
       }
     ],
     "advanced": [

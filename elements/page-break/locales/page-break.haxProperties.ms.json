@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Diterbitkan",
-        "description": "Halaman yang tidak diterbitkan disembunyikan daripada pengguna akhir."
+        "description": "Pelawat hanya melihat halaman yang diterbitkan. Menyahterbitkan akan menyembunyikan halaman ini dan setiap halaman di bawahnya daripada pelawat, termasuk dalam menu; editor yang log masuk masih melihatnya."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Kunci halaman",
-        "description": "Kunci atau buka kunci semua elemen pada halaman ini."
+        "description": "Hentikan perubahan pada halaman ini (kandungan, status penerbitan, pemadaman) sehingga kuncinya dibuka. Tidak mengubah siapa yang boleh melihatnya."
       },
       {
         "property": "overridePathauto",

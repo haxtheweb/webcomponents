@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Slaidiesitlus",
-    "description": "Esitle imporditud PowerPointi esitlust slaidhaaval koos esineja märkmetega."
+    "description": "Esitle imporditud PowerPointi esitlust slaidhaaval koos esineja märkmete ja soovi korral igale slaidile salvestatud jutustusega."
   },
   "settings": {
     "configure": [

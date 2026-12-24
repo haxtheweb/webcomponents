@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Tilfeingis-URL",
-        "description": "Tilfeingis-URL."
+        "description": "Leinkja til eina Discord-rás (discord.com/channels/…), sum verður víst sum ein beinleiðis smálutur."
       }
     ],
     "advanced": [

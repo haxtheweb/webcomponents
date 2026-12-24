@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Reordigi ĉi tiun eron",
+  "reorderThisItem": "Movi ĉi tiun eron supren aŭ malsupren",
   "up": "Supren",
   "down": "Malsupren",
   "showItemFields": "Montri ĉiujn kampojn por ĉi tiu ero",
   "hideItemFields": "Kaŝi kampojn por ĉi tiu ero",
-  "copyThisItem": "Kopii ĉi tiun eron",
-  "remove": "Forigi"
+  "copyThisItem": "Duobligi ĉi tiun eron",
+  "remove": "Forigi ĉi tiun eron"
 }

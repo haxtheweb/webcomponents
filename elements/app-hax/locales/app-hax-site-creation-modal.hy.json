@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Կայքը ստեղծվում է...",
   "siteCreatedExclaim": "Կայքը ստեղծված է!",
   "closeModal": "Փակել պատուհանը",
-  "siteNameRequired": "Կայքի անունը պարտադիր է",
+  "siteNameRequired": "Մուտքագրեք կայքի անունը։",
   "siteNameMinLength": "Կայքի անունը պետք է լինի առնվազն 3 նիշ",
   "siteNameMaxLength": "Կայքի անունը պետք է լինի 50 նիշից պակաս",
   "siteNameInvalidCharacters": "Կայքի անունը կարող է պարունակել միայն տառեր, թվեր, բացատներ, գծիկներ և ընդգծման նշաններ",

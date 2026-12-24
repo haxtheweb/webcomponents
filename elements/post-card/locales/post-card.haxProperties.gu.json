@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "પ્રતિ",
-        "description": "આ કોને મોકલવાનું છે?"
+        "description": "જે વ્યક્તિને સંબોધીને કાર્ડ લખાયું છે."
       },
       {
         "property": "from",
         "title": "તરફથી",
-        "description": "તમે કોણ છો?"
+        "description": "કાર્ડ મોકલનાર તરીકે તમારું નામ."
       },
       {
         "property": "message",
         "title": "સંદેશ",
-        "description": "તમે શું કહેવા માંગો છો?"
+        "description": "કાર્ડની પાછળનો સંદેશ."
       },
       {
         "property": "postMarkLocations",
         "title": "ટપાલ મુદ્રા સ્થાન",
-        "description": "આ કાર્ડ ક્યાંથી મોકલવામાં આવ્યું હતું?"
+        "description": "ટપાલના સિક્કા પરનાં સ્થળો, જેમ કે પેરિસ - રોમ."
       },
       {
         "property": "photoSrc",
         "title": "મુખ્ય ફોટો સ્રોત",
-        "description": "તમારો ફોટો ક્યાં છે?"
+        "description": "કાર્ડની આગળની બાજુનો ફોટો."
       },
       {
         "property": "stampSrc",
         "title": "ટિકિટ ફોટો સ્રોત",
-        "description": "તમારો ફોટો ક્યાં છે?"
+        "description": "ટપાલ ટિકિટ પરનું ચિત્ર."
       }
     ]
   }

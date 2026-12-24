@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Ressursi URL",
-        "description": "Ressursi URL."
+        "description": "Discordi kanali link (discord.com/channels/…), mida kuvada reaalajas vidinana."
       }
     ],
     "advanced": [

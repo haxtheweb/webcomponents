@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Bý til vef...",
   "siteCreatedExclaim": "Vefur búinn til!",
   "closeModal": "Loka glugga",
-  "siteNameRequired": "Nafn vefs er nauðsynlegt",
+  "siteNameRequired": "Sláðu inn heiti á vefinn.",
   "siteNameMinLength": "Nafn vefs verður að vera a.m.k. 3 stafir",
   "siteNameMaxLength": "Nafn vefs verður að vera styttra en 50 stafir",
   "siteNameInvalidCharacters": "Nafn vefs má aðeins innihalda bókstafi, tölustafi, bil, bandstrik og undirstrik",

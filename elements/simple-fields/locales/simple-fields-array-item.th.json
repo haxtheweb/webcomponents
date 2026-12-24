@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "จัดลำดับรายการนี้ใหม่",
+  "reorderThisItem": "ย้ายรายการนี้ขึ้นหรือลง",
   "up": "ขึ้น",
   "down": "ลง",
   "showItemFields": "แสดงฟิลด์ทั้งหมดของรายการนี้",
   "hideItemFields": "ซ่อนฟิลด์ของรายการนี้",
-  "copyThisItem": "คัดลอกรายการนี้",
-  "remove": "นำออก"
+  "copyThisItem": "ทำสำเนารายการนี้",
+  "remove": "นำรายการนี้ออก"
 }

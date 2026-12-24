@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "संसाधन URL",
-        "description": "संसाधन URL."
+        "description": "लाइव्ह विजेट म्हणून दाखवण्यासाठी Discord चॅनेलची लिंक (discord.com/channels/…)."
       }
     ],
     "advanced": [

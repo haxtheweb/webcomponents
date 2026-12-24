@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Ціль",
-        "description": "Номер UN SDG."
+        "description": "Яку з 17 Цілей сталого розвитку ООН показати."
       },
       {
         "property": "colorOnly",

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Un",
-        "description": "Un wien geet dat?"
+        "description": "D'Persoun, un déi d'Kaart adresséiert ass."
       },
       {
         "property": "from",
         "title": "Vun",
-        "description": "Wien sidd Dir?"
+        "description": "Ären Numm, als Ofsender vun der Kaart."
       },
       {
         "property": "message",
         "title": "Message",
-        "description": "Wat wëllt Dir soen?"
+        "description": "De Message hannen op der Kaart."
       },
       {
         "property": "postMarkLocations",
         "title": "Ofgestempelt zu",
-        "description": "Vu wou gouf dës Kaart geschéckt?"
+        "description": "Plazen um Poststempel, wéi Paräis - Roum."
       },
       {
         "property": "photoSrc",
         "title": "Quell vum Haaptfoto",
-        "description": "Wou ass Äre Foto?"
+        "description": "D'Foto vir op der Kaart."
       },
       {
         "property": "stampSrc",
         "title": "Quell vum Timberfoto",
-        "description": "Wou ass Äre Foto?"
+        "description": "D'Bild op der Timber."
       }
     ]
   }

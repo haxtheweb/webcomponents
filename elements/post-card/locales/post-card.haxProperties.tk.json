@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kime",
-        "description": "Bu kime iberilýär?"
+        "description": "Açyk hatyň iberilýän adamy."
       },
       {
         "property": "from",
         "title": "Kimden",
-        "description": "Siz kim?"
+        "description": "Açyk haty iberiji hökmünde siziň adyňyz."
       },
       {
         "property": "message",
         "title": "Habar",
-        "description": "Näme diýesiňiz gelýär?"
+        "description": "Açyk hatyň arkasyndaky ýazgy."
       },
       {
         "property": "postMarkLocations",
         "title": "Poçta möhüri",
-        "description": "Bu açyk hat nireden iberildi?"
+        "description": "Poçta möhüründäki ýerler, meselem, Pariž - Rim."
       },
       {
         "property": "photoSrc",
         "title": "Esasy suratyň çeşmesi",
-        "description": "Suratyňyz nirede ýerleşýär?"
+        "description": "Açyk hatyň öň ýüzündäki surat."
       },
       {
         "property": "stampSrc",
         "title": "Marka suratynyň çeşmesi",
-        "description": "Suratyňyz nirede ýerleşýär?"
+        "description": "Poçta markasyndaky surat."
       }
     ]
   }

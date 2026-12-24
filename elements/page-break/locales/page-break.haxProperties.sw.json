@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Imechapishwa",
-        "description": "Kurasa ambazo hazijachapishwa zimefichwa kwa watumiaji wa mwisho."
+        "description": "Wageni huona kurasa zilizochapishwa tu. Kuacha kuchapisha huficha ukurasa huu na kila ukurasa ulio chini yake kwa wageni, pamoja na kwenye menyu; wahariri walioingia bado wanauona."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Funga ukurasa",
-        "description": "Funga au fungua vipengele vyote kwenye ukurasa huu."
+        "description": "Zuia mabadiliko kwenye ukurasa huu (maudhui, hali ya uchapishaji, kufuta) hadi ufunguliwe. Haibadilishi ni nani anayeweza kuuona."
       },
       {
         "property": "overridePathauto",

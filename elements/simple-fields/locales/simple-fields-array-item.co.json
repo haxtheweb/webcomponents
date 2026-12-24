@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Riurdinà st'elementu",
+  "reorderThisItem": "Spustà st'elementu in sù o in ghjò",
   "up": "Sopra",
   "down": "Sottu",
   "showItemFields": "Mustrà tutti i campi di st'elementu",
   "hideItemFields": "Piattà i campi di st'elementu",
-  "copyThisItem": "Cupià st'elementu",
-  "remove": "Caccià"
+  "copyThisItem": "Duplicà st'elementu",
+  "remove": "Caccià st'elementu"
 }

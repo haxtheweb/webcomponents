@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Diapositiba-aurkezpena",
-    "description": "Aurkeztu inportatutako PowerPoint aurkezpen bat diapositibaz diapositiba, hizlariaren oharrekin."
+    "description": "Erakutsi inportatutako PowerPoint aurkezpen bat diapositibaz diapositiba, hizlariaren oharrekin eta diapositiba bakoitzerako grabatutako aukerako narrazioarekin."
   },
   "settings": {
     "configure": [

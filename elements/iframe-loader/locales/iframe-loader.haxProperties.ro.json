@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL resursă",
-        "description": "URL-ul resursei."
+        "description": "Adresa paginii web de încorporat."
       },
       {
         "property": "height",
         "title": "Înălțime",
-        "description": "Înălțimea iframe-ului."
+        "description": "Înălțimea paginii încorporate."
       },
       {
         "property": "width",
         "title": "Lățime",
-        "description": "Lățimea iframe-ului."
+        "description": "Lățimea paginii încorporate."
       }
     ],
     "advanced": [

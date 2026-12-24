@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ለ",
-        "description": "ይህ ለማን ነው የሚሄደው?"
+        "description": "ካርዱ የተላከለት ሰው።"
       },
       {
         "property": "from",
         "title": "ከ",
-        "description": "አንተ ማን ነህ?"
+        "description": "እንደ ካርዱ ላኪ፣ የእርስዎ ስም።"
       },
       {
         "property": "message",
         "title": "መልእክት",
-        "description": "ምን ማለት ትፈልጋለህ?"
+        "description": "በካርዱ ጀርባ ላይ ያለው ማስታወሻ።"
       },
       {
         "property": "postMarkLocations",
         "title": "የተላከበት ማህተም",
-        "description": "ይህ ካርድ ከየት ነው የተላከው?"
+        "description": "በፖስታ ማህተሙ ላይ ያሉ ቦታዎች፣ ለምሳሌ ፓሪስ - ሮም።"
       },
       {
         "property": "photoSrc",
         "title": "የዋና ፎቶ ምንጭ",
-        "description": "ፎቶህ የት ነው የሚገኘው?"
+        "description": "በካርዱ ፊት ላይ ያለው ፎቶ።"
       },
       {
         "property": "stampSrc",
         "title": "የቴምብር ፎቶ ምንጭ",
-        "description": "ፎቶህ የት ነው የሚገኘው?"
+        "description": "በቴምብሩ ላይ ያለው ሥዕል።"
       }
     ]
   }

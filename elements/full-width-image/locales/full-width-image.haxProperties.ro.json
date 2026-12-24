@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Titlul textului.",
+        "description": "Text afișat peste imagine, într-o bandă pe care cititorii o pot ascunde.",
         "title": "Legendă"
       }
     ]

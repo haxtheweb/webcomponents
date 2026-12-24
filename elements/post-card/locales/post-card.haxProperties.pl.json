@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Do",
-        "description": "Do kogo to trafi?"
+        "description": "Osoba, do której zaadresowana jest kartka."
       },
       {
         "property": "from",
         "title": "Od",
-        "description": "Kim jesteś?"
+        "description": "Twoje imię i nazwisko jako nadawcy kartki."
       },
       {
         "property": "message",
         "title": "Wiadomość",
-        "description": "Co chcesz powiedzieć?"
+        "description": "Wiadomość na odwrocie kartki."
       },
       {
         "property": "postMarkLocations",
         "title": "Stempel pocztowy z",
-        "description": "Skąd wysłano tę kartkę?"
+        "description": "Miejsca na stemplu pocztowym, np. Paryż - Rzym."
       },
       {
         "property": "photoSrc",
         "title": "Źródło głównego zdjęcia",
-        "description": "Gdzie znajduje się Twoje zdjęcie?"
+        "description": "Zdjęcie na przedniej stronie kartki."
       },
       {
         "property": "stampSrc",
         "title": "Źródło zdjęcia znaczka",
-        "description": "Gdzie znajduje się Twoje zdjęcie?"
+        "description": "Obrazek na znaczku."
       }
     ]
   }

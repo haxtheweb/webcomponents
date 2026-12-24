@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Đến",
-        "description": "Gửi cho ai?"
+        "description": "Người nhận bưu thiếp."
       },
       {
         "property": "from",
         "title": "Từ",
-        "description": "Bạn là ai?"
+        "description": "Tên của bạn, với tư cách người gửi bưu thiếp."
       },
       {
         "property": "message",
         "title": "Lời nhắn",
-        "description": "Bạn muốn nói gì?"
+        "description": "Lời nhắn ở mặt sau bưu thiếp."
       },
       {
         "property": "postMarkLocations",
         "title": "Đóng dấu bưu điện tại",
-        "description": "Bưu thiếp này được gửi từ đâu?"
+        "description": "Các địa danh trên dấu bưu điện, chẳng hạn Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Nguồn ảnh chính",
-        "description": "Ảnh của bạn nằm ở đâu?"
+        "description": "Bức ảnh ở mặt trước bưu thiếp."
       },
       {
         "property": "stampSrc",
         "title": "Nguồn ảnh tem",
-        "description": "Ảnh của bạn nằm ở đâu?"
+        "description": "Hình ảnh trên con tem."
       }
     ]
   }

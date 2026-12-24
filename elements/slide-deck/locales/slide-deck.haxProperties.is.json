@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Glærusett",
-    "description": "Kynna innflutt PowerPoint-glærusett glæru fyrir glæru, með glósum fyrirlesara."
+    "description": "Kynna innflutt PowerPoint-glærusett glæru fyrir glæru, með glósum fyrirlesara og valfrjálsri talsetningu fyrir hverja glæru."
   },
   "settings": {
     "configure": [

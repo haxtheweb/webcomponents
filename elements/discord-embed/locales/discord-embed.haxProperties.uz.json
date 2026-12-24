@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Resurs URL",
-        "description": "Resurs URL."
+        "description": "Jonli vidjet sifatida koʻrsatiladigan Discord kanali havolasi (discord.com/channels/…)."
       }
     ],
     "advanced": [

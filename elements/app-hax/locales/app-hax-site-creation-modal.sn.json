@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Kugadzira Saiti...",
   "siteCreatedExclaim": "Saiti Yagadzirwa!",
   "closeModal": "Vhara hwindo",
-  "siteNameRequired": "Zita resaiti rinodiwa",
+  "siteNameRequired": "Isa zita resaiti.",
   "siteNameMinLength": "Zita resaiti rinofanira kuva nemavara anokwana 3",
   "siteNameMaxLength": "Zita resaiti rinofanira kuva nemavara ari pasi pe50",
   "siteNameInvalidCharacters": "Zita resaiti rinogona kuva nemavara, nhamba, nzvimbo, mahyphen, nema underscore chete",

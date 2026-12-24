@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "وسيلي جو URL",
-        "description": "وسيلي جو URL."
+        "description": "ايمبيڊ ڪرڻ لاءِ ويب صفحي جو پتو."
       },
       {
         "property": "height",
         "title": "اوچائي",
-        "description": "Iframe جي اوچائي."
+        "description": "ايمبيڊ ٿيل صفحي جي اوچائي."
       },
       {
         "property": "width",
         "title": "ويڪر",
-        "description": "Iframe جي ويڪر."
+        "description": "ايمبيڊ ٿيل صفحي جي ويڪر."
       }
     ],
     "advanced": [

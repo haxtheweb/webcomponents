@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Kuriama svetainė...",
   "siteCreatedExclaim": "Svetainė sukurta!",
   "closeModal": "Uždaryti modalinį langą",
-  "siteNameRequired": "Svetainės pavadinimas privalomas",
+  "siteNameRequired": "Įveskite svetainės pavadinimą.",
   "siteNameMinLength": "Svetainės pavadinimą turi sudaryti bent 3 simboliai",
   "siteNameMaxLength": "Svetainės pavadinimas turi būti trumpesnis nei 50 simbolių",
   "siteNameInvalidCharacters": "Svetainės pavadinime gali būti tik raidės, skaičiai, tarpai, brūkšneliai ir pabraukimo ženklai",

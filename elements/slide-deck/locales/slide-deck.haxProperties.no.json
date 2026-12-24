@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Lysbildeserie",
-    "description": "Presenter en importert PowerPoint-presentasjon lysbilde for lysbilde, med foredragsnotater."
+    "description": "Presenter en importert PowerPoint-presentasjon lysbilde for lysbilde, med foredragsnotater og valgfri fortellerstemme spilt inn for hvert lysbilde."
   },
   "settings": {
     "configure": [

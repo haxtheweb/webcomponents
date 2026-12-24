@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Dek slaid",
-    "description": "Bentangkan dek PowerPoint yang diimport slaid demi slaid, dengan nota penceramah."
+    "description": "Bentangkan dek PowerPoint yang diimport slaid demi slaid, dengan nota penceramah dan narasi pilihan yang dirakam bagi setiap slaid."
   },
   "settings": {
     "configure": [

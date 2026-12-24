@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Wrthi'n Creu Gwefan...",
   "siteCreatedExclaim": "Gwefan wedi'i Chreu!",
   "closeModal": "Cau'r moddol",
-  "siteNameRequired": "Mae angen enw gwefan",
+  "siteNameRequired": "Rhowch enw i'r wefan.",
   "siteNameMinLength": "Rhaid i enw'r wefan fod o leiaf 3 nod",
   "siteNameMaxLength": "Rhaid i enw'r wefan fod yn llai na 50 nod",
   "siteNameInvalidCharacters": "Dim ond llythrennau, rhifau, bylchau, cysylltnodau a thanlinellau y gall enw'r wefan eu cynnwys",

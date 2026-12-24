@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Cilj",
-        "description": "Številka UN SDG."
+        "description": "Kateri od 17 ciljev trajnostnega razvoja OZN naj bo prikazan."
       },
       {
         "property": "colorOnly",

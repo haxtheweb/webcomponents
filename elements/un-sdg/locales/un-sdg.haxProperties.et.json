@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Eesmärk",
-        "description": "UN SDG number."
+        "description": "Milline ÜRO 17 säästva arengu eesmärgist kuvada."
       },
       {
         "property": "colorOnly",

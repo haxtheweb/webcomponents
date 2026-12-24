@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Resurs URL",
-        "description": "Resurs URL."
+        "description": "Joylashtiriladigan veb-sahifa manzili."
       },
       {
         "property": "height",
         "title": "Balandlik",
-        "description": "Iframe balandligi."
+        "description": "Joylashtirilgan sahifaning balandligi."
       },
       {
         "property": "width",
         "title": "Kenglik",
-        "description": "Iframe kengligi."
+        "description": "Joylashtirilgan sahifaning kengligi."
       }
     ],
     "advanced": [

@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "در حال ایجاد سایت...",
   "siteCreatedExclaim": "سایت ایجاد شد!",
   "closeModal": "بستن پنجره",
-  "siteNameRequired": "نام سایت الزامی است",
+  "siteNameRequired": "نامی برای سایت وارد کنید.",
   "siteNameMinLength": "نام سایت باید دست‌کم ۳ نویسه باشد",
   "siteNameMaxLength": "نام سایت باید کمتر از ۵۰ نویسه باشد",
   "siteNameInvalidCharacters": "نام سایت فقط می‌تواند شامل حروف، اعداد، فاصله، خط تیره و زیرخط باشد",

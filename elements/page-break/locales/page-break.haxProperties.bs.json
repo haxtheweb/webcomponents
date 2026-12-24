@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Objavljeno",
-        "description": "Neobjavljene stranice su skrivene od krajnjih korisnika."
+        "description": "Posjetioci vide samo objavljene stranice. Poništavanje objave sakriva ovu stranicu i sve stranice ispod nje od posjetilaca, uključujući i menije; prijavljeni urednici je i dalje vide."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Zaključaj stranicu",
-        "description": "Zaključaj ili otključaj sve elemente na ovoj stranici."
+        "description": "Spriječi promjene na ovoj stranici (sadržaj, status objave, brisanje) dok se ne otključa. Ne mijenja ko je može vidjeti."
       },
       {
         "property": "overridePathauto",

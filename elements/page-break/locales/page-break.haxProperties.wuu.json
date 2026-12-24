@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "已发布",
-        "description": "未发布个页面对最终用户隐藏。"
+        "description": "访客只看得到发布个页面。取消发布会拿搿只页面搭伊下头所有页面对访客隐藏，菜单里也看勿到；登录个编辑还是看得到。"
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "锁定页面",
-        "description": "锁定或者解锁搿只页面浪所有元素。"
+        "description": "解锁之前，勿让改动搿只页面（内容、发布状态、删除）。啥人看得到勿会变。"
       },
       {
         "property": "overridePathauto",

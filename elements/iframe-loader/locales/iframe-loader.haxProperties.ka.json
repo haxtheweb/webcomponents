@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "რესურსის URL",
-        "description": "რესურსის URL."
+        "description": "ჩასაშენებელი ვებგვერდის მისამართი."
       },
       {
         "property": "height",
         "title": "სიმაღლე",
-        "description": "Iframe-ის სიმაღლე."
+        "description": "ჩაშენებული გვერდის სიმაღლე."
       },
       {
         "property": "width",
         "title": "სიგანე",
-        "description": "Iframe-ის სიგანე."
+        "description": "ჩაშენებული გვერდის სიგანე."
       }
     ],
     "advanced": [

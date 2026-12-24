@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "יוצר אתר...",
   "siteCreatedExclaim": "האתר נוצר!",
   "closeModal": "סגירת החלון",
-  "siteNameRequired": "שם האתר הוא שדה חובה",
+  "siteNameRequired": "הזינו שם לאתר.",
   "siteNameMinLength": "שם האתר חייב להכיל לפחות 3 תווים",
   "siteNameMaxLength": "שם האתר חייב להכיל פחות מ-50 תווים",
   "siteNameInvalidCharacters": "שם האתר יכול להכיל רק אותיות, ספרות, רווחים, מקפים וקווים תחתונים",

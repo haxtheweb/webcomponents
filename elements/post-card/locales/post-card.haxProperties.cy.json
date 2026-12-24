@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "At",
-        "description": "At bwy mae hwn yn mynd?"
+        "description": "Y person y mae'r cerdyn wedi'i gyfeirio ato."
       },
       {
         "property": "from",
         "title": "Oddi wrth",
-        "description": "Pwy ydych chi?"
+        "description": "Eich enw chi, fel anfonwr y cerdyn."
       },
       {
         "property": "message",
         "title": "Neges",
-        "description": "Beth ydych chi eisiau ei ddweud?"
+        "description": "Y nodyn ar gefn y cerdyn."
       },
       {
         "property": "postMarkLocations",
         "title": "Marc Post O",
-        "description": "O ble cafodd y cerdyn hwn ei anfon?"
+        "description": "Lleoedd ar y marc post, fel Paris - Rhufain."
       },
       {
         "property": "photoSrc",
         "title": "Ffynhonnell y Prif Lun",
-        "description": "Ble mae eich llun wedi'i leoli?"
+        "description": "Y llun ar flaen y cerdyn."
       },
       {
         "property": "stampSrc",
         "title": "Ffynhonnell Llun y Stamp",
-        "description": "Ble mae eich llun wedi'i leoli?"
+        "description": "Y llun ar y stamp."
       }
     ]
   }

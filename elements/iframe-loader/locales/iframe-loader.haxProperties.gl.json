@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL do recurso",
-        "description": "URL do recurso."
+        "description": "Enderezo da páxina web que se vai incrustar."
       },
       {
         "property": "height",
         "title": "Altura",
-        "description": "Altura do iframe."
+        "description": "Altura da páxina incrustada."
       },
       {
         "property": "width",
         "title": "Largura",
-        "description": "Largura do iframe."
+        "description": "Largura da páxina incrustada."
       }
     ],
     "advanced": [

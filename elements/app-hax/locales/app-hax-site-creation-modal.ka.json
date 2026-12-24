@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "საიტი იქმნება...",
   "siteCreatedExclaim": "საიტი შეიქმნა!",
   "closeModal": "მოდალური ფანჯრის დახურვა",
-  "siteNameRequired": "საიტის სახელი სავალდებულოა",
+  "siteNameRequired": "შეიყვანეთ საიტის სახელი.",
   "siteNameMinLength": "საიტის სახელი უნდა შეიცავდეს მინიმუმ 3 სიმბოლოს",
   "siteNameMaxLength": "საიტის სახელი უნდა შეიცავდეს 50 სიმბოლოზე ნაკლებს",
   "siteNameInvalidCharacters": "საიტის სახელი შეიძლება შეიცავდეს მხოლოდ ასოებს, ციფრებს, ჰარებს, დეფისებსა და ქვედა ხაზებს",

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "സ്വീകർത്താവ്",
-        "description": "ഇത് ആർക്കാണ്?"
+        "description": "കാർഡ് ആർക്കാണോ അയയ്ക്കുന്നത് ആ വ്യക്തി."
       },
       {
         "property": "from",
         "title": "അയച്ചയാൾ",
-        "description": "നിങ്ങൾ ആരാണ്?"
+        "description": "കാർഡ് അയയ്ക്കുന്നയാൾ എന്ന നിലയിൽ നിങ്ങളുടെ പേര്."
       },
       {
         "property": "message",
         "title": "സന്ദേശം",
-        "description": "നിങ്ങൾക്ക് എന്താണ് പറയാനുള്ളത്?"
+        "description": "കാർഡിന്റെ പിൻവശത്തെ കുറിപ്പ്."
       },
       {
         "property": "postMarkLocations",
         "title": "തപാൽ മുദ്ര സ്ഥലം",
-        "description": "ഈ കാർഡ് എവിടെ നിന്നാണ് അയച്ചത്?"
+        "description": "തപാൽ മുദ്രയിലെ സ്ഥലങ്ങൾ, ഉദാഹരണത്തിന് പാരീസ് - റോം."
       },
       {
         "property": "photoSrc",
         "title": "പ്രധാന ഫോട്ടോ ഉറവിടം",
-        "description": "നിങ്ങളുടെ ഫോട്ടോ എവിടെയാണ്?"
+        "description": "കാർഡിന്റെ മുൻവശത്തെ ഫോട്ടോ."
       },
       {
         "property": "stampSrc",
         "title": "സ്റ്റാമ്പ് ഫോട്ടോ ഉറവിടം",
-        "description": "നിങ്ങളുടെ ഫോട്ടോ എവിടെയാണ്?"
+        "description": "സ്റ്റാമ്പിലെ ചിത്രം."
       }
     ]
   }

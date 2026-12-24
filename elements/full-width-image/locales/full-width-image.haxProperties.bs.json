@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Naslov teksta.",
+        "description": "Tekst prikazan preko slike, u traci koju čitaoci mogu sakriti.",
         "title": "Potpis"
       }
     ]

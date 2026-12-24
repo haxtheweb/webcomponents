@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Tujuan",
-        "description": "Nomor SDG UN."
+        "description": "Mana dari 17 Tujuan Pembangunan Berkelanjutan PBB yang akan ditampilkan."
       },
       {
         "property": "colorOnly",

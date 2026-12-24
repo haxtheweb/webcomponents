@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Dek slide",
-    "description": "Presentasikan dek PowerPoint yang diimpor slide demi slide, dengan catatan pembicara."
+    "description": "Presentasikan dek PowerPoint yang diimpor slide demi slide, dengan catatan pembicara dan narasi opsional yang direkam per slide."
   },
   "settings": {
     "configure": [

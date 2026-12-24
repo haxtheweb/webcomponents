@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Suíomh á Chruthú...",
   "siteCreatedExclaim": "Suíomh Cruthaithe!",
   "closeModal": "Dún an fhuinneog",
-  "siteNameRequired": "Tá ainm an tsuímh riachtanach",
+  "siteNameRequired": "Cuir isteach ainm don suíomh.",
   "siteNameMinLength": "Caithfidh 3 charachtar ar a laghad a bheith in ainm an tsuímh",
   "siteNameMaxLength": "Caithfidh níos lú ná 50 carachtar a bheith in ainm an tsuímh",
   "siteNameInvalidCharacters": "Ní féidir ach litreacha, uimhreacha, spásanna, fleiscíní agus fostríocanna a bheith in ainm an tsuímh",

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "אל",
-        "description": "למי הגלויה נשלחת?"
+        "description": "מי שהגלויה ממוענת אליו."
       },
       {
         "property": "from",
         "title": "מאת",
-        "description": "מי אתם?"
+        "description": "השם שלכם, כשולחי הגלויה."
       },
       {
         "property": "message",
         "title": "הודעה",
-        "description": "מה תרצו לומר?"
+        "description": "ההודעה שבגב הגלויה."
       },
       {
         "property": "postMarkLocations",
         "title": "חותמת דואר מ־",
-        "description": "מאיפה נשלחה הגלויה?"
+        "description": "מקומות על חותמת הדואר, למשל פריז - רומא."
       },
       {
         "property": "photoSrc",
         "title": "מקור התמונה הראשית",
-        "description": "היכן נמצאת התמונה שלכם?"
+        "description": "התמונה שבחזית הגלויה."
       },
       {
         "property": "stampSrc",
         "title": "מקור תמונת הבול",
-        "description": "היכן נמצאת התמונה שלכם?"
+        "description": "התמונה שעל הבול."
       }
     ]
   }

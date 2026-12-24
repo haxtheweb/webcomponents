@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "සම්පත් URL",
-        "description": "සම්පත් URL."
+        "description": "සජීවී විජට් එකක් ලෙස පෙන්වීමට Discord නාලිකා සබැඳිය (discord.com/channels/…)."
       }
     ],
     "advanced": [

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ресурстун URL дареги",
-        "description": "Ресурстун URL дареги."
+        "description": "Кыстарыла турган веб-барактын дареги."
       },
       {
         "property": "height",
         "title": "Бийиктиги",
-        "description": "Iframe бийиктиги."
+        "description": "Кыстарылган барактын бийиктиги."
       },
       {
         "property": "width",
         "title": "Туурасы",
-        "description": "Iframe туурасы."
+        "description": "Кыстарылган барактын туурасы."
       }
     ],
     "advanced": [

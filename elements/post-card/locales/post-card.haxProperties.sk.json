@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Komu",
-        "description": "Komu je určená?"
+        "description": "Osoba, ktorej je pohľadnica určená."
       },
       {
         "property": "from",
         "title": "Od",
-        "description": "Kto ste?"
+        "description": "Vaše meno ako odosielateľa pohľadnice."
       },
       {
         "property": "message",
         "title": "Správa",
-        "description": "Čo chcete povedať?"
+        "description": "Odkaz na zadnej strane pohľadnice."
       },
       {
         "property": "postMarkLocations",
         "title": "Poštová pečiatka z",
-        "description": "Odkiaľ bola táto pohľadnica odoslaná?"
+        "description": "Miesta na poštovej pečiatke, napríklad Paríž - Rím."
       },
       {
         "property": "photoSrc",
         "title": "Zdroj hlavnej fotografie",
-        "description": "Kde sa nachádza vaša fotografia?"
+        "description": "Fotografia na prednej strane pohľadnice."
       },
       {
         "property": "stampSrc",
         "title": "Zdroj fotografie známky",
-        "description": "Kde sa nachádza vaša fotografia?"
+        "description": "Obrázok na známke."
       }
     ]
   }

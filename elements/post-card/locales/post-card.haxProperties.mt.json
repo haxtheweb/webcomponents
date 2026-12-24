@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Lil",
-        "description": "Lil min sejra?"
+        "description": "Il-persuna li lilha hija indirizzata l-kartolina."
       },
       {
         "property": "from",
         "title": "Minn",
-        "description": "Min int?"
+        "description": "Ismek, bħala min qed jibgħat il-kartolina."
       },
       {
         "property": "message",
         "title": "Messaġġ",
-        "description": "X'trid tgħid?"
+        "description": "In-nota fuq wara tal-kartolina."
       },
       {
         "property": "postMarkLocations",
         "title": "Ittimbrata minn",
-        "description": "Minn fejn intbagħtet din il-kartolina?"
+        "description": "Postijiet fuq it-timbru postali, bħal Pariġi - Ruma."
       },
       {
         "property": "photoSrc",
         "title": "Sors tar-ritratt ewlieni",
-        "description": "Fejn jinsab ir-ritratt tiegħek?"
+        "description": "Ir-ritratt fuq quddiem tal-kartolina."
       },
       {
         "property": "stampSrc",
         "title": "Sors tar-ritratt tat-timbru",
-        "description": "Fejn jinsab ir-ritratt tiegħek?"
+        "description": "L-istampa fuq il-bolla."
       }
     ]
   }

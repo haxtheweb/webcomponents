@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL πόρου",
-        "description": "URL πόρου."
+        "description": "Σύνδεσμος καναλιού Discord (discord.com/channels/…) που θα εμφανίζεται ως ζωντανό γραφικό στοιχείο."
       }
     ],
     "advanced": [

@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Tí a tẹ̀jáde",
-        "description": "Àwọn ojú-ìwé tí a kò tẹ̀jáde ni a fi pamọ́ fún àwọn olùlò."
+        "description": "Àwọn ojú-ìwé tí a ti tẹ̀jáde nìkan ni àwọn àlejò ń rí. Yíyọ ìtẹ̀jáde kúrò ń fi ojú-ìwé yìí àti gbogbo ojú-ìwé tó wà lábẹ́ rẹ̀ pamọ́ fún àwọn àlejò, títí kan inú àkójọ aṣàyàn; àwọn olóòtú tó ti wọlé ṣì ń rí i."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Tì ojú-ìwé pa",
-        "description": "Tì tàbí ṣí gbogbo èròjà lórí ojú-ìwé yìí."
+        "description": "Dá àwọn àyípadà sí ojú-ìwé yìí dúró (àkóónú, ipò ìtẹ̀jáde, píparẹ́) títí a ó fi ṣí i. Kò yí ẹni tó lè rí i padà."
       },
       {
         "property": "overridePathauto",

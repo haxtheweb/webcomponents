@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kuna",
-        "description": "Riri kuenda kuna ani?"
+        "description": "Munhu ari kunyorerwa kadhi."
       },
       {
         "property": "from",
         "title": "Kubva kuna",
-        "description": "Ndiwe ani?"
+        "description": "Zita rako, semutumiri wekadhi."
       },
       {
         "property": "message",
         "title": "Meseji",
-        "description": "Unoda kutii?"
+        "description": "Mashoko ari kuseri kwekadhi."
       },
       {
         "property": "postMarkLocations",
         "title": "Chitambi Chekwakabva",
-        "description": "Kadhi iri rakatumirwa kubva kupi?"
+        "description": "Nzvimbo dziri pachidhindo cheposvo, sekuti Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Kwakabva Mufananidzo Mukuru",
-        "description": "Mufananidzo wako uri kupi?"
+        "description": "Mufananidzo uri kumberi kwekadhi."
       },
       {
         "property": "stampSrc",
         "title": "Kwakabva Mufananidzo weChitambi",
-        "description": "Mufananidzo wako uri kupi?"
+        "description": "Mufananidzo uri pachitambi."
       }
     ]
   }

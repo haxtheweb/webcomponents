@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "අඩවිය සාදමින්...",
   "siteCreatedExclaim": "අඩවිය සාදන ලදී!",
   "closeModal": "මාදිලිය වසන්න",
-  "siteNameRequired": "අඩවි නාමය අවශ්‍යයි",
+  "siteNameRequired": "අඩවිය සඳහා නමක් ඇතුළත් කරන්න.",
   "siteNameMinLength": "අඩවි නාමය අවම වශයෙන් අක්ෂර 3 ක් විය යුතුය",
   "siteNameMaxLength": "අඩවි නාමය අක්ෂර 50 ට වඩා අඩු විය යුතුය",
   "siteNameInvalidCharacters": "අඩවි නාමයට අඩංගු විය හැක්කේ අකුරු, අංක, හිස්තැන්, හයිෆන් සහ යටි ඉරි පමණි",

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Hulpbron-URL",
-        "description": "Hulpbron-URL."
+        "description": "Adres van die webblad om in te bed."
       },
       {
         "property": "height",
         "title": "Hoogte",
-        "description": "Iframe-hoogte."
+        "description": "Hoogte van die ingebedde bladsy."
       },
       {
         "property": "width",
         "title": "Breedte",
-        "description": "Iframe-breedte."
+        "description": "Breedte van die ingebedde bladsy."
       }
     ],
     "advanced": [

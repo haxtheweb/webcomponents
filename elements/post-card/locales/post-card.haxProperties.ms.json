@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kepada",
-        "description": "Kepada siapa ini dihantar?"
+        "description": "Orang yang dituju oleh kad ini."
       },
       {
         "property": "from",
         "title": "Daripada",
-        "description": "Siapakah anda?"
+        "description": "Nama anda, sebagai pengirim kad."
       },
       {
         "property": "message",
         "title": "Mesej",
-        "description": "Apakah yang ingin anda katakan?"
+        "description": "Nota di belakang kad."
       },
       {
         "property": "postMarkLocations",
         "title": "Cop Pos Dari",
-        "description": "Dari manakah kad ini dihantar?"
+        "description": "Tempat pada cap pos, seperti Paris - Rom."
       },
       {
         "property": "photoSrc",
         "title": "Sumber Foto Utama",
-        "description": "Di manakah foto anda terletak?"
+        "description": "Foto di bahagian hadapan kad."
       },
       {
         "property": "stampSrc",
         "title": "Sumber Foto Setem",
-        "description": "Di manakah foto anda terletak?"
+        "description": "Gambar pada setem."
       }
     ]
   }

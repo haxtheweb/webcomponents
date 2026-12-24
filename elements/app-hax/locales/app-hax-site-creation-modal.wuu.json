@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "网站创建当中...",
   "siteCreatedExclaim": "网站创建好了!",
   "closeModal": "关脱对话框",
-  "siteNameRequired": "网站名字一定要填",
+  "siteNameRequired": "请输入网站名字。",
   "siteNameMinLength": "网站名字至少要 3 个字符",
   "siteNameMaxLength": "网站名字要少于 50 个字符",
   "siteNameInvalidCharacters": "网站名字只好有字母、数字、空格、连字符搭下划线",

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Ба",
-        "description": "Ин ба кӣ фиристода мешавад?"
+        "description": "Шахсе, ки корт ба ӯ фиристода мешавад."
       },
       {
         "property": "from",
         "title": "Аз",
-        "description": "Шумо кистед?"
+        "description": "Номи шумо ҳамчун фиристандаи корт."
       },
       {
         "property": "message",
         "title": "Паём",
-        "description": "Шумо чӣ гуфтан мехоҳед?"
+        "description": "Навиштаи пушти корт."
       },
       {
         "property": "postMarkLocations",
         "title": "Мӯҳри почта аз",
-        "description": "Ин корт аз куҷо фиристода шудааст?"
+        "description": "Ҷойҳои рӯи мӯҳри почта, масалан Париж - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Манбаи акси асосӣ",
-        "description": "Акси шумо дар куҷо ҷойгир аст?"
+        "description": "Акси рӯи корт."
       },
       {
         "property": "stampSrc",
         "title": "Манбаи акси марка",
-        "description": "Акси шумо дар куҷо ҷойгир аст?"
+        "description": "Расми рӯи марка."
       }
     ]
   }

@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Útgivið",
-        "description": "Óútgivnar síður eru fjaldar fyri endabrúkarum."
+        "description": "Vitjandi síggja bara útgivnar síður. Verður útgávan tikin aftur, verða henda síðan og allar síður undir henni fjaldar fyri vitjandi, eisini í valmyndum; innritaðir ritstjórar síggja tær framvegis."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Læs síðu",
-        "description": "Læs ella lat upp allar eindir á hesi síðuni."
+        "description": "Steðga broytingum á hesi síðuni (innihald, útgávustøða, striking), til hon verður læst upp. Tað broytir ikki, hvør kann síggja hana."
       },
       {
         "property": "overridePathauto",

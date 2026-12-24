@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "收件人",
-        "description": "寄拨啥人？"
+        "description": "卡片寄拨个人。"
       },
       {
         "property": "from",
         "title": "寄件人",
-        "description": "侬是啥人？"
+        "description": "侬个名字，作为卡片个寄件人。"
       },
       {
         "property": "message",
         "title": "留言",
-        "description": "侬想讲点啥？"
+        "description": "卡片背面个留言。"
       },
       {
         "property": "postMarkLocations",
         "title": "邮戳地点",
-        "description": "搿张卡片从啥地方寄出来个？"
+        "description": "邮戳浪个地方，比方巴黎 - 罗马。"
       },
       {
         "property": "photoSrc",
         "title": "主照片来源",
-        "description": "侬个照片勒啥地方？"
+        "description": "卡片正面个照片。"
       },
       {
         "property": "stampSrc",
         "title": "邮票照片来源",
-        "description": "侬个照片勒啥地方？"
+        "description": "邮票浪个图片。"
       }
     ]
   }

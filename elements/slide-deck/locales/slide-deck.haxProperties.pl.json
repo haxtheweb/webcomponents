@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Pokaz slajdów",
-    "description": "Prezentuj zaimportowaną prezentację PowerPoint slajd po slajdzie, z notatkami prelegenta."
+    "description": "Prezentuj zaimportowaną prezentację PowerPoint slajd po slajdzie, z notatkami prelegenta i opcjonalną narracją nagraną do każdego slajdu."
   },
   "settings": {
     "configure": [

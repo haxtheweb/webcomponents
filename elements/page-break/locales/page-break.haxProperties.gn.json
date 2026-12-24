@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Oñemoherakuãma",
-        "description": "Kuatiarogue oñemoherakuã'ỹva okañy puruhára pahaguágui."
+        "description": "Pohuhára ohecha kuatiarogue oñemoherakuãva añoite. Noñemoherakuãvéi ramo, okañy ko kuatiarogue ha opaite oĩva iguýpe pohuharakuéragui, poravorãme jepe; editor oikéva ohecha gueteri."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Emboty kuatiarogue",
-        "description": "Emboty térã embojuruja opaite mba'e ko kuatiaroguépe."
+        "description": "Ejoko ñemoambue ko kuatiaroguépe (hetepy, ñemoherakuã rekotee, ñemboguete) ojepe'a peve. Nomoambuéi mávapa ikatu ohecha."
       },
       {
         "property": "overridePathauto",

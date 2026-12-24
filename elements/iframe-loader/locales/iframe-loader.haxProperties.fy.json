@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Boarne-URL",
-        "description": "Boarne-URL."
+        "description": "Adres fan de webside dy't ynsletten wurde moat."
       },
       {
         "property": "height",
         "title": "Hichte",
-        "description": "Hichte fan de iframe."
+        "description": "Hichte fan de ynsletten side."
       },
       {
         "property": "width",
         "title": "Breedte",
-        "description": "Breedte fan de iframe."
+        "description": "Breedte fan de ynsletten side."
       }
     ],
     "advanced": [

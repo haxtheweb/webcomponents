@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL منبع",
-        "description": "URL منبع."
+        "description": "پیوند کانال Discord (discord.com/channels/…) برای نمایش به‌صورت ابزارک زنده."
       }
     ],
     "advanced": [

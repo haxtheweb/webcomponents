@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publicada",
-        "description": "Les pàgines no publicades s'amaguen als usuaris finals."
+        "description": "Els visitants només veuen les pàgines publicades. Si en cancel·les la publicació, aquesta pàgina i totes les que en pengen s'amaguen als visitants, també als menús; els editors que han iniciat la sessió encara la veuen."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Bloqueja la pàgina",
-        "description": "Bloqueja o desbloqueja tots els elements d'aquesta pàgina."
+        "description": "Atura els canvis en aquesta pàgina (contingut, estat de publicació, supressió) fins que es desbloquegi. No canvia qui la pot veure."
       },
       {
         "property": "overridePathauto",

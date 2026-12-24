@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Encapçalament de text.",
+        "description": "Text que es mostra sobre la imatge, en una franja que els lectors poden amagar.",
         "title": "Peu"
       }
     ]

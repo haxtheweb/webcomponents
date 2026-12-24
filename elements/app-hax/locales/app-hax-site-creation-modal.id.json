@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Membuat Situs...",
   "siteCreatedExclaim": "Situs Dibuat!",
   "closeModal": "Tutup modal",
-  "siteNameRequired": "Nama situs wajib diisi",
+  "siteNameRequired": "Masukkan nama untuk situs ini.",
   "siteNameMinLength": "Nama situs minimal 3 karakter",
   "siteNameMaxLength": "Nama situs harus kurang dari 50 karakter",
   "siteNameInvalidCharacters": "Nama situs hanya boleh berisi huruf, angka, spasi, tanda hubung, dan garis bawah",

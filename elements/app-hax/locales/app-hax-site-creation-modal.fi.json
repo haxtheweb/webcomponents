@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Luodaan sivustoa...",
   "siteCreatedExclaim": "Sivusto luotu!",
   "closeModal": "Sulje ikkuna",
-  "siteNameRequired": "Sivuston nimi vaaditaan",
+  "siteNameRequired": "Anna sivustolle nimi.",
   "siteNameMinLength": "Sivuston nimen on oltava vähintään 3 merkkiä",
   "siteNameMaxLength": "Sivuston nimen on oltava alle 50 merkkiä",
   "siteNameInvalidCharacters": "Sivuston nimessä voi olla vain kirjaimia, numeroita, välilyöntejä, yhdysviivoja ja alaviivoja",

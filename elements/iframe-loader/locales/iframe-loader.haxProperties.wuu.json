@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "资源 URL",
-        "description": "资源 URL。"
+        "description": "要嵌入个网页地址。"
       },
       {
         "property": "height",
         "title": "高度",
-        "description": "Iframe 高度。"
+        "description": "嵌入页面个高度。"
       },
       {
         "property": "width",
         "title": "宽度",
-        "description": "Iframe 宽度。"
+        "description": "嵌入页面个宽度。"
       }
     ],
     "advanced": [

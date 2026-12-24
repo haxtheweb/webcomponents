@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL zasobu",
-        "description": "URL zasobu."
+        "description": "Link do kanału Discord (discord.com/channels/…), który ma być wyświetlany jako widżet na żywo."
       }
     ],
     "advanced": [

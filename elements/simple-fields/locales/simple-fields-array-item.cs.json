@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Změnit pořadí této položky",
+  "reorderThisItem": "Posunout tuto položku nahoru nebo dolů",
   "up": "Nahoru",
   "down": "Dolů",
   "showItemFields": "Zobrazit všechna pole této položky",
   "hideItemFields": "Skrýt pole této položky",
-  "copyThisItem": "Kopírovat tuto položku",
-  "remove": "Odebrat"
+  "copyThisItem": "Duplikovat tuto položku",
+  "remove": "Odebrat tuto položku"
 }

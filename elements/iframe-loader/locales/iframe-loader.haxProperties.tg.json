@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL-и манбаъ",
-        "description": "URL-и манбаъ."
+        "description": "Суроғаи веб-саҳифае, ки ҷойгир карда мешавад."
       },
       {
         "property": "height",
         "title": "Баландӣ",
-        "description": "Баландии iframe."
+        "description": "Баландии саҳифаи ҷойгиршуда."
       },
       {
         "property": "width",
         "title": "Паҳноӣ",
-        "description": "Паҳноии iframe."
+        "description": "Паҳноии саҳифаи ҷойгиршуда."
       }
     ],
     "advanced": [

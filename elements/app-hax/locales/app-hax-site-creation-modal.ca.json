@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "S'està creant el lloc...",
   "siteCreatedExclaim": "Lloc creat!",
   "closeModal": "Tanca el modal",
-  "siteNameRequired": "El nom del lloc és obligatori",
+  "siteNameRequired": "Introdueix un nom per al lloc.",
   "siteNameMinLength": "El nom del lloc ha de tenir almenys 3 caràcters",
   "siteNameMaxLength": "El nom del lloc ha de tenir menys de 50 caràcters",
   "siteNameInvalidCharacters": "El nom del lloc només pot contenir lletres, números, espais, guionets i guions baixos",

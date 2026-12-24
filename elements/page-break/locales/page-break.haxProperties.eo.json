@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publikigita",
-        "description": "Nepublikigitaj paĝoj estas kaŝitaj de finuzantoj."
+        "description": "Vizitantoj vidas nur publikigitajn paĝojn. Malpublikigo kaŝas ĉi tiun paĝon kaj ĉiujn paĝojn sub ĝi de vizitantoj, ankaŭ en menuoj; ensalutintaj redaktantoj ankoraŭ vidas ĝin."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Ŝlosi paĝon",
-        "description": "Ŝlosi aŭ malŝlosi ĉiujn elementojn sur ĉi tiu paĝo."
+        "description": "Malhelpi ŝanĝojn al ĉi tiu paĝo (enhavo, publikiga stato, forigo) ĝis ĝi estos malŝlosita. Ne ŝanĝas, kiu povas vidi ĝin."
       },
       {
         "property": "overridePathauto",

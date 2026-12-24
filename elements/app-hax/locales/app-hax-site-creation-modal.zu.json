@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Kudalwa Isayithi...",
   "siteCreatedExclaim": "Isayithi Idaliwe!",
   "closeModal": "Vala iwindi",
-  "siteNameRequired": "Igama lesayithi liyadingeka",
+  "siteNameRequired": "Faka igama lesayithi.",
   "siteNameMinLength": "Igama lesayithi kufanele libe nezinhlamvu okungenani ezi-3",
   "siteNameMaxLength": "Igama lesayithi kufanele libe nezinhlamvu ezingaphansi kwama-50",
   "siteNameInvalidCharacters": "Igama lesayithi lingaqukatha kuphela izinhlamvu, izinombolo, izikhala, ama-hyphen, nama-underscore",

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL на ресурса",
-        "description": "URL на ресурса."
+        "description": "Адрес на уеб страницата за вграждане."
       },
       {
         "property": "height",
         "title": "Височина",
-        "description": "Височина на iframe."
+        "description": "Височина на вградената страница."
       },
       {
         "property": "width",
         "title": "Ширина",
-        "description": "Ширина на iframe."
+        "description": "Ширина на вградената страница."
       }
     ],
     "advanced": [

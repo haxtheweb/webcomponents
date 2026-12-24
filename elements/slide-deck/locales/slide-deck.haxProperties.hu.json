@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Diasor",
-    "description": "Importált PowerPoint-diasor bemutatása diánként, előadói jegyzetekkel."
+    "description": "Importált PowerPoint-diasor bemutatása diánként, előadói jegyzetekkel és diánként felvehető, választható narrációval."
   },
   "settings": {
     "configure": [

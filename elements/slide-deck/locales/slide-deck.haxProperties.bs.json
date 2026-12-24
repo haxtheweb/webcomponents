@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Prezentacija",
-    "description": "Prikažite uvezenu PowerPoint prezentaciju slajd po slajd, s bilješkama govornika."
+    "description": "Prikažite uvezenu PowerPoint prezentaciju slajd po slajd, s bilješkama govornika i opcionalnom naracijom snimljenom za svaki slajd."
   },
   "settings": {
     "configure": [

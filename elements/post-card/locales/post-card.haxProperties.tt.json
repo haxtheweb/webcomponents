@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Кемгә",
-        "description": "Бу кемгә җибәрелә?"
+        "description": "Открытка кемгә адресланган."
       },
       {
         "property": "from",
         "title": "Кемнән",
-        "description": "Сез кем?"
+        "description": "Открытканы җибәрүче буларак сезнең исемегез."
       },
       {
         "property": "message",
         "title": "Хәбәр",
-        "description": "Нәрсә әйтергә телисез?"
+        "description": "Открытканың арткы ягындагы язу."
       },
       {
         "property": "postMarkLocations",
         "title": "Почта штампы урыны",
-        "description": "Бу открытка кайдан җибәрелгән?"
+        "description": "Почта мөһерендәге урыннар, мәсәлән, Париж - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Төп фото чыганагы",
-        "description": "Фотоның кайда урнашкан?"
+        "description": "Открытканың алгы ягындагы фото."
       },
       {
         "property": "stampSrc",
         "title": "Марка фотосы чыганагы",
-        "description": "Фотоның кайда урнашкан?"
+        "description": "Маркадагы рәсем."
       }
     ]
   }

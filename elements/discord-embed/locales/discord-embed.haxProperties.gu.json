@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "સંસાધન URL",
-        "description": "સંસાધન URL."
+        "description": "લાઇવ વિજેટ તરીકે બતાવવા માટે Discord ચેનલની લિંક (discord.com/channels/…)."
       }
     ],
     "advanced": [

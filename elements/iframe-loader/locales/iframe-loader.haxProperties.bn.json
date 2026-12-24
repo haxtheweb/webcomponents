@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "রিসোর্স URL",
-        "description": "রিসোর্স URL।"
+        "description": "যে ওয়েব পৃষ্ঠা এমবেড করতে চান তার ঠিকানা।"
       },
       {
         "property": "height",
         "title": "উচ্চতা",
-        "description": "iframe-এর উচ্চতা।"
+        "description": "এমবেড করা পৃষ্ঠার উচ্চতা।"
       },
       {
         "property": "width",
         "title": "প্রস্থ",
-        "description": "iframe-এর প্রস্থ।"
+        "description": "এমবেড করা পৃষ্ঠার প্রস্থ।"
       }
     ],
     "advanced": [

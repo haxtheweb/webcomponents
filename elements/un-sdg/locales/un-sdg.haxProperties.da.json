@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Mål",
-        "description": "UN SDG-nummer."
+        "description": "Hvilket af FN's 17 verdensmål for bæredygtig udvikling der skal vises."
       },
       {
         "property": "colorOnly",

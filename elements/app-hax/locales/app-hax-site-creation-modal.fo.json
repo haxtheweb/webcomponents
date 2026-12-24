@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Stovni vevstað...",
   "siteCreatedExclaim": "Vevstaður stovnaður!",
   "closeModal": "Lat glugga aftur",
-  "siteNameRequired": "Navn á vevstaði er kravt",
+  "siteNameRequired": "Skriva eitt navn á vevstaðin.",
   "siteNameMinLength": "Navn á vevstaði má vera í minsta lagi 3 tekn",
   "siteNameMaxLength": "Navn á vevstaði má vera styttri enn 50 tekn",
   "siteNameInvalidCharacters": "Navn á vevstaði kann bara innihalda bókstavir, tøl, millumrúm, bindistrikur og undirstrikur",

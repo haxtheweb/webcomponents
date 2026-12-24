@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "هدف",
-        "description": "شمارهٔ UN SDG."
+        "description": "کدام‌یک از ۱۷ هدف توسعهٔ پایدار سازمان ملل نشان داده شود."
       },
       {
         "property": "colorOnly",

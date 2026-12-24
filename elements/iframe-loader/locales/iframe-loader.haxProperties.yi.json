@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "רעסורס־URL",
-        "description": "רעסורס־URL."
+        "description": "אַדרעס פֿונעם וועבבלאַט וואָס מע וויל אײַנבעטן."
       },
       {
         "property": "height",
         "title": "הייך",
-        "description": "הייך פֿונעם iframe."
+        "description": "הייך פֿונעם אײַנגעבעטן בלאַט."
       },
       {
         "property": "width",
         "title": "ברייט",
-        "description": "ברייט פֿונעם iframe."
+        "description": "ברייט פֿונעם אײַנגעבעטן בלאַט."
       }
     ],
     "advanced": [

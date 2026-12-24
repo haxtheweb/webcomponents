@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "ध्येय",
-        "description": "UN SDG क्रमांक."
+        "description": "संयुक्त राष्ट्रांच्या 17 शाश्वत विकास उद्दिष्टांपैकी कोणते दाखवायचे."
       },
       {
         "property": "colorOnly",

@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Urutkan ulang item ini",
+  "reorderThisItem": "Pindahkan item ini ke atas atau ke bawah",
   "up": "Atas",
   "down": "Bawah",
   "showItemFields": "Tampilkan semua bidang untuk item ini",
   "hideItemFields": "Sembunyikan bidang untuk item ini",
-  "copyThisItem": "Salin item ini",
-  "remove": "Hapus"
+  "copyThisItem": "Duplikatkan item ini",
+  "remove": "Hapus item ini"
 }

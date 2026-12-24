@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ռեսուրսի URL",
-        "description": "Ռեսուրսի URL-ը։"
+        "description": "Ներկառուցվող վեբ էջի հասցեն։"
       },
       {
         "property": "height",
         "title": "Բարձրություն",
-        "description": "Iframe-ի բարձրությունը։"
+        "description": "Ներկառուցված էջի բարձրությունը։"
       },
       {
         "property": "width",
         "title": "Լայնություն",
-        "description": "Iframe-ի լայնությունը։"
+        "description": "Ներկառուցված էջի լայնությունը։"
       }
     ],
     "advanced": [

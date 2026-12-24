@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Kua whakaputaina",
-        "description": "Ka hunaia ngā whārangi kāore anō kia whakaputaina mai i ngā kaiwhakamahi."
+        "description": "Ka kite anake ngā manuhiri i ngā whārangi kua whakaputaina. Ki te whakakorea te whakaputanga, ka hunaia tēnei whārangi me ngā whārangi katoa kei raro iho i ngā manuhiri, tae atu ki ngā tahua; ka kite tonu ngā ētita kua takiuru."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Rakaina te whārangi",
-        "description": "Rakaina, wetekina rānei ngā huānga katoa o tēnei whārangi."
+        "description": "Āraia ngā panonitanga ki tēnei whārangi (ihirangi, tūnga whakaputa, te muku) kia wetekina rā anō. Kāore e panoni ko wai ka kite."
       },
       {
         "property": "overridePathauto",

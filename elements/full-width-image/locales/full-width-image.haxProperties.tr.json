@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Metin başlığı.",
+        "description": "Resmin üzerinde, okuyucuların gizleyebileceği bir şeritte gösterilen metin.",
         "title": "Altyazı"
       }
     ]

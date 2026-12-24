@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Mətn başlığı.",
+        "description": "Şəklin üzərində, oxucuların gizlədə bildiyi zolaqda göstərilən mətn.",
         "title": "Başlıq yazısı"
       }
     ]

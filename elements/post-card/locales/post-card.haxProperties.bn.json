@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "প্রাপক",
-        "description": "এটি কার কাছে যাচ্ছে?"
+        "description": "কার্ডটি যাঁর উদ্দেশে লেখা।"
       },
       {
         "property": "from",
         "title": "প্রেরক",
-        "description": "আপনি কে?"
+        "description": "কার্ডের প্রেরক হিসেবে আপনার নাম।"
       },
       {
         "property": "message",
         "title": "বার্তা",
-        "description": "আপনি কী বলতে চান?"
+        "description": "কার্ডের পেছনের বার্তা।"
       },
       {
         "property": "postMarkLocations",
         "title": "ডাকছাপের স্থান",
-        "description": "এই কার্ডটি কোথা থেকে পাঠানো হয়েছে?"
+        "description": "ডাকমোহরে থাকা জায়গার নাম, যেমন প্যারিস - রোম।"
       },
       {
         "property": "photoSrc",
         "title": "প্রধান ছবির উৎস",
-        "description": "আপনার ছবিটি কোথায় আছে?"
+        "description": "কার্ডের সামনের ছবি।"
       },
       {
         "property": "stampSrc",
         "title": "স্ট্যাম্পের ছবির উৎস",
-        "description": "আপনার ছবিটি কোথায় আছে?"
+        "description": "ডাকটিকিটের ছবি।"
       }
     ]
   }

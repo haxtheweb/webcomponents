@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Прављење сајта...",
   "siteCreatedExclaim": "Сајт је направљен!",
   "closeModal": "Затвори модални прозор",
-  "siteNameRequired": "Назив сајта је обавезан",
+  "siteNameRequired": "Унесите назив сајта.",
   "siteNameMinLength": "Назив сајта мора имати најмање 3 знака",
   "siteNameMaxLength": "Назив сајта мора имати мање од 50 знакова",
   "siteNameInvalidCharacters": "Назив сајта може садржати само слова, бројеве, размаке, цртице и доње црте",

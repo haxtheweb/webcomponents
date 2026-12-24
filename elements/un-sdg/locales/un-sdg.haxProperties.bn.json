@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "লক্ষ্য",
-        "description": "UN SDG নম্বর।"
+        "description": "জাতিসংঘের ১৭টি টেকসই উন্নয়ন লক্ষ্যের মধ্যে কোনটি দেখানো হবে।"
       },
       {
         "property": "colorOnly",

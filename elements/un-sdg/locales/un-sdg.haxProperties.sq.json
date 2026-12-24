@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Objektivi",
-        "description": "Numri i SDG të UN."
+        "description": "Cili nga 17 Objektivat e Zhvillimit të Qëndrueshëm të OKB-së do të shfaqet."
       },
       {
         "property": "colorOnly",

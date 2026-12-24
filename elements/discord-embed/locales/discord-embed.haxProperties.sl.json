@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL vira",
-        "description": "URL vira."
+        "description": "Povezava do kanala Discord (discord.com/channels/…), ki bo prikazan kot pripomoček v živo."
       }
     ],
     "advanced": [

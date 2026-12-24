@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "प्रति",
-        "description": "हे कोणाला जात आहे?"
+        "description": "ज्या व्यक्तीला उद्देशून कार्ड लिहिले आहे ती व्यक्ती."
       },
       {
         "property": "from",
         "title": "प्रेषक",
-        "description": "तुम्ही कोण आहात?"
+        "description": "कार्ड पाठवणारी व्यक्ती म्हणून तुमचे नाव."
       },
       {
         "property": "message",
         "title": "संदेश",
-        "description": "तुम्हाला काय सांगायचे आहे?"
+        "description": "कार्डच्या मागील बाजूचा संदेश."
       },
       {
         "property": "postMarkLocations",
         "title": "पोस्टमार्क ठिकाण",
-        "description": "हे कार्ड कुठून पाठवले गेले?"
+        "description": "टपाल शिक्क्यावरील ठिकाणे, जसे की पॅरिस - रोम."
       },
       {
         "property": "photoSrc",
         "title": "मुख्य फोटोचा स्रोत",
-        "description": "तुमचा फोटो कुठे आहे?"
+        "description": "कार्डच्या पुढील बाजूचा फोटो."
       },
       {
         "property": "stampSrc",
         "title": "स्टॅम्प फोटोचा स्रोत",
-        "description": "तुमचा फोटो कुठे आहे?"
+        "description": "टपाल तिकिटावरील चित्र."
       }
     ]
   }

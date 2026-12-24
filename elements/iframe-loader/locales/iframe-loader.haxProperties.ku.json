@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ya Çavkaniyê",
-        "description": "URL ya çavkaniyê."
+        "description": "Navnîşana rûpela webê ya ku tê bicihkirin."
       },
       {
         "property": "height",
         "title": "Bilindahî",
-        "description": "Bilindahiya iframe."
+        "description": "Bilindahiya rûpela bicihkirî."
       },
       {
         "property": "width",
         "title": "Firehî",
-        "description": "Firehiya iframe."
+        "description": "Firehiya rûpela bicihkirî."
       }
     ],
     "advanced": [

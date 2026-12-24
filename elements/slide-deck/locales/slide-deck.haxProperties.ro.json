@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Prezentare cu diapozitive",
-    "description": "Prezintă o prezentare PowerPoint importată diapozitiv cu diapozitiv, cu note pentru prezentator."
+    "description": "Afișează o prezentare PowerPoint importată, diapozitiv cu diapozitiv, cu note pentru prezentator și narațiune opțională înregistrată pentru fiecare diapozitiv."
   },
   "settings": {
     "configure": [

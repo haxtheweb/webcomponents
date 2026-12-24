@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Skep tans webwerf...",
   "siteCreatedExclaim": "Webwerf geskep!",
   "closeModal": "Maak modale venster toe",
-  "siteNameRequired": "Webwerfnaam is verpligtend",
+  "siteNameRequired": "Voer 'n naam vir die werf in.",
   "siteNameMinLength": "Webwerfnaam moet ten minste 3 karakters lank wees",
   "siteNameMaxLength": "Webwerfnaam moet minder as 50 karakters lank wees",
   "siteNameInvalidCharacters": "Webwerfnaam mag slegs letters, syfers, spasies, koppeltekens en onderstrepe bevat",

@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "שינוי סדר פריט זה",
+  "reorderThisItem": "הזזת פריט זה למעלה או למטה",
   "up": "למעלה",
   "down": "למטה",
   "showItemFields": "הצגת כל השדות של פריט זה",
   "hideItemFields": "הסתרת השדות של פריט זה",
-  "copyThisItem": "העתקת פריט זה",
-  "remove": "הסרה"
+  "copyThisItem": "שכפול פריט זה",
+  "remove": "הסרת פריט זה"
 }

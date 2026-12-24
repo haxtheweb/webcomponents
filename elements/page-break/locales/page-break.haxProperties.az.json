@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Dərc edilib",
-        "description": "Dərc edilməmiş səhifələr son istifadəçilərdən gizlədilir."
+        "description": "Ziyarətçilər yalnız dərc edilmiş səhifələri görür. Dərcdən çıxarmaq bu səhifəni və altındakı bütün səhifələri ziyarətçilərdən, o cümlədən menyulardan gizlədir; daxil olmuş redaktorlar onu yenə görür."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Səhifəni kilidlə",
-        "description": "Bu səhifədəki bütün elementləri kilidlə və ya kilidi aç."
+        "description": "Kilid açılana qədər bu səhifədə dəyişikliklərin (məzmun, dərc statusu, silmə) qarşısını al. Səhifəni kimin görə biləcəyini dəyişmir."
       },
       {
         "property": "overridePathauto",

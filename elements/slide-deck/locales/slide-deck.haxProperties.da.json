@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Diasshow",
-    "description": "Præsenter et importeret PowerPoint-diasshow dias for dias med talernoter."
+    "description": "Præsenter et importeret PowerPoint-diasshow dias for dias med talernoter og valgfri fortællerstemme optaget til hvert dias."
   },
   "settings": {
     "configure": [

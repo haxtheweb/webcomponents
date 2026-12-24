@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Rennimyndaframløga",
-    "description": "Framlegg eina innflutta PowerPoint-framløgu rennimynd fyri rennimynd, við notatum hjá talaranum."
+    "description": "Framlegg eina innflutta PowerPoint-framløgu rennimynd fyri rennimynd, við notatum hjá talaranum og valfríari frásøgn, sum er upptikin til hvørja rennimynd."
   },
   "settings": {
     "configure": [

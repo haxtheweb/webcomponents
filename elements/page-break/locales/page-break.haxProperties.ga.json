@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Foilsithe",
-        "description": "Bíonn leathanaigh neamhfhoilsithe i bhfolach ar úsáideoirí deiridh."
+        "description": "Ní fheiceann cuairteoirí ach leathanaigh fhoilsithe. Má dhífhoilsítear an leathanach seo, ceiltear é féin agus gach leathanach faoi ar chuairteoirí, sna roghchláir san áireamh; feiceann eagarthóirí atá logáilte isteach fós é."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Cuir glas ar an leathanach",
-        "description": "Cuir glas ar gach eilimint ar an leathanach seo nó bain an glas díobh."
+        "description": "Cuir cosc ar athruithe ar an leathanach seo (ábhar, stádas foilsithe, scriosadh) go dtí go mbainfear an glas de. Ní athraíonn sé cé atá in ann é a fheiceáil."
       },
       {
         "property": "overridePathauto",

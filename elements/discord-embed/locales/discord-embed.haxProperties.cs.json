@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL zdroje",
-        "description": "URL zdroje."
+        "description": "Odkaz na kanál Discord (discord.com/channels/…), který se zobrazí jako živý widget."
       }
     ],
     "advanced": [

@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Vytvára sa web...",
   "siteCreatedExclaim": "Web vytvorený!",
   "closeModal": "Zavrieť okno",
-  "siteNameRequired": "Názov webu je povinný",
+  "siteNameRequired": "Zadajte názov webu.",
   "siteNameMinLength": "Názov webu musí mať aspoň 3 znaky",
   "siteNameMaxLength": "Názov webu musí mať menej ako 50 znakov",
   "siteNameInvalidCharacters": "Názov webu môže obsahovať len písmená, číslice, medzery, spojovníky a podčiarkovníky",

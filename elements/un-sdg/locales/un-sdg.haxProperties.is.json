@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Markmið",
-        "description": "Númer UN SDG."
+        "description": "Hvert af 17 heimsmarkmiðum Sameinuðu þjóðanna á að sýna."
       },
       {
         "property": "colorOnly",

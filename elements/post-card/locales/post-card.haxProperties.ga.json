@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Chuig",
-        "description": "Cé chuige a bhfuil sé seo ag dul?"
+        "description": "An duine a bhfuil an cárta seolta chuige nó chuici."
       },
       {
         "property": "from",
         "title": "Ó",
-        "description": "Cé thusa?"
+        "description": "D'ainm, mar sheoltóir an chárta."
       },
       {
         "property": "message",
         "title": "Teachtaireacht",
-        "description": "Cad ba mhaith leat a rá?"
+        "description": "An nóta ar chúl an chárta."
       },
       {
         "property": "postMarkLocations",
         "title": "Postmharc Ó",
-        "description": "Cén áit ar seoladh an cárta seo uaithi?"
+        "description": "Áiteanna ar an bpostmharc, amhail Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Foinse an Phríomhghrianghraif",
-        "description": "Cá bhfuil do ghrianghraf?"
+        "description": "An grianghraf ar aghaidh an chárta."
       },
       {
         "property": "stampSrc",
         "title": "Foinse Grianghraif an Stampa",
-        "description": "Cá bhfuil do ghrianghraf?"
+        "description": "An pictiúr ar an stampa."
       }
     ]
   }

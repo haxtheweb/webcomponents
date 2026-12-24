@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kanggo",
-        "description": "Iki kanggo sapa?"
+        "description": "Wong sing dituju kertu iki."
       },
       {
         "property": "from",
         "title": "Saka",
-        "description": "Sampeyan sapa?"
+        "description": "Jeneng sampeyan, minangka pangirim kertu."
       },
       {
         "property": "message",
         "title": "Pesen",
-        "description": "Sampeyan arep ngomong apa?"
+        "description": "Cathetan ing mburi kertu."
       },
       {
         "property": "postMarkLocations",
         "title": "Cap Pos Saka",
-        "description": "Kertu iki dikirim saka ngendi?"
+        "description": "Panggonan ing cap pos, kaya ta Paris - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Sumber Foto Utama",
-        "description": "Foto sampeyan ana ing ngendi?"
+        "description": "Foto ing sisih ngarep kertu."
       },
       {
         "property": "stampSrc",
         "title": "Sumber Foto Prangko",
-        "description": "Foto sampeyan ana ing ngendi?"
+        "description": "Gambar ing prangko."
       }
     ]
   }

@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "هن شيءِ جي ترتيب بدلايو",
+  "reorderThisItem": "هيءَ شيءِ مٿي يا هيٺ ڪريو",
   "up": "مٿي",
   "down": "هيٺ",
   "showItemFields": "هن شيءِ جا سڀ خانا ڏيکاريو",
   "hideItemFields": "هن شيءِ جا خانا لڪايو",
-  "copyThisItem": "هيءَ شيءِ ڪاپي ڪريو",
-  "remove": "هٽايو"
+  "copyThisItem": "هن شيءِ جو نقل ٺاهيو",
+  "remove": "هيءَ شيءِ هٽايو"
 }

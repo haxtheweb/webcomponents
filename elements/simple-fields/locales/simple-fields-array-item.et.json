@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Muuda selle üksuse järjekorda",
+  "reorderThisItem": "Liiguta seda üksust üles või alla",
   "up": "Üles",
   "down": "Alla",
   "showItemFields": "Näita selle üksuse kõiki välju",
   "hideItemFields": "Peida selle üksuse väljad",
-  "copyThisItem": "Kopeeri see üksus",
-  "remove": "Eemalda"
+  "copyThisItem": "Dubleeri see üksus",
+  "remove": "Eemalda see üksus"
 }

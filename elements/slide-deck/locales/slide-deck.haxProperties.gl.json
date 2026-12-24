@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Presentación de diapositivas",
-    "description": "Presenta unha presentación de PowerPoint importada diapositiva a diapositiva, coas notas do relator."
+    "description": "Mostra unha presentación de PowerPoint importada diapositiva a diapositiva, con notas do relator e narración opcional gravada para cada diapositiva."
   },
   "settings": {
     "configure": [

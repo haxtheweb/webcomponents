@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kam",
-        "description": "Kam tā adresēta?"
+        "description": "Persona, kurai kartīte ir adresēta."
       },
       {
         "property": "from",
         "title": "No",
-        "description": "Kas jūs esat?"
+        "description": "Jūsu vārds kā kartītes sūtītājam."
       },
       {
         "property": "message",
         "title": "Ziņa",
-        "description": "Ko vēlaties pateikt?"
+        "description": "Ziņa kartītes otrā pusē."
       },
       {
         "property": "postMarkLocations",
         "title": "Pasta zīmogs no",
-        "description": "No kurienes šī kartīte tika nosūtīta?"
+        "description": "Vietas pasta zīmogā, piemēram, Parīze - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Galvenās fotogrāfijas avots",
-        "description": "Kur atrodas jūsu fotogrāfija?"
+        "description": "Fotogrāfija kartītes priekšpusē."
       },
       {
         "property": "stampSrc",
         "title": "Pastmarkas fotogrāfijas avots",
-        "description": "Kur atrodas jūsu fotogrāfija?"
+        "description": "Attēls uz pastmarkas."
       }
     ]
   }

@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Tavoite",
-        "description": "UN SDG -tavoitteen numero."
+        "description": "Mikä YK:n 17 kestävän kehityksen tavoitteesta näytetään."
       },
       {
         "property": "colorOnly",

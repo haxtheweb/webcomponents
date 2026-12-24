@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "සම්පත් URL",
-        "description": "සම්පත් URL."
+        "description": "කාවැද්දීමට අවශ්‍ය වෙබ් පිටුවේ ලිපිනය."
       },
       {
         "property": "height",
         "title": "උස",
-        "description": "Iframe උස."
+        "description": "කාවැද්දූ පිටුවේ උස."
       },
       {
         "property": "width",
         "title": "පළල",
-        "description": "Iframe පළල."
+        "description": "කාවැද්දූ පිටුවේ පළල."
       }
     ],
     "advanced": [

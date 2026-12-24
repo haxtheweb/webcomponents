@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Ku",
-        "description": "Liya kubani?"
+        "description": "Umntu ekubhekiswe kuye ikhadi."
       },
       {
         "property": "from",
         "title": "Ukusuka ku",
-        "description": "Ungubani?"
+        "description": "Igama lakho, njengomthumeli wekhadi."
       },
       {
         "property": "message",
         "title": "Umyalezo",
-        "description": "Ufuna ukuthini?"
+        "description": "Umyalezo ongasemva kwekhadi."
       },
       {
         "property": "postMarkLocations",
         "title": "Litywinwe e",
-        "description": "Eli khadi lithunyelwe uphi?"
+        "description": "Iindawo ezikwisitampu seposi, ezifana neParis - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Umthombo weFoto ePhambili",
-        "description": "Ifoto yakho iphi?"
+        "description": "Ifoto engaphambili kwekhadi."
       },
       {
         "property": "stampSrc",
         "title": "Umthombo weFoto yeSitampu",
-        "description": "Ifoto yakho iphi?"
+        "description": "Umfanekiso okwisitampu."
       }
     ]
   }

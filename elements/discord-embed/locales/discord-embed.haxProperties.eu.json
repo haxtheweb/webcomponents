@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Baliabidearen URLa",
-        "description": "Baliabidearen URLa."
+        "description": "Zuzeneko widget gisa erakusteko Discord kanalaren esteka (discord.com/channels/…)."
       }
     ],
     "advanced": [

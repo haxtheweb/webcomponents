@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Resurs-URL",
-        "description": "Resurs-URL."
+        "description": "Adress till webbsidan som ska bäddas in."
       },
       {
         "property": "height",
         "title": "Höjd",
-        "description": "Iframens höjd."
+        "description": "Den inbäddade sidans höjd."
       },
       {
         "property": "width",
         "title": "Bredd",
-        "description": "Iframens bredd."
+        "description": "Den inbäddade sidans bredd."
       }
     ],
     "advanced": [

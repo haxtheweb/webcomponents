@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Cél",
-        "description": "Az UN SDG cél száma."
+        "description": "Az ENSZ 17 fenntartható fejlődési célja közül a megjelenítendő."
       },
       {
         "property": "colorOnly",

@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "د سرچینې URL",
-        "description": "د سرچینې URL."
+        "description": "د Discord د چینل لینک (discord.com/channels/…) چې د ژوندي ویجټ په توګه وښودل شي."
       }
     ],
     "advanced": [

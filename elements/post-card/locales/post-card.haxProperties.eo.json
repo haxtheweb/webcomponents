@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Al",
-        "description": "Al kiu ĝi estas sendata?"
+        "description": "La persono, al kiu la karto estas adresita."
       },
       {
         "property": "from",
         "title": "De",
-        "description": "Kiu vi estas?"
+        "description": "Via nomo, kiel sendinto de la karto."
       },
       {
         "property": "message",
         "title": "Mesaĝo",
-        "description": "Kion vi volas diri?"
+        "description": "La mesaĝo sur la dorso de la karto."
       },
       {
         "property": "postMarkLocations",
         "title": "Poŝtstampita en",
-        "description": "De kie ĉi tiu karto estis sendita?"
+        "description": "Lokoj sur la poŝtstampo, ekzemple Parizo - Romo."
       },
       {
         "property": "photoSrc",
         "title": "Fonto de la ĉefa foto",
-        "description": "Kie troviĝas via foto?"
+        "description": "La foto sur la fronto de la karto."
       },
       {
         "property": "stampSrc",
         "title": "Fonto de la poŝtmarka foto",
-        "description": "Kie troviĝas via foto?"
+        "description": "La bildo sur la poŝtmarko."
       }
     ]
   }

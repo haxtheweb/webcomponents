@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tekstiotsikko.",
+        "description": "Kuvan päällä näkyvä teksti palkissa, jonka lukijat voivat piilottaa.",
         "title": "Kuvateksti"
       }
     ]

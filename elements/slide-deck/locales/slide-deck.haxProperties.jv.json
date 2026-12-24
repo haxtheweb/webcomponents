@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Set slide",
-    "description": "Presentasèkaké set PowerPoint sing diimpor slide siji-siji, kanthi cathetan pamicara."
+    "description": "Presentasèkaké set PowerPoint sing diimpor slide siji-siji, kanthi cathetan pamicara lan narasi opsional sing direkam saben slide."
   },
   "settings": {
     "configure": [

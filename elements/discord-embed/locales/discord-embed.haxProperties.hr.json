@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL resursa",
-        "description": "URL resursa."
+        "description": "Poveznica na Discord kanal (discord.com/channels/…) koji će se prikazati kao widget uživo."
       }
     ],
     "advanced": [

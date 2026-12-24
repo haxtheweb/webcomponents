@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publizéiert",
-        "description": "Net publizéiert Säite si fir Endbenotzer verstoppt."
+        "description": "Visiteure gesinn nëmme publizéiert Säiten. Wann Dir d'Publikatioun zréckzitt, ginn dës Säit an all Säiten drënner fir Visiteure verstoppt, och an de Menüen; ageloggt Editore gesinn se nach ëmmer."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Säit spären",
-        "description": "All Elementer op dëser Säit spären oder entspären."
+        "description": "Ännerungen un dëser Säit (Inhalt, Publikatiounsstatus, Läschen) verhënneren, bis se entspaart ass. Ännert net, wien se gesäit."
       },
       {
         "property": "overridePathauto",

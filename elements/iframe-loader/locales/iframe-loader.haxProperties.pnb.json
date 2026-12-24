@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "وسیلے دا URL",
-        "description": "وسیلے دا URL۔"
+        "description": "جیہڑا ویب صفحہ پاؤنا اے اوہدا پتہ۔"
       },
       {
         "property": "height",
         "title": "اُچائی",
-        "description": "iframe دی اُچائی۔"
+        "description": "پائے گئے صفحے دی اُچائی۔"
       },
       {
         "property": "width",
         "title": "چوڑائی",
-        "description": "iframe دی چوڑائی۔"
+        "description": "پائے گئے صفحے دی چوڑائی۔"
       }
     ],
     "advanced": [

@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Cel",
-        "description": "Numer celu UN SDG."
+        "description": "Który z 17 Celów Zrównoważonego Rozwoju ONZ wyświetlić."
       },
       {
         "property": "colorOnly",

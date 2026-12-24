@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "स्रोत URL",
-        "description": "स्रोत URL।"
+        "description": "लाइभ विजेटको रूपमा देखाउने Discord च्यानलको लिङ्क (discord.com/channels/…)।"
       }
     ],
     "advanced": [

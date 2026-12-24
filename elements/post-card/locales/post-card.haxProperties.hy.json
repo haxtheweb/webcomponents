@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Ում",
-        "description": "Ու՞մ է ուղղված սա"
+        "description": "Անձը, ում հասցեագրված է բացիկը։"
       },
       {
         "property": "from",
         "title": "Ումից",
-        "description": "Ո՞վ եք դուք"
+        "description": "Ձեր անունը՝ որպես բացիկն ուղարկողի։"
       },
       {
         "property": "message",
         "title": "Հաղորդագրություն",
-        "description": "Ի՞նչ եք ուզում ասել"
+        "description": "Բացիկի հակառակ կողմի գրությունը։"
       },
       {
         "property": "postMarkLocations",
         "title": "Փոստային կնիք՝ որտեղից",
-        "description": "Որտեղի՞ց է ուղարկվել այս բացիկը"
+        "description": "Փոստային կնիքի վրայի վայրերը, օրինակ՝ Փարիզ - Հռոմ։"
       },
       {
         "property": "photoSrc",
         "title": "Հիմնական լուսանկարի աղբյուր",
-        "description": "Որտե՞ղ է գտնվում ձեր լուսանկարը"
+        "description": "Բացիկի դիմացի կողմի լուսանկարը։"
       },
       {
         "property": "stampSrc",
         "title": "Նամականիշի լուսանկարի աղբյուր",
-        "description": "Որտե՞ղ է գտնվում ձեր լուսանկարը"
+        "description": "Նամականիշի նկարը։"
       }
     ]
   }

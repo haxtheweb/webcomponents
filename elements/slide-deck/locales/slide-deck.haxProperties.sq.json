@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Prezantim me diapozitivë",
-    "description": "Paraqit një prezantim të importuar PowerPoint diapozitiv pas diapozitivi, me shënimet e folësit."
+    "description": "Paraqit një prezantim të importuar PowerPoint diapozitiv pas diapozitivi, me shënimet e folësit dhe rrëfim opsional të regjistruar për çdo diapozitiv."
   },
   "settings": {
     "configure": [

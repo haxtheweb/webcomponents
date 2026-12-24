@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kwa",
-        "description": "Inaenda kwa nani?"
+        "description": "Mtu ambaye kadi imeandikiwa."
       },
       {
         "property": "from",
         "title": "Kutoka",
-        "description": "Wewe ni nani?"
+        "description": "Jina lako, kama mtumaji wa kadi."
       },
       {
         "property": "message",
         "title": "Ujumbe",
-        "description": "Unataka kusema nini?"
+        "description": "Ujumbe ulio nyuma ya kadi."
       },
       {
         "property": "postMarkLocations",
         "title": "Muhuri wa Posta Kutoka",
-        "description": "Kadi hii ilitumwa kutoka wapi?"
+        "description": "Maeneo kwenye muhuri wa posta, kama vile Paris - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Chanzo cha Picha Kuu",
-        "description": "Picha yako iko wapi?"
+        "description": "Picha iliyo mbele ya kadi."
       },
       {
         "property": "stampSrc",
         "title": "Chanzo cha Picha ya Stempu",
-        "description": "Picha yako iko wapi?"
+        "description": "Picha iliyo kwenye stempu."
       }
     ]
   }

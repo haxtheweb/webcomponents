@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "I-URL yesixhobo",
-        "description": "I-URL yesixhobo."
+        "description": "Idilesi yephepha lewebhu eliza kuzinziswa."
       },
       {
         "property": "height",
         "title": "Ubude",
-        "description": "Ubude be-iframe."
+        "description": "Ukuphakama kwephepha elizinzisiweyo."
       },
       {
         "property": "width",
         "title": "Ububanzi",
-        "description": "Ububanzi be-iframe."
+        "description": "Ububanzi bephepha elizinzisiweyo."
       }
     ],
     "advanced": [

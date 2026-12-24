@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Resurs URL-i",
-        "description": "Resurs URL-i."
+        "description": "Canlı vidcet kimi göstəriləcək Discord kanalının keçidi (discord.com/channels/…)."
       }
     ],
     "advanced": [

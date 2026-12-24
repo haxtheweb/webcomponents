@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publikováno",
-        "description": "Nepublikované stránky jsou koncovým uživatelům skryty."
+        "description": "Návštěvníci vidí pouze publikované stránky. Zrušením publikování se tato stránka a všechny stránky pod ní návštěvníkům skryjí, a to i v nabídkách; přihlášení editoři ji stále uvidí."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Zamknout stránku",
-        "description": "Zamknout nebo odemknout všechny prvky na této stránce."
+        "description": "Zabránit změnám této stránky (obsah, stav publikování, mazání), dokud nebude odemčena. Nemění to, kdo ji může vidět."
       },
       {
         "property": "overridePathauto",

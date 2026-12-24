@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "प्रापक",
-        "description": "यो कसलाई पठाउँदै हुनुहुन्छ?"
+        "description": "कार्ड जसलाई सम्बोधन गरिएको छ, त्यो व्यक्ति।"
       },
       {
         "property": "from",
         "title": "प्रेषक",
-        "description": "तपाईं को हुनुहुन्छ?"
+        "description": "कार्ड पठाउने व्यक्तिको रूपमा तपाईंको नाम।"
       },
       {
         "property": "message",
         "title": "सन्देश",
-        "description": "तपाईं के भन्न चाहनुहुन्छ?"
+        "description": "कार्डको पछाडि लेखिएको सन्देश।"
       },
       {
         "property": "postMarkLocations",
         "title": "हुलाक छाप लागेको स्थान",
-        "description": "यो कार्ड कहाँबाट पठाइएको हो?"
+        "description": "हुलाक छापमा भएका ठाउँहरू, जस्तै पेरिस - रोम।"
       },
       {
         "property": "photoSrc",
         "title": "मुख्य फोटोको स्रोत",
-        "description": "तपाईंको फोटो कहाँ छ?"
+        "description": "कार्डको अगाडि भएको फोटो।"
       },
       {
         "property": "stampSrc",
         "title": "टिकटको फोटोको स्रोत",
-        "description": "तपाईंको फोटो कहाँ छ?"
+        "description": "हुलाक टिकटमा भएको चित्र।"
       }
     ]
   }

@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Yayımlandı",
-        "description": "Yayımlanmamış sayfalar son kullanıcılardan gizlenir."
+        "description": "Ziyaretçiler yalnızca yayımlanmış sayfaları görür. Yayından kaldırmak, bu sayfayı ve altındaki tüm sayfaları menüler dahil ziyaretçilerden gizler; oturum açmış düzenleyiciler sayfayı görmeye devam eder."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Sayfayı kilitle",
-        "description": "Bu sayfadaki tüm öğeleri kilitle veya kilidini aç."
+        "description": "Kilidi açılana kadar bu sayfada değişiklik yapılmasını (içerik, yayın durumu, silme) durdurun. Sayfayı kimlerin görebileceğini değiştirmez."
       },
       {
         "property": "overridePathauto",

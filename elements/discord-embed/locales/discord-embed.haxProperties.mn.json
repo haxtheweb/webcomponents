@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Нөөцийн URL",
-        "description": "Нөөцийн URL."
+        "description": "Шууд виджет болгон харуулах Discord сувгийн холбоос (discord.com/channels/…)."
       }
     ],
     "advanced": [

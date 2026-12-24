@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Para kay",
-        "description": "Para kanino ito?"
+        "description": "Ang taong pinadadalhan ng card."
       },
       {
         "property": "from",
         "title": "Mula kay",
-        "description": "Sino ka?"
+        "description": "Ang pangalan mo, bilang nagpadala ng card."
       },
       {
         "property": "message",
         "title": "Mensahe",
-        "description": "Ano ang gusto mong sabihin?"
+        "description": "Ang mensahe sa likod ng card."
       },
       {
         "property": "postMarkLocations",
         "title": "Postmark Mula Sa",
-        "description": "Saan ipinadala ang card na ito?"
+        "description": "Mga lugar sa tatak ng koreo, gaya ng Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Pinagmulan ng Pangunahing Larawan",
-        "description": "Saan matatagpuan ang iyong larawan?"
+        "description": "Ang litrato sa harap ng card."
       },
       {
         "property": "stampSrc",
         "title": "Pinagmulan ng Larawan ng Selyo",
-        "description": "Saan matatagpuan ang iyong larawan?"
+        "description": "Ang larawan sa selyo."
       }
     ]
   }

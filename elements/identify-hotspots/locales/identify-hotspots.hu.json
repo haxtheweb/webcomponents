@@ -31,7 +31,7 @@
   "addContent": "Tartalom hozzáadása",
   "quiz": "Kvíz",
   "practice": "Gyakorlás",
-  "questionType": "Pontok azonosítása",
+  "questionType": "Aktív pontok",
   "attemptsUsed": "{used}. próbálkozás / {max}",
   "showDirections": "Útmutató megjelenítése",
   "hideDirections": "Útmutató elrejtése",

@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Diaesitys",
-    "description": "Esitä tuotu PowerPoint-esitys dia kerrallaan puhujan muistiinpanojen kanssa."
+    "description": "Esitä tuotu PowerPoint-esitys dia kerrallaan puhujan muistiinpanojen ja halutessasi diakohtaisesti äänitetyn selostuksen kanssa."
   },
   "settings": {
     "configure": [

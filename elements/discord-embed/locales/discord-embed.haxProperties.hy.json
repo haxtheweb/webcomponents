@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Ռեսուրսի URL",
-        "description": "Ռեսուրսի URL-ը։"
+        "description": "Discord ալիքի հղումը (discord.com/channels/…), որը կցուցադրվի որպես կենդանի վիջեթ։"
       }
     ],
     "advanced": [

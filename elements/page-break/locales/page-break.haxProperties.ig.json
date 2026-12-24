@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Ebipụtara",
-        "description": "A na-ezochi peeji ndị a na-ebipụtaghị n'aka ndị ọrụ ikpeazụ."
+        "description": "Naanị ibe ndị e bipụtara ka ndị ọbịa na-ahụ. Iwepụ mbipụta na-ezochi ibe a na ibe ọ bụla dị n'okpuru ya n'ebe ndị ọbịa nọ, tinyere na menu; ndị ndezi banyere ka na-ahụ ya."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Kpọchie peeji",
-        "description": "Kpọchie ma ọ bụ meghe ihe niile dị na peeji a."
+        "description": "Kwụsị mgbanwe na ibe a (ọdịnaya, ọnọdụ mbipụta, nhichapụ) ruo mgbe a kpọghere ya. Ọ naghị agbanwe onye nwere ike ịhụ ya."
       },
       {
         "property": "overridePathauto",

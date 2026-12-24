@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Sayt yaratilmoqda...",
   "siteCreatedExclaim": "Sayt yaratildi!",
   "closeModal": "Oynani yopish",
-  "siteNameRequired": "Sayt nomi majburiy",
+  "siteNameRequired": "Sayt uchun nom kiriting.",
   "siteNameMinLength": "Sayt nomi kamida 3 belgidan iborat boʻlishi kerak",
   "siteNameMaxLength": "Sayt nomi 50 belgidan kam boʻlishi kerak",
   "siteNameInvalidCharacters": "Sayt nomida faqat harflar, raqamlar, boʻsh joylar, defislar va pastki chiziqlar boʻlishi mumkin",

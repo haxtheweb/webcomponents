@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL ทรัพยากร",
-        "description": "URL ทรัพยากร"
+        "description": "ที่อยู่ของหน้าเว็บที่จะฝัง"
       },
       {
         "property": "height",
         "title": "ความสูง",
-        "description": "ความสูงของ iframe"
+        "description": "ความสูงของหน้าที่ฝัง"
       },
       {
         "property": "width",
         "title": "ความกว้าง",
-        "description": "ความกว้างของ iframe"
+        "description": "ความกว้างของหน้าที่ฝัง"
       }
     ],
     "advanced": [

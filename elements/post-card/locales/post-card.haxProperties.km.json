@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "ជូនចំពោះ",
-        "description": "តើនេះផ្ញើទៅអ្នកណា?"
+        "description": "មនុស្សដែលកាតនេះផ្ញើជូន។"
       },
       {
         "property": "from",
         "title": "ពី",
-        "description": "តើអ្នកជានរណា?"
+        "description": "ឈ្មោះរបស់អ្នក ក្នុងនាមជាអ្នកផ្ញើកាត។"
       },
       {
         "property": "message",
         "title": "សារ",
-        "description": "តើអ្នកចង់និយាយអ្វី?"
+        "description": "សារនៅខាងខ្នងកាត។"
       },
       {
         "property": "postMarkLocations",
         "title": "ត្រាប្រៃសណីយ៍ពី",
-        "description": "តើកាតនេះត្រូវបានផ្ញើពីណា?"
+        "description": "ទីកន្លែងនៅលើត្រាប្រៃសណីយ៍ ដូចជា ប៉ារីស - រ៉ូម។"
       },
       {
         "property": "photoSrc",
         "title": "ប្រភពរូបថតចម្បង",
-        "description": "តើរូបថតរបស់អ្នកនៅទីណា?"
+        "description": "រូបថតនៅខាងមុខកាត។"
       },
       {
         "property": "stampSrc",
         "title": "ប្រភពរូបថតតែម",
-        "description": "តើរូបថតរបស់អ្នកនៅទីណា?"
+        "description": "រូបភាពនៅលើតែម។"
       }
     ]
   }

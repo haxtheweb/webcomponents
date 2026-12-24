@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "ಈ ಐಟಂನ ಕ್ರಮ ಬದಲಿಸಿ",
+  "reorderThisItem": "ಈ ಐಟಂ ಅನ್ನು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಸರಿಸಿ",
   "up": "ಮೇಲೆ",
   "down": "ಕೆಳಗೆ",
   "showItemFields": "ಈ ಐಟಂನ ಎಲ್ಲಾ ಕ್ಷೇತ್ರಗಳನ್ನು ತೋರಿಸಿ",
   "hideItemFields": "ಈ ಐಟಂನ ಕ್ಷೇತ್ರಗಳನ್ನು ಮರೆಮಾಡಿ",
-  "copyThisItem": "ಈ ಐಟಂ ನಕಲಿಸಿ",
-  "remove": "ತೆಗೆದುಹಾಕಿ"
+  "copyThisItem": "ಈ ಐಟಂನ ನಕಲು ರಚಿಸಿ",
+  "remove": "ಈ ಐಟಂ ತೆಗೆದುಹಾಕಿ"
 }

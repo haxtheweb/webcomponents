@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Bu elementiň ornuny üýtget",
+  "reorderThisItem": "Bu elementi ýokary ýa-da aşak süýşür",
   "up": "Ýokary",
   "down": "Aşak",
   "showItemFields": "Bu element üçin ähli meýdanlary görkez",
   "hideItemFields": "Bu element üçin meýdanlary gizle",
-  "copyThisItem": "Bu elementi göçür",
-  "remove": "Aýyr"
+  "copyThisItem": "Bu elementiň nusgasyny döret",
+  "remove": "Bu elementi aýyr"
 }

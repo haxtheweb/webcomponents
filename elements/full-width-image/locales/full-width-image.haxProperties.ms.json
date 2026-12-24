@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Tajuk teks.",
+        "description": "Teks yang ditunjukkan di atas imej, dalam jalur yang boleh disembunyikan oleh pembaca.",
         "title": "Kapsyen"
       }
     ]

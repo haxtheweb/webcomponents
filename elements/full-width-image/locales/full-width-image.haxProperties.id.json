@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Judul teks.",
+        "description": "Teks yang ditampilkan di atas gambar, dalam pita yang dapat disembunyikan pembaca.",
         "title": "Keterangan"
       }
     ]

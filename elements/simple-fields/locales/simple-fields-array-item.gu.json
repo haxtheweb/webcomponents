@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "આ આઇટમનો ક્રમ બદલો",
+  "reorderThisItem": "આ આઇટમને ઉપર કે નીચે ખસેડો",
   "up": "ઉપર",
   "down": "નીચે",
   "showItemFields": "આ આઇટમનાં બધાં ક્ષેત્રો બતાવો",
   "hideItemFields": "આ આઇટમનાં ક્ષેત્રો છુપાવો",
-  "copyThisItem": "આ આઇટમની નકલ કરો",
-  "remove": "દૂર કરો"
+  "copyThisItem": "આ આઇટમની નકલ બનાવો",
+  "remove": "આ આઇટમ દૂર કરો"
 }

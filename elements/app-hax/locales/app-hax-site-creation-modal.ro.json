@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Se creează site-ul...",
   "siteCreatedExclaim": "Site creat!",
   "closeModal": "Închide fereastra",
-  "siteNameRequired": "Numele site-ului este obligatoriu",
+  "siteNameRequired": "Introduceți un nume pentru site.",
   "siteNameMinLength": "Numele site-ului trebuie să aibă cel puțin 3 caractere",
   "siteNameMaxLength": "Numele site-ului trebuie să aibă mai puțin de 50 de caractere",
   "siteNameInvalidCharacters": "Numele site-ului poate conține doar litere, cifre, spații, cratime și liniuțe de subliniere",

@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Tworzenie witryny...",
   "siteCreatedExclaim": "Witryna utworzona!",
   "closeModal": "Zamknij okno",
-  "siteNameRequired": "Nazwa witryny jest wymagana",
+  "siteNameRequired": "Wpisz nazwę witryny.",
   "siteNameMinLength": "Nazwa witryny musi mieć co najmniej 3 znaki",
   "siteNameMaxLength": "Nazwa witryny musi mieć mniej niż 50 znaków",
   "siteNameInvalidCharacters": "Nazwa witryny może zawierać tylko litery, cyfry, spacje, łączniki i podkreślenia",

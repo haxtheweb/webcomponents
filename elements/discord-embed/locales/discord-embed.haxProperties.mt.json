@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL tar-riżorsa",
-        "description": "URL tar-riżorsa."
+        "description": "Link ta' kanal ta' Discord (discord.com/channels/…) li jintwera bħala widget dirett."
       }
     ],
     "advanced": [

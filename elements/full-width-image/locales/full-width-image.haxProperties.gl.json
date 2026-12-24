@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Título de texto.",
+        "description": "Texto que se mostra sobre a imaxe, nunha banda que os lectores poden ocultar.",
         "title": "Lenda"
       }
     ]

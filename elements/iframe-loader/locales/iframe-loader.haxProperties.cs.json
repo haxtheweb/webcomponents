@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL zdroje",
-        "description": "URL zdroje."
+        "description": "Adresa webové stránky, kterou chcete vložit."
       },
       {
         "property": "height",
         "title": "Výška",
-        "description": "Výška iframe."
+        "description": "Výška vložené stránky."
       },
       {
         "property": "width",
         "title": "Šířka",
-        "description": "Šířka iframe."
+        "description": "Šířka vložené stránky."
       }
     ],
     "advanced": [

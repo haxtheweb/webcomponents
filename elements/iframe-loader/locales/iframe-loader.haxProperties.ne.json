@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "स्रोत URL",
-        "description": "स्रोत URL।"
+        "description": "इम्बेड गर्ने वेब पृष्ठको ठेगाना।"
       },
       {
         "property": "height",
         "title": "उचाइ",
-        "description": "iframe को उचाइ।"
+        "description": "इम्बेड गरिएको पृष्ठको उचाइ।"
       },
       {
         "property": "width",
         "title": "चौडाइ",
-        "description": "iframe को चौडाइ।"
+        "description": "इम्बेड गरिएको पृष्ठको चौडाइ।"
       }
     ],
     "advanced": [

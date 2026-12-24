@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Set sleidiau",
-    "description": "Cyflwyno set sleidiau PowerPoint wedi'i mewnforio fesul sleid, gyda nodiadau'r siaradwr."
+    "description": "Cyflwyno set sleidiau PowerPoint wedi'i mewnforio fesul sleid, gyda nodiadau'r siaradwr a thraethiad dewisol wedi'i recordio ar gyfer pob sleid."
   },
   "settings": {
     "configure": [

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Ressource-URL",
-        "description": "Ressource-URL."
+        "description": "Adressen på den webside, der skal indlejres."
       },
       {
         "property": "height",
         "title": "Højde",
-        "description": "Iframens højde."
+        "description": "Højden på den indlejrede side."
       },
       {
         "property": "width",
         "title": "Bredde",
-        "description": "Iframens bredde."
+        "description": "Bredden på den indlejrede side."
       }
     ],
     "advanced": [

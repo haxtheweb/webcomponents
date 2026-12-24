@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Nagłówek tekstowy.",
+        "description": "Tekst wyświetlany na obrazie, na pasku, który czytelnicy mogą ukryć.",
         "title": "Podpis"
       }
     ]

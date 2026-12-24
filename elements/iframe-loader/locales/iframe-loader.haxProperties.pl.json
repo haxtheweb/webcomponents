@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "URL zasobu",
-        "description": "URL zasobu."
+        "description": "Adres strony internetowej do osadzenia."
       },
       {
         "property": "height",
         "title": "Wysokość",
-        "description": "Wysokość ramki iframe."
+        "description": "Wysokość osadzonej strony."
       },
       {
         "property": "width",
         "title": "Szerokość",
-        "description": "Szerokość ramki iframe."
+        "description": "Szerokość osadzonej strony."
       }
     ],
     "advanced": [

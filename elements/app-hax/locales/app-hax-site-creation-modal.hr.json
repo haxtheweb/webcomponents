@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Stvaranje mjesta...",
   "siteCreatedExclaim": "Mjesto stvoreno!",
   "closeModal": "Zatvori prozor",
-  "siteNameRequired": "Naziv mjesta je obavezan",
+  "siteNameRequired": "Unesite naziv web-mjesta.",
   "siteNameMinLength": "Naziv mjesta mora imati najmanje 3 znaka",
   "siteNameMaxLength": "Naziv mjesta mora imati manje od 50 znakova",
   "siteNameInvalidCharacters": "Naziv mjesta smije sadržavati samo slova, brojeve, razmake, crtice i podvlake",

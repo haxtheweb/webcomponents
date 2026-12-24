@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Çeşmäniň URL-i",
-        "description": "Çeşmäniň URL-i."
+        "description": "Ýerleşdiriljek web sahypasynyň salgysy."
       },
       {
         "property": "height",
         "title": "Beýiklik",
-        "description": "Iframe-iň beýikligi."
+        "description": "Ýerleşdirilen sahypanyň beýikligi."
       },
       {
         "property": "width",
         "title": "Giňlik",
-        "description": "Iframe-iň giňligi."
+        "description": "Ýerleşdirilen sahypanyň giňligi."
       }
     ],
     "advanced": [

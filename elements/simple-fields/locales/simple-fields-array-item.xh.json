@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Lungelelanisa kwakhona le nto",
+  "reorderThisItem": "Hambisa le nto phezulu okanye ezantsi",
   "up": "Phezulu",
   "down": "Ezantsi",
   "showItemFields": "Bonisa zonke iintsimi zale nto",
   "hideItemFields": "Fihla iintsimi zale nto",
-  "copyThisItem": "Kopa le nto",
-  "remove": "Susa"
+  "copyThisItem": "Phinda le nto",
+  "remove": "Susa le nto"
 }

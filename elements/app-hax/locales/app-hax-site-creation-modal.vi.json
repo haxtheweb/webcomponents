@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Đang tạo trang web...",
   "siteCreatedExclaim": "Đã tạo trang web!",
   "closeModal": "Đóng hộp thoại",
-  "siteNameRequired": "Bắt buộc nhập tên trang web",
+  "siteNameRequired": "Nhập tên cho trang web.",
   "siteNameMinLength": "Tên trang web phải có ít nhất 3 ký tự",
   "siteNameMaxLength": "Tên trang web phải ít hơn 50 ký tự",
   "siteNameInvalidCharacters": "Tên trang web chỉ được chứa chữ cái, chữ số, khoảng trắng, dấu gạch ngang và dấu gạch dưới",

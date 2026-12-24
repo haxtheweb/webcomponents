@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Erġa' ordna dan l-oġġett",
+  "reorderThisItem": "Mexxi dan l-oġġett 'il fuq jew 'l isfel",
   "up": "Fuq",
   "down": "Isfel",
   "showItemFields": "Uri l-oqsma kollha għal dan l-oġġett",
   "hideItemFields": "Aħbi l-oqsma għal dan l-oġġett",
-  "copyThisItem": "Ikkopja dan l-oġġett",
-  "remove": "Neħħi"
+  "copyThisItem": "Idduplika dan l-oġġett",
+  "remove": "Neħħi dan l-oġġett"
 }

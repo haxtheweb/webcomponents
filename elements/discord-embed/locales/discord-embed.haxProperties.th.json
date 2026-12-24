@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL ทรัพยากร",
-        "description": "URL ทรัพยากร"
+        "description": "ลิงก์ช่อง Discord (discord.com/channels/…) ที่จะแสดงเป็นวิดเจ็ตสด"
       }
     ],
     "advanced": [

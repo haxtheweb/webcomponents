@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Kellele",
-        "description": "Kellele see läheb?"
+        "description": "Isik, kellele kaart on adresseeritud."
       },
       {
         "property": "from",
         "title": "Kellelt",
-        "description": "Kes sa oled?"
+        "description": "Sinu nimi kaardi saatjana."
       },
       {
         "property": "message",
         "title": "Sõnum",
-        "description": "Mida sa öelda tahad?"
+        "description": "Sõnum kaardi tagaküljel."
       },
       {
         "property": "postMarkLocations",
         "title": "Postitempel",
-        "description": "Kust see kaart saadeti?"
+        "description": "Kohad postitemplil, näiteks Pariis - Rooma."
       },
       {
         "property": "photoSrc",
         "title": "Põhifoto allikas",
-        "description": "Kus su foto asub?"
+        "description": "Foto kaardi esiküljel."
       },
       {
         "property": "stampSrc",
         "title": "Margi foto allikas",
-        "description": "Kus su foto asub?"
+        "description": "Pilt postmargil."
       }
     ]
   }

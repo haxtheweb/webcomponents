@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL di a risorsa",
-        "description": "URL di a risorsa."
+        "description": "Ligame di u canale Discord (discord.com/channels/…) da affissà cum'è widget in direttu."
       }
     ],
     "advanced": [

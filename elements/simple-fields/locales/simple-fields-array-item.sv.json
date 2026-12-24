@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Ändra ordning på objektet",
+  "reorderThisItem": "Flytta objektet uppåt eller nedåt",
   "up": "Upp",
   "down": "Ner",
   "showItemFields": "Visa alla fält för det här objektet",
   "hideItemFields": "Dölj fälten för det här objektet",
-  "copyThisItem": "Kopiera objektet",
-  "remove": "Ta bort"
+  "copyThisItem": "Duplicera objektet",
+  "remove": "Ta bort objektet"
 }

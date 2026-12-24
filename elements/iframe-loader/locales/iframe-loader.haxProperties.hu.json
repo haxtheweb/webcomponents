@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "Erőforrás URL-je",
-        "description": "Az erőforrás URL-je."
+        "description": "A beágyazandó weboldal címe."
       },
       {
         "property": "height",
         "title": "Magasság",
-        "description": "Az iframe magassága."
+        "description": "A beágyazott oldal magassága."
       },
       {
         "property": "width",
         "title": "Szélesség",
-        "description": "Az iframe szélessége."
+        "description": "A beágyazott oldal szélessége."
       }
     ],
     "advanced": [
