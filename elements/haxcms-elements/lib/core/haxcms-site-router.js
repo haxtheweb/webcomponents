@@ -134,10 +134,20 @@ class HAXCMSSiteRouter extends HTMLElement {
    * @param {event} e
    */
   _routerLocationChanged(e) {
+    // new routes after a save make the same address resolve again
+    const where = `${e.detail.location.pathname || ""}${
+      e.detail.location.search || ""
+    }`;
+    const samePlace = this.__lastWhere === where;
+    this.__lastWhere = where;
+    // someone editing went nowhere: what they have open stays open (the
+    // "Discard unsaved changes?" question closed by itself, and editing
+    // went on as if it had been answered)
+    const stillEditing = samePlace && store.editMode === true;
     // no modal / toast should be open when we go to switch routes
     // except when URL-managed admin panels are being switched
     const hasAdminQuery = this._locationHasAdminQuery(e.detail.location);
-    if (!hasAdminQuery) {
+    if (!hasAdminQuery && !stillEditing) {
       globalThis.dispatchEvent(
         new CustomEvent("simple-modal-hide", {
           bubbles: true,
@@ -147,13 +157,8 @@ class HAXCMSSiteRouter extends HTMLElement {
       );
     }
     // a toast belongs to the page it was shown on: hide it when the address
-    // changes, not when the same address resolves again (new routes after a
-    // save rebuild the router), or a save's own "saved" toast is hidden
-    const where = `${e.detail.location.pathname || ""}${
-      e.detail.location.search || ""
-    }`;
-    const samePlace = this.__lastWhere === where;
-    this.__lastWhere = where;
+    // changes, not when the same address resolves again, or a save's own
+    // "saved" toast is hidden
     if (!samePlace) {
       globalThis.dispatchEvent(
         new CustomEvent("haxcms-toast-hide", {
@@ -163,13 +168,15 @@ class HAXCMSSiteRouter extends HTMLElement {
         }),
       );
     }
-    globalThis.dispatchEvent(
-      new CustomEvent("super-daemon-close", {
-        bubbles: true,
-        cancelable: true,
-        detail: {},
-      }),
-    );
+    if (!stillEditing) {
+      globalThis.dispatchEvent(
+        new CustomEvent("super-daemon-close", {
+          bubbles: true,
+          cancelable: true,
+          detail: {},
+        }),
+      );
+    }
     // need to store this separate from location bc it's possible to hit routes that are in the system
     // while location is assuming routes within the system itself
     store.currentRouterLocation = e.detail.location;
