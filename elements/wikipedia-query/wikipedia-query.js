@@ -369,15 +369,7 @@ class WikipediaQuery extends IntersectionObserverMixin(I18NMixin(DDD)) {
     // this is nessecary because wikipedia-query wants to be the sole
     // provider of display for things coming off the API
     store.validGizmoTypes.push("wikipedia");
-    if (
-      store.appList.filter((el, _i) => {
-        // ensure we don't double load the endpoint if already defined
-        if (el.connection.url === this.language + ".wikipedia.org") {
-          return true;
-        }
-        return false;
-      }).length === 0
-    ) {
+    if (!store.appList.some((app) => this._searchesSameWikipedia(app))) {
       globalThis.dispatchEvent(
         new CustomEvent("hax-register-app", {
           bubbles: false,
@@ -388,11 +380,31 @@ class WikipediaQuery extends IntersectionObserverMixin(I18NMixin(DDD)) {
       );
     }
   }
+  /**
+   * Whether a listed source already searches this language's Wikipedia. A
+   * backend may send the search through its own address, so the pages its
+   * results link to are checked as well as the connection.
+   */
+  _searchesSameWikipedia(app) {
+    const host = `${this.language}.wikipedia.org`;
+    const connection = (app && app.connection) || {};
+    if (connection.url === host) {
+      return true;
+    }
+    const source =
+      connection.operations?.browse?.resultMap?.gizmo?._url_source || "";
+    return String(source).startsWith(`https://${host}/`);
+  }
   // return valid appStore spec for how to connect to the wikipedia API
   get haxAppDetails() {
     return {
       details: {
-        title: "Wikipedia",
+        // core lists the English one as "Wikipedia"; another language is a
+        // second source, so its name says which
+        title:
+          this.language === "en"
+            ? "Wikipedia"
+            : `Wikipedia (${String(this.language).toUpperCase()})`,
         icon: "account-balance",
         color: "grey",
         author: "Wikimedia",

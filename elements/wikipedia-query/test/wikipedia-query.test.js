@@ -476,6 +476,41 @@ describe("wikipedia-query test", () => {
       expect(count).to.equal(0);
     });
 
+    it("skips registration when a backend lists the source through its own address", () => {
+      let count = 0;
+      const counter = () => {
+        count = count + 1;
+      };
+      globalThis.addEventListener("hax-register-app", counter);
+      const proxied = (host) => ({
+        connection: {
+          url: "example.com",
+          operations: {
+            browse: {
+              resultMap: {
+                gizmo: { _url_source: `https://${host}/wiki/<%= id %>` },
+              },
+            },
+          },
+        },
+      });
+      element.language = "en";
+      element.haxgizmoRegistration({
+        validGizmoTypes: [],
+        appList: [{}, proxied("en.wikipedia.org")],
+      });
+      expect(count).to.equal(0);
+      // the English source does not search the French Wikipedia
+      element.language = "fr";
+      element.haxgizmoRegistration({
+        validGizmoTypes: [],
+        appList: [proxied("en.wikipedia.org")],
+      });
+      globalThis.removeEventListener("hax-register-app", counter);
+      expect(count).to.equal(1);
+      expect(element.haxAppDetails.details.title).to.equal("Wikipedia (FR)");
+    });
+
     it("registers when existing endpoints are for other languages", async () => {
       const appListener = oneEvent(globalThis, "hax-register-app");
       const store = {
