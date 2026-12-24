@@ -91,6 +91,9 @@ export const I18NMixin = function (SuperClass) {
           this.t = { ...this._t };
         }
         I18NManagerStore.registerLocalization(this.__i18nDetail);
+        (this.__i18nShared || []).forEach((detail) =>
+          I18NManagerStore.registerLocalization(detail),
+        );
       }
     }
     /**
@@ -291,7 +294,9 @@ export const I18NMixin = function (SuperClass) {
       // the singleton being registered
       if (I18NManagerStore) {
         // remember our own registration so it can be restored on reconnect
-        if (detail.context === this && !this.__i18nDetail) {
+        if (detail.context === this && Array.isArray(detail.keys)) {
+          this.__i18nShared = [...(this.__i18nShared || []), detail];
+        } else if (detail.context === this && !this.__i18nDetail) {
           this.__i18nDetail = detail;
           this.__i18nMixinManaged = true;
         }

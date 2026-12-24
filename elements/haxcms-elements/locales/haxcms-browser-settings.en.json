@@ -88,5 +88,9 @@
   "value_roomy": "Roomy",
   "value_html": "HTML",
   "value_markdown": "Markdown",
-  "pref_app_hax_attention_hidden": "Notifications you dismissed"
+  "pref_app_hax_attention_hidden": "Notifications you dismissed",
+  "pref_hax_language": "Workbench language",
+  "pref_reading_bionic": "Bold word starts",
+  "pref_reading_voice": "Read aloud voice",
+  "pref_reading_autoNext": "Keep reading to the next page"
 }

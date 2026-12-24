@@ -5,6 +5,7 @@
 import { css, html } from "lit";
 import "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 export const HAXCMSOperationButtons = function (SuperClass) {
   return class extends SuperClass {
@@ -19,6 +20,7 @@ export const HAXCMSOperationButtons = function (SuperClass) {
           editPage: "Edit page",
         };
       }
+      keepSharedStrings(this);
     }
     firstUpdated(changedProperties) {
       if (super.firstUpdated) {

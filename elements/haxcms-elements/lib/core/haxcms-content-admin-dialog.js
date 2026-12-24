@@ -1381,8 +1381,10 @@ class HAXCMSContentAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     ) {
       this.pageOffset = 0;
     }
+    // "t": the shell shows this section's words (add area, bulk actions)
     if (
       [
+        "t",
         "rows",
         "filterField",
         "filterValue",

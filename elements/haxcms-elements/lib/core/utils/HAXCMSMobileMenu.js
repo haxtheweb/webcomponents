@@ -14,6 +14,7 @@ import {
   readPreference,
   writePreference,
 } from "@haxtheweb/utils/lib/user-preferences.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 const HAXCMSMobileMenuMixin = function (SuperClass) {
   return class extends HAXCMSI18NMixin(SuperClass) {
@@ -29,6 +30,7 @@ const HAXCMSMobileMenuMixin = function (SuperClass) {
         ...this.t,
         siteNavigation: "Site navigation",
       };
+      keepSharedStrings(this);
       let status = readPreference("haxcms-mobile-menu.open", null);
       if (status !== null) {
         if (status === true) {

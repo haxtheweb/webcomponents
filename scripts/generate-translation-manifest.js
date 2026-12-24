@@ -106,6 +106,28 @@ function generateTranslationManifest() {
       compact[namespace] = setIndex.get(key);
     });
 
+  // Codes people's browsers send for a language whose files carry another
+  // code (`nn` reads `nb`, `fil` reads `tl`), from the language registry.
+  // Only codes with no files of their own and no base language that has some.
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(manifestDir, "languages.json"), "utf8"),
+  ).languages;
+  const aliases = {};
+  Object.keys(registry)
+    .sort()
+    .forEach((code) => {
+      const { locale, aliases: others } = registry[code];
+      (others || []).forEach((alias) => {
+        if (
+          languageSet.has(locale) &&
+          !languageSet.has(alias) &&
+          !languageSet.has(alias.split("-")[0])
+        ) {
+          aliases[alias.toLowerCase()] = locale;
+        }
+      });
+    });
+
   // Create the JSON manifest
   // NOTE: Intentionally omit timestamps to keep this file deterministic between builds
   // and avoid needless commits during local testing.
@@ -116,6 +138,7 @@ function generateTranslationManifest() {
       translationFilesFound: totalFiles,
       languagesSupported: sortedLanguages,
     },
+    aliases: aliases,
     languageSets: languageSets,
     manifest: compact,
   };

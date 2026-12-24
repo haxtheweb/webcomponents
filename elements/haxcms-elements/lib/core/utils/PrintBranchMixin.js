@@ -12,6 +12,7 @@ import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 import { toJS } from "mobx";
 import { enableServices } from "@haxtheweb/micro-frontend-registry/lib/microServices.js";
 import { siteApiFetch } from "./site-api-auth-fetch.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 export const PrintBranchMixin = function (SuperClass) {
   return class extends HAXCMSI18NMixin(SuperClass) {
@@ -22,6 +23,7 @@ export const PrintBranchMixin = function (SuperClass) {
       this.t.printSite = "Print site";
       this.t.printPage = "Print page";
       this.t.printingPleaseWait = "Printing, please wait...";
+      keepSharedStrings(this);
       this.__printBranchLoading = false;
       this.dispatchEvent(
         new CustomEvent("super-daemon-define-option", {

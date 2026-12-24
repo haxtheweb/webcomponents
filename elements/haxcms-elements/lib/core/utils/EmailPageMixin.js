@@ -8,6 +8,7 @@ import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-tooltip/simple-tooltip.js";
 import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 const EmailPageMixin = function (SuperClass) {
   return class extends HAXCMSI18NMixin(SuperClass) {
@@ -15,6 +16,7 @@ const EmailPageMixin = function (SuperClass) {
       super();
       this.t.emailPage = "Email page";
       this.t.emailLinkToCurrentPage = "Email link to Current page";
+      keepSharedStrings(this);
     }
     static get styles() {
       let styles = [];

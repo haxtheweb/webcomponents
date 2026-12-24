@@ -1155,7 +1155,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         }
       });
     }
+    // "t": the shell shows this section's words (add area, bulk actions)
     if (
+      cp.has("t") ||
       cp.has("selectedRows") ||
       cp.has("rows") ||
       cp.has("busy") ||

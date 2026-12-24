@@ -10,6 +10,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-icon/lib/simple-icons.js";
 import { HAXCMSI18NMixin } from "./HAXCMSI18NMixin.js";
+import { keepSharedStrings } from "./HAXCMSSharedStrings.js";
 
 // space kept between the panel, its button and the window edge
 const QR_GAP = 8;
@@ -48,6 +49,7 @@ const QRCodeMixin = function (SuperClass) {
       if (!this.t.close) {
         this.t.close = "Close";
       }
+      keepSharedStrings(this);
     }
     /**
      * life cycle, element is afixed to the DOM

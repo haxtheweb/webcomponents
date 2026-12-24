@@ -72,9 +72,10 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
     this.__choice = "";
     this.__cropping = false;
     this.__savedName = "";
-    this.t = this.t || {};
+    // simple-fields-upload's words, translated in the simple-fields files
+    const inherited = this.t || {};
     this.t = {
-      ...this.t,
+      ...inherited,
       whereUpload: "Where would you like to upload this",
       serverStorageLocationCantHandle: "Server storage location can't handle",
       fileUploadsMustHaveAFileExtension:
@@ -143,9 +144,13 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       second: "second",
       seconds: "seconds",
     };
+    // the words added or changed above are translated in the hax files
     this.registerLocalization({
       context: this,
       namespace: "hax",
+      localesPath:
+        new URL("../locales/hax.en.json", import.meta.url).href + "/../",
+      keys: Object.keys(this.t).filter((k) => this.t[k] !== inherited[k]),
     });
   }
 

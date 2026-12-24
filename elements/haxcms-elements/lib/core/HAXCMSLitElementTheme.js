@@ -23,6 +23,10 @@ import { watchFocusNotObscured } from "./utils/FocusNotObscured.js";
 import { focusNewPage } from "./utils/PageChangeFocus.js";
 import { HAXCMSInPlaceDrafts } from "./utils/HAXCMSInPlaceDrafts.js";
 import {
+  keepSharedStrings,
+  sharedStringKeys,
+} from "./utils/HAXCMSSharedStrings.js";
+import {
   fetchThemeSettings,
   THEME_SETTINGS_CHANGED,
 } from "./utils/site-theme-settings.js";
@@ -44,6 +48,7 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
       ...this.t,
       anchorLinkCopied: "Anchor link copied!",
     };
+    keepSharedStrings(this);
     this.isSafari = globalThis.safari !== undefined;
     this.editMode = false;
     this.trayStatus = "";
@@ -882,15 +887,18 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     }
     // a theme that did not register its own locales in its constructor uses
     // the shared haxcms namespace, so its this.t strings still get translated
-    if (!I18NManagerStore.elements.find((el) => el.context === this)) {
-      I18NManagerStore.registerLocalization({
-        context: this,
-        namespace: "haxcms",
-        localesPath:
-          new URL("../../locales/haxcms.en.json", import.meta.url).href +
-          "/../",
-      });
+    // one that did still gets the words HAXcms brings it (reading
+    // preferences, print, menu) from there: those keys and nothing else
+    const shared = {
+      context: this,
+      namespace: "haxcms",
+      localesPath:
+        new URL("../../locales/haxcms.en.json", import.meta.url).href + "/../",
+    };
+    if (I18NManagerStore.elements.find((el) => el.context === this)) {
+      shared.keys = sharedStringKeys(this);
     }
+    I18NManagerStore.registerLocalization(shared);
 
     // intentional post-render reactive set; see the contentContainer
     // property docs before changing (expected change-in-update warning)
