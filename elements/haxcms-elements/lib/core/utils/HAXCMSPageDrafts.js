@@ -184,6 +184,7 @@ export function startPageDraft({ siteName, item, body, idleMs } = {}) {
   const state = {
     key,
     body,
+    startedAt: Date.now(),
     // the page as last saved, as this body shows it: the page as it opened
     // until a save (markPageDraftSaved) moves it on. Selecting blocks or
     // opening a tool adds undo history without changing the page, and must
@@ -294,15 +295,64 @@ export async function flushPageDraft() {
 
 /**
  * A page was saved: drop its draft. When it is the page open in the body,
- * what the body shows now counts as saved, so staying in edit mode does
- * not copy it again.
+ * what was sent counts as saved, so staying in edit mode does not copy it
+ * again. What was written since the save went out is not saved: it stays an
+ * unsaved edit, with a copy kept.
+ * @param {string} siteName
+ * @param {string} itemId
+ * @param {Object} [sent]
+ * @param {string} sent.shown the body as it was when the save was sent
+ * @param {number} sent.at when that was
  */
-export function markPageDraftSaved(siteName, itemId) {
+export function markPageDraftSaved(siteName, itemId, sent = null) {
   const key = pageDraftKey(siteName, itemId);
   if (active && active.key === key) {
-    active.saved = comparablePageHTML(active.body.innerHTML || "");
+    // opened again since the save was sent: it opened as what was sent
+    if (!sent || active.startedAt <= sent.at) {
+      active.saved = comparablePageHTML(
+        sent ? sent.shown : active.body.innerHTML || "",
+      );
+    }
+    if (pageDraftDiffers()) {
+      return flushPageDraft();
+    }
   }
   return clearUnsavedWork(key);
+}
+
+/**
+ * The page open in the body moved on without the person: what it is
+ * compared with moves the same way.
+ * @param {Function} change (root) => void, given an inert copy of the page
+ *   as last saved; leave out to take the body as it is now
+ */
+export function movePageDraftSaved(change = null) {
+  if (!active) {
+    return;
+  }
+  if (!change) {
+    active.saved = comparablePageHTML(active.body.innerHTML || "");
+    return;
+  }
+  if (active.saved === null) {
+    return;
+  }
+  const { body } = new globalThis.DOMParser().parseFromString(
+    `<body>${active.saved}</body>`,
+    "text/html",
+  );
+  change(body);
+  active.saved = comparablePageHTML(body.innerHTML);
+}
+
+/**
+ * A save did not land and its page is already open again: all of it counts
+ * as unsaved, not only what is written from here.
+ */
+export function markPageDraftUnsaved(siteName, itemId) {
+  if (active && active.key === pageDraftKey(siteName, itemId)) {
+    active.saved = null;
+  }
 }
 
 /**
