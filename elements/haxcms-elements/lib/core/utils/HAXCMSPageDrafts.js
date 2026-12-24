@@ -330,6 +330,22 @@ export async function markPageDraftSaved(siteName, itemId, sent = null) {
   return cleared;
 }
 
+/**
+ * A save did not land and its page is already open again. It opened with
+ * what was being saved, so that counts as unsaved too, not only what is
+ * written from here.
+ * @returns {boolean} whether that page is the one open
+ */
+export function markPageDraftUnsaved(siteName, itemId) {
+  if (!active || active.key !== pageDraftKey(siteName, itemId)) {
+    return false;
+  }
+  active.saved = null;
+  // opening the page dropped the copy the save was sent with
+  flushPageDraft();
+  return true;
+}
+
 /** The page open in this body was put in it again as the server has it. */
 export function pageDraftReread(body) {
   if (active && active.body === body) {
@@ -395,6 +411,10 @@ export function keepBodyOnReread(body, html, before) {
   const pageBreak = body.querySelector("page-break");
   if (pageBreak) {
     takeSettings(pageBreak, last.settings, next.settings);
+  }
+  // nothing of it is saved (markPageDraftUnsaved): it all stays an edit
+  if (active.saved === null) {
+    return true;
   }
   // not an edit: the page as last saved has them too
   const saved = new globalThis.DOMParser().parseFromString(

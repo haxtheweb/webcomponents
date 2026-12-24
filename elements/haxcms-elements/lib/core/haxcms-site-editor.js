@@ -30,6 +30,7 @@ import {
   flushPageDraft,
   pageDraftDiffers,
   markPageDraftSaved,
+  markPageDraftUnsaved,
   pageDraftSending,
   keepBodyOnReread,
   pageDraftReread,
@@ -3771,6 +3772,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     answered(!!saved);
     if (!saved && drawn) {
       this._pageSaving({ itemId, failed: true });
+    }
+    // open again already: Cancel and leaving have to ask, since the page
+    // opened with edits that never reached the server
+    if (!saved && store.editMode && markPageDraftUnsaved(siteName, itemId)) {
+      const ui = globalThis.document.querySelector("haxcms-site-editor-ui");
+      if (ui) {
+        ui._originalContent = "";
+      }
     }
     // the connection-lost message has its own way back (Reconnect)
     if (!saved && haxcmsSiteApiRegistryLastError() === "") {
