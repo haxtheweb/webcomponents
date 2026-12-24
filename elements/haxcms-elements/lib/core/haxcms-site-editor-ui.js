@@ -3562,6 +3562,7 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
               case "jpeg":
               case "gif":
               case "jpg":
+              case "webp":
                 results.push({
                   title: this.t.insertTypeInPage.replace(
                     "{type}",
@@ -3591,6 +3592,8 @@ class HAXCMSSiteEditorUI extends HAXCMSThemeParts(
                 });
                 break;
               case "mp4":
+              case "webm":
+              case "mov":
                 results.push({
                   title: this.t.insertTypeInPage.replace(
                     "{type}",

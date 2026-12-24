@@ -371,16 +371,16 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     // we have no clue what this is.. let's try and guess..
     let type =
       this.activePlaceHolderOperationType || this.guessGizmoType(values);
+    // it was for this file only: the next one is told by its own type
+    this.activePlaceHolderOperationType = null;
     if (type === "upload-only") {
       this.toast(this.t.uploadSuccessful);
       return false;
     }
     // told to insert a link based on operation executed
-    if (this.activePlaceHolderOperationType === "link") {
+    if (type === "link") {
       linkOnMultiple = true;
     }
-    // reset this after
-    this.activePlaceHolderOperationType = null;
     // we want to simplify insert but if we get wildcard... do whatever
     let preferExclusive = true;
     if (type == "*") {
@@ -1832,6 +1832,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       } else if (
         source.indexOf(".mp4") !== -1 ||
         source.indexOf(".webm") !== -1 ||
+        source.indexOf(".ogv") !== -1 ||
         source.indexOf(".mov") !== -1 ||
         source.indexOf(".mkv") !== -1 ||
         // .avi but not .avif (an image)

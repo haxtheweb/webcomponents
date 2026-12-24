@@ -470,6 +470,7 @@ class HaxTrayUpload extends HaxUploadField {
       placeholder.remove();
     }
     HAXStore.activePlaceHolder = null;
+    HAXStore.activePlaceHolderOperationType = null;
     HAXStore.activePlaceHolderCallback = null;
     this.__mediaBatchTotal = 0;
     this.__mediaBatch = [];
@@ -796,6 +797,8 @@ class HaxTrayUpload extends HaxUploadField {
     // reference the active place holder element since place holders are
     // the only things possible for seeing these
     HAXStore.activePlaceHolder = e.detail.placeHolderElement;
+    // a dropped file is told by its own type, not an earlier upload's
+    HAXStore.activePlaceHolderOperationType = null;
     this._startBatches(
       Array.from(e.detail.dataTransfer.files || []),
       HAXStore.activePlaceHolder,

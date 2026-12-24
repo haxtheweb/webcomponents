@@ -143,6 +143,10 @@ describe("hax-store helper methods", () => {
       );
     });
 
+    it("returns video for .ogv", () => {
+      expect(HAXStore.guessGizmoType({ source: "file.ogv" })).to.equal("video");
+    });
+
     it("returns video for .mov", () => {
       expect(HAXStore.guessGizmoType({ source: "file.mov" })).to.equal("video");
     });
