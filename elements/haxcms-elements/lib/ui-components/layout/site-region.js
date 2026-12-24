@@ -121,6 +121,15 @@ class SiteRegion extends I18NMixin(LitElement) {
     });
   }
 
+  /**
+   * First paint of a server render (haxtheweb/issues#3431): every style here
+   * is for editing a region, which starts after hydration, so a drawn page
+   * carries none of it.
+   */
+  static get ssrStyles() {
+    return [];
+  }
+
   static get styles() {
     return [
       ...HaxUiAdminTokens,

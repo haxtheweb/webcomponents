@@ -116,9 +116,9 @@ describe("EditableTable test", () => {
     );
 
     expect(displayComponent).to.exist;
-    expect(editComponent).to.exist;
     expect(displayComponent.hasAttribute("hidden")).to.be.false;
-    expect(editComponent.hasAttribute("hidden")).to.be.true;
+    // the editor is not part of the page until the table is edited
+    expect(editComponent).to.not.exist;
   });
 
   it("renders edit component when in edit mode", async () => {
@@ -151,7 +151,9 @@ describe("EditableTable test", () => {
     expect(displayComponent.striped).to.equal(element.striped);
   });
 
-  it("passes properties to edit component", () => {
+  it("passes properties to edit component", async () => {
+    element.editMode = true;
+    await element.updateComplete;
     const editComponent = element.shadowRoot.querySelector(
       "editable-table-edit",
     );
@@ -236,6 +238,8 @@ describe("EditableTable test", () => {
 
   // Event handling tests
   it("handles sync events from edit component", async () => {
+    element.editMode = true;
+    await element.updateComplete;
     const editComponent = element.shadowRoot.querySelector(
       "editable-table-edit",
     );
@@ -279,7 +283,9 @@ describe("EditableTable test", () => {
     );
   });
 
-  it("provides editor component getter", () => {
+  it("provides editor component getter", async () => {
+    element.editMode = true;
+    await element.updateComplete;
     expect(element.editor).to.exist;
     expect(element.editor.tagName.toLowerCase()).to.equal(
       "editable-table-edit",
@@ -380,6 +386,8 @@ describe("EditableTable test", () => {
 
     expect(emptyElement).to.exist;
     expect(emptyElement.display).to.exist;
+    emptyElement.editMode = true;
+    await emptyElement.updateComplete;
     expect(emptyElement.editor).to.exist;
   });
 
@@ -405,6 +413,8 @@ describe("EditableTable test", () => {
   });
 
   it("handles cell change events", async () => {
+    element.editMode = true;
+    await element.updateComplete;
     const editComponent = element.shadowRoot.querySelector(
       "editable-table-edit",
     );

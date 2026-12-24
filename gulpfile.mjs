@@ -7,7 +7,18 @@ import * as tmp3 from "fs";
 const fs = tmp3.default;
 import yargs from 'yargs'
 import { definedTags } from "./scripts/registry-tags.mjs";
-import { computeBuildId, DEMO_COPIES, fileDigest, stampBuildId } from "./scripts/lib/magic-script.mjs";
+import { transform } from "esbuild";
+import {
+  AUTOLOAD_FILE,
+  cacheCheckSource,
+  computeBuildId,
+  DEMO_COPIES,
+  fileDigest,
+  MINIFY_OPTIONS,
+  stampAutoload,
+  stampBuildId,
+  unstampAutoload,
+} from "./scripts/lib/magic-script.mjs";
 import { hideBin } from 'yargs/helpers'
 
 // fake class
@@ -447,7 +458,10 @@ gulp.task("wc-autoloader", async () => {
       // grab the name of the file
       if (fs.existsSync(file)) {
         let fLocation = file.replace("build/es6/node_modules/", "");
-        const contents = fs.readFileSync(file, "utf8");
+        let contents = fs.readFileSync(file, "utf8");
+        if (fLocation === AUTOLOAD_FILE) {
+          contents = unstampAutoload(contents);
+        }
         buildDigests.push([fLocation, fileDigest(contents)]);
         // collect static imports for the graph adjacency (same pass, no re-read)
         let importMatches = [];
@@ -596,6 +610,20 @@ gulp.task("wc-autoloader", async () => {
     ["./build.js", ...DEMO_COPIES.map((f) => "./" + f)].forEach((f) => {
       fs.writeFileSync(f, stampedBuild, {encoding:'utf8',flag:'w'});
     });
+    // and, with the same check, into the built wc-autoload.js: sites carry
+    // their own build.js, but load this one from the CDN
+    const autoloadFile = "build/es6/node_modules/" + AUTOLOAD_FILE;
+    if (fs.existsSync(autoloadFile)) {
+      const { code } = await transform(
+        cacheCheckSource(fs.readFileSync("scripts/magic-script/cache-check.js", "utf8")),
+        MINIFY_OPTIONS,
+      );
+      fs.writeFileSync(
+        autoloadFile,
+        stampAutoload(fs.readFileSync(autoloadFile, "utf8"), buildId, code),
+        {encoding:'utf8',flag:'w'}
+      );
+    }
   }
 });
 

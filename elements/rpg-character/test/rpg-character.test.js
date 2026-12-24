@@ -1,4 +1,5 @@
 import { fixture as baseFixture, expect, html } from "@open-wc/testing";
+import { SimpleColorsStyles } from "@haxtheweb/simple-colors/simple-colors.js";
 
 // rpg-character draws its art once it is on or near the screen; wait for
 // that first in-view render so tests see the drawn character
@@ -1507,5 +1508,17 @@ describe("rpg-character", () => {
       expect(back.seasonal).to.be.true;
       expect(back.preset).to.equal("none");
     });
+  });
+
+  // haxtheweb/issues#3431: a drawn page holds the character's space; the
+  // palette (52 KB) would be written into it once per character
+  it("the first paint of a server render leaves the color palette out", () => {
+    const { ssrStyles, elementStyles } = RpgCharacter;
+    expect(elementStyles).to.include(SimpleColorsStyles);
+    expect(ssrStyles).to.not.include(SimpleColorsStyles);
+    expect(ssrStyles.length).to.equal(elementStyles.length - 1);
+    expect(ssrStyles.map((style) => style.cssText).join("")).to.contain(
+      ":host",
+    );
   });
 });

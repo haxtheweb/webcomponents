@@ -538,8 +538,8 @@
       "gzip": 37600
     },
     "elements/editable-table/editable-table.js": {
-      "raw": 150000,
-      "gzip": 35600
+      "raw": 109900,
+      "gzip": 27600
     },
     "elements/editable-table/lib/editable-table-display.js": {
       "raw": 86000,

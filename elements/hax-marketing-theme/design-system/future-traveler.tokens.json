@@ -60,6 +60,7 @@
       "$type": "fontFamily",
       "$value": [
         "Roboto Condensed",
+        "Roboto Condensed Fallback",
         "Roboto",
         "Helvetica Neue",
         "Helvetica",

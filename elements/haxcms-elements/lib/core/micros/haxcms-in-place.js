@@ -1016,6 +1016,21 @@ export class HAXCMSInPlace extends I18NMixin(LitElement) {
       }`;
   }
 
+  /**
+   * First paint of a server render (haxtheweb/issues#3431): the wrapper is
+   * not there at all until someone who may edit is signed in, so a drawn page
+   * carries none of the editing styles, once per value it wraps.
+   */
+  static get ssrStyles() {
+    return [
+      css`
+        :host {
+          display: contents;
+        }
+      `,
+    ];
+  }
+
   static get styles() {
     return [
       ...HaxUiAdminTokens,

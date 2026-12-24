@@ -12,14 +12,18 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { transform } from "esbuild";
 import {
+  AUTOLOAD_FILE,
+  cacheCheckSource,
   composeBuildJs,
   computeBuildId,
   DEMO_COPIES,
   fileDigest,
   loaderPart,
   MINIFY_OPTIONS,
+  stampAutoload,
   stampBuildId,
   stampedId,
+  unstampAutoload,
 } from "../lib/magic-script.mjs";
 
 const root = path.resolve(
@@ -124,6 +128,42 @@ function page({
       (listeners[target][type] || []).forEach((fn) => fn(event));
     },
     stored: () => JSON.parse(local.getItem(KEY) || "null"),
+  };
+}
+
+// the check as gulp stamps it into the built wc-autoload.js, run after the
+// page's own build.js. `site` is the build.js the page has: a build ID, or
+// null for a copy published before build.js had the check
+const AUTOLOAD_KEY = "hax-cdn-autoload:" + CDN;
+const CHECK = (
+  await transform(
+    cacheCheckSource(
+      fs.readFileSync(
+        path.join(root, "scripts/magic-script/cache-check.js"),
+        "utf8",
+      ),
+    ),
+    MINIFY_OPTIONS,
+  )
+).code;
+function autoloadPage({ site, id, seenAutoload, ...rest }) {
+  const p = page({ id: site || "", ...rest });
+  if (seenAutoload) {
+    p.local.data[AUTOLOAD_KEY] = JSON.stringify(seenAutoload);
+  }
+  const code = stampAutoload("/* the element */", id, CHECK).replace(
+    "import.meta.url",
+    JSON.stringify(CDN + "build/es6/node_modules/" + AUTOLOAD_FILE),
+  );
+  return {
+    ...p,
+    run() {
+      if (site !== null) {
+        p.run();
+      }
+      vm.runInContext(code, p.sandbox);
+    },
+    storedAutoload: () => JSON.parse(p.local.getItem(AUTOLOAD_KEY) || "null"),
   };
 }
 
@@ -429,4 +469,146 @@ test("a refresh never has more than 24 files on the way at once", async () => {
   assert.equal(p.fetches.length, 24);
   await settle();
   assert.equal(p.fetches.length, 200);
+});
+
+// wc-autoload.js: a published site keeps the build.js it was published with,
+// so the CDN's own file has to notice that the CDN moved on
+test("a site whose build.js has no check still refreshes when the CDN moves on", async () => {
+  const first = autoloadPage({
+    site: null,
+    id: "aaaa",
+    entries: [MOD("utils/utils.js")],
+  });
+  first.run();
+  await settle();
+  assert.deepEqual(first.fetches, []);
+  assert.deepEqual(first.storedAutoload(), {
+    i: "aaaa",
+    u: [MOD("utils/utils.js")],
+  });
+  const next = autoloadPage({
+    site: null,
+    id: "bbbb",
+    seenAutoload: first.storedAutoload(),
+  });
+  next.run();
+  await settle();
+  assert.deepEqual(next.fetches, [[MOD("utils/utils.js"), "reload"]]);
+  assert.equal(next.reloads.length, 1);
+  assert.equal(next.storedAutoload().i, "bbbb");
+});
+
+test("a build.js older than the CDN never makes every page refresh", async () => {
+  const seen = { i: "aaaa", u: [MOD("a.js")] };
+  const p = autoloadPage({
+    site: "aaaa",
+    id: "bbbb",
+    seen,
+    seenAutoload: { i: "aaaa", u: [MOD("a.js")] },
+  });
+  p.run();
+  await settle();
+  assert.deepEqual(p.fetches, [[MOD("a.js"), "reload"]]);
+  assert.equal(p.reloads.length, 1);
+  // the two records keep their own IDs, so the next page is quiet
+  assert.equal(p.stored().i, "aaaa");
+  assert.equal(p.storedAutoload().i, "bbbb");
+  const again = autoloadPage({
+    site: "aaaa",
+    id: "bbbb",
+    seen: p.stored(),
+    seenAutoload: p.storedAutoload(),
+    session: p.sess,
+  });
+  again.run();
+  await settle();
+  assert.deepEqual(again.fetches, []);
+  assert.deepEqual(again.reloads, []);
+});
+
+test("when build.js notices the same deploy, the files are fetched once", async () => {
+  const p = autoloadPage({
+    site: "bbbb",
+    id: "bbbb",
+    seen: { i: "aaaa", u: [MOD("a.js")] },
+    seenAutoload: { i: "aaaa", u: [MOD("a.js")] },
+  });
+  p.run();
+  await settle();
+  assert.deepEqual(p.fetches, [[MOD("a.js"), "reload"]]);
+  assert.equal(p.reloads.length, 1);
+  assert.equal(p.stored().i, "bbbb");
+  assert.equal(p.storedAutoload().i, "bbbb");
+});
+
+test("a site republished with its first checked build.js still refreshes old files", async () => {
+  // build.js has no record, so it can't know; wc-autoload.js does
+  const p = autoloadPage({
+    site: "bbbb",
+    id: "bbbb",
+    seenAutoload: { i: "aaaa", u: [MOD("a.js")] },
+  });
+  p.run();
+  await settle();
+  assert.deepEqual(p.fetches, [[MOD("a.js"), "reload"]]);
+  assert.equal(p.storedAutoload().i, "bbbb");
+});
+
+test("if build.js leaves mid-refresh, wc-autoload.js keeps the old ID too", () => {
+  const p = autoloadPage({
+    site: "bbbb",
+    id: "bbbb",
+    seen: { i: "aaaa", u: [MOD("a.js")] },
+    seenAutoload: { i: "aaaa", u: [MOD("a.js")] },
+  });
+  p.sandbox.fetch = () => new Promise(() => {}); // never answers
+  p.run();
+  p.fire("window", "pagehide");
+  assert.equal(p.stored().i, "aaaa");
+  assert.equal(p.storedAutoload().i, "aaaa");
+});
+
+test("a module that fails to link is healed once, by one of the two", async () => {
+  for (const site of ["aaaa", null]) {
+    const p = autoloadPage({ site, id: "aaaa" });
+    p.run();
+    p.fire("window", "error", {
+      filename: MOD("utils/utils.js"),
+      message:
+        "Uncaught SyntaxError: The requested module './lib/url.js' does not provide an export named 'validURL'",
+    });
+    await settle();
+    assert.equal(p.fetches.length, 2, String(site));
+    assert.equal(p.reloads.length, 1, String(site));
+  }
+});
+
+test("a tab shown again finds the CDN's new build through wc-autoload.js", async () => {
+  const p = autoloadPage({
+    site: null,
+    id: "aaaa",
+    seenAutoload: { i: "aaaa", u: [MOD("a.js")] },
+    fetchText: stampAutoload("", "cccc", CHECK),
+  });
+  p.run();
+  p.sandbox.__clock += 600000;
+  p.fire("document", "visibilitychange");
+  await settle();
+  await settle();
+  assert.deepEqual(p.fetches, [
+    [MOD("wc-autoload/wc-autoload.js"), "no-cache"],
+    [MOD("a.js"), "reload"],
+  ]);
+  assert.deepEqual(p.reloads, []);
+  assert.equal(p.storedAutoload().i, "cccc");
+});
+
+test("stamping wc-autoload.js twice gives the same file, still a module", async () => {
+  const js = 'import "../x/x.js";\nexport const a = 1;\n';
+  const once = stampAutoload(js, "aaaa", CHECK);
+  assert.equal(stampAutoload(once, "aaaa", CHECK), once);
+  assert.equal(unstampAutoload(once), js);
+  assert.equal(unstampAutoload(js), js);
+  await transform(once, { format: "esm" });
+  assert.throws(() => stampAutoload(js, "", CHECK));
 });

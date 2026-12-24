@@ -14,7 +14,8 @@ export const FutureTravelerTokens = css`
     --ft-font-body: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
     --ft-font-heading: "Roboto Slab", Rockwell, "Rockwell Nova", Georgia, serif;
     --ft-font-navigation:
-      "Roboto Condensed", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      "Roboto Condensed", "Roboto Condensed Fallback", Roboto, "Helvetica Neue",
+      Helvetica, Arial, sans-serif;
     --ft-lens: #7ee7f2;
     --ft-link: #a3163d;
     --ft-link-light: #ffa3b8;

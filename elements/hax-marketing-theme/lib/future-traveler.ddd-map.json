@@ -189,7 +189,7 @@
     },
     "component": {
       "mapping": "optional",
-      "percent": 25,
+      "percent": 15,
       "families": {
         "card": {
           "mapped": 1,
@@ -210,6 +210,17 @@
           "mapped": 0,
           "total": 1,
           "keptDDD": ["--ddd-tag-radius"]
+        },
+        "range": {
+          "mapped": 0,
+          "total": 5,
+          "keptDDD": [
+            "--ddd-range-lift-height",
+            "--ddd-range-lift-height-coarse",
+            "--ddd-range-lift-width",
+            "--ddd-range-lift-rest",
+            "--ddd-range-lift-duration"
+          ]
         }
       }
     }
@@ -544,8 +555,8 @@
       "ddd": "--ddd-font-navigation",
       "tier": "identity",
       "token": "--ft-font-navigation",
-      "light": "\"Roboto Condensed\", Roboto, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
-      "dark": "\"Roboto Condensed\", Roboto, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "light": "\"Roboto Condensed\", \"Roboto Condensed Fallback\", Roboto, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "dark": "\"Roboto Condensed\", \"Roboto Condensed Fallback\", Roboto, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
       "note": ""
     },
     {

@@ -114,6 +114,28 @@ function rewriteFaces(css, family, slug, files) {
   return out;
 }
 
+// Faces named "<family> Fallback", drawn with a font the device has and sized
+// to match the family: text shown before the family loads takes the same room,
+// so lines don't rewrap and the page doesn't jump when it does. They fetch
+// nothing and only apply where a font stack names them after the family.
+export function fallbackFaces(entry) {
+  return (entry.fallback || []).map((face) => {
+    const { local, weight, ...metrics } = face;
+    return (
+      "@font-face {\n" +
+      `  font-family: "${entry.family} Fallback";\n` +
+      "  font-style: normal;\n" +
+      `  font-weight: ${weight};\n` +
+      `  src: ${local.map((name) => `local("${name}")`).join(", ")};\n` +
+      Object.entries(metrics)
+        .map(([prop, value]) => `  ${prop}: ${value};\n`)
+        .join("") +
+      "  line-gap-override: 0%;\n" +
+      "}\n"
+    );
+  });
+}
+
 // narrow every face in a family's CSS to the code points its file has;
 // returns how many faces changed and how many were dropped
 export function trimFamily(slug) {
@@ -183,6 +205,7 @@ function vendorFamily(entry, scratch) {
   if (!faces.length) {
     throw new Error(`${spec}: no woff2 faces found`);
   }
+  faces.push(...fallbackFaces(entry));
   const target = path.join(OUT, slug);
   fs.rmSync(target, { recursive: true, force: true });
   fs.mkdirSync(target, { recursive: true });
