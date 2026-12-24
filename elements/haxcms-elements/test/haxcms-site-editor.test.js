@@ -1750,6 +1750,55 @@ describe("haxcms-site-editor pages with unsaved edits waiting", () => {
     await close();
   });
 
+  it("reads of the page after a save never wipe what was typed since", async () => {
+    const page = (text, settings = "") =>
+      `<page-break item-id="page-1" ${settings}></page-break><p>${text}</p>`;
+    const { body, type, close } = await openUnsettled();
+    const imports = [];
+    body.importContent = (html) => {
+      imports.push(html);
+      // eslint-disable-next-line haxtheweb-html/unsanitized-html-sink -- static test markup
+      body.innerHTML = html;
+    };
+    try {
+      // opening the page puts it in
+      element._readPageIntoBody(body, page("saved"), true);
+      expect(imports.length).to.equal(1);
+      // the same page again: nothing to do, typed or not
+      element._readPageIntoBody(body, page("saved"), false);
+      expect(imports.length).to.equal(1);
+      type(" and typed");
+      element._readPageIntoBody(
+        body,
+        page("saved", 'description="saved"'),
+        false,
+      );
+      expect(imports.length).to.equal(1);
+      expect(body.querySelector("p").textContent).to.equal("saved and typed");
+      expect(
+        body.querySelector("page-break").getAttribute("description"),
+      ).to.equal("saved");
+      // restoring a revision replaces the page, edits included
+      element.__replaceEdits = true;
+      element._readPageIntoBody(body, page("older"), false);
+      expect(imports.length).to.equal(2);
+      expect(body.querySelector("p").textContent).to.equal("older");
+      // an emptied editor always takes the page
+      body.replaceChildren();
+      element._readPageIntoBody(body, page("older"), false);
+      expect(imports.length).to.equal(3);
+      // so does another page
+      element._readPageIntoBody(
+        body,
+        page("other").replace("page-1", "page-2"),
+        false,
+      );
+      expect(imports.length).to.equal(4);
+    } finally {
+      await close();
+    }
+  });
+
   it("never offers back edits that are being saved (Edit right after Save)", async () => {
     const asked = [];
     const restore = answerAdminDialogs({

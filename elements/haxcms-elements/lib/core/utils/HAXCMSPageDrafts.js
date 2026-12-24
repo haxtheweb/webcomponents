@@ -293,16 +293,120 @@ export async function flushPageDraft() {
 }
 
 /**
- * A page was saved: drop its draft. When it is the page open in the body,
- * what the body shows now counts as saved, so staying in edit mode does
- * not copy it again.
+ * The open page as a save is about to send it. Hand it to
+ * markPageDraftSaved once that save lands: by then more may be typed.
  */
-export function markPageDraftSaved(siteName, itemId) {
+export function pageDraftSending() {
+  return {
+    page: active,
+    html: active ? comparablePageHTML(active.body.innerHTML || "") : null,
+  };
+}
+
+/**
+ * A page was saved: drop its draft. When it is the page open in the body,
+ * what was sent counts as saved, so staying in edit mode does not copy it
+ * again. What was typed while the save was on its way was not sent: it stays
+ * unsaved, and is copied.
+ * @param {string} siteName
+ * @param {string} itemId
+ * @param {Object} [sent] pageDraftSending() from before the save. Without it
+ *   what the body shows now counts as saved.
+ */
+export async function markPageDraftSaved(siteName, itemId, sent = null) {
   const key = pageDraftKey(siteName, itemId);
-  if (active && active.key === key) {
+  const open = !!active && active.key === key;
+  if (open && !sent) {
     active.saved = comparablePageHTML(active.body.innerHTML || "");
+  } else if (open && sent.page === active) {
+    active.saved = sent.html;
   }
-  return clearUnsavedWork(key);
+  // otherwise the page was left and opened again since: it is measured from
+  // what it opened with
+  const cleared = await clearUnsavedWork(key);
+  if (open && sent && pageDraftDiffers()) {
+    await flushPageDraft();
+  }
+  return cleared;
+}
+
+/** The page open in this body was put in it again as the server has it. */
+export function pageDraftReread(body) {
+  if (active && active.body === body) {
+    active.saved = comparablePageHTML(body.innerHTML || "");
+  }
+}
+
+// a page's HTML as its page-break's settings and everything else
+function pageParts(html) {
+  const doc = new globalThis.DOMParser().parseFromString(
+    `<body>${comparablePageHTML(html || "")}</body>`,
+    "text/html",
+  );
+  const pageBreak = doc.querySelector("page-break");
+  const settings = new Map(
+    pageBreak
+      ? Array.from(pageBreak.attributes).map((attr) => [attr.name, attr.value])
+      : [],
+  );
+  if (pageBreak) {
+    pageBreak.remove();
+  }
+  return { settings, content: doc.body.innerHTML.trim() };
+}
+
+// settings the server changed, on an element that still has the old ones
+function takeSettings(el, before, after) {
+  new Set([...before.keys(), ...after.keys()]).forEach((name) => {
+    const old = before.get(name);
+    const now = after.get(name);
+    if (old === now || (el.getAttribute(name) || "") !== (old || "")) {
+      return;
+    }
+    if (now === undefined) {
+      el.removeAttribute(name);
+    } else {
+      el.setAttribute(name, now);
+    }
+  });
+}
+
+/**
+ * The page open for editing was read again from the server (after a save).
+ * Putting it in the body again would wipe what was typed since, so when the
+ * page has unsaved edits, or was read back with the same content, the body
+ * stays and only takes the settings the server changed on the page itself (a
+ * new address, a description it filled in). A setting changed here since is
+ * kept too.
+ * @param {HTMLElement} body
+ * @param {string} html the page as read now
+ * @param {string} before the page as it was last read
+ * @returns {boolean} true when the body was kept; false: import it
+ */
+export function keepBodyOnReread(body, html, before) {
+  if (!active || active.body !== body || !html || !before) {
+    return false;
+  }
+  const next = pageParts(html);
+  const last = pageParts(before);
+  if (!pageDraftDiffers() && last.content !== next.content) {
+    return false;
+  }
+  const pageBreak = body.querySelector("page-break");
+  if (pageBreak) {
+    takeSettings(pageBreak, last.settings, next.settings);
+  }
+  // not an edit: the page as last saved has them too
+  const saved = new globalThis.DOMParser().parseFromString(
+    `<body>${active.saved}</body>`,
+    "text/html",
+  );
+  const savedBreak = saved.querySelector("page-break");
+  if (savedBreak) {
+    takeSettings(savedBreak, last.settings, next.settings);
+    active.saved = comparablePageHTML(saved.body.innerHTML);
+  }
+  return true;
 }
 
 /**
