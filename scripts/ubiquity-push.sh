@@ -130,6 +130,45 @@ npm_publish() {
   stop "$why" "$fix"
 }
 
+# version_and_tag <command that versions and tags>: run it, unless this repo
+# already has the release's tag (a resumed run, where running it again would
+# add a second release commit and then fail on the tag).
+version_and_tag() {
+  local tag="v$version" later
+  if [ -n "$(git tag -l "$tag")" ]; then
+    echo "ubiquity: $(basename "$PWD") is already tagged $tag; the tag stays where it is"
+    later=$(git rev-list --count "$tag..HEAD" 2>/dev/null)
+    if [ "${later:-0}" -gt 0 ]; then
+      echo "NOTE: $later commit(s) came after $tag and are not in what npm gets. If one is a fix the publish needs, stop here (Ctrl+C), move the tag, then resume:"
+      echo "  cd $PWD && git push origin HEAD && git tag -f -a $tag -m $tag && git push --force origin refs/tags/$tag"
+    fi
+    return 0
+  fi
+  "$@" || stop "$(basename "$PWD") could not be versioned and tagged $tag" "read the error above; nothing in this repo was pushed yet"
+}
+
+# install_deps: install this repo's dependencies when what is in node_modules
+# is missing something package.json asks for or has the wrong version of it.
+# A pull can add a dependency, and nothing else would install it. Never writes
+# a lockfile: the repo's own is followed, and a repo without one stays without.
+install_deps() {
+  npm ls --depth=0 >/dev/null 2>&1 && return 0
+  echo "ubiquity: $(basename "$PWD"): node_modules does not match package.json; installing"
+  # a lockfile git does not track is a leftover that can disagree with
+  # package.json, so it is not followed
+  if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
+    npm ci
+  elif git ls-files --error-unmatch yarn.lock >/dev/null 2>&1; then
+    yarn install --frozen-lockfile
+  else
+    npm install --no-package-lock
+  fi || stop "the dependencies of $(basename "$PWD") did not install" "cd $PWD, fix the install error above"
+}
+
+# How long to wait for npm and the CDN to serve what was published, in
+# seconds. npm has taken over 40 minutes to serve haxcms-nodejs (80 MB).
+UBIQUITY_WAIT="${UBIQUITY_WAIT:-7200}"
+
 # check_access: every login the release needs answers now, at the start,
 # where a password or key prompt is seen, not in the middle of the run.
 check_access() {
@@ -187,8 +226,8 @@ github_release() {
 #   UBIQUITY_RESUME=6           from STEP 6 (haxcms-desktop onward)
 #   UBIQUITY_RESUME=satellites  from STEP 7
 # A stop prints the line to use. Running a repo's step again is safe: an
-# empty commit is skipped, an existing tag stays, and a version npm already
-# has counts as published.
+# empty commit is skipped, a repo that has the tag is not versioned
+# again, and a version npm already has counts as published.
 if [ -n "${UBIQUITY_RESUME:-}" ]; then
   version=$(cat ~/haxtheweb/webcomponents/.version)
   UBIQUITY_PUSHED=1
@@ -409,6 +448,8 @@ enter ~/haxtheweb/webcomponents
 # A release must not ship with a fixture that no longer matches the designer,
 # so a failed capture (e.g. Playwright's Chromium missing) stops the push here,
 # before anything is tagged. ubiquity-testing.sh only warns.
+# (Playwright updates want a newer Chromium; this does nothing when it is there)
+yarn playwright install chromium
 if ! node scripts/outline-designer-contract-fixture.mjs --nodejs ~/haxtheweb/haxcms-nodejs --php ~/haxtheweb/haxcms-php; then
   echo "ERROR: outline-designer contract fixture not refreshed; fix the error above (often: yarn playwright install chromium) and re-run"
   exit 1
@@ -458,6 +499,20 @@ cp ~/haxtheweb/webcomponents/wc-registry.json ~/haxtheweb/create/src/lib/wc-regi
 enter ~/haxtheweb/webcomponents
 node scripts/release-references.mjs check --repos webcomponents,praw,haxcms-nodejs,haxcms-php || exit 1
 
+## STEP 4.3 DEPENDENCIES AND SCHEMA TESTS
+# The gate and the publishes below run these repos' own code, so each needs
+# the dependencies its package.json asks for now, not at the last release.
+# The schema packages' tests run here too, while nothing is tagged yet.
+enter ~/haxtheweb/haxcms-nodejs
+install_deps
+enter ~/haxtheweb/create
+install_deps
+for repo in json-outline-schema hax-schema hax-element-schema merlin-schema appstore-spec waypoint-schema kit-schema; do
+  enter ~/haxtheweb/$repo
+  install_deps
+  npm test || stop "the tests of $repo failed; nothing was committed or tagged" "cd $PWD && npm test, and fix what it reports"
+done
+
 ## STEP 4.5 RELEASE GATE (haxtheweb/issues#3334)
 # Before anything is committed, tagged or published: both backends must serve
 # the same OpenAPI contract, and every golden parity case must match on
@@ -477,6 +532,12 @@ if ! npm run test:parity:release -- --nodejs ~/haxtheweb/haxcms-nodejs --php ~/h
   stop "the release gate failed; nothing was committed or tagged" \
     "read \"What to do\" at the end of the gate output or in ~/haxtheweb/create/parity-results/release-gate.md: it says whether the snapshots are out of date (with the command that re-records them) or the backends disagree"
 fi
+# The CLI's own tests, on the haxcms-nodejs the gate just built. Its publish
+# workflow runs them too, but only once both repos are tagged. Takes 5 to 8
+# minutes.
+node ~/haxtheweb/webcomponents/scripts/release-create-check.mjs --create ~/haxtheweb/create --nodejs ~/haxtheweb/haxcms-nodejs ||
+  stop "the CLI's tests failed on the haxcms-nodejs about to ship; nothing was committed or tagged" \
+    "fix the failing test above in ~/haxtheweb/create or ~/haxtheweb/haxcms-nodejs"
 
 
 ## STEP 4 COMPONENT GALLERY NEEDS REBUILT FOR CDN PUBLISHING
@@ -509,14 +570,14 @@ enter ~/haxtheweb/hax11ty/
 git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
 git add -A
 git commit -m "ubiquity publish"
-./node_modules/.bin/commit-and-tag-version --release-as $version
+version_and_tag ./node_modules/.bin/commit-and-tag-version --release-as $version
 push master
 
 enter ~/haxtheweb/haxcms-php/
 git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
 git add -A
 git commit -m "ubiquity publish"
-./node_modules/.bin/commit-and-tag-version --release-as $version
+version_and_tag ./node_modules/.bin/commit-and-tag-version --release-as $version
 push master
 github_release haxcms-php
 
@@ -525,7 +586,7 @@ git pull --no-rebase --no-edit --autostash origin main || { echo "ERROR: git pul
 git add -A
 git commit -m "ubiquity publish"
 npm run build
-./node_modules/.bin/commit-and-tag-version --release-as $version
+version_and_tag ./node_modules/.bin/commit-and-tag-version --release-as $version
 push main
 github_release haxcms-nodejs
 npm_publish
@@ -557,7 +618,7 @@ git pull --no-rebase --no-edit --autostash origin master || { echo "ERROR: git p
 git add -A
 git commit -m "ubiquity publish"
 # psucdn has no package.json; it is tagged directly, as praw is
-git tag -a "v$version" -m "v$version"
+version_and_tag git tag -a "v$version" -m "v$version"
 push master
 
 # STEP 5.5 SCHEMA / SPEC PACKAGES
@@ -576,20 +637,22 @@ for spec in json-outline-schema:master hax-schema:main hax-element-schema:master
   git pull --no-rebase --no-edit --autostash origin $branch || { echo "ERROR: git pull failed in $PWD; stopping"; exit 1; }
   git add -A
   git commit -m "ubiquity publish"
-  npm test
-  ./node_modules/.bin/commit-and-tag-version --release-as $version
+  install_deps
+  npm test || stop "the tests of $repo failed; it was not tagged or pushed" "cd $PWD && npm test, and fix what it reports"
+  version_and_tag ./node_modules/.bin/commit-and-tag-version --release-as $version
   push $branch
   npm_publish
 done
 
 # STEP 6 THESE NEED THEIR PACKAGE UPDATED FOR NODEJS VERSION INTERNALLY
 # haxcms-desktop, haxcms-browser and create install the haxcms-nodejs release
-# from npm. A fresh publish of a package that size can take many minutes to be
+# from npm. A fresh publish of a package that size can take an hour to be
 # served, and `npm update` would quietly keep the old version, so wait here.
-node ~/haxtheweb/webcomponents/scripts/ubiquity-network.mjs landed --version "$version" --package @haxtheweb/haxcms-nodejs --timeout 1800 --interval 20 ||
-  stop "npm still does not serve @haxtheweb/haxcms-nodejs@$version after 30 minutes" \
-    "check: npm view @haxtheweb/haxcms-nodejs@$version version" \
-    "if it is missing, publish it: node ~/haxtheweb/webcomponents/scripts/release-dispatch.mjs haxcms-nodejs --version $version"
+UBIQUITY_AT=6
+node ~/haxtheweb/webcomponents/scripts/ubiquity-network.mjs landed --version "$version" --package @haxtheweb/haxcms-nodejs --timeout "$UBIQUITY_WAIT" --interval 20 ||
+  stop "npm still does not serve @haxtheweb/haxcms-nodejs@$version after $((UBIQUITY_WAIT / 60)) minutes" \
+    "if its publish run succeeded, npm is only slow: do not publish again, wait until this prints $version: npm view @haxtheweb/haxcms-nodejs@$version version" \
+    "only if that run failed (https://github.com/haxtheweb/haxcms-nodejs/actions/workflows/publish.yml): node ~/haxtheweb/webcomponents/scripts/release-dispatch.mjs haxcms-nodejs --version $version"
 
 # haxcms-desktop (renamed from desktop): Electron wrapper around the
 # haxcms-nodejs release published above
@@ -599,7 +662,7 @@ npm install "@haxtheweb/haxcms-nodejs@$version" --save || exit 1
 git add -A
 git commit -m "ubiquity publish"
 npm run build
-./node_modules/.bin/commit-and-tag-version --release-as $version
+version_and_tag ./node_modules/.bin/commit-and-tag-version --release-as $version
 push master
 
 # haxcms-browser: haxcms-nodejs bundled to run in a browser Worker. Built from
@@ -614,7 +677,7 @@ HAXCMS_NODEJS_SRC=~/haxtheweb/haxcms-nodejs/src npm run build
 # commit-and-tag-version is run pinned via npx rather than added as a
 # devDependency: its tree includes a CC-BY-3.0 data package that the repo's
 # license gate does not allow
-npx --yes commit-and-tag-version@12.7.3 --release-as $version
+version_and_tag npx --yes commit-and-tag-version@12.7.3 --release-as $version
 push main
 npm_publish
 
@@ -635,7 +698,7 @@ node ~/haxtheweb/webcomponents/scripts/release-references.mjs stamp --repos haxc
 node -e 'const fs=require("fs");const [v,d]=process.argv.slice(1);const t=fs.readFileSync("CHANGELOG.md","utf8");fs.writeFileSync("CHANGELOG.md",t.replace(/^## \[Unreleased\]$/m,`## [Unreleased]\n\n## [${v}] - ${d}`))' "$version" "$(date +%F)"
 git add -A
 git commit -m "ubiquity publish"
-git tag -a "v$version" -m "v$version"
+version_and_tag git tag -a "v$version" -m "v$version"
 push main
 
 
@@ -645,7 +708,7 @@ npm install "@haxtheweb/haxcms-nodejs@$version" --save || exit 1
 git add -A
 git commit -m "ubiquity publish"
 npm run build
-./node_modules/.bin/commit-and-tag-version --release-as $version
+version_and_tag ./node_modules/.bin/commit-and-tag-version --release-as $version
 push main
 npm_publish
 
@@ -659,10 +722,10 @@ npm_publish
 # once `node scripts/ubiquity-network.mjs landed --once` passes.
 enter ~/haxtheweb/webcomponents
 UBIQUITY_AT=satellites
-node scripts/ubiquity-network.mjs landed --version "$version" ||
+node scripts/ubiquity-network.mjs landed --version "$version" --timeout "$UBIQUITY_WAIT" ||
   stop "not everything this release published is served yet (listed above)" \
-    "a package npm lacks: node scripts/release-dispatch.mjs <repo> --version $version" \
-    "a brand-new package can take a while to appear; wait, then resume"
+    "if its publish run succeeded, npm or the CDN is only slow: wait, then resume" \
+    "only if that run failed: node scripts/release-dispatch.mjs <repo> --version $version"
 node scripts/ubiquity-network.mjs satellites --version "$version" || exit 1
 
 ## STEP 8 WHAT STILL NAMES THE LAST RELEASE (report only)

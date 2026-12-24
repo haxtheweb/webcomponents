@@ -119,5 +119,6 @@ jobs:
             node scripts/release-publish.mjs --dry-run
           else
             node scripts/release-publish.mjs --concurrency 2
-            node scripts/release-publish.mjs --check
+            # npm can take a while to serve what it accepted
+            node scripts/release-publish.mjs --check --wait 2700
           fi

@@ -11,6 +11,9 @@
  *
  *   yarn run release-publish                  publish what is missing
  *   yarn run release-publish --check          exit 1 unless every element is on npm
+ *   yarn run release-publish --check --wait 2700
+ *                                             the same, but give npm that many seconds to
+ *                                             serve what was just published
  *   yarn run release-publish --dry-run        list what would be published
  *   yarn run release-publish --concurrency 2  publishes at a time (default 4)
  *   yarn run release-publish --provenance     attach provenance (on by default in GitHub Actions)
@@ -48,6 +51,8 @@ const concurrency = Math.max(
 );
 const provenance =
   flag("--provenance") || process.env.GITHUB_ACTIONS === "true";
+const wait = parseInt(option("--wait", "0"), 10) || 0;
+const interval = parseInt(option("--interval", "30"), 10) || 30;
 const RETRIES = 4;
 const BACKOFF = [15, 30, 60, 120];
 
@@ -145,13 +150,27 @@ if (off.length) {
 console.log(
   `release-publish: checking npm for ${packages.length} elements at ${lernaVersion}`,
 );
-const missing = [];
-const unknown = [];
-await pool(packages, 8, async (p) => {
-  const on = await published(p.json.name, p.json.version);
-  if (on === null) unknown.push(p);
-  else if (!on) missing.push(p);
-});
+let missing = [];
+let unknown = [];
+async function look(list) {
+  missing = [];
+  unknown = [];
+  await pool(list, 8, async (p) => {
+    const on = await published(p.json.name, p.json.version);
+    if (on === null) unknown.push(p);
+    else if (!on) missing.push(p);
+  });
+}
+await look(packages);
+// npm accepts a publish minutes before it serves it
+const deadline = Date.now() + wait * 1000;
+while (check && missing.length + unknown.length && Date.now() < deadline) {
+  console.log(
+    `  npm does not serve ${missing.length + unknown.length} yet; looking again in ${interval}s`,
+  );
+  await sleep(interval);
+  await look(missing.concat(unknown));
+}
 missing.sort((a, b) => a.json.name.localeCompare(b.json.name));
 if (unknown.length) {
   console.log(
@@ -185,7 +204,7 @@ if (check || dry) {
   );
   if (check && (missing.length || unknown.length)) {
     console.log(
-      "ERROR: not every element is on npm at the release version; run yarn run release-publish-ci",
+      `ERROR: not every element is on npm at the release version${wait ? ` after waiting ${wait}s` : ""}; run yarn run release-publish-ci`,
     );
     process.exit(1);
   }
@@ -219,11 +238,11 @@ await pool(todo, concurrency, async (p) => {
       return;
     }
     if (TRANSIENT.test(r.out) && attempt < RETRIES) {
-      const wait = BACKOFF[attempt - 1];
+      const pause = BACKOFF[attempt - 1];
       console.log(
-        `  ${label}: npm ${(r.out.match(TRANSIENT) || [""])[0]}, retrying in ${wait}s`,
+        `  ${label}: npm ${(r.out.match(TRANSIENT) || [""])[0]}, retrying in ${pause}s`,
       );
-      await sleep(wait);
+      await sleep(pause);
       continue;
     }
     const last = r.out

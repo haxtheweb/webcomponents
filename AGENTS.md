@@ -328,6 +328,8 @@ lerna run build
 # lists the steps below in order, marks what is done and names the next one.
 # If ubiquity-publish stops, it prints the fix and the line that picks it up
 # again (UBIQUITY_RESUME=<repo> yarn run ubiquity-publish).
+# It waits up to UBIQUITY_WAIT seconds (default 7200) for npm to serve a publish;
+# npm can take most of an hour for haxcms-nodejs, so never publish again to hurry it.
 # One version everywhere, then the publish workflow puts whatever is missing on
 # npm (re-runnable; approve the run it links to)
 yarn run release-version 26.11.0
