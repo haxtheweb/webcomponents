@@ -30,8 +30,9 @@ import {
   flushPageDraft,
   pageDraftDiffers,
   markPageDraftSaved,
-  markPageDraftUnsaved,
-  movePageDraftSaved,
+  pageDraftSending,
+  keepBodyOnReread,
+  pageDraftReread,
   readPageDraft,
   clearPageDraft,
   listSitePageDrafts,
@@ -39,11 +40,6 @@ import {
   PAGE_DRAFT_RESUME_MAX,
   comparablePageHTML,
 } from "./utils/HAXCMSPageDrafts.js";
-import {
-  readPageContent,
-  mergePageDetails,
-  keepsOpenPage,
-} from "./utils/HAXCMSOpenPage.js";
 import {
   drawnRegions,
   filledRegions,
@@ -289,9 +285,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
           this.editMode = _mobx_val_0;
           // force import on editMode enabled
           if (this.editMode && _mobx_val_1) {
-            this._takePageContent(HAXStore.activeHaxBody, _mobx_val_2, {
+            this._readPageIntoBody(
+              HAXStore.activeHaxBody,
+              _mobx_val_2,
               entering,
-            });
+            );
             // keep a copy of unsaved edits in this browser, and offer back
             // one kept earlier (haxtheweb/issues#1306)
             this._startPageDraft(HAXStore.activeHaxBody);
@@ -361,6 +359,89 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         });
       }),
     );
+  }
+  /**
+   * Page content goes into the editor. Every read of the page comes here,
+   * from the store and from the page being drawn.
+   * @param {HTMLElement} body
+   * @param {string} content
+   * @param {boolean} opening the page is not being edited yet
+   */
+  _readPageIntoBody(body, content, opening) {
+    if (opening || !this._keepWhatWasTyped(body, content)) {
+      body.importContent(content);
+      if (!opening) {
+        // what was read is what is saved, not an edit
+        body.addEventListener(
+          "hax-body-content-ready",
+          () => pageDraftReread(body),
+          { once: true },
+        );
+      }
+    }
+    this.__editedContent = content;
+    this.__editedBody = body;
+  }
+  /**
+   * The page being edited was read again. After a save this happens a few
+   * times, up to a second or more after Edit was pressed again: importing it
+   * then wiped whatever was typed in the meantime.
+   * @param {HTMLElement} body
+   * @param {string} content the page as read now
+   * @returns {boolean} true when the body stays as it is
+   */
+  _keepWhatWasTyped(body, content) {
+    // a revision was restored: it replaces the page, edits included
+    if (this.__replaceEdits) {
+      this.__replaceEdits = false;
+      return false;
+    }
+    // another editor, or one with nothing in it, has nothing to keep
+    if (
+      this.__editedBody !== body ||
+      (!this._bodyImporting(body) && body.children.length === 0)
+    ) {
+      return false;
+    }
+    const item = toJS(store.activeItem);
+    if (
+      !item ||
+      !item.id ||
+      this.__draftKey !== `${this._siteName()}|${item.id}`
+    ) {
+      return false;
+    }
+    // the content can still be the page before this one
+    const idOf = (html) => {
+      const found = /<page-break[^>]*\sitem-id="([^"]*)"/.exec(html || "");
+      return found ? found[1] : String(item.id);
+    };
+    if (
+      idOf(content) !== String(item.id) ||
+      idOf(this.__editedContent) !== String(item.id)
+    ) {
+      return false;
+    }
+    // the very page it was given last: putting it in again only drops the
+    // caret and what was typed
+    if (
+      content !== this.__editedContent &&
+      (this._bodyImporting(body) ||
+        !keepBodyOnReread(body, content, this.__editedContent))
+    ) {
+      return false;
+    }
+    // "keep editing" puts the selection back after an import; none came
+    if (this._contentReadyHandler) {
+      body.removeEventListener(
+        "hax-body-content-ready",
+        this._contentReadyHandler,
+      );
+      this._contentReadyHandler = null;
+      this._restoreActiveIndex = null;
+      this._restoreKeepEditMode = false;
+    }
+    return true;
   }
   /**
    * Resolves once the editable copy of the page has rendered after edit mode
@@ -2874,12 +2955,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         }
       }
     }
-    // saved: the copy kept in this browser is no longer needed, unless more
-    // was written while the save was on its way
-    const sent = e && e.detail ? e.detail.sent : null;
-    if (sent) {
-      markPageDraftSaved(sent.siteName, sent.itemId, sent);
-      this._setOriginalContent(sent.itemId, sent.body);
+    // saved: the copy kept in this browser is no longer needed
+    // (the page that was saved: another one can be open by now)
+    const save = this.__pageSave;
+    if (save && nodeData && String(nodeData.id) === save.itemId) {
+      markPageDraftSaved(save.siteName, save.itemId, save.sent);
     } else if (this.activeItem && this.activeItem.id) {
       markPageDraftSaved(this._siteName(), this.activeItem.id);
     }
@@ -2941,10 +3021,22 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
               }
             }
 
-            // editMode stayed on, so nothing else redraws the buttons.
-            // Never turn it off and on for that: turning it on imports the
-            // page again, over whatever was typed since
-            requestAnimationFrame(() => this._refreshEditorUI());
+            // Force UI component to re-render to update button visibility
+            // editMode stayed true, so autorun won't fire - need manual update
+            // Use RAF to ensure DOM is settled before requesting update
+            requestAnimationFrame(() => {
+              const uiElement = globalThis.document.querySelector(
+                "haxcms-site-editor-ui",
+              );
+              if (uiElement) {
+                // Force observable to fire by toggling and restoring
+                const currentMode = store.editMode;
+                store.editMode = false;
+                requestAnimationFrame(() => {
+                  store.editMode = currentMode;
+                });
+              }
+            });
           } catch (error) {
             console.warn(
               "Failed to restore active element position after save:",
@@ -2975,22 +3067,6 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       store.activeId = tmp;
       store.toast(this.t.pageSaved, 4000, { hat: "random", tone: "success" });
     }, 300);
-  }
-
-  /**
-   * What Cancel compares the open page with, after a save sent from it (or
-   * one that failed).
-   */
-  _setOriginalContent(itemId, content) {
-    const ui = globalThis.document.querySelector("haxcms-site-editor-ui");
-    if (
-      ui &&
-      store.editMode &&
-      this.activeItem &&
-      String(this.activeItem.id) === itemId
-    ) {
-      ui._originalContent = content;
-    }
   }
 
   _handleOutlineResponse(e) {
@@ -3233,8 +3309,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (!response || !response.data) {
       return;
     }
-    // asked for: an open page takes the restored one, edits or not
-    this.__replaceOpenPage = !!store.editMode;
+    this.__replaceEdits = store.editMode;
     setTimeout(() => {
       store.playSound("coin");
       this.dispatchEvent(
@@ -3629,10 +3704,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // Serialize current DOM content (including page-break) as-is. Entity
     // normalization for attributes like title/description is handled on
     // the backend so we do not clobber freshly edited values here.
-    const at = Date.now();
-    const shown = HAXStore.activeHaxBody.innerHTML;
+    const sent = pageDraftSending();
     let body = await HAXStore.activeHaxBody.haxToContent();
-    const sent = { siteName, shown, body, at };
     // the body was replaced without its page-break (an import, a paste,
     // an agent): put this page's back, built from the page as it is now,
     // so the save keeps its title, slug and status (haxtheweb/issues#3437)
@@ -3640,7 +3713,6 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       pageBreakHidden: store.platformAllows("pageBreak") === false,
     });
     const itemId = String(this.activeItem.id);
-    sent.itemId = itemId;
     // the editor has closed: show what was written, not the page as it was.
     // Before anything else is worked out from it, so the old text is on
     // screen as briefly as it can be (haxtheweb/issues#3559 S83)
@@ -3656,6 +3728,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     let answered;
     this.__pageSave = {
       key: `${siteName}|${itemId}`,
+      siteName,
+      itemId,
+      sent,
       at: Date.now(),
       landed: new Promise((resolve) => {
         answered = resolve;
@@ -3684,7 +3759,6 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         this._handleNodeResponse({
           detail: {
             value: response,
-            sent,
           },
         });
         // the workbench shows each site's page check: report what was
@@ -3697,11 +3771,6 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     answered(!!saved);
     if (!saved && drawn) {
       this._pageSaving({ itemId, failed: true });
-    }
-    if (!saved) {
-      // open again already: none of it is saved, so leaving has to ask
-      markPageDraftUnsaved(siteName, itemId);
-      this._setOriginalContent(itemId, "");
     }
     // the connection-lost message has its own way back (Reconnect)
     if (!saved && haxcmsSiteApiRegistryLastError() === "") {
@@ -4903,129 +4972,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
   _bodyChanged(e) {
     const body = this.pageHaxBody();
     if (body) {
-      this._takePageContent(body, e.detail);
-    }
-  }
-  /**
-   * Put page content into the editor, unless that would take away what the
-   * person is writing. A save's answer (or the outline loading again) draws
-   * the page again, which can land seconds after they pressed Edit and
-   * started typing: importing then emptied the editor and lost it.
-   * @param {HTMLElement} body the page's hax-body
-   * @param {string} content page HTML, page-break first
-   * @param {Object} [options]
-   * @param {boolean} [options.entering] edit mode was just turned on, which
-   *   always starts from the page
-   */
-  _takePageContent(body, content, { entering = false, waited = false } = {}) {
-    if (!this.editMode) {
-      this.__openPage = null;
-      this.__replaceOpenPage = false;
-      body.importContent(content);
-      return;
-    }
-    // hax-body drops an import that arrives during another: take it up after
-    if (this._bodyImporting(body)) {
-      const waiting = this.__contentWaiting;
-      this.__contentWaiting = content;
-      if (!waiting) {
-        body.addEventListener(
-          "hax-body-content-ready",
-          () => {
-            const next = this.__contentWaiting;
-            this.__contentWaiting = null;
-            if (next && this.editMode) {
-              this._takePageContent(body, next, { waited: true });
-            }
-          },
-          { once: true },
-        );
-      }
-      return;
-    }
-    const arrived = readPageContent(content);
-    const active = toJS(store.activeItem);
-    arrived.itemId =
-      this._extractPageBreakItemId(content) ||
-      (active && active.id ? String(active.id) : null);
-    const open = this.__openPage;
-    const samePage =
-      !entering &&
-      !!open &&
-      !!open.itemId &&
-      open.itemId === arrived.itemId &&
-      open.body === body;
-    const changed = samePage && pageDraftDiffers() === true;
-    const holds =
-      samePage || waited ? readPageContent(body.innerHTML) : { text: null };
-    const shown = holds.text;
-    arrived.body = body;
-    this.__openPage = arrived;
-    // the import it waited for was this same page
-    if (
-      waited &&
-      !samePage &&
-      arrived.itemId &&
-      arrived.text === shown &&
-      JSON.stringify(arrived.details) === JSON.stringify(holds.details)
-    ) {
-      return;
-    }
-    if (
-      samePage &&
-      !this.__replaceOpenPage &&
-      keepsOpenPage({
-        arrived: arrived.text,
-        opened: open.text,
-        shown,
-        changed,
-      })
-    ) {
-      const merge = (root) =>
-        mergePageDetails(root, open.details, arrived.details);
-      merge(body);
-      movePageDraftSaved(merge);
-      // the page as it was, drawn while the save is still being taken in, is
-      // not the answer "keep editing" waits for
-      if (arrived.text === shown || arrived.text !== open.text) {
-        this._keptEditing();
-      }
-      return;
-    }
-    this.__replaceOpenPage = false;
-    if (samePage) {
-      body.addEventListener(
-        "hax-body-content-ready",
-        () => movePageDraftSaved(),
-        { once: true },
-      );
-    }
-    body.importContent(content);
-  }
-  /**
-   * "Save and keep editing" left the editor as it was, so there is no place
-   * to go back to once new content is in.
-   */
-  _keptEditing() {
-    if (!this._contentReadyHandler) {
-      return;
-    }
-    if (HAXStore.activeHaxBody) {
-      HAXStore.activeHaxBody.removeEventListener(
-        "hax-body-content-ready",
-        this._contentReadyHandler,
-      );
-    }
-    this._contentReadyHandler = null;
-    this._restoreActiveIndex = null;
-    this._restoreKeepEditMode = false;
-    this._refreshEditorUI();
-  }
-  /** The editor's own buttons, drawn for the page as it is after a save. */
-  _refreshEditorUI() {
-    const ui = globalThis.document.querySelector("haxcms-site-editor-ui");
-    if (ui) {
-      ui.requestUpdate();
+      this._readPageIntoBody(body, e.detail, !this.editMode);
     }
   }
   /**

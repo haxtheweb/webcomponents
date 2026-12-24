@@ -6,6 +6,9 @@ import {
   stopPageDraft,
   flushPageDraft,
   markPageDraftSaved,
+  pageDraftSending,
+  keepBodyOnReread,
+  pageDraftReread,
   readPageDraft,
   clearPageDraft,
   listSitePageDrafts,
@@ -232,6 +235,33 @@ describe("HAXCMSPageDrafts", () => {
     );
   });
 
+  it("what is typed while a save is on its way stays unsaved", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit("<p>sent</p>");
+    const sent = pageDraftSending();
+    body.edit("<p>sent and typed since</p>");
+    await markPageDraftSaved("site", "item-1", sent);
+    expect(pageDraftDiffers()).to.equal(true);
+    expect((await readPageDraft("site", "item-1")).value).to.equal(
+      "<p>sent and typed since</p>",
+    );
+    body.edit("<p>sent</p>");
+    expect(pageDraftDiffers()).to.equal(false);
+  });
+
+  it("a save that lands after the page was opened again marks nothing typed since as saved", async () => {
+    body = fakeBody();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit("<p>sent</p>");
+    const sent = pageDraftSending();
+    stopPageDraft();
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+    body.edit("<p>sent and typed since</p>");
+    await markPageDraftSaved("site", "item-1", sent);
+    expect(pageDraftDiffers()).to.equal(true);
+  });
+
   it("stops listening once stopped, keeping the copy it has", async () => {
     body = fakeBody();
     startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
@@ -335,5 +365,64 @@ describe("page-break settings when comparing", () => {
     ].forEach((now) => {
       expect(comparablePageHTML(now)).to.not.equal(comparablePageHTML(was));
     });
+  });
+});
+
+describe("the page being edited is read again after a save", () => {
+  const page = (settings, content) =>
+    `<page-break item-id="item-1" ${settings}></page-break>${content}`;
+  const before = page('slug="old" title="T"', "<p>one</p>");
+  const after = page('slug="new" title="T" description="one"', "<p>one</p>");
+  let body;
+  const open = () => {
+    body = fakeBody(before);
+    startPageDraft({ siteName: "site", item, body, idleMs: 100000 });
+  };
+  afterEach(async () => {
+    stopPageDraft();
+    await clearAllPageDrafts();
+    body.remove();
+  });
+
+  it("keeps what was typed and takes the settings the server changed", () => {
+    open();
+    body.querySelector("p").append(" and more");
+    expect(keepBodyOnReread(body, after, before)).to.equal(true);
+    expect(body.querySelector("p").textContent).to.equal("one and more");
+    const pageBreak = body.querySelector("page-break");
+    // the next save must not send the old address back
+    expect(pageBreak.getAttribute("slug")).to.equal("new");
+    expect(pageBreak.getAttribute("description")).to.equal("one");
+    // only the typing is unsaved
+    body.querySelector("p").textContent = "one";
+    expect(pageDraftDiffers()).to.equal(false);
+  });
+
+  it("keeps a setting changed here since", () => {
+    open();
+    body.querySelector("page-break").setAttribute("slug", "mine");
+    expect(keepBodyOnReread(body, after, before)).to.equal(true);
+    expect(body.querySelector("page-break").getAttribute("slug")).to.equal(
+      "mine",
+    );
+    expect(pageDraftDiffers()).to.equal(true);
+  });
+
+  it("imports other content when nothing was typed", () => {
+    open();
+    const other = page('slug="old" title="T"', "<p>two</p>");
+    expect(keepBodyOnReread(body, other, before)).to.equal(false);
+    // once it is in, it is the saved page
+    body.edit(other);
+    expect(pageDraftDiffers()).to.equal(true);
+    pageDraftReread(body);
+    expect(pageDraftDiffers()).to.equal(false);
+  });
+
+  it("imports when the body is not the page being kept", () => {
+    open();
+    expect(keepBodyOnReread(document.body, after, before)).to.equal(false);
+    stopPageDraft();
+    expect(keepBodyOnReread(body, after, before)).to.equal(false);
   });
 });

@@ -27,7 +27,7 @@ function editorWith(pageBody) {
         : null,
     pageHaxBody: HAXCMSSiteEditor.prototype.pageHaxBody,
     _bodyChanged: HAXCMSSiteEditor.prototype._bodyChanged,
-    _takePageContent: HAXCMSSiteEditor.prototype._takePageContent,
+    _readPageIntoBody: HAXCMSSiteEditor.prototype._readPageIntoBody,
   };
 }
 
