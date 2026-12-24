@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "宛先",
-        "description": "誰に送りますか？"
+        "description": "カードの宛先の人。"
       },
       {
         "property": "from",
         "title": "差出人",
-        "description": "あなたは誰ですか？"
+        "description": "カードの差出人としてのあなたの名前。"
       },
       {
         "property": "message",
         "title": "メッセージ",
-        "description": "何を伝えたいですか？"
+        "description": "カードの裏面のメッセージ。"
       },
       {
         "property": "postMarkLocations",
         "title": "消印の場所",
-        "description": "このカードはどこから送られましたか？"
+        "description": "消印に入る場所 (例: パリ - ローマ)。"
       },
       {
         "property": "photoSrc",
         "title": "メイン写真のソース",
-        "description": "写真はどこにありますか？"
+        "description": "カードの表面の写真。"
       },
       {
         "property": "stampSrc",
         "title": "切手写真のソース",
-        "description": "写真はどこにありますか？"
+        "description": "切手の絵柄。"
       }
     ]
   }

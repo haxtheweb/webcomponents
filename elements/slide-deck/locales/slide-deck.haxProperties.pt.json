@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Apresentação de slides",
-    "description": "Apresente uma apresentação PowerPoint importada slide por slide, com notas do apresentador."
+    "description": "Apresente uma apresentação do PowerPoint importada slide a slide, com notas do orador e narração opcional gravada por slide."
   },
   "settings": {
     "configure": [

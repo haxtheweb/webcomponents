@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "Cette page est verrouillée. Déverrouillez-la d'abord pour la modifier.",
   "pageLockedUnlockToChangePublishStatus": "Cette page est verrouillée. Déverrouillez-la d'abord pour changer son état de publication.",
   "pageLockedUnlockToDelete": "Cette page est verrouillée. Déverrouillez-la d'abord pour la supprimer.",
-  "pageSettings": "Paramètres de la page",
+  "pageSettings": "Détails de la page",
   "published": "Publiée",
   "draft": "Brouillon",
   "locked": "Verrouillée",

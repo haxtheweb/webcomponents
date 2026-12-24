@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "此页面已锁定。请先解锁再编辑。",
   "pageLockedUnlockToChangePublishStatus": "此页面已锁定。请先解锁再更改发布状态。",
   "pageLockedUnlockToDelete": "此页面已锁定。请先解锁再删除。",
-  "pageSettings": "页面设置",
+  "pageSettings": "页面详细信息",
   "published": "已发布",
   "draft": "草稿",
   "locked": "已锁定",

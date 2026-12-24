@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Dieses Element neu anordnen",
+  "reorderThisItem": "Dieses Element nach oben oder unten verschieben",
   "up": "Nach oben",
   "down": "Nach unten",
   "showItemFields": "Alle Felder dieses Eintrags anzeigen",
   "hideItemFields": "Felder dieses Eintrags ausblenden",
-  "copyThisItem": "Dieses Element kopieren",
-  "remove": "Entfernen"
+  "copyThisItem": "Dieses Element duplizieren",
+  "remove": "Dieses Element entfernen"
 }

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "收件人",
-        "description": "寄给谁？"
+        "description": "明信片的收件人。"
       },
       {
         "property": "from",
         "title": "寄件人",
-        "description": "你是谁？"
+        "description": "你的名字，即明信片的寄件人。"
       },
       {
         "property": "message",
         "title": "留言",
-        "description": "你想说什么？"
+        "description": "明信片背面的留言。"
       },
       {
         "property": "postMarkLocations",
         "title": "邮戳地点",
-        "description": "这张明信片从哪里寄出？"
+        "description": "邮戳上的地点，例如巴黎 - 罗马。"
       },
       {
         "property": "photoSrc",
         "title": "主照片来源",
-        "description": "你的照片在哪里？"
+        "description": "明信片正面的照片。"
       },
       {
         "property": "stampSrc",
         "title": "邮票图片来源",
-        "description": "你的照片在哪里？"
+        "description": "邮票上的图片。"
       }
     ]
   }

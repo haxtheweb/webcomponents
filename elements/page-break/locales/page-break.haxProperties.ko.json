@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "게시됨",
-        "description": "게시되지 않은 페이지는 최종 사용자에게 숨겨집니다."
+        "description": "방문자는 게시된 페이지만 볼 수 있습니다. 게시를 취소하면 이 페이지와 그 아래의 모든 페이지가 메뉴를 포함해 방문자에게 숨겨집니다. 로그인한 편집자는 계속 볼 수 있습니다."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "페이지 잠금",
-        "description": "이 페이지의 모든 요소를 잠그거나 잠금 해제합니다."
+        "description": "잠금을 해제할 때까지 이 페이지의 변경(콘텐츠, 게시 상태, 삭제)을 막습니다. 볼 수 있는 사람은 바뀌지 않습니다."
       },
       {
         "property": "overridePathauto",

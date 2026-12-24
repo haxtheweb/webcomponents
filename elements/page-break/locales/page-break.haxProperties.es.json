@@ -67,7 +67,7 @@
       {
         "property": "published",
         "title": "Publicada",
-        "description": "Las páginas no publicadas están ocultas para los usuarios finales."
+        "description": "Los visitantes solo ven las páginas publicadas. Al anular la publicación, esta página y todas las que dependen de ella se ocultan a los visitantes, también en los menús; los editores con sesión iniciada siguen viéndola."
       },
       {
         "property": "hideInMenu",
@@ -77,7 +77,7 @@
       {
         "property": "locked",
         "title": "Bloquear página",
-        "description": "Bloquear o desbloquear todos los elementos de esta página."
+        "description": "Impide los cambios en esta página (contenido, estado de publicación, eliminación) hasta que se desbloquee. No cambia quién puede verla."
       },
       {
         "property": "overridePathauto",

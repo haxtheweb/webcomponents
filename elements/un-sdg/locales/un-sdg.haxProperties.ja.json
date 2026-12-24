@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "目標",
-        "description": "UN SDGの番号。"
+        "description": "国連の 17 の持続可能な開発目標のうち、表示するもの。"
       },
       {
         "property": "colorOnly",

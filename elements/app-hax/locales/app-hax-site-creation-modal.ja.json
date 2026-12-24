@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "サイトを作成中...",
   "siteCreatedExclaim": "サイトを作成しました!",
   "closeModal": "モーダルを閉じる",
-  "siteNameRequired": "サイト名は必須です",
+  "siteNameRequired": "サイトの名前を入力してください。",
   "siteNameMinLength": "サイト名は 3 文字以上にしてください",
   "siteNameMaxLength": "サイト名は 50 文字未満にしてください",
   "siteNameInvalidCharacters": "サイト名に使用できるのは英字、数字、スペース、ハイフン、アンダースコアのみです",

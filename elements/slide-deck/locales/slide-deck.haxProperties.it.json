@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Presentazione",
-    "description": "Presenta una presentazione PowerPoint importata diapositiva per diapositiva, con le note del relatore."
+    "description": "Mostra una presentazione PowerPoint importata diapositiva per diapositiva, con note del relatore e narrazione facoltativa registrata per ogni diapositiva."
   },
   "settings": {
     "configure": [

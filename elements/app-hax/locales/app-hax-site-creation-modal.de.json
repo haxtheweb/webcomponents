@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Website wird erstellt...",
   "siteCreatedExclaim": "Website erstellt!",
   "closeModal": "Dialog schließen",
-  "siteNameRequired": "Website-Name ist erforderlich",
+  "siteNameRequired": "Geben Sie einen Namen für die Website ein.",
   "siteNameMinLength": "Website-Name muss mindestens 3 Zeichen lang sein",
   "siteNameMaxLength": "Website-Name muss kürzer als 50 Zeichen sein",
   "siteNameInvalidCharacters": "Website-Name darf nur Buchstaben, Ziffern, Leerzeichen, Bindestriche und Unterstriche enthalten",

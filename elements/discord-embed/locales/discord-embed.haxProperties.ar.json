@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL المورد",
-        "description": "URL المورد."
+        "description": "رابط قناة Discord ‏(discord.com/channels/…) لعرضها كأداة مباشرة."
       }
     ],
     "advanced": [

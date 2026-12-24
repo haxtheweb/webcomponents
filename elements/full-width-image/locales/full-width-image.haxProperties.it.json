@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "Intestazione di testo.",
+        "description": "Testo mostrato sull'immagine, in una fascia che i lettori possono nascondere.",
         "title": "Didascalia"
       }
     ]

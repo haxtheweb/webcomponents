@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "리소스 URL",
-        "description": "리소스 URL입니다."
+        "description": "삽입할 웹페이지의 주소입니다."
       },
       {
         "property": "height",
         "title": "높이",
-        "description": "Iframe 높이입니다."
+        "description": "삽입된 페이지의 높이입니다."
       },
       {
         "property": "width",
         "title": "너비",
-        "description": "Iframe 너비입니다."
+        "description": "삽입된 페이지의 너비입니다."
       }
     ],
     "advanced": [

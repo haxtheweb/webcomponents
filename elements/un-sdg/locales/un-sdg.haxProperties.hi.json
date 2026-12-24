@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "लक्ष्य",
-        "description": "UN SDG संख्या।"
+        "description": "संयुक्त राष्ट्र के 17 सतत विकास लक्ष्यों में से कौन-सा दिखाना है।"
       },
       {
         "property": "colorOnly",

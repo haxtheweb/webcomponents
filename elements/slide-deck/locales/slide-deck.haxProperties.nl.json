@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Diapresentatie",
-    "description": "Presenteer een geïmporteerde PowerPoint-presentatie dia voor dia, met sprekersnotities."
+    "description": "Presenteer een geïmporteerde PowerPoint-presentatie dia voor dia, met sprekersnotities en optionele gesproken tekst per dia."
   },
   "settings": {
     "configure": [

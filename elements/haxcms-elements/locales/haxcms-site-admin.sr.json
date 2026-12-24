@@ -67,7 +67,7 @@
   "reportsOverviewDescription": "Здравље сајта и шта следеће поправити, проверено у вашем прегледачу.",
   "reportsAccessibility": "Приступачност",
   "reportsAccessibilityDescription": "Алтернативни текст слика, наслови, титлови и контраст.",
-  "reportsContent": "Садржај",
+  "reportsContent": "Стање садржаја",
   "reportsContentDescription": "Дужина, структура и читљивост сваке странице.",
   "reportsLinks": "Линкови",
   "reportsLinksDescription": "Линкови између страница, текст линка и уграђени садржај.",

@@ -8,17 +8,17 @@
       {
         "property": "source",
         "title": "संसाधन URL",
-        "description": "संसाधन URL।"
+        "description": "एम्बेड किए जाने वाले वेब पेज का पता।"
       },
       {
         "property": "height",
         "title": "ऊँचाई",
-        "description": "Iframe की ऊँचाई।"
+        "description": "एम्बेड किए गए पेज की ऊँचाई।"
       },
       {
         "property": "width",
         "title": "चौड़ाई",
-        "description": "Iframe की चौड़ाई।"
+        "description": "एम्बेड किए गए पेज की चौड़ाई।"
       }
     ],
     "advanced": [

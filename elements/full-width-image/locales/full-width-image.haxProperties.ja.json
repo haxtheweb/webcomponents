@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "テキストの見出し。",
+        "description": "画像の上の帯に表示されるテキスト。帯は閲覧者が非表示にできます。",
         "title": "キャプション"
       }
     ]

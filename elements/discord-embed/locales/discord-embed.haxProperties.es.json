@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "URL del recurso",
-        "description": "URL del recurso."
+        "description": "Enlace del canal de Discord (discord.com/channels/…) que se mostrará como widget en vivo."
       }
     ],
     "advanced": [

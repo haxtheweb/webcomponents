@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "Objetivo",
-        "description": "Número do UN SDG."
+        "description": "Qual dos 17 Objetivos de Desenvolvimento Sustentável da ONU mostrar."
       },
       {
         "property": "colorOnly",

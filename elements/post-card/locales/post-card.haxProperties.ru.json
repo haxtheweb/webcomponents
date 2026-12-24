@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "Кому",
-        "description": "Кому адресована открытка?"
+        "description": "Человек, которому адресована открытка."
       },
       {
         "property": "from",
         "title": "От кого",
-        "description": "Кто вы?"
+        "description": "Ваше имя как отправителя открытки."
       },
       {
         "property": "message",
         "title": "Сообщение",
-        "description": "Что вы хотите сказать?"
+        "description": "Послание на обороте открытки."
       },
       {
         "property": "postMarkLocations",
         "title": "Почтовый штемпель",
-        "description": "Откуда отправлена эта открытка?"
+        "description": "Места на почтовом штемпеле, например Париж - Рим."
       },
       {
         "property": "photoSrc",
         "title": "Источник основного фото",
-        "description": "Где находится ваше фото?"
+        "description": "Фотография на лицевой стороне открытки."
       },
       {
         "property": "stampSrc",
         "title": "Источник фото марки",
-        "description": "Где находится ваше фото?"
+        "description": "Изображение на марке."
       }
     ]
   }

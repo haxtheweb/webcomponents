@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Site wordt gemaakt...",
   "siteCreatedExclaim": "Site gemaakt!",
   "closeModal": "Venster sluiten",
-  "siteNameRequired": "Sitenaam is verplicht",
+  "siteNameRequired": "Voer een naam in voor de site.",
   "siteNameMinLength": "Sitenaam moet minstens 3 tekens lang zijn",
   "siteNameMaxLength": "Sitenaam moet korter zijn dan 50 tekens",
   "siteNameInvalidCharacters": "Sitenaam mag alleen letters, cijfers, spaties, koppeltekens en onderstrepingstekens bevatten",

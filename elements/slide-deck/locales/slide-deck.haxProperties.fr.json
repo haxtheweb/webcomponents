@@ -1,7 +1,7 @@
 {
   "gizmo": {
     "title": "Diaporama",
-    "description": "Présenter une présentation PowerPoint importée diapositive par diapositive, avec les notes de l’orateur."
+    "description": "Présentez un diaporama PowerPoint importé diapositive par diapositive, avec les notes de l'orateur et une narration facultative enregistrée pour chaque diapositive."
   },
   "settings": {
     "configure": [

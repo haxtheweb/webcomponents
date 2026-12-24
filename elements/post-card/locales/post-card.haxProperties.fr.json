@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "À",
-        "description": "À qui est-elle destinée ?"
+        "description": "La personne à qui la carte est adressée."
       },
       {
         "property": "from",
         "title": "De",
-        "description": "Qui êtes-vous ?"
+        "description": "Votre nom, en tant qu'expéditeur de la carte."
       },
       {
         "property": "message",
         "title": "Message",
-        "description": "Que voulez-vous dire ?"
+        "description": "Le mot au dos de la carte."
       },
       {
         "property": "postMarkLocations",
         "title": "Oblitérée à",
-        "description": "D'où cette carte a-t-elle été envoyée ?"
+        "description": "Lieux sur le cachet postal, par exemple Paris - Rome."
       },
       {
         "property": "photoSrc",
         "title": "Source de la photo principale",
-        "description": "Où se trouve votre photo ?"
+        "description": "La photo au recto de la carte."
       },
       {
         "property": "stampSrc",
         "title": "Source de la photo du timbre",
-        "description": "Où se trouve votre photo ?"
+        "description": "L'image du timbre."
       }
     ]
   }

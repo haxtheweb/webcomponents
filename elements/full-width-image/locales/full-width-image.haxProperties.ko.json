@@ -12,7 +12,7 @@
       },
       {
         "property": "caption",
-        "description": "텍스트 제목입니다.",
+        "description": "이미지 위의 띠에 표시되는 텍스트이며, 독자가 띠를 숨길 수 있습니다.",
         "title": "캡션"
       }
     ]

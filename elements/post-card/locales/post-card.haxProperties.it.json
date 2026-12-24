@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "A",
-        "description": "A chi è destinata?"
+        "description": "La persona a cui è indirizzata la cartolina."
       },
       {
         "property": "from",
         "title": "Da",
-        "description": "Chi sei?"
+        "description": "Il tuo nome, come mittente della cartolina."
       },
       {
         "property": "message",
         "title": "Messaggio",
-        "description": "Cosa vuoi dire?"
+        "description": "Il messaggio sul retro della cartolina."
       },
       {
         "property": "postMarkLocations",
         "title": "Timbro postale da",
-        "description": "Da dove è stata spedita questa cartolina?"
+        "description": "Luoghi sul timbro postale, ad esempio Parigi - Roma."
       },
       {
         "property": "photoSrc",
         "title": "Origine della foto principale",
-        "description": "Dove si trova la tua foto?"
+        "description": "La foto sul fronte della cartolina."
       },
       {
         "property": "stampSrc",
         "title": "Origine della foto del francobollo",
-        "description": "Dove si trova la tua foto?"
+        "description": "L'immagine sul francobollo."
       }
     ]
   }

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "An",
-        "description": "An wen geht sie?"
+        "description": "Die Person, an die die Karte adressiert ist."
       },
       {
         "property": "from",
         "title": "Von",
-        "description": "Wer bist du?"
+        "description": "Ihr Name als Absender der Karte."
       },
       {
         "property": "message",
         "title": "Nachricht",
-        "description": "Was möchtest du sagen?"
+        "description": "Die Nachricht auf der Rückseite der Karte."
       },
       {
         "property": "postMarkLocations",
         "title": "Abgestempelt in",
-        "description": "Von wo wurde diese Karte verschickt?"
+        "description": "Orte auf dem Poststempel, zum Beispiel Paris - Rom."
       },
       {
         "property": "photoSrc",
         "title": "Quelle des Hauptfotos",
-        "description": "Wo befindet sich dein Foto?"
+        "description": "Das Foto auf der Vorderseite der Karte."
       },
       {
         "property": "stampSrc",
         "title": "Quelle des Briefmarkenfotos",
-        "description": "Wo befindet sich dein Foto?"
+        "description": "Das Bild auf der Briefmarke."
       }
     ]
   }

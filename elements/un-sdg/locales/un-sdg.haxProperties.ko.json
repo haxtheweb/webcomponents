@@ -8,7 +8,7 @@
       {
         "property": "goal",
         "title": "목표",
-        "description": "UN SDG 번호입니다."
+        "description": "표시할 UN 지속가능발전목표(총 17개)입니다."
       },
       {
         "property": "colorOnly",

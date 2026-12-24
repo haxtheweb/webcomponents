@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "ಈ ಪುಟ ಲಾಕ್ ಆಗಿದೆ. ಸಂಪಾದಿಸಲು ಮೊದಲು ಅನ್‌ಲಾಕ್ ಮಾಡಿ.",
   "pageLockedUnlockToChangePublishStatus": "ಈ ಪುಟ ಲಾಕ್ ಆಗಿದೆ. ಪ್ರಕಟಣೆ ಸ್ಥಿತಿಯನ್ನು ಬದಲಾಯಿಸಲು ಮೊದಲು ಅನ್‌ಲಾಕ್ ಮಾಡಿ.",
   "pageLockedUnlockToDelete": "ಈ ಪುಟ ಲಾಕ್ ಆಗಿದೆ. ಅಳಿಸಲು ಮೊದಲು ಅನ್‌ಲಾಕ್ ಮಾಡಿ.",
-  "pageSettings": "ಪುಟ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+  "pageSettings": "ಪುಟದ ವಿವರಗಳು",
   "published": "ಪ್ರಕಟಿಸಲಾಗಿದೆ",
   "draft": "ಕರಡು",
   "locked": "ಲಾಕ್ ಮಾಡಲಾಗಿದೆ",

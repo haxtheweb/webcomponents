@@ -29,7 +29,7 @@
   "pageLockedUnlockToEdit": "این صفحه قفل است. برای ویرایش ابتدا قفل آن را باز کنید.",
   "pageLockedUnlockToChangePublishStatus": "این صفحه قفل است. برای تغییر وضعیت انتشار ابتدا قفل آن را باز کنید.",
   "pageLockedUnlockToDelete": "این صفحه قفل است. برای حذف ابتدا قفل آن را باز کنید.",
-  "pageSettings": "تنظیمات صفحه",
+  "pageSettings": "جزئیات صفحه",
   "published": "منتشر شده",
   "draft": "پیش‌نویس",
   "locked": "قفل شده",

@@ -1,9 +1,9 @@
 {
-  "reorderThisItem": "Dit item verplaatsen",
+  "reorderThisItem": "Dit item omhoog of omlaag verplaatsen",
   "up": "Omhoog",
   "down": "Omlaag",
   "showItemFields": "Alle velden voor dit item tonen",
   "hideItemFields": "Velden voor dit item verbergen",
-  "copyThisItem": "Dit item kopiëren",
-  "remove": "Verwijderen"
+  "copyThisItem": "Dit item dupliceren",
+  "remove": "Dit item verwijderen"
 }

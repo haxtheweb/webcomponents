@@ -8,7 +8,7 @@
       {
         "property": "source",
         "title": "Ressourcen-URL",
-        "description": "Ressourcen-URL."
+        "description": "Link zum Discord-Kanal (discord.com/channels/…), der als Live-Widget angezeigt wird."
       }
     ],
     "advanced": [

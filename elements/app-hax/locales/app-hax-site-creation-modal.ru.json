@@ -5,7 +5,7 @@
   "creatingSiteEllipsis": "Создание сайта...",
   "siteCreatedExclaim": "Сайт создан!",
   "closeModal": "Закрыть окно",
-  "siteNameRequired": "Требуется название сайта",
+  "siteNameRequired": "Введите название сайта.",
   "siteNameMinLength": "Название сайта должно содержать не менее 3 символов",
   "siteNameMaxLength": "Название сайта должно содержать менее 50 символов",
   "siteNameInvalidCharacters": "Название сайта может содержать только буквы, цифры, пробелы, дефисы и символы подчёркивания",

@@ -8,32 +8,32 @@
       {
         "property": "to",
         "title": "प्रति",
-        "description": "यह किसे भेजा जा रहा है?"
+        "description": "वह व्यक्ति जिसे कार्ड भेजा जा रहा है।"
       },
       {
         "property": "from",
         "title": "प्रेषक",
-        "description": "आप कौन हैं?"
+        "description": "कार्ड भेजने वाले के रूप में आपका नाम।"
       },
       {
         "property": "message",
         "title": "संदेश",
-        "description": "आप क्या कहना चाहते हैं?"
+        "description": "कार्ड के पीछे लिखा संदेश।"
       },
       {
         "property": "postMarkLocations",
         "title": "डाक मुहर का स्थान",
-        "description": "यह कार्ड कहाँ से भेजा गया?"
+        "description": "डाक मुहर पर स्थान, जैसे पेरिस - रोम।"
       },
       {
         "property": "photoSrc",
         "title": "मुख्य फ़ोटो स्रोत",
-        "description": "आपकी फ़ोटो कहाँ स्थित है?"
+        "description": "कार्ड के सामने की फ़ोटो।"
       },
       {
         "property": "stampSrc",
         "title": "डाक टिकट फ़ोटो स्रोत",
-        "description": "आपकी फ़ोटो कहाँ स्थित है?"
+        "description": "डाक टिकट पर बनी तस्वीर।"
       }
     ]
   }
