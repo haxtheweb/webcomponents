@@ -45,3 +45,9 @@ jobs:
       - name: Locale URLs point at a shipped locale file
         if: always()
         run: node scripts/locale-url-check.mjs
+      # Lists strings whose English was reworded after they were translated,
+      # in the job summary. Never fails the PR: feature PRs only change
+      # English, and the translation pass clears the list.
+      - name: Translations made from older English (list only)
+        if: always()
+        run: node scripts/translation-sources.mjs
