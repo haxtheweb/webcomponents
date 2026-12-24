@@ -179,6 +179,34 @@ describe("keyboard flow: the hax-body editing area", function () {
     });
   });
 
+  describe("focus coming back to a text block", () => {
+    const focusBack = async (p) => {
+      p.dispatchEvent(
+        new FocusEvent("focusin", { bubbles: true, composed: true }),
+      );
+      await settle(100);
+    };
+
+    it("leaves the caret where the user put it", async () => {
+      const p = body.querySelector("p");
+      await activateText(p);
+      caretIn(p, 9);
+      await focusBack(p);
+      const sel = globalThis.getSelection();
+      expect(p.contains(sel.anchorNode), "caret in the block").to.equal(true);
+      expect(sel.anchorOffset, "caret did not move").to.equal(9);
+    });
+
+    it("gives a block without a caret one at its start", async () => {
+      const [first, second] = body.querySelectorAll("p");
+      await activateText(first);
+      await focusBack(second);
+      const sel = globalThis.getSelection();
+      expect(second.contains(sel.anchorNode)).to.equal(true);
+      expect(sel.anchorOffset).to.equal(0);
+    });
+  });
+
   describe("Tab with focus outside the editing area", () => {
     it("Tab from a button before the tray moves focus on, not into the text block", async () => {
       const p = body.querySelector("p");

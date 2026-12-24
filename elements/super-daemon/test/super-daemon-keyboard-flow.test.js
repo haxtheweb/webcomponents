@@ -182,6 +182,22 @@ describe("keyboard flow: Merlin (super-daemon)", () => {
     expectFocusOn(expect, opener, "focus after closing Merlin");
   });
 
+  it("Escape puts the caret back in the text being edited", async () => {
+    const text = globalThis.document.createElement("p");
+    text.setAttribute("contenteditable", "true");
+    text.textContent = "Some words";
+    wrapper.appendChild(text);
+    text.focus();
+    globalThis.getSelection().collapse(text.firstChild, 4);
+    await openMerlin();
+    await type(WORD, 100);
+    await press("Escape", 80);
+    await waitFor(() => !SuperDaemonInstance.opened);
+    await waitFor(() => deepActiveElement() === text, 1500);
+    await type("X", 50);
+    expect(text.textContent).to.equal("SomeX words");
+  });
+
   it("Tab stays inside Merlin while it is open", async () => {
     await openMerlin();
     await type(WORD, 100);

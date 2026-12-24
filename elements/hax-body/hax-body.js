@@ -6871,12 +6871,20 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
               HAXStore.isTextElement(activeNode)
             ) {
               try {
-                let range = globalThis.document.createRange();
+                // this runs a moment after the focus that asked for it: a
+                // caret already in the block is where the user put it, so
+                // only a block without one gets it at the start
                 let sel = HAXStore.getSelection();
-                range.setStart(this.activeNode, 0);
-                range.collapse(true);
-                sel.removeAllRanges();
-                sel.addRange(range);
+                if (
+                  !sel.anchorNode ||
+                  !this.activeNode.contains(sel.anchorNode)
+                ) {
+                  let range = globalThis.document.createRange();
+                  range.setStart(this.activeNode, 0);
+                  range.collapse(true);
+                  sel.removeAllRanges();
+                  sel.addRange(range);
+                }
                 // preventScroll during edit-mode transitions so focus doesn't
                 // scroll the viewport; the active-node state still updates.
                 this.activeNode.focus(

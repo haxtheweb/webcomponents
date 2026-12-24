@@ -864,6 +864,33 @@ const PD_HOLD = 650;
 const PD_OPEN = 600;
 
 /**
+ * The callout covers the first lines of the page, so it gives way to work:
+ * clicking or typing in the page content before it opens skips it, and after
+ * it opens closes it. It is not remembered; the next edit offers it again.
+ * @param {PageBreak} host
+ */
+function watchPageDetailsWork(host) {
+  const area = host.parentNode;
+  if (!area || !area.addEventListener) {
+    return;
+  }
+  host.__pdWorking = false;
+  const work = (e) => {
+    if (e.composedPath().includes(host)) {
+      return;
+    }
+    host.__pdWorking = true;
+    dismissPageDetailsIntro(host, false, false);
+  };
+  const types = ["pointerdown", "beforeinput"];
+  types.forEach((type) => area.addEventListener(type, work, true));
+  host.__pdUnwatch = () => {
+    types.forEach((type) => area.removeEventListener(type, work, true));
+    host.__pdUnwatch = null;
+  };
+}
+
+/**
  * Stop the reveal: timers, listeners and any running animation
  * @param {PageBreak} host
  */
@@ -875,6 +902,9 @@ export function stopPageDetailsReveal(host) {
   if (host.__pdKeydown) {
     globalThis.removeEventListener("keydown", host.__pdKeydown);
     host.__pdKeydown = null;
+  }
+  if (host.__pdUnwatch) {
+    host.__pdUnwatch();
   }
   host._pdPhase = "";
   host._pdIntroOpen = false;
@@ -892,6 +922,9 @@ export function stopPageDetailsReveal(host) {
  */
 export function startPageDetailsReveal(host) {
   stopPageDetailsReveal(host);
+  if (!pageDetailsIntroSeen()) {
+    watchPageDetailsWork(host);
+  }
   const later = (fn, ms) => {
     host.__pdTimers.push(setTimeout(fn, ms));
   };
@@ -950,8 +983,13 @@ function settlePageDetailsReveal(host) {
   later(() => {
     host._pdPhase = "";
   }, 1800);
-  // already explained in this browser, or the band is already picked
-  if (pageDetailsIntroSeen() || host.hasAttribute("data-hax-active")) {
+  // already explained in this browser, the band is already picked, or the
+  // user has started working in the page
+  if (
+    pageDetailsIntroSeen() ||
+    host.hasAttribute("data-hax-active") ||
+    host.__pdWorking
+  ) {
     return;
   }
   // when the callout would not fit under the band, bring the band up to
