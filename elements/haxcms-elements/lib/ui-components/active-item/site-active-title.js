@@ -71,6 +71,10 @@ class SiteActiveTitle extends I18NMixin(LitElement) {
           --simple-icon-width: 32px;
           flex-shrink: 0;
         }
+        /* a long word breaks rather than widening the page on a phone */
+        site-active-title h1 {
+          overflow-wrap: anywhere;
+        }
         site-active-title .title-wrapper {
           display: flex;
           align-items: center;

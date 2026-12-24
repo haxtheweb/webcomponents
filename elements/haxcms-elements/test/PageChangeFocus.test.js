@@ -129,6 +129,24 @@ describe("PageChangeFocus", () => {
     await staysPut(theme.querySelector("#inside"));
   });
 
+  it("leaves a page alone that is about to open in the editor", async () => {
+    let opening = true;
+    let asked = 0;
+    stop = focusNewPage(
+      theme,
+      () => "Welcome",
+      () => inTheme("#main"),
+      () => {
+        asked++;
+        return opening;
+      },
+    );
+    await waitUntil(() => asked > 3);
+    expect(focused()).to.equal(null);
+    opening = false;
+    await waitUntil(() => focused() === inTheme("h1"));
+  });
+
   it("stops when editing starts", async () => {
     inTheme("#next").focus();
     start();

@@ -188,6 +188,9 @@ class EditableTableDisplay extends I18NMixin(
         .ddd-block-body {
           padding: 0;
           overflow-x: auto;
+          /* holds the cells' off-screen labels, which otherwise widen the
+             page instead of scrolling with the table */
+          position: relative;
         }
         .ddd-block-body.bordered {
           padding: var(--ddd-surface-padding, var(--ddd-spacing-4));

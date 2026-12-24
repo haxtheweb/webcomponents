@@ -916,6 +916,12 @@ describe("Utils test", () => {
         expect(result).to.not.include("<span>");
       });
 
+      it("keeps a heading copied from a HAX page a heading", () => {
+        expect(
+          normalizeClipboardHTML('<h2 id="one" role="none">One</h2>'),
+        ).to.equal('<h2 id="one">One</h2>');
+      });
+
       it("handles Notion nested spans with links", async () => {
         const input =
           '<span><span><a href="https://notion.so">Notion link</a></span></span>';

@@ -56,7 +56,15 @@ describe('Test Mobile Responsiveness', () => {
 // Test if element sizes up for desktop behavior
 describe('Test Desktop Responsiveness', () => {
     before(async () => {
-      await setViewport({width: 1000, height: 1000});
+      await setViewport({width: 1000, height: 1000
+  it("a form is not a live region: opening one would read it all out", async () => {
+    const el = await fixture(html`<simple-fields></simple-fields>`);
+    await el.updateComplete;
+    expect(
+      el.shadowRoot.querySelector("#schema-fields").hasAttribute("aria-live"),
+    ).to.equal(false);
+  });
+});
     })
     it('sizes up to 410px', async () => {
       const el = await fixture(html`<simple-fields></simple-fields>`);

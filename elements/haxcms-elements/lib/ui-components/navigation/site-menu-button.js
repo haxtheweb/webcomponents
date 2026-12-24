@@ -174,6 +174,7 @@ class SiteMenuButton extends HAXCMSI18NMixin(
     this.hideLabel = false;
     this.directionLabel = false;
     this.__slottedText = "";
+    this.__letGoOfLabel = this.__letGoOfLabel.bind(this);
     this.__disposer = this.__disposer ? this.__disposer : [];
     this.__disposer.push(
       autorun((_reaction) => {
@@ -216,12 +217,12 @@ class SiteMenuButton extends HAXCMSI18NMixin(
     if (this.__slottedText) {
       return undefined;
     }
-    if (this.label) {
+    if (this.__saidLabel) {
       // the visible "Previous" / "Next" leads the name (WCAG 2.5.3 label in
       // name): "Next: Unit 1 Assignment"
       return this.__showDirection
-        ? `${this.__directionText}: ${this.label}`
-        : this.label;
+        ? `${this.__directionText}: ${this.__saidLabel}`
+        : this.__saidLabel;
     }
     return this.type === "next" ? this.t.noNextPage : this.t.noPreviousPage;
   }
@@ -269,6 +270,7 @@ class SiteMenuButton extends HAXCMSI18NMixin(
   render() {
     return html`
       <a
+        @focusout="${this.__letGoOfLabel}"
         tabindex="-1"
         ?disabled="${this.disabled}"
         aria-disabled="${this.disabled}"
@@ -297,14 +299,14 @@ class SiteMenuButton extends HAXCMSI18NMixin(
         </button>
       </a>
       ${
-        !this.hideLabel && this.label
+        !this.hideLabel && this.__saidLabel
           ? html`
               <simple-tooltip
                 for="menulink"
                 offset="8"
                 .position="${this.position}"
               >
-                ${this.label}
+                ${this.__saidLabel}
               </simple-tooltip>
             `
           : ``
@@ -364,6 +366,12 @@ class SiteMenuButton extends HAXCMSI18NMixin(
        * name can defer to the visible content (see __accessibleLabel)
        */
       __slottedText: {
+        state: true,
+      },
+      /**
+       * the label as it is shown and read, see __holdLabel
+       */
+      __saidLabel: {
         state: true,
       },
       icon: {
@@ -438,6 +446,9 @@ class SiteMenuButton extends HAXCMSI18NMixin(
         this.routerManifest.items,
       );
     }
+    if (changedProperties.has("label")) {
+      this.__holdLabel();
+    }
     // disabled derives from type/activeRouterManifestIndex/routerManifest/editMode/link
     if (
       (changedProperties.has("type") ||
@@ -479,6 +490,22 @@ class SiteMenuButton extends HAXCMSI18NMixin(
         );
       }
     });
+  }
+  // Pressing Next opens a page and points the same button at the page after
+  // it. Renamed while it still has focus, a screen reader says that page's
+  // name as if it had opened, so the new name waits until focus has moved on.
+  // The theme moves it (PageChangeFocus); the timer is for when it doesn't.
+  __holdLabel() {
+    clearTimeout(this.__labelTimer);
+    if (this.hasUpdated && this.shadowRoot.activeElement) {
+      this.__labelTimer = setTimeout(this.__letGoOfLabel, 3000);
+    } else {
+      this.__saidLabel = this.label;
+    }
+  }
+  __letGoOfLabel() {
+    clearTimeout(this.__labelTimer);
+    this.__saidLabel = this.label;
   }
   _linkChanged(newValue) {
     if (newValue == null) {
@@ -577,6 +604,7 @@ class SiteMenuButton extends HAXCMSI18NMixin(
     }
   }
   disconnectedCallback() {
+    clearTimeout(this.__labelTimer);
     if (this.__slotObserver) {
       this.__slotObserver.disconnect();
       this.__slotObserver = null;

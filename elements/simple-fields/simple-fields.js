@@ -166,7 +166,7 @@ class SimpleFields extends SimpleFieldsLite {
 
   // render function
   render() {
-    return html` <div id="schema-fields" aria-live="polite" part="fields-list">
+    return html` <div id="schema-fields" part="fields-list">
       <slot></slot>
     </div>`;
   }

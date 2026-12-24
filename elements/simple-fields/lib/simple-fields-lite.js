@@ -240,7 +240,7 @@ class SimpleFieldsLite extends LitElement {
   // render function
   render() {
     return html`
-      <div id="schema-fields" aria-live="polite" part="fields-list">
+      <div id="schema-fields" part="fields-list">
         <slot></slot>
       </div>
     `;

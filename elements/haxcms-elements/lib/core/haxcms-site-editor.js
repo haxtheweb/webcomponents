@@ -893,6 +893,10 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       },
     });
   }
+  /** A page is on its way to being opened in the editor */
+  get isOpeningEditor() {
+    return !!this.__autoEditDisposer;
+  }
   /**
    * Enter edit mode once a page is the one on screen: the store has
    * adopted it as active AND the content loaded is its own. One at a time:

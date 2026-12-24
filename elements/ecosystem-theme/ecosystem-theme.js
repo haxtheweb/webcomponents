@@ -627,7 +627,7 @@ class EcosystemTheme extends HAXCMSThemeParts(DDDSuper(HAXCMSLitElementTheme)) {
           list-style: none;
         }
         .trail li {
-          white-space: nowrap;
+          overflow-wrap: anywhere;
           display: inline-flex;
           align-items: center;
           gap: var(--ddd-spacing-2);

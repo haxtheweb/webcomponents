@@ -21,6 +21,7 @@ import {
 import { applyFromStore } from "./utils/storeApply.js";
 import { watchFocusNotObscured } from "./utils/FocusNotObscured.js";
 import { focusNewPage } from "./utils/PageChangeFocus.js";
+import { addHeadingCopyLink } from "./utils/HeadingCopyLink.js";
 import { HAXCMSInPlaceDrafts } from "./utils/HAXCMSInPlaceDrafts.js";
 import {
   keepSharedStrings,
@@ -30,6 +31,8 @@ import {
   fetchThemeSettings,
   THEME_SETTINGS_CHANGED,
 } from "./utils/site-theme-settings.js";
+
+const HEADINGS = "h1,h2,h3,h4,h5,h6";
 
 // create the edit mode content sheet before any editor (h-a-x) exists, so
 // h-a-x finds it among the document's .hax sheets when it first renders
@@ -47,6 +50,7 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     this.t = {
       ...this.t,
       anchorLinkCopied: "Anchor link copied!",
+      copyLinkToPage: "Copy link to {title}",
     };
     keepSharedStrings(this);
     this.isSafari = globalThis.safari !== undefined;
@@ -64,9 +68,6 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     this.themeReady = false;
     this.HAXSiteCustomRenderRoutes = {};
     this.__headingNodes = [];
-    this.__copyLinkHandler = this.copyLink.bind(this);
-    this.__hoverIntentEnterHandler = this.hoverIntentEnter.bind(this);
-    this.__hoverIntentLeaveHandler = this.hoverIntentLeave.bind(this);
     this.__disposer = this.__disposer ? this.__disposer : [];
     this.__disposer.push(
       autorun((_reaction) => {
@@ -128,20 +129,7 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
             });
           }
           this.__autoScrolledId = activeId;
-          // idle time bc this shouldn't block page load in any way; a newer
-          // page replaces a still-pending refresh instead of queuing another
-          if (this.__cancelHeadingRefresh) {
-            this.__cancelHeadingRefresh();
-          }
-          this.__cancelHeadingRefresh = whenIdle(
-            () => {
-              this.__cancelHeadingRefresh = null;
-              if (typeof this.__refreshHeadingListeners === "function") {
-                this.__refreshHeadingListeners();
-              }
-            },
-            { timeout: 1000, fallbackDelay: 100 },
-          );
+          this.__queueHeadingRefresh();
         });
       }),
     );
@@ -451,39 +439,37 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     return null;
   }
 
-  hoverIntentEnter(e) {
-    e.target.classList.add("haxcms-copyable");
-  }
-  hoverIntentLeave(e) {
-    e.target.classList.remove("haxcms-copyable");
-  }
-  __removeHeadingListeners() {
-    if (this.__headingNodes && this.__headingNodes.length > 0) {
-      this.__headingNodes.forEach((node) => {
-        node.removeEventListener("click", this.__copyLinkHandler);
-        node.removeEventListener(
-          "pointerenter",
-          this.__hoverIntentEnterHandler,
-        );
-        node.removeEventListener(
-          "pointerleave",
-          this.__hoverIntentLeaveHandler,
-        );
-      });
+  /**
+   * Refresh the headings in idle time, so it never holds up the page. One that
+   * is still waiting will do for this request too.
+   */
+  __queueHeadingRefresh() {
+    if (this.__cancelHeadingRefresh) {
+      return;
     }
-    this.__headingNodes = [];
+    this.__cancelHeadingRefresh = whenIdle(
+      () => {
+        this.__cancelHeadingRefresh = null;
+        this.__refreshHeadingListeners();
+      },
+      { timeout: 1000, fallbackDelay: 100 },
+    );
   }
+
+  /**
+   * Give each heading of the page its copy link button. Never in the editor:
+   * what is in there is what gets saved.
+   */
   __refreshHeadingListeners() {
-    this.__removeHeadingListeners();
-    let kidHeadings = this.querySelectorAll("h1,h2,h3,h4,h5,h6");
-    this.__headingNodes = Array.from(kidHeadings);
-    if (this.__headingNodes.length > 0) {
-      this.__headingNodes.forEach((node) => {
-        node.addEventListener("click", this.__copyLinkHandler);
-        node.addEventListener("pointerenter", this.__hoverIntentEnterHandler);
-        node.addEventListener("pointerleave", this.__hoverIntentLeaveHandler);
-      });
-    }
+    this.__headingNodes = this.editMode
+      ? []
+      : Array.from(this.querySelectorAll(HEADINGS)).filter(
+          (node) => !node.closest("h-a-x, hax-body"),
+        );
+    const label = this.t?.copyLinkToPage || "Copy link to {title}";
+    this.__headingNodes.forEach((node) =>
+      addHeadingCopyLink(node, label, (target) => this.copyLink(target)),
+    );
   }
 
   /**
@@ -534,12 +520,11 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
   HAXCMSGlobalStyleSheetContent() {
     return [
       css`
-        /* A heading is a click target: a click copies a link to it. The
-           pointer says so. Nothing is drawn or inserted on hover, so the
-           heading never rewraps or changes height under the pointer, and
-           the ::before / ::after that DDD treatments draw with stay theirs. */
-        .haxcms-copyable {
-          cursor: pointer;
+        /* a word longer than the line (a file name, a code) wraps instead of
+           pushing the page sideways on a phone (WCAG 1.4.10) */
+        haxcms-site-builder,
+        h-a-x {
+          overflow-wrap: break-word;
         }
         /* A page drawing that is unreadable where it lands (hard-coded dark
            ink with no background of its own, on a dark page) is marked by
@@ -561,14 +546,11 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
     ];
   }
 
-  copyLink(e) {
-    let target = e.target;
-    if (!target) {
-      target = e.path[0];
-    }
-    if (!target.id && target.parentNode && target.parentNode.id) {
-      target = target.parentNode;
-    }
+  /**
+   * Copy a link to a heading and go to it
+   * @param {HTMLElement} target the element with the id
+   */
+  copyLink(target) {
     if (this.isSafari) {
       target.scrollIntoView();
     } else {
@@ -973,6 +955,17 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
   connectedCallback() {
     super.connectedCallback();
     this.loadThemeSettings();
+    // the page's content can arrive well after the page became the active one,
+    // and page-break swaps its headings to set their level
+    this.__contentObserver = new MutationObserver((records) => {
+      const hasHeading = (node) =>
+        node.nodeType === 1 &&
+        (node.matches(HEADINGS) || node.querySelector(HEADINGS));
+      if (records.some(({ addedNodes }) => [...addedNodes].some(hasHeading))) {
+        this.__queueHeadingRefresh();
+      }
+    });
+    this.__contentObserver.observe(this, { childList: true, subtree: true });
     if (!this.__themeSettingsChanged) {
       // the editor saved this theme's settings: show them without a reload
       this.__themeSettingsChanged = (e) => {
@@ -1100,11 +1093,15 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
       this.__offsetObserver.disconnect();
       this.__offsetObserver = null;
     }
+    if (this.__contentObserver) {
+      this.__contentObserver.disconnect();
+      this.__contentObserver = null;
+    }
     if (this.__cancelHeadingRefresh) {
       this.__cancelHeadingRefresh();
       this.__cancelHeadingRefresh = null;
     }
-    this.__removeHeadingListeners();
+    this.__headingNodes = [];
     super.disconnectedCallback();
   }
   // LitElement life cycle
@@ -1124,6 +1121,10 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);
+    }
+    // headings that changed while the editor was open were left alone
+    if (changedProperties.get("editMode") === true && !this.editMode) {
+      this.__queueHeadingRefresh();
     }
     changedProperties.forEach((oldValue, propName) => {
       if (propName == "_location") {
@@ -1153,6 +1154,7 @@ class HAXCMSLitElementTheme extends HAXCMSInPlaceDrafts(
             this,
             () => store.activeTitle,
             () => this.__skipLinkTarget(""),
+            () => !!store.cmsSiteEditor?.instance?.isOpeningEditor,
           );
         }
         if (

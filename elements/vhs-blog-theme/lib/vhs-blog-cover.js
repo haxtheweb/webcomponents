@@ -66,6 +66,8 @@ export class VhsBlogCover extends LitElement {
         .cv {
           position: relative;
           width: 100%;
+          /* the box sets the size of the title, never the other way round */
+          container-type: inline-size;
           aspect-ratio: 3 / 4;
           box-sizing: border-box;
           background: var(--vhs-case-bg);
@@ -225,10 +227,20 @@ export class VhsBlogCover extends LitElement {
           letter-spacing: var(--vhs-case-spacing);
           font-size: var(--vhs-case-size);
           line-height: 1;
-          overflow-wrap: break-word;
+          overflow-wrap: anywhere;
           hyphens: auto;
           position: relative;
           z-index: 1;
+        }
+        /* on a phone the title shrinks until its longest word fits: 28px is
+           this padding, 0.68em a wide capital with its spacing */
+        @media (max-width: 600px) {
+          .ttl {
+            font-size: min(
+              var(--vhs-case-size),
+              (100cqi - 28px) / (var(--vhs-case-word, 1) * 0.68)
+            );
+          }
         }
         .tr-shadow .ttl {
           text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55);
@@ -316,6 +328,9 @@ export class VhsBlogCover extends LitElement {
       "--vhs-case-transform": c.transform,
       "--vhs-case-spacing": c.letterSpacing,
       "--vhs-case-size": vhsBlogCoverSize(c.title.length, c.scale) + "px",
+      "--vhs-case-word": Math.max(
+        ...c.title.split(/\s+/).map((word) => word.length),
+      ),
       "--vhs-case-sticker": c.sticker,
       "--vhs-case-tilt": c.tilt + "deg",
     };
