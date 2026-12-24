@@ -73,6 +73,17 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
           background-color: var(--hax-ui-surface);
           border-bottom: 1px solid var(--hax-ui-line);
         }
+        .none {
+          margin: 0;
+          padding: var(--hax-ui-gap-md, 8px);
+          font-family: var(--hax-ui-font-family);
+          font-size: var(--hax-ui-font-size-sm);
+          color: var(--hax-ui-text-muted, currentColor);
+          overflow-wrap: anywhere;
+        }
+        .none:empty {
+          display: none;
+        }
         #inputfilter {
           margin: 0;
           padding: 0;
@@ -168,6 +179,7 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
       filterContentTypes: "Filter Blocks",
       recent: "Recent",
       popular: "Popular",
+      noBlocksMatch: 'No blocks match "{text}"',
       beta: "Beta",
       deprecated: "Deprecated",
     };
@@ -177,6 +189,10 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
     });
     this.addEventListener("mouseleave", this.closePopover.bind(this));
     this.addEventListener("mouseout", this.closePopover.bind(this));
+    // picking a block is the end of its preview: the list it was in is about
+    // to be drawn again, and a preview left open points at nothing
+    // (haxtheweb/issues#3559 S86)
+    this.addEventListener("click", this.closePopover.bind(this));
     autorun(() => {
       const _mobx_val_0 = toJS(HAXStore.recentGizmoList);
       Promise.resolve().then(() => {
@@ -528,7 +544,17 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
                       )}
                     </simple-button-grid>
                   </a11y-collapse>`,
-              )} `
+              )}
+            <p class="none" role="status">
+              ${
+                this.like &&
+                !(this.filtered || []).length &&
+                !filteredPopularList.length &&
+                !filteredRecentList.length
+                  ? this.t.noBlocksMatch.replace("{text}", () => this.like)
+                  : ``
+              }
+            </p>`
     }`;
   }
   static get tag() {
@@ -546,7 +572,13 @@ class HaxGizmoBrowser extends I18NMixin(SimpleFilterMixin(LitElement)) {
       // in which the element is not yet visible, so we need to wait a tick
       // and then tell the pop up it should look at and re-clone it's light dom
       setTimeout(() => {
-        e.detail.openedChanged(true);
+        if (
+          popover.isConnected &&
+          popover.opened &&
+          this.activePreview === popover.dataset.index
+        ) {
+          popover.openedChanged(true);
+        }
       }, 10);
     }
   }

@@ -912,11 +912,38 @@ describe("outline-designer store tools", () => {
     // import above the target page
     element.shadowRoot.querySelector("#targetselector").value = "above";
     const aboveData = await element.getData();
-    // the above branch mirrors the same sequential positions (first
-    // import closest to the target page)
-    expect(aboveData.items.find((i) => i.id === "p1").order).to.equal(4);
+    // above keeps the order of the document too, ending right before the
+    // target page (haxtheweb/issues#3559 S74)
+    expect(aboveData.items.find((i) => i.id === "p1").order).to.equal(2);
     expect(aboveData.items.find((i) => i.id === "p2").order).to.equal(3);
-    expect(aboveData.items.find((i) => i.id === "p3").order).to.equal(2);
+    expect(aboveData.items.find((i) => i.id === "p3").order).to.equal(4);
+  });
+});
+
+describe("outline-designer page states", () => {
+  it("marks a page readers don't see, in the row and its name (haxtheweb/issues#3559 S90)", async () => {
+    const element = await fixture(
+      html`<outline-designer reduced-motion="reduce"></outline-designer>`,
+    );
+    const items = makeItems();
+    items[0].metadata = { published: false };
+    items[1].metadata = { published: true };
+    element.items = items;
+    await settle(element);
+    const pills = [
+      ...element.shadowRoot.querySelectorAll(".hax-ui-pill[data-tone=warning]"),
+    ].map((el) => el.textContent.trim());
+    expect(pills).to.deep.equal(["Unpublished"]);
+  });
+
+  it("counts one page as 1 page (haxtheweb/issues#3559 S92)", async () => {
+    const element = await fixture(
+      html`<outline-designer reduced-motion="reduce"></outline-designer>`,
+    );
+    element.items = makeItems().slice(0, 1);
+    await settle(element);
+    expect(element.shadowRoot.textContent).to.contain("1 page");
+    expect(element.shadowRoot.textContent).to.not.contain("1 pages");
   });
 });
 

@@ -115,6 +115,7 @@ export class HaxcmsBrowserSettings extends I18NMixin(DDDSuper(LitElement)) {
       pref_goggles_language: "Translate lens language",
       pref_goggles_panels: "Goggles panel places",
       pref_rpg_character_avatars: "Avatars",
+      pref_app_hax_attention_hidden: "Notifications you dismissed",
       pref_app_hax_gettingStarted: "Getting started tour",
       pref_page_break_pageDetailsIntro: "Page details introduction",
       pref_haxcms_system_settings_versionSeen: "Last HAXcms version seen",

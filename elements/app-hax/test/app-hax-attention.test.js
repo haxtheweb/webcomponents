@@ -431,6 +431,26 @@ describe("app-hax-attention (haxtheweb/issues#3172)", () => {
     }
   });
 
+  it("shows no toast over the open panel, now or later (haxtheweb/issues#3559 S107)", async () => {
+    const toasts = [];
+    const onToast = (e) => toasts.push(e.detail);
+    globalThis.addEventListener("haxcms-toast-show", onToast);
+    try {
+      const el = await bell([]);
+      el.isOpen = true;
+      served = [item("jobs/zip-open", { kind: "job", toast: true })];
+      await el.refresh();
+      await el.updateComplete;
+      expect(rows(el).length).to.equal(1);
+      el.isOpen = false;
+      await el.refresh();
+      await el.updateComplete;
+      expect(toasts.length).to.equal(0);
+    } finally {
+      globalThis.removeEventListener("haxcms-toast-show", onToast);
+    }
+  });
+
   // long-running jobs (haxtheweb/issues#3460)
   it("a running job shows its progress along its row, unknown progress as the browser's busy bar", async () => {
     const running = item("core.jobs/job-a", {

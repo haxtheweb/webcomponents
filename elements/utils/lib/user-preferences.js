@@ -468,6 +468,14 @@ export const HAX_PREFERENCES = {
     entries: prefixed("rpg-character-avatar:", (raw) => raw || undefined),
   },
   // seen once
+  "app-hax-attention.hidden": {
+    group: "seen",
+    sync: "device",
+    default: null,
+    // by person: what they dismissed or put off, by notification
+    schema: mapOf({ type: "object" }),
+    legacy: [profile("notifications")],
+  },
   "app-hax.gettingStarted": {
     group: "seen",
     sync: "device",

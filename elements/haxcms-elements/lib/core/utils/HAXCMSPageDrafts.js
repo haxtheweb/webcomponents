@@ -49,7 +49,12 @@ const NEVER_SAVED_NAMES = new Set([
   "contenteditable",
   "draggable",
   "element-visible",
+  // a block with a picture says when it has arrived
+  "image-loaded",
 ]);
+// what a page-break writes out when Page details opens it: each says what
+// leaving it out says (haxtheweb/issues#3559 S99)
+const PAGE_BREAK_DEFAULTS = { "entity-type": "page", "link-target": "_self" };
 // a page-break's linked-data id is new on every render, and is-logged-in
 // mirrors who is looking
 const PAGE_BREAK_RENDERED = new Set(["resource", "is-logged-in"]);
@@ -92,8 +97,11 @@ function stripNeverSaved(root) {
         el.removeAttribute(attr.name);
       } else if (pageBreak && PAGE_BREAK_FLAGS.has(attr.name)) {
         attr.value = "";
-      } else if (pageBreak && attr.value === "") {
-        // an empty setting says what a missing one does
+      } else if (
+        pageBreak &&
+        (attr.value === "" || PAGE_BREAK_DEFAULTS[attr.name] === attr.value)
+      ) {
+        // an empty setting, or one at its default, says what a missing one does
         el.removeAttribute(attr.name);
       }
     });

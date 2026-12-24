@@ -593,6 +593,41 @@ describe("AppHaxSearchResults render", () => {
     expect(el.shadowRoot.querySelector("#noResult")).to.not.exist;
   });
 
+  it("brings a new site's card into view without taking focus from a dialog (haxtheweb/issues#3559 S82)", async () => {
+    const el = await fixture(
+      html`<app-hax-search-results
+        style="display:block;width:220px"
+      ></app-hax-search-results>`,
+    );
+    el.displayItems = displayItems.map((shown) => ({
+      ...shown,
+      metadata: {
+        ...shown.metadata,
+        site: { ...shown.metadata.site, name: shown.id },
+      },
+    }));
+    el.totalItems = displayItems.length;
+    await el.updateComplete;
+    const row = el.shadowRoot.querySelector("#results");
+    const cards = [...el.shadowRoot.querySelectorAll("app-hax-site-bar")];
+    const focused = [];
+    cards.forEach((card) => {
+      card.focusOptions = () => focused.push(card.dataset.siteName);
+    });
+    const name = cards[1].dataset.siteName;
+    const show = (detail) =>
+      globalThis.dispatchEvent(
+        new CustomEvent("app-hax-focus-site", { detail }),
+      );
+    row.scrollLeft = 0;
+    show({ name, focus: false });
+    await waitUntil(() => row.scrollLeft > 0, "the card is scrolled to");
+    expect(focused).to.deep.equal([]);
+    show({ name });
+    await waitUntil(() => focused.length === 1, "the card takes focus");
+    expect(focused).to.deep.equal([name]);
+  });
+
   it("shows no arrows when every card is in view, and a new search starts at the first card", async () => {
     const el = await fixture(
       html`<app-hax-search-results

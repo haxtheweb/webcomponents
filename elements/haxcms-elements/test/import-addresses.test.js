@@ -1,6 +1,8 @@
 import { expect } from "@open-wc/testing";
 import {
   addressImportedPages,
+  documentTitle,
+  placeImportedPages,
   liftDocumentTitle,
 } from "../lib/core/utils/import-addresses.js";
 
@@ -35,6 +37,68 @@ describe("addressImportedPages (haxtheweb/issues#3559 S61)", () => {
   });
 });
 
+describe("placeImportedPages (haxtheweb/issues#3559 S74, S75)", () => {
+  const slugs = { guide: "guide", deep: "guide/deep", home: "home" };
+  const slugOf = (id) => slugs[id] || "";
+  // brought in from a sub-page of "guide": the importer gave them its parent
+  const items = () => [
+    { id: "1", parent: "guide", order: 0, slug: "guide/coffee" },
+    { id: "2", parent: "1", order: 0, slug: "guide/coffee/beans" },
+    { id: "3", parent: "guide", order: 1, slug: "guide/tea" },
+  ];
+
+  it("puts them under the page that was chosen, whatever parent they came with", () => {
+    const source = items();
+    const out = placeImportedPages(
+      source,
+      { id: "deep", parent: "guide", order: 0 },
+      "children",
+      slugOf,
+    );
+    expect(out.map((i) => i.parent)).to.deep.equal(["deep", "1", "deep"]);
+    expect(out.map((i) => i.slug)).to.deep.equal([
+      "guide/deep/coffee",
+      "guide/deep/coffee/beans",
+      "guide/deep/tea",
+    ]);
+    expect(source).to.deep.equal(items(), "asking again starts from the same");
+  });
+
+  it("puts them above or below a page, in their own order", () => {
+    const home = { id: "home", parent: null, order: 4 };
+    const below = placeImportedPages(items(), home, "below", slugOf);
+    expect(below.map((i) => [i.parent, i.order, i.slug])).to.deep.equal([
+      [null, 5, "coffee"],
+      ["1", 0, "coffee/beans"],
+      [null, 6, "tea"],
+    ]);
+    const above = placeImportedPages(items(), home, "above", slugOf);
+    expect(above.map((i) => i.order)).to.deep.equal([2, 0, 3]);
+  });
+
+  it("gives a top level import the address of the page it goes under", () => {
+    const out = placeImportedPages(
+      [{ id: "1", parent: null, order: 0, slug: "coffee" }],
+      { id: "guide", parent: null, order: 0 },
+      "children",
+      slugOf,
+    );
+    expect(out[0].slug).to.equal("guide/coffee");
+    expect(placeImportedPages(items(), null, "children", slugOf)).to.deep.equal(
+      items(),
+    );
+  });
+});
+
+describe("documentTitle (haxtheweb/issues#3559 S108)", () => {
+  it("reads the title of a web page, or nothing", () => {
+    expect(
+      documentTitle("<html><head><title> My\n page </title></head></html>"),
+    ).to.equal("My page");
+    expect(documentTitle("<p>None</p>")).to.equal("");
+  });
+});
+
 describe("liftDocumentTitle (haxtheweb/issues#3559 S59)", () => {
   it("takes the title from a heading 1 that opens the document", () => {
     expect(
@@ -43,6 +107,17 @@ describe("liftDocumentTitle (haxtheweb/issues#3559 S59)", () => {
     expect(
       liftDocumentTitle("<div><h1>Coffee</h1><p>Intro</p></div>").title,
     ).to.equal("Coffee");
+  });
+
+  it("finds it inside a web page's main region", () => {
+    expect(
+      liftDocumentTitle(
+        "<main><header><h1>Coffee</h1></header><p>Intro</p></main>",
+      ),
+    ).to.deep.equal({
+      title: "Coffee",
+      contents: "<main><header></header><p>Intro</p></main>",
+    });
   });
 
   it("changes nothing when the document opens with anything else", () => {

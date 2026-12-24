@@ -476,6 +476,11 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       return;
     }
     this.__toasted.add(next.id);
+    // the open panel shows it already, and a message would cover the panel
+    // (haxtheweb/issues#3559 S107)
+    if (this.isOpen) {
+      return;
+    }
     this.__toastItem = next;
     const { title } = notificationText(next, this.t);
     let slot = null;

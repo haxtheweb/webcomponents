@@ -343,6 +343,8 @@ export const HaxUiAdminShell = [
     }
     .rail-collapsed .rail-badge[data-tone="beta"] {
       box-shadow: none;
+      /* a dot: its word is not drawn, but keeps a readable pair */
+      color: var(--hax-ui-on-accent);
       background-color: var(--hax-ui-accent-strong);
     }
     .rail-collapsed .rail-badge[data-tone="soon"] {

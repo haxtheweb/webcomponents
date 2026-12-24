@@ -66,7 +66,8 @@ function extractDisplayName(content, elementName) {
 
   // Look for short description in comments (limit to reasonable length)
   const descMatch = content.match(/`([^`]{1,100}theme[^`]{0,20})`/i);
-  if (descMatch) {
+  // the element's own tag written in its comment is not a name a person reads
+  if (descMatch && descMatch[1] !== elementName) {
     return descMatch[1];
   }
 
@@ -610,4 +611,5 @@ export {
   declaresAcceptsDesignSystems,
   extractTextDocblockTag,
   buildThemeEntry,
+  extractDisplayName,
 };

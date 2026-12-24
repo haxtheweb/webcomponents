@@ -192,6 +192,23 @@ describe("haxcms-page-revisions-dialog", () => {
     ).to.contain("No");
   });
 
+  it("a page made in Structure starts with Page created (haxtheweb/issues#3559 S89)", async () => {
+    const oldest = REVISIONS[2];
+    const message = oldest.message;
+    oldest.message = "[H:updateSiteOutline:ab12] Outline updated in bulk";
+    try {
+      const opened = await openHistory();
+      backend = opened.backend;
+      const labels = [
+        ...opened.el.shadowRoot.querySelectorAll("button.rev .what"),
+      ].map((el) => el.textContent.trim());
+      expect(labels[2]).to.equal("Page created");
+      expect(labels[0]).to.equal("Content edit");
+    } finally {
+      oldest.message = message;
+    }
+  });
+
   it("switches between text, rendered and HTML views", async () => {
     const opened = await openHistory();
     backend = opened.backend;
@@ -207,7 +224,7 @@ describe("haxcms-page-revisions-dialog", () => {
       "<p>",
     );
     expect(el.shadowRoot.querySelector(".stats").textContent).to.contain(
-      "lines",
+      "+1 line−1 line",
     );
   });
 

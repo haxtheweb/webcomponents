@@ -320,6 +320,53 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect(titles).to.deep.equal(["Administration", "Other plugins"]);
   });
 
+  it("groups a plugin without a panel group by its category (haxtheweb/issues#3559 S109)", async () => {
+    const { el } = await openList();
+    const names = (items) => el._groups(items).map((group) => group.title);
+    expect(
+      names([
+        { id: "a", category: "analytics" },
+        { id: "b", category: "made-up" },
+        { id: "c" },
+      ]),
+    ).to.include.members(["Analytics", "Other plugins"]);
+  });
+
+  it("a date setting has a date field, and a fixed one is valid markup (haxtheweb/issues#3559 S77, S84)", async () => {
+    const { page } = await openPage("log");
+    const host = await fixture(html`
+      <div>
+        ${page._renderField({
+          property: "until",
+          title: "Show until",
+          inputMethod: "datepicker",
+        })}
+        ${page._renderField({
+          property: "map",
+          title: "Map",
+          inputMethod: "unknown-kind",
+        })}
+      </div>
+    `);
+    expect(
+      host.querySelector("simple-fields-field").getAttribute("type"),
+    ).to.equal("date");
+    expect(
+      [...host.querySelector("dl").children].every((child) =>
+        ["DT", "DD"].includes(child.tagName),
+      ),
+    ).to.equal(true);
+  });
+
+  it("focus goes to the page's name when it opens and to the answer after a save (haxtheweb/issues#3559 S79)", async () => {
+    const { page } = await openPage("log");
+    expect(page.shadowRoot.activeElement.id).to.equal("page-title");
+    page._values = { ...page._values, level: "error" };
+    await page.saveSettings();
+    await page.updateComplete;
+    expect(page.shadowRoot.activeElement.id).to.equal("form-message");
+  });
+
   it("opens the plugin's page, keeps it in the address and goes back", async () => {
     const { el, page } = await openPage("log");
     expect(

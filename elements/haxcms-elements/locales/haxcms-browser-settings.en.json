@@ -87,5 +87,6 @@
   "value_default": "Default",
   "value_roomy": "Roomy",
   "value_html": "HTML",
-  "value_markdown": "Markdown"
+  "value_markdown": "Markdown",
+  "pref_app_hax_attention_hidden": "Notifications you dismissed"
 }

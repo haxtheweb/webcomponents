@@ -127,6 +127,20 @@ describe("user-preferences", () => {
     ]);
   });
 
+  it("dismissed notifications move to a setting with a name (haxtheweb/issues#3559 S88)", () => {
+    const hidden = { sam: { "core.page-check/site.a": { until: 5 } } };
+    s.setItem(
+      LT_MEMORY_KEY,
+      JSON.stringify({
+        profile: { v: 1, preferences: { notifications: hidden } },
+      }),
+    );
+    expect(readPreference("app-hax-attention.hidden")).to.deep.equal(hidden);
+    expect(Object.keys(profileIn(s).preferences)).to.deep.equal([
+      "app-hax-attention.hidden",
+    ]);
+  });
+
   it("audio description is one choice: on if it was on for any video", () => {
     s.setItem("video-player-ad-https://v.test/a.mp4", "false");
     s.setItem("video-player-ad-https://v.test/b.mp4", "true");

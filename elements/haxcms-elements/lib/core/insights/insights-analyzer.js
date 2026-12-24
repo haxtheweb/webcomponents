@@ -802,6 +802,9 @@ export function pageFacts(html, item, spec, options = {}) {
       if (!hasDescendant(el, (n) => n.tag === "th")) {
         tables.withoutHeaders++;
       }
+    } else if (tag === "lrn-table") {
+      // a table drawn from a CSV file: its first row is its header cells
+      tables.count++;
     } else if (tag === "a") {
       const href = attr(el, "href");
       if (href !== null) {
@@ -2611,7 +2614,9 @@ export function siteResults(factsList, manifest, spec, options = {}) {
 
   // ---------------------------------------------------------- metadata
   const noDescriptionFacts = facts
-    .filter((f) => !regions[f.id])
+    // a page with no words has nothing to describe yet; Site health leaves it
+    // out too, so the two counts agree (haxtheweb/issues#3559 S91)
+    .filter((f) => !regions[f.id] && f.words > 0)
     .filter((f) => f.description === "" || f.description === "null");
   const noDescription = noDescriptionFacts.map((f) => ({
     pageId: f.id,

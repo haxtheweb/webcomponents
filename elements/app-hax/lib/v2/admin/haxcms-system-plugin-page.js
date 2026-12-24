@@ -43,6 +43,7 @@ const FIELD_TYPES = {
   url: "url",
   email: "email",
   colorpicker: "text",
+  datepicker: "date",
 };
 
 /** a screen notice/stat level -> the HAX UI pill and callout tones */
@@ -576,6 +577,25 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     return out;
   }
 
+  /**
+   * The button that opened this page (Configure) went away with the list:
+   * the page's name takes focus, not the dialog's Close button
+   * (haxtheweb/issues#3559 S79)
+   */
+  firstUpdated(changed) {
+    if (super.firstUpdated) {
+      super.firstUpdated(changed);
+    }
+    this._focus("#page-title");
+  }
+
+  _focus(selector) {
+    const target = this.shadowRoot && this.shadowRoot.querySelector(selector);
+    if (target) {
+      target.focus({ preventScroll: true });
+    }
+  }
+
   async saveSettings() {
     const values = this._changes();
     if (!Object.keys(values).length) {
@@ -600,6 +620,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     this._applySettings(result.data || {});
     this._formState = "ready";
     this._formMessage = { tone: "on", text: this.t.saved };
+    // Save has nothing left to do and turns off: focus goes to what it did
+    this.updateComplete.then(() => this._focus("#form-message"));
     this.dispatchEvent(
       new CustomEvent("plugin-settings-saved", {
         bubbles: true,
@@ -636,7 +658,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       return html`<dl class="fixed">
         <dt>${f.title || f.property}</dt>
         <dd>${shown(this._values[f.property])}</dd>
-        <p class="intro">${f.description || this.t.notEditable}</p>
+        <dd class="intro">${f.description || this.t.notEditable}</dd>
       </dl>`;
     }
     const value = this._values[f.property];
@@ -727,6 +749,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
                 ${
                   this._formMessage
                     ? html`<p
+                        id="form-message"
+                        tabindex="-1"
                         class="hax-ui-message"
                         role="status"
                         data-tone="${this._formMessage.tone}"
@@ -1468,7 +1492,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           ></simple-icon-lite>
           ${this.t.back}
         </button>
-        <h3>${this._title}</h3>
+        <h3 id="page-title" tabindex="-1">${this._title}</h3>
         <code>${this.plugin.id}</code>
       </div>
       ${this._renderSettings()} ${this._renderScreen()} ${this._renderConfirm()}

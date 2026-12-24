@@ -3025,6 +3025,16 @@ export class AppHaxSiteCreationModal extends I18NMixin(DDDSuper(LitElement)) {
       if (matchedSite && matchedSite.slug) {
         this.siteUrl = matchedSite.slug.replace("index.html", "");
       }
+      // its card is whole and in view behind this dialog, which keeps focus
+      // (haxtheweb/issues#3559 S82)
+      const name = matchedSite?.metadata?.site?.name;
+      if (name) {
+        globalThis.dispatchEvent(
+          new CustomEvent("app-hax-focus-site", {
+            detail: { name, focus: false },
+          }),
+        );
+      }
     } catch {
       // Non-fatal: UI already has a fallback URL and can still continue.
       refreshFromStore();

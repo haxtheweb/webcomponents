@@ -1750,6 +1750,37 @@ describe("haxcms-site-editor pages with unsaved edits waiting", () => {
     await close();
   });
 
+  it("never offers back edits that are being saved (Edit right after Save)", async () => {
+    const asked = [];
+    const restore = answerAdminDialogs({
+      confirm: (message) => {
+        asked.push(message);
+        return false;
+      },
+    });
+    const open = async (landed) => {
+      element.__draftKey = null;
+      await saveUnsavedWork(pageDraftKey("se-site", "page-1"), "<p>mine</p>");
+      element.__pageSave = { key: "se-site|page-1", at: Date.now(), landed };
+      const { body, started, close } = await openUnsettled();
+      body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+      await started;
+      const left = await listSitePageDrafts("se-site");
+      await close();
+      return left.length;
+    };
+    try {
+      expect(await open(Promise.resolve(true))).to.equal(0);
+      expect(asked.length).to.equal(0);
+      // the save never landed: they are offered
+      await open(Promise.resolve(false));
+      expect(asked.length).to.equal(1);
+    } finally {
+      restore();
+      element.__pageSave = null;
+    }
+  });
+
   it("never takes what was typed early for the saved page", async () => {
     const { body, type, started, close } = await openUnsettled();
     type(" and typed");

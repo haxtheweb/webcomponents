@@ -2595,6 +2595,26 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       }
       return;
     }
+    // Edit pressed again right after Save: the kept edits are the ones being
+    // saved. The page differs from them only by what the server filled in (a
+    // description), which is nothing to ask about
+    const save = this.__pageSave;
+    if (
+      save &&
+      save.key === key &&
+      draft.savedAt <= save.at &&
+      (await save.landed)
+    ) {
+      const now = await readPageDraft(siteName, item.id);
+      if (now && now.savedAt === draft.savedAt) {
+        clearPageDraft(siteName, item.id);
+      }
+      this.__resumeDraftId = null;
+      return;
+    }
+    if (this.__draftKey !== key || !this.editMode) {
+      return;
+    }
     const title = item.title || this.t.thisPage;
     let message = this.t.restoreDraftMessage
       .replace("{title}", () => title)
@@ -3596,17 +3616,27 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     body = ensureItemPageBreak(body, toJS(this.activeItem), {
       pageBreakHidden: store.platformAllows("pageBreak") === false,
     });
-    const schema = await HAXStore.htmlToHaxElements(body);
     const itemId = String(this.activeItem.id);
-    // the editor has closed: show what was written, not the page as it was
+    // the editor has closed: show what was written, not the page as it was.
+    // Before anything else is worked out from it, so the old text is on
+    // screen as briefly as it can be (haxtheweb/issues#3559 S83)
     const drawn = !store.editMode && !(e.detail && e.detail.keepEditMode);
     if (drawn) {
       this._pageSaving({ itemId, html: body });
     }
+    const schema = await HAXStore.htmlToHaxElements(body);
     // if the save never lands, the edits are still in this browser
     await this._keepPageDraft();
     this.setProcessingVisual();
     this.__lastRequestError = null;
+    let answered;
+    this.__pageSave = {
+      key: `${siteName}|${itemId}`,
+      at: Date.now(),
+      landed: new Promise((resolve) => {
+        answered = resolve;
+      }),
+    };
     const saved = await this._requestJson({
       requestId: "nodeupdateajax",
       operationName: "@site/updateContentByIdOrSlug",
@@ -3639,6 +3669,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         );
       },
     });
+    answered(!!saved);
     if (!saved && drawn) {
       this._pageSaving({ itemId, failed: true });
     }

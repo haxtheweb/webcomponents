@@ -88,7 +88,12 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
     this._focusSiteHandler = (e) => {
       const name = e && e.detail ? e.detail.name : "";
       if (name) {
-        this._pendingFocus = { name, until: Date.now() + 15000 };
+        this._pendingFocus = {
+          name,
+          until: Date.now() + 15000,
+          // a dialog that is still open keeps focus: only show the card
+          focus: e.detail.focus !== false,
+        };
         this._focusPendingSite();
       }
     };
@@ -168,7 +173,7 @@ export class AppHaxSearchResults extends I18NMixin(SimpleColors) {
       inline: "start",
       behavior: "instant",
     });
-    if (typeof card.focusOptions === "function") {
+    if (pending.focus && typeof card.focusOptions === "function") {
       card.focusOptions();
     }
   }

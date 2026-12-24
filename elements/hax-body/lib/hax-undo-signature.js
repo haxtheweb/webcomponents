@@ -10,6 +10,10 @@ const EDITOR_NAMES = new Set([
   "draggable",
   "element-visible",
   "is-logged-in",
+  // the level a heading had when it was opened, for the style picker
+  "data-original-level",
+  // a block with a picture says when it has arrived
+  "image-loaded",
 ]);
 
 /**

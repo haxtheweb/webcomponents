@@ -136,6 +136,8 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       saved: "{region} saved",
       demoSaved: "{region} saved in this demo. Nothing is sent.",
       saveFailed: "{region} was not saved: {reason}",
+      noConnection:
+        "the server could not be reached. Check your connection, then save again.",
       nameRequired: "Every piece of content needs a name.",
       hiddenUnreadable:
         "content this page does not show could not be read to keep its place",
@@ -202,6 +204,12 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
         }
         .message {
           margin: var(--hax-ui-gap-md, 8px) 0;
+        }
+        /* it sits on the site's own colors (a dark footer), and the danger
+           tint is see-through: on the panel's surface its text reads */
+        .message[data-tone="danger"] {
+          background-color: var(--hax-ui-surface);
+          border: 1px solid var(--hax-ui-danger);
         }
         .add {
           width: 100%;
@@ -400,14 +408,36 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       true,
     );
     this._rows = this._rows.concat([row]);
-    this.updateComplete.then(() => {
-      this._activate(row.body);
-      // off the button, so typing doesn't press it again
-      const block = row.body.firstElementChild || row.body;
-      if (typeof block.focus === "function") {
-        block.focus();
+    // off the button now, so typing before the block is drawn doesn't press
+    // it again
+    const button = this.shadowRoot && this.shadowRoot.activeElement;
+    if (button) {
+      button.blur();
+    }
+    return this.updateComplete
+      .then(() => this._firstBlock(row.body))
+      .then((block) => {
+        this._activate(row.body);
+        if (block) {
+          // the block that is on the page, so the tray's settings are its
+          // own and typing goes in it (haxtheweb/issues#3559 S101, S102)
+          row.body.__focusLogic(block);
+          block.focus();
+        }
+      });
+  }
+
+  /** a body's first block once HAX has drawn it ready to type in, or null */
+  async _firstBlock(body, timeout = 2000) {
+    const start = Date.now();
+    while (body.isConnected && Date.now() - start < timeout) {
+      const block = body.firstElementChild;
+      if (block && block.isContentEditable) {
+        return block;
       }
-    });
+      await new Promise((resolve) => setTimeout(resolve, 16));
+    }
+    return body.firstElementChild;
   }
 
   /**
@@ -564,11 +594,14 @@ export class SiteRegionEditor extends I18NMixin(LitElement) {
       response.data;
     if (!ok) {
       // a refusal comes back as { status, message } (the registry reads
-      // the route's { status, data: { message, reason } })
+      // the route's { status, data: { message, reason } }). No answer at all
+      // is the connection, not the server (haxtheweb/issues#3559 S78)
       const reason =
-        response && typeof response.message === "string" && response.message
-          ? response.message
-          : String((response && response.status) || "");
+        response && response.networkError
+          ? this.t.noConnection
+          : response && typeof response.message === "string" && response.message
+            ? response.message
+            : String((response && response.status) || "");
       throw new Error(reason);
     }
     return response.data;

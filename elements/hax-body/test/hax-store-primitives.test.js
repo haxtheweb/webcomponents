@@ -551,6 +551,26 @@ describe("hax-store primitives + registration wiring", () => {
         ["h2", "two", { title: "T" }],
       ]);
     });
+
+    it("puts them after the selected block, in order (haxtheweb/issues#3559 S105)", () => {
+      const after = [];
+      stash("activeHaxBody");
+      HAXStore.activeHaxBody = {
+        activeNode: "selected",
+        announceInsert: () => {},
+        haxInsert: (tag, content, props, active) => {
+          after.push(active);
+          return `the ${tag}`;
+        },
+      };
+      HAXStore._haxStoreInsertMultiple({
+        detail: [
+          { tag: "p", content: "one" },
+          { tag: "h2", content: "two" },
+        ],
+      });
+      expect(after).to.deep.equal(["selected", "the p"]);
+    });
   });
 
   describe("_haxStorePieceRegistrationManager", () => {

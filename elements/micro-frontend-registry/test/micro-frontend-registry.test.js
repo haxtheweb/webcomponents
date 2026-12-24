@@ -779,7 +779,7 @@ describe("call() method", () => {
     expect(callbackData).to.deep.equal({ ok: true });
   });
 
-  it("returns {status:500, data:null} on fetch rejection", async () => {
+  it("returns status 500 and networkError on fetch rejection", async () => {
     const name = "@test/callFetchError";
     MicroFrontendRegistry.add({
       endpoint: "https://example.com/api",
@@ -787,7 +787,13 @@ describe("call() method", () => {
     });
     globalThis.fetch = () => Promise.reject(new Error("network down"));
     const result = await MicroFrontendRegistry.call(name, {});
-    expect(result).to.deep.equal({ status: 500, data: null });
+    // networkError tells a lost connection from an answer the server gave
+    // (haxtheweb/issues#3559 S78)
+    expect(result).to.deep.equal({
+      status: 500,
+      data: null,
+      networkError: true,
+    });
   });
 
   it("returns text when rawResponse is true", async () => {

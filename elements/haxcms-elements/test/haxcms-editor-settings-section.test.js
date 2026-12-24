@@ -143,6 +143,13 @@ describe("haxcms-editor-settings-dialog-ui in the one admin dialog", () => {
     editor._audienceChanged({ detail: { value: { audience: "novice" } } });
     await editor.updateComplete;
     await shell.updateComplete;
+    // Save fades to its enabled color while its text changes at once: on a busy
+    // machine axe can read the half-way color, so let the fade end first
+    await Promise.all(
+      saveButton(shell)
+        .getAnimations()
+        .map((fade) => fade.finished),
+    );
     await expect(shell).shadowDom.to.be.accessible();
     await expect(editor).shadowDom.to.be.accessible();
   });

@@ -321,6 +321,28 @@ describe("hax-gizmo-browser guarded category grids", () => {
     expect(demosIn(el, "Other")).to.deep.equal([]);
   });
 
+  it("picking a block closes its preview (haxtheweb/issues#3559 S86)", async () => {
+    el.activePreview = "0";
+    await el.updateComplete;
+    el.shadowRoot
+      .querySelector("hax-tray-button")
+      .dispatchEvent(
+        new MouseEvent("click", { bubbles: true, composed: true }),
+      );
+    await el.updateComplete;
+    expect(el.activePreview).to.equal(null);
+    expect(demosIn(el, "Text")).to.deep.equal([]);
+  });
+
+  it("says so when no block matches the filter (haxtheweb/issues#3559 S87)", async () => {
+    const none = () => el.shadowRoot.querySelector(".none").textContent.trim();
+    expect(none()).to.equal("");
+    el.like = "zzz";
+    el.filtered = [];
+    await el.updateComplete;
+    expect(none()).to.equal('No blocks match "zzz"');
+  });
+
   it("re-renders the grids when the filtered list changes", async () => {
     el.filtered = [gizmos[1]];
     await el.updateComplete;

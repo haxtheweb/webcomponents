@@ -130,5 +130,20 @@
   "targetDesktop": "Desktop",
   "targetBrowser": "Browser",
   "by": "from {supplier}",
-  "keepOnPick": "Keep {title} on"
+  "keepOnPick": "Keep {title} on",
+  "category_authoring": "Authoring",
+  "category_content": "Content",
+  "category_media": "Media",
+  "category_navigation": "Navigation",
+  "category_analytics": "Analytics",
+  "category_publishing": "Publishing",
+  "category_integration": "Integrations",
+  "category_administration": "Administration",
+  "category_security": "Security",
+  "category_accessibility": "Accessibility",
+  "category_assessment": "Assessment",
+  "category_performance": "Performance",
+  "category_developer": "Developer",
+  "category_themes": "Themes",
+  "category_seo": "Search engines"
 }

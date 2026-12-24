@@ -143,6 +143,18 @@ describe("hax-body gutter +", () => {
     expect(first.textContent).to.equal("First block/");
   });
 
+  it("pressing on bold text picks its block (haxtheweb/issues#3559 S96)", async () => {
+    first.innerHTML = "<strong>All <em>bold</em></strong>";
+    HAXStore.activeNode = second;
+    first
+      .querySelector("em")
+      .dispatchEvent(
+        new MouseEvent("mousedown", { bubbles: true, composed: true }),
+      );
+    await settle();
+    expect(HAXStore.activeNode).to.equal(first);
+  });
+
   it("opening inline puts recently used blocks first", () => {
     HAXStore.recentGizmoList = [
       { tag: "video-player" },
