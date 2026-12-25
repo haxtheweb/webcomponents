@@ -20,7 +20,7 @@ import {
   removeExternalScripts,
   sanitizeNodeTree,
 } from "@haxtheweb/utils/lib/sanitize.js";
-import { autorun, toJS } from "mobx";
+import { autorun, intercept, toJS } from "mobx";
 import {
   store,
   HAXcmsStore,
@@ -396,10 +396,55 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     }
   }
   /**
+   * Where a page's content is as the site's plugins leave it (glossary marks
+   * its terms, a static copy says which blocks need the live site), or ""
+   * when the page shell names no such place (haxtheweb/issues#3518).
+   * Invariant: only for a visitor. Someone signed in works with the page's
+   * stored content, so what a plugin adds is never saved into a page.
+   */
+  _pluginContentUrl(id) {
+    if (!id || this.isLoggedIn || store.isLoggedIn || this.__editOnceStored) {
+      return "";
+    }
+    const meta = globalThis.document.querySelector(
+      'meta[name="hax-plugin-content"]',
+    );
+    const address = meta ? meta.getAttribute("content") || "" : "";
+    if (!address.includes("{id}")) {
+      return "";
+    }
+    try {
+      const url = new URL(
+        address.replace("{id}", () => encodeURIComponent(id)),
+        globalThis.document.baseURI,
+      );
+      return url.origin === globalThis.location.origin ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+  /**
+   * Editing never starts from what a plugin drew: the stored page is read
+   * first, then the editor opens. Signing in already asks for the stored
+   * page; this holds when that answer is late or was lost.
+   * @param {Object} change a mobx change to store.editMode
+   * @returns {Object|null} the change, or null to hold it back
+   */
+  _editStoredPage(change) {
+    if (change.newValue !== true || !this.__contentDrawnByPlugins) {
+      return change;
+    }
+    this.__editOnceStored = store.activeId;
+    this.__freshNextPage = true;
+    this.loadPageData();
+    return null;
+  }
+  /**
    * The address loadPageData fetches for a page body at location.
    */
-  _pageBodyUrl(location) {
-    let url = `${this.outlineLocation}${location}`;
+  _pageBodyUrl(location, id = null) {
+    let url =
+      this._pluginContentUrl(id) || `${this.outlineLocation}${location}`;
     if (this._timeStamp) {
       url += (url.indexOf("?") !== -1 ? "&" : "?") + this._timeStamp;
     }
@@ -436,7 +481,7 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     ) {
       return false;
     }
-    const url = this._pageBodyUrl(item.location);
+    const url = this._pageBodyUrl(item.location, item.id);
     if (this.__warmPages.has(url)) {
       return false;
     }
@@ -788,7 +833,12 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     const requestedItem = toJS(store.activeItem);
     const requestedItemId =
       requestedItem && requestedItem.id ? requestedItem.id : null;
-    let url = `${this.outlineLocation}${requestedLocation}`;
+    const drawnUrl =
+      requestedLocation === "hax-internal-route.html"
+        ? ""
+        : this._pluginContentUrl(requestedItemId);
+    const ownUrl = `${this.outlineLocation}${requestedLocation}`;
+    let url = drawnUrl || ownUrl;
     // a revalidation found newer site.json; make sure this page body is
     // newer too instead of trusting an HTTP-cached copy
     let fetchOptions = {};
@@ -817,7 +867,19 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
       this.__lastPageRequest = this._pageRequestKey(requestedItemId);
       // a body warmed on intent is used once; a forced fresh load never is
       const warm = fetchOptions.cache ? null : this._takeWarmPage(url);
-      await (warm || fetch(url, fetchOptions))
+      // whether what arrives is a plugin's drawing of the page
+      let drawn = drawnUrl !== "";
+      // no drawing to be had (the plugin was turned off since, or a static
+      // copy has none for this page): the page's own file, as without plugins
+      const own = () => {
+        drawn = false;
+        return fetch(ownUrl, fetchOptions);
+      };
+      let answer = warm || fetch(url, fetchOptions);
+      if (drawn) {
+        answer = answer.then((r) => (r.ok ? r : own()), own);
+      }
+      await answer
         .then((response) => {
           if (response.ok) {
             return response.text();
@@ -833,6 +895,15 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
           if (data === null || typeof data === typeof undefined) {
             return;
           }
+          // someone signed in while a visitor's page was on its way: they
+          // get the stored content instead
+          if (drawn && (this.isLoggedIn || store.isLoggedIn)) {
+            this.loading = false;
+            this.__lastPageRequest = null;
+            this.__pendingPageLoad = true;
+            this._runPendingPageLoad(requestedLocation, requestedItemId);
+            return;
+          }
           const currentItem = toJS(store.activeItem);
           const locationUnchanged =
             this.activeItemLocation === requestedLocation;
@@ -842,7 +913,13 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
               currentItem.id &&
               currentItem.id === requestedItemId);
           if (locationUnchanged && itemUnchanged) {
+            this.__contentDrawnByPlugins = drawn;
             this._updateActiveItemContent(data, currentItem);
+            const editing = this.__editOnceStored;
+            this.__editOnceStored = null;
+            if (editing && editing === requestedItemId) {
+              store.editMode = true;
+            }
           }
           this.loading = false;
           this._runPendingPageLoad(requestedLocation, requestedItemId);
@@ -1756,6 +1833,9 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     this._installLazyToast();
     // haxtheweb/issues#3468: preload what the visitor is about to open
     if (!isNestedSiteBuilder(this)) {
+      this.__disposer.push(
+        intercept(store, "editMode", (change) => this._editStoredPage(change)),
+      );
       this.__disposer.push(
         onNavigationIntent((link) => this._linkWanted(link)),
       );
