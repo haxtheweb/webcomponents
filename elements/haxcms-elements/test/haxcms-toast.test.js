@@ -1,7 +1,7 @@
 // Tests for haxcms-toast — the HAXcms toast notification element.
 // Direct import so istanbul instruments haxcms-toast.js.
 import { writePreferenceEntry } from "@haxtheweb/utils/lib/user-preferences.js";
-import { fixture, expect, html } from "@open-wc/testing";
+import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { haxcmsToastTone } from "../lib/core/haxcms-toast.js";
 import { store } from "../lib/core/haxcms-site-store.js";
 import { encodeCharacter } from "@haxtheweb/rpg-character/lib/rpg-character-code.js";
@@ -144,7 +144,39 @@ describe("haxcms-toast", () => {
       expect(root.querySelector(".close").getAttribute("aria-label")).to.equal(
         "Close",
       );
-      expect(element.getAttribute("role")).to.equal("status");
+    });
+
+    it("is said once, by a region that is empty as the toast comes up", async () => {
+      const said = () => element.__regions[0];
+      const heard = [];
+      const watch = new MutationObserver(() => {
+        const words = said().textContent.trim();
+        if (words) heard.push(words);
+      });
+      watch.observe(said(), {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+      const undo = document.createElement("button");
+      undo.textContent = "Undo";
+      show({ text: "Working on it", hat: "loading", duration: 5000 });
+      show({ text: "Page saved", tone: "success", duration: 5000, slot: undo });
+      await element.updateComplete;
+      expect(said().textContent.trim(), "empty at first").to.equal("");
+      await waitUntil(() => heard.length > 0, "nothing was said");
+      await element.updateComplete;
+      expect(heard).to.deep.equal(["Done: Page saved Undo"]);
+      expect(said().getAttribute("aria-live")).to.equal("polite");
+      // the card holds the close button and the character: not read out
+      expect(element.hasAttribute("aria-live")).to.equal(false);
+      expect(element.hasAttribute("role")).to.equal(false);
+      element.hide();
+      await element.updateComplete;
+      expect(said().textContent.trim(), "nothing stays behind").to.equal("");
+      watch.disconnect();
+      element.remove();
+      expect(said().isConnected, "its regions go with it").to.equal(false);
     });
 
     it("shows above an open popover, where it stays readable (#3542 I2)", async function () {
@@ -179,8 +211,10 @@ describe("haxcms-toast", () => {
       show({ text: "Could not save", hat: "error", duration: 5000 });
       await element.updateComplete;
       expect(element.tone).to.equal("danger");
-      expect(element.getAttribute("role")).to.equal("alert");
-      expect(element.getAttribute("aria-live")).to.equal("assertive");
+      const said = element.__regions[1];
+      expect(said.getAttribute("role")).to.equal("alert");
+      expect(said.getAttribute("aria-live")).to.equal("assertive");
+      await waitUntil(() => said.textContent.includes("Could not save"));
       expect(element.shadowRoot.querySelector(".body").textContent).to.contain(
         "Problem:",
       );
