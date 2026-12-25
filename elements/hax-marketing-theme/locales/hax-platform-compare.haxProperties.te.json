@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "పోలిక డేటా (JSON)"
       },
       {
+        "property": "a",
         "title": "ఎడమ ప్లాట్‌ఫారమ్ id"
       },
       {
+        "property": "b",
         "title": "కుడి ప్లాట్‌ఫారమ్ id"
       }
     ]

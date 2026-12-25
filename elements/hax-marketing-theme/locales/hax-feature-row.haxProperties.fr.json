@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Petit libellé"
       },
       {
+        "property": "heading",
         "title": "Titre"
       },
       {
+        "property": "image",
         "title": "Image"
       },
       {
+        "property": "alt",
         "title": "Ce que montre l'image"
       },
       {
+        "property": "flip",
         "title": "Image à droite"
       },
       {
+        "property": "color",
         "title": "Couleur de l'ombre (nom DDD, vide pour suivre la palette)"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX kundahárape kundaharape",
         "description": "Mamópa ojepe'a juajuha; oñembojoapy ?skeleton= ha &name="
       },
       {
+        "property": "exclude",
         "title": "Tenda ñepyrũrã opytáva okápe",
         "description": "Máquina réra, coma rupive oñemboja'óva"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Tenda ñepyrũrã lista",
         "description": "Kanguekue lista kundaharape (reko app-hax omoñe'ẽva)"
       }

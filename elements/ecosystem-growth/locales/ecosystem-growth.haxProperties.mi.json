@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Raraunga tipu",
         "description": "Te URL o te kōpaki e pupuri ana i ngā kōnae JSON tipu (ka whakaputaina e PRAW ki hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Tirohanga tuatahi",
         "description": "Ko tēhea tirohanga ka tuwhera tuatahi.",
         "options": {

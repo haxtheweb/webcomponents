@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adreesị HAX na brawụza",
         "description": "Ebe njikọ ahụ na-emepe; a na-agbakwunye ?skeleton= na &name= na ya"
       },
       {
+        "property": "exclude",
         "title": "Saịtị mmalite a ga-ahapụ",
         "description": "Aha igwe, kewara site na rịkọm"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Ndepụta saịtị mmalite",
         "description": "Adreesị ndepụta skeleton (ụdị app-hax na-agụ)"
       }

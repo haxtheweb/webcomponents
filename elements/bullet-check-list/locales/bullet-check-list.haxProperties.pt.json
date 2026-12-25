@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Nome da lista. Lido em voz alta como rótulo do grupo de caixas de seleção."
       },
       {
+        "property": "items",
         "title": "Itens",
         "description": "Cada item é uma caixa de seleção. Itens marcados ou desativados não podem ser alterados pelos leitores."
       },
       {
+        "property": "ordered",
         "title": "Numerada",
         "description": "Mostrar uma lista numerada em vez de uma com marcadores."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Muda as cores para combinar com stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Id de armazenamento",
         "description": "Id único usado para lembrar o progresso do leitor no dispositivo dele. Gerado automaticamente; altere apenas para compartilhar o progresso entre listas ou para recomeçar do zero."
       }

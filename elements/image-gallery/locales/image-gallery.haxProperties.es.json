@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Imágenes",
         "description": "Las imágenes de la galería. No se editan aquí: el esquema de la página las usa para saber qué bloques se pueden soltar dentro."
       }

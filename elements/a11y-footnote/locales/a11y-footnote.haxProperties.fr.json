@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Note",
         "description": "Le texte de la note de bas de page."
       },
       {
+        "property": "noPreview",
         "title": "Pas d'aperçu",
         "description": "Ne pas afficher la note quand un lecteur survole le numéro ou y place le focus."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Majhna oznaka"
       },
       {
+        "property": "heading",
         "title": "Naslov"
       },
       {
+        "property": "image",
         "title": "Slika"
       },
       {
+        "property": "alt",
         "title": "Kaj slika prikazuje"
       },
       {
+        "property": "flip",
         "title": "Slika na desni"
       },
       {
+        "property": "color",
         "title": "Barva sence (ime DDD, prazno sledi paleti)"
       }
     ]

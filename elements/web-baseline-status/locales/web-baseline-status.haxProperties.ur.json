@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "فیچر ID",
         "description": "ویب فیچر کی ID، مثلاً anchor-positioning۔ IDs کو webstatus.dev پر تلاش کریں؛ ID فیچر صفحے کے URL کا آخری حصہ ہے۔"
       }

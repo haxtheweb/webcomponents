@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Título",
         "description": "Móstrase enriba do diagrama e úsase como o seu nome."
       },
       {
+        "property": "code",
         "title": "Fonte do diagrama",
         "description": "Texto Mermaid, por exemplo: flowchart TD, despois unha liña por ligazón como A[Draft] --> B{Ready?}. Engade |label| despois dunha frecha para etiquetala. O debuxo actualízase mentres escribes."
       },
       {
+        "property": "description",
         "title": "Alternativa textual",
         "description": "Describe o que mostra o diagrama para as persoas que non o poden ver. Nun diagrama de fluxo déixao baleiro para que se listen os pasos por ti."
       },
       {
+        "slot": "caption",
         "title": "Lenda",
         "description": "Lenda opcional mostrada baixo o diagrama."
       },
       {
+        "property": "showSource",
         "title": "Mostrar a fonte",
         "description": "Mostrar o texto do diagrama ao lado do debuxo."
       },
       {
+        "property": "showDescription",
         "title": "Mostrar a alternativa textual",
         "description": "Mostrar a alternativa textual baixo o debuxo. Sempre está dispoñible para os lectores de pantalla."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Ficheiro fonte",
         "description": "Enderezo dun ficheiro .mmd para debuxar en vez do texto de arriba (https ou unha ruta neste sitio)."
       },
       {
+        "property": "accentColor",
         "title": "Cor de realce",
         "description": "Cor da etiqueta da icona na cabeceira."
       }

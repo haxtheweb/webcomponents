@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Titel",
         "description": "Titeln eller frågan som visas ovanför korsordet."
       },
       {
+        "property": "answers",
         "title": "Ord",
         "description": "Varje ord och dess ledtråd. Rutnätet genereras från den här listan: det längsta ordet placeras först och de andra korsar det på gemensamma bokstäver."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Försök",
         "description": "Hur många gånger en elev kan kontrollera. 0 betyder obegränsat."
       },
       {
+        "property": "accentColor",
         "title": "Accentfärg",
         "description": "Valfri färg för rubriketiketten, det aktiva ordet och åtgärdsknapparna."
       },
       {
+        "property": "collapsible",
         "title": "Hopfällbar",
         "description": "Visa korsordet som en rad som öppnas och stängs. När en öppnas stängs de andra hopfällbara frågorna bredvid."
       },
       {
+        "property": "collapsed",
         "title": "Börja hopfälld",
         "description": "När den är hopfällbar börjar den som en stängd rad som bara visar titeln och dess status."
       },
       {
+        "property": "gradingFormat",
         "title": "Bedömningsformat",
         "description": "OER Schema: bedömningsformat för den här bedömningen (t.ex. poäng, bokstav, procent, slutförande)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Lärandemål",
         "description": "OER Schema: lärandemål som hör till den här bedömningen."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Quizets namn",
         "description": "Quiznamn som används för xAPI-identifiering i analyssystem."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: kurs som den här bedömningen är avsedd för."
       }

@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Teitl",
         "description": "Y teitl neu'r cwestiwn a ddangosir uwchben y croesair."
       },
       {
+        "property": "answers",
         "title": "Geiriau",
         "description": "Pob gair a'i gliw. Mae'r grid yn cael ei gynhyrchu o'r rhestr hon: gosodir y gair hiraf yn gyntaf ac mae'r lleill yn ei groesi ar lythrennau a rennir."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Ymgeisiau",
         "description": "Sawl gwaith y gall dysgwr wirio. Mae 0 yn golygu diderfyn."
       },
       {
+        "property": "accentColor",
         "title": "Lliw acen",
         "description": "Lliw dewisol ar gyfer sglodyn y pennawd, y gair gweithredol a'r botymau gweithredu."
       },
       {
+        "property": "collapsible",
         "title": "Plygadwy",
         "description": "Dangos y croesair hwn fel rhes sy'n agor ac yn cau. Mae agor un yn cau'r cwestiynau plygadwy eraill wrth ei ymyl."
       },
       {
+        "property": "collapsed",
         "title": "Dechrau wedi'i blygu",
         "description": "Pan fydd yn blygadwy, dechrau fel rhes gaeedig sy'n dangos y teitl a'i statws yn unig."
       },
       {
+        "property": "gradingFormat",
         "title": "Fformat graddio",
         "description": "OER Schema: fformat graddio ar gyfer yr asesiad hwn (e.e. pwyntiau, llythyren, canran, cwblhau)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Amcan dysgu",
         "description": "OER Schema: amcan dysgu sy'n gysylltiedig â'r asesiad hwn."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Enw'r cwis",
         "description": "Enw'r cwis a ddefnyddir ar gyfer adnabod xAPI mewn systemau dadansoddeg."
       },
       {
+        "property": "forCourse",
         "title": "Cwrs",
         "description": "OER Schema: y cwrs y bwriedir yr asesiad hwn ar ei gyfer."
       }

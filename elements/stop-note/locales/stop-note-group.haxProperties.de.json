@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Beschriftung",
         "description": "Name der Gruppe, den Screenreader ansagen, etwa Tipps oder Neuigkeiten."
       },
       {
+        "slot": "",
         "title": "Notizen",
         "description": "Die Stop-Notes in der Gruppe. Anleitungskarten, Randnotizen und gerahmte Zitate können ebenfalls hinzugefügt werden."
       }

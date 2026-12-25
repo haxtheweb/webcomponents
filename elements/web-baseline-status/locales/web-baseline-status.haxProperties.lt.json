@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Funkcijos ID",
         "description": "Žiniatinklio funkcijos ID, pavyzdžiui, anchor-positioning. ID rasite webstatus.dev; ID yra paskutinė funkcijos puslapio URL dalis."
       }

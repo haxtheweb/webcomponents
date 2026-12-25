@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Llika willay",
         "description": "Llikakunap JSON q'ipinpa URL-nin (PRAW-pi rurasqa, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Llika",
         "description": "Ñawpaqta rikuchinapaq llikap id-nin; main ecosistema llikam."
       },
       {
+        "property": "node",
         "title": "Akllasqa tawa k'uchu",
         "description": "Llika kichakuptin akllanapaq tawa k'uchup id-nin."
       },
       {
+        "property": "tour",
         "title": "Purina",
         "description": "Qallarinapaq purinap id-nin."
       },
       {
+        "property": "listView",
         "title": "Lista qhawaypi qallariy",
         "description": "Llikata siq'iy rantinpi ukhunchasqa listakuna hina rikuchiy."
       },
       {
+        "property": "compact",
         "title": "Siq'iylla",
         "description": "Siq'iyllata huk rikch'a hina rikuchiy: mana uma siq'i, purinakuna, willaykuna, thatki barrapas."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Kaywan ñawinchay",
         "description": "Sapa tawa k'uchu huk tupuwan ñawinchasqawan qallariy.",
         "options": {

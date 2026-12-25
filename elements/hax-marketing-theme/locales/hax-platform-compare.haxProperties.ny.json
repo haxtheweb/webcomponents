@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Deta ya kuyerekeza (JSON)"
       },
       {
+        "property": "a",
         "title": "ID ya nsanja yakumanzere"
       },
       {
+        "property": "b",
         "title": "ID ya nsanja yakumanja"
       }
     ]

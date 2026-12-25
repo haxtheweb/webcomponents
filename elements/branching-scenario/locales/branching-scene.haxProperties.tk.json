@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Sahna id-si",
         "description": "Saýlawlaryň baglanýan zady: # we yzyndan şu id bolan baglanyşyk şu sahna alyp barýar. Harplar, sanlar we defisler."
       },
       {
+        "property": "heading",
         "title": "Sözbaşy",
         "description": "Sahnanyň sözbaşysy."
       },
       {
+        "property": "ending",
         "title": "Soňy",
         "description": "Bu sahnanyň ýoly tamamlaýandygy we netijäniň nähili bolandygy.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Bal",
         "description": "Bu soňa ýetendigi üçin bal. Ssenariýadaky iň ýokary soňy baly iň ýokary baldyr."
       }

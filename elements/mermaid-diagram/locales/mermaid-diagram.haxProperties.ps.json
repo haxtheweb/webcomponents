@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "سرلیک",
         "description": "د ډیاګرام پورته ښودل کېږي او د هغه د نوم په توګه کارول کېږي."
       },
       {
+        "property": "code",
         "title": "د ډیاګرام سرچینه",
         "description": "Mermaid متن، د بېلګې په توګه: flowchart TD، بیا د هرې اړیکې لپاره یوه کرښه لکه A[Draft] --> B{Ready?}. د غشي د لیبل کولو لپاره له هغه وروسته |لیبل| ورزیات کړئ. رسم د لیکلو پر مهال تازه کېږي."
       },
       {
+        "property": "description",
         "title": "متني بدیل",
         "description": "بیان کړئ چې ډیاګرام د هغو خلکو لپاره څه ښيي چې نشي لیدلی. په بهیر چارټ کې یې تش پرېږدئ ترڅو ګامونه یې ستاسو لپاره لېست شي."
       },
       {
+        "slot": "caption",
         "title": "عنوان",
         "description": "د ډیاګرام لاندې ښودل شوی اختیاري عنوان."
       },
       {
+        "property": "showSource",
         "title": "سرچینه ښکاره کړئ",
         "description": "د ډیاګرام متن د رسم څنګ ته ښکاره کړئ."
       },
       {
+        "property": "showDescription",
         "title": "متني بدیل ښکاره کړئ",
         "description": "متني بدیل د رسم لاندې ښکاره کړئ. دا تل د پردې لوستونکو ته شتون لري."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "د سرچینې دوتنه",
         "description": "د یوې .mmd دوتنې پته چې د پورته متن پر ځای رسم شي (https یا پر دې سایټ یوه لار)."
       },
       {
+        "property": "accentColor",
         "title": "د ټینګار رنګ",
         "description": "په سرلیک کې د انځورګوټي د چپ رنګ."
       }

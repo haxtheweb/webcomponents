@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Hvør hetta er"
       },
       {
+        "property": "preset",
         "title": "Persónsslag"
       },
       {
+        "property": "seed",
         "title": "Persónsfræ"
       },
       {
+        "property": "color",
         "title": "Pallslitur (DDD-navn)"
       },
       {
+        "property": "link",
         "title": "Hvar knøtturin fer"
       },
       {
+        "property": "label",
         "title": "Knøttatekstur"
       }
     ]

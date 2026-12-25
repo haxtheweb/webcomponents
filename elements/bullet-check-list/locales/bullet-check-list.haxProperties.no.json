@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tittel",
         "description": "Navnet på listen. Leses opp som etiketten for gruppen med avkrysningsbokser."
       },
       {
+        "property": "items",
         "title": "Elementer",
         "description": "Hvert element er en avkrysningsboks. Avkryssede eller deaktiverte elementer kan ikke endres av lesere."
       },
       {
+        "property": "ordered",
         "title": "Nummerert",
         "description": "Vis en nummerert liste i stedet for en punktliste."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Endrer fargene slik at de samsvarer med stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Lagrings-ID",
         "description": "Unik ID som brukes til å huske leserens fremdrift på enheten. Genereres automatisk; endre den bare for å dele fremdrift mellom lister eller for å begynne på nytt."
       }

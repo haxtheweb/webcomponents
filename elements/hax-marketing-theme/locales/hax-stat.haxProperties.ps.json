@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "هغه شمېره چې تر هغې پورې شمېرل کېږي"
       },
       {
+        "property": "prefix",
         "title": "له شمېرې مخکې"
       },
       {
+        "property": "suffix",
         "title": "له شمېرې وروسته"
       },
       {
+        "property": "value",
         "title": "د شمېرې پر ځای کلمې"
       },
       {
+        "property": "label",
         "title": "څه شمېري"
-      },
-      {
-        "title": "په hax.cloud کې د کیسې پته (stories/ee450a19)"
       },
       {
         "property": "story",

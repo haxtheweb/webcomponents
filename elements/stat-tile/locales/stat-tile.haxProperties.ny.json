@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Chilembo",
         "description": "Zomwe nambala ikuyeza."
       },
       {
+        "property": "value",
         "title": "Mtengo",
         "description": "Nambala. Nambala wamba imagawidwa motsatira chilankhulo cha tsamba; china chilichonse chimawonetsedwa monga chalembedwera."
       },
       {
+        "property": "change",
         "title": "Kusintha",
         "description": "Momwe inasinthira, m'mawu, monga 6% teremu ino."
       },
       {
+        "property": "trend",
         "title": "Kolowera",
         "description": "Ngati kusintha ndi kokwera kapena kotsika.",
         "options": {

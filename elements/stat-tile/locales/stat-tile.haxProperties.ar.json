@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "التسمية",
         "description": "ما يقيسه الرقم."
       },
       {
+        "property": "value",
         "title": "القيمة",
         "description": "الرقم. يُجمَّع الرقم العادي وفق لغة الصفحة؛ وأي شيء آخر يظهر كما كُتب."
       },
       {
+        "property": "change",
         "title": "التغيّر",
         "description": "كيف تغيّر، بالكلمات، مثل 6% هذا الفصل."
       },
       {
+        "property": "trend",
         "title": "الاتجاه",
         "description": "ما إذا كان التغيّر صعودًا أو هبوطًا.",
         "options": {

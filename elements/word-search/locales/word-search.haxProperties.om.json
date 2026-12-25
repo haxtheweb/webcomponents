@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mata-duree",
         "description": "Waan barattoonni akka argatan gaafataman, mata-duree keessatti kan mul'atu."
       },
       {
+        "property": "words",
         "title": "Jechoota",
         "description": "Jechoota dhokfaman. Iddoowwan duwwaa fi mallattooleen sirna barreeffamaa kaartaa keessaa hafu. Jechoonni hin galle yeroo gulaaltu tarreeffamu, barattootaaf immoo hafu."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Hamma kaartaa",
         "description": "Qubeewwan gama tokkoon, 4 hanga 16. Jecha dheeraa (hanga 12) waliin walsimsiisuuf duwwaa dhiisi. 12 ol bilbila irratti gara cinaatti socho'a."
       },
       {
+        "property": "diagonal",
         "title": "Jechoota jallaa",
         "description": "Jechoota jallaanis dhoksi. Caalaa ulfaataa."
       },
       {
+        "property": "backwards",
         "title": "Jechoota duubaan",
         "description": "Jechoota duubaan barreeffamanis dhoksi. Caalaa ulfaataa."
       },
       {
+        "property": "accentColor",
         "title": "Halluu calaqqee",
         "description": "Halluu filannoo mallattoo mata-duree, qubee jalqabaa filatamee fi qabduutiif."
       }

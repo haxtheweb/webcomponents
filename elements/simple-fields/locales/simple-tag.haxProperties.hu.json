@@ -16,6 +16,7 @@
         "description": "A kiemelőszín automatikus származtatása a címke szövegéből."
       },
       {
+        "property": "variant",
         "title": "Jelentés",
         "description": "Adjon a címkének jelentést hordozó színt. Hagyja üresen semleges címkéhez.",
         "options": {

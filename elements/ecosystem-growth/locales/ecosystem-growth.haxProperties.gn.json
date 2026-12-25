@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kakuaa marandu",
         "description": "Kuatiañongatuha URL oguerekóva umi kakuaa JSON marandurenda (PRAW omoherakuã hax.cloud/data/growth/-pe)."
       },
       {
+        "property": "view",
         "title": "Jehecha peteĩha",
         "description": "Mba'e jehechápa ojepe'a raẽ.",
         "options": {

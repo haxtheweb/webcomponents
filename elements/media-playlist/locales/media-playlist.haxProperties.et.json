@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Meedia",
         "description": "Esitusloendi videod ja heli. Siin ei muudeta: lehe ülevaade kasutab seda, et teada, milliseid plokke saab sisse lohistada."
       },

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ข้อมูลเครือข่าย",
         "description": "URL ของชุด JSON ของเครือข่าย (สร้างใน PRAW, ecosystem-webs.json)"
       },
       {
+        "property": "web",
         "title": "เครือข่าย",
         "description": "id ของเครือข่ายที่จะแสดงก่อน main คือเครือข่ายระบบนิเวศ"
       },
       {
+        "property": "node",
         "title": "ไทล์ที่เลือก",
         "description": "id ของไทล์ที่จะเลือกเมื่อเครือข่ายเปิด"
       },
       {
+        "property": "tour",
         "title": "ทัวร์",
         "description": "id ของทัวร์ที่จะเริ่ม"
       },
       {
+        "property": "listView",
         "title": "เริ่มในมุมมองรายการ",
         "description": "แสดงเครือข่ายเป็นรายการซ้อนแทนภาพวาด"
       },
       {
+        "property": "compact",
         "title": "เฉพาะภาพวาด",
         "description": "แสดงเฉพาะภาพวาดเป็นรูปประกอบ: ไม่มีส่วนหัว ทัวร์ รายละเอียด หรือแถบขั้นตอน"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "อ่านตาม",
         "description": "เริ่มโดยให้ทุกไทล์อ่านตามตัววัดเดียว",
         "options": {

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Jina"
       },
       {
+        "property": "phrase",
         "title": "Kirai"
       },
       {
+        "property": "icon",
         "title": "Ikoni"
       },
       {
+        "property": "color",
         "title": "Rangi (jina la DDD)"
       },
       {
+        "property": "order",
         "title": "Nguzo ipi, 1 hadi 7"
       },
       {
+        "property": "compact",
         "title": "Kadi ndogo"
       },
       {
+        "property": "link",
         "title": "Mahali jina linapokaa"
       }
     ]

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Daneyên torê",
         "description": "URL-ya koma JSON ya toran (di PRAW de hatiye avakirin, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Tor",
         "description": "ID-ya tora ku pêşî tê nîşandan; main tora ekosîstemê ye."
       },
       {
+        "property": "node",
         "title": "Çargoşeya hilbijartî",
         "description": "ID-ya çargoşeyekê ku dema tor vedibe tê hilbijartin."
       },
       {
+        "property": "tour",
         "title": "Ger",
         "description": "ID-ya gerekê ku pê dest pê bike."
       },
       {
+        "property": "listView",
         "title": "Di dîtina lîsteyê de dest pê bike",
         "description": "Torê li şûna xêzkirinê wekî lîsteyên hêlînkirî nîşan bide."
       },
       {
+        "property": "compact",
         "title": "Tenê xêzkirin",
         "description": "Tenê xêzkirinê wekî wêneyekê nîşan bide: bê serî, ger, hûrgulî an darika gavan."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Li gorî",
         "description": "Bi xwendina her çargoşeyê li gorî yek pîvanê dest pê bike.",
         "options": {

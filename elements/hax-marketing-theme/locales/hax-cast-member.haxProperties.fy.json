@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Wa't dit is"
       },
       {
+        "property": "preset",
         "title": "Personaazjetype"
       },
       {
+        "property": "seed",
         "title": "Personaazjesied"
       },
       {
+        "property": "color",
         "title": "Poadiumkleur (DDD-namme)"
       },
       {
+        "property": "link",
         "title": "Wêr't de knop hinne giet"
       },
       {
+        "property": "label",
         "title": "Knoptekst"
       }
     ]

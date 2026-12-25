@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "ມັນໄປໃສ",
         "options": {
           "cloud": "hax.cloud, ເລື່ອງລາວ",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "ທີ່ຢູ່ໃນເວັບໄຊນັ້ນ (ເລື່ອງລາວໃນ hax.cloud ມີລັກສະນະຄື stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "ມັນກ່ຽວກັບຫຍັງ"
       },
       {
+        "property": "compact",
         "title": "ຊິບນ້ອຍ"
       },
       {
+        "property": "named",
         "title": "ສະແດງວ່າມັນກ່ຽວກັບຫຍັງໃນປຸ່ມ"
       }
     ]

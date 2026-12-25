@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Heiti",
         "description": "Navnið á støðuni, víst í høvdinum."
       },
       {
+        "property": "start",
         "title": "Byrjanarsena",
         "description": "Senu-id á senuni, har lesandi byrja. Lat vera tómt fyri at byrja við fyrstu senuni."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Áherðslulitur",
         "description": "Valfríur litur til høvuðsmerkið, knøttarnar og kantin á einum vali."
       }

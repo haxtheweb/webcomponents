@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adreça de HAX al navegador",
         "description": "On s'obre l'enllaç; s'hi afegeixen ?skeleton= i &name="
       },
       {
+        "property": "exclude",
         "title": "Llocs inicials que s'exclouen",
         "description": "Noms de màquina, separats per comes"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Llista de llocs inicials",
         "description": "Adreça de la llista d'esquelets (el format que llegeix app-hax)"
       }

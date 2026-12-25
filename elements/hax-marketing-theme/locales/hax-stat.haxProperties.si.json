@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ගණන් කළ යුතු අංකය"
       },
       {
+        "property": "prefix",
         "title": "අංකයට පෙර"
       },
       {
+        "property": "suffix",
         "title": "අංකයට පසු"
       },
       {
+        "property": "value",
         "title": "අංකයක් වෙනුවට වචන"
       },
       {
+        "property": "label",
         "title": "එය ගණන් කරන දේ"
-      },
-      {
-        "title": "hax.cloud මත කතා ලිපිනය (stories/ee450a19)"
       },
       {
         "property": "story",

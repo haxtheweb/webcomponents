@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Isihloko",
         "description": "Kuboniswa ngaphezu komdwebo futhi kusetshenziswa njengegama lawo."
       },
       {
+        "property": "code",
         "title": "Umthombo womdwebo",
         "description": "Umbhalo we-Mermaid, isibonelo: flowchart TD, bese umugqa owodwa ngesixhumanisi ngasinye njengo-A[Draft] --> B{Ready?}. Engeza |label| ngemva komcibisholo ukuze uwunike ilebula. Umdwebo uyabuyekezwa njengoba uthayipha."
       },
       {
+        "property": "description",
         "title": "Enye indlela yombhalo",
         "description": "Chaza lokho umdwebo okubonisayo kubantu abangakwazi ukuwubona. Shiya kungenalutho kushadi lokugeleza ukuze izinyathelo zalo zibhalwe ohlwini wena."
       },
       {
+        "slot": "caption",
         "title": "Okushiwo ngesithombe",
         "description": "Okushiwo okungakhethwa okuboniswa ngaphansi komdwebo."
       },
       {
+        "property": "showSource",
         "title": "Bonisa umthombo",
         "description": "Bonisa umbhalo womdwebo eceleni komdwebo."
       },
       {
+        "property": "showDescription",
         "title": "Bonisa umbhalo ongenye indlela",
         "description": "Bonisa umbhalo ongenye indlela ngaphansi komdwebo. Uhlala utholakala kubafundi besikrini."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Ifayela lomthombo",
         "description": "Ikheli lefayela le-.mmd okufanele lidwetshwe esikhundleni sombhalo ongenhla (https noma indlela kule sayithi)."
       },
       {
+        "property": "accentColor",
         "title": "Umbala wokugcizelela",
         "description": "Umbala we-chip yesithonjana esihlokweni."
       }

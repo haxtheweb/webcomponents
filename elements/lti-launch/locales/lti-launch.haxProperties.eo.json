@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "Nomo de la ilo. Ĝi montriĝas en la kapo kaj sur la butono."
       },
       {
+        "property": "description",
         "title": "Priskribo",
         "description": "Kion lernantoj faras en la ilo, montrata super la butono."
       },
       {
+        "property": "launchUrl",
         "title": "Lanĉa URL",
         "description": "Adreso de la ilo. Ĝi devas esti plena adreso, kiu komenciĝas per https:// aŭ http://."
       },
       {
+        "property": "display",
         "title": "Malfermi en",
         "description": "Nova fenestro funkcias kun ĉiu ilo. Sur ĉi tiu paĝo funkcias nur kun iloj, kiuj permesas esti montrataj ene de alia retejo.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI-ensaluta URL",
         "description": "Nur LTI 1.3: la adreso de ensaluta iniciado de la ilo. Kun ĝi, klienta identigilo kaj deploja identigilo la butono sendas LTI-ensalutan peton anstataŭ malfermi simplan ligilon. Por fini la lanĉon necesas la LTI-servo de ĉi tiu retejo."
       },
       {
+        "property": "clientId",
         "title": "LTI-klienta ID",
         "description": "La klienta ID, kiun la ilo donis al ĉi tiu retejo. Publika identigilo, ne sekreto: neniam metu ŝlosilojn aŭ sekretojn ĉi tien."
       },
       {
+        "property": "deploymentId",
         "title": "LTI-deploja ID",
         "description": "La deploja ID, kiun la ilo donis al ĉi tiu retejo. Publika identigilo, ne sekreto."
       },
       {
+        "property": "issuer",
         "title": "LTI-eldoninto",
         "description": "La adreso, kiu identigas ĉi tiun retejon al la ilo. Lasu malplena por uzi la adreson de la retejo, en kiu la paĝo estas."
       },
       {
+        "property": "embedHeight",
         "title": "Alto sur la paĝo",
         "description": "Alto de la ilo kiam ĝi malfermiĝas sur ĉi tiu paĝo, en rastrumeroj (200 ĝis 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Akcenta koloro",
         "description": "Koloro de la kapa ĉipo kaj de la butono. Lasu malplena por sekvi la etoson."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI-ensaluta sugesto",
         "description": "Opaka valoro, kiun la LTI-servo de ĉi tiu retejo uzas por rekoni la lernanton. Kutime provizita de la retejo per la evento lti-launch-request anstataŭ konservita ĉi tie. Neniam pasvorto aŭ ŝlosilo."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI-mesaĝa sugesto",
         "description": "Opaka valoro, kiun la LTI-servo de ĉi tiu retejo uzas por rekoni ĉi tiun lanĉon. Kutime provizita de la retejo anstataŭ konservita ĉi tie."
       }

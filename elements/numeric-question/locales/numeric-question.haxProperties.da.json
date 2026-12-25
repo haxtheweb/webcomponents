@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Spørgsmål",
         "description": "Hvad deltagerne bliver spurgt om. Skriv et variabelnavn i krøllede parenteser, som {d}, for at vise dets værdi."
       },
       {
+        "property": "unit",
         "title": "Enhed",
         "description": "Vises som tekst ved siden af svarfeltet, for eksempel km/h."
       },
       {
+        "property": "answer",
         "title": "Svar",
         "description": "Det rigtige tal. Lad være tom, når en formel udregner svaret."
       },
       {
+        "property": "formula",
         "title": "Formel",
         "description": "Udregner svaret ud fra variablerne, for eksempel d / (t / 60). Kan bruge + - * / ^, parenteser, sqrt() og abs(). Bruges i stedet for svaret, når den er angivet."
       },
       {
+        "property": "variables",
         "title": "Variabler",
         "description": "Tal, som formlen og spørgsmålet bruger. Hvert tager en værdi mellem sin laveste og højeste, i trin."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Tolerance",
         "description": "Hvor langt fra det nøjagtige svar der stadig tæller. 0 betyder nøjagtigt eller afrundet til decimalerne nedenfor."
       },
       {
+        "property": "toleranceType",
         "title": "Tolerancetype",
         "description": "Absolut: plus eller minus tolerancen. Procent: plus eller minus den procentdel af det nøjagtige svar.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Decimaler",
         "description": "Deltagerne bliver bedt om at afrunde til dette antal decimaler, og svaret vises afrundet til det. Lad være tom for ingen afrunding."
       },
       {
+        "property": "maxAttempts",
         "title": "Forsøg",
         "description": "Hvor mange gange en deltager kan tjekke. 0 betyder ubegrænset."
       },
       {
+        "property": "reroll",
         "title": "Nye tal ved hvert forsøg",
         "description": "Træk nye variabelværdier, hver gang en deltager prøver igen. Deres tidligere svar vises så ikke, når de vender tilbage, kun om de havde ret."
       },
       {
+        "property": "collapsible",
         "title": "Sammenklappelig",
         "description": "Vis dette spørgsmål som en række, der åbner og lukker. Når ét åbnes, lukkes de andre sammenklappelige spørgsmål ved siden af."
       },
       {
+        "property": "collapsed",
         "title": "Start sammenklappet",
         "description": "Når det er sammenklappeligt, startes det som en lukket række, der kun viser spørgsmålet og dets status."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Quizzens navn",
         "description": "Quiznavn, der bruges til xAPI-identifikation i analysesystemer."
       }

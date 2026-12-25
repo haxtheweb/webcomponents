@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "タイトル",
         "description": "図の上に表示され、図の名前として使われます。"
       },
       {
+        "property": "code",
         "title": "図のソース",
         "description": "Mermaid のテキスト。例: flowchart TD の後に、A[Draft] --> B{Ready?} のようにリンクを 1 行に 1 つ書きます。矢印の後に |label| を付けるとラベルが付きます。入力に合わせて図が更新されます。"
       },
       {
+        "property": "description",
         "title": "代替テキスト",
         "description": "図が見えない人のために、図が示すものを説明してください。フローチャートの場合は空欄にすると手順が自動で一覧になります。"
       },
       {
+        "slot": "caption",
         "title": "キャプション",
         "description": "図の下に表示するキャプション（任意）。"
       },
       {
+        "property": "showSource",
         "title": "ソースを表示",
         "description": "図の横に図のテキストを表示します。"
       },
       {
+        "property": "showDescription",
         "title": "代替テキストを表示",
         "description": "図の下に代替テキストを表示します。スクリーンリーダーでは常に利用できます。"
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "ソースファイル",
         "description": "上のテキストの代わりに描画する .mmd ファイルのアドレス（https またはこのサイト上のパス）。"
       },
       {
+        "property": "accentColor",
         "title": "アクセントカラー",
         "description": "ヘッダーのアイコンチップの色。"
       }

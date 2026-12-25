@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Poʻo inoa",
         "description": "Ke kauoha i hōʻike ʻia ma ke poʻo, no ka laʻana: E hoʻopili i ka huaʻōlelo i kāna hana."
       },
       {
+        "property": "pairs",
         "title": "Nā pālua",
         "description": "He ʻelua kāleka pili kēlā me kēia pālua, he huaʻōlelo a me kona manaʻo ma ka maʻamau. Pono kekahi ʻaoʻao i kikokikona, kiʻi, a i ʻole lāua ʻelua."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Waihoʻoluʻu koʻikoʻi",
         "description": "Waihoʻoluʻu koho no ka ʻāpana poʻo, nā kua kāleka a me ke pihi."
       }

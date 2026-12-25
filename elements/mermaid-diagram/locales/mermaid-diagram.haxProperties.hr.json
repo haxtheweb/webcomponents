@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Naslov",
         "description": "Prikazuje se iznad dijagrama i koristi kao njegov naziv."
       },
       {
+        "property": "code",
         "title": "Izvor dijagrama",
         "description": "Mermaid tekst, npr.: flowchart TD, zatim jedan redak po vezi, kao A[Draft] --> B{Ready?}. Dodajte |label| nakon strelice da joj date oznaku. Crtež se ažurira dok tipkate."
       },
       {
+        "property": "description",
         "title": "Tekstna alternativa",
         "description": "Opišite što dijagram prikazuje za osobe koje ga ne mogu vidjeti. Kod dijagrama toka ostavite prazno da se koraci navedu automatski."
       },
       {
+        "slot": "caption",
         "title": "Opis slike",
         "description": "Neobavezni opis prikazan ispod dijagrama."
       },
       {
+        "property": "showSource",
         "title": "Prikaži izvor",
         "description": "Prikaži tekst dijagrama pokraj crteža."
       },
       {
+        "property": "showDescription",
         "title": "Prikaži tekstnu alternativu",
         "description": "Prikaži tekstnu alternativu ispod crteža. Čitačima zaslona uvijek je dostupna."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Izvorna datoteka",
         "description": "Adresa .mmd datoteke za crtanje umjesto gornjeg teksta (https ili put na ovom web-mjestu)."
       },
       {
+        "property": "accentColor",
         "title": "Naglasna boja",
         "description": "Boja oznake ikone u zaglavlju."
       }

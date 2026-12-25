@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Isihloko"
       },
       {
+        "property": "link",
         "title": "Lapho inkinobho iya khona"
       },
       {
+        "property": "label",
         "title": "Umbhalo wenkinobho"
       },
       {
+        "property": "left",
         "title": "Imbewu yomlingiswa wesokunxele"
       },
       {
+        "property": "right",
         "title": "Imbewu yomlingiswa wesokudla"
       }
     ]

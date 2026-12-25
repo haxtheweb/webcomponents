@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Aha",
         "description": "Aha mmega a, e gosiri n'isi ya."
       },
       {
+        "property": "operations",
         "title": "Arụmọrụ",
         "description": "Ụdị nsogbu ndị a na-ajụ. Ndị mmụta nwere ike ịgbanyụ nke ọ bụla n'ime ha tupu ha amalite.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Ọnụọgụ kacha nta",
         "description": "Ọnụọgụ kacha nta e ji na nsogbu. Ọnụọgụ zuru ezu, 0 ma ọ bụ karịa."
       },
       {
+        "property": "max",
         "title": "Ọnụọgụ kacha ibu",
         "description": "Ọnụọgụ kacha ibu e ji na nsogbu. Azịza nkewa na ndị nkewa na-anọkwa n'oke a."
       },
       {
+        "property": "count",
         "title": "Ọnụọgụ nsogbu",
         "description": "Ole nsogbu dị n'otu egwuregwu (1 ruo 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Oke oge",
         "description": "Sekọnd ekwere maka egwuregwu dum. 0 pụtara enweghị oge nleba, nke bụ ndabara: mmega nwere oge na-emebi ndị mmụta chọrọ oge karịa. Mgbe etọrọ ya, ndị mmụta ka nwere ike ịgbanyụ oge nleba maka onwe ha."
       },
       {
+        "property": "accentColor",
         "title": "Agba ntụpọ",
         "description": "Agba akara isi na bọtịnụ. Hapụ ya efu ka o soro isiokwu."
       }

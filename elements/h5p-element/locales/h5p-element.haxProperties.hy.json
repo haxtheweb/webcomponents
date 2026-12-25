@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P ֆայլ",
         "description": "Վերբեռնեք կամ հղեք .h5p ֆայլ։ Այն բացվում է դիտարկիչում. H5P սերվեր պետք չէ։"
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Notat",
         "description": "Teksten i fotnoten."
       },
       {
+        "property": "noPreview",
         "title": "Ingen forhåndsvisning",
         "description": "Ikke vis notatet når en leser holder musepekeren over eller fokuserer på tallet."
       }

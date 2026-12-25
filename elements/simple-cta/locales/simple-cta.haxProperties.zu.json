@@ -21,6 +21,7 @@
         "description": "Fihla isithonjana esisetshenziselwa ukugcizelela umbhalo"
       },
       {
+        "property": "appearance",
         "title": "Ukubukeka",
         "description": "Ukugcizelelwa okungakanani kwenkinobho.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Usayizi",
         "description": "Usayizi wenkinobho.",
         "options": {

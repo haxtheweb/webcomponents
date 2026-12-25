@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Akara aha",
         "description": "Aha otu ahụ ihe ọgụgụ ihuenyo na-ekwupụta, dịka Ndụmọdụ ma ọ bụ Ihe ọhụrụ."
       },
       {
+        "slot": "",
         "title": "Ndetu",
         "description": "Stop note dị n'otu ahụ. Enwere ike ịgbakwunye kaadị ntụziaka, ndetu n'akụkụ na nkwupụta nwere okpokolo."
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Číslo, do ktorého sa počíta"
       },
       {
+        "property": "prefix",
         "title": "Pred číslom"
       },
       {
+        "property": "suffix",
         "title": "Za číslom"
       },
       {
+        "property": "value",
         "title": "Slová namiesto čísla"
       },
       {
+        "property": "label",
         "title": "Čo počíta"
-      },
-      {
-        "title": "Adresa príbehu na hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

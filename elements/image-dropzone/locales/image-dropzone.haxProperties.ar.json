@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "صورة",
         "description": "الصورة التي يضع المتعلمون التسميات عليها."
       },
       {
+        "property": "alt",
         "title": "نص بديل",
         "description": "يصف الصورة لمن لا يستطيعون رؤيتها. لا تكشف أين توضع التسميات."
       },
       {
+        "property": "mediaTitle",
         "title": "عنوان الصورة",
         "description": "عنوان قصير ظاهر للصورة، يُعرض فوقها."
       },
       {
+        "property": "question",
         "title": "سؤال",
         "description": "ما يُطلب من المتعلمين فعله بالتسميات."
       },
       {
+        "property": "answers",
         "title": "التسميات والمناطق",
         "description": "كل عنصر تسمية يمكن للمتعلمين وضعها. أعطِ التسمية اسم منطقة لوضع منطقتها على الصورة؛ التسمية التي لا اسم منطقة لها إضافية لا تنتمي إلى أي مكان. أرقام المناطق نسب مئوية من الصورة."
       },
       {
+        "slot": "caption",
         "title": "التعليق",
         "description": "تعليق اختياري يظهر أسفل الصورة."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "المحاولات",
         "description": "عدد المرات التي يمكن للمتعلم التحقق فيها. يعني 0 عددًا غير محدود."
       },
       {
+        "property": "randomize",
         "title": "خلط التسميات",
         "description": "اعرض التسميات بترتيب مختلف في كل زيارة."
       },
       {
+        "property": "collapsible",
         "title": "قابل للطي",
         "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح أحدها يغلق الأسئلة القابلة للطي الأخرى بجانبه."
       },
       {
+        "property": "collapsed",
         "title": "البدء مطويًا",
         "description": "عند تفعيل الطي، ابدأ كصف مغلق لا يُظهر سوى السؤال وحالته."
       },
       {
+        "property": "gradingFormat",
         "title": "صيغة التقييم",
         "description": "OER Schema: صيغة التقييم لهذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "هدف التعلّم",
         "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "اسم الاختبار",
         "description": "اسم الاختبار المستخدم لتعريف xAPI في أنظمة التحليلات."
       },
       {
+        "property": "forCourse",
         "title": "المقرر",
         "description": "OER Schema: المقرر المقصود بهذا التقييم."
       }

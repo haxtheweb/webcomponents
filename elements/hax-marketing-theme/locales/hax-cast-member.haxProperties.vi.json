@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Đây là ai"
       },
       {
+        "property": "preset",
         "title": "Loại nhân vật"
       },
       {
+        "property": "seed",
         "title": "Hạt giống nhân vật"
       },
       {
+        "property": "color",
         "title": "Màu sân khấu (tên DDD)"
       },
       {
+        "property": "link",
         "title": "Nút dẫn tới đâu"
       },
       {
+        "property": "label",
         "title": "Chữ trên nút"
       }
     ]

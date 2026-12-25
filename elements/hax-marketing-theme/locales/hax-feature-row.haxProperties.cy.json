@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Label bach"
       },
       {
+        "property": "heading",
         "title": "Pennawd"
       },
       {
+        "property": "image",
         "title": "Llun"
       },
       {
+        "property": "alt",
         "title": "Beth mae'r llun yn ei ddangos"
       },
       {
+        "property": "flip",
         "title": "Llun ar y dde"
       },
       {
+        "property": "color",
         "title": "Lliw cysgod (enw DDD, mae gwag yn dilyn y palet)"
       }
     ]

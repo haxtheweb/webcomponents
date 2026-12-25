@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "මාතෘකාව",
         "description": "රූප සටහනට ඉහළින් පෙන්වන අතර එහි නම ලෙස භාවිත වේ."
       },
       {
+        "property": "code",
         "title": "රූප සටහනේ මූලාශ්‍රය",
         "description": "Mermaid පෙළ, උදාහරණයක් ලෙස: flowchart TD, ඉන්පසු A[Draft] --> B{Ready?} වැනි එක් සබැඳියකට එක් පේළියක්. ඊතලයකට ලේබලයක් දීමට එයට පසු |label| එක් කරන්න. ඔබ ටයිප් කරන විට ඇඳීම යාවත්කාලීන වේ."
       },
       {
+        "property": "description",
         "title": "පෙළ විකල්පය",
         "description": "රූප සටහන දැකිය නොහැකි අය සඳහා එය පෙන්වන දේ විස්තර කරන්න. ගැලීම් සටහනක පියවර ඔබ වෙනුවෙන් ලැයිස්තුගත කිරීමට හිස්ව තබන්න."
       },
       {
+        "slot": "caption",
         "title": "සිරස්තලය",
         "description": "රූප සටහනට පහළින් පෙන්වන විකල්ප සිරස්තලය."
       },
       {
+        "property": "showSource",
         "title": "මූලාශ්‍රය පෙන්වන්න",
         "description": "ඇඳීම අසල රූප සටහන් පෙළ පෙන්වන්න."
       },
       {
+        "property": "showDescription",
         "title": "පෙළ විකල්පය පෙන්වන්න",
         "description": "ඇඳීමට පහළින් පෙළ විකල්පය පෙන්වන්න. එය තිර කියවන්නන්ට සැමවිටම ලබා ගත හැක."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "මූලාශ්‍ර ගොනුව",
         "description": "ඉහත පෙළ වෙනුවට ඇඳිය යුතු .mmd ගොනුවක ලිපිනය (https හෝ මෙම අඩවියේ මාර්ගයක්)."
       },
       {
+        "property": "accentColor",
         "title": "උච්චාරණ වර්ණය",
         "description": "ශීර්ෂයේ නිරූපක චිපයේ වර්ණය."
       }

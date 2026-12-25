@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Naziv"
       },
       {
+        "property": "phrase",
         "title": "Izraz"
       },
       {
+        "property": "icon",
         "title": "Ikona"
       },
       {
+        "property": "color",
         "title": "Boja (DDD naziv)"
       },
       {
+        "property": "order",
         "title": "Koji stup, 1 do 7"
       },
       {
+        "property": "compact",
         "title": "Mala kartica"
       },
       {
+        "property": "link",
         "title": "Gdje ide naziv"
       }
     ]

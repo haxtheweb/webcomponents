@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Igama loluhlu. Lifundwa ngokuvakalayo njengelebhile yeqela leebhokisi zokukhangela."
       },
       {
+        "property": "items",
         "title": "Izinto",
         "description": "Into nganye yibhokisi yokukhangela. Izinto eziphawuliweyo okanye ezivaliweyo azinakutshintshwa ngabafundi."
       },
       {
+        "property": "ordered",
         "title": "Ezinamanani",
         "description": "Bonisa uluhlu olunamanani endaweni yoluhlu olunamachaphaza."
       },
       {
+        "property": "status",
         "title": "Isimo",
         "description": "Itshintsha imibala ukuze ihambelane ne-stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "I-id yokugcina",
         "description": "I-id ekhethekileyo esetyenziswa ukukhumbula inkqubela yomfundi kwisixhobo sakhe. Yenziwa ngokuzenzekelayo; yitshintshe kuphela ukwabelana ngenkqubela phakathi kwezintlu okanye ukuqala ngokutsha."
       }

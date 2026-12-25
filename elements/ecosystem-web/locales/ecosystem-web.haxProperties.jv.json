@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data jaringan",
         "description": "URL bundel JSON jaringan (dibangun ing PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Jaringan",
         "description": "ID jaringan sing ditampilake dhisik; main yaiku jaringan ekosistem."
       },
       {
+        "property": "node",
         "title": "Ubin sing dipilih",
         "description": "ID ubin sing dipilih nalika jaringan dibukak."
       },
       {
+        "property": "tour",
         "title": "Tur",
         "description": "ID tur kanggo miwiti."
       },
       {
+        "property": "listView",
         "title": "Wiwiti ing tampilan dhaptar",
         "description": "Tampilake jaringan minangka dhaptar bersusun tinimbang gambar."
       },
       {
+        "property": "compact",
         "title": "Mung gambar",
         "description": "Tampilake mung gambare, minangka figur: tanpa judhul, tur, rincian utawa bilah langkah."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Diwaca miturut",
         "description": "Wiwiti kanthi saben ubin diwaca miturut siji ukuran.",
         "options": {

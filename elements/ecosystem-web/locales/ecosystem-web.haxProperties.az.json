@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Şəbəkə məlumatları",
         "description": "Şəbəkələrin JSON paketinin URL-i (PRAW-da qurulub, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Şəbəkə",
         "description": "İlk göstəriləcək şəbəkənin id-si; main ekosistem şəbəkəsidir."
       },
       {
+        "property": "node",
         "title": "Seçilmiş kafel",
         "description": "Şəbəkə açıldıqda seçiləcək kafelin id-si."
       },
       {
+        "property": "tour",
         "title": "Tur",
         "description": "Başlanacaq turun id-si."
       },
       {
+        "property": "listView",
         "title": "Siyahı görünüşündə başla",
         "description": "Şəbəkəni rəsm əvəzinə iç-içə siyahılar kimi göstər."
       },
       {
+        "property": "compact",
         "title": "Yalnız rəsm",
         "description": "Yalnız rəsmi şəkil kimi göstər: başlıq, turlar, təfərrüatlar və addım zolağı olmadan."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Ölçü",
         "description": "Hər kafeli bir ölçü ilə oxuyaraq başla.",
         "options": {

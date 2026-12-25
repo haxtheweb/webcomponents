@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Popisek",
         "description": "Co číslo měří."
       },
       {
+        "property": "value",
         "title": "Hodnota",
         "description": "Číslo. Prosté číslo se seskupí podle jazyka stránky; cokoli jiného se zobrazí tak, jak je napsáno."
       },
       {
+        "property": "change",
         "title": "Změna",
         "description": "Jak se změnilo, slovy, například 6 % tento semestr."
       },
       {
+        "property": "trend",
         "title": "Směr",
         "description": "Zda je změna nahoru nebo dolů.",
         "options": {

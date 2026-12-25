@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ime"
       },
       {
+        "property": "phrase",
         "title": "Fraza"
       },
       {
+        "property": "icon",
         "title": "Ikona"
       },
       {
+        "property": "color",
         "title": "Barva (ime DDD)"
       },
       {
+        "property": "order",
         "title": "Kateri steber, 1 do 7"
       },
       {
+        "property": "compact",
         "title": "Majhna kartica"
       },
       {
+        "property": "link",
         "title": "Kam gre ime"
       }
     ]

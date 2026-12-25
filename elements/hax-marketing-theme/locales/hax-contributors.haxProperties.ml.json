@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "റോസ്റ്റർ ഫയൽ (JSON)"
       },
       {
+        "property": "show",
         "title": "കാഴ്ച: landed, lab അല്ലെങ്കിൽ code"
       },
       {
+        "property": "limit",
         "title": "കാണിക്കേണ്ട പരമാവധി ആളുകൾ (0 എന്നാൽ എല്ലാവരും)"
       }
     ]

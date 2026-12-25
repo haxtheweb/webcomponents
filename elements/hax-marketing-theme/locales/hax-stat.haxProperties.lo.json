@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ຕົວເລກທີ່ຈະນັບຂຶ້ນໄປຫາ"
       },
       {
+        "property": "prefix",
         "title": "ກ່ອນຕົວເລກ"
       },
       {
+        "property": "suffix",
         "title": "ຫຼັງຕົວເລກ"
       },
       {
+        "property": "value",
         "title": "ຄຳແທນຕົວເລກ"
       },
       {
+        "property": "label",
         "title": "ມັນນັບຫຍັງ"
-      },
-      {
-        "title": "ທີ່ຢູ່ເລື່ອງລາວໃນ hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

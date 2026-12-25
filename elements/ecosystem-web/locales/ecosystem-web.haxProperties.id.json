@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data jaringan",
         "description": "URL bundel JSON jaringan (dibangun di PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Jaringan",
         "description": "ID jaringan yang ditampilkan pertama; main adalah jaringan ekosistem."
       },
       {
+        "property": "node",
         "title": "Ubin terpilih",
         "description": "ID ubin yang dipilih saat jaringan dibuka."
       },
       {
+        "property": "tour",
         "title": "Tur",
         "description": "ID tur untuk memulai."
       },
       {
+        "property": "listView",
         "title": "Mulai dalam tampilan daftar",
         "description": "Tampilkan jaringan sebagai daftar bertingkat alih-alih gambar."
       },
       {
+        "property": "compact",
         "title": "Hanya gambar",
         "description": "Tampilkan gambarnya saja, sebagai figur: tanpa judul, tur, detail, atau bilah langkah."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Dibaca menurut",
         "description": "Mulai dengan setiap ubin dibaca menurut satu ukuran.",
         "options": {

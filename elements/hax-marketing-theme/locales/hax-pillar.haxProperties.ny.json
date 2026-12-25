@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Dzina"
       },
       {
+        "property": "phrase",
         "title": "Mawu"
       },
       {
+        "property": "icon",
         "title": "Chizindikiro"
       },
       {
+        "property": "color",
         "title": "Mtundu (dzina la DDD)"
       },
       {
+        "property": "order",
         "title": "Mzati uti, 1 mpaka 7"
       },
       {
+        "property": "compact",
         "title": "Khadi laling'ono"
       },
       {
+        "property": "link",
         "title": "Komwe dzina limapita"
       }
     ]

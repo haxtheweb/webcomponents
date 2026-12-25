@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Etîketa biçûk"
       },
       {
+        "property": "heading",
         "title": "Sernav"
       },
       {
+        "property": "image",
         "title": "Wêne"
       },
       {
+        "property": "alt",
         "title": "Wêne çi nîşan dide"
       },
       {
+        "property": "flip",
         "title": "Wêne li rastê"
       },
       {
+        "property": "color",
         "title": "Rengê siyê (navê DDD, vala li pey paletê diçe)"
       }
     ]

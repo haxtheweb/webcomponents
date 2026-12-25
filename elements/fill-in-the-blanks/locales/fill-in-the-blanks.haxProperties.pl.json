@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Zwijane",
         "description": "Pokaż to pytanie jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka pozostałe zwijane pytania obok."
       },
       {
+        "property": "collapsed",
         "title": "Zacznij zwinięte",
         "description": "Gdy pytanie jest zwijane, zaczyna jako zamknięty wiersz pokazujący tylko pytanie i jego stan."
       },

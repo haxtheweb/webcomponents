@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Billede",
         "description": "Billedet, deltagerne søger i."
       },
       {
+        "property": "alt",
         "title": "Alternativ tekst",
         "description": "Beskriver billedet for personer, der ikke kan se det. Vises aldrig som titel."
       },
       {
+        "property": "mediaTitle",
         "title": "Titel",
         "description": "En kort synlig titel vist over billedet."
       },
       {
+        "property": "question",
         "title": "Spørgsmål",
         "description": "Hvad deltagerne bliver bedt om at finde på billedet."
       },
       {
+        "property": "answers",
         "title": "Svar",
         "description": "Hvert svar er en navngivet oval på billedet. Placering og størrelse er procenter af billedet, målt fra dets øverste venstre hjørne. Under redigering er hvert svar markeret med omrids på billedet."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Forsøg",
         "description": "Hvor mange gange en deltager kan prøve. 0 betyder ubegrænset."
       },
       {
+        "property": "maxMisses",
         "title": "Tilladte forbiskud",
         "description": "Hvor mange forbiskud der afslutter et forsøg. 0 betyder ubegrænset, og deltagerne får en Afslut-knap."
       },
       {
+        "property": "collapsible",
         "title": "Sammenklappelig",
         "description": "Vis dette spørgsmål som en række, der åbner og lukker. Når ét åbnes, lukkes de andre sammenklappelige spørgsmål ved siden af."
       },
       {
+        "property": "collapsed",
         "title": "Start sammenklappet",
         "description": "Når det er sammenklappeligt, startes det som en lukket række, der kun viser spørgsmålet og dets status."
       },
       {
+        "property": "gradingFormat",
         "title": "Bedømmelsesformat",
         "description": "OER Schema: bedømmelsesformat for denne opgave (f.eks. point, bogstavkarakter, procent, gennemførelse)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Læringsmål",
         "description": "OER Schema: læringsmål knyttet til denne opgave."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Quizzens navn",
         "description": "Quiznavn, der videregives til brug i xAPI-drevne miljøer til identifikation af dette element"
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: det kursus, denne opgave er beregnet til."
       }

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Imej atau video",
         "description": "Fail JPG, PNG, WebP, GIF, MP4 atau WebM."
       },
       {
+        "property": "alt",
         "title": "Teks alternatif",
         "description": "Huraikan imej. Biarkan kosong jika ia hanya hiasan."
       },
       {
+        "property": "heading",
         "title": "Tajuk",
         "description": "Tajuk yang dipaparkan di atas media. Biarkan kosong jika tiada."
       },
       {
+        "slot": "",
         "title": "Teks",
         "description": "Teks yang dipaparkan di bawah tajuk, di atas media."
       },
       {
+        "property": "fullWidth",
         "title": "Lebar penuh",
         "description": "Merentang dari tepi ke tepi dan bukannya berada dalam lajur kandungan."
       },
       {
+        "property": "height",
         "title": "Tinggi",
         "options": {
           "tall": "Tinggi",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Pembingkaian",
         "description": "Kedudukan foto pada setiap saiz skrin"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Pudar",
         "description": "Warna yang dilapis di atas media. Dengan tajuk atau teks sentiasa ada satu, supaya teks kekal mudah dibaca.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Kedudukan teks",
         "options": {
           "bottom": "Bawah",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Titik fokus melintang",
         "description": "Bahagian imej yang kekal kelihatan apabila dipangkas, dari 0 (kiri) hingga 100 (kanan)."
       },
       {
+        "property": "focalY",
         "title": "Titik fokus menegak",
         "description": "Bahagian imej yang kekal kelihatan apabila dipangkas, dari 0 (atas) hingga 100 (bawah)."
       }

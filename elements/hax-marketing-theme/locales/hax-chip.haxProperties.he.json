@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "סמל"
       },
       {
+        "property": "label",
         "title": "תווית"
       }
     ]

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Sahna ID si",
         "description": "Tanlovlar nimaga bog‘lanadi: # va undan keyin shu ID ga havola shu sahnaga olib boradi. Harflar, raqamlar va defislar."
       },
       {
+        "property": "heading",
         "title": "Sarlavha",
         "description": "Sahna sarlavhasi."
       },
       {
+        "property": "ending",
         "title": "Yakun",
         "description": "Bu sahna yo‘lni yakunlaydimi va natija qanday bo‘ldi.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Ball",
         "description": "Shu yakunga yetganlik uchun ball. Ssenariydagi eng yuqori yakun bali maksimal ball hisoblanadi."
       }

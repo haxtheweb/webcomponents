@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Inoa"
       },
       {
+        "property": "phrase",
         "title": "Māmalaʻōlelo"
       },
       {
+        "property": "icon",
         "title": "Kiʻi ikona"
       },
       {
+        "property": "color",
         "title": "Waihoʻoluʻu (inoa DDD)"
       },
       {
+        "property": "order",
         "title": "ʻO ke kia hea, 1 a i 7"
       },
       {
+        "property": "compact",
         "title": "Kāleka liʻiliʻi"
       },
       {
+        "property": "link",
         "title": "Ma hea e hele ai ka inoa"
       }
     ]

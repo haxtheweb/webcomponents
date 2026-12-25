@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "नाव"
       },
       {
+        "property": "phrase",
         "title": "वाक्यांश"
       },
       {
+        "property": "icon",
         "title": "चिन्ह"
       },
       {
+        "property": "color",
         "title": "रंग (DDD नाव)"
       },
       {
+        "property": "order",
         "title": "कोणता स्तंभ, 1 ते 7"
       },
       {
+        "property": "compact",
         "title": "लहान कार्ड"
       },
       {
+        "property": "link",
         "title": "नाव कुठे जाते"
       }
     ]

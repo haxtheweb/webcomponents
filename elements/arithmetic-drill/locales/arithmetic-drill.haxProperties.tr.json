@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlık",
         "description": "Başlığında gösterilen bu alıştırmanın adı."
       },
       {
+        "property": "operations",
         "title": "İşlemler",
         "description": "Hangi tür problemlerin sorulacağı. Öğrenenler başlamadan önce bunlardan herhangi birini kapatabilir.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "En küçük sayı",
         "description": "Bir problemde kullanılan en küçük sayı. Tam sayılar, 0 veya daha fazla."
       },
       {
+        "property": "max",
         "title": "En büyük sayı",
         "description": "Bir problemde kullanılan en büyük sayı. Bölme yanıtları ve bölenler de bu aralıkta kalır."
       },
       {
+        "property": "count",
         "title": "Problem sayısı",
         "description": "Bir turda kaç problem olduğu (1 ile 100 arası)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Süre sınırı",
         "description": "Tüm tur için izin verilen saniye. 0 zamanlayıcı yok demektir ve varsayılandır: süreli alıştırmalar daha fazla zamana ihtiyaç duyan öğrenenleri başarısız kılar. Ayarlandığında bile öğrenenler zamanlayıcıyı kendileri için kapatabilir."
       },
       {
+        "property": "accentColor",
         "title": "Vurgu rengi",
         "description": "Başlık etiketinin ve düğmelerin rengi. Temayı izlemek için boş bırakın."
       }

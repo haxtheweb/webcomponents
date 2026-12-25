@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Képek",
         "description": "A galéria képei. Itt nem szerkeszthető: az oldalvázlat ebből tudja, mely blokkok ejthetők bele."
       }

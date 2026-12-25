@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Sarlavha",
         "description": "Krossvord ustida ko‘rsatiladigan sarlavha yoki savol."
       },
       {
+        "property": "answers",
         "title": "So‘zlar",
         "description": "Har bir so‘z va uning savoli. To‘r shu ro‘yxatdan yaratiladi: eng uzun so‘z birinchi joylashtiriladi, boshqalari uni umumiy harflarda kesib o‘tadi."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Urinishlar",
         "description": "O‘quvchi necha marta tekshira oladi. 0 cheklanmagan degani."
       },
       {
+        "property": "accentColor",
         "title": "Urg‘u rangi",
         "description": "Sarlavha belgisi, faol so‘z va amal tugmalari uchun ixtiyoriy rang."
       },
       {
+        "property": "collapsible",
         "title": "Yig‘iladigan",
         "description": "Bu krossvordni ochilib-yopiladigan qator sifatida ko‘rsatish. Birini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
       },
       {
+        "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
         "description": "Yig‘iladigan bo‘lsa, faqat sarlavha va holatni ko‘rsatadigan yopiq qator sifatida boshlanadi."
       },
       {
+        "property": "gradingFormat",
         "title": "Baholash formati",
         "description": "OER Schema: bu baholash uchun baholash formati (masalan, ballar, harf, foiz, bajarilganlik)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "O‘quv maqsadi",
         "description": "OER Schema: bu baholash bilan bog‘liq o‘quv maqsadi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Test nomi",
         "description": "Tahlil tizimlarida xAPI identifikatsiyasi uchun ishlatiladigan test nomi."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: bu baholash mo‘ljallangan kurs."
       }

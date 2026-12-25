@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Sanaw faýly (JSON)"
       },
       {
+        "property": "show",
         "title": "Görnüş: landed, lab ýa-da code"
       },
       {
+        "property": "limit",
         "title": "Görkezilmeli iň köp adam (0 ählisi)"
       }
     ]

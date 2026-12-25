@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "Titolo de la diagramo; ankaŭ uzata kiel ĝia alirebla nomo."
       },
       {
+        "property": "maxScore",
         "title": "Maksimuma poentaro",
         "description": "Plej alta valoro en la skalo."
       },
       {
+        "property": "categories",
         "title": "Kategorioj",
         "description": "Unu kategorio po linio. Bezonas almenaŭ 3."
       },
       {
+        "property": "scores",
         "title": "Poentaroj",
         "description": "Nombroj apartigitaj per komoj, unu po kategorio en la sama ordo."
       },
       {
+        "property": "targetScores",
         "title": "Celaj poentaroj",
         "description": "Nombroj apartigitaj per komoj, unu po kategorio en la sama ordo."
       },
       {
+        "property": "showLegend",
         "title": "Montri klarigon",
         "description": "Montri klarigon, kiu nomas la poentarojn kaj la celojn."
       },
       {
+        "property": "compact",
         "title": "Kompakta",
         "description": "Pli malgranda diagramo sen etikedoj, klarigo aŭ datumtabelo. Ŝvebu super punkto por vidi ĝiajn valorojn."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etikedo de poentaro",
         "description": "Klariga kaj tabela etikedo por la poentaroj."
       },
       {
+        "property": "targetLabel",
         "title": "Etikedo de celo",
         "description": "Klariga kaj tabela etikedo por la celoj."
       }

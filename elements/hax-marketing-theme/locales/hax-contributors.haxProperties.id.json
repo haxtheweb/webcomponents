@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "File daftar (JSON)"
       },
       {
+        "property": "show",
         "title": "Tampilan: landed, lab, atau code"
       },
       {
+        "property": "limit",
         "title": "Jumlah orang maksimum yang ditampilkan (0 berarti semua)"
       }
     ]

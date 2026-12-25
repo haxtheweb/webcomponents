@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sernav",
         "description": "Sernavê nexşeyê; wekî navê wê yê gihîştbar jî tê bikaranîn."
       },
       {
+        "property": "maxScore",
         "title": "Puana herî zêde",
         "description": "Nirxa herî bilind a pîvanê."
       },
       {
+        "property": "categories",
         "title": "Kategorî",
         "description": "Her rêzekê kategoriyek. Herî kêm 3 divê."
       },
       {
+        "property": "scores",
         "title": "Puan",
         "description": "Hejmarên bi bêhnokê veqetandî, ji bo her kategoriyê yek bi heman rêzê."
       },
       {
+        "property": "targetScores",
         "title": "Puanên armanc",
         "description": "Hejmarên bi bêhnokê veqetandî, ji bo her kategoriyê yek bi heman rêzê."
       },
       {
+        "property": "showLegend",
         "title": "Ravekirinê nîşan bide",
         "description": "Ravekirinekê nîşan bide ku puan û armancan bi nav dike."
       },
       {
+        "property": "compact",
         "title": "Kompakt",
         "description": "Nexşeyeke biçûktir bê etîket, ravekirin an tabloya daneyan. Li ser xalekê bisekine da ku nirxên wê bibînî."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etîketa puanê",
         "description": "Etîketa ravekirin û tabloyê ji bo puanan."
       },
       {
+        "property": "targetLabel",
         "title": "Etîketa armancê",
         "description": "Etîketa ravekirin û tabloyê ji bo armancan."
       }

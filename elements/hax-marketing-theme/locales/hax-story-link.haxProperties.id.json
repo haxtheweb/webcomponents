@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Tujuannya",
         "options": {
           "cloud": "hax.cloud, ceritanya",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Alamat di situs tersebut (cerita di hax.cloud terlihat seperti stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Tentang apa"
       },
       {
+        "property": "compact",
         "title": "Chip kecil"
       },
       {
+        "property": "named",
         "title": "Tampilkan topiknya di tombol"
       }
     ]

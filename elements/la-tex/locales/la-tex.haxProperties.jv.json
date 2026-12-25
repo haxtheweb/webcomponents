@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Latar gambar",
         "description": "Latar ing mburine gambar sing digambar. Otomatis mung nambah latar yen gambar angel katon ing kaca, kayata garis peteng ing mode peteng.",
         "options": {

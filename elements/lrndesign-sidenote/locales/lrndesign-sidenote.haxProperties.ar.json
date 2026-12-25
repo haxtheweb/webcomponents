@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "التسمية",
         "description": "تسمية الملاحظة الجانبية."
       },
       {
+        "property": "icon",
         "title": "الأيقونة",
         "description": "أيقونة الملاحظة الجانبية."
       },
       {
+        "slot": "",
         "title": "المحتوى",
         "description": "محتوى الملاحظة الجانبية."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "اللون",
         "description": "اللون الذي تُصبغ به الملاحظة الجانبية."
       }

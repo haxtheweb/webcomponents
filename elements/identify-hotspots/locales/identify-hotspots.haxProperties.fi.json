@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kuva",
         "description": "Kuva, jota oppijat tutkivat."
       },
       {
+        "property": "alt",
         "title": "Vaihtoehtoinen teksti",
         "description": "Kuvailee kuvan niille, jotka eivät näe sitä. Sitä ei koskaan näytetä otsikkona."
       },
       {
+        "property": "mediaTitle",
         "title": "Otsikko",
         "description": "Lyhyt näkyvä otsikko kuvan yläpuolella."
       },
       {
+        "property": "question",
         "title": "Kysymys",
         "description": "Mitä oppijoita pyydetään löytämään kuvasta."
       },
       {
+        "property": "answers",
         "title": "Vastaukset",
         "description": "Jokainen vastaus on nimetty soikio kuvassa. Sijainti ja koko ovat prosentteja kuvasta, mitattuna sen vasemmasta yläkulmasta. Muokattaessa jokainen vastaus on ääriviivattu kuvaan."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Yritykset",
         "description": "Montako kertaa oppija voi yrittää. 0 tarkoittaa rajoittamatonta."
       },
       {
+        "property": "maxMisses",
         "title": "Sallitut ohilyönnit",
         "description": "Montako ohilyöntiä päättää yrityksen. 0 tarkoittaa rajoittamatonta, ja oppijat saavat Lopeta-painikkeen."
       },
       {
+        "property": "collapsible",
         "title": "Kutistettava",
         "description": "Näytä tämä kysymys avautuvana ja sulkeutuvana rivinä. Yhden avaaminen sulkee viereiset kutistettavat kysymykset."
       },
       {
+        "property": "collapsed",
         "title": "Aloita kutistettuna",
         "description": "Kun kutistettava, aloita suljettuna rivinä, joka näyttää vain kysymyksen ja tilan."
       },
       {
+        "property": "gradingFormat",
         "title": "Arviointimuoto",
         "description": "OER Schema: tämän arvioinnin arviointimuoto (esim. pisteet, kirjain, prosentti, suoritus)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Oppimistavoite",
         "description": "OER Schema: tähän arviointiin liittyvä oppimistavoite."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Tietovisan nimi",
         "description": "Tietovisan nimi, joka välitetään xAPI-pohjaisiin ympäristöihin tämän kohteen tunnistamista varten"
       },
       {
+        "property": "forCourse",
         "title": "Kurssi",
         "description": "OER Schema: kurssi, jolle tämä arviointi on tarkoitettu."
       }

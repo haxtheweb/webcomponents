@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ad"
       },
       {
+        "property": "phrase",
         "title": "İfadə"
       },
       {
+        "property": "icon",
         "title": "İkon"
       },
       {
+        "property": "color",
         "title": "Rəng (DDD adı)"
       },
       {
+        "property": "order",
         "title": "Hansı sütun, 1-dən 7-yə"
       },
       {
+        "property": "compact",
         "title": "Kiçik kart"
       },
       {
+        "property": "link",
         "title": "Adın getdiyi yer"
       }
     ]

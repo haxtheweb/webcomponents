@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "سرعنوان"
       },
       {
+        "property": "link",
         "title": "دکمه به کجا می‌رود"
       },
       {
+        "property": "label",
         "title": "متن دکمه"
       },
       {
+        "property": "left",
         "title": "بذر شخصیت چپ"
       },
       {
+        "property": "right",
         "title": "بذر شخصیت راست"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Kichwa",
         "description": "Agizo linaloonyeshwa kwenye kichwa, kwa mfano: Linganisha istilahi na kazi yake."
       },
       {
+        "property": "pairs",
         "title": "Jozi",
         "description": "Kila jozi ni kadi mbili zinazoendana, kwa kawaida istilahi na maana yake. Upande unahitaji maandishi, picha, au vyote viwili."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rangi ya msisitizo",
         "description": "Rangi ya hiari ya kibandiko cha kichwa, migongo ya kadi na kitufe."
       }

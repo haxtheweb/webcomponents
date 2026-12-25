@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "On porta",
         "options": {
           "cloud": "hax.cloud, la història",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adreça en aquell lloc (una història a hax.cloud té l'aspecte stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "De què tracta"
       },
       {
+        "property": "compact",
         "title": "Xip petit"
       },
       {
+        "property": "named",
         "title": "Mostra de què tracta al botó"
       }
     ]

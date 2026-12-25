@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Slika",
         "description": "Slika koju učenici pretražuju."
       },
       {
+        "property": "alt",
         "title": "Alternativni tekst",
         "description": "Opisuje sliku za ljude koji je ne mogu vidjeti. Nikad se ne prikazuje kao naslov."
       },
       {
+        "property": "mediaTitle",
         "title": "Naslov",
         "description": "Kratak vidljiv naslov prikazan iznad slike."
       },
       {
+        "property": "question",
         "title": "Pitanje",
         "description": "Šta se od učenika traži da pronađu na slici."
       },
       {
+        "property": "answers",
         "title": "Odgovori",
         "description": "Svaki odgovor je imenovani oval na slici. Položaj i veličina su postoci slike, mjereni od njenog gornjeg lijevog ugla. Tokom uređivanja svaki odgovor je obilježen na slici."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pokušaji",
         "description": "Koliko puta učenik može pokušati. 0 znači neograničeno."
       },
       {
+        "property": "maxMisses",
         "title": "Dozvoljeni promašaji",
         "description": "Koliko promašaja završava pokušaj. 0 znači neograničeno, a učenici dobijaju dugme Završi."
       },
       {
+        "property": "collapsible",
         "title": "Sklopivo",
         "description": "Prikaži ovo pitanje kao red koji se otvara i zatvara. Otvaranje jednog zatvara druga sklopiva pitanja pored njega."
       },
       {
+        "property": "collapsed",
         "title": "Počni sklopljeno",
         "description": "Kad je sklopivo, počni kao zatvoreni red koji prikazuje samo pitanje i status."
       },
       {
+        "property": "gradingFormat",
         "title": "Format ocjenjivanja",
         "description": "OER Schema: format ocjenjivanja za ovu procjenu (npr. bodovi, slovo, postotak, završenost)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Cilj učenja",
         "description": "OER Schema: cilj učenja povezan s ovom procjenom."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naziv kviza",
         "description": "Naziv kviza koji se prosljeđuje za upotrebu u okruženjima zasnovanim na xAPI radi identifikacije ove stavke"
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: kurs kojem je ova procjena namijenjena."
       }

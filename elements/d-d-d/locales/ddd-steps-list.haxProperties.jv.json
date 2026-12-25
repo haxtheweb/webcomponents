@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Pratandha langkah",
         "description": "Tampilake langkah minangka baris judhul ringkes sing nandhani kemajuan. Isi langkah ora ditampilake ing tata letak iki."
       },
       {
+        "property": "current",
         "title": "Langkah saiki",
         "description": "Langkah papan pamaca saiki, diitung saka 1. Langkah sadurunge katon wis rampung. Dienggo dening pratandha langkah."
       }

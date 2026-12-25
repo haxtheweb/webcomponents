@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judul",
         "description": "Nama skenario, ditampilkan di judulnya."
       },
       {
+        "property": "start",
         "title": "Adegan awal",
         "description": "ID adegan tempat pelajar memulai. Biarkan kosong untuk memulai dari adegan pertama."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna opsional untuk label judul, tombol, dan tepi pilihan."
       }

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Overskrift for diagrammet; bruges også som dets tilgængelige navn."
       },
       {
+        "property": "maxScore",
         "title": "Maksimal score",
         "description": "Højeste værdi på skalaen."
       },
       {
+        "property": "categories",
         "title": "Kategorier",
         "description": "Én kategori pr. linje. Kræver mindst 3."
       },
       {
+        "property": "scores",
         "title": "Scorer",
         "description": "Kommaseparerede tal, ét pr. kategori i samme rækkefølge."
       },
       {
+        "property": "targetScores",
         "title": "Målscorer",
         "description": "Kommaseparerede tal, ét pr. kategori i samme rækkefølge."
       },
       {
+        "property": "showLegend",
         "title": "Vis forklaring",
         "description": "Vis en forklaring, der navngiver scorerne og målene."
       },
       {
+        "property": "compact",
         "title": "Kompakt",
         "description": "Mindre diagram uden etiketter, forklaring eller datatabel. Hold musen over et punkt for at se dets værdier."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etiket for score",
         "description": "Forklarings- og tabeletiket for scorerne."
       },
       {
+        "property": "targetLabel",
         "title": "Etiket for mål",
         "description": "Forklarings- og tabeletiket for målene."
       }

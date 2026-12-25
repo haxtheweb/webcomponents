@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Нумар малюнка",
         "description": "Нумар або кароткая метка малюнка, напр. 1.3"
       },
       {
+        "property": "description",
         "title": "Апісанне",
         "description": "Кароткае апісанне малюнка"
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Метка",
         "description": "Што вымярае лік."
       },
       {
+        "property": "value",
         "title": "Значэнне",
         "description": "Лік. Просты лік групуецца паводле мовы старонкі; усё астатняе паказваецца як напісана."
       },
       {
+        "property": "change",
         "title": "Змена",
         "description": "Як ён змяніўся, словамі, напрыклад 6% за гэты семестр."
       },
       {
+        "property": "trend",
         "title": "Кірунак",
         "description": "Ці змена ўверх, ці ўніз.",
         "options": {

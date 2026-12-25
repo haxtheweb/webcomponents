@@ -21,6 +21,7 @@
         "description": "Ẩn biểu tượng dùng để nhấn mạnh văn bản"
       },
       {
+        "property": "appearance",
         "title": "Giao diện",
         "description": "Mức độ nổi bật của nút.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Kích thước",
         "description": "Kích thước nút.",
         "options": {

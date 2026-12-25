@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titill",
         "description": "Fyrirsögn ritsins; einnig notuð sem aðgengilegt heiti þess."
       },
       {
+        "property": "maxScore",
         "title": "Hámarksstig",
         "description": "Hæsta gildi kvarðans."
       },
       {
+        "property": "categories",
         "title": "Flokkar",
         "description": "Einn flokkur í hverri línu. Þarf að minnsta kosti 3."
       },
       {
+        "property": "scores",
         "title": "Stig",
         "description": "Tölur aðskildar með kommum, ein fyrir hvern flokk í sömu röð."
       },
       {
+        "property": "targetScores",
         "title": "Markstig",
         "description": "Tölur aðskildar með kommum, ein fyrir hvern flokk í sömu röð."
       },
       {
+        "property": "showLegend",
         "title": "Sýna skýringar",
         "description": "Sýna skýringar sem nefna stigin og markmiðin."
       },
       {
+        "property": "compact",
         "title": "Þétt",
         "description": "Minna rit án merkja, skýringa eða gagnatöflu. Bentu á punkt til að sjá gildi hans."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Merki stiga",
         "description": "Merki í skýringum og töflu fyrir stigin."
       },
       {
+        "property": "targetLabel",
         "title": "Merki markmiða",
         "description": "Merki í skýringum og töflu fyrir markmiðin."
       }

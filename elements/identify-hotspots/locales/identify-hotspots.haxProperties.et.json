@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Pilt",
         "description": "Pilt, millelt õppijad otsivad."
       },
       {
+        "property": "alt",
         "title": "Alternatiivtekst",
         "description": "Kirjeldab pilti inimestele, kes seda näha ei saa. Seda ei kuvata kunagi pealkirjana."
       },
       {
+        "property": "mediaTitle",
         "title": "Pealkiri",
         "description": "Lühike nähtav pealkiri, mis kuvatakse pildi kohal."
       },
       {
+        "property": "question",
         "title": "Küsimus",
         "description": "Mida õppijatel palutakse pildilt leida."
       },
       {
+        "property": "answers",
         "title": "Vastused",
         "description": "Iga vastus on nimega ovaal pildil. Asukoht ja suurus on protsendid pildist, mõõdetuna selle ülemisest vasakust nurgast. Muutmise ajal on iga vastus pildil piirjoonega näidatud."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Katsed",
         "description": "Mitu korda õppija saab proovida. 0 tähendab piiramatut."
       },
       {
+        "property": "maxMisses",
         "title": "Lubatud möödapanekud",
         "description": "Mitu möödapanekut lõpetab katse. 0 tähendab piiramatut ja õppijad saavad nupu Lõpeta."
       },
       {
+        "property": "collapsible",
         "title": "Kokkupandav",
         "description": "Näita seda küsimust reana, mis avaneb ja sulgub. Ühe avamine sulgeb kõrvalolevad teised kokkupandavad küsimused."
       },
       {
+        "property": "collapsed",
         "title": "Alusta kokkupandult",
         "description": "Kokkupandavana alusta suletud reana, mis näitab ainult küsimust ja olekut."
       },
       {
+        "property": "gradingFormat",
         "title": "Hindamisvorming",
         "description": "OER Schema: selle hindamise hindamisvorming (nt punktid, täht, protsent, sooritus)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Õpieesmärk",
         "description": "OER Schema: selle hindamisega seotud õpieesmärk."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Viktoriini nimi",
         "description": "Viktoriini nimi, mis edastatakse selle üksuse tuvastamiseks xAPI-põhistes keskkondades"
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus, mille jaoks see hindamine on mõeldud."
       }

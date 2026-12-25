@@ -21,6 +21,7 @@
         "description": "Piattà l'icona aduprata per mette in risaltu u testu"
       },
       {
+        "property": "appearance",
         "title": "Aspettu",
         "description": "Quantu enfasi hà u buttone.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Dimensione",
         "description": "Dimensione di u buttone.",
         "options": {

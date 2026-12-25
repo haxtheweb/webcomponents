@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ქსელის მონაცემები",
         "description": "ქსელების JSON პაკეტის URL (აგებული PRAW-ში, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "ქსელი",
         "description": "პირველად საჩვენებელი ქსელის ID; main ეკოსისტემის ქსელია."
       },
       {
+        "property": "node",
         "title": "არჩეული ფილა",
         "description": "ფილის ID, რომელიც ქსელის გახსნისას აირჩევა."
       },
       {
+        "property": "tour",
         "title": "ტური",
         "description": "საწყისი ტურის ID."
       },
       {
+        "property": "listView",
         "title": "სიის ხედით დაწყება",
         "description": "ქსელის ჩვენება ჩადგმული სიებით ნახაზის ნაცვლად."
       },
       {
+        "property": "compact",
         "title": "მხოლოდ ნახაზი",
         "description": "მხოლოდ ნახაზის ჩვენება ფიგურად: სათაურის, ტურების, დეტალებისა და ნაბიჯების ზოლის გარეშე."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "წაკითხვის საზომი",
         "description": "დაწყება ისე, რომ ყველა ფილა ერთი საზომით იკითხებოდეს.",
         "options": {

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Gögn vefs",
         "description": "URL JSON-pakka vefjanna (byggður í PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Vefur",
         "description": "Auðkenni vefsins sem á að sýna fyrst; main er vistkerfisvefurinn."
       },
       {
+        "property": "node",
         "title": "Valin flís",
         "description": "Auðkenni flísar sem á að velja þegar vefurinn opnast."
       },
       {
+        "property": "tour",
         "title": "Ferð",
         "description": "Auðkenni ferðar til að byrja á."
       },
       {
+        "property": "listView",
         "title": "Byrja í listasýn",
         "description": "Sýna vefinn sem hreiðraða lista í stað teikningarinnar."
       },
       {
+        "property": "compact",
         "title": "Aðeins teikning",
         "description": "Sýna aðeins teikninguna, sem mynd: enginn haus, ferðir, upplýsingar eða skrefastika."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Lesið eftir",
         "description": "Byrja með hverja flís lesna eftir einum mælikvarða.",
         "options": {

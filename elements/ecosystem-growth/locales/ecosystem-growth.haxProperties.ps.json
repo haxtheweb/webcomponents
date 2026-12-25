@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "د ودې معلومات",
         "description": "د هغه فولډر URL چې د ودې JSON فایلونه پکې دي (PRAW یې په hax.cloud/data/growth/ کې خپروي)."
       },
       {
+        "property": "view",
         "title": "لومړۍ ننداره",
         "description": "کومه ننداره لومړی پرانیستل کېږي.",
         "options": {

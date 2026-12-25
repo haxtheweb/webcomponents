@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Údaje o raste",
         "description": "URL priečinka so súbormi JSON o raste (PRAW ich zverejňuje na hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Prvé zobrazenie",
         "description": "Ktoré zobrazenie sa otvorí ako prvé.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Nîşankera gavan",
         "description": "Gavan wekî rêzeke kompakt a sernavan nîşan bide ku pêşveçûnê nîşan dide. Naveroka gavan di vê dirûvê de nayê nîşandan."
       },
       {
+        "property": "current",
         "title": "Gava niha",
         "description": "Gava ku xwîner lê ye, ji 1 tê hejmartin. Gavên berê wekî qediyayî tên nîşandan. Ji aliyê nîşankera gavan ve tê bikaranîn."
       }

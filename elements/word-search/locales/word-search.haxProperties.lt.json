@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pavadinimas",
         "description": "Ką besimokantieji turi rasti, rodoma antraštėje."
       },
       {
+        "property": "words",
         "title": "Žodžiai",
         "description": "Paslėpti žodžiai. Tarpai ir skyrybos ženklai į tinklelį neįtraukiami. Netelpantys žodžiai išvardijami jums redaguojant ir praleidžiami besimokantiesiems."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Tinklelio dydis",
         "description": "Raidžių kiekvienoje pusėje, nuo 4 iki 16. Palikite tuščią, kad tilptų ilgiausias žodis (iki 12). Daugiau nei 12 telefone slenka į šonus."
       },
       {
+        "property": "diagonal",
         "title": "Įstrižiniai žodžiai",
         "description": "Taip pat slėpti žodžius įstrižai. Sunkiau."
       },
       {
+        "property": "backwards",
         "title": "Atbuliniai žodžiai",
         "description": "Taip pat slėpti atbulai parašytus žodžius. Sunkiau."
       },
       {
+        "property": "accentColor",
         "title": "Akcento spalva",
         "description": "Pasirinktinė antraštės žymės, pasirinktos pirmosios raidės ir mygtuko spalva."
       }

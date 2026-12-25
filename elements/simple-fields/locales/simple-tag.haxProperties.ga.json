@@ -16,6 +16,7 @@
         "description": "Faigh an dath aibhsithe ó théacs an lipéid go huathoibríoch."
       },
       {
+        "property": "variant",
         "title": "Brí",
         "description": "Tabhair dath brí don chlib. Fág folamh do chlib neodrach.",
         "options": {

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Idatha yothelekiso (JSON)"
       },
       {
+        "property": "a",
         "title": "I-id yeqonga ngasekhohlo"
       },
       {
+        "property": "b",
         "title": "I-id yeqonga ngasekunene"
       }
     ]

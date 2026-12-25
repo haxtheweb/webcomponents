@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Ozadje slike",
         "description": "Ozadje za narisanimi slikami. Samodejno ga doda le, ko bi bila risba na strani slabo vidna, na primer temne črte v temnem načinu.",
         "options": {

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Iwwerschrëft fir d'Diagramm; och als säin zougängleche Numm benotzt."
       },
       {
+        "property": "maxScore",
         "title": "Maximale Score",
         "description": "Héchste Wäert op der Skala."
       },
       {
+        "property": "categories",
         "title": "Kategorien",
         "description": "Eng Kategorie pro Linn. Brauch op d'mannst 3."
       },
       {
+        "property": "scores",
         "title": "Scoren",
         "description": "Mat Komma getrennt Zuelen, eng pro Kategorie an der selwechter Reiefolleg."
       },
       {
+        "property": "targetScores",
         "title": "Zil-Scoren",
         "description": "Mat Komma getrennt Zuelen, eng pro Kategorie an der selwechter Reiefolleg."
       },
       {
+        "property": "showLegend",
         "title": "Legend weisen",
         "description": "Eng Legend weisen, déi d'Scoren an d'Ziler bennennt."
       },
       {
+        "property": "compact",
         "title": "Kompakt",
         "description": "Méi klengt Diagramm ouni Bezeechnungen, Legend oder Datentabell. Fuert mat der Maus iwwer e Punkt, fir seng Wäerter ze gesinn."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Bezeechnung fir d'Scoren",
         "description": "Bezeechnung vun de Scoren an der Legend an an der Tabell."
       },
       {
+        "property": "targetLabel",
         "title": "Bezeechnung fir d'Ziler",
         "description": "Bezeechnung vun den Ziler an der Legend an an der Tabell."
       }

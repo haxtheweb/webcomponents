@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Naam"
       },
       {
+        "property": "phrase",
         "title": "Zin"
       },
       {
+        "property": "icon",
         "title": "Pictogram"
       },
       {
+        "property": "color",
         "title": "Kleur (DDD-naam)"
       },
       {
+        "property": "order",
         "title": "Welke pijler, 1 tot 7"
       },
       {
+        "property": "compact",
         "title": "Kleine kaart"
       },
       {
+        "property": "link",
         "title": "Waar de naam naartoe gaat"
       }
     ]

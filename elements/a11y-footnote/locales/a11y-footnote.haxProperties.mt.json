@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nota",
         "description": "It-test tan-nota f'qiegħ il-paġna."
       },
       {
+        "property": "noPreview",
         "title": "L-ebda previżjoni",
         "description": "Turix in-nota meta qarrej jgħaddi fuq jew jiffoka fuq in-numru."
       }

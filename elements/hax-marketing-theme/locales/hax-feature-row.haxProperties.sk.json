@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Malé označenie"
       },
       {
+        "property": "heading",
         "title": "Nadpis"
       },
       {
+        "property": "image",
         "title": "Obrázok"
       },
       {
+        "property": "alt",
         "title": "Čo obrázok zobrazuje"
       },
       {
+        "property": "flip",
         "title": "Obrázok vpravo"
       },
       {
+        "property": "color",
         "title": "Farba tieňa (názov DDD, prázdne sa riadi paletou)"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Trinnindikator",
         "description": "Vis trinnene som en kompakt rad med titler som markerer fremdrift. Trinninnholdet vises ikke i dette oppsettet."
       },
       {
+        "property": "current",
         "title": "Gjeldende trinn",
         "description": "Trinnet leseren er på, regnet fra 1. Tidligere trinn vises som fullført. Brukes av trinnindikatoren."
       }

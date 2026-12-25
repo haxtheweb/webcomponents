@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Inani ekufuneka kubalwe kulo"
       },
       {
+        "property": "prefix",
         "title": "Ngaphambi kwenani"
       },
       {
+        "property": "suffix",
         "title": "Emva kwenani"
       },
       {
+        "property": "value",
         "title": "Amagama endaweni yenani"
       },
       {
+        "property": "label",
         "title": "Oko likubalayo"
-      },
-      {
-        "title": "Idilesi yebali kwi-hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

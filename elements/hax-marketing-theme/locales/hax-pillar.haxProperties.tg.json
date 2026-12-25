@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ном"
       },
       {
+        "property": "phrase",
         "title": "Ибора"
       },
       {
+        "property": "icon",
         "title": "Нишона"
       },
       {
+        "property": "color",
         "title": "Ранг (номи DDD)"
       },
       {
+        "property": "order",
         "title": "Кадом рукн, аз 1 то 7"
       },
       {
+        "property": "compact",
         "title": "Корти хурд"
       },
       {
+        "property": "link",
         "title": "Ном ба куҷо меравад"
       }
     ]

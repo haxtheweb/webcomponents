@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Naam"
       },
       {
+        "property": "phrase",
         "title": "Frase"
       },
       {
+        "property": "icon",
         "title": "Ikoon"
       },
       {
+        "property": "color",
         "title": "Kleur (DDD-naam)"
       },
       {
+        "property": "order",
         "title": "Watter pilaar, 1 tot 7"
       },
       {
+        "property": "compact",
         "title": "Klein kaart"
       },
       {
+        "property": "link",
         "title": "Waar die naam gaan"
       }
     ]

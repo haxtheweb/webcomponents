@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Wanene wannan"
       },
       {
+        "property": "preset",
         "title": "Nau'in hali"
       },
       {
+        "property": "seed",
         "title": "Irin hali"
       },
       {
+        "property": "color",
         "title": "Launin dandamali (sunan DDD)"
       },
       {
+        "property": "link",
         "title": "Inda maɓallin ke zuwa"
       },
       {
+        "property": "label",
         "title": "Rubutun maɓalli"
       }
     ]

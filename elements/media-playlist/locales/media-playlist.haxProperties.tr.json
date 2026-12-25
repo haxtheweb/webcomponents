@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Medya",
         "description": "Oynatma listesindeki videolar ve sesler. Burada düzenlenmez: sayfa ana hattı, içine hangi blokların bırakılabileceğini bilmek için bunu kullanır."
       },

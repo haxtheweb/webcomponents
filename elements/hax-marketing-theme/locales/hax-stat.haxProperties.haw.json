@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Ka helu e helu ai a hiki"
       },
       {
+        "property": "prefix",
         "title": "Ma mua o ka helu"
       },
       {
+        "property": "suffix",
         "title": "Ma hope o ka helu"
       },
       {
+        "property": "value",
         "title": "Nā huaʻōlelo ma kahi o ka helu"
       },
       {
+        "property": "label",
         "title": "Ka mea āna e helu ai"
-      },
-      {
-        "title": "Helu wahi moʻolelo ma hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

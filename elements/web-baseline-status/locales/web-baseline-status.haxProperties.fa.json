@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "شناسهٔ ویژگی",
         "description": "شناسهٔ ویژگی وب، مثلاً anchor-positioning. شناسه‌ها را در webstatus.dev پیدا کنید؛ شناسه بخش آخر URL صفحهٔ ویژگی است."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Calaamad yar"
       },
       {
+        "property": "heading",
         "title": "Cinwaan"
       },
       {
+        "property": "image",
         "title": "Sawir"
       },
       {
+        "property": "alt",
         "title": "Waxa sawirku muujinayo"
       },
       {
+        "property": "flip",
         "title": "Sawirka midigta"
       },
       {
+        "property": "color",
         "title": "Midabka hooska (magaca DDD, madhan wuxuu raacaa midabada)"
       }
     ]

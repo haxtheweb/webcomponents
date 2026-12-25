@@ -16,6 +16,7 @@
         "description": "Awtomatikong kunin ang accent na kulay mula sa teksto ng label."
       },
       {
+        "property": "variant",
         "title": "Kahulugan",
         "description": "Bigyan ang tag ng kulay ng kahulugan. Iwanang blangko para sa neutral na tag.",
         "options": {

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Testu",
         "description": "U testu à scrive appena l'elementu entre in vista."
       },
       {
+        "property": "typing",
         "title": "Scrittura",
         "description": "Mustrà u cursore chì lampighja; l'elementu u definisce mentre ch'ellu scrive."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Ritardu",
         "description": "Millisecondi d'aspettà nanzu chì a scrittura principii."
       },
       {
+        "property": "cursorDuration",
         "title": "Durata di u cursore",
         "description": "Millisecondi durante i quali u cursore cuntinueghja à lampighjà dopu chì u testu hè scrittu."
       },
       {
+        "property": "speed",
         "title": "Velocità",
         "description": "Millisecondi per caratteru; i numeri più bassi scrivenu più prestu."
       }

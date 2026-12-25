@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Taqqoslash ma’lumotlari (JSON)"
       },
       {
+        "property": "a",
         "title": "Chap platforma ID si"
       },
       {
+        "property": "b",
         "title": "O‘ng platforma ID si"
       }
     ]

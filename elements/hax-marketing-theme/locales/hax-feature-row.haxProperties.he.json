@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "תווית קטנה"
       },
       {
+        "property": "heading",
         "title": "כותרת"
       },
       {
+        "property": "image",
         "title": "תמונה"
       },
       {
+        "property": "alt",
         "title": "מה התמונה מראה"
       },
       {
+        "property": "flip",
         "title": "תמונה מימין"
       },
       {
+        "property": "color",
         "title": "צבע הצל (שם DDD, ריק עוקב אחרי הפלטה)"
       }
     ]

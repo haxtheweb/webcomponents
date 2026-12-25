@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "نوٽ",
         "description": "حاشيي جو متن."
       },
       {
+        "property": "noPreview",
         "title": "ڪو پيش منظر ناهي",
         "description": "جڏهن پڙهندڙ انگ تي هوور يا فوڪس ڪري ته نوٽ نه ڏيکاريو."
       }

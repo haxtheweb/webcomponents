@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Ezaugarriaren IDa",
         "description": "Web ezaugarriaren IDa, adibidez anchor-positioning. Aurkitu IDak webstatus.dev-en; IDa ezaugarri-orri baten URLaren azken zatia da."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "نکا لیبل"
       },
       {
+        "property": "heading",
         "title": "سرناواں"
       },
       {
+        "property": "image",
         "title": "تصویر"
       },
       {
+        "property": "alt",
         "title": "تصویر کیہ وکھاندی اے"
       },
       {
+        "property": "flip",
         "title": "تصویر سجے پاسے"
       },
       {
+        "property": "color",
         "title": "پرچھاویں دا رنگ (DDD ناں، خالی تاں پیلیٹ مطابق)"
       }
     ]

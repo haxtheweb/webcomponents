@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Кая алып бара",
         "options": {
           "cloud": "hax.cloud, тарих",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Шул сайттагы адрес (hax.cloud сайтындагы тарих stories/ee450a19 кебек күренә)"
       },
       {
+        "property": "about",
         "title": "Ул нәрсә турында"
       },
       {
+        "property": "compact",
         "title": "Кечкенә чип"
       },
       {
+        "property": "named",
         "title": "Нәрсә турында икәнен төймәдә күрсәтү"
       }
     ]

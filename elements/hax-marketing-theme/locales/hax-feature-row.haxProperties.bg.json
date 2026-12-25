@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Малък етикет"
       },
       {
+        "property": "heading",
         "title": "Заглавие"
       },
       {
+        "property": "image",
         "title": "Картина"
       },
       {
+        "property": "alt",
         "title": "Какво показва картината"
       },
       {
+        "property": "flip",
         "title": "Картина отдясно"
       },
       {
+        "property": "color",
         "title": "Цвят на сянката (име от DDD, празно следва палитрата)"
       }
     ]

@@ -21,6 +21,7 @@
         "description": "টেক্সট সাজাতে ব্যবহৃত আইকন লুকান"
       },
       {
+        "property": "appearance",
         "title": "চেহারা",
         "description": "বোতামটির উপর কতটা জোর দেওয়া হবে।",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "আকার",
         "description": "বোতামের আকার।",
         "options": {

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Ma hea e hele ai",
         "options": {
           "cloud": "hax.cloud, ka moʻolelo",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Helu wahi ma kēlā kahua (ua like ka moʻolelo ma hax.cloud me stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "He aha kona kumuhana"
       },
       {
+        "property": "compact",
         "title": "ʻĀpana liʻiliʻi"
       },
       {
+        "property": "named",
         "title": "Hōʻike i kona kumuhana ma ke pihi"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Numărul figurii",
         "description": "Număr sau etichetă scurtă pentru figură, de ex. 1.3"
       },
       {
+        "property": "description",
         "title": "Descriere",
         "description": "Descrierea scurtă a figurii"
       }

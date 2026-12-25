@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Igama lohlu. Lifundwa ngokuzwakalayo njengelebula yeqembu lamabhokisi okumaka."
       },
       {
+        "property": "items",
         "title": "Izinto",
         "description": "Into ngayinye iyibhokisi lokumaka. Izinto ezimakiwe noma ezikhutshaziwe azikwazi ukushintshwa abafundi."
       },
       {
+        "property": "ordered",
         "title": "Kunezinombolo",
         "description": "Bonisa uhlu olunezinombolo esikhundleni sohlu lwezinhlamvu."
       },
       {
+        "property": "status",
         "title": "Isimo",
         "description": "Ishintsha imibala ukuze ifane ne-stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "I-ID yokugcina",
         "description": "I-ID eyingqayizivele esetshenziselwa ukukhumbula inqubekelaphambili yomfundi edivayisini yakhe. Ikhiqizwa ngokuzenzakalelayo; yishintshe kuphela ukuze wabelane ngenqubekelaphambili phakathi kwezinhlu noma uqale kabusha."
       }

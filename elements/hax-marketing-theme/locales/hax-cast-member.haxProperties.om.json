@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kun eenyu"
       },
       {
+        "property": "preset",
         "title": "Gosa taatoo"
       },
       {
+        "property": "seed",
         "title": "Sanyii taatoo"
       },
       {
+        "property": "color",
         "title": "Halluu waltajjii (maqaa DDD)"
       },
       {
+        "property": "link",
         "title": "Qabduun eessa deema"
       },
       {
+        "property": "label",
         "title": "Barreeffama qabduu"
       }
     ]

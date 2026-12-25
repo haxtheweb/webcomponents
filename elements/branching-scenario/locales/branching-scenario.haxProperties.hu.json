@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cím",
         "description": "A forgatókönyv neve, a fejlécében jelenik meg."
       },
       {
+        "property": "start",
         "title": "Kezdő jelenet",
         "description": "Annak a jelenetnek az azonosítója, ahol a tanulók kezdenek. Hagyja üresen az első jelenettel való kezdéshez."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kiemelőszín",
         "description": "Opcionális szín a fejléccímkéhez, a gombokhoz és a választások széléhez."
       }

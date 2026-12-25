@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Sino ito"
       },
       {
+        "property": "preset",
         "title": "Uri ng karakter"
       },
       {
+        "property": "seed",
         "title": "Seed ng karakter"
       },
       {
+        "property": "color",
         "title": "Kulay ng entablado (pangalan sa DDD)"
       },
       {
+        "property": "link",
         "title": "Kung saan pupunta ang button"
       },
       {
+        "property": "label",
         "title": "Teksto ng button"
       }
     ]

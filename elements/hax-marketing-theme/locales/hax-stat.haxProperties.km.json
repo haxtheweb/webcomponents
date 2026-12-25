@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "លេខដែលត្រូវរាប់ដល់"
       },
       {
+        "property": "prefix",
         "title": "មុនលេខ"
       },
       {
+        "property": "suffix",
         "title": "ក្រោយលេខ"
       },
       {
+        "property": "value",
         "title": "ពាក្យជំនួសលេខ"
       },
       {
+        "property": "label",
         "title": "អ្វីដែលវារាប់"
-      },
-      {
-        "title": "អាសយដ្ឋានរឿងនៅលើ hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

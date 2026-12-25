@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Cikk neve",
         "description": "Keresendő szó a Wikipédián."
       },
       {
+        "property": "hideTitle",
         "title": "Cím elrejtése",
         "description": "Megjelenjen-e a cikk címe vagy sem."
       },
       {
+        "property": "language",
         "title": "Nyelv",
         "description": "A cikk nyelve.",
         "options": {

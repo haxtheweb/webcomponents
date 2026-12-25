@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Tipo di input",
         "description": "Come lo studente indica come sta andando. Entrambi usano una scala da 0 a 4 (voto: F=0, D=1, C=2, B=3, A=4; umore: molto basso=0 a ottimo=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Domanda",
         "description": "Domanda per lo studente. Lascia vuoto per usare quella predefinita per il tipo di input."
       },
       {
+        "property": "nudges",
         "title": "Spunti",
         "description": "Feedback mostrato per un intervallo di risposte. Viene usato il primo intervallo corrispondente."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiqueta",
         "description": "Nom del grup que anuncien els lectors de pantalla, com ara Consells o Novetats."
       },
       {
+        "slot": "",
         "title": "Notes",
         "description": "Les notes destacades del grup. També s'hi poden afegir targetes d'instruccions, notes laterals i cites emmarcades."
       }

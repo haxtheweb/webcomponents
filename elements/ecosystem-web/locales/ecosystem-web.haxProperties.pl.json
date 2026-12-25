@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dane sieci",
         "description": "URL pakietu JSON z sieciami (budowany w PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Sieć",
         "description": "ID sieci pokazywanej najpierw; main to sieć ekosystemu."
       },
       {
+        "property": "node",
         "title": "Wybrany kafelek",
         "description": "ID kafelka do zaznaczenia po otwarciu sieci."
       },
       {
+        "property": "tour",
         "title": "Wycieczka",
         "description": "ID wycieczki, od której zacząć."
       },
       {
+        "property": "listView",
         "title": "Zacznij w widoku listy",
         "description": "Pokaż sieć jako zagnieżdżone listy zamiast rysunku."
       },
       {
+        "property": "compact",
         "title": "Tylko rysunek",
         "description": "Pokaż sam rysunek jako ilustrację: bez nagłówka, wycieczek, szczegółów i paska kroków."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Odczyt według",
         "description": "Zacznij od odczytu każdego kafelka według jednej miary.",
         "options": {

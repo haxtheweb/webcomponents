@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "文章名字",
         "description": "勒维基百科里向寻个词。"
       },
       {
+        "property": "hideTitle",
         "title": "收起标题",
         "description": "阿要显示文章个标题。"
       },
       {
+        "property": "language",
         "title": "语言",
         "description": "文章个语言。",
         "options": {

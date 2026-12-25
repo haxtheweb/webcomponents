@@ -21,6 +21,7 @@
         "description": "Hūnā i ka ikona i hoʻohana ʻia e hoʻonani ai i ke kikokikona"
       },
       {
+        "property": "appearance",
         "title": "Helehelena",
         "description": "Ka nui o ke koʻikoʻi o ke pihi.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Nui",
         "description": "Nui o ke pihi.",
         "options": {

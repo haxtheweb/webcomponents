@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Nombre à atteindre"
       },
       {
+        "property": "prefix",
         "title": "Avant le nombre"
       },
       {
+        "property": "suffix",
         "title": "Après le nombre"
       },
       {
+        "property": "value",
         "title": "Des mots au lieu d'un nombre"
       },
       {
+        "property": "label",
         "title": "Ce qu'il compte"
-      },
-      {
-        "title": "Adresse de l'histoire sur hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

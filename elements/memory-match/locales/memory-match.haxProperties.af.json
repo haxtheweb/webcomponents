@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Die opdrag wat in die opskrif gewys word, byvoorbeeld: Pas die term by sy taak."
       },
       {
+        "property": "pairs",
         "title": "Pare",
         "description": "Elke paar is twee kaarte wat bymekaar hoort, gewoonlik 'n term en sy betekenis. 'n Kant benodig teks, 'n beeld, of albei."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksentkleur",
         "description": "Opsionele kleur vir die opskrifskyfie, die kaartagterkante en die knoppie."
       }

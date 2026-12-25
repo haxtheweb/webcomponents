@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judul",
         "description": "Nama latihan ini, ditampilkan di judulnya."
       },
       {
+        "property": "operations",
         "title": "Operasi",
         "description": "Jenis soal yang ditanyakan. Pelajar dapat mematikan salah satunya sebelum mulai.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Angka terkecil",
         "description": "Angka terkecil yang digunakan dalam soal. Bilangan bulat, 0 atau lebih."
       },
       {
+        "property": "max",
         "title": "Angka terbesar",
         "description": "Angka terbesar yang digunakan dalam soal. Hasil dan pembagi dalam pembagian juga tetap dalam rentang ini."
       },
       {
+        "property": "count",
         "title": "Jumlah soal",
         "description": "Berapa banyak soal dalam satu putaran (1 sampai 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Batas waktu",
         "description": "Detik yang diizinkan untuk satu putaran penuh. 0 berarti tanpa pengatur waktu, dan ini bawaannya: latihan berwaktu merugikan pelajar yang membutuhkan lebih banyak waktu. Jika diatur, pelajar tetap dapat mematikan pengatur waktu untuk diri mereka sendiri."
       },
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna label judul dan tombol. Biarkan kosong untuk mengikuti tema."
       }

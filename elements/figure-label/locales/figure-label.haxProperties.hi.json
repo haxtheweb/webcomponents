@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "आकृति संख्या",
         "description": "आकृति के लिए संख्या या छोटा लेबल, जैसे 1.3"
       },
       {
+        "property": "description",
         "title": "विवरण",
         "description": "आकृति का छोटा विवरण"
       }

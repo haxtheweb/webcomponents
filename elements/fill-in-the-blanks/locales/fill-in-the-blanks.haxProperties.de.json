@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Einklappbar",
         "description": "Zeigt diese Frage als Zeile an, die sich öffnen und schließen lässt. Das Öffnen einer Frage schließt die anderen einklappbaren Fragen daneben."
       },
       {
+        "property": "collapsed",
         "title": "Eingeklappt starten",
         "description": "Wenn einklappbar, wird die Frage als geschlossene Zeile angezeigt, die nur die Frage und ihren Status zeigt."
       },

@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "ஐகான்"
       },
       {
+        "property": "label",
         "title": "லேபிள்"
       }
     ]

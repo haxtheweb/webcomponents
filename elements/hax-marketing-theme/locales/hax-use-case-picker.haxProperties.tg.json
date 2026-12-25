@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Суроғаи HAX дар браузер",
         "description": "Ҷое, ки пайванд мекушояд; ба он ?skeleton= ва &name= илова мешаванд"
       },
       {
+        "property": "exclude",
         "title": "Сомонаҳои ибтидоӣ барои хориҷ кардан",
         "description": "Номҳои мошинӣ, бо вергул ҷудо шуда"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Рӯйхати сомонаҳои ибтидоӣ",
         "description": "Суроғаи рӯйхати skeleton (форматеро, ки app-hax мехонад)"
       }

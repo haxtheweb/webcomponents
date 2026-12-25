@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Datos da rede",
         "description": "URL do paquete JSON de redes (construído en PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Rede",
         "description": "Id da rede que mostrar primeiro; main é a rede do ecosistema."
       },
       {
+        "property": "node",
         "title": "Mosaico seleccionado",
         "description": "Id dun mosaico que seleccionar cando se abre a rede."
       },
       {
+        "property": "tour",
         "title": "Percorrido",
         "description": "Id dun percorrido polo que comezar."
       },
       {
+        "property": "listView",
         "title": "Comezar na vista de lista",
         "description": "Mostrar a rede como listas aniñadas en vez do debuxo."
       },
       {
+        "property": "compact",
         "title": "Só o debuxo",
         "description": "Mostrar só o debuxo, como figura: sen cabeceira, percorridos, detalles nin barra de pasos."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Lido por",
         "description": "Comezar con todos os mosaicos lidos segundo unha medida.",
         "options": {

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Число, до якого відлічувати"
       },
       {
+        "property": "prefix",
         "title": "Перед числом"
       },
       {
+        "property": "suffix",
         "title": "Після числа"
       },
       {
+        "property": "value",
         "title": "Слова замість числа"
       },
       {
+        "property": "label",
         "title": "Що воно рахує"
-      },
-      {
-        "title": "Адреса історії на hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

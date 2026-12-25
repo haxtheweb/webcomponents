@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Izenburua",
         "description": "Diagramaren gainean erakusten da eta haren izen gisa erabiltzen da."
       },
       {
+        "property": "code",
         "title": "Diagramaren iturburua",
         "description": "Mermaid testua, adibidez: flowchart TD, eta gero lerro bat esteka bakoitzeko, adibidez A[Draft] --> B{Ready?}. Gehitu |label| gezi baten ondoren etiketatzeko. Marrazkia idatzi ahala eguneratzen da."
       },
       {
+        "property": "description",
         "title": "Testu-alternatiba",
         "description": "Deskribatu diagramak zer erakusten duen ikusi ezin dutenentzat. Utzi hutsik fluxu-diagrama batean urratsak zuretzat zerrendatzeko."
       },
       {
+        "slot": "caption",
         "title": "Irudi-oina",
         "description": "Diagramaren azpian erakusten den aukerako oina."
       },
       {
+        "property": "showSource",
         "title": "Erakutsi iturburua",
         "description": "Erakutsi diagramaren testua marrazkiaren ondoan."
       },
       {
+        "property": "showDescription",
         "title": "Erakutsi testu-alternatiba",
         "description": "Erakutsi testu-alternatiba marrazkiaren azpian. Pantaila-irakurgailuentzat beti dago eskuragarri."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Iturburu-fitxategia",
         "description": "Goiko testuaren ordez marraztu beharreko .mmd fitxategi baten helbidea (https edo gune honetako bide bat)."
       },
       {
+        "property": "accentColor",
         "title": "Azentu-kolorea",
         "description": "Goiburuko ikono-txartelaren kolorea."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ایہہ کون اے"
       },
       {
+        "property": "preset",
         "title": "کردار دی قسم"
       },
       {
+        "property": "seed",
         "title": "کردار بیج"
       },
       {
+        "property": "color",
         "title": "سٹیج رنگ (DDD ناں)"
       },
       {
+        "property": "link",
         "title": "بٹن کتھے جاندا اے"
       },
       {
+        "property": "label",
         "title": "بٹن ٹیکسٹ"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "ब्राउज़र में HAX का पता",
         "description": "लिंक कहाँ खुलता है; इसमें ?skeleton= और &name= जोड़े जाते हैं"
       },
       {
+        "property": "exclude",
         "title": "छोड़ने वाली स्टार्टर साइटें",
         "description": "मशीन नाम, अल्पविराम से अलग"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "स्टार्टर साइट सूची",
         "description": "स्केलेटन सूची का पता (वह प्रारूप जो app-hax पढ़ता है)"
       }

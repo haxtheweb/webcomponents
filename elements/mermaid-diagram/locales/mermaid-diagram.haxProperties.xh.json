@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Isihloko",
         "description": "Kuboniswa ngaphezulu komzobo kwaye kusetyenziswa njengegama lawo."
       },
       {
+        "property": "code",
         "title": "Umthombo womzobo",
         "description": "Isicatshulwa se-Mermaid, umzekelo: flowchart TD, emva koko umgca omnye ngekhonkco ngalinye elifana no-A[Draft] --> B{Ready?}. Yongeza |label| emva kotolo ukulunika ilebhile. Umzobo uyahlaziyeka njengoko uchwetheza."
       },
       {
+        "property": "description",
         "title": "Enye indlela yesicatshulwa",
         "description": "Chaza oko kuboniswa ngumzobo kubantu abangakwaziyo ukuwubona. Shiya kungenanto kwitshati yokuhamba ukuze amanyathelo ayo adweliswe wena."
       },
       {
+        "slot": "caption",
         "title": "Ingcaciso",
         "description": "Ingcaciso engakhethwa eboniswa ngezantsi komzobo."
       },
       {
+        "property": "showSource",
         "title": "Bonisa umthombo",
         "description": "Bonisa isicatshulwa somzobo ecaleni komzobo."
       },
       {
+        "property": "showDescription",
         "title": "Bonisa isicatshulwa esingenye indlela",
         "description": "Bonisa isicatshulwa esingenye indlela ngezantsi komzobo. Sihlala sifumaneka kubafundi besikrini."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Ifayile yomthombo",
         "description": "Idilesi yefayile ye-.mmd eza kuzotywa endaweni yesicatshulwa esingentla (https okanye indlela kule sayithi)."
       },
       {
+        "property": "accentColor",
         "title": "Umbala wogxininiso",
         "description": "Umbala wetshiphu yempawu kwisihloko."
       }

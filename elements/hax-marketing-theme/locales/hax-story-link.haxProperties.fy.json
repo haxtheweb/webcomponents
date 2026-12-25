@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Wêr't it hinne giet",
         "options": {
           "cloud": "hax.cloud, it ferhaal",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adres op dy side (in ferhaal op hax.cloud sjocht der út as stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Wêr't it oer giet"
       },
       {
+        "property": "compact",
         "title": "Lyts tsjip"
       },
       {
+        "property": "named",
         "title": "Lit yn de knop sjen wêr't it oer giet"
       }
     ]

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Scenos ID",
         "description": "Į ką veda pasirinkimai: nuoroda į #, po kurio eina šis ID, veda į šią sceną. Raidės, skaičiai ir brūkšneliai."
       },
       {
+        "property": "heading",
         "title": "Antraštė",
         "description": "Scenos antraštė."
       },
       {
+        "property": "ending",
         "title": "Pabaiga",
         "description": "Ar ši scena užbaigia kelią ir kaip jis baigėsi.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Rezultatas",
         "description": "Rezultatas už šios pabaigos pasiekimą. Didžiausias scenarijaus pabaigos rezultatas yra maksimumas."
       }

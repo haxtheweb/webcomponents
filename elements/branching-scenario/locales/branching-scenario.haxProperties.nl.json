@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Naam van het scenario, getoond in de kop."
       },
       {
+        "property": "start",
         "title": "Beginscène",
         "description": "Scène-ID van de scène waar leerlingen beginnen. Laat leeg om bij de eerste scène te beginnen."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Accentkleur",
         "description": "Optionele kleur voor het kopetiket, de knoppen en de rand van een keuze."
       }

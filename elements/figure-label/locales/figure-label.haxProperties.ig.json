@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Nọmba ihe osise",
         "description": "Nọmba ma ọ bụ akara aha dị mkpụmkpụ maka ihe osise ahụ, dịka 1.3"
       },
       {
+        "property": "description",
         "title": "Nkọwa",
         "description": "Nkọwa dị mkpụmkpụ nke ihe osise ahụ"
       }

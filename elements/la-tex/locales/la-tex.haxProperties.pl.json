@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Tło obrazu",
         "description": "Tło za rysowanymi obrazami. Automatycznie dodaje je tylko wtedy, gdy rysunek byłby słabo widoczny na stronie, np. ciemne linie w trybie ciemnym.",
         "options": {

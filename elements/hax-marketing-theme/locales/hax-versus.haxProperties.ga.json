@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Ceannteideal"
       },
       {
+        "property": "link",
         "title": "Cá dtéann an cnaipe"
       },
       {
+        "property": "label",
         "title": "Téacs an chnaipe"
       },
       {
+        "property": "left",
         "title": "Síol an charachtair chlé"
       },
       {
+        "property": "right",
         "title": "Síol an charachtair dheis"
       }
     ]

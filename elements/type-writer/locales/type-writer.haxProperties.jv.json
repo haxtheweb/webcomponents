@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teks",
         "description": "Teks sing diketik sawise elemen digulung katon."
       },
       {
+        "property": "typing",
         "title": "Ngetik",
         "description": "Tampilake kursor kedhip; elemen nyetel iki nalika ngetik."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Tundha",
         "description": "Milidetik ngenteni sadurunge wiwit ngetik."
       },
       {
+        "property": "cursorDuration",
         "title": "Suwene kursor",
         "description": "Milidetik kursor tetep kedhip sawise teks diketik."
       },
       {
+        "property": "speed",
         "title": "Kacepetan",
         "description": "Milidetik saben karakter; angka luwih cilik ngetik luwih cepet."
       }

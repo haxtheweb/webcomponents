@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "लेबल",
         "description": "संख्या काय मोजते."
       },
       {
+        "property": "value",
         "title": "मूल्य",
         "description": "संख्या. साधी संख्या पानाच्या भाषेनुसार गटबद्ध केली जाते; इतर काहीही लिहिल्याप्रमाणे दिसते."
       },
       {
+        "property": "change",
         "title": "बदल",
         "description": "ती कशी बदलली, शब्दांत, जसे या सत्रात 6%."
       },
       {
+        "property": "trend",
         "title": "दिशा",
         "description": "बदल वर आहे की खाली.",
         "options": {

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Koptekst foar it diagram; ek brûkt as syn tagonklike namme."
       },
       {
+        "property": "maxScore",
         "title": "Maksimale skoare",
         "description": "Heechste wearde op de skaal."
       },
       {
+        "property": "categories",
         "title": "Kategoryen",
         "description": "Ien kategory per rigel. Op syn minst 3 nedich."
       },
       {
+        "property": "scores",
         "title": "Skoares",
         "description": "Getallen skieden troch komma's, ien per kategory yn deselde folchoarder."
       },
       {
+        "property": "targetScores",
         "title": "Doelskoares",
         "description": "Getallen skieden troch komma's, ien per kategory yn deselde folchoarder."
       },
       {
+        "property": "showLegend",
         "title": "Leginde sjen litte",
         "description": "In leginde sjen litte dy't de skoares en de doelen neamt."
       },
       {
+        "property": "compact",
         "title": "Kompakt",
         "description": "Lytser diagram sûnder labels, leginde of gegevenstabel. Gean mei de mûs oer in punt om de wearden te sjen."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Skoarelabel",
         "description": "Leginde- en tabellabel foar de skoares."
       },
       {
+        "property": "targetLabel",
         "title": "Doellabel",
         "description": "Leginde- en tabellabel foar de doelen."
       }

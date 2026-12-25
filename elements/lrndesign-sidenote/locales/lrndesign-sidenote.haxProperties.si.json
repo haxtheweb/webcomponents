@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ලේබලය",
         "description": "පැති සටහනේ ලේබලය."
       },
       {
+        "property": "icon",
         "title": "නිරූපකය",
         "description": "පැති සටහනේ නිරූපකය."
       },
       {
+        "slot": "",
         "title": "අන්තර්ගතය",
         "description": "පැති සටහනේ අන්තර්ගතය."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "වර්ණය",
         "description": "පැති සටහන පැහැගන්වන වර්ණය."
       }

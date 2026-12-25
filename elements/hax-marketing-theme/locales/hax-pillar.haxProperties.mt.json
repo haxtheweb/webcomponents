@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Isem"
       },
       {
+        "property": "phrase",
         "title": "Frażi"
       },
       {
+        "property": "icon",
         "title": "Ikona"
       },
       {
+        "property": "color",
         "title": "Kulur (isem DDD)"
       },
       {
+        "property": "order",
         "title": "Liema pilastru, 1 sa 7"
       },
       {
+        "property": "compact",
         "title": "Karta żgħira"
       },
       {
+        "property": "link",
         "title": "Fejn imur l-isem"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "فایل H5P",
         "description": "یک فایل .h5p بارگذاری کنید یا پیوند دهید. در مرورگر باز می‌شود؛ به سرور H5P نیازی نیست."
       }

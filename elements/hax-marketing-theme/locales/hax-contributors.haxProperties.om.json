@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faayilii galmee maqaa (JSON)"
       },
       {
+        "property": "show",
         "title": "Mul'ata: landed, lab ykn code"
       },
       {
+        "property": "limit",
         "title": "Baay'ina namoota agarsiifamanii (0 hunda)"
       }
     ]

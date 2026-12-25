@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Numele scenariului, afișat în antet."
       },
       {
+        "property": "start",
         "title": "Scena de start",
         "description": "Id-ul scenei de la care încep cursanții. Lăsați gol pentru a începe de la prima scenă."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Culoare de accent",
         "description": "Culoare opțională pentru eticheta din antet, butoane și marginea unei alegeri."
       }

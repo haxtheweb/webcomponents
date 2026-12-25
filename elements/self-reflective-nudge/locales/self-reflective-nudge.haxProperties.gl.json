@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Tipo de entrada",
         "description": "Como informa o alumno de como lle está indo. Ambos usan unha escala de 0 a 4 (nota: F=0, D=1, C=2, B=3, A=4; ánimo: moi baixo=0 a excelente=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pregunta",
         "description": "Pregunta para o alumno. Déixaa baleira para usar a predeterminada segundo o tipo de entrada."
       },
       {
+        "property": "nudges",
         "title": "Estímulos",
         "description": "Comentarios que se mostran para un intervalo de respostas. Úsase o primeiro intervalo que coincida."
       }

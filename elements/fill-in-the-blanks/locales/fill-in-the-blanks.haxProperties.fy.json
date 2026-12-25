@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Ynklapber",
         "description": "Lit dizze fraach sjen as in rige dy't iepen- en ticht giet. As der ien iepen giet, geane de oare ynklapbere fragen deniken ticht."
       },
       {
+        "property": "collapsed",
         "title": "Ynklapt starte",
         "description": "As ynklapber, start as in sletten rige dy't allinnich de fraach en de status toant."
       },

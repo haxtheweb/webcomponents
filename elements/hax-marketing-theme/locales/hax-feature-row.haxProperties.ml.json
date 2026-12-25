@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ചെറിയ ലേബൽ"
       },
       {
+        "property": "heading",
         "title": "തലക്കെട്ട്"
       },
       {
+        "property": "image",
         "title": "ചിത്രം"
       },
       {
+        "property": "alt",
         "title": "ചിത്രം എന്ത് കാണിക്കുന്നു"
       },
       {
+        "property": "flip",
         "title": "ചിത്രം വലതുവശത്ത്"
       },
       {
+        "property": "color",
         "title": "നിഴൽ നിറം (DDD പേര്, ശൂന്യമെങ്കിൽ പാലറ്റ് പിന്തുടരും)"
       }
     ]

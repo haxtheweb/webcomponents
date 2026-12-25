@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiķete",
         "description": "Ko skaitlis mēra."
       },
       {
+        "property": "value",
         "title": "Vērtība",
         "description": "Skaitlis. Vienkāršs skaitlis tiek grupēts atbilstoši lapas valodai; viss pārējais tiek rādīts, kā uzrakstīts."
       },
       {
+        "property": "change",
         "title": "Izmaiņa",
         "description": "Kā tas mainījās, vārdiem, piemēram, 6% šajā semestrī."
       },
       {
+        "property": "trend",
         "title": "Virziens",
         "description": "Vai izmaiņa ir uz augšu vai uz leju.",
         "options": {

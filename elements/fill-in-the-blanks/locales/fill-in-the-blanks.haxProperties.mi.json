@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Taea te whakaiti",
         "description": "Whakaatu i tēnei pātai hei rārangi ka tuwhera, ka katia. Ina tuwhera tētahi, ka katia ētahi atu pātai taea te whakaiti i tōna taha."
       },
       {
+        "property": "collapsed",
         "title": "Tīmata kua whakaiti",
         "description": "Mēnā e taea ana te whakaiti, me tīmata hei rārangi kati e whakaatu ana i te pātai me tōna tūnga anake."
       },

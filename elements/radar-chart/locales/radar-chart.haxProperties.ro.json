@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Titlul diagramei; folosit și ca nume accesibil."
       },
       {
+        "property": "maxScore",
         "title": "Scor maxim",
         "description": "Cea mai mare valoare de pe scală."
       },
       {
+        "property": "categories",
         "title": "Categorii",
         "description": "O categorie pe rând. Necesită cel puțin 3."
       },
       {
+        "property": "scores",
         "title": "Scoruri",
         "description": "Numere separate prin virgulă, câte unul pentru fiecare categorie, în aceeași ordine."
       },
       {
+        "property": "targetScores",
         "title": "Scoruri țintă",
         "description": "Numere separate prin virgulă, câte unul pentru fiecare categorie, în aceeași ordine."
       },
       {
+        "property": "showLegend",
         "title": "Afișați legenda",
         "description": "Afișați o legendă care numește scorurile și țintele."
       },
       {
+        "property": "compact",
         "title": "Compact",
         "description": "Diagramă mai mică, fără etichete, legendă sau tabel de date. Treceți cu mouse-ul peste un punct pentru a-i vedea valorile."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Eticheta scorului",
         "description": "Eticheta din legendă și tabel pentru scoruri."
       },
       {
+        "property": "targetLabel",
         "title": "Eticheta țintei",
         "description": "Eticheta din legendă și tabel pentru ținte."
       }

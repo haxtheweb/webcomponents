@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "タイトル",
         "description": "シナリオの名前。ヘッダーに表示されます。"
       },
       {
+        "property": "start",
         "title": "開始場面",
         "description": "学習者が最初に始める場面の ID。空欄にすると最初の場面から始まります。"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "アクセントカラー",
         "description": "ヘッダーのチップ、ボタン、選択肢の縁に使う色（任意）。"
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adiresi ya HAX mu msakatuli",
         "description": "Komwe ulalo umatsegukira; umawonjezeredwa ?skeleton= ndi &name="
       },
       {
+        "property": "exclude",
         "title": "Masamba oyambira oti asiyidwe",
         "description": "Mayina a makina, olekanitsidwa ndi koma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Mndandanda wa masamba oyambira",
         "description": "Adiresi ya mndandanda wa skeleton (mtundu womwe app-hax imawerenga)"
       }

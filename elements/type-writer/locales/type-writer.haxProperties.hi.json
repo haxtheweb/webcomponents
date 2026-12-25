@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "टेक्स्ट",
         "description": "एलिमेंट के दृश्य में स्क्रॉल होने पर टाइप होने वाला टेक्स्ट।"
       },
       {
+        "property": "typing",
         "title": "टाइप हो रहा है",
         "description": "टिमटिमाता कर्सर दिखाएँ; एलिमेंट टाइप करते समय इसे सेट करता है।"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "विलंब",
         "description": "टाइपिंग शुरू होने से पहले प्रतीक्षा के मिलीसेकंड।"
       },
       {
+        "property": "cursorDuration",
         "title": "कर्सर अवधि",
         "description": "टेक्स्ट टाइप होने के बाद कर्सर कितने मिलीसेकंड टिमटिमाता रहता है।"
       },
       {
+        "property": "speed",
         "title": "गति",
         "description": "प्रति अक्षर मिलीसेकंड; कम संख्याएँ तेज़ टाइप करती हैं।"
       }

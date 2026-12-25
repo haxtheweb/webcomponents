@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "სტატიის სახელი",
         "description": "სიტყვა Wikipedia-ში საძიებლად."
       },
       {
+        "property": "hideTitle",
         "title": "სათაურის დამალვა",
         "description": "უნდა თუ არა სტატიის სათაურის ჩვენება."
       },
       {
+        "property": "language",
         "title": "ენა",
         "description": "სტატიის ენა.",
         "options": {

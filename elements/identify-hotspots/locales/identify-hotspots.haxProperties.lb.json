@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Bild",
         "description": "D'Bild, an deem d'Léierender sichen."
       },
       {
+        "property": "alt",
         "title": "Alternativen Text",
         "description": "Beschreift d'Bild fir Leit, déi et net gesi kënnen. Et gëtt ni als Titel gewisen."
       },
       {
+        "property": "mediaTitle",
         "title": "Titel",
         "description": "E kuerze sichtbaren Titel iwwer dem Bild."
       },
       {
+        "property": "question",
         "title": "Fro",
         "description": "Wat d'Léierender am Bild solle fannen."
       },
       {
+        "property": "answers",
         "title": "Äntwerten",
         "description": "All Äntwert ass en Oval mat engem Numm um Bild. Positioun a Gréisst sinn a Prozent vum Bild, vum ieweschte lénksen Eck aus gemooss. Während der Beaarbechtung ass all Äntwert um Bild ëmrannt."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Versich",
         "description": "Wéi oft e Léierende probéiere kann. 0 heescht onbegrenzt."
       },
       {
+        "property": "maxMisses",
         "title": "Erlaabt Feeler",
         "description": "No wéi vill Feeler e Versuch eriwwer ass. 0 heescht onbegrenzt, an d'Léierender kréien e Knäppchen „Ofschléissen“."
       },
       {
+        "property": "collapsible",
         "title": "Zouklappbar",
         "description": "Dës Fro als Zeil weisen, déi op- an zougeet. Wann eng opgeet, ginn déi aner zouklappbar Froen dernieft zou."
       },
       {
+        "property": "collapsed",
         "title": "Zougeklappt ufänken",
         "description": "Wann zouklappbar, als zou Zeil ufänken, déi just d'Fro an hire Status weist."
       },
       {
+        "property": "gradingFormat",
         "title": "Bewäertungsformat",
         "description": "OER Schema: Bewäertungsformat fir dës Evaluatioun (z. B. Punkten, Buschtaf, Prozent, Ofschloss)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Léierzil",
         "description": "OER Schema: Léierzil, dat mat dëser Evaluatioun verbonnen ass."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Numm vum Quiz",
         "description": "Quiznumm, deen an xAPI-gesteierten Ëmfelder fir d'Identifikatioun vun dësem Element weidergeleet gëtt"
       },
       {
+        "property": "forCourse",
         "title": "Cours",
         "description": "OER Schema: Cours, fir deen dës Evaluatioun geduecht ass."
       }

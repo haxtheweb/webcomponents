@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "სიის ფაილი (JSON)"
       },
       {
+        "property": "show",
         "title": "ხედი: landed, lab ან code"
       },
       {
+        "property": "limit",
         "title": "მაქსიმუმ რამდენი ადამიანი გამოჩნდეს (0 ნიშნავს ყველას)"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Kis címke"
       },
       {
+        "property": "heading",
         "title": "Címsor"
       },
       {
+        "property": "image",
         "title": "Kép"
       },
       {
+        "property": "alt",
         "title": "Mit ábrázol a kép"
       },
       {
+        "property": "flip",
         "title": "Kép a jobb oldalon"
       },
       {
+        "property": "color",
         "title": "Árnyék színe (DDD név, üresen a palettát követi)"
       }
     ]

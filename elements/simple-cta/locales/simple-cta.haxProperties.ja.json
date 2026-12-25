@@ -21,6 +21,7 @@
         "description": "テキストを強調するアイコンを非表示にします"
       },
       {
+        "property": "appearance",
         "title": "外観",
         "description": "ボタンをどれだけ強調するか。",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "サイズ",
         "description": "ボタンのサイズ。",
         "options": {

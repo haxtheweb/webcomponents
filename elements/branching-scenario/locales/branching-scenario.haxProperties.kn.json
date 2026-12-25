@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ಶೀರ್ಷಿಕೆ",
         "description": "ಸನ್ನಿವೇಶದ ಹೆಸರು, ಅದರ ಶೀರ್ಷಿಕೆಯಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ."
       },
       {
+        "property": "start",
         "title": "ಆರಂಭಿಕ ದೃಶ್ಯ",
         "description": "ಕಲಿಯುವವರು ಪ್ರಾರಂಭಿಸುವ ದೃಶ್ಯದ id. ಮೊದಲ ದೃಶ್ಯದಿಂದ ಪ್ರಾರಂಭಿಸಲು ಖಾಲಿ ಬಿಡಿ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ಉಚ್ಚಾರಣಾ ಬಣ್ಣ",
         "description": "ಶೀರ್ಷಿಕೆ ಚಿಪ್, ಬಟನ್‌ಗಳು ಮತ್ತು ಆಯ್ಕೆಯ ಅಂಚಿಗೆ ಐಚ್ಛಿಕ ಬಣ್ಣ."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fayilo ya H5P",
         "description": "Kwezani kapena lumikizani fayilo ya .h5p. Imatsegulidwa mu msakatuli; seva ya H5P sikufunika."
       }

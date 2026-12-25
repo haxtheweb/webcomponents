@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Scen-id",
         "description": "Det som val länkar till: en länk till # följt av detta id leder till den här scenen. Bokstäver, siffror och bindestreck."
       },
       {
+        "property": "heading",
         "title": "Rubrik",
         "description": "Scenens rubrik."
       },
       {
+        "property": "ending",
         "title": "Slut",
         "description": "Om den här scenen avslutar en väg, och hur det gick.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Poäng",
         "description": "Poäng för att nå det här slutet. Den högsta slutpoängen i scenariot är maxpoängen."
       }

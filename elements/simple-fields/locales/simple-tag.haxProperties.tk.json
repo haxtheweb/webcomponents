@@ -16,6 +16,7 @@
         "description": "Aksent reňkini belginiň tekstinden awtomatik kesgitle."
       },
       {
+        "property": "variant",
         "title": "Manysy",
         "description": "Bellige manyly reňk beriň. Bitarap bellik üçin boş goýuň.",
         "options": {

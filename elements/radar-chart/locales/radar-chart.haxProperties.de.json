@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Überschrift des Diagramms; wird auch als barrierefreier Name verwendet."
       },
       {
+        "property": "maxScore",
         "title": "Höchstpunktzahl",
         "description": "Höchster Wert der Skala."
       },
       {
+        "property": "categories",
         "title": "Kategorien",
         "description": "Eine Kategorie pro Zeile. Mindestens 3 erforderlich."
       },
       {
+        "property": "scores",
         "title": "Werte",
         "description": "Durch Kommas getrennte Zahlen, eine pro Kategorie in derselben Reihenfolge."
       },
       {
+        "property": "targetScores",
         "title": "Zielwerte",
         "description": "Durch Kommas getrennte Zahlen, eine pro Kategorie in derselben Reihenfolge."
       },
       {
+        "property": "showLegend",
         "title": "Legende anzeigen",
         "description": "Eine Legende anzeigen, die Werte und Ziele benennt."
       },
       {
+        "property": "compact",
         "title": "Kompakt",
         "description": "Kleineres Diagramm ohne Beschriftungen, Legende oder Datentabelle. Fahre mit der Maus über einen Punkt, um seine Werte zu sehen."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Beschriftung der Werte",
         "description": "Legenden- und Tabellenbeschriftung für die Werte."
       },
       {
+        "property": "targetLabel",
         "title": "Beschriftung der Ziele",
         "description": "Legenden- und Tabellenbeschriftung für die Ziele."
       }

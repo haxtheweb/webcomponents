@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Kan walitti maramu",
         "description": "Gaaffii kana akka sarara banamuu fi cufamu agarsiisi. Tokko banuun gaaffilee walitti maramoo cinaa jiran cufa."
       },
       {
+        "property": "collapsed",
         "title": "Walitti maramee jalqabi",
         "description": "Yeroo walitti maramu, akka sarara cufamee gaaffii fi haala isaa qofa agarsiisu jalqabi."
       },

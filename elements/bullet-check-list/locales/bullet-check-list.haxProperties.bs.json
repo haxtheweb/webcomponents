@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Naziv liste. Čita se naglas kao oznaka grupe polja za potvrdu."
       },
       {
+        "property": "items",
         "title": "Stavke",
         "description": "Svaka stavka je polje za potvrdu. Čitaoci ne mogu mijenjati označene ili onemogućene stavke."
       },
       {
+        "property": "ordered",
         "title": "Numerisano",
         "description": "Prikaži numerisanu listu umjesto liste s oznakama."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Mijenja boje da odgovaraju stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Id pohrane",
         "description": "Jedinstveni id koji se koristi za pamćenje napretka čitaoca na njegovom uređaju. Generiše se automatski; mijenjajte ga samo da dijelite napredak između lista ili da počnete ispočetka."
       }

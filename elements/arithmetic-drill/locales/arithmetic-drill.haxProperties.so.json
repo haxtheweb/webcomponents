@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cinwaan",
         "description": "Magaca laylisan, oo ka muuqda madaxiisa."
       },
       {
+        "property": "operations",
         "title": "Hawlgallada",
         "description": "Noocyada masalooyinka la weydiiyo. Ardaydu way demin karaan mid kasta ka hor intaysan bilaabin.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Tirada ugu yar",
         "description": "Tirada ugu yar ee masalada lagu isticmaalo. Tirooyin dhan, 0 ama ka badan."
       },
       {
+        "property": "max",
         "title": "Tirada ugu weyn",
         "description": "Tirada ugu weyn ee masalada lagu isticmaalo. Jawaabaha qaybinta iyo qaybiyeyaashuna waxay ku jiraan xadkan."
       },
       {
+        "property": "count",
         "title": "Tirada masalooyinka",
         "description": "Immisa masalo ayaa ku jira hal mar (1 ilaa 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Xadka waqtiga",
         "description": "Ilbiriqsiyada loo oggol yahay hal mar oo dhan. 0 macnaheedu waa saacad la'aan, taasoo caadi ah: laylisyada waqtiga leh waxay guuldarreeyaan ardayda u baahan waqti dheeraad ah. Marka la dejiyo, ardaydu weli way demin karaan saacadda."
       },
       {
+        "property": "accentColor",
         "title": "Midabka xoojinta",
         "description": "Midabka chip-ka madaxa iyo badhamada. Ka tag madhan si aad u raacdo theme-ka."
       }

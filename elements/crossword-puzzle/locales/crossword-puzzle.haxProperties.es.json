@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Título",
         "description": "El título o la pregunta que se muestra sobre el crucigrama."
       },
       {
+        "property": "answers",
         "title": "Palabras",
         "description": "Cada palabra y su pista. La cuadrícula se genera a partir de esta lista: la palabra más larga se coloca primero y las demás la cruzan en letras compartidas."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Intentos",
         "description": "Cuántas veces puede comprobar un estudiante. 0 significa ilimitado."
       },
       {
+        "property": "accentColor",
         "title": "Color de acento",
         "description": "Color opcional para la etiqueta de la cabecera, la palabra activa y los botones de acción."
       },
       {
+        "property": "collapsible",
         "title": "Plegable",
         "description": "Muestra este crucigrama como una fila que se abre y se cierra. Abrir una cierra las demás preguntas plegables que tenga al lado."
       },
       {
+        "property": "collapsed",
         "title": "Empezar plegado",
         "description": "Si es plegable, empieza como una fila cerrada que solo muestra el título y su estado."
       },
       {
+        "property": "gradingFormat",
         "title": "Formato de calificación",
         "description": "OER Schema: formato de calificación de esta evaluación (p. ej., puntos, letra, porcentaje, finalización)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Objetivo de aprendizaje",
         "description": "OER Schema: objetivo de aprendizaje asociado a esta evaluación."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nombre del cuestionario",
         "description": "Nombre del cuestionario usado para la identificación xAPI en sistemas de analítica."
       },
       {
+        "property": "forCourse",
         "title": "Curso",
         "description": "OER Schema: curso al que va destinada esta evaluación."
       }

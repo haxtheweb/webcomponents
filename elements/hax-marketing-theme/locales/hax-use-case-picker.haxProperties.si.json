@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "බ්‍රව්සරයේ HAX ලිපිනය",
         "description": "සබැඳිය විවෘත වන තැන; එයට ?skeleton= සහ &name= එක් වේ"
       },
       {
+        "property": "exclude",
         "title": "ඉවත් කළ යුතු ආරම්භක අඩවි",
         "description": "යන්ත්‍ර නම්, කොමාවෙන් වෙන් කළ"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "ආරම්භක අඩවි ලැයිස්තුව",
         "description": "skeleton ලැයිස්තුවේ ලිපිනය (app-hax කියවන ආකෘතිය)"
       }

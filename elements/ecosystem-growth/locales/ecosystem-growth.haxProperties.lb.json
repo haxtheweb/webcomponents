@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Wuesstemsdaten",
         "description": "URL vum Dossier mat de Wuesstems-JSON-Fichieren (PRAW publizéiert se op hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Éischt Usiicht",
         "description": "Wéi eng Usiicht als éischt opgeet.",
         "options": {

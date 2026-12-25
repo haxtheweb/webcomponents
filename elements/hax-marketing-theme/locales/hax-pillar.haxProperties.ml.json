@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "പേര്"
       },
       {
+        "property": "phrase",
         "title": "വാചകം"
       },
       {
+        "property": "icon",
         "title": "ഐക്കൺ"
       },
       {
+        "property": "color",
         "title": "നിറം (DDD പേര്)"
       },
       {
+        "property": "order",
         "title": "ഏത് സ്തംഭം, 1 മുതൽ 7 വരെ"
       },
       {
+        "property": "compact",
         "title": "ചെറിയ കാർഡ്"
       },
       {
+        "property": "link",
         "title": "പേര് എവിടെ പോകുന്നു"
       }
     ]

@@ -16,6 +16,7 @@
         "description": "ラベルのテキストからアクセントカラーを自動的に決定します。"
       },
       {
+        "property": "variant",
         "title": "意味",
         "description": "タグに意味を表す色を付けます。中立のタグにする場合は空欄にします。",
         "options": {

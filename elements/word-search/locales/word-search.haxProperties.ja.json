@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "タイトル",
         "description": "学習者が探すもの。ヘッダーに表示されます。"
       },
       {
+        "property": "words",
         "title": "単語",
         "description": "隠す単語。スペースと句読点は盤面から除かれます。収まらない単語は編集中に一覧表示され、学習者には表示されません。"
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "盤面のサイズ",
         "description": "1 辺の文字数（4～16）。空欄にすると最も長い単語に合わせます（最大 12）。12 を超えるとスマートフォンでは横スクロールになります。"
       },
       {
+        "property": "diagonal",
         "title": "斜めの単語",
         "description": "斜めにも単語を隠します。難しくなります。"
       },
       {
+        "property": "backwards",
         "title": "逆向きの単語",
         "description": "逆向きに書いた単語も隠します。難しくなります。"
       },
       {
+        "property": "accentColor",
         "title": "アクセントカラー",
         "description": "ヘッダーのチップ、選んだ最初の文字、ボタンの色（任意）。"
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "فهرست فائل (JSON)"
       },
       {
+        "property": "show",
         "title": "ڏيک: landed، lab يا code"
       },
       {
+        "property": "limit",
         "title": "ڏيکارڻ لاءِ وڌ ۾ وڌ ماڻهو (0 جو مطلب سڀ)"
       }
     ]

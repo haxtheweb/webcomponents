@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "සංසන්දන දත්ත (JSON)"
       },
       {
+        "property": "a",
         "title": "වම් වේදිකා id"
       },
       {
+        "property": "b",
         "title": "දකුණු වේදිකා id"
       }
     ]

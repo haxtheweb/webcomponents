@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Artikelnavn",
         "description": "Ord at søge efter på Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Skjul titel",
         "description": "Om titlen på artiklen skal vises eller ej."
       },
       {
+        "property": "language",
         "title": "Sprog",
         "description": "Artiklens sprog.",
         "options": {

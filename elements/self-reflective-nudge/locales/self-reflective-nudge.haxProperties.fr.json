@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Type de saisie",
         "description": "Comment l'étudiant indique où il en est. Les deux utilisent une échelle de 0 à 4 (note : F=0, D=1, C=2, B=3, A=4 ; humeur : très bas=0 à excellent=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Question",
         "description": "Question posée à l'étudiant. Laissez vide pour utiliser la valeur par défaut du type de saisie."
       },
       {
+        "property": "nudges",
         "title": "Coups de pouce",
         "description": "Commentaire affiché pour une plage de réponses. La première plage correspondante est utilisée."
       }

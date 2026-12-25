@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Silt",
         "description": "Kõrvalmärkuse silt."
       },
       {
+        "property": "icon",
         "title": "Ikoon",
         "description": "Kõrvalmärkuse ikoon."
       },
       {
+        "slot": "",
         "title": "Sisu",
         "description": "Kõrvalmärkuse sisu."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Värv",
         "description": "Värv, millega kõrvalmärkus on toonitud."
       }

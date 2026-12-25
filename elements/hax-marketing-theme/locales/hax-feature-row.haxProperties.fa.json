@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "برچسب کوچک"
       },
       {
+        "property": "heading",
         "title": "سرعنوان"
       },
       {
+        "property": "image",
         "title": "تصویر"
       },
       {
+        "property": "alt",
         "title": "تصویر چه چیزی را نشان می‌دهد"
       },
       {
+        "property": "flip",
         "title": "تصویر در سمت راست"
       },
       {
+        "property": "color",
         "title": "رنگ سایه (نام DDD، خالی از پالت پیروی می‌کند)"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "图片背景",
         "description": "画个图片后头个背景。“自动”只辣图画辣页面上看勿清爽个辰光加，比方深色模式里个深色线条。",
         "options": {

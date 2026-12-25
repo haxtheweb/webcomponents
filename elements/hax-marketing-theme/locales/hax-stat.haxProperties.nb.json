@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Tall å telle opp til"
       },
       {
+        "property": "prefix",
         "title": "Før tallet"
       },
       {
+        "property": "suffix",
         "title": "Etter tallet"
       },
       {
+        "property": "value",
         "title": "Ord i stedet for et tall"
       },
       {
+        "property": "label",
         "title": "Hva det teller"
-      },
-      {
-        "title": "Historieadresse på hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

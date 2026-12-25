@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "லேபிள்",
         "description": "எண் எதை அளக்கிறது."
       },
       {
+        "property": "value",
         "title": "மதிப்பு",
         "description": "எண். எளிய எண் பக்க மொழிக்கேற்பக் குழுவாக்கப்படும்; மற்றவை எழுதியபடியே காட்டப்படும்."
       },
       {
+        "property": "change",
         "title": "மாற்றம்",
         "description": "அது எப்படி மாறியது, சொற்களில், எ.கா. இந்தப் பருவத்தில் 6%."
       },
       {
+        "property": "trend",
         "title": "திசை",
         "description": "மாற்றம் மேலேயா கீழேயா.",
         "options": {

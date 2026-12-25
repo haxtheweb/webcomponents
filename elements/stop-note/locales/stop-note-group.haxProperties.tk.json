@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Bellik",
         "description": "Ekran okaýjylarynyň yglan edýän toparynyň ady, meselem Maslahatlar ýa-da Näme täzelik."
       },
       {
+        "slot": "",
         "title": "Bellikler",
         "description": "Topardaky stop note-lar. Görkezme kartlary, gapdal bellikler we çarçuwaly sitatalar hem goşulyp bilner."
       }

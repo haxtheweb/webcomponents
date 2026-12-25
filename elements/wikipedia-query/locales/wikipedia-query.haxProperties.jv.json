@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Jeneng artikel",
         "description": "Tembung kanggo digoleki ing Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Uculake judhul",
         "description": "Preduli arep nampilake judhul artikel utawa ora."
       },
       {
+        "property": "language",
         "title": "Basa",
         "description": "Basa artikel.",
         "options": {

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Popisek",
         "description": "Popisek boční poznámky."
       },
       {
+        "property": "icon",
         "title": "Ikona",
         "description": "Ikona boční poznámky."
       },
       {
+        "slot": "",
         "title": "Obsah",
         "description": "Obsah boční poznámky."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Barva",
         "description": "Barva, kterou je boční poznámka zabarvena."
       }

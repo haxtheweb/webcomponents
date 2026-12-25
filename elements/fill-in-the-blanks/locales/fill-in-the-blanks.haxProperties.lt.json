@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Suskleidžiamas",
         "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, kiti šalia esantys suskleidžiami klausimai užsidaro."
       },
       {
+        "property": "collapsed",
         "title": "Pradėti suskleistą",
         "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, kurioje rodomas tik klausimas ir jo būsena."
       },

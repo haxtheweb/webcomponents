@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Název článku",
         "description": "Slovo pro vyhledávání na Wikipedii."
       },
       {
+        "property": "hideTitle",
         "title": "Skrýt nadpis",
         "description": "Zda se má nadpis článku vykreslit či nikoliv."
       },
       {
+        "property": "language",
         "title": "Jazyk",
         "description": "Jazyk článku.",
         "options": {

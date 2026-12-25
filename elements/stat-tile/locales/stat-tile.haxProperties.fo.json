@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Heiti",
         "description": "Hvat talið mátar."
       },
       {
+        "property": "value",
         "title": "Virði",
         "description": "Talið. Eitt vanligt tal verður bólkað eftir málinum á síðuni; alt annað verður víst, sum tað er skrivað."
       },
       {
+        "property": "change",
         "title": "Broyting",
         "description": "Hvussu tað broyttist, í orðum, sum 6% hetta lestrartíðarskeiðið."
       },
       {
+        "property": "trend",
         "title": "Rætningur",
         "description": "Hvørt broytingin er upp ella niður.",
         "options": {

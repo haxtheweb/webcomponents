@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Comhad sonraí doiciméad",
         "description": "Na sonraí doiciméad a sheoltar leis an eilimint (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Clár scéil na siúlóide",
         "description": "An clár scéil gluaisne a sheoltar leis an eilimint (tag.motion.json). Roghnach."
       },
       {
+        "property": "videoSrc",
         "title": "Rang teagaisc físe",
         "description": "Físeán gearr faoin eilimint (YouTube, Vimeo nó comhad físe). Sáraíonn sé an físeán sna sonraí doiciméad."
       },
       {
+        "property": "tab",
         "title": "Oscail ar an gcluaisín",
         "description": "An cluaisín a thaispeántar ar dtús.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Seinn an tsiúlóid go huathoibríoch",
         "description": "Tosaigh an tsiúlóid a luaithe a thaispeántar an seinnteoir. Déantar neamhaird de nuair is fearr leis an léitheoir gluaisne laghdaithe."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Ábhar na siúlóide",
         "description": "D'eilimintí le roinnt siúlóidí, cén t-ábhar le hoscailt ar dtús (mar shampla add-blocks). Fág folamh don phríomhcheann."
       },
       {
+        "property": "demoHref",
         "title": "Nasc taispeántais bheo",
         "description": "Cá dtéann an cnaipe Oscail foinse an taispeántais. Is é an fillteán demo sa stór an réamhshocrú."
       },
       {
+        "property": "docsHref",
         "title": "Nasc doiciméadúcháin",
         "description": "Cá dtéann an cnaipe doiciméadúcháin iomláin, mar shampla an leathanach Learn HAX cuí."
       }

@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Pildid",
         "description": "Galerii pildid. Siin ei muudeta: lehe ülevaade kasutab seda, et teada, milliseid plokke saab sisse lohistada."
       }

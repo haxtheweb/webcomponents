@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Isiokwu"
       },
       {
+        "property": "link",
         "title": "Ebe bọtịnụ na-aga"
       },
       {
+        "property": "label",
         "title": "Ederede bọtịnụ"
       },
       {
+        "property": "left",
         "title": "Mkpụrụ agwa aka ekpe"
       },
       {
+        "property": "right",
         "title": "Mkpụrụ agwa aka nri"
       }
     ]

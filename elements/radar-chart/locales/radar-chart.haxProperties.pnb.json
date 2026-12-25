@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "سرناواں",
         "description": "چارٹ دا سرناواں؛ ایہدے رسائی جوگ ناں دے طور تے وی ورتیا جاندا اے۔"
       },
       {
+        "property": "maxScore",
         "title": "ودھ توں ودھ سکور",
         "description": "پیمانے تے سب توں اچی قدر۔"
       },
       {
+        "property": "categories",
         "title": "قسماں",
         "description": "ہر لائن وچ اک قسم۔ گھٹ توں گھٹ 3 چاہیدیاں نیں۔"
       },
       {
+        "property": "scores",
         "title": "سکور",
         "description": "کومے نال وکھرے نمبر، ہر قسم لئی اک، اوسے ترتیب وچ۔"
       },
       {
+        "property": "targetScores",
         "title": "ٹیچے سکور",
         "description": "کومے نال وکھرے نمبر، ہر قسم لئی اک، اوسے ترتیب وچ۔"
       },
       {
+        "property": "showLegend",
         "title": "علامتاں دی سوچی وکھاؤ",
         "description": "سکوراں تے ٹیچیاں دے ناں دسن والی علامتاں دی سوچی وکھاؤ۔"
       },
       {
+        "property": "compact",
         "title": "نکا",
         "description": "لیبلاں، علامتاں دی سوچی یا ڈیٹا ٹیبل توں بنا نکا چارٹ۔ قدراں ویکھن لئی نقطے تے ہوور کرو۔"
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "سکور لیبل",
         "description": "سکوراں لئی علامتاں دی سوچی تے ٹیبل لیبل۔"
       },
       {
+        "property": "targetLabel",
         "title": "ٹیچا لیبل",
         "description": "ٹیچیاں لئی علامتاں دی سوچی تے ٹیبل لیبل۔"
       }

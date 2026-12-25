@@ -21,6 +21,7 @@
         "description": "Ezkutatu testua nabarmentzeko erabilitako ikonoa"
       },
       {
+        "property": "appearance",
         "title": "Itxura",
         "description": "Botoiak zenbateko nabarmentasuna duen.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Tamaina",
         "description": "Botoiaren tamaina.",
         "options": {

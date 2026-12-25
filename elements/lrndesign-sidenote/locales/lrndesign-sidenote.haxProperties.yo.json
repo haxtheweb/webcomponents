@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Àmì",
         "description": "Àmì àkọsílẹ̀ ẹ̀gbẹ́."
       },
       {
+        "property": "icon",
         "title": "Àmì-àwòrán",
         "description": "Àmì-àwòrán àkọsílẹ̀ ẹ̀gbẹ́."
       },
       {
+        "slot": "",
         "title": "Àkóónú",
         "description": "Àkóónú àkọsílẹ̀ ẹ̀gbẹ́."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Àwọ̀",
         "description": "Àwọ̀ tí a fi kun àkọsílẹ̀ ẹ̀gbẹ́."
       }

@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Bild",
         "description": "D'Bild, op dat d'Léierender Etiketten leeën."
       },
       {
+        "property": "alt",
         "title": "Alternativen Text",
         "description": "Beschreift d'Bild fir Leit, déi et net gesi kënnen. Verrot net, wou d'Etiketten hikommen."
       },
       {
+        "property": "mediaTitle",
         "title": "Bildtitel",
         "description": "E kuerze sichtbaren Titel fir d'Bild, driwwer gewisen."
       },
       {
+        "property": "question",
         "title": "Fro",
         "description": "Wat d'Léierender mat den Etikette maache sollen."
       },
       {
+        "property": "answers",
         "title": "Etiketten an Zonen",
         "description": "All Element ass eng Etikett, déi d'Léierender placéiere kënnen. Gitt enger Etikett en Zonennumm, fir hir Zon op d'Bild ze setzen; eng Etikett ouni Zonennumm ass zousätzlech a gehéiert néierens hin. D'Zonenzuele sinn a Prozent vum Bild."
       },
       {
+        "slot": "caption",
         "title": "Bildënnerschrëft",
         "description": "Optional Bildënnerschrëft ënner dem Bild."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Versich",
         "description": "Wéi oft e Léierende kontrolléiere kann. 0 heescht onbegrenzt."
       },
       {
+        "property": "randomize",
         "title": "Etiketten duerchmëschen",
         "description": "D'Etiketten bei all Besuch an enger anerer Reiefolleg weisen."
       },
       {
+        "property": "collapsible",
         "title": "Zouklappbar",
         "description": "Dës Fro als Zeil weisen, déi op- an zougeet. Wann eng opgeet, ginn déi aner zouklappbar Froen dernieft zou."
       },
       {
+        "property": "collapsed",
         "title": "Zougeklappt ufänken",
         "description": "Wann zouklappbar, als zou Zeil ufänken, déi just d'Fro an hire Status weist."
       },
       {
+        "property": "gradingFormat",
         "title": "Bewäertungsformat",
         "description": "OER Schema: Bewäertungsformat fir dës Evaluatioun (z. B. Punkten, Buschtaf, Prozent, Ofschloss)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Léierzil",
         "description": "OER Schema: Léierzil, dat mat dëser Evaluatioun verbonnen ass."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Numm vum Quiz",
         "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer."
       },
       {
+        "property": "forCourse",
         "title": "Cours",
         "description": "OER Schema: Cours, fir deen dës Evaluatioun geduecht ass."
       }

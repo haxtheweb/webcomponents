@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "শিরোনাম"
       },
       {
+        "property": "link",
         "title": "বোতামটি কোথায় যায়"
       },
       {
+        "property": "label",
         "title": "বোতামের টেক্সট"
       },
       {
+        "property": "left",
         "title": "বাম চরিত্রের সিড"
       },
       {
+        "property": "right",
         "title": "ডান চরিত্রের সিড"
       }
     ]

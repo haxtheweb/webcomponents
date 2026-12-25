@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Yvirskrift"
       },
       {
+        "property": "link",
         "title": "Hvar knøtturin fer"
       },
       {
+        "property": "label",
         "title": "Knøttatekstur"
       },
       {
+        "property": "left",
         "title": "Fræ til vinstra persón"
       },
       {
+        "property": "right",
         "title": "Fræ til høgra persón"
       }
     ]

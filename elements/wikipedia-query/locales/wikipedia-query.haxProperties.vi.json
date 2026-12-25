@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Tên bài viết",
         "description": "Từ để tìm kiếm trên Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Ẩn tiêu đề",
         "description": "Có hiển thị tiêu đề của bài viết hay không."
       },
       {
+        "property": "language",
         "title": "Ngôn ngữ",
         "description": "Ngôn ngữ của bài viết.",
         "options": {

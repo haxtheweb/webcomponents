@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Taitara",
         "description": "Te upoko mō te tūtohi; ka whakamahia hoki hei ingoa wātea mōna."
       },
       {
+        "property": "maxScore",
         "title": "Kaute mōrahi",
         "description": "Te uara teitei rawa i te āwhata."
       },
       {
+        "property": "categories",
         "title": "Ngā kāwai",
         "description": "Kotahi te kāwai mō ia rārangi. Me 3 neke atu."
       },
       {
+        "property": "scores",
         "title": "Ngā kaute",
         "description": "Ngā tau kua wehea ki te piko, kotahi mō ia kāwai i te raupapa ōrite."
       },
       {
+        "property": "targetScores",
         "title": "Ngā kaute whāinga",
         "description": "Ngā tau kua wehea ki te piko, kotahi mō ia kāwai i te raupapa ōrite."
       },
       {
+        "property": "showLegend",
         "title": "Whakaatu kī",
         "description": "Whakaaturia he kī e whakaingoa ana i ngā kaute me ngā whāinga."
       },
       {
+        "property": "compact",
         "title": "Kiato",
         "description": "He tūtohi iti ake kāore he tapanga, kī, ripanga raraunga rānei. Tau te kiore ki runga i tētahi pūwāhi kia kite i ōna uara."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Tapanga kaute",
         "description": "Te tapanga kī me te ripanga mō ngā kaute."
       },
       {
+        "property": "targetLabel",
         "title": "Tapanga whāinga",
         "description": "Te tapanga kī me te ripanga mō ngā whāinga."
       }

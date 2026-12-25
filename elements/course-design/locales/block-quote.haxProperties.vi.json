@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Có khung",
         "description": "Vẽ trích dẫn trên khung khối dùng chung, với biểu tượng và nhãn phía trên, để khớp với ghi chú và thẻ hướng dẫn."
       }

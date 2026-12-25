@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "ชื่อเรื่อง",
         "description": "ชื่อเรื่องหรือคำถามที่แสดงเหนืออักษรไขว้"
       },
       {
+        "property": "answers",
         "title": "คำ",
         "description": "แต่ละคำและคำใบ้ ตารางสร้างจากรายการนี้: คำที่ยาวที่สุดวางก่อน และคำอื่นตัดผ่านที่ตัวอักษรร่วมกัน"
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "จำนวนครั้งที่พยายาม",
         "description": "จำนวนครั้งที่ผู้เรียนตรวจคำตอบได้ 0 หมายถึงไม่จำกัด"
       },
       {
+        "property": "accentColor",
         "title": "สีเน้น",
         "description": "สีเสริมสำหรับชิปส่วนหัว คำที่ใช้งานอยู่ และปุ่มดำเนินการ"
       },
       {
+        "property": "collapsible",
         "title": "ยุบได้",
         "description": "แสดงอักษรไขว้นี้เป็นแถวที่เปิดและปิดได้ การเปิดหนึ่งข้อจะปิดคำถามแบบยุบได้อื่นที่อยู่ข้างกัน"
       },
       {
+        "property": "collapsed",
         "title": "เริ่มแบบยุบ",
         "description": "เมื่อยุบได้ ให้เริ่มเป็นแถวปิดที่แสดงเฉพาะชื่อเรื่องและสถานะ"
       },
       {
+        "property": "gradingFormat",
         "title": "รูปแบบการให้คะแนน",
         "description": "OER Schema: รูปแบบการให้คะแนนสำหรับการประเมินนี้ (เช่น คะแนน เกรดตัวอักษร เปอร์เซ็นต์ การทำเสร็จ)"
       },
       {
+        "property": "hasLearningObjective",
         "title": "วัตถุประสงค์การเรียนรู้",
         "description": "OER Schema: วัตถุประสงค์การเรียนรู้ที่เกี่ยวข้องกับการประเมินนี้"
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "ชื่อแบบทดสอบ",
         "description": "ชื่อแบบทดสอบที่ใช้ระบุตัวตนแบบ xAPI ในระบบวิเคราะห์ข้อมูล"
       },
       {
+        "property": "forCourse",
         "title": "รายวิชา",
         "description": "OER Schema: รายวิชาที่การประเมินนี้มุ่งหมาย"
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Jeneng"
       },
       {
+        "property": "phrase",
         "title": "Frasa"
       },
       {
+        "property": "icon",
         "title": "Lambang"
       },
       {
+        "property": "color",
         "title": "Warna (jeneng DDD)"
       },
       {
+        "property": "order",
         "title": "Pilar endi, 1 nganti 7"
       },
       {
+        "property": "compact",
         "title": "Kertu cilik"
       },
       {
+        "property": "link",
         "title": "Panggonan jeneng"
       }
     ]

@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Wat d'Léierender solle fannen, am Kapp gewisen."
       },
       {
+        "property": "words",
         "title": "Wierder",
         "description": "D'Wierder, déi verstoppt ginn. Espacen a Punktuatioun ginn aus dem Gitter erausgelooss. Wierder, déi net passen, ginn opgelëscht, während Dir beaarbecht, a fir d'Léierender ausgelooss."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Gréisst vum Gitter",
         "description": "Buschtawen pro Säit, 4 bis 16. Eidel loossen, fir dat längste Wuert ze fassen (bis zu 12). Méi wéi 12 scrollt op engem Handy sälwärts."
       },
       {
+        "property": "diagonal",
         "title": "Diagonal Wierder",
         "description": "Wierder och diagonal verstoppen. Méi schwéier."
       },
       {
+        "property": "backwards",
         "title": "Réckwäerts Wierder",
         "description": "Och Wierder verstoppen, déi réckwäerts geschriwwe sinn. Méi schwéier."
       },
       {
+        "property": "accentColor",
         "title": "Akzentfaarf",
         "description": "Optional Faarf fir de Kapp-Chip, den éischte gewielte Buschtaf an de Knäppchen."
       }

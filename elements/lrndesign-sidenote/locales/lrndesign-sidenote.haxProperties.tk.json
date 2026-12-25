@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Bellik",
         "description": "Gapdal belligiň belligi."
       },
       {
+        "property": "icon",
         "title": "Ikonka",
         "description": "Gapdal belligiň ikonkasy."
       },
       {
+        "slot": "",
         "title": "Mazmun",
         "description": "Gapdal belligiň mazmuny."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Reňk",
         "description": "Gapdal belligiň öwüşgin reňki."
       }

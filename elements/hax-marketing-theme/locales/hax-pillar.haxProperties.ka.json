@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "სახელი"
       },
       {
+        "property": "phrase",
         "title": "ფრაზა"
       },
       {
+        "property": "icon",
         "title": "ხატულა"
       },
       {
+        "property": "color",
         "title": "ფერი (DDD სახელი)"
       },
       {
+        "property": "order",
         "title": "რომელი საყრდენი, 1-დან 7-მდე"
       },
       {
+        "property": "compact",
         "title": "პატარა ბარათი"
       },
       {
+        "property": "link",
         "title": "სად მოთავსდეს სახელი"
       }
     ]

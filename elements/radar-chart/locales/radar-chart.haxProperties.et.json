@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pealkiri",
         "description": "Diagrammi pealkiri; kasutatakse ka selle ligipääsetava nimena."
       },
       {
+        "property": "maxScore",
         "title": "Maksimaalne tulemus",
         "description": "Skaala kõrgeim väärtus."
       },
       {
+        "property": "categories",
         "title": "Kategooriad",
         "description": "Üks kategooria rea kohta. Vaja on vähemalt 3."
       },
       {
+        "property": "scores",
         "title": "Tulemused",
         "description": "Komadega eraldatud arvud, üks iga kategooria kohta samas järjekorras."
       },
       {
+        "property": "targetScores",
         "title": "Sihttulemused",
         "description": "Komadega eraldatud arvud, üks iga kategooria kohta samas järjekorras."
       },
       {
+        "property": "showLegend",
         "title": "Näita legendi",
         "description": "Näita legendi, mis nimetab tulemused ja sihid."
       },
       {
+        "property": "compact",
         "title": "Kompaktne",
         "description": "Väiksem diagramm ilma siltide, legendi ja andmetabelita. Väärtuste nägemiseks vii kursor punktile."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Tulemuse silt",
         "description": "Legendi ja tabeli silt tulemuste jaoks."
       },
       {
+        "property": "targetLabel",
         "title": "Sihi silt",
         "description": "Legendi ja tabeli silt sihtide jaoks."
       }

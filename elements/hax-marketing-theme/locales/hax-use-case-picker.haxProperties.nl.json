@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adres van HAX in de browser",
         "description": "Waar de link opent; er wordt ?skeleton= en &name= aan toegevoegd"
       },
       {
+        "property": "exclude",
         "title": "Startsites om weg te laten",
         "description": "Machinenamen, gescheiden door komma's"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lijst met startsites",
         "description": "Adres van de skeletonlijst (het formaat dat app-hax leest)"
       }

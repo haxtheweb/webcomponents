@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Netzdaten",
         "description": "URL vum JSON-Bündel vun Netzer (an PRAW gebaut, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Netz",
         "description": "ID vum Netz, dat als éischt gewise gëtt; main ass dat Ökosystem-Netz."
       },
       {
+        "property": "node",
         "title": "Gewielte Kachel",
         "description": "ID vun enger Kachel, déi gewielt gëtt, wann d'Netz opgeet."
       },
       {
+        "property": "tour",
         "title": "Tour",
         "description": "ID vun engem Tour, mat deem ugefaange gëtt."
       },
       {
+        "property": "listView",
         "title": "An der Lëschtenusiicht ufänken",
         "description": "D'Netz als verschachtelt Lëschten amplaz vun der Zeechnung weisen."
       },
       {
+        "property": "compact",
         "title": "Just Zeechnung",
         "description": "Just d'Zeechnung als Figur weisen: kee Kapp, keng Touren, keng Detailer a keng Schrëttleescht."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Gelies no",
         "description": "Mat all Kachel no enger eenzeger Moossnam gelies ufänken.",
         "options": {

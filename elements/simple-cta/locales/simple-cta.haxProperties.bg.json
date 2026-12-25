@@ -21,6 +21,7 @@
         "description": "Скриване на иконата, използвана за акцентиране на текста"
       },
       {
+        "property": "appearance",
         "title": "Облик",
         "description": "Колко акцент има бутонът.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Размер",
         "description": "Размер на бутона.",
         "options": {

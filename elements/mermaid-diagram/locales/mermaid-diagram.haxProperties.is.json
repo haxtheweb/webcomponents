@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titill",
         "description": "Sýnt fyrir ofan skýringarmyndina og notað sem heiti hennar."
       },
       {
+        "property": "code",
         "title": "Frumtexti skýringarmyndar",
         "description": "Mermaid-texti, til dæmis: flowchart TD, síðan ein lína fyrir hverja tengingu eins og A[Draft] --> B{Ready?}. Bættu |label| við á eftir ör til að merkja hana. Teikningin uppfærist meðan þú skrifar."
       },
       {
+        "property": "description",
         "title": "Textavalkostur",
         "description": "Lýstu því sem skýringarmyndin sýnir fyrir fólk sem sér hana ekki. Skildu eftir autt á flæðiriti til að fá skrefin talin upp fyrir þig."
       },
       {
+        "slot": "caption",
         "title": "Myndatexti",
         "description": "Valfrjáls myndatexti sýndur undir skýringarmyndinni."
       },
       {
+        "property": "showSource",
         "title": "Sýna frumtextann",
         "description": "Sýna texta skýringarmyndarinnar við hlið teikningarinnar."
       },
       {
+        "property": "showDescription",
         "title": "Sýna textavalkostinn",
         "description": "Sýna textavalkostinn undir teikningunni. Hann er alltaf aðgengilegur skjálesurum."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Frumskrá",
         "description": "Slóð .mmd-skrár til að teikna í stað textans hér að ofan (https eða slóð á þessum vef)."
       },
       {
+        "property": "accentColor",
         "title": "Áherslulitur",
         "description": "Litur táknflögunnar í hausnum."
       }

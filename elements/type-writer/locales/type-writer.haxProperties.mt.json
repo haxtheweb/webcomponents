@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Test",
         "description": "It-test li jinkiteb ladarba l-element jiskrollja fil-veduta."
       },
       {
+        "property": "typing",
         "title": "Tittajpja",
         "description": "Uri l-kursur li jteptep; l-element jissettja dan waqt li jittajpja."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Dewmien",
         "description": "Millisekondi biex tistenna qabel ma jibda t-tajpjar."
       },
       {
+        "property": "cursorDuration",
         "title": "Tul tal-kursur",
         "description": "Millisekondi li l-kursur jibqa' jteptep wara li t-test jinkiteb."
       },
       {
+        "property": "speed",
         "title": "Veloċità",
         "description": "Millisekondi għal kull karattru; numri aktar baxxi jittajpjaw aktar malajr."
       }

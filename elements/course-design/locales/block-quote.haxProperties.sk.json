@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "V ráme",
         "description": "Vykresliť citát na spoločnom ráme blokov s ikonou a označením nad ním, aby ladil s poznámkami a kartami s pokynmi."
       }

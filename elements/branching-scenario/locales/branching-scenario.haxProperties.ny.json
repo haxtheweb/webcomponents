@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mutu",
         "description": "Dzina la nkhaniyo, lowonetsedwa pamutu pake."
       },
       {
+        "property": "start",
         "title": "Chochitika choyambira",
         "description": "ID ya chochitika chomwe ophunzira amayambira. Siyani chopanda kanthu kuti muyambe pa chochitika choyamba."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Mtundu wowonetsa",
         "description": "Mtundu wosankha wa chizindikiro cha pamutu, mabatani ndi m'mbali mwa chisankho."
       }

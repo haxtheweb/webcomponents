@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sarlavha",
         "description": "Diagramma sarlavhasi; uning qulay nomi sifatida ham ishlatiladi."
       },
       {
+        "property": "maxScore",
         "title": "Maksimal ball",
         "description": "Shkaladagi eng yuqori qiymat."
       },
       {
+        "property": "categories",
         "title": "Toifalar",
         "description": "Har bir qatorga bitta toifa. Kamida 3 ta kerak."
       },
       {
+        "property": "scores",
         "title": "Ballar",
         "description": "Vergul bilan ajratilgan sonlar, har bir toifa uchun bittadan, xuddi shu tartibda."
       },
       {
+        "property": "targetScores",
         "title": "Maqsadli ballar",
         "description": "Vergul bilan ajratilgan sonlar, har bir toifa uchun bittadan, xuddi shu tartibda."
       },
       {
+        "property": "showLegend",
         "title": "Shartli belgilarni ko‘rsatish",
         "description": "Ballar va maqsadlarni nomlaydigan shartli belgilarni ko‘rsatish."
       },
       {
+        "property": "compact",
         "title": "Ixcham",
         "description": "Yorliqlar, shartli belgilar yoki ma’lumotlar jadvalisiz kichikroq diagramma. Qiymatlarini ko‘rish uchun nuqta ustiga kursorni olib boring."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Ball yorlig‘i",
         "description": "Ballar uchun shartli belgilar va jadval yorlig‘i."
       },
       {
+        "property": "targetLabel",
         "title": "Maqsad yorlig‘i",
         "description": "Maqsadlar uchun shartli belgilar va jadval yorlig‘i."
       }

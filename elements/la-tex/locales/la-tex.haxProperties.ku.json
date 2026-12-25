@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Paşxana wêneyê",
         "description": "Paşxana li pişt wêneyên xêzkirî. Otomatîk tenê dema ku xêzkirin li ser rûpelê zehmet xuya bibe yekê zêde dike, wek xêzên tarî di moda tarî de.",
         "options": {

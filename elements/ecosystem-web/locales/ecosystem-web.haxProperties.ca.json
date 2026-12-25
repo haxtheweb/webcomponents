@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dades de la xarxa",
         "description": "URL del paquet JSON de xarxes (generat a PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Xarxa",
         "description": "Id de la xarxa que es mostra primer; main és la xarxa de l'ecosistema."
       },
       {
+        "property": "node",
         "title": "Mosaic seleccionat",
         "description": "Id d'un mosaic que se selecciona quan s'obre la xarxa."
       },
       {
+        "property": "tour",
         "title": "Recorregut",
         "description": "Id d'un recorregut amb què començar."
       },
       {
+        "property": "listView",
         "title": "Comença a la vista de llista",
         "description": "Mostra la xarxa com a llistes niades en lloc del dibuix."
       },
       {
+        "property": "compact",
         "title": "Només el dibuix",
         "description": "Mostra només el dibuix, com una figura: sense capçalera, recorreguts, detalls ni barra de passos."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Llegit per",
         "description": "Comença amb tots els mosaics llegits segons una mesura.",
         "options": {

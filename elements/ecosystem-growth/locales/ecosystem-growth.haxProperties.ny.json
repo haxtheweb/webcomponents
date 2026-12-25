@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Deta ya kukula",
         "description": "URL ya foda yomwe ili ndi mafayilo a JSON a kukula (PRAW imawasindikiza pa hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Mawonekedwe oyamba",
         "description": "Mawonekedwe omwe amatsegulidwa poyamba.",
         "options": {

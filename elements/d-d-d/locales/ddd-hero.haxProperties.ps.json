@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "انځور یا ویډیو",
         "description": "یوه JPG، PNG، WebP، GIF، MP4 یا WebM دوتنه."
       },
       {
+        "property": "alt",
         "title": "بدیل متن",
         "description": "انځور بیان کړئ. که یوازې د ښکلا لپاره وي، تش یې پرېږدئ."
       },
       {
+        "property": "heading",
         "title": "سرلیک",
         "description": "پر رسنۍ ښودل شوی سرلیک. که نه غواړئ، تش یې پرېږدئ."
       },
       {
+        "slot": "",
         "title": "متن",
         "description": "د سرلیک لاندې، پر رسنۍ ښودل شوی متن."
       },
       {
+        "property": "fullWidth",
         "title": "بشپړ پلنوالی",
         "description": "د منځپانګې په ستنه کې د پاتې کېدو پر ځای له یوې څنډې تر بلې وغځېږي."
       },
       {
+        "property": "height",
         "title": "لوړوالی",
         "options": {
           "tall": "لوړ",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "چوکاټ‌بندي",
         "description": "عکس د پردې په هره اندازه کې څنګه ځای نیسي"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "کمرنګ",
         "description": "پر رسنۍ اچول شوی رنګ. که سرلیک یا متن وي تل یو شته، ترڅو متن د لوستلو وړ پاتې شي.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "د متن ځای",
         "options": {
           "bottom": "لاندې",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "افقي د تمرکز ټکی",
         "description": "د انځور هغه برخه چې د پرې کېدو پر وخت ښکاره پاتې کېږي، له 0 (کیڼ) تر 100 (ښي)."
       },
       {
+        "property": "focalY",
         "title": "عمودي د تمرکز ټکی",
         "description": "د انځور هغه برخه چې د پرې کېدو پر وخت ښکاره پاتې کېږي، له 0 (پورته) تر 100 (لاندې)."
       }

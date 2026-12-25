@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Qayerga olib boradi",
         "options": {
           "cloud": "hax.cloud, hikoya",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "O‘sha saytdagi manzil (hax.cloud dagi hikoya stories/ee450a19 ko‘rinishida bo‘ladi)"
       },
       {
+        "property": "about",
         "title": "Nima haqida"
       },
       {
+        "property": "compact",
         "title": "Kichik chip"
       },
       {
+        "property": "named",
         "title": "Tugmada nima haqida ekanini ko‘rsatish"
       }
     ]

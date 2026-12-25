@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fitxer H5P",
         "description": "Puja o enllaça un fitxer .h5p. Es desempaqueta al navegador; no cal cap servidor H5P."
       }

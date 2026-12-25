@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "የ HAX በአሳሽ ውስጥ አድራሻ",
         "description": "አገናኙ የሚከፈትበት፤ ?skeleton= እና &name= ይታከሉበታል"
       },
       {
+        "property": "exclude",
         "title": "የሚቀሩ የመነሻ ድረ-ገጾች",
         "description": "የማሽን ስሞች፣ በኮማ የተለዩ"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "የመነሻ ድረ-ገጾች ዝርዝር",
         "description": "የአጽም ዝርዝሩ አድራሻ (app-hax የሚያነበው ቅርጸት)"
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nimiö",
         "description": "Mitä luku mittaa."
       },
       {
+        "property": "value",
         "title": "Arvo",
         "description": "Luku. Pelkkä luku ryhmitellään sivun kielen mukaan; kaikki muu näytetään kirjoitetussa muodossa."
       },
       {
+        "property": "change",
         "title": "Muutos",
         "description": "Miten se muuttui sanoin, esimerkiksi 6 % tällä lukukaudella."
       },
       {
+        "property": "trend",
         "title": "Suunta",
         "description": "Onko muutos ylös- vai alaspäin.",
         "options": {

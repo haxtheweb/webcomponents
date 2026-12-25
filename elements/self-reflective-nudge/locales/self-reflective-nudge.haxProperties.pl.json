@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Typ danych wejściowych",
         "description": "Jak student zgłasza, jak mu idzie. Oba używają skali od 0 do 4 (ocena: F=0, D=1, C=2, B=3, A=4; nastrój: bardzo słabo=0 do świetnie=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pytanie",
         "description": "Pytanie do studenta. Pozostaw puste, aby użyć wartości domyślnej dla danego typu danych."
       },
       {
+        "property": "nudges",
         "title": "Wskazówki",
         "description": "Informacja zwrotna wyświetlana dla zakresu odpowiedzi. Używany jest pierwszy pasujący zakres."
       }

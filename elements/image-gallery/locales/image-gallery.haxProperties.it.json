@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Immagini",
         "description": "Le immagini nella galleria. Non si modifica qui: la struttura della pagina lo usa per sapere quali blocchi possono esservi rilasciati."
       }

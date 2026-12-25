@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Sual",
         "description": "Öyrənənlərdən nə soruşulur. Dəyişənin qiymətini göstərmək üçün onun adını fiqurlu mötərizədə yazın, məsələn {d}."
       },
       {
+        "property": "unit",
         "title": "Vahid",
         "description": "Cavab sahəsinin yanında mətn kimi göstərilir, məsələn km/saat."
       },
       {
+        "property": "answer",
         "title": "Cavab",
         "description": "Düzgün ədəd. Cavabı düstur hesablayırsa boş saxlayın."
       },
       {
+        "property": "formula",
         "title": "Düstur",
         "description": "Cavabı dəyişənlərdən hesablayır, məsələn d / (t / 60). + - * / ^, mötərizələr, sqrt() və abs() istifadə edə bilər. Təyin edildikdə cavab əvəzinə istifadə olunur."
       },
       {
+        "property": "variables",
         "title": "Dəyişənlər",
         "description": "Düsturun və sualın istifadə etdiyi ədədlər. Hər biri ən kiçik və ən böyük arasında addımlarla qiymət alır."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Dözümlülük",
         "description": "Dəqiq cavabdan nə qədər uzaqlığın hələ qəbul edildiyi. 0 dəqiq və ya aşağıdakı onluq rəqəmlərə yuvarlaqlaşdırılmış deməkdir."
       },
       {
+        "property": "toleranceType",
         "title": "Dözümlülük növü",
         "description": "Mütləq: üstəgəl və ya çıx dözümlülük. Faiz: dəqiq cavabın üstəgəl və ya çıx həmin faizi.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Onluq rəqəmlər",
         "description": "Öyrənənlərdən bu qədər rəqəmə yuvarlaqlaşdırmaq tələb olunur və cavab ona yuvarlaqlaşdırılmış göstərilir. Yuvarlaqlaşdırma olmaması üçün boş saxlayın."
       },
       {
+        "property": "maxAttempts",
         "title": "Cəhdlər",
         "description": "Öyrənənin neçə dəfə yoxlaya biləcəyi. 0 limitsiz deməkdir."
       },
       {
+        "property": "reroll",
         "title": "Hər cəhddə yeni ədədlər",
         "description": "Öyrənən hər dəfə yenidən cəhd etdikdə yeni dəyişən qiymətləri seç. Onlar qayıtdıqda əvvəlki cavabları göstərilmir, yalnız düz olub-olmadığı."
       },
       {
+        "property": "collapsible",
         "title": "Yığıla bilən",
         "description": "Bu sualı açılıb-bağlanan sətir kimi göstər. Birini açmaq yanındakı digər yığıla bilən sualları bağlayır."
       },
       {
+        "property": "collapsed",
         "title": "Yığılmış başla",
         "description": "Yığıla bilən olduqda yalnız sualı və statusunu göstərən bağlı sətir kimi başla."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testin adı",
         "description": "Analitika sistemlərində xAPI identifikasiyası üçün istifadə olunan test adı."
       }

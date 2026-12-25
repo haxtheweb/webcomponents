@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Исем"
       },
       {
+        "property": "phrase",
         "title": "Гыйбарә"
       },
       {
+        "property": "icon",
         "title": "Иконка"
       },
       {
+        "property": "color",
         "title": "Төс (DDD исеме)"
       },
       {
+        "property": "order",
         "title": "Кайсы терәк, 1 дән 7 гә кадәр"
       },
       {
+        "property": "compact",
         "title": "Кечкенә карточка"
       },
       {
+        "property": "link",
         "title": "Исем кая куела"
       }
     ]

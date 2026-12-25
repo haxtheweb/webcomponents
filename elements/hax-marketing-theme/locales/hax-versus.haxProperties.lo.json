@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "ຫົວຂໍ້"
       },
       {
+        "property": "link",
         "title": "ບ່ອນທີ່ປຸ່ມໄປ"
       },
       {
+        "property": "label",
         "title": "ຂໍ້ຄວາມປຸ່ມ"
       },
       {
+        "property": "left",
         "title": "Seed ຂອງຕົວລະຄອນເບື້ອງຊ້າຍ"
       },
       {
+        "property": "right",
         "title": "Seed ຂອງຕົວລະຄອນເບື້ອງຂວາ"
       }
     ]

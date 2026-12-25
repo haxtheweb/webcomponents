@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Navnet på denne øvelse, vist i dens overskrift."
       },
       {
+        "property": "operations",
         "title": "Regningsarter",
         "description": "Hvilke slags opgaver der stilles. Deltagerne kan slå enhver af disse fra, før de starter.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Mindste tal",
         "description": "Det mindste tal, der bruges i en opgave. Heltal, 0 eller derover."
       },
       {
+        "property": "max",
         "title": "Største tal",
         "description": "Det største tal, der bruges i en opgave. Divisionssvar og divisorer holder sig også inden for dette område."
       },
       {
+        "property": "count",
         "title": "Antal opgaver",
         "description": "Hvor mange opgaver der er i én runde (1 til 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Tidsgrænse",
         "description": "Sekunder til en hel runde. 0 betyder ingen timer, hvilket er standard: tidsbegrænsede øvelser svigter deltagere, der har brug for mere tid. Når den er sat, kan deltagerne stadig selv slå timeren fra."
       },
       {
+        "property": "accentColor",
         "title": "Accentfarve",
         "description": "Farve på overskriftsmærket og knapperne. Lad være tom for at følge temaet."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etikett",
         "description": "Gruppens namn som skärmläsare läser upp, till exempel Tips eller Nyheter."
       },
       {
+        "slot": "",
         "title": "Anteckningar",
         "description": "Gruppens stop notes. Instruktionskort, sidoanteckningar och inramade citat kan också läggas till."
       }

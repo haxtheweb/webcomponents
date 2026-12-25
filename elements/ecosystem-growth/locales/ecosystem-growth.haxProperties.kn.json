@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ಬೆಳವಣಿಗೆಯ ಡೇಟಾ",
         "description": "ಬೆಳವಣಿಗೆಯ JSON ಫೈಲ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ಫೋಲ್ಡರ್‌ನ URL (PRAW ಅವುಗಳನ್ನು hax.cloud/data/growth/ ನಲ್ಲಿ ಪ್ರಕಟಿಸುತ್ತದೆ)."
       },
       {
+        "property": "view",
         "title": "ಮೊದಲ ನೋಟ",
         "description": "ಯಾವ ನೋಟ ಮೊದಲು ತೆರೆಯುತ್ತದೆ.",
         "options": {

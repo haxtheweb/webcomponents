@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ਸਿਰਲੇਖ",
         "description": "ਦ੍ਰਿਸ਼ਟਾਂਤ ਦਾ ਨਾਮ, ਇਸਦੇ ਸਿਰਲੇਖ ਵਿੱਚ ਦਿਖਦਾ ਹੈ।"
       },
       {
+        "property": "start",
         "title": "ਸ਼ੁਰੂਆਤੀ ਦ੍ਰਿਸ਼",
         "description": "ਉਸ ਦ੍ਰਿਸ਼ ਦਾ ID ਜਿੱਥੋਂ ਸਿੱਖਣ ਵਾਲੇ ਸ਼ੁਰੂ ਕਰਦੇ ਹਨ। ਪਹਿਲੇ ਦ੍ਰਿਸ਼ ਤੋਂ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਖਾਲੀ ਛੱਡੋ।"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ਲਹਿਜ਼ਾ ਰੰਗ",
         "description": "ਸਿਰਲੇਖ ਚਿੱਪ, ਬਟਨਾਂ ਅਤੇ ਚੋਣ ਦੇ ਕਿਨਾਰੇ ਲਈ ਵਿਕਲਪਿਕ ਰੰਗ।"
       }

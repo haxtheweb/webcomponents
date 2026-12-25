@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Vaiheilmaisin",
         "description": "Näytä vaiheet tiiviinä otsikkorivinä, joka merkitsee edistymisen. Vaiheiden sisältöä ei näytetä tässä asettelussa."
       },
       {
+        "property": "current",
         "title": "Nykyinen vaihe",
         "description": "Vaihe, jossa lukija on, 1:stä laskien. Aiemmat vaiheet näkyvät valmiina. Vaiheilmaisin käyttää tätä."
       }

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Billede eller video",
         "description": "En JPG-, PNG-, WebP-, GIF-, MP4- eller WebM-fil."
       },
       {
+        "property": "alt",
         "title": "Alternativ tekst",
         "description": "Beskriv billedet. Lad være tom, når det kun er pynt."
       },
       {
+        "property": "heading",
         "title": "Overskrift",
         "description": "Overskrift vist over mediet. Lad være tom for ingen."
       },
       {
+        "slot": "",
         "title": "Tekst",
         "description": "Tekst vist under overskriften, over mediet."
       },
       {
+        "property": "fullWidth",
         "title": "Fuld bredde",
         "description": "Gå fra kant til kant i stedet for at sidde i indholdskolonnen."
       },
       {
+        "property": "height",
         "title": "Højde",
         "options": {
           "tall": "Høj",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Udsnit",
         "description": "Hvordan billedet sidder ved hver skærmstørrelse"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Toning",
         "description": "Farve lagt over mediet. Med en overskrift eller tekst er der altid én, så teksten forbliver læselig.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Tekstplacering",
         "options": {
           "bottom": "Bund",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Vandret fokuspunkt",
         "description": "Den del af billedet, der forbliver synlig, når det beskæres, fra 0 (venstre) til 100 (højre)."
       },
       {
+        "property": "focalY",
         "title": "Lodret fokuspunkt",
         "description": "Den del af billedet, der forbliver synlig, når det beskæres, fra 0 (top) til 100 (bund)."
       }

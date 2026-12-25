@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "दस्तऐवज डेटा फाइल",
         "description": "एलिमेंटसोबत येणारा दस्तऐवज डेटा (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "मार्गदर्शन स्टोरीबोर्ड",
         "description": "एलिमेंटसोबत येणारा मोशन स्टोरीबोर्ड (tag.motion.json). ऐच्छिक."
       },
       {
+        "property": "videoSrc",
         "title": "व्हिडिओ ट्यूटोरियल",
         "description": "एलिमेंटबद्दल छोटा व्हिडिओ (YouTube, Vimeo किंवा व्हिडिओ फाइल). दस्तऐवज डेटामधील व्हिडिओऐवजी वापरला जातो."
       },
       {
+        "property": "tab",
         "title": "उघडणारा टॅब",
         "description": "कोणता टॅब आधी दिसतो.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "मार्गदर्शन आपोआप चालवा",
         "description": "प्लेअर दिसताच मार्गदर्शन सुरू करा. वाचकाने कमी हालचाल पसंत केल्यास दुर्लक्षित."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "मार्गदर्शन विषय",
         "description": "अनेक मार्गदर्शने असलेल्या एलिमेंटसाठी, आधी कोणता विषय उघडायचा (उदाहरणार्थ add-blocks). मुख्यसाठी रिकामे ठेवा."
       },
       {
+        "property": "demoHref",
         "title": "थेट डेमो दुवा",
         "description": "डेमो स्रोत उघडा बटण कुठे जाते. डीफॉल्टनुसार रिपॉझिटरीमधील demo फोल्डर."
       },
       {
+        "property": "docsHref",
         "title": "दस्तऐवजीकरण दुवा",
         "description": "संपूर्ण दस्तऐवजीकरण बटण कुठे जाते, उदाहरणार्थ जुळणारे Learn HAX पान."
       }

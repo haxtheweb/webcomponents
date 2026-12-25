@@ -5,6 +5,7 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cím"
       }
     ]

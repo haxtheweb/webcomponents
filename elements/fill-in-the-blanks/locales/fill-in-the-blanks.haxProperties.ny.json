@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Yotha kupindika",
         "description": "Onetsani funso ili ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika oyandikana nalo."
       },
       {
+        "property": "collapsed",
         "title": "Yambani yopindika",
         "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa wosonyeza funso ndi mkhalidwe wake zokha."
       },

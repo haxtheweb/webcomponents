@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Թիվ, մինչև որը հաշվել"
       },
       {
+        "property": "prefix",
         "title": "Թվից առաջ"
       },
       {
+        "property": "suffix",
         "title": "Թվից հետո"
       },
       {
+        "property": "value",
         "title": "Բառեր՝ թվի փոխարեն"
       },
       {
+        "property": "label",
         "title": "Ինչ է հաշվում"
-      },
-      {
-        "title": "Պատմության հասցեն hax.cloud-ում (stories/ee450a19)"
       },
       {
         "property": "story",

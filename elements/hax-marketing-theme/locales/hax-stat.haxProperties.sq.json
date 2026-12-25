@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Numri deri ku numërohet"
       },
       {
+        "property": "prefix",
         "title": "Para numrit"
       },
       {
+        "property": "suffix",
         "title": "Pas numrit"
       },
       {
+        "property": "value",
         "title": "Fjalë në vend të numrit"
       },
       {
+        "property": "label",
         "title": "Çfarë numëron"
-      },
-      {
-        "title": "Adresa e historisë në hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

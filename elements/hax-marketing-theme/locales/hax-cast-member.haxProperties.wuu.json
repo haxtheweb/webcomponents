@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "迭个是啥人"
       },
       {
+        "property": "preset",
         "title": "角色类型"
       },
       {
+        "property": "seed",
         "title": "角色种子"
       },
       {
+        "property": "color",
         "title": "舞台颜色（DDD 名字）"
       },
       {
+        "property": "link",
         "title": "按钮去个地方"
       },
       {
+        "property": "label",
         "title": "按钮文字"
       }
     ]

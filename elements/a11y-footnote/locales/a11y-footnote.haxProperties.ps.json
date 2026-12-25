@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "یادښت",
         "description": "د لمن‌لیک متن."
       },
       {
+        "property": "noPreview",
         "title": "مخکتنه نشته",
         "description": "کله چې لوستونکی پر شمېره موږک راوړي یا تمرکز وکړي، یادښت مه ښکاره کوئ."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Lipéad beag"
       },
       {
+        "property": "heading",
         "title": "Ceannteideal"
       },
       {
+        "property": "image",
         "title": "Pictiúr"
       },
       {
+        "property": "alt",
         "title": "Cad a thaispeánann an pictiúr"
       },
       {
+        "property": "flip",
         "title": "Pictiúr ar dheis"
       },
       {
+        "property": "color",
         "title": "Dath an scátha (ainm DDD, leanann bán an pailéad)"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Opgaveteksten vist i overskriften, for eksempel: Match begrebet med dets funktion."
       },
       {
+        "property": "pairs",
         "title": "Par",
         "description": "Hvert par er to kort, der hører sammen, normalt et begreb og dets betydning. En side skal have tekst, et billede eller begge dele."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Accentfarve",
         "description": "Valgfri farve til overskriftsmærket, kortenes bagsider og knappen."
       }

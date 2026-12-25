@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Willapaq sutin",
         "description": "Wikipipi ariykachaypaq rimay."
       },
       {
+        "property": "hideTitle",
         "title": "Sutita pakay",
         "description": "Willapaq sutin rikuchikunmanchú icha manachu."
       },
       {
+        "property": "language",
         "title": "Rimay",
         "description": "Willapaq rimaynin.",
         "options": {

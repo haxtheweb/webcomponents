@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Label cathetan pinggir."
       },
       {
+        "property": "icon",
         "title": "Lambang",
         "description": "Lambang cathetan pinggir."
       },
       {
+        "slot": "",
         "title": "Isi",
         "description": "Isi cathetan pinggir."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna",
         "description": "Warna sing menehi semu cathetan pinggir."
       }

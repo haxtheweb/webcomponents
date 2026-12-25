@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Alamat HAX di browser",
         "description": "Tempat tautan dibuka; ?skeleton= dan &name= ditambahkan"
       },
       {
+        "property": "exclude",
         "title": "Situs awal yang dikecualikan",
         "description": "Nama mesin, dipisahkan koma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Daftar situs awal",
         "description": "Alamat daftar kerangka (format yang dibaca app-hax)"
       }

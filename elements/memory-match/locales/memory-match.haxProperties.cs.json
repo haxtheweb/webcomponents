@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Název",
         "description": "Zadání zobrazené v záhlaví, například: Přiřaďte pojem k jeho funkci."
       },
       {
+        "property": "pairs",
         "title": "Páry",
         "description": "Každý pár jsou dvě karty, které k sobě patří, obvykle pojem a jeho význam. Strana potřebuje text, obrázek nebo obojí."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Zvýrazňující barva",
         "description": "Volitelná barva štítku záhlaví, rubů karet a tlačítka."
       }

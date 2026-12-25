@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "جال کا ڈیٹا",
         "description": "جالوں کے JSON بنڈل کا URL (PRAW میں بنایا گیا، ecosystem-webs.json)۔"
       },
       {
+        "property": "web",
         "title": "جال",
         "description": "پہلے دکھائے جانے والے جال کی ID؛ main ماحولیاتی نظام کا جال ہے۔"
       },
       {
+        "property": "node",
         "title": "منتخب ٹائل",
         "description": "جال کھلنے پر منتخب کی جانے والی ٹائل کی ID۔"
       },
       {
+        "property": "tour",
         "title": "دورہ",
         "description": "شروع کرنے والے دورے کی ID۔"
       },
       {
+        "property": "listView",
         "title": "فہرست منظر میں شروع کریں",
         "description": "جال کو ڈرائنگ کے بجائے نیسٹڈ فہرستوں کے طور پر دکھائیں۔"
       },
       {
+        "property": "compact",
         "title": "صرف ڈرائنگ",
         "description": "صرف ڈرائنگ کو ایک شکل کے طور پر دکھائیں: کوئی ہیڈر، دورے، تفصیلات یا مرحلہ بار نہیں۔"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "پیمانے کے لحاظ سے",
         "description": "ہر ٹائل کو ایک پیمانے سے پڑھ کر شروع کریں۔",
         "options": {

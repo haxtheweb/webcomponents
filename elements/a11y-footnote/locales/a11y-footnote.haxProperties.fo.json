@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nota",
         "description": "Teksturin í fótnotuni."
       },
       {
+        "property": "noPreview",
         "title": "Eingin forsýning",
         "description": "Vís ikki notuna, tá ið ein lesari heldur músina yvir ella setur fokus á talið."
       }

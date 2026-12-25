@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ગણતરી કરવાની સંખ્યા"
       },
       {
+        "property": "prefix",
         "title": "સંખ્યા પહેલાં"
       },
       {
+        "property": "suffix",
         "title": "સંખ્યા પછી"
       },
       {
+        "property": "value",
         "title": "સંખ્યાને બદલે શબ્દો"
       },
       {
+        "property": "label",
         "title": "તે શું ગણે છે"
-      },
-      {
-        "title": "hax.cloud પર વાર્તાનું સરનામું (stories/ee450a19)"
       },
       {
         "property": "story",

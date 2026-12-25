@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Samanburðargögn (JSON)"
       },
       {
+        "property": "a",
         "title": "Auðkenni vinstra kerfis"
       },
       {
+        "property": "b",
         "title": "Auðkenni hægra kerfis"
       }
     ]

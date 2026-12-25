@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Dátà àfiwé (JSON)"
       },
       {
+        "property": "a",
         "title": "ID pẹpẹ òsì"
       },
       {
+        "property": "b",
         "title": "ID pẹpẹ ọ̀tún"
       }
     ]

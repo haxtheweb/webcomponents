@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiqueta",
         "description": "Pantalla ñawinchaqkunap willasqan huñup sutin, Yanapaykuna utaq Ima musuq hina."
       },
       {
+        "slot": "",
         "title": "Willaykuna",
         "description": "Huñupi sayay willaykuna. Yachachiy tarjetakuna, waqta willaykuna, marcochasqa rimaykunapas yapakunmanmi."
       }

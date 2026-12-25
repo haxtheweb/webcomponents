@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Сурет нөмірі",
         "description": "Суреттің нөмірі немесе қысқа белгісі, мысалы 1.3"
       },
       {
+        "property": "description",
         "title": "Сипаттама",
         "description": "Суреттің қысқа сипаттамасы"
       }

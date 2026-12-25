@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Indicateur d'étapes",
         "description": "Afficher les étapes sous forme d'une ligne compacte de titres qui marque la progression. Le contenu des étapes n'est pas affiché dans cette disposition."
       },
       {
+        "property": "current",
         "title": "Étape actuelle",
         "description": "L'étape où se trouve le lecteur, en comptant à partir de 1. Les étapes précédentes s'affichent comme terminées. Utilisé par l'indicateur d'étapes."
       }

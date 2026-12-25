@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "Nomo de la listo. Laŭtlegata kiel la etikedo de la grupo de markobutonoj."
       },
       {
+        "property": "items",
         "title": "Eroj",
         "description": "Ĉiu ero estas markobutono. Markitaj aŭ malŝaltitaj eroj ne povas esti ŝanĝitaj de legantoj."
       },
       {
+        "property": "ordered",
         "title": "Numerita",
         "description": "Montri numeritan liston anstataŭ bulan."
       },
       {
+        "property": "status",
         "title": "Stato",
         "description": "Ŝanĝas la kolorojn por kongrui kun stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Konserva identigilo",
         "description": "Unika identigilo uzata por memori la progreson de leganto en ria aparato. Aŭtomate generita; ŝanĝu ĝin nur por kunhavigi progreson inter listoj aŭ por rekomenci de nulo."
       }

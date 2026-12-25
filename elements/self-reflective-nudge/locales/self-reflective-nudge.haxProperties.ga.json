@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Cineál ionchuir",
         "description": "Conas a thuairiscíonn an mac léinn an dóigh a bhfuil sé ag éirí leis. Úsáideann an dá cheann scála 0 go 4 (grád: F=0, D=1, C=2, B=3, A=4; giúmar: an-íseal=0 go togha=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Leid",
         "description": "Ceist don mhac léinn. Fág folamh chun an réamhshocrú don chineál ionchuir a úsáid."
       },
       {
+        "property": "nudges",
         "title": "Spreagthaí",
         "description": "Aiseolas a thaispeántar do raon freagraí. Úsáidtear an chéad raon a mheaitseálann."
       }

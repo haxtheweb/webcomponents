@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Skaitlis, līdz kuram skaitīt"
       },
       {
+        "property": "prefix",
         "title": "Pirms skaitļa"
       },
       {
+        "property": "suffix",
         "title": "Pēc skaitļa"
       },
       {
+        "property": "value",
         "title": "Vārdi skaitļa vietā"
       },
       {
+        "property": "label",
         "title": "Ko tas skaita"
-      },
-      {
-        "title": "Stāsta adrese vietnē hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Kleine Beschriftung"
       },
       {
+        "property": "heading",
         "title": "Überschrift"
       },
       {
+        "property": "image",
         "title": "Bild"
       },
       {
+        "property": "alt",
         "title": "Was das Bild zeigt"
       },
       {
+        "property": "flip",
         "title": "Bild rechts"
       },
       {
+        "property": "color",
         "title": "Schattenfarbe (DDD-Name, leer folgt der Palette)"
       }
     ]

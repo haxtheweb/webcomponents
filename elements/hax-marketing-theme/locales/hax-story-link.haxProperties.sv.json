@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Vart den går",
         "options": {
           "cloud": "hax.cloud, berättelsen",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adress på den webbplatsen (en berättelse på hax.cloud ser ut som stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Vad det handlar om"
       },
       {
+        "property": "compact",
         "title": "Litet chip"
       },
       {
+        "property": "named",
         "title": "Visa vad det handlar om i knappen"
       }
     ]

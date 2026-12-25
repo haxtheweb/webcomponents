@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "शीर्षक",
         "description": "आकृतीच्या वर दाखवले जाते आणि तिचे नाव म्हणून वापरले जाते."
       },
       {
+        "property": "code",
         "title": "आकृती स्रोत",
         "description": "Mermaid मजकूर, उदाहरणार्थ: flowchart TD, मग प्रत्येक दुव्यासाठी एक ओळ जसे A[Draft] --> B{Ready?}. बाणाला लेबल देण्यासाठी त्यानंतर |label| जोडा. तुम्ही टाइप करताच रेखाटन अपडेट होते."
       },
       {
+        "property": "description",
         "title": "मजकूर पर्याय",
         "description": "ज्यांना दिसत नाही त्यांच्यासाठी आकृती काय दाखवते त्याचे वर्णन करा. प्रवाह आकृतीच्या पायऱ्या तुमच्यासाठी सूचीबद्ध करण्यासाठी रिकामे ठेवा."
       },
       {
+        "slot": "caption",
         "title": "मथळा",
         "description": "आकृतीखाली दाखवला जाणारा ऐच्छिक मथळा."
       },
       {
+        "property": "showSource",
         "title": "स्रोत दाखवा",
         "description": "रेखाटनाशेजारी आकृतीचा मजकूर दाखवा."
       },
       {
+        "property": "showDescription",
         "title": "मजकूर पर्याय दाखवा",
         "description": "रेखाटनाखाली मजकूर पर्याय दाखवा. स्क्रीन रीडरसाठी तो नेहमी उपलब्ध असतो."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "स्रोत फाइल",
         "description": "वरील मजकुराऐवजी रेखाटायच्या .mmd फाइलचा पत्ता (https किंवा या साइटवरील पाथ)."
       },
       {
+        "property": "accentColor",
         "title": "उठावदार रंग",
         "description": "शीर्षभागातील चिन्ह चिपचा रंग."
       }

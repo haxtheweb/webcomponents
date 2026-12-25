@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Tikketta",
         "description": "X'ikejjel in-numru."
       },
       {
+        "property": "value",
         "title": "Valur",
         "description": "In-numru. Numru sempliċi jiġi raggruppat skont il-lingwa tal-paġna; kull ħaġa oħra tidher kif miktuba."
       },
       {
+        "property": "change",
         "title": "Bidla",
         "description": "Kif inbidel, bil-kliem, bħal 6% dan it-terminu."
       },
       {
+        "property": "trend",
         "title": "Direzzjoni",
         "description": "Jekk il-bidla hijiex 'il fuq jew 'l isfel.",
         "options": {

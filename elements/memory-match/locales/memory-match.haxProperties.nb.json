@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tittel",
         "description": "Oppgaveteksten som vises i toppteksten, for eksempel: Koble begrepet til oppgaven det har."
       },
       {
+        "property": "pairs",
         "title": "Par",
         "description": "Hvert par er to kort som hører sammen, vanligvis et begrep og betydningen. En side trenger tekst, et bilde eller begge."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksentfarge",
         "description": "Valgfri farge for toppetiketten, kortbaksidene og knappen."
       }

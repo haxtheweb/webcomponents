@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Dữ liệu so sánh (JSON)"
       },
       {
+        "property": "a",
         "title": "ID nền tảng bên trái"
       },
       {
+        "property": "b",
         "title": "ID nền tảng bên phải"
       }
     ]

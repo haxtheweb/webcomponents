@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Бу кем"
       },
       {
+        "property": "preset",
         "title": "Персонаж төре"
       },
       {
+        "property": "seed",
         "title": "Персонаж орлыгы"
       },
       {
+        "property": "color",
         "title": "Сәхнә төсе (DDD исеме)"
       },
       {
+        "property": "link",
         "title": "Төймә кая алып бара"
       },
       {
+        "property": "label",
         "title": "Төймә тексты"
       }
     ]

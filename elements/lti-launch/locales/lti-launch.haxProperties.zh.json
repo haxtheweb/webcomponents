@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "标题",
         "description": "工具名称。显示在标题和按钮上。"
       },
       {
+        "property": "description",
         "title": "描述",
         "description": "学习者在工具中做什么，显示在按钮上方。"
       },
       {
+        "property": "launchUrl",
         "title": "启动 URL",
         "description": "工具的地址。必须是以 https:// 或 http:// 开头的完整地址。"
       },
       {
+        "property": "display",
         "title": "打开方式",
         "description": "新窗口适用于所有工具。在本页打开仅适用于允许嵌入其他网站的工具。",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI 登录 URL",
         "description": "仅限 LTI 1.3：工具的登录发起地址。设置此项以及客户端 ID 和部署 ID 后，按钮会发送 LTI 登录请求，而不是打开普通链接。完成启动需要本网站的 LTI 服务。"
       },
       {
+        "property": "clientId",
         "title": "LTI 客户端 ID",
         "description": "工具分配给本网站的客户端 ID。这是公开标识符，不是机密：切勿在此填写密钥或机密。"
       },
       {
+        "property": "deploymentId",
         "title": "LTI 部署 ID",
         "description": "工具分配给本网站的部署 ID。这是公开标识符，不是机密。"
       },
       {
+        "property": "issuer",
         "title": "LTI 签发方",
         "description": "向工具标识本网站的地址。留空则使用页面所在网站的地址。"
       },
       {
+        "property": "embedHeight",
         "title": "页面中的高度",
         "description": "工具在本页打开时的高度，单位为像素（200 到 2000）。"
       },
       {
+        "property": "accentColor",
         "title": "强调色",
         "description": "标题标签和按钮的颜色。留空则跟随主题。"
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI 登录提示",
         "description": "本网站 LTI 服务用于识别学习者的不透明值。通常由网站通过 lti-launch-request 事件提供，而不是保存在这里。绝不是密码或密钥。"
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI 消息提示",
         "description": "本网站 LTI 服务用于识别此次启动的不透明值。通常由网站提供，而不是保存在这里。"
       }

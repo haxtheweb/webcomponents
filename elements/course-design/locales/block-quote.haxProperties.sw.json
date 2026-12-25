@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Yenye fremu",
         "description": "Chora nukuu kwenye fremu ya pamoja ya kizuizi, yenye ikoni na lebo juu yake, ili ilingane na madokezo na kadi za maelekezo."
       }

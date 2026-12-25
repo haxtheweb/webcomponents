@@ -21,6 +21,7 @@
         "description": "Versteek die ikoon wat gebruik word om teks te beklemtoon"
       },
       {
+        "property": "appearance",
         "title": "Voorkoms",
         "description": "Hoeveel klem die knoppie het.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Grootte",
         "description": "Knoppiegrootte.",
         "options": {

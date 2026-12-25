@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ffeil rhestr (JSON)"
       },
       {
+        "property": "show",
         "title": "Golwg: landed, lab neu code"
       },
       {
+        "property": "limit",
         "title": "Uchafswm y bobl i'w dangos (0 yw pawb)"
       }
     ]

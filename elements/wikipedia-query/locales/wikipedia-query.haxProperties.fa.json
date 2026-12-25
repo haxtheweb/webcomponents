@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "نام مقاله",
         "description": "کلمه‌ای برای جستجو در ویکی‌پدیا."
       },
       {
+        "property": "hideTitle",
         "title": "پنهان کردن عنوان",
         "description": "اینکه عنوان مقاله نمایش داده شود یا نه."
       },
       {
+        "property": "language",
         "title": "زبان",
         "description": "زبان مقاله.",
         "options": {

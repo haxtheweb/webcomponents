@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Afbeelding",
         "description": "De afbeelding waarop leerlingen labels plaatsen."
       },
       {
+        "property": "alt",
         "title": "Alternatieve tekst",
         "description": "Beschrijft de afbeelding voor mensen die haar niet kunnen zien. Verklap niet waar de labels horen."
       },
       {
+        "property": "mediaTitle",
         "title": "Titel van de afbeelding",
         "description": "Een korte zichtbare titel voor de afbeelding, erboven getoond."
       },
       {
+        "property": "question",
         "title": "Vraag",
         "description": "Wat leerlingen met de labels moeten doen."
       },
       {
+        "property": "answers",
         "title": "Labels en zones",
         "description": "Elk item is een label dat leerlingen kunnen plaatsen. Geef een label een zonenaam om de zone op de afbeelding te zetten; een label zonder zonenaam is extra en hoort nergens. Zonegetallen zijn percentages van de afbeelding."
       },
       {
+        "slot": "caption",
         "title": "Bijschrift",
         "description": "Optioneel bijschrift onder de afbeelding."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pogingen",
         "description": "Hoe vaak een leerling kan controleren. 0 betekent onbeperkt."
       },
       {
+        "property": "randomize",
         "title": "Labels schudden",
         "description": "Toon de labels bij elk bezoek in een andere volgorde."
       },
       {
+        "property": "collapsible",
         "title": "Inklapbaar",
         "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
       },
       {
+        "property": "collapsed",
         "title": "Ingeklapt beginnen",
         "description": "Als ze inklapbaar is, begin dan als een gesloten rij die alleen de vraag en de status toont."
       },
       {
+        "property": "gradingFormat",
         "title": "Beoordelingsformaat",
         "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Leerdoel",
         "description": "OER Schema: leerdoel dat bij deze toets hoort."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naam van de quiz",
         "description": "Quiznaam voor xAPI-identificatie in analysesystemen."
       },
       {
+        "property": "forCourse",
         "title": "Cursus",
         "description": "OER Schema: cursus waarvoor deze toets bedoeld is."
       }

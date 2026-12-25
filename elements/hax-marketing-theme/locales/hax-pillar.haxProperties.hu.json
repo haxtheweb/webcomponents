@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Név"
       },
       {
+        "property": "phrase",
         "title": "Mondat"
       },
       {
+        "property": "icon",
         "title": "Ikon"
       },
       {
+        "property": "color",
         "title": "Szín (DDD név)"
       },
       {
+        "property": "order",
         "title": "Melyik pillér, 1–7"
       },
       {
+        "property": "compact",
         "title": "Kis kártya"
       },
       {
+        "property": "link",
         "title": "Hová kerül a név"
       }
     ]

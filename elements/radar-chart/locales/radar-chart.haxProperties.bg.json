@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Заглавие",
         "description": "Заглавие на диаграмата; използва се и като достъпното ѝ име."
       },
       {
+        "property": "maxScore",
         "title": "Максимални точки",
         "description": "Най-високата стойност по скалата."
       },
       {
+        "property": "categories",
         "title": "Категории",
         "description": "По една категория на ред. Нужни са поне 3."
       },
       {
+        "property": "scores",
         "title": "Точки",
         "description": "Числа, разделени със запетая, по едно за категория в същия ред."
       },
       {
+        "property": "targetScores",
         "title": "Целеви точки",
         "description": "Числа, разделени със запетая, по едно за категория в същия ред."
       },
       {
+        "property": "showLegend",
         "title": "Покажи легенда",
         "description": "Покажи легенда с имената на точките и целите."
       },
       {
+        "property": "compact",
         "title": "Компактна",
         "description": "По-малка диаграма без етикети, легенда или таблица с данни. Посочете точка, за да видите стойностите ѝ."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Етикет на точките",
         "description": "Етикет на точките в легендата и таблицата."
       },
       {
+        "property": "targetLabel",
         "title": "Етикет на целите",
         "description": "Етикет на целите в легендата и таблицата."
       }

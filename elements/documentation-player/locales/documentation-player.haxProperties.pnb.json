@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "دستاویز ڈیٹا فائل",
         "description": "ایلیمنٹ نال آن والا دستاویز ڈیٹا (lib/tag.docs.json)۔"
       },
       {
+        "property": "motionSrc",
         "title": "واک تھرو سٹوری بورڈ",
         "description": "ایلیمنٹ نال آن والا موشن سٹوری بورڈ (tag.motion.json)۔ مرضی دا۔"
       },
       {
+        "property": "videoSrc",
         "title": "ویڈیو ٹیوٹوریل",
         "description": "ایلیمنٹ بارے نکی ویڈیو (YouTube، Vimeo یا ویڈیو فائل)۔ دستاویز ڈیٹا والی ویڈیو دی تھاں لیندی اے۔"
       },
       {
+        "property": "tab",
         "title": "ایس ٹیب تے کھولو",
         "description": "کیہڑی ٹیب پہلاں وکھدی اے۔",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "واک تھرو آپے چلاؤ",
         "description": "پلیئر وکھدے ای واک تھرو شروع کرو۔ جدوں پڑھن والا گھٹ حرکت پسند کرے تاں نظرانداز کیتا جاندا اے۔"
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "واک تھرو موضوع",
         "description": "کئی واک تھرو والے ایلیمنٹاں لئی، پہلاں کیہڑا موضوع کھولنا اے (مثال دے طور تے add-blocks)۔ مکھ لئی خالی چھڈو۔"
       },
       {
+        "property": "demoHref",
         "title": "لائیو ڈیمو لنک",
         "description": "ڈیمو سورس کھولو بٹن کتھے جاندا اے۔ ڈیفالٹ ریپوزیٹری دا ڈیمو فولڈر۔"
       },
       {
+        "property": "docsHref",
         "title": "دستاویز لنک",
         "description": "پوری دستاویز والا بٹن کتھے جاندا اے، مثال دے طور تے میل کھاندا Learn HAX صفحہ۔"
       }

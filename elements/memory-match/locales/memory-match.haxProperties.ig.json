@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Aha",
         "description": "Ntụziaka e gosiri n'isi, dịka: Jikọọ okwu ahụ na ọrụ ya."
       },
       {
+        "property": "pairs",
         "title": "Ụzọ",
         "description": "Ụzọ ọ bụla bụ kaadị abụọ dabara ọnụ, ọ na-abụkarị okwu na ihe ọ pụtara. Akụkụ chọrọ ederede, onyonyo, ma ọ bụ ha abụọ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Agba ntụpọ",
         "description": "Agba nhọrọ maka akara isi, azụ kaadị na bọtịnụ."
       }

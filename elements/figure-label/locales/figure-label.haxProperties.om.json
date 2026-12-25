@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Lakkoofsa fakkii",
         "description": "Lakkoofsa ykn maqaa gabaabaa fakkiif, fkn. 1.3"
       },
       {
+        "property": "description",
         "title": "Ibsa",
         "description": "Ibsa gabaabaa fakkii"
       }

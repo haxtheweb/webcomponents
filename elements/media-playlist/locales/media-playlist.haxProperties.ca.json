@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Contingut multimèdia",
         "description": "Els vídeos i l'àudio de la llista de reproducció. No s'editen aquí: l'esquema de la pàgina els fa servir per saber quins blocs s'hi poden deixar anar."
       },

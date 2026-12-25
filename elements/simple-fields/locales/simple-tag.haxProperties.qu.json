@@ -16,6 +16,7 @@
         "description": "Sutichay qillqamanta rikchachiq llimpita kikinmanta hurquy."
       },
       {
+        "property": "variant",
         "title": "Niyta munasqan",
         "description": "Etiquetaman niyta munaq llimp'ita quy. Ch'usaqta saqiy chawpi etiquetapaq.",
         "options": {

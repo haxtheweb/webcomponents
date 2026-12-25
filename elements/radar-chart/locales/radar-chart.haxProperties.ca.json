@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Títol",
         "description": "Encapçalament del gràfic; també s'utilitza com a nom accessible."
       },
       {
+        "property": "maxScore",
         "title": "Puntuació màxima",
         "description": "Valor més alt de l'escala."
       },
       {
+        "property": "categories",
         "title": "Categories",
         "description": "Una categoria per línia. En calen almenys 3."
       },
       {
+        "property": "scores",
         "title": "Puntuacions",
         "description": "Nombres separats per comes, un per categoria en el mateix ordre."
       },
       {
+        "property": "targetScores",
         "title": "Puntuacions objectiu",
         "description": "Nombres separats per comes, un per categoria en el mateix ordre."
       },
       {
+        "property": "showLegend",
         "title": "Mostra la llegenda",
         "description": "Mostra una llegenda que anomena les puntuacions i els objectius."
       },
       {
+        "property": "compact",
         "title": "Compacte",
         "description": "Gràfic més petit sense etiquetes, llegenda ni taula de dades. Passa el cursor per un punt per veure'n els valors."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etiqueta de la puntuació",
         "description": "Etiqueta de la llegenda i la taula per a les puntuacions."
       },
       {
+        "property": "targetLabel",
         "title": "Etiqueta de l'objectiu",
         "description": "Etiqueta de la llegenda i la taula per als objectius."
       }

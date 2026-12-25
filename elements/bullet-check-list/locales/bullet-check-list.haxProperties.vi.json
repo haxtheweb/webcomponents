@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tiêu đề",
         "description": "Tên của danh sách. Được đọc to làm nhãn cho nhóm ô đánh dấu."
       },
       {
+        "property": "items",
         "title": "Các mục",
         "description": "Mỗi mục là một ô đánh dấu. Người đọc không thể thay đổi các mục đã đánh dấu hoặc bị vô hiệu hóa."
       },
       {
+        "property": "ordered",
         "title": "Đánh số",
         "description": "Hiển thị danh sách đánh số thay vì dấu đầu dòng."
       },
       {
+        "property": "status",
         "title": "Trạng thái",
         "description": "Đổi màu cho khớp với stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID lưu trữ",
         "description": "ID duy nhất dùng để ghi nhớ tiến độ của người đọc trên thiết bị của họ. Được tạo tự động; chỉ thay đổi để chia sẻ tiến độ giữa các danh sách hoặc để bắt đầu lại."
       }

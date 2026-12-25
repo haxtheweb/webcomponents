@@ -16,6 +16,7 @@
         "description": "根据标签文本自动生成强调色。"
       },
       {
+        "property": "variant",
         "title": "含义",
         "description": "为标签设置含义颜色。留空则为中性标签。",
         "options": {

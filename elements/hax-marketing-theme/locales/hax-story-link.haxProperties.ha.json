@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Inda yake zuwa",
         "options": {
           "cloud": "hax.cloud, labarin",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adireshi a wannan shafi (labari a hax.cloud yana kama da stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Abin da ya shafi"
       },
       {
+        "property": "compact",
         "title": "Ƙaramin gunta"
       },
       {
+        "property": "named",
         "title": "Nuna abin da ya shafi a cikin maɓallin"
       }
     ]

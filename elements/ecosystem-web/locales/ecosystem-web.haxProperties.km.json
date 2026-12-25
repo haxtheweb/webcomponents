@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ទិន្នន័យបណ្ដាញ",
         "description": "URL នៃកញ្ចប់ JSON នៃបណ្ដាញ (បង្កើតក្នុង PRAW, ecosystem-webs.json)។"
       },
       {
+        "property": "web",
         "title": "បណ្ដាញ",
         "description": "id នៃបណ្ដាញដែលត្រូវបង្ហាញមុន; main គឺបណ្ដាញប្រព័ន្ធអេកូ។"
       },
       {
+        "property": "node",
         "title": "ក្រឡាដែលបានជ្រើស",
         "description": "id នៃក្រឡាដែលត្រូវជ្រើស ពេលបណ្ដាញបើក។"
       },
       {
+        "property": "tour",
         "title": "ដំណើរទស្សនា",
         "description": "id នៃដំណើរទស្សនាដែលត្រូវចាប់ផ្ដើម។"
       },
       {
+        "property": "listView",
         "title": "ចាប់ផ្ដើមក្នុងទិដ្ឋភាពបញ្ជី",
         "description": "បង្ហាញបណ្ដាញជាបញ្ជីក្នុងបញ្ជី ជំនួសគំនូរ។"
       },
       {
+        "property": "compact",
         "title": "តែគំនូរ",
         "description": "បង្ហាញតែគំនូរ ជារូបភាព៖ គ្មានក្បាល ដំណើរទស្សនា ព័ត៌មានលម្អិត ឬរបារជំហាន។"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "អានតាម",
         "description": "ចាប់ផ្ដើមដោយក្រឡានីមួយៗអានតាមរង្វាស់មួយ។",
         "options": {

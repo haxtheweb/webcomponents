@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Plik listy (JSON)"
       },
       {
+        "property": "show",
         "title": "Widok: landed, lab lub code"
       },
       {
+        "property": "limit",
         "title": "Maksymalna liczba osób do pokazania (0 to wszystkie)"
       }
     ]

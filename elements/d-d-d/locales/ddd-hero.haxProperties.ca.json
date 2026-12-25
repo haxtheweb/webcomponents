@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Imatge o vídeo",
         "description": "Un fitxer JPG, PNG, WebP, GIF, MP4 o WebM."
       },
       {
+        "property": "alt",
         "title": "Text alternatiu",
         "description": "Descriu la imatge. Deixa-ho buit si només és decorativa."
       },
       {
+        "property": "heading",
         "title": "Encapçalament",
         "description": "Encapçalament que es mostra sobre el contingut multimèdia. Deixa-ho buit si no en vols cap."
       },
       {
+        "slot": "",
         "title": "Text",
         "description": "Text que es mostra sota l'encapçalament, sobre el contingut multimèdia."
       },
       {
+        "property": "fullWidth",
         "title": "Amplada completa",
         "description": "Ocupa de vora a vora en lloc de quedar-se dins la columna de contingut."
       },
       {
+        "property": "height",
         "title": "Alçada",
         "options": {
           "tall": "Alta",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Enquadrament",
         "description": "Com es col·loca la foto a cada mida de pantalla"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Fos",
         "description": "Color superposat al contingut multimèdia. Amb un encapçalament o text sempre n'hi ha un, perquè el text es pugui llegir.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Posició del text",
         "options": {
           "bottom": "A baix",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Punt focal horitzontal",
         "description": "Part de la imatge que es manté visible quan es retalla, de 0 (esquerra) a 100 (dreta)."
       },
       {
+        "property": "focalY",
         "title": "Punt focal vertical",
         "description": "Part de la imatge que es manté visible quan es retalla, de 0 (dalt) a 100 (baix)."
       }

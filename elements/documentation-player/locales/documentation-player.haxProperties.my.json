@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "စာရွက်စာတမ်း ဒေတာဖိုင်",
         "description": "element နှင့်အတူ ပါလာသော စာရွက်စာတမ်းဒေတာ (lib/tag.docs.json)။"
       },
       {
+        "property": "motionSrc",
         "title": "လမ်းညွှန် storyboard",
         "description": "element နှင့်အတူ ပါလာသော လှုပ်ရှားမှု storyboard (tag.motion.json)။ ရွေးချယ်နိုင်။"
       },
       {
+        "property": "videoSrc",
         "title": "ဗီဒီယို သင်ခန်းစာ",
         "description": "element အကြောင်း ဗီဒီယိုတို (YouTube၊ Vimeo သို့မဟုတ် ဗီဒီယိုဖိုင်)။ စာရွက်စာတမ်းဒေတာရှိ ဗီဒီယိုကို အစားထိုးသည်။"
       },
       {
+        "property": "tab",
         "title": "tab တွင် ဖွင့်ရန်",
         "description": "ပထမဆုံး ပြသမည့် tab။",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "လမ်းညွှန်ကို အလိုအလျောက် ဖွင့်ရန်",
         "description": "ဖွင့်စက် ပေါ်လာသည်နှင့် လမ်းညွှန်ကို စတင်ပါ။ စာဖတ်သူက လှုပ်ရှားမှုလျှော့ချခြင်းကို နှစ်သက်ပါက လျစ်လျူရှုသည်။"
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "လမ်းညွှန် ခေါင်းစဉ်",
         "description": "လမ်းညွှန်များစွာပါသော element များအတွက် ပထမဆုံးဖွင့်မည့် ခေါင်းစဉ် (ဥပမာ add-blocks)။ အဓိကအတွက် အလွတ်ထားပါ။"
       },
       {
+        "property": "demoHref",
         "title": "တိုက်ရိုက် သရုပ်ပြ လင့်ခ်",
         "description": "သရုပ်ပြ ရင်းမြစ်ဖွင့်ရန် ခလုတ် သွားမည့်နေရာ။ မူလအားဖြင့် repository ရှိ demo ဖိုင်တွဲ။"
       },
       {
+        "property": "docsHref",
         "title": "စာရွက်စာတမ်း လင့်ခ်",
         "description": "စာရွက်စာတမ်းအပြည့် ခလုတ် သွားမည့်နေရာ၊ ဥပမာ ကိုက်ညီသော Learn HAX စာမျက်နှာ။"
       }

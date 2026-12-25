@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "लेबल",
         "description": "साइड नोट का लेबल।"
       },
       {
+        "property": "icon",
         "title": "आइकन",
         "description": "साइड नोट का आइकन।"
       },
       {
+        "slot": "",
         "title": "सामग्री",
         "description": "साइड नोट की सामग्री।"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "रंग",
         "description": "वह रंग जिससे साइड नोट रंगा जाता है।"
       }

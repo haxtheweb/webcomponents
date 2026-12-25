@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Delwedd",
         "description": "Y ddelwedd y mae dysgwyr yn gosod labeli arni."
       },
       {
+        "property": "alt",
         "title": "Testun amgen",
         "description": "Yn disgrifio'r ddelwedd ar gyfer pobl na allant ei gweld. Peidiwch â datgelu ble mae'r labeli'n mynd."
       },
       {
+        "property": "mediaTitle",
         "title": "Teitl y ddelwedd",
         "description": "Teitl gweladwy byr ar gyfer y ddelwedd, wedi'i ddangos uwch ei phen."
       },
       {
+        "property": "question",
         "title": "Cwestiwn",
         "description": "Yr hyn y gofynnir i ddysgwyr ei wneud gyda'r labeli."
       },
       {
+        "property": "answers",
         "title": "Labeli a pharthau",
         "description": "Mae pob eitem yn label y gall dysgwyr ei osod. Rhowch enw parth i label i roi ei barth ar y ddelwedd; mae label heb enw parth yn ychwanegol ac nid yw'n perthyn i unman. Mae rhifau parthau'n ganrannau o'r ddelwedd."
       },
       {
+        "slot": "caption",
         "title": "Capsiwn",
         "description": "Capsiwn dewisol a ddangosir o dan y ddelwedd."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Ymgeisiau",
         "description": "Sawl gwaith y gall dysgwr wirio. Mae 0 yn golygu diderfyn."
       },
       {
+        "property": "randomize",
         "title": "Cymysgu'r labeli",
         "description": "Dangos y labeli mewn trefn wahanol bob ymweliad."
       },
       {
+        "property": "collapsible",
         "title": "Plygadwy",
         "description": "Dangos y cwestiwn hwn fel rhes sy'n agor ac yn cau. Mae agor un yn cau'r cwestiynau plygadwy eraill wrth ei ymyl."
       },
       {
+        "property": "collapsed",
         "title": "Dechrau wedi'i blygu",
         "description": "Pan fydd yn blygadwy, dechrau fel rhes gaeedig sy'n dangos y cwestiwn a'i statws yn unig."
       },
       {
+        "property": "gradingFormat",
         "title": "Fformat graddio",
         "description": "OER Schema: fformat graddio ar gyfer yr asesiad hwn (e.e. pwyntiau, llythyren, canran, cwblhau)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Amcan dysgu",
         "description": "OER Schema: amcan dysgu sy'n gysylltiedig â'r asesiad hwn."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Enw'r cwis",
         "description": "Enw'r cwis a ddefnyddir ar gyfer adnabod xAPI mewn systemau dadansoddeg."
       },
       {
+        "property": "forCourse",
         "title": "Cwrs",
         "description": "OER Schema: y cwrs y bwriedir yr asesiad hwn ar ei gyfer."
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Դիտարկիչում HAX-ի հասցեն",
         "description": "Որտեղ է բացվում հղումը. դրան ավելացվում են ?skeleton= և &name="
       },
       {
+        "property": "exclude",
         "title": "Բաց թողնվող մեկնարկային կայքեր",
         "description": "Մեքենայական անուններ՝ ստորակետով բաժանված"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Մեկնարկային կայքերի ցանկ",
         "description": "Կմախքների ցանկի հասցեն (app-hax-ի կարդացած ձևաչափով)"
       }

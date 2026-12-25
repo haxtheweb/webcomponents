@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teksti",
         "description": "Teksti, joka kirjoitetaan, kun elementti vierii näkyviin."
       },
       {
+        "property": "typing",
         "title": "Kirjoitetaan",
         "description": "Näytä vilkkuva kohdistin; elementti asettaa tämän kirjoittaessaan."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Viive",
         "description": "Millisekunnit ennen kirjoittamisen alkua."
       },
       {
+        "property": "cursorDuration",
         "title": "Kohdistimen kesto",
         "description": "Millisekunnit, joiden ajan kohdistin vilkkuu tekstin kirjoittamisen jälkeen."
       },
       {
+        "property": "speed",
         "title": "Nopeus",
         "description": "Millisekuntia merkkiä kohden; pienemmät luvut kirjoittavat nopeammin."
       }

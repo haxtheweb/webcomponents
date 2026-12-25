@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Тамға",
         "description": "Адад чиро чен мекунад."
       },
       {
+        "property": "value",
         "title": "Қимат",
         "description": "Адад. Адади оддӣ аз рӯи забони саҳифа гурӯҳбандӣ мешавад; ҳар чизи дигар ҳамон тавре ки навишта шудааст, нишон дода мешавад."
       },
       {
+        "property": "change",
         "title": "Тағйир",
         "description": "Чӣ гуна тағйир ёфт, бо калимаҳо, масалан 6% дар ин нимсола."
       },
       {
+        "property": "trend",
         "title": "Самт",
         "description": "Оё тағйир ба боло аст ё ба поён.",
         "options": {

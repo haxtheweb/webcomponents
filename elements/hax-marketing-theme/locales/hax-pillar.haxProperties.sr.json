@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Назив"
       },
       {
+        "property": "phrase",
         "title": "Фраза"
       },
       {
+        "property": "icon",
         "title": "Икона"
       },
       {
+        "property": "color",
         "title": "Боја (DDD назив)"
       },
       {
+        "property": "order",
         "title": "Који стуб, од 1 до 7"
       },
       {
+        "property": "compact",
         "title": "Мала картица"
       },
       {
+        "property": "link",
         "title": "Где иде назив"
       }
     ]

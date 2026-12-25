@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Тақырып"
       },
       {
+        "property": "link",
         "title": "Батырма қайда апарады"
       },
       {
+        "property": "label",
         "title": "Батырма мәтіні"
       },
       {
+        "property": "left",
         "title": "Сол жақ кейіпкер тұқымы"
       },
       {
+        "property": "right",
         "title": "Оң жақ кейіпкер тұқымы"
       }
     ]

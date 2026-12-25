@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "그림 번호",
         "description": "그림의 번호나 짧은 레이블(예: 1.3)"
       },
       {
+        "property": "description",
         "title": "설명",
         "description": "그림에 대한 짧은 설명"
       }

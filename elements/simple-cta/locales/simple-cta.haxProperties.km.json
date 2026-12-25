@@ -21,6 +21,7 @@
         "description": "លាក់រូបតំណាងដែលប្រើដើម្បីសង្កត់អត្ថបទ"
       },
       {
+        "property": "appearance",
         "title": "រូបរាង",
         "description": "កម្រិតការសង្កត់ធ្ងន់របស់ប៊ូតុង។",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ទំហំ",
         "description": "ទំហំប៊ូតុង។",
         "options": {

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Тізім файлы (JSON)"
       },
       {
+        "property": "show",
         "title": "Көрініс: landed, lab немесе code"
       },
       {
+        "property": "limit",
         "title": "Көрсетілетін ең көп адам саны (0 — барлығы)"
       }
     ]

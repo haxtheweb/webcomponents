@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Oharra",
         "description": "Oin-oharraren testua."
       },
       {
+        "property": "noPreview",
         "title": "Aurrebistarik ez",
         "description": "Ez erakutsi oharra irakurleak zenbakiaren gainean sagua jartzen duenean edo fokuratzen duenean."
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Ime seznama. Prebere se na glas kot oznaka skupine potrditvenih polj."
       },
       {
+        "property": "items",
         "title": "Elementi",
         "description": "Vsak element je potrditveno polje. Odkljukanih ali onemogočenih elementov bralci ne morejo spreminjati."
       },
       {
+        "property": "ordered",
         "title": "Oštevilčeno",
         "description": "Prikaži oštevilčen seznam namesto seznama z oznakami."
       },
       {
+        "property": "status",
         "title": "Stanje",
         "description": "Spremeni barve, da se ujemajo s stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID shrambe",
         "description": "Enolični ID za pomnjenje napredka bralca na njegovi napravi. Ustvari se samodejno; spremenite ga le za deljenje napredka med seznami ali za začetek na novo."
       }

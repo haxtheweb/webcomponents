@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ചിത്ര നമ്പർ",
         "description": "ചിത്രത്തിനുള്ള നമ്പർ അല്ലെങ്കിൽ ചെറിയ ലേബൽ, ഉദാ. 1.3"
       },
       {
+        "property": "description",
         "title": "വിവരണം",
         "description": "ചിത്രത്തിന്റെ ചെറിയ വിവരണം"
       }

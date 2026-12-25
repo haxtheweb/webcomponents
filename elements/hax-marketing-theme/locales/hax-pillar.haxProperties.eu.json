@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Izena"
       },
       {
+        "property": "phrase",
         "title": "Esaldia"
       },
       {
+        "property": "icon",
         "title": "Ikonoa"
       },
       {
+        "property": "color",
         "title": "Kolorea (DDD izena)"
       },
       {
+        "property": "order",
         "title": "Zein zutabe, 1etik 7ra"
       },
       {
+        "property": "compact",
         "title": "Txartel txikia"
       },
       {
+        "property": "link",
         "title": "Non doan izena"
       }
     ]

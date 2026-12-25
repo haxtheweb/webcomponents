@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nota",
         "description": "El text de la nota al peu."
       },
       {
+        "property": "noPreview",
         "title": "Sense previsualització",
         "description": "No mostris la nota quan un lector passa el cursor o enfoca el número."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "입력 유형",
         "description": "학생이 자신의 상태를 알리는 방식입니다. 둘 다 0~4 척도를 사용합니다(성적: F=0, D=1, C=2, B=3, A=4, 기분: 매우 나쁨=0 ~ 매우 좋음=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "질문",
         "description": "학생에게 보여줄 질문입니다. 비워 두면 입력 유형의 기본값을 사용합니다."
       },
       {
+        "property": "nudges",
         "title": "넛지",
         "description": "응답 범위에 따라 표시되는 피드백입니다. 처음으로 일치하는 범위가 사용됩니다."
       }

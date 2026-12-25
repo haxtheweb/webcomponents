@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Fejn tmur",
         "options": {
           "cloud": "hax.cloud, l-istorja",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Indirizz fuq dak is-sit (storja fuq hax.cloud tidher bħal stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Dwar xiex inhu"
       },
       {
+        "property": "compact",
         "title": "Ċippa żgħira"
       },
       {
+        "property": "named",
         "title": "Uri dwar xiex inhu fil-buttuna"
       }
     ]

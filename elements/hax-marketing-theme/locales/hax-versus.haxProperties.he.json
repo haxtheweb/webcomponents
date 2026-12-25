@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "כותרת"
       },
       {
+        "property": "link",
         "title": "לאן הכפתור מוביל"
       },
       {
+        "property": "label",
         "title": "טקסט הכפתור"
       },
       {
+        "property": "left",
         "title": "זרע הדמות השמאלית"
       },
       {
+        "property": "right",
         "title": "זרע הדמות הימנית"
       }
     ]

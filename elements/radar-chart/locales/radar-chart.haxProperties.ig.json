@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Aha",
         "description": "Isiokwu maka chaatị ahụ; a na-ejikwa ya dịka aha enwere ike ịnweta."
       },
       {
+        "property": "maxScore",
         "title": "Akara kacha elu",
         "description": "Uru kacha elu n'ọ̀tụ̀tụ̀ ahụ."
       },
       {
+        "property": "categories",
         "title": "Ngalaba",
         "description": "Otu ngalaba n'ahịrị ọ bụla. Chọrọ opekata mpe 3."
       },
       {
+        "property": "scores",
         "title": "Akara",
         "description": "Ọnụọgụ kewara site na rịkọm, otu maka ngalaba ọ bụla n'otu usoro ahụ."
       },
       {
+        "property": "targetScores",
         "title": "Akara ebumnuche",
         "description": "Ọnụọgụ kewara site na rịkọm, otu maka ngalaba ọ bụla n'otu usoro ahụ."
       },
       {
+        "property": "showLegend",
         "title": "Gosi nkọwa akara",
         "description": "Gosi nkọwa akara na-akpọ aha akara na ebumnuche."
       },
       {
+        "property": "compact",
         "title": "Kọmpat",
         "description": "Chaatị dị obere na-enweghị akara aha, nkọwa akara ma ọ bụ tebụl data. Dọrọ mmasị n'elu ntụpọ ka ị hụ uru ya."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Akara aha akara",
         "description": "Akara aha nkọwa na tebụl maka akara."
       },
       {
+        "property": "targetLabel",
         "title": "Akara aha ebumnuche",
         "description": "Akara aha nkọwa na tebụl maka ebumnuche."
       }

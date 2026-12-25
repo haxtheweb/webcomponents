@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "د مقالې نوم",
         "description": "په ویکیپیډیا کې د لټون لپاره کليمه."
       },
       {
+        "property": "hideTitle",
         "title": "سرلیک پټول",
         "description": "د مقالې سرلیک ښودل کیږي یا نه."
       },
       {
+        "property": "language",
         "title": "ژبه",
         "description": "د مقالې ژبه.",
         "options": {

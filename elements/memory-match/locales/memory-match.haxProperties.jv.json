@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judhul",
         "description": "Pitakon sing ditampilake ing judhul, contone: Cocokake istilah karo gaweane."
       },
       {
+        "property": "pairs",
         "title": "Pasangan",
         "description": "Saben pasangan yaiku rong kertu sing sagandhengan, biasane istilah lan tegese. Siji sisih butuh teks, gambar utawa loro-lorone."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna pilihan kanggo chip judhul, mburine kertu lan tombol."
       }

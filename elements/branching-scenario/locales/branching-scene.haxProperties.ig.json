@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id ihe nkiri",
         "description": "Ihe nhọrọ na-ejikọ na ya: njikọ na # sochiri id a na-eduga n'ihe nkiri a. Mkpụrụedemede, ọnụọgụ na hyphen."
       },
       {
+        "property": "heading",
         "title": "Isiokwu",
         "description": "Isiokwu nke ihe nkiri ahụ."
       },
       {
+        "property": "ending",
         "title": "Njedebe",
         "description": "Ma ihe nkiri a ọ na-akwụsị ụzọ, na otu o si gaa.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Akara",
         "description": "Akara maka iru njedebe a. Akara njedebe kacha elu n'ọnọdụ ahụ bụ oke kacha elu."
       }

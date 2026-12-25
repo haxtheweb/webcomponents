@@ -21,6 +21,7 @@
         "description": "உரையை அழகுபடுத்தப் பயன்படும் ஐகானை மறைக்கவும்"
       },
       {
+        "property": "appearance",
         "title": "தோற்றம்",
         "description": "பொத்தானுக்கு எவ்வளவு முக்கியத்துவம்.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "அளவு",
         "description": "பொத்தான் அளவு.",
         "options": {

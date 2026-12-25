@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ʻIkepili pūnaewele",
         "description": "URL o ka pūʻolo JSON o nā pūnaewele (kūkulu ʻia ma PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Pūnaewele",
         "description": "Id o ka pūnaewele e hōʻike mua ai; ʻo main ka pūnaewele kaiaola."
       },
       {
+        "property": "node",
         "title": "Kile i koho ʻia",
         "description": "Id o kekahi kile e koho ai ke wehe ka pūnaewele."
       },
       {
+        "property": "tour",
         "title": "Huakaʻi",
         "description": "Id o kekahi huakaʻi e hoʻomaka ai."
       },
       {
+        "property": "listView",
         "title": "Hoʻomaka ma ka nānaina papa inoa",
         "description": "Hōʻike i ka pūnaewele ma ke ʻano he mau papa inoa pūnana ma kahi o ke kaha kiʻi."
       },
       {
+        "property": "compact",
         "title": "Kaha kiʻi wale nō",
         "description": "Hōʻike i ke kaha kiʻi wale nō, ma ke ʻano he kiʻi: ʻaʻohe poʻo, nā huakaʻi, nā kikoʻī a i ʻole ka pahu ʻanuʻu."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Heluhelu ma",
         "description": "Hoʻomaka me nā kile a pau i heluhelu ʻia ma hoʻokahi ana.",
         "options": {

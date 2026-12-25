@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "ਲੇਖ ਦਾ ਨਾਮ",
         "description": "ਵਿਕੀਪੀਡੀਆ 'ਤੇ ਖੋਜਣ ਲਈ ਸ਼ਬਦ।"
       },
       {
+        "property": "hideTitle",
         "title": "ਸਿਰਲੇਖ ਓਹਲੇ",
         "description": "ਲੇਖ ਦਾ ਸਿਰਲੇਖ ਵਿਖਾਉਣਾ ਹੈ ਜਾਂ ਨਹੀਂ।"
       },
       {
+        "property": "language",
         "title": "ਭਾਸ਼ਾ",
         "description": "ਲੇਖ ਦੀ ਭਾਸ਼ਾ।",
         "options": {

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "テキスト",
         "description": "要素がスクロールして表示されたときにタイプ表示するテキスト。"
       },
       {
+        "property": "typing",
         "title": "タイプ中",
         "description": "点滅するカーソルを表示します。要素はタイプ中にこれを設定します。"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "遅延",
         "description": "タイプを開始するまでの待ち時間（ミリ秒）。"
       },
       {
+        "property": "cursorDuration",
         "title": "カーソルの表示時間",
         "description": "テキストのタイプ後にカーソルが点滅し続ける時間（ミリ秒）。"
       },
       {
+        "property": "speed",
         "title": "速度",
         "description": "1 文字あたりのミリ秒。数値が小さいほど速くタイプします。"
       }

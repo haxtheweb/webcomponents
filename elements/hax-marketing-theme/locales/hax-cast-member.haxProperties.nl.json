@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Wie dit is"
       },
       {
+        "property": "preset",
         "title": "Type personage"
       },
       {
+        "property": "seed",
         "title": "Personage-seed"
       },
       {
+        "property": "color",
         "title": "Podiumkleur (DDD-naam)"
       },
       {
+        "property": "link",
         "title": "Waar de knop naartoe gaat"
       },
       {
+        "property": "label",
         "title": "Knoptekst"
       }
     ]

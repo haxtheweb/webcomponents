@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "תמונה",
         "description": "התמונה שבה הלומדים מחפשים."
       },
       {
+        "property": "alt",
         "title": "טקסט חלופי",
         "description": "מתאר את התמונה עבור אנשים שלא יכולים לראות אותה. לעולם לא מוצג ככותרת."
       },
       {
+        "property": "mediaTitle",
         "title": "כותרת",
         "description": "כותרת קצרה גלויה שמוצגת מעל התמונה."
       },
       {
+        "property": "question",
         "title": "שאלה",
         "description": "מה הלומדים מתבקשים למצוא בתמונה."
       },
       {
+        "property": "answers",
         "title": "תשובות",
         "description": "כל תשובה היא אליפסה עם שם על התמונה. המיקום והגודל הם אחוזים מהתמונה, נמדדים מהפינה השמאלית העליונה שלה. בזמן העריכה, כל תשובה מסומנת בקו מתאר על התמונה."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "ניסיונות",
         "description": "כמה פעמים לומד יכול לנסות. 0 פירושו ללא הגבלה."
       },
       {
+        "property": "maxMisses",
         "title": "החטאות מותרות",
         "description": "כמה החטאות מסיימות ניסיון. 0 פירושו ללא הגבלה, והלומדים מקבלים כפתור סיום."
       },
       {
+        "property": "collapsible",
         "title": "מתקפל",
         "description": "הצגת השאלה כשורה שנפתחת ונסגרת. פתיחת אחת סוגרת את השאלות המתקפלות האחרות לידה."
       },
       {
+        "property": "collapsed",
         "title": "להתחיל מקופל",
         "description": "כשמתקפל, להתחיל כשורה סגורה שמציגה רק את השאלה ואת המצב שלה."
       },
       {
+        "property": "gradingFormat",
         "title": "שיטת ציון",
         "description": "OER Schema: שיטת הציון של ההערכה הזו (למשל נקודות, אות, אחוז, השלמה)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "מטרת למידה",
         "description": "OER Schema: מטרת הלמידה הקשורה להערכה הזו."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "שם הבוחן",
         "description": "שם הבוחן שמועבר לשימוש בסביבות מבוססות xAPI לזיהוי הפריט הזה"
       },
       {
+        "property": "forCourse",
         "title": "קורס",
         "description": "OER Schema: הקורס שעבורו מיועדת ההערכה הזו."
       }

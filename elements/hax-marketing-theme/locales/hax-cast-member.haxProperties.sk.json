@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kto to je"
       },
       {
+        "property": "preset",
         "title": "Typ postavy"
       },
       {
+        "property": "seed",
         "title": "Semienko postavy"
       },
       {
+        "property": "color",
         "title": "Farba scény (názov DDD)"
       },
       {
+        "property": "link",
         "title": "Kam vedie tlačidlo"
       },
       {
+        "property": "label",
         "title": "Text tlačidla"
       }
     ]

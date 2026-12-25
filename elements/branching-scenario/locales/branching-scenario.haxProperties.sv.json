@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Scenariots namn, som visas i dess sidhuvud."
       },
       {
+        "property": "start",
         "title": "Startscen",
         "description": "Scen-id för scenen där eleverna börjar. Lämna tomt för att börja på första scenen."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Accentfärg",
         "description": "Valfri färg för rubriketiketten, knapparna och kanten på ett val."
       }

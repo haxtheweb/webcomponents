@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "سرناواں"
       },
       {
+        "property": "link",
         "title": "بٹن کتھے جاندا اے"
       },
       {
+        "property": "label",
         "title": "بٹن ٹیکسٹ"
       },
       {
+        "property": "left",
         "title": "کھبا کردار بیج"
       },
       {
+        "property": "right",
         "title": "سجا کردار بیج"
       }
     ]

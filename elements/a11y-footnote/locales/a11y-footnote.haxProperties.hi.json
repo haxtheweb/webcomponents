@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "नोट",
         "description": "फ़ुटनोट का टेक्स्ट।"
       },
       {
+        "property": "noPreview",
         "title": "कोई पूर्वावलोकन नहीं",
         "description": "जब पाठक संख्या पर होवर या फ़ोकस करे तो नोट न दिखाएँ।"
       }

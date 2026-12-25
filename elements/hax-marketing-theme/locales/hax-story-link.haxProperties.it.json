@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Dove porta",
         "options": {
           "cloud": "hax.cloud, la storia",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Indirizzo su quel sito (una storia su hax.cloud ha la forma stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Di cosa parla"
       },
       {
+        "property": "compact",
         "title": "Chip piccolo"
       },
       {
+        "property": "named",
         "title": "Mostra di cosa parla nel pulsante"
       }
     ]

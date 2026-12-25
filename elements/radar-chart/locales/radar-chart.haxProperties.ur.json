@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "چارٹ کی سرخی؛ اس کے قابلِ رسائی نام کے طور پر بھی استعمال ہوتی ہے۔"
       },
       {
+        "property": "maxScore",
         "title": "زیادہ سے زیادہ اسکور",
         "description": "پیمانے پر سب سے بڑی قدر۔"
       },
       {
+        "property": "categories",
         "title": "زمرے",
         "description": "ہر سطر میں ایک زمرہ۔ کم از کم 3 درکار ہیں۔"
       },
       {
+        "property": "scores",
         "title": "اسکورز",
         "description": "کوما سے الگ اعداد، ہر زمرے کے لیے ایک، اسی ترتیب میں۔"
       },
       {
+        "property": "targetScores",
         "title": "ہدفی اسکورز",
         "description": "کوما سے الگ اعداد، ہر زمرے کے لیے ایک، اسی ترتیب میں۔"
       },
       {
+        "property": "showLegend",
         "title": "علامات دکھائیں",
         "description": "اسکورز اور اہداف کے نام بتانے والی علامات دکھائیں۔"
       },
       {
+        "property": "compact",
         "title": "مختصر",
         "description": "لیبلز، علامات یا ڈیٹا جدول کے بغیر چھوٹا چارٹ۔ قدریں دیکھنے کے لیے کسی نقطے پر ہوور کریں۔"
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "اسکور لیبل",
         "description": "اسکورز کے لیے علامات اور جدول کا لیبل۔"
       },
       {
+        "property": "targetLabel",
         "title": "ہدف لیبل",
         "description": "اہداف کے لیے علامات اور جدول کا لیبل۔"
       }

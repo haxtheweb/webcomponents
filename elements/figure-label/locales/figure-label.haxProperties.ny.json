@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Nambala ya chithunzi",
         "description": "Nambala kapena chilembo chachifupi cha chithunzi, mwachitsanzo 1.3"
       },
       {
+        "property": "description",
         "title": "Kufotokozera",
         "description": "Kufotokozera kwachidule kwa chithunzi"
       }

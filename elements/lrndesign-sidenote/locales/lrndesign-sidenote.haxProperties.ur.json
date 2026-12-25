@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "لیبل",
         "description": "ضمنی نوٹ کا لیبل۔"
       },
       {
+        "property": "icon",
         "title": "آئیکن",
         "description": "ضمنی نوٹ کا آئیکن۔"
       },
       {
+        "slot": "",
         "title": "مواد",
         "description": "ضمنی نوٹ کا مواد۔"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "رنگ",
         "description": "وہ رنگ جس سے ضمنی نوٹ رنگا جاتا ہے۔"
       }

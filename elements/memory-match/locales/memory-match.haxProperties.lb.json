@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "D'Opgab am Kapp, zum Beispill: Verbann de Begrëff mat senger Aufgab."
       },
       {
+        "property": "pairs",
         "title": "Paren",
         "description": "All Pair sinn zwou Kaarten, déi zesummegehéieren, normalerweis e Begrëff a seng Bedeitung. Eng Säit brauch Text, e Bild oder béides."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akzentfaarf",
         "description": "Optional Faarf fir de Kapp-Chip, d'Réckseite vun de Kaarten an de Knäppchen."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Achtergrond voor afbeeldingen",
         "description": "Achtergrond achter getekende afbeeldingen. Automatisch voegt er alleen een toe als de tekening anders moeilijk te zien is op de pagina, zoals donkere lijnen in donkere modus.",
         "options": {

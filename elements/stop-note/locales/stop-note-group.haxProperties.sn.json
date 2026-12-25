@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Zita",
         "description": "Zita reboka rinoziviswa nevaverengi veskrini, seMazano kana Zvitsva."
       },
       {
+        "slot": "",
         "title": "Zvinyorwa",
         "description": "Stop note dziri muboka. Makadhi emirayiridzo, zvinyorwa zvepadivi nemitsara ine furemu zvinogona kuwedzerwawo."
       }

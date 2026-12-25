@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Umfanekiso okanye ividiyo",
         "description": "Ifayile ye-JPG, PNG, WebP, GIF, MP4 okanye WebM."
       },
       {
+        "property": "alt",
         "title": "Isicatshulwa esingenye indlela",
         "description": "Chaza umfanekiso. Shiya kungenanto xa ungowokuhombisa kuphela."
       },
       {
+        "property": "heading",
         "title": "Isihloko",
         "description": "Isihloko esiboniswa phezu kwemidiya. Shiya kungenanto ukuba awusifuni."
       },
       {
+        "slot": "",
         "title": "Isicatshulwa",
         "description": "Isicatshulwa esiboniswa phantsi kwesihloko, phezu kwemidiya."
       },
       {
+        "property": "fullWidth",
         "title": "Ububanzi obupheleleyo",
         "description": "Hamba ukusuka kumphetho ukuya kumphetho endaweni yokuhlala kwikholamu yomxholo."
       },
       {
+        "property": "height",
         "title": "Ukuphakama",
         "options": {
           "tall": "Inde",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Ukwakha isakhelo",
         "description": "Indlela ifoto ehlala ngayo kubungakanani besikrini ngabunye"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Ukufiphala",
         "description": "Umbala obekwe phezu kwemidiya. Xa kukho isihloko okanye isicatshulwa uhlala ukhona, ukuze isicatshulwa sihlale sifundeka.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Indawo yesicatshulwa",
         "options": {
           "bottom": "Ezantsi",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Indawo yokugxila ecaleni",
         "description": "Inxalenye yomfanekiso ehlala ibonakala xa isikiwe, ukusuka ku-0 (ekhohlo) ukuya ku-100 (ekunene)."
       },
       {
+        "property": "focalY",
         "title": "Indawo yokugxila ezantsi",
         "description": "Inxalenye yomfanekiso ehlala ibonakala xa isikiwe, ukusuka ku-0 (phezulu) ukuya ku-100 (ezantsi)."
       }

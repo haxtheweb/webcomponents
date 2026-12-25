@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "Tekst do wypisania, gdy element pojawi się w widoku."
       },
       {
+        "property": "typing",
         "title": "Pisanie",
         "description": "Pokaż migający kursor; element ustawia to podczas pisania."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Opóźnienie",
         "description": "Milisekundy oczekiwania przed rozpoczęciem pisania."
       },
       {
+        "property": "cursorDuration",
         "title": "Czas trwania kursora",
         "description": "Milisekundy, przez które kursor miga po wpisaniu tekstu."
       },
       {
+        "property": "speed",
         "title": "Szybkość",
         "description": "Milisekundy na znak; mniejsze liczby piszą szybciej."
       }

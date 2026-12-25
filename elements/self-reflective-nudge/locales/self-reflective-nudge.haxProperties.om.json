@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Gosa galmee",
         "description": "Barataan akkamitti akka jiru akkamitti gabaasa. Lamaanuu sikeelii 0 hanga 4 fayyadamu (qabxii: F=0, D=1, C=2, B=3, A=4; miira: baay'ee gad aanaa=0 hanga baay'ee gaarii=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Gaaffii",
         "description": "Gaaffii barataaf. Gosa galmee sanaaf kan durtii fayyadamuuf duwwaa dhiisi."
       },
       {
+        "property": "nudges",
         "title": "Gorsawwan",
         "description": "Yaada deebii garaagaraaf agarsiifamu. Daangaan jalqabaa wal simu ni fayyadama."
       }

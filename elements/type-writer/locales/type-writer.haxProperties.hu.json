@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Szöveg",
         "description": "A szöveg, amely kigépelődik, amint az elem a látótérbe görgetődik."
       },
       {
+        "property": "typing",
         "title": "Gépelés",
         "description": "A villogó kurzor megjelenítése; az elem gépelés közben beállítja."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Késleltetés",
         "description": "A gépelés kezdete előtti várakozás ezredmásodpercben."
       },
       {
+        "property": "cursorDuration",
         "title": "Kurzor időtartama",
         "description": "Hány ezredmásodpercig villog a kurzor a szöveg kigépelése után."
       },
       {
+        "property": "speed",
         "title": "Sebesség",
         "description": "Ezredmásodperc karakterenként; a kisebb szám gyorsabb gépelést jelent."
       }

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "లేబుల్",
         "description": "పక్క గమనిక లేబుల్."
       },
       {
+        "property": "icon",
         "title": "ఐకాన్",
         "description": "పక్క గమనిక ఐకాన్."
       },
       {
+        "slot": "",
         "title": "కంటెంట్",
         "description": "పక్క గమనిక కంటెంట్."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "రంగు",
         "description": "పక్క గమనికకు వేసే రంగు."
       }

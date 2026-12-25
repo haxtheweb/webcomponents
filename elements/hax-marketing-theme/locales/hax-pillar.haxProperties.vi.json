@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Tên"
       },
       {
+        "property": "phrase",
         "title": "Cụm từ"
       },
       {
+        "property": "icon",
         "title": "Biểu tượng"
       },
       {
+        "property": "color",
         "title": "Màu (tên DDD)"
       },
       {
+        "property": "order",
         "title": "Trụ cột nào, 1 đến 7"
       },
       {
+        "property": "compact",
         "title": "Thẻ nhỏ"
       },
       {
+        "property": "link",
         "title": "Tên đặt ở đâu"
       }
     ]

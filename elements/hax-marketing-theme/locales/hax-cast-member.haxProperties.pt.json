@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Quem é"
       },
       {
+        "property": "preset",
         "title": "Tipo de personagem"
       },
       {
+        "property": "seed",
         "title": "Semente do personagem"
       },
       {
+        "property": "color",
         "title": "Cor do palco (nome DDD)"
       },
       {
+        "property": "link",
         "title": "Para onde vai o botão"
       },
       {
+        "property": "label",
         "title": "Texto do botão"
       }
     ]

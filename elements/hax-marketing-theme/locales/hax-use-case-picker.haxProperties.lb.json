@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adress vun HAX am Browser",
         "description": "Wou de Link opgeet; ?skeleton= an &name= ginn derbäigesat"
       },
       {
+        "property": "exclude",
         "title": "Startwebsäiten, déi ausgelooss ginn",
         "description": "Maschinennimm, mat Komma getrennt"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lëscht vun de Startwebsäiten",
         "description": "Adress vun der Skeleton-Lëscht (d'Format, dat app-hax liest)"
       }

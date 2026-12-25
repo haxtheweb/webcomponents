@@ -21,6 +21,7 @@
         "description": "पाठलाई जोड दिन प्रयोग हुने आइकन लुकाउनुहोस्"
       },
       {
+        "property": "appearance",
         "title": "रूप",
         "description": "बटनमा कति जोड छ।",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "आकार",
         "description": "बटनको आकार।",
         "options": {

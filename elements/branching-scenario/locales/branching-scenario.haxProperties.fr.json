@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titre",
         "description": "Nom du scénario, affiché dans son en-tête."
       },
       {
+        "property": "start",
         "title": "Scène de départ",
         "description": "Id de la scène où les apprenants commencent. Laissez vide pour commencer à la première scène."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Couleur d'accent",
         "description": "Couleur facultative pour la pastille d'en-tête, les boutons et le bord d'un choix."
       }

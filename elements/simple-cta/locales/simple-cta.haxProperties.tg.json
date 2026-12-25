@@ -21,6 +21,7 @@
         "description": "Нишонаке, ки барои таъкиди матн истифода мешавад, пинҳон кунед"
       },
       {
+        "property": "appearance",
         "title": "Намуд",
         "description": "Тугма чӣ қадар таъкид дорад.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Андоза",
         "description": "Андозаи тугма.",
         "options": {

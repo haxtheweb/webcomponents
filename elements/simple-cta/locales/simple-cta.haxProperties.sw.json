@@ -21,6 +21,7 @@
         "description": "Ficha aikoni inayotumika kusisitiza maandishi"
       },
       {
+        "property": "appearance",
         "title": "Mwonekano",
         "description": "Kitufe kina msisitizo kiasi gani.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Ukubwa",
         "description": "Ukubwa wa kitufe.",
         "options": {

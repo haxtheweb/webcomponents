@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Inoa ʻatikala",
         "description": "Huaʻōlelo e ʻimi ai ma Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Hūnā ka poʻo inoa",
         "description": "Ke hōʻike ʻia ana ka poʻo inoa o ke ʻatikala ʻole paha."
       },
       {
+        "property": "language",
         "title": "ʻŌlelo",
         "description": "Ka ʻōlelo o ke ʻatikala.",
         "options": {

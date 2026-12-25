@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "기능 ID",
         "description": "웹 기능의 ID. 예: anchor-positioning. ID는 webstatus.dev에서 찾을 수 있으며, 기능 페이지 URL의 마지막 부분입니다."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Lyts label"
       },
       {
+        "property": "heading",
         "title": "Koptekst"
       },
       {
+        "property": "image",
         "title": "Ofbylding"
       },
       {
+        "property": "alt",
         "title": "Wat de ôfbylding toant"
       },
       {
+        "property": "flip",
         "title": "Ofbylding rjochts"
       },
       {
+        "property": "color",
         "title": "Skaadkleur (DDD-namme, leech folget it palet)"
       }
     ]

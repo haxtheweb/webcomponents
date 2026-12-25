@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "වර්ධන දත්ත",
         "description": "වර්ධන JSON ගොනු අඩංගු ෆෝල්ඩරයේ URL (PRAW ඒවා hax.cloud/data/growth/ හි ප්‍රකාශ කරයි)."
       },
       {
+        "property": "view",
         "title": "පළමු දසුන",
         "description": "මුලින්ම විවෘත වන්නේ කුමන දසුනද.",
         "options": {

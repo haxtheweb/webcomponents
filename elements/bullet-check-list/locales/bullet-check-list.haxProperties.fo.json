@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Heiti",
         "description": "Navnið á listanum. Lisið upphátt sum heitið á bólkinum av avkrossingarpuntum."
       },
       {
+        "property": "items",
         "title": "Lutir",
         "description": "Hvør lutur er ein avkrossingarpuntur. Avkrossaðir ella óvirknir lutir kunnu ikki broytast av lesarum."
       },
       {
+        "property": "ordered",
         "title": "Talsettur",
         "description": "Vís ein talsettan lista í staðin fyri ein punktlista."
       },
       {
+        "property": "status",
         "title": "Støða",
         "description": "Broytir litirnar, so teir passa til stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Goymslu-id",
         "description": "Eintýtt id, brúkt til at minnast framgongd lesarans á tóli teirra. Gjørt sjálvvirkið; broyt bert fyri at deila framgongd millum listar ella fyri at byrja av nýggjum."
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "Il testo mostrato nell'intestazione, ad esempio: Abbina il termine alla sua funzione."
       },
       {
+        "property": "pairs",
         "title": "Coppie",
         "description": "Ogni coppia è formata da due carte che vanno insieme, di solito un termine e il suo significato. Un lato richiede testo, un'immagine o entrambi."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Colore di accento",
         "description": "Colore facoltativo per l'etichetta dell'intestazione, il retro delle carte e il pulsante."
       }

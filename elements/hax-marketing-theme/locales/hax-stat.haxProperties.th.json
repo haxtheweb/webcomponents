@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ตัวเลขที่จะนับขึ้นไปถึง"
       },
       {
+        "property": "prefix",
         "title": "ก่อนตัวเลข"
       },
       {
+        "property": "suffix",
         "title": "หลังตัวเลข"
       },
       {
+        "property": "value",
         "title": "คำแทนตัวเลข"
       },
       {
+        "property": "label",
         "title": "สิ่งที่นับ"
-      },
-      {
-        "title": "ที่อยู่เรื่องราวบน hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

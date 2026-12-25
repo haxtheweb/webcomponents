@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Tasvir",
         "description": "O‘quvchilar qidiradigan rasm."
       },
       {
+        "property": "alt",
         "title": "Muqobil matn",
         "description": "Rasmni ko‘ra olmaydigan odamlar uchun tavsiflaydi. Hech qachon sarlavha sifatida ko‘rsatilmaydi."
       },
       {
+        "property": "mediaTitle",
         "title": "Sarlavha",
         "description": "Rasm ustida ko‘rsatiladigan qisqa sarlavha."
       },
       {
+        "property": "question",
         "title": "Savol",
         "description": "O‘quvchilardan rasmda nimani topish so‘raladi."
       },
       {
+        "property": "answers",
         "title": "Javoblar",
         "description": "Har bir javob rasmdagi nomlangan oval. Joylashuv va o‘lcham rasmning foizlarida, uning yuqori chap burchagidan o‘lchanadi. Tahrirlash paytida har bir javob rasmda ajratib ko‘rsatiladi."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Urinishlar",
         "description": "O‘quvchi necha marta urinishi mumkin. 0 cheklanmagan degani."
       },
       {
+        "property": "maxMisses",
         "title": "Ruxsat etilgan xatolar",
         "description": "Nechta xato urinishni tugatadi. 0 cheklanmagan degani va o‘quvchilarga Yakunlash tugmasi beriladi."
       },
       {
+        "property": "collapsible",
         "title": "Yig‘iladigan",
         "description": "Bu savolni ochilib-yopiladigan qator sifatida ko‘rsatish. Birini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
       },
       {
+        "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
         "description": "Yig‘iladigan bo‘lsa, faqat savol va holatni ko‘rsatadigan yopiq qator sifatida boshlanadi."
       },
       {
+        "property": "gradingFormat",
         "title": "Baholash formati",
         "description": "OER Schema: bu baholash uchun baholash formati (masalan, ballar, harf, foiz, bajarilganlik)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "O‘quv maqsadi",
         "description": "OER Schema: bu baholash bilan bog‘liq o‘quv maqsadi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Test nomi",
         "description": "xAPI asosidagi muhitlarda bu elementni identifikatsiya qilish uchun uzatiladigan test nomi"
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: bu baholash mo‘ljallangan kurs."
       }

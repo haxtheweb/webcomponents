@@ -21,6 +21,7 @@
         "description": "Απόκρυψη του εικονιδίου που τονίζει το κείμενο"
       },
       {
+        "property": "appearance",
         "title": "Εμφάνιση",
         "description": "Πόση έμφαση έχει το κουμπί.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Μέγεθος",
         "description": "Μέγεθος κουμπιού.",
         "options": {

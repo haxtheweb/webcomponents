@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "場面 ID",
         "description": "選択肢のリンク先: # の後にこの ID を付けたリンクがこの場面につながります。英字、数字、ハイフンが使えます。"
       },
       {
+        "property": "heading",
         "title": "見出し",
         "description": "場面の見出し。"
       },
       {
+        "property": "ending",
         "title": "結末",
         "description": "この場面で道筋が終わるかどうかと、その結果。",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "スコア",
         "description": "この結末に到達したときのスコア。シナリオ内で最も高い結末のスコアが最大値になります。"
       }

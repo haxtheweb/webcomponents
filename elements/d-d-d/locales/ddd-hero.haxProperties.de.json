@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Bild oder Video",
         "description": "Eine JPG-, PNG-, WebP-, GIF-, MP4- oder WebM-Datei."
       },
       {
+        "property": "alt",
         "title": "Alternativtext",
         "description": "Beschreibe das Bild. Leer lassen, wenn es nur Dekoration ist."
       },
       {
+        "property": "heading",
         "title": "Überschrift",
         "description": "Überschrift über dem Medium. Leer lassen für keine."
       },
       {
+        "slot": "",
         "title": "Text",
         "description": "Text unter der Überschrift, über dem Medium."
       },
       {
+        "property": "fullWidth",
         "title": "Volle Breite",
         "description": "Von Rand zu Rand statt in der Inhaltsspalte."
       },
       {
+        "property": "height",
         "title": "Höhe",
         "options": {
           "tall": "Hoch",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Bildausschnitt",
         "description": "Wie das Foto bei jeder Bildschirmgröße sitzt"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Verlauf",
         "description": "Farbe über dem Medium. Mit Überschrift oder Text gibt es immer eine, damit der Text lesbar bleibt.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Textposition",
         "options": {
           "bottom": "Unten",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Fokuspunkt horizontal",
         "description": "Teil des Bildes, der beim Zuschneiden sichtbar bleibt, von 0 (links) bis 100 (rechts)."
       },
       {
+        "property": "focalY",
         "title": "Fokuspunkt vertikal",
         "description": "Teil des Bildes, der beim Zuschneiden sichtbar bleibt, von 0 (oben) bis 100 (unten)."
       }

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "אַרטיקל נאָמען",
         "description": "וואָרט צו זוכן אין וויקיפּעדיע."
       },
       {
+        "property": "hideTitle",
         "title": "באַהאַלטן טיטל",
         "description": "צי רענדערן דעם טיטל פֿון דעם אַרטיקל."
       },
       {
+        "property": "language",
         "title": "שפּראַך",
         "description": "די שפּראַך פֿון דעם אַרטיקל.",
         "options": {

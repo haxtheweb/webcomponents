@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ilebula",
         "description": "Igama leqembu elimenyezelwa abafundi besikrini, njengo-Amathiphu noma Okusha."
       },
       {
+        "slot": "",
         "title": "Amanothi",
         "description": "Amanothi okuma aseqenjini. Amakhadi emiyalelo, amanothi aseceleni nezicaphuno ezisohlakeni nakho kungengezwa."
       }

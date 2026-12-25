@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Tupachiy willay (JSON)"
       },
       {
+        "property": "a",
         "title": "Lluq'i plataformap id-nin"
       },
       {
+        "property": "b",
         "title": "Paña plataformap id-nin"
       }
     ]

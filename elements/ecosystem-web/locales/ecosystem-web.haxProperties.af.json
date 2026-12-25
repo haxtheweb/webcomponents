@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Webdata",
         "description": "URL van die JSON-bundel webbe (gebou in PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Web",
         "description": "ID van die web om eerste te wys; main is die ekostelsel-web."
       },
       {
+        "property": "node",
         "title": "Gekose teël",
         "description": "ID van 'n teël om te kies wanneer die web oopmaak."
       },
       {
+        "property": "tour",
         "title": "Toer",
         "description": "ID van 'n toer om mee te begin."
       },
       {
+        "property": "listView",
         "title": "Begin in lysaansig",
         "description": "Wys die web as geneste lyste in plaas van die tekening."
       },
       {
+        "property": "compact",
         "title": "Slegs tekening",
         "description": "Wys net die tekening, as 'n figuur: geen opskrif, toere, besonderhede of stapbalk nie."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Lees volgens",
         "description": "Begin met elke teël volgens een maatstaf gelees.",
         "options": {

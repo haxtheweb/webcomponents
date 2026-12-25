@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ವೈಶಿಷ್ಟ್ಯ ID",
         "description": "ವೆಬ್ ವೈಶಿಷ್ಟ್ಯದ ID, ಉದಾಹರಣೆಗೆ anchor-positioning. webstatus.dev ನಲ್ಲಿ ID ಗಳನ್ನು ಹುಡುಕಿ; ID ವೈಶಿಷ್ಟ್ಯ ಪುಟದ URL ನ ಕೊನೆಯ ಭಾಗ."
       }

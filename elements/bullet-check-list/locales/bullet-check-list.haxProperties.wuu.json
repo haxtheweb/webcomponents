@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "标题",
         "description": "列表个名字。会当复选框组个标签读出来。"
       },
       {
+        "property": "items",
         "title": "条目",
         "description": "每个条目是一个复选框。勾好个或者禁用个条目读者改勿了。"
       },
       {
+        "property": "ordered",
         "title": "编号",
         "description": "用编号列表代替项目符号列表。"
       },
       {
+        "property": "status",
         "title": "状态",
         "description": "拿颜色改成搭 stop-note 一样。",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "存储 id",
         "description": "用来辣读者设备上记进度个唯一 id。自动生成；只有要辣几张列表之间共享进度或者从头开始个辰光再改。"
       }

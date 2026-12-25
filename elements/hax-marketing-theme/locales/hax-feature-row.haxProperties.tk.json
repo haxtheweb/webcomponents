@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Kiçi bellik"
       },
       {
+        "property": "heading",
         "title": "Sözbaşy"
       },
       {
+        "property": "image",
         "title": "Surat"
       },
       {
+        "property": "alt",
         "title": "Suratyň görkezýän zady"
       },
       {
+        "property": "flip",
         "title": "Surat sagda"
       },
       {
+        "property": "color",
         "title": "Kölege reňki (DDD ady, boş bolsa palitra eýerýär)"
       }
     ]

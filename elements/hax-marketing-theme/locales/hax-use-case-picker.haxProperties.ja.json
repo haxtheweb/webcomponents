@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "ブラウザー版 HAX のアドレス",
         "description": "リンクの開く先。?skeleton= と &name= が追加されます"
       },
       {
+        "property": "exclude",
         "title": "除外するスターターサイト",
         "description": "マシン名（カンマ区切り）"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "スターターサイトの一覧",
         "description": "スケルトン一覧のアドレス（app-hax が読む形式）"
       }

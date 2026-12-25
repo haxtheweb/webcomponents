@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sözbaşy",
         "description": "Bu türgenleşigiň ady, sözbaşysynda görkezilýär."
       },
       {
+        "property": "operations",
         "title": "Amallar",
         "description": "Haýsy görnüşli meseleleriň soralýandygy. Öwrenijiler başlamazdan öň bularyň islendigini öçürip bilerler.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Iň kiçi san",
         "description": "Meselede ulanylýan iň kiçi san. Bitin sanlar, 0 ýa-da köp."
       },
       {
+        "property": "max",
         "title": "Iň uly san",
         "description": "Meselede ulanylýan iň uly san. Bölmegiň jogaplary we bölüjileri hem şu aralykda galýar."
       },
       {
+        "property": "count",
         "title": "Meseleleriň sany",
         "description": "Bir tapgyrda näçe mesele bar (1-den 100-e çenli)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Wagt çägi",
         "description": "Tutuş tapgyr üçin rugsat berilýän sekuntlar. 0 taýmer ýok diýmegi aňladýar we bu deslapky sazlama: wagtly türgenleşikler köp wagt gerek bolan öwrenijileri şowsuzlyga sezewar edýär. Bellenen bolsa, öwrenijiler taýmeri özleri üçin öçürip bilerler."
       },
       {
+        "property": "accentColor",
         "title": "Aksent reňki",
         "description": "Sözbaşy nyşanynyň we düwmeleriň reňki. Tema eýermek üçin boş goýuň."
       }

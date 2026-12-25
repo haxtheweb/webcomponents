@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id de l'escena",
         "description": "A què enllacen les opcions: un enllaç a # seguit d'aquest id porta a aquesta escena. Lletres, nombres i guions."
       },
       {
+        "property": "heading",
         "title": "Encapçalament",
         "description": "Encapçalament de l'escena."
       },
       {
+        "property": "ending",
         "title": "Final",
         "description": "Si aquesta escena acaba un camí, i com ha acabat.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Puntuació",
         "description": "Puntuació per arribar a aquest final. La puntuació de final més alta de l'escenari és el màxim."
       }

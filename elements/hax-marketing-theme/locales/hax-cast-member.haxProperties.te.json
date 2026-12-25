@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ఇది ఎవరు"
       },
       {
+        "property": "preset",
         "title": "పాత్ర రకం"
       },
       {
+        "property": "seed",
         "title": "పాత్ర సీడ్"
       },
       {
+        "property": "color",
         "title": "వేదిక రంగు (DDD పేరు)"
       },
       {
+        "property": "link",
         "title": "బటన్ వెళ్లే చోటు"
       },
       {
+        "property": "label",
         "title": "బటన్ టెక్స్ట్"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "این کیست"
       },
       {
+        "property": "preset",
         "title": "نوع شخصیت"
       },
       {
+        "property": "seed",
         "title": "بذر شخصیت"
       },
       {
+        "property": "color",
         "title": "رنگ صحنه (نام DDD)"
       },
       {
+        "property": "link",
         "title": "دکمه به کجا می‌رود"
       },
       {
+        "property": "label",
         "title": "متن دکمه"
       }
     ]

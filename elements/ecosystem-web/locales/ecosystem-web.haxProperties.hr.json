@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Podaci mreže",
         "description": "URL JSON paketa mreža (izgrađen u PRAW-u, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Mreža",
         "description": "ID mreže koja se prikazuje prva; main je mreža ekosustava."
       },
       {
+        "property": "node",
         "title": "Odabrana pločica",
         "description": "ID pločice koja se odabire kad se mreža otvori."
       },
       {
+        "property": "tour",
         "title": "Obilazak",
         "description": "ID obilaska s kojim se počinje."
       },
       {
+        "property": "listView",
         "title": "Počni u prikazu popisa",
         "description": "Prikaži mrežu kao ugniježđene popise umjesto crteža."
       },
       {
+        "property": "compact",
         "title": "Samo crtež",
         "description": "Prikaži samo crtež, kao sliku: bez zaglavlja, obilazaka, pojedinosti i trake koraka."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Čitaj prema",
         "description": "Počni tako da se svaka pločica čita prema jednoj mjeri.",
         "options": {

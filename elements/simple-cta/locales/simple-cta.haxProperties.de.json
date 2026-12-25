@@ -21,6 +21,7 @@
         "description": "Das Symbol ausblenden, das den Text akzentuiert"
       },
       {
+        "property": "appearance",
         "title": "Darstellung",
         "description": "Wie stark die Schaltfläche betont wird.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Größe",
         "description": "Größe der Schaltfläche.",
         "options": {

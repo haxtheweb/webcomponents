@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Onye a bụ"
       },
       {
+        "property": "preset",
         "title": "Ụdị agwa"
       },
       {
+        "property": "seed",
         "title": "Mkpụrụ agwa"
       },
       {
+        "property": "color",
         "title": "Agba ogbo (aha DDD)"
       },
       {
+        "property": "link",
         "title": "Ebe bọtịnụ na-aga"
       },
       {
+        "property": "label",
         "title": "Ederede bọtịnụ"
       }
     ]

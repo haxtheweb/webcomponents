@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "රූප අංකය",
         "description": "රූපය සඳහා අංකය හෝ කෙටි ලේබලය, උදා: 1.3"
       },
       {
+        "property": "description",
         "title": "විස්තරය",
         "description": "රූපයේ කෙටි විස්තරය"
       }

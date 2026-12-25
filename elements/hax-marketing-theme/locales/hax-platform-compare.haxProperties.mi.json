@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Raraunga whakatairite (JSON)"
       },
       {
+        "property": "a",
         "title": "ID pūhara mauī"
       },
       {
+        "property": "b",
         "title": "ID pūhara matau"
       }
     ]

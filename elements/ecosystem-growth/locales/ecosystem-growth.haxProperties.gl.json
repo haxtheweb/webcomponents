@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Datos de crecemento",
         "description": "URL do cartafol que contén os ficheiros JSON de crecemento (PRAW publícaos en hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Primeira vista",
         "description": "Que vista se abre primeiro.",
         "options": {

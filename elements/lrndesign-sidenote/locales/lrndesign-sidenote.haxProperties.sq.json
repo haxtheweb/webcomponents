@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketa",
         "description": "Etiketa e shënimit anësor."
       },
       {
+        "property": "icon",
         "title": "Ikona",
         "description": "Ikona e shënimit anësor."
       },
       {
+        "slot": "",
         "title": "Përmbajtja",
         "description": "Përmbajtja e shënimit anësor."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Ngjyra",
         "description": "Ngjyra me të cilën ngjyroset shënimi anësor."
       }

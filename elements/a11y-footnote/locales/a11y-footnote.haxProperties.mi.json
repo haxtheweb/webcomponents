@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Tuhipoka",
         "description": "Te kuputuhi o te tuhipoka."
       },
       {
+        "property": "noPreview",
         "title": "Kāore he arokite",
         "description": "Kaua e whakaatu i te tuhipoka ina tau te kiore a te kaipānui ki runga i te tau, ina arotahia rānei."
       }

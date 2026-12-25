@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Latar gambar",
         "description": "Latar di belakang gambar yang digambar. Otomatis hanya menambahkannya jika gambar akan sulit terlihat di halaman, misalnya garis gelap dalam mode gelap.",
         "options": {

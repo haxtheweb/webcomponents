@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ಲೇಬಲ್",
         "description": "ಸಂಖ್ಯೆ ಏನನ್ನು ಅಳೆಯುತ್ತದೆ."
       },
       {
+        "property": "value",
         "title": "ಮೌಲ್ಯ",
         "description": "ಸಂಖ್ಯೆ. ಸರಳ ಸಂಖ್ಯೆಯನ್ನು ಪುಟದ ಭಾಷೆಗೆ ತಕ್ಕಂತೆ ಗುಂಪು ಮಾಡಲಾಗುತ್ತದೆ; ಬೇರೆ ಯಾವುದೂ ಬರೆದಂತೆಯೇ ಕಾಣುತ್ತದೆ."
       },
       {
+        "property": "change",
         "title": "ಬದಲಾವಣೆ",
         "description": "ಅದು ಹೇಗೆ ಬದಲಾಯಿತು, ಪದಗಳಲ್ಲಿ, ಉದಾಹರಣೆಗೆ ಈ ಅವಧಿಯಲ್ಲಿ 6%."
       },
       {
+        "property": "trend",
         "title": "ದಿಕ್ಕು",
         "description": "ಬದಲಾವಣೆ ಏರಿಕೆಯೇ ಅಥವಾ ಇಳಿಕೆಯೇ.",
         "options": {

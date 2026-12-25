@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "פֿיגור־נומער",
         "description": "נומער אָדער קורצער עטיקעט פֿאַר דער פֿיגור, למשל 1.3"
       },
       {
+        "property": "description",
         "title": "באַשרײַבונג",
         "description": "קורצע באַשרײַבונג פֿון דער פֿיגור"
       }

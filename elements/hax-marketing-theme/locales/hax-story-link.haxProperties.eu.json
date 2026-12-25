@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Nora doan",
         "options": {
           "cloud": "hax.cloud, istorioa",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Gune horretako helbidea (hax.cloud-eko istorio batek stories/ee450a19 itxura du)"
       },
       {
+        "property": "about",
         "title": "Zertaz den"
       },
       {
+        "property": "compact",
         "title": "Txip txikia"
       },
       {
+        "property": "named",
         "title": "Erakutsi zertaz den botoian"
       }
     ]

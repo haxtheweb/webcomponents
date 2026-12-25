@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Торчо маалыматы",
         "description": "Торчолордун JSON топтомунун URL'и (PRAW'да курулган, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Торчо",
         "description": "Биринчи көрсөтүлө турган торчонун ID'си; main — экосистема торчосу."
       },
       {
+        "property": "node",
         "title": "Тандалган плитка",
         "description": "Торчо ачылганда тандала турган плитканын ID'си."
       },
       {
+        "property": "tour",
         "title": "Тур",
         "description": "Баштала турган турдун ID'си."
       },
       {
+        "property": "listView",
         "title": "Тизме көрүнүшүндө баштоо",
         "description": "Торчону сүрөттүн ордуна уяланган тизмелер катары көрсөтүү."
       },
       {
+        "property": "compact",
         "title": "Сүрөт гана",
         "description": "Сүрөттү гана иллюстрация катары көрсөтүү: аталышсыз, турларсыз, деталдарсыз жана кадам тилкесиз."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Окуу ыкмасы",
         "description": "Ар бир плитканы бир өлчөм боюнча окуудан баштоо.",
         "options": {

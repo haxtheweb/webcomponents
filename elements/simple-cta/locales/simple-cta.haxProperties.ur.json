@@ -21,6 +21,7 @@
         "description": "متن کو نمایاں کرنے کے لیے استعمال ہونے والا آئیکن چھپائیں"
       },
       {
+        "property": "appearance",
         "title": "ظاہری شکل",
         "description": "بٹن پر کتنا زور ہو۔",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "سائز",
         "description": "بٹن کا سائز۔",
         "options": {

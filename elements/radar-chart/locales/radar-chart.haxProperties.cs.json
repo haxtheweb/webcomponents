@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Název",
         "description": "Nadpis grafu; používá se i jako jeho přístupný název."
       },
       {
+        "property": "maxScore",
         "title": "Maximální skóre",
         "description": "Nejvyšší hodnota na stupnici."
       },
       {
+        "property": "categories",
         "title": "Kategorie",
         "description": "Jedna kategorie na řádek. Jsou potřeba alespoň 3."
       },
       {
+        "property": "scores",
         "title": "Skóre",
         "description": "Čísla oddělená čárkou, jedno na kategorii ve stejném pořadí."
       },
       {
+        "property": "targetScores",
         "title": "Cílová skóre",
         "description": "Čísla oddělená čárkou, jedno na kategorii ve stejném pořadí."
       },
       {
+        "property": "showLegend",
         "title": "Zobrazit legendu",
         "description": "Zobrazit legendu s názvy skóre a cílů."
       },
       {
+        "property": "compact",
         "title": "Kompaktní",
         "description": "Menší graf bez popisků, legendy a datové tabulky. Najetím na bod uvidíte jeho hodnoty."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Popisek skóre",
         "description": "Popisek skóre v legendě a tabulce."
       },
       {
+        "property": "targetLabel",
         "title": "Popisek cíle",
         "description": "Popisek cílů v legendě a tabulce."
       }

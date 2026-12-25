@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Poʻo inoa",
         "description": "Ka poʻo inoa a i ʻole ka nīnau i hōʻike ʻia ma luna o ka nane."
       },
       {
+        "property": "answers",
         "title": "Nā hua ʻōlelo",
         "description": "Kēlā me kēia hua ʻōlelo a me kona kuhi. Hana ʻia ka mānoanoa mai kēia papa inoa: kau mua ʻia ka hua ʻōlelo lōʻihi loa a keʻa nā mea ʻē aʻe iā ia ma nā hua palapala like."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Nā hoʻāʻo",
         "description": "ʻEhia manawa e hiki ai i kekahi haumāna ke nānā. ʻO ka 0, palena ʻole."
       },
       {
+        "property": "accentColor",
         "title": "Waihoʻoluʻu koʻikoʻi",
         "description": "Waihoʻoluʻu koho no ka ʻāpana poʻo, ka hua ʻōlelo e hana ʻia nei a me nā pihi hana."
       },
       {
+        "property": "collapsible",
         "title": "Hiki ke ʻōpiʻi",
         "description": "Hōʻike i kēia nane ma ke ʻano he lālani e wehe a pani ai. Ke wehe ʻia kekahi, pani ʻia nā nīnau ʻōpiʻi ʻē aʻe ma kona ʻaoʻao."
       },
       {
+        "property": "collapsed",
         "title": "Hoʻomaka me ka ʻōpiʻi",
         "description": "Ke hiki ke ʻōpiʻi, e hoʻomaka ma ke ʻano he lālani pani e hōʻike ana i ka poʻo inoa a me kona kūlana wale nō."
       },
       {
+        "property": "gradingFormat",
         "title": "ʻAno kaha helu",
         "description": "OER Schema: ke ʻano kaha helu no kēia loiloi (e laʻa nā ʻai, hua palapala, pakeneka, pau ʻana)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Pahuhopu aʻo",
         "description": "OER Schema: ka pahuhopu aʻo e pili ana i kēia loiloi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Inoa o ka hoʻokolohua",
         "description": "Inoa hoʻokolohua i hoʻohana ʻia no ka hōʻike xAPI ma nā ʻōnaehana kālailai."
       },
       {
+        "property": "forCourse",
         "title": "Papa",
         "description": "OER Schema: ka papa i manaʻo ʻia ai kēia loiloi."
       }

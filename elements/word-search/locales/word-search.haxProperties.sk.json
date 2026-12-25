@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Názov",
         "description": "Čo majú študenti nájsť, zobrazené v záhlaví."
       },
       {
+        "property": "words",
         "title": "Slová",
         "description": "Slová na skrytie. Medzery a interpunkcia sa z mriežky vynechajú. Slová, ktoré sa nezmestia, sa počas úprav vypíšu a pre študentov vynechajú."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Veľkosť mriežky",
         "description": "Písmen na stranu, 4 až 16. Ak chcete prispôsobiť najdlhšiemu slovu (do 12), nechajte prázdne. Viac ako 12 sa na telefóne posúva do strany."
       },
       {
+        "property": "diagonal",
         "title": "Uhlopriečne slová",
         "description": "Skrývať slová aj uhlopriečne. Ťažšie."
       },
       {
+        "property": "backwards",
         "title": "Slová odzadu",
         "description": "Skrývať aj slová napísané odzadu. Ťažšie."
       },
       {
+        "property": "accentColor",
         "title": "Farba zvýraznenia",
         "description": "Voliteľná farba štítka v záhlaví, zvoleného prvého písmena a tlačidla."
       }

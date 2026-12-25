@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Rótulo",
         "description": "O rótulo da nota lateral."
       },
       {
+        "property": "icon",
         "title": "Ícone",
         "description": "O ícone da nota lateral."
       },
       {
+        "slot": "",
         "title": "Conteúdo",
         "description": "Conteúdo da nota lateral."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Cor",
         "description": "A cor com que a nota lateral é tingida."
       }

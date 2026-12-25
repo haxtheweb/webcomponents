@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Mynd ella sjónband",
         "description": "Ein JPG-, PNG-, WebP-, GIF-, MP4- ella WebM-fíla."
       },
       {
+        "property": "alt",
         "title": "Annar tekstur",
         "description": "Lýs myndina. Lat vera tómt, tá ið hon bert er prýði."
       },
       {
+        "property": "heading",
         "title": "Yvirskrift",
         "description": "Yvirskrift víst oman á miðlinum. Lat vera tómt fyri onga."
       },
       {
+        "slot": "",
         "title": "Tekstur",
         "description": "Tekstur víst undir yvirskriftini, oman á miðlinum."
       },
       {
+        "property": "fullWidth",
         "title": "Full breidd",
         "description": "Gakk frá kanti til kant í staðin fyri at sita í innihaldsteiginum."
       },
       {
+        "property": "height",
         "title": "Hædd",
         "options": {
           "tall": "Høg",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Innramming",
         "description": "Hvussu myndin situr við hvørja skíggjastødd"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Fjaring",
         "description": "Litur lagdur oman á miðilin. Við yvirskrift ella teksti er altíð ein, so teksturin verður lesiligur.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Tekststaður",
         "options": {
           "bottom": "Niðast",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Brennidepil vatnrætt",
         "description": "Parturin av myndini, sum verður verandi sjónligur, tá ið hon verður skorin til, frá 0 (vinstru) til 100 (høgru)."
       },
       {
+        "property": "focalY",
         "title": "Brennidepil loddrætt",
         "description": "Parturin av myndini, sum verður verandi sjónligur, tá ið hon verður skorin til, frá 0 (ovast) til 100 (niðast)."
       }

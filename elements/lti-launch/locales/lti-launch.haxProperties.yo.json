@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Àkọlé",
         "description": "Orúkọ irinṣẹ́ náà. A fihàn nínú àkọlé àti lórí bọ́tìnnì."
       },
       {
+        "property": "description",
         "title": "Àpèjúwe",
         "description": "Ohun tí àwọn akẹ́kọ̀ọ́ ń ṣe nínú irinṣẹ́ náà, tí a fihàn lókè bọ́tìnnì."
       },
       {
+        "property": "launchUrl",
         "title": "URL ìfilọ́lẹ̀",
         "description": "Àdírẹ́sì irinṣẹ́ náà. Ó gbọ́dọ̀ jẹ́ àdírẹ́sì kíkún tó bẹ̀rẹ̀ pẹ̀lú https:// tàbí http://."
       },
       {
+        "property": "display",
         "title": "Ṣí nínú",
         "description": "Fèrèsé tuntun ń ṣiṣẹ́ pẹ̀lú gbogbo irinṣẹ́. Lórí ojú-ìwé yìí ń ṣiṣẹ́ pẹ̀lú àwọn irinṣẹ́ tó gbà kí a fi wọ́n hàn nínú ojú-òpó mìíràn nìkan.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "URL ìwọlé LTI",
         "description": "LTI 1.3 nìkan: àdírẹ́sì ìbẹ̀rẹ̀ ìwọlé irinṣẹ́ náà. Pẹ̀lú èyí, ID oníbàárà àti ID ìfiránṣẹ́, bọ́tìnnì náà ń fi ìbéèrè ìwọlé LTI ránṣẹ́ dípò ṣíṣí ìjápọ̀ lásán. Píparí ìfilọ́lẹ̀ nílò iṣẹ́ LTI ojú-òpó yìí."
       },
       {
+        "property": "clientId",
         "title": "ID oníbàárà LTI",
         "description": "ID oníbàárà tí irinṣẹ́ náà fún ojú-òpó yìí. Ìdánimọ̀ gbangba ni, kì í ṣe àṣírí: má ṣe fi kọ́kọ́rọ́ tàbí àṣírí síbí láé."
       },
       {
+        "property": "deploymentId",
         "title": "ID ìfiránṣẹ́ LTI",
         "description": "ID ìfiránṣẹ́ tí irinṣẹ́ náà fún ojú-òpó yìí. Ìdánimọ̀ gbangba ni, kì í ṣe àṣírí."
       },
       {
+        "property": "issuer",
         "title": "Olùfúnni LTI",
         "description": "Àdírẹ́sì tó ń dá ojú-òpó yìí mọ̀ fún irinṣẹ́ náà. Fi sílẹ̀ ní òfo láti lo àdírẹ́sì ojú-òpó tí ojú-ìwé náà wà lórí rẹ̀."
       },
       {
+        "property": "embedHeight",
         "title": "Gíga lórí ojú-ìwé",
         "description": "Gíga irinṣẹ́ náà nígbà tí ó bá ṣí lórí ojú-ìwé yìí, ní píkísẹ́lì (200 sí 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Àwọ̀ ìtẹnumọ́",
         "description": "Àwọ̀ chip àkọlé àti bọ́tìnnì. Fi sílẹ̀ ní òfo láti tẹ̀lé àkòrí."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "Àmọ̀ràn ìwọlé LTI",
         "description": "Iye àìṣe-kedere tí iṣẹ́ LTI ojú-òpó yìí ń lò láti dá akẹ́kọ̀ọ́ mọ̀. Ojú-òpó ló máa ń pèsè rẹ̀ nípasẹ̀ ìṣẹ̀lẹ̀ lti-launch-request dípò kí a fi pamọ́ síbí. Kì í ṣe ọ̀rọ̀ aṣínà tàbí kọ́kọ́rọ́ láé."
       },
       {
+        "property": "ltiMessageHint",
         "title": "Àmọ̀ràn ìfiránṣẹ́ LTI",
         "description": "Iye àìṣe-kedere tí iṣẹ́ LTI ojú-òpó yìí ń lò láti dá ìfilọ́lẹ̀ yìí mọ̀. Ojú-òpó ló máa ń pèsè rẹ̀ dípò kí a fi pamọ́ síbí."
       }

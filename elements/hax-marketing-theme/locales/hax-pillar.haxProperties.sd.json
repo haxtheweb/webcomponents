@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "نالو"
       },
       {
+        "property": "phrase",
         "title": "جملو"
       },
       {
+        "property": "icon",
         "title": "آئڪن"
       },
       {
+        "property": "color",
         "title": "رنگ (DDD نالو)"
       },
       {
+        "property": "order",
         "title": "ڪهڙو ٿنڀو، 1 کان 7"
       },
       {
+        "property": "compact",
         "title": "ننڍو ڪارڊ"
       },
       {
+        "property": "link",
         "title": "نالو ڪٿي ويندو"
       }
     ]

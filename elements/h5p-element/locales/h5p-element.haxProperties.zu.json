@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ifayela le-H5P",
         "description": "Layisha noma uxhume ifayela le-.h5p. Livulwa kusiphequluli; ayidingeki iseva ye-H5P."
       }

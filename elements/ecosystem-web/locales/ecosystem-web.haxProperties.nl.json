@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Webgegevens",
         "description": "URL van de JSON-bundel met webs (gebouwd in PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Web",
         "description": "ID van het web dat eerst wordt getoond; main is het ecosysteemweb."
       },
       {
+        "property": "node",
         "title": "Geselecteerde tegel",
         "description": "ID van een tegel die wordt geselecteerd als het web opent."
       },
       {
+        "property": "tour",
         "title": "Rondleiding",
         "description": "ID van een rondleiding om mee te beginnen."
       },
       {
+        "property": "listView",
         "title": "Beginnen in lijstweergave",
         "description": "Toon het web als geneste lijsten in plaats van de tekening."
       },
       {
+        "property": "compact",
         "title": "Alleen tekening",
         "description": "Toon alleen de tekening, als figuur: geen kop, rondleidingen, details of stappenbalk."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Gelezen op",
         "description": "Begin met elke tegel gelezen op één maatstaf.",
         "options": {

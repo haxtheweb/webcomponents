@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "De tekst die wordt uitgetypt zodra het element in beeld scrolt."
       },
       {
+        "property": "typing",
         "title": "Typen",
         "description": "Toon de knipperende cursor; het element zet dit aan terwijl het typt."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Vertraging",
         "description": "Milliseconden wachten voordat het typen begint."
       },
       {
+        "property": "cursorDuration",
         "title": "Cursorduur",
         "description": "Milliseconden dat de cursor blijft knipperen nadat de tekst is getypt."
       },
       {
+        "property": "speed",
         "title": "Snelheid",
         "description": "Milliseconden per teken; lagere getallen typen sneller."
       }

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ليبل",
         "description": "پاسي جي نوٽ جو ليبل."
       },
       {
+        "property": "icon",
         "title": "آئڪن",
         "description": "پاسي جي نوٽ جو آئڪن."
       },
       {
+        "slot": "",
         "title": "مواد",
         "description": "پاسي جي نوٽ جو مواد."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "رنگ",
         "description": "اهو رنگ جنهن سان پاسي جو نوٽ رنگيل آهي."
       }

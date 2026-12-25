@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "带框",
         "description": "拿引文画辣共用个积木框上，上头有图标搭标签，叫伊搭注释、说明卡片一致。"
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Igama lesimo, eliboniswa esihlokweni sakho."
       },
       {
+        "property": "start",
         "title": "Isigcawu sokuqala",
         "description": "I-ID yesigcawu abafundi abaqala kuso. Shiya kungenalutho ukuze uqale esigcawini sokuqala."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Umbala wokugcizelela",
         "description": "Umbala ongakhethwa we-chip yesihloko, izinkinobho nomphetho wokukhetha."
       }

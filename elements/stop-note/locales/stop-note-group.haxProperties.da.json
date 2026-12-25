@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Navn på gruppen, som skærmlæsere oplæser, såsom Tips eller Nyheder."
       },
       {
+        "slot": "",
         "title": "Noter",
         "description": "Stopnoterne i gruppen. Instruktionskort, sidenoter og indrammede citater kan også tilføjes."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID nodwedd",
         "description": "ID y nodwedd we, er enghraifft anchor-positioning. Dewch o hyd i IDs ar webstatus.dev; yr ID yw rhan olaf URL tudalen nodwedd."
       }

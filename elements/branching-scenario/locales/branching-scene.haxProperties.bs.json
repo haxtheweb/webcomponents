@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id scene",
         "description": "Na šta vode izbori: link na # iza kojeg slijedi ovaj id vodi na ovu scenu. Slova, brojevi i crtice."
       },
       {
+        "property": "heading",
         "title": "Naslov",
         "description": "Naslov scene."
       },
       {
+        "property": "ending",
         "title": "Završetak",
         "description": "Da li ova scena završava put i kako je ishod ispao.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Rezultat",
         "description": "Rezultat za dostizanje ovog završetka. Najviši rezultat završetka u scenariju je maksimum."
       }

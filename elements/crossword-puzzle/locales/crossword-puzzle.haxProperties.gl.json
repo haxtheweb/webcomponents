@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Título",
         "description": "O título ou a pregunta que se mostra enriba do encrucillado."
       },
       {
+        "property": "answers",
         "title": "Palabras",
         "description": "Cada palabra e a súa pista. A grella xérase a partir desta lista: a palabra máis longa colócase primeiro e as outras crúzana en letras compartidas."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Intentos",
         "description": "Cantas veces pode comprobar unha persoa. 0 significa ilimitado."
       },
       {
+        "property": "accentColor",
         "title": "Cor de realce",
         "description": "Cor opcional para a etiqueta da cabeceira, a palabra activa e os botóns de acción."
       },
       {
+        "property": "collapsible",
         "title": "Contraíble",
         "description": "Mostrar este encrucillado como unha fila que se abre e se pecha. Abrir unha pecha as outras preguntas contraíbles do seu carón."
       },
       {
+        "property": "collapsed",
         "title": "Comezar contraído",
         "description": "Cando é contraíble, comeza como unha fila pechada que só mostra o título e o seu estado."
       },
       {
+        "property": "gradingFormat",
         "title": "Formato de cualificación",
         "description": "OER Schema: formato de cualificación desta avaliación (p. ex. puntos, letra, porcentaxe, completado)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Obxectivo de aprendizaxe",
         "description": "OER Schema: obxectivo de aprendizaxe asociado a esta avaliación."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nome do cuestionario",
         "description": "Nome do cuestionario usado para a identificación xAPI en sistemas de analítica."
       },
       {
+        "property": "forCourse",
         "title": "Curso",
         "description": "OER Schema: curso ao que se destina esta avaliación."
       }

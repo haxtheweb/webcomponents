@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Media",
         "description": "Videot dhe audioja në listën e luajtjes. Nuk redaktohet këtu: skica e faqes e përdor për të ditur cilat blloqe mund të lëshohen brenda."
       },

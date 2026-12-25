@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faira reH5P",
         "description": "Isa kana batanidza faira re.h5p. Rinovhurwa mubrowser; hapana server yeH5P inodiwa."
       }

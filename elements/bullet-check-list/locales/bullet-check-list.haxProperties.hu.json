@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cím",
         "description": "A lista neve. A jelölőnégyzet-csoport címkéjeként hangzik el."
       },
       {
+        "property": "items",
         "title": "Elemek",
         "description": "Minden elem egy jelölőnégyzet. A bejelölt vagy letiltott elemeket az olvasók nem módosíthatják."
       },
       {
+        "property": "ordered",
         "title": "Számozott",
         "description": "Számozott lista megjelenítése felsorolásos helyett."
       },
       {
+        "property": "status",
         "title": "Állapot",
         "description": "A színeket a stop-note-hoz igazítja.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Tárolási azonosító",
         "description": "Egyedi azonosító, amellyel az olvasó haladása az eszközén megmarad. Automatikusan jön létre; csak akkor módosítsa, ha listák között szeretné megosztani a haladást, vagy elölről kezdené."
       }

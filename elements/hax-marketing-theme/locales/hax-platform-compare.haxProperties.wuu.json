@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "对比数据（JSON）"
       },
       {
+        "property": "a",
         "title": "左边平台 id"
       },
       {
+        "property": "b",
         "title": "右边平台 id"
       }
     ]

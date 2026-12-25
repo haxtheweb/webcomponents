@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Bayanan kwatance (JSON)"
       },
       {
+        "property": "a",
         "title": "Id na dandalin hagu"
       },
       {
+        "property": "b",
         "title": "Id na dandalin dama"
       }
     ]

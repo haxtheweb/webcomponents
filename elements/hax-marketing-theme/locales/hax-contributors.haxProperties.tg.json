@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Файли рӯйхат (JSON)"
       },
       {
+        "property": "show",
         "title": "Намуд: landed, lab ё code"
       },
       {
+        "property": "limit",
         "title": "Ҳадди аксари одамон барои нишон додан (0 ҳама аст)"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "标题",
         "description": "标题里显示个提示，比方：拿术语搭伊个作用配起来。"
       },
       {
+        "property": "pairs",
         "title": "对子",
         "description": "每对是属于一道个两张牌，通常是术语搭伊个意思。每面要有文字、图片，或者两样侪有。"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "强调色",
         "description": "标题标签、牌背搭按钮个可选颜色。"
       }

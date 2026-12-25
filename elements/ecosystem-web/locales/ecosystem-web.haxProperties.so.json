@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Xogta web-ka",
         "description": "URL-ka JSON bundle-ka web-yada (lagu dhisay PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Shabakad",
         "description": "ID-ga web-ka marka hore la muujinayo; main waa web-ka nidaamka."
       },
       {
+        "property": "node",
         "title": "Tile la doortay",
         "description": "ID-ga tile la dooranayo marka web-ku furmo."
       },
       {
+        "property": "tour",
         "title": "Socdaal",
         "description": "ID-ga socdaal laga bilaabayo."
       },
       {
+        "property": "listView",
         "title": "Ku bilow muuqaalka liiska",
         "description": "Muuji web-ka sida liisas is-dhex galay halkii sawirka."
       },
       {
+        "property": "compact",
         "title": "Sawirka oo keliya",
         "description": "Muuji sawirka oo keliya, sida jaantus: madax, socdaalo, faahfaahin ama bar tallaabo midna ma jiro."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Ku akhri",
         "description": "Ku bilow tile kasta oo lagu akhriyay hal cabbir.",
         "options": {

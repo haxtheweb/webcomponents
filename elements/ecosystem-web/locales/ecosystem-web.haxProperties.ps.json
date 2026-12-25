@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "د جال معلومات",
         "description": "د جالونو د JSON بنډل URL (په PRAW کې جوړ شوی، ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "جال",
         "description": "د هغه جال id چې لومړی ښودل کېږي؛ main د ایکوسیسټم جال دی."
       },
       {
+        "property": "node",
         "title": "ټاکل شوې ټایل",
         "description": "د هغې ټایل id چې د جال د خلاصېدو پر وخت ټاکل کېږي."
       },
       {
+        "property": "tour",
         "title": "سیل",
         "description": "د هغه سیل id چې پرې پیل کېږي."
       },
       {
+        "property": "listView",
         "title": "په لېست لید کې پیل کړئ",
         "description": "جال د رسم پر ځای د ځړېدلو لېستونو په توګه ښکاره کړئ."
       },
       {
+        "property": "compact",
         "title": "یوازې رسم",
         "description": "یوازې رسم د یوه شکل په توګه ښکاره کړئ: سرلیک، سیلونه، جزئیات یا د ګامونو پټه نشته."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "لوستل د",
         "description": "په داسې حال کې پیل کړئ چې هره ټایل د یوه معیار له مخې لوستل کېږي.",
         "options": {

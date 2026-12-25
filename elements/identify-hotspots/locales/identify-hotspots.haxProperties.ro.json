@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Imagine",
         "description": "Imaginea în care caută cursanții."
       },
       {
+        "property": "alt",
         "title": "Text alternativ",
         "description": "Descrie imaginea pentru persoanele care nu o pot vedea. Nu este afișată niciodată ca titlu."
       },
       {
+        "property": "mediaTitle",
         "title": "Titlu",
         "description": "Un titlu scurt vizibil afișat deasupra imaginii."
       },
       {
+        "property": "question",
         "title": "Întrebare",
         "description": "Ce li se cere cursanților să găsească în imagine."
       },
       {
+        "property": "answers",
         "title": "Răspunsuri",
         "description": "Fiecare răspuns este un oval cu nume pe imagine. Poziția și dimensiunea sunt procente din imagine, măsurate din colțul ei din stânga sus. În timpul editării, fiecare răspuns este conturat pe imagine."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Încercări",
         "description": "De câte ori poate încerca un cursant. 0 înseamnă nelimitat."
       },
       {
+        "property": "maxMisses",
         "title": "Ratări permise",
         "description": "Câte ratări încheie o încercare. 0 înseamnă nelimitat, iar cursanții primesc un buton Terminați."
       },
       {
+        "property": "collapsible",
         "title": "Pliabil",
         "description": "Afișați această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea."
       },
       {
+        "property": "collapsed",
         "title": "Începeți restrâns",
         "description": "Când este pliabilă, începe ca un rând închis care arată doar întrebarea și starea."
       },
       {
+        "property": "gradingFormat",
         "title": "Format de notare",
         "description": "OER Schema: formatul de notare pentru această evaluare (de ex. puncte, literă, procent, finalizare)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Obiectiv de învățare",
         "description": "OER Schema: obiectivul de învățare asociat acestei evaluări."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Numele testului",
         "description": "Numele testului transmis pentru identificarea acestui element în mediile bazate pe xAPI"
       },
       {
+        "property": "forCourse",
         "title": "Curs",
         "description": "OER Schema: cursul căruia îi este destinată această evaluare."
       }

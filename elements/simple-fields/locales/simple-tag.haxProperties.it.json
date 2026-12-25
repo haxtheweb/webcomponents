@@ -16,6 +16,7 @@
         "description": "Ricava automaticamente il colore di accento dal testo dell'etichetta."
       },
       {
+        "property": "variant",
         "title": "Significato",
         "description": "Dai al tag un colore con significato. Lascia vuoto per un tag neutro.",
         "options": {

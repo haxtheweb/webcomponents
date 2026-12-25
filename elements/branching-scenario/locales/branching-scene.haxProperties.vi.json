@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID cảnh",
         "description": "Đích của các lựa chọn: một liên kết tới # theo sau là ID này dẫn tới cảnh này. Chữ cái, số và dấu gạch nối."
       },
       {
+        "property": "heading",
         "title": "Tiêu đề",
         "description": "Tiêu đề của cảnh."
       },
       {
+        "property": "ending",
         "title": "Kết thúc",
         "description": "Cảnh này có kết thúc một hướng đi hay không, và kết quả ra sao.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Điểm",
         "description": "Điểm khi đạt kết thúc này. Điểm kết thúc cao nhất trong tình huống là điểm tối đa."
       }

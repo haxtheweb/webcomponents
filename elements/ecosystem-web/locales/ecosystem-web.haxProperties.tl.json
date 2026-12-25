@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Web data",
         "description": "URL ng JSON bundle ng mga web (binuo sa PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Web",
         "description": "Id ng web na unang ipapakita; ang main ay ang ecosystem web."
       },
       {
+        "property": "node",
         "title": "Napiling tile",
         "description": "Id ng tile na pipiliin kapag bumukas ang web."
       },
       {
+        "property": "tour",
         "title": "Tour",
         "description": "Id ng tour na sisimulan."
       },
       {
+        "property": "listView",
         "title": "Magsimula sa list view",
         "description": "Ipakita ang web bilang mga nested na listahan sa halip na drowing."
       },
       {
+        "property": "compact",
         "title": "Drowing lang",
         "description": "Ipakita lang ang drowing, bilang figure: walang header, tour, detalye o step bar."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Basahin ayon sa",
         "description": "Magsimula nang binabasa ang bawat tile ayon sa isang sukatan.",
         "options": {

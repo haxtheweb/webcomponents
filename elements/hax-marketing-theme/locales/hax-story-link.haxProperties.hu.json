@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Hová vezet",
         "options": {
           "cloud": "hax.cloud, a történet",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Cím azon a webhelyen (egy történet a hax.cloud oldalon így néz ki: stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Miről szól"
       },
       {
+        "property": "compact",
         "title": "Kis címke"
       },
       {
+        "property": "named",
         "title": "Mutassa a gombban, miről szól"
       }
     ]

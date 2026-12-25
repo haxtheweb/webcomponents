@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Inklapbaar",
         "description": "Toon deze vraag als een rij die opent en sluit. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
       },
       {
+        "property": "collapsed",
         "title": "Ingeklapt starten",
         "description": "Bij inklapbaar: begin als een gesloten rij die alleen de vraag en de status toont."
       },

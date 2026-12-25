@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Izenburua",
         "description": "Ikasleei aurkitzeko eskatzen zaiena, goiburuan erakutsia."
       },
       {
+        "property": "words",
         "title": "Hitzak",
         "description": "Ezkutatu beharreko hitzak. Zuriuneak eta puntuazioa saretatik kanpo uzten dira. Sartzen ez diren hitzak editatzean zerrendatzen dira eta ikasleentzat kanpoan geratzen dira."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Saretaren tamaina",
         "description": "Letrak alde bakoitzeko, 4tik 16ra. Utzi hutsik hitzik luzeenera egokitzeko (gehienez 12). 12tik gora telefonoan alboetara korritzen da."
       },
       {
+        "property": "diagonal",
         "title": "Hitz diagonalak",
         "description": "Ezkutatu hitzak diagonalean ere. Zailagoa."
       },
       {
+        "property": "backwards",
         "title": "Atzekoz aurrerako hitzak",
         "description": "Ezkutatu atzekoz aurrera idatzitako hitzak ere. Zailagoa."
       },
       {
+        "property": "accentColor",
         "title": "Azentu-kolorea",
         "description": "Aukerako kolorea goiburuko txartelerako, aukeratutako lehen letrarako eta botoirako."
       }

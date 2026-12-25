@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "هي ڪير آهي"
       },
       {
+        "property": "preset",
         "title": "ڪردار جو قسم"
       },
       {
+        "property": "seed",
         "title": "ڪردار جو seed"
       },
       {
+        "property": "color",
         "title": "اسٽيج جو رنگ (DDD نالو)"
       },
       {
+        "property": "link",
         "title": "بٽڻ ڪٿي وڃي ٿو"
       },
       {
+        "property": "label",
         "title": "بٽڻ جو متن"
       }
     ]

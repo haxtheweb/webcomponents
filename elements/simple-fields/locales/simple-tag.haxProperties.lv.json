@@ -16,6 +16,7 @@
         "description": "Automātiski noteikt akcenta krāsu no etiķetes teksta."
       },
       {
+        "property": "variant",
         "title": "Nozīme",
         "description": "Piešķiriet birkai nozīmes krāsu. Atstājiet tukšu neitrālai birkai.",
         "options": {

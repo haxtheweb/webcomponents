@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Ierāmēts",
         "description": "Zīmēt citātu kopīgajā bloka rāmī ar ikonu un etiķeti virs tā, lai tas atbilstu piezīmēm un norādījumu kartītēm."
       }

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Het label van de kanttekening."
       },
       {
+        "property": "icon",
         "title": "Pictogram",
         "description": "Het pictogram van de kanttekening."
       },
       {
+        "slot": "",
         "title": "Inhoud",
         "description": "Inhoud van de kanttekening."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kleur",
         "description": "De kleur waarmee de kanttekening getint is."
       }

@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Izenburua",
         "description": "Gurutzegramaren gainean erakusten den izenburua edo galdera."
       },
       {
+        "property": "answers",
         "title": "Hitzak",
         "description": "Hitz bakoitza eta haren pista. Sareta zerrenda honetatik sortzen da: hitzik luzeena lehenik kokatzen da eta besteek letra partekatuetan gurutzatzen dute."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Saiakerak",
         "description": "Zenbat aldiz egiazta dezakeen ikasle batek. 0k mugagabea esan nahi du."
       },
       {
+        "property": "accentColor",
         "title": "Azentu-kolorea",
         "description": "Aukerako kolorea goiburuko txartelerako, hitz aktiborako eta ekintza-botoietarako."
       },
       {
+        "property": "collapsible",
         "title": "Tolesgarria",
         "description": "Erakutsi gurutzegrama hau ireki eta ixten den errenkada gisa. Bat irekitzeak ondoko beste galdera tolesgarriak ixten ditu."
       },
       {
+        "property": "collapsed",
         "title": "Hasi tolestuta",
         "description": "Tolesgarria denean, hasi izenburua eta haren egoera soilik erakusten dituen errenkada itxi gisa."
       },
       {
+        "property": "gradingFormat",
         "title": "Kalifikazio-formatua",
         "description": "OER Schema: ebaluazio honen kalifikazio-formatua (adib. puntuak, letra, ehunekoa, osaketa)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Ikaskuntza-helburua",
         "description": "OER Schema: ebaluazio honekin lotutako ikaskuntza-helburua."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Galdetegiaren izena",
         "description": "Analitika-sistemetan xAPI identifikaziorako erabiltzen den galdetegiaren izena."
       },
       {
+        "property": "forCourse",
         "title": "Ikastaroa",
         "description": "OER Schema: ebaluazio hau zein ikastarorentzat den."
       }

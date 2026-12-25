@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ਲੇਬਲ",
         "description": "ਸੰਖਿਆ ਕੀ ਮਾਪਦੀ ਹੈ।"
       },
       {
+        "property": "value",
         "title": "ਮੁੱਲ",
         "description": "ਸੰਖਿਆ। ਸਾਦੀ ਸੰਖਿਆ ਪੰਨੇ ਦੀ ਭਾਸ਼ਾ ਅਨੁਸਾਰ ਸਮੂਹਬੱਧ ਹੁੰਦੀ ਹੈ; ਹੋਰ ਕੁਝ ਵੀ ਜਿਵੇਂ ਲਿਖਿਆ ਹੈ ਦਿਖਦਾ ਹੈ।"
       },
       {
+        "property": "change",
         "title": "ਬਦਲਾਅ",
         "description": "ਇਹ ਕਿਵੇਂ ਬਦਲੀ, ਸ਼ਬਦਾਂ ਵਿੱਚ, ਜਿਵੇਂ ਇਸ ਸਮੈਸਟਰ 6%।"
       },
       {
+        "property": "trend",
         "title": "ਦਿਸ਼ਾ",
         "description": "ਕੀ ਬਦਲਾਅ ਉੱਪਰ ਹੈ ਜਾਂ ਹੇਠਾਂ।",
         "options": {

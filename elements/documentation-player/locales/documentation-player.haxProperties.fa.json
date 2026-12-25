@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "فایل دادهٔ مستندات",
         "description": "دادهٔ مستنداتی که همراه عنصر ارائه می‌شود (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "استوری‌بورد راهنما",
         "description": "استوری‌بورد حرکتی که همراه عنصر ارائه می‌شود (tag.motion.json). اختیاری."
       },
       {
+        "property": "videoSrc",
         "title": "آموزش ویدیویی",
         "description": "ویدیوی کوتاهی دربارهٔ عنصر (YouTube، Vimeo یا یک فایل ویدیویی). ویدیوی موجود در دادهٔ مستندات را جایگزین می‌کند."
       },
       {
+        "property": "tab",
         "title": "باز شدن در زبانه",
         "description": "کدام زبانه اول نمایش داده شود.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "پخش خودکار راهنما",
         "description": "به محض نمایش پخش‌کننده، راهنما را شروع کن. اگر خواننده حرکت کاهش‌یافته را ترجیح دهد نادیده گرفته می‌شود."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "موضوع راهنما",
         "description": "برای عناصری که چند راهنما دارند، کدام موضوع اول باز شود (مثلاً add-blocks). برای اصلی خالی بگذارید."
       },
       {
+        "property": "demoHref",
         "title": "پیوند نمایش زنده",
         "description": "دکمهٔ «باز کردن منبع نمایش» به کجا می‌رود. پیش‌فرض، پوشهٔ demo در مخزن است."
       },
       {
+        "property": "docsHref",
         "title": "پیوند مستندات",
         "description": "دکمهٔ مستندات کامل به کجا می‌رود، مثلاً صفحهٔ متناظر در Learn HAX."
       }

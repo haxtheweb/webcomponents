@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Ilebhile encinci"
       },
       {
+        "property": "heading",
         "title": "Isihloko"
       },
       {
+        "property": "image",
         "title": "Umfanekiso"
       },
       {
+        "property": "alt",
         "title": "Oko kuboniswa ngumfanekiso"
       },
       {
+        "property": "flip",
         "title": "Umfanekiso ngasekunene"
       },
       {
+        "property": "color",
         "title": "Umbala wesithunzi (igama le-DDD, okungenanto kulandela ipaleti)"
       }
     ]

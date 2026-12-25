@@ -21,6 +21,7 @@
         "description": "Emokañy ta'ãnga'i ojepurúva moñe'ẽrã jehechaukave hag̃ua"
       },
       {
+        "property": "appearance",
         "title": "Jehecha",
         "description": "Mboy mbohesakãpa oguereko botõ.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Tuichakue",
         "description": "Botõ tuichakue.",
         "options": {

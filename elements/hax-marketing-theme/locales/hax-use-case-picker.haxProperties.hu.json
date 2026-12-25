@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "A böngészős HAX címe",
         "description": "Hol nyílik meg a hivatkozás; hozzáadódik a ?skeleton= és a &name="
       },
       {
+        "property": "exclude",
         "title": "Kihagyandó kezdő webhelyek",
         "description": "Gépi nevek, vesszővel elválasztva"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Kezdő webhelyek listája",
         "description": "A vázlista címe (az app-hax által olvasott formátumban)"
       }

@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Medija",
         "description": "Grojaraščio vaizdo įrašai ir garsas. Čia neredaguojama: puslapio struktūra tai naudoja, kad žinotų, kuriuos blokus galima įmesti."
       },

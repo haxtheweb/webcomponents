@@ -21,6 +21,7 @@
         "description": "Fela táknið sem notað er til að leggja áherslu á texta"
       },
       {
+        "property": "appearance",
         "title": "Útlit",
         "description": "Hversu mikla áherslu hnappurinn hefur.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Stærð",
         "description": "Stærð hnapps.",
         "options": {

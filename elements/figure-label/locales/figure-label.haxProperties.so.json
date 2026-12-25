@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Lambarka jaantuska",
         "description": "Lambar ama calaamad gaaban oo jaantuska ah, tusaale 1.3"
       },
       {
+        "property": "description",
         "title": "Sharraxaad",
         "description": "Sharraxaad gaaban oo jaantuska ah"
       }

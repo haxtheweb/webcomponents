@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Deňeşdirme maglumatlary (JSON)"
       },
       {
+        "property": "a",
         "title": "Çep platformanyň id-si"
       },
       {
+        "property": "b",
         "title": "Sag platformanyň id-si"
       }
     ]

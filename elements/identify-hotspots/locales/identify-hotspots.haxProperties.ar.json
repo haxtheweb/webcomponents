@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "صورة",
         "description": "الصورة التي يبحث فيها المتعلمون."
       },
       {
+        "property": "alt",
         "title": "نص بديل",
         "description": "يصف الصورة لمن لا يستطيعون رؤيتها. لا يُعرض أبدًا كعنوان."
       },
       {
+        "property": "mediaTitle",
         "title": "العنوان",
         "description": "عنوان قصير ظاهر يُعرض فوق الصورة."
       },
       {
+        "property": "question",
         "title": "سؤال",
         "description": "ما يُطلب من المتعلمين العثور عليه في الصورة."
       },
       {
+        "property": "answers",
         "title": "الإجابات",
         "description": "كل إجابة شكل بيضاوي مسمّى على الصورة. الموضع والحجم نسب مئوية من الصورة، مقاسة من زاويتها العلوية اليسرى. أثناء التحرير، تُحاط كل إجابة بإطار على الصورة."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "المحاولات",
         "description": "عدد المرات التي يمكن للمتعلم المحاولة فيها. يعني 0 عددًا غير محدود."
       },
       {
+        "property": "maxMisses",
         "title": "الإخفاقات المسموح بها",
         "description": "عدد الإخفاقات التي تنهي المحاولة. يعني 0 عددًا غير محدود، ويحصل المتعلمون على زر إنهاء."
       },
       {
+        "property": "collapsible",
         "title": "قابل للطي",
         "description": "اعرض هذا السؤال كصف يُفتح ويُغلق. فتح أحدها يغلق الأسئلة القابلة للطي الأخرى بجانبه."
       },
       {
+        "property": "collapsed",
         "title": "البدء مطويًا",
         "description": "عند تفعيل الطي، ابدأ كصف مغلق لا يُظهر سوى السؤال وحالته."
       },
       {
+        "property": "gradingFormat",
         "title": "صيغة التقييم",
         "description": "OER Schema: صيغة التقييم لهذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "هدف التعلّم",
         "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "اسم الاختبار",
         "description": "اسم الاختبار الممرَّر للاستخدام في البيئات المعتمدة على xAPI لتعريف هذا العنصر"
       },
       {
+        "property": "forCourse",
         "title": "المقرر",
         "description": "OER Schema: المقرر المقصود بهذا التقييم."
       }

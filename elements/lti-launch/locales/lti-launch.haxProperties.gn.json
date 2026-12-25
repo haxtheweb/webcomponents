@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Téra",
         "description": "Tembiporu réra. Ojehechauka iñakãme ha botõ ári."
       },
       {
+        "property": "description",
         "title": "Ñemombe'u",
         "description": "Mba'épa temimbo'ekuéra ojapo tembiporúpe, ojehechaukáva botõ ári."
       },
       {
+        "property": "launchUrl",
         "title": "URL ñepyrũrã",
         "description": "Tembiporu kundaharape. Iñimportante ha'e kundaharape henyhẽva oñepyrũva https:// térã http:// reheve."
       },
       {
+        "property": "display",
         "title": "Eipe'a",
         "description": "Ventana pyahu omba'apo opaite tembiporu ndive. Ko kuatiaroguépe omba'apo añoite tembiporu oheja ojehechauka ambue tenda ryepýpe.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI jeike URL",
         "description": "LTI 1.3 añoite: tembiporu jeike ñepyrũrã kundaharape. Kóva, peteĩ cliente ID ha peteĩ despliegue ID reheve, botõ omondo LTI jeike jerure juajuha soke oipe'a rangue. Ñepyrũ ñemohu'ã oikotevẽ ko tenda LTI servicio."
       },
       {
+        "property": "clientId",
         "title": "LTI cliente ID",
         "description": "Cliente ID tembiporu ome'ẽva ko tendápe. Peteĩ jehechakuaaha opavavépe g̃uarã, ndaha'éi ñemigua: araka'eve ani remoĩ ko'ápe clave térã ñemigua."
       },
       {
+        "property": "deploymentId",
         "title": "LTI despliegue ID",
         "description": "Despliegue ID tembiporu ome'ẽva ko tendápe. Peteĩ jehechakuaaha opavavépe g̃uarã, ndaha'éi ñemigua."
       },
       {
+        "property": "issuer",
         "title": "LTI ome'ẽva",
         "description": "Kundaharape ohechakuaaukáva ko tenda tembiporúpe. Eheja nandi eipuru hag̃ua tenda kuatiarogue oĩhápe kundaharape."
       },
       {
+        "property": "embedHeight",
         "title": "Yvatekue kuatiaroguépe",
         "description": "Tembiporu yvatekue ojepe'ávo ko kuatiaroguépe, píxel-pe (200 guive 2000 peve)."
       },
       {
+        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
         "description": "Iñakã chip ha botõ sa'y. Eheja nandi emoirũ hag̃ua téma."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI jeike pytyvõ",
         "description": "Peteĩ hepy ñemigua ko tenda LTI servicio oipurúva ohechakuaa hag̃ua temimbo'e. Jepiverupi tenda ome'ẽ lti-launch-request rupive oñeñongatu rangue ko'ápe. Araka'eve ndaha'éi ñe'ẽñemi térã clave."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI marandu pytyvõ",
         "description": "Peteĩ hepy ñemigua ko tenda LTI servicio oipurúva ohechakuaa hag̃ua ko ñepyrũ. Jepiverupi tenda ome'ẽ oñeñongatu rangue ko'ápe."
       }

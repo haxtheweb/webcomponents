@@ -21,6 +21,7 @@
         "description": "텍스트를 강조하는 아이콘을 숨깁니다"
       },
       {
+        "property": "appearance",
         "title": "모양",
         "description": "버튼의 강조 정도.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "크기",
         "description": "버튼 크기.",
         "options": {

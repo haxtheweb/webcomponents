@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Comhad rolla (JSON)"
       },
       {
+        "property": "show",
         "title": "Amharc: landed, lab nó code"
       },
       {
+        "property": "limit",
         "title": "An líon is mó daoine le taispeáint (ciallaíonn 0 iad go léir)"
       }
     ]

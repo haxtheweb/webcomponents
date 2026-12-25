@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "E palosshme",
         "description": "Shfaqe këtë pyetje si një rresht që hapet dhe mbyllet. Hapja e njërës mbyll pyetjet e tjera të palosshme pranë saj."
       },
       {
+        "property": "collapsed",
         "title": "Fillo e palosur",
         "description": "Kur është e palosshme, fillon si rresht i mbyllur që shfaq vetëm pyetjen dhe statusin e saj."
       },

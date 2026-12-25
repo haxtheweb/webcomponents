@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "შენიშვნა",
         "description": "სქოლიოს ტექსტი."
       },
       {
+        "property": "noPreview",
         "title": "გადახედვის გარეშე",
         "description": "არ აჩვენო შენიშვნა, როცა მკითხველი რიცხვზე მიიტანს კურსორს ან ფოკუსს."
       }

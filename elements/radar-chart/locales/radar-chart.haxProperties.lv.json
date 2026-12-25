@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Virsraksts",
         "description": "Diagrammas virsraksts; tiek izmantots arī kā tās pieejamais nosaukums."
       },
       {
+        "property": "maxScore",
         "title": "Maksimālais rezultāts",
         "description": "Augstākā vērtība skalā."
       },
       {
+        "property": "categories",
         "title": "Kategorijas",
         "description": "Pa vienai kategorijai rindā. Nepieciešamas vismaz 3."
       },
       {
+        "property": "scores",
         "title": "Rezultāti",
         "description": "Ar komatiem atdalīti skaitļi, pa vienam katrai kategorijai tādā pašā secībā."
       },
       {
+        "property": "targetScores",
         "title": "Mērķa rezultāti",
         "description": "Ar komatiem atdalīti skaitļi, pa vienam katrai kategorijai tādā pašā secībā."
       },
       {
+        "property": "showLegend",
         "title": "Rādīt leģendu",
         "description": "Rādīt leģendu, kas nosauc rezultātus un mērķus."
       },
       {
+        "property": "compact",
         "title": "Kompakts",
         "description": "Mazāka diagramma bez etiķetēm, leģendas vai datu tabulas. Novietojiet kursoru uz punkta, lai redzētu tā vērtības."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Rezultātu etiķete",
         "description": "Rezultātu etiķete leģendā un tabulā."
       },
       {
+        "property": "targetLabel",
         "title": "Mērķu etiķete",
         "description": "Mērķu etiķete leģendā un tabulā."
       }

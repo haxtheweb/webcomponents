@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Poznámka",
         "description": "Text poznámky pod čiarou."
       },
       {
+        "property": "noPreview",
         "title": "Bez náhľadu",
         "description": "Nezobrazovať poznámku, keď čitateľ prejde myšou na číslo alebo naň presunie zameranie."
       }

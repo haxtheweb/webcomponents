@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Xüsusiyyət ID-si",
         "description": "Veb xüsusiyyətinin ID-si, məsələn anchor-positioning. ID-ləri webstatus.dev-də tapın; ID xüsusiyyət səhifəsi URL-inin son hissəsidir."
       }

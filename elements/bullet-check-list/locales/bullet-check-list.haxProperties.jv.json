@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judhul",
         "description": "Jeneng dhaptar. Diwaca banter minangka label klompok kothak centhang."
       },
       {
+        "property": "items",
         "title": "Item",
         "description": "Saben item yaiku kothak centhang. Item sing wis dicenthang utawa dipateni ora bisa diowahi pamaca."
       },
       {
+        "property": "ordered",
         "title": "Nganggo nomer",
         "description": "Tampilake dhaptar nomer tinimbang dhaptar butir."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Ngowahi warna supaya cocog karo stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID panyimpenan",
         "description": "ID unik kanggo ngeling-eling kemajuan pamaca ing pirantine. Digawe otomatis; owahi mung kanggo nuduhake kemajuan antarane dhaptar utawa miwiti anyar."
       }

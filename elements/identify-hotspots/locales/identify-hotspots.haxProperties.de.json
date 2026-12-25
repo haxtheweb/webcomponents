@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Bild",
         "description": "Das Bild, das Lernende durchsuchen."
       },
       {
+        "property": "alt",
         "title": "Alternativtext",
         "description": "Beschreibt das Bild für Menschen, die es nicht sehen können. Wird nie als Titel angezeigt."
       },
       {
+        "property": "mediaTitle",
         "title": "Titel",
         "description": "Ein kurzer sichtbarer Titel über dem Bild."
       },
       {
+        "property": "question",
         "title": "Frage",
         "description": "Was Lernende im Bild finden sollen."
       },
       {
+        "property": "answers",
         "title": "Antworten",
         "description": "Jede Antwort ist ein benanntes Oval auf dem Bild. Position und Größe sind Prozentwerte des Bildes, gemessen von der oberen linken Ecke. Beim Bearbeiten ist jede Antwort auf dem Bild umrandet."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Versuche",
         "description": "Wie oft Lernende es versuchen dürfen. 0 bedeutet unbegrenzt."
       },
       {
+        "property": "maxMisses",
         "title": "Erlaubte Fehlversuche",
         "description": "Wie viele Fehlversuche einen Versuch beenden. 0 bedeutet unbegrenzt, und Lernende erhalten eine Beenden-Schaltfläche."
       },
       {
+        "property": "collapsible",
         "title": "Einklappbar",
         "description": "Diese Frage als auf- und zuklappbare Zeile anzeigen. Das Öffnen einer Zeile schließt die anderen einklappbaren Fragen daneben."
       },
       {
+        "property": "collapsed",
         "title": "Eingeklappt starten",
         "description": "Wenn einklappbar, als geschlossene Zeile starten, die nur die Frage und ihren Status zeigt."
       },
       {
+        "property": "gradingFormat",
         "title": "Bewertungsformat",
         "description": "OER Schema: Bewertungsformat dieser Prüfung (z. B. Punkte, Note, Prozent, Abschluss)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Lernziel",
         "description": "OER Schema: Lernziel, das mit dieser Prüfung verknüpft ist."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Name des Quiz",
         "description": "Quizname, der in xAPI-gesteuerten Umgebungen zur Identifikation dieses Elements übergeben wird"
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: Kurs, für den diese Prüfung gedacht ist."
       }

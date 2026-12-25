@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Mutu"
       },
       {
+        "property": "link",
         "title": "Komwe batani limapita"
       },
       {
+        "property": "label",
         "title": "Zolemba za batani"
       },
       {
+        "property": "left",
         "title": "Mbewu ya munthu wakumanzere"
       },
       {
+        "property": "right",
         "title": "Mbewu ya munthu wakumanja"
       }
     ]

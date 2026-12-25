@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Bu kim"
       },
       {
+        "property": "preset",
         "title": "Gahrymanyň görnüşi"
       },
       {
+        "property": "seed",
         "title": "Gahrymanyň seed-i"
       },
       {
+        "property": "color",
         "title": "Sahna reňki (DDD ady)"
       },
       {
+        "property": "link",
         "title": "Düwmäniň nirä alyp barýandygy"
       },
       {
+        "property": "label",
         "title": "Düwmäniň teksti"
       }
     ]

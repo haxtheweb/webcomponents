@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "છબી અથવા વિડિયો",
         "description": "JPG, PNG, WebP, GIF, MP4 અથવા WebM ફાઇલ."
       },
       {
+        "property": "alt",
         "title": "વૈકલ્પિક લખાણ",
         "description": "છબીનું વર્ણન કરો. જો તે ફક્ત સજાવટ હોય તો ખાલી છોડો."
       },
       {
+        "property": "heading",
         "title": "મથાળું",
         "description": "મીડિયા પર બતાવાતું મથાળું. કંઈ ન જોઈએ તો ખાલી છોડો."
       },
       {
+        "slot": "",
         "title": "ટેક્સ્ટ",
         "description": "મથાળાની નીચે, મીડિયા પર બતાવાતું લખાણ."
       },
       {
+        "property": "fullWidth",
         "title": "પૂર્ણ પહોળાઈ",
         "description": "સામગ્રી કૉલમમાં રહેવાને બદલે કિનારીથી કિનારી સુધી ફેલાવો."
       },
       {
+        "property": "height",
         "title": "ઊંચાઈ",
         "options": {
           "tall": "ઊંચું",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "ફ્રેમિંગ",
         "description": "દરેક સ્ક્રીન કદ પર ફોટો કેવી રીતે ગોઠવાય છે"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "ઝાંખું",
         "description": "મીડિયા પર મૂકેલો રંગ. મથાળું અથવા લખાણ હોય ત્યારે તે હંમેશાં હોય છે, જેથી લખાણ વાંચી શકાય.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "લખાણનું સ્થાન",
         "options": {
           "bottom": "તળિયે",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "આડું કેન્દ્ર બિંદુ",
         "description": "કાપવામાં આવે ત્યારે દેખાતો રહેતો છબીનો ભાગ, 0 (ડાબે) થી 100 (જમણે)."
       },
       {
+        "property": "focalY",
         "title": "ઊભું કેન્દ્ર બિંદુ",
         "description": "કાપવામાં આવે ત્યારે દેખાતો રહેતો છબીનો ભાગ, 0 (ઉપર) થી 100 (નીચે)."
       }

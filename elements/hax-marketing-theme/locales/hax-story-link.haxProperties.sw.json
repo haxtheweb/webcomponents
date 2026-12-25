@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Inaelekea wapi",
         "options": {
           "cloud": "hax.cloud, hadithi",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Anwani kwenye tovuti hiyo (hadithi kwenye hax.cloud inaonekana kama stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Inahusu nini"
       },
       {
+        "property": "compact",
         "title": "Kibandiko kidogo"
       },
       {
+        "property": "named",
         "title": "Onyesha inahusu nini ndani ya kitufe"
       }
     ]

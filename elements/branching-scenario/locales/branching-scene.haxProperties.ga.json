@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Aitheantas radhairc",
         "description": "An rud a nascann roghanna leis: treoraíonn nasc go # agus an t-aitheantas seo ina dhiaidh chuig an radharc seo. Litreacha, uimhreacha agus fleiscíní."
       },
       {
+        "property": "heading",
         "title": "Ceannteideal",
         "description": "Ceannteideal an radhairc."
       },
       {
+        "property": "ending",
         "title": "Deireadh",
         "description": "Cé acu an gcríochnaíonn an radharc seo cosán, agus conas a d'éirigh leis.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Scór",
         "description": "Scór as an deireadh seo a bhaint amach. Is é an scór deiridh is airde sa chás an t-uasmhéid."
       }

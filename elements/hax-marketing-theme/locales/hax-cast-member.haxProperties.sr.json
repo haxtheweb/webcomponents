@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ко је ово"
       },
       {
+        "property": "preset",
         "title": "Тип лика"
       },
       {
+        "property": "seed",
         "title": "Семе лика"
       },
       {
+        "property": "color",
         "title": "Боја позорнице (DDD назив)"
       },
       {
+        "property": "link",
         "title": "Где води дугме"
       },
       {
+        "property": "label",
         "title": "Текст дугмета"
       }
     ]

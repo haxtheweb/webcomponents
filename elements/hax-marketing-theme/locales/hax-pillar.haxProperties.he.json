@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "שם"
       },
       {
+        "property": "phrase",
         "title": "ביטוי"
       },
       {
+        "property": "icon",
         "title": "סמל"
       },
       {
+        "property": "color",
         "title": "צבע (שם DDD)"
       },
       {
+        "property": "order",
         "title": "איזה עמוד תווך, 1 עד 7"
       },
       {
+        "property": "compact",
         "title": "כרטיס קטן"
       },
       {
+        "property": "link",
         "title": "היכן מופיע השם"
       }
     ]

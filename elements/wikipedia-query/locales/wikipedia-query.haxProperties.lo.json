@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "ຊື່ບົດຄວາມ",
         "description": "ຄຳທີ່ຈະຄົ້ນຫາໃນວິກິພີເດຍ."
       },
       {
+        "property": "hideTitle",
         "title": "ເຊື່ອງຫົວຂໍ້",
         "description": "ວ່າຈະສະແດງຫົວຂໍ້ຂອງບົດຄວາມຫຼືບໍ່."
       },
       {
+        "property": "language",
         "title": "ພາສາ",
         "description": "ພາສາຂອງບົດຄວາມ.",
         "options": {

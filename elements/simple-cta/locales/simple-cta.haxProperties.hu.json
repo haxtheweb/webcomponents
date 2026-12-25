@@ -21,6 +21,7 @@
         "description": "A szöveget kiemelő ikon elrejtése"
       },
       {
+        "property": "appearance",
         "title": "Megjelenés",
         "description": "Mennyire hangsúlyos a gomb.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Méret",
         "description": "Gomb mérete.",
         "options": {

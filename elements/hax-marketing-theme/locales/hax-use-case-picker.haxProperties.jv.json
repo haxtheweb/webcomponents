@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Alamat HAX ing browser",
         "description": "Panggonan pranala dibukak; ditambahi ?skeleton= lan &name="
       },
       {
+        "property": "exclude",
         "title": "Situs wiwitan sing ora dilebokake",
         "description": "Jeneng mesin, dipisah koma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Dhaptar situs wiwitan",
         "description": "Alamat dhaptar kerangka (format sing diwaca app-hax)"
       }

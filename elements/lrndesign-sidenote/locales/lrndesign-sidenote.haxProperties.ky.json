@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Энбелги",
         "description": "Капталдагы эскертменин энбелгиси."
       },
       {
+        "property": "icon",
         "title": "Сөлөкөт",
         "description": "Капталдагы эскертменин сөлөкөтү."
       },
       {
+        "slot": "",
         "title": "Мазмун",
         "description": "Капталдагы эскертменин мазмуну."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Түс",
         "description": "Капталдагы эскертме боёлгон түс."
       }

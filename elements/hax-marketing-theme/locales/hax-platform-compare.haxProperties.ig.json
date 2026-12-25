@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Data ntụnyere (JSON)"
       },
       {
+        "property": "a",
         "title": "Id ikpo okwu aka ekpe"
       },
       {
+        "property": "b",
         "title": "Id ikpo okwu aka nri"
       }
     ]

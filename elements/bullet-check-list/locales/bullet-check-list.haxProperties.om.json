@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mata-duree",
         "description": "Maqaa tarree. Akka mallattoo garee saanduqota mallattoo tti sagaleen dubbifama."
       },
       {
+        "property": "items",
         "title": "Wantoota",
         "description": "Wanti tokkoon tokkoon saanduqa mallattoo ti. Wantoonni mallatteeffaman ykn dhaamsaman dubbistootaan jijjiiramuu hin danda'an."
       },
       {
+        "property": "ordered",
         "title": "Lakkoofsifame",
         "description": "Tarree tuqaalee mannaa tarree lakkoofsaa agarsiisi."
       },
       {
+        "property": "status",
         "title": "Haala",
         "description": "Akka stop-note waliin walsimuuf halluuwwan jijjiira.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID kuusaa",
         "description": "ID addaa guddina dubbisaa meeshaa isaa irratti yaadachuuf fayyadu. Ofumaan uumama; guddina tarreewwan gidduu qooddachuuf ykn haaraa jalqabuuf qofa jijjiiri."
       }

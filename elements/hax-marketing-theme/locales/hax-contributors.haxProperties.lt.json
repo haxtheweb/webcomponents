@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Sąrašo failas (JSON)"
       },
       {
+        "property": "show",
         "title": "Rodinys: landed, lab arba code"
       },
       {
+        "property": "limit",
         "title": "Daugiausia rodomų žmonių (0 – visi)"
       }
     ]

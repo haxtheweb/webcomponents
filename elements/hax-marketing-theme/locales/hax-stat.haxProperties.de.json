@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Zahl, bis zu der gezählt wird"
       },
       {
+        "property": "prefix",
         "title": "Vor der Zahl"
       },
       {
+        "property": "suffix",
         "title": "Nach der Zahl"
       },
       {
+        "property": "value",
         "title": "Wörter statt einer Zahl"
       },
       {
+        "property": "label",
         "title": "Was gezählt wird"
-      },
-      {
-        "title": "Adresse der Geschichte auf hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

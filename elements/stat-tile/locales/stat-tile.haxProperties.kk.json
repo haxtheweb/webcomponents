@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Белгі",
         "description": "Сан нені өлшейді."
       },
       {
+        "property": "value",
         "title": "Мән",
         "description": "Сан. Қарапайым сан бет тіліне сай топтастырылады; басқасы жазылғандай көрсетіледі."
       },
       {
+        "property": "change",
         "title": "Өзгеріс",
         "description": "Қалай өзгергені, сөзбен, мысалы осы семестрде 6%."
       },
       {
+        "property": "trend",
         "title": "Бағыт",
         "description": "Өзгерістің өсу немесе төмендеу екені.",
         "options": {

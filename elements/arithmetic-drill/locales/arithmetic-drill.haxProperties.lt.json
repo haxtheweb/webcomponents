@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pavadinimas",
         "description": "Šios treniruotės pavadinimas, rodomas jos antraštėje."
       },
       {
+        "property": "operations",
         "title": "Veiksmai",
         "description": "Kokių rūšių uždaviniai pateikiami. Besimokantieji prieš pradėdami gali bet kurią iš jų išjungti.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Mažiausias skaičius",
         "description": "Mažiausias uždavinyje naudojamas skaičius. Sveikieji skaičiai, 0 ar daugiau."
       },
       {
+        "property": "max",
         "title": "Didžiausias skaičius",
         "description": "Didžiausias uždavinyje naudojamas skaičius. Dalybos atsakymai ir dalikliai taip pat lieka šiame intervale."
       },
       {
+        "property": "count",
         "title": "Uždavinių skaičius",
         "description": "Kiek uždavinių yra viename rate (nuo 1 iki 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Laiko riba",
         "description": "Visam ratui skirtos sekundės. 0 reiškia be laikmačio – tai numatytoji reikšmė: treniruotės su laiku nuvilia besimokančiuosius, kuriems reikia daugiau laiko. Kai nustatyta, besimokantieji vis tiek gali patys išjungti laikmatį."
       },
       {
+        "property": "accentColor",
         "title": "Akcento spalva",
         "description": "Antraštės žymės ir mygtukų spalva. Palikite tuščią, kad būtų naudojama temos spalva."
       }

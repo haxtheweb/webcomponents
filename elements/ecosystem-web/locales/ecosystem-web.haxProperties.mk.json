@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Податоци за мрежата",
         "description": "URL на JSON пакетот со мрежи (изграден во PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Мрежа",
         "description": "ID на мрежата што се прикажува прва; main е мрежата на екосистемот."
       },
       {
+        "property": "node",
         "title": "Избрана плочка",
         "description": "ID на плочка што се избира кога ќе се отвори мрежата."
       },
       {
+        "property": "tour",
         "title": "Обиколка",
         "description": "ID на обиколка со која се почнува."
       },
       {
+        "property": "listView",
         "title": "Почни во приказ на список",
         "description": "Прикажи ја мрежата како вгнездени списоци наместо цртеж."
       },
       {
+        "property": "compact",
         "title": "Само цртеж",
         "description": "Прикажи го само цртежот, како слика: без заглавие, обиколки, детали или лента со чекори."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Читај по",
         "description": "Почни со секоја плочка прочитана според едно мерило.",
         "options": {

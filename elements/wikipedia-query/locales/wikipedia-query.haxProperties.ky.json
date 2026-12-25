@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Макала аты",
         "description": "Википедиядан издөө үчүн сөз."
       },
       {
+        "property": "hideTitle",
         "title": "Аталышты жашыруу",
         "description": "Макаланын аталышын көрсөтөбү же жокпу."
       },
       {
+        "property": "language",
         "title": "Тил",
         "description": "Макаланын тили.",
         "options": {

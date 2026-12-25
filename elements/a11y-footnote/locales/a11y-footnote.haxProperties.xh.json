@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Inqaku",
         "description": "Isicatshulwa senqaku elisezantsi."
       },
       {
+        "property": "noPreview",
         "title": "Akukho kujonga kwangaphambili",
         "description": "Musa ukubonisa inqaku xa umfundi ehambisa imowusi phezu okanye egxila kwinani."
       }

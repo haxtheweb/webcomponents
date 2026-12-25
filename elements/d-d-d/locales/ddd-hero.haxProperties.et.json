@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Pilt või video",
         "description": "JPG-, PNG-, WebP-, GIF-, MP4- või WebM-fail."
       },
       {
+        "property": "alt",
         "title": "Alternatiivtekst",
         "description": "Kirjelda pilti. Jäta tühjaks, kui see on ainult kaunistus."
       },
       {
+        "property": "heading",
         "title": "Pealkiri",
         "description": "Meedia peal kuvatav pealkiri. Jäta tühjaks, kui pealkirja pole vaja."
       },
       {
+        "slot": "",
         "title": "Tekst",
         "description": "Pealkirja all, meedia peal kuvatav tekst."
       },
       {
+        "property": "fullWidth",
         "title": "Täislaius",
         "description": "Ulatu servast servani, mitte sisuveerus."
       },
       {
+        "property": "height",
         "title": "Kõrgus",
         "options": {
           "tall": "Kõrge",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kadreerimine",
         "description": "Kuidas foto igas ekraanisuuruses paikneb"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Hajutus",
         "description": "Meedia peale laotud värv. Pealkirja või teksti korral on see alati olemas, et tekst jääks loetavaks.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Teksti asukoht",
         "options": {
           "bottom": "All",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Fookuspunkt horisontaalselt",
         "description": "Pildi osa, mis jääb kärpimisel nähtavaks, vahemikus 0 (vasak) kuni 100 (parem)."
       },
       {
+        "property": "focalY",
         "title": "Fookuspunkt vertikaalselt",
         "description": "Pildi osa, mis jääb kärpimisel nähtavaks, vahemikus 0 (üleval) kuni 100 (all)."
       }

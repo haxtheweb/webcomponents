@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Virsraksts",
         "description": "Tiek rādīts virs diagrammas un izmantots kā tās nosaukums."
       },
       {
+        "property": "code",
         "title": "Diagrammas pirmkods",
         "description": "Mermaid teksts, piemēram: flowchart TD, tad pa vienai rindai katrai saitei, piemēram, A[Draft] --> B{Ready?}. Pievienojiet |label| aiz bultiņas, lai to marķētu. Zīmējums atjaunojas, kamēr rakstāt."
       },
       {
+        "property": "description",
         "title": "Teksta alternatīva",
         "description": "Aprakstiet, ko diagramma rāda, cilvēkiem, kuri to nevar redzēt. Blokshēmai atstājiet tukšu, lai tās soļi tiktu uzskaitīti automātiski."
       },
       {
+        "slot": "caption",
         "title": "Paraksts",
         "description": "Neobligāts paraksts, kas tiek rādīts zem diagrammas."
       },
       {
+        "property": "showSource",
         "title": "Rādīt pirmkodu",
         "description": "Rādīt diagrammas tekstu blakus zīmējumam."
       },
       {
+        "property": "showDescription",
         "title": "Rādīt teksta alternatīvu",
         "description": "Rādīt teksta alternatīvu zem zīmējuma. Tā vienmēr ir pieejama ekrāna lasītājiem."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Avota fails",
         "description": ".mmd faila adrese, ko zīmēt augstāk esošā teksta vietā (https vai ceļš šajā vietnē)."
       },
       {
+        "property": "accentColor",
         "title": "Akcenta krāsa",
         "description": "Ikonas žetona krāsa galvenē."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ਵਾਧੇ ਦਾ ਡੇਟਾ",
         "description": "ਉਸ ਫੋਲਡਰ ਦਾ URL ਜਿਸ ਵਿੱਚ ਵਾਧੇ ਦੀਆਂ JSON ਫਾਈਲਾਂ ਹਨ (PRAW ਇਹਨਾਂ ਨੂੰ hax.cloud/data/growth/ ਉੱਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦਾ ਹੈ)।"
       },
       {
+        "property": "view",
         "title": "ਪਹਿਲਾ ਦ੍ਰਿਸ਼",
         "description": "ਕਿਹੜਾ ਦ੍ਰਿਸ਼ ਪਹਿਲਾਂ ਖੁੱਲ੍ਹਦਾ ਹੈ।",
         "options": {

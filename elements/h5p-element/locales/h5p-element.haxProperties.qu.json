@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P willañiqi",
         "description": "Huk .h5p willañiqita wichachiy utaq t'inkiy. Navegadorpim kichakun; manam H5P servidor munakunchu."
       }

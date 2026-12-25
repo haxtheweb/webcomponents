@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "רשימה־טעקע (JSON)"
       },
       {
+        "property": "show",
         "title": "אָנבליק: landed, lab אָדער code"
       },
       {
+        "property": "limit",
         "title": "מערסטע מענטשן צו װײַזן (0 איז אַלע)"
       }
     ]

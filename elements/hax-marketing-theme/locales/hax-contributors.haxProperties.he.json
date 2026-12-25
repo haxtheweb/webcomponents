@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "קובץ רשימה (JSON)"
       },
       {
+        "property": "show",
         "title": "תצוגה: landed, ‏lab או code"
       },
       {
+        "property": "limit",
         "title": "מספר האנשים המרבי להצגה (0 הוא כולם)"
       }
     ]

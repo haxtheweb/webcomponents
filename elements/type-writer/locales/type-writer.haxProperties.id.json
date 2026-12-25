@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teks",
         "description": "Teks yang diketik setelah elemen digulir ke dalam tampilan."
       },
       {
+        "property": "typing",
         "title": "Mengetik",
         "description": "Tampilkan kursor berkedip; elemen mengatur ini saat mengetik."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Jeda",
         "description": "Milidetik menunggu sebelum mulai mengetik."
       },
       {
+        "property": "cursorDuration",
         "title": "Durasi kursor",
         "description": "Milidetik kursor tetap berkedip setelah teks selesai diketik."
       },
       {
+        "property": "speed",
         "title": "Kecepatan",
         "description": "Milidetik per karakter; angka lebih kecil mengetik lebih cepat."
       }

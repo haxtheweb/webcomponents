@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Název",
         "description": "Zobrazeno nad diagramem a použito jako jeho název."
       },
       {
+        "property": "code",
         "title": "Zdroj diagramu",
         "description": "Text Mermaid, například: flowchart TD, pak jeden řádek na každé propojení, jako A[Draft] --> B{Ready?}. Přidáním |label| za šipku ji popíšete. Kresba se aktualizuje při psaní."
       },
       {
+        "property": "description",
         "title": "Textová alternativa",
         "description": "Popište, co diagram ukazuje, pro lidi, kteří ho nevidí. U vývojového diagramu ponechte prázdné a kroky se vypíšou za vás."
       },
       {
+        "slot": "caption",
         "title": "Popisek",
         "description": "Volitelný popisek zobrazený pod diagramem."
       },
       {
+        "property": "showSource",
         "title": "Zobrazit zdroj",
         "description": "Zobrazit text diagramu vedle kresby."
       },
       {
+        "property": "showDescription",
         "title": "Zobrazit textovou alternativu",
         "description": "Zobrazit textovou alternativu pod kresbou. Pro čtečky obrazovky je dostupná vždy."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Zdrojový soubor",
         "description": "Adresa souboru .mmd, který se vykreslí místo textu výše (https nebo cesta na tomto webu)."
       },
       {
+        "property": "accentColor",
         "title": "Zvýrazňující barva",
         "description": "Barva štítku ikony v záhlaví."
       }

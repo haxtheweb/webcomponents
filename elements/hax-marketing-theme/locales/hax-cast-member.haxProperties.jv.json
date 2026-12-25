@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Sapa iki"
       },
       {
+        "property": "preset",
         "title": "Jinis paraga"
       },
       {
+        "property": "seed",
         "title": "Wiji paraga"
       },
       {
+        "property": "color",
         "title": "Warna panggung (jeneng DDD)"
       },
       {
+        "property": "link",
         "title": "Tujuan tombol"
       },
       {
+        "property": "label",
         "title": "Teks tombol"
       }
     ]

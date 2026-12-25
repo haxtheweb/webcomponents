@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "بيانات المقارنة (JSON)"
       },
       {
+        "property": "a",
         "title": "معرّف المنصة اليسرى"
       },
       {
+        "property": "b",
         "title": "معرّف المنصة اليمنى"
       }
     ]

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Name der Liste. Wird als Beschriftung der Kontrollkästchen-Gruppe vorgelesen."
       },
       {
+        "property": "items",
         "title": "Einträge",
         "description": "Jeder Eintrag ist ein Kontrollkästchen. Abgehakte oder deaktivierte Einträge können von Lesenden nicht geändert werden."
       },
       {
+        "property": "ordered",
         "title": "Nummeriert",
         "description": "Eine nummerierte Liste statt einer Aufzählung anzeigen."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Passt die Farben an stop-note an.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Speicher-ID",
         "description": "Eindeutige ID, mit der der Fortschritt auf dem Gerät der Lesenden gespeichert wird. Wird automatisch erzeugt; nur ändern, um Fortschritt zwischen Listen zu teilen oder neu zu beginnen."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Data cymharu (JSON)"
       },
       {
+        "property": "a",
         "title": "ID y platfform chwith"
       },
       {
+        "property": "b",
         "title": "ID y platfform de"
       }
     ]

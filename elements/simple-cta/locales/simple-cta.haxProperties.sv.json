@@ -21,6 +21,7 @@
         "description": "Dölj ikonen som används för att framhäva texten"
       },
       {
+        "property": "appearance",
         "title": "Utseende",
         "description": "Hur mycket betoning knappen har.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Storlek",
         "description": "Knappstorlek.",
         "options": {

@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Titre",
         "description": "Le titre ou la question affiché au-dessus des mots croisés."
       },
       {
+        "property": "answers",
         "title": "Mots",
         "description": "Chaque mot et sa définition. La grille est générée à partir de cette liste : le mot le plus long est placé en premier et les autres le croisent sur des lettres communes."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Tentatives",
         "description": "Combien de fois un apprenant peut vérifier. 0 signifie illimité."
       },
       {
+        "property": "accentColor",
         "title": "Couleur d'accent",
         "description": "Couleur facultative pour la pastille d'en-tête, le mot actif et les boutons d'action."
       },
       {
+        "property": "collapsible",
         "title": "Repliable",
         "description": "Afficher ces mots croisés sous forme de ligne qui s'ouvre et se ferme. En ouvrir une ferme les autres questions repliables à côté."
       },
       {
+        "property": "collapsed",
         "title": "Démarrer replié",
         "description": "Si repliable, commencer comme une ligne fermée qui n'affiche que le titre et son état."
       },
       {
+        "property": "gradingFormat",
         "title": "Format de notation",
         "description": "OER Schema : format de notation de cette évaluation (par ex. points, lettre, pourcentage, achèvement)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Objectif d'apprentissage",
         "description": "OER Schema : objectif d'apprentissage associé à cette évaluation."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nom du quiz",
         "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse."
       },
       {
+        "property": "forCourse",
         "title": "Cours",
         "description": "OER Schema : cours auquel cette évaluation est destinée."
       }

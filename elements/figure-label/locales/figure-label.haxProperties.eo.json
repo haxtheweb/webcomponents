@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Numero de figuro",
         "description": "Numero aŭ mallonga etikedo por la figuro, ekz. 1.3"
       },
       {
+        "property": "description",
         "title": "Priskribo",
         "description": "Mallonga priskribo de la figuro"
       }

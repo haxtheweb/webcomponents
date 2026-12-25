@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-tiedosto",
         "description": "Lataa tai linkitä .h5p-tiedosto. Se puretaan selaimessa; H5P-palvelinta ei tarvita."
       }

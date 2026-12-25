@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Ndabere foto",
         "description": "Ndabere n'azụ foto e sere. Akpaaka na-agbakwunye otu naanị mgbe ọ ga-esi ike ịhụ eserese ahụ na peeji, dịka ahịrị ọchịchịrị n'ọnọdụ ọchịchịrị.",
         "options": {

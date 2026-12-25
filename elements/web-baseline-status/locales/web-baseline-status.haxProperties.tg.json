@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID-и хусусият",
         "description": "ID-и хусусияти веб, масалан anchor-positioning. ID-ҳоро дар webstatus.dev ёбед; ID қисми охири URL-и саҳифаи хусусият аст."
       }

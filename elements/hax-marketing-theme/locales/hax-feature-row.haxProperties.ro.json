@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Etichetă mică"
       },
       {
+        "property": "heading",
         "title": "Titlu"
       },
       {
+        "property": "image",
         "title": "Imagine"
       },
       {
+        "property": "alt",
         "title": "Ce arată imaginea"
       },
       {
+        "property": "flip",
         "title": "Imaginea în dreapta"
       },
       {
+        "property": "color",
         "title": "Culoarea umbrei (nume DDD, gol urmează paleta)"
       }
     ]

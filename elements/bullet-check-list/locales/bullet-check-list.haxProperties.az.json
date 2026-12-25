@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlıq",
         "description": "Siyahının adı. Qeyd qutuları qrupunun etiketi kimi səsli oxunur."
       },
       {
+        "property": "items",
         "title": "Elementlər",
         "description": "Hər element bir qeyd qutusudur. İşarələnmiş və ya deaktiv elementləri oxucular dəyişə bilməz."
       },
       {
+        "property": "ordered",
         "title": "Nömrəli",
         "description": "Markerli siyahı əvəzinə nömrəli siyahı göstər."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Rəngləri stop-note-a uyğunlaşdırır.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Yaddaş id-si",
         "description": "Oxucunun irəliləyişini cihazında yadda saxlamaq üçün istifadə olunan unikal id. Avtomatik yaradılır; yalnız siyahılar arasında irəliləyişi paylaşmaq və ya yenidən başlamaq üçün dəyişin."
       }

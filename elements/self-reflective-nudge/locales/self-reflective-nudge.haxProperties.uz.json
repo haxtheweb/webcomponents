@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Kiritish turi",
         "description": "Talaba ishlari qanday ketayotganini qanday bildiradi. Ikkalasi ham 0 dan 4 gacha shkaladan foydalanadi (baho: F=0, D=1, C=2, B=3, A=4; kayfiyat: juda past=0, ajoyib=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Savol",
         "description": "Talaba uchun savol. Kiritish turining standart savolidan foydalanish uchun bo'sh qoldiring."
       },
       {
+        "property": "nudges",
         "title": "Eslatmalar",
         "description": "Javoblar oralig'i uchun ko'rsatiladigan fikr-mulohaza. Birinchi mos keladigan oraliq ishlatiladi."
       }

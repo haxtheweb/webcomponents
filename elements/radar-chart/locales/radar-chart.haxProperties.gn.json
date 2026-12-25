@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Téra",
         "description": "Ta'ãngarysýi omoakãva; ojeipuru avei héra ojeikekuaáva ramo."
       },
       {
+        "property": "maxScore",
         "title": "Kytã tuichavéva",
         "description": "Hepy yvatevéva escala-pe."
       },
       {
+        "property": "categories",
         "title": "Categoría",
         "description": "Peteĩ categoría peteĩteĩ tysýipe. Oikotevẽ 3 sa'ivéramo."
       },
       {
+        "property": "scores",
         "title": "Kytãkuéra",
         "description": "Papapy coma rupive oñemboja'óva, peteĩ peteĩteĩ categoríape g̃uarã peteĩchagua ñemohendápe."
       },
       {
+        "property": "targetScores",
         "title": "Kytã ojehupytyséva",
         "description": "Papapy coma rupive oñemboja'óva, peteĩ peteĩteĩ categoríape g̃uarã peteĩchagua ñemohendápe."
       },
       {
+        "property": "showLegend",
         "title": "Ehechauka leyenda",
         "description": "Ehechauka peteĩ leyenda omboheráva kytã ha ojehupytyséva."
       },
       {
+        "property": "compact",
         "title": "Michĩ",
         "description": "Ta'ãngarysýi michĩve teraguã, leyenda térã marandu tabla'ỹre. Ehasa peteĩ punto ári rehecha hag̃ua hepykuéra."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Kytã teraguã",
         "description": "Leyenda ha tabla teraguã kytãme g̃uarã."
       },
       {
+        "property": "targetLabel",
         "title": "Jehupytyrã teraguã",
         "description": "Leyenda ha tabla teraguã jehupytyrãme g̃uarã."
       }

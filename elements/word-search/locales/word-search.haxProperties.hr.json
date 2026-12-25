@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Što polaznici trebaju pronaći, prikazano u zaglavlju."
       },
       {
+        "property": "words",
         "title": "Riječi",
         "description": "Riječi za skrivanje. Razmaci i interpunkcija izostavljaju se iz mreže. Riječi koje ne stanu navode se tijekom uređivanja i izostavljaju za polaznike."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Veličina mreže",
         "description": "Slova po strani, 4 do 16. Ostavite prazno za prilagodbu najduljoj riječi (do 12). Više od 12 pomiče se bočno na mobitelu."
       },
       {
+        "property": "diagonal",
         "title": "Dijagonalne riječi",
         "description": "Skrivaj riječi i dijagonalno. Teže."
       },
       {
+        "property": "backwards",
         "title": "Riječi unatrag",
         "description": "Skrivaj i riječi napisane unatrag. Teže."
       },
       {
+        "property": "accentColor",
         "title": "Naglasna boja",
         "description": "Neobavezna boja za oznaku u zaglavlju, odabrano prvo slovo i gumb."
       }

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "ٹیکسٹ",
         "description": "ایلیمنٹ دے وکھن تے ٹائپ ہون والا ٹیکسٹ۔"
       },
       {
+        "property": "typing",
         "title": "ٹائپنگ",
         "description": "جھپکدا کرسر وکھاؤ؛ ٹائپ کردے ویلے ایلیمنٹ ایہہ سیٹ کردا اے۔"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "دیر",
         "description": "ٹائپنگ شروع ہون توں پہلاں انتظار دے ملی سکنٹ۔"
       },
       {
+        "property": "cursorDuration",
         "title": "کرسر دا ویلا",
         "description": "ٹیکسٹ ٹائپ ہون توں بعد کرسر کنے ملی سکنٹ جھپکدا رہندا اے۔"
       },
       {
+        "property": "speed",
         "title": "رفتار",
         "description": "ہر اکھر لئی ملی سکنٹ؛ گھٹ نمبر چھیتی ٹائپ کردا اے۔"
       }

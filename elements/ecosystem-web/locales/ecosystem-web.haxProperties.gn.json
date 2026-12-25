@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Ñanduti marandu",
         "description": "Ñanduti JSON aty URL (ojejapóva PRAW-pe, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Ñanduti",
         "description": "Ñanduti id ojehechauka raẽ hag̃ua; main ha'e ekosistema ñanduti."
       },
       {
+        "property": "node",
         "title": "Azulejo ojeiporavóva",
         "description": "Azulejo id ojeiporavo hag̃ua ñanduti ojepe'ávo."
       },
       {
+        "property": "tour",
         "title": "Jeguata",
         "description": "Jeguata id reñepyrũ hag̃ua."
       },
       {
+        "property": "listView",
         "title": "Eñepyrũ lista jehechápe",
         "description": "Ehechauka ñanduti lista oñemoĩva ojuehe ramo ta'ãngahaipy rendaguépe."
       },
       {
+        "property": "compact",
         "title": "Ta'ãngahaipy añoite",
         "description": "Ehechauka ta'ãngahaipy añoite, ta'ãnga ramo: akã'ỹre, jeguata, mba'ekuaa térã jehasa barra'ỹre."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Oñemoñe'ẽ",
         "description": "Eñepyrũ opaite azulejo oñemoñe'ẽva peteĩ ñemboja'i rupive.",
         "options": {

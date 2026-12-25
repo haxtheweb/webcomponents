@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "العنوان",
         "description": "العنوان أو السؤال الذي يظهر فوق الكلمات المتقاطعة."
       },
       {
+        "property": "answers",
         "title": "الكلمات",
         "description": "كل كلمة وتلميحها. تُولَّد الشبكة من هذه القائمة: توضع أطول كلمة أولًا وتتقاطع معها الكلمات الأخرى في الحروف المشتركة."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "المحاولات",
         "description": "عدد المرات التي يمكن للمتعلم التحقق فيها. يعني 0 عددًا غير محدود."
       },
       {
+        "property": "accentColor",
         "title": "لون التمييز",
         "description": "لون اختياري لشارة الترويسة والكلمة النشطة وأزرار الإجراءات."
       },
       {
+        "property": "collapsible",
         "title": "قابل للطي",
         "description": "اعرض هذه الكلمات المتقاطعة كصف يُفتح ويُغلق. فتح أحدها يغلق الأسئلة القابلة للطي الأخرى بجانبه."
       },
       {
+        "property": "collapsed",
         "title": "البدء مطويًا",
         "description": "عند تفعيل الطي، ابدأ كصف مغلق لا يُظهر سوى العنوان وحالته."
       },
       {
+        "property": "gradingFormat",
         "title": "صيغة التقييم",
         "description": "OER Schema: صيغة التقييم لهذا التقييم (مثل النقاط أو الحرف أو النسبة المئوية أو الإكمال)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "هدف التعلّم",
         "description": "OER Schema: هدف التعلّم المرتبط بهذا التقييم."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "اسم الاختبار",
         "description": "اسم الاختبار المستخدم لتعريف xAPI في أنظمة التحليلات."
       },
       {
+        "property": "forCourse",
         "title": "المقرر",
         "description": "OER Schema: المقرر المقصود بهذا التقييم."
       }

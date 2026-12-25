@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Bezeechnung",
         "description": "Numm fir d'Grupp, deen d'Schiermlieser ukënnegen, wéi Tipps oder Wat ass nei."
       },
       {
+        "slot": "",
         "title": "Notizen",
         "description": "D'Stop Notes an der Grupp. Uweisungskaarten, Randnotizen an agerummt Zitater kënnen och derbäigesat ginn."
       }

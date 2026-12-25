@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "Tekst koji se ispisuje kad element dođe u vidno polje."
       },
       {
+        "property": "typing",
         "title": "Kucanje",
         "description": "Prikaži treptajući kursor; element ovo postavlja dok kuca."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Kašnjenje",
         "description": "Milisekunde čekanja prije početka kucanja."
       },
       {
+        "property": "cursorDuration",
         "title": "Trajanje kursora",
         "description": "Milisekunde tokom kojih kursor nastavlja treptati nakon što je tekst ispisan."
       },
       {
+        "property": "speed",
         "title": "Brzina",
         "description": "Milisekunde po znaku; manji brojevi kucaju brže."
       }

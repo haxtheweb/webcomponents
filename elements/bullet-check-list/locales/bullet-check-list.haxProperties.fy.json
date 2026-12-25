@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Namme fan de list. Lûdop foarlêzen as it label fan de groep karfakjes."
       },
       {
+        "property": "items",
         "title": "Items",
         "description": "Elk item is in karfakje. Ofkrúste of útskeakele items kinne net troch lêzers feroare wurde."
       },
       {
+        "property": "ordered",
         "title": "Nûmere",
         "description": "In nûmere list sjen litte ynstee fan in list mei opsommingstekens."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Feroaret de kleuren sadat se by stop-note passe.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Opslach-id",
         "description": "Unike id dy't brûkt wurdt om de fuortgong fan de lêzer op harren apparaat te ûnthâlden. Automatysk generearre; feroarje allinnich om fuortgong tusken listen te dielen of om fris te begjinnen."
       }

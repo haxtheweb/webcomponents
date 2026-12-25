@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "Teksti për t'u shtypur sapo elementi të dalë në pamje."
       },
       {
+        "property": "typing",
         "title": "Shtypja",
         "description": "Shfaq kursorin që pulson; elementi e cakton këtë ndërsa shtyp."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Vonesa",
         "description": "Milisekonda për të pritur para se të fillojë shtypja."
       },
       {
+        "property": "cursorDuration",
         "title": "Kohëzgjatja e kursorit",
         "description": "Milisekondat që kursori vazhdon të pulsojë pasi teksti është shtypur."
       },
       {
+        "property": "speed",
         "title": "Shpejtësia",
         "description": "Milisekonda për karakter; numrat më të ulët shtypin më shpejt."
       }

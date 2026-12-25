@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Даныя пра рост",
         "description": "URL папкі з JSON-файламі пра рост (PRAW публікуе іх на hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Першы выгляд",
         "description": "Які выгляд адкрываецца першым.",
         "options": {

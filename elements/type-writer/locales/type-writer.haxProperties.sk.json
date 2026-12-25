@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Text",
         "description": "Text, ktorý sa vypíše, keď sa prvok posunie do zobrazenia."
       },
       {
+        "property": "typing",
         "title": "Písanie",
         "description": "Zobraziť blikajúci kurzor; prvok ho nastavuje počas písania."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Oneskorenie",
         "description": "Milisekundy čakania pred začatím písania."
       },
       {
+        "property": "cursorDuration",
         "title": "Trvanie kurzora",
         "description": "Milisekundy, počas ktorých kurzor bliká po vypísaní textu."
       },
       {
+        "property": "speed",
         "title": "Rýchlosť",
         "description": "Milisekundy na znak; nižšie čísla píšu rýchlejšie."
       }

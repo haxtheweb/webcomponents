@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Naam van die scenario, in sy opskrif gewys."
       },
       {
+        "property": "start",
         "title": "Begintoneel",
         "description": "Toneel-ID van die toneel waar leerders begin. Laat leeg om by die eerste toneel te begin."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksentkleur",
         "description": "Opsionele kleur vir die opskrifskyfie, knoppies en die rand van 'n keuse."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Megjegyzés",
         "description": "A lábjegyzet szövege."
       },
       {
+        "property": "noPreview",
         "title": "Nincs előnézet",
         "description": "Ne jelenjen meg a megjegyzés, amikor az olvasó a szám fölé viszi az egeret vagy fókuszba helyezi."
       }

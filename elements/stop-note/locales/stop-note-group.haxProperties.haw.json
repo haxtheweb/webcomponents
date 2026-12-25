@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lepili",
         "description": "Inoa no ka pūʻulu e hoʻolaha ai nā mea heluhelu pakuhi, e like me Nā aʻoaʻo a i ʻole Nā mea hou."
       },
       {
+        "slot": "",
         "title": "Nā moʻolelo",
         "description": "Nā stop note ma ka pūʻulu. Hiki ke hoʻohui pū ʻia nā kāleka kuhikuhi, nā moʻolelo ʻaoʻao a me nā ʻōlelo ʻōlelo ʻia i hoʻopahu ʻia."
       }

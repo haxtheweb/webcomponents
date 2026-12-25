@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Sernav"
       },
       {
+        "property": "link",
         "title": "Bişkok diçe ku derê"
       },
       {
+        "property": "label",
         "title": "Nivîsa bişkokê"
       },
       {
+        "property": "left",
         "title": "Tova karakterê çep"
       },
       {
+        "property": "right",
         "title": "Tova karakterê rast"
       }
     ]

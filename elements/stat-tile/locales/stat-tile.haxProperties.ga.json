@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lipéad",
         "description": "Cad a thomhaiseann an uimhir."
       },
       {
+        "property": "value",
         "title": "Luach",
         "description": "An uimhir. Grúpáiltear uimhir shimplí de réir theanga an leathanaigh; taispeántar aon rud eile mar a scríobhadh é."
       },
       {
+        "property": "change",
         "title": "Athrú",
         "description": "Conas a d'athraigh sí, i bhfocail, mar shampla 6% an téarma seo."
       },
       {
+        "property": "trend",
         "title": "Treo",
         "description": "Cé acu an bhfuil an t-athrú suas nó síos.",
         "options": {

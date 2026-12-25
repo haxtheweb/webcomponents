@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketė",
         "description": "Šoninės pastabos etiketė."
       },
       {
+        "property": "icon",
         "title": "Piktograma",
         "description": "Šoninės pastabos piktograma."
       },
       {
+        "slot": "",
         "title": "Turinys",
         "description": "Šoninės pastabos turinys."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Spalva",
         "description": "Spalva, kuria nuspalvinama šoninė pastaba."
       }

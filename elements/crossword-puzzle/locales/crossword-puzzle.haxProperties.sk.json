@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Názov",
         "description": "Názov alebo otázka zobrazená nad krížovkou."
       },
       {
+        "property": "answers",
         "title": "Slová",
         "description": "Každé slovo a jeho legenda. Mriežka sa generuje z tohto zoznamu: najdlhšie slovo sa umiestni prvé a ostatné ho križujú na spoločných písmenách."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pokusy",
         "description": "Koľkokrát môže študent kontrolovať. 0 znamená neobmedzene."
       },
       {
+        "property": "accentColor",
         "title": "Farba zvýraznenia",
         "description": "Voliteľná farba štítka v záhlaví, aktívneho slova a akčných tlačidiel."
       },
       {
+        "property": "collapsible",
         "title": "Zbaliteľné",
         "description": "Zobraziť túto krížovku ako riadok, ktorý sa otvára a zatvára. Otvorením jedného sa zatvoria ostatné zbaliteľné otázky vedľa neho."
       },
       {
+        "property": "collapsed",
         "title": "Začať zbalené",
         "description": "Ak je zbaliteľné, začať ako zatvorený riadok, ktorý zobrazuje iba názov a stav."
       },
       {
+        "property": "gradingFormat",
         "title": "Formát hodnotenia",
         "description": "OER Schema: formát hodnotenia tohto hodnotenia (napr. body, známka, percentá, dokončenie)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Vzdelávací cieľ",
         "description": "OER Schema: vzdelávací cieľ spojený s týmto hodnotením."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Názov kvízu",
         "description": "Názov kvízu použitý na identifikáciu xAPI v analytických systémoch."
       },
       {
+        "property": "forCourse",
         "title": "Kurz",
         "description": "OER Schema: kurz, pre ktorý je toto hodnotenie určené."
       }

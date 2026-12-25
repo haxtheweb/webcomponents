@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Челтәр мәгълүматлары",
         "description": "Челтәрләрнең JSON пакеты URL адресы (PRAW'да төзелгән, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Челтәр",
         "description": "Беренче күрсәтелә торган челтәрнең ID'ы; main — экосистема челтәре."
       },
       {
+        "property": "node",
         "title": "Сайланган плитка",
         "description": "Челтәр ачылганда сайланачак плитканың ID'ы."
       },
       {
+        "property": "tour",
         "title": "Сәяхәт",
         "description": "Башлана торган сәяхәтнең ID'ы."
       },
       {
+        "property": "listView",
         "title": "Исемлек күренешендә башлау",
         "description": "Челтәрне рәсем урынына эчкәрге исемлекләр итеп күрсәтү."
       },
       {
+        "property": "compact",
         "title": "Рәсем генә",
         "description": "Рәсемне генә, иллюстрация итеп күрсәтү: башлыксыз, сәяхәтләрсез, тулырак мәгълүматсыз һәм адымнар юлыннан башка."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Укылу үлчәме",
         "description": "Һәр плитканы бер үлчәм буенча укып башлау.",
         "options": {

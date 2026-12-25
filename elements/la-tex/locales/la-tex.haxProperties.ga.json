@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Cúlra pictiúr",
         "description": "Cúlra taobh thiar de phictiúir tharraingthe. Ní chuireann Uathoibríoch ceann leis ach nuair a bheadh sé deacair an líníocht a fheiceáil ar an leathanach, mar shampla línte dorcha i mód dorcha.",
         "options": {

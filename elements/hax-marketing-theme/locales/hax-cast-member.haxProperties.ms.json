@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Siapa ini"
       },
       {
+        "property": "preset",
         "title": "Jenis watak"
       },
       {
+        "property": "seed",
         "title": "Benih watak"
       },
       {
+        "property": "color",
         "title": "Warna pentas (nama DDD)"
       },
       {
+        "property": "link",
         "title": "Destinasi butang"
       },
       {
+        "property": "label",
         "title": "Teks butang"
       }
     ]

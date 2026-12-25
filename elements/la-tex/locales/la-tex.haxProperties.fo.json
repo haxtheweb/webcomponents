@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Myndabakgrund",
         "description": "Bakgrund aftan fyri teknaðar myndir. Sjálvvirkið leggur bert eina afturat, tá ið tað hevði verið ringt at sæð tekningina á síðuni, sum myrkar linjur í myrkum hátti.",
         "options": {

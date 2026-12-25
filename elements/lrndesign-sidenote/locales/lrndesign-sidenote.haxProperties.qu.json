@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiqueta",
         "description": "Waqta willaypa etiquetan."
       },
       {
+        "property": "icon",
         "title": "Icono",
         "description": "Waqta willaypa iconon."
       },
       {
+        "slot": "",
         "title": "Ukhun",
         "description": "Waqta willaypa ukhun."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Llimp'i",
         "description": "Waqta willay llimp'isqa kananpaq llimp'i."
       }

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "טקסט",
         "description": "הטקסט שיוקלד כשהרכיב נגלל לתצוגה."
       },
       {
+        "property": "typing",
         "title": "מקליד",
         "description": "הצגת הסמן המהבהב; הרכיב מגדיר זאת בזמן שהוא מקליד."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "השהיה",
         "description": "אלפיות שנייה להמתנה לפני תחילת ההקלדה."
       },
       {
+        "property": "cursorDuration",
         "title": "משך הסמן",
         "description": "אלפיות שנייה שהסמן ממשיך להבהב אחרי שהטקסט הוקלד."
       },
       {
+        "property": "speed",
         "title": "מהירות",
         "description": "אלפיות שנייה לכל תו; מספרים נמוכים יותר מקלידים מהר יותר."
       }

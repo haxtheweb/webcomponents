@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nimi"
       },
       {
+        "property": "phrase",
         "title": "Fraas"
       },
       {
+        "property": "icon",
         "title": "Ikoon"
       },
       {
+        "property": "color",
         "title": "Värv (DDD nimi)"
       },
       {
+        "property": "order",
         "title": "Milline sammas, 1 kuni 7"
       },
       {
+        "property": "compact",
         "title": "Väike kaart"
       },
       {
+        "property": "link",
         "title": "Kuhu nimi läheb"
       }
     ]

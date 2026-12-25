@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ზრდის მონაცემები",
         "description": "იმ საქაღალდის URL, რომელიც ზრდის JSON ფაილებს შეიცავს (PRAW მათ აქვეყნებს მისამართზე hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "პირველი ხედი",
         "description": "რომელი ხედი გაიხსნება პირველად.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nota",
         "description": "Il testo della nota a piè di pagina."
       },
       {
+        "property": "noPreview",
         "title": "Nessuna anteprima",
         "description": "Non mostrare la nota quando un lettore passa sopra il numero o lo seleziona."
       }

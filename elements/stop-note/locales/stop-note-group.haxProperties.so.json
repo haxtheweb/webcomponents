@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Calaamad",
         "description": "Magaca kooxda ay akhriyeyaasha shaashaddu ku dhawaaqaan, sida Talooyin ama Waxa cusub."
       },
       {
+        "slot": "",
         "title": "Qoraallo",
         "description": "Stop notes-ka kooxda ku jira. Kaarardka tilmaamaha, qoraallada dhinaca iyo xigashooyinka jirka leh ayaa sidoo kale lagu dari karaa."
       }

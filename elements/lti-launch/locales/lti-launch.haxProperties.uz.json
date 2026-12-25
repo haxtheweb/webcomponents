@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sarlavha",
         "description": "Vosita nomi. Sarlavhada va tugmada ko‘rsatiladi."
       },
       {
+        "property": "description",
         "title": "Tavsif",
         "description": "O‘quvchilar vositada nima qiladi, tugma ustida ko‘rsatiladi."
       },
       {
+        "property": "launchUrl",
         "title": "Ishga tushirish URL manzili",
         "description": "Vosita manzili. U https:// yoki http:// bilan boshlanadigan to‘liq manzil bo‘lishi kerak."
       },
       {
+        "property": "display",
         "title": "Qayerda ochish",
         "description": "Yangi oyna barcha vositalar bilan ishlaydi. Shu sahifada esa faqat boshqa sayt ichida ko‘rsatilishiga ruxsat beradigan vositalar bilan ishlaydi.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI kirish URL manzili",
         "description": "Faqat LTI 1.3: vositaning kirishni boshlash manzili. Bu, client ID va deployment ID bilan tugma oddiy havolani ochish o‘rniga LTI kirish so‘rovini yuboradi. Ishga tushirishni yakunlash uchun bu saytning LTI xizmati kerak."
       },
       {
+        "property": "clientId",
         "title": "LTI mijoz ID",
         "description": "Vosita bu saytga bergan client ID. Ommaviy identifikator, sir emas: bu yerga hech qachon kalit yoki sirlarni qo‘ymang."
       },
       {
+        "property": "deploymentId",
         "title": "LTI joylashtirish ID",
         "description": "Vosita bu saytga bergan deployment ID. Ommaviy identifikator, sir emas."
       },
       {
+        "property": "issuer",
         "title": "LTI emitenti",
         "description": "Bu saytni vositaga tanitadigan manzil. Sahifa joylashgan sayt manzilidan foydalanish uchun bo‘sh qoldiring."
       },
       {
+        "property": "embedHeight",
         "title": "Sahifadagi balandlik",
         "description": "Vosita shu sahifada ochilgandagi balandligi, pikselda (200 dan 2000 gacha)."
       },
       {
+        "property": "accentColor",
         "title": "Urg‘u rangi",
         "description": "Sarlavha belgisi va tugma rangi. Mavzuga ergashish uchun bo‘sh qoldiring."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI kirish ishorasi",
         "description": "Bu saytning LTI xizmati o‘quvchini tanish uchun foydalanadigan shaffof bo‘lmagan qiymat. Odatda bu yerda saqlanmasdan, sayt tomonidan lti-launch-request hodisasi orqali beriladi. Hech qachon parol yoki kalit emas."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI xabar ishorasi",
         "description": "Bu saytning LTI xizmati ushbu ishga tushirishni tanish uchun foydalanadigan shaffof bo‘lmagan qiymat. Odatda bu yerda saqlanmasdan, sayt tomonidan beriladi."
       }

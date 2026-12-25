@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kur jis veda",
         "options": {
           "cloud": "hax.cloud, istorija",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adresas toje svetainėje (istorija hax.cloud atrodo taip: stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Apie ką tai"
       },
       {
+        "property": "compact",
         "title": "Maža žymė"
       },
       {
+        "property": "named",
         "title": "Rodyti mygtuke, apie ką tai"
       }
     ]

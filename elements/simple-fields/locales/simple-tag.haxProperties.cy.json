@@ -16,6 +16,7 @@
         "description": "Pennu'r lliw acen o destun y label yn awtomatig."
       },
       {
+        "property": "variant",
         "title": "Ystyr",
         "description": "Rhowch liw ystyr i'r tag. Gadewch yn wag am dag niwtral.",
         "options": {

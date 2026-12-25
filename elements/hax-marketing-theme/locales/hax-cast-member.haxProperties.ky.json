@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Бул ким"
       },
       {
+        "property": "preset",
         "title": "Каармандын түрү"
       },
       {
+        "property": "seed",
         "title": "Каармандын үрөнү"
       },
       {
+        "property": "color",
         "title": "Сахнанын түсү (DDD аталышы)"
       },
       {
+        "property": "link",
         "title": "Баскыч кайда алып барат"
       },
       {
+        "property": "label",
         "title": "Баскычтын тексти"
       }
     ]

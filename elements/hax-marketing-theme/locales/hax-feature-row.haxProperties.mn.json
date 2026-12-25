@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Жижиг шошго"
       },
       {
+        "property": "heading",
         "title": "Гарчиг"
       },
       {
+        "property": "image",
         "title": "Зураг"
       },
       {
+        "property": "alt",
         "title": "Зураг юуг харуулж байгаа"
       },
       {
+        "property": "flip",
         "title": "Зураг баруун талд"
       },
       {
+        "property": "color",
         "title": "Сүүдрийн өнгө (DDD нэр, хоосон бол палитрыг дагана)"
       }
     ]

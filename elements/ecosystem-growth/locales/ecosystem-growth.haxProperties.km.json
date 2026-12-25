@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ទិន្នន័យកំណើន",
         "description": "URL នៃថតដែលផ្ទុកឯកសារ JSON កំណើន (PRAW ផ្សព្វផ្សាយពួកវានៅ hax.cloud/data/growth/)។"
       },
       {
+        "property": "view",
         "title": "ទិដ្ឋភាពដំបូង",
         "description": "ទិដ្ឋភាពណាដែលបើកមុនគេ។",
         "options": {

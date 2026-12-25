@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Hvem dette er"
       },
       {
+        "property": "preset",
         "title": "Karaktertype"
       },
       {
+        "property": "seed",
         "title": "Karakterfrø"
       },
       {
+        "property": "color",
         "title": "Scenefarve (DDD-navn)"
       },
       {
+        "property": "link",
         "title": "Hvor knappen fører hen"
       },
       {
+        "property": "label",
         "title": "Knaptekst"
       }
     ]

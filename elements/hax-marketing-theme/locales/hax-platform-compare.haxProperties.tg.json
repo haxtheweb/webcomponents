@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Маълумоти муқоиса (JSON)"
       },
       {
+        "property": "a",
         "title": "Id-и платформаи чап"
       },
       {
+        "property": "b",
         "title": "Id-и платформаи рост"
       }
     ]

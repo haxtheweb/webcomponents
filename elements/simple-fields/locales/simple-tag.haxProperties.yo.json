@@ -16,6 +16,7 @@
         "description": "Mú àwọ̀ ìtẹnumọ́ jáde láti ọ̀rọ̀ àmì-orúkọ láìfọwọ́yí."
       },
       {
+        "property": "variant",
         "title": "Ìtumọ̀",
         "description": "Fún àmì náà ní àwọ̀ ìtumọ̀. Fi sílẹ̀ ní òfo fún àmì àárín.",
         "options": {

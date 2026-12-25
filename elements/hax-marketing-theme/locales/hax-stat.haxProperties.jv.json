@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Angka tujuan itungan"
       },
       {
+        "property": "prefix",
         "title": "Sadurunge angka"
       },
       {
+        "property": "suffix",
         "title": "Sawise angka"
       },
       {
+        "property": "value",
         "title": "Tembung tinimbang angka"
       },
       {
+        "property": "label",
         "title": "Apa sing diitung"
-      },
-      {
-        "title": "Alamat crita ing hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

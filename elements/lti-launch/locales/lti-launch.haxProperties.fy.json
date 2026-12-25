@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Namme fan it ark. It wurdt toand yn de koptekst en op de knop."
       },
       {
+        "property": "description",
         "title": "Beskriuwing",
         "description": "Wat learlingen yn it ark dogge, toand boppe de knop."
       },
       {
+        "property": "launchUrl",
         "title": "Start-URL",
         "description": "Adres fan it ark. It moat in folslein adres wêze dat begjint mei https:// of http://."
       },
       {
+        "property": "display",
         "title": "Iepenje yn",
         "description": "In nij finster wurket mei elk ark. Op dizze side wurket allinnich mei ark dat tastiet om yn in oare side toand te wurden.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI-oanmeld-URL",
         "description": "Allinnich LTI 1.3: it oanmeld-inisjearadres fan it ark. Hjirmei, in client ID en in deployment ID stjoert de knop in LTI-oanmeldfersyk ynstee fan in gewoane keppeling te iepenjen. Om de start ôf te meitsjen is de LTI-tsjinst fan dizze side nedich."
       },
       {
+        "property": "clientId",
         "title": "LTI-client-ID",
         "description": "De client ID dy't it ark oan dizze side jûn hat. In iepenbiere identifikaasje, gjin geheim: set hjir nea kaaien of geheimen."
       },
       {
+        "property": "deploymentId",
         "title": "LTI-deployment-ID",
         "description": "De deployment ID dy't it ark oan dizze side jûn hat. In iepenbiere identifikaasje, gjin geheim."
       },
       {
+        "property": "issuer",
         "title": "LTI-útjouwer",
         "description": "It adres dat dizze side by it ark identifisearret. Lit leech om it adres te brûken fan de side dêr't de side op stiet."
       },
       {
+        "property": "embedHeight",
         "title": "Hichte op de side",
         "description": "Hichte fan it ark as it op dizze side iepenet, yn piksels (200 oant 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Aksintkleur",
         "description": "Kleur fan it kopteksttsjip en de knop. Lit leech om it tema te folgjen."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI-oanmeldhint",
         "description": "In ûntrochsichtige wearde dy't de LTI-tsjinst fan dizze side brûkt om de learling te werkennen. Meastal levere troch de side fia it evenemint lti-launch-request ynstee fan hjir bewarre. Nea in wachtwurd of kaai."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI-berjochthint",
         "description": "In ûntrochsichtige wearde dy't de LTI-tsjinst fan dizze side brûkt om dizze start te werkennen. Meastal levere troch de side ynstee fan hjir bewarre."
       }

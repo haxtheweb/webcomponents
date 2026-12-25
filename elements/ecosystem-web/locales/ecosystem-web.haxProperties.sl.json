@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Podatki mreže",
         "description": "URL svežnja mrež JSON (zgrajen v PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Mreža",
         "description": "ID mreže, ki se prikaže prva; main je mreža ekosistema."
       },
       {
+        "property": "node",
         "title": "Izbrana ploščica",
         "description": "ID ploščice, ki se izbere ob odprtju mreže."
       },
       {
+        "property": "tour",
         "title": "Ogled",
         "description": "ID ogleda, s katerim začnete."
       },
       {
+        "property": "listView",
         "title": "Začni v pogledu seznama",
         "description": "Prikaži mrežo kot gnezdene sezname namesto risbe."
       },
       {
+        "property": "compact",
         "title": "Samo risba",
         "description": "Prikaži samo risbo kot sliko: brez glave, ogledov, podrobnosti ali vrstice korakov."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Beri po",
         "description": "Začni z vsemi ploščicami, prebranimi po enem merilu.",
         "options": {

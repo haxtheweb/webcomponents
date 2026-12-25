@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "ಲೇಖನದ ಹೆಸರು",
         "description": "ವಿಕಿಪೀಡಿಯಾದಲ್ಲಿ ಹುಡುಕಲು ಪದ."
       },
       {
+        "property": "hideTitle",
         "title": "ಶೀರ್ಷಿಕೆಯನ್ನು ಮರೆಮಾಡಿ",
         "description": "ಲೇಖನದ ಶೀರ್ಷಿಕೆಯನ್ನು ಪ್ರದರ್ಶಿಸಬೇಕೇ ಅಥವಾ ಇಲ್ಲವೇ."
       },
       {
+        "property": "language",
         "title": "ಭಾಷೆ",
         "description": "ಲೇಖನದ ಭಾಷೆ.",
         "options": {

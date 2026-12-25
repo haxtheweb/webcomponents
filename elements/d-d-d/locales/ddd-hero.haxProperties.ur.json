@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "تصویر یا ویڈیو",
         "description": "JPG، PNG، WebP، GIF، MP4 یا WebM فائل۔"
       },
       {
+        "property": "alt",
         "title": "متبادل متن",
         "description": "تصویر بیان کریں۔ اگر یہ صرف سجاوٹ ہے تو خالی چھوڑیں۔"
       },
       {
+        "property": "heading",
         "title": "سرخی",
         "description": "میڈیا کے اوپر دکھائی جانے والی سرخی۔ نہ چاہیں تو خالی چھوڑیں۔"
       },
       {
+        "slot": "",
         "title": "متن",
         "description": "سرخی کے نیچے، میڈیا کے اوپر دکھایا جانے والا متن۔"
       },
       {
+        "property": "fullWidth",
         "title": "پوری چوڑائی",
         "description": "مواد کے کالم میں رہنے کے بجائے کنارے سے کنارے تک پھیلیں۔"
       },
       {
+        "property": "height",
         "title": "اونچائی",
         "options": {
           "tall": "اونچا",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "فریمنگ",
         "description": "ہر اسکرین سائز پر تصویر کیسے بیٹھتی ہے"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "دھندلاہٹ",
         "description": "میڈیا پر چڑھایا گیا رنگ۔ سرخی یا متن ہونے پر یہ ہمیشہ ہوتا ہے، تاکہ متن پڑھنے کے قابل رہے۔",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "متن کی جگہ",
         "options": {
           "bottom": "نیچے",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "افقی فوکل پوائنٹ",
         "description": "تصویر کا وہ حصہ جو کاٹے جانے پر نظر میں رہتا ہے، 0 (بائیں) سے 100 (دائیں) تک۔"
       },
       {
+        "property": "focalY",
         "title": "عمودی فوکل پوائنٹ",
         "description": "تصویر کا وہ حصہ جو کاٹے جانے پر نظر میں رہتا ہے، 0 (اوپر) سے 100 (نیچے) تک۔"
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Títol",
         "description": "Nom de l'escenari, que es mostra a la capçalera."
       },
       {
+        "property": "start",
         "title": "Escena inicial",
         "description": "Id de l'escena on comencen els alumnes. Deixa-ho buit per començar a la primera escena."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Color d'èmfasi",
         "description": "Color opcional per a l'etiqueta de la capçalera, els botons i la vora d'una opció."
       }

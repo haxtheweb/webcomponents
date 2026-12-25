@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Vevdáta",
         "description": "URL til JSON-pakkan við vevum (bygdur í PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Vevur",
         "description": "Id á vevinum, sum skal vísast fyrst; main er vistskipanarvevurin."
       },
       {
+        "property": "node",
         "title": "Valdur flísur",
         "description": "Id á einum flísi, sum skal veljast, tá ið vevurin letst upp."
       },
       {
+        "property": "tour",
         "title": "Ferð",
         "description": "Id á eini ferð at byrja við."
       },
       {
+        "property": "listView",
         "title": "Byrja í listavísing",
         "description": "Vís vevin sum innskotnar listar í staðin fyri tekningina."
       },
       {
+        "property": "compact",
         "title": "Bert tekning",
         "description": "Vís bert tekningina, sum eina mynd: einki høvd, ferðir, smálutir ella stigstong."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Les eftir",
         "description": "Byrja við hvørjum flísi lisnum eftir einum máti.",
         "options": {

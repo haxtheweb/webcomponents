@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Lakkoofsa hanga itti lakkaa'amu"
       },
       {
+        "property": "prefix",
         "title": "Lakkoofsa dura"
       },
       {
+        "property": "suffix",
         "title": "Lakkoofsa booda"
       },
       {
+        "property": "value",
         "title": "Lakkoofsa mannaa jechoota"
       },
       {
+        "property": "label",
         "title": "Waan inni lakkaa'u"
-      },
-      {
-        "title": "Teessoo seenaa hax.cloud irratti (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Kleng Bezeechnung"
       },
       {
+        "property": "heading",
         "title": "Iwwerschrëft"
       },
       {
+        "property": "image",
         "title": "Bild"
       },
       {
+        "property": "alt",
         "title": "Wat d'Bild weist"
       },
       {
+        "property": "flip",
         "title": "Bild op der rietser Säit"
       },
       {
+        "property": "color",
         "title": "Schiedfaarf (DDD-Numm, eidel follegt der Palett)"
       }
     ]

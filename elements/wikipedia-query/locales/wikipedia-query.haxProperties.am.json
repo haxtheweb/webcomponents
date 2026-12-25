@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "የመጣጥፊ ስም",
         "description": "በዊኪፔዲያ ላይ ለመፈለግ ቃል።"
       },
       {
+        "property": "hideTitle",
         "title": "ርዕስ መደበቅ",
         "description": "የመጣጥፊው ርዕስ መታየት አለመታየት።"
       },
       {
+        "property": "language",
         "title": "ቋንቋ",
         "description": "የመጣጥፊው ቋንቋ።",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Igama lalokhu kuzilolonga, eliboniswa esihlokweni sakho."
       },
       {
+        "property": "operations",
         "title": "Imisebenzi",
         "description": "Izinhlobo zezinkinga ezibuzwayo. Abafundi bangavala noma yiziphi zazo ngaphambi kokuqala.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Inombolo encane kakhulu",
         "description": "Inombolo encane kakhulu esetshenziswa enkingeni. Izinombolo eziphelele, 0 noma ngaphezulu."
       },
       {
+        "property": "max",
         "title": "Inombolo enkulu kakhulu",
         "description": "Inombolo enkulu kakhulu esetshenziswa enkingeni. Izimpendulo zokuhlukanisa nezihlukanisi nazo zihlala kuleli banga."
       },
       {
+        "property": "count",
         "title": "Inani lezinkinga",
         "description": "Zingaki izinkinga emzuliswaneni owodwa (1 kuya ku-100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Umkhawulo wesikhathi",
         "description": "Amasekhondi avunyelwe umzuliswano wonke. U-0 usho ukuthi asikho isibali-sikhathi, okuyikho okuzenzakalelayo: ukuzilolonga okunesikhathi kwehlulisa abafundi abadinga isikhathi esengeziwe. Uma kusethiwe, abafundi basengasivala isibali-sikhathi ngokwabo."
       },
       {
+        "property": "accentColor",
         "title": "Umbala wokugcizelela",
         "description": "Umbala we-chip yesihloko nezinkinobho. Shiya kungenalutho ukuze kulandele itimu."
       }

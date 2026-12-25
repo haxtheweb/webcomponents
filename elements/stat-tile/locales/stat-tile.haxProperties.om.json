@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Maqaa",
         "description": "Waan lakkoofsichi safaru."
       },
       {
+        "property": "value",
         "title": "Gatii",
         "description": "Lakkoofsicha. Lakkoofsi salphaan akka afaan fuulaatti garee'ama; kan biraan akkuma barreeffametti mul'ata."
       },
       {
+        "property": "change",
         "title": "Jijjiirama",
         "description": "Akkamitti akka jijjiirame, jechootaan, kan akka 6% semisteera kana."
       },
       {
+        "property": "trend",
         "title": "Kallattii",
         "description": "Jijjiiramni ol ykn gadi ta'uu isaa.",
         "options": {

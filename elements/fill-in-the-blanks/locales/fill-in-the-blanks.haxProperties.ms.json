@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Boleh runtuh",
         "description": "Paparkan soalan ini sebagai baris yang boleh dibuka dan ditutup. Membuka satu akan menutup soalan boleh runtuh yang lain di sebelahnya."
       },
       {
+        "property": "collapsed",
         "title": "Mula dalam keadaan runtuh",
         "description": "Apabila boleh runtuh, mulakan sebagai baris tertutup yang hanya menunjukkan soalan dan statusnya."
       },

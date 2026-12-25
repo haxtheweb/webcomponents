@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Obrázok",
         "description": "Obrázok, ktorý študenti prehľadávajú."
       },
       {
+        "property": "alt",
         "title": "Alternatívny text",
         "description": "Opisuje obrázok pre ľudí, ktorí ho nevidia. Nikdy sa nezobrazuje ako názov."
       },
       {
+        "property": "mediaTitle",
         "title": "Názov",
         "description": "Krátky viditeľný názov zobrazený nad obrázkom."
       },
       {
+        "property": "question",
         "title": "Otázka",
         "description": "Čo majú študenti na obrázku nájsť."
       },
       {
+        "property": "answers",
         "title": "Odpovede",
         "description": "Každá odpoveď je pomenovaný ovál na obrázku. Pozícia a veľkosť sú percentá obrázka merané od jeho ľavého horného rohu. Počas úprav je každá odpoveď na obrázku ohraničená."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pokusy",
         "description": "Koľkokrát môže študent skúšať. 0 znamená neobmedzene."
       },
       {
+        "property": "maxMisses",
         "title": "Povolené mine",
         "description": "Koľko miňov ukončí pokus. 0 znamená neobmedzene a študenti dostanú tlačidlo Dokončiť."
       },
       {
+        "property": "collapsible",
         "title": "Zbaliteľné",
         "description": "Zobraziť túto otázku ako riadok, ktorý sa otvára a zatvára. Otvorením jednej sa zatvoria ostatné zbaliteľné otázky vedľa nej."
       },
       {
+        "property": "collapsed",
         "title": "Začať zbalené",
         "description": "Ak je zbaliteľná, začať ako zatvorený riadok, ktorý zobrazuje iba otázku a jej stav."
       },
       {
+        "property": "gradingFormat",
         "title": "Formát hodnotenia",
         "description": "OER Schema: formát hodnotenia tohto hodnotenia (napr. body, známka, percentá, dokončenie)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Vzdelávací cieľ",
         "description": "OER Schema: vzdelávací cieľ spojený s týmto hodnotením."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Názov kvízu",
         "description": "Názov kvízu odovzdávaný na použitie v prostrediach riadených xAPI na identifikáciu tejto položky"
       },
       {
+        "property": "forCourse",
         "title": "Kurz",
         "description": "OER Schema: kurz, pre ktorý je toto hodnotenie určené."
       }

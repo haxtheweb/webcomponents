@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "දර්ශන id",
         "description": "තේරීම් සම්බන්ධ වන දේ: # සහ මෙම id වෙත සබැඳියක් මෙම දර්ශනයට ගෙන යයි. අකුරු, අංක සහ ඉර."
       },
       {
+        "property": "heading",
         "title": "ශීර්ෂය",
         "description": "දර්ශනයේ ශීර්ෂය."
       },
       {
+        "property": "ending",
         "title": "අවසානය",
         "description": "මෙම දර්ශනය මාර්ගයක් අවසන් කරන්නේද, සහ එය සිදු වූ ආකාරය.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "ලකුණු",
         "description": "මෙම අවසානයට ළඟා වීම සඳහා ලකුණු. සිද්ධියේ ඉහළම අවසාන ලකුණු උපරිමයයි."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "এটি কে"
       },
       {
+        "property": "preset",
         "title": "চরিত্রের ধরন"
       },
       {
+        "property": "seed",
         "title": "চরিত্রের সিড"
       },
       {
+        "property": "color",
         "title": "মঞ্চের রং (DDD নাম)"
       },
       {
+        "property": "link",
         "title": "বোতামটি কোথায় যায়"
       },
       {
+        "property": "label",
         "title": "বোতামের টেক্সট"
       }
     ]

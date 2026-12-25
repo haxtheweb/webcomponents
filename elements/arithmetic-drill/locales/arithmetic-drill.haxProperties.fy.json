@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Namme fan dizze oefening, toand yn de koptekst."
       },
       {
+        "property": "operations",
         "title": "Bewurkings",
         "description": "Hokker soarten sommen frege wurde. Learlingen kinne elk hjirfan útsette foardat se begjinne.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Lytste getal",
         "description": "It lytste getal dat yn in som brûkt wurdt. Hiele getallen, 0 of mear."
       },
       {
+        "property": "max",
         "title": "Grutste getal",
         "description": "It grutste getal dat yn in som brûkt wurdt. Utkomsten en dielers fan dielsommen bliuwe ek yn dit berik."
       },
       {
+        "property": "count",
         "title": "Oantal sommen",
         "description": "Hoefolle sommen yn ien rige sitte (1 oant 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Tiidlimyt",
         "description": "Sekonden tastien foar in hiele rige. 0 betsjut gjin timer, wat de standert is: oefeningen op tiid litte learlingen dy't mear tiid nedich hawwe tekoart kommen. As it ynsteld is, kinne learlingen de timer foar harsels noch altyd útsette."
       },
       {
+        "property": "accentColor",
         "title": "Aksintkleur",
         "description": "Kleur fan it kopteksttsjip en de knoppen. Lit leech om it tema te folgjen."
       }

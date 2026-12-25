@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Media",
         "description": "Ang mga video at audio sa playlist. Hindi ito ine-edit dito: ginagamit ito ng balangkas ng pahina para malaman kung aling mga block ang puwedeng ihulog sa loob."
       },

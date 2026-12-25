@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Vraag",
         "description": "Wat leerlingen wordt gevraagd. Schrijf een variabelenaam tussen accolades, zoals {d}, om de waarde te tonen."
       },
       {
+        "property": "unit",
         "title": "Eenheid",
         "description": "Getoond als tekst naast het antwoordveld, bijvoorbeeld km/u."
       },
       {
+        "property": "answer",
         "title": "Antwoord",
         "description": "Het juiste getal. Laat leeg als een formule het antwoord berekent."
       },
       {
+        "property": "formula",
         "title": "Formule",
         "description": "Berekent het antwoord uit de variabelen, bijvoorbeeld d / (t / 60). Kan + - * / ^, haakjes, sqrt() en abs() gebruiken. Wordt in plaats van het antwoord gebruikt als die is ingesteld."
       },
       {
+        "property": "variables",
         "title": "Variabelen",
         "description": "Getallen die de formule en de vraag gebruiken. Elk krijgt een waarde tussen het laagste en het hoogste, in stappen."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Tolerantie",
         "description": "Hoe ver van het exacte antwoord nog telt. 0 betekent exact, of afgerond op de decimalen hieronder."
       },
       {
+        "property": "toleranceType",
         "title": "Type tolerantie",
         "description": "Absoluut: plus of min de tolerantie. Percentage: plus of min dat percentage van het exacte antwoord.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Decimalen",
         "description": "Leerlingen moeten afronden op dit aantal decimalen, en het antwoord wordt zo afgerond getoond. Laat leeg voor geen afronding."
       },
       {
+        "property": "maxAttempts",
         "title": "Pogingen",
         "description": "Hoe vaak een leerling kan controleren. 0 betekent onbeperkt."
       },
       {
+        "property": "reroll",
         "title": "Nieuwe getallen bij elke poging",
         "description": "Kies nieuwe waarden voor de variabelen telkens als een leerling het opnieuw probeert. Het eerdere antwoord wordt dan niet getoond als ze terugkomen, alleen of het goed was."
       },
       {
+        "property": "collapsible",
         "title": "Inklapbaar",
         "description": "Toon deze vraag als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
       },
       {
+        "property": "collapsed",
         "title": "Ingeklapt beginnen",
         "description": "Als ze inklapbaar is, begin dan als een gesloten rij die alleen de vraag en de status toont."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naam van de quiz",
         "description": "Quiznaam voor xAPI-identificatie in analysesystemen."
       }

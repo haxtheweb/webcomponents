@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Comprimibile",
         "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto."
       },
       {
+        "property": "collapsed",
         "title": "Inizia compressa",
         "description": "Se comprimibile, inizia come riga chiusa che mostra solo la domanda e il suo stato."
       },

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Naam van hierdie oefening, in sy opskrif gewys."
       },
       {
+        "property": "operations",
         "title": "Bewerkings",
         "description": "Watter soorte probleme gevra word. Leerders kan enige hiervan afskakel voordat hulle begin.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Kleinste getal",
         "description": "Die kleinste getal wat in 'n probleem gebruik word. Heelgetalle, 0 of meer."
       },
       {
+        "property": "max",
         "title": "Grootste getal",
         "description": "Die grootste getal wat in 'n probleem gebruik word. Delingsantwoorde en delers bly ook in hierdie bereik."
       },
       {
+        "property": "count",
         "title": "Aantal probleme",
         "description": "Hoeveel probleme in een rondte is (1 tot 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Tydsbeperking",
         "description": "Sekondes toegelaat vir 'n hele rondte. 0 beteken geen tydhouer nie, wat die verstek is: getimede oefeninge laat leerders wat meer tyd nodig het, druip. Wanneer dit gestel is, kan leerders steeds die tydhouer self afskakel."
       },
       {
+        "property": "accentColor",
         "title": "Aksentkleur",
         "description": "Kleur van die opskrifskyfie en knoppies. Laat leeg om die tema te volg."
       }

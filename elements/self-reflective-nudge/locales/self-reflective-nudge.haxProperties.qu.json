@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Yaykuchiy laya",
         "description": "Yachaqa imayna kasqanmanta imaynatas willan. Iskayninpas 0 manta 4 kama tupuyta llamk'achin (nota: F=0, D=1, C=2, B=3, A=4; sonqo: anchata uray=0 manta anchata allin=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Tapukuy",
         "description": "Yachaqapaq tapukuy. Yaykuchiy layapaq kikin churasqata llamk'achinaykipaq ch'usaqta saqey."
       },
       {
+        "property": "nudges",
         "title": "Kallpachaykuna",
         "description": "Kutichiykunapa huk kamachisqanpaq rikuchisqa yanapay. Ñawpaq tupaq kamachisqa llamk'achisqa kanqa."
       }

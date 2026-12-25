@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pamagat",
         "description": "Pangalan ng drill na ito, ipinapakita sa header nito."
       },
       {
+        "property": "operations",
         "title": "Mga operasyon",
         "description": "Kung anong uri ng problema ang itinatanong. Maaaring i-off ng mga mag-aaral ang alinman sa mga ito bago sila magsimula.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Pinakamaliit na numero",
         "description": "Ang pinakamaliit na numerong ginagamit sa problema. Buong numero, 0 o higit pa."
       },
       {
+        "property": "max",
         "title": "Pinakamalaking numero",
         "description": "Ang pinakamalaking numerong ginagamit sa problema. Nananatili rin sa saklaw na ito ang mga sagot at divisor sa paghahati."
       },
       {
+        "property": "count",
         "title": "Bilang ng problema",
         "description": "Ilang problema ang nasa isang takbo (1 hanggang 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Limitasyon sa oras",
         "description": "Mga segundong pinapayagan para sa buong takbo. Ang 0 ay nangangahulugang walang timer, na siyang default: ibinabagsak ng mga drill na may oras ang mga mag-aaral na nangangailangan ng mas maraming oras. Kapag nakatakda, maaari pa ring i-off ng mga mag-aaral ang timer para sa kanilang sarili."
       },
       {
+        "property": "accentColor",
         "title": "Kulay ng accent",
         "description": "Kulay ng header chip at mga button. Iwanang blangko para sundan ang tema."
       }

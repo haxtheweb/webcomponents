@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID do recurso",
         "description": "ID do recurso web, por exemplo anchor-positioning. Encontre IDs em webstatus.dev; o ID é a última parte da URL da página de um recurso."
       }

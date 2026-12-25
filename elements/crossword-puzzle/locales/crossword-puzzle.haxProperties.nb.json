@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Tittel",
         "description": "Tittelen eller spørsmålet som vises over kryssordet."
       },
       {
+        "property": "answers",
         "title": "Ord",
         "description": "Hvert ord og ledetråden. Rutenettet genereres fra denne listen: det lengste ordet plasseres først, og de andre krysser det på felles bokstaver."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Forsøk",
         "description": "Hvor mange ganger en elev kan sjekke. 0 betyr ubegrenset."
       },
       {
+        "property": "accentColor",
         "title": "Aksentfarge",
         "description": "Valgfri farge for toppetiketten, det aktive ordet og handlingsknappene."
       },
       {
+        "property": "collapsible",
         "title": "Sammenleggbar",
         "description": "Vis dette kryssordet som en rad som åpnes og lukkes. Når én åpnes, lukkes de andre sammenleggbare spørsmålene ved siden av."
       },
       {
+        "property": "collapsed",
         "title": "Start sammenlagt",
         "description": "Når den er sammenleggbar, start som en lukket rad som bare viser tittelen og statusen."
       },
       {
+        "property": "gradingFormat",
         "title": "Vurderingsformat",
         "description": "OER Schema: vurderingsformat for denne vurderingen (f.eks. poeng, bokstav, prosent, fullføring)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Læringsmål",
         "description": "OER Schema: læringsmål knyttet til denne vurderingen."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Navn på quizen",
         "description": "Quiznavn brukt til xAPI-identifikasjon i analysesystemer."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: kurset denne vurderingen er ment for."
       }

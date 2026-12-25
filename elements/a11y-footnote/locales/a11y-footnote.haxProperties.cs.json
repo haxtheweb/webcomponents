@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Poznámka",
         "description": "Text poznámky pod čarou."
       },
       {
+        "property": "noPreview",
         "title": "Bez náhledu",
         "description": "Nezobrazovat poznámku, když čtenář najede na číslo nebo na něj přejde."
       }

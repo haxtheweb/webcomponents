@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetta",
         "description": "L'etichetta della nota a margine."
       },
       {
+        "property": "icon",
         "title": "Icona",
         "description": "L'icona della nota a margine."
       },
       {
+        "slot": "",
         "title": "Contenuto",
         "description": "Contenuto della nota a margine."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Colore",
         "description": "Il colore con cui è tinta la nota a margine."
       }

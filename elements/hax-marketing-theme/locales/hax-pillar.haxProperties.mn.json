@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Нэр"
       },
       {
+        "property": "phrase",
         "title": "Хэллэг"
       },
       {
+        "property": "icon",
         "title": "Дүрс"
       },
       {
+        "property": "color",
         "title": "Өнгө (DDD нэр)"
       },
       {
+        "property": "order",
         "title": "Аль тулгуур, 1-ээс 7"
       },
       {
+        "property": "compact",
         "title": "Жижиг карт"
       },
       {
+        "property": "link",
         "title": "Нэр хаана байрлах"
       }
     ]

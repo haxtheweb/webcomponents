@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judhul",
         "description": "Irah-irahan bagan; uga dienggo minangka jeneng sing bisa diakses."
       },
       {
+        "property": "maxScore",
         "title": "Skor maksimal",
         "description": "Nilai paling dhuwur ing skala."
       },
       {
+        "property": "categories",
         "title": "Kategori",
         "description": "Siji kategori saben baris. Butuh paling sethithik 3."
       },
       {
+        "property": "scores",
         "title": "Skor",
         "description": "Angka dipisah koma, siji saben kategori ing urutan sing padha."
       },
       {
+        "property": "targetScores",
         "title": "Skor target",
         "description": "Angka dipisah koma, siji saben kategori ing urutan sing padha."
       },
       {
+        "property": "showLegend",
         "title": "Tampilake legenda",
         "description": "Tampilake legenda sing nyebutake skor lan target."
       },
       {
+        "property": "compact",
         "title": "Ringkes",
         "description": "Bagan luwih cilik tanpa label, legenda utawa tabel data. Nglayang ing titik kanggo ndeleng nilaine."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Label skor",
         "description": "Label legenda lan tabel kanggo skor."
       },
       {
+        "property": "targetLabel",
         "title": "Label target",
         "description": "Label legenda lan tabel kanggo target."
       }

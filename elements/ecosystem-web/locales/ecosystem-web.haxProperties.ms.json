@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data web",
         "description": "URL himpunan JSON web (dibina dalam PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Web",
         "description": "ID web yang dipaparkan dahulu; main ialah web ekosistem."
       },
       {
+        "property": "node",
         "title": "Jubin dipilih",
         "description": "ID jubin untuk dipilih apabila web dibuka."
       },
       {
+        "property": "tour",
         "title": "Lawatan",
         "description": "ID lawatan untuk dimulakan."
       },
       {
+        "property": "listView",
         "title": "Mula dalam paparan senarai",
         "description": "Tunjukkan web sebagai senarai bersarang dan bukannya lukisan."
       },
       {
+        "property": "compact",
         "title": "Lukisan sahaja",
         "description": "Tunjukkan lukisan sahaja, sebagai rajah: tiada pengepala, lawatan, butiran atau bar langkah."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Dibaca mengikut",
         "description": "Mula dengan setiap jubin dibaca mengikut satu ukuran.",
         "options": {

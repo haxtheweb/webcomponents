@@ -16,6 +16,7 @@
         "description": "Leiða áherslulitinn sjálfkrafa af merkitextanum."
       },
       {
+        "property": "variant",
         "title": "Merking",
         "description": "Gefðu merkinu lit með merkingu. Skildu eftir autt fyrir hlutlaust merki.",
         "options": {

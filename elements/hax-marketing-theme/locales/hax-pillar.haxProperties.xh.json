@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Igama"
       },
       {
+        "property": "phrase",
         "title": "Ibinzana"
       },
       {
+        "property": "icon",
         "title": "Impawu"
       },
       {
+        "property": "color",
         "title": "Umbala (igama le-DDD)"
       },
       {
+        "property": "order",
         "title": "Yeyiphi intsika, 1 ukuya ku-7"
       },
       {
+        "property": "compact",
         "title": "Ikhadi elincinci"
       },
       {
+        "property": "link",
         "title": "Apho igama liya khona"
       }
     ]

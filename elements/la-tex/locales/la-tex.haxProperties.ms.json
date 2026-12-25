@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Latar gambar",
         "description": "Latar belakang di sebalik gambar yang dilukis. Automatik menambahkannya hanya apabila lukisan sukar dilihat pada halaman, seperti garisan gelap dalam mod gelap.",
         "options": {

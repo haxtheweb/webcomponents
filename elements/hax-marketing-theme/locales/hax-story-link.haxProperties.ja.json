@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "リンク先",
         "options": {
           "cloud": "hax.cloud、ストーリー",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "そのサイト上のアドレス（hax.cloud のストーリーは stories/ee450a19 のような形式）"
       },
       {
+        "property": "about",
         "title": "何についてか"
       },
       {
+        "property": "compact",
         "title": "小さなチップ"
       },
       {
+        "property": "named",
         "title": "ボタンに何についてかを表示"
       }
     ]

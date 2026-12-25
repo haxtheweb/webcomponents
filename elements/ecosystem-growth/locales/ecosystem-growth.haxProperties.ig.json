@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data uto",
         "description": "URL nke folda nwere faịlụ JSON nke uto (PRAW na-ebipụta ha na hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Nlele mbụ",
         "description": "Nlele nke na-emepe mbụ.",
         "options": {

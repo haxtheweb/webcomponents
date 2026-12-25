@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Senu-id",
         "description": "Tað, sum val leinkja til: eitt leinki til # fylgt av hesum id førir til hesa senuna. Bókstavir, tøl og bindistrikur."
       },
       {
+        "property": "heading",
         "title": "Yvirskrift",
         "description": "Yvirskrift á senuni."
       },
       {
+        "property": "ending",
         "title": "Endi",
         "description": "Hvørt henda senan endar ein veg, og hvussu tað gekk.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Stig",
         "description": "Stig fyri at røkka hendan endan. Hægstu endastigini í støðuni eru hámarkið."
       }

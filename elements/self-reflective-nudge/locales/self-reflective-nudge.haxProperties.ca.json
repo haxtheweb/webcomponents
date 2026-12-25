@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Tipus d'entrada",
         "description": "Com explica l'estudiant com li va. Tots dos utilitzen una escala de 0 a 4 (nota: F=0, D=1, C=2, B=3, A=4; estat d'ànim: molt baix=0 a genial=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pregunta",
         "description": "Pregunta per a l'estudiant. Deixa-la buida per utilitzar la predeterminada del tipus d'entrada."
       },
       {
+        "property": "nudges",
         "title": "Impulsos",
         "description": "Comentaris que es mostren per a un interval de respostes. S'utilitza el primer interval coincident."
       }

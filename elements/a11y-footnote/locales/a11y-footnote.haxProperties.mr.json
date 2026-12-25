@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "टीप",
         "description": "तळटीपेचा मजकूर."
       },
       {
+        "property": "noPreview",
         "title": "पूर्वावलोकन नाही",
         "description": "वाचक संख्येवर होवर किंवा फोकस करतो तेव्हा टीप दाखवू नका."
       }

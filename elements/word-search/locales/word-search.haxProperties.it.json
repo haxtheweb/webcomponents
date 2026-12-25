@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "Cosa viene chiesto agli studenti di trovare, mostrato nell'intestazione."
       },
       {
+        "property": "words",
         "title": "Parole",
         "description": "Le parole da nascondere. Spazi e punteggiatura vengono esclusi dalla griglia. Le parole che non entrano vengono elencate durante la modifica ed escluse per gli studenti."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Dimensione della griglia",
         "description": "Lettere per lato, da 4 a 16. Lascia vuoto per adattarla alla parola più lunga (fino a 12). Oltre 12 scorre lateralmente su un telefono."
       },
       {
+        "property": "diagonal",
         "title": "Parole in diagonale",
         "description": "Nascondi anche parole in diagonale. Più difficile."
       },
       {
+        "property": "backwards",
         "title": "Parole al contrario",
         "description": "Nascondi anche parole scritte al contrario. Più difficile."
       },
       {
+        "property": "accentColor",
         "title": "Colore di accento",
         "description": "Colore facoltativo per l'etichetta dell'intestazione, la prima lettera scelta e il pulsante."
       }

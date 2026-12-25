@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Tal at telja upp til"
       },
       {
+        "property": "prefix",
         "title": "Undan talinum"
       },
       {
+        "property": "suffix",
         "title": "Aftan á talið"
       },
       {
+        "property": "value",
         "title": "Orð í staðin fyri eitt tal"
       },
       {
+        "property": "label",
         "title": "Hvat tað telur"
-      },
-      {
-        "title": "Søguadressa á hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

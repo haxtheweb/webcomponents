@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Àkọlé",
         "description": "Àkọlé fún àtẹ náà; a tún ń lò ó gẹ́gẹ́ bí orúkọ tó ṣeé dé rẹ̀."
       },
       {
+        "property": "maxScore",
         "title": "Àmì tó ga jù",
         "description": "Iye tó ga jù lórí ìwọ̀n náà."
       },
       {
+        "property": "categories",
         "title": "Àwọn ẹ̀ka",
         "description": "Ẹ̀ka kan fún ìlà kọ̀ọ̀kan. Ó nílò ó kéré tán 3."
       },
       {
+        "property": "scores",
         "title": "Àwọn àmì",
         "description": "Àwọn nọ́mbà tí a fi kọ́mà yà, ọ̀kan fún ẹ̀ka kọ̀ọ̀kan ní ìtò kan náà."
       },
       {
+        "property": "targetScores",
         "title": "Àwọn àmì àfojúsùn",
         "description": "Àwọn nọ́mbà tí a fi kọ́mà yà, ọ̀kan fún ẹ̀ka kọ̀ọ̀kan ní ìtò kan náà."
       },
       {
+        "property": "showLegend",
         "title": "Fi àlàyé àmì hàn",
         "description": "Fi àlàyé àmì tó ń dárúkọ àwọn àmì àti àfojúsùn hàn."
       },
       {
+        "property": "compact",
         "title": "Kékeré",
         "description": "Àtẹ tó kéré jù láìsí àmì, àlàyé àmì tàbí tábìlì dátà. Rá lé ojú-àmì kan láti rí àwọn iye rẹ̀."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Àmì fún àwọn àmì",
         "description": "Àmì àlàyé àti tábìlì fún àwọn àmì."
       },
       {
+        "property": "targetLabel",
         "title": "Àmì àfojúsùn",
         "description": "Àmì àlàyé àti tábìlì fún àwọn àfojúsùn."
       }

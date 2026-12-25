@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tytuł",
         "description": "Polecenie wyświetlane w nagłówku, np.: Dopasuj pojęcie do jego zadania."
       },
       {
+        "property": "pairs",
         "title": "Pary",
         "description": "Każda para to dwie karty, które do siebie należą, zwykle pojęcie i jego znaczenie. Strona wymaga tekstu, obrazu lub obu."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kolor akcentu",
         "description": "Opcjonalny kolor etykiety nagłówka, rewersów kart i przycisku."
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "உலாவியில் HAX முகவரி",
         "description": "இணைப்பு திறக்கும் இடம்; அதில் ?skeleton= மற்றும் &name= சேர்க்கப்படும்"
       },
       {
+        "property": "exclude",
         "title": "விட வேண்டிய தொடக்கத் தளங்கள்",
         "description": "இயந்திரப் பெயர்கள், காற்புள்ளியால் பிரிக்கப்பட்டவை"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "தொடக்கத் தளப் பட்டியல்",
         "description": "skeleton பட்டியலின் முகவரி (app-hax படிக்கும் வடிவம்)"
       }

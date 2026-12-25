@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "标签",
         "description": "该数字衡量的内容。"
       },
       {
+        "property": "value",
         "title": "数值",
         "description": "数字。普通数字会按页面语言分组显示；其他内容按原样显示。"
       },
       {
+        "property": "change",
         "title": "变化",
         "description": "用文字描述变化，例如“本学期 6%”。"
       },
       {
+        "property": "trend",
         "title": "方向",
         "description": "变化是上升还是下降。",
         "options": {

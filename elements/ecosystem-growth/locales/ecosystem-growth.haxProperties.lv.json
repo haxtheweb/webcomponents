@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Izaugsmes dati",
         "description": "Mapes URL, kurā atrodas izaugsmes JSON faili (PRAW tos publicē adresē hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Pirmais skats",
         "description": "Kurš skats tiek atvērts pirmais.",
         "options": {

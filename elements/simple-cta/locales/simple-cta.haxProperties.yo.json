@@ -21,6 +21,7 @@
         "description": "Fi àmì tí a ń lò láti ṣe ọ̀ṣọ́ ọ̀rọ̀ pamọ́"
       },
       {
+        "property": "appearance",
         "title": "Ìrísí",
         "description": "Bí bọ́tìnnì ṣe ní ìtẹnumọ́ tó.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Ìwọ̀n",
         "description": "Ìwọ̀n bọ́tìnnì.",
         "options": {

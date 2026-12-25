@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Suljettava",
         "description": "Näytä tämä kysymys rivinä, joka avautuu ja sulkeutuu. Yhden avaaminen sulkee viereiset suljettavat kysymykset."
       },
       {
+        "property": "collapsed",
         "title": "Aloita suljettuna",
         "description": "Suljettavana aloittaa suljettuna rivinä, jossa näkyvät vain kysymys ja sen tila."
       },

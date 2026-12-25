@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Bild",
         "description": "Das Bild, auf das Lernende Beschriftungen legen."
       },
       {
+        "property": "alt",
         "title": "Alternativtext",
         "description": "Beschreibt das Bild für Menschen, die es nicht sehen können. Verrate nicht, wohin die Beschriftungen gehören."
       },
       {
+        "property": "mediaTitle",
         "title": "Bildtitel",
         "description": "Ein kurzer sichtbarer Titel für das Bild, darüber angezeigt."
       },
       {
+        "property": "question",
         "title": "Frage",
         "description": "Was Lernende mit den Beschriftungen tun sollen."
       },
       {
+        "property": "answers",
         "title": "Beschriftungen und Zonen",
         "description": "Jeder Eintrag ist eine Beschriftung, die Lernende platzieren können. Gib einer Beschriftung einen Zonennamen, um ihre Zone auf das Bild zu setzen; eine Beschriftung ohne Zonennamen ist überzählig und gehört nirgendwohin. Zonenwerte sind Prozentwerte des Bildes."
       },
       {
+        "slot": "caption",
         "title": "Bildunterschrift",
         "description": "Optionale Bildunterschrift unter dem Bild."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Versuche",
         "description": "Wie oft Lernende prüfen dürfen. 0 bedeutet unbegrenzt."
       },
       {
+        "property": "randomize",
         "title": "Beschriftungen mischen",
         "description": "Die Beschriftungen bei jedem Besuch in anderer Reihenfolge anzeigen."
       },
       {
+        "property": "collapsible",
         "title": "Einklappbar",
         "description": "Diese Frage als auf- und zuklappbare Zeile anzeigen. Das Öffnen einer Zeile schließt die anderen einklappbaren Fragen daneben."
       },
       {
+        "property": "collapsed",
         "title": "Eingeklappt starten",
         "description": "Wenn einklappbar, als geschlossene Zeile starten, die nur die Frage und ihren Status zeigt."
       },
       {
+        "property": "gradingFormat",
         "title": "Bewertungsformat",
         "description": "OER Schema: Bewertungsformat dieser Prüfung (z. B. Punkte, Note, Prozent, Abschluss)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Lernziel",
         "description": "OER Schema: Lernziel, das mit dieser Prüfung verknüpft ist."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Name des Quiz",
         "description": "Quizname zur xAPI-Identifikation in Analysesystemen."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: Kurs, für den diese Prüfung gedacht ist."
       }

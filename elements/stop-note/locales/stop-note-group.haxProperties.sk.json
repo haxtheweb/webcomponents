@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Označenie",
         "description": "Názov skupiny, ktorý ohlásia čítačky obrazovky, napríklad Tipy alebo Čo je nové."
       },
       {
+        "slot": "",
         "title": "Poznámky",
         "description": "Stop poznámky v skupine. Pridať možno aj karty s pokynmi, bočné poznámky a citáty v ráme."
       }

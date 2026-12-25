@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "မှတ်ချက်",
         "description": "အောက်ခြေမှတ်ချက်၏ စာသား။"
       },
       {
+        "property": "noPreview",
         "title": "အစမ်းကြည့်ရှုမှု မရှိ",
         "description": "စာဖတ်သူက ဂဏန်းပေါ် hover သို့မဟုတ် focus လုပ်သည့်အခါ မှတ်ချက်ကို မပြပါနှင့်။"
       }

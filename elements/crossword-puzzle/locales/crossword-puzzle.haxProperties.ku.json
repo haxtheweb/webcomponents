@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Sernav",
         "description": "Sernav an pirsa ku li jora xaçepirsê tê nîşandan."
       },
       {
+        "property": "answers",
         "title": "Peyv",
         "description": "Her peyv û nîşana wê. Tor ji vê lîsteyê tê çêkirin: peyva herî dirêj pêşî tê bicihkirin û yên din li ser tîpên hevpar wê dibirin."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Hewl",
         "description": "Fêrxwazek çend caran dikare kontrol bike. 0 tê wateya bêsînor."
       },
       {
+        "property": "accentColor",
         "title": "Rengê balkêş",
         "description": "Rengê vebijarkî ji bo çîpa serî, peyva çalak û bişkokên çalakiyê."
       },
       {
+        "property": "collapsible",
         "title": "Qatbar",
         "description": "Vê xaçepirsê wekî rêzeke ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên qatbar ên li kêleka wê digire."
       },
       {
+        "property": "collapsed",
         "title": "Qatkirî dest pê bike",
         "description": "Dema qatbar be, wekî rêzeke girtî dest pê bike ku tenê sernav û rewşa wê nîşan dide."
       },
       {
+        "property": "gradingFormat",
         "title": "Formata notkirinê",
         "description": "OER Schema: formata notkirinê ji bo vê nirxandinê (wek puan, tîp, ji sedî, temamkirin)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Armanca fêrbûnê",
         "description": "OER Schema: armanca fêrbûnê ya bi vê nirxandinê ve girêdayî."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Navê quizê",
         "description": "Navê quizê ji bo naskirina xAPI di pergalên analîtîkê de."
       },
       {
+        "property": "forCourse",
         "title": "Ders",
         "description": "OER Schema: dersa ku ev nirxandin jê re ye."
       }

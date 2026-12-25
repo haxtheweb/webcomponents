@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teks",
         "description": "Die teks om uit te tik sodra die element in sig rol."
       },
       {
+        "property": "typing",
         "title": "Tik",
         "description": "Wys die flikkerende wyser; die element stel dit terwyl dit tik."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Vertraging",
         "description": "Millisekondes om te wag voordat tik begin."
       },
       {
+        "property": "cursorDuration",
         "title": "Wyserduur",
         "description": "Millisekondes wat die wyser aanhou flikker nadat die teks getik is."
       },
       {
+        "property": "speed",
         "title": "Spoed",
         "description": "Millisekondes per karakter; laer getalle tik vinniger."
       }

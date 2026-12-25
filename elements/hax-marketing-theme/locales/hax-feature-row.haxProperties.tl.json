@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Maliit na label"
       },
       {
+        "property": "heading",
         "title": "Heading"
       },
       {
+        "property": "image",
         "title": "Larawan"
       },
       {
+        "property": "alt",
         "title": "Ano ang ipinapakita ng larawan"
       },
       {
+        "property": "flip",
         "title": "Larawan sa kanan"
       },
       {
+        "property": "color",
         "title": "Kulay ng anino (pangalan sa DDD, sinusundan ng blangko ang palette)"
       }
     ]

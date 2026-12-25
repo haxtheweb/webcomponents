@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Meesha uu u socdo",
         "options": {
           "cloud": "hax.cloud, sheekada",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Cinwaanka goobtaas (sheeko ee hax.cloud waxay u egtahay stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Waxa ay ku saabsan tahay"
       },
       {
+        "property": "compact",
         "title": "Chip yar"
       },
       {
+        "property": "named",
         "title": "Ku muuji badhanka waxa ay ku saabsan tahay"
       }
     ]

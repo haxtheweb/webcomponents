@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "کوچنی لیبل"
       },
       {
+        "property": "heading",
         "title": "سرلیک"
       },
       {
+        "property": "image",
         "title": "انځور"
       },
       {
+        "property": "alt",
         "title": "انځور څه ښيي"
       },
       {
+        "property": "flip",
         "title": "انځور ښي لور ته"
       },
       {
+        "property": "color",
         "title": "د سیوري رنګ (DDD نوم، تش رنګ‌پاڼه تعقیبوي)"
       }
     ]

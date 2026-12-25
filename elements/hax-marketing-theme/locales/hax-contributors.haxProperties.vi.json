@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Tệp danh sách (JSON)"
       },
       {
+        "property": "show",
         "title": "Chế độ xem: landed, lab hoặc code"
       },
       {
+        "property": "limit",
         "title": "Số người tối đa hiển thị (0 là tất cả)"
       }
     ]

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "တံဆိပ်",
         "description": "ဘေးမှတ်စု၏ တံဆိပ်။"
       },
       {
+        "property": "icon",
         "title": "အိုင်ကွန်",
         "description": "ဘေးမှတ်စု၏ အိုင်ကွန်။"
       },
       {
+        "slot": "",
         "title": "အကြောင်းအရာ",
         "description": "ဘေးမှတ်စု၏ အကြောင်းအရာ။"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "အရောင်",
         "description": "ဘေးမှတ်စုကို အရောင်ဖျော့တင်မည့် အရောင်။"
       }

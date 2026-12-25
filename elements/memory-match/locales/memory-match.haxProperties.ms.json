@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tajuk",
         "description": "Gesaan yang dipaparkan dalam pengepala, contohnya: Padankan istilah dengan tugasnya."
       },
       {
+        "property": "pairs",
         "title": "Pasangan",
         "description": "Setiap pasangan ialah dua kad yang sepadan, biasanya istilah dan maknanya. Satu sisi memerlukan teks, imej, atau kedua-duanya."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna pilihan untuk cip pengepala, belakang kad dan butang."
       }

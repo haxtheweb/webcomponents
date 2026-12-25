@@ -16,6 +16,7 @@
         "description": "Wepụta agba mkpụrụ site n'ederede akara aha na-akpaghị aka."
       },
       {
+        "property": "variant",
         "title": "Ihe ọ pụtara",
         "description": "Nye mkpado ahụ agba nwere ihe ọ pụtara. Hapụ ya efu maka mkpado na-anọpụ iche.",
         "options": {

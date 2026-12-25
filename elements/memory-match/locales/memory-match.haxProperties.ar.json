@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "العنوان",
         "description": "الموجّه المعروض في الترويسة، مثل: طابق المصطلح مع وظيفته."
       },
       {
+        "property": "pairs",
         "title": "الأزواج",
         "description": "كل زوج بطاقتان متلازمتان، عادةً مصطلح ومعناه. يحتاج كل وجه إلى نص أو صورة أو كليهما."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "لون التمييز",
         "description": "لون اختياري لشارة الترويسة وظهور البطاقات والزر."
       }

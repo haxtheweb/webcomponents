@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Označenie",
         "description": "Čo číslo meria."
       },
       {
+        "property": "value",
         "title": "Hodnota",
         "description": "Číslo. Obyčajné číslo sa zoskupí podľa jazyka stránky; čokoľvek iné sa zobrazí tak, ako je napísané."
       },
       {
+        "property": "change",
         "title": "Zmena",
         "description": "Ako sa zmenilo, slovami, napríklad 6 % tento semester."
       },
       {
+        "property": "trend",
         "title": "Smer",
         "description": "Či je zmena nahor alebo nadol.",
         "options": {

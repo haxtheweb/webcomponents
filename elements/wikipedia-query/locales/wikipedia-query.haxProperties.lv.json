@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Raksta nosaukums",
         "description": "Vārds, ko meklēt Vikipēdijā."
       },
       {
+        "property": "hideTitle",
         "title": "Slēpt nosaukumu",
         "description": "Vai rādīt raksta nosaukumu."
       },
       {
+        "property": "language",
         "title": "Valoda",
         "description": "Raksta valoda.",
         "options": {

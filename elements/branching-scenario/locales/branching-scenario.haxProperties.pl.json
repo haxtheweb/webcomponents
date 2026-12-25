@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tytuł",
         "description": "Nazwa scenariusza, widoczna w nagłówku."
       },
       {
+        "property": "start",
         "title": "Scena startowa",
         "description": "ID sceny, od której zaczynają uczący się. Pozostaw puste, aby zacząć od pierwszej sceny."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kolor akcentu",
         "description": "Opcjonalny kolor etykiety nagłówka, przycisków i krawędzi wyboru."
       }

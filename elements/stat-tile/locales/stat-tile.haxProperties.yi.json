@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "עטיקעט",
         "description": "װאָס די צאָל מעסט."
       },
       {
+        "property": "value",
         "title": "װערט",
         "description": "די צאָל. אַ פּשוטע צאָל װערט גרופּירט לויט דער בלאַט־שפּראַך; אַלץ אַנדערש װערט געװיזן װי געשריבן."
       },
       {
+        "property": "change",
         "title": "ענדערונג",
         "description": "װי עס האָט זיך געביטן, אין װערטער, װי 6% דעם זמן."
       },
       {
+        "property": "trend",
         "title": "ריכטונג",
         "description": "צי די ענדערונג איז אַרויף אָדער אַראָפּ.",
         "options": {

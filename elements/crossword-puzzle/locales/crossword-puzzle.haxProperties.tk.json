@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Sözbaşy",
         "description": "Krosswordyň üstünde görkezilýän at ýa-da sorag."
       },
       {
+        "property": "answers",
         "title": "Sözler",
         "description": "Her söz we onuň ugry. Gözenek şu sanawdan döredilýär: iň uzyn söz ilki ýerleşdirilýär, beýlekiler umumy harplarda ony kesip geçýär."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Synanyşyklar",
         "description": "Öwreniji näçe gezek barlap biler. 0 çäksiz diýmegi aňladýar."
       },
       {
+        "property": "accentColor",
         "title": "Aksent reňki",
         "description": "Sözbaşy nyşany, işjeň söz we hereket düwmeleri üçin goşmaça reňk."
       },
       {
+        "property": "collapsible",
         "title": "Ýygnalýan",
         "description": "Bu krosswordy açylýan we ýapylýan setir hökmünde görkez. Birini açmak onuň ýanyndaky beýleki ýygnalýan soraglary ýapýar."
       },
       {
+        "property": "collapsed",
         "title": "Ýygnalan görnüşde başla",
         "description": "Ýygnalýan bolanda, diňe ady we ýagdaýy görkezilýän ýapyk setir hökmünde başla."
       },
       {
+        "property": "gradingFormat",
         "title": "Bahalandyryş formaty",
         "description": "OER Schema: bu baha bermek üçin bahalandyryş formaty (meselem ballar, harp, göterim, tamamlama)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Okuw maksady",
         "description": "OER Schema: bu baha bermek bilen baglanyşykly okuw maksady."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testiň ady",
         "description": "Analitika ulgamlarynda xAPI kesgitlemesi üçin ulanylýan testiň ady."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: bu baha bermegiň niýetlenen kursy."
       }

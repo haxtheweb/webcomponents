@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Titel",
         "description": "De titel of vraag die boven de kruiswoordpuzzel wordt getoond."
       },
       {
+        "property": "answers",
         "title": "Woorden",
         "description": "Elk woord en de omschrijving ervan. Het rooster wordt uit deze lijst gemaakt: het langste woord wordt eerst geplaatst en de andere kruisen het op gedeelde letters."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pogingen",
         "description": "Hoe vaak een leerling kan controleren. 0 betekent onbeperkt."
       },
       {
+        "property": "accentColor",
         "title": "Accentkleur",
         "description": "Optionele kleur voor het kopetiket, het actieve woord en de actieknoppen."
       },
       {
+        "property": "collapsible",
         "title": "Inklapbaar",
         "description": "Toon deze kruiswoordpuzzel als een rij die open- en dichtgaat. Als je er een opent, sluiten de andere inklapbare vragen ernaast."
       },
       {
+        "property": "collapsed",
         "title": "Ingeklapt beginnen",
         "description": "Als hij inklapbaar is, begin dan als een gesloten rij die alleen de titel en de status toont."
       },
       {
+        "property": "gradingFormat",
         "title": "Beoordelingsformaat",
         "description": "OER Schema: beoordelingsformaat voor deze toets (bijv. punten, letter, percentage, voltooiing)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Leerdoel",
         "description": "OER Schema: leerdoel dat bij deze toets hoort."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naam van de quiz",
         "description": "Quiznaam voor xAPI-identificatie in analysesystemen."
       },
       {
+        "property": "forCourse",
         "title": "Cursus",
         "description": "OER Schema: cursus waarvoor deze toets bedoeld is."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Soļu indikators",
         "description": "Rādīt soļus kā kompaktu virsrakstu rindu, kas atzīmē progresu. Šajā izkārtojumā soļu saturs netiek rādīts."
       },
       {
+        "property": "current",
         "title": "Pašreizējais solis",
         "description": "Solis, pie kura atrodas lasītājs, skaitot no 1. Iepriekšējie soļi tiek rādīti kā pabeigti. Izmanto soļu indikators."
       }

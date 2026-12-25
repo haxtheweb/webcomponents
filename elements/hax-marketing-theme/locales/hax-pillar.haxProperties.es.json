@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nombre"
       },
       {
+        "property": "phrase",
         "title": "Frase"
       },
       {
+        "property": "icon",
         "title": "Icono"
       },
       {
+        "property": "color",
         "title": "Color (nombre DDD)"
       },
       {
+        "property": "order",
         "title": "Qué pilar, del 1 al 7"
       },
       {
+        "property": "compact",
         "title": "Tarjeta pequeña"
       },
       {
+        "property": "link",
         "title": "Dónde va el nombre"
       }
     ]

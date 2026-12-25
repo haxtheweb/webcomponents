@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Inothi",
         "description": "Umbhalo wenothi yaphansi."
       },
       {
+        "property": "noPreview",
         "title": "Akukho ukubuka kuqala",
         "description": "Ungalibonisi inothi uma umfundi ezulazula noma egxila enombolweni."
       }

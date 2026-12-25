@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P ફાઇલ",
         "description": ".h5p ફાઇલ અપલોડ કરો અથવા લિંક કરો. તે બ્રાઉઝરમાં ખોલવામાં આવે છે; કોઈ H5P સર્વરની જરૂર નથી."
       }

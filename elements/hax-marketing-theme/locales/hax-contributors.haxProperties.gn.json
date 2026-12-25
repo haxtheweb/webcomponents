@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Lista marandurenda (JSON)"
       },
       {
+        "property": "show",
         "title": "Jehecha: landed, lab térã code"
       },
       {
+        "property": "limit",
         "title": "Hetave tapicha ojehechauka hag̃ua (0 ha'e opavave)"
       }
     ]

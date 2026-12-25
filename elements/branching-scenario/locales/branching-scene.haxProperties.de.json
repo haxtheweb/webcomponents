@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Szenen-ID",
         "description": "Worauf Wahlmöglichkeiten verlinken: Ein Link auf # gefolgt von dieser ID führt zu dieser Szene. Buchstaben, Ziffern und Bindestriche."
       },
       {
+        "property": "heading",
         "title": "Überschrift",
         "description": "Überschrift der Szene."
       },
       {
+        "property": "ending",
         "title": "Ende",
         "description": "Ob diese Szene einen Weg beendet und wie er ausgegangen ist.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Punktzahl",
         "description": "Punktzahl für das Erreichen dieses Endes. Die höchste End-Punktzahl im Szenario ist das Maximum."
       }

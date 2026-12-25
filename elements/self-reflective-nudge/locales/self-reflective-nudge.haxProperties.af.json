@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Invoertipe",
         "description": "Hoe die student aandui hoe dit met hom of haar gaan. Albei gebruik 'n skaal van 0 tot 4 (punt: F=0, D=1, C=2, B=3, A=4; bui: baie laag=0 tot uitstekend=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Vraag",
         "description": "Vraag aan die student. Los leeg om die verstek vir die invoertipe te gebruik."
       },
       {
+        "property": "nudges",
         "title": "Porringe",
         "description": "Terugvoer wat vir 'n reeks antwoorde gewys word. Die eerste passende reeks word gebruik."
       }

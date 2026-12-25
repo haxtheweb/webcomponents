@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fail H5P",
         "description": "Muat naik atau pautkan fail .h5p. Ia dibuka dalam pelayar; tiada pelayan H5P diperlukan."
       }

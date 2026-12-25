@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faylka liiska magacyada (JSON)"
       },
       {
+        "property": "show",
         "title": "Muuqaal: landed, lab ama code"
       },
       {
+        "property": "limit",
         "title": "Inta ugu badan ee dad la muujinayo (0 waa dhammaan)"
       }
     ]

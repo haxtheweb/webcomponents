@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cím",
         "description": "A diagram címsora; akadálymentes neveként is szolgál."
       },
       {
+        "property": "maxScore",
         "title": "Maximális pontszám",
         "description": "A skála legmagasabb értéke."
       },
       {
+        "property": "categories",
         "title": "Kategóriák",
         "description": "Soronként egy kategória. Legalább 3 kell."
       },
       {
+        "property": "scores",
         "title": "Pontszámok",
         "description": "Vesszővel elválasztott számok, kategóriánként egy, ugyanabban a sorrendben."
       },
       {
+        "property": "targetScores",
         "title": "Célpontszámok",
         "description": "Vesszővel elválasztott számok, kategóriánként egy, ugyanabban a sorrendben."
       },
       {
+        "property": "showLegend",
         "title": "Jelmagyarázat megjelenítése",
         "description": "Jelmagyarázat megjelenítése a pontszámok és a célok megnevezésével."
       },
       {
+        "property": "compact",
         "title": "Tömör",
         "description": "Kisebb diagram címkék, jelmagyarázat és adattábla nélkül. Egy pont fölé víve látszanak az értékei."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Pontszám címkéje",
         "description": "A pontszámok jelmagyarázat- és táblázatcímkéje."
       },
       {
+        "property": "targetLabel",
         "title": "Cél címkéje",
         "description": "A célok jelmagyarázat- és táblázatcímkéje."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID មុខងារ",
         "description": "ID នៃមុខងារបណ្ដាញ ឧទាហរណ៍ anchor-positioning។ រក ID នៅ webstatus.dev; ID គឺជាផ្នែកចុងក្រោយនៃ URL ទំព័រមុខងារ។"
       }

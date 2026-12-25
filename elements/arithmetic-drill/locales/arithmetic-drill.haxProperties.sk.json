@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Názov",
         "description": "Názov tohto drilu, zobrazený v jeho záhlaví."
       },
       {
+        "property": "operations",
         "title": "Operácie",
         "description": "Ktoré druhy príkladov sa zadávajú. Študenti môžu ktorýkoľvek z nich pred začatím vypnúť.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Najmenšie číslo",
         "description": "Najmenšie číslo použité v príklade. Celé čísla, 0 alebo viac."
       },
       {
+        "property": "max",
         "title": "Najväčšie číslo",
         "description": "Najväčšie číslo použité v príklade. Výsledky delenia a deliteľe tiež zostávajú v tomto rozsahu."
       },
       {
+        "property": "count",
         "title": "Počet príkladov",
         "description": "Koľko príkladov je v jednom kole (1 až 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Časový limit",
         "description": "Počet sekúnd na celé kolo. 0 znamená bez časovača, čo je predvolené: drily na čas znevýhodňujú študentov, ktorí potrebujú viac času. Ak je nastavený, študenti si časovač môžu sami vypnúť."
       },
       {
+        "property": "accentColor",
         "title": "Farba zvýraznenia",
         "description": "Farba štítka v záhlaví a tlačidiel. Ak chcete použiť motív, nechajte prázdne."
       }

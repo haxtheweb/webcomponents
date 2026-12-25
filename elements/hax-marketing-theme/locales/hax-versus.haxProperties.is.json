@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Fyrirsögn"
       },
       {
+        "property": "link",
         "title": "Hvert hnappurinn vísar"
       },
       {
+        "property": "label",
         "title": "Texti hnapps"
       },
       {
+        "property": "left",
         "title": "Fræ vinstri persónu"
       },
       {
+        "property": "right",
         "title": "Fræ hægri persónu"
       }
     ]

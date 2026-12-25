@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Quistione",
         "description": "Ciò chì si dumanda à i studienti. Scrivite u nome d'una variabile trà graffe, cum'è {d}, per mustrà u so valore."
       },
       {
+        "property": "unit",
         "title": "Unità",
         "description": "Mustratu cum'è testu accantu à u campu di risposta, per esempiu km/h."
       },
       {
+        "property": "answer",
         "title": "Risposta",
         "description": "U numeru ghjustu. Lasciate biotu quandu una formula calcula a risposta."
       },
       {
+        "property": "formula",
         "title": "Formula",
         "description": "Calcula a risposta da e variabile, per esempiu d / (t / 60). Pò aduprà + - * / ^, parentesi, sqrt() è abs(). Aduprata invece di a risposta quand'ella hè definita."
       },
       {
+        "property": "variables",
         "title": "Variabile",
         "description": "Numeri aduprati da a formula è da a quistione. Ognunu piglia un valore trà u so più bassu è u so più altu, à passi."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Tulleranza",
         "description": "Quantu luntanu da a risposta esatta conta sempre. 0 vole dì esattu, o arrotundatu à i decimali quì sottu."
       },
       {
+        "property": "toleranceType",
         "title": "Tipu di tulleranza",
         "description": "Assuluta: più o menu a tulleranza. Percentuale: più o menu quellu percentuale di a risposta esatta.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Decimali",
         "description": "Si dumanda à i studienti d'arrotundà à quessi decimali, è a risposta hè mustrata arrotundata cusì. Lasciate biotu per nisun arrotundamentu."
       },
       {
+        "property": "maxAttempts",
         "title": "Tentativi",
         "description": "Quante volte un studiente pò verificà. 0 vole dì senza limitu."
       },
       {
+        "property": "reroll",
         "title": "Numeri novi à ogni tentativu",
         "description": "Tirà valori novi di variabile ogni volta chì un studiente prova torna. A so risposta precedente ùn hè tandu più mustrata quand'ellu torna, solu s'ellu hà rispostu ghjustu."
       },
       {
+        "property": "collapsible",
         "title": "Pieghevule",
         "description": "Mustrà sta quistione cum'è una linea chì s'apre è si chjode. Apre ne una chjode l'altre quistioni pieghevule vicinu."
       },
       {
+        "property": "collapsed",
         "title": "Principià piegatu",
         "description": "Quand'ellu hè pieghevule, principià cum'è una linea chjosa chì mostra solu a quistione è u so statu."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nome di u quiz",
         "description": "Nome di u quiz adupratu per l'identificazione xAPI in i sistemi d'analisi."
       }

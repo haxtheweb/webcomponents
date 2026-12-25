@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Suna"
       },
       {
+        "property": "phrase",
         "title": "Jimla"
       },
       {
+        "property": "icon",
         "title": "Gunki"
       },
       {
+        "property": "color",
         "title": "Launi (sunan DDD)"
       },
       {
+        "property": "order",
         "title": "Wane ginshiƙi, 1 zuwa 7"
       },
       {
+        "property": "compact",
         "title": "Ƙaramin kati"
       },
       {
+        "property": "link",
         "title": "Inda sunan ke zuwa"
       }
     ]

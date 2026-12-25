@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Emri"
       },
       {
+        "property": "phrase",
         "title": "Fraza"
       },
       {
+        "property": "icon",
         "title": "Ikona"
       },
       {
+        "property": "color",
         "title": "Ngjyra (emër DDD)"
       },
       {
+        "property": "order",
         "title": "Cila shtyllë, 1 deri në 7"
       },
       {
+        "property": "compact",
         "title": "Kartë e vogël"
       },
       {
+        "property": "link",
         "title": "Ku vendoset emri"
       }
     ]

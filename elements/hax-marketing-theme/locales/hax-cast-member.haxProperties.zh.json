@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "这是谁"
       },
       {
+        "property": "preset",
         "title": "角色类型"
       },
       {
+        "property": "seed",
         "title": "角色种子"
       },
       {
+        "property": "color",
         "title": "舞台颜色（DDD 名称）"
       },
       {
+        "property": "link",
         "title": "按钮指向的位置"
       },
       {
+        "property": "label",
         "title": "按钮文字"
       }
     ]

@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Tytuł",
         "description": "Tytuł lub pytanie wyświetlane nad krzyżówką."
       },
       {
+        "property": "answers",
         "title": "Słowa",
         "description": "Każde słowo i jego hasło. Siatka jest generowana z tej listy: najdłuższe słowo umieszczane jest jako pierwsze, a pozostałe krzyżują je na wspólnych literach."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Próby",
         "description": "Ile razy uczący się może sprawdzić. 0 oznacza bez limitu."
       },
       {
+        "property": "accentColor",
         "title": "Kolor akcentu",
         "description": "Opcjonalny kolor etykiety nagłówka, aktywnego słowa i przycisków akcji."
       },
       {
+        "property": "collapsible",
         "title": "Zwijana",
         "description": "Pokaż tę krzyżówkę jako wiersz, który się otwiera i zamyka. Otwarcie jednego zamyka inne zwijane pytania obok."
       },
       {
+        "property": "collapsed",
         "title": "Zacznij zwinięte",
         "description": "Gdy jest zwijana, zacznij od zamkniętego wiersza pokazującego tylko tytuł i stan."
       },
       {
+        "property": "gradingFormat",
         "title": "Format oceniania",
         "description": "OER Schema: format oceniania tej oceny (np. punkty, litera, procent, ukończenie)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Cel kształcenia",
         "description": "OER Schema: cel kształcenia powiązany z tą oceną."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nazwa quizu",
         "description": "Nazwa quizu używana do identyfikacji xAPI w systemach analitycznych."
       },
       {
+        "property": "forCourse",
         "title": "Kurs",
         "description": "OER Schema: kurs, dla którego przeznaczona jest ta ocena."
       }

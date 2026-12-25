@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "نوٹ",
         "description": "حاشیے کا متن۔"
       },
       {
+        "property": "noPreview",
         "title": "پیش منظر نہیں",
         "description": "جب قاری نمبر پر ہوور یا فوکس کرے تو نوٹ نہ دکھائیں۔"
       }

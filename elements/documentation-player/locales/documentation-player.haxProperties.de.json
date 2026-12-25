@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Dokumentationsdatei",
         "description": "Die Dokumentationsdaten, die mit dem Element ausgeliefert werden (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Rundgang-Storyboard",
         "description": "Das Bewegungs-Storyboard, das mit dem Element ausgeliefert wird (tag.motion.json). Optional."
       },
       {
+        "property": "videoSrc",
         "title": "Video-Tutorial",
         "description": "Ein kurzes Video über das Element (YouTube, Vimeo oder eine Videodatei). Ersetzt das Video in den Dokumentationsdaten."
       },
       {
+        "property": "tab",
         "title": "Auf Tab öffnen",
         "description": "Welcher Tab zuerst angezeigt wird.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Rundgang automatisch abspielen",
         "description": "Den Rundgang starten, sobald der Player erscheint. Wird ignoriert, wenn reduzierte Bewegung bevorzugt wird."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Rundgang-Thema",
         "description": "Bei Elementen mit mehreren Rundgängen: welches Thema zuerst geöffnet wird (zum Beispiel add-blocks). Leer lassen für den Hauptrundgang."
       },
       {
+        "property": "demoHref",
         "title": "Link zur Live-Demo",
         "description": "Wohin die Schaltfläche „Demo-Quelle öffnen“ führt. Standard ist der Demo-Ordner im Repository."
       },
       {
+        "property": "docsHref",
         "title": "Link zur Dokumentation",
         "description": "Wohin die Schaltfläche zur vollständigen Dokumentation führt, zum Beispiel die passende Learn HAX-Seite."
       }

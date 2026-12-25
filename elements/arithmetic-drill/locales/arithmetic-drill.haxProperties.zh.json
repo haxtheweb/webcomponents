@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "标题",
         "description": "此练习的名称，显示在标题中。"
       },
       {
+        "property": "operations",
         "title": "运算",
         "description": "要出哪些类型的题。学习者可以在开始前关闭其中任何一种。",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "最小数",
         "description": "题目中使用的最小数字。整数，0 或以上。"
       },
       {
+        "property": "max",
         "title": "最大数",
         "description": "题目中使用的最大数字。除法的商和除数也保持在此范围内。"
       },
       {
+        "property": "count",
         "title": "题目数量",
         "description": "一轮中的题目数量（1 到 100）。"
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "时间限制",
         "description": "整轮允许的秒数。0 表示不计时，这是默认值：计时练习会让需要更多时间的学习者失败。设置后，学习者仍可自行关闭计时器。"
       },
       {
+        "property": "accentColor",
         "title": "强调色",
         "description": "标题标签和按钮的颜色。留空则跟随主题。"
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Numeru finu à u quale cuntà"
       },
       {
+        "property": "prefix",
         "title": "Nanzu à u numeru"
       },
       {
+        "property": "suffix",
         "title": "Dopu à u numeru"
       },
       {
+        "property": "value",
         "title": "Parolle invece d'un numeru"
       },
       {
+        "property": "label",
         "title": "Ciò ch'ellu conta"
-      },
-      {
-        "title": "Indirizzu di a storia nant'à hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

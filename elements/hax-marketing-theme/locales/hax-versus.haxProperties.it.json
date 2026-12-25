@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Titolo"
       },
       {
+        "property": "link",
         "title": "Dove porta il pulsante"
       },
       {
+        "property": "label",
         "title": "Testo del pulsante"
       },
       {
+        "property": "left",
         "title": "Seme del personaggio a sinistra"
       },
       {
+        "property": "right",
         "title": "Seme del personaggio a destra"
       }
     ]

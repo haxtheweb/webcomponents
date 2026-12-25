@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ርዕስ",
         "description": "በራስጌው ውስጥ የሚታይ ጥያቄ፣ ለምሳሌ፦ ቃሉን ከሥራው ጋር አዛምድ።"
       },
       {
+        "property": "pairs",
         "title": "ጥንዶች",
         "description": "እያንዳንዱ ጥንድ አብረው የሚሄዱ ሁለት ካርዶች ነው፣ ብዙውን ጊዜ ቃል እና ትርጉሙ። አንድ ጎን ጽሑፍ፣ ምስል ወይም ሁለቱንም ይፈልጋል።"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "የማድመቂያ ቀለም",
         "description": "ለራስጌ ቺፕ፣ ለካርዶቹ ጀርባ እና ለአዝራሩ አማራጭ ቀለም።"
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Navn"
       },
       {
+        "property": "phrase",
         "title": "Orðingur"
       },
       {
+        "property": "icon",
         "title": "Ímynd"
       },
       {
+        "property": "color",
         "title": "Litur (DDD-navn)"
       },
       {
+        "property": "order",
         "title": "Hvør súla, 1 til 7"
       },
       {
+        "property": "compact",
         "title": "Lítið kort"
       },
       {
+        "property": "link",
         "title": "Hvar navnið skal standa"
       }
     ]

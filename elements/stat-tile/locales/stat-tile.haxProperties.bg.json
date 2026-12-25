@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Етикет",
         "description": "Какво измерва числото."
       },
       {
+        "property": "value",
         "title": "Стойност",
         "description": "Числото. Обикновено число се групира според езика на страницата; всичко друго се показва както е написано."
       },
       {
+        "property": "change",
         "title": "Промяна",
         "description": "Как се е променило, с думи, например 6% този семестър."
       },
       {
+        "property": "trend",
         "title": "Посока",
         "description": "Дали промяната е нагоре или надолу.",
         "options": {

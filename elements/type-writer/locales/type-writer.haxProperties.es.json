@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Texto",
         "description": "El texto que se escribirá cuando el elemento aparezca al desplazarse."
       },
       {
+        "property": "typing",
         "title": "Escribiendo",
         "description": "Mostrar el cursor parpadeante; el elemento lo activa mientras escribe."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Retraso",
         "description": "Milisegundos de espera antes de empezar a escribir."
       },
       {
+        "property": "cursorDuration",
         "title": "Duración del cursor",
         "description": "Milisegundos que el cursor sigue parpadeando después de escribir el texto."
       },
       {
+        "property": "speed",
         "title": "Velocidad",
         "description": "Milisegundos por carácter; cuanto menor el número, más rápido escribe."
       }

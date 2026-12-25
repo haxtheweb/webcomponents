@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Файл H5P",
         "description": "Загрузіце або спашліцеся на файл .h5p. Ён распакоўваецца ў браўзеры; сервер H5P не патрэбны."
       }

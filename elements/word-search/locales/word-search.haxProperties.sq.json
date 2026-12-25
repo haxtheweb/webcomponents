@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulli",
         "description": "Çfarë u kërkohet nxënësve të gjejnë, e shfaqur në kokë."
       },
       {
+        "property": "words",
         "title": "Fjalët",
         "description": "Fjalët për t'u fshehur. Hapësirat dhe shenjat e pikësimit lihen jashtë rrjetës. Fjalët që nuk hyjnë listohen ndërsa redakton dhe lihen jashtë për nxënësit."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Madhësia e rrjetës",
         "description": "Shkronja për anë, 4 deri në 16. Lëre bosh që të përshtatet me fjalën më të gjatë (deri në 12). Më shumë se 12 lëviz anash në telefon."
       },
       {
+        "property": "diagonal",
         "title": "Fjalë diagonale",
         "description": "Fshih fjalë edhe diagonalisht. Më e vështirë."
       },
       {
+        "property": "backwards",
         "title": "Fjalë së prapthi",
         "description": "Fshih edhe fjalë të shkruara së prapthi. Më e vështirë."
       },
       {
+        "property": "accentColor",
         "title": "Ngjyra theksuese",
         "description": "Ngjyrë opsionale për etiketën e kokës, shkronjën e parë të zgjedhur dhe butonin."
       }

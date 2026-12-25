@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Testua",
         "description": "Elementua ikusgai agertzen denean idatziko den testua."
       },
       {
+        "property": "typing",
         "title": "Idazten",
         "description": "Erakutsi kurtsore keinukaria; elementuak idazten duen bitartean ezartzen du."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Atzerapena",
         "description": "Idazten hasi aurretik itxaron beharreko milisegundoak."
       },
       {
+        "property": "cursorDuration",
         "title": "Kurtsorearen iraupena",
         "description": "Testua idatzi ondoren kurtsoreak keinuka jarraitzen duen milisegundoak."
       },
       {
+        "property": "speed",
         "title": "Abiadura",
         "description": "Milisegundoak karaktere bakoitzeko; zenbaki txikiagoek azkarrago idazten dute."
       }

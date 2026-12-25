@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Prentagtergrond",
         "description": "Agtergrond agter getekende prente. Outomaties voeg een net by wanneer die tekening moeilik op die bladsy sigbaar sou wees, soos donker lyne in donker modus.",
         "options": {

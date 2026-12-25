@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Кадәр санала торган сан"
       },
       {
+        "property": "prefix",
         "title": "Сан алдыннан"
       },
       {
+        "property": "suffix",
         "title": "Саннан соң"
       },
       {
+        "property": "value",
         "title": "Сан урынына сүзләр"
       },
       {
+        "property": "label",
         "title": "Нәрсәне саный"
-      },
-      {
-        "title": "hax.cloud сайтындагы тарих адресы (stories/ee450a19)"
       },
       {
         "property": "story",

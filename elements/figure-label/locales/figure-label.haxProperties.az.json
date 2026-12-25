@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Şəkil nömrəsi",
         "description": "Şəkil üçün nömrə və ya qısa etiket, məsələn 1.3"
       },
       {
+        "property": "description",
         "title": "Təsvir",
         "description": "Şəklin qısa təsviri"
       }

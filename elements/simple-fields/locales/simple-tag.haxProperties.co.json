@@ -16,6 +16,7 @@
         "description": "Ricavà autumaticamente u culore d'accentu da u testu di l'etichetta."
       },
       {
+        "property": "variant",
         "title": "Significatu",
         "description": "Date à l'etichetta un culore di significatu. Lasciate biotu per un'etichetta neutra.",
         "options": {

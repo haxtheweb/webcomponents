@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ποιος είναι αυτός"
       },
       {
+        "property": "preset",
         "title": "Τύπος χαρακτήρα"
       },
       {
+        "property": "seed",
         "title": "Seed χαρακτήρα"
       },
       {
+        "property": "color",
         "title": "Χρώμα σκηνής (όνομα DDD)"
       },
       {
+        "property": "link",
         "title": "Πού οδηγεί το κουμπί"
       },
       {
+        "property": "label",
         "title": "Κείμενο κουμπιού"
       }
     ]

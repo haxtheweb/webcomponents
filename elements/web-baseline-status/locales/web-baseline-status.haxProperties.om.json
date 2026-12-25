@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID amalaa",
         "description": "ID amala weebii, fakkeenyaaf anchor-positioning. ID webstatus.dev irratti argadhu; ID'n kutaa dhumaa URL fuula amalichaa ti."
       }

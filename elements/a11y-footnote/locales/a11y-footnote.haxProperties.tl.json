@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Tala",
         "description": "Ang teksto ng talababa."
       },
       {
+        "property": "noPreview",
         "title": "Walang preview",
         "description": "Huwag ipakita ang tala kapag nag-hover o nag-focus ang mambabasa sa numero."
       }

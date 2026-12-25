@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "កំណត់ចំណាំ",
         "description": "អត្ថបទនៃលេខយោង។"
       },
       {
+        "property": "noPreview",
         "title": "គ្មានការមើលជាមុន",
         "description": "កុំបង្ហាញកំណត់ចំណាំ ពេលអ្នកអានដាក់ព្រួញលើ ឬផ្ដោតលើលេខ។"
       }

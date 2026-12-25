@@ -16,6 +16,7 @@
         "description": "Nxirre ngjyrën theksuese automatikisht nga teksti i etiketës."
       },
       {
+        "property": "variant",
         "title": "Kuptimi",
         "description": "Jepi etiketës një ngjyrë kuptimi. Lëre bosh për etiketë neutrale.",
         "options": {

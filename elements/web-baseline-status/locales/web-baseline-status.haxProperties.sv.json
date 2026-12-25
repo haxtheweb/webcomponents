@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Funktions-ID",
         "description": "ID för webbfunktionen, till exempel anchor-positioning. Hitta ID:n på webstatus.dev; ID:t är sista delen av en funktionssidas URL."
       }

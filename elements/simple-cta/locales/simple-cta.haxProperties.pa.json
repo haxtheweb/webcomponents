@@ -21,6 +21,7 @@
         "description": "ਟੈਕਸਟ ਨੂੰ ਉਭਾਰਨ ਲਈ ਵਰਤਿਆ ਆਈਕਨ ਲੁਕਾਓ"
       },
       {
+        "property": "appearance",
         "title": "ਦਿੱਖ",
         "description": "ਬਟਨ ਤੇ ਕਿੰਨਾ ਜ਼ੋਰ ਹੈ।",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ਆਕਾਰ",
         "description": "ਬਟਨ ਦਾ ਆਕਾਰ।",
         "options": {

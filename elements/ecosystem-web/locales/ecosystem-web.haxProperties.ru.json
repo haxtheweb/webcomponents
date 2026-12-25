@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Данные сети",
         "description": "URL JSON-пакета сетей (собирается в PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Сеть",
         "description": "Id сети, показываемой первой; main — сеть экосистемы."
       },
       {
+        "property": "node",
         "title": "Выбранная плитка",
         "description": "Id плитки, выбираемой при открытии сети."
       },
       {
+        "property": "tour",
         "title": "Экскурсия",
         "description": "Id экскурсии для начала."
       },
       {
+        "property": "listView",
         "title": "Начать в виде списка",
         "description": "Показывать сеть вложенными списками вместо рисунка."
       },
       {
+        "property": "compact",
         "title": "Только рисунок",
         "description": "Показывать только рисунок, как иллюстрацию: без заголовка, экскурсий, подробностей и панели шагов."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Показатель",
         "description": "Начать с отображения всех плиток по одному показателю.",
         "options": {

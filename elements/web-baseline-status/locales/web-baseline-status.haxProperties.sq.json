@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID-ja e veçorisë",
         "description": "ID-ja e veçorisë së uebit, për shembull anchor-positioning. Gjej ID-të në webstatus.dev; ID-ja është pjesa e fundit e URL-së së faqes së veçorisë."
       }

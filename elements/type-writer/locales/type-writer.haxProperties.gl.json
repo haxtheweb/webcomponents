@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Texto",
         "description": "O texto que se escribe cando o elemento entra na vista."
       },
       {
+        "property": "typing",
         "title": "Escribindo",
         "description": "Mostrar o cursor intermitente; o elemento defíneo mentres escribe."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Retardo",
         "description": "Milisegundos de espera antes de comezar a escribir."
       },
       {
+        "property": "cursorDuration",
         "title": "Duración do cursor",
         "description": "Milisegundos que o cursor segue pestanexando despois de escribir o texto."
       },
       {
+        "property": "speed",
         "title": "Velocidade",
         "description": "Milisegundos por carácter; os números máis baixos escriben máis rápido."
       }

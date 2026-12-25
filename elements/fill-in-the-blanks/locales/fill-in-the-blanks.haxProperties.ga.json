@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Infhillte",
         "description": "Taispeáin an cheist seo mar shraith a osclaíonn agus a dhúnann. Nuair a osclaítear ceann, dúntar na ceisteanna infhillte eile in aice leis."
       },
       {
+        "property": "collapsed",
         "title": "Tosaigh fillte",
         "description": "Nuair atá sé infhillte, tosaigh mar shraith dúnta nach dtaispeánann ach an cheist agus a stádas."
       },

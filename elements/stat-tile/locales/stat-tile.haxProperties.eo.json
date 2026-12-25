@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etikedo",
         "description": "Kion la nombro mezuras."
       },
       {
+        "property": "value",
         "title": "Valoro",
         "description": "La nombro. Simpla nombro estas grupigita laŭ la lingvo de la paĝo; io ajn alia montriĝas kiel skribite."
       },
       {
+        "property": "change",
         "title": "Ŝanĝo",
         "description": "Kiel ĝi ŝanĝiĝis, per vortoj, ekzemple 6% ĉi-semestre."
       },
       {
+        "property": "trend",
         "title": "Direkto",
         "description": "Ĉu la ŝanĝo estas supren aŭ malsupren.",
         "options": {

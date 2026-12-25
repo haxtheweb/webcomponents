@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Saraksta fails (JSON)"
       },
       {
+        "property": "show",
         "title": "Skats: landed, lab vai code"
       },
       {
+        "property": "limit",
         "title": "Maksimālais rādāmo cilvēku skaits (0 ir visi)"
       }
     ]

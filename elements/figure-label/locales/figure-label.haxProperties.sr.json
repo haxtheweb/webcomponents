@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Број слике",
         "description": "Број или кратка ознака за слику, нпр. 1.3"
       },
       {
+        "property": "description",
         "title": "Опис",
         "description": "Кратак опис слике"
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Nor den hau"
       },
       {
+        "property": "preset",
         "title": "Pertsonaia mota"
       },
       {
+        "property": "seed",
         "title": "Pertsonaiaren hazia"
       },
       {
+        "property": "color",
         "title": "Eszenatokiaren kolorea (DDD izena)"
       },
       {
+        "property": "link",
         "title": "Nora doan botoia"
       },
       {
+        "property": "label",
         "title": "Botoiaren testua"
       }
     ]

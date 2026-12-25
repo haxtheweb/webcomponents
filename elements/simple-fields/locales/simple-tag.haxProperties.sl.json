@@ -16,6 +16,7 @@
         "description": "Samodejno izpelji poudarno barvo iz besedila oznake."
       },
       {
+        "property": "variant",
         "title": "Pomen",
         "description": "Oznaki dajte pomensko barvo. Za nevtralno oznako pustite prazno.",
         "options": {

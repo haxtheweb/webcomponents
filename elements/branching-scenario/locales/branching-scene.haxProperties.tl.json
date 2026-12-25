@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id ng eksena",
         "description": "Kung saan nagli-link ang mga pagpipilian: ang link sa # na sinusundan ng id na ito ay humahantong sa eksenang ito. Mga titik, numero at gitling."
       },
       {
+        "property": "heading",
         "title": "Heading",
         "description": "Heading ng eksena."
       },
       {
+        "property": "ending",
         "title": "Wakas",
         "description": "Kung tinatapos ng eksenang ito ang isang landas, at kung paano ito nagwakas.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Iskor",
         "description": "Iskor sa pag-abot sa wakas na ito. Ang pinakamataas na iskor ng wakas sa senaryo ang maximum."
       }

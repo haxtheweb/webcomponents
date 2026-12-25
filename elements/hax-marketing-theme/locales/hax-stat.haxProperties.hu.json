@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "A szám, ameddig számol"
       },
       {
+        "property": "prefix",
         "title": "A szám előtt"
       },
       {
+        "property": "suffix",
         "title": "A szám után"
       },
       {
+        "property": "value",
         "title": "Szavak szám helyett"
       },
       {
+        "property": "label",
         "title": "Mit számol"
-      },
-      {
-        "title": "A történet címe a hax.cloud oldalon (stories/ee450a19)"
       },
       {
         "property": "story",

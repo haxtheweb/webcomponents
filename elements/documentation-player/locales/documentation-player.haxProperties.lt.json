@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Dokumentacijos duomenų failas",
         "description": "Kartu su elementu pateikiami dokumentacijos duomenys (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Vadovo siužetinė linija",
         "description": "Kartu su elementu pateikiama judesio siužetinė linija (tag.motion.json). Neprivaloma."
       },
       {
+        "property": "videoSrc",
         "title": "Vaizdo pamoka",
         "description": "Trumpas vaizdo įrašas apie elementą (YouTube, Vimeo arba vaizdo failas). Pakeičia vaizdo įrašą dokumentacijos duomenyse."
       },
       {
+        "property": "tab",
         "title": "Atidaryti skirtuke",
         "description": "Kuris skirtukas rodomas pirmas.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Automatiškai paleisti vadovą",
         "description": "Pradėti vadovą vos tik grotuvas pasirodo. Nepaisoma, jei skaitytojas renkasi mažiau judesio."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Vadovo tema",
         "description": "Elementams su keliais vadovais – kurią temą atidaryti pirmą (pavyzdžiui, add-blocks). Palikite tuščią pagrindiniam."
       },
       {
+        "property": "demoHref",
         "title": "Gyvos demonstracijos nuoroda",
         "description": "Kur veda mygtukas „Atidaryti demonstracijos šaltinį“. Pagal numatytuosius nustatymus – į demonstracijos aplanką saugykloje."
       },
       {
+        "property": "docsHref",
         "title": "Dokumentacijos nuoroda",
         "description": "Kur veda visos dokumentacijos mygtukas, pavyzdžiui, į atitinkamą Learn HAX puslapį."
       }

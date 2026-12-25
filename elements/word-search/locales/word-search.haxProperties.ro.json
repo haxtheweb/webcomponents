@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Ce li se cere cursanților să găsească, afișat în antet."
       },
       {
+        "property": "words",
         "title": "Cuvinte",
         "description": "Cuvintele de ascuns. Spațiile și punctuația sunt omise din grilă. Cuvintele care nu încap sunt listate în timpul editării și omise pentru cursanți."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Dimensiunea grilei",
         "description": "Litere pe latură, de la 4 la 16. Lăsați gol pentru a se potrivi celui mai lung cuvânt (până la 12). Peste 12 se derulează lateral pe telefon."
       },
       {
+        "property": "diagonal",
         "title": "Cuvinte pe diagonală",
         "description": "Ascundeți cuvinte și pe diagonală. Mai greu."
       },
       {
+        "property": "backwards",
         "title": "Cuvinte inversate",
         "description": "Ascundeți și cuvinte scrise invers. Mai greu."
       },
       {
+        "property": "accentColor",
         "title": "Culoare de accent",
         "description": "Culoare opțională pentru eticheta din antet, prima literă aleasă și buton."
       }

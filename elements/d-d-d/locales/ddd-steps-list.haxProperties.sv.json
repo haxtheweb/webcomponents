@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Stegindikator",
         "description": "Visa stegen som en kompakt rad med titlar som markerar framsteg. Steginnehållet visas inte i den här layouten."
       },
       {
+        "property": "current",
         "title": "Aktuellt steg",
         "description": "Steget läsaren befinner sig på, räknat från 1. Tidigare steg visas som slutförda. Används av stegindikatorn."
       }

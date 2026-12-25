@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Lepili liʻiliʻi"
       },
       {
+        "property": "heading",
         "title": "Poʻo"
       },
       {
+        "property": "image",
         "title": "Kiʻi"
       },
       {
+        "property": "alt",
         "title": "Ka mea a ke kiʻi e hōʻike ai"
       },
       {
+        "property": "flip",
         "title": "Kiʻi ma ka ʻākau"
       },
       {
+        "property": "color",
         "title": "Waihoʻoluʻu aka (inoa DDD, ukali ka hakahaka i ka papa waihoʻoluʻu)"
       }
     ]

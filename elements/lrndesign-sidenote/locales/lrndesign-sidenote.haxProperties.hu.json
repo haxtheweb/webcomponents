@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Címke",
         "description": "A széljegyzet címkéje."
       },
       {
+        "property": "icon",
         "title": "Ikon",
         "description": "A széljegyzet ikonja."
       },
       {
+        "slot": "",
         "title": "Tartalom",
         "description": "A széljegyzet tartalma."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Szín",
         "description": "A széljegyzet árnyalatának színe."
       }

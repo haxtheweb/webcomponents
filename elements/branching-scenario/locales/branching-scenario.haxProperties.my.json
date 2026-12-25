@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ခေါင်းစဉ်",
         "description": "အခြေအနေ၏ အမည်၊ ၎င်း၏ ခေါင်းစီးတွင် ပြသည်။"
       },
       {
+        "property": "start",
         "title": "စတင်မြင်ကွင်း",
         "description": "သင်ယူသူများ စတင်ရာ မြင်ကွင်း၏ ID။ ပထမမြင်ကွင်းမှ စတင်ရန် အလွတ်ထားပါ။"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "အထူးအရောင်",
         "description": "ခေါင်းစီး chip၊ ခလုတ်များနှင့် ရွေးချယ်မှု၏ အနားအတွက် ရွေးချယ်နိုင်သော အရောင်။"
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ով է սա"
       },
       {
+        "property": "preset",
         "title": "Կերպարի տեսակ"
       },
       {
+        "property": "seed",
         "title": "Կերպարի սերմ"
       },
       {
+        "property": "color",
         "title": "Բեմի գույն (DDD անուն)"
       },
       {
+        "property": "link",
         "title": "Ուր է տանում կոճակը"
       },
       {
+        "property": "label",
         "title": "Կոճակի տեքստ"
       }
     ]

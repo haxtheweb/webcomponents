@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Artikelnamme",
         "description": "Wurd om op Wikipedia te sykjen."
       },
       {
+        "property": "hideTitle",
         "title": "Ferbergje titel",
         "description": "Of de titel fan it artikel werjûn wurde moat of net."
       },
       {
+        "property": "language",
         "title": "Taal",
         "description": "De taal fan it artikel.",
         "options": {

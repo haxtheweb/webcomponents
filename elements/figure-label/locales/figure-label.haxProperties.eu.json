@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Irudiaren zenbakia",
         "description": "Irudiaren zenbakia edo etiketa laburra, adib. 1.3"
       },
       {
+        "property": "description",
         "title": "Deskribapena",
         "description": "Irudiaren deskribapen laburra"
       }

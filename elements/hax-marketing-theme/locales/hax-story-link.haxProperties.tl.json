@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kung saan ito pupunta",
         "options": {
           "cloud": "hax.cloud, ang kuwento",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Address sa site na iyon (ang kuwento sa hax.cloud ay mukhang stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Tungkol saan ito"
       },
       {
+        "property": "compact",
         "title": "Maliit na chip"
       },
       {
+        "property": "named",
         "title": "Ipakita sa button kung tungkol saan ito"
       }
     ]

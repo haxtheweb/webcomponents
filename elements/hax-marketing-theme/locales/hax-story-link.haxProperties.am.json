@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "የሚሄድበት",
         "options": {
           "cloud": "hax.cloud፣ ታሪኩ",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "በዚያ ድረ-ገጽ ላይ ያለ አድራሻ (በ hax.cloud ላይ ያለ ታሪክ stories/ee450a19 ይመስላል)"
       },
       {
+        "property": "about",
         "title": "ስለ ምን እንደሆነ"
       },
       {
+        "property": "compact",
         "title": "ትንሽ ቺፕ"
       },
       {
+        "property": "named",
         "title": "ስለ ምን እንደሆነ በአዝራሩ ውስጥ አሳይ"
       }
     ]

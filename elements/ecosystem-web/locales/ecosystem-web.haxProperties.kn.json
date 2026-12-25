@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ಜಾಲದ ಡೇಟಾ",
         "description": "ಜಾಲಗಳ JSON ಬಂಡಲ್‌ನ URL (PRAW ನಲ್ಲಿ ನಿರ್ಮಿತ, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "ಜಾಲ",
         "description": "ಮೊದಲು ತೋರಿಸಬೇಕಾದ ಜಾಲದ id; main ಎಂದರೆ ಪರಿಸರ ವ್ಯವಸ್ಥೆಯ ಜಾಲ."
       },
       {
+        "property": "node",
         "title": "ಆಯ್ದ ಟೈಲ್",
         "description": "ಜಾಲ ತೆರೆದಾಗ ಆಯ್ಕೆಮಾಡಬೇಕಾದ ಟೈಲ್‌ನ id."
       },
       {
+        "property": "tour",
         "title": "ಪ್ರವಾಸ",
         "description": "ಪ್ರಾರಂಭಿಸಬೇಕಾದ ಪ್ರವಾಸದ id."
       },
       {
+        "property": "listView",
         "title": "ಪಟ್ಟಿ ವೀಕ್ಷಣೆಯಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ",
         "description": "ಜಾಲವನ್ನು ಚಿತ್ರದ ಬದಲಿಗೆ ನೆಸ್ಟೆಡ್ ಪಟ್ಟಿಗಳಾಗಿ ತೋರಿಸಿ."
       },
       {
+        "property": "compact",
         "title": "ಚಿತ್ರ ಮಾತ್ರ",
         "description": "ಚಿತ್ರವನ್ನು ಮಾತ್ರ, ಆಕೃತಿಯಾಗಿ ತೋರಿಸಿ: ಶೀರ್ಷಿಕೆ, ಪ್ರವಾಸಗಳು, ವಿವರಗಳು ಅಥವಾ ಹಂತ ಪಟ್ಟಿ ಇಲ್ಲ."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "ಇದರ ಪ್ರಕಾರ ಓದಿ",
         "description": "ಪ್ರತಿ ಟೈಲ್ ಅನ್ನು ಒಂದು ಅಳತೆಯಿಂದ ಓದುತ್ತಾ ಪ್ರಾರಂಭಿಸಿ.",
         "options": {

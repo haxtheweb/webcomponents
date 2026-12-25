@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Slika ili videozapis",
         "description": "Datoteka JPG, PNG, WebP, GIF, MP4 ili WebM."
       },
       {
+        "property": "alt",
         "title": "Alternativni tekst",
         "description": "Opišite sliku. Ostavite prazno ako je samo ukras."
       },
       {
+        "property": "heading",
         "title": "Naslov",
         "description": "Naslov prikazan preko medija. Ostavite prazno ako ga ne želite."
       },
       {
+        "slot": "",
         "title": "Tekst",
         "description": "Tekst prikazan ispod naslova, preko medija."
       },
       {
+        "property": "fullWidth",
         "title": "Puna širina",
         "description": "Proteže se od ruba do ruba umjesto unutar stupca sadržaja."
       },
       {
+        "property": "height",
         "title": "Visina",
         "options": {
           "tall": "Visoko",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kadriranje",
         "description": "Kako fotografija stoji na svakoj veličini zaslona"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Zatamnjenje",
         "description": "Boja položena preko medija. Uz naslov ili tekst uvijek postoji, kako bi tekst ostao čitljiv.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Položaj teksta",
         "options": {
           "bottom": "Dolje",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Žarišna točka vodoravno",
         "description": "Dio slike koji ostaje vidljiv kad se obreže, od 0 (lijevo) do 100 (desno)."
       },
       {
+        "property": "focalY",
         "title": "Žarišna točka okomito",
         "description": "Dio slike koji ostaje vidljiv kad se obreže, od 0 (vrh) do 100 (dno)."
       }

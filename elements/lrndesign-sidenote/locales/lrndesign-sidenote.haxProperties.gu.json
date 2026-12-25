@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "લેબલ",
         "description": "બાજુ નોંધનું લેબલ."
       },
       {
+        "property": "icon",
         "title": "આઇકન",
         "description": "બાજુ નોંધનું આઇકન."
       },
       {
+        "slot": "",
         "title": "સામગ્રી",
         "description": "બાજુ નોંધની સામગ્રી."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "રંગ",
         "description": "બાજુ નોંધને જે રંગની છાયા આપવામાં આવે છે."
       }

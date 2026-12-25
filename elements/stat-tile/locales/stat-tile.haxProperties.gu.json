@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "લેબલ",
         "description": "સંખ્યા શું માપે છે."
       },
       {
+        "property": "value",
         "title": "મૂલ્ય",
         "description": "સંખ્યા. સાદી સંખ્યા પેજની ભાષા મુજબ જૂથબદ્ધ થાય છે; બીજું કંઈ પણ જેમ લખ્યું હોય તેમ બતાવાય છે."
       },
       {
+        "property": "change",
         "title": "ફેરફાર",
         "description": "તે કેવી રીતે બદલાયું, શબ્દોમાં, જેમ કે આ સત્રમાં 6%."
       },
       {
+        "property": "trend",
         "title": "દિશા",
         "description": "ફેરફાર ઉપર છે કે નીચે.",
         "options": {

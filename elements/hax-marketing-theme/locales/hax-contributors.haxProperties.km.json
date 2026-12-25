@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ឯកសារបញ្ជីឈ្មោះ (JSON)"
       },
       {
+        "property": "show",
         "title": "ទិដ្ឋភាព៖ landed, lab ឬ code"
       },
       {
+        "property": "limit",
         "title": "ចំនួនមនុស្សច្រើនបំផុតដែលត្រូវបង្ហាញ (0 គឺទាំងអស់)"
       }
     ]

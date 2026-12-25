@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ta'ãnga térã video",
         "description": "Peteĩ marandurenda JPG, PNG, WebP, GIF, MP4 térã WebM."
       },
       {
+        "property": "alt",
         "title": "Moñe'ẽrã ambue",
         "description": "Emombe'u ta'ãnga. Eheja nandi ha'éramo mbojeguaha añoite."
       },
       {
+        "property": "heading",
         "title": "Omoakãva",
         "description": "Omoakãva ojehechaukáva media ári. Eheja nandi ndaipotáiramo."
       },
       {
+        "slot": "",
         "title": "Moñe'ẽrã",
         "description": "Moñe'ẽrã ojehechaukáva omoakãva guýpe, media ári."
       },
       {
+        "property": "fullWidth",
         "title": "Ipekue henyhẽva",
         "description": "Oho rembe'ýgui rembe'ýpe tekoha columna-pe opyta rangue."
       },
       {
+        "property": "height",
         "title": "Yvatekue",
         "options": {
           "tall": "Ijyvate",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Ñemohenda marco-pe",
         "description": "Mba'éichapa oñemoĩ ta'ãnga peteĩteĩ mba'erechaha tuichakuépe"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Ñemokañy mbeguemi",
         "description": "Sa'y oñemoĩva media ári. Omoakãva térã moñe'ẽrã reheve oĩ tapiaite peteĩ, moñe'ẽrã ikatu hag̃uáicha oñemoñe'ẽ.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Moñe'ẽrã renda",
         "options": {
           "bottom": "Iguýpe",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Punto focal yke gotyo",
         "description": "Ta'ãnga vore opytáva ojehecha oñekytĩvo, 0 (asu) guive 100 (akatúa) peve."
       },
       {
+        "property": "focalY",
         "title": "Punto focal yvy gotyo",
         "description": "Ta'ãnga vore opytáva ojehecha oñekytĩvo, 0 (yvate) guive 100 (iguýpe) peve."
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Waihona ʻikepili palapala",
         "description": "Ka ʻikepili palapala e hele pū ana me ka mea (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Papa moʻolelo alakaʻi",
         "description": "Ka papa moʻolelo neʻe e hele pū ana me ka mea (tag.motion.json). Koho."
       },
       {
+        "property": "videoSrc",
         "title": "Haʻawina wikiō",
         "description": "He wikiō pōkole e pili ana i ka mea (YouTube, Vimeo a i ʻole waihona wikiō). Pani i ka wikiō ma ka ʻikepili palapala."
       },
       {
+        "property": "tab",
         "title": "Wehe ma ka lepa",
         "description": "ʻO ka lepa hea e hōʻike mua ʻia.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Pāʻani ʻakomi i ke alakaʻi",
         "description": "Hoʻomaka i ke alakaʻi i ka wā e hōʻike ʻia ai ka mea pāʻani. Haʻalele ʻia inā makemake ka mea heluhelu i ka neʻe emi."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Kumuhana alakaʻi",
         "description": "No nā mea me nā alakaʻi he nui, ʻo ke kumuhana hea e wehe mua ai (no ka laʻana add-blocks). E waiho hakahaka no ka mea nui."
       },
       {
+        "property": "demoHref",
         "title": "Loulou hōʻikeʻike ola",
         "description": "Ma hea e hele ai ke pihi Wehe i ke kumu hōʻikeʻike. Paʻamau i ka waihona demo ma ka waihona code."
       },
       {
+        "property": "docsHref",
         "title": "Loulou palapala",
         "description": "Ma hea e hele ai ke pihi palapala piha, no ka laʻana ka ʻaoʻao Learn HAX e kūlike ana."
       }

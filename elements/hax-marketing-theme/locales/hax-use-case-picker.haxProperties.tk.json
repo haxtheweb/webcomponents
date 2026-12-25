@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Brauzerdäki HAX salgysy",
         "description": "Baglanyşygyň açylýan ýeri; oňa ?skeleton= we &name= goşulýar"
       },
       {
+        "property": "exclude",
         "title": "Aýrylmaly başlangyç saýtlar",
         "description": "Maşyn atlary, otur bilen bölünen"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Başlangyç saýtlaryň sanawy",
         "description": "Skelet sanawynyň salgysy (app-hax okaýan format)"
       }

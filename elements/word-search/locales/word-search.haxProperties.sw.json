@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Kichwa",
         "description": "Kile wanafunzi wanachoombwa kupata, kinachoonyeshwa kwenye kichwa."
       },
       {
+        "property": "words",
         "title": "Maneno",
         "description": "Maneno ya kuficha. Nafasi na alama za uakifishaji zinaachwa nje ya gridi. Maneno yasiyotosha yanaorodheshwa unapohariri na kuachwa nje kwa wanafunzi."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Ukubwa wa gridi",
         "description": "Herufi kwa kila upande, 4 hadi 16. Acha tupu ili kutosha neno refu zaidi (hadi 12). Zaidi ya 12 husogea kando kwenye simu."
       },
       {
+        "property": "diagonal",
         "title": "Maneno ya mshazari",
         "description": "Ficha maneno kwa mshazari pia. Ngumu zaidi."
       },
       {
+        "property": "backwards",
         "title": "Maneno ya kinyumenyume",
         "description": "Ficha pia maneno yaliyoandikwa kinyumenyume. Ngumu zaidi."
       },
       {
+        "property": "accentColor",
         "title": "Rangi ya msisitizo",
         "description": "Rangi ya hiari ya kibandiko cha kichwa, herufi ya kwanza iliyochaguliwa na kitufe."
       }

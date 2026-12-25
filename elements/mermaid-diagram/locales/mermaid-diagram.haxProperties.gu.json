@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "શીર્ષક",
         "description": "આકૃતિની ઉપર બતાવાય છે અને તેના નામ તરીકે વપરાય છે."
       },
       {
+        "property": "code",
         "title": "આકૃતિ સ્રોત",
         "description": "Mermaid લખાણ, ઉદાહરણ તરીકે: flowchart TD, પછી દરેક લિંક માટે એક લીટી જેમ કે A[Draft] --> B{Ready?}. તીરને લેબલ આપવા માટે તેના પછી |label| ઉમેરો. તમે લખો તેમ ચિત્ર અપડેટ થાય છે."
       },
       {
+        "property": "description",
         "title": "ટેક્સ્ટ વિકલ્પ",
         "description": "જે લોકો આકૃતિ જોઈ શકતા નથી તેમના માટે તે શું બતાવે છે તેનું વર્ણન કરો. ફ્લોચાર્ટ પર તેનાં પગલાં તમારા માટે સૂચિબદ્ધ કરાવવા ખાલી છોડો."
       },
       {
+        "slot": "caption",
         "title": "કૅપ્શન",
         "description": "આકૃતિની નીચે બતાવાતું વૈકલ્પિક કૅપ્શન."
       },
       {
+        "property": "showSource",
         "title": "સ્રોત બતાવો",
         "description": "ચિત્રની બાજુમાં આકૃતિનું લખાણ બતાવો."
       },
       {
+        "property": "showDescription",
         "title": "ટેક્સ્ટ વિકલ્પ બતાવો",
         "description": "ચિત્રની નીચે ટેક્સ્ટ વિકલ્પ બતાવો. તે સ્ક્રીન રીડર્સ માટે હંમેશાં ઉપલબ્ધ છે."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "સ્રોત ફાઇલ",
         "description": "ઉપરના લખાણને બદલે દોરવાની .mmd ફાઇલનું સરનામું (https અથવા આ સાઇટ પરનો પાથ)."
       },
       {
+        "property": "accentColor",
         "title": "ઍક્સેન્ટ રંગ",
         "description": "મથાળામાં આઇકન ચિપનો રંગ."
       }

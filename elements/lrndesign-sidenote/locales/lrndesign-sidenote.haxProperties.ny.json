@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Chilembo",
         "description": "Chilembo cha cholemba cham'mbali."
       },
       {
+        "property": "icon",
         "title": "Chizindikiro",
         "description": "Chizindikiro cha cholemba cham'mbali."
       },
       {
+        "slot": "",
         "title": "Zomwe zili mkati",
         "description": "Zomwe zili mu cholemba cham'mbali."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Mtundu",
         "description": "Mtundu womwe cholemba cham'mbali chimapakidwa."
       }

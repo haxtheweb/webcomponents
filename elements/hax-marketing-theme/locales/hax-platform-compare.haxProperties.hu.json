@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Összehasonlító adatok (JSON)"
       },
       {
+        "property": "a",
         "title": "Bal oldali platform azonosítója"
       },
       {
+        "property": "b",
         "title": "Jobb oldali platform azonosítója"
       }
     ]

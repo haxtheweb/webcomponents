@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Qoraal",
         "description": "Qoraalka qoraalka hoose."
       },
       {
+        "property": "noPreview",
         "title": "Horudhac ma jiro",
         "description": "Ha muujin qoraalka marka akhristuhu dul saaro ama diiradda saaro tirada."
       }

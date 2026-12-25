@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Ramkali",
         "description": "Iqtibosni umumiy blok ramkasida, ustida belgi va yorliq bilan chizish, shunda u eslatmalar va ko‘rsatma kartalariga mos keladi."
       }

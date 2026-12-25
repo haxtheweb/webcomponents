@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ترقی کا ڈیٹا",
         "description": "اس فولڈر کا URL جس میں ترقی کی JSON فائلیں ہیں (PRAW انہیں hax.cloud/data/growth/ پر شائع کرتا ہے)۔"
       },
       {
+        "property": "view",
         "title": "پہلا منظر",
         "description": "کون سا منظر پہلے کھلتا ہے۔",
         "options": {

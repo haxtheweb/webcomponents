@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ფუნქციის ID",
         "description": "ვებფუნქციის ID, მაგალითად anchor-positioning. ID-ები იპოვეთ webstatus.dev-ზე; ID ფუნქციის გვერდის URL-ის ბოლო ნაწილია."
       }

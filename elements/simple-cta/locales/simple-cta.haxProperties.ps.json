@@ -21,6 +21,7 @@
         "description": "هغه آیکون پټ کړئ چې د متن د ټینګار لپاره کارول کېږي"
       },
       {
+        "property": "appearance",
         "title": "بڼه",
         "description": "تڼۍ څومره ټینګار لري.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "اندازه",
         "description": "د تڼۍ اندازه.",
         "options": {

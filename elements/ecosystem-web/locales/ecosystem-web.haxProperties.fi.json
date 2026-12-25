@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Verkon data",
         "description": "Verkkojen JSON-paketin URL (rakennettu PRAW:ssa, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Verkko",
         "description": "Ensin näytettävän verkon tunnus; main on ekosysteemiverkko."
       },
       {
+        "property": "node",
         "title": "Valittu ruutu",
         "description": "Ruudun tunnus, joka valitaan verkon avautuessa."
       },
       {
+        "property": "tour",
         "title": "Kierros",
         "description": "Kierroksen tunnus, josta aloitetaan."
       },
       {
+        "property": "listView",
         "title": "Aloita luettelonäkymässä",
         "description": "Näytä verkko sisäkkäisinä luetteloina piirroksen sijaan."
       },
       {
+        "property": "compact",
         "title": "Vain piirros",
         "description": "Näytä vain piirros kuviona: ei otsaketta, kierroksia, tietoja eikä vaihepalkkia."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Tarkastelu mittarilla",
         "description": "Aloita niin, että kaikki ruudut luetaan yhdellä mittarilla.",
         "options": {

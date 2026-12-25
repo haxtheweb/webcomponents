@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID-ja e skenës",
         "description": "Ku lidhen zgjedhjet: një lidhje te # e ndjekur nga kjo id të çon te kjo skenë. Shkronja, numra dhe viza."
       },
       {
+        "property": "heading",
         "title": "Titulli",
         "description": "Titulli i skenës."
       },
       {
+        "property": "ending",
         "title": "Përfundimi",
         "description": "Nëse kjo skenë e mbyll një rrugë, dhe si përfundoi.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Pikët",
         "description": "Pikët për arritjen e këtij përfundimi. Pikët më të larta të përfundimit në skenar janë maksimumi."
       }

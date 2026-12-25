@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetta",
         "description": "L'etichetta di a nota laterale."
       },
       {
+        "property": "icon",
         "title": "Icona",
         "description": "L'icona di a nota laterale."
       },
       {
+        "slot": "",
         "title": "Cuntenutu",
         "description": "Cuntenutu di a nota laterale."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Culore",
         "description": "U culore cù u quale hè tinta a nota laterale."
       }

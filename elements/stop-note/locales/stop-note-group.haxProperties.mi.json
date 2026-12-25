@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Tapanga",
         "description": "Te ingoa mō te rōpū ka pānuitia e ngā kaipānui mata, pērā i Ngā tohutohu, He aha ngā mea hou rānei."
       },
       {
+        "slot": "",
         "title": "Ngā tuhipoka",
         "description": "Ngā stop note i te rōpū. Ka taea hoki te tāpiri i ngā kāri tohutohu, ngā tuhipoka taha me ngā kōrero whakahua kua tāparetia."
       }

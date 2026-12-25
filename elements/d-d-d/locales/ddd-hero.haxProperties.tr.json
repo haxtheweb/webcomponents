@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Görsel veya video",
         "description": "JPG, PNG, WebP, GIF, MP4 veya WebM dosyası."
       },
       {
+        "property": "alt",
         "title": "Alternatif metin",
         "description": "Görseli açıklayın. Yalnızca süs amaçlıysa boş bırakın."
       },
       {
+        "property": "heading",
         "title": "Başlık",
         "description": "Medyanın üzerinde gösterilen başlık. İstemiyorsanız boş bırakın."
       },
       {
+        "slot": "",
         "title": "Metin",
         "description": "Başlığın altında, medyanın üzerinde gösterilen metin."
       },
       {
+        "property": "fullWidth",
         "title": "Tam genişlik",
         "description": "İçerik sütununda durmak yerine kenardan kenara uzansın."
       },
       {
+        "property": "height",
         "title": "Yükseklik",
         "options": {
           "tall": "Uzun",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Çerçeveleme",
         "description": "Fotoğrafın her ekran boyutunda nasıl durduğu"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Soldurma",
         "description": "Medyanın üzerine yerleştirilen renk. Başlık veya metin varsa metin okunabilir kalsın diye her zaman bir tane bulunur.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Metin konumu",
         "options": {
           "bottom": "Alt",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Yatay odak noktası",
         "description": "Kırpıldığında görselde görünür kalan kısım, 0 (sol) ile 100 (sağ) arası."
       },
       {
+        "property": "focalY",
         "title": "Dikey odak noktası",
         "description": "Kırpıldığında görselde görünür kalan kısım, 0 (üst) ile 100 (alt) arası."
       }

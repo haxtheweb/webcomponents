@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P fitxategia",
         "description": "Igo edo estekatu .h5p fitxategi bat. Arakatzailean deskonprimitzen da; ez da H5P zerbitzaririk behar."
       }

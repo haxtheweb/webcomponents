@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Àmì-àwòrán"
       },
       {
+        "property": "label",
         "title": "Àmì"
       }
     ]

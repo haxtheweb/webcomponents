@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Afbeeldingen",
         "description": "De afbeeldingen in de galerij. Wordt hier niet bewerkt: het paginaoverzicht gebruikt het om te weten welke blokken erin kunnen worden neergezet."
       }

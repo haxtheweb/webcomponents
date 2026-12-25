@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID di a scena",
         "description": "À chì liganu e scelte: un liame versu # seguitatu da st'ID porta à sta scena. Lettere, numeri è trattini."
       },
       {
+        "property": "heading",
         "title": "Titulu",
         "description": "Titulu di a scena."
       },
       {
+        "property": "ending",
         "title": "Fine",
         "description": "S'è sta scena finisce un caminu, è cumu hè andata.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Puntu",
         "description": "Puntu per ghjunghje à sta fine. U puntu di fine u più altu in u scenariu hè u massimu."
       }

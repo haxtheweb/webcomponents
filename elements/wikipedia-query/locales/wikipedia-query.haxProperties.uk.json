@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Назва статті",
         "description": "Слово для пошуку у Вікіпедії."
       },
       {
+        "property": "hideTitle",
         "title": "Приховати заголовок",
         "description": "Чи відображати заголовок статті."
       },
       {
+        "property": "language",
         "title": "Мова",
         "description": "Мова статті.",
         "options": {

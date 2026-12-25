@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Opvoubaar",
         "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. As een oopgemaak word, sluit die ander opvoubare vrae daarnaas."
       },
       {
+        "property": "collapsed",
         "title": "Begin toegevou",
         "description": "Wanneer opvoubaar, begin as 'n toe ry wat net die vraag en sy status wys."
       },

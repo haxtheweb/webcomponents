@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Komwe limapita",
         "options": {
           "cloud": "hax.cloud, nkhani",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adiresi pa tsamba limenelo (nkhani pa hax.cloud imaoneka ngati stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Zomwe ikunena"
       },
       {
+        "property": "compact",
         "title": "Chip chaching'ono"
       },
       {
+        "property": "named",
         "title": "Onetsani zomwe ikunena mu batani"
       }
     ]

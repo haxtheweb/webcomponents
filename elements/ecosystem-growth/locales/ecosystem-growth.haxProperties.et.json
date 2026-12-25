@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kasvuandmed",
         "description": "Kausta URL, kus asuvad kasvuandmete JSON-failid (PRAW avaldab need aadressil hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Esimene vaade",
         "description": "Milline vaade avaneb esimesena.",
         "options": {

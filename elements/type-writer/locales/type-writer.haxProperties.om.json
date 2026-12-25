@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Barreeffama",
         "description": "Barreeffama erga elementichi gara mul'ataatti sochoofamee booda barreeffamu."
       },
       {
+        "property": "typing",
         "title": "Barreessaa jira",
         "description": "Kursara ibsamaa agarsiisi; elementichi yeroo barreessu kana kaa'a."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Turtii",
         "description": "Millisekondii osoo barreessuun hin jalqabin dura eegamu."
       },
       {
+        "property": "cursorDuration",
         "title": "Turtii kursaraa",
         "description": "Millisekondii kursarri erga barreeffamni barreeffamee booda ibsamuu itti fufu."
       },
       {
+        "property": "speed",
         "title": "Saffisa",
         "description": "Millisekondii qubee tokkoof; lakkoofsi gadi aanaan dafee barreessa."
       }

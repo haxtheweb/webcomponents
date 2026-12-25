@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titolo",
         "description": "Nomo de la scenaro, montrata en ĝia kapo."
       },
       {
+        "property": "start",
         "title": "Komenca sceno",
         "description": "Identigilo de la sceno, ĉe kiu lernantoj komencas. Lasu malplena por komenci ĉe la unua sceno."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akcenta koloro",
         "description": "Nedeviga koloro por la kapa ĉipo, la butonoj kaj la rando de elekto."
       }

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Sidenotens etiket."
       },
       {
+        "property": "icon",
         "title": "Ikon",
         "description": "Sidenotens ikon."
       },
       {
+        "slot": "",
         "title": "Indhold",
         "description": "Sidenotens indhold."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Farve",
         "description": "Den farve, sidenoten er tonet med."
       }

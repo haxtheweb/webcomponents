@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX pārlūkā adrese",
         "description": "Kur atveras saite; tai tiek pievienots ?skeleton= un &name="
       },
       {
+        "property": "exclude",
         "title": "Izlaižamās sākuma vietnes",
         "description": "Mašīnnosaukumi, atdalīti ar komatiem"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Sākuma vietņu saraksts",
         "description": "Skeletu saraksta adrese (formāts, ko lasa app-hax)"
       }

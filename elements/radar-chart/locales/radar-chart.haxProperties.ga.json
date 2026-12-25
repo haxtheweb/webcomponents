@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teideal",
         "description": "Ceannteideal na cairte; úsáidtear freisin mar a hainm inrochtana é."
       },
       {
+        "property": "maxScore",
         "title": "Uasscór",
         "description": "An luach is airde ar an scála."
       },
       {
+        "property": "categories",
         "title": "Catagóirí",
         "description": "Catagóir amháin in aghaidh na líne. Teastaíonn 3 ar a laghad."
       },
       {
+        "property": "scores",
         "title": "Scóir",
         "description": "Uimhreacha scartha le camóga, ceann in aghaidh na catagóire san ord céanna."
       },
       {
+        "property": "targetScores",
         "title": "Spriocscóir",
         "description": "Uimhreacha scartha le camóga, ceann in aghaidh na catagóire san ord céanna."
       },
       {
+        "property": "showLegend",
         "title": "Taispeáin an eochair",
         "description": "Taispeáin eochair a ainmníonn na scóir agus na spriocanna."
       },
       {
+        "property": "compact",
         "title": "Dlúth",
         "description": "Cairt níos lú gan lipéid, eochair ná tábla sonraí. Ainligh thar phointe chun a luachanna a fheiceáil."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Lipéad scóir",
         "description": "Lipéad eochrach agus tábla do na scóir."
       },
       {
+        "property": "targetLabel",
         "title": "Lipéad sprice",
         "description": "Lipéad eochrach agus tábla do na spriocanna."
       }

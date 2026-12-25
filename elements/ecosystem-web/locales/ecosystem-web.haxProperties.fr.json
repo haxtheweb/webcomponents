@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Données de la toile",
         "description": "URL du lot JSON de toiles (construit dans PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Toile",
         "description": "Id de la toile à afficher en premier ; main est la toile de l'écosystème."
       },
       {
+        "property": "node",
         "title": "Tuile sélectionnée",
         "description": "Id d'une tuile à sélectionner à l'ouverture de la toile."
       },
       {
+        "property": "tour",
         "title": "Visite",
         "description": "Id d'une visite par laquelle commencer."
       },
       {
+        "property": "listView",
         "title": "Démarrer en vue liste",
         "description": "Afficher la toile sous forme de listes imbriquées au lieu du dessin."
       },
       {
+        "property": "compact",
         "title": "Dessin seul",
         "description": "N'afficher que le dessin, comme une figure : sans en-tête, visites, détails ni barre d'étapes."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Lire par",
         "description": "Commencer avec chaque tuile lue selon une même mesure.",
         "options": {

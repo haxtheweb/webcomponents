@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "عنوان",
         "description": "ڊائگرام مٿان ڏيکاريل ۽ ان جي نالي طور استعمال ٿيل."
       },
       {
+        "property": "code",
         "title": "ڊائگرام جو ماخذ",
         "description": "Mermaid متن، مثال طور: flowchart TD، پوءِ هر لنڪ لاءِ هڪ سٽ جهڙوڪ A[Draft] --> B{Ready?}. تير کي ليبل ڏيڻ لاءِ ان کان پوءِ |label| شامل ڪريو. ٽائيپ ڪندي ڊرائنگ اپڊيٽ ٿئي ٿي."
       },
       {
+        "property": "description",
         "title": "متن متبادل",
         "description": "انهن ماڻهن لاءِ بيان ڪريو ته ڊائگرام ڇا ڏيکاري ٿو جيڪي ان کي ڏسي نٿا سگهن. فلو چارٽ تي خالي ڇڏيو ته ان جا قدم توهان لاءِ لسٽ ڪيا ويندا."
       },
       {
+        "slot": "caption",
         "title": "ڪيپشن",
         "description": "ڊائگرام هيٺان ڏيکاريل اختياري ڪيپشن."
       },
       {
+        "property": "showSource",
         "title": "ماخذ ڏيکاريو",
         "description": "ڊرائنگ ڀرسان ڊائگرام جو متن ڏيکاريو."
       },
       {
+        "property": "showDescription",
         "title": "متن متبادل ڏيکاريو",
         "description": "ڊرائنگ هيٺان متن متبادل ڏيکاريو. اهو هميشه اسڪرين ريڊرز لاءِ موجود آهي."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "ماخذ فائل",
         "description": "مٿين متن بدران ٺاهڻ لاءِ .mmd فائل جو پتو (https يا هن سائيٽ تي رستو)."
       },
       {
+        "property": "accentColor",
         "title": "نمايان رنگ",
         "description": "هيڊر ۾ آئڪن چپ جو رنگ."
       }

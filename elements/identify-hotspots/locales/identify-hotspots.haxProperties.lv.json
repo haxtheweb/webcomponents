@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Attēls",
         "description": "Attēls, kurā izglītojamie meklē."
       },
       {
+        "property": "alt",
         "title": "Alternatīvais teksts",
         "description": "Apraksta attēlu cilvēkiem, kuri to nevar redzēt. Tas nekad netiek rādīts kā virsraksts."
       },
       {
+        "property": "mediaTitle",
         "title": "Virsraksts",
         "description": "Īss redzams virsraksts, kas tiek rādīts virs attēla."
       },
       {
+        "property": "question",
         "title": "Jautājums",
         "description": "Kas izglītojamajiem jāatrod attēlā."
       },
       {
+        "property": "answers",
         "title": "Atbildes",
         "description": "Katra atbilde ir nosaukts ovāls attēlā. Novietojums un izmērs ir procentos no attēla, mērot no tā augšējā kreisā stūra. Rediģējot katra atbilde attēlā ir apvilkta."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Mēģinājumi",
         "description": "Cik reižu izglītojamais var mēģināt. 0 nozīmē neierobežoti."
       },
       {
+        "property": "maxMisses",
         "title": "Atļautās kļūdas",
         "description": "Cik kļūdas beidz mēģinājumu. 0 nozīmē neierobežoti, un izglītojamie saņem pogu “Pabeigt”."
       },
       {
+        "property": "collapsible",
         "title": "Sakļaujams",
         "description": "Rādīt šo jautājumu kā rindu, kas atveras un aizveras. Atverot vienu, aizveras citi blakus esošie sakļaujamie jautājumi."
       },
       {
+        "property": "collapsed",
         "title": "Sākt sakļautu",
         "description": "Ja sakļaujams, sākt kā aizvērtu rindu, kas rāda tikai jautājumu un tā statusu."
       },
       {
+        "property": "gradingFormat",
         "title": "Vērtēšanas formāts",
         "description": "OER Schema: šī vērtējuma vērtēšanas formāts (piemēram, punkti, atzīme ar burtu, procenti, izpilde)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Mācību mērķis",
         "description": "OER Schema: ar šo vērtējumu saistītais mācību mērķis."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testa nosaukums",
         "description": "Testa nosaukums, ko nodod izmantošanai xAPI vidēs šī vienuma identificēšanai"
       },
       {
+        "property": "forCourse",
         "title": "Kurss",
         "description": "OER Schema: kurss, kuram šis vērtējums paredzēts."
       }

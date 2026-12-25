@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "מי זה"
       },
       {
+        "property": "preset",
         "title": "סוג הדמות"
       },
       {
+        "property": "seed",
         "title": "זרע הדמות"
       },
       {
+        "property": "color",
         "title": "צבע הבמה (שם DDD)"
       },
       {
+        "property": "link",
         "title": "לאן הכפתור מוביל"
       },
       {
+        "property": "label",
         "title": "טקסט הכפתור"
       }
     ]

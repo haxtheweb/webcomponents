@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Pangalan"
       },
       {
+        "property": "phrase",
         "title": "Parirala"
       },
       {
+        "property": "icon",
         "title": "Icon"
       },
       {
+        "property": "color",
         "title": "Kulay (pangalan sa DDD)"
       },
       {
+        "property": "order",
         "title": "Aling haligi, 1 hanggang 7"
       },
       {
+        "property": "compact",
         "title": "Maliit na card"
       },
       {
+        "property": "link",
         "title": "Kung saan ilalagay ang pangalan"
       }
     ]

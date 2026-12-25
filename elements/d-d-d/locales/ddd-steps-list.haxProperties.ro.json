@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Indicator de pași",
         "description": "Afișați pașii ca un rând compact de titluri care marchează progresul. Conținutul pașilor nu este afișat în acest aspect."
       },
       {
+        "property": "current",
         "title": "Pasul curent",
         "description": "Pasul la care se află cititorul, numărând de la 1. Pașii anteriori apar ca finalizați. Folosit de indicatorul de pași."
       }

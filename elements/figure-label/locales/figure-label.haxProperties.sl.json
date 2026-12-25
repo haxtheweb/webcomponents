@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Številka slike",
         "description": "Številka ali kratka oznaka slike, npr. 1.3"
       },
       {
+        "property": "description",
         "title": "Opis",
         "description": "Kratek opis slike"
       }

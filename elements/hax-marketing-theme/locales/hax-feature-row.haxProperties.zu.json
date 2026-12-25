@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Ilebula elincane"
       },
       {
+        "property": "heading",
         "title": "Isihloko"
       },
       {
+        "property": "image",
         "title": "Isithombe"
       },
       {
+        "property": "alt",
         "title": "Lokho isithombe esikubonisayo"
       },
       {
+        "property": "flip",
         "title": "Isithombe kwesokudla"
       },
       {
+        "property": "color",
         "title": "Umbala wesithunzi (igama le-DDD, okungenalutho kulandela iphalethi)"
       }
     ]

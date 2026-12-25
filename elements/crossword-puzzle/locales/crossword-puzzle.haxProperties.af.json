@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Titel",
         "description": "Die titel of vraag wat bo die blokkiesraaisel gewys word."
       },
       {
+        "property": "answers",
         "title": "Woorde",
         "description": "Elke woord en sy leidraad. Die rooster word uit hierdie lys gegenereer: die langste woord word eerste geplaas en die ander kruis dit op gedeelde letters."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Pogings",
         "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk."
       },
       {
+        "property": "accentColor",
         "title": "Aksentkleur",
         "description": "Opsionele kleur vir die opskrifskyfie, die aktiewe woord en die aksieknoppies."
       },
       {
+        "property": "collapsible",
         "title": "Invoubaar",
         "description": "Wys hierdie blokkiesraaisel as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe."
       },
       {
+        "property": "collapsed",
         "title": "Begin ingevou",
         "description": "Wanneer invoubaar, begin as 'n toe ry wat net die titel en sy status wys."
       },
       {
+        "property": "gradingFormat",
         "title": "Nasienformaat",
         "description": "OER Schema: nasienformaat vir hierdie assessering (bv. punte, letter, persent, voltooiing)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Leeruitkoms",
         "description": "OER Schema: leeruitkoms wat met hierdie assessering geassosieer word."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naam van die vasvra",
         "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word."
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus waarvoor hierdie assessering bedoel is."
       }

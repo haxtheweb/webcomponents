@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "पाठ",
         "description": "एलिमेन्ट स्क्रोल भएर देखिएपछि टाइप हुने पाठ।"
       },
       {
+        "property": "typing",
         "title": "टाइप हुँदै",
         "description": "झिम्किने कर्सर देखाउनुहोस्; एलिमेन्टले टाइप गर्दा यो सेट गर्छ।"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "ढिलाइ",
         "description": "टाइप सुरु हुनुअघि पर्खने मिलिसेकेन्ड।"
       },
       {
+        "property": "cursorDuration",
         "title": "कर्सर अवधि",
         "description": "पाठ टाइप भइसकेपछि कर्सर झिम्किरहने मिलिसेकेन्ड।"
       },
       {
+        "property": "speed",
         "title": "गति",
         "description": "प्रति अक्षर मिलिसेकेन्ड; कम सङ्ख्याले छिटो टाइप गर्छ।"
       }

@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "រូបតំណាង"
       },
       {
+        "property": "label",
         "title": "ស្លាក"
       }
     ]

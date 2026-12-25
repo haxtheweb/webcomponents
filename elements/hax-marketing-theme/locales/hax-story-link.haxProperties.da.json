@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Hvor den fører hen",
         "options": {
           "cloud": "hax.cloud, historien",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adresse på det websted (en historie på hax.cloud ser ud som stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Hvad det handler om"
       },
       {
+        "property": "compact",
         "title": "Lille chip"
       },
       {
+        "property": "named",
         "title": "Vis, hvad det handler om, i knappen"
       }
     ]

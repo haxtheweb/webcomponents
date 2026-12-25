@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "তালিকা ফাইল (JSON)"
       },
       {
+        "property": "show",
         "title": "ভিউ: landed, lab বা code"
       },
       {
+        "property": "limit",
         "title": "সর্বোচ্চ কতজন দেখাবে (0 মানে সবাই)"
       }
     ]

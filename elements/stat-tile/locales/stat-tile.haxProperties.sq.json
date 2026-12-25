@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketa",
         "description": "Çfarë mat numri."
       },
       {
+        "property": "value",
         "title": "Vlera",
         "description": "Numri. Një numër i thjeshtë grupohet sipas gjuhës së faqes; çdo gjë tjetër shfaqet siç është shkruar."
       },
       {
+        "property": "change",
         "title": "Ndryshimi",
         "description": "Si ndryshoi, me fjalë, si 6% këtë semestër."
       },
       {
+        "property": "trend",
         "title": "Drejtimi",
         "description": "Nëse ndryshimi është lart apo poshtë.",
         "options": {

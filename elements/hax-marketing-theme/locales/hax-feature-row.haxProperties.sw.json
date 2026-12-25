@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Lebo ndogo"
       },
       {
+        "property": "heading",
         "title": "Kichwa"
       },
       {
+        "property": "image",
         "title": "Picha"
       },
       {
+        "property": "alt",
         "title": "Picha inaonyesha nini"
       },
       {
+        "property": "flip",
         "title": "Picha upande wa kulia"
       },
       {
+        "property": "color",
         "title": "Rangi ya kivuli (jina la DDD, tupu hufuata paleti)"
       }
     ]

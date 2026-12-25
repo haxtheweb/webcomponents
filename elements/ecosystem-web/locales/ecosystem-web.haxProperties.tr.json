@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Ağ verileri",
         "description": "Ağların JSON paketinin URL'si (PRAW'da oluşturulur, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Ağ",
         "description": "Önce gösterilecek ağın kimliği; main ekosistem ağıdır."
       },
       {
+        "property": "node",
         "title": "Seçili kutucuk",
         "description": "Ağ açıldığında seçilecek kutucuğun kimliği."
       },
       {
+        "property": "tour",
         "title": "Tur",
         "description": "Başlanacak turun kimliği."
       },
       {
+        "property": "listView",
         "title": "Liste görünümünde başla",
         "description": "Ağı çizim yerine iç içe listeler olarak göster."
       },
       {
+        "property": "compact",
         "title": "Yalnızca çizim",
         "description": "Yalnızca çizimi bir şekil olarak göster: başlık, turlar, ayrıntılar veya adım çubuğu olmadan."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Okuma ölçütü",
         "description": "Her kutucuğu tek bir ölçüte göre okunur şekilde başlat.",
         "options": {

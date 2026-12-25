@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "መለያ",
         "description": "ቁጥሩ የሚለካው።"
       },
       {
+        "property": "value",
         "title": "እሴት",
         "description": "ቁጥሩ። ተራ ቁጥር ለገጹ ቋንቋ ይመደባል፤ ሌላ ማንኛውም ነገር እንደተጻፈ ይታያል።"
       },
       {
+        "property": "change",
         "title": "ለውጥ",
         "description": "እንዴት እንደተለወጠ፣ በቃላት፣ ለምሳሌ በዚህ ሴሚስተር 6%።"
       },
       {
+        "property": "trend",
         "title": "አቅጣጫ",
         "description": "ለውጡ ወደ ላይ ወይም ወደ ታች እንደሆነ።",
         "options": {

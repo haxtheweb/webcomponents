@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Naslov HAX v brskalniku",
         "description": "Kje se povezava odpre; dodata se ?skeleton= in &name="
       },
       {
+        "property": "exclude",
         "title": "Začetna spletišča, ki jih izpustimo",
         "description": "Strojna imena, ločena z vejico"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Seznam začetnih spletišč",
         "description": "Naslov seznama okostij (oblika, ki jo bere app-hax)"
       }

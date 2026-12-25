@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "શીર્ષક",
         "description": "પરિસ્થિતિનું નામ, તેના મથાળામાં બતાવાય છે."
       },
       {
+        "property": "start",
         "title": "શરૂઆતનું દૃશ્ય",
         "description": "જે દૃશ્યથી શીખનારાઓ શરૂ કરે છે તેનું દૃશ્ય id. પહેલા દૃશ્યથી શરૂ કરવા માટે ખાલી છોડો."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ઍક્સેન્ટ રંગ",
         "description": "મથાળાની ચિપ, બટનો અને પસંદગીની કિનારી માટે વૈકલ્પિક રંગ."
       }

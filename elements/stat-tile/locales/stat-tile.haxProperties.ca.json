@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiqueta",
         "description": "Què mesura el nombre."
       },
       {
+        "property": "value",
         "title": "Valor",
         "description": "El nombre. Un nombre simple s'agrupa segons l'idioma de la pàgina; qualsevol altra cosa es mostra tal com està escrita."
       },
       {
+        "property": "change",
         "title": "Canvi",
         "description": "Com ha canviat, en paraules, com ara 6% aquest trimestre."
       },
       {
+        "property": "trend",
         "title": "Direcció",
         "description": "Si el canvi és a l'alça o a la baixa.",
         "options": {

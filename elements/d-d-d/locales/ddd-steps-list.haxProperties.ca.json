@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Indicador de passos",
         "description": "Mostra els passos com una fila compacta de títols que marca el progrés. El contingut dels passos no es mostra en aquesta disposició."
       },
       {
+        "property": "current",
         "title": "Pas actual",
         "description": "El pas on és el lector, comptant des de 1. Els passos anteriors es mostren com a completats. L'utilitza l'indicador de passos."
       }

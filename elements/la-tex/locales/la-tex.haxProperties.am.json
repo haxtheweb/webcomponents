@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "የሥዕል ዳራ",
         "description": "ከተሳሉ ሥዕሎች ጀርባ ያለ ዳራ። ራስ-ሰር የሚያክለው ሥዕሉ በገጹ ላይ ለማየት አስቸጋሪ ሲሆን ብቻ ነው፣ ለምሳሌ በጨለማ ሁነታ ጨለማ መስመሮች።",
         "options": {

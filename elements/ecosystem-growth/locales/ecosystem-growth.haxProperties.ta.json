@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "வளர்ச்சித் தரவு",
         "description": "வளர்ச்சி JSON கோப்புகளைக் கொண்ட கோப்புறையின் URL (PRAW அவற்றை hax.cloud/data/growth/ இல் வெளியிடுகிறது)."
       },
       {
+        "property": "view",
         "title": "முதல் காட்சி",
         "description": "எந்தக் காட்சி முதலில் திறக்கும்.",
         "options": {

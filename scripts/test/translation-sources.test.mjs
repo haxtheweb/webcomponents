@@ -115,6 +115,27 @@ test("strings reads nested option labels", () => {
         settings: { configure: [{ slot: "", options: { en: "English" } }] },
       }),
     ],
-    [["settings.configure[0].options.en", "English"]],
+    [["settings.configure[slot].options.en", "English"]],
   );
+});
+
+test("a translated setting with no name is reported, not skipped", (t) => {
+  const root = repo(t);
+  write(root, "elements/my-tag/lib/my-tag.haxProperties.json", {
+    settings: {
+      configure: [
+        { property: "a", title: "A" },
+        { slot: "", title: "Text" },
+      ],
+    },
+  });
+  write(root, "elements/my-tag/locales/my-tag.haxProperties.fr.json", {
+    settings: { configure: [{ title: "Un" }, { slot: "", title: "Texte" }] },
+  });
+  assert.deepEqual(compare(root).unnamed, [
+    {
+      namespace: "my-tag.haxProperties",
+      key: "settings.configure[0].title",
+    },
+  ]);
 });

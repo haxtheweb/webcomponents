@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Märkus",
         "description": "Joonealuse märkuse tekst."
       },
       {
+        "property": "noPreview",
         "title": "Eelvaade puudub",
         "description": "Ära näita märkust, kui lugeja viib kursori numbrile või fokusseerib selle."
       }

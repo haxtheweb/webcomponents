@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Rubutu",
         "description": "Rubutun da za a buga da zarar abin ya gungura cikin gani."
       },
       {
+        "property": "typing",
         "title": "Ana bugawa",
         "description": "Nuna alamar rubutu mai ƙyalƙyali; abin yana saita wannan yayin da yake bugawa."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Jinkiri",
         "description": "Millisakan da za a jira kafin bugawa ta fara."
       },
       {
+        "property": "cursorDuration",
         "title": "Tsawon alamar rubutu",
         "description": "Millisakan da alamar rubutu ke ci gaba da ƙyalƙyali bayan an buga rubutun."
       },
       {
+        "property": "speed",
         "title": "Gudu",
         "description": "Millisakan a kowane harafi; ƙananan lambobi suna bugawa da sauri."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Momo whakaurunga",
         "description": "Te huarahi e kōrero ai te ākonga i tōna āhua. E rua ngā momo e whakamahi ana i tētahi tauine 0 ki te 4 (tohu: F=0, D=1, C=2, B=3, A=4; āhua: tino iti=0 ki tino pai=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pātai",
         "description": "He pātai mā te ākonga. Waiho kia kau hei whakamahi i te taunoa mō te momo whakaurunga."
       },
       {
+        "property": "nudges",
         "title": "Ngā whakaoho",
         "description": "Urupare e whakaaturia ana mō tētahi awhe whakautu. Ka whakamahia te awhe tuatahi e ōrite ana."
       }

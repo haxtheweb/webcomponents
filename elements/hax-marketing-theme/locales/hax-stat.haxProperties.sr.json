@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Број до ког се броји"
       },
       {
+        "property": "prefix",
         "title": "Пре броја"
       },
       {
+        "property": "suffix",
         "title": "После броја"
       },
       {
+        "property": "value",
         "title": "Речи уместо броја"
       },
       {
+        "property": "label",
         "title": "Шта броји"
-      },
-      {
-        "title": "Адреса приче на hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

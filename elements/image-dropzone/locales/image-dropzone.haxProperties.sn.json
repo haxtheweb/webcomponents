@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Mufananidzo",
         "description": "Mufananidzo unoiswa mazita nevadzidzi."
       },
       {
+        "property": "alt",
         "title": "Mamwe mavara",
         "description": "Inotsanangura mufananidzo kuvanhu vasingagoni kuuona. Usaburitsa kuti mazita anoenda kupi."
       },
       {
+        "property": "mediaTitle",
         "title": "Musoro wemufananidzo",
         "description": "Musoro mupfupi unooneka wemufananidzo, unoratidzwa pamusoro pawo."
       },
       {
+        "property": "question",
         "title": "Mubvunzo",
         "description": "Zvinokumbirwa vadzidzi kuti vaite nemazita."
       },
       {
+        "property": "answers",
         "title": "Mazita nenzvimbo",
         "description": "Chinhu chimwe nechimwe izita rinogona kuiswa nevadzidzi. Ipa zita zita renzvimbo kuti uise nzvimbo yaro pamufananidzo; zita risina zita renzvimbo nderekuwedzera risingaenderani nekupi. Nhamba dzenzvimbo zvikamu muzana zvemufananidzo."
       },
       {
+        "slot": "caption",
         "title": "Zita remufananidzo",
         "description": "Zita remufananidzo risingamanikidzwe rinoratidzwa pasi pemufananidzo."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Kuedza",
         "description": "Kangani mudzidzi anogona kutarisa. 0 zvinoreva kusingaperi."
       },
       {
+        "property": "randomize",
         "title": "Sanganisa mazita",
         "description": "Ratidza mazita muhurongwa hwakasiyana pakushanya kwese."
       },
       {
+        "property": "collapsible",
         "title": "Inopetwa",
         "description": "Ratidza mubvunzo uyu semutsara unovhurika nekuvhara. Kuvhura imwe kunovhara mimwe mibvunzo inopetwa iri padhuze nayo."
       },
       {
+        "property": "collapsed",
         "title": "Tanga yakapetwa",
         "description": "Kana ichipetwa, tanga semutsara wakavharwa unoratidza mubvunzo nemamiriro awo chete."
       },
       {
+        "property": "gradingFormat",
         "title": "Fomati yemamakisi",
         "description": "OER Schema: fomati yemamakisi eongororo iyi (semuenzaniso mapoinzi, tsamba, muzana, kupedza)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Chinangwa chekudzidza",
         "description": "OER Schema: chinangwa chekudzidza chakabatanidzwa neongororo iyi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Zita rekuyedzwa",
         "description": "Zita rekuyedzwa rinoshandiswa pakuzivisa xAPI muhurongwa hwekuongorora."
       },
       {
+        "property": "forCourse",
         "title": "Kosi",
         "description": "OER Schema: kosi iyo ongororo iyi yakagadzirirwa."
       }

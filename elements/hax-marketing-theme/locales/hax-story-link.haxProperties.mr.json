@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "ते कुठे जाते",
         "options": {
           "cloud": "hax.cloud, कथा",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "त्या साइटवरील पत्ता (hax.cloud वरील कथा stories/ee450a19 सारखी दिसते)"
       },
       {
+        "property": "about",
         "title": "ते कशाबद्दल आहे"
       },
       {
+        "property": "compact",
         "title": "लहान चिप"
       },
       {
+        "property": "named",
         "title": "ते कशाबद्दल आहे ते बटणात दाखवा"
       }
     ]

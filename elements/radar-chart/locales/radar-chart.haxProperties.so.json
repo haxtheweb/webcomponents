@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cinwaan",
         "description": "Cinwaanka jaantuska; sidoo kale waxaa loo isticmaalaa magaciisa la heli karo."
       },
       {
+        "property": "maxScore",
         "title": "Dhibcaha ugu badan",
         "description": "Qiimaha ugu sarreeya ee miisaanka."
       },
       {
+        "property": "categories",
         "title": "Qaybaha",
         "description": "Hal qayb sadarkiiba. Wuxuu u baahan yahay ugu yaraan 3."
       },
       {
+        "property": "scores",
         "title": "Dhibcaha",
         "description": "Tirooyin hakad lagu kala saaray, mid qayb kasta oo isla habka ah."
       },
       {
+        "property": "targetScores",
         "title": "Dhibcaha bartilmaameedka",
         "description": "Tirooyin hakad lagu kala saaray, mid qayb kasta oo isla habka ah."
       },
       {
+        "property": "showLegend",
         "title": "Muuji sharraxaadda",
         "description": "Muuji sharraxaad magacaabaysa dhibcaha iyo bartilmaameedyada."
       },
       {
+        "property": "compact",
         "title": "Koobban",
         "description": "Jaantus ka yar oo aan lahayn calaamado, sharraxaad ama shax xog. Dul saar barta si aad u aragto qiimayaasheeda."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Calaamadda dhibcaha",
         "description": "Calaamadda sharraxaadda iyo shaxda ee dhibcaha."
       },
       {
+        "property": "targetLabel",
         "title": "Calaamadda bartilmaameedka",
         "description": "Calaamadda sharraxaadda iyo shaxda ee bartilmaameedyada."
       }

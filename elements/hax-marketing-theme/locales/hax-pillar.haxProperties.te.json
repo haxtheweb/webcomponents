@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "పేరు"
       },
       {
+        "property": "phrase",
         "title": "పదబంధం"
       },
       {
+        "property": "icon",
         "title": "ఐకాన్"
       },
       {
+        "property": "color",
         "title": "రంగు (DDD పేరు)"
       },
       {
+        "property": "order",
         "title": "ఏ స్తంభం, 1 నుండి 7"
       },
       {
+        "property": "compact",
         "title": "చిన్న కార్డు"
       },
       {
+        "property": "link",
         "title": "పేరు వెళ్లే చోటు"
       }
     ]

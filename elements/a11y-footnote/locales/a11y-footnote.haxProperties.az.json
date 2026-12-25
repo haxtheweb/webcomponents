@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Qeyd",
         "description": "Haşiyənin mətni."
       },
       {
+        "property": "noPreview",
         "title": "Önizləmə yoxdur",
         "description": "Oxucu rəqəmin üzərinə gələndə və ya ona fokuslananda qeydi göstərmə."
       }

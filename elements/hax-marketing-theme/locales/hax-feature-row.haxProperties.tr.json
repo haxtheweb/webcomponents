@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Küçük etiket"
       },
       {
+        "property": "heading",
         "title": "Başlık"
       },
       {
+        "property": "image",
         "title": "Resim"
       },
       {
+        "property": "alt",
         "title": "Resmin gösterdiği"
       },
       {
+        "property": "flip",
         "title": "Resim sağda"
       },
       {
+        "property": "color",
         "title": "Gölge rengi (DDD adı, boş bırakılırsa paleti izler)"
       }
     ]

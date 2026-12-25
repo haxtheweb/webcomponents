@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teideal",
         "description": "Ainm an cháis, taispeánta ina cheanntásc."
       },
       {
+        "property": "start",
         "title": "Radharc tosaigh",
         "description": "Aitheantas an radhairc ina dtosaíonn foghlaimeoirí. Fág folamh chun tosú ag an gcéad radharc."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Dath aibhsithe",
         "description": "Dath roghnach do shlis an cheanntáisc, na cnaipí agus imeall rogha."
       }

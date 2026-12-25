@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Încadrat",
         "description": "Desenați citatul pe cadrul comun al blocurilor, cu o pictogramă și o etichetă deasupra, ca să se potrivească cu notele și fișele de instrucțiuni."
       }

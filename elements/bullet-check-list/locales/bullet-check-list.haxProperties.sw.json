@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Kichwa",
         "description": "Jina la orodha. Husomwa kwa sauti kama lebo ya kikundi cha visanduku vya kuteua."
       },
       {
+        "property": "items",
         "title": "Vipengee",
         "description": "Kila kipengee ni kisanduku cha kuteua. Vipengee vilivyoteuliwa au vilivyozimwa haviwezi kubadilishwa na wasomaji."
       },
       {
+        "property": "ordered",
         "title": "Zenye namba",
         "description": "Onyesha orodha ya namba badala ya orodha ya vitone."
       },
       {
+        "property": "status",
         "title": "Hali",
         "description": "Hubadilisha rangi zilingane na stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID ya hifadhi",
         "description": "ID ya kipekee inayotumika kukumbuka maendeleo ya msomaji kwenye kifaa chake. Huzalishwa kiotomatiki; ibadilishe tu kushiriki maendeleo kati ya orodha au kuanza upya."
       }

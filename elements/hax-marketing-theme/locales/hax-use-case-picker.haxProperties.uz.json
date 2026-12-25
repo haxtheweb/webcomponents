@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Brauzerdagi HAX manzili",
         "description": "Havola qayerda ochiladi; unga ?skeleton= va &name= qo‘shiladi"
       },
       {
+        "property": "exclude",
         "title": "Chiqarib tashlanadigan boshlang‘ich saytlar",
         "description": "Mashina nomlari, vergul bilan ajratilgan"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Boshlang‘ich saytlar ro‘yxati",
         "description": "Skeleton ro‘yxati manzili (app-hax o‘qiydigan format)"
       }

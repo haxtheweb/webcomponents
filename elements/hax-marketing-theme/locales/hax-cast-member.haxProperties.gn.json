@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Mávapa kóva"
       },
       {
+        "property": "preset",
         "title": "Tapicha reko"
       },
       {
+        "property": "seed",
         "title": "Tapicha ra'ỹi"
       },
       {
+        "property": "color",
         "title": "Escenario sa'y (DDD réra)"
       },
       {
+        "property": "link",
         "title": "Mamópa oho botõ"
       },
       {
+        "property": "label",
         "title": "Botõ moñe'ẽrã"
       }
     ]

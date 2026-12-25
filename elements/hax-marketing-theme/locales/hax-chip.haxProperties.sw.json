@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Ikoni"
       },
       {
+        "property": "label",
         "title": "Lebo"
       }
     ]

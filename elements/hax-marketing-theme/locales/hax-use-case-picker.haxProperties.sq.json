@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Adresa e HAX në shfletues",
         "description": "Ku hapet lidhja; i shtohen ?skeleton= dhe &name="
       },
       {
+        "property": "exclude",
         "title": "Sajtet fillestare për t'u lënë jashtë",
         "description": "Emrat e makinës, të ndarë me presje"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista e sajteve fillestare",
         "description": "Adresa e listës së skeleteve (formati që lexon app-hax)"
       }

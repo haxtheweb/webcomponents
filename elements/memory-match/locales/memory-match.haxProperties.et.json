@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pealkiri",
         "description": "Päises kuvatav ülesanne, näiteks: Seo mõiste selle ülesandega."
       },
       {
+        "property": "pairs",
         "title": "Paarid",
         "description": "Iga paar on kaks kokku kuuluvat kaarti, tavaliselt mõiste ja selle tähendus. Poolel peab olema tekst, pilt või mõlemad."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rõhuvärv",
         "description": "Valikuline värv päise sildile, kaartide tagakülgedele ja nupule."
       }

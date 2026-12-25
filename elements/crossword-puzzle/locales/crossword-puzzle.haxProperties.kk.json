@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Тақырып",
         "description": "Сөзжұмбақтың үстінде көрсетілетін тақырып немесе сұрақ."
       },
       {
+        "property": "answers",
         "title": "Сөздер",
         "description": "Әр сөз және оның анықтамасы. Тор осы тізімнен жасалады: ең ұзын сөз бірінші орналастырылады, ал басқалары оны ортақ әріптерде қиып өтеді."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Әрекеттер",
         "description": "Оқушы неше рет тексере алады. 0 — шектеусіз."
       },
       {
+        "property": "accentColor",
         "title": "Акцент түсі",
         "description": "Тақырыпша белгісі, белсенді сөз және әрекет батырмалары үшін қосымша түс."
       },
       {
+        "property": "collapsible",
         "title": "Жиналмалы",
         "description": "Бұл сөзжұмбақты ашылып-жабылатын жол ретінде көрсету. Біреуін ашу жанындағы басқа жиналмалы сұрақтарды жабады."
       },
       {
+        "property": "collapsed",
         "title": "Жиналған күйде бастау",
         "description": "Жиналмалы болса, тек тақырып пен оның күйін көрсететін жабық жол ретінде бастау."
       },
       {
+        "property": "gradingFormat",
         "title": "Бағалау пішімі",
         "description": "OER Schema: осы бағалаудың бағалау пішімі (мысалы, ұпай, әріп, пайыз, аяқтау)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Оқу мақсаты",
         "description": "OER Schema: осы бағалауға байланысты оқу мақсаты."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Тест атауы",
         "description": "Аналитика жүйелерінде xAPI сәйкестендіруі үшін қолданылатын тест атауы."
       },
       {
+        "property": "forCourse",
         "title": "Курс",
         "description": "OER Schema: осы бағалау арналған курс."
       }

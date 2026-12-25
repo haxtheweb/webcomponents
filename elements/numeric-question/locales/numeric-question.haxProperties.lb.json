@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Fro",
         "description": "Wat d'Léierender gefrot ginn. Schreift en Numm vun enger Variabel a geschweifte Klameren, wéi {d}, fir hire Wäert ze weisen."
       },
       {
+        "property": "unit",
         "title": "Eenheet",
         "description": "Als Text nieft dem Äntwertfeld gewisen, zum Beispill km/h."
       },
       {
+        "property": "answer",
         "title": "Äntwert",
         "description": "Déi richteg Zuel. Eidel loossen, wann eng Formel d'Äntwert ausrechent."
       },
       {
+        "property": "formula",
         "title": "Formel",
         "description": "Rechent d'Äntwert aus de Variabelen aus, zum Beispill d / (t / 60). Kann + - * / ^, Klameren, sqrt() an abs() benotzen. Gëtt amplaz vun der Äntwert benotzt, wann se gesat ass."
       },
       {
+        "property": "variables",
         "title": "Variabelen",
         "description": "Zuelen, déi d'Formel an d'Fro benotzen. Jidderee kritt e Wäert tëscht sengem klengsten a gréissten, a Schrëtt."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Toleranz",
         "description": "Wéi wäit vun der exakter Äntwert et nach gëllt. 0 heescht exakt, oder op d'Kommastellen hei ënnendrënner geronnt."
       },
       {
+        "property": "toleranceType",
         "title": "Toleranztyp",
         "description": "Absolut: plus oder minus d'Toleranz. Prozent: plus oder minus dee Prozentsaz vun der exakter Äntwert.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Kommastellen",
         "description": "D'Léierender ginn opgefuerdert, op sou vill Stellen ze ronnen, an d'Äntwert gëtt doropper geronnt gewisen. Eidel loossen fir keng Ronnung."
       },
       {
+        "property": "maxAttempts",
         "title": "Versich",
         "description": "Wéi oft e Léierende kontrolléiere kann. 0 heescht onbegrenzt."
       },
       {
+        "property": "reroll",
         "title": "Nei Zuelen bei all Versuch",
         "description": "Nei Variabelewäerter zéien, all Kéier wann e Léierende nach eng Kéier probéiert. Seng fréier Äntwert gëtt dann net gewisen, wann en zréckkënnt, just ob se richteg war."
       },
       {
+        "property": "collapsible",
         "title": "Zouklappbar",
         "description": "Dës Fro als Zeil weisen, déi op- an zougeet. Wann eng opgeet, ginn déi aner zouklappbar Froen dernieft zou."
       },
       {
+        "property": "collapsed",
         "title": "Zougeklappt ufänken",
         "description": "Wann zouklappbar, als zou Zeil ufänken, déi just d'Fro an hire Status weist."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Numm vum Quiz",
         "description": "Quiznumm fir d'xAPI-Identifikatioun an Analysesystemer."
       }

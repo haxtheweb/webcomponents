@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Kumbuyo kwa chithunzi",
         "description": "Kumbuyo kwa zithunzi zojambulidwa. Zokha imawonjezera kokha ngati chojambula chingakhale chovuta kuwona patsamba, monga mizere yakuda mu mawonekedwe amdima.",
         "options": {

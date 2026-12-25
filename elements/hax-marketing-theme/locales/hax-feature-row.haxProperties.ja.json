@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "小さなラベル"
       },
       {
+        "property": "heading",
         "title": "見出し"
       },
       {
+        "property": "image",
         "title": "画像"
       },
       {
+        "property": "alt",
         "title": "画像が示すもの"
       },
       {
+        "property": "flip",
         "title": "画像を右側に"
       },
       {
+        "property": "color",
         "title": "影の色（DDD 名、空欄ならパレットに従う）"
       }
     ]

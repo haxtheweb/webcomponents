@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pealkiri",
         "description": "Stsenaariumi nimi, kuvatakse päises."
       },
       {
+        "property": "start",
         "title": "Algusstseen",
         "description": "Stseeni ID, millest õppijad alustavad. Jäta tühjaks, et alustada esimesest stseenist."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rõhuvärv",
         "description": "Valikuline värv päise sildile, nuppudele ja valiku servale."
       }

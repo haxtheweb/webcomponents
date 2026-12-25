@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Дані порівняння (JSON)"
       },
       {
+        "property": "a",
         "title": "ID лівої платформи"
       },
       {
+        "property": "b",
         "title": "ID правої платформи"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Mandharinyuma ya picha",
         "description": "Mandharinyuma nyuma ya picha zilizochorwa. Otomatiki huongeza moja tu wakati mchoro ungekuwa mgumu kuonekana kwenye ukurasa, kama mistari ya giza katika hali ya giza.",
         "options": {

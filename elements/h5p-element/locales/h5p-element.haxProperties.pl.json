@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Plik H5P",
         "description": "Prześlij lub podlinkuj plik .h5p. Jest rozpakowywany w przeglądarce; serwer H5P nie jest potrzebny."
       }

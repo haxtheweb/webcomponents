@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Nome do escenario, mostrado na súa cabeceira."
       },
       {
+        "property": "start",
         "title": "Escena inicial",
         "description": "Id da escena na que comeza o alumnado. Déixao baleiro para comezar na primeira escena."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Cor de realce",
         "description": "Cor opcional para a etiqueta da cabeceira, os botóns e o bordo dunha opción."
       }

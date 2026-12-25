@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "File H5P",
         "description": "Carica o collega un file .h5p. Viene decompresso nel browser; non serve alcun server H5P."
       }

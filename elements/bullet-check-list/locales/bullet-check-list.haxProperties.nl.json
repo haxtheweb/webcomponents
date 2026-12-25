@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Naam van de lijst. Wordt voorgelezen als label van de groep selectievakjes."
       },
       {
+        "property": "items",
         "title": "Items",
         "description": "Elk item is een selectievakje. Aangevinkte of uitgeschakelde items kunnen niet door lezers worden gewijzigd."
       },
       {
+        "property": "ordered",
         "title": "Genummerd",
         "description": "Een genummerde lijst tonen in plaats van een opsommingslijst."
       },
       {
+        "property": "status",
         "title": "Status",
         "description": "Wijzigt de kleuren zodat ze passen bij stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Opslag-ID",
         "description": "Unieke ID om de voortgang van lezers op hun apparaat te onthouden. Wordt automatisch gegenereerd; wijzig hem alleen om voortgang tussen lijsten te delen of om opnieuw te beginnen."
       }

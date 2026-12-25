@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ин кист"
       },
       {
+        "property": "preset",
         "title": "Навъи қаҳрамон"
       },
       {
+        "property": "seed",
         "title": "Тухми қаҳрамон"
       },
       {
+        "property": "color",
         "title": "Ранги саҳна (номи DDD)"
       },
       {
+        "property": "link",
         "title": "Тугма ба куҷо меравад"
       },
       {
+        "property": "label",
         "title": "Матни тугма"
       }
     ]

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "タイトル",
         "description": "ツールの名前。ヘッダーとボタンに表示されます。"
       },
       {
+        "property": "description",
         "title": "説明",
         "description": "学習者がツールで行うこと。ボタンの上に表示されます。"
       },
       {
+        "property": "launchUrl",
         "title": "起動 URL",
         "description": "ツールのアドレス。https:// または http:// で始まる完全なアドレスである必要があります。"
       },
       {
+        "property": "display",
         "title": "開く場所",
         "description": "新しいウィンドウはすべてのツールで使えます。このページ上で開くのは、ほかのサイト内での表示を許可しているツールだけです。",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI ログイン URL",
         "description": "LTI 1.3 のみ: ツールのログイン開始アドレス。これとクライアント ID、デプロイメント ID があると、ボタンは通常のリンクを開く代わりに LTI ログインリクエストを送信します。起動を完了するにはこのサイトの LTI サービスが必要です。"
       },
       {
+        "property": "clientId",
         "title": "LTI クライアント ID",
         "description": "ツールがこのサイトに発行したクライアント ID。秘密ではなく公開の識別子です。キーや秘密情報は絶対にここに入れないでください。"
       },
       {
+        "property": "deploymentId",
         "title": "LTI デプロイメント ID",
         "description": "ツールがこのサイトに発行したデプロイメント ID。秘密ではなく公開の識別子です。"
       },
       {
+        "property": "issuer",
         "title": "LTI 発行者",
         "description": "ツールに対してこのサイトを識別するアドレス。空欄にすると、ページがあるサイトのアドレスを使います。"
       },
       {
+        "property": "embedHeight",
         "title": "ページ上の高さ",
         "description": "このページ上でツールを開いたときの高さ（ピクセル、200～2000）。"
       },
       {
+        "property": "accentColor",
         "title": "アクセントカラー",
         "description": "ヘッダーのチップとボタンの色。空欄にするとテーマに従います。"
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI ログインヒント",
         "description": "このサイトの LTI サービスが学習者を認識するために使う不透明な値。通常はここに保存せず、lti-launch-request イベントを通じてサイトが提供します。パスワードやキーは絶対に入れないでください。"
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI メッセージヒント",
         "description": "このサイトの LTI サービスがこの起動を認識するために使う不透明な値。通常はここに保存せず、サイトが提供します。"
       }

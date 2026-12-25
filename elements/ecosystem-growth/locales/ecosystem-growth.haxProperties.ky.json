@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Өсүш маалыматтары",
         "description": "Өсүш JSON файлдары турган папканын URL дареги (PRAW аларды hax.cloud/data/growth/ дарегине жарыялайт)."
       },
       {
+        "property": "view",
         "title": "Биринчи көрүнүш",
         "description": "Кайсы көрүнүш биринчи ачылат.",
         "options": {

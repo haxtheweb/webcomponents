@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Unde duce",
         "options": {
           "cloud": "hax.cloud, povestea",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adresa pe acel site (o poveste pe hax.cloud arată ca stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Despre ce este"
       },
       {
+        "property": "compact",
         "title": "Cip mic"
       },
       {
+        "property": "named",
         "title": "Afișați în buton despre ce este"
       }
     ]

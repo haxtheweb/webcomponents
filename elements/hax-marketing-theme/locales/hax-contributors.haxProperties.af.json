@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Roosterlêer (JSON)"
       },
       {
+        "property": "show",
         "title": "Aansig: landed, lab of code"
       },
       {
+        "property": "limit",
         "title": "Meeste mense om te wys (0 is almal)"
       }
     ]

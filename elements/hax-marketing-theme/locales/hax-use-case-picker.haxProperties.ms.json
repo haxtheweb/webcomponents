@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Alamat HAX dalam pelayar",
         "description": "Destinasi pautan; ?skeleton= dan &name= ditambahkan padanya"
       },
       {
+        "property": "exclude",
         "title": "Laman permulaan untuk dikecualikan",
         "description": "Nama mesin, dipisahkan dengan koma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Senarai laman permulaan",
         "description": "Alamat senarai rangka (format yang dibaca oleh app-hax)"
       }

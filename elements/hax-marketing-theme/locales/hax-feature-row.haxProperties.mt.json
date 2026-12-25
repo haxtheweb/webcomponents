@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Tikketta żgħira"
       },
       {
+        "property": "heading",
         "title": "Intestatura"
       },
       {
+        "property": "image",
         "title": "Stampa"
       },
       {
+        "property": "alt",
         "title": "X'turi l-istampa"
       },
       {
+        "property": "flip",
         "title": "Stampa fuq il-lemin"
       },
       {
+        "property": "color",
         "title": "Kulur tad-dell (isem DDD, vojt isegwi l-paletta)"
       }
     ]

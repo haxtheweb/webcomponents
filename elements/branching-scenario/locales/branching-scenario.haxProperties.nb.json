@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tittel",
         "description": "Navnet på scenarioet, vist i toppteksten."
       },
       {
+        "property": "start",
         "title": "Startscene",
         "description": "Scene-ID-en til scenen elevene starter i. La stå tomt for å starte i den første scenen."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksentfarge",
         "description": "Valgfri farge for toppetiketten, knappene og kanten på et valg."
       }

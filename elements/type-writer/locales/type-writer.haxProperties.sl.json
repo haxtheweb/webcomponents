@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Besedilo",
         "description": "Besedilo, ki se izpiše, ko se element pomakne v pogled."
       },
       {
+        "property": "typing",
         "title": "Tipkanje",
         "description": "Prikaži utripajoč kazalec; element to nastavi med tipkanjem."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Zakasnitev",
         "description": "Milisekunde čakanja pred začetkom tipkanja."
       },
       {
+        "property": "cursorDuration",
         "title": "Trajanje kazalca",
         "description": "Milisekunde, ko kazalec utripa po izpisu besedila."
       },
       {
+        "property": "speed",
         "title": "Hitrost",
         "description": "Milisekunde na znak; nižja števila tipkajo hitreje."
       }

@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Bilder",
         "description": "Die Bilder in der Galerie. Werden hier nicht bearbeitet: Die Seitenstruktur nutzt sie, um zu wissen, welche Blöcke abgelegt werden können."
       }

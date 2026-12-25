@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "誰なのか"
       },
       {
+        "property": "preset",
         "title": "キャラクターの種類"
       },
       {
+        "property": "seed",
         "title": "キャラクターのシード"
       },
       {
+        "property": "color",
         "title": "ステージの色（DDD 名）"
       },
       {
+        "property": "link",
         "title": "ボタンのリンク先"
       },
       {
+        "property": "label",
         "title": "ボタンのテキスト"
       }
     ]

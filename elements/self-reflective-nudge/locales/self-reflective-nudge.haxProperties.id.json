@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Jenis input",
         "description": "Cara siswa melaporkan kondisinya. Keduanya memakai skala 0 sampai 4 (nilai: F=0, D=1, C=2, B=3, A=4; suasana hati: sangat rendah=0 sampai luar biasa=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pertanyaan",
         "description": "Pertanyaan untuk siswa. Biarkan kosong untuk memakai bawaan sesuai jenis input."
       },
       {
+        "property": "nudges",
         "title": "Dorongan",
         "description": "Umpan balik yang ditampilkan untuk rentang jawaban tertentu. Rentang pertama yang cocok akan digunakan."
       }

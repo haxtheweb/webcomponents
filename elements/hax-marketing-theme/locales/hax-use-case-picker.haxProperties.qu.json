@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX navegadorpi tiyana",
         "description": "T'inki maypichus kichakun; ?skeleton= &name= yapasqa"
       },
       {
+        "property": "exclude",
         "title": "Saqinapaq qallariy kitikuna",
         "description": "Máquina sutikuna, comawan t'aqasqa"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Qallariy kitikuna lista",
         "description": "Skeleton listap tiyanan (app-hax ñawinchasqan laya)"
       }

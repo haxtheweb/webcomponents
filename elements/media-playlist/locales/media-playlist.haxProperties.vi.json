@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Phương tiện",
         "description": "Video và âm thanh trong danh sách phát. Không chỉnh sửa ở đây: dàn ý trang dùng nó để biết khối nào có thể thả vào bên trong."
       },

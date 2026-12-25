@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Ta'ãnga hapykuegua",
         "description": "Hapykuegua ta'ãngahaipy rapykuépe. Automático ombojoapy peteĩ añoite ta'ãngahaipy hasyramo ojehecha hag̃ua kuatiaroguépe, techapyrã tysýi pytũ pytũ rekópe.",
         "options": {

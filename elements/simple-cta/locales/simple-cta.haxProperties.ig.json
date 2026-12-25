@@ -21,6 +21,7 @@
         "description": "Zoo akara ngosi e ji eme ka ederede pụta ìhè"
       },
       {
+        "property": "appearance",
         "title": "Ọdịdị",
         "description": "Ole nlebara anya bọtịnụ ahụ nwere.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Nha",
         "description": "Nha bọtịnụ.",
         "options": {

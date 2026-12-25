@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nama"
       },
       {
+        "property": "phrase",
         "title": "Frasa"
       },
       {
+        "property": "icon",
         "title": "Ikon"
       },
       {
+        "property": "color",
         "title": "Warna (nama DDD)"
       },
       {
+        "property": "order",
         "title": "Tonggak yang mana, 1 hingga 7"
       },
       {
+        "property": "compact",
         "title": "Kad kecil"
       },
       {
+        "property": "link",
         "title": "Kedudukan nama"
       }
     ]

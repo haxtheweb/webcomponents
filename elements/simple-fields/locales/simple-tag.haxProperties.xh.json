@@ -16,6 +16,7 @@
         "description": "Fumana umbala ogqamisayo kumbhalo weleyibhile ngokuzenzekelayo."
       },
       {
+        "property": "variant",
         "title": "Intsingiselo",
         "description": "Nika ithegi umbala wentsingiselo. Shiya kungenanto kwithegi engathathi cala.",
         "options": {

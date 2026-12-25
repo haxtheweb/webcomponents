@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-Datei",
         "description": "Lade eine .h5p-Datei hoch oder verlinke sie. Sie wird im Browser entpackt; kein H5P-Server erforderlich."
       }

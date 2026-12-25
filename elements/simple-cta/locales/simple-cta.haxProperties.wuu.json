@@ -21,6 +21,7 @@
         "description": "隐藏用来强调文字个图标"
       },
       {
+        "property": "appearance",
         "title": "外观",
         "description": "按钮有多少强调。",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "大小",
         "description": "按钮大小。",
         "options": {

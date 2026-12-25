@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Тизме файлы (JSON)"
       },
       {
+        "property": "show",
         "title": "Көрүнүш: landed, lab же code"
       },
       {
+        "property": "limit",
         "title": "Эң көп канча адам көрсөтүлөт (0 — баары)"
       }
     ]

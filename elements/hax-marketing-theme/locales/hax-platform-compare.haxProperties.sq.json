@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Të dhënat e krahasimit (JSON)"
       },
       {
+        "property": "a",
         "title": "ID-ja e platformës majtas"
       },
       {
+        "property": "b",
         "title": "ID-ja e platformës djathtas"
       }
     ]

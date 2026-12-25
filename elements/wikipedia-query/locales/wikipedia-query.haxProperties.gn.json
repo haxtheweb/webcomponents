@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Ñe'ẽryru réra",
         "description": "Ñe'ẽ ehekava'erã Wikipediápe."
       },
       {
+        "property": "hideTitle",
         "title": "Mokañy téra",
         "description": "Ojehechaukava'erãpa ñe'ẽryru téra."
       },
       {
+        "property": "language",
         "title": "Ñe'ẽ",
         "description": "Ñe'ẽryru ñe'ẽ.",
         "options": {

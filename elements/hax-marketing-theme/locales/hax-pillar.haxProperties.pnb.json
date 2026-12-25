@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ناں"
       },
       {
+        "property": "phrase",
         "title": "جملہ"
       },
       {
+        "property": "icon",
         "title": "آئیکن"
       },
       {
+        "property": "color",
         "title": "رنگ (DDD ناں)"
       },
       {
+        "property": "order",
         "title": "کیہڑا تھم، 1 توں 7"
       },
       {
+        "property": "compact",
         "title": "نکا کارڈ"
       },
       {
+        "property": "link",
         "title": "ناں کتھے جاندا اے"
       }
     ]

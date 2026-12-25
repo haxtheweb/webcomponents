@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "براؤزر میں HAX کا پتہ",
         "description": "لنک کہاں کھلتا ہے؛ اس میں ?skeleton= اور &name= شامل کیے جاتے ہیں"
       },
       {
+        "property": "exclude",
         "title": "نکالی جانے والی ابتدائی سائٹیں",
         "description": "مشینی نام، کوما سے الگ"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "ابتدائی سائٹوں کی فہرست",
         "description": "skeleton فہرست کا پتہ (وہ فارمیٹ جو app-hax پڑھتا ہے)"
       }

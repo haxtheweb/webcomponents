@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Qillqa",
         "description": "Elemento rikhuriptin qillqakunanpaq qillqa."
       },
       {
+        "property": "typing",
         "title": "Qillqachkan",
         "description": "Ch'irmiq cursorta rikuchiy; elementom qillqachkaspa kayta churan."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Suyay",
         "description": "Qillqay qallarinanpaq ñawpaqta suyana milisegundokuna."
       },
       {
+        "property": "cursorDuration",
         "title": "Cursorpa unaynin",
         "description": "Qillqa qillqasqa kaptin cursor ch'irmichkallan milisegundokuna."
       },
       {
+        "property": "speed",
         "title": "Usqhay",
         "description": "Sapa siq'ipaq milisegundokuna; aswan pisi yupaykunaqa aswan usqhaytam qillqan."
       }

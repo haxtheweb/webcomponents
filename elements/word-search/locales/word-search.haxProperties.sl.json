@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Kaj morajo učenci najti, prikazano v glavi."
       },
       {
+        "property": "words",
         "title": "Besede",
         "description": "Besede za skrivanje. Presledki in ločila so iz mreže izpuščeni. Besede, ki se ne prilegajo, so med urejanjem navedene in za učence izpuščene."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Velikost mreže",
         "description": "Črk na stranico, 4 do 16. Pustite prazno, da se prilagodi najdaljši besedi (do 12). Več kot 12 se na telefonu pomika vstran."
       },
       {
+        "property": "diagonal",
         "title": "Diagonalne besede",
         "description": "Skrij besede tudi diagonalno. Težje."
       },
       {
+        "property": "backwards",
         "title": "Besede nazaj",
         "description": "Skrij tudi besede, zapisane nazaj. Težje."
       },
       {
+        "property": "accentColor",
         "title": "Poudarjalna barva",
         "description": "Izbirna barva za značko v glavi, izbrano prvo črko in gumb."
       }

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "タイトル",
         "description": "チャートの見出し。アクセシブルな名前としても使われます。"
       },
       {
+        "property": "maxScore",
         "title": "最大スコア",
         "description": "目盛りの最大値。"
       },
       {
+        "property": "categories",
         "title": "カテゴリー",
         "description": "1 行に 1 カテゴリー。3 つ以上必要です。"
       },
       {
+        "property": "scores",
         "title": "スコア",
         "description": "カンマ区切りの数値。カテゴリーと同じ順番で 1 つずつ。"
       },
       {
+        "property": "targetScores",
         "title": "目標スコア",
         "description": "カンマ区切りの数値。カテゴリーと同じ順番で 1 つずつ。"
       },
       {
+        "property": "showLegend",
         "title": "凡例を表示",
         "description": "スコアと目標の名前を示す凡例を表示します。"
       },
       {
+        "property": "compact",
         "title": "コンパクト",
         "description": "ラベル、凡例、データ表のない小さなチャート。点にホバーすると値が表示されます。"
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "スコアのラベル",
         "description": "スコアの凡例と表のラベル。"
       },
       {
+        "property": "targetLabel",
         "title": "目標のラベル",
         "description": "目標の凡例と表のラベル。"
       }

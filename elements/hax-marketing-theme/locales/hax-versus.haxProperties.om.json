@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Mata-duree"
       },
       {
+        "property": "link",
         "title": "Qabduun eessa deema"
       },
       {
+        "property": "label",
         "title": "Barreeffama qabduu"
       },
       {
+        "property": "left",
         "title": "Sanyii taatoo bitaa"
       },
       {
+        "property": "right",
         "title": "Sanyii taatoo mirgaa"
       }
     ]

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "عنوان",
         "description": "اوزار جو نالو. اهو هيڊر ۽ بٽڻ تي ڏيکاريو وڃي ٿو."
       },
       {
+        "property": "description",
         "title": "وضاحت",
         "description": "سکندڙ اوزار ۾ ڇا ڪن ٿا، بٽڻ مٿان ڏيکاريل."
       },
       {
+        "property": "launchUrl",
         "title": "لانچ URL",
         "description": "اوزار جو پتو. اهو مڪمل پتو هجڻ گهرجي جيڪو https:// يا http:// سان شروع ٿئي."
       },
       {
+        "property": "display",
         "title": "۾ کوليو",
         "description": "نئين ونڊو هر اوزار سان ڪم ڪري ٿي. هن صفحي تي رڳو انهن اوزارن سان ڪم ڪري ٿو جيڪي ٻي سائيٽ اندر ڏيکارڻ جي اجازت ڏين ٿا.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI لاگ ان URL",
         "description": "رڳو LTI 1.3: اوزار جي لاگ ان شروعات جو پتو. هن، client ID ۽ deployment ID سان بٽڻ سادي لنڪ کولڻ بدران LTI لاگ ان درخواست موڪلي ٿو. لانچ مڪمل ڪرڻ لاءِ هن سائيٽ جي LTI سروس گهرجي."
       },
       {
+        "property": "clientId",
         "title": "LTI ڪلائنٽ ID",
         "description": "اهو client ID جيڪو اوزار هن سائيٽ کي ڏنو. عوامي سڃاڻپ، راز ناهي: هتي ڪڏهن به ڪنجيون يا راز نه رکو."
       },
       {
+        "property": "deploymentId",
         "title": "LTI ڊيپلائمينٽ ID",
         "description": "اهو deployment ID جيڪو اوزار هن سائيٽ کي ڏنو. عوامي سڃاڻپ، راز ناهي."
       },
       {
+        "property": "issuer",
         "title": "LTI جاري ڪندڙ",
         "description": "اهو پتو جيڪو اوزار کي هن سائيٽ جي سڃاڻپ ڪرائي ٿو. ان سائيٽ جو پتو استعمال ڪرڻ لاءِ خالي ڇڏيو جنهن تي صفحو آهي."
       },
       {
+        "property": "embedHeight",
         "title": "صفحي تي اوچائي",
         "description": "هن صفحي تي کلڻ وقت اوزار جي اوچائي، پڪسلن ۾ (200 کان 2000)."
       },
       {
+        "property": "accentColor",
         "title": "نمايان رنگ",
         "description": "هيڊر چپ ۽ بٽڻ جو رنگ. ٿيم جي پيروي لاءِ خالي ڇڏيو."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI لاگ ان اشارو",
         "description": "هڪ مبهم قدر جيڪا هن سائيٽ جي LTI سروس سکندڙ کي سڃاڻڻ لاءِ استعمال ڪري ٿي. عام طور تي سائيٽ lti-launch-request واقعي ذريعي ڏئي ٿي، هتي محفوظ نٿي ڪئي وڃي. ڪڏهن به پاسورڊ يا ڪنجي ناهي."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI پيغام اشارو",
         "description": "هڪ مبهم قدر جيڪا هن سائيٽ جي LTI سروس هن لانچ کي سڃاڻڻ لاءِ استعمال ڪري ٿي. عام طور تي سائيٽ ڏئي ٿي، هتي محفوظ نٿي ڪئي وڃي."
       }

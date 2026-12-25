@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Getal om nei op te tellen"
       },
       {
+        "property": "prefix",
         "title": "Foar it getal"
       },
       {
+        "property": "suffix",
         "title": "Nei it getal"
       },
       {
+        "property": "value",
         "title": "Wurden ynstee fan in getal"
       },
       {
+        "property": "label",
         "title": "Wat it telt"
-      },
-      {
-        "title": "Ferhaaladres op hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

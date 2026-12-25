@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "ID-ya dîmenê",
         "description": "Bijare bi çi ve girê didin: girêdanek bo # û piştre vê ID-yê ber bi vê dîmenê ve diçe. Tîp, hejmar û xêzik."
       },
       {
+        "property": "heading",
         "title": "Sernav",
         "description": "Sernavê dîmenê."
       },
       {
+        "property": "ending",
         "title": "Dawî",
         "description": "Gelo ev dîmen rêyekê diqedîne, û çawa derket.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Puan",
         "description": "Puan ji bo gihîştina vê dawiyê. Puana dawiyê ya herî bilind di senaryoyê de herî zêde ye."
       }

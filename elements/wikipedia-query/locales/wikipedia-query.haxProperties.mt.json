@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Isem l-artiklu",
         "description": "Kliem biex tfittex f'Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Aħbi t-titlu",
         "description": "Jekk titlu tal-artiklu għandu jintwera jew le."
       },
       {
+        "property": "language",
         "title": "Lingwa",
         "description": "Il-lingwa tal-artiklu.",
         "options": {

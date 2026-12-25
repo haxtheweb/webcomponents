@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Vraag",
         "description": "Wat leerders gevra word. Skryf 'n veranderlike se naam tussen krulhakies, soos {d}, om sy waarde te wys."
       },
       {
+        "property": "unit",
         "title": "Eenheid",
         "description": "As teks langs die antwoordveld gewys, byvoorbeeld km/h."
       },
       {
+        "property": "answer",
         "title": "Antwoord",
         "description": "Die korrekte getal. Laat leeg wanneer 'n formule die antwoord uitwerk."
       },
       {
+        "property": "formula",
         "title": "Formule",
         "description": "Werk die antwoord uit die veranderlikes uit, byvoorbeeld d / (t / 60). Kan + - * / ^, hakies, sqrt() en abs() gebruik. Word in plaas van die antwoord gebruik wanneer dit gestel is."
       },
       {
+        "property": "variables",
         "title": "Veranderlikes",
         "description": "Getalle wat die formule en die vraag gebruik. Elkeen kry 'n waarde tussen sy laagste en hoogste, in stappe."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Toleransie",
         "description": "Hoe ver van die presiese antwoord nog tel. 0 beteken presies, of afgerond tot die desimale plekke hieronder."
       },
       {
+        "property": "toleranceType",
         "title": "Toleransietipe",
         "description": "Absoluut: plus of minus die toleransie. Persent: plus of minus daardie persentasie van die presiese antwoord.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Desimale plekke",
         "description": "Leerders word gevra om tot soveel plekke af te rond, en die antwoord word so afgerond gewys. Laat leeg vir geen afronding."
       },
       {
+        "property": "maxAttempts",
         "title": "Pogings",
         "description": "Hoeveel keer 'n leerder kan kontroleer. 0 beteken onbeperk."
       },
       {
+        "property": "reroll",
         "title": "Nuwe getalle by elke poging",
         "description": "Trek nuwe veranderlike waardes elke keer as 'n leerder weer probeer. Hul vorige antwoord word dan nie gewys wanneer hulle terugkom nie, net of hulle dit reg gehad het."
       },
       {
+        "property": "collapsible",
         "title": "Invoubaar",
         "description": "Wys hierdie vraag as 'n ry wat oop- en toemaak. Om een oop te maak, maak die ander invoubare vrae langsaan toe."
       },
       {
+        "property": "collapsed",
         "title": "Begin ingevou",
         "description": "Wanneer invoubaar, begin as 'n toe ry wat net die vraag en sy status wys."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Naam van die vasvra",
         "description": "Vasvranaam wat vir xAPI-identifikasie in analitiese stelsels gebruik word."
       }

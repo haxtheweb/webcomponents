@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Πού οδηγεί",
         "options": {
           "cloud": "hax.cloud, η ιστορία",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Διεύθυνση σε εκείνον τον ιστότοπο (μια ιστορία στο hax.cloud μοιάζει με stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Τι αφορά"
       },
       {
+        "property": "compact",
         "title": "Μικρή ετικέτα"
       },
       {
+        "property": "named",
         "title": "Εμφάνιση του θέματος στο κουμπί"
       }
     ]

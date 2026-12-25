@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Браузердагы HAX адресы",
         "description": "Сылтама кайда ачыла; аңа ?skeleton= һәм &name= өстәлә"
       },
       {
+        "property": "exclude",
         "title": "Төшереп калдырыла торган башлангыч сайтлар",
         "description": "Машина исемнәре, өтер белән аерылган"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Башлангыч сайтлар исемлеге",
         "description": "Скелетлар исемлегенең адресы (app-hax укый торган формат)"
       }

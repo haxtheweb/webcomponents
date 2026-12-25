@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "Nome da ferramenta. Aparece no cabeçalho e no botão."
       },
       {
+        "property": "description",
         "title": "Descrição",
         "description": "O que os alunos fazem na ferramenta, mostrado acima do botão."
       },
       {
+        "property": "launchUrl",
         "title": "URL de lançamento",
         "description": "Endereço da ferramenta. Deve ser um endereço completo que comece com https:// ou http://."
       },
       {
+        "property": "display",
         "title": "Abrir em",
         "description": "Uma nova janela funciona com qualquer ferramenta. Nesta página só funciona com ferramentas que permitem ser exibidas dentro de outro site.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "URL de login LTI",
         "description": "Somente LTI 1.3: o endereço de início de login da ferramenta. Com ele, um client ID e um deployment ID, o botão envia uma solicitação de login LTI em vez de abrir um link simples. Concluir o lançamento requer o serviço LTI deste site."
       },
       {
+        "property": "clientId",
         "title": "Client ID LTI",
         "description": "O client ID que a ferramenta deu a este site. Um identificador público, não um segredo: nunca coloque chaves ou segredos aqui."
       },
       {
+        "property": "deploymentId",
         "title": "Deployment ID LTI",
         "description": "O deployment ID que a ferramenta deu a este site. Um identificador público, não um segredo."
       },
       {
+        "property": "issuer",
         "title": "Emissor LTI",
         "description": "O endereço que identifica este site para a ferramenta. Deixe vazio para usar o endereço do site em que a página está."
       },
       {
+        "property": "embedHeight",
         "title": "Altura na página",
         "description": "Altura da ferramenta quando abre nesta página, em pixels (200 a 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Cor de destaque",
         "description": "Cor do chip do cabeçalho e do botão. Deixe vazio para seguir o tema."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "Dica de login LTI",
         "description": "Um valor opaco que o serviço LTI deste site usa para reconhecer o aluno. Normalmente fornecido pelo site pelo evento lti-launch-request em vez de salvo aqui. Nunca uma senha ou chave."
       },
       {
+        "property": "ltiMessageHint",
         "title": "Dica de mensagem LTI",
         "description": "Um valor opaco que o serviço LTI deste site usa para reconhecer este lançamento. Normalmente fornecido pelo site em vez de salvo aqui."
       }

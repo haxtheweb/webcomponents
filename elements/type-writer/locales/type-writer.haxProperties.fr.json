@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Texte",
         "description": "Le texte à taper une fois que l'élément défile dans la vue."
       },
       {
+        "property": "typing",
         "title": "Frappe",
         "description": "Afficher le curseur clignotant ; l'élément le définit pendant qu'il tape."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Délai",
         "description": "Millisecondes d'attente avant le début de la frappe."
       },
       {
+        "property": "cursorDuration",
         "title": "Durée du curseur",
         "description": "Millisecondes pendant lesquelles le curseur continue de clignoter après la frappe du texte."
       },
       {
+        "property": "speed",
         "title": "Vitesse",
         "description": "Millisecondes par caractère ; plus le nombre est petit, plus la frappe est rapide."
       }

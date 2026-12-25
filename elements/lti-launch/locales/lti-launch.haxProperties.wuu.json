@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "标题",
         "description": "工具个名字。显示辣标题搭按钮上。"
       },
       {
+        "property": "description",
         "title": "描述",
         "description": "学习者辣工具里做啥，显示辣按钮上头。"
       },
       {
+        "property": "launchUrl",
         "title": "启动 URL",
         "description": "工具个地址。必须是以 https:// 或者 http:// 开头个完整地址。"
       },
       {
+        "property": "display",
         "title": "打开方式",
         "description": "新窗口对所有工具侪好用。“辣迭页”只对允许辣别个网站里显示个工具好用。",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI 登录 URL",
         "description": "只限 LTI 1.3：工具个登录发起地址。有了迭个、客户端 ID 搭部署 ID，按钮会发 LTI 登录请求，勿开普通链接。完成启动要迭个网站个 LTI 服务。"
       },
       {
+        "property": "clientId",
         "title": "LTI 客户端 ID",
         "description": "工具拨迭个网站个客户端 ID。是公开标识，勿是秘密：千万勿要辣迭搭放密钥或者秘密。"
       },
       {
+        "property": "deploymentId",
         "title": "LTI 部署 ID",
         "description": "工具拨迭个网站个部署 ID。是公开标识，勿是秘密。"
       },
       {
+        "property": "issuer",
         "title": "LTI 签发者",
         "description": "向工具标识迭个网站个地址。空辣海就用页面所辣网站个地址。"
       },
       {
+        "property": "embedHeight",
         "title": "页面上个高度",
         "description": "工具辣迭页打开个辰光个高度，单位像素（200 到 2000）。"
       },
       {
+        "property": "accentColor",
         "title": "强调色",
         "description": "标题标签搭按钮个颜色。空辣海就跟主题走。"
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI 登录提示",
         "description": "迭个网站个 LTI 服务用来认出学习者个一个不透明值。通常由网站通过 lti-launch-request 事件提供，勿辣迭搭保存。从来勿是密码或者密钥。"
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI 消息提示",
         "description": "迭个网站个 LTI 服务用来认出迭次启动个一个不透明值。通常由网站提供，勿辣迭搭保存。"
       }

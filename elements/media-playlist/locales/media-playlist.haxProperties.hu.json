@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Média",
         "description": "A lejátszási lista videói és hangjai. Itt nem szerkeszthető: az oldalvázlat ebből tudja, mely blokkok ejthetők bele."
       },

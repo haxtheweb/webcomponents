@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Skjölunargagnaskrá",
         "description": "Skjölunargögnin sem fylgja íhlutnum (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Söguborð leiðsagnar",
         "description": "Hreyfisöguborðið sem fylgir íhlutnum (tag.motion.json). Valfrjálst."
       },
       {
+        "property": "videoSrc",
         "title": "Kennslumyndband",
         "description": "Stutt myndband um íhlutinn (YouTube, Vimeo eða myndbandsskrá). Kemur í stað myndbandsins í skjölunargögnunum."
       },
       {
+        "property": "tab",
         "title": "Opna á flipa",
         "description": "Hvaða flipi birtist fyrst.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Spila leiðsögn sjálfkrafa",
         "description": "Hefja leiðsögnina um leið og spilarinn birtist. Hunsað þegar lesandinn kýs minni hreyfingu."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Efni leiðsagnar",
         "description": "Fyrir íhluti með margar leiðsagnir, hvaða efni á að opna fyrst (til dæmis add-blocks). Skildu eftir autt fyrir aðalleiðsögnina."
       },
       {
+        "property": "demoHref",
         "title": "Tengill á lifandi sýnidæmi",
         "description": "Hvert hnappurinn Opna frumkóða sýnidæmis vísar. Sjálfgefið er sýnidæmamappan í geymslunni."
       },
       {
+        "property": "docsHref",
         "title": "Tengill á skjölun",
         "description": "Hvert hnappurinn fyrir alla skjölunina vísar, til dæmis á samsvarandi Learn HAX-síðu."
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Angka tujuan hitungan"
       },
       {
+        "property": "prefix",
         "title": "Sebelum angka"
       },
       {
+        "property": "suffix",
         "title": "Setelah angka"
       },
       {
+        "property": "value",
         "title": "Kata-kata alih-alih angka"
       },
       {
+        "property": "label",
         "title": "Apa yang dihitung"
-      },
-      {
-        "title": "Alamat cerita di hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

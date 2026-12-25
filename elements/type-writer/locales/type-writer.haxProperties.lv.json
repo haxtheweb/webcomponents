@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teksts",
         "description": "Teksts, kas jāieraksta, tiklīdz elements ieritinās skatā."
       },
       {
+        "property": "typing",
         "title": "Rakstīšana",
         "description": "Rādīt mirgojošu kursoru; elements to iestata, kamēr raksta."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Aizture",
         "description": "Milisekundes, kas jāgaida pirms rakstīšanas sākuma."
       },
       {
+        "property": "cursorDuration",
         "title": "Kursora ilgums",
         "description": "Milisekundes, cik ilgi kursors turpina mirgot pēc teksta uzrakstīšanas."
       },
       {
+        "property": "speed",
         "title": "Ātrums",
         "description": "Milisekundes uz rakstzīmi; mazāki skaitļi raksta ātrāk."
       }

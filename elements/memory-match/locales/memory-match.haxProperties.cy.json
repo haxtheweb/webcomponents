@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teitl",
         "description": "Yr anogwr a ddangosir yn y pennawd, er enghraifft: Cyfatebwch y term i'w swydd."
       },
       {
+        "property": "pairs",
         "title": "Parau",
         "description": "Mae pob pâr yn ddau gerdyn sy'n perthyn i'w gilydd, fel arfer term a'i ystyr. Mae angen testun, delwedd, neu'r ddau ar ochr."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Lliw acen",
         "description": "Lliw dewisol ar gyfer sglodyn y pennawd, cefnau'r cardiau a'r botwm."
       }

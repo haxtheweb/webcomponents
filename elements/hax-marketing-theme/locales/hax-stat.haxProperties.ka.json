@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "რიცხვი, რომლამდეც ითვლის"
       },
       {
+        "property": "prefix",
         "title": "რიცხვის წინ"
       },
       {
+        "property": "suffix",
         "title": "რიცხვის შემდეგ"
       },
       {
+        "property": "value",
         "title": "სიტყვები რიცხვის ნაცვლად"
       },
       {
+        "property": "label",
         "title": "რას ითვლის"
-      },
-      {
-        "title": "ისტორიის მისამართი hax.cloud-ზე (stories/ee450a19)"
       },
       {
         "property": "story",

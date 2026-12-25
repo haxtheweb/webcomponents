@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Fajl tad-data tad-dokumenti",
         "description": "Id-data tad-dokumenti li tiġi mal-element (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Storyboard tal-gwida",
         "description": "L-istoryboard tal-moviment li jiġi mal-element (tag.motion.json). Fakultattiv."
       },
       {
+        "property": "videoSrc",
         "title": "Tutorial bil-vidjo",
         "description": "Vidjo qasir dwar l-element (YouTube, Vimeo jew fajl tal-vidjo). Jieħu post il-vidjo fid-data tad-dokumenti."
       },
       {
+        "property": "tab",
         "title": "Iftaħ fuq it-tab",
         "description": "Liema tab tidher l-ewwel.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Ħaddem il-gwida awtomatikament",
         "description": "Ibda l-gwida hekk kif jidher il-plejer. Injorat meta l-qarrej jippreferi moviment imnaqqas."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Suġġett tal-gwida",
         "description": "Għal elementi b'diversi gwidi, liema suġġett jinfetaħ l-ewwel (pereżempju add-blocks). Ħallih vojt għal dak prinċipali."
       },
       {
+        "property": "demoHref",
         "title": "Link tad-demo diretta",
         "description": "Fejn tmur il-buttuna Iftaħ is-sors tad-demo. B'mod default il-folder tad-demo fir-repożitorju."
       },
       {
+        "property": "docsHref",
         "title": "Link tad-dokumentazzjoni",
         "description": "Fejn tmur il-buttuna tad-dokumentazzjoni sħiħa, pereżempju l-paġna ta' Learn HAX li taqbel."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Silt",
         "description": "Rühma nimi, mille ekraanilugejad ette loevad, näiteks Nõuanded või Mis on uut."
       },
       {
+        "slot": "",
         "title": "Märkmed",
         "description": "Rühma stoppmärkused. Lisada saab ka juhendikaarte, kõrvalmärkusi ja raamitud tsitaate."
       }

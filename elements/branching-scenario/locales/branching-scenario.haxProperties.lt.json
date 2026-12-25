@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pavadinimas",
         "description": "Scenarijaus pavadinimas, rodomas jo antraštėje."
       },
       {
+        "property": "start",
         "title": "Pradinė scena",
         "description": "Scenos, nuo kurios pradeda besimokantieji, ID. Palikite tuščią, kad būtų pradedama nuo pirmos scenos."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Akcento spalva",
         "description": "Pasirinktinė antraštės žymės, mygtukų ir pasirinkimo krašto spalva."
       }

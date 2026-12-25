@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nhãn",
         "description": "Tên nhóm mà trình đọc màn hình thông báo, như Mẹo hoặc Có gì mới."
       },
       {
+        "slot": "",
         "title": "Ghi chú",
         "description": "Các ghi chú dừng trong nhóm. Cũng có thể thêm thẻ hướng dẫn, ghi chú bên lề và trích dẫn có khung."
       }

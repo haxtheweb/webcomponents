@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulli",
         "description": "Emri i këtij ushtrimi, i shfaqur në kokën e tij."
       },
       {
+        "property": "operations",
         "title": "Veprimet",
         "description": "Cilat lloje ushtrimesh pyeten. Nxënësit mund të çaktivizojnë cilindo prej tyre para se të fillojnë.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Numri më i vogël",
         "description": "Numri më i vogël i përdorur në një ushtrim. Numra të plotë, 0 ose më shumë."
       },
       {
+        "property": "max",
         "title": "Numri më i madh",
         "description": "Numri më i madh i përdorur në një ushtrim. Përgjigjet e pjesëtimit dhe pjesëtuesit mbeten gjithashtu në këtë interval."
       },
       {
+        "property": "count",
         "title": "Numri i ushtrimeve",
         "description": "Sa ushtrime ka në një raund (1 deri në 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Kufiri kohor",
         "description": "Sekondat e lejuara për një raund të plotë. 0 do të thotë pa kohëmatës, që është parazgjedhja: ushtrimet me kohë i dështojnë nxënësit që kanë nevojë për më shumë kohë. Kur caktohet, nxënësit mund ta çaktivizojnë vetë kohëmatësin."
       },
       {
+        "property": "accentColor",
         "title": "Ngjyra theksuese",
         "description": "Ngjyra e etiketës së kokës dhe e butonave. Lëre bosh për të ndjekur temën."
       }

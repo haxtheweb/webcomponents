@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Pieni nimiö"
       },
       {
+        "property": "heading",
         "title": "Otsikko"
       },
       {
+        "property": "image",
         "title": "Kuva"
       },
       {
+        "property": "alt",
         "title": "Mitä kuva esittää"
       },
       {
+        "property": "flip",
         "title": "Kuva oikealla"
       },
       {
+        "property": "color",
         "title": "Varjon väri (DDD-nimi, tyhjä seuraa palettia)"
       }
     ]

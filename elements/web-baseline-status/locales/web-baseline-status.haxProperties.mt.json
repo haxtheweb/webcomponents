@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID tal-karatteristika",
         "description": "ID tal-karatteristika web, pereżempju anchor-positioning. Sib l-IDs fuq webstatus.dev; l-ID hija l-aħħar parti tal-URL ta' paġna ta' karatteristika."
       }

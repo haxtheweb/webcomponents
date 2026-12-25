@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Мітка",
         "description": "Що вимірює число."
       },
       {
+        "property": "value",
         "title": "Значення",
         "description": "Число. Звичайне число групується за мовою сторінки; усе інше показується як написано."
       },
       {
+        "property": "change",
         "title": "Зміна",
         "description": "Як воно змінилося, словами, наприклад 6% цього семестру."
       },
       {
+        "property": "trend",
         "title": "Напрямок",
         "description": "Чи зміна вгору, чи вниз.",
         "options": {

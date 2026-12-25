@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Naziv alata. Prikazuje se u zaglavlju i na gumbu."
       },
       {
+        "property": "description",
         "title": "Opis",
         "description": "Što polaznici rade u alatu, prikazano iznad gumba."
       },
       {
+        "property": "launchUrl",
         "title": "URL za pokretanje",
         "description": "Adresa alata. Mora biti puna adresa koja počinje s https:// ili http://."
       },
       {
+        "property": "display",
         "title": "Otvori u",
         "description": "Novi prozor radi sa svakim alatom. Na ovoj stranici radi samo s alatima koji dopuštaju prikaz unutar drugog web-mjesta.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI URL za prijavu",
         "description": "Samo LTI 1.3: adresa za pokretanje prijave alata. Uz nju, ID klijenta i ID implementacije gumb šalje zahtjev za LTI prijavu umjesto otvaranja obične poveznice. Za dovršetak pokretanja potrebna je LTI usluga ovog web-mjesta."
       },
       {
+        "property": "clientId",
         "title": "LTI ID klijenta",
         "description": "ID klijenta koji je alat dao ovom web-mjestu. Javni identifikator, nije tajna: nikad ovdje ne stavljajte ključeve ili tajne."
       },
       {
+        "property": "deploymentId",
         "title": "LTI ID implementacije",
         "description": "ID implementacije koji je alat dao ovom web-mjestu. Javni identifikator, nije tajna."
       },
       {
+        "property": "issuer",
         "title": "LTI izdavatelj",
         "description": "Adresa koja identificira ovo web-mjesto prema alatu. Ostavite prazno za korištenje adrese web-mjesta na kojem je stranica."
       },
       {
+        "property": "embedHeight",
         "title": "Visina na stranici",
         "description": "Visina alata kad se otvori na ovoj stranici, u pikselima (200 do 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Naglasna boja",
         "description": "Boja oznake u zaglavlju i gumba. Ostavite prazno da prati temu."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI savjet za prijavu",
         "description": "Neprozirna vrijednost kojom LTI usluga ovog web-mjesta prepoznaje polaznika. Obično je web-mjesto dostavlja putem događaja lti-launch-request, a ne sprema se ovdje. Nikad lozinka ili ključ."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI savjet poruke",
         "description": "Neprozirna vrijednost kojom LTI usluga ovog web-mjesta prepoznaje ovo pokretanje. Obično je dostavlja web-mjesto, a ne sprema se ovdje."
       }

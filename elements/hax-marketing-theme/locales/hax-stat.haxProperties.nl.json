@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Getal om naar op te tellen"
       },
       {
+        "property": "prefix",
         "title": "Voor het getal"
       },
       {
+        "property": "suffix",
         "title": "Na het getal"
       },
       {
+        "property": "value",
         "title": "Woorden in plaats van een getal"
       },
       {
+        "property": "label",
         "title": "Wat het telt"
-      },
-      {
-        "title": "Verhaaladres op hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

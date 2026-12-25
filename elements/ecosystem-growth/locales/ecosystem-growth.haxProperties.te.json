@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "వృద్ధి డేటా",
         "description": "వృద్ధి JSON ఫైల్‌లను కలిగి ఉన్న ఫోల్డర్ URL (PRAW వాటిని hax.cloud/data/growth/ వద్ద ప్రచురిస్తుంది)."
       },
       {
+        "property": "view",
         "title": "మొదటి వీక్షణ",
         "description": "ఏ వీక్షణ ముందుగా తెరుచుకుంటుంది.",
         "options": {

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Ta ni èyí"
       },
       {
+        "property": "preset",
         "title": "Irú ẹ̀dá-ìtàn"
       },
       {
+        "property": "seed",
         "title": "Irúgbìn ẹ̀dá-ìtàn"
       },
       {
+        "property": "color",
         "title": "Àwọ̀ ìtàgé (orúkọ DDD)"
       },
       {
+        "property": "link",
         "title": "Ibi tí bọ́tìnnì ń lọ"
       },
       {
+        "property": "label",
         "title": "Ọ̀rọ̀ bọ́tìnnì"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Энэ хэн бэ"
       },
       {
+        "property": "preset",
         "title": "Дүрийн төрөл"
       },
       {
+        "property": "seed",
         "title": "Дүрийн үр"
       },
       {
+        "property": "color",
         "title": "Тайзны өнгө (DDD нэр)"
       },
       {
+        "property": "link",
         "title": "Товч хаашаа очих"
       },
       {
+        "property": "label",
         "title": "Товчны текст"
       }
     ]

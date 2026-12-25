@@ -16,6 +16,7 @@
         "description": "Urgʻu rangini yorliq matnidan avtomatik aniqlash."
       },
       {
+        "property": "variant",
         "title": "Ma’no",
         "description": "Tegga ma’noli rang bering. Neytral teg uchun bo‘sh qoldiring.",
         "options": {

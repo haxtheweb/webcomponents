@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Hvert hann vísar",
         "options": {
           "cloud": "hax.cloud, sagan",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Slóð á þeim vef (saga á hax.cloud lítur út eins og stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Um hvað þetta er"
       },
       {
+        "property": "compact",
         "title": "Lítil flaga"
       },
       {
+        "property": "named",
         "title": "Sýna um hvað þetta er í hnappnum"
       }
     ]

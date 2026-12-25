@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Media",
         "description": "Oxutma siyahısındakı videolar və audio. Burada redaktə olunmur: səhifə konturu hansı blokların buraya buraxıla biləcəyini bilmək üçün ondan istifadə edir."
       },

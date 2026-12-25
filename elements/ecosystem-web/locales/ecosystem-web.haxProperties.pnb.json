@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "جال ڈیٹا",
         "description": "جالاں دے JSON بنڈل دا URL (PRAW وچ بنیا، ecosystem-webs.json)۔"
       },
       {
+        "property": "web",
         "title": "جال",
         "description": "پہلاں وکھان والے جال دا ID؛ main ایکو سسٹم جال اے۔"
       },
       {
+        "property": "node",
         "title": "چنی ٹائل",
         "description": "جال کھلن تے چنن والی ٹائل دا ID۔"
       },
       {
+        "property": "tour",
         "title": "دورہ",
         "description": "شروع کرن والے دورے دا ID۔"
       },
       {
+        "property": "listView",
         "title": "لسٹ ویو وچ شروع کرو",
         "description": "جال نوں ڈرائنگ دی تھاں اندرلیاں لسٹاں دے طور تے وکھاؤ۔"
       },
       {
+        "property": "compact",
         "title": "صرف ڈرائنگ",
         "description": "صرف ڈرائنگ نوں تصویر دے طور تے وکھاؤ: کوئی سرناواں، دورے، تفصیل یا قدم پٹی نہیں۔"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "ایہدے مطابق پڑھو",
         "description": "ہر ٹائل نوں اک پیمانے مطابق پڑھ کے شروع کرو۔",
         "options": {

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Ingemuva lesithombe",
         "description": "Ingemuva ngemuva kwezithombe ezidwetshiwe. U-Okuzenzakalelayo wengeza elilodwa kuphela uma umdwebo uzoba nzima ukubonakala ekhasini, njengemigqa emnyama kumodi emnyama.",
         "options": {

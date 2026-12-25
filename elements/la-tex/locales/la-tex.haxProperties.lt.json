@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Piešinio fonas",
         "description": "Fonas už nupieštų piešinių. „Automatinis“ jį prideda tik tada, kai piešinį puslapyje būtų sunku matyti, pavyzdžiui, tamsios linijos tamsiuoju režimu.",
         "options": {

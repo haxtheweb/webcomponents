@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "နှိုင်းယှဉ်ချက် ဒေတာ (JSON)"
       },
       {
+        "property": "a",
         "title": "ဘယ်ဘက် ပလက်ဖောင်း ID"
       },
       {
+        "property": "b",
         "title": "ညာဘက် ပလက်ဖောင်း ID"
       }
     ]

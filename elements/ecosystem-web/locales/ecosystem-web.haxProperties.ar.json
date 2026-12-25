@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "بيانات الشبكة",
         "description": "URL حزمة JSON للشبكات (مبنية في PRAW، ‏ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "الشبكة",
         "description": "معرّف الشبكة التي تُعرض أولًا؛ main هي شبكة المنظومة."
       },
       {
+        "property": "node",
         "title": "البلاطة المحددة",
         "description": "معرّف بلاطة تُحدَّد عند فتح الشبكة."
       },
       {
+        "property": "tour",
         "title": "الجولة",
         "description": "معرّف جولة للبدء بها."
       },
       {
+        "property": "listView",
         "title": "البدء في عرض القائمة",
         "description": "اعرض الشبكة كقوائم متداخلة بدلًا من الرسم."
       },
       {
+        "property": "compact",
         "title": "الرسم فقط",
         "description": "اعرض الرسم فقط، كشكل توضيحي: بلا ترويسة أو جولات أو تفاصيل أو شريط خطوات."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "القراءة حسب",
         "description": "ابدأ بقراءة كل بلاطة وفق مقياس واحد.",
         "options": {

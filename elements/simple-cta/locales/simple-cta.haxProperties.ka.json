@@ -21,6 +21,7 @@
         "description": "ტექსტის აქცენტისთვის გამოყენებული ხატულის დამალვა"
       },
       {
+        "property": "appearance",
         "title": "იერსახე",
         "description": "რამდენად გამოკვეთილია ღილაკი.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ზომა",
         "description": "ღილაკის ზომა.",
         "options": {

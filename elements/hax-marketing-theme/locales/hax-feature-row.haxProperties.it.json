@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Etichetta piccola"
       },
       {
+        "property": "heading",
         "title": "Titolo"
       },
       {
+        "property": "image",
         "title": "Immagine"
       },
       {
+        "property": "alt",
         "title": "Cosa mostra l'immagine"
       },
       {
+        "property": "flip",
         "title": "Immagine a destra"
       },
       {
+        "property": "color",
         "title": "Colore dell'ombra (nome DDD, vuoto segue la tavolozza)"
       }
     ]

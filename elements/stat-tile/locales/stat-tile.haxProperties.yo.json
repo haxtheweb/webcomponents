@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Àmì",
         "description": "Ohun tí nọ́mbà náà ń wọ̀n."
       },
       {
+        "property": "value",
         "title": "Iye",
         "description": "Nọ́mbà náà. A ń ṣe àkójọpọ̀ nọ́mbà lásán fún èdè ojú-ìwé; ohunkóhun mìíràn ń hàn bí a ṣe kọ ọ́."
       },
       {
+        "property": "change",
         "title": "Àyípadà",
         "description": "Bí ó ṣe yí padà, ní ọ̀rọ̀, bí 6% sáà yìí."
       },
       {
+        "property": "trend",
         "title": "Ìtọ́sọ́nà",
         "description": "Bóyá àyípadà náà lọ sókè tàbí sísàlẹ̀.",
         "options": {

@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "سرناواں",
         "description": "ڈایاگرام دے اتے وکھایا تے ایہدے ناں دے طور تے ورتیا۔"
       },
       {
+        "property": "code",
         "title": "ڈایاگرام سورس",
         "description": "Mermaid ٹیکسٹ، مثال دے طور تے: flowchart TD، فیر ہر جوڑ لئی اک لائن جیویں A[Draft] --> B{Ready?}۔ تیر نوں لیبل دین لئی اوہدے بعد |لیبل| جوڑو۔ لکھدے ویلے ڈرائنگ اپڈیٹ ہوندی اے۔"
       },
       {
+        "property": "description",
         "title": "ٹیکسٹ متبادل",
         "description": "اوہناں لوکاں لئی دسو کہ ڈایاگرام کیہ وکھاندا اے جیہڑے ایہنوں نہیں ویکھ سکدے۔ فلو چارٹ تے خالی چھڈو تاں ایہدے قدم تہاڈے لئی لسٹ ہو جان گے۔"
       },
       {
+        "slot": "caption",
         "title": "کیپشن",
         "description": "ڈایاگرام دے ہیٹھاں وکھایا مرضی دا کیپشن۔"
       },
       {
+        "property": "showSource",
         "title": "سورس وکھاؤ",
         "description": "ڈرائنگ دے نال ڈایاگرام دا ٹیکسٹ وکھاؤ۔"
       },
       {
+        "property": "showDescription",
         "title": "ٹیکسٹ متبادل وکھاؤ",
         "description": "ڈرائنگ دے ہیٹھاں ٹیکسٹ متبادل وکھاؤ۔ ایہہ سکرین ریڈراں لئی ہمیشہ موجود اے۔"
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "سورس فائل",
         "description": "اتلے ٹیکسٹ دی تھاں بنان لئی .mmd فائل دا پتہ (https یا ایس سائٹ تے پاتھ)۔"
       },
       {
+        "property": "accentColor",
         "title": "نمایاں رنگ",
         "description": "سرناویں وچ آئیکن چپ دا رنگ۔"
       }

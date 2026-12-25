@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Zita",
         "description": "Zita rechinyorwa chepadivi."
       },
       {
+        "property": "icon",
         "title": "Icon",
         "description": "Icon yechinyorwa chepadivi."
       },
       {
+        "slot": "",
         "title": "Zviri mukati",
         "description": "Zviri mukati mechinyorwa chepadivi."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Ruvara",
         "description": "Ruvara runoshandiswa kupenda chinyorwa chepadivi."
       }

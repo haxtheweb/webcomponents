@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Take",
         "description": "Sunan yanayin, ana nuna shi a kansa."
       },
       {
+        "property": "start",
         "title": "Fagen farawa",
         "description": "Id na fagen da masu koyo ke farawa da shi. Bar shi babu komai don farawa da fage na farko."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Launin ƙawa",
         "description": "Launi na zaɓi don guntun kai, maɓallai da gefen zaɓi."
       }

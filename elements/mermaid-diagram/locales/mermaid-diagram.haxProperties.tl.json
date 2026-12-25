@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Pamagat",
         "description": "Ipinapakita sa itaas ng diagram at ginagamit bilang pangalan nito."
       },
       {
+        "property": "code",
         "title": "Source ng diagram",
         "description": "Mermaid na teksto, halimbawa: flowchart TD, pagkatapos isang linya bawat link tulad ng A[Draft] --> B{Ready?}. Magdagdag ng |label| pagkatapos ng arrow para lagyan ito ng label. Nag-a-update ang drowing habang nagta-type ka."
       },
       {
+        "property": "description",
         "title": "Alternatibong teksto",
         "description": "Ilarawan kung ano ang ipinapakita ng diagram para sa mga taong hindi nakakakita nito. Iwanang blangko sa flowchart para mailista ang mga hakbang nito para sa iyo."
       },
       {
+        "slot": "caption",
         "title": "Caption",
         "description": "Opsyonal na caption na ipinapakita sa ilalim ng diagram."
       },
       {
+        "property": "showSource",
         "title": "Ipakita ang source",
         "description": "Ipakita ang teksto ng diagram sa tabi ng drowing."
       },
       {
+        "property": "showDescription",
         "title": "Ipakita ang alternatibong teksto",
         "description": "Ipakita ang alternatibong teksto sa ilalim ng drowing. Palagi itong available sa mga screen reader."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Source na file",
         "description": "Address ng .mmd na file na iguguhit sa halip ng teksto sa itaas (https o path sa site na ito)."
       },
       {
+        "property": "accentColor",
         "title": "Kulay ng accent",
         "description": "Kulay ng icon chip sa header."
       }

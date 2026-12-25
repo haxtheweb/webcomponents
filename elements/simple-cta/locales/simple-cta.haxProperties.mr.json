@@ -21,6 +21,7 @@
         "description": "मजकुराला उठाव देण्यासाठी वापरलेला आयकॉन लपवा"
       },
       {
+        "property": "appearance",
         "title": "स्वरूप",
         "description": "बटणावर किती भर द्यायचा.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "आकार",
         "description": "बटणाचा आकार.",
         "options": {

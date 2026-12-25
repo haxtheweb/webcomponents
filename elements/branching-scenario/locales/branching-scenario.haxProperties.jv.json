@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Judhul",
         "description": "Jeneng skenario, ditampilake ing judhule."
       },
       {
+        "property": "start",
         "title": "Adegan wiwitan",
         "description": "ID adegan papan siswa miwiti. Kosongake kanggo miwiti saka adegan kapisan."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna pilihan kanggo chip judhul, tombol lan pinggiran pilihan."
       }

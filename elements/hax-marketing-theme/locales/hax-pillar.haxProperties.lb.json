@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Numm"
       },
       {
+        "property": "phrase",
         "title": "Saz"
       },
       {
+        "property": "icon",
         "title": "Ikon"
       },
       {
+        "property": "color",
         "title": "Faarf (DDD-Numm)"
       },
       {
+        "property": "order",
         "title": "Wéi e Pilier, 1 bis 7"
       },
       {
+        "property": "compact",
         "title": "Kleng Kaart"
       },
       {
+        "property": "link",
         "title": "Wou den Numm hikënnt"
       }
     ]

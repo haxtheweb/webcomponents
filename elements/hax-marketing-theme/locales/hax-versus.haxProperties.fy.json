@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Koptekst"
       },
       {
+        "property": "link",
         "title": "Wêr't de knop hinne giet"
       },
       {
+        "property": "label",
         "title": "Knoptekst"
       },
       {
+        "property": "left",
         "title": "Sied fan it linker personaazje"
       },
       {
+        "property": "right",
         "title": "Sied fan it rjochter personaazje"
       }
     ]

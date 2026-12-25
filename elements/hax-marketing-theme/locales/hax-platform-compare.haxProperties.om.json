@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Daataa walbira qabiinsaa (JSON)"
       },
       {
+        "property": "a",
         "title": "ID waltajjii bitaa"
       },
       {
+        "property": "b",
         "title": "ID waltajjii mirgaa"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "קליינער עטיקעט"
       },
       {
+        "property": "heading",
         "title": "קעפּל"
       },
       {
+        "property": "image",
         "title": "בילד"
       },
       {
+        "property": "alt",
         "title": "װאָס דאָס בילד װײַזט"
       },
       {
+        "property": "flip",
         "title": "בילד אויף רעכטס"
       },
       {
+        "property": "color",
         "title": "שאָטן־פֿאַרב (DDD נאָמען, ליידיק פֿאָלגט די פּאַליטרע)"
       }
     ]

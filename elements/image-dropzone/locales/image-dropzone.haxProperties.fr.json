@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Image",
         "description": "L'image sur laquelle les apprenants placent les étiquettes."
       },
       {
+        "property": "alt",
         "title": "Texte alternatif",
         "description": "Décrit l'image pour les personnes qui ne peuvent pas la voir. Ne révélez pas où vont les étiquettes."
       },
       {
+        "property": "mediaTitle",
         "title": "Titre de l'image",
         "description": "Un court titre visible pour l'image, affiché au-dessus."
       },
       {
+        "property": "question",
         "title": "Question",
         "description": "Ce que les apprenants doivent faire avec les étiquettes."
       },
       {
+        "property": "answers",
         "title": "Étiquettes et zones",
         "description": "Chaque élément est une étiquette que les apprenants peuvent placer. Donnez un nom de zone à une étiquette pour placer sa zone sur l'image ; une étiquette sans nom de zone est en trop et n'a pas de place. Les nombres des zones sont des pourcentages de l'image."
       },
       {
+        "slot": "caption",
         "title": "Légende",
         "description": "Légende facultative affichée sous l'image."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Tentatives",
         "description": "Combien de fois un apprenant peut vérifier. 0 signifie illimité."
       },
       {
+        "property": "randomize",
         "title": "Mélanger les étiquettes",
         "description": "Afficher les étiquettes dans un ordre différent à chaque visite."
       },
       {
+        "property": "collapsible",
         "title": "Repliable",
         "description": "Afficher cette question sous forme de ligne qui s'ouvre et se ferme. En ouvrir une ferme les autres questions repliables à côté."
       },
       {
+        "property": "collapsed",
         "title": "Démarrer replié",
         "description": "Si repliable, commencer comme une ligne fermée qui n'affiche que la question et son état."
       },
       {
+        "property": "gradingFormat",
         "title": "Format de notation",
         "description": "OER Schema : format de notation de cette évaluation (par ex. points, lettre, pourcentage, achèvement)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Objectif d'apprentissage",
         "description": "OER Schema : objectif d'apprentissage associé à cette évaluation."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nom du quiz",
         "description": "Nom du quiz utilisé pour l'identification xAPI dans les systèmes d'analyse."
       },
       {
+        "property": "forCourse",
         "title": "Cours",
         "description": "OER Schema : cours auquel cette évaluation est destinée."
       }

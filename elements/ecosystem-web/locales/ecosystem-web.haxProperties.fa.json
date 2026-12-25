@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "دادهٔ شبکه",
         "description": "URL بستهٔ JSON شبکه‌ها (ساخته‌شده در PRAW، ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "شبکه",
         "description": "شناسهٔ شبکه‌ای که اول نمایش داده شود؛ main شبکهٔ اکوسیستم است."
       },
       {
+        "property": "node",
         "title": "کاشی انتخاب‌شده",
         "description": "شناسهٔ کاشی‌ای که هنگام باز شدن شبکه انتخاب شود."
       },
       {
+        "property": "tour",
         "title": "گشت",
         "description": "شناسهٔ گشتی که با آن شروع شود."
       },
       {
+        "property": "listView",
         "title": "شروع در نمای فهرست",
         "description": "شبکه را به‌جای طرح، به‌صورت فهرست‌های تودرتو نمایش بده."
       },
       {
+        "property": "compact",
         "title": "فقط طرح",
         "description": "فقط طرح را به‌صورت یک شکل نمایش بده: بدون سرصفحه، گشت، جزئیات یا نوار گام."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "خواندن بر اساس",
         "description": "با خواندن همهٔ کاشی‌ها بر اساس یک معیار شروع کن.",
         "options": {

@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Kop"
       },
       {
+        "property": "link",
         "title": "Waar de knop naartoe gaat"
       },
       {
+        "property": "label",
         "title": "Knoptekst"
       },
       {
+        "property": "left",
         "title": "Seed van linkerpersonage"
       },
       {
+        "property": "right",
         "title": "Seed van rechterpersonage"
       }
     ]

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nome"
       },
       {
+        "property": "phrase",
         "title": "Frase"
       },
       {
+        "property": "icon",
         "title": "Icona"
       },
       {
+        "property": "color",
         "title": "Colore (nome DDD)"
       },
       {
+        "property": "order",
         "title": "Quale pilastro, da 1 a 7"
       },
       {
+        "property": "compact",
         "title": "Scheda piccola"
       },
       {
+        "property": "link",
         "title": "Dove va il nome"
       }
     ]

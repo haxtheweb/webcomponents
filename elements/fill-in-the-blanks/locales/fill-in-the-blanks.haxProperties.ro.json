@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Pliabil",
         "description": "Afișează această întrebare ca un rând care se deschide și se închide. Deschiderea uneia le închide pe celelalte întrebări pliabile de lângă ea."
       },
       {
+        "property": "collapsed",
         "title": "Începe restrâns",
         "description": "Când este pliabilă, pornește ca rând închis care afișează doar întrebarea și starea ei."
       },

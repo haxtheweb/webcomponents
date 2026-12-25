@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Διεύθυνση του HAX στο πρόγραμμα περιήγησης",
         "description": "Πού ανοίγει ο σύνδεσμος· προστίθενται ?skeleton= και &name="
       },
       {
+        "property": "exclude",
         "title": "Αρχικοί ιστότοποι προς παράλειψη",
         "description": "Ονόματα μηχανής, χωρισμένα με κόμμα"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Λίστα αρχικών ιστότοπων",
         "description": "Διεύθυνση της λίστας σκελετών (η μορφή που διαβάζει το app-hax)"
       }

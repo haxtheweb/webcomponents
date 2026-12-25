@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Başlık"
       },
       {
+        "property": "link",
         "title": "Düğmenin gittiği yer"
       },
       {
+        "property": "label",
         "title": "Düğme metni"
       },
       {
+        "property": "left",
         "title": "Sol karakter tohumu"
       },
       {
+        "property": "right",
         "title": "Sağ karakter tohumu"
       }
     ]

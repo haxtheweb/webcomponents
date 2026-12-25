@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Ícone"
       },
       {
+        "property": "label",
         "title": "Rótulo"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Inombolo yomfanekiso",
         "description": "Inombolo noma ilebula emfushane yomfanekiso, isb. 1.3"
       },
       {
+        "property": "description",
         "title": "Incazelo",
         "description": "Incazelo emfushane yomfanekiso"
       }

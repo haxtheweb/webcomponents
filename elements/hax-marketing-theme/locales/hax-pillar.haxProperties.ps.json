@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "نوم"
       },
       {
+        "property": "phrase",
         "title": "جمله"
       },
       {
+        "property": "icon",
         "title": "انځورګوټی"
       },
       {
+        "property": "color",
         "title": "رنګ (DDD نوم)"
       },
       {
+        "property": "order",
         "title": "کومه ستنه، له 1 تر 7"
       },
       {
+        "property": "compact",
         "title": "کوچنی کارت"
       },
       {
+        "property": "link",
         "title": "نوم چېرته ځي"
       }
     ]

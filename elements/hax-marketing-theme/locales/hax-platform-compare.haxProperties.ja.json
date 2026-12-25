@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "比較データ（JSON）"
       },
       {
+        "property": "a",
         "title": "左のプラットフォーム ID"
       },
       {
+        "property": "b",
         "title": "右のプラットフォーム ID"
       }
     ]

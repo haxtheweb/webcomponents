@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "ບັນທຶກ",
         "description": "ຂໍ້ຄວາມຂອງໝາຍເຫດທ້າຍໜ້າ."
       },
       {
+        "property": "noPreview",
         "title": "ບໍ່ມີຕົວຢ່າງ",
         "description": "ບໍ່ສະແດງບັນທຶກເມື່ອຜູ້ອ່ານວາງເມົ້າ ຫຼື ໂຟກັສທີ່ຕົວເລກ."
       }

@@ -21,6 +21,7 @@
         "description": "Kaŝi la piktogramon uzatan por akcenti tekston"
       },
       {
+        "property": "appearance",
         "title": "Aspekto",
         "description": "Kiom da emfazo la butono havas.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Grandeco",
         "description": "Butona grandeco.",
         "options": {

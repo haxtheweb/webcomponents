@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Inani lomfanekiso",
         "description": "Inani okanye ilebhile emfutshane yomfanekiso, umz. 1.3"
       },
       {
+        "property": "description",
         "title": "Inkcazelo",
         "description": "Inkcazelo emfutshane yomfanekiso"
       }

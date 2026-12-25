@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Nimekirjafail (JSON)"
       },
       {
+        "property": "show",
         "title": "Vaade: landed, lab või code"
       },
       {
+        "property": "limit",
         "title": "Kõige rohkem kuvatavaid inimesi (0 tähendab kõiki)"
       }
     ]

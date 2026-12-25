@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Text",
         "description": "El text que s'escriurà quan l'element entri a la vista."
       },
       {
+        "property": "typing",
         "title": "Escrivint",
         "description": "Mostra el cursor parpellejant; l'element ho activa mentre escriu."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Retard",
         "description": "Mil·lisegons d'espera abans que comenci a escriure."
       },
       {
+        "property": "cursorDuration",
         "title": "Durada del cursor",
         "description": "Mil·lisegons que el cursor continua parpellejant després d'escriure el text."
       },
       {
+        "property": "speed",
         "title": "Velocitat",
         "description": "Mil·lisegons per caràcter; com més baix el nombre, més ràpid escriu."
       }

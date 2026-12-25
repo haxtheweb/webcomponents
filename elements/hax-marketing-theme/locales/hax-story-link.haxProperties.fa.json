@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "به کجا می‌رود",
         "options": {
           "cloud": "hax.cloud، داستان",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "نشانی در آن سایت (یک داستان در hax.cloud شبیه stories/ee450a19 است)"
       },
       {
+        "property": "about",
         "title": "دربارهٔ چیست"
       },
       {
+        "property": "compact",
         "title": "تراشهٔ کوچک"
       },
       {
+        "property": "named",
         "title": "نشان بده دربارهٔ چیست در دکمه"
       }
     ]

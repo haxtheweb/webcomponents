@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Myndir",
         "description": "Myndirnar í myndasafninu. Ekki breytt hér: yfirlit síðunnar notar þetta til að vita hvaða kubbum má sleppa inn í."
       }

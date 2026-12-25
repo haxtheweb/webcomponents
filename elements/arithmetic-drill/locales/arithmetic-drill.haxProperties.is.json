@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titill",
         "description": "Heiti þessarar æfingar, sýnt í haus hennar."
       },
       {
+        "property": "operations",
         "title": "Reikniaðgerðir",
         "description": "Hvers konar dæmi eru lögð fyrir. Nemendur geta slökkt á hverju þeirra áður en þeir byrja.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Minnsta tala",
         "description": "Minnsta talan sem notuð er í dæmi. Heilar tölur, 0 eða hærri."
       },
       {
+        "property": "max",
         "title": "Stærsta tala",
         "description": "Stærsta talan sem notuð er í dæmi. Útkomur og deilar í deilingu haldast einnig á þessu bili."
       },
       {
+        "property": "count",
         "title": "Fjöldi dæma",
         "description": "Hve mörg dæmi eru í einni umferð (1 til 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Tímamörk",
         "description": "Sekúndur sem leyfðar eru fyrir heila umferð. 0 þýðir enginn tímamælir, sem er sjálfgefið: tímasettar æfingar bregðast nemendum sem þurfa meiri tíma. Þegar stillt geta nemendur samt slökkt á tímamælinum fyrir sig."
       },
       {
+        "property": "accentColor",
         "title": "Áherslulitur",
         "description": "Litur haus-merkisins og hnappanna. Skildu eftir autt til að fylgja þemanu."
       }

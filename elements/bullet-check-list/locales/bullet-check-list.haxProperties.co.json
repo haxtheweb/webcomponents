@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulu",
         "description": "Nome di a lista. Lettu à voce alta cum'è etichetta di u gruppu di caselle."
       },
       {
+        "property": "items",
         "title": "Elementi",
         "description": "Ogni elementu hè una casella à spuntà. L'elementi spuntati o disattivati ùn ponu esse cambiati da i lettori."
       },
       {
+        "property": "ordered",
         "title": "Numerata",
         "description": "Mustrà una lista numerata invece d'una lista à puntini."
       },
       {
+        "property": "status",
         "title": "Statu",
         "description": "Cambia i culori per currisponde à stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID di almacenamentu",
         "description": "ID unicu adupratu per ricurdà u prugressu di i lettori nant'à u so apparechju. Generatu autumaticamente; cambiatelu solu per sparte u prugressu trà liste o per ricumincià da novu."
       }

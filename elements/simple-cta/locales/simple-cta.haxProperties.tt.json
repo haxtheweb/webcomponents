@@ -21,6 +21,7 @@
         "description": "Текстны аерып күрсәтү өчен кулланылган иконканы яшерү"
       },
       {
+        "property": "appearance",
         "title": "Тышкы кыяфәт",
         "description": "Төймә никадәр аерылып тора.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Зурлык",
         "description": "Төймә зурлыгы.",
         "options": {

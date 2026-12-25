@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Poʻo inoa",
         "description": "Inoa o kēia hoʻomaʻamaʻa, hōʻike ʻia ma kona poʻo."
       },
       {
+        "property": "operations",
         "title": "Nā hana helu",
         "description": "ʻO nā ʻano nīnau i nīnau ʻia. Hiki i nā haumāna ke hoʻopio i kekahi o kēia ma mua o ko lākou hoʻomaka ʻana.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Helu liʻiliʻi loa",
         "description": "Ka helu liʻiliʻi loa i hoʻohana ʻia ma kekahi nīnau. Nā helu piha, 0 a ʻoi aku."
       },
       {
+        "property": "max",
         "title": "Helu nui loa",
         "description": "Ka helu nui loa i hoʻohana ʻia ma kekahi nīnau. Noho pū nā pane puʻunaue a me nā mea puʻunaue i loko o kēia laulā."
       },
       {
+        "property": "count",
         "title": "Ka nui o nā nīnau",
         "description": "ʻEhia nīnau i loko o hoʻokahi holo (1 a i 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Palena manawa",
         "description": "Nā kekona i ʻae ʻia no ka holo holoʻokoʻa. ʻO ka 0, ʻaʻohe uaki, ʻo ia ka paʻamau: hāʻule nā haumāna e pono ai ka manawa hou aʻe i nā hoʻomaʻamaʻa me ka uaki. Ke hoʻonohonoho ʻia, hiki nō i nā haumāna ke hoʻopio i ka uaki no lākou iho."
       },
       {
+        "property": "accentColor",
         "title": "Waihoʻoluʻu koʻikoʻi",
         "description": "Waihoʻoluʻu o ka ʻāpana poʻo a me nā pihi. E waiho hakahaka e ukali i ke kumuhana."
       }

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Teraguã michĩ"
       },
       {
+        "property": "heading",
         "title": "Omoakãva"
       },
       {
+        "property": "image",
         "title": "Ta'ãnga"
       },
       {
+        "property": "alt",
         "title": "Mba'épa ohechauka ta'ãnga"
       },
       {
+        "property": "flip",
         "title": "Ta'ãnga akatúa gotyo"
       },
       {
+        "property": "color",
         "title": "Añuvã sa'y (DDD réra, nandi omoirũ paleta)"
       }
     ]

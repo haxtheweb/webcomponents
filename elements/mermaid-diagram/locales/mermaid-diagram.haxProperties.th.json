@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "ชื่อเรื่อง",
         "description": "แสดงเหนือแผนภาพและใช้เป็นชื่อ"
       },
       {
+        "property": "code",
         "title": "ซอร์สของแผนภาพ",
         "description": "ข้อความ Mermaid เช่น flowchart TD แล้วตามด้วยหนึ่งบรรทัดต่อลิงก์ เช่น A[Draft] --> B{Ready?} เพิ่ม |label| หลังลูกศรเพื่อติดป้าย ภาพวาดจะอัปเดตขณะคุณพิมพ์"
       },
       {
+        "property": "description",
         "title": "ข้อความทางเลือก",
         "description": "อธิบายสิ่งที่แผนภาพแสดงสำหรับผู้ที่มองไม่เห็น เว้นว่างไว้บนผังงานเพื่อให้ระบบแสดงรายการขั้นตอนให้"
       },
       {
+        "slot": "caption",
         "title": "คำบรรยายภาพ",
         "description": "คำบรรยายเสริมที่แสดงใต้แผนภาพ"
       },
       {
+        "property": "showSource",
         "title": "แสดงซอร์ส",
         "description": "แสดงข้อความแผนภาพข้างภาพวาด"
       },
       {
+        "property": "showDescription",
         "title": "แสดงข้อความทางเลือก",
         "description": "แสดงข้อความทางเลือกใต้ภาพวาด โปรแกรมอ่านหน้าจอเข้าถึงได้เสมอ"
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "ไฟล์ซอร์ส",
         "description": "ที่อยู่ของไฟล์ .mmd ที่จะวาดแทนข้อความด้านบน (https หรือพาธบนเว็บไซต์นี้)"
       },
       {
+        "property": "accentColor",
         "title": "สีเน้น",
         "description": "สีของชิปไอคอนในส่วนหัว"
       }

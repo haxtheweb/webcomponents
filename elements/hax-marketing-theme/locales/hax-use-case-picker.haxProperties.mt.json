@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Indirizz ta' HAX fil-browser",
         "description": "Fejn tinfetaħ il-link; jiżdiedu magħha ?skeleton= u &name="
       },
       {
+        "property": "exclude",
         "title": "Siti tal-bidu li jitħallew barra",
         "description": "Ismijiet tal-magna, separati b'virgoli"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista tas-siti tal-bidu",
         "description": "Indirizz tal-lista tal-iskeletri (il-format li jaqra app-hax)"
       }

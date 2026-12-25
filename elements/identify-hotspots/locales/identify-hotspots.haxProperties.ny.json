@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Chithunzi",
         "description": "Chithunzi chomwe ophunzira amafufuzamo."
       },
       {
+        "property": "alt",
         "title": "Zolemba zina",
         "description": "Chimafotokoza chithunzi kwa anthu omwe sangathe kuchiwona. Sichiwonetsedwa ngati mutu."
       },
       {
+        "property": "mediaTitle",
         "title": "Mutu",
         "description": "Mutu wachidule wowoneka wowonetsedwa pamwamba pa chithunzi."
       },
       {
+        "property": "question",
         "title": "Funso",
         "description": "Zomwe ophunzira afunsidwa kupeza mu chithunzi."
       },
       {
+        "property": "answers",
         "title": "Mayankho",
         "description": "Yankho lililonse ndi chozungulira chotchulidwa dzina pa chithunzi. Malo ndi kukula ndi maperesenti a chithunzi, oyezedwa kuchokera ku ngodya yake yakumanzere pamwamba. Mukamasintha, yankho lililonse limazunguliridwa mzere pa chithunzi."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Kuyesa",
         "description": "Kangati wophunzira angayese. 0 imatanthauza mopanda malire."
       },
       {
+        "property": "maxMisses",
         "title": "Kuphonya kololedwa",
         "description": "Kuphonya kangati kumathetsa kuyesa. 0 imatanthauza mopanda malire, ndipo ophunzira amapeza batani la Malizani."
       },
       {
+        "property": "collapsible",
         "title": "Yopindika",
         "description": "Onetsani funsoli ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika omwe ali pafupi nalo."
       },
       {
+        "property": "collapsed",
         "title": "Yambani mopindidwa",
         "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa womwe umawonetsa funso ndi momwe lilili kokha."
       },
       {
+        "property": "gradingFormat",
         "title": "Mtundu wa kupereka magiredi",
         "description": "OER Schema: mtundu wa kupereka magiredi pa kuyesa uku (mwachitsanzo mapointi, chilembo, peresenti, kumaliza)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Cholinga cha maphunziro",
         "description": "OER Schema: cholinga cha maphunziro chogwirizana ndi kuyesa uku."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Dzina la mayeso",
         "description": "Dzina la mayeso lotumizidwa kuti ligwiritsidwe ntchito m'malo oyendetsedwa ndi xAPI pozindikiritsa chinthu ichi"
       },
       {
+        "property": "forCourse",
         "title": "Maphunziro",
         "description": "OER Schema: maphunziro omwe kuyesa uku kwapangidwira."
       }

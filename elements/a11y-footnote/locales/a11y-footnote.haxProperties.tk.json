@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Bellik",
         "description": "Belligiň teksti."
       },
       {
+        "property": "noPreview",
         "title": "Öňünden görkezme ýok",
         "description": "Okyjy sanyň üstüne syçany getirende ýa-da fokus edende belligi görkezme."
       }

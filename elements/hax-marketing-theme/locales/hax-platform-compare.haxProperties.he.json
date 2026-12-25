@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "נתוני השוואה (JSON)"
       },
       {
+        "property": "a",
         "title": "מזהה הפלטפורמה השמאלית"
       },
       {
+        "property": "b",
         "title": "מזהה הפלטפורמה הימנית"
       }
     ]

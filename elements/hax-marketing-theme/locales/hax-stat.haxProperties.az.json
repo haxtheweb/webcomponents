@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Sayılacaq ədəd"
       },
       {
+        "property": "prefix",
         "title": "Ədəddən əvvəl"
       },
       {
+        "property": "suffix",
         "title": "Ədəddən sonra"
       },
       {
+        "property": "value",
         "title": "Ədəd əvəzinə sözlər"
       },
       {
+        "property": "label",
         "title": "Nəyi sayır"
-      },
-      {
-        "title": "hax.cloud-da hekayə ünvanı (stories/ee450a19)"
       },
       {
         "property": "story",

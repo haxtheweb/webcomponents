@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "સરખામણી ડેટા (JSON)"
       },
       {
+        "property": "a",
         "title": "ડાબા પ્લેટફોર્મનું id"
       },
       {
+        "property": "b",
         "title": "જમણા પ્લેટફોર્મનું id"
       }
     ]

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Тоолох тоо"
       },
       {
+        "property": "prefix",
         "title": "Тооны өмнө"
       },
       {
+        "property": "suffix",
         "title": "Тооны дараа"
       },
       {
+        "property": "value",
         "title": "Тооны оронд үг"
       },
       {
+        "property": "label",
         "title": "Юуг тоолдог"
-      },
-      {
-        "title": "hax.cloud дээрх түүхийн хаяг (stories/ee450a19)"
       },
       {
         "property": "story",

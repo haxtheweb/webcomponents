@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "画像または動画",
         "description": "JPG、PNG、WebP、GIF、MP4、WebM ファイル。"
       },
       {
+        "property": "alt",
         "title": "代替テキスト",
         "description": "画像を説明してください。装飾だけの場合は空欄にします。"
       },
       {
+        "property": "heading",
         "title": "見出し",
         "description": "メディアの上に表示する見出し。なしにする場合は空欄にします。"
       },
       {
+        "slot": "",
         "title": "テキスト",
         "description": "見出しの下、メディアの上に表示するテキスト。"
       },
       {
+        "property": "fullWidth",
         "title": "全幅",
         "description": "コンテンツ列に収めず、端から端まで表示します。"
       },
       {
+        "property": "height",
         "title": "高さ",
         "options": {
           "tall": "高い",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "構図",
         "description": "各画面サイズでの写真の配置"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "フェード",
         "description": "メディアに重ねる色。見出しやテキストがある場合は文字が読みやすいよう常に重ねられます。",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "テキストの位置",
         "options": {
           "bottom": "下",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "焦点（横）",
         "description": "トリミング時に表示され続ける画像の部分。0（左）から 100（右）まで。"
       },
       {
+        "property": "focalY",
         "title": "焦点（縦）",
         "description": "トリミング時に表示され続ける画像の部分。0（上）から 100（下）まで。"
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Kuhu see viib",
         "options": {
           "cloud": "hax.cloud, lugu",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Aadress sellel saidil (lugu saidil hax.cloud näeb välja nagu stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Millest see räägib"
       },
       {
+        "property": "compact",
         "title": "Väike kiip"
       },
       {
+        "property": "named",
         "title": "Näita nupus, millest see räägib"
       }
     ]

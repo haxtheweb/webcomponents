@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "الأيقونة"
       },
       {
+        "property": "label",
         "title": "التسمية"
       }
     ]

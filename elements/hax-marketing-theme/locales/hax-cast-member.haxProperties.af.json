@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Wie dit is"
       },
       {
+        "property": "preset",
         "title": "Karaktertipe"
       },
       {
+        "property": "seed",
         "title": "Karaktersaad"
       },
       {
+        "property": "color",
         "title": "Verhoogkleur (DDD-naam)"
       },
       {
+        "property": "link",
         "title": "Waarheen die knoppie gaan"
       },
       {
+        "property": "label",
         "title": "Knoppieteks"
       }
     ]

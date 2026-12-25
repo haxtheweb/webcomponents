@@ -16,6 +16,7 @@
         "description": "Turunkan warna aksen dari teks label secara otomatis."
       },
       {
+        "property": "variant",
         "title": "Makna",
         "description": "Beri tag warna bermakna. Biarkan kosong untuk tag netral.",
         "options": {

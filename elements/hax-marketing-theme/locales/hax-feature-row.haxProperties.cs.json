@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Malý popisek"
       },
       {
+        "property": "heading",
         "title": "Nadpis"
       },
       {
+        "property": "image",
         "title": "Obrázek"
       },
       {
+        "property": "alt",
         "title": "Co obrázek ukazuje"
       },
       {
+        "property": "flip",
         "title": "Obrázek vpravo"
       },
       {
+        "property": "color",
         "title": "Barva stínu (název DDD, prázdné se řídí paletou)"
       }
     ]

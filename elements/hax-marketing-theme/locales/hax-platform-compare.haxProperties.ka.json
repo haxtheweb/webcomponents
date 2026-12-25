@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "შედარების მონაცემები (JSON)"
       },
       {
+        "property": "a",
         "title": "მარცხენა პლატფორმის ID"
       },
       {
+        "property": "b",
         "title": "მარჯვენა პლატფორმის ID"
       }
     ]

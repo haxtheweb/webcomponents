@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "عنوان",
         "description": "بالای نمودار نمایش داده می‌شود و به‌عنوان نامش به کار می‌رود."
       },
       {
+        "property": "code",
         "title": "منبع نمودار",
         "description": "متن Mermaid، مثلاً: flowchart TD، سپس یک خط برای هر پیوند مثل A[Draft] --> B{Ready?}. برای برچسب زدن به پیکان، |label| را پس از آن بیفزایید. طرح هم‌زمان با تایپ به‌روز می‌شود."
       },
       {
+        "property": "description",
         "title": "جایگزین متنی",
         "description": "توصیف کنید نمودار چه چیزی را برای کسانی که نمی‌توانند ببینند نشان می‌دهد. در فلوچارت خالی بگذارید تا گام‌هایش برایتان فهرست شوند."
       },
       {
+        "slot": "caption",
         "title": "زیرنویس",
         "description": "زیرنویس اختیاری که زیر نمودار نمایش داده می‌شود."
       },
       {
+        "property": "showSource",
         "title": "نمایش منبع",
         "description": "متن نمودار را کنار طرح نمایش بده."
       },
       {
+        "property": "showDescription",
         "title": "نمایش جایگزین متنی",
         "description": "جایگزین متنی را زیر طرح نمایش بده. همیشه برای صفحه‌خوان‌ها در دسترس است."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "فایل منبع",
         "description": "نشانی یک فایل .mmd برای رسم به‌جای متن بالا (https یا مسیری در این سایت)."
       },
       {
+        "property": "accentColor",
         "title": "رنگ تأکیدی",
         "description": "رنگ تراشهٔ نماد در سرصفحه."
       }

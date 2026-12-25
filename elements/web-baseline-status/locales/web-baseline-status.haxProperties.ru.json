@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID возможности",
         "description": "ID веб-возможности, например anchor-positioning. ID можно найти на webstatus.dev; это последняя часть URL страницы возможности."
       }

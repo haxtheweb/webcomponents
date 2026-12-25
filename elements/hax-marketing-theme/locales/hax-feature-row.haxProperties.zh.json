@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "小标签"
       },
       {
+        "property": "heading",
         "title": "标题"
       },
       {
+        "property": "image",
         "title": "图片"
       },
       {
+        "property": "alt",
         "title": "图片展示的内容"
       },
       {
+        "property": "flip",
         "title": "图片在右侧"
       },
       {
+        "property": "color",
         "title": "阴影颜色（DDD 名称，留空则跟随调色板）"
       }
     ]

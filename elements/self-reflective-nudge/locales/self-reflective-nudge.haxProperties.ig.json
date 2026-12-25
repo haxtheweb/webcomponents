@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Ụdị ntinye",
         "description": "Otú nwa akwụkwọ si ekwu ka o si eme. Ha abụọ na-eji ọkwa 0 ruo 4 (akara: F=0, D=1, C=2, B=3, A=4; ọnọdụ obi: dị ala nke ukwuu=0 ruo ọ magburu onwe ya=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Ajụjụ",
         "description": "Ajụjụ maka nwa akwụkwọ. Hapụ ya efu iji jiri ihe ndabara maka ụdị ntinye."
       },
       {
+        "property": "nudges",
         "title": "Ndụmọdụ",
         "description": "Nzaghachi a na-egosi maka ọnụọgụ azịza. A na-eji ọnụọgụ mbụ kwekọrọ."
       }

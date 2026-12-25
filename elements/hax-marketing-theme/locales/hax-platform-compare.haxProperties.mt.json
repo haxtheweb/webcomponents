@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Data tat-tqabbil (JSON)"
       },
       {
+        "property": "a",
         "title": "ID tal-pjattaforma tax-xellug"
       },
       {
+        "property": "b",
         "title": "ID tal-pjattaforma tal-lemin"
       }
     ]

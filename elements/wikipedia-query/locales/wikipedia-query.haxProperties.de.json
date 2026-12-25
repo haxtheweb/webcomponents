@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Artikelname",
         "description": "Wort, nach dem auf Wikipedia gesucht werden soll."
       },
       {
+        "property": "hideTitle",
         "title": "Titel ausblenden",
         "description": "Ob der Titel des Artikels angezeigt werden soll oder nicht."
       },
       {
+        "property": "language",
         "title": "Sprache",
         "description": "Die Sprache des Artikels.",
         "options": {

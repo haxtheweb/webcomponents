@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Névsorfájl (JSON)"
       },
       {
+        "property": "show",
         "title": "Nézet: landed, lab vagy code"
       },
       {
+        "property": "limit",
         "title": "Megjelenítendő emberek legnagyobb száma (0 = mind)"
       }
     ]

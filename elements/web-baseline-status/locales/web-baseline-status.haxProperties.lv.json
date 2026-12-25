@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Funkcijas ID",
         "description": "Tīmekļa funkcijas ID, piemēram, anchor-positioning. ID var atrast vietnē webstatus.dev; ID ir funkcijas lapas URL pēdējā daļa."
       }

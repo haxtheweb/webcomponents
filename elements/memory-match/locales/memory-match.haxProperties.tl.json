@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pamagat",
         "description": "Ang prompt na ipinapakita sa header, halimbawa: Itugma ang termino sa trabaho nito."
       },
       {
+        "property": "pairs",
         "title": "Mga pares",
         "description": "Bawat pares ay dalawang card na magkapareha, karaniwang termino at kahulugan nito. Kailangan ng bawat panig ng teksto, larawan, o pareho."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kulay ng accent",
         "description": "Opsyonal na kulay para sa header chip, likod ng mga card at button."
       }

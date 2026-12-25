@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sarlavha",
         "description": "Ro‘yxat nomi. Katakchalar guruhining yorlig‘i sifatida ovoz chiqarib o‘qiladi."
       },
       {
+        "property": "items",
         "title": "Bandlar",
         "description": "Har bir band — belgilash katakchasi. Belgilangan yoki o‘chirilgan bandlarni o‘quvchilar o‘zgartira olmaydi."
       },
       {
+        "property": "ordered",
         "title": "Raqamlangan",
         "description": "Belgili ro‘yxat o‘rniga raqamli ro‘yxatni ko‘rsatish."
       },
       {
+        "property": "status",
         "title": "Holat",
         "description": "Ranglarni stop-note ga moslab o‘zgartiradi.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Saqlash ID si",
         "description": "O‘quvchi yutuqlarini uning qurilmasida eslab qolish uchun noyob ID. Avtomatik yaratiladi; faqat ro‘yxatlar orasida yutuqlarni ulashish yoki noldan boshlash uchun o‘zgartiring."
       }

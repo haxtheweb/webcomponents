@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Wien dat ass"
       },
       {
+        "property": "preset",
         "title": "Typ vum Personnage"
       },
       {
+        "property": "seed",
         "title": "Seed vum Personnage"
       },
       {
+        "property": "color",
         "title": "Bühnefaarf (DDD-Numm)"
       },
       {
+        "property": "link",
         "title": "Wouhi de Knäppchen féiert"
       },
       {
+        "property": "label",
         "title": "Knäppchentext"
       }
     ]

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Dokumentationsdatafil",
         "description": "Dokumentationsdataene, der følger med elementet (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Storyboard til gennemgang",
         "description": "Bevægelses-storyboardet, der følger med elementet (tag.motion.json). Valgfrit."
       },
       {
+        "property": "videoSrc",
         "title": "Videovejledning",
         "description": "En kort video om elementet (YouTube, Vimeo eller en videofil). Tilsidesætter videoen i dokumentationsdataene."
       },
       {
+        "property": "tab",
         "title": "Åbn på fane",
         "description": "Hvilken fane der vises først.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Afspil gennemgang automatisk",
         "description": "Start gennemgangen, så snart afspilleren vises. Ignoreres, når læseren foretrækker reduceret bevægelse."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Emne for gennemgang",
         "description": "For elementer med flere gennemgange: hvilket emne der åbnes først (for eksempel add-blocks). Lad være tom for hovedgennemgangen."
       },
       {
+        "property": "demoHref",
         "title": "Link til live-demo",
         "description": "Hvor knappen Åbn demokilde fører hen. Standard er demo-mappen i repositoriet."
       },
       {
+        "property": "docsHref",
         "title": "Link til dokumentation",
         "description": "Hvor knappen til den fulde dokumentation fører hen, for eksempel den tilsvarende Learn HAX-side."
       }

@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titel",
         "description": "Visas ovanför diagrammet och används som dess namn."
       },
       {
+        "property": "code",
         "title": "Diagramkälla",
         "description": "Mermaid-text, till exempel: flowchart TD, sedan en rad per länk som A[Draft] --> B{Ready?}. Lägg till |label| efter en pil för att ge den en etikett. Ritningen uppdateras medan du skriver."
       },
       {
+        "property": "description",
         "title": "Textalternativ",
         "description": "Beskriv vad diagrammet visar för personer som inte kan se det. Lämna tomt på ett flödesschema så listas dess steg åt dig."
       },
       {
+        "slot": "caption",
         "title": "Bildtext",
         "description": "Valfri bildtext som visas under diagrammet."
       },
       {
+        "property": "showSource",
         "title": "Visa källan",
         "description": "Visa diagramtexten bredvid ritningen."
       },
       {
+        "property": "showDescription",
         "title": "Visa textalternativet",
         "description": "Visa textalternativet under ritningen. Det är alltid tillgängligt för skärmläsare."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Källfil",
         "description": "Adress till en .mmd-fil som ritas i stället för texten ovan (https eller en sökväg på den här webbplatsen)."
       },
       {
+        "property": "accentColor",
         "title": "Accentfärg",
         "description": "Färg på ikonetiketten i sidhuvudet."
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "دستاویزات ڈیٹا فائل",
         "description": "عنصر کے ساتھ آنے والا دستاویزی ڈیٹا (lib/tag.docs.json)۔"
       },
       {
+        "property": "motionSrc",
         "title": "رہنمائی اسٹوری بورڈ",
         "description": "عنصر کے ساتھ آنے والا موشن اسٹوری بورڈ (tag.motion.json)۔ اختیاری۔"
       },
       {
+        "property": "videoSrc",
         "title": "ویڈیو سبق",
         "description": "عنصر کے بارے میں مختصر ویڈیو (YouTube، Vimeo یا ویڈیو فائل)۔ دستاویزی ڈیٹا کی ویڈیو کی جگہ لیتی ہے۔"
       },
       {
+        "property": "tab",
         "title": "اس ٹیب پر کھولیں",
         "description": "کون سا ٹیب پہلے دکھایا جائے۔",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "رہنمائی خودکار چلائیں",
         "description": "پلیئر ظاہر ہوتے ہی رہنمائی شروع کریں۔ اگر قاری کم حرکت پسند کرے تو نظر انداز ہوتا ہے۔"
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "رہنمائی کا موضوع",
         "description": "کئی رہنمائیوں والے عناصر کے لیے، کون سا موضوع پہلے کھلے (مثلاً add-blocks)۔ مرکزی کے لیے خالی چھوڑیں۔"
       },
       {
+        "property": "demoHref",
         "title": "براہ راست ڈیمو لنک",
         "description": "ڈیمو سورس کھولیں بٹن کہاں جاتا ہے۔ بطور طے شدہ ریپوزٹری میں ڈیمو فولڈر۔"
       },
       {
+        "property": "docsHref",
         "title": "دستاویزات لنک",
         "description": "مکمل دستاویزات بٹن کہاں جاتا ہے، مثلاً متعلقہ Learn HAX صفحہ۔"
       }

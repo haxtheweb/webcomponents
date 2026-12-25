@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kas tas ir"
       },
       {
+        "property": "preset",
         "title": "Personāža veids"
       },
       {
+        "property": "seed",
         "title": "Personāža sēkla"
       },
       {
+        "property": "color",
         "title": "Skatuves krāsa (DDD nosaukums)"
       },
       {
+        "property": "link",
         "title": "Kur ved poga"
       },
       {
+        "property": "label",
         "title": "Pogas teksts"
       }
     ]

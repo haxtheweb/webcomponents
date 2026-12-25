@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Tapanga",
         "description": "Te tapanga o te tuhipoka taha."
       },
       {
+        "property": "icon",
         "title": "Ata",
         "description": "Te ata o te tuhipoka taha."
       },
       {
+        "slot": "",
         "title": "Ihirangi",
         "description": "Te ihirangi o te tuhipoka taha."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Tae",
         "description": "Te tae e pania ai te tuhipoka taha."
       }

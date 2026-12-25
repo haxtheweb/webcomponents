@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "De opdracht yn de koptekst, bygelyks: Keppelje de term oan syn taak."
       },
       {
+        "property": "pairs",
         "title": "Pearen",
         "description": "Elk pear is twa kaarten dy't by elkoar hearre, meastal in term en syn betsjutting. In kant hat tekst, in ôfbylding of beide nedich."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksintkleur",
         "description": "Opsjonele kleur foar it kopteksttsjip, de efterkant fan de kaarten en de knop."
       }

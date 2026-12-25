@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Artikli nimi",
         "description": "Sõna, mida otsida Wikipediast."
       },
       {
+        "property": "hideTitle",
         "title": "Peida pealkiri",
         "description": "Kas kuvada artikli pealkiri või mitte."
       },
       {
+        "property": "language",
         "title": "Keel",
         "description": "Artikli keel.",
         "options": {

@@ -21,6 +21,7 @@
         "description": "Текстийг онцлоход ашигласан дүрс тэмдгийг нуух"
       },
       {
+        "property": "appearance",
         "title": "Гадаад төрх",
         "description": "Товчинд хэр их онцлох өгөх.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Хэмжээ",
         "description": "Товчны хэмжээ.",
         "options": {

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Savol",
         "description": "O‘quvchilardan nima so‘raladi. Qiymatini ko‘rsatish uchun o‘zgaruvchi nomini jingalak qavsga yozing, masalan {d}."
       },
       {
+        "property": "unit",
         "title": "O‘lchov birligi",
         "description": "Javob maydoni yonida matn sifatida ko‘rsatiladi, masalan km/h."
       },
       {
+        "property": "answer",
         "title": "Javob",
         "description": "To‘g‘ri son. Javobni formula hisoblasa, bo‘sh qoldiring."
       },
       {
+        "property": "formula",
         "title": "Formula",
         "description": "Javobni o‘zgaruvchilardan hisoblaydi, masalan d / (t / 60). + - * / ^, qavslar, sqrt() va abs() ishlatish mumkin. Belgilanganda javob o‘rniga ishlatiladi."
       },
       {
+        "property": "variables",
         "title": "O‘zgaruvchilar",
         "description": "Formula va savol ishlatadigan sonlar. Har biri eng kichik va eng katta qiymati orasida, qadamlar bilan qiymat oladi."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Ruxsat etilgan farq",
         "description": "Aniq javobdan qancha farq hali hisobga olinadi. 0 aniq degani yoki quyidagi kasr xonalarigacha yaxlitlangan."
       },
       {
+        "property": "toleranceType",
         "title": "Farq turi",
         "description": "Mutlaq: farq qiymatiga ortiq yoki kam. Foiz: aniq javobning shu foiziga ortiq yoki kam.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Kasr xonalari",
         "description": "O‘quvchilardan shuncha xonagacha yaxlitlash so‘raladi va javob shunday yaxlitlangan holda ko‘rsatiladi. Yaxlitlamaslik uchun bo‘sh qoldiring."
       },
       {
+        "property": "maxAttempts",
         "title": "Urinishlar",
         "description": "O‘quvchi necha marta tekshira oladi. 0 cheklanmagan degani."
       },
       {
+        "property": "reroll",
         "title": "Har urinishda yangi sonlar",
         "description": "O‘quvchi har safar qayta urinishganda yangi o‘zgaruvchi qiymatlarini tanlash. Shunda qaytganida oldingi javobi ko‘rsatilmaydi, faqat to‘g‘ri topgan-topmagani."
       },
       {
+        "property": "collapsible",
         "title": "Yig‘iladigan",
         "description": "Bu savolni ochilib-yopiladigan qator sifatida ko‘rsatish. Birini ochish yonidagi boshqa yig‘iladigan savollarni yopadi."
       },
       {
+        "property": "collapsed",
         "title": "Yig‘ilgan holda boshlash",
         "description": "Yig‘iladigan bo‘lsa, faqat savol va holatni ko‘rsatadigan yopiq qator sifatida boshlanadi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Test nomi",
         "description": "Tahlil tizimlarida xAPI identifikatsiyasi uchun ishlatiladigan test nomi."
       }

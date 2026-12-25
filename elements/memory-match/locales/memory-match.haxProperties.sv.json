@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Uppmaningen som visas i sidhuvudet, till exempel: Matcha begreppet med dess uppgift."
       },
       {
+        "property": "pairs",
         "title": "Par",
         "description": "Varje par är två kort som hör ihop, oftast ett begrepp och dess betydelse. En sida behöver text, en bild eller båda."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Accentfärg",
         "description": "Valfri färg för rubriketiketten, kortens baksidor och knappen."
       }

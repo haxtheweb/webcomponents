@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "مقابلي جي ڊيٽا (JSON)"
       },
       {
+        "property": "a",
         "title": "کاٻي پليٽ فارم جي id"
       },
       {
+        "property": "b",
         "title": "ساڄي پليٽ فارم جي id"
       }
     ]

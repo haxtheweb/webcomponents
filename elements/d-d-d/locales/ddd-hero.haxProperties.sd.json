@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "تصوير يا وڊيو",
         "description": "JPG، PNG، WebP، GIF، MP4 يا WebM فائل."
       },
       {
+        "property": "alt",
         "title": "متبادل متن",
         "description": "تصوير بيان ڪريو. جڏهن اها رڳو سجاوٽ هجي ته خالي ڇڏيو."
       },
       {
+        "property": "heading",
         "title": "سرخي",
         "description": "ميڊيا مٿان ڏيکاريل سرخي. ڪنهن به نه لاءِ خالي ڇڏيو."
       },
       {
+        "slot": "",
         "title": "متن",
         "description": "سرخي هيٺان، ميڊيا مٿان ڏيکاريل متن."
       },
       {
+        "property": "fullWidth",
         "title": "پوري چوٽائي",
         "description": "مواد جي ڪالم ۾ ويهڻ بدران هڪ ڪناري کان ٻئي تائين هلي."
       },
       {
+        "property": "height",
         "title": "اوچائي",
         "options": {
           "tall": "ڊگهو",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "فريمنگ",
         "description": "هر اسڪرين ماپ تي تصوير ڪيئن ويهي ٿي"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "ڌنڌلاهٽ",
         "description": "ميڊيا مٿان رکيل رنگ. سرخي يا متن سان هميشه هڪ هوندو آهي، ته جيئن متن پڙهڻ لائق رهي.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "متن جي جاءِ",
         "options": {
           "bottom": "هيٺ",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "افقي فوڪل پوائنٽ",
         "description": "تصوير جو اهو حصو جيڪو ڪٽڻ وقت نظر ۾ رهي ٿو، 0 (کاٻي) کان 100 (ساڄي) تائين."
       },
       {
+        "property": "focalY",
         "title": "عمودي فوڪل پوائنٽ",
         "description": "تصوير جو اهو حصو جيڪو ڪٽڻ وقت نظر ۾ رهي ٿو، 0 (مٿي) کان 100 (هيٺ) تائين."
       }

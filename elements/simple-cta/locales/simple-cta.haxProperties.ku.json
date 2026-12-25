@@ -21,6 +21,7 @@
         "description": "Îkona ku ji bo aksenta nivîsê tê bikaranîn veşêre"
       },
       {
+        "property": "appearance",
         "title": "Xuyang",
         "description": "Bişkok çiqas girîngî heye.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Mezinahî",
         "description": "Mezinahiya bişkokê.",
         "options": {

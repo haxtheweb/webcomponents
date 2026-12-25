@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Título"
       },
       {
+        "property": "link",
         "title": "A onde leva o botón"
       },
       {
+        "property": "label",
         "title": "Texto do botón"
       },
       {
+        "property": "left",
         "title": "Semente do personaxe da esquerda"
       },
       {
+        "property": "right",
         "title": "Semente do personaxe da dereita"
       }
     ]

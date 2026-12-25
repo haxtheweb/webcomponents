@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Etiketa txikia"
       },
       {
+        "property": "heading",
         "title": "Izenburua"
       },
       {
+        "property": "image",
         "title": "Irudia"
       },
       {
+        "property": "alt",
         "title": "Irudiak zer erakusten duen"
       },
       {
+        "property": "flip",
         "title": "Irudia eskuinean"
       },
       {
+        "property": "color",
         "title": "Itzalaren kolorea (DDD izena, hutsik paletari jarraitzen dio)"
       }
     ]

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "צאָל ביז װעלכער צו ציילן"
       },
       {
+        "property": "prefix",
         "title": "פֿאַר דער צאָל"
       },
       {
+        "property": "suffix",
         "title": "נאָך דער צאָל"
       },
       {
+        "property": "value",
         "title": "װערטער אַנשטאָט אַ צאָל"
       },
       {
+        "property": "label",
         "title": "װאָס עס ציילט"
-      },
-      {
-        "title": "געשיכטע־אַדרעס אויף hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "ማስታወሻ",
         "description": "የግርጌ ማስታወሻው ጽሑፍ።"
       },
       {
+        "property": "noPreview",
         "title": "ቅድመ እይታ የለም",
         "description": "አንባቢ በቁጥሩ ላይ ሲያንዣብብ ወይም ትኩረት ሲሰጥ ማስታወሻውን አታሳይ።"
       }

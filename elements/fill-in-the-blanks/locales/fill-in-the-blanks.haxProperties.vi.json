@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Có thể thu gọn",
         "description": "Hiển thị câu hỏi này dưới dạng một hàng có thể mở và đóng. Mở một câu sẽ đóng các câu hỏi có thể thu gọn khác bên cạnh."
       },
       {
+        "property": "collapsed",
         "title": "Bắt đầu ở trạng thái thu gọn",
         "description": "Khi có thể thu gọn, bắt đầu bằng một hàng đã đóng chỉ hiển thị câu hỏi và trạng thái của nó."
       },

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "标题",
         "description": "情景个名字，显示辣伊个标题里。"
       },
       {
+        "property": "start",
         "title": "开始场景",
         "description": "学习者开始个场景 id。空辣海就从第一个场景开始。"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "强调色",
         "description": "标题标签、按钮搭选择边框个可选颜色。"
       }

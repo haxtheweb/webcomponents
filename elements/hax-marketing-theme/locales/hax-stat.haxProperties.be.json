@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Лік, да якога лічыць"
       },
       {
+        "property": "prefix",
         "title": "Перад лікам"
       },
       {
+        "property": "suffix",
         "title": "Пасля ліку"
       },
       {
+        "property": "value",
         "title": "Словы замест ліку"
       },
       {
+        "property": "label",
         "title": "Што ён лічыць"
-      },
-      {
-        "title": "Адрас гісторыі на hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lipéad",
         "description": "Lipéad an nóta taoibh."
       },
       {
+        "property": "icon",
         "title": "Deilbhín",
         "description": "Deilbhín an nóta taoibh."
       },
       {
+        "slot": "",
         "title": "Ábhar",
         "description": "Ábhar an nóta taoibh."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Dath",
         "description": "An dath lena ndéantar an nóta taoibh a imdhathú."
       }

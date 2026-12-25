@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Judul"
       },
       {
+        "property": "link",
         "title": "Tujuan tombol"
       },
       {
+        "property": "label",
         "title": "Teks tombol"
       },
       {
+        "property": "left",
         "title": "Seed karakter kiri"
       },
       {
+        "property": "right",
         "title": "Seed karakter kanan"
       }
     ]

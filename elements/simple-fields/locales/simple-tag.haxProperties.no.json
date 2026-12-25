@@ -16,6 +16,7 @@
         "description": "Utled aksentfargen automatisk fra etikettteksten."
       },
       {
+        "property": "variant",
         "title": "Betydning",
         "description": "Gi stikkordet en betydningsfarge. La stå tomt for et nøytralt stikkord.",
         "options": {

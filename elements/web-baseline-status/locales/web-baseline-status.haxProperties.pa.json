@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ਵਿਸ਼ੇਸ਼ਤਾ ID",
         "description": "ਵੈੱਬ ਵਿਸ਼ੇਸ਼ਤਾ ਦਾ ID, ਉਦਾਹਰਨ ਲਈ anchor-positioning। ID webstatus.dev ਤੇ ਲੱਭੋ; ID ਵਿਸ਼ੇਸ਼ਤਾ ਪੰਨੇ ਦੇ URL ਦਾ ਆਖਰੀ ਹਿੱਸਾ ਹੈ।"
       }

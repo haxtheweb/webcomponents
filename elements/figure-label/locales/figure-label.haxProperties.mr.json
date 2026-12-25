@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "आकृती क्रमांक",
         "description": "आकृतीसाठी क्रमांक किंवा लहान लेबल, उदा. 1.3"
       },
       {
+        "property": "description",
         "title": "वर्णन",
         "description": "आकृतीचे लहान वर्णन"
       }

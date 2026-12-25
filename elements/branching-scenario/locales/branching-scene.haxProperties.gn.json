@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Escena id",
         "description": "Mba'épe ojoaju jeporavokuéra: peteĩ juajuha # gotyo ha upéi ko id ogueraha ko escena-pe. Tai, papapy ha guión."
       },
       {
+        "property": "heading",
         "title": "Omoakãva",
         "description": "Escena omoakãva."
       },
       {
+        "property": "ending",
         "title": "Paha",
         "description": "Ko escena omohu'ãpa peteĩ tape, ha mba'éichapa osẽ.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Kytã",
         "description": "Kytã reg̃uahẽ haguére ko pahápe. Jehasa paha kytã yvatevéva ha'e tuichavéva."
       }

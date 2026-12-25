@@ -16,6 +16,7 @@
         "description": "Aŭtomate derivi la akcentan koloron el la etikeda teksto."
       },
       {
+        "property": "variant",
         "title": "Signifo",
         "description": "Donu al la etikedo signifan koloron. Lasu malplena por neŭtrala etikedo.",
         "options": {

@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Tolesgarria",
         "description": "Erakutsi galdera hau ireki eta ixten den errenkada gisa. Bat irekitzean, alboko galdera tolesgarriak ixten dira."
       },
       {
+        "property": "collapsed",
         "title": "Hasi tolestuta",
         "description": "Tolesgarria denean, galdera eta bere egoera soilik erakusten dituen errenkada itxi gisa hasten da."
       },

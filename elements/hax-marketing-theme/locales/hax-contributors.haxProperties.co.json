@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Schedariu di lista (JSON)"
       },
       {
+        "property": "show",
         "title": "Vista: landed, lab o code"
       },
       {
+        "property": "limit",
         "title": "Numeru massimu di persone à mustrà (0 hè tutti)"
       }
     ]

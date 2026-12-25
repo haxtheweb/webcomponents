@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Musoro",
         "description": "Zita rekudzidzira uku, rinoratidzwa pamusoro pako."
       },
       {
+        "property": "operations",
         "title": "Maitirwo",
         "description": "Mhando dzemibvunzo dzinobvunzwa. Vadzidzi vanogona kudzima chero chimwe chazvo vasati vatanga.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Nhamba diki",
         "description": "Nhamba diki inoshandiswa mumubvunzo. Nhamba dzakazara, 0 kana kupfuura."
       },
       {
+        "property": "max",
         "title": "Nhamba huru",
         "description": "Nhamba huru inoshandiswa mumubvunzo. Mhinduro dzekugovanisa nevagovanisi zvinoramba zviri muhuwandu uhu."
       },
       {
+        "property": "count",
         "title": "Huwandu hwemibvunzo",
         "description": "Mibvunzo mingani iri mukuita kumwe (1 kusvika 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Muganhu wenguva",
         "description": "Masekondi anobvumidzwa pakuita kwese. 0 zvinoreva kuti hapana nguva, ndizvo zvakajairwa: kudzidzira kune nguva kunokundisa vadzidzi vanoda nguva yakawanda. Kana yaiswa, vadzidzi vanogona kuzvidzimira nguva."
       },
       {
+        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
         "description": "Ruvara rwechip yemusoro nemabhatani. Siya pasina chinhu kuti utevere theme."
       }

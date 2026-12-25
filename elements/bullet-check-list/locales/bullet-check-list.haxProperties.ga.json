@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teideal",
         "description": "Ainm an liosta. Léitear os ard é mar lipéad ghrúpa na mboscaí seiceála."
       },
       {
+        "property": "items",
         "title": "Míreanna",
         "description": "Is bosca seiceála gach mír. Ní féidir le léitheoirí míreanna seiceáilte nó díchumasaithe a athrú."
       },
       {
+        "property": "ordered",
         "title": "Uimhrithe",
         "description": "Taispeáin liosta uimhrithe in ionad liosta urchair."
       },
       {
+        "property": "status",
         "title": "Stádas",
         "description": "Athraíonn sé na dathanna chun teacht le stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Aitheantas stórála",
         "description": "Aitheantas uathúil a úsáidtear chun dul chun cinn an léitheora a mheabhrú ar a ghléas. Gintear go huathoibríoch é; ná hathraigh é ach chun dul chun cinn a roinnt idir liostaí nó chun tosú as an nua."
       }

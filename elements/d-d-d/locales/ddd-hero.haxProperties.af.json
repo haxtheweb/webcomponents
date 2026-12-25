@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Beeld of video",
         "description": "'n JPG-, PNG-, WebP-, GIF-, MP4- of WebM-lêer."
       },
       {
+        "property": "alt",
         "title": "Alternatiewe teks",
         "description": "Beskryf die beeld. Laat leeg as dit net versiering is."
       },
       {
+        "property": "heading",
         "title": "Opskrif",
         "description": "Opskrif wat oor die media gewys word. Laat leeg vir geen."
       },
       {
+        "slot": "",
         "title": "Teks",
         "description": "Teks wat onder die opskrif, oor die media, gewys word."
       },
       {
+        "property": "fullWidth",
         "title": "Volle breedte",
         "description": "Strek van rand tot rand in plaas daarvan om in die inhoudkolom te sit."
       },
       {
+        "property": "height",
         "title": "Hoogte",
         "options": {
           "tall": "Hoog",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Raming",
         "description": "Hoe die foto by elke skermgrootte sit"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Vervaag",
         "description": "Kleur wat oor die media gelê word. Met 'n opskrif of teks is daar altyd een, sodat die teks leesbaar bly.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Teksposisie",
         "options": {
           "bottom": "Onder",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Fokuspunt dwars",
         "description": "Deel van die beeld wat sigbaar bly wanneer dit gesny word, van 0 (links) tot 100 (regs)."
       },
       {
+        "property": "focalY",
         "title": "Fokuspunt af",
         "description": "Deel van die beeld wat sigbaar bly wanneer dit gesny word, van 0 (bo) tot 100 (onder)."
       }

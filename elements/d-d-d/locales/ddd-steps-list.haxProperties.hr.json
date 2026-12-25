@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Pokazatelj koraka",
         "description": "Prikaži korake kao kompaktan redak naslova koji označava napredak. Sadržaj koraka ne prikazuje se u ovom rasporedu."
       },
       {
+        "property": "current",
         "title": "Trenutačni korak",
         "description": "Korak na kojem je čitatelj, brojeći od 1. Raniji koraci prikazuju se kao dovršeni. Koristi ga pokazatelj koraka."
       }

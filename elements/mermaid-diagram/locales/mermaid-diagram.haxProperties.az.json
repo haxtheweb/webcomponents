@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Başlıq",
         "description": "Diaqramın üstündə göstərilir və onun adı kimi istifadə olunur."
       },
       {
+        "property": "code",
         "title": "Diaqram mənbəyi",
         "description": "Mermaid mətni, məsələn: flowchart TD, sonra hər keçid üçün bir sətir, məsələn A[Draft] --> B{Ready?}. Oxu etiketləmək üçün ondan sonra |label| əlavə edin. Rəsm siz yazdıqca yenilənir."
       },
       {
+        "property": "description",
         "title": "Mətn alternativi",
         "description": "Diaqramın nə göstərdiyini onu görə bilməyən insanlar üçün təsvir edin. Axın diaqramında addımların sizin üçün sadalanması üçün boş saxlayın."
       },
       {
+        "slot": "caption",
         "title": "Başlıq yazısı",
         "description": "Diaqramın altında göstərilən ixtiyari başlıq yazısı."
       },
       {
+        "property": "showSource",
         "title": "Mənbəni göstər",
         "description": "Diaqram mətnini rəsmin yanında göstər."
       },
       {
+        "property": "showDescription",
         "title": "Mətn alternativini göstər",
         "description": "Mətn alternativini rəsmin altında göstər. O, ekran oxuyucuları üçün həmişə əlçatandır."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Mənbə faylı",
         "description": "Yuxarıdakı mətn əvəzinə çəkiləcək .mmd faylının ünvanı (https və ya bu saytdakı yol)."
       },
       {
+        "property": "accentColor",
         "title": "Vurğu rəngi",
         "description": "Başlıqdakı ikon nişanının rəngi."
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Địa chỉ HAX trong trình duyệt",
         "description": "Nơi liên kết mở ra; nó được thêm ?skeleton= và &name="
       },
       {
+        "property": "exclude",
         "title": "Các trang web khởi đầu cần loại bỏ",
         "description": "Tên máy, phân tách bằng dấu phẩy"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Danh sách trang web khởi đầu",
         "description": "Địa chỉ của danh sách skeleton (định dạng mà app-hax đọc)"
       }

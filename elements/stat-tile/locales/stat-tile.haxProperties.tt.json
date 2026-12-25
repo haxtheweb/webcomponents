@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Тамга",
         "description": "Сан нәрсәне үлчи."
       },
       {
+        "property": "value",
         "title": "Кыйммәт",
         "description": "Сан. Гади сан бит теле буенча төркемләнә; калганы язылганча күрсәтелә."
       },
       {
+        "property": "change",
         "title": "Үзгәреш",
         "description": "Ничек үзгәргәне, сүзләр белән, мәсәлән бу семестрда 6%."
       },
       {
+        "property": "trend",
         "title": "Юнәлеш",
         "description": "Үзгәреш артумы яки кимүме.",
         "options": {

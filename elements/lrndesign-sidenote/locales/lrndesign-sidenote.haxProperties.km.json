@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ស្លាក",
         "description": "ស្លាកនៃកំណត់ចំណាំចំហៀង។"
       },
       {
+        "property": "icon",
         "title": "រូបតំណាង",
         "description": "រូបតំណាងនៃកំណត់ចំណាំចំហៀង។"
       },
       {
+        "slot": "",
         "title": "ខ្លឹមសារ",
         "description": "ខ្លឹមសារនៃកំណត់ចំណាំចំហៀង។"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "ពណ៌",
         "description": "ពណ៌ដែលកំណត់ចំណាំចំហៀងត្រូវបានលាប។"
       }

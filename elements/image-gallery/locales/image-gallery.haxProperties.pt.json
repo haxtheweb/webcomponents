@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Imagens",
         "description": "As imagens da galeria. Não é editado aqui: a estrutura da página usa isso para saber quais blocos podem ser soltos nela."
       }

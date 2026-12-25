@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ይህ ማን ነው"
       },
       {
+        "property": "preset",
         "title": "የገጸ-ባሕሪ ዓይነት"
       },
       {
+        "property": "seed",
         "title": "የገጸ-ባሕሪ ዘር"
       },
       {
+        "property": "color",
         "title": "የመድረክ ቀለም (የ DDD ስም)"
       },
       {
+        "property": "link",
         "title": "አዝራሩ የሚሄድበት"
       },
       {
+        "property": "label",
         "title": "የአዝራር ጽሑፍ"
       }
     ]

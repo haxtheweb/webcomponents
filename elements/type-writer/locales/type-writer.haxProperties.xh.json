@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Isicatshulwa",
         "description": "Isicatshulwa esiza kuchwethezwa xa into iskrolela ekubonakaleni."
       },
       {
+        "property": "typing",
         "title": "Iyachwetheza",
         "description": "Bonisa ikhesa ekhazimlayo; into iyayiseta le xa ichwetheza."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Ukulibaziseka",
         "description": "Iimilisekondi zokulinda ngaphambi kokuba ukuchwetheza kuqale."
       },
       {
+        "property": "cursorDuration",
         "title": "Ixesha lekhesa",
         "description": "Iimilisekondi ikhesa eqhubeka ikhazimla ngazo emva kokuba isicatshulwa sichwethezwe."
       },
       {
+        "property": "speed",
         "title": "Isantya",
         "description": "Iimilisekondi ngonobumba ngamnye; amanani asezantsi achwetheza ngokukhawuleza."
       }

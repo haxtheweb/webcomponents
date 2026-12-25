@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "دادهٔ مقایسه (JSON)"
       },
       {
+        "property": "a",
         "title": "شناسهٔ پلتفرم چپ"
       },
       {
+        "property": "b",
         "title": "شناسهٔ پلتفرم راست"
       }
     ]

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "이동할 곳",
         "options": {
           "cloud": "hax.cloud, 이야기",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "해당 사이트의 주소(hax.cloud의 이야기는 stories/ee450a19 형식)"
       },
       {
+        "property": "about",
         "title": "무엇에 관한 것인지"
       },
       {
+        "property": "compact",
         "title": "작은 칩"
       },
       {
+        "property": "named",
         "title": "버튼에 무엇에 관한 것인지 표시"
       }
     ]

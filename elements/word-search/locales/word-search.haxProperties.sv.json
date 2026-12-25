@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titel",
         "description": "Vad eleverna ombeds hitta, visas i sidhuvudet."
       },
       {
+        "property": "words",
         "title": "Ord",
         "description": "Orden som ska gömmas. Mellanslag och skiljetecken utelämnas ur rutnätet. Ord som inte får plats listas medan du redigerar och utelämnas för eleverna."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Rutnätets storlek",
         "description": "Bokstäver per sida, 4 till 16. Lämna tomt för att passa det längsta ordet (upp till 12). Mer än 12 rullar i sidled på en telefon."
       },
       {
+        "property": "diagonal",
         "title": "Diagonala ord",
         "description": "Göm även ord diagonalt. Svårare."
       },
       {
+        "property": "backwards",
         "title": "Baklänges ord",
         "description": "Göm även ord skrivna baklänges. Svårare."
       },
       {
+        "property": "accentColor",
         "title": "Accentfärg",
         "description": "Valfri färg för rubriketiketten, den valda första bokstaven och knappen."
       }

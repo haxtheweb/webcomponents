@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Слика или видео",
         "description": "JPG, PNG, WebP, GIF, MP4 или WebM датотека."
       },
       {
+        "property": "alt",
         "title": "Алтернативни текст",
         "description": "Опишите слику. Оставите празно када је само украс."
       },
       {
+        "property": "heading",
         "title": "Наслов",
         "description": "Наслов приказан преко медија. Оставите празно ако га нема."
       },
       {
+        "slot": "",
         "title": "Текст",
         "description": "Текст приказан испод наслова, преко медија."
       },
       {
+        "property": "fullWidth",
         "title": "Пуна ширина",
         "description": "Од ивице до ивице уместо у колони садржаја."
       },
       {
+        "property": "height",
         "title": "Висина",
         "options": {
           "tall": "Висок",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Кадрирање",
         "description": "Како фотографија стоји на свакој величини екрана"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Затамњење",
         "description": "Боја положена преко медија. Уз наслов или текст увек постоји, да би текст остао читљив.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Положај текста",
         "options": {
           "bottom": "Дно",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Тачка фокуса водоравно",
         "description": "Део слике који остаје видљив када се опсече, од 0 (лево) до 100 (десно)."
       },
       {
+        "property": "focalY",
         "title": "Тачка фокуса усправно",
         "description": "Део слике који остаје видљив када се опсече, од 0 (горе) до 100 (доле)."
       }

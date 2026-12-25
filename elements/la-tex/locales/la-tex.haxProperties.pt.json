@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "backdrop",
         "title": "Fundo da imagem",
         "description": "Fundo atrás das imagens desenhadas. Automático só adiciona um quando o desenho seria difícil de ver na página, como linhas escuras no modo escuro.",
         "options": {

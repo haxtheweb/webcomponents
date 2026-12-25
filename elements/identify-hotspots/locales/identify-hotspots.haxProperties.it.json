@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Immagine",
         "description": "L'immagine in cui cercano gli studenti."
       },
       {
+        "property": "alt",
         "title": "Testo alternativo",
         "description": "Descrive l'immagine per chi non può vederla. Non viene mai mostrata come titolo."
       },
       {
+        "property": "mediaTitle",
         "title": "Titolo",
         "description": "Un breve titolo visibile mostrato sopra l'immagine."
       },
       {
+        "property": "question",
         "title": "Domanda",
         "description": "Cosa viene chiesto agli studenti di trovare nell'immagine."
       },
       {
+        "property": "answers",
         "title": "Risposte",
         "description": "Ogni risposta è un ovale con nome sull'immagine. Posizione e dimensione sono percentuali dell'immagine, misurate dal suo angolo in alto a sinistra. Durante la modifica, ogni risposta è evidenziata sull'immagine."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Tentativi",
         "description": "Quante volte uno studente può provare. 0 significa illimitato."
       },
       {
+        "property": "maxMisses",
         "title": "Errori consentiti",
         "description": "Quanti errori terminano un tentativo. 0 significa illimitato, e gli studenti ottengono un pulsante Termina."
       },
       {
+        "property": "collapsible",
         "title": "Comprimibile",
         "description": "Mostra questa domanda come una riga che si apre e si chiude. Aprirne una chiude le altre domande comprimibili accanto."
       },
       {
+        "property": "collapsed",
         "title": "Inizia compresso",
         "description": "Se comprimibile, inizia come riga chiusa che mostra solo la domanda e il suo stato."
       },
       {
+        "property": "gradingFormat",
         "title": "Formato di valutazione",
         "description": "OER Schema: formato di valutazione per questa verifica (ad es. punti, lettera, percentuale, completamento)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Obiettivo di apprendimento",
         "description": "OER Schema: obiettivo di apprendimento associato a questa verifica."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Nome del quiz",
         "description": "Nome del quiz passato per l'uso in ambienti basati su xAPI per identificare questo elemento"
       },
       {
+        "property": "forCourse",
         "title": "Corso",
         "description": "OER Schema: corso a cui è destinata questa verifica."
       }

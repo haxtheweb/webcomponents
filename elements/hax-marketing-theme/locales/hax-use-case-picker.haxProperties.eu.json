@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX arakatzailean helbidea",
         "description": "Non irekitzen den esteka; ?skeleton= eta &name= gehitzen zaizkio"
       },
       {
+        "property": "exclude",
         "title": "Kanpoan utzi beharreko hasierako guneak",
         "description": "Makina-izenak, komaz bereizita"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Hasierako guneen zerrenda",
         "description": "Eskeleto-zerrendaren helbidea (app-hax-ek irakurtzen duen formatua)"
       }

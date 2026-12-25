@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "带框",
         "description": "将引用绘制在共享的块框架上，上方带有图标和标签，使其与注释和说明卡片一致。"
       }

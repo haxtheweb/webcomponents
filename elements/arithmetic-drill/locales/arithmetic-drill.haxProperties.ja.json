@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "タイトル",
         "description": "このドリルの名前。ヘッダーに表示されます。"
       },
       {
+        "property": "operations",
         "title": "演算",
         "description": "出題する問題の種類。学習者は開始前にどれでもオフにできます。",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "最小の数",
         "description": "問題で使う最小の数。0 以上の整数。"
       },
       {
+        "property": "max",
         "title": "最大の数",
         "description": "問題で使う最大の数。割り算の答えと除数もこの範囲に収まります。"
       },
       {
+        "property": "count",
         "title": "問題数",
         "description": "1 回あたりの問題数（1～100）。"
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "制限時間",
         "description": "1 回全体に許される秒数。0 はタイマーなしで、これがデフォルトです。時間制限のあるドリルは、時間が必要な学習者を不利にします。設定した場合でも、学習者は自分でタイマーをオフにできます。"
       },
       {
+        "property": "accentColor",
         "title": "アクセントカラー",
         "description": "ヘッダーのチップとボタンの色。空欄にするとテーマに従います。"
       }

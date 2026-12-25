@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "શીર્ષક",
         "description": "ચાર્ટ માટે મથાળું; તેના સુલભ નામ તરીકે પણ વપરાય છે."
       },
       {
+        "property": "maxScore",
         "title": "મહત્તમ સ્કોર",
         "description": "માપ પરનું સૌથી ઊંચું મૂલ્ય."
       },
       {
+        "property": "categories",
         "title": "શ્રેણીઓ",
         "description": "દરેક લીટીમાં એક શ્રેણી. ઓછામાં ઓછી 3 જરૂરી."
       },
       {
+        "property": "scores",
         "title": "સ્કોર",
         "description": "અલ્પવિરામથી અલગ સંખ્યાઓ, દરેક શ્રેણી માટે એક, એ જ ક્રમમાં."
       },
       {
+        "property": "targetScores",
         "title": "લક્ષ્ય સ્કોર",
         "description": "અલ્પવિરામથી અલગ સંખ્યાઓ, દરેક શ્રેણી માટે એક, એ જ ક્રમમાં."
       },
       {
+        "property": "showLegend",
         "title": "સંકેતસૂચિ બતાવો",
         "description": "સ્કોર અને લક્ષ્યોનાં નામ આપતી સંકેતસૂચિ બતાવો."
       },
       {
+        "property": "compact",
         "title": "સઘન",
         "description": "લેબલ્સ, સંકેતસૂચિ કે ડેટા કોષ્ટક વગરનો નાનો ચાર્ટ. તેનાં મૂલ્યો જોવા માટે બિંદુ પર હોવર કરો."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "સ્કોર લેબલ",
         "description": "સ્કોર માટે સંકેતસૂચિ અને કોષ્ટક લેબલ."
       },
       {
+        "property": "targetLabel",
         "title": "લક્ષ્ય લેબલ",
         "description": "લક્ષ્યો માટે સંકેતસૂચિ અને કોષ્ટક લેબલ."
       }

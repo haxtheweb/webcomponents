@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data tat-tkabbir",
         "description": "URL tal-folder li fih il-fajls JSON tat-tkabbir (PRAW jippubblikahom fuq hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "L-ewwel veduta",
         "description": "Liema veduta tinfetaħ l-ewwel.",
         "options": {

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Jehaipy",
         "description": "Jehaipy michĩ moñe'ẽrã."
       },
       {
+        "property": "noPreview",
         "title": "Ndaipóri jehecha mboyve",
         "description": "Ani rehechauka jehaipy moñe'ẽhára ombohasávo térã omoĩvo jesareko papapy ári."
       }

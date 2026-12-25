@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Ro‘yxat fayli (JSON)"
       },
       {
+        "property": "show",
         "title": "Ko‘rinish: landed, lab yoki code"
       },
       {
+        "property": "limit",
         "title": "Ko‘rsatiladigan eng ko‘p odam soni (0 — hammasi)"
       }
     ]

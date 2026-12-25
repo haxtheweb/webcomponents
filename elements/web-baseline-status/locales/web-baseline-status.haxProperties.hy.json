@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Հնարավորության ID",
         "description": "Վեբ հնարավորության ID-ն, օրինակ՝ anchor-positioning։ ID-ները գտեք webstatus.dev-ում. ID-ն հնարավորության էջի URL-ի վերջին մասն է։"
       }

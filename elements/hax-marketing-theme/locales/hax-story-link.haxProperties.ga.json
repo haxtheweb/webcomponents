@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Cá dtéann sé",
         "options": {
           "cloud": "hax.cloud, an scéal",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Seoladh ar an suíomh sin (bíonn cuma stories/ee450a19 ar scéal ar hax.cloud)"
       },
       {
+        "property": "about",
         "title": "Cad faoi a bhfuil sé"
       },
       {
+        "property": "compact",
         "title": "Slis bheag"
       },
       {
+        "property": "named",
         "title": "Taispeáin cad faoi a bhfuil sé sa chnaipe"
       }
     ]

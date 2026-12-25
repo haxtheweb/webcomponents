@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Chizindikiro cha masitepe",
         "description": "Onetsani masitepe ngati mzere wawung'ono wa mitu womwe umasonyeza kupita patsogolo. Zomwe zili m'sitepe siziwonetsedwa m'kapangidwe aka."
       },
       {
+        "property": "current",
         "title": "Sitepe yapano",
         "description": "Sitepe yomwe wowerenga ali, kuwerengera kuchokera pa 1. Masitepe am'mbuyo amawonetsedwa ngati omalizidwa. Imagwiritsidwa ntchito ndi chizindikiro cha masitepe."
       }

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Võrgu andmed",
         "description": "Võrkude JSON-kogumi URL (ehitatud PRAW-is, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Võrk",
         "description": "Esimesena kuvatava võrgu ID; main on ökosüsteemi võrk."
       },
       {
+        "property": "node",
         "title": "Valitud paan",
         "description": "Paani ID, mis võrgu avamisel valitakse."
       },
       {
+        "property": "tour",
         "title": "Tuur",
         "description": "Tuuri ID, millega alustada."
       },
       {
+        "property": "listView",
         "title": "Alusta loendivaates",
         "description": "Näita võrku joonise asemel pesastatud loenditena."
       },
       {
+        "property": "compact",
         "title": "Ainult joonis",
         "description": "Näita ainult joonist, joonisena: ilma päise, tuuride, üksikasjade ja sammuribata."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Loe mõõdiku järgi",
         "description": "Alusta nii, et kõiki paane loetakse ühe mõõdiku järgi.",
         "options": {

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Isihloko setshati; sikwasetyenziswa njengegama layo elifikelelekayo."
       },
       {
+        "property": "maxScore",
         "title": "Amanqaku aphezulu",
         "description": "Elona xabiso liphezulu kwisikali."
       },
       {
+        "property": "categories",
         "title": "Iindidi",
         "description": "Udidi olunye kumgca ngamnye. Kufuneka ubuncinane ezi-3."
       },
       {
+        "property": "scores",
         "title": "Amanqaku",
         "description": "Amanani ahlulwe ngeekoma, elinye kudidi ngalunye ngolandelelwano olufanayo."
       },
       {
+        "property": "targetScores",
         "title": "Amanqaku ekujoliswe kuwo",
         "description": "Amanani ahlulwe ngeekoma, elinye kudidi ngalunye ngolandelelwano olufanayo."
       },
       {
+        "property": "showLegend",
         "title": "Bonisa isitshixo",
         "description": "Bonisa isitshixo esibiza amanqaku nezinto ekujoliswe kuzo."
       },
       {
+        "property": "compact",
         "title": "Imfutshane",
         "description": "Itshati encinci engenazo iilebhile, isitshixo okanye itheyibhile yedatha. Hambisa imowusi phezu kwenqaku ukubona amaxabiso alo."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Ilebhile yamanqaku",
         "description": "Ilebhile yesitshixo netheyibhile yamanqaku."
       },
       {
+        "property": "targetLabel",
         "title": "Ilebhile yokujolisa",
         "description": "Ilebhile yesitshixo netheyibhile yezinto ekujoliswe kuzo."
       }

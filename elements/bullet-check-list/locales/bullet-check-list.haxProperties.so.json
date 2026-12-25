@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cinwaan",
         "description": "Magaca liiska. Waxaa kor loogu akhriyaa sida calaamadda kooxda sanduuqyada."
       },
       {
+        "property": "items",
         "title": "Shayada",
         "description": "Shay kastaa waa sanduuq calaamadeed. Shayada la calaamadeeyay ama la xannibay akhristayaashu ma beddeli karaan."
       },
       {
+        "property": "ordered",
         "title": "Tirsan",
         "description": "Muuji liis tirsan halkii liis dhibcood."
       },
       {
+        "property": "status",
         "title": "Xaalad",
         "description": "Wuxuu beddelaa midabada si ay ula jaan qaadaan stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID-ga kaydinta",
         "description": "ID gaar ah oo loo isticmaalo xusuusta horumarka akhristaha ee qalabkiisa. Si otomaatig ah ayaa loo sameeyaa; beddel oo keliya si aad horumarka ugu wadaagto liisaska ama aad u bilowdo cusub."
       }

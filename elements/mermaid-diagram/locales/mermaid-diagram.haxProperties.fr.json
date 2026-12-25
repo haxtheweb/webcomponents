@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titre",
         "description": "Affiché au-dessus du diagramme et utilisé comme son nom."
       },
       {
+        "property": "code",
         "title": "Source du diagramme",
         "description": "Texte Mermaid, par exemple : flowchart TD, puis une ligne par lien comme A[Draft] --> B{Ready?}. Ajoutez |label| après une flèche pour l'étiqueter. Le dessin se met à jour pendant la saisie."
       },
       {
+        "property": "description",
         "title": "Alternative textuelle",
         "description": "Décrivez ce que montre le diagramme pour les personnes qui ne peuvent pas le voir. Laissez vide sur un organigramme pour que ses étapes soient listées pour vous."
       },
       {
+        "slot": "caption",
         "title": "Légende",
         "description": "Légende facultative affichée sous le diagramme."
       },
       {
+        "property": "showSource",
         "title": "Afficher la source",
         "description": "Afficher le texte du diagramme à côté du dessin."
       },
       {
+        "property": "showDescription",
         "title": "Afficher l'alternative textuelle",
         "description": "Afficher l'alternative textuelle sous le dessin. Elle est toujours disponible pour les lecteurs d'écran."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Fichier source",
         "description": "Adresse d'un fichier .mmd à dessiner à la place du texte ci-dessus (https ou un chemin sur ce site)."
       },
       {
+        "property": "accentColor",
         "title": "Couleur d'accent",
         "description": "Couleur de la pastille d'icône dans l'en-tête."
       }

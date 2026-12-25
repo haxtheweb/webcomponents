@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kreskaj datumoj",
         "description": "URL de la dosierujo, kiu enhavas la kreskajn JSON-dosierojn (PRAW publikigas ilin ĉe hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Unua vido",
         "description": "Kiu vido malfermiĝas unue.",
         "options": {

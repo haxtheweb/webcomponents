@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "O enunciado mostrado na cabeceira, por exemplo: Relaciona o termo coa súa función."
       },
       {
+        "property": "pairs",
         "title": "Parellas",
         "description": "Cada parella son dúas cartas que van xuntas, normalmente un termo e o seu significado. Cada lado precisa texto, unha imaxe ou ambos."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Cor de realce",
         "description": "Cor opcional para a etiqueta da cabeceira, o dorso das cartas e o botón."
       }

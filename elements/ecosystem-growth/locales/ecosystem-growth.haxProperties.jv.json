@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data pertumbuhan",
         "description": "URL folder sing ngemot berkas JSON pertumbuhan (PRAW nerbitake ing hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Tampilan kapisan",
         "description": "Tampilan endi sing dibukak dhisik.",
         "options": {

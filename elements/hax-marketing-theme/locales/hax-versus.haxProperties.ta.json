@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "தலைப்பு"
       },
       {
+        "property": "link",
         "title": "பொத்தான் செல்லும் இடம்"
       },
       {
+        "property": "label",
         "title": "பொத்தான் உரை"
       },
       {
+        "property": "left",
         "title": "இடது கதாபாத்திர விதை"
       },
       {
+        "property": "right",
         "title": "வலது கதாபாத்திர விதை"
       }
     ]

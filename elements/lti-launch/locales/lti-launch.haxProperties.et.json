@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Pealkiri",
         "description": "Tööriista nimi. Kuvatakse päises ja nupul."
       },
       {
+        "property": "description",
         "title": "Kirjeldus",
         "description": "Mida õppijad tööriistas teevad, kuvatakse nupu kohal."
       },
       {
+        "property": "launchUrl",
         "title": "Käivitus-URL",
         "description": "Tööriista aadress. See peab olema täielik aadress, mis algab https:// või http://."
       },
       {
+        "property": "display",
         "title": "Ava",
         "description": "Uus aken töötab iga tööriistaga. Sellel lehel töötab ainult tööriistadega, mis lubavad end teise saidi sees kuvada.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI sisselogimise URL",
         "description": "Ainult LTI 1.3: tööriista sisselogimise algatamise aadress. Selle, kliendi ID ja juurutuse ID-ga saadab nupp lihtsa lingi avamise asemel LTI sisselogimispäringu. Käivituse lõpetamiseks on vaja selle saidi LTI-teenust."
       },
       {
+        "property": "clientId",
         "title": "LTI kliendi ID",
         "description": "Kliendi ID, mille tööriist sellele saidile andis. Avalik identifikaator, mitte saladus: ära kunagi pane siia võtmeid ega saladusi."
       },
       {
+        "property": "deploymentId",
         "title": "LTI juurutuse ID",
         "description": "Juurutuse ID, mille tööriist sellele saidile andis. Avalik identifikaator, mitte saladus."
       },
       {
+        "property": "issuer",
         "title": "LTI väljastaja",
         "description": "Aadress, mis tuvastab selle saidi tööriista jaoks. Jäta tühjaks, et kasutada selle saidi aadressi, kus leht asub."
       },
       {
+        "property": "embedHeight",
         "title": "Kõrgus lehel",
         "description": "Tööriista kõrgus, kui see avaneb sellel lehel, pikslites (200 kuni 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Rõhuvärv",
         "description": "Päise sildi ja nupu värv. Jäta tühjaks, et järgida kujundust."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI sisselogimise vihje",
         "description": "Läbipaistmatu väärtus, mida selle saidi LTI-teenus kasutab õppija tuvastamiseks. Tavaliselt annab selle sait sündmuse lti-launch-request kaudu, mitte ei salvestata siia. Mitte kunagi parool ega võti."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI sõnumi vihje",
         "description": "Läbipaistmatu väärtus, mida selle saidi LTI-teenus kasutab selle käivituse tuvastamiseks. Tavaliselt annab selle sait, mitte ei salvestata siia."
       }

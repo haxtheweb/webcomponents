@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Namnlistefil (JSON)"
       },
       {
+        "property": "show",
         "title": "Vy: landed, lab eller code"
       },
       {
+        "property": "limit",
         "title": "Max antal personer att visa (0 är alla)"
       }
     ]

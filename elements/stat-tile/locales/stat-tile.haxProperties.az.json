@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Ədədin nəyi ölçdüyü."
       },
       {
+        "property": "value",
         "title": "Qiymət",
         "description": "Ədəd. Adi ədəd səhifənin dilinə görə qruplaşdırılır; başqa hər şey yazıldığı kimi göstərilir."
       },
       {
+        "property": "change",
         "title": "Dəyişiklik",
         "description": "Necə dəyişdiyi, sözlərlə, məsələn bu semestr 6%."
       },
       {
+        "property": "trend",
         "title": "İstiqamət",
         "description": "Dəyişikliyin yuxarı və ya aşağı olduğu.",
         "options": {

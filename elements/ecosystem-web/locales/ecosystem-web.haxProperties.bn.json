@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "জালের ডেটা",
         "description": "জালগুলোর JSON বান্ডেলের URL (PRAW-এ তৈরি, ecosystem-webs.json)।"
       },
       {
+        "property": "web",
         "title": "জাল",
         "description": "প্রথমে দেখানোর জালের id; main হলো ইকোসিস্টেম জাল।"
       },
       {
+        "property": "node",
         "title": "নির্বাচিত টাইল",
         "description": "জাল খুললে যে টাইল সিলেক্ট হবে তার id।"
       },
       {
+        "property": "tour",
         "title": "ভ্রমণ",
         "description": "যে ভ্রমণ দিয়ে শুরু হবে তার id।"
       },
       {
+        "property": "listView",
         "title": "তালিকা ভিউতে শুরু করুন",
         "description": "আঁকার বদলে জালটিকে নেস্টেড তালিকা হিসেবে দেখান।"
       },
       {
+        "property": "compact",
         "title": "শুধু আঁকা",
         "description": "শুধু আঁকাটি দেখান, একটি চিত্র হিসেবে: শিরোনাম, ভ্রমণ, বিস্তারিত বা ধাপ বার ছাড়া।"
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "যা দিয়ে পড়া",
         "description": "প্রতিটি টাইল একটি মাপকাঠি দিয়ে পড়া অবস্থায় শুরু করুন।",
         "options": {

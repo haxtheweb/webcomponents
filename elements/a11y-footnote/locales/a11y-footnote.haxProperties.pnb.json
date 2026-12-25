@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "نوٹ",
         "description": "فٹ نوٹ دا ٹیکسٹ۔"
       },
       {
+        "property": "noPreview",
         "title": "کوئی جھلک نہیں",
         "description": "جدوں پڑھن والا نمبر تے ہوور یا فوکس کرے تاں نوٹ نہ وکھاؤ۔"
       }

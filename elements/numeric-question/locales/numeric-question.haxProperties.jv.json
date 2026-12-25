@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Pitakon",
         "description": "Apa sing ditakokake marang siswa. Tulis jeneng variabel ing kurung kurawal, kaya {d}, kanggo nampilake nilaine."
       },
       {
+        "property": "unit",
         "title": "Satuan",
         "description": "Ditampilake minangka teks ing sandhinge kolom wangsulan, contone km/h."
       },
       {
+        "property": "answer",
         "title": "Wangsulan",
         "description": "Angka sing bener. Kosongake yen rumus sing ngitung wangsulane."
       },
       {
+        "property": "formula",
         "title": "Rumus",
         "description": "Ngitung wangsulan saka variabel, contone d / (t / 60). Bisa nggunakake + - * / ^, kurung, sqrt() lan abs(). Dienggo tinimbang wangsulan yen disetel."
       },
       {
+        "property": "variables",
         "title": "Variabel",
         "description": "Angka sing dienggo rumus lan pitakon. Saben siji njupuk nilai antarane paling endhek lan paling dhuwur, miturut langkah."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Toleransi",
         "description": "Sepira adohe saka wangsulan pas sing isih dianggep bener. 0 tegese pas, utawa dibunderake menyang angka desimal ing ngisor."
       },
       {
+        "property": "toleranceType",
         "title": "Jinis toleransi",
         "description": "Absolut: plus utawa minus toleransi. Persen: plus utawa minus persen kasebut saka wangsulan pas.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Angka desimal",
         "description": "Siswa dijaluk mbunderake menyang semono angka, lan wangsulan ditampilake dibunderake semono. Kosongake kanggo tanpa pambunderan."
       },
       {
+        "property": "maxAttempts",
         "title": "Upaya",
         "description": "Kaping pira siswa bisa mriksa. 0 tegese tanpa wates."
       },
       {
+        "property": "reroll",
         "title": "Angka anyar saben nyoba",
         "description": "Gawe nilai variabel anyar saben siswa nyoba maneh. Wangsulan sadurunge banjur ora ditampilake nalika bali, mung apa wis bener."
       },
       {
+        "property": "collapsible",
         "title": "Bisa dilempit",
         "description": "Tampilake pitakon iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji nutup pitakon lempitan liyane ing sandhinge."
       },
       {
+        "property": "collapsed",
         "title": "Wiwiti kalempit",
         "description": "Yen bisa dilempit, wiwiti minangka baris ketutup sing mung nampilake pitakon lan statuse."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Jeneng kuis",
         "description": "Jeneng kuis sing dienggo kanggo identifikasi xAPI ing sistem analitik."
       }

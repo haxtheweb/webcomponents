@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Enderezo de HAX no navegador",
         "description": "Onde se abre a ligazón; engádeselle ?skeleton= e &name="
       },
       {
+        "property": "exclude",
         "title": "Sitios de inicio que deixar fóra",
         "description": "Nomes de máquina, separados por comas"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Lista de sitios de inicio",
         "description": "Enderezo da lista de esqueletos (o formato que le app-hax)"
       }

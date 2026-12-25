@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Navnalistafíla (JSON)"
       },
       {
+        "property": "show",
         "title": "Vísing: landed, lab ella code"
       },
       {
+        "property": "limit",
         "title": "Flest fólk at vísa (0 er øll)"
       }
     ]

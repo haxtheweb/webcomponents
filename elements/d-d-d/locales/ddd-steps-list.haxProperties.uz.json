@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Bosqich ko‘rsatkichi",
         "description": "Bosqichlarni yutuqni belgilaydigan ixcham sarlavhalar qatori sifatida ko‘rsatish. Bu maketda bosqich kontenti ko‘rsatilmaydi."
       },
       {
+        "property": "current",
         "title": "Joriy bosqich",
         "description": "O‘quvchi turgan bosqich, 1 dan sanaladi. Oldingi bosqichlar bajarilgan sifatida ko‘rsatiladi. Bosqich ko‘rsatkichi tomonidan ishlatiladi."
       }

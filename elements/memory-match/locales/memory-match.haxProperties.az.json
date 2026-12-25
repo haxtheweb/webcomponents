@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlıq",
         "description": "Başlıqda göstərilən tapşırıq, məsələn: Termini onun funksiyası ilə uyğunlaşdırın."
       },
       {
+        "property": "pairs",
         "title": "Cütlər",
         "description": "Hər cüt bir-birinə aid olan iki kartdır, adətən termin və onun mənası. Tərəfdə mətn, şəkil və ya hər ikisi olmalıdır."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Vurğu rəngi",
         "description": "Başlıq nişanı, kartların arxası və düymə üçün ixtiyari rəng."
       }

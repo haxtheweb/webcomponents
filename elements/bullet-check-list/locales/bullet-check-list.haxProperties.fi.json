@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Otsikko",
         "description": "Luettelon nimi. Luetaan ääneen valintaruuturyhmän nimenä."
       },
       {
+        "property": "items",
         "title": "Kohteet",
         "description": "Jokainen kohde on valintaruutu. Lukijat eivät voi muuttaa valittuja tai poistettuja kohteita."
       },
       {
+        "property": "ordered",
         "title": "Numeroitu",
         "description": "Näytä numeroitu luettelo luettelomerkityn sijaan."
       },
       {
+        "property": "status",
         "title": "Tila",
         "description": "Muuttaa värit vastaamaan stop-notea.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Tallennuksen tunnus",
         "description": "Yksilöllinen tunnus, jolla lukijan edistyminen muistetaan hänen laitteellaan. Luodaan automaattisesti; muuta vain, jos haluat jakaa edistymisen luetteloiden välillä tai aloittaa alusta."
       }

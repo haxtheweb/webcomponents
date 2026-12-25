@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Anmerkung",
         "description": "Der Text der Fußnote."
       },
       {
+        "property": "noPreview",
         "title": "Keine Vorschau",
         "description": "Die Anmerkung nicht anzeigen, wenn Lesende mit der Maus über die Zahl fahren oder sie fokussieren."
       }

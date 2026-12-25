@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Oznaka",
         "description": "Što broj mjeri."
       },
       {
+        "property": "value",
         "title": "Vrijednost",
         "description": "Broj. Običan broj grupira se prema jeziku stranice; sve ostalo prikazuje se kako je napisano."
       },
       {
+        "property": "change",
         "title": "Promjena",
         "description": "Kako se promijenio, riječima, npr. 6% ovaj semestar."
       },
       {
+        "property": "trend",
         "title": "Smjer",
         "description": "Je li promjena prema gore ili prema dolje.",
         "options": {

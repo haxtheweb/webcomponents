@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Mutu",
         "description": "Mutu kapena funso lowonetsedwa pamwamba pa mawu odutsana."
       },
       {
+        "property": "answers",
         "title": "Mawu",
         "description": "Liwu lililonse ndi chidziwitso chake. Gululi limapangidwa kuchokera ku mndandanda uwu: liwu lalitali kwambiri limayikidwa koyamba ndipo enawo amalidutsa pa zilembo zogawana."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Kuyesa",
         "description": "Kangati wophunzira angayang'ane. 0 imatanthauza mopanda malire."
       },
       {
+        "property": "accentColor",
         "title": "Mtundu wowonetsa",
         "description": "Mtundu wosankha wa chizindikiro cha pamutu, liwu logwira ntchito ndi mabatani a zochita."
       },
       {
+        "property": "collapsible",
         "title": "Yopindika",
         "description": "Onetsani mawu odutsana awa ngati mzere womwe umatseguka ndi kutseka. Kutsegula limodzi kumatseka mafunso ena opindika omwe ali pafupi nalo."
       },
       {
+        "property": "collapsed",
         "title": "Yambani mopindidwa",
         "description": "Ikakhala yopindika, yambani ngati mzere wotsekedwa womwe umawonetsa mutu ndi momwe zilili kokha."
       },
       {
+        "property": "gradingFormat",
         "title": "Mtundu wa kupereka magiredi",
         "description": "OER Schema: mtundu wa kupereka magiredi pa kuyesa uku (mwachitsanzo mapointi, chilembo, peresenti, kumaliza)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Cholinga cha maphunziro",
         "description": "OER Schema: cholinga cha maphunziro chogwirizana ndi kuyesa uku."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Dzina la mayeso",
         "description": "Dzina la mayeso logwiritsidwa ntchito pozindikiritsa xAPI m'machitidwe owunika."
       },
       {
+        "property": "forCourse",
         "title": "Maphunziro",
         "description": "OER Schema: maphunziro omwe kuyesa uku kwapangidwira."
       }

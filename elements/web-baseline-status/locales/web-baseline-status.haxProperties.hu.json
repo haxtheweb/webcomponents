@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "Funkcióazonosító",
         "description": "A webes funkció azonosítója, például anchor-positioning. Az azonosítókat a webstatus.dev oldalon találja; az azonosító a funkcióoldal URL-jének utolsó része."
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Notitie",
         "description": "De tekst van de voetnoot."
       },
       {
+        "property": "noPreview",
         "title": "Geen voorbeeld",
         "description": "Toon de notitie niet wanneer een lezer over het nummer beweegt of het focus geeft."
       }

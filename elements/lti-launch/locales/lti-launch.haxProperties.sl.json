@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Ime orodja. Prikazano je v glavi in na gumbu."
       },
       {
+        "property": "description",
         "title": "Opis",
         "description": "Kaj učenci počnejo v orodju, prikazano nad gumbom."
       },
       {
+        "property": "launchUrl",
         "title": "Zagonski URL",
         "description": "Naslov orodja. Biti mora polni naslov, ki se začne s https:// ali http://."
       },
       {
+        "property": "display",
         "title": "Odpri v",
         "description": "Novo okno deluje z vsemi orodji. Na tej strani deluje le z orodji, ki dovolijo prikaz znotraj drugega spletišča.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "URL za prijavo LTI",
         "description": "Samo LTI 1.3: naslov za začetek prijave orodja. S tem, client ID in deployment ID gumb pošlje zahtevo za prijavo LTI namesto odpiranja navadne povezave. Dokončanje zagona potrebuje storitev LTI tega spletišča."
       },
       {
+        "property": "clientId",
         "title": "ID odjemalca LTI",
         "description": "Client ID, ki ga je orodje dalo temu spletišču. Javni identifikator, ne skrivnost: nikoli ne vpisujte ključev ali skrivnosti sem."
       },
       {
+        "property": "deploymentId",
         "title": "ID namestitve LTI",
         "description": "Deployment ID, ki ga je orodje dalo temu spletišču. Javni identifikator, ne skrivnost."
       },
       {
+        "property": "issuer",
         "title": "Izdajatelj LTI",
         "description": "Naslov, ki to spletišče identificira orodju. Pustite prazno, da uporabite naslov spletišča, na katerem je stran."
       },
       {
+        "property": "embedHeight",
         "title": "Višina na strani",
         "description": "Višina orodja, ko se odpre na tej strani, v pikslih (200 do 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Poudarjalna barva",
         "description": "Barva značke v glavi in gumba. Pustite prazno, da sledi temi."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "Namig za prijavo LTI",
         "description": "Neprozorna vrednost, po kateri storitev LTI tega spletišča prepozna učenca. Običajno jo spletišče posreduje prek dogodka lti-launch-request, namesto da bi bila shranjena tu. Nikoli geslo ali ključ."
       },
       {
+        "property": "ltiMessageHint",
         "title": "Namig sporočila LTI",
         "description": "Neprozorna vrednost, po kateri storitev LTI tega spletišča prepozna ta zagon. Običajno jo posreduje spletišče, namesto da bi bila shranjena tu."
       }

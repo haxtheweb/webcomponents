@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "خاصيت ID",
         "description": "ويب خاصيت جي ID، مثال طور anchor-positioning. IDs webstatus.dev تي ڳوليو؛ ID خاصيت صفحي جي URL جو آخري حصو آهي."
       }

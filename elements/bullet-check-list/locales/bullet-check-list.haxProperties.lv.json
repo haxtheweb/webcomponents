@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Virsraksts",
         "description": "Saraksta nosaukums. Tiek nolasīts balsī kā izvēles rūtiņu grupas etiķete."
       },
       {
+        "property": "items",
         "title": "Vienumi",
         "description": "Katrs vienums ir izvēles rūtiņa. Atzīmētus vai atspējotus vienumus lasītāji nevar mainīt."
       },
       {
+        "property": "ordered",
         "title": "Numurēts",
         "description": "Rādīt numurētu sarakstu, nevis aizzīmju sarakstu."
       },
       {
+        "property": "status",
         "title": "Statuss",
         "description": "Maina krāsas, lai tās atbilstu stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Krātuves ID",
         "description": "Unikāls ID, ko izmanto, lai atcerētos lasītāja progresu viņa ierīcē. Tiek ģenerēts automātiski; mainiet tikai tad, ja vēlaties kopīgot progresu starp sarakstiem vai sākt no jauna."
       }

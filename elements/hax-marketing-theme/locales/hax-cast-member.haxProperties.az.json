@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Bu kimdir"
       },
       {
+        "property": "preset",
         "title": "Personaj növü"
       },
       {
+        "property": "seed",
         "title": "Personaj toxumu"
       },
       {
+        "property": "color",
         "title": "Səhnə rəngi (DDD adı)"
       },
       {
+        "property": "link",
         "title": "Düymənin apardığı yer"
       },
       {
+        "property": "label",
         "title": "Düymə mətni"
       }
     ]

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Berkas data dokumen",
         "description": "Data dokumen sing melu karo elemen (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Storyboard panuntun",
         "description": "Storyboard gerak sing melu karo elemen (tag.motion.json). Pilihan."
       },
       {
+        "property": "videoSrc",
         "title": "Tutorial video",
         "description": "Video cendhak babagan elemen (YouTube, Vimeo utawa berkas video). Nggantekake video ing data dokumen."
       },
       {
+        "property": "tab",
         "title": "Bukak ing tab",
         "description": "Tab endi sing ditampilake dhisik.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Puter panuntun otomatis",
         "description": "Wiwiti panuntun sanalika pamuter katon. Ora digatekake yen pamaca milih gerak sing dikurangi."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Topik panuntun",
         "description": "Kanggo elemen sing duwe sawetara panuntun, topik endi sing dibukak dhisik (contone add-blocks). Kosongake kanggo sing utama."
       },
       {
+        "property": "demoHref",
         "title": "Pranala demo langsung",
         "description": "Panggonan tujuan tombol Bukak sumber demo. Gawane folder demo ing repositori."
       },
       {
+        "property": "docsHref",
         "title": "Pranala dokumentasi",
         "description": "Panggonan tujuan tombol dokumentasi lengkap, contone kaca Learn HAX sing cocog."
       }

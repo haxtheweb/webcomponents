@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "Faira redata remagwaro",
         "description": "Data remagwaro rinouya nelement (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "Storyboard yekufamba nemumwe",
         "description": "Storyboard yekufamba inouya nelement (tag.motion.json). Hazvimanikidzwe."
       },
       {
+        "property": "videoSrc",
         "title": "Vhidhiyo yekudzidzisa",
         "description": "Vhidhiyo pfupi nezve element (YouTube, Vimeo kana faira revhidhiyo). Inotsiva vhidhiyo iri mudata remagwaro."
       },
       {
+        "property": "tab",
         "title": "Vhura patabhu",
         "description": "Tabhu ipi inoratidzwa kutanga.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "Kufamba nemumwe kunotamba kwega",
         "description": "Tanga kufamba nemumwe mutambi achangoratidzwa. Hazviteererwi kana muverengi achida kufamba kushoma."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "Musoro wekufamba nemumwe",
         "description": "Kumaelement ane kufamba nemumwe kwakawanda, musoro upi wekuvhura kutanga (semuenzaniso add-blocks). Siya pasina chinhu kuti uwane mukuru."
       },
       {
+        "property": "demoHref",
         "title": "Link yedemo mhenyu",
         "description": "Panoenda bhatani reOpen demo source. Sezvakajairwa inoenda kufolda yedemo murepository."
       },
       {
+        "property": "docsHref",
         "title": "Link yemagwaro",
         "description": "Panoenda bhatani remagwaro akazara, semuenzaniso peji reLearn HAX rinoenderana."
       }

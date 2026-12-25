@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titolo",
         "description": "Montrata super la diagramo kaj uzata kiel ĝia nomo."
       },
       {
+        "property": "code",
         "title": "Fonto de la diagramo",
         "description": "Mermaid-teksto, ekzemple: flowchart TD, poste unu linio po ligo, kiel A[Draft] --> B{Ready?}. Aldonu |etikedo| post sago por etikedi ĝin. La desegnaĵo ĝisdatiĝas dum vi tajpas."
       },
       {
+        "property": "description",
         "title": "Teksta alternativo",
         "description": "Priskribu, kion la diagramo montras, por homoj, kiuj ne povas vidi ĝin. Lasu malplena ĉe fluskemo, por ke ĝiaj paŝoj estu listigitaj por vi."
       },
       {
+        "slot": "caption",
         "title": "Bildoteksto",
         "description": "Nedeviga bildoteksto montrata sub la diagramo."
       },
       {
+        "property": "showSource",
         "title": "Montri la fonton",
         "description": "Montri la diagraman tekston apud la desegnaĵo."
       },
       {
+        "property": "showDescription",
         "title": "Montri la tekstan alternativon",
         "description": "Montri la tekstan alternativon sub la desegnaĵo. Ĝi ĉiam disponeblas al ekranlegiloj."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Fonta dosiero",
         "description": "Adreso de .mmd-dosiero por desegni anstataŭ la supra teksto (https aŭ vojo en ĉi tiu retejo)."
       },
       {
+        "property": "accentColor",
         "title": "Akcenta koloro",
         "description": "Koloro de la piktograma ĉipo en la kapo."
       }

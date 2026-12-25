@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Orúkọ àyọkà",
         "description": "Ọ̀rọ̀ láti wá lórí Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Fi àkọlé pamọ́",
         "description": "Bóyá láti ṣe àfihàn àkọlé àyọkà tàbí bẹ́ẹ̀ kọ́."
       },
       {
+        "property": "language",
         "title": "Èdè",
         "description": "Èdè àyọkà náà.",
         "options": {

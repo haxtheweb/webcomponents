@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titulu",
         "description": "Mustratu sopra u schema è adupratu cum'è u so nome."
       },
       {
+        "property": "code",
         "title": "Fonte di u schema",
         "description": "Testu Mermaid, per esempiu: flowchart TD, po una linea per ogni liame cum'è A[Draft] --> B{Ready?}. Aghjunghjite |label| dopu à una freccia per dalli un'etichetta. U disegnu s'aghjorna mentre chì scrivite."
       },
       {
+        "property": "description",
         "title": "Alternativa testuale",
         "description": "Discrivite ciò chì mostra u schema per e persone chì ùn u ponu vede. Lasciate biotu nant'à un urganigramma per avè i so passi elencati per voi."
       },
       {
+        "slot": "caption",
         "title": "Legenda",
         "description": "Legenda facultativa mustrata sottu à u schema."
       },
       {
+        "property": "showSource",
         "title": "Mustrà a fonte",
         "description": "Mustrà u testu di u schema accantu à u disegnu."
       },
       {
+        "property": "showDescription",
         "title": "Mustrà l'alternativa testuale",
         "description": "Mustrà l'alternativa testuale sottu à u disegnu. Hè sempre dispunibule per i lettori di screnu."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Schedariu fonte",
         "description": "Indirizzu d'un schedariu .mmd à disegnà invece di u testu quì sopra (https o un chjassu nant'à stu situ)."
       },
       {
+        "property": "accentColor",
         "title": "Culore d'accentu",
         "description": "Culore di l'etichetta d'icona in u capu."
       }

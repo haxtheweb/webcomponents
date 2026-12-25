@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Lëschtefichier (JSON)"
       },
       {
+        "property": "show",
         "title": "Usiicht: landed, lab oder code"
       },
       {
+        "property": "limit",
         "title": "Maximal Zuel vu Leit, déi gewise ginn (0 ass all)"
       }
     ]

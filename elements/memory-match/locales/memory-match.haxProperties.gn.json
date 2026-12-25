@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Téra",
         "description": "Ñe'ẽ ojehechaukáva iñakãme, techapyrã: Embojoaju ñe'ẽ hembiapo ndive."
       },
       {
+        "property": "pairs",
         "title": "Joja",
         "description": "Peteĩteĩ joja ha'e mokõi kárta oñe'ẽ joajúva, jepiverupi peteĩ ñe'ẽ ha he'iséva. Peteĩ ykére oikotevẽ moñe'ẽrã, ta'ãnga térã mokõivéva."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
         "description": "Sa'y ojeiporavokuaáva iñakã chip, kárta tapykue ha botõme g̃uarã."
       }

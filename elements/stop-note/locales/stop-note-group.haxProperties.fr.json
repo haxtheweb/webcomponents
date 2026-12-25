@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Libellé",
         "description": "Nom du groupe annoncé par les lecteurs d'écran, comme Astuces ou Nouveautés."
       },
       {
+        "slot": "",
         "title": "Notes",
         "description": "Les notes du groupe. Des fiches d'instructions, notes latérales et citations encadrées peuvent aussi être ajoutées."
       }

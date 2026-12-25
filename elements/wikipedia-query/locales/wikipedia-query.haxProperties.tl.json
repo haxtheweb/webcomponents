@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Pangalan ng artikulo",
         "description": "Salitang hahanapin sa Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Itago ang pamagat",
         "description": "Kung ipapakita o hindi ang pamagat ng artikulo."
       },
       {
+        "property": "language",
         "title": "Wika",
         "description": "Wika ng artikulo.",
         "options": {

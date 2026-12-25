@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "اسم المقالة",
         "description": "كلمة للبحث عنها في ويكيبيديا."
       },
       {
+        "property": "hideTitle",
         "title": "إخفاء العنوان",
         "description": "ما إذا كان سيتم عرض عنوان المقالة أم لا."
       },
       {
+        "property": "language",
         "title": "اللغة",
         "description": "لغة المقالة.",
         "options": {

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Kdo je to"
       },
       {
+        "property": "preset",
         "title": "Vrsta lika"
       },
       {
+        "property": "seed",
         "title": "Seme lika"
       },
       {
+        "property": "color",
         "title": "Barva odra (ime DDD)"
       },
       {
+        "property": "link",
         "title": "Kam vodi gumb"
       },
       {
+        "property": "label",
         "title": "Besedilo gumba"
       }
     ]

@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titel",
         "description": "Getoond boven het diagram en gebruikt als naam."
       },
       {
+        "property": "code",
         "title": "Diagrambron",
         "description": "Mermaid-tekst, bijvoorbeeld: flowchart TD, dan één regel per verbinding zoals A[Draft] --> B{Ready?}. Zet |label| na een pijl om die te labelen. De tekening wordt bijgewerkt terwijl je typt."
       },
       {
+        "property": "description",
         "title": "Tekstalternatief",
         "description": "Beschrijf wat het diagram toont voor mensen die het niet kunnen zien. Laat leeg bij een stroomdiagram om de stappen voor je te laten opsommen."
       },
       {
+        "slot": "caption",
         "title": "Bijschrift",
         "description": "Optioneel bijschrift onder het diagram."
       },
       {
+        "property": "showSource",
         "title": "De bron tonen",
         "description": "De diagramtekst naast de tekening tonen."
       },
       {
+        "property": "showDescription",
         "title": "Het tekstalternatief tonen",
         "description": "Toon het tekstalternatief onder de tekening. Het is altijd beschikbaar voor schermlezers."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Bronbestand",
         "description": "Adres van een .mmd-bestand om te tekenen in plaats van de tekst hierboven (https of een pad op deze site)."
       },
       {
+        "property": "accentColor",
         "title": "Accentkleur",
         "description": "Kleur van de pictogramchip in de kop."
       }

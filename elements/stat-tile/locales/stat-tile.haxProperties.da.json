@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiket",
         "description": "Hvad tallet måler."
       },
       {
+        "property": "value",
         "title": "Værdi",
         "description": "Tallet. Et almindeligt tal grupperes efter sidens sprog; alt andet vises som skrevet."
       },
       {
+        "property": "change",
         "title": "Ændring",
         "description": "Hvordan det har ændret sig, i ord, såsom 6% dette semester."
       },
       {
+        "property": "trend",
         "title": "Retning",
         "description": "Om ændringen går op eller ned.",
         "options": {

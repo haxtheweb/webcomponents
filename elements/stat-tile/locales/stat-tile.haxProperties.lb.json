@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Bezeechnung",
         "description": "Wat d'Zuel moosst."
       },
       {
+        "property": "value",
         "title": "Wäert",
         "description": "D'Zuel. Eng einfach Zuel gëtt no der Sprooch vun der Säit gruppéiert; alles anescht gëtt gewisen, wéi et geschriwwen ass."
       },
       {
+        "property": "change",
         "title": "Ännerung",
         "description": "Wéi se sech geännert huet, a Wierder, wéi 6% dëst Semester."
       },
       {
+        "property": "trend",
         "title": "Richtung",
         "description": "Ob d'Ännerung erop oder erof geet.",
         "options": {

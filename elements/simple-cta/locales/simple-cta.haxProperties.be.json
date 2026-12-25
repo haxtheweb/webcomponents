@@ -21,6 +21,7 @@
         "description": "Схаваць значок, які вылучае тэкст"
       },
       {
+        "property": "appearance",
         "title": "Выгляд",
         "description": "Наколькі вылучана кнопка.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Памер",
         "description": "Памер кнопкі.",
         "options": {

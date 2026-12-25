@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P دوتنه",
         "description": "یوه .h5p دوتنه پورته کړئ یا لینک یې ورکړئ. په براوزر کې خلاصېږي؛ H5P سرور ته اړتیا نشته."
       }

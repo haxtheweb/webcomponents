@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Nodyn",
         "description": "Testun y troednodyn."
       },
       {
+        "property": "noPreview",
         "title": "Dim rhagolwg",
         "description": "Peidio â dangos y nodyn pan fydd darllenydd yn hofran dros y rhif neu'n rhoi ffocws arno."
       }

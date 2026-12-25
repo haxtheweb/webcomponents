@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Файл спіса (JSON)"
       },
       {
+        "property": "show",
         "title": "Выгляд: landed, lab або code"
       },
       {
+        "property": "limit",
         "title": "Максімум людзей для паказу (0 — усе)"
       }
     ]

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Salīdzinājuma dati (JSON)"
       },
       {
+        "property": "a",
         "title": "Kreisās platformas ID"
       },
       {
+        "property": "b",
         "title": "Labās platformas ID"
       }
     ]

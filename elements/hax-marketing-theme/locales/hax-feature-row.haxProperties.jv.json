@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Label cilik"
       },
       {
+        "property": "heading",
         "title": "Irah-irahan"
       },
       {
+        "property": "image",
         "title": "Gambar"
       },
       {
+        "property": "alt",
         "title": "Apa sing dituduhake gambar"
       },
       {
+        "property": "flip",
         "title": "Gambar ing sisih tengen"
       },
       {
+        "property": "color",
         "title": "Warna wewayangan (jeneng DDD, kosong ngetutake palet)"
       }
     ]

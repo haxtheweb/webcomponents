@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Pakakuq",
         "description": "Kay tapuyta kichakuq wichq'akuq siqi hina rikuchiy. Huknin kichakuptinqa, qayllanpi huk pakakuq tapuykuna wichq'akunku."
       },
       {
+        "property": "collapsed",
         "title": "Pakasqa qallariy",
         "description": "Pakakuq kaptinqa, wichq'asqa siqi hina qallarin, tapuyllata chaymanta imayna kasqanta rikuchispa."
       },

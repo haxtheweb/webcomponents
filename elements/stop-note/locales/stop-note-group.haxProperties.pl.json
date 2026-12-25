@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etykieta",
         "description": "Nazwa grupy ogłaszana przez czytniki ekranu, np. Wskazówki lub Co nowego."
       },
       {
+        "slot": "",
         "title": "Notatki",
         "description": "Stop notes w grupie. Można też dodać karty instrukcji, notatki na marginesie i cytaty w ramce."
       }

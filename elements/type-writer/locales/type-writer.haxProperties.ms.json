@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teks",
         "description": "Teks untuk ditaip sebaik sahaja elemen ditatal ke dalam pandangan."
       },
       {
+        "property": "typing",
         "title": "Menaip",
         "description": "Tunjukkan kursor berkelip; elemen menetapkan ini semasa ia menaip."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Lengah",
         "description": "Milisaat untuk menunggu sebelum menaip bermula."
       },
       {
+        "property": "cursorDuration",
         "title": "Tempoh kursor",
         "description": "Milisaat kursor terus berkelip selepas teks ditaip."
       },
       {
+        "property": "speed",
         "title": "Kelajuan",
         "description": "Milisaat setiap aksara; nombor lebih rendah menaip lebih pantas."
       }

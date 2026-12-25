@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Rótulo",
         "description": "Nome do grupo que os leitores de tela anunciam, como Dicas ou Novidades."
       },
       {
+        "slot": "",
         "title": "Notas",
         "description": "As notas de parada do grupo. Cartões de instrução, notas laterais e citações emolduradas também podem ser adicionados."
       }

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Merki",
         "description": "Merki hliðarathugasemdarinnar."
       },
       {
+        "property": "icon",
         "title": "Tákn",
         "description": "Tákn hliðarathugasemdarinnar."
       },
       {
+        "slot": "",
         "title": "Efni",
         "description": "Efni hliðarathugasemdarinnar."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Litur",
         "description": "Liturinn sem hliðarathugasemdin er lituð með."
       }

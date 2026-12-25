@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faili ya orodha (JSON)"
       },
       {
+        "property": "show",
         "title": "Mwonekano: landed, lab au code"
       },
       {
+        "property": "limit",
         "title": "Idadi ya juu ya watu wa kuonyesha (0 ni wote)"
       }
     ]

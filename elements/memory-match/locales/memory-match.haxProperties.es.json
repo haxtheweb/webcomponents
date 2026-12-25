@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "La consigna que se muestra en la cabecera, por ejemplo: Relaciona el término con su función."
       },
       {
+        "property": "pairs",
         "title": "Parejas",
         "description": "Cada pareja son dos cartas que van juntas, normalmente un término y su significado. Cada lado necesita texto, una imagen o ambos."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Color de acento",
         "description": "Color opcional para la etiqueta de la cabecera, el reverso de las cartas y el botón."
       }

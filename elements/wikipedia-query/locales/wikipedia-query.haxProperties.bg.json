@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Име на статията",
         "description": "Дума за търсене в Уикипедия."
       },
       {
+        "property": "hideTitle",
         "title": "Скриване на заглавието",
         "description": "Дали да се показва заглавието на статията."
       },
       {
+        "property": "language",
         "title": "Език",
         "description": "Езикът на статията.",
         "options": {

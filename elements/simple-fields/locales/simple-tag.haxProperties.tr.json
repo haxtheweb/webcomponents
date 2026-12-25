@@ -16,6 +16,7 @@
         "description": "Vurgu rengini etiket metninden otomatik olarak türet."
       },
       {
+        "property": "variant",
         "title": "Anlam",
         "description": "Etikete anlam taşıyan bir renk verin. Nötr bir etiket için boş bırakın.",
         "options": {

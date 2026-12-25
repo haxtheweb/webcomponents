@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ទិន្នន័យប្រៀបធៀប (JSON)"
       },
       {
+        "property": "a",
         "title": "id វេទិកាខាងឆ្វេង"
       },
       {
+        "property": "b",
         "title": "id វេទិកាខាងស្ដាំ"
       }
     ]

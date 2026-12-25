@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-bestân",
         "description": "Laad in .h5p-bestân op of keppelje it. It wurdt yn de browser útpakt; der is gjin H5P-server nedich."
       }

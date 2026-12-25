@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Tinklo duomenys",
         "description": "Tinklų JSON paketo URL (sukurta PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Tinklas",
         "description": "Pirmiausia rodomo tinklo ID; main yra ekosistemos tinklas."
       },
       {
+        "property": "node",
         "title": "Pasirinkta plytelė",
         "description": "Plytelės, kurią pasirinkti atidarius tinklą, ID."
       },
       {
+        "property": "tour",
         "title": "Turas",
         "description": "Turo, nuo kurio pradėti, ID."
       },
       {
+        "property": "listView",
         "title": "Pradėti sąrašo rodiniu",
         "description": "Rodyti tinklą kaip įdėtinius sąrašus vietoj piešinio."
       },
       {
+        "property": "compact",
         "title": "Tik piešinys",
         "description": "Rodyti tik piešinį kaip iliustraciją: be antraštės, turų, informacijos ar žingsnių juostos."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Vertinti pagal",
         "description": "Pradėti, kai kiekviena plytelė vertinama pagal vieną matą.",
         "options": {

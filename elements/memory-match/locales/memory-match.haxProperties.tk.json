@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sözbaşy",
         "description": "Sözbaşyda görkezilýän ýumuş, meselem: Adalgany onuň wezipesi bilen gabat getiriň."
       },
       {
+        "property": "pairs",
         "title": "Jübütler",
         "description": "Her jübüt biri-birine degişli iki karta, adatça adalga we onuň manysy. Her tarapda tekst, surat ýa-da ikisi hem bolmaly."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Aksent reňki",
         "description": "Sözbaşy nyşany, kartalaryň arkasy we düwme üçin goşmaça reňk."
       }

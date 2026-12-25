@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "सुविधा ID",
         "description": "वेब सुविधा की ID, जैसे anchor-positioning। ID webstatus.dev पर मिलती हैं; ID सुविधा पेज के URL का आखिरी हिस्सा है।"
       }

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Helu wahi HAX ma ka polokalamu kele",
         "description": "Ma hea e wehe ai ka loulou; hoʻohui ʻia ʻo ?skeleton= a me &name="
       },
       {
+        "property": "exclude",
         "title": "Nā kahua hoʻomaka e waiho ai",
         "description": "Nā inoa mīkini, hoʻokaʻawale ʻia me ke koma"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Papa inoa kahua hoʻomaka",
         "description": "Helu wahi o ka papa inoa skeleton (ke ʻano a app-hax e heluhelu ai)"
       }

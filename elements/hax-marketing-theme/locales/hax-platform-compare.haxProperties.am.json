@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "የንጽጽር መረጃ (JSON)"
       },
       {
+        "property": "a",
         "title": "የግራ መድረክ ID"
       },
       {
+        "property": "b",
         "title": "የቀኝ መድረክ ID"
       }
     ]

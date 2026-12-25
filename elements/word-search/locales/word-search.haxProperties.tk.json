@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sözbaşy",
         "description": "Öwrenijilerden näme tapmak soralýar, sözbaşyda görkezilýär."
       },
       {
+        "property": "words",
         "title": "Sözler",
         "description": "Gizlenmeli sözler. Boşluklar we dyngy belgileri gözenekden aýrylýar. Sygmaýan sözler redaktirleýärkäňiz sanawlanýar we öwrenijiler üçin aýrylýar."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Gözenegiň ölçegi",
         "description": "Her tarapdaky harplar, 4-den 16-a çenli. Iň uzyn söze laýyk bolmagy üçin boş goýuň (12-ä çenli). 12-den köp bolsa telefonda gapdala aýlanýar."
       },
       {
+        "property": "diagonal",
         "title": "Diagonal sözler",
         "description": "Sözleri diagonal hem gizle. Has kyn."
       },
       {
+        "property": "backwards",
         "title": "Ters sözler",
         "description": "Tersine ýazylan sözleri hem gizle. Has kyn."
       },
       {
+        "property": "accentColor",
         "title": "Aksent reňki",
         "description": "Sözbaşy nyşany, saýlanan ilkinji harp we düwme üçin goşmaça reňk."
       }

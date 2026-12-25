@@ -16,6 +16,7 @@
         "description": "Vurğu rəngini etiket mətnindən avtomatik müəyyən et."
       },
       {
+        "property": "variant",
         "title": "Məna",
         "description": "Teqə məna rəngi verin. Neytral teq üçün boş saxlayın.",
         "options": {

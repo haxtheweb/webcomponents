@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Böyümə məlumatları",
         "description": "Böyümə JSON fayllarını saxlayan qovluğun URL-i (PRAW onları hax.cloud/data/growth/ ünvanında dərc edir)."
       },
       {
+        "property": "view",
         "title": "İlk görünüş",
         "description": "Hansı görünüşün ilk açılacağı.",
         "options": {

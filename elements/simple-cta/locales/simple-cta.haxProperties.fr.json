@@ -21,6 +21,7 @@
         "description": "Masquer l'icône utilisée pour accentuer le texte"
       },
       {
+        "property": "appearance",
         "title": "Apparence",
         "description": "Le degré d'emphase du bouton.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Taille",
         "description": "Taille du bouton.",
         "options": {

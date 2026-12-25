@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "浏览器版 HAX 个地址",
         "description": "链接打开个地方；会加上 ?skeleton= 搭 &name="
       },
       {
+        "property": "exclude",
         "title": "要排除个起步网站",
         "description": "机器名，用逗号隔开"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "起步网站列表",
         "description": "骨架列表个地址（app-hax 读个格式）"
       }

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Izenburua",
         "description": "Ariketa honen izena, goiburuan erakutsia."
       },
       {
+        "property": "operations",
         "title": "Eragiketak",
         "description": "Zer ariketa mota egiten diren. Ikasleek hauetako edozein desaktiba dezakete hasi aurretik.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Zenbaki txikiena",
         "description": "Ariketa batean erabilitako zenbaki txikiena. Zenbaki osoak, 0 edo handiagoak."
       },
       {
+        "property": "max",
         "title": "Zenbaki handiena",
         "description": "Ariketa batean erabilitako zenbaki handiena. Zatiketen emaitzak eta zatitzaileak ere tarte honetan geratzen dira."
       },
       {
+        "property": "count",
         "title": "Ariketa kopurua",
         "description": "Zenbat ariketa dauden saio batean (1etik 100era)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Denbora-muga",
         "description": "Saio oso baterako baimendutako segundoak. 0k tenporizadorerik ez esan nahi du, eta hori da lehenetsia: denbora mugatuko ariketek denbora gehiago behar duten ikasleak kaltetzen dituzte. Ezartzen denean, ikasleek beraiek desaktiba dezakete tenporizadorea."
       },
       {
+        "property": "accentColor",
         "title": "Azentu-kolorea",
         "description": "Goiburuko txartelaren eta botoien kolorea. Utzi hutsik gaiari jarraitzeko."
       }

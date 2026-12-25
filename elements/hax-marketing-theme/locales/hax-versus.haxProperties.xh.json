@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Isihloko"
       },
       {
+        "property": "link",
         "title": "Apho iqhosha liya khona"
       },
       {
+        "property": "label",
         "title": "Isicatshulwa seqhosha"
       },
       {
+        "property": "left",
         "title": "Imbewu yomlinganiswa ngasekhohlo"
       },
       {
+        "property": "right",
         "title": "Imbewu yomlinganiswa ngasekunene"
       }
     ]

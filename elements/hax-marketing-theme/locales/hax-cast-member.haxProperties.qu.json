@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Pitaq kay"
       },
       {
+        "property": "preset",
         "title": "Runap layan"
       },
       {
+        "property": "seed",
         "title": "Runap muhun"
       },
       {
+        "property": "color",
         "title": "Escenariop llimp'in (DDD suti)"
       },
       {
+        "property": "link",
         "title": "Ñit'ina maymanchus rin"
       },
       {
+        "property": "label",
         "title": "Ñit'inap qillqan"
       }
     ]

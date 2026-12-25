@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Nirä alyp barýar",
         "options": {
           "cloud": "hax.cloud, hekaýa",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Şol saýtdaky salgy (hax.cloud-daky hekaýa stories/ee450a19 ýaly görünýär)"
       },
       {
+        "property": "about",
         "title": "Näme barada"
       },
       {
+        "property": "compact",
         "title": "Kiçi nyşan"
       },
       {
+        "property": "named",
         "title": "Näme baradadygyny düwmede görkez"
       }
     ]

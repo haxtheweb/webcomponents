@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "װוּהין עס גייט",
         "options": {
           "cloud": "hax.cloud, די געשיכטע",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "אַדרעס אויף יענעם זײַטל (אַ געשיכטע אויף hax.cloud זעט אויס װי stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "װעגן װאָס עס איז"
       },
       {
+        "property": "compact",
         "title": "קליינער צייכן"
       },
       {
+        "property": "named",
         "title": "װײַז װעגן װאָס עס איז אינעם קנעפּל"
       }
     ]

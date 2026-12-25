@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ছবি বা ভিডিও",
         "description": "একটি JPG, PNG, WebP, GIF, MP4 বা WebM ফাইল।"
       },
       {
+        "property": "alt",
         "title": "বিকল্প টেক্সট",
         "description": "ছবিটি বর্ণনা করুন। শুধু সাজসজ্জার জন্য হলে খালি রাখুন।"
       },
       {
+        "property": "heading",
         "title": "শিরোনাম",
         "description": "মিডিয়ার উপরে দেখানো শিরোনাম। না চাইলে খালি রাখুন।"
       },
       {
+        "slot": "",
         "title": "টেক্সট",
         "description": "শিরোনামের নিচে, মিডিয়ার উপরে দেখানো টেক্সট।"
       },
       {
+        "property": "fullWidth",
         "title": "পূর্ণ প্রস্থ",
         "description": "কনটেন্ট কলামের ভেতরে না থেকে এক কিনারা থেকে অন্য কিনারা পর্যন্ত বিস্তৃত হয়।"
       },
       {
+        "property": "height",
         "title": "উচ্চতা",
         "options": {
           "tall": "লম্বা",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "ফ্রেমিং",
         "description": "প্রতিটি স্ক্রিন আকারে ছবিটি কীভাবে বসে"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "আবছা",
         "description": "মিডিয়ার উপরে রাখা রং। শিরোনাম বা টেক্সট থাকলে সবসময় একটি থাকে, যাতে টেক্সট পড়া যায়।",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "টেক্সটের অবস্থান",
         "options": {
           "bottom": "নিচে",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "আড়াআড়ি ফোকাল পয়েন্ট",
         "description": "ক্রপ করলে ছবির যে অংশ দেখা যায়, 0 (বাম) থেকে 100 (ডান)।"
       },
       {
+        "property": "focalY",
         "title": "খাড়া ফোকাল পয়েন্ট",
         "description": "ক্রপ করলে ছবির যে অংশ দেখা যায়, 0 (উপর) থেকে 100 (নিচ)।"
       }

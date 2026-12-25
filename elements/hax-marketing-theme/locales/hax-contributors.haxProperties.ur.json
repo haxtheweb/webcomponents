@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "فہرست فائل (JSON)"
       },
       {
+        "property": "show",
         "title": "منظر: landed، lab یا code"
       },
       {
+        "property": "limit",
         "title": "زیادہ سے زیادہ لوگ دکھائیں (0 یعنی سب)"
       }
     ]

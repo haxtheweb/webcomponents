@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Сүрөттүн номери",
         "description": "Сүрөттүн номери же кыска энбелгиси, мисалы, 1.3"
       },
       {
+        "property": "description",
         "title": "Сүрөттөмө",
         "description": "Сүрөттүн кыска сүрөттөмөсү"
       }

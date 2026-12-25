@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Куди веде",
         "options": {
           "cloud": "hax.cloud, історія",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Адреса на тому сайті (історія на hax.cloud має вигляд stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Про що це"
       },
       {
+        "property": "compact",
         "title": "Маленький чип"
       },
       {
+        "property": "named",
         "title": "Показувати в кнопці, про що це"
       }
     ]

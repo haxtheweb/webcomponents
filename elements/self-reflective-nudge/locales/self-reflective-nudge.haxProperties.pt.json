@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Tipo de entrada",
         "description": "Como o aluno informa como está indo. Ambos usam uma escala de 0 a 4 (nota: F=0, D=1, C=2, B=3, A=4; humor: muito baixo=0 a ótimo=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Pergunta",
         "description": "Pergunta para o aluno. Deixe em branco para usar o padrão do tipo de entrada."
       },
       {
+        "property": "nudges",
         "title": "Incentivos",
         "description": "Feedback exibido para uma faixa de respostas. Usa-se a primeira faixa correspondente."
       }

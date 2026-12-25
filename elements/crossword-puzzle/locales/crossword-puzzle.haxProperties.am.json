@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "ርዕስ",
         "description": "ከቃላት እንቆቅልሹ በላይ የሚታይ ርዕስ ወይም ጥያቄ።"
       },
       {
+        "property": "answers",
         "title": "ቃላት",
         "description": "እያንዳንዱ ቃል እና ፍንጩ። ፍርግርጉ ከዚህ ዝርዝር ይፈጠራል፦ ረጅሙ ቃል መጀመሪያ ይቀመጣል እና ሌሎቹ በጋራ ፊደላት ላይ ያቋርጡታል።"
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "ሙከራዎች",
         "description": "አንድ ተማሪ ስንት ጊዜ መፈተሽ እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።"
       },
       {
+        "property": "accentColor",
         "title": "የማድመቂያ ቀለም",
         "description": "ለራስጌ ቺፕ፣ ለንቁው ቃል እና ለተግባር አዝራሮች አማራጭ ቀለም።"
       },
       {
+        "property": "collapsible",
         "title": "ሊታጠፍ የሚችል",
         "description": "ይህን የቃላት እንቆቅልሽ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።"
       },
       {
+        "property": "collapsed",
         "title": "ታጥፎ ይጀምር",
         "description": "ሊታጠፍ የሚችል ሲሆን ርዕሱን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።"
       },
       {
+        "property": "gradingFormat",
         "title": "የውጤት አሰጣጥ ቅርጸት",
         "description": "OER Schema፦ ለዚህ ምዘና የውጤት አሰጣጥ ቅርጸት (ለምሳሌ ነጥቦች፣ ፊደል፣ በመቶ፣ ማጠናቀቅ)።"
       },
       {
+        "property": "hasLearningObjective",
         "title": "የመማር ዓላማ",
         "description": "OER Schema፦ ከዚህ ምዘና ጋር የተያያዘ የመማር ዓላማ።"
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "የፈተናው ስም",
         "description": "በትንታኔ ስርዓቶች ውስጥ ለ xAPI መለያ የሚያገለግል የፈተና ስም።"
       },
       {
+        "property": "forCourse",
         "title": "ኮርስ",
         "description": "OER Schema፦ ይህ ምዘና የታሰበለት ኮርስ።"
       }

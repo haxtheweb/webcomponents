@@ -16,6 +16,7 @@
         "description": "Samo launin ƙawa daga rubutun lakabi ta atomatik."
       },
       {
+        "property": "variant",
         "title": "Ma'ana",
         "description": "Ba alamar launin ma'ana. Bar shi babu komai don alama tsaka-tsaki.",
         "options": {

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Isihloko seshadi; futhi sisetshenziswa njengegama lalo elifinyelelekayo."
       },
       {
+        "property": "maxScore",
         "title": "Amaphuzu aphezulu",
         "description": "Inani eliphezulu esikalini."
       },
       {
+        "property": "categories",
         "title": "Izigaba",
         "description": "Isigaba esisodwa emugqeni ngamunye. Kudingeka okungenani ezi-3."
       },
       {
+        "property": "scores",
         "title": "Amaphuzu",
         "description": "Izinombolo ezihlukaniswe ngokhefana, eyodwa isigaba ngasinye ngokulandelana okufanayo."
       },
       {
+        "property": "targetScores",
         "title": "Amaphuzu okuhlosiwe",
         "description": "Izinombolo ezihlukaniswe ngokhefana, eyodwa isigaba ngasinye ngokulandelana okufanayo."
       },
       {
+        "property": "showLegend",
         "title": "Bonisa isichasiselo",
         "description": "Bonisa isichasiselo esiqamba amaphuzu nokuhlosiwe."
       },
       {
+        "property": "compact",
         "title": "Kuhlangene",
         "description": "Ishadi elincane elingenawo amalebula, isichasiselo noma ithebula ledatha. Zulazula phezu kwephuzu ukuze ubone amanani alo."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Ilebula yamaphuzu",
         "description": "Ilebula yesichasiselo neyethebula yamaphuzu."
       },
       {
+        "property": "targetLabel",
         "title": "Ilebula yokuhlosiwe",
         "description": "Ilebula yesichasiselo neyethebula yokuhlosiwe."
       }

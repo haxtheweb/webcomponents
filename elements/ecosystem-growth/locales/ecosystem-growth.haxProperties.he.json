@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "נתוני צמיחה",
         "description": "URL של התיקייה שמכילה את קובצי ה־JSON של הצמיחה (PRAW מפרסם אותם ב־hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "תצוגה ראשונה",
         "description": "איזו תצוגה נפתחת ראשונה.",
         "options": {

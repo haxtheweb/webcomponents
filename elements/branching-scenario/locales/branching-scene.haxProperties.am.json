@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "የትዕይንት ID",
         "description": "ምርጫዎች የሚያገናኙት፦ ወደ # እና ይህ ID የሚያመለክት አገናኝ ወደዚህ ትዕይንት ይመራል። ፊደላት፣ ቁጥሮች እና ሰረዞች።"
       },
       {
+        "property": "heading",
         "title": "ርዕስ",
         "description": "የትዕይንቱ ርዕስ።"
       },
       {
+        "property": "ending",
         "title": "መጨረሻ",
         "description": "ይህ ትዕይንት መንገድን ያበቃ እንደሆነ፣ እና እንዴት እንደተጠናቀቀ።",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "ውጤት",
         "description": "ለዚህ መጨረሻ በመድረስ የሚገኝ ውጤት። በሁኔታው ውስጥ ከፍተኛው የመጨረሻ ውጤት ከፍተኛው ነው።"
       }

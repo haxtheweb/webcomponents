@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulli",
         "description": "Kërkesa e shfaqur në kokë, për shembull: Përputh termin me funksionin e tij."
       },
       {
+        "property": "pairs",
         "title": "Çiftet",
         "description": "Çdo çift janë dy letra që shkojnë bashkë, zakonisht një term dhe kuptimi i tij. Një anë kërkon tekst, imazh ose të dyja."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Ngjyra theksuese",
         "description": "Ngjyrë opsionale për etiketën e kokës, pjesën e pasme të letrave dhe butonin."
       }

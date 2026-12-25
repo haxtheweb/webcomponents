@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "入力タイプ",
         "description": "学生が自分の調子を報告する方法です。どちらも0〜4の尺度を使用します（成績：F=0、D=1、C=2、B=3、A=4、気分：とても低い=0〜とても良い=4）。",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "質問",
         "description": "学生への質問です。空欄の場合は入力タイプの既定値を使用します。"
       },
       {
+        "property": "nudges",
         "title": "ヒント",
         "description": "回答の範囲に応じて表示されるフィードバックです。最初に一致した範囲が使用されます。"
       }

@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Teraguã",
         "description": "Mba'épa ohecha papapy."
       },
       {
+        "property": "value",
         "title": "Hepy",
         "description": "Papapy. Peteĩ papapy soke oñembyaty kuatiarogue ñe'ẽ rupive; ambue mba'e ojehechauka ojehaiháicha."
       },
       {
+        "property": "change",
         "title": "Moambue",
         "description": "Mba'éichapa oñemoambue, ñe'ẽme, techapyrã 6% ko periodo-pe."
       },
       {
+        "property": "trend",
         "title": "Tape",
         "description": "Moambue ojupípa térã oguejy.",
         "options": {

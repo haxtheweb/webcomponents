@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "ርዕስ",
         "description": "ተማሪዎች እንዲያገኙ የሚጠየቁት፣ በራስጌው ውስጥ የሚታይ።"
       },
       {
+        "property": "words",
         "title": "ቃላት",
         "description": "የሚደበቁ ቃላት። ክፍተቶች እና ሥርዓተ-ነጥቦች ከፍርግርጉ ይቀራሉ። የማይገጥሙ ቃላት በሚያርትዑበት ጊዜ ይዘረዘራሉ እና ለተማሪዎች ይቀራሉ።"
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "የፍርግርግ መጠን",
         "description": "በአንድ ጎን ፊደላት፣ ከ4 እስከ 16። ረጅሙን ቃል ለማስገጠም ባዶ ይተዉት (እስከ 12)። ከ12 በላይ በስልክ ላይ ወደ ጎን ይሸበለላል።"
       },
       {
+        "property": "diagonal",
         "title": "ሰያፍ ቃላት",
         "description": "ቃላትን በሰያፍም ደብቅ። የበለጠ ከባድ።"
       },
       {
+        "property": "backwards",
         "title": "ወደ ኋላ የተጻፉ ቃላት",
         "description": "ወደ ኋላ የተጻፉ ቃላትንም ደብቅ። የበለጠ ከባድ።"
       },
       {
+        "property": "accentColor",
         "title": "የማድመቂያ ቀለም",
         "description": "ለራስጌ ቺፕ፣ ለተመረጠው የመጀመሪያ ፊደል እና ለአዝራሩ አማራጭ ቀለም።"
       }

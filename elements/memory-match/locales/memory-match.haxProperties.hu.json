@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Cím",
         "description": "A fejlécben megjelenő feladat, például: Párosítsd a fogalmat a szerepével."
       },
       {
+        "property": "pairs",
         "title": "Párok",
         "description": "Minden pár két összetartozó kártya, általában egy fogalom és a jelentése. Egy oldalnak szöveg, kép vagy mindkettő kell."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Kiemelőszín",
         "description": "Opcionális szín a fejléccímkéhez, a kártyák hátoldalához és a gombhoz."
       }

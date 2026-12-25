@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ຂໍ້ມູນເຄືອຂ່າຍ",
         "description": "URL ຂອງຊຸດ JSON ຂອງເຄືອຂ່າຍ (ສ້າງໃນ PRAW, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "ເຄືອຂ່າຍ",
         "description": "ID ຂອງເຄືອຂ່າຍທີ່ຈະສະແດງກ່ອນ; main ແມ່ນເຄືອຂ່າຍລະບົບນິເວດ."
       },
       {
+        "property": "node",
         "title": "ແຜ່ນທີ່ເລືອກ",
         "description": "ID ຂອງແຜ່ນທີ່ຈະເລືອກເມື່ອເຄືອຂ່າຍເປີດ."
       },
       {
+        "property": "tour",
         "title": "ທົວ",
         "description": "ID ຂອງທົວທີ່ຈະເລີ່ມ."
       },
       {
+        "property": "listView",
         "title": "ເລີ່ມໃນມຸມມອງລາຍການ",
         "description": "ສະແດງເຄືອຂ່າຍເປັນລາຍການຊ້ອນກັນແທນຮູບແຕ້ມ."
       },
       {
+        "property": "compact",
         "title": "ຮູບແຕ້ມເທົ່ານັ້ນ",
         "description": "ສະແດງພຽງຮູບແຕ້ມ, ເປັນຮູບປະກອບ: ບໍ່ມີສ່ວນຫົວ, ທົວ, ລາຍລະອຽດ ຫຼື ແຖບຂັ້ນຕອນ."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "ອ່ານຕາມ",
         "description": "ເລີ່ມໂດຍທຸກແຜ່ນຖືກອ່ານຕາມມາດຕະການດຽວ.",
         "options": {

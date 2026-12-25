@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Сөлөкөт"
       },
       {
+        "property": "label",
         "title": "Энбелги"
       }
     ]

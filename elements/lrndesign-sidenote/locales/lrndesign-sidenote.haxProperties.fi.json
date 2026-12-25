@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Nimiö",
         "description": "Sivuhuomautuksen nimiö."
       },
       {
+        "property": "icon",
         "title": "Kuvake",
         "description": "Sivuhuomautuksen kuvake."
       },
       {
+        "slot": "",
         "title": "Sisältö",
         "description": "Sivuhuomautuksen sisältö."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Väri",
         "description": "Väri, jolla sivuhuomautus sävytetään."
       }

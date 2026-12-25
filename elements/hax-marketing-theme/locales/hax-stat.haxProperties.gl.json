@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Número ata o que contar"
       },
       {
+        "property": "prefix",
         "title": "Antes do número"
       },
       {
+        "property": "suffix",
         "title": "Despois do número"
       },
       {
+        "property": "value",
         "title": "Palabras en vez dun número"
       },
       {
+        "property": "label",
         "title": "Que conta"
-      },
-      {
-        "title": "Enderezo da historia en hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Dikare were girtin",
         "description": "Vê pirsê wekî rêzek ku vedibe û digire nîşan bide. Vekirina yekê pirsên din ên dikarin werin girtin ên li kêleka wê digire."
       },
       {
+        "property": "collapsed",
         "title": "Girtî dest pê bike",
         "description": "Dema dikare were girtin, wekî rêzek girtî dest pê dike ku tenê pirs û rewşa wê nîşan dide."
       },

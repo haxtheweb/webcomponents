@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "H5P-fíla",
         "description": "Legg upp ella leinkja eina .h5p-fílu. Hon verður pakkað út í kaganum; eingin H5P-ambætari er neyðugur."
       }

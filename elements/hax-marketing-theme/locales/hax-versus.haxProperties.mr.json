@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "शीर्षक"
       },
       {
+        "property": "link",
         "title": "बटण कुठे जाते"
       },
       {
+        "property": "label",
         "title": "बटणाचा मजकूर"
       },
       {
+        "property": "left",
         "title": "डावे पात्र सीड"
       },
       {
+        "property": "right",
         "title": "उजवे पात्र सीड"
       }
     ]

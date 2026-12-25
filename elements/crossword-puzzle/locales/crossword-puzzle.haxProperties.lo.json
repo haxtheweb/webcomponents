@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "ຫົວຂໍ້",
         "description": "ຫົວຂໍ້ ຫຼື ຄຳຖາມທີ່ສະແດງຢູ່ເທິງປິດສະໜາ."
       },
       {
+        "property": "answers",
         "title": "ຄຳ",
         "description": "ແຕ່ລະຄຳ ແລະ ຄຳໃບ້ຂອງມັນ. ຕາລາງຖືກສ້າງຈາກລາຍການນີ້: ຄຳທີ່ຍາວທີ່ສຸດຖືກວາງກ່ອນ ແລະ ຄຳອື່ນໆຕັດຜ່ານມັນຢູ່ຕົວອັກສອນທີ່ໃຊ້ຮ່ວມກັນ."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "ຄວາມພະຍາຍາມ",
         "description": "ຜູ້ຮຽນສາມາດກວດສອບໄດ້ຈັກເທື່ອ. 0 ໝາຍເຖິງບໍ່ຈຳກັດ."
       },
       {
+        "property": "accentColor",
         "title": "ສີເນັ້ນ",
         "description": "ສີທາງເລືອກສຳລັບປ້າຍສ່ວນຫົວ, ຄຳທີ່ກຳລັງເລືອກ ແລະ ປຸ່ມການກະທຳ."
       },
       {
+        "property": "collapsible",
         "title": "ຫຍໍ້ໄດ້",
         "description": "ສະແດງປິດສະໜານີ້ເປັນແຖວທີ່ເປີດ ແລະ ປິດໄດ້. ການເປີດອັນໜຶ່ງຈະປິດຄຳຖາມແບບຫຍໍ້ໄດ້ອື່ນໆທີ່ຢູ່ຂ້າງມັນ."
       },
       {
+        "property": "collapsed",
         "title": "ເລີ່ມແບບຫຍໍ້",
         "description": "ເມື່ອຫຍໍ້ໄດ້, ເລີ່ມເປັນແຖວທີ່ປິດ ເຊິ່ງສະແດງພຽງຫົວຂໍ້ ແລະ ສະຖານະຂອງມັນ."
       },
       {
+        "property": "gradingFormat",
         "title": "ຮູບແບບການໃຫ້ຄະແນນ",
         "description": "OER Schema: ຮູບແບບການໃຫ້ຄະແນນສຳລັບການປະເມີນນີ້ (ເຊັ່ນ ຄະແນນ, ຕົວອັກສອນ, ເປີເຊັນ, ການສຳເລັດ)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "ຈຸດປະສົງການຮຽນຮູ້",
         "description": "OER Schema: ຈຸດປະສົງການຮຽນຮູ້ທີ່ກ່ຽວຂ້ອງກັບການປະເມີນນີ້."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "ຊື່ແບບທົດສອບ",
         "description": "ຊື່ແບບທົດສອບທີ່ໃຊ້ສຳລັບການລະບຸຕົວຕົນ xAPI ໃນລະບົບວິເຄາະ."
       },
       {
+        "property": "forCourse",
         "title": "ຫຼັກສູດ",
         "description": "OER Schema: ຫຼັກສູດທີ່ການປະເມີນນີ້ມີໄວ້ສຳລັບ."
       }

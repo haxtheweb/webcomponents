@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Nombor sasaran kiraan"
       },
       {
+        "property": "prefix",
         "title": "Sebelum nombor"
       },
       {
+        "property": "suffix",
         "title": "Selepas nombor"
       },
       {
+        "property": "value",
         "title": "Perkataan dan bukannya nombor"
       },
       {
+        "property": "label",
         "title": "Apa yang dikira"
-      },
-      {
-        "title": "Alamat kisah di hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

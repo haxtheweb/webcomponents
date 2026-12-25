@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Izenburua",
         "description": "Agertokiaren izena, goiburuan erakutsia."
       },
       {
+        "property": "start",
         "title": "Hasierako eszena",
         "description": "Ikasleak hasten diren eszenaren IDa. Utzi hutsik lehen eszenan hasteko."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Azentu-kolorea",
         "description": "Aukerako kolorea goiburuko txartelerako, botoietarako eta aukera baten ertzerako."
       }

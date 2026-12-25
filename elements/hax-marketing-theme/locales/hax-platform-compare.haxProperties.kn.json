@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ಹೋಲಿಕೆ ಡೇಟಾ (JSON)"
       },
       {
+        "property": "a",
         "title": "ಎಡ ವೇದಿಕೆಯ id"
       },
       {
+        "property": "b",
         "title": "ಬಲ ವೇದಿಕೆಯ id"
       }
     ]

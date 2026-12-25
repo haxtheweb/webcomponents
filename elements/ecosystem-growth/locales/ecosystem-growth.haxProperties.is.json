@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Vaxtargögn",
         "description": "URL möppunnar sem geymir JSON-skrár vaxtargagnanna (PRAW birtir þær á hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Fyrsta sýn",
         "description": "Hvaða sýn opnast fyrst.",
         "options": {

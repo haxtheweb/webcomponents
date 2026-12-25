@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "图片或者视频",
         "description": "一个 JPG、PNG、WebP、GIF、MP4 或者 WebM 文件。"
       },
       {
+        "property": "alt",
         "title": "替代文字",
         "description": "描述迭张图片。只是装饰个话就空辣海。"
       },
       {
+        "property": "heading",
         "title": "标题",
         "description": "媒体上头显示个标题。勿要就空辣海。"
       },
       {
+        "slot": "",
         "title": "文字",
         "description": "标题下头、媒体上头显示个文字。"
       },
       {
+        "property": "fullWidth",
         "title": "全宽",
         "description": "从边到边铺满，勿放辣内容栏里。"
       },
       {
+        "property": "height",
         "title": "高度",
         "options": {
           "tall": "高",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "取景",
         "description": "每种屏幕尺寸下照片哪能摆"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "渐变",
         "description": "盖辣媒体上个颜色。有标题或者文字个辰光总归有一层，叫文字好读。",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "文字位置",
         "options": {
           "bottom": "底下",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "横向焦点",
         "description": "裁剪个辰光保持辣视野里个图片部分，从 0（左）到 100（右）。"
       },
       {
+        "property": "focalY",
         "title": "纵向焦点",
         "description": "裁剪个辰光保持辣视野里个图片部分，从 0（上）到 100（下）。"
       }

@@ -21,6 +21,7 @@
         "description": "පෙළ උච්චාරණය කිරීමට භාවිත කරන නිරූපකය සඟවන්න"
       },
       {
+        "property": "appearance",
         "title": "පෙනුම",
         "description": "බොත්තමට ඇති අවධාරණය කොපමණද.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "ප්‍රමාණය",
         "description": "බොත්තම් ප්‍රමාණය.",
         "options": {

@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Téra",
         "description": "Téra térã porandu ojehechaukáva ñe'ẽ kurusu ári."
       },
       {
+        "property": "answers",
         "title": "Ñe'ẽkuéra",
         "description": "Peteĩteĩ ñe'ẽ ha ipytyvõ. Kuadrícula ojejapo ko lista guive: ñe'ẽ ipukuvéva oñemoĩ raẽ ha ambuekuéra ohasa hese tai ojeguerekóvape."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Ñeha'ãkuéra",
         "description": "Mboy jey temimbo'e ikatu ohechajey. 0 he'ise ndaipóri ñemboja'i."
       },
       {
+        "property": "accentColor",
         "title": "Sa'y mbohesakãha",
         "description": "Sa'y ojeiporavokuaáva iñakã chip, ñe'ẽ hendýva ha tembiapo botõkuéra peg̃uarã."
       },
       {
+        "property": "collapsible",
         "title": "Ikatúva oñemboty",
         "description": "Ehechauka ko ñe'ẽ kurusu tysýi ramo ojepe'a ha oñembotýva. Peteĩ jepe'a omboty ambue porandu ikatúva oñemboty hi'ykére oĩva."
       },
       {
+        "property": "collapsed",
         "title": "Eñepyrũ oñembotývo",
         "description": "Ikatúramo oñemboty, eñepyrũ tysýi oñembotýva ramo ohechaukáva téra ha hekotee añoite."
       },
       {
+        "property": "gradingFormat",
         "title": "Kytã reko",
         "description": "OER Schema: kytã reko ko jeha'ãme g̃uarã (techapyrã kytã, tai, porcentaje, ñemohu'ã)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Jehekombo'e jehupytyrã",
         "description": "OER Schema: jehekombo'e jehupytyrã ojoajúva ko jeha'ã rehe."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Porandupy réra",
         "description": "Porandupy réra ojeipurúva xAPI jehechakuaápe análisis sistema-pe."
       },
       {
+        "property": "forCourse",
         "title": "Curso",
         "description": "OER Schema: curso ko jeha'ã oñembosako'ihápe."
       }

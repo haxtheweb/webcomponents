@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "ਇਹ ਕੌਣ ਹੈ"
       },
       {
+        "property": "preset",
         "title": "ਪਾਤਰ ਦੀ ਕਿਸਮ"
       },
       {
+        "property": "seed",
         "title": "ਪਾਤਰ ਬੀਜ"
       },
       {
+        "property": "color",
         "title": "ਸਟੇਜ ਰੰਗ (DDD ਨਾਮ)"
       },
       {
+        "property": "link",
         "title": "ਬਟਨ ਕਿੱਥੇ ਜਾਂਦਾ ਹੈ"
       },
       {
+        "property": "label",
         "title": "ਬਟਨ ਟੈਕਸਟ"
       }
     ]

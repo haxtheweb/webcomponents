@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "브라우저용 HAX 주소",
         "description": "링크가 열리는 곳. ?skeleton=과 &name=이 붙습니다"
       },
       {
+        "property": "exclude",
         "title": "제외할 시작 사이트",
         "description": "머신 이름, 쉼표로 구분"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "시작 사이트 목록",
         "description": "스켈레톤 목록의 주소(app-hax가 읽는 형식)"
       }

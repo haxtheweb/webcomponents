@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Ба куҷо меравад",
         "options": {
           "cloud": "hax.cloud, ҳикоя",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Суроға дар он сомона (ҳикоя дар hax.cloud ба монанди stories/ee450a19 аст)"
       },
       {
+        "property": "about",
         "title": "Дар бораи чист"
       },
       {
+        "property": "compact",
         "title": "Нишонаи хурд"
       },
       {
+        "property": "named",
         "title": "Дар тугма нишон диҳед, ки дар бораи чист"
       }
     ]

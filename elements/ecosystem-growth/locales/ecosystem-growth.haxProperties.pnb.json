@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ودھے دا ڈیٹا",
         "description": "اوس فولڈر دا URL جیہدے وچ ودھے دیاں JSON فائلاں نیں (PRAW اوہناں نوں hax.cloud/data/growth/ اتے چھاپدا اے)۔"
       },
       {
+        "property": "view",
         "title": "پہلا منظر",
         "description": "کہڑا منظر پہلاں کھلدا اے۔",
         "options": {

@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "متن",
         "description": "متنی که وقتی عنصر به دید می‌آید تایپ می‌شود."
       },
       {
+        "property": "typing",
         "title": "در حال تایپ",
         "description": "مکان‌نمای چشمک‌زن را نشان بده؛ عنصر هنگام تایپ این را تنظیم می‌کند."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "تأخیر",
         "description": "میلی‌ثانیه‌های انتظار پیش از شروع تایپ."
       },
       {
+        "property": "cursorDuration",
         "title": "مدت مکان‌نما",
         "description": "میلی‌ثانیه‌هایی که مکان‌نما پس از تایپ متن همچنان چشمک می‌زند."
       },
       {
+        "property": "speed",
         "title": "سرعت",
         "description": "میلی‌ثانیه برای هر نویسه؛ اعداد کمتر سریع‌تر تایپ می‌کنند."
       }

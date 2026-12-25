@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "කුඩා ලේබලය"
       },
       {
+        "property": "heading",
         "title": "ශීර්ෂය"
       },
       {
+        "property": "image",
         "title": "පින්තූරය"
       },
       {
+        "property": "alt",
         "title": "පින්තූරය පෙන්වන දේ"
       },
       {
+        "property": "flip",
         "title": "පින්තූරය දකුණු පසින්"
       },
       {
+        "property": "color",
         "title": "සෙවණැලි වර්ණය (DDD නම, හිස් නම් වර්ණ තලය අනුගමනය කරයි)"
       }
     ]

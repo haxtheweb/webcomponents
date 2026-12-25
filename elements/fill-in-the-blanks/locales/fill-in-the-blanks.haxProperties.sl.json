@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Strnljivo",
         "description": "Prikaži to vprašanje kot vrstico, ki se odpira in zapira. Z odprtjem enega se zaprejo druga strnljiva vprašanja ob njem."
       },
       {
+        "property": "collapsed",
         "title": "Začni strnjeno",
         "description": "Če je vprašanje strnljivo, se začne kot zaprta vrstica, ki prikazuje samo vprašanje in njegov status."
       },

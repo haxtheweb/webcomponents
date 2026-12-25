@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titre",
         "description": "Titre du graphique ; sert aussi de nom accessible."
       },
       {
+        "property": "maxScore",
         "title": "Score maximal",
         "description": "Valeur la plus élevée de l'échelle."
       },
       {
+        "property": "categories",
         "title": "Catégories",
         "description": "Une catégorie par ligne. Au moins 3 nécessaires."
       },
       {
+        "property": "scores",
         "title": "Scores",
         "description": "Nombres séparés par des virgules, un par catégorie dans le même ordre."
       },
       {
+        "property": "targetScores",
         "title": "Scores cibles",
         "description": "Nombres séparés par des virgules, un par catégorie dans le même ordre."
       },
       {
+        "property": "showLegend",
         "title": "Afficher la légende",
         "description": "Afficher une légende nommant les scores et les cibles."
       },
       {
+        "property": "compact",
         "title": "Compact",
         "description": "Graphique plus petit sans libellés, légende ni tableau de données. Survolez un point pour voir ses valeurs."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Libellé des scores",
         "description": "Libellé de légende et de tableau pour les scores."
       },
       {
+        "property": "targetLabel",
         "title": "Libellé des cibles",
         "description": "Libellé de légende et de tableau pour les cibles."
       }

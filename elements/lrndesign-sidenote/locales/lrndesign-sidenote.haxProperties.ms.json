@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Label nota sisi."
       },
       {
+        "property": "icon",
         "title": "Ikon",
         "description": "Ikon nota sisi."
       },
       {
+        "slot": "",
         "title": "Kandungan",
         "description": "Kandungan nota sisi."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Warna",
         "description": "Warna yang mewarnai nota sisi."
       }

@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Izenburua"
       },
       {
+        "property": "link",
         "title": "Nora doan botoia"
       },
       {
+        "property": "label",
         "title": "Botoiaren testua"
       },
       {
+        "property": "left",
         "title": "Ezkerreko pertsonaiaren hazia"
       },
       {
+        "property": "right",
         "title": "Eskuineko pertsonaiaren hazia"
       }
     ]

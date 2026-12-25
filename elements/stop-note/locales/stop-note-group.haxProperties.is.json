@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Merki",
         "description": "Heiti hópsins sem skjálesarar tilkynna, svo sem Ábendingar eða Nýjungar."
       },
       {
+        "slot": "",
         "title": "Athugasemdir",
         "description": "Stöðvunarathugasemdirnar í hópnum. Einnig má bæta við leiðbeiningaspjöldum, hliðarathugasemdum og innrömmuðum tilvitnunum."
       }

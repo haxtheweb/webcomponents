@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Navê gotarê",
         "description": "Peyva ku were lêgerîn di Wîkîpediyayê de."
       },
       {
+        "property": "hideTitle",
         "title": "Sernav veşêre",
         "description": "Ka sernavê gotarê were nîşandan yan na."
       },
       {
+        "property": "language",
         "title": "Ziman",
         "description": "Zimanê gotarê.",
         "options": {

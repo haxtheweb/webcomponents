@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Wiñay willakuykuna",
         "description": "Wiñay JSON willañiqikunayuq carpetap URL-nin (PRAW hax.cloud/data/growth/ nisqapi uyarichin)."
       },
       {
+        "property": "view",
         "title": "Ñawpaq qhawana",
         "description": "Mayqin qhawanam ñawpaqta kichakun.",
         "options": {

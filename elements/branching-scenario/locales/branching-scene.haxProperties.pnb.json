@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "منظر ID",
         "description": "چوݨاں کس نال جڑدیاں نیں: # تے ایس ID والا لنک ایس منظر تے لے جاندا اے۔ اکھر، نمبر تے ہائفن۔"
       },
       {
+        "property": "heading",
         "title": "سرناواں",
         "description": "منظر دا سرناواں۔"
       },
       {
+        "property": "ending",
         "title": "انت",
         "description": "کیہ ایہہ منظر کسے راہ نوں مکاندا اے، تے نتیجہ کیہو جیہا رہیا۔",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "سکور",
         "description": "ایس انت تے اپڑن دا سکور۔ منظرنامے وچ سب توں اچا انت سکور ای ودھ توں ودھ اے۔"
       }

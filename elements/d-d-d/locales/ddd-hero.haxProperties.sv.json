@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Bild eller video",
         "description": "En JPG-, PNG-, WebP-, GIF-, MP4- eller WebM-fil."
       },
       {
+        "property": "alt",
         "title": "Alternativ text",
         "description": "Beskriv bilden. Lämna tomt när den bara är dekoration."
       },
       {
+        "property": "heading",
         "title": "Rubrik",
         "description": "Rubrik som visas ovanpå mediet. Lämna tomt för ingen."
       },
       {
+        "slot": "",
         "title": "Text",
         "description": "Text som visas under rubriken, ovanpå mediet."
       },
       {
+        "property": "fullWidth",
         "title": "Full bredd",
         "description": "Gå från kant till kant i stället för att ligga i innehållskolumnen."
       },
       {
+        "property": "height",
         "title": "Höjd",
         "options": {
           "tall": "Hög",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Utsnitt",
         "description": "Hur fotot placeras vid varje skärmstorlek"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Toning",
         "description": "Färg som läggs över mediet. Med en rubrik eller text finns det alltid en, så att texten förblir läsbar.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Textposition",
         "options": {
           "bottom": "Nederst",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Fokuspunkt i sidled",
         "description": "Den del av bilden som syns när den beskärs, från 0 (vänster) till 100 (höger)."
       },
       {
+        "property": "focalY",
         "title": "Fokuspunkt i höjdled",
         "description": "Den del av bilden som syns när den beskärs, från 0 (överst) till 100 (nederst)."
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Maykamachus yupakunan"
       },
       {
+        "property": "prefix",
         "title": "Yupaypa ñawpaqnin"
       },
       {
+        "property": "suffix",
         "title": "Yupaypa qhipan"
       },
       {
+        "property": "value",
         "title": "Yupay rantinpi simikuna"
       },
       {
+        "property": "label",
         "title": "Imatam yupan"
-      },
-      {
-        "title": "hax.cloud nisqapi willakuyp tiyanan (stories/ee450a19)"
       },
       {
         "property": "story",

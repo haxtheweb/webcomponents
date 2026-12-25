@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ليبل",
         "description": "انگ ڇا ماپي ٿو."
       },
       {
+        "property": "value",
         "title": "قدر",
         "description": "انگ. سادو انگ صفحي جي ٻولي موجب گروپ ڪيو وڃي ٿو؛ ٻيو ڪجهه به جيئن لکيل آهي تيئن ڏيکاريو وڃي ٿو."
       },
       {
+        "property": "change",
         "title": "تبديلي",
         "description": "اهو ڪيئن بدليو، لفظن ۾، جهڙوڪ هن ٽرم ۾ 6%."
       },
       {
+        "property": "trend",
         "title": "رخ",
         "description": "ڇا تبديلي مٿي آهي يا هيٺ.",
         "options": {

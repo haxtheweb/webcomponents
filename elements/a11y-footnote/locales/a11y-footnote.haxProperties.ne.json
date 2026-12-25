@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "टिप्पणी",
         "description": "फुटनोटको पाठ।"
       },
       {
+        "property": "noPreview",
         "title": "पूर्वावलोकन छैन",
         "description": "पाठकले सङ्ख्यामा होभर वा फोकस गर्दा टिप्पणी नदेखाउनुहोस्।"
       }

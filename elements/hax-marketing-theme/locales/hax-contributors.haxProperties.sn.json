@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Faira remazita (JSON)"
       },
       {
+        "property": "show",
         "title": "Maonero: landed, lab kana code"
       },
       {
+        "property": "limit",
         "title": "Vanhu vakawanda vekuratidza (0 vese)"
       }
     ]

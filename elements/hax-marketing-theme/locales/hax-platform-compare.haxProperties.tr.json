@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Karşılaştırma verileri (JSON)"
       },
       {
+        "property": "a",
         "title": "Sol platform kimliği"
       },
       {
+        "property": "b",
         "title": "Sağ platform kimliği"
       }
     ]

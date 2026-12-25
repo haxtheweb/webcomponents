@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Imagen o vídeo",
         "description": "Un archivo JPG, PNG, WebP, GIF, MP4 o WebM."
       },
       {
+        "property": "alt",
         "title": "Texto alternativo",
         "description": "Describe la imagen. Déjalo vacío si es solo decorativa."
       },
       {
+        "property": "heading",
         "title": "Encabezado",
         "description": "Encabezado que se muestra sobre el medio. Déjalo vacío para no mostrar ninguno."
       },
       {
+        "slot": "",
         "title": "Texto",
         "description": "Texto que se muestra bajo el encabezado, sobre el medio."
       },
       {
+        "property": "fullWidth",
         "title": "Ancho completo",
         "description": "Ocupa de borde a borde en lugar de quedarse en la columna de contenido."
       },
       {
+        "property": "height",
         "title": "Alto",
         "options": {
           "tall": "Alta",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Encuadre",
         "description": "Cómo se coloca la foto en cada tamaño de pantalla"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Velo",
         "description": "Color superpuesto al medio. Con un encabezado o texto siempre hay uno, para que el texto se pueda leer.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Posición del texto",
         "options": {
           "bottom": "Abajo",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Punto focal horizontal",
         "description": "Parte de la imagen que permanece visible cuando se recorta, de 0 (izquierda) a 100 (derecha)."
       },
       {
+        "property": "focalY",
         "title": "Punto focal vertical",
         "description": "Parte de la imagen que permanece visible cuando se recorta, de 0 (arriba) a 100 (abajo)."
       }

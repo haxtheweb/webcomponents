@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ilebula",
         "description": "Lokho inombolo ekulinganisayo."
       },
       {
+        "property": "value",
         "title": "Inani",
         "description": "Inombolo. Inombolo evamile iqoqwa ngokolimi lwekhasi; noma yini enye iboniswa njengoba ibhaliwe."
       },
       {
+        "property": "change",
         "title": "Ushintsho",
         "description": "Ukuthi ishintshe kanjani, ngamagama, njengo-6% kule temu."
       },
       {
+        "property": "trend",
         "title": "Ukuqondiswa",
         "description": "Ukuthi ushintsho luya phezulu noma phansi.",
         "options": {

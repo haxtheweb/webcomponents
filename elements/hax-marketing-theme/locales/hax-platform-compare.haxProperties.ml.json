@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "താരതമ്യ ഡാറ്റ (JSON)"
       },
       {
+        "property": "a",
         "title": "ഇടത് പ്ലാറ്റ്ഫോം id"
       },
       {
+        "property": "b",
         "title": "വലത് പ്ലാറ്റ്ഫോം id"
       }
     ]

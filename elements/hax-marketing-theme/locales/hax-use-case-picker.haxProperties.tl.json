@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Address ng HAX sa browser",
         "description": "Kung saan bumubukas ang link; dinadagdagan ito ng ?skeleton= at &name="
       },
       {
+        "property": "exclude",
         "title": "Mga starter site na hindi isasama",
         "description": "Mga machine name, pinaghihiwalay ng kuwit"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Listahan ng starter site",
         "description": "Address ng skeleton list (ang format na binabasa ng app-hax)"
       }

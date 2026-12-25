@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Musoro",
         "description": "Zvinokumbirwa vadzidzi kuti vawane, zvinoratidzwa pamusoro."
       },
       {
+        "property": "words",
         "title": "Mazwi",
         "description": "Mazwi ekuvanza. Nzvimbo nezviratidzo zvinosiiwa kunze kwegridi. Mazwi asingakwane anonyorwa paunogadzirisa uye anosiiwa kuvadzidzi."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Saizi yegridi",
         "description": "Tsamba parutivi, 4 kusvika 16. Siya pasina chinhu kuti ikwane izwi rakareba zvikuru (kusvika 12). Kupfuura 12 kunoskrora kudivi parunhare."
       },
       {
+        "property": "diagonal",
         "title": "Mazwi ari diagonally",
         "description": "Vanza mazwi diagonally zvakare. Zvakaoma."
       },
       {
+        "property": "backwards",
         "title": "Mazwi akadzokera kumashure",
         "description": "Vanza mazwi akanyorwa akadzokera kumashure zvakare. Zvakaoma."
       },
       {
+        "property": "accentColor",
         "title": "Ruvara rwekusimbisa",
         "description": "Ruvara rwesarudzo rwechip yemusoro, tsamba yekutanga yakasarudzwa nebhatani."
       }

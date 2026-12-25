@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Uyu ndi ndani"
       },
       {
+        "property": "preset",
         "title": "Mtundu wa munthu wojambulidwa"
       },
       {
+        "property": "seed",
         "title": "Mbewu ya munthu wojambulidwa"
       },
       {
+        "property": "color",
         "title": "Mtundu wa siteji (dzina la DDD)"
       },
       {
+        "property": "link",
         "title": "Komwe batani limapita"
       },
       {
+        "property": "label",
         "title": "Zolemba za batani"
       }
     ]

@@ -6,28 +6,34 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Název",
         "description": "Co mají studenti najít, zobrazeno v záhlaví."
       },
       {
+        "property": "words",
         "title": "Slova",
         "description": "Slova ke skrytí. Mezery a interpunkce se do mřížky nedávají. Slova, která se nevejdou, se při úpravách vypíšou a studentům se vynechají."
       }
     ],
     "advanced": [
       {
+        "property": "size",
         "title": "Velikost mřížky",
         "description": "Písmen na stranu, 4 až 16. Ponechte prázdné, aby se přizpůsobila nejdelšímu slovu (až 12). Více než 12 se na telefonu posouvá do stran."
       },
       {
+        "property": "diagonal",
         "title": "Úhlopříčná slova",
         "description": "Skrývat slova i úhlopříčně. Těžší."
       },
       {
+        "property": "backwards",
         "title": "Slova pozpátku",
         "description": "Skrývat i slova napsaná pozpátku. Těžší."
       },
       {
+        "property": "accentColor",
         "title": "Zvýrazňující barva",
         "description": "Volitelná barva štítku záhlaví, vybraného prvního písmene a tlačítka."
       }

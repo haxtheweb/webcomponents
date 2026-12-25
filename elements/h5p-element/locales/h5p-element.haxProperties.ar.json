@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "ملف H5P",
         "description": "ارفع ملف .h5p أو اربطه. يُفك ضغطه في المتصفح؛ لا حاجة إلى خادم H5P."
       }

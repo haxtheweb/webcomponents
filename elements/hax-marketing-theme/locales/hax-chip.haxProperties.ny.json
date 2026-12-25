@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "Chizindikiro"
       },
       {
+        "property": "label",
         "title": "Chilembo"
       }
     ]

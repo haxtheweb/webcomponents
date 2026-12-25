@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Auðkenni atriðis",
         "description": "Það sem val tengir á: tengill á # og síðan þetta auðkenni leiðir að þessu atriði. Bókstafir, tölustafir og bandstrik."
       },
       {
+        "property": "heading",
         "title": "Fyrirsögn",
         "description": "Fyrirsögn atriðisins."
       },
       {
+        "property": "ending",
         "title": "Endir",
         "description": "Hvort þetta atriði lýkur leið, og hvernig það fór.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Stig",
         "description": "Stig fyrir að ná þessum endi. Hæstu stig endis í atburðarásinni eru hámarkið."
       }

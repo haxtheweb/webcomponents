@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tytuł",
         "description": "Nagłówek wykresu; używany też jako jego dostępna nazwa."
       },
       {
+        "property": "maxScore",
         "title": "Maksymalny wynik",
         "description": "Najwyższa wartość na skali."
       },
       {
+        "property": "categories",
         "title": "Kategorie",
         "description": "Jedna kategoria w wierszu. Wymagane co najmniej 3."
       },
       {
+        "property": "scores",
         "title": "Wyniki",
         "description": "Liczby oddzielone przecinkami, po jednej na kategorię, w tej samej kolejności."
       },
       {
+        "property": "targetScores",
         "title": "Wyniki docelowe",
         "description": "Liczby oddzielone przecinkami, po jednej na kategorię, w tej samej kolejności."
       },
       {
+        "property": "showLegend",
         "title": "Pokaż legendę",
         "description": "Pokaż legendę nazywającą wyniki i cele."
       },
       {
+        "property": "compact",
         "title": "Kompaktowy",
         "description": "Mniejszy wykres bez etykiet, legendy i tabeli danych. Najedź na punkt, aby zobaczyć jego wartości."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etykieta wyników",
         "description": "Etykieta wyników w legendzie i tabeli."
       },
       {
+        "property": "targetLabel",
         "title": "Etykieta celów",
         "description": "Etykieta celów w legendzie i tabeli."
       }

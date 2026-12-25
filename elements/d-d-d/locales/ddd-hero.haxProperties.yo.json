@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Àwòrán tàbí fídíò",
         "description": "Fáìlì JPG, PNG, WebP, GIF, MP4 tàbí WebM."
       },
       {
+        "property": "alt",
         "title": "Ọ̀rọ̀ àfidípò",
         "description": "Ṣàpèjúwe àwòrán náà. Fi sílẹ̀ ní òfo tí ó bá jẹ́ ọ̀ṣọ́ lásán."
       },
       {
+        "property": "heading",
         "title": "Àkọlé",
         "description": "Àkọlé tí a fihàn lórí media náà. Fi sílẹ̀ ní òfo fún kò sí."
       },
       {
+        "slot": "",
         "title": "Ọ̀rọ̀",
         "description": "Ọ̀rọ̀ tí a fihàn lábẹ́ àkọlé, lórí media náà."
       },
       {
+        "property": "fullWidth",
         "title": "Fífẹ̀ kíkún",
         "description": "Nà án láti etí dé etí dípò kí ó jókòó sínú ọ̀wọ̀n àkóónú."
       },
       {
+        "property": "height",
         "title": "Gíga",
         "options": {
           "tall": "Gíga",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Ìfiránṣẹ́ sí férémù",
         "description": "Bí fọ́tò ṣe jókòó ní ìwọ̀n ojú-ìbòjú kọ̀ọ̀kan"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Ìpòórá",
         "description": "Àwọ̀ tí a tẹ́ lé media náà. Pẹ̀lú àkọlé tàbí ọ̀rọ̀ ọ̀kan máa ń wà nígbà gbogbo, kí ọ̀rọ̀ lè ṣeé kà.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Ipò ọ̀rọ̀",
         "options": {
           "bottom": "Ìsàlẹ̀",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Ojú-ìfojúsùn ní ìbú",
         "description": "Apá àwòrán tó ń wà ní ojú nígbà tí a bá gé e, láti 0 (òsì) sí 100 (ọ̀tún)."
       },
       {
+        "property": "focalY",
         "title": "Ojú-ìfojúsùn ní ìsàlẹ̀",
         "description": "Apá àwòrán tó ń wà ní ojú nígbà tí a bá gé e, láti 0 (òkè) sí 100 (ìsàlẹ̀)."
       }

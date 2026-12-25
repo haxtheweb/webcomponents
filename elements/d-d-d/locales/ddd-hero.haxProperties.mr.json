@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "प्रतिमा किंवा व्हिडिओ",
         "description": "JPG, PNG, WebP, GIF, MP4 किंवा WebM फाइल."
       },
       {
+        "property": "alt",
         "title": "पर्यायी मजकूर",
         "description": "प्रतिमेचे वर्णन करा. ती फक्त सजावट असल्यास रिकामे ठेवा."
       },
       {
+        "property": "heading",
         "title": "शीर्षक",
         "description": "माध्यमावर दाखवले जाणारे शीर्षक. नको असल्यास रिकामे ठेवा."
       },
       {
+        "slot": "",
         "title": "मजकूर",
         "description": "शीर्षकाखाली, माध्यमावर दाखवला जाणारा मजकूर."
       },
       {
+        "property": "fullWidth",
         "title": "पूर्ण रुंदी",
         "description": "मजकूर स्तंभात बसण्याऐवजी कडेपासून कडेपर्यंत पसरवा."
       },
       {
+        "property": "height",
         "title": "उंची",
         "options": {
           "tall": "उंच",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "फ्रेमिंग",
         "description": "प्रत्येक स्क्रीन आकारात फोटो कसा बसतो"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "फिकट थर",
         "description": "माध्यमावर घातलेला रंग. शीर्षक किंवा मजकूर असल्यास नेहमी एक असतो, त्यामुळे मजकूर वाचनीय राहतो.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "मजकुराचे स्थान",
         "options": {
           "bottom": "तळाशी",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "आडवा फोकल पॉइंट",
         "description": "क्रॉप केल्यावर दृश्यात राहणारा प्रतिमेचा भाग, 0 (डावीकडे) ते 100 (उजवीकडे)."
       },
       {
+        "property": "focalY",
         "title": "उभा फोकल पॉइंट",
         "description": "क्रॉप केल्यावर दृश्यात राहणारा प्रतिमेचा भाग, 0 (वर) ते 100 (खाली)."
       }

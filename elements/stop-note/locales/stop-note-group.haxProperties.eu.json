@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketa",
         "description": "Pantaila-irakurgailuek iragartzen duten taldearen izena, adibidez Aholkuak edo Berritasunak."
       },
       {
+        "slot": "",
         "title": "Oharrak",
         "description": "Taldeko stop oharrak. Jarraibide-txartelak, alboko oharrak eta aipu markodunak ere gehi daitezke."
       }

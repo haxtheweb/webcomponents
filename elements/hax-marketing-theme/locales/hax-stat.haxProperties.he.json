@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "המספר שאליו סופרים"
       },
       {
+        "property": "prefix",
         "title": "לפני המספר"
       },
       {
+        "property": "suffix",
         "title": "אחרי המספר"
       },
       {
+        "property": "value",
         "title": "מילים במקום מספר"
       },
       {
+        "property": "label",
         "title": "מה הוא סופר"
-      },
-      {
-        "title": "כתובת הסיפור ב־hax.cloud ‏(stories/ee450a19)"
       },
       {
         "property": "story",

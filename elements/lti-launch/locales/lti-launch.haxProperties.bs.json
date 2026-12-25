@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Naziv alata. Prikazuje se u zaglavlju i na dugmetu."
       },
       {
+        "property": "description",
         "title": "Opis",
         "description": "Šta učenici rade u alatu, prikazano iznad dugmeta."
       },
       {
+        "property": "launchUrl",
         "title": "URL pokretanja",
         "description": "Adresa alata. Mora biti puna adresa koja počinje s https:// ili http://."
       },
       {
+        "property": "display",
         "title": "Otvori u",
         "description": "Novi prozor radi sa svim alatima. Na ovoj stranici radi samo s alatima koji dozvoljavaju prikaz unutar druge stranice.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI URL za prijavu",
         "description": "Samo LTI 1.3: adresa alata za pokretanje prijave. Uz nju, client ID i deployment ID dugme šalje LTI zahtjev za prijavu umjesto otvaranja običnog linka. Za završetak pokretanja potrebna je LTI usluga ove stranice."
       },
       {
+        "property": "clientId",
         "title": "LTI ID klijenta",
         "description": "Client ID koji je alat dao ovoj stranici. Javni identifikator, ne tajna: nikad ovdje ne stavljajte ključeve ili tajne."
       },
       {
+        "property": "deploymentId",
         "title": "LTI ID postavljanja",
         "description": "Deployment ID koji je alat dao ovoj stranici. Javni identifikator, ne tajna."
       },
       {
+        "property": "issuer",
         "title": "LTI izdavalac",
         "description": "Adresa koja identifikuje ovu stranicu prema alatu. Ostavite prazno da se koristi adresa stranice na kojoj je ova stranica."
       },
       {
+        "property": "embedHeight",
         "title": "Visina na stranici",
         "description": "Visina alata kad se otvori na ovoj stranici, u pikselima (od 200 do 2000)."
       },
       {
+        "property": "accentColor",
         "title": "Akcentna boja",
         "description": "Boja oznake u zaglavlju i dugmeta. Ostavite prazno da prati temu."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI nagovještaj prijave",
         "description": "Neprozirna vrijednost koju LTI usluga ove stranice koristi da prepozna učenika. Obično je stranica daje putem događaja lti-launch-request umjesto da se čuva ovdje. Nikad lozinka ili ključ."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI nagovještaj poruke",
         "description": "Neprozirna vrijednost koju LTI usluga ove stranice koristi da prepozna ovo pokretanje. Obično je daje stranica umjesto da se čuva ovdje."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Komparaj datumoj (JSON)"
       },
       {
+        "property": "a",
         "title": "Identigilo de la maldekstra platformo"
       },
       {
+        "property": "b",
         "title": "Identigilo de la dekstra platformo"
       }
     ]

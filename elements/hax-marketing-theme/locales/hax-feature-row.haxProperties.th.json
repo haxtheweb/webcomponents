@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "ป้ายกำกับเล็ก"
       },
       {
+        "property": "heading",
         "title": "หัวข้อ"
       },
       {
+        "property": "image",
         "title": "รูปภาพ"
       },
       {
+        "property": "alt",
         "title": "สิ่งที่รูปภาพแสดง"
       },
       {
+        "property": "flip",
         "title": "รูปภาพทางขวา"
       },
       {
+        "property": "color",
         "title": "สีเงา (ชื่อ DDD เว้นว่างเพื่อใช้ตามชุดสี)"
       }
     ]

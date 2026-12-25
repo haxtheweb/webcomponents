@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Tikketta",
         "description": "Isem għall-grupp li jħabbru l-qarrejja tal-iskrin, bħal Pariri jew X'hemm ġdid."
       },
       {
+        "slot": "",
         "title": "Noti",
         "description": "L-istop notes fil-grupp. Jistgħu jiżdiedu wkoll karti tal-istruzzjonijiet, noti tal-ġenb u kwotazzjonijiet bil-qafas."
       }

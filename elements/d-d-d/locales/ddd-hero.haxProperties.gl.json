@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Imaxe ou vídeo",
         "description": "Un ficheiro JPG, PNG, WebP, GIF, MP4 ou WebM."
       },
       {
+        "property": "alt",
         "title": "Texto alternativo",
         "description": "Describe a imaxe. Déixao baleiro cando sexa só decoración."
       },
       {
+        "property": "heading",
         "title": "Título",
         "description": "Título mostrado sobre o multimedia. Déixao baleiro para ningún."
       },
       {
+        "slot": "",
         "title": "Texto",
         "description": "Texto mostrado baixo o título, sobre o multimedia."
       },
       {
+        "property": "fullWidth",
         "title": "Ancho completo",
         "description": "Ocupar de bordo a bordo en vez de quedar na columna de contido."
       },
       {
+        "property": "height",
         "title": "Altura",
         "options": {
           "tall": "Alto",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Encadre",
         "description": "Como se sitúa a foto en cada tamaño de pantalla"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Esvaecemento",
         "description": "Cor posta sobre o multimedia. Con título ou texto sempre hai unha, para que o texto siga sendo lexible.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Posición do texto",
         "options": {
           "bottom": "Abaixo",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Punto focal horizontal",
         "description": "Parte da imaxe que queda á vista cando se recorta, de 0 (esquerda) a 100 (dereita)."
       },
       {
+        "property": "focalY",
         "title": "Punto focal vertical",
         "description": "Parte da imaxe que queda á vista cando se recorta, de 0 (arriba) a 100 (abaixo)."
       }

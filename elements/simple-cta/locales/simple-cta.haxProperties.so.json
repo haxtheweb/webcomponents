@@ -21,6 +21,7 @@
         "description": "Qari astaanta loo isticmaalo xoojinta qoraalka"
       },
       {
+        "property": "appearance",
         "title": "Muuqaal",
         "description": "Inta xoojin ee badhanku leeyahay.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Cabbir",
         "description": "Cabbirka badhanka.",
         "options": {

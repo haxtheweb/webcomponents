@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ಹೆಸರು"
       },
       {
+        "property": "phrase",
         "title": "ನುಡಿಗಟ್ಟು"
       },
       {
+        "property": "icon",
         "title": "ಐಕಾನ್"
       },
       {
+        "property": "color",
         "title": "ಬಣ್ಣ (DDD ಹೆಸರು)"
       },
       {
+        "property": "order",
         "title": "ಯಾವ ಆಧಾರಸ್ತಂಭ, 1 ರಿಂದ 7"
       },
       {
+        "property": "compact",
         "title": "ಚಿಕ್ಕ ಕಾರ್ಡ್"
       },
       {
+        "property": "link",
         "title": "ಹೆಸರು ಎಲ್ಲಿ ಇರುತ್ತದೆ"
       }
     ]

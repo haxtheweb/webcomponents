@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiķete",
         "description": "Grupas nosaukums, ko paziņo ekrāna lasītāji, piemēram, Padomi vai Kas jauns."
       },
       {
+        "slot": "",
         "title": "Piezīmes",
         "description": "Stop piezīmes grupā. Var pievienot arī norādījumu kartītes, sānu piezīmes un ierāmētus citātus."
       }

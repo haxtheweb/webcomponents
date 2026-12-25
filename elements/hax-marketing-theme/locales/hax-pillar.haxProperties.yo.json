@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Orúkọ"
       },
       {
+        "property": "phrase",
         "title": "Gbólóhùn"
       },
       {
+        "property": "icon",
         "title": "Àmì-àwòrán"
       },
       {
+        "property": "color",
         "title": "Àwọ̀ (orúkọ DDD)"
       },
       {
+        "property": "order",
         "title": "Òpó wo, 1 sí 7"
       },
       {
+        "property": "compact",
         "title": "Káàdì kékeré"
       },
       {
+        "property": "link",
         "title": "Ibi tí orúkọ ń lọ"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlıq",
         "description": "Ssenarinin adı, başlığında göstərilir."
       },
       {
+        "property": "start",
         "title": "Başlanğıc səhnə",
         "description": "Öyrənənlərin başladığı səhnənin id-si. İlk səhnədən başlamaq üçün boş saxlayın."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Vurğu rəngi",
         "description": "Başlıq nişanı, düymələr və seçimin kənarı üçün ixtiyari rəng."
       }

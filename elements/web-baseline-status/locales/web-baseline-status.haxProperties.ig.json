@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID njirimara",
         "description": "ID njirimara weebụ, dịka anchor-positioning. Chọta ID na webstatus.dev; ID ahụ bụ akụkụ ikpeazụ nke URL peeji njirimara."
       }

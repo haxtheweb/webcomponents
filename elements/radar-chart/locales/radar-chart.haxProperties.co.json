@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titulu",
         "description": "Titulu di u graficu; adupratu dinò cum'è u so nome accessibile."
       },
       {
+        "property": "maxScore",
         "title": "Puntu massimu",
         "description": "Valore u più altu nant'à a scala."
       },
       {
+        "property": "categories",
         "title": "Categurie",
         "description": "Una categuria per linea. Ci ne volenu almenu 3."
       },
       {
+        "property": "scores",
         "title": "Punti",
         "description": "Numeri siparati da virgule, unu per categuria in u listessu ordine."
       },
       {
+        "property": "targetScores",
         "title": "Punti di destinazione",
         "description": "Numeri siparati da virgule, unu per categuria in u listessu ordine."
       },
       {
+        "property": "showLegend",
         "title": "Mustrà a legenda",
         "description": "Mustrà una legenda chì nomina i punti è e destinazioni."
       },
       {
+        "property": "compact",
         "title": "Compattu",
         "description": "Graficu più chjucu senza etichette, legenda nè tavula di dati. Passate nant'à un puntu per vede i so valori."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Etichetta di i punti",
         "description": "Etichetta di legenda è di tavula per i punti."
       },
       {
+        "property": "targetLabel",
         "title": "Etichetta di destinazione",
         "description": "Etichetta di legenda è di tavula per e destinazioni."
       }

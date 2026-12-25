@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Назва"
       },
       {
+        "property": "phrase",
         "title": "Фраза"
       },
       {
+        "property": "icon",
         "title": "Піктограма"
       },
       {
+        "property": "color",
         "title": "Колір (назва DDD)"
       },
       {
+        "property": "order",
         "title": "Яка опора, від 1 до 7"
       },
       {
+        "property": "compact",
         "title": "Маленька картка"
       },
       {
+        "property": "link",
         "title": "Куди йде назва"
       }
     ]

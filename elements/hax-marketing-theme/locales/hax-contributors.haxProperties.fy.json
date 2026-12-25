@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Rosterbestân (JSON)"
       },
       {
+        "property": "show",
         "title": "Werjefte: landed, lab of code"
       },
       {
+        "property": "limit",
         "title": "Measte minsken om te sjen (0 is allegear)"
       }
     ]

@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketa",
         "description": "Emri i grupit që njoftojnë lexuesit e ekranit, si Këshilla ose Çfarë ka të re."
       },
       {
+        "slot": "",
         "title": "Shënime",
         "description": "Stop note-t në grup. Mund të shtohen edhe karta udhëzimesh, shënime anësore dhe citime me kornizë."
       }

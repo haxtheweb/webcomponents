@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lakabi",
         "description": "Sunan rukunin da masu karanta allo ke sanarwa, kamar Shawarwari ko Abin da ke sabo."
       },
       {
+        "slot": "",
         "title": "Bayanai",
         "description": "Stop notes a cikin rukunin. Ana iya ƙara katunan umarni, bayanan gefe da ƙaulin mai firam ma."
       }

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "مضمون جو نالو",
         "description": "وڪيپيڊيا تي ڳولڻ لاءِ لفظ."
       },
       {
+        "property": "hideTitle",
         "title": "عنوان لڪايو",
         "description": "مضمون جو عنوان ڏيکارڻ آهي يا ناهي."
       },
       {
+        "property": "language",
         "title": "ٻولي",
         "description": "مضمون جي ٻولي.",
         "options": {

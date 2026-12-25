@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dati di crescita",
         "description": "URL di u cartulare chì cuntene i schedarii JSON di crescita (PRAW i publica nant'à hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Prima vista",
         "description": "Chì vista s'apre prima.",
         "options": {

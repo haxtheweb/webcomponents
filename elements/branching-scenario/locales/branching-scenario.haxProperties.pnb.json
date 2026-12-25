@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "سرناواں",
         "description": "منظرنامے دا ناں، ایہدے سرناویں وچ وکھدا اے۔"
       },
       {
+        "property": "start",
         "title": "شروعاتی منظر",
         "description": "اوس منظر دا ID جتھوں سکھن والے شروع کردے نیں۔ پہلے منظر توں شروع کرن لئی خالی چھڈو۔"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "نمایاں رنگ",
         "description": "سرناویں چپ، بٹناں تے چوݨ دے کنارے لئی مرضی دا رنگ۔"
       }

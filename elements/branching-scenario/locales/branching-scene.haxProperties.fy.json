@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Sêne-id",
         "description": "Wêr't karren nei keppelje: in keppeling nei # mei dêrnei dizze id liedt nei dizze sêne. Letters, sifers en streekjes."
       },
       {
+        "property": "heading",
         "title": "Koptekst",
         "description": "Koptekst fan de sêne."
       },
       {
+        "property": "ending",
         "title": "Ein",
         "description": "Oft dizze sêne in paad beëiniget, en hoe't it ôfrûn is.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Skoare",
         "description": "Skoare foar it berikken fan dit ein. De heechste einskoare yn it senario is it maksimum."
       }

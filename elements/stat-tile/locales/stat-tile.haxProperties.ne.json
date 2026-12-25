@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "लेबल",
         "description": "सङ्ख्याले के नाप्छ।"
       },
       {
+        "property": "value",
         "title": "मान",
         "description": "सङ्ख्या। साधारण सङ्ख्या पृष्ठको भाषाअनुसार समूहबद्ध हुन्छ; अरू कुरा लेखिएजस्तै देखिन्छ।"
       },
       {
+        "property": "change",
         "title": "परिवर्तन",
         "description": "यो कसरी बदलियो, शब्दमा, जस्तै यो सत्रमा 6%।"
       },
       {
+        "property": "trend",
         "title": "दिशा",
         "description": "परिवर्तन माथि हो कि तल।",
         "options": {

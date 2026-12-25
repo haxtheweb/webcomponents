@@ -6,10 +6,10 @@
   "a11y-collapse-group.haxProperties": {
     "gizmo.description": "66f2dfb25a",
     "gizmo.title": "3aaa2dc209",
-    "settings.configure[1].description": "88babbb283",
-    "settings.configure[1].title": "7be91a653b",
     "settings.configure[radio].description": "64300f33ff",
-    "settings.configure[radio].title": "bd4ea3db36"
+    "settings.configure[radio].title": "bd4ea3db36",
+    "settings.configure[slot].description": "88babbb283",
+    "settings.configure[slot].title": "7be91a653b"
   },
   "a11y-collapse.haxProperties": {
     "gizmo.description": "acee82e1d2",
@@ -18,8 +18,6 @@
     "settings.advanced[tooltipExpanded].title": "7f23dd0ed9",
     "settings.advanced[tooltip].description": "4f949f1516",
     "settings.advanced[tooltip].title": "20f12289f9",
-    "settings.configure[5].description": "4683c101b2",
-    "settings.configure[5].title": "47bd29075f",
     "settings.configure[expanded].description": "38401e6d58",
     "settings.configure[expanded].title": "e72d5d8d0b",
     "settings.configure[headingButton].description": "2413949cbb",
@@ -29,7 +27,9 @@
     "settings.configure[iconExpanded].description": "6e3d56a025",
     "settings.configure[iconExpanded].title": "fa2a717796",
     "settings.configure[icon].description": "c11b5bbb74",
-    "settings.configure[icon].title": "a35abcd6da"
+    "settings.configure[icon].title": "a35abcd6da",
+    "settings.configure[slot].description": "4683c101b2",
+    "settings.configure[slot].title": "47bd29075f"
   },
   "a11y-details": {
     "details": "45989de49f"
@@ -41,10 +41,10 @@
     "settings.advanced[closeText].title": "3e45107722",
     "settings.advanced[openText].description": "955691d701",
     "settings.advanced[openText].title": "ce51d4ec97",
-    "settings.configure[2].description": "9612ae225a",
-    "settings.configure[2].title": "b81f9200d8",
     "settings.configure[details].description": "46819a3e83",
     "settings.configure[details].title": "a526b06c71",
+    "settings.configure[slot].description": "9612ae225a",
+    "settings.configure[slot].title": "b81f9200d8",
     "settings.configure[summary].description": "614721e6d5",
     "settings.configure[summary].title": "707eab0c23"
   },
@@ -71,8 +71,10 @@
   "a11y-footnote.haxProperties": {
     "gizmo.description": "2d5081ea41",
     "gizmo.title": "aa8885bcba",
-    "settings.configure[0].description": "43c0caa354",
-    "settings.configure[0].title": "d8da2c49df"
+    "settings.configure[noPreview].description": "edeadbaf7c",
+    "settings.configure[noPreview].title": "4b8bacd8a1",
+    "settings.configure[slot].description": "43c0caa354",
+    "settings.configure[slot].title": "d8da2c49df"
   },
   "a11y-footnotes": {
     "backToReference": "84bfe0a4c6",
@@ -165,10 +167,10 @@
     "settings.advanced[disabled].title": "75081b593d",
     "settings.advanced[flagIcon].title": "4b898a274e",
     "settings.advanced[flag].title": "7789e4a53e",
-    "settings.configure[2].description": "3dc48414e8",
-    "settings.configure[2].title": "6f076e79d9",
     "settings.configure[icon].title": "d4ecf9fe0f",
     "settings.configure[label].title": "4e4f322109",
+    "settings.configure[slot].description": "3dc48414e8",
+    "settings.configure[slot].title": "6f076e79d9",
     "settings.developer[id].title": "6cf73991a7"
   },
   "a11y-tabs.haxProperties": {
@@ -178,10 +180,10 @@
     "settings.advanced[iconBreakpoint].title": "0198629ea3",
     "settings.advanced[layoutBreakpoint].description": "940eb58151",
     "settings.advanced[layoutBreakpoint].title": "5df4492f83",
-    "settings.configure[2].description": "f83238e313",
-    "settings.configure[2].title": "8e5ea50989",
     "settings.configure[ariaLabel].description": "cd9d00b1a0",
     "settings.configure[ariaLabel].title": "e622f32833",
+    "settings.configure[slot].description": "f83238e313",
+    "settings.configure[slot].title": "8e5ea50989",
     "settings.configure[sticky].description": "aaebba10e1",
     "settings.configure[sticky].title": "8747176853",
     "settings.developer[disabled].description": "b5bb757172",
@@ -966,7 +968,36 @@
   },
   "arithmetic-drill.haxProperties": {
     "gizmo.description": "ba8b92f6ef",
-    "gizmo.title": "fac0fdc529"
+    "gizmo.title": "fac0fdc529",
+    "settings.advanced[accentColor].description": "09a276a249",
+    "settings.advanced[accentColor].title": "baeefbad50",
+    "settings.advanced[timeLimit].description": "c17ff1fcaf",
+    "settings.advanced[timeLimit].title": "e592a9cae0",
+    "settings.configure[count].description": "a479cddb7a",
+    "settings.configure[count].title": "7306279f77",
+    "settings.configure[max].description": "62264470e0",
+    "settings.configure[max].title": "0413d34d1b",
+    "settings.configure[min].description": "8810894abd",
+    "settings.configure[min].title": "e3e74393a4",
+    "settings.configure[operations].description": "06ebaee72a",
+    "settings.configure[operations].options.add": "cea6028599",
+    "settings.configure[operations].options.add divide": "ff7a0d1f7e",
+    "settings.configure[operations].options.add multiply": "c453e8fd27",
+    "settings.configure[operations].options.add multiply divide": "e77d70128f",
+    "settings.configure[operations].options.add subtract": "4eecaa6cdf",
+    "settings.configure[operations].options.add subtract divide": "a27738f5ef",
+    "settings.configure[operations].options.add subtract multiply": "5501cb6b20",
+    "settings.configure[operations].options.add subtract multiply divide": "e5b50efb51",
+    "settings.configure[operations].options.divide": "85a0c348e2",
+    "settings.configure[operations].options.multiply": "48849f52c7",
+    "settings.configure[operations].options.multiply divide": "3d1b267505",
+    "settings.configure[operations].options.subtract": "3547e35d30",
+    "settings.configure[operations].options.subtract divide": "1ecdd1c976",
+    "settings.configure[operations].options.subtract multiply": "85f9cdb00a",
+    "settings.configure[operations].options.subtract multiply divide": "55bc8a4b44",
+    "settings.configure[operations].title": "358cc201f8",
+    "settings.configure[title].description": "d552fd07f8",
+    "settings.configure[title].title": "7e8cd2056d"
   },
   "audio-player": {
     "accentColorDescription": "5df54e3452",
@@ -1144,8 +1175,8 @@
   "bibliography-builder.haxProperties": {
     "gizmo.description": "f7aa807da6",
     "gizmo.title": "ef6e91c389",
-    "settings.configure[0].description": "c0a8069087",
-    "settings.configure[0].title": "636d028ab8",
+    "settings.configure[slot].description": "c0a8069087",
+    "settings.configure[slot].title": "636d028ab8",
     "settings.developer[forCourse].description": "478dd6ba68",
     "settings.developer[forCourse].title": "2096cefba0"
   },
@@ -1160,6 +1191,8 @@
   "block-quote.haxProperties": {
     "gizmo.description": "dc4117ccba",
     "gizmo.title": "cb19465f5f",
+    "settings.advanced[framed].description": "47fd9a9f6c",
+    "settings.advanced[framed].title": "b02147197c",
     "settings.configure[alt].description": "e8f752b25d",
     "settings.configure[alt].title": "c91da2e020",
     "settings.configure[citation].description": "c2a74e00fd",
@@ -1219,7 +1252,13 @@
   },
   "branching-scenario.haxProperties": {
     "gizmo.description": "2f9ef951cd",
-    "gizmo.title": "38c1110865"
+    "gizmo.title": "38c1110865",
+    "settings.advanced[accentColor].description": "c0e800c212",
+    "settings.advanced[accentColor].title": "baeefbad50",
+    "settings.configure[start].description": "a1d9b59923",
+    "settings.configure[start].title": "d82e4e9108",
+    "settings.configure[title].description": "e467d2b4de",
+    "settings.configure[title].title": "7e8cd2056d"
   },
   "branching-scene": {
     "deadLinks": "1010440bef",
@@ -1237,7 +1276,19 @@
   },
   "branching-scene.haxProperties": {
     "gizmo.description": "b91f2a7816",
-    "gizmo.title": "73505bd99b"
+    "gizmo.title": "73505bd99b",
+    "settings.configure[ending].description": "eb19ae704d",
+    "settings.configure[ending].options.": "efedf00b1b",
+    "settings.configure[ending].options.good": "92075aae95",
+    "settings.configure[ending].options.mixed": "205130e571",
+    "settings.configure[ending].options.poor": "9ab6869968",
+    "settings.configure[ending].title": "a17bfde380",
+    "settings.configure[heading].description": "c9b3a3ca7a",
+    "settings.configure[heading].title": "b34f17f02e",
+    "settings.configure[sceneId].description": "8fff37fa80",
+    "settings.configure[sceneId].title": "631f9f33c3",
+    "settings.configure[score].description": "ef4349fe61",
+    "settings.configure[score].title": "38e5a46cbc"
   },
   "bullet-check-list": {
     "blockLabel": "a6595b8f9e",
@@ -1253,7 +1304,21 @@
   },
   "bullet-check-list.haxProperties": {
     "gizmo.description": "b316fb769a",
-    "gizmo.title": "2a25886fa7"
+    "gizmo.title": "2a25886fa7",
+    "settings.configure[items].description": "81bdf42666",
+    "settings.configure[items].title": "fb8e7a1a3c",
+    "settings.configure[ordered].description": "e4a14ff482",
+    "settings.configure[ordered].title": "01ea5f1294",
+    "settings.configure[status].description": "fad41ee71d",
+    "settings.configure[status].options.info": "6565914556",
+    "settings.configure[status].options.stop": "cae7d57bc0",
+    "settings.configure[status].options.success": "d743070540",
+    "settings.configure[status].options.warning": "e981ddae45",
+    "settings.configure[status].title": "920e413c7d",
+    "settings.configure[title].description": "598861d46d",
+    "settings.configure[title].title": "7e8cd2056d",
+    "settings.developer[storageId].description": "679e43012e",
+    "settings.developer[storageId].title": "88ec1874cd"
   },
   "carbon-theme": {
     "pageNavigation": "024148d609",
@@ -1442,12 +1507,12 @@
   "command-step.haxProperties": {
     "gizmo.description": "1a848d5b80",
     "gizmo.title": "bd9026fbc3",
-    "settings.configure[3].description": "4562ea1107",
-    "settings.configure[3].title": "cfa353b1d2",
     "settings.configure[command].description": "a1cda6c67b",
     "settings.configure[command].title": "713166971d",
     "settings.configure[output].description": "a9b77de394",
     "settings.configure[output].title": "8d916cff8d",
+    "settings.configure[slot].description": "4562ea1107",
+    "settings.configure[slot].title": "cfa353b1d2",
     "settings.configure[title].description": "3ff1f411dd",
     "settings.configure[title].title": "7e8cd2056d"
   },
@@ -1748,12 +1813,12 @@
     "gizmo.description": "0bf45d7315",
     "gizmo.title": "26f184a471",
     "settings.advanced[logo].title": "5f677f8b4e",
-    "settings.configure[3].title": "d65ef9c178",
     "settings.configure[alt].description": "3a2fb48eac",
     "settings.configure[alt].title": "4d48fba6cf",
     "settings.configure[animation].title": "b2b59231d5",
     "settings.configure[check].title": "0ad0d05b4b",
     "settings.configure[detail].title": "41b4ce03ac",
+    "settings.configure[slot].title": "d65ef9c178",
     "settings.configure[src].description": "d676f03373",
     "settings.configure[src].title": "25a6634263",
     "settings.configure[title].description": "64f735b933",
@@ -1828,7 +1893,27 @@
   },
   "crossword-puzzle.haxProperties": {
     "gizmo.description": "3c7a87d635",
-    "gizmo.title": "468aceb84c"
+    "gizmo.title": "468aceb84c",
+    "settings.advanced[accentColor].description": "086bebf4c9",
+    "settings.advanced[accentColor].title": "baeefbad50",
+    "settings.advanced[collapsed].description": "b1b1b01033",
+    "settings.advanced[collapsed].title": "eec70a7e60",
+    "settings.advanced[collapsible].description": "587df02089",
+    "settings.advanced[collapsible].title": "d4a5d5f8fd",
+    "settings.advanced[gradingFormat].description": "1d32632769",
+    "settings.advanced[gradingFormat].title": "90ea523d99",
+    "settings.advanced[hasLearningObjective].description": "362c8abd6a",
+    "settings.advanced[hasLearningObjective].title": "bc5b0195f7",
+    "settings.advanced[maxAttempts].description": "12491ae50d",
+    "settings.advanced[maxAttempts].title": "06e70139fc",
+    "settings.configure[answers].description": "b321d7390a",
+    "settings.configure[answers].title": "0a8be89a52",
+    "settings.configure[question].description": "c277711d2d",
+    "settings.configure[question].title": "7e8cd2056d",
+    "settings.developer[forCourse].description": "d3d220feca",
+    "settings.developer[forCourse].title": "2096cefba0",
+    "settings.developer[quizName].description": "d4bbe0042f",
+    "settings.developer[quizName].title": "3286b44640"
   },
   "csv-render": {
     "downloadTableData": "1c946c1234"
@@ -2013,12 +2098,12 @@
     "settings.advanced[target].options._parent": "41a9b64a16",
     "settings.advanced[target].options._top": "697aaebf2a",
     "settings.advanced[target].title": "dbb771e1c5",
-    "settings.configure[3].description": "01afac6d43",
-    "settings.configure[3].title": "47bd29075f",
     "settings.configure[alt].description": "fdac492529",
     "settings.configure[alt].title": "f911d9a357",
     "settings.configure[href].description": "00be38faed",
     "settings.configure[href].title": "a6a32dbc56",
+    "settings.configure[slot].description": "01afac6d43",
+    "settings.configure[slot].title": "47bd29075f",
     "settings.configure[src].description": "845c95329d",
     "settings.configure[src].title": "1aa4cb0bcc",
     "settings.configure[title].description": "b3abf98aa2",
@@ -2034,8 +2119,34 @@
   "ddd-hero.haxProperties": {
     "gizmo.description": "286af16e7f",
     "gizmo.title": "72a9345fb2",
-    "settings.configure[3].description": "7917f17979",
-    "settings.configure[3].title": "71988c4d8e"
+    "settings.advanced[fade].description": "fa45cf10f7",
+    "settings.advanced[fade].options.blue": "ec7d56a016",
+    "settings.advanced[fade].options.bottom": "6cb4c22712",
+    "settings.advanced[fade].options.none": "dc937b5989",
+    "settings.advanced[fade].title": "9efb597c91",
+    "settings.advanced[focalX].description": "cfdcba491f",
+    "settings.advanced[focalX].title": "165aab907f",
+    "settings.advanced[focalY].description": "b5ba4ffcca",
+    "settings.advanced[focalY].title": "afc6c9ca0a",
+    "settings.advanced[textPosition].options.bottom": "479ad21ac9",
+    "settings.advanced[textPosition].options.middle": "d93006ec2e",
+    "settings.advanced[textPosition].title": "4f6018667b",
+    "settings.configure[alt].description": "5e738dfafc",
+    "settings.configure[alt].title": "b53f3ff91b",
+    "settings.configure[framing].description": "d4a0745c40",
+    "settings.configure[framing].title": "4de57f8f26",
+    "settings.configure[fullWidth].description": "a26a13dc34",
+    "settings.configure[fullWidth].title": "d34008d28f",
+    "settings.configure[heading].description": "e04c70ece3",
+    "settings.configure[heading].title": "b34f17f02e",
+    "settings.configure[height].options.medium": "8e588cd187",
+    "settings.configure[height].options.short": "f5d61ead3e",
+    "settings.configure[height].options.tall": "0eeb7800d4",
+    "settings.configure[height].title": "bfe2eca401",
+    "settings.configure[slot].description": "7917f17979",
+    "settings.configure[slot].title": "71988c4d8e",
+    "settings.configure[source].description": "4bcfd145f8",
+    "settings.configure[source].title": "29df493f59"
   },
   "ddd-steps-list": {
     "completed": "4ddb3e9680"
@@ -2047,7 +2158,11 @@
   },
   "ddd-steps-list.haxProperties": {
     "gizmo.description": "cb1efd9106",
-    "gizmo.title": "912e2b513b"
+    "gizmo.title": "912e2b513b",
+    "settings.configure[current].description": "1edfa2fbfd",
+    "settings.configure[current].title": "a22aa04ba6",
+    "settings.configure[horizontal].description": "d5c854e641",
+    "settings.configure[horizontal].title": "b360aba4be"
   },
   "discord-embed": {
     "chat": "460b3a7da0",
@@ -2113,7 +2228,28 @@
   },
   "documentation-player.haxProperties": {
     "gizmo.description": "2e921153c2",
-    "gizmo.title": "40b6fde96a"
+    "gizmo.title": "40b6fde96a",
+    "settings.advanced[demoHref].description": "79c15f1512",
+    "settings.advanced[demoHref].title": "3182b79d9a",
+    "settings.advanced[docsHref].description": "fca242d484",
+    "settings.advanced[docsHref].title": "b85703f09d",
+    "settings.advanced[topic].description": "944a9af646",
+    "settings.advanced[topic].title": "239b67b573",
+    "settings.configure[autoplay].description": "f6d6280cae",
+    "settings.configure[autoplay].title": "334b854563",
+    "settings.configure[docsSrc].description": "b82338a472",
+    "settings.configure[docsSrc].title": "49157d8e23",
+    "settings.configure[motionSrc].description": "84c9a8ba50",
+    "settings.configure[motionSrc].title": "0809d979a1",
+    "settings.configure[tab].description": "220c18363d",
+    "settings.configure[tab].options.demo": "8a2cc0673b",
+    "settings.configure[tab].options.docs": "c205924de0",
+    "settings.configure[tab].options.motion": "b463b316ce",
+    "settings.configure[tab].options.schema": "07b091a3fd",
+    "settings.configure[tab].options.video": "d534be829e",
+    "settings.configure[tab].title": "65cf0df904",
+    "settings.configure[videoSrc].description": "2eaf2cf813",
+    "settings.configure[videoSrc].title": "8345635a03"
   },
   "doodle-board": {
     "drawing": "39de4731ee",
@@ -2301,7 +2437,16 @@
   },
   "ecosystem-growth.haxProperties": {
     "gizmo.description": "ef6255a496",
-    "gizmo.title": "2ea1681f40"
+    "gizmo.title": "2ea1681f40",
+    "settings.configure[src].description": "95616e3d16",
+    "settings.configure[src].title": "e05288e2c9",
+    "settings.configure[view].description": "2936f0b386",
+    "settings.configure[view].options.cache": "bf9dbfb191",
+    "settings.configure[view].options.contributors": "350ad433c4",
+    "settings.configure[view].options.elements": "e1ff7a9061",
+    "settings.configure[view].options.platforms": "ab9bd7584a",
+    "settings.configure[view].options.themes": "43ae3265b9",
+    "settings.configure[view].title": "546d3c51b7"
   },
   "ecosystem-web": {
     "aboutLayer": "f08a7dd8cf",
@@ -2461,7 +2606,29 @@
   },
   "ecosystem-web.haxProperties": {
     "gizmo.description": "abd7fa327e",
-    "gizmo.title": "45a50c22b6"
+    "gizmo.title": "45a50c22b6",
+    "settings.advanced[lens].description": "9c9390e15a",
+    "settings.advanced[lens].options.": "95816eaa93",
+    "settings.advanced[lens].options.bus": "f03f05be6d",
+    "settings.advanced[lens].options.evidence": "03867aea70",
+    "settings.advanced[lens].options.fresh": "cde4eb3cc3",
+    "settings.advanced[lens].options.impact": "d1f23f0d13",
+    "settings.advanced[lens].options.parity": "717ef1d150",
+    "settings.advanced[lens].options.reuse": "7c975f7375",
+    "settings.advanced[lens].options.weight": "81d27ef6d5",
+    "settings.advanced[lens].title": "d90fe2d1a1",
+    "settings.configure[compact].description": "675d4e9a31",
+    "settings.configure[compact].title": "b3cc58bfc4",
+    "settings.configure[listView].description": "1a64527efb",
+    "settings.configure[listView].title": "5b5e814c58",
+    "settings.configure[node].description": "5bd8500151",
+    "settings.configure[node].title": "806f6dd797",
+    "settings.configure[src].description": "9935bed0de",
+    "settings.configure[src].title": "ad8d11cd34",
+    "settings.configure[tour].description": "3e313b661a",
+    "settings.configure[tour].title": "c0323ea228",
+    "settings.configure[web].description": "5eedea2768",
+    "settings.configure[web].title": "2975104784"
   },
   "editable-table-display": {
     "clearFilter": "ba59e2d4a5",
@@ -2589,14 +2756,20 @@
   },
   "example-hax-element.haxProperties": {
     "gizmo.description": "ad4aadbca4",
-    "gizmo.title": "5e75a04549"
+    "gizmo.title": "5e75a04549",
+    "settings.configure[title].title": "7e8cd2056d"
   },
   "example-haxcms-theme.haxProperties": {
-    "gizmo.title": "3ecb4d2a3c"
+    "gizmo.title": "3ecb4d2a3c",
+    "settings.configure[title].title": "7e8cd2056d"
   },
   "figure-label.haxProperties": {
     "gizmo.description": "bba114e610",
-    "gizmo.title": "85c936064a"
+    "gizmo.title": "85c936064a",
+    "settings.configure[description].description": "4ee76dd9c7",
+    "settings.configure[description].title": "526e0087cc",
+    "settings.configure[title].description": "c589cf6d94",
+    "settings.configure[title].title": "9f9731a032"
   },
   "fill-in-the-blanks": {
     "addAnswer": "3659e14172",
@@ -2649,6 +2822,10 @@
   "fill-in-the-blanks.haxProperties": {
     "gizmo.description": "79199739bc",
     "gizmo.title": "3cba66a817",
+    "settings.advanced[collapsed].description": "37278d0374",
+    "settings.advanced[collapsed].title": "eec70a7e60",
+    "settings.advanced[collapsible].description": "a45da24913",
+    "settings.advanced[collapsible].title": "d4a5d5f8fd",
     "settings.advanced[gradingFormat].description": "1d32632769",
     "settings.advanced[gradingFormat].title": "90ea523d99",
     "settings.advanced[hasLearningObjective].description": "362c8abd6a",
@@ -2800,10 +2977,10 @@
     "settings.advanced[type].options.kml": "d1e2553cd8",
     "settings.advanced[type].options.kmz": "2e9a6dc373",
     "settings.advanced[type].title": "d63b2b691e",
-    "settings.configure[2].description": "041180f65d",
-    "settings.configure[2].title": "526e0087cc",
     "settings.configure[label].description": "2fdc3c80cf",
     "settings.configure[label].title": "0938e29a6c",
+    "settings.configure[slot].description": "041180f65d",
+    "settings.configure[slot].title": "526e0087cc",
     "settings.configure[source].description": "8f78ec0c27",
     "settings.configure[source].title": "1c2ef1262e"
   },
@@ -3029,8 +3206,10 @@
   "h5p-element.haxProperties": {
     "gizmo.description": "229c2e8fa2",
     "gizmo.title": "2465340595",
-    "settings.advanced[0].description": "4ff0b5d3f1",
-    "settings.advanced[0].title": "199bcb97ab"
+    "settings.advanced[slot].description": "4ff0b5d3f1",
+    "settings.advanced[slot].title": "199bcb97ab",
+    "settings.configure[source].description": "9ed807dd74",
+    "settings.configure[source].title": "3543beda51"
   },
   "h5p-wrapped-element": {
     "editH5pSource": "e1106c0ef1"
@@ -3702,7 +3881,13 @@
   },
   "hax-cast-member.haxProperties": {
     "gizmo.description": "77ae118754",
-    "gizmo.title": "333899d393"
+    "gizmo.title": "333899d393",
+    "settings.configure[color].title": "e69a73a7ff",
+    "settings.configure[label].title": "ec208ead74",
+    "settings.configure[link].title": "c595011706",
+    "settings.configure[name].title": "8a61203e6e",
+    "settings.configure[preset].title": "1667f23eb5",
+    "settings.configure[seed].title": "e9fd0b9e0b"
   },
   "hax-cast.haxProperties": {
     "gizmo.description": "07d76be20f",
@@ -3710,7 +3895,9 @@
   },
   "hax-chip.haxProperties": {
     "gizmo.description": "3a2e42cf8d",
-    "gizmo.title": "722389087c"
+    "gizmo.title": "722389087c",
+    "settings.configure[icon].title": "a35abcd6da",
+    "settings.configure[label].title": "0e66373f45"
   },
   "hax-confirm-dialog": {
     "cancel": "19766ed6cc",
@@ -3761,11 +3948,20 @@
   },
   "hax-contributors.haxProperties": {
     "gizmo.description": "d244faf437",
-    "gizmo.title": "350ad433c4"
+    "gizmo.title": "350ad433c4",
+    "settings.configure[limit].title": "8f7ea32d11",
+    "settings.configure[show].title": "2a5e92b8b0",
+    "settings.configure[source].title": "7e100b4a7d"
   },
   "hax-feature-row.haxProperties": {
     "gizmo.description": "0e7feaaeea",
-    "gizmo.title": "38affdfdd8"
+    "gizmo.title": "38affdfdd8",
+    "settings.configure[alt].title": "fcc817e4ee",
+    "settings.configure[color].title": "297e9b91ea",
+    "settings.configure[eyebrow].title": "2c29132c35",
+    "settings.configure[flip].title": "fade32f339",
+    "settings.configure[heading].title": "b34f17f02e",
+    "settings.configure[image].title": "9a1c54f55e"
   },
   "hax-future-goggles.haxProperties": {
     "gizmo.description": "3cd9f3073c",
@@ -4004,7 +4200,14 @@
   },
   "hax-pillar.haxProperties": {
     "gizmo.description": "2273d23ee6",
-    "gizmo.title": "7ebfe53c6d"
+    "gizmo.title": "7ebfe53c6d",
+    "settings.configure[color].title": "e9d6657e68",
+    "settings.configure[compact].title": "bc0d51bdc5",
+    "settings.configure[icon].title": "a35abcd6da",
+    "settings.configure[label].title": "dcd1d5223f",
+    "settings.configure[link].title": "d96e94397a",
+    "settings.configure[order].title": "0684e6b746",
+    "settings.configure[phrase].title": "159410b8c9"
   },
   "hax-platform-compare": {
     "and": "6201111b83",
@@ -4023,7 +4226,10 @@
   },
   "hax-platform-compare.haxProperties": {
     "gizmo.description": "c507227ace",
-    "gizmo.title": "5abf5576a9"
+    "gizmo.title": "5abf5576a9",
+    "settings.configure[a].title": "03852975ca",
+    "settings.configure[b].title": "214e423752",
+    "settings.configure[source].title": "856a3d0c84"
   },
   "hax-reel": {
     "showAnother": "b8580c49d5"
@@ -4035,7 +4241,12 @@
   "hax-stat.haxProperties": {
     "gizmo.description": "e212d9fa66",
     "gizmo.title": "194535a5e1",
-    "settings.configure[story].title": "cac138d4ff"
+    "settings.configure[end].title": "36d938b7c8",
+    "settings.configure[label].title": "e2d65334cf",
+    "settings.configure[prefix].title": "44a52928ae",
+    "settings.configure[story].title": "cac138d4ff",
+    "settings.configure[suffix].title": "103ebee11b",
+    "settings.configure[value].title": "4047739acd"
   },
   "hax-story-link": {
     "block": "211d0bb8cf",
@@ -4059,7 +4270,18 @@
   },
   "hax-story-link.haxProperties": {
     "gizmo.description": "3878834e01",
-    "gizmo.title": "6581166c25"
+    "gizmo.title": "6581166c25",
+    "settings.configure[about].title": "44c7937371",
+    "settings.configure[compact].title": "8b2465aba6",
+    "settings.configure[named].title": "36f4f44ca2",
+    "settings.configure[site].options.cloud": "88f9179046",
+    "settings.configure[site].options.elements": "9bc2f3032e",
+    "settings.configure[site].options.lab": "bfd470bf4d",
+    "settings.configure[site].options.learn": "38f4f5bc01",
+    "settings.configure[site].options.try": "331119cf6f",
+    "settings.configure[site].options.web": "90c07063ec",
+    "settings.configure[site].title": "4d1ca74fb7",
+    "settings.configure[story].title": "61b4e58d5b"
   },
   "hax-style-switcher": {
     "about": "be05250add",
@@ -4117,11 +4339,22 @@
   },
   "hax-use-case-picker.haxProperties": {
     "gizmo.description": "255d42ddbc",
-    "gizmo.title": "a9f16b1d87"
+    "gizmo.title": "a9f16b1d87",
+    "settings.advanced[source].description": "bc8a527029",
+    "settings.advanced[source].title": "80eb2463a6",
+    "settings.configure[browserUrl].description": "01474fb64a",
+    "settings.configure[browserUrl].title": "4c87a165dd",
+    "settings.configure[exclude].description": "c81c5d3a30",
+    "settings.configure[exclude].title": "0741431208"
   },
   "hax-versus.haxProperties": {
     "gizmo.description": "bb42f89643",
-    "gizmo.title": "efd814c4b5"
+    "gizmo.title": "efd814c4b5",
+    "settings.configure[heading].title": "b34f17f02e",
+    "settings.configure[label].title": "ec208ead74",
+    "settings.configure[left].title": "fa415cd501",
+    "settings.configure[link].title": "c595011706",
+    "settings.configure[right].title": "8399d7a1fa"
   },
   "haxcms": {
     "A": "559aead082",
@@ -7613,8 +7846,8 @@
   "html-block.haxProperties": {
     "gizmo.description": "89caed82bb",
     "gizmo.title": "2d44492278",
-    "settings.configure[0].description": "dddeed3ac0",
-    "settings.configure[0].title": "07239dbd2a"
+    "settings.configure[slot].description": "dddeed3ac0",
+    "settings.configure[slot].title": "07239dbd2a"
   },
   "ics-render": {
     "allDay": "34233e542b",
@@ -7713,7 +7946,33 @@
   },
   "identify-hotspots.haxProperties": {
     "gizmo.description": "97ef747b30",
-    "gizmo.title": "3eb7d7608c"
+    "gizmo.title": "3eb7d7608c",
+    "settings.advanced[collapsed].description": "37278d0374",
+    "settings.advanced[collapsed].title": "eec70a7e60",
+    "settings.advanced[collapsible].description": "a45da24913",
+    "settings.advanced[collapsible].title": "d4a5d5f8fd",
+    "settings.advanced[gradingFormat].description": "1d32632769",
+    "settings.advanced[gradingFormat].title": "90ea523d99",
+    "settings.advanced[hasLearningObjective].description": "362c8abd6a",
+    "settings.advanced[hasLearningObjective].title": "bc5b0195f7",
+    "settings.advanced[maxAttempts].description": "8b6ec6d489",
+    "settings.advanced[maxAttempts].title": "06e70139fc",
+    "settings.advanced[maxMisses].description": "2c1405ecc3",
+    "settings.advanced[maxMisses].title": "689c642210",
+    "settings.configure[alt].description": "a5660fa9a5",
+    "settings.configure[alt].title": "b53f3ff91b",
+    "settings.configure[answers].description": "6e566cbf08",
+    "settings.configure[answers].title": "4ad0a0a6ae",
+    "settings.configure[mediaTitle].description": "c1b8373fc7",
+    "settings.configure[mediaTitle].title": "7e8cd2056d",
+    "settings.configure[question].description": "5e867a24d7",
+    "settings.configure[question].title": "289aff12b0",
+    "settings.configure[src].description": "d326cc4e95",
+    "settings.configure[src].title": "1aa4cb0bcc",
+    "settings.developer[forCourse].description": "d3d220feca",
+    "settings.developer[forCourse].title": "2096cefba0",
+    "settings.developer[quizName].description": "e1fe34e667",
+    "settings.developer[quizName].title": "3286b44640"
   },
   "iframe-loader.haxProperties": {
     "gizmo.description": "3ab97b94d3",
@@ -7828,7 +8087,35 @@
   },
   "image-dropzone.haxProperties": {
     "gizmo.description": "4a46ea247d",
-    "gizmo.title": "54534d4faa"
+    "gizmo.title": "54534d4faa",
+    "settings.advanced[collapsed].description": "37278d0374",
+    "settings.advanced[collapsed].title": "eec70a7e60",
+    "settings.advanced[collapsible].description": "a45da24913",
+    "settings.advanced[collapsible].title": "d4a5d5f8fd",
+    "settings.advanced[gradingFormat].description": "1d32632769",
+    "settings.advanced[gradingFormat].title": "90ea523d99",
+    "settings.advanced[hasLearningObjective].description": "362c8abd6a",
+    "settings.advanced[hasLearningObjective].title": "bc5b0195f7",
+    "settings.advanced[maxAttempts].description": "12491ae50d",
+    "settings.advanced[maxAttempts].title": "06e70139fc",
+    "settings.advanced[randomize].description": "693cfcc818",
+    "settings.advanced[randomize].title": "b01dda70e0",
+    "settings.configure[alt].description": "c41baa72b9",
+    "settings.configure[alt].title": "b53f3ff91b",
+    "settings.configure[answers].description": "2fb5c16837",
+    "settings.configure[answers].title": "fd243bd1df",
+    "settings.configure[caption].description": "3ab4efc4d4",
+    "settings.configure[caption].title": "87d296ec94",
+    "settings.configure[mediaTitle].description": "80fa794bd3",
+    "settings.configure[mediaTitle].title": "0b4b6d8612",
+    "settings.configure[question].description": "4b2f08c111",
+    "settings.configure[question].title": "289aff12b0",
+    "settings.configure[src].description": "80680484f3",
+    "settings.configure[src].title": "1aa4cb0bcc",
+    "settings.developer[forCourse].description": "d3d220feca",
+    "settings.developer[forCourse].title": "2096cefba0",
+    "settings.developer[quizName].description": "d4bbe0042f",
+    "settings.developer[quizName].title": "3286b44640"
   },
   "image-gallery": {
     "editModeLabel": "d315bcd58a",
@@ -7847,8 +8134,8 @@
     "settings.configure[mode].options.grid": "0d7d12ac62",
     "settings.configure[mode].options.masonry": "25db51b563",
     "settings.configure[mode].title": "8e84f008a6",
-    "settings.developer[0].description": "5c89edca74",
-    "settings.developer[0].title": "be7e2f2012"
+    "settings.developer[slot].description": "5c89edca74",
+    "settings.developer[slot].title": "be7e2f2012"
   },
   "image-inspector": {
     "imageTools": "18b3f5465a",
@@ -8700,7 +8987,13 @@
   },
   "la-tex.haxProperties": {
     "gizmo.description": "0c1c26b275",
-    "gizmo.title": "8f27fdcc77"
+    "gizmo.title": "8f27fdcc77",
+    "settings.configure[backdrop].description": "159a36f6d5",
+    "settings.configure[backdrop].options.auto": "d461a493a3",
+    "settings.configure[backdrop].options.dark": "60acc53f13",
+    "settings.configure[backdrop].options.light": "dbcd5e7bb7",
+    "settings.configure[backdrop].options.none": "dc937b5989",
+    "settings.configure[backdrop].title": "69979b6b12"
   },
   "learn-two-theme": {
     "anchorLinkCopied": "797f1c9f86",
@@ -8792,8 +9085,8 @@
   "lrn-h5p.haxProperties": {
     "gizmo.description": "22b425b6cb",
     "gizmo.title": "ebccf9c63b",
-    "settings.configure[0].description": "fc15f7d845",
-    "settings.configure[0].title": "71988c4d8e"
+    "settings.configure[slot].description": "fc15f7d845",
+    "settings.configure[slot].title": "71988c4d8e"
   },
   "lrn-math.haxProperties": {
     "gizmo.description": "aa87907935",
@@ -8820,10 +9113,10 @@
   "lrn-vocab.haxProperties": {
     "gizmo.description": "828151ef66",
     "gizmo.title": "eb535ff6ab",
-    "settings.configure[1].description": "774cd794d5",
-    "settings.configure[1].title": "9813fafb09",
     "settings.configure[description].description": "46350adabd",
     "settings.configure[description].title": "214049a9d3",
+    "settings.configure[slot].description": "774cd794d5",
+    "settings.configure[slot].title": "9813fafb09",
     "settings.configure[term].description": "05d9f05f8d",
     "settings.configure[term].title": "c6f3bfd456"
   },
@@ -8861,8 +9154,14 @@
   "lrndesign-sidenote.haxProperties": {
     "gizmo.description": "4353ee3dae",
     "gizmo.title": "30e20a1b24",
-    "settings.configure[2].description": "47650f968b",
-    "settings.configure[2].title": "47bd29075f"
+    "settings.advanced[accentColor].description": "8c32ccbc7f",
+    "settings.advanced[accentColor].title": "6b73191a0a",
+    "settings.configure[icon].description": "a3af8e0cb3",
+    "settings.configure[icon].title": "a35abcd6da",
+    "settings.configure[label].description": "c5568f472d",
+    "settings.configure[label].title": "0e66373f45",
+    "settings.configure[slot].description": "47650f968b",
+    "settings.configure[slot].title": "47bd29075f"
   },
   "lrndesign-timeline": {
     "event": "b8e1f80bd7",
@@ -8874,10 +9173,10 @@
     "gizmo.title": "9dcff98e27",
     "settings.advanced[accentColor].description": "ab7fa2d741",
     "settings.advanced[accentColor].title": "0bebe58b16",
-    "settings.configure[1].description": "f2efda43fb",
-    "settings.configure[1].title": "c65647a359",
     "settings.configure[events].description": "56009c06f2",
     "settings.configure[events].title": "26cc594cb4",
+    "settings.configure[slot].description": "f2efda43fb",
+    "settings.configure[slot].title": "c65647a359",
     "settings.configure[timelineTitle].description": "3bf48f55e4",
     "settings.configure[timelineTitle].title": "cccb49489b"
   },
@@ -8902,7 +9201,33 @@
   },
   "lti-launch.haxProperties": {
     "gizmo.description": "ae28d9488e",
-    "gizmo.title": "e43f55f254"
+    "gizmo.title": "e43f55f254",
+    "settings.advanced[accentColor].description": "cd4dd77674",
+    "settings.advanced[accentColor].title": "baeefbad50",
+    "settings.advanced[clientId].description": "90917c393d",
+    "settings.advanced[clientId].title": "c96f7ed5f1",
+    "settings.advanced[deploymentId].description": "38494540e0",
+    "settings.advanced[deploymentId].title": "46d79b18f5",
+    "settings.advanced[embedHeight].description": "4d99dbb380",
+    "settings.advanced[embedHeight].title": "0af2b258fc",
+    "settings.advanced[issuer].description": "c8c6db736d",
+    "settings.advanced[issuer].title": "81f4d536e7",
+    "settings.advanced[loginUrl].description": "e72dfa32c3",
+    "settings.advanced[loginUrl].title": "92184ec5fa",
+    "settings.configure[description].description": "99a50a2b96",
+    "settings.configure[description].title": "526e0087cc",
+    "settings.configure[display].description": "a954674ebc",
+    "settings.configure[display].options.embed": "b5658fc8ed",
+    "settings.configure[display].options.window": "8b1ae9a1ca",
+    "settings.configure[display].title": "2c8f3f64ef",
+    "settings.configure[launchUrl].description": "a2b99a16e1",
+    "settings.configure[launchUrl].title": "18dbe88ea2",
+    "settings.configure[title].description": "5d65d2d41e",
+    "settings.configure[title].title": "7e8cd2056d",
+    "settings.developer[loginHint].description": "327bea38ce",
+    "settings.developer[loginHint].title": "d17aa71360",
+    "settings.developer[ltiMessageHint].description": "c92ed7a839",
+    "settings.developer[ltiMessageHint].title": "1533c13858"
   },
   "lunr-search": {
     "searchResults": "e978b00de4"
@@ -9150,10 +9475,10 @@
     "settings.configure[titleCardImageAlt].title": "65d375014d",
     "settings.configure[titleCardImage].title": "a494ba5c73",
     "settings.configure[titleCardText].title": "a42e9e6afe",
-    "settings.developer[0].description": "676745de24",
-    "settings.developer[0].title": "d357175cfe",
     "settings.developer[forCourse].description": "6385a29ee7",
-    "settings.developer[forCourse].title": "2096cefba0"
+    "settings.developer[forCourse].title": "2096cefba0",
+    "settings.developer[slot].description": "676745de24",
+    "settings.developer[slot].title": "d357175cfe"
   },
   "media-quote": {
     "showCaption": "df5106bc2e"
@@ -9218,7 +9543,13 @@
   },
   "memory-match.haxProperties": {
     "gizmo.description": "67dc1ff5e7",
-    "gizmo.title": "35509d9fc3"
+    "gizmo.title": "35509d9fc3",
+    "settings.advanced[accentColor].description": "e2939a75f2",
+    "settings.advanced[accentColor].title": "baeefbad50",
+    "settings.configure[pairs].description": "531ffbffb5",
+    "settings.configure[pairs].title": "09406fef3f",
+    "settings.configure[title].description": "16159fc703",
+    "settings.configure[title].title": "7e8cd2056d"
   },
   "merit-badge": {
     "unlock": "fb13d04706",
@@ -9263,7 +9594,23 @@
   },
   "mermaid-diagram.haxProperties": {
     "gizmo.description": "5090d0e392",
-    "gizmo.title": "f6e4c7268b"
+    "gizmo.title": "f6e4c7268b",
+    "settings.advanced[accentColor].description": "2633225278",
+    "settings.advanced[accentColor].title": "baeefbad50",
+    "settings.advanced[src].description": "25ae03bd86",
+    "settings.advanced[src].title": "8cfe49e4d4",
+    "settings.configure[caption].description": "0d36b874eb",
+    "settings.configure[caption].title": "87d296ec94",
+    "settings.configure[code].description": "d41bb85ba9",
+    "settings.configure[code].title": "2908765dc4",
+    "settings.configure[description].description": "5ddf069e8f",
+    "settings.configure[description].title": "4d1406c8e5",
+    "settings.configure[diagramTitle].description": "407e392bc3",
+    "settings.configure[diagramTitle].title": "7e8cd2056d",
+    "settings.configure[showDescription].description": "db16bead46",
+    "settings.configure[showDescription].title": "5886c87604",
+    "settings.configure[showSource].description": "637e0229ef",
+    "settings.configure[showSource].title": "1400e8a335"
   },
   "mini-map": {
     "activeNode": "6587424e05",
@@ -9660,7 +10007,35 @@
   },
   "numeric-question.haxProperties": {
     "gizmo.description": "94af945e00",
-    "gizmo.title": "919bc34dea"
+    "gizmo.title": "919bc34dea",
+    "settings.advanced[collapsed].description": "37278d0374",
+    "settings.advanced[collapsed].title": "eec70a7e60",
+    "settings.advanced[collapsible].description": "a45da24913",
+    "settings.advanced[collapsible].title": "d4a5d5f8fd",
+    "settings.advanced[decimals].description": "97d7c6266e",
+    "settings.advanced[decimals].title": "004a340836",
+    "settings.advanced[maxAttempts].description": "12491ae50d",
+    "settings.advanced[maxAttempts].title": "06e70139fc",
+    "settings.advanced[reroll].description": "b4cafab383",
+    "settings.advanced[reroll].title": "9ec6a3a1fe",
+    "settings.advanced[toleranceType].description": "d0fb08bd63",
+    "settings.advanced[toleranceType].options.absolute": "f288738f60",
+    "settings.advanced[toleranceType].options.percent": "716d633b12",
+    "settings.advanced[toleranceType].title": "955324cd9a",
+    "settings.advanced[tolerance].description": "58b5748344",
+    "settings.advanced[tolerance].title": "f71041bb48",
+    "settings.configure[answer].description": "122ae78c60",
+    "settings.configure[answer].title": "b2a3aa6027",
+    "settings.configure[formula].description": "7f789a2ff6",
+    "settings.configure[formula].title": "d00bd4ec32",
+    "settings.configure[question].description": "fe75d284a0",
+    "settings.configure[question].title": "289aff12b0",
+    "settings.configure[unit].description": "8d01cda6ee",
+    "settings.configure[unit].title": "4e545960f1",
+    "settings.configure[variables].description": "8003c101bc",
+    "settings.configure[variables].title": "02db55bac5",
+    "settings.developer[quizName].description": "d4bbe0042f",
+    "settings.developer[quizName].title": "3286b44640"
   },
   "outline-designer": {
     "above": "80792346ca",
@@ -9972,8 +10347,6 @@
   "page-section.haxProperties": {
     "gizmo.description": "57cfd9ccc6",
     "gizmo.title": "1cade19658",
-    "settings.advanced[4].description": "ef76358ebb",
-    "settings.advanced[4].title": "47bd29075f",
     "settings.advanced[anchor].description": "50773ac896",
     "settings.advanced[anchor].title": "805de4f377",
     "settings.advanced[buttons].description": "8a24943892",
@@ -9988,6 +10361,8 @@
     "settings.advanced[full].title": "ba2220301b",
     "settings.advanced[scroller].description": "99c4b94204",
     "settings.advanced[scroller].title": "dfc31f5e19",
+    "settings.advanced[slot].description": "ef76358ebb",
+    "settings.advanced[slot].title": "47bd29075f",
     "settings.configure[bg].description": "3587d05b44",
     "settings.configure[bg].title": "3e314dafdf",
     "settings.configure[image].description": "8931e14ce4",
@@ -10063,14 +10438,14 @@
   "person-testimonial.haxProperties": {
     "gizmo.description": "5e56a8fc1c",
     "gizmo.title": "871604f9dd",
-    "settings.configure[3].description": "7fcd0d7c77",
-    "settings.configure[3].title": "eb4cdebd82",
     "settings.configure[image].description": "7e7ac39c45",
     "settings.configure[image].title": "1aa4cb0bcc",
     "settings.configure[name].description": "05f0f38527",
     "settings.configure[name].title": "8e00cdf71f",
     "settings.configure[position].description": "f33c4b181d",
-    "settings.configure[position].title": "7514f3a7ed"
+    "settings.configure[position].title": "7514f3a7ed",
+    "settings.configure[slot].description": "7fcd0d7c77",
+    "settings.configure[slot].title": "eb4cdebd82"
   },
   "place-holder": {
     "dragAndDropToReplace": "49a1e6ef3b",
@@ -10116,8 +10491,6 @@
     "settings.advanced[aspectRatio].title": "556f85efa2",
     "settings.advanced[slide].description": "9dc9a910bd",
     "settings.advanced[slide].title": "1a3dd1c6e1",
-    "settings.configure[0].description": "ad6aa54076",
-    "settings.configure[0].title": "0e570ca6fa",
     "settings.configure[edit].description": "6ebe6b0a49",
     "settings.configure[edit].title": "e7c3e7e5dd",
     "settings.configure[navigation].description": "9cdd05174b",
@@ -10127,7 +10500,9 @@
     "settings.configure[orientation].options.vertical": "727cd3a64d",
     "settings.configure[orientation].title": "e3d1124220",
     "settings.configure[pagination].description": "e685576a40",
-    "settings.configure[pagination].title": "7b3f674b62"
+    "settings.configure[pagination].title": "7b3f674b62",
+    "settings.configure[slot].description": "ad6aa54076",
+    "settings.configure[slot].title": "0e570ca6fa"
   },
   "pocket-theme": {
     "allPages": "903542125c",
@@ -10375,7 +10750,25 @@
   },
   "radar-chart.haxProperties": {
     "gizmo.description": "bc7cccdb2b",
-    "gizmo.title": "4df56b1651"
+    "gizmo.title": "4df56b1651",
+    "settings.advanced[scoreLabel].description": "33af25ce8e",
+    "settings.advanced[scoreLabel].title": "2c24540f8c",
+    "settings.advanced[targetLabel].description": "2f67d9b6b8",
+    "settings.advanced[targetLabel].title": "9a0bff107d",
+    "settings.configure[categories].description": "cc7ad0854d",
+    "settings.configure[categories].title": "b8b1d894c6",
+    "settings.configure[compact].description": "b0fe6a7c55",
+    "settings.configure[compact].title": "99452646e3",
+    "settings.configure[maxScore].description": "2434b01ccb",
+    "settings.configure[maxScore].title": "eb4a946baa",
+    "settings.configure[scores].description": "d6c63ec742",
+    "settings.configure[scores].title": "c5f09715db",
+    "settings.configure[showLegend].description": "7009c6002a",
+    "settings.configure[showLegend].title": "ebf33682ec",
+    "settings.configure[targetScores].description": "d6c63ec742",
+    "settings.configure[targetScores].title": "7919cc6b38",
+    "settings.configure[title].description": "9c159a8a0e",
+    "settings.configure[title].title": "7e8cd2056d"
   },
   "reading-analysis": {
     "addAnswer": "3659e14172",
@@ -10460,8 +10853,6 @@
     "settings.advanced[hasLearningObjective].title": "bc5b0195f7",
     "settings.advanced[maxAttempts].description": "12491ae50d",
     "settings.advanced[maxAttempts].title": "06e70139fc",
-    "settings.configure[4].description": "85554497b0",
-    "settings.configure[4].title": "463816d070",
     "settings.configure[answers].description": "09a78ed5ef",
     "settings.configure[answers].title": "f38d9950af",
     "settings.configure[mode].description": "b9735a93a3",
@@ -10470,6 +10861,8 @@
     "settings.configure[mode].title": "38da1505ca",
     "settings.configure[question].description": "dfc552d765",
     "settings.configure[question].title": "289aff12b0",
+    "settings.configure[slot].description": "85554497b0",
+    "settings.configure[slot].title": "463816d070",
     "settings.configure[unit].description": "6c12840012",
     "settings.configure[unit].options.figure": "7d5df26a91",
     "settings.configure[unit].options.paragraph": "d2ef75e86b",
@@ -11061,12 +11454,12 @@
     "settings.advanced[hasLearningObjective].title": "ae074bfbd3",
     "settings.advanced[link].description": "aa1dbd8c42",
     "settings.advanced[link].title": "f0478f1a33",
-    "settings.configure[4].title": "b2a3aa6027",
     "settings.configure[alt].description": "d1ad371d0c",
     "settings.configure[alt].title": "77055f48eb",
     "settings.configure[image].description": "50a2b9fd38",
     "settings.configure[image].title": "1aa4cb0bcc",
     "settings.configure[question].title": "289aff12b0",
+    "settings.configure[slot].title": "b2a3aa6027",
     "settings.configure[title].description": "973827105d",
     "settings.configure[title].title": "7e8cd2056d"
   },
@@ -11086,7 +11479,15 @@
   },
   "self-reflective-nudge.haxProperties": {
     "gizmo.description": "5af192e3c9",
-    "gizmo.title": "5063bb71dc"
+    "gizmo.title": "5063bb71dc",
+    "settings.configure[input].description": "493c645dde",
+    "settings.configure[input].options.grade": "31a6ba06d9",
+    "settings.configure[input].options.mood": "780fe43f6e",
+    "settings.configure[input].title": "0f9015c3e5",
+    "settings.configure[nudges].description": "06e6491fea",
+    "settings.configure[nudges].title": "2aea39074a",
+    "settings.configure[prompt].description": "a923ab18cf",
+    "settings.configure[prompt].title": "5c39123805"
   },
   "shadcn-theme": {
     "pageNavigation": "024148d609",
@@ -11122,8 +11523,8 @@
     "settings.advanced[showDisplayOptions].title": "90e7295acb",
     "settings.advanced[showExport].description": "7462c6ba00",
     "settings.advanced[showExport].title": "90416c8d6d",
-    "settings.configure[0].description": "586c098b32",
-    "settings.configure[0].title": "bfc273a221",
+    "settings.configure[slot].description": "586c098b32",
+    "settings.configure[slot].title": "bfc273a221",
     "settings.configure[source].description": "2253ffad27",
     "settings.configure[source].title": "cf295c7935"
   },
@@ -11205,12 +11606,23 @@
     "gizmo.title": "c48cd23185",
     "settings.advanced[icon].description": "2be9704d74",
     "settings.advanced[icon].title": "a35abcd6da",
+    "settings.configure[appearance].description": "91713b0a53",
+    "settings.configure[appearance].options.": "3a1bc53ffc",
+    "settings.configure[appearance].options.outlined": "6476fd6bff",
+    "settings.configure[appearance].options.plain": "8b854ade2c",
+    "settings.configure[appearance].options.tonal": "8b5b2c8c79",
+    "settings.configure[appearance].title": "3907fa7f80",
     "settings.configure[hideIcon].description": "048ccfd06f",
     "settings.configure[hideIcon].title": "c1231b1273",
     "settings.configure[label].description": "acaa9ea668",
     "settings.configure[label].title": "0e66373f45",
     "settings.configure[link].description": "4f7b79b58d",
-    "settings.configure[link].title": "a6a32dbc56"
+    "settings.configure[link].title": "a6a32dbc56",
+    "settings.configure[size].description": "4aafd8d3d7",
+    "settings.configure[size].options.": "8e588cd187",
+    "settings.configure[size].options.l": "ab80540d98",
+    "settings.configure[size].options.s": "5263293fc2",
+    "settings.configure[size].title": "1af8519073"
   },
   "simple-fields": {
     "cancel": "19766ed6cc",
@@ -11358,7 +11770,14 @@
     "settings.configure[autoAccentColor].description": "7868a1488c",
     "settings.configure[autoAccentColor].title": "f828e8c32a",
     "settings.configure[value].description": "92069a9088",
-    "settings.configure[value].title": "0e66373f45"
+    "settings.configure[value].title": "0e66373f45",
+    "settings.configure[variant].description": "152d8cef06",
+    "settings.configure[variant].options.": "1c6ac69f1e",
+    "settings.configure[variant].options.brand": "090ed4316f",
+    "settings.configure[variant].options.danger": "8412c07002",
+    "settings.configure[variant].options.success": "c88a0b9074",
+    "settings.configure[variant].options.warning": "e981ddae45",
+    "settings.configure[variant].title": "1f5d64b928"
   },
   "simple-tags.haxProperties": {
     "gizmo.description": "b7991e4dc2",
@@ -11751,7 +12170,18 @@
   },
   "stat-tile.haxProperties": {
     "gizmo.description": "7c79916672",
-    "gizmo.title": "010177c0b5"
+    "gizmo.title": "010177c0b5",
+    "settings.configure[change].description": "e4a4cce64c",
+    "settings.configure[change].title": "c0bf75bd78",
+    "settings.configure[label].description": "a33911a986",
+    "settings.configure[label].title": "0e66373f45",
+    "settings.configure[trend].description": "90d7b9bdd8",
+    "settings.configure[trend].options.": "dc937b5989",
+    "settings.configure[trend].options.down": "b86d11af79",
+    "settings.configure[trend].options.up": "55490a4bf3",
+    "settings.configure[trend].title": "9c8a9579ab",
+    "settings.configure[value].description": "61689d4204",
+    "settings.configure[value].title": "8e37953d23"
   },
   "stop-note": {
     "moreInformation": "db54417550",
@@ -11771,8 +12201,10 @@
   "stop-note-group.haxProperties": {
     "gizmo.description": "285218027b",
     "gizmo.title": "4a38c32fff",
-    "settings.configure[1].description": "271f51dce6",
-    "settings.configure[1].title": "8a7525b149"
+    "settings.configure[label].description": "582946f131",
+    "settings.configure[label].title": "0e66373f45",
+    "settings.configure[slot].description": "271f51dce6",
+    "settings.configure[slot].title": "8a7525b149"
   },
   "stop-note.haxProperties": {
     "gizmo.description": "6da7f55b0d",
@@ -12041,8 +12473,8 @@
     "gizmo.title": "df6505fd67",
     "settings.advanced[hideBlockHeader].description": "cb2f5ec329",
     "settings.advanced[hideBlockHeader].title": "e5efabedef",
-    "settings.configure[2].description": "3d83db5536",
-    "settings.configure[2].title": "8d14f6e72d",
+    "settings.configure[slot].description": "3d83db5536",
+    "settings.configure[slot].title": "8d14f6e72d",
     "settings.configure[title].description": "55ef0f4fcf",
     "settings.configure[title].title": "7e8cd2056d",
     "settings.configure[view].description": "fc5db0512f",
@@ -12140,7 +12572,17 @@
   },
   "type-writer.haxProperties": {
     "gizmo.description": "2904ff8c39",
-    "gizmo.title": "b15b792b2b"
+    "gizmo.title": "b15b792b2b",
+    "settings.advanced[cursorDuration].description": "ae16afe1db",
+    "settings.advanced[cursorDuration].title": "52cb26e581",
+    "settings.advanced[delay].description": "5e9ba0094d",
+    "settings.advanced[delay].title": "fd9b6df3cd",
+    "settings.advanced[speed].description": "c1a8448ce2",
+    "settings.advanced[speed].title": "c372fee9b4",
+    "settings.configure[text].description": "4679ac0062",
+    "settings.configure[text].title": "71988c4d8e",
+    "settings.configure[typing].description": "752f685df9",
+    "settings.configure[typing].title": "25dfb9b4b3"
   },
   "un-sdg": {
     "goal1": "34e7543dad",
@@ -12463,7 +12905,9 @@
   },
   "web-baseline-status.haxProperties": {
     "gizmo.description": "18ad3ae064",
-    "gizmo.title": "78aec7de5b"
+    "gizmo.title": "78aec7de5b",
+    "settings.configure[featureId].description": "267eeb78e2",
+    "settings.configure[featureId].title": "6bc80deb05"
   },
   "webawesome-theme": {
     "onThisPage": "b5658fc8ed",
@@ -12486,7 +12930,18 @@
   "wikipedia-query.haxProperties": {
     "demoSchema[0].properties.search": "57e8a431de",
     "gizmo.description": "149aeb8c80",
-    "gizmo.title": "d38b38a2dd"
+    "gizmo.title": "d38b38a2dd",
+    "settings.configure[hideTitle].description": "624e38e20f",
+    "settings.configure[hideTitle].title": "8685c26c98",
+    "settings.configure[language].description": "3e0136f8d5",
+    "settings.configure[language].options.de": "a659b60d24",
+    "settings.configure[language].options.en": "ba118bf7fc",
+    "settings.configure[language].options.es": "3411059cb8",
+    "settings.configure[language].options.fr": "7458199fe9",
+    "settings.configure[language].options.ja": "be4ee906d3",
+    "settings.configure[language].title": "a4fe65264e",
+    "settings.configure[search].description": "2f3a9f4885",
+    "settings.configure[search].title": "6150611854"
   },
   "word-count": {
     "wordsPrefix": "653913ac0e"
@@ -12521,7 +12976,19 @@
   },
   "word-search.haxProperties": {
     "gizmo.description": "c851e62e99",
-    "gizmo.title": "def8dcf817"
+    "gizmo.title": "def8dcf817",
+    "settings.advanced[accentColor].description": "5716f7ee9d",
+    "settings.advanced[accentColor].title": "baeefbad50",
+    "settings.advanced[backwards].description": "92215c9ce8",
+    "settings.advanced[backwards].title": "b0ce855d35",
+    "settings.advanced[diagonal].description": "2063fc561c",
+    "settings.advanced[diagonal].title": "715b292d5b",
+    "settings.advanced[size].description": "429a10e36b",
+    "settings.advanced[size].title": "3fd344ffd8",
+    "settings.configure[title].description": "fb20928ba2",
+    "settings.configure[title].title": "7e8cd2056d",
+    "settings.configure[words].description": "ec0ba45e64",
+    "settings.configure[words].title": "0a8be89a52"
   },
   "worksheet-download": {
     "download": "d6eafe8235",

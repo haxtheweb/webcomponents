@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "File H5P",
         "description": "Unggah atau tautkan file .h5p. File diekstrak di browser; tidak perlu server H5P."
       }

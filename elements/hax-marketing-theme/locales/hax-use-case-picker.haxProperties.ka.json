@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "HAX-ის მისამართი ბრაუზერში",
         "description": "სად იხსნება ბმული; მას ემატება ?skeleton= და &name="
       },
       {
+        "property": "exclude",
         "title": "გამოსატოვებელი საწყისი საიტები",
         "description": "მანქანური სახელები, მძიმით გამოყოფილი"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "საწყისი საიტების სია",
         "description": "ჩონჩხების სიის მისამართი (ფორმატი, რომელსაც app-hax კითხულობს)"
       }

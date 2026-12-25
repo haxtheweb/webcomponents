@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Hoto ko bidiyo",
         "description": "Fayil ɗin JPG, PNG, WebP, GIF, MP4 ko WebM."
       },
       {
+        "property": "alt",
         "title": "Madadin rubutu",
         "description": "Bayyana hoton. Bar shi babu komai idan ado ne kawai."
       },
       {
+        "property": "heading",
         "title": "Kanun labari",
         "description": "Kanun labari da ake nunawa a kan kafofin watsa labarai. Bar shi babu komai idan babu."
       },
       {
+        "slot": "",
         "title": "Rubutu",
         "description": "Rubutun da ake nunawa ƙarƙashin kanun labari, a kan kafofin watsa labarai."
       },
       {
+        "property": "fullWidth",
         "title": "Cikakken faɗi",
         "description": "Shimfiɗa daga gefe zuwa gefe maimakon zama a cikin ginshiƙin abun ciki."
       },
       {
+        "property": "height",
         "title": "Tsayi",
         "options": {
           "tall": "Dogo",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Tsarin firam",
         "description": "Yadda hoton yake zaune a kowane girman allo"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Dushewa",
         "description": "Launin da aka shimfiɗa a kan kafofin watsa labarai. Idan akwai kanun labari ko rubutu koyaushe akwai shi, don rubutu ya kasance mai karantuwa.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Matsayin rubutu",
         "options": {
           "bottom": "Ƙasa",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Wurin mayar da hankali a kwance",
         "description": "Ɓangaren hoton da ke zama a gani idan aka yanke shi, daga 0 (hagu) zuwa 100 (dama)."
       },
       {
+        "property": "focalY",
         "title": "Wurin mayar da hankali a tsaye",
         "description": "Ɓangaren hoton da ke zama a gani idan aka yanke shi, daga 0 (sama) zuwa 100 (ƙasa)."
       }

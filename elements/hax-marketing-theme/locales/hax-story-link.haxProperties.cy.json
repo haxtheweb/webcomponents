@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Ble mae'n mynd",
         "options": {
           "cloud": "hax.cloud, y stori",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Cyfeiriad ar y wefan honno (mae stori ar hax.cloud yn edrych fel stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Am beth mae"
       },
       {
+        "property": "compact",
         "title": "Sglodyn bach"
       },
       {
+        "property": "named",
         "title": "Dangos am beth mae yn y botwm"
       }
     ]

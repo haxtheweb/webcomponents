@@ -6,9 +6,11 @@
   "settings": {
     "configure": [
       {
+        "property": "icon",
         "title": "아이콘"
       },
       {
+        "property": "label",
         "title": "레이블"
       }
     ]

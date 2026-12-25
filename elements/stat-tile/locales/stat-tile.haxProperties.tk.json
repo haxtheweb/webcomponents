@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Bellik",
         "description": "Sanyň näme ölçeýändigi."
       },
       {
+        "property": "value",
         "title": "Baha",
         "description": "San. Ýönekeý san sahypanyň diline görä toparlanýar; başga zatlar ýazylyşy ýaly görkezilýär."
       },
       {
+        "property": "change",
         "title": "Üýtgeşme",
         "description": "Nähili üýtgändigi, sözler bilen, meselem bu möhletde 6%."
       },
       {
+        "property": "trend",
         "title": "Ugur",
         "description": "Üýtgeşmäniň ýokarymy ýa-da aşakmy.",
         "options": {

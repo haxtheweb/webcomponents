@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titill",
         "description": "Fyrirmælin sem sýnd eru í hausnum, til dæmis: Paraðu hugtakið við hlutverk þess."
       },
       {
+        "property": "pairs",
         "title": "Pör",
         "description": "Hvert par er tvö spjöld sem eiga saman, venjulega hugtak og merking þess. Hlið þarf texta, mynd eða hvort tveggja."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Áherslulitur",
         "description": "Valfrjáls litur fyrir haus-merkið, bakhlið spjaldanna og hnappinn."
       }

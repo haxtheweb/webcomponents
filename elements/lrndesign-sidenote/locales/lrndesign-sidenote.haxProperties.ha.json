@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Lakabi",
         "description": "Lakabin bayanin gefe."
       },
       {
+        "property": "icon",
         "title": "Gunki",
         "description": "Gunkin bayanin gefe."
       },
       {
+        "slot": "",
         "title": "Abun ciki",
         "description": "Abun cikin bayanin gefe."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Launi",
         "description": "Launin da aka ɗan shafa wa bayanin gefe."
       }

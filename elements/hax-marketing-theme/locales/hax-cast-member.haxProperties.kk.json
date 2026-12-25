@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "Бұл кім"
       },
       {
+        "property": "preset",
         "title": "Кейіпкер түрі"
       },
       {
+        "property": "seed",
         "title": "Кейіпкер тұқымы (seed)"
       },
       {
+        "property": "color",
         "title": "Сахна түсі (DDD атауы)"
       },
       {
+        "property": "link",
         "title": "Батырма қайда апарады"
       },
       {
+        "property": "label",
         "title": "Батырма мәтіні"
       }
     ]

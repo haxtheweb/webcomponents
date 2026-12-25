@@ -6,58 +6,71 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Paveikslėlis",
         "description": "Paveikslėlis, kuriame ieško besimokantieji."
       },
       {
+        "property": "alt",
         "title": "Alternatyvusis tekstas",
         "description": "Aprašo paveikslėlį tiems, kurie jo nemato. Niekada nerodomas kaip pavadinimas."
       },
       {
+        "property": "mediaTitle",
         "title": "Pavadinimas",
         "description": "Trumpas matomas pavadinimas, rodomas virš paveikslėlio."
       },
       {
+        "property": "question",
         "title": "Klausimas",
         "description": "Ką besimokantieji turi rasti paveikslėlyje."
       },
       {
+        "property": "answers",
         "title": "Atsakymai",
         "description": "Kiekvienas atsakymas yra pavadintas ovalas paveikslėlyje. Padėtis ir dydis nurodomi paveikslėlio procentais, matuojant nuo viršutinio kairiojo kampo. Redaguojant kiekvienas atsakymas paveikslėlyje apvedamas."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Bandymai",
         "description": "Kiek kartų besimokantysis gali bandyti. 0 reiškia neribotai."
       },
       {
+        "property": "maxMisses",
         "title": "Leidžiamos klaidos",
         "description": "Po kiek klaidų bandymas baigiasi. 0 reiškia neribotai, o besimokantieji gauna mygtuką „Baigti“."
       },
       {
+        "property": "collapsible",
         "title": "Suskleidžiamas",
         "description": "Rodyti šį klausimą kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai."
       },
       {
+        "property": "collapsed",
         "title": "Pradėti suskleistą",
         "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik klausimą ir jo būseną."
       },
       {
+        "property": "gradingFormat",
         "title": "Vertinimo formatas",
         "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, užbaigimas)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
         "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testo pavadinimas",
         "description": "Testo pavadinimas, perduodamas naudoti xAPI aplinkose šiam elementui identifikuoti"
       },
       {
+        "property": "forCourse",
         "title": "Kursas",
         "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
       }

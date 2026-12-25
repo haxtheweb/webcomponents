@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etikedo",
         "description": "La etikedo de la flanka noto."
       },
       {
+        "property": "icon",
         "title": "Piktogramo",
         "description": "La piktogramo de la flanka noto."
       },
       {
+        "slot": "",
         "title": "Enhavo",
         "description": "Enhavo de la flanka noto."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Koloro",
         "description": "La koloro, per kiu la flanka noto estas nuancita."
       }

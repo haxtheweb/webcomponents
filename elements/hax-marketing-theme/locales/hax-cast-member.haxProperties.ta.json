@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "இவர் யார்"
       },
       {
+        "property": "preset",
         "title": "கதாபாத்திர வகை"
       },
       {
+        "property": "seed",
         "title": "கதாபாத்திர விதை"
       },
       {
+        "property": "color",
         "title": "மேடை நிறம் (DDD பெயர்)"
       },
       {
+        "property": "link",
         "title": "பொத்தான் செல்லும் இடம்"
       },
       {
+        "property": "label",
         "title": "பொத்தான் உரை"
       }
     ]

@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Título",
         "description": "O enunciado mostrado no cabeçalho, por exemplo: Associe o termo à sua função."
       },
       {
+        "property": "pairs",
         "title": "Pares",
         "description": "Cada par são duas cartas que combinam, geralmente um termo e seu significado. Um lado precisa de texto, imagem ou ambos."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Cor de destaque",
         "description": "Cor opcional para o chip do cabeçalho, o verso das cartas e o botão."
       }

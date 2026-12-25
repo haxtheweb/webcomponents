@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Igama lenqaku",
         "description": "Igama eliya kusingelwa kwi-Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Fihla isihloko",
         "description": "Nokuba ngaba siveza isihloko senqaku na."
       },
       {
+        "property": "language",
         "title": "Ulwimi",
         "description": "Ulwimi lwenqaku.",
         "options": {

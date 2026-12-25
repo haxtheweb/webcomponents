@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Akara aha",
         "description": "Akara aha nke ndetu n'akụkụ."
       },
       {
+        "property": "icon",
         "title": "Akara ngosi",
         "description": "Akara ngosi nke ndetu n'akụkụ."
       },
       {
+        "slot": "",
         "title": "Ọdịnaya",
         "description": "Ọdịnaya nke ndetu n'akụkụ."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Agba",
         "description": "Agba e ji tee ndetu n'akụkụ."
       }

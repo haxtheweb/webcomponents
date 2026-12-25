@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Namme foar de groep dy't skermlêzers oankundigje, lykas Tips of Wat is nij."
       },
       {
+        "slot": "",
         "title": "Notysjes",
         "description": "De stop notes yn de groep. Ynstruksjekaarten, kanttekeningen en ynramme sitaten kinne ek tafoege wurde."
       }

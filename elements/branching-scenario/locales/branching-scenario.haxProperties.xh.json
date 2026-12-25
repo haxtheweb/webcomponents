@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Isihloko",
         "description": "Igama lemeko, eliboniswa kwisihloko sayo."
       },
       {
+        "property": "start",
         "title": "Umboniso wokuqala",
         "description": "I-id yomboniso abafundi abaqala kuwo. Shiya kungenanto ukuqala kumboniso wokuqala."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Umbala wogxininiso",
         "description": "Umbala ongakhethwa wetshiphu yesihloko, amaqhosha nomphetho wokhetho."
       }

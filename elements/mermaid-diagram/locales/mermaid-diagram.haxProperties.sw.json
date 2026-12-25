@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Kichwa",
         "description": "Kinaonyeshwa juu ya mchoro na kutumika kama jina lake."
       },
       {
+        "property": "code",
         "title": "Chanzo cha mchoro",
         "description": "Maandishi ya Mermaid, kwa mfano: flowchart TD, kisha mstari mmoja kwa kila kiungo kama A[Draft] --> B{Ready?}. Ongeza |label| baada ya mshale kuupa lebo. Mchoro husasishwa unapoandika."
       },
       {
+        "property": "description",
         "title": "Mbadala wa maandishi",
         "description": "Eleza kile mchoro unachoonyesha kwa watu wasioweza kuuona. Acha tupu kwenye chati mtiririko ili hatua zake ziorodheshwe kwa ajili yako."
       },
       {
+        "slot": "caption",
         "title": "Maelezo mafupi",
         "description": "Maelezo mafupi ya hiari yanayoonyeshwa chini ya mchoro."
       },
       {
+        "property": "showSource",
         "title": "Onyesha chanzo",
         "description": "Onyesha maandishi ya mchoro kando ya mchoro."
       },
       {
+        "property": "showDescription",
         "title": "Onyesha mbadala wa maandishi",
         "description": "Onyesha mbadala wa maandishi chini ya mchoro. Daima unapatikana kwa visoma skrini."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Faili ya chanzo",
         "description": "Anwani ya faili ya .mmd ya kuchora badala ya maandishi yaliyo juu (https au njia kwenye tovuti hii)."
       },
       {
+        "property": "accentColor",
         "title": "Rangi ya msisitizo",
         "description": "Rangi ya kibandiko cha ikoni kwenye kichwa."
       }

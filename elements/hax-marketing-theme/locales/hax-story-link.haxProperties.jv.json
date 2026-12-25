@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Tujuane",
         "options": {
           "cloud": "hax.cloud, critane",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Alamat ing situs kasebut (crita ing hax.cloud wujude kaya stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Babagan apa"
       },
       {
+        "property": "compact",
         "title": "Chip cilik"
       },
       {
+        "property": "named",
         "title": "Tampilake babagan apa ing tombol"
       }
     ]

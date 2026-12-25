@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Qoraal",
         "description": "Qoraalka la qorayo marka element-ku soo muuqdo."
       },
       {
+        "property": "typing",
         "title": "Qorid",
         "description": "Muuji cursor-ka libdhaya; element-ku wuxuu dejiyaa tan inta uu qorayo."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Dib u dhac",
         "description": "Milliseconds la sugayo ka hor inta aan qoridda la bilaabin."
       },
       {
+        "property": "cursorDuration",
         "title": "Muddada cursor-ka",
         "description": "Milliseconds uu cursor-ku sii libdhayo kadib marka qoraalka la qoro."
       },
       {
+        "property": "speed",
         "title": "Xawaare",
         "description": "Milliseconds xaraf kasta; tirooyinka hoose way ka dhakhso badan yihiin."
       }

@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "تصویر یا ویڈیو",
         "description": "JPG، PNG، WebP، GIF، MP4 یا WebM فائل۔"
       },
       {
+        "property": "alt",
         "title": "متبادل ٹیکسٹ",
         "description": "تصویر بیان کرو۔ جے ایہہ صرف سجاوٹ اے تاں خالی چھڈو۔"
       },
       {
+        "property": "heading",
         "title": "سرناواں",
         "description": "میڈیا اتے وکھایا سرناواں۔ نہ چاہیدا ہووے تاں خالی چھڈو۔"
       },
       {
+        "slot": "",
         "title": "ٹیکسٹ",
         "description": "سرناویں دے ہیٹھاں، میڈیا اتے وکھایا ٹیکسٹ۔"
       },
       {
+        "property": "fullWidth",
         "title": "پوری چوڑائی",
         "description": "مواد کالم وچ رہن دی تھاں کنارے توں کنارے تک پھیلاؤ۔"
       },
       {
+        "property": "height",
         "title": "اچائی",
         "options": {
           "tall": "اچا",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "فریمنگ",
         "description": "ہر سکرین سائز تے فوٹو کیویں بیٹھدی اے"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "پھکا",
         "description": "میڈیا اتے رکھیا رنگ۔ سرناویں یا ٹیکسٹ نال ہمیشہ اک ہوندا اے، تاں جو ٹیکسٹ پڑھن جوگ رہوے۔",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "ٹیکسٹ دی تھاں",
         "options": {
           "bottom": "ہیٹھاں",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "مرکزی نقطہ آڑا",
         "description": "تصویر دا اوہ حصہ جیہڑا کٹن تے وکھدا رہندا اے، 0 (کھبے) توں 100 (سجے) تک۔"
       },
       {
+        "property": "focalY",
         "title": "مرکزی نقطہ کھڑا",
         "description": "تصویر دا اوہ حصہ جیہڑا کٹن تے وکھدا رہندا اے، 0 (اتے) توں 100 (ہیٹھاں) تک۔"
       }

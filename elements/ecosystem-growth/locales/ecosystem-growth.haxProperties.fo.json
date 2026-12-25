@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Vakstrardátur",
         "description": "URL til mappuna, sum hevur JSON-fílurnar um vøkstur (PRAW útgevur tær á hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Fyrsta sýni",
         "description": "Hvørt sýni verður latið upp fyrst.",
         "options": {

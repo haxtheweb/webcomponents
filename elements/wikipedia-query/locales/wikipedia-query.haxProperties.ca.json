@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Nom de l'article",
         "description": "Paraula per cercar a la Viquipèdia."
       },
       {
+        "property": "hideTitle",
         "title": "Amaga el títol",
         "description": "Si s'ha de renderitzar el títol de l'article o no."
       },
       {
+        "property": "language",
         "title": "Idioma",
         "description": "L'idioma de l'article.",
         "options": {

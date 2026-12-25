@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Փոքր պիտակ"
       },
       {
+        "property": "heading",
         "title": "Վերնագիր"
       },
       {
+        "property": "image",
         "title": "Նկար"
       },
       {
+        "property": "alt",
         "title": "Ինչ է ցույց տալիս նկարը"
       },
       {
+        "property": "flip",
         "title": "Նկարը աջ կողմում"
       },
       {
+        "property": "color",
         "title": "Ստվերի գույն (DDD անուն, դատարկը հետևում է գունապնակին)"
       }
     ]

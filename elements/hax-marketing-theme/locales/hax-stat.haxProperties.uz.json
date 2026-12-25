@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Qaysi songacha sanash"
       },
       {
+        "property": "prefix",
         "title": "Sondan oldin"
       },
       {
+        "property": "suffix",
         "title": "Sondan keyin"
       },
       {
+        "property": "value",
         "title": "Son o‘rniga so‘zlar"
       },
       {
+        "property": "label",
         "title": "Nimani sanaydi"
-      },
-      {
-        "title": "hax.cloud dagi hikoya manzili (stories/ee450a19)"
       },
       {
         "property": "story",

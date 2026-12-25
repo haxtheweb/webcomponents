@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Enw'r erthygl",
         "description": "Gair i'w chwilio ar Wicipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Cuddio'r teitl",
         "description": "A ddylid rendro teitl yr erthygl ai peidio."
       },
       {
+        "property": "language",
         "title": "Iaith",
         "description": "Iaith yr erthygl.",
         "options": {

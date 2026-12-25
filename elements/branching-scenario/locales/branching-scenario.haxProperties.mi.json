@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Taitara",
         "description": "Te ingoa o te tauwhāiti, ka whakaaturia ki tōna pane."
       },
       {
+        "property": "start",
         "title": "Whakaaturanga tīmatanga",
         "description": "Te ID o te whakaaturanga e tīmata ai ngā ākonga. Waiho kia wātea hei tīmata i te whakaaturanga tuatahi."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Tae arotahi",
         "description": "He tae kōwhiri mō te maramara pane, ngā pātene me te tapa o tētahi kōwhiringa."
       }

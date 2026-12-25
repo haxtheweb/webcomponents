@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "ब्राउजरमा HAX को ठेगाना",
         "description": "लिङ्क कहाँ खुल्छ; यसमा ?skeleton= र &name= थपिन्छ"
       },
       {
+        "property": "exclude",
         "title": "छोड्ने सुरुआती साइटहरू",
         "description": "मेसिन नामहरू, अल्पविरामले छुट्याइएका"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "सुरुआती साइट सूची",
         "description": "skeleton सूचीको ठेगाना (app-hax ले पढ्ने ढाँचा)"
       }

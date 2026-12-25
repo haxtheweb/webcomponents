@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Маълумоти шабака",
         "description": "URL-и бастаи JSON-и шабакаҳо (дар PRAW сохта шудааст, ecosystem-webs.json)."
       },
       {
+        "property": "web",
         "title": "Шабака",
         "description": "Id-и шабакае, ки аввал нишон дода мешавад; main шабакаи экосистема аст."
       },
       {
+        "property": "node",
         "title": "Плитаи интихобшуда",
         "description": "Id-и плитае, ки ҳангоми кушода шудани шабака интихоб мешавад."
       },
       {
+        "property": "tour",
         "title": "Сайр",
         "description": "Id-и сайре, ки аз он оғоз мешавад."
       },
       {
+        "property": "listView",
         "title": "Оғоз дар намуди рӯйхат",
         "description": "Шабакаро ба ҷои расм ҳамчун рӯйхатҳои дохилӣ нишон диҳед."
       },
       {
+        "property": "compact",
         "title": "Танҳо расм",
         "description": "Танҳо расмро ҳамчун тасвир нишон диҳед: бе сарлавҳа, сайрҳо, тафсилот ё сатри қадам."
       }
     ],
     "advanced": [
       {
+        "property": "lens",
         "title": "Хондан аз рӯи",
         "description": "Бо хондани ҳар плита аз рӯи як меъёр оғоз кунед.",
         "options": {

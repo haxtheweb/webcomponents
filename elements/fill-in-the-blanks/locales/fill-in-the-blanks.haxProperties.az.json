@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Yığılan",
         "description": "Bu sualı açılıb-bağlanan sətir kimi göstərin. Birini açmaq yanındakı digər yığılan sualları bağlayır."
       },
       {
+        "property": "collapsed",
         "title": "Yığılmış başlasın",
         "description": "Yığılan olduqda, yalnız sualı və statusu göstərən bağlı sətir kimi başlasın."
       },

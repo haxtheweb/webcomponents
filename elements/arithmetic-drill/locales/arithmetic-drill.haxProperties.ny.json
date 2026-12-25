@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Mutu",
         "description": "Dzina la kuyeserera uku, lowonetsedwa pamutu pake."
       },
       {
+        "property": "operations",
         "title": "Machitidwe",
         "description": "Mitundu ya mafunso omwe amafunsidwa. Ophunzira angazimitse iliyonse mwa izi asanayambe.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Nambala yaing'ono kwambiri",
         "description": "Nambala yaing'ono kwambiri yogwiritsidwa ntchito mu funso. Manambala athunthu, 0 kapena kupitirira."
       },
       {
+        "property": "max",
         "title": "Nambala yaikulu kwambiri",
         "description": "Nambala yaikulu kwambiri yogwiritsidwa ntchito mu funso. Mayankho a kugawa ndi ogawa nawonso amakhala mu mtundu uwu."
       },
       {
+        "property": "count",
         "title": "Chiwerengero cha mafunso",
         "description": "Kuchuluka kwa mafunso mu ulendo umodzi (1 mpaka 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Malire a nthawi",
         "description": "Masekondi ololedwa pa ulendo wonse. 0 imatanthauza palibe chowerengera nthawi, chomwe ndi chokhazikika: kuyeserera kwa nthawi kumalephera ophunzira omwe akufunika nthawi yochulukirapo. Chikakhazikitsidwa, ophunzira angathebe kuzimitsa chowerengera nthawi kwa iwo okha."
       },
       {
+        "property": "accentColor",
         "title": "Mtundu wowonetsa",
         "description": "Mtundu wa chizindikiro cha pamutu ndi mabatani. Siyani chopanda kanthu kuti chitsatire mutu wa mawonekedwe."
       }

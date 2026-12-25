@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "ຂໍ້ມູນການເຕີບໂຕ",
         "description": "URL ຂອງໂຟນເດີທີ່ເກັບໄຟລ໌ JSON ການເຕີບໂຕ (PRAW ເຜີຍແຜ່ພວກມັນທີ່ hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "ມຸມມອງທຳອິດ",
         "description": "ມຸມມອງໃດທີ່ຈະເປີດກ່ອນ.",
         "options": {

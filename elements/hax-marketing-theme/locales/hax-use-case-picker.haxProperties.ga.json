@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "Seoladh HAX sa bhrabhsálaí",
         "description": "Cá n-osclaíonn an nasc; cuirtear ?skeleton= agus &name= leis"
       },
       {
+        "property": "exclude",
         "title": "Suímh tosaigh le fágáil amach",
         "description": "Ainmneacha meaisín, scartha le camóga"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "Liosta suíomh tosaigh",
         "description": "Seoladh liosta na gcreatlach (an fhormáid a léann app-hax)"
       }

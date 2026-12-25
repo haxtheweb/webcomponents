@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Omoakãva"
       },
       {
+        "property": "link",
         "title": "Mamópa oho botõ"
       },
       {
+        "property": "label",
         "title": "Botõ moñe'ẽrã"
       },
       {
+        "property": "left",
         "title": "Tapicha asu gotyo ra'ỹi"
       },
       {
+        "property": "right",
         "title": "Tapicha akatúa gotyo ra'ỹi"
       }
     ]

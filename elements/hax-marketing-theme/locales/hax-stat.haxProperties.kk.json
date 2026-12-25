@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Санап жететін сан"
       },
       {
+        "property": "prefix",
         "title": "Саннан бұрын"
       },
       {
+        "property": "suffix",
         "title": "Саннан кейін"
       },
       {
+        "property": "value",
         "title": "Санның орнына сөздер"
       },
       {
+        "property": "label",
         "title": "Нені санайды"
-      },
-      {
-        "title": "hax.cloud сайтындағы оқиға мекенжайы (stories/ee450a19)"
       },
       {
         "property": "story",

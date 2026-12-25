@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Beschriftung",
         "description": "Die Beschriftung der Randnotiz."
       },
       {
+        "property": "icon",
         "title": "Symbol",
         "description": "Das Symbol der Randnotiz."
       },
       {
+        "slot": "",
         "title": "Inhalt",
         "description": "Inhalt der Randnotiz."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Farbe",
         "description": "Die Farbe, mit der die Randnotiz getönt ist."
       }

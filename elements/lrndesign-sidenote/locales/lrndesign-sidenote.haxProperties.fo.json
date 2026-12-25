@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Heiti",
         "description": "Heitið á síðunotuni."
       },
       {
+        "property": "icon",
         "title": "Ímynd",
         "description": "Ímyndin á síðunotuni."
       },
       {
+        "slot": "",
         "title": "Innihald",
         "description": "Innihald í síðunotuni."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Litur",
         "description": "Liturin, sum síðunotan verður litað við."
       }

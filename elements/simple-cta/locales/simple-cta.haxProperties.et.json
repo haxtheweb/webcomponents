@@ -21,6 +21,7 @@
         "description": "Peida teksti rõhutamiseks kasutatav ikoon"
       },
       {
+        "property": "appearance",
         "title": "Välimus",
         "description": "Kui palju rõhku nupul on.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Suurus",
         "description": "Nupu suurus.",
         "options": {

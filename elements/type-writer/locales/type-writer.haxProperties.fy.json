@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekst",
         "description": "De tekst om út te typen sa gau't it elemint yn byld skowt."
       },
       {
+        "property": "typing",
         "title": "Typen",
         "description": "De knipperjende rinnerke sjen litte; it elemint stelt dit yn wylst it typt."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Fertraging",
         "description": "Millisekonden om te wachtsjen foardat it typen begjint."
       },
       {
+        "property": "cursorDuration",
         "title": "Rinnerkedoer",
         "description": "Millisekonden dat de rinnerke trochknippert neidat de tekst typt is."
       },
       {
+        "property": "speed",
         "title": "Snelheid",
         "description": "Millisekonden per teken; legere getallen type flugger."
       }

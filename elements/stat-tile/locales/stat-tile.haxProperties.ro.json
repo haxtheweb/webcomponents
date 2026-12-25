@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetă",
         "description": "Ce măsoară numărul."
       },
       {
+        "property": "value",
         "title": "Valoare",
         "description": "Numărul. Un număr simplu este grupat după limba paginii; orice altceva apare așa cum este scris."
       },
       {
+        "property": "change",
         "title": "Schimbare",
         "description": "Cum s-a schimbat, în cuvinte, de exemplu 6% în acest semestru."
       },
       {
+        "property": "trend",
         "title": "Direcție",
         "description": "Dacă schimbarea este în creștere sau în scădere.",
         "options": {

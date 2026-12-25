@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "name",
         "title": "װער דאָס איז"
       },
       {
+        "property": "preset",
         "title": "פּערסאָנאַזש־טיפּ"
       },
       {
+        "property": "seed",
         "title": "פּערסאָנאַזש־זאָמען"
       },
       {
+        "property": "color",
         "title": "בינע־פֿאַרב (DDD נאָמען)"
       },
       {
+        "property": "link",
         "title": "װוּהין דער קנעפּל גייט"
       },
       {
+        "property": "label",
         "title": "קנעפּל־טעקסט"
       }
     ]

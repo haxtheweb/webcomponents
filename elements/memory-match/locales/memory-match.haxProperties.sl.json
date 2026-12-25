@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Naslov",
         "description": "Navodilo, prikazano v glavi, na primer: Poveži pojem z njegovo nalogo."
       },
       {
+        "property": "pairs",
         "title": "Pari",
         "description": "Vsak par sta dve karti, ki spadata skupaj, običajno pojem in njegov pomen. Stran potrebuje besedilo, sliko ali oboje."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Poudarjalna barva",
         "description": "Izbirna barva za značko v glavi, hrbte kart in gumb."
       }

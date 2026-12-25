@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "步骤指示器",
         "description": "拿步骤显示成一行紧凑个标题，标出进度。迭种版式勿显示步骤内容。"
       },
       {
+        "property": "current",
         "title": "当前步骤",
         "description": "读者所辣个步骤，从 1 开始数。前头个步骤显示成完成。步骤指示器用。"
       }

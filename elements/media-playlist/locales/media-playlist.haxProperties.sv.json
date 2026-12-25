@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Media",
         "description": "Videorna och ljudet i spellistan. Redigeras inte här: sidöversikten använder det för att veta vilka block som kan släppas i den."
       },

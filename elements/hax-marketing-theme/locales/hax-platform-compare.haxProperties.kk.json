@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Салыстыру деректері (JSON)"
       },
       {
+        "property": "a",
         "title": "Сол жақ платформаның id-і"
       },
       {
+        "property": "b",
         "title": "Оң жақ платформаның id-і"
       }
     ]

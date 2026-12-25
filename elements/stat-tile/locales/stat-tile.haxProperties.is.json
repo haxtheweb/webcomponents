@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Merki",
         "description": "Hvað talan mælir."
       },
       {
+        "property": "value",
         "title": "Gildi",
         "description": "Talan. Einföld tala er sniðin eftir tungumáli síðunnar; annað birtist eins og það er skrifað."
       },
       {
+        "property": "change",
         "title": "Breyting",
         "description": "Hvernig hún breyttist, í orðum, svo sem 6% þessa önn."
       },
       {
+        "property": "trend",
         "title": "Stefna",
         "description": "Hvort breytingin er upp eða niður.",
         "options": {

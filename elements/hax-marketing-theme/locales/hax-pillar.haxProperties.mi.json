@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Ingoa"
       },
       {
+        "property": "phrase",
         "title": "Kīanga"
       },
       {
+        "property": "icon",
         "title": "Ata"
       },
       {
+        "property": "color",
         "title": "Tae (ingoa DDD)"
       },
       {
+        "property": "order",
         "title": "Ko tēhea pou, 1 ki te 7"
       },
       {
+        "property": "compact",
         "title": "Kāri iti"
       },
       {
+        "property": "link",
         "title": "Te wāhi e noho ai te ingoa"
       }
     ]

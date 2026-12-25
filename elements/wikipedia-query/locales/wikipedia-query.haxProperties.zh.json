@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "文章名称",
         "description": "要在维基百科中搜索的词。"
       },
       {
+        "property": "hideTitle",
         "title": "隐藏标题",
         "description": "是否显示文章的标题。"
       },
       {
+        "property": "language",
         "title": "语言",
         "description": "文章的语言。",
         "options": {

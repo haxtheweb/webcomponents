@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Upoko"
       },
       {
+        "property": "link",
         "title": "Te wāhi e haere ai te pātene"
       },
       {
+        "property": "label",
         "title": "Kuputuhi pātene"
       },
       {
+        "property": "left",
         "title": "Kākano kiripuaki mauī"
       },
       {
+        "property": "right",
         "title": "Kākano kiripuaki matau"
       }
     ]

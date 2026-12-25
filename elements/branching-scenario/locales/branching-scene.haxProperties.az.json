@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Səhnə id-si",
         "description": "Seçimlərin bağlandığı şey: # və ardınca bu id olan keçid bu səhnəyə aparır. Hərflər, rəqəmlər və defislər."
       },
       {
+        "property": "heading",
         "title": "Başlıq",
         "description": "Səhnənin başlığı."
       },
       {
+        "property": "ending",
         "title": "Sonluq",
         "description": "Bu səhnənin yolu bitirib-bitirmədiyi və nəticənin necə olduğu.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Xal",
         "description": "Bu sonluğa çatmaq üçün xal. Ssenaridəki ən yüksək sonluq xalı maksimumdur."
       }

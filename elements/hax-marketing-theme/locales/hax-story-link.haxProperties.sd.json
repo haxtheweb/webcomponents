@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "اهو ڪٿي وڃي ٿو",
         "options": {
           "cloud": "hax.cloud، ڪهاڻي",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "ان سائيٽ تي پتو (hax.cloud تي ڪهاڻي stories/ee450a19 جهڙي لڳي ٿي)"
       },
       {
+        "property": "about",
         "title": "اهو ڪهڙي باري ۾ آهي"
       },
       {
+        "property": "compact",
         "title": "ننڍي چپ"
       },
       {
+        "property": "named",
         "title": "بٽڻ ۾ ڏيکاريو ته اهو ڪهڙي باري ۾ آهي"
       }
     ]

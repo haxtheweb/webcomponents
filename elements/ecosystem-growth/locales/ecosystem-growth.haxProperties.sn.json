@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Data rekukura",
         "description": "URL yefodha ine mafaira eJSON ekukura (PRAW inoaburitsa pa hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Maonero ekutanga",
         "description": "Maonero api anovhurwa kutanga.",
         "options": {

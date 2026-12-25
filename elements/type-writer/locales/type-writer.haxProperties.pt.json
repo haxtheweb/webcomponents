@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Texto",
         "description": "O texto a digitar quando o elemento aparecer na tela."
       },
       {
+        "property": "typing",
         "title": "Digitando",
         "description": "Mostrar o cursor piscando; o elemento define isto enquanto digita."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Atraso",
         "description": "Milissegundos de espera antes de começar a digitar."
       },
       {
+        "property": "cursorDuration",
         "title": "Duração do cursor",
         "description": "Milissegundos em que o cursor continua piscando depois que o texto é digitado."
       },
       {
+        "property": "speed",
         "title": "Velocidade",
         "description": "Milissegundos por caractere; números menores digitam mais rápido."
       }

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "Όνομα άρθρου",
         "description": "Λέξη για αναζήτηση στη Wikipedia."
       },
       {
+        "property": "hideTitle",
         "title": "Απόκρυψη τίτλου",
         "description": "Αν θα γίνεται απόδοση του τίτλου του άρθρου ή όχι."
       },
       {
+        "property": "language",
         "title": "Γλώσσα",
         "description": "Η γλώσσα του άρθρου.",
         "options": {

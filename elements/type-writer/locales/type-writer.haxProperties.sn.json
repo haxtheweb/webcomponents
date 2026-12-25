@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Mavara",
         "description": "Mavara ekunyora kana element yaskrorwa ikaonekwa."
       },
       {
+        "property": "typing",
         "title": "Kunyora",
         "description": "Ratidza cursor inopenya; element inoisa izvi painonyora."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Kunonoka",
         "description": "Mamirisekondi ekumirira kunyora kusati kwatanga."
       },
       {
+        "property": "cursorDuration",
         "title": "Nguva yecursor",
         "description": "Mamirisekondi anoramba cursor ichipenya mushure mekunge mavara anyorwa."
       },
       {
+        "property": "speed",
         "title": "Kukurumidza",
         "description": "Mamirisekondi pachiratidzo chimwe; nhamba dzakaderera dzinonyora nekukurumidza."
       }

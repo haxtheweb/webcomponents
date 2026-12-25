@@ -16,6 +16,7 @@
         "description": "Pezani mtundu wowonjezera kuchokera m'mawu a dzina lokha."
       },
       {
+        "property": "variant",
         "title": "Tanthauzo",
         "description": "Patsani tag mtundu wa tanthauzo. Siyani chopanda kanthu kuti ikhale tag yosalowerera.",
         "options": {

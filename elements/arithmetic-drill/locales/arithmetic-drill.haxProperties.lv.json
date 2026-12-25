@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Virsraksts",
         "description": "Šī treniņa nosaukums, kas tiek rādīts tā galvenē."
       },
       {
+        "property": "operations",
         "title": "Darbības",
         "description": "Kāda veida uzdevumi tiek uzdoti. Izglītojamie var jebkuru no tiem izslēgt pirms sākšanas.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Mazākais skaitlis",
         "description": "Mazākais uzdevumā izmantotais skaitlis. Veseli skaitļi, 0 vai vairāk."
       },
       {
+        "property": "max",
         "title": "Lielākais skaitlis",
         "description": "Lielākais uzdevumā izmantotais skaitlis. Arī dalīšanas atbildes un dalītāji paliek šajā diapazonā."
       },
       {
+        "property": "count",
         "title": "Uzdevumu skaits",
         "description": "Cik uzdevumu ir vienā kārtā (no 1 līdz 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Laika ierobežojums",
         "description": "Sekundes, kas atļautas visai kārtai. 0 nozīmē bez taimera, un tas ir noklusējums: treniņi ar laika ierobežojumu liek izgāzties izglītojamajiem, kuriem vajag vairāk laika. Ja iestatīts, izglītojamie joprojām var paši izslēgt taimeri."
       },
       {
+        "property": "accentColor",
         "title": "Akcenta krāsa",
         "description": "Galvenes etiķetes un pogu krāsa. Atstājiet tukšu, lai sekotu motīvam."
       }

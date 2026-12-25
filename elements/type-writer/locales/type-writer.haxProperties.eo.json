@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Teksto",
         "description": "La teksto por tajpi, kiam la elemento rulumiĝas en vidon."
       },
       {
+        "property": "typing",
         "title": "Tajpante",
         "description": "Montri la palpebrumantan kursoron; la elemento agordas ĉi tion dum ĝi tajpas."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Prokrasto",
         "description": "Milisekundoj por atendi antaŭ ol tajpado komenciĝas."
       },
       {
+        "property": "cursorDuration",
         "title": "Daŭro de la kursoro",
         "description": "Milisekundoj, dum kiuj la kursoro daŭre palpebrumas post kiam la teksto estas tajpita."
       },
       {
+        "property": "speed",
         "title": "Rapido",
         "description": "Milisekundoj po signo; pli malaltaj nombroj tajpas pli rapide."
       }

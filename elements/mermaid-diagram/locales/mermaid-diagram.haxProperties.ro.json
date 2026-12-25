@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Titlu",
         "description": "Afișat deasupra diagramei și folosit ca nume al ei."
       },
       {
+        "property": "code",
         "title": "Sursa diagramei",
         "description": "Text Mermaid, de exemplu: flowchart TD, apoi câte o linie pentru fiecare legătură, cum ar fi A[Draft] --> B{Ready?}. Adăugați |label| după o săgeată pentru a o eticheta. Desenul se actualizează pe măsură ce tastați."
       },
       {
+        "property": "description",
         "title": "Alternativă text",
         "description": "Descrieți ce arată diagrama pentru persoanele care nu o pot vedea. Lăsați gol la o diagramă de flux pentru ca pașii să fie listați automat."
       },
       {
+        "slot": "caption",
         "title": "Legendă",
         "description": "Legendă opțională afișată sub diagramă."
       },
       {
+        "property": "showSource",
         "title": "Afișați sursa",
         "description": "Afișați textul diagramei lângă desen."
       },
       {
+        "property": "showDescription",
         "title": "Afișați alternativa text",
         "description": "Afișați alternativa text sub desen. Este mereu disponibilă cititoarelor de ecran."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Fișier sursă",
         "description": "Adresa unui fișier .mmd de desenat în locul textului de mai sus (https sau o cale pe acest site)."
       },
       {
+        "property": "accentColor",
         "title": "Culoare de accent",
         "description": "Culoarea etichetei pictogramei din antet."
       }

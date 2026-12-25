@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Ku të çon",
         "options": {
           "cloud": "hax.cloud, historia",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adresa në atë sajt (një histori në hax.cloud duket si stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Për çfarë bëhet fjalë"
       },
       {
+        "property": "compact",
         "title": "Etiketë e vogël"
       },
       {
+        "property": "named",
         "title": "Shfaq në buton për çfarë bëhet fjalë"
       }
     ]

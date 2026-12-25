@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Nke a pụrụ ịkpọchi",
         "description": "Gosi ajụjụ a dị ka ahịrị nke na-emepe ma na-emechi. Imepe otu na-emechi ajụjụ ndị ọzọ a pụrụ ịkpọchi nke dị n'akụkụ ya."
       },
       {
+        "property": "collapsed",
         "title": "Malite ya ka emechiri",
         "description": "Mgbe a pụrụ ịkpọchi, malite dị ka ahịrị emechiri nke na-egosi naanị ajụjụ na ọnọdụ ya."
       },

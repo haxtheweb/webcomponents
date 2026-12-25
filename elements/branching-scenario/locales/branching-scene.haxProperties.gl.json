@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Id da escena",
         "description": "A que ligan as opcións: unha ligazón a # seguida deste id leva a esta escena. Letras, números e guións."
       },
       {
+        "property": "heading",
         "title": "Título",
         "description": "Título da escena."
       },
       {
+        "property": "ending",
         "title": "Final",
         "description": "Se esta escena remata un camiño e como resultou.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Puntuación",
         "description": "Puntuación por chegar a este final. A puntuación de final máis alta do escenario é o máximo."
       }

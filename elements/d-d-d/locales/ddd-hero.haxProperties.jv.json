@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Gambar utawa video",
         "description": "Berkas JPG, PNG, WebP, GIF, MP4 utawa WebM."
       },
       {
+        "property": "alt",
         "title": "Teks alternatif",
         "description": "Gambarake gambar iki. Kosongake yen mung dekorasi."
       },
       {
+        "property": "heading",
         "title": "Irah-irahan",
         "description": "Irah-irahan sing ditampilake ing ndhuwur media. Kosongake yen ora ana."
       },
       {
+        "slot": "",
         "title": "Teks",
         "description": "Teks sing ditampilake ing sangisore irah-irahan, ing ndhuwur media."
       },
       {
+        "property": "fullWidth",
         "title": "Amba wutuh",
         "description": "Mlaku saka pinggir menyang pinggir tinimbang ana ing kolom isi."
       },
       {
+        "property": "height",
         "title": "Dhuwur",
         "options": {
           "tall": "Dhuwur",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Pambingkaian",
         "description": "Kepiye foto dipapanake ing saben ukuran layar"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Lamur",
         "description": "Warna sing dilapisake ing media. Yen ana irah-irahan utawa teks mesthi ana, supaya teks tetep bisa diwaca.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Posisi teks",
         "options": {
           "bottom": "Ngisor",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Titik fokus mendatar",
         "description": "Bagean gambar sing tetep katon nalika dipotong, saka 0 (kiwa) nganti 100 (tengen)."
       },
       {
+        "property": "focalY",
         "title": "Titik fokus mudhun",
         "description": "Bagean gambar sing tetep katon nalika dipotong, saka 0 (ndhuwur) nganti 100 (ngisor)."
       }

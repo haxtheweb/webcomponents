@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Dữ liệu tăng trưởng",
         "description": "URL của thư mục chứa các tệp JSON tăng trưởng (PRAW xuất bản chúng tại hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Chế độ xem đầu tiên",
         "description": "Chế độ xem nào mở ra trước.",
         "options": {

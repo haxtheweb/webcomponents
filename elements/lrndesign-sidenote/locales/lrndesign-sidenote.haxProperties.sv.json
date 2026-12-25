@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etikett",
         "description": "Sidoanteckningens etikett."
       },
       {
+        "property": "icon",
         "title": "Ikon",
         "description": "Sidoanteckningens ikon."
       },
       {
+        "slot": "",
         "title": "Innehåll",
         "description": "Sidoanteckningens innehåll."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Färg",
         "description": "Färgen som sidoanteckningen tonas med."
       }

@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Aha"
       },
       {
+        "property": "phrase",
         "title": "Nkebi ahịrịokwu"
       },
       {
+        "property": "icon",
         "title": "Akara ngosi"
       },
       {
+        "property": "color",
         "title": "Agba (aha DDD)"
       },
       {
+        "property": "order",
         "title": "Ogidi nke ole, 1 ruo 7"
       },
       {
+        "property": "compact",
         "title": "Obere kaadị"
       },
       {
+        "property": "link",
         "title": "Ebe aha ga-aga"
       }
     ]

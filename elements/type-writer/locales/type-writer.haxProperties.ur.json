@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "متن",
         "description": "وہ متن جو عنصر کے نظر میں آنے پر ٹائپ ہو کر ظاہر ہوتا ہے۔"
       },
       {
+        "property": "typing",
         "title": "ٹائپنگ",
         "description": "ٹمٹماتا کرسر دکھائیں؛ عنصر ٹائپ کرتے وقت یہ خود مقرر کرتا ہے۔"
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "تاخیر",
         "description": "ٹائپنگ شروع ہونے سے پہلے انتظار کے ملی سیکنڈ۔"
       },
       {
+        "property": "cursorDuration",
         "title": "کرسر کا دورانیہ",
         "description": "متن ٹائپ ہونے کے بعد کرسر کتنے ملی سیکنڈ ٹمٹماتا رہے۔"
       },
       {
+        "property": "speed",
         "title": "رفتار",
         "description": "فی حرف ملی سیکنڈ؛ کم اعداد تیزی سے ٹائپ کرتے ہیں۔"
       }

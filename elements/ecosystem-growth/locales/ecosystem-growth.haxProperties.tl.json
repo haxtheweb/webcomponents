@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Datos ng paglago",
         "description": "URL ng folder na naglalaman ng mga growth JSON file (inilalathala ito ng PRAW sa hax.cloud/data/growth/)."
       },
       {
+        "property": "view",
         "title": "Unang view",
         "description": "Kung aling view ang unang bubukas.",
         "options": {

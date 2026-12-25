@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "horizontal",
         "title": "Jehasa hechaukaha",
         "description": "Ehechauka jehasakuéra téra tysýi michĩ ramo omarkáva iñakãrapu'ã. Jehasa tekoha ndojehechaukái ko ñemohendápe."
       },
       {
+        "property": "current",
         "title": "Jehasa ko'ág̃agua",
         "description": "Jehasa moñe'ẽhára oĩháme, 1 guive oñembopapávo. Jehasa mboyveguáva ojehechauka opámaháicha. Jehasa hechaukaha oipuru."
       }

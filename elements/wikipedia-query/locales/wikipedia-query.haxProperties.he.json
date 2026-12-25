@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "שם הערך",
         "description": "מילה לחיפוש בוויקיפדיה."
       },
       {
+        "property": "hideTitle",
         "title": "הסתרת כותרת",
         "description": "האם להציג את כותרת הערך או לא."
       },
       {
+        "property": "language",
         "title": "שפה",
         "description": "שפת הערך.",
         "options": {

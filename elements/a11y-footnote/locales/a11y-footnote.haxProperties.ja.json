@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "注記",
         "description": "脚注のテキスト。"
       },
       {
+        "property": "noPreview",
         "title": "プレビューなし",
         "description": "読者が番号にホバーまたはフォーカスしたときに注記を表示しません。"
       }

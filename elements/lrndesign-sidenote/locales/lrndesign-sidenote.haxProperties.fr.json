@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Libellé",
         "description": "Le libellé de la note latérale."
       },
       {
+        "property": "icon",
         "title": "Icône",
         "description": "L'icône de la note latérale."
       },
       {
+        "slot": "",
         "title": "Contenu",
         "description": "Contenu de la note latérale."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Couleur",
         "description": "La couleur dont la note latérale est teintée."
       }

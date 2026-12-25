@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etiketė",
         "description": "Grupės pavadinimas, kurį skelbia ekrano skaitytuvai, pvz., Patarimai ar Kas naujo."
       },
       {
+        "slot": "",
         "title": "Pastabos",
         "description": "Grupės stop note pastabos. Taip pat galima pridėti instrukcijų korteles, šonines pastabas ir įrėmintas citatas."
       }

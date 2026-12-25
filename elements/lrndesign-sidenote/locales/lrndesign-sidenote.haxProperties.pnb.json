@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "لیبل",
         "description": "پاسے دے نوٹ دا لیبل۔"
       },
       {
+        "property": "icon",
         "title": "آئیکن",
         "description": "پاسے دے نوٹ دا آئیکن۔"
       },
       {
+        "slot": "",
         "title": "مواد",
         "description": "پاسے دے نوٹ دا مواد۔"
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "رنگ",
         "description": "اوہ رنگ جیہدے نال پاسے دا نوٹ رنگیا جاندا اے۔"
       }

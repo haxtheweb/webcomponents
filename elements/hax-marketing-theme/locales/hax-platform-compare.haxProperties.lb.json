@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Vergläichsdaten (JSON)"
       },
       {
+        "property": "a",
         "title": "ID vun der lénker Plattform"
       },
       {
+        "property": "b",
         "title": "ID vun der rietser Plattform"
       }
     ]

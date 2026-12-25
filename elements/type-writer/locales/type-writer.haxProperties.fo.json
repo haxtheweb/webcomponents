@@ -6,24 +6,29 @@
   "settings": {
     "configure": [
       {
+        "property": "text",
         "title": "Tekstur",
         "description": "Teksturin at skriva út, tá ið luturin rullar inn í sjónina."
       },
       {
+        "property": "typing",
         "title": "Skrivar",
         "description": "Vís blinkandi bendilin; luturin setur hetta, meðan hann skrivar."
       }
     ],
     "advanced": [
       {
+        "property": "delay",
         "title": "Seinking",
         "description": "Millisekund at bíða, áðrenn skrivingin byrjar."
       },
       {
+        "property": "cursorDuration",
         "title": "Tíðarbil hjá bendlinum",
         "description": "Millisekund, sum bendilin heldur fram at blinka, eftir at teksturin er skrivaður."
       },
       {
+        "property": "speed",
         "title": "Ferð",
         "description": "Millisekund fyri hvønn tekin; lægri tøl skriva skjótari."
       }

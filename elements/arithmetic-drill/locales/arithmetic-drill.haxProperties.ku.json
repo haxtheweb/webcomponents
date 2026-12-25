@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Sernav",
         "description": "Navê vê rahênanê, di serê wê de tê nîşandan."
       },
       {
+        "property": "operations",
         "title": "Kiryar",
         "description": "Kîjan celeb pirsgirêk tên pirsîn. Fêrxwaz dikarin berî destpêkirinê her yekê ji van bigirin.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "Hejmara herî biçûk",
         "description": "Hejmara herî biçûk a di pirsgirêkekê de tê bikaranîn. Hejmarên tam, 0 an zêdetir."
       },
       {
+        "property": "max",
         "title": "Hejmara herî mezin",
         "description": "Hejmara herî mezin a di pirsgirêkekê de tê bikaranîn. Bersivên parvekirinê û parveker jî di vê rêzê de dimînin."
       },
       {
+        "property": "count",
         "title": "Hejmara pirsgirêkan",
         "description": "Di yek carê de çend pirsgirêk hene (1 heta 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Sînorê demê",
         "description": "Çirkeyên ji bo tevahiya carekê. 0 tê wateya bê demjimêr, ku standard e: rahênanên bi dem fêrxwazên ku dema zêdetir hewce dikin têk dibin. Dema were diyarkirin, fêrxwaz hêj dikarin demjimêrê ji bo xwe bigirin."
       },
       {
+        "property": "accentColor",
         "title": "Rengê balkêş",
         "description": "Rengê çîpa serî û bişkokan. Vala bihêle da ku li pey temayê biçe."
       }

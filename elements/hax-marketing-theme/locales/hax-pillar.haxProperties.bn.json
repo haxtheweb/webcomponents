@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "নাম"
       },
       {
+        "property": "phrase",
         "title": "বাক্যাংশ"
       },
       {
+        "property": "icon",
         "title": "আইকন"
       },
       {
+        "property": "color",
         "title": "রং (DDD নাম)"
       },
       {
+        "property": "order",
         "title": "কোন স্তম্ভ, 1 থেকে 7"
       },
       {
+        "property": "compact",
         "title": "ছোট কার্ড"
       },
       {
+        "property": "link",
         "title": "নামটি কোথায় যায়"
       }
     ]

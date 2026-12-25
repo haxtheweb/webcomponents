@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Intestatura għall-grafika; użata wkoll bħala l-isem aċċessibbli tagħha."
       },
       {
+        "property": "maxScore",
         "title": "Punteġġ massimu",
         "description": "L-ogħla valur fuq l-iskala."
       },
       {
+        "property": "categories",
         "title": "Kategoriji",
         "description": "Kategorija waħda għal kull linja. Jeħtieġ mill-inqas 3."
       },
       {
+        "property": "scores",
         "title": "Punteġġi",
         "description": "Numri separati b'virgoli, wieħed għal kull kategorija fl-istess ordni."
       },
       {
+        "property": "targetScores",
         "title": "Punteġġi fil-mira",
         "description": "Numri separati b'virgoli, wieħed għal kull kategorija fl-istess ordni."
       },
       {
+        "property": "showLegend",
         "title": "Uri l-leġġenda",
         "description": "Uri leġġenda li ssemmi l-punteġġi u l-miri."
       },
       {
+        "property": "compact",
         "title": "Kompatta",
         "description": "Grafika iżgħar mingħajr tikketti, leġġenda jew tabella tad-data. Għaddi fuq punt biex tara l-valuri tiegħu."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Tikketta tal-punteġġ",
         "description": "Tikketta tal-leġġenda u tat-tabella għall-punteġġi."
       },
       {
+        "property": "targetLabel",
         "title": "Tikketta tal-mira",
         "description": "Tikketta tal-leġġenda u tat-tabella għall-miri."
       }

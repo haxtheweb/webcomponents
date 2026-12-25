@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Mihin se vie",
         "options": {
           "cloud": "hax.cloud, tarina",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Osoite kyseisellä sivustolla (hax.cloudin tarina on muotoa stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Mistä on kyse"
       },
       {
+        "property": "compact",
         "title": "Pieni merkki"
       },
       {
+        "property": "named",
         "title": "Näytä painikkeessa, mistä on kyse"
       }
     ]

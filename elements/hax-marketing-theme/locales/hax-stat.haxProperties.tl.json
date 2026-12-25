@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Numerong bibilangin pataas"
       },
       {
+        "property": "prefix",
         "title": "Bago ang numero"
       },
       {
+        "property": "suffix",
         "title": "Pagkatapos ng numero"
       },
       {
+        "property": "value",
         "title": "Mga salita sa halip na numero"
       },
       {
+        "property": "label",
         "title": "Ano ang binibilang nito"
-      },
-      {
-        "title": "Address ng kuwento sa hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "ชื่อบทความ",
         "description": "คำที่จะค้นหาในวิกิพีเดีย"
       },
       {
+        "property": "hideTitle",
         "title": "ซ่อนชื่อเรื่อง",
         "description": "ว่าจะแสดงชื่อเรื่องของบทความหรือไม่"
       },
       {
+        "property": "language",
         "title": "ภาษา",
         "description": "ภาษาของบทความ",
         "options": {

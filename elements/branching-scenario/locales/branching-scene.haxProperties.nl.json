@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Scène-ID",
         "description": "Waar keuzes naar linken: een link naar # gevolgd door deze ID leidt naar deze scène. Letters, cijfers en koppeltekens."
       },
       {
+        "property": "heading",
         "title": "Kop",
         "description": "Kop van de scène."
       },
       {
+        "property": "ending",
         "title": "Einde",
         "description": "Of deze scène een pad afsluit, en hoe het afliep.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Score",
         "description": "Score voor het bereiken van dit einde. De hoogste eindscore in het scenario is het maximum."
       }

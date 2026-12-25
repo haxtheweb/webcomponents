@@ -25,6 +25,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Imaxes",
         "description": "As imaxes da galería. Non se edita aquí: o esquema da páxina úsao para saber que bloques se poden soltar dentro."
       }

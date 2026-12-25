@@ -21,6 +21,7 @@
         "description": "Ocultar o ícone usado para destacar o texto"
       },
       {
+        "property": "appearance",
         "title": "Aparência",
         "description": "Quanto destaque o botão tem.",
         "options": {
@@ -31,6 +32,7 @@
         }
       },
       {
+        "property": "size",
         "title": "Tamanho",
         "description": "Tamanho do botão.",
         "options": {

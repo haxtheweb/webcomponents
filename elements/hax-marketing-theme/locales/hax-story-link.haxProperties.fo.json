@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Hvar tað fer",
         "options": {
           "cloud": "hax.cloud, søgan",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Adressa á teirri síðuni (ein søga á hax.cloud sær út sum stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Hvat tað snýr seg um"
       },
       {
+        "property": "compact",
         "title": "Lítið merki"
       },
       {
+        "property": "named",
         "title": "Vís í knøttinum, hvat tað snýr seg um"
       }
     ]

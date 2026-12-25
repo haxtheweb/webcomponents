@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "مضمون کا نام",
         "description": "ویکیپیڈیا میں تلاش کرنے کے لیے لفظ۔"
       },
       {
+        "property": "hideTitle",
         "title": "عنوان چھپائیں",
         "description": "مضمون کا عنوان دکھائیں یا نہیں۔"
       },
       {
+        "property": "language",
         "title": "زبان",
         "description": "مضمون کی زبان۔",
         "options": {

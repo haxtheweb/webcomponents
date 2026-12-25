@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "slot": "",
         "title": "Белешка",
         "description": "Текст фусноте."
       },
       {
+        "property": "noPreview",
         "title": "Без прегледа",
         "description": "Не приказуј белешку када читалац пређе мишем преко броја или га фокусира."
       }

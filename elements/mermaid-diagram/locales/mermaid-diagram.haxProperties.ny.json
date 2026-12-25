@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "Mutu",
         "description": "Chimawonetsedwa pamwamba pa chithunzi ndipo chimagwiritsidwa ntchito ngati dzina lake."
       },
       {
+        "property": "code",
         "title": "Gwero la chithunzi",
         "description": "Zolemba za Mermaid, mwachitsanzo: flowchart TD, kenako mzere umodzi pa ulalo uliwonse monga A[Draft] --> B{Ready?}. Onjezani |label| pambuyo pa muvi kuti muupatse chilembo. Chojambula chimasinthidwa pamene mukulemba."
       },
       {
+        "property": "description",
         "title": "Zolemba zina m'malo mwake",
         "description": "Fotokozani zomwe chithunzi chikuwonetsa kwa anthu omwe sangathe kuchiwona. Siyani chopanda kanthu pa chithunzi cha kayendedwe kuti masitepe ake alembedwe m'malo mwanu."
       },
       {
+        "slot": "caption",
         "title": "Mawu ofotokozera",
         "description": "Mawu ofotokozera osankha owonetsedwa pansi pa chithunzi."
       },
       {
+        "property": "showSource",
         "title": "Onetsani gwero",
         "description": "Onetsani zolemba za chithunzi pambali pa chojambula."
       },
       {
+        "property": "showDescription",
         "title": "Onetsani zolemba zina",
         "description": "Onetsani zolemba zina pansi pa chojambula. Zimapezeka nthawi zonse kwa owerenga sikirini."
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "Fayilo ya gwero",
         "description": "Adiresi ya fayilo ya .mmd yoti ijambulidwe m'malo mwa zolemba zili pamwambapa (https kapena njira pa tsamba ili)."
       },
       {
+        "property": "accentColor",
         "title": "Mtundu wowonetsa",
         "description": "Mtundu wa chip cha chizindikiro pamutu."
       }

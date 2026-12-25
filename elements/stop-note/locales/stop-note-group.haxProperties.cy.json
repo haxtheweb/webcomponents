@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Enw'r grŵp y mae darllenwyr sgrin yn ei gyhoeddi, fel Awgrymiadau neu Beth sy'n newydd."
       },
       {
+        "slot": "",
         "title": "Nodiadau",
         "description": "Y stop notes yn y grŵp. Gellir ychwanegu cardiau cyfarwyddiadau, nodiadau ochr a dyfyniadau wedi'u fframio hefyd."
       }

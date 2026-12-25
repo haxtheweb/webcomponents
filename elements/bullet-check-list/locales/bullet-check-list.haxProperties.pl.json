@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tytuł",
         "description": "Nazwa listy. Odczytywana na głos jako etykieta grupy pól wyboru."
       },
       {
+        "property": "items",
         "title": "Pozycje",
         "description": "Każda pozycja to pole wyboru. Czytelnicy nie mogą zmieniać pozycji zaznaczonych ani wyłączonych."
       },
       {
+        "property": "ordered",
         "title": "Numerowana",
         "description": "Pokaż listę numerowaną zamiast punktowanej."
       },
       {
+        "property": "status",
         "title": "Stan",
         "description": "Zmienia kolory, aby pasowały do stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "ID przechowywania",
         "description": "Unikalny identyfikator używany do zapamiętania postępu czytelnika na jego urządzeniu. Generowany automatycznie; zmień go tylko, aby współdzielić postęp między listami lub zacząć od nowa."
       }

@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Berkas dhaptar (JSON)"
       },
       {
+        "property": "show",
         "title": "Tampilan: landed, lab utawa code"
       },
       {
+        "property": "limit",
         "title": "Paling akeh wong sing ditampilake (0 tegese kabeh)"
       }
     ]

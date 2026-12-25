@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Take",
         "description": "Sunan jerin. Ana karanta shi da babbar murya a matsayin lakabin rukunin akwatunan dubawa."
       },
       {
+        "property": "items",
         "title": "Abubuwa",
         "description": "Kowane abu akwatin dubawa ne. Masu karatu ba za su iya canza abubuwan da aka duba ko aka kashe ba."
       },
       {
+        "property": "ordered",
         "title": "Mai lamba",
         "description": "Nuna jeri mai lamba maimakon mai ɗigo."
       },
       {
+        "property": "status",
         "title": "Matsayi",
         "description": "Yana canza launuka don su dace da stop-note.",
         "options": {
@@ -30,6 +34,7 @@
     ],
     "developer": [
       {
+        "property": "storageId",
         "title": "Id na ajiya",
         "description": "Id na musamman da ake amfani da shi don tuna ci gaban mai karatu a na'urarsa. Ana samar da shi kai tsaye; canza shi kawai don raba ci gaba tsakanin jeri ko don sake farawa."
       }

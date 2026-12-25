@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Rikch'a utaq video",
         "description": "Huk JPG, PNG, WebP, GIF, MP4 utaq WebM willañiqi."
       },
       {
+        "property": "alt",
         "title": "Rantin qillqa",
         "description": "Rikch'ata willay. Sumaqchanallapaq kaptinqa ch'usaqta saqiy."
       },
       {
+        "property": "heading",
         "title": "Uma siq'i",
         "description": "Medio patapi rikuchisqa uma siq'i. Mana munaspaqa ch'usaqta saqiy."
       },
       {
+        "slot": "",
         "title": "Qillqa",
         "description": "Uma siq'i uranpi, medio patapi rikuchisqa qillqa."
       },
       {
+        "property": "fullWidth",
         "title": "Hunt'asqa kinray",
         "description": "Ukhun siq'ipi tiyanan rantinpi huk patamanta huk patakama mast'arikuy."
       },
       {
+        "property": "height",
         "title": "Sayay",
         "options": {
           "tall": "Suni",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Marcochay",
         "description": "Fotoqa sapa qhawana sayaypi imaynatam tiyan"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Chinkachiy",
         "description": "Medio patapi churasqa llimp'i. Uma siq'iwan utaq qillqawan kaptinqa sapa kutim kan, qillqa ñawinchanalla qhipakunanpaq.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Qillqap tiyanan",
         "options": {
           "bottom": "Uran",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "K'iriqman yuyaychana punto",
         "description": "Rikch'a kuchusqa kaptin rikukuq qhipakuq t'aqan, 0 (lluq'i) manta 100 (paña) kama."
       },
       {
+        "property": "focalY",
         "title": "Uraqman yuyaychana punto",
         "description": "Rikch'a kuchusqa kaptin rikukuq qhipakuq t'aqan, 0 (hanaq) manta 100 (uray) kama."
       }

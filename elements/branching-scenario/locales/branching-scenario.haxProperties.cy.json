@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teitl",
         "description": "Enw'r senario, wedi'i ddangos yn ei bennawd."
       },
       {
+        "property": "start",
         "title": "Golygfa gychwynnol",
         "description": "ID golygfa'r olygfa y mae dysgwyr yn dechrau arni. Gadewch yn wag i ddechrau ar yr olygfa gyntaf."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Lliw acen",
         "description": "Lliw dewisol ar gyfer sglodyn y pennawd, y botymau ac ymyl dewis."
       }

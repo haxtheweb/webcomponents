@@ -6,26 +6,32 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Obrázok alebo video",
         "description": "Súbor JPG, PNG, WebP, GIF, MP4 alebo WebM."
       },
       {
+        "property": "alt",
         "title": "Alternatívny text",
         "description": "Opíšte obrázok. Ak je iba dekoráciou, nechajte prázdne."
       },
       {
+        "property": "heading",
         "title": "Nadpis",
         "description": "Nadpis zobrazený na médiu. Ak žiadny nechcete, nechajte prázdne."
       },
       {
+        "slot": "",
         "title": "Text",
         "description": "Text zobrazený pod nadpisom, na médiu."
       },
       {
+        "property": "fullWidth",
         "title": "Plná šírka",
         "description": "Roztiahnuť od okraja po okraj namiesto umiestnenia v stĺpci obsahu."
       },
       {
+        "property": "height",
         "title": "Výška",
         "options": {
           "tall": "Vysoký",
@@ -34,12 +40,14 @@
         }
       },
       {
+        "property": "framing",
         "title": "Kompozícia",
         "description": "Ako sa fotografia zobrazí pri každej veľkosti obrazovky"
       }
     ],
     "advanced": [
       {
+        "property": "fade",
         "title": "Prekrytie",
         "description": "Farba položená cez médium. S nadpisom alebo textom je vždy prítomná, aby text zostal čitateľný.",
         "options": {
@@ -49,6 +57,7 @@
         }
       },
       {
+        "property": "textPosition",
         "title": "Pozícia textu",
         "options": {
           "bottom": "Dole",
@@ -56,10 +65,12 @@
         }
       },
       {
+        "property": "focalX",
         "title": "Ohniskový bod vodorovne",
         "description": "Časť obrázka, ktorá zostane viditeľná pri orezaní, od 0 (vľavo) po 100 (vpravo)."
       },
       {
+        "property": "focalY",
         "title": "Ohniskový bod zvisle",
         "description": "Časť obrázka, ktorá zostane viditeľná pri orezaní, od 0 (hore) po 100 (dole)."
       }

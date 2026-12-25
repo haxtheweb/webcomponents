@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Etichetta",
         "description": "Nome di u gruppu chì i lettori di screnu annunzianu, cum'è Cunsiglii o Ciò chì hè novu."
       },
       {
+        "slot": "",
         "title": "Note",
         "description": "E stop notes di u gruppu. Si ponu aghjunghje dinò carte d'istruzzioni, note laterale è citazioni inquadrate."
       }

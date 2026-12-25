@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Judhul",
         "description": "Judhul utawa pitakon sing ditampilake ing ndhuwur teka-teki silang."
       },
       {
+        "property": "answers",
         "title": "Tembung",
         "description": "Saben tembung lan pitunjuke. Kothak digawe saka dhaptar iki: tembung paling dawa dipapanake dhisik lan liyane nyabrang ing aksara sing padha."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Upaya",
         "description": "Kaping pira siswa bisa mriksa. 0 tegese tanpa wates."
       },
       {
+        "property": "accentColor",
         "title": "Warna aksen",
         "description": "Warna pilihan kanggo chip judhul, tembung aktif lan tombol aksi."
       },
       {
+        "property": "collapsible",
         "title": "Bisa dilempit",
         "description": "Tampilake teka-teki silang iki minangka baris sing bisa dibukak lan ditutup. Mbukak siji nutup pitakon lempitan liyane ing sandhinge."
       },
       {
+        "property": "collapsed",
         "title": "Wiwiti kalempit",
         "description": "Yen bisa dilempit, wiwiti minangka baris ketutup sing mung nampilake judhul lan statuse."
       },
       {
+        "property": "gradingFormat",
         "title": "Format biji",
         "description": "OER Schema: format biji kanggo penilaian iki (contone poin, huruf, persen, rampung)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Tujuan sinau",
         "description": "OER Schema: tujuan sinau sing gegandhengan karo penilaian iki."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Jeneng kuis",
         "description": "Jeneng kuis sing dienggo kanggo identifikasi xAPI ing sistem analitik."
       },
       {
+        "property": "forCourse",
         "title": "Kursus",
         "description": "OER Schema: kursus sing dituju penilaian iki."
       }

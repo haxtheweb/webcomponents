@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Titlu",
         "description": "Isem dan l-eżerċizzju, jidher fl-intestatura tiegħu."
       },
       {
+        "property": "operations",
         "title": "Operazzjonijiet",
         "description": "Liema tipi ta' problemi jiġu mistoqsija. L-istudenti jistgħu jitfu kwalunkwe minnhom qabel jibdew.",
         "options": {
@@ -31,24 +33,29 @@
         }
       },
       {
+        "property": "min",
         "title": "L-iżgħar numru",
         "description": "L-iżgħar numru użat fi problema. Numri sħaħ, 0 jew aktar."
       },
       {
+        "property": "max",
         "title": "L-akbar numru",
         "description": "L-akbar numru użat fi problema. It-tweġibiet u d-diviżuri tad-diviżjoni jibqgħu wkoll f'din il-firxa."
       },
       {
+        "property": "count",
         "title": "Numru ta' problemi",
         "description": "Kemm hemm problemi f'run wieħed (1 sa 100)."
       }
     ],
     "advanced": [
       {
+        "property": "timeLimit",
         "title": "Limitu ta' ħin",
         "description": "Sekondi permessi għal run sħiħ. 0 tfisser l-ebda tajmer, li huwa d-default: eżerċizzji bil-ħin ifallu lill-istudenti li jeħtieġu aktar ħin. Meta jkun issettjat, l-istudenti xorta jistgħu jitfu t-tajmer għalihom infushom."
       },
       {
+        "property": "accentColor",
         "title": "Kulur tal-aċċent",
         "description": "Kulur taċ-ċippa tal-intestatura u l-buttuni. Ħallih vojt biex isegwi t-tema."
       }

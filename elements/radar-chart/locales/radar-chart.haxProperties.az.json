@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Başlıq",
         "description": "Diaqramın başlığı; həm də onun əlçatan adı kimi istifadə olunur."
       },
       {
+        "property": "maxScore",
         "title": "Maksimum xal",
         "description": "Şkaladakı ən yüksək qiymət."
       },
       {
+        "property": "categories",
         "title": "Kateqoriyalar",
         "description": "Hər sətirdə bir kateqoriya. Ən azı 3 lazımdır."
       },
       {
+        "property": "scores",
         "title": "Xallar",
         "description": "Vergüllə ayrılmış ədədlər, eyni ardıcıllıqla hər kateqoriya üçün bir."
       },
       {
+        "property": "targetScores",
         "title": "Hədəf xallar",
         "description": "Vergüllə ayrılmış ədədlər, eyni ardıcıllıqla hər kateqoriya üçün bir."
       },
       {
+        "property": "showLegend",
         "title": "Şərti işarələri göstər",
         "description": "Xalları və hədəfləri adlandıran şərti işarələri göstər."
       },
       {
+        "property": "compact",
         "title": "Yığcam",
         "description": "Etiketsiz, şərti işarəsiz və məlumat cədvəlsiz kiçik diaqram. Qiymətlərini görmək üçün nöqtənin üzərinə gəlin."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Xal etiketi",
         "description": "Xallar üçün şərti işarə və cədvəl etiketi."
       },
       {
+        "property": "targetLabel",
         "title": "Hədəf etiketi",
         "description": "Hədəflər üçün şərti işarə və cədvəl etiketi."
       }

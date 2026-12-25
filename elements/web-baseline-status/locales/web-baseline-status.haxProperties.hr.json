@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "featureId",
         "title": "ID značajke",
         "description": "ID web-značajke, npr. anchor-positioning. ID-ove pronađite na webstatus.dev; ID je zadnji dio URL-a stranice značajke."
       }

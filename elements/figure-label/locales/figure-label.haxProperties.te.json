@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "చిత్ర సంఖ్య",
         "description": "చిత్రానికి సంఖ్య లేదా చిన్న లేబుల్, ఉదా. 1.3"
       },
       {
+        "property": "description",
         "title": "వివరణ",
         "description": "చిత్రం యొక్క చిన్న వివరణ"
       }

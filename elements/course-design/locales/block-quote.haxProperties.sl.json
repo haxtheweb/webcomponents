@@ -23,6 +23,7 @@
     ],
     "advanced": [
       {
+        "property": "framed",
         "title": "Uokvirjeno",
         "description": "Nariši citat na skupnem okvirju blokov z ikono in oznako nad njim, da se ujema z opombami in karticami z navodili."
       }

@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Pavadinimas",
         "description": "Pavadinimas arba klausimas, rodomas virš kryžiažodžio."
       },
       {
+        "property": "answers",
         "title": "Žodžiai",
         "description": "Kiekvienas žodis ir jo užuomina. Tinklelis sugeneruojamas iš šio sąrašo: ilgiausias žodis padedamas pirmas, o kiti jį kerta bendromis raidėmis."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Bandymai",
         "description": "Kiek kartų besimokantysis gali tikrinti. 0 reiškia neribotai."
       },
       {
+        "property": "accentColor",
         "title": "Akcento spalva",
         "description": "Pasirinktinė antraštės žymės, aktyvaus žodžio ir veiksmų mygtukų spalva."
       },
       {
+        "property": "collapsible",
         "title": "Suskleidžiamas",
         "description": "Rodyti šį kryžiažodį kaip eilutę, kuri atsidaro ir užsidaro. Atidarius vieną, užsidaro kiti šalia esantys suskleidžiami klausimai."
       },
       {
+        "property": "collapsed",
         "title": "Pradėti suskleistą",
         "description": "Jei suskleidžiamas, pradėti kaip uždarą eilutę, rodančią tik pavadinimą ir būseną."
       },
       {
+        "property": "gradingFormat",
         "title": "Vertinimo formatas",
         "description": "OER Schema: šio vertinimo formatas (pvz., taškai, raidė, procentai, užbaigimas)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Mokymosi tikslas",
         "description": "OER Schema: su šiuo vertinimu susijęs mokymosi tikslas."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Testo pavadinimas",
         "description": "Testo pavadinimas, naudojamas xAPI identifikavimui analitikos sistemose."
       },
       {
+        "property": "forCourse",
         "title": "Kursas",
         "description": "OER Schema: kursas, kuriam skirtas šis vertinimas."
       }

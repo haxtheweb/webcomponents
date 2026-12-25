@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Število, do katerega šteje"
       },
       {
+        "property": "prefix",
         "title": "Pred številom"
       },
       {
+        "property": "suffix",
         "title": "Za številom"
       },
       {
+        "property": "value",
         "title": "Besede namesto števila"
       },
       {
+        "property": "label",
         "title": "Kaj šteje"
-      },
-      {
-        "title": "Naslov zgodbe na hax.cloud (stories/ee450a19)"
       },
       {
         "property": "story",

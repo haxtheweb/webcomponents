@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "ラベル",
         "description": "数値が測るもの。"
       },
       {
+        "property": "value",
         "title": "値",
         "description": "数値。普通の数値はページの言語に合わせて桁区切りされ、それ以外は書いたとおりに表示されます。"
       },
       {
+        "property": "change",
         "title": "変化",
         "description": "どう変化したかを言葉で（例: 今学期 6%）。"
       },
       {
+        "property": "trend",
         "title": "方向",
         "description": "変化が上昇か下降か。",
         "options": {

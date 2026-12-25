@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Teideal",
         "description": "An leid a thaispeántar sa cheanntásc, mar shampla: Meaitseáil an téarma lena phost."
       },
       {
+        "property": "pairs",
         "title": "Péirí",
         "description": "Is dhá chárta a théann le chéile gach péire, téarma agus a bhrí de ghnáth. Teastaíonn téacs, íomhá nó an dá cheann ó thaobh."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Dath aibhsithe",
         "description": "Dath roghnach do shlis an cheanntáisc, cúl na gcártaí agus an cnaipe."
       }

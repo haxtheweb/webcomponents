@@ -6,24 +6,31 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "名称"
       },
       {
+        "property": "phrase",
         "title": "短语"
       },
       {
+        "property": "icon",
         "title": "图标"
       },
       {
+        "property": "color",
         "title": "颜色（DDD 名称）"
       },
       {
+        "property": "order",
         "title": "哪个支柱，1 到 7"
       },
       {
+        "property": "compact",
         "title": "小卡片"
       },
       {
+        "property": "link",
         "title": "名称放置的位置"
       }
     ]

@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Yorliq",
         "description": "Yon eslatma yorlig‘i."
       },
       {
+        "property": "icon",
         "title": "Belgi",
         "description": "Yon eslatma belgisi."
       },
       {
+        "slot": "",
         "title": "Kontent",
         "description": "Yon eslatma kontenti."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Rang",
         "description": "Yon eslatma bo‘yaladigan rang."
       }

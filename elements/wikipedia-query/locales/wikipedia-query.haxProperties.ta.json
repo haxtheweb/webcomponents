@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "search",
         "title": "கட்டுரைப் பெயர்",
         "description": "விக்கிபீடியாவில் தேட வேண்டிய சொல்."
       },
       {
+        "property": "hideTitle",
         "title": "தலைப்பை மறை",
         "description": "கட்டுரையின் தலைப்பைக் காட்ட வேண்டுமா இல்லையா."
       },
       {
+        "property": "language",
         "title": "மொழி",
         "description": "கட்டுரையின் மொழி.",
         "options": {

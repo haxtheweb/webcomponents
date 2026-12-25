@@ -6,16 +6,19 @@
   "settings": {
     "configure": [
       {
+        "property": "browserUrl",
         "title": "ที่อยู่ของ HAX ในเบราว์เซอร์",
         "description": "ตำแหน่งที่ลิงก์เปิด จะมีการเพิ่ม ?skeleton= และ &name="
       },
       {
+        "property": "exclude",
         "title": "เว็บไซต์เริ่มต้นที่จะไม่รวม",
         "description": "ชื่อเครื่อง คั่นด้วยจุลภาค"
       }
     ],
     "advanced": [
       {
+        "property": "source",
         "title": "รายการเว็บไซต์เริ่มต้น",
         "description": "ที่อยู่ของรายการโครงร่าง (รูปแบบที่ app-hax อ่าน)"
       }

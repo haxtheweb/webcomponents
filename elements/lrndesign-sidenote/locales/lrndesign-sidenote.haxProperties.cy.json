@@ -6,20 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "label",
         "title": "Label",
         "description": "Label y nodyn ochr."
       },
       {
+        "property": "icon",
         "title": "Eicon",
         "description": "Eicon y nodyn ochr."
       },
       {
+        "slot": "",
         "title": "Cynnwys",
         "description": "Cynnwys y nodyn ochr."
       }
     ],
     "advanced": [
       {
+        "property": "accentColor",
         "title": "Lliw",
         "description": "Y lliw y mae'r nodyn ochr wedi'i arlliwio ag ef."
       }

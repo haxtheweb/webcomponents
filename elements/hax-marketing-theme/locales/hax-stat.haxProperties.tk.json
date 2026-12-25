@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "Sanalmaly san"
       },
       {
+        "property": "prefix",
         "title": "Sandan öň"
       },
       {
+        "property": "suffix",
         "title": "Sandan soň"
       },
       {
+        "property": "value",
         "title": "Sanyň ýerine sözler"
       },
       {
+        "property": "label",
         "title": "Näme sanaýar"
-      },
-      {
-        "title": "hax.cloud-daky hekaýa salgysy (stories/ee450a19)"
       },
       {
         "property": "story",

@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "ጥያቄ",
         "description": "ተማሪዎች የሚጠየቁት። እሴቱን ለማሳየት የተለዋዋጭ ስምን በሐረግ ቅንፍ ውስጥ ይጻፉ፣ እንደ {d}።"
       },
       {
+        "property": "unit",
         "title": "አሃድ",
         "description": "ከመልስ መስኩ ጎን እንደ ጽሑፍ የሚታይ፣ ለምሳሌ km/h።"
       },
       {
+        "property": "answer",
         "title": "መልስ",
         "description": "ትክክለኛው ቁጥር። ቀመር መልሱን ሲያሰላ ባዶ ይተዉት።"
       },
       {
+        "property": "formula",
         "title": "ቀመር",
         "description": "መልሱን ከተለዋዋጮች ያሰላል፣ ለምሳሌ d / (t / 60)። + - * / ^፣ ቅንፎች፣ sqrt() እና abs() መጠቀም ይችላል። ሲዘጋጅ ከመልሱ ይልቅ ጥቅም ላይ ይውላል።"
       },
       {
+        "property": "variables",
         "title": "ተለዋዋጮች",
         "description": "ቀመሩ እና ጥያቄው የሚጠቀሙባቸው ቁጥሮች። እያንዳንዳቸው በዝቅተኛው እና በከፍተኛው መካከል በእርምጃዎች እሴት ይወስዳሉ።"
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "መቻቻል",
         "description": "ከትክክለኛው መልስ ምን ያህል ርቀት አሁንም እንደሚቆጠር። 0 ማለት ትክክለኛ፣ ወይም ከታች ወዳሉት የአስርዮሽ ቦታዎች የተጠጋጋ ማለት ነው።"
       },
       {
+        "property": "toleranceType",
         "title": "የመቻቻል ዓይነት",
         "description": "ፍጹም፦ መቻቻሉ ሲደመር ወይም ሲቀነስ። በመቶ፦ የትክክለኛው መልስ ያ በመቶ ሲደመር ወይም ሲቀነስ።",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "የአስርዮሽ ቦታዎች",
         "description": "ተማሪዎች ወደዚህ ያህል ቦታዎች እንዲያጠጋጉ ይጠየቃሉ፣ እና መልሱ ወደዚያ ተጠጋግቶ ይታያል። ለማጠጋጋት ባዶ ይተዉት።"
       },
       {
+        "property": "maxAttempts",
         "title": "ሙከራዎች",
         "description": "አንድ ተማሪ ስንት ጊዜ መፈተሽ እንደሚችል። 0 ማለት ያልተገደበ ማለት ነው።"
       },
       {
+        "property": "reroll",
         "title": "በእያንዳንዱ ሙከራ አዳዲስ ቁጥሮች",
         "description": "ተማሪ እንደገና በሞከረ ቁጥር አዳዲስ የተለዋዋጭ እሴቶችን ምረጥ። ከዚያ ሲመለሱ የቀድሞ መልሳቸው አይታይም፣ በትክክል እንደመለሱ ብቻ።"
       },
       {
+        "property": "collapsible",
         "title": "ሊታጠፍ የሚችል",
         "description": "ይህን ጥያቄ የሚከፈት እና የሚዘጋ ረድፍ አድርገህ አሳይ። አንዱን መክፈት ከጎኑ ያሉትን ሌሎች ሊታጠፉ የሚችሉ ጥያቄዎችን ይዘጋል።"
       },
       {
+        "property": "collapsed",
         "title": "ታጥፎ ይጀምር",
         "description": "ሊታጠፍ የሚችል ሲሆን ጥያቄውን እና ሁኔታውን ብቻ የሚያሳይ የተዘጋ ረድፍ ሆኖ ይጀምር።"
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "የፈተናው ስም",
         "description": "በትንታኔ ስርዓቶች ውስጥ ለ xAPI መለያ የሚያገለግል የፈተና ስም።"
       }

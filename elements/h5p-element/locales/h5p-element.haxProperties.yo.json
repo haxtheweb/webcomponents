@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fáìlì H5P",
         "description": "Gbé fáìlì .h5p sókè tàbí so mọ́ ọn. A ń tú u nínú aṣàwákiri; a kò nílò olupin H5P."
       }

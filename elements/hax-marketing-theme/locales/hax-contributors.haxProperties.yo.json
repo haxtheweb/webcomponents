@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Fáìlì àkójọ orúkọ (JSON)"
       },
       {
+        "property": "show",
         "title": "Ìwò: landed, lab tàbí code"
       },
       {
+        "property": "limit",
         "title": "Iye ènìyàn tó pọ̀ jù láti fihàn (0 ni gbogbo wọn)"
       }
     ]

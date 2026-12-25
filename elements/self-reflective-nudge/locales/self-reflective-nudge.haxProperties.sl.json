@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "input",
         "title": "Vrsta vnosa",
         "description": "Kako učenec sporoči, kako mu gre. Oba uporabljata lestvico od 0 do 4 (ocena: F=0, D=1, C=2, B=3, A=4; počutje: zelo slabo=0 do odlično=4).",
         "options": {
@@ -14,10 +15,12 @@
         }
       },
       {
+        "property": "prompt",
         "title": "Vprašanje",
         "description": "Vprašanje za učenca. Pustite prazno za privzeto vrednost glede na vrsto vnosa."
       },
       {
+        "property": "nudges",
         "title": "Spodbude",
         "description": "Povratna informacija, prikazana za razpon odgovorov. Uporabljen je prvi ustrezen razpon."
       }

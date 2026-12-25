@@ -16,6 +16,7 @@
         "description": "Tự động lấy màu nhấn từ văn bản nhãn."
       },
       {
+        "property": "variant",
         "title": "Ý nghĩa",
         "description": "Gán cho thẻ một màu có ý nghĩa. Để trống cho thẻ trung tính.",
         "options": {

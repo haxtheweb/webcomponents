@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Pela lîsteyê (JSON)"
       },
       {
+        "property": "show",
         "title": "Dîtin: landed, lab an code"
       },
       {
+        "property": "limit",
         "title": "Herî zêde çend kes nîşan bide (0 hemû ye)"
       }
     ]

@@ -6,46 +6,56 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Isihloko",
         "description": "Isihloko noma umbuzo oboniswa ngaphezu kwe-crossword."
       },
       {
+        "property": "answers",
         "title": "Amagama",
         "description": "Igama ngalinye nomkhondo walo. Igridi ikhiqizwa kulolu hlu: igama elide kakhulu libekwa kuqala bese amanye eliwela ezinhlamvwini abelana ngazo."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Imizamo",
         "description": "Izikhathi umfundi angahlola ngazo. U-0 usho ukuthi akunamkhawulo."
       },
       {
+        "property": "accentColor",
         "title": "Umbala wokugcizelela",
         "description": "Umbala ongakhethwa we-chip yesihloko, igama elisebenzayo nezinkinobho zezenzo."
       },
       {
+        "property": "collapsible",
         "title": "Iyagoqeka",
         "description": "Bonisa le crossword njengomugqa ovuleka futhi uvaleke. Ukuvula owodwa kuvala eminye imibuzo egoqekayo eseduze nawo."
       },
       {
+        "property": "collapsed",
         "title": "Qala kugoqiwe",
         "description": "Uma igoqeka, qala njengomugqa ovaliwe obonisa isihloko nesimo sawo kuphela."
       },
       {
+        "property": "gradingFormat",
         "title": "Ifomethi yokumaka",
         "description": "OER Schema: ifomethi yokumaka yalokhu kuhlola (isb. amaphuzu, uhlamvu, amaphesenti, ukuqedwa)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Inhloso yokufunda",
         "description": "OER Schema: inhloso yokufunda ehlobene nalokhu kuhlola."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Igama lequizi",
         "description": "Igama lequizi elisetshenziselwa ukuhlonza kwe-xAPI ezinhlelweni zokuhlaziya."
       },
       {
+        "property": "forCourse",
         "title": "Isifundo",
         "description": "OER Schema: isifundo lokhu kuhlola okuhloselwe sona."
       }

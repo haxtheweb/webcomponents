@@ -6,18 +6,23 @@
   "settings": {
     "configure": [
       {
+        "property": "heading",
         "title": "Encabezado"
       },
       {
+        "property": "link",
         "title": "Adónde lleva el botón"
       },
       {
+        "property": "label",
         "title": "Texto del botón"
       },
       {
+        "property": "left",
         "title": "Semilla del personaje de la izquierda"
       },
       {
+        "property": "right",
         "title": "Semilla del personaje de la derecha"
       }
     ]

@@ -6,21 +6,27 @@
   "settings": {
     "configure": [
       {
+        "property": "eyebrow",
         "title": "Liten etikett"
       },
       {
+        "property": "heading",
         "title": "Overskrift"
       },
       {
+        "property": "image",
         "title": "Bilde"
       },
       {
+        "property": "alt",
         "title": "Hva bildet viser"
       },
       {
+        "property": "flip",
         "title": "Bilde til høyre"
       },
       {
+        "property": "color",
         "title": "Skyggefarge (DDD-navn, tomt følger paletten)"
       }
     ]

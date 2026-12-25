@@ -6,32 +6,39 @@
   "settings": {
     "configure": [
       {
+        "property": "question",
         "title": "Küsimus",
         "description": "Mida õppijatelt küsitakse. Muutuja väärtuse kuvamiseks kirjuta selle nimi looksulgudesse, näiteks {d}."
       },
       {
+        "property": "unit",
         "title": "Ühik",
         "description": "Kuvatakse tekstina vastusevälja kõrval, näiteks km/h."
       },
       {
+        "property": "answer",
         "title": "Vastus",
         "description": "Õige arv. Jäta tühjaks, kui vastuse arvutab välja valem."
       },
       {
+        "property": "formula",
         "title": "Valem",
         "description": "Arvutab vastuse muutujatest, näiteks d / (t / 60). Saab kasutada + - * / ^, sulge, sqrt() ja abs(). Kui see on määratud, kasutatakse seda vastuse asemel."
       },
       {
+        "property": "variables",
         "title": "Muutujad",
         "description": "Arvud, mida valem ja küsimus kasutavad. Igaüks võtab väärtuse oma väikseima ja suurima vahel, sammude kaupa."
       }
     ],
     "advanced": [
       {
+        "property": "tolerance",
         "title": "Lubatud hälve",
         "description": "Kui kaugel täpsest vastusest arvestatakse veel õigeks. 0 tähendab täpset või allpool määratud kümnendkohtadeni ümardatud vastust."
       },
       {
+        "property": "toleranceType",
         "title": "Hälbe tüüp",
         "description": "Absoluutne: pluss-miinus lubatud hälve. Protsent: pluss-miinus nii mitu protsenti täpsest vastusest.",
         "options": {
@@ -40,28 +47,34 @@
         }
       },
       {
+        "property": "decimals",
         "title": "Kümnendkohad",
         "description": "Õppijatel palutakse ümardada nii mitme kohani ja vastust näidatakse sellisena ümardatult. Ümardamiseta jäta tühjaks."
       },
       {
+        "property": "maxAttempts",
         "title": "Katsed",
         "description": "Mitu korda õppija saab kontrollida. 0 tähendab piiramatut."
       },
       {
+        "property": "reroll",
         "title": "Uued arvud igal katsel",
         "description": "Loosi muutujatele uued väärtused iga kord, kui õppija uuesti proovib. Siis ei näidata tagasi tulles tema varasemat vastust, ainult seda, kas see oli õige."
       },
       {
+        "property": "collapsible",
         "title": "Kokkupandav",
         "description": "Näita seda küsimust reana, mis avaneb ja sulgub. Ühe avamine sulgeb kõrvalolevad teised kokkupandavad küsimused."
       },
       {
+        "property": "collapsed",
         "title": "Alusta kokkupandult",
         "description": "Kokkupandavana alusta suletud reana, mis näitab ainult küsimust ja olekut."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Viktoriini nimi",
         "description": "Viktoriini nimi, mida kasutatakse xAPI-tuvastuseks analüütikasüsteemides."
       }

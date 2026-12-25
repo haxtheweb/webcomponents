@@ -18,10 +18,12 @@
     ],
     "advanced": [
       {
+        "property": "collapsible",
         "title": "Riducibile",
         "description": "Mostra sta dumanda cum'è una linea chì s'apre è si chjode. Apre una chjode l'altre dumande riducibile accantu."
       },
       {
+        "property": "collapsed",
         "title": "Principià ridottu",
         "description": "Quandu hè riducibile, principia cum'è una linea chjosa chì mostra solu a dumanda è u so statutu."
       },

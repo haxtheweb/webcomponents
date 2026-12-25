@@ -6,62 +6,76 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "Kiʻi",
         "description": "Ke kiʻi e kau ai nā haumāna i nā lepili."
       },
       {
+        "property": "alt",
         "title": "Kikokikona pani",
         "description": "Wehewehe i ke kiʻi no ka poʻe hiki ʻole ke ʻike iā ia. Mai hōʻike i kahi e hele ai nā lepili."
       },
       {
+        "property": "mediaTitle",
         "title": "Poʻo inoa kiʻi",
         "description": "He poʻo inoa pōkole ʻike ʻia no ke kiʻi, hōʻike ʻia ma luna ona."
       },
       {
+        "property": "question",
         "title": "Nīnau",
         "description": "Ka mea i noi ʻia i nā haumāna e hana me nā lepili."
       },
       {
+        "property": "answers",
         "title": "Nā lepili a me nā wahi",
         "description": "He lepili kēlā me kēia mea hiki i nā haumāna ke kau. E hāʻawi i ka lepili i inoa wahi e kau ai i kona wahi ma ke kiʻi; ʻo ka lepili me ka inoa wahi ʻole he keu ia ʻaʻohe ona wahi. He pakeneka o ke kiʻi nā helu wahi."
       },
       {
+        "slot": "caption",
         "title": "Kākau kiʻi",
         "description": "Kākau kiʻi koho i hōʻike ʻia ma lalo o ke kiʻi."
       }
     ],
     "advanced": [
       {
+        "property": "maxAttempts",
         "title": "Nā hoʻāʻo",
         "description": "ʻEhia manawa e hiki ai i kekahi haumāna ke nānā. ʻO ka 0, palena ʻole."
       },
       {
+        "property": "randomize",
         "title": "Hoʻohuikau i nā lepili",
         "description": "Hōʻike i nā lepili ma ke kaʻina ʻokoʻa i kēlā me kēia kipa ʻana."
       },
       {
+        "property": "collapsible",
         "title": "Hiki ke ʻōpiʻi",
         "description": "Hōʻike i kēia nīnau ma ke ʻano he lālani e wehe a pani ai. Ke wehe ʻia kekahi, pani ʻia nā nīnau ʻōpiʻi ʻē aʻe ma kona ʻaoʻao."
       },
       {
+        "property": "collapsed",
         "title": "Hoʻomaka me ka ʻōpiʻi",
         "description": "Ke hiki ke ʻōpiʻi, e hoʻomaka ma ke ʻano he lālani pani e hōʻike ana i ka nīnau a me kona kūlana wale nō."
       },
       {
+        "property": "gradingFormat",
         "title": "ʻAno kaha helu",
         "description": "OER Schema: ke ʻano kaha helu no kēia loiloi (e laʻa nā ʻai, hua palapala, pakeneka, pau ʻana)."
       },
       {
+        "property": "hasLearningObjective",
         "title": "Pahuhopu aʻo",
         "description": "OER Schema: ka pahuhopu aʻo e pili ana i kēia loiloi."
       }
     ],
     "developer": [
       {
+        "property": "quizName",
         "title": "Inoa o ka hoʻokolohua",
         "description": "Inoa hoʻokolohua i hoʻohana ʻia no ka hōʻike xAPI ma nā ʻōnaehana kālailai."
       },
       {
+        "property": "forCourse",
         "title": "Papa",
         "description": "OER Schema: ka papa i manaʻo ʻia ai kēia loiloi."
       }

@@ -6,6 +6,7 @@
   "settings": {
     "configure": [
       {
+        "property": "site",
         "title": "Ibi tí ó ń lọ",
         "options": {
           "cloud": "hax.cloud, ìtàn náà",
@@ -17,15 +18,19 @@
         }
       },
       {
+        "property": "story",
         "title": "Àdírẹ́sì lórí ojú-òpó yẹn (ìtàn kan lórí hax.cloud dà bí stories/ee450a19)"
       },
       {
+        "property": "about",
         "title": "Ohun tí ó dá lé"
       },
       {
+        "property": "compact",
         "title": "Chip kékeré"
       },
       {
+        "property": "named",
         "title": "Fi ohun tí ó dá lé hàn nínú bọ́tìnnì"
       }
     ]

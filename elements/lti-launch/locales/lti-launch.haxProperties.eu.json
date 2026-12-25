@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Izenburua",
         "description": "Tresnaren izena. Goiburuan eta botoian erakusten da."
       },
       {
+        "property": "description",
         "title": "Deskribapena",
         "description": "Ikasleek tresnan egiten dutena, botoiaren gainean erakutsia."
       },
       {
+        "property": "launchUrl",
         "title": "Abiarazte-URLa",
         "description": "Tresnaren helbidea. https:// edo http://-rekin hasten den helbide osoa izan behar du."
       },
       {
+        "property": "display",
         "title": "Non ireki",
         "description": "Leiho berriak tresna guztiekin funtzionatzen du. Orri honetan aukerak beste gune baten barruan erakustea onartzen duten tresnekin soilik funtzionatzen du.",
         "options": {
@@ -28,36 +32,44 @@
     ],
     "advanced": [
       {
+        "property": "loginUrl",
         "title": "LTI saio-hasiera URLa",
         "description": "LTI 1.3 soilik: tresnaren saio-hasiera abiarazteko helbidea. Honekin, bezero-ID batekin eta hedapen-ID batekin, botoiak LTI saio-hasiera eskaera bat bidaltzen du esteka arrunt bat ireki beharrean. Abiaraztea amaitzeko gune honen LTI zerbitzua behar da."
       },
       {
+        "property": "clientId",
         "title": "LTI bezero-IDa",
         "description": "Tresnak gune honi emandako bezero-IDa. Identifikatzaile publikoa da, ez sekretua: ez jarri inoiz gakorik edo sekreturik hemen."
       },
       {
+        "property": "deploymentId",
         "title": "LTI hedapen-IDa",
         "description": "Tresnak gune honi emandako hedapen-IDa. Identifikatzaile publikoa da, ez sekretua."
       },
       {
+        "property": "issuer",
         "title": "LTI jaulkitzailea",
         "description": "Gune hau tresnaren aurrean identifikatzen duen helbidea. Utzi hutsik orria dagoen gunearen helbidea erabiltzeko."
       },
       {
+        "property": "embedHeight",
         "title": "Altuera orrian",
         "description": "Tresnaren altuera orri honetan irekitzen denean, pixeletan (200etik 2000ra)."
       },
       {
+        "property": "accentColor",
         "title": "Azentu-kolorea",
         "description": "Goiburuko txartelaren eta botoiaren kolorea. Utzi hutsik gaiari jarraitzeko."
       }
     ],
     "developer": [
       {
+        "property": "loginHint",
         "title": "LTI saio-hasiera pista",
         "description": "Gune honen LTI zerbitzuak ikaslea ezagutzeko erabiltzen duen balio opakua. Normalean guneak ematen du lti-launch-request gertaeraren bidez, hemen gorde beharrean. Ez da inoiz pasahitz edo gako bat."
       },
       {
+        "property": "ltiMessageHint",
         "title": "LTI mezu-pista",
         "description": "Gune honen LTI zerbitzuak abiarazte hau ezagutzeko erabiltzen duen balio opakua. Normalean guneak ematen du, hemen gorde beharrean."
       }

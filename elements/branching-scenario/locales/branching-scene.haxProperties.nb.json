@@ -6,14 +6,17 @@
   "settings": {
     "configure": [
       {
+        "property": "sceneId",
         "title": "Scene-ID",
         "description": "Det valg lenker til: en lenke til # etterfulgt av denne ID-en fører til denne scenen. Bokstaver, tall og bindestreker."
       },
       {
+        "property": "heading",
         "title": "Overskrift",
         "description": "Overskriften til scenen."
       },
       {
+        "property": "ending",
         "title": "Avslutning",
         "description": "Om denne scenen avslutter en vei, og hvordan det gikk.",
         "options": {
@@ -24,6 +27,7 @@
         }
       },
       {
+        "property": "score",
         "title": "Poeng",
         "description": "Poeng for å nå denne avslutningen. Den høyeste avslutningspoengsummen i scenarioet er maksimum."
       }

@@ -66,6 +66,7 @@
     ],
     "developer": [
       {
+        "slot": "",
         "title": "Mediji",
         "description": "Videozapisi i audio u listi za reprodukciju. Ne uređuju se ovdje: pregled stranice ih koristi da zna koji se blokovi mogu ispustiti unutra."
       },

@@ -6,40 +6,49 @@
   "settings": {
     "configure": [
       {
+        "property": "title",
         "title": "Tiêu đề",
         "description": "Tiêu đề của biểu đồ; cũng được dùng làm tên truy cập."
       },
       {
+        "property": "maxScore",
         "title": "Điểm tối đa",
         "description": "Giá trị cao nhất trên thang đo."
       },
       {
+        "property": "categories",
         "title": "Danh mục",
         "description": "Mỗi dòng một danh mục. Cần ít nhất 3."
       },
       {
+        "property": "scores",
         "title": "Điểm số",
         "description": "Các số phân tách bằng dấu phẩy, mỗi số cho một danh mục theo cùng thứ tự."
       },
       {
+        "property": "targetScores",
         "title": "Điểm mục tiêu",
         "description": "Các số phân tách bằng dấu phẩy, mỗi số cho một danh mục theo cùng thứ tự."
       },
       {
+        "property": "showLegend",
         "title": "Hiện chú giải",
         "description": "Hiển thị chú giải ghi tên điểm số và mục tiêu."
       },
       {
+        "property": "compact",
         "title": "Gọn",
         "description": "Biểu đồ nhỏ hơn không có nhãn, chú giải hay bảng dữ liệu. Di chuột lên một điểm để xem giá trị."
       }
     ],
     "advanced": [
       {
+        "property": "scoreLabel",
         "title": "Nhãn điểm số",
         "description": "Nhãn chú giải và bảng cho điểm số."
       },
       {
+        "property": "targetLabel",
         "title": "Nhãn mục tiêu",
         "description": "Nhãn chú giải và bảng cho mục tiêu."
       }

@@ -6,22 +6,24 @@
   "settings": {
     "configure": [
       {
+        "property": "end",
         "title": "ရေတွက်မည့် ဂဏန်း"
       },
       {
+        "property": "prefix",
         "title": "ဂဏန်းမတိုင်မီ"
       },
       {
+        "property": "suffix",
         "title": "ဂဏန်းနောက်တွင်"
       },
       {
+        "property": "value",
         "title": "ဂဏန်းအစား စကားလုံး"
       },
       {
+        "property": "label",
         "title": "၎င်းရေတွက်သည့်အရာ"
-      },
-      {
-        "title": "hax.cloud ရှိ ဇာတ်လမ်းလိပ်စာ (stories/ee450a19)"
       },
       {
         "property": "story",

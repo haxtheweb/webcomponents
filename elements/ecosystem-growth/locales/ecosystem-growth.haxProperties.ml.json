@@ -6,10 +6,12 @@
   "settings": {
     "configure": [
       {
+        "property": "src",
         "title": "വളർച്ചാ ഡാറ്റ",
         "description": "വളർച്ചാ JSON ഫയലുകൾ ഉള്ള ഫോൾഡറിന്റെ URL (PRAW അവ hax.cloud/data/growth/ ൽ പ്രസിദ്ധീകരിക്കുന്നു)."
       },
       {
+        "property": "view",
         "title": "ആദ്യ കാഴ്ച",
         "description": "ഏത് കാഴ്ചയാണ് ആദ്യം തുറക്കുന്നത്.",
         "options": {

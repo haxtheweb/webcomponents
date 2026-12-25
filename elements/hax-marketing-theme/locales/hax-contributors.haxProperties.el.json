@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Αρχείο καταλόγου (JSON)"
       },
       {
+        "property": "show",
         "title": "Προβολή: landed, lab ή code"
       },
       {
+        "property": "limit",
         "title": "Μέγιστος αριθμός ατόμων προς εμφάνιση (0 για όλα)"
       }
     ]

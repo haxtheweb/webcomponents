@@ -6,12 +6,15 @@
   "settings": {
     "configure": [
       {
+        "property": "source",
         "title": "Súbor so zoznamom (JSON)"
       },
       {
+        "property": "show",
         "title": "Zobrazenie: landed, lab alebo code"
       },
       {
+        "property": "limit",
         "title": "Najviac ľudí na zobrazenie (0 sú všetci)"
       }
     ]

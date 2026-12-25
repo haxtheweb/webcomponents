@@ -6,18 +6,22 @@
   "settings": {
     "configure": [
       {
+        "property": "docsSrc",
         "title": "د اسنادو د معلوماتو دوتنه",
         "description": "د اسنادو معلومات چې له عنصر سره راځي (lib/tag.docs.json)."
       },
       {
+        "property": "motionSrc",
         "title": "د لارښوونې سټوري‌بورډ",
         "description": "د حرکت سټوري‌بورډ چې له عنصر سره راځي (tag.motion.json). اختیاري."
       },
       {
+        "property": "videoSrc",
         "title": "ویډیويي ښوونه",
         "description": "د عنصر په اړه یوه لنډه ویډیو (YouTube، Vimeo یا ویډیو دوتنه). د اسنادو په معلوماتو کې ویډیو بدلوي."
       },
       {
+        "property": "tab",
         "title": "په ټب کې پرانیستل",
         "description": "کوم ټب لومړی ښودل کېږي.",
         "options": {
@@ -29,20 +33,24 @@
         }
       },
       {
+        "property": "autoplay",
         "title": "لارښوونه اتومات وچلوئ",
         "description": "لارښوونه همدا چې پلېیر ښکاره شي پیل کړئ. که لوستونکی کم حرکت غوره کړي، له پامه غورځول کېږي."
       }
     ],
     "advanced": [
       {
+        "property": "topic",
         "title": "د لارښوونې موضوع",
         "description": "د هغو عناصرو لپاره چې څو لارښوونې لري، کومه موضوع لومړی پرانیستل شي (د بېلګې په توګه add-blocks). د اصلي لپاره یې تش پرېږدئ."
       },
       {
+        "property": "demoHref",
         "title": "د ژوندۍ ښودنې لینک",
         "description": "د ښودنې سرچینه پرانیزئ تڼۍ چېرته ځي. په ډیفالټ ډول په زېرمه کې د demo فولډر ته."
       },
       {
+        "property": "docsHref",
         "title": "د اسنادو لینک",
         "description": "د بشپړو اسنادو تڼۍ چېرته ځي، د بېلګې په توګه د Learn HAX اړونده پاڼه."
       }

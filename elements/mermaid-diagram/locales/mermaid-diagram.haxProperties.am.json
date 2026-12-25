@@ -6,36 +6,44 @@
   "settings": {
     "configure": [
       {
+        "property": "diagramTitle",
         "title": "ርዕስ",
         "description": "ከሥዕላዊ መግለጫው በላይ የሚታይ እና እንደ ስሙ የሚያገለግል።"
       },
       {
+        "property": "code",
         "title": "የሥዕላዊ መግለጫ ምንጭ",
         "description": "የ Mermaid ጽሑፍ፣ ለምሳሌ፦ flowchart TD፣ ከዚያ በአንድ አገናኝ አንድ መስመር እንደ A[Draft] --> B{Ready?}። ለመሰየም ከቀስት በኋላ |label| ያክሉ። ሲተይቡ ሥዕሉ ይዘምናል።"
       },
       {
+        "property": "description",
         "title": "የጽሑፍ አማራጭ",
         "description": "ማየት ለማይችሉ ሰዎች ሥዕላዊ መግለጫው የሚያሳየውን ይግለጹ። በፍሰት ገበታ ላይ ደረጃዎቹ ለእርስዎ እንዲዘረዘሩ ባዶ ይተዉት።"
       },
       {
+        "slot": "caption",
         "title": "መግለጫ ጽሑፍ",
         "description": "ከሥዕላዊ መግለጫው ስር የሚታይ አማራጭ መግለጫ ጽሑፍ።"
       },
       {
+        "property": "showSource",
         "title": "ምንጩን አሳይ",
         "description": "የሥዕላዊ መግለጫውን ጽሑፍ ከሥዕሉ ጎን አሳይ።"
       },
       {
+        "property": "showDescription",
         "title": "የጽሑፍ አማራጩን አሳይ",
         "description": "የጽሑፍ አማራጩን ከሥዕሉ ስር አሳይ። ለማያ ገጽ አንባቢዎች ሁልጊዜ ይገኛል።"
       }
     ],
     "advanced": [
       {
+        "property": "src",
         "title": "የምንጭ ፋይል",
         "description": "ከላይ ካለው ጽሑፍ ይልቅ የሚሳል የ .mmd ፋይል አድራሻ (https ወይም በዚህ ድረ-ገጽ ላይ ያለ ዱካ)።"
       },
       {
+        "property": "accentColor",
         "title": "የማድመቂያ ቀለም",
         "description": "በራስጌው ውስጥ ያለው የአዶ ቺፕ ቀለም።"
       }
