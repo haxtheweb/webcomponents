@@ -56,6 +56,7 @@
     "node_modules/@haxtheweb/simple-icon/lib/svgs/*/*.svg",
     "node_modules/@haxtheweb/hax-iconset/lib/svgs/*/*.svg",
     "node_modules/@haxtheweb/*/icons/*.svg",
+    "node_modules/@haxtheweb/awesome-explosion/assets/*",
     "node_modules/lunr/lunr.js",
     "node_modules/msr/MediaStreamRecorder.min.js",
     "node_modules/@haxtheweb/chartist-render/lib/chartist/dist/chartist.min.js",

@@ -454,6 +454,25 @@ export function clearPageDraft(siteName, itemId) {
   return clearUnsavedWork(pageDraftKey(siteName, itemId));
 }
 
+/**
+ * Keep a draft that was read earlier again (its question was never asked).
+ * A copy kept since is newer work, and stays.
+ * @param {string} siteName
+ * @param {string} itemId
+ * @param {Object} draft from readPageDraft()
+ * @returns {Promise<boolean>} whether it was put back
+ */
+export async function keepPageDraftAgain(siteName, itemId, draft) {
+  if (!draft || (await readPageDraft(siteName, itemId))) {
+    return false;
+  }
+  return saveUnsavedWork(
+    pageDraftKey(siteName, itemId),
+    draft.value,
+    draft.meta,
+  );
+}
+
 /** Every draft kept for a site, newest first. */
 export function listSitePageDrafts(siteName) {
   return listUnsavedWork(`${PREFIX}${part(siteName)}|`);

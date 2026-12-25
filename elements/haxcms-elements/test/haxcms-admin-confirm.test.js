@@ -1,4 +1,5 @@
 import { expect, waitUntil } from "@open-wc/testing";
+import { sendKeys } from "@web/test-runner-commands";
 import {
   adminConfirm,
   adminPrompt,
@@ -69,6 +70,23 @@ describe("haxcms-admin-confirm", () => {
     el.shadowRoot
       .querySelector("dialog")
       .dispatchEvent(new Event("cancel", { cancelable: true }));
+    expect(await answer).to.equal(false);
+  });
+
+  it("ignoreTyping: a key pressed as it opens is typing, not an answer", async () => {
+    let answered = false;
+    const answer = adminConfirm({ title: "Restore?", ignoreTyping: true });
+    answer.then(() => {
+      answered = true;
+    });
+    const el = await current();
+    await sendKeys({ press: "Space" });
+    await sendKeys({ press: "Enter" });
+    expect(answered).to.equal(false);
+    expect(el.shadowRoot.querySelector("dialog").open).to.equal(true);
+    // a moment later the same key answers
+    await waitUntil(() => Date.now() > el._typingUntil);
+    await sendKeys({ press: "Enter" });
     expect(await answer).to.equal(false);
   });
 
