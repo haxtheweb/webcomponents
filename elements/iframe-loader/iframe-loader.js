@@ -180,6 +180,40 @@ export class IframeLoader extends LitElement {
         reflect: true,
         attribute: "local-network",
       },
+      /**
+       * A lab supplier's file (/.well-known/lab-supplier.json, the HAX lab
+       * spec). With one, the block shows a lab from it: what the lab says it
+       * needs, then the lab once the learner starts it. source is then only
+       * the plain address used when the file can't be
+       */
+      manifest: {
+        type: String,
+        reflect: true,
+      },
+      /**
+       * Which of the supplier's labs, as <supplier>#<id>; empty for the
+       * supplier's default
+       */
+      lab: {
+        type: String,
+        reflect: true,
+      },
+      /**
+       * Keep the lab at this version, such as 1.2.0; empty for its current one
+       */
+      version: {
+        type: String,
+        reflect: true,
+      },
+      /**
+       * What the author approved when choosing the lab, written by the editor
+       */
+      approved: {
+        type: String,
+        reflect: true,
+      },
+      _labSource: { state: true },
+      _labReady: { state: true },
     };
   }
   static get styles() {
@@ -260,6 +294,10 @@ export class IframeLoader extends LitElement {
     if (!this.__iframe) {
       return;
     }
+    if (this.manifest) {
+      this._dropFrame();
+      return;
+    }
     if (safeSource && this._consent.allowed) {
       this.__iframe.removeAttribute("data-hax-consent-src");
       if (this.__iframe.getAttribute("src") !== safeSource) {
@@ -272,11 +310,33 @@ export class IframeLoader extends LitElement {
       this.__iframe.removeAttribute("src");
     }
   }
+  /**
+   * A lab is drawn by iframe-loader-lab, so the plain frame goes. Its
+   * address stays in source, and the frame comes back from it when the
+   * manifest is taken away.
+   */
+  _dropFrame() {
+    if (this.__iframe) {
+      this.__iframe.removeEventListener("load", this.__iframeLoadingCallback);
+      this.__iframe.removeAttribute("src");
+      this.__iframe.remove();
+      this.__iframe = null;
+    }
+  }
+  /** What the learner did in the lab, asked of the lab itself */
+  requestEvidence() {
+    const lab = this.shadowRoot.querySelector("iframe-loader-lab");
+    return lab
+      ? lab.requestEvidence()
+      : Promise.reject(new Error("no lab is connected"));
+  }
   constructor() {
     super();
     // nothing is requested from another host until the visitor allows it
     this._consent = new HaxConsentController(this, () =>
-      this._safeSource(this.source),
+      this.manifest
+        ? this._labSource || sanitizeEmbeddableURL(this.manifest, null)
+        : this._safeSource(this.source),
     );
     this.isPDF = false;
     this.disabled = false;
@@ -285,6 +345,12 @@ export class IframeLoader extends LitElement {
     this.allowModals = false;
     this.allowDownloads = false;
     this.localNetwork = false;
+    this.manifest = null;
+    this.lab = null;
+    this.version = null;
+    this.approved = null;
+    this._labSource = null;
+    this._labReady = false;
     this.loading = true;
     this.height = 500;
     this.width = "100%";
@@ -387,7 +453,9 @@ export class IframeLoader extends LitElement {
     if (super.firstUpdated) {
       super.firstUpdated(changedProperties);
     }
-    if (!this.querySelector("iframe")) {
+    if (this.manifest) {
+      this._dropFrame();
+    } else if (!this.querySelector("iframe")) {
       this.__iframe = globalThis.document.createElement("iframe");
       this.__iframe.setAttribute("width", this.width);
       this.__iframe.setAttribute("height", this.height);
@@ -451,6 +519,22 @@ export class IframeLoader extends LitElement {
     }
     this.__observer.disconnect();
   }
+  /** A frame of our own for source, when the author supplied none */
+  _makeFrame() {
+    const safeSource = this._safeSource(this.source);
+    this.__iframe = globalThis.document.createElement("iframe");
+    this.__iframe.setAttribute("width", this.width);
+    this.__iframe.setAttribute("height", this.height);
+    // frames must have a title for WCAG 2.4.1 (axe frame-title)
+    this.__iframe.setAttribute("title", this.title || "Embedded content");
+    // created frames need the load listener as well or loading never
+    // clears and the slotted content stays hidden forever
+    this.__iframe.addEventListener("load", this.__iframeLoadingCallback);
+    this._applySandbox(this.__iframe, safeSource);
+    this._loadFrame(safeSource);
+    this._applyEmbedPolicy(this.__iframe, safeSource);
+    this.appendChild(this.__iframe);
+  }
   /**
    * LitElement lifecycle — derive reactive state before render
    */
@@ -469,6 +553,15 @@ export class IframeLoader extends LitElement {
         this.isPDF = true;
       }
     }
+    if (changedProperties.has("manifest") || changedProperties.has("source")) {
+      this._labSource = null;
+    }
+    if (this.manifest && !this._labReady) {
+      // only a block with a lab loads the code for one
+      import("./lib/iframe-loader-lab.js").then(() => {
+        this._labReady = true;
+      });
+    }
   }
   /**
    * LitElement lifecycle — DOM side-effects post render
@@ -476,6 +569,18 @@ export class IframeLoader extends LitElement {
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);
+    }
+    if (this.manifest) {
+      this._dropFrame();
+      return;
+    }
+    // the manifest was taken away: back to a plain frame
+    if (
+      changedProperties.has("manifest") &&
+      !this.__iframe &&
+      this.hasUpdated
+    ) {
+      this._makeFrame();
     }
     // a change of consent re-renders without a property change: follow it
     if (this.__iframe && !changedProperties.has("source")) {
@@ -492,18 +597,7 @@ export class IframeLoader extends LitElement {
           this._loadFrame(safeSource);
           this._applyEmbedPolicy(this.__iframe, safeSource);
         } else {
-          this.__iframe = globalThis.document.createElement("iframe");
-          this.__iframe.setAttribute("width", this.width);
-          this.__iframe.setAttribute("height", this.height);
-          // frames must have a title for WCAG 2.4.1 (axe frame-title)
-          this.__iframe.setAttribute("title", this.title || "Embedded content");
-          // created frames need the load listener as well or loading never
-          // clears and the slotted content stays hidden forever
-          this.__iframe.addEventListener("load", this.__iframeLoadingCallback);
-          this._applySandbox(this.__iframe, safeSource);
-          this._loadFrame(safeSource);
-          this._applyEmbedPolicy(this.__iframe, safeSource);
-          this.appendChild(this.__iframe);
+          this._makeFrame();
         }
       } else if (["height", "width"].includes(propName)) {
         if (this.__iframe) {
@@ -535,6 +629,16 @@ export class IframeLoader extends LitElement {
       this.__iframe.setAttribute("src", src);
     }
   }
+  // the plain address may be on another host, which has its own consent
+  _labPlain(e) {
+    this._labSource = e.detail.source;
+  }
+  _labApprove(e) {
+    const { manifest, lab, approved } = e.detail;
+    this.manifest = manifest;
+    this.lab = lab;
+    this.approved = approved;
+  }
   render() {
     if (!this._consent.allowed) {
       // the panel stands where the frame will be; the frame waits, unloaded.
@@ -544,6 +648,28 @@ export class IframeLoader extends LitElement {
         <div id="consent">${this._consent.gate()}</div>
         <div id="slot" style="display: none"><slot></slot></div>
       `;
+    }
+    if (this.manifest) {
+      return html`<div id="lab">
+        ${
+          this._labReady
+            ? html`<iframe-loader-lab
+                .manifest="${this.manifest}"
+                .lab="${this.lab || ""}"
+                .version="${this.version || ""}"
+                .approved="${this.approved || ""}"
+                .source="${this.source || ""}"
+                .labTitle="${this.title || ""}"
+                .height="${String(this.height)}"
+                .sandbox="${this._sandboxFor(this.manifest)}"
+                .localNetwork="${this.localNetwork}"
+                .editing="${this.disabled}"
+                @iframe-loader-lab-plain="${this._labPlain}"
+                @iframe-loader-lab-approve="${this._labApprove}"
+              ></iframe-loader-lab>`
+            : ""
+        }
+      </div>`;
     }
     return html`
       <div id="container" class="${this.loading ? "loading" : "loaded"}">
