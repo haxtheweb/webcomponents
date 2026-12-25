@@ -2261,6 +2261,18 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     return null;
   }
 
+  /**
+   * Whether this deployment keeps a provider's key here. A media source that
+   * is a plugin has its key in the plugin's own settings, and the backend
+   * leaves it out of the saved keys (haxtheweb/issues#3567).
+   */
+  _keepsApiKey(field) {
+    return (
+      !this.__apiKeyProviders ||
+      this.__apiKeyProviders.includes(field.storageKey || field.property)
+    );
+  }
+
   _integrationFields() {
     const panel = this._getPanelByKey("integrations");
     if (!panel || !Array.isArray(panel.sections)) {
@@ -2273,7 +2285,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         Array.isArray(section.fields) &&
         section.fields.length > 0
       ) {
-        return section.fields;
+        return section.fields.filter((field) => this._keepsApiKey(field));
       }
     }
     return [];
@@ -2459,6 +2471,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this.apiKeysError = "";
     const response = await this._callAppEndpoint(["getApiKeys"]);
     if (response && response.data && typeof response.data === "object") {
+      this.__apiKeyProviders = Object.keys(response.data);
       this._applyApiKeysRecord(this._normalizeApiKeysRecord(response.data));
       this.__integrationsLoaded = true;
     } else {
@@ -2473,6 +2486,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       apiKeys: payload,
     });
     if (response && response.data && typeof response.data === "object") {
+      this.__apiKeyProviders = Object.keys(response.data);
       this._applyApiKeysRecord(this._normalizeApiKeysRecord(response.data));
       this.__integrationsLoaded = true;
       return true;
