@@ -20,8 +20,12 @@
 import { siteApiFetch, SITE_API_STATE_KEY } from "./site-api-auth-fetch.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
 
+/** On the window once a plugin was turned on or off for this site. */
+export const PLUGINS_CHANGED = "haxcms-plugins-changed";
+
 const PLUGIN_ID = /^[a-z][a-z0-9-]*$/;
-const ROUTE = /^[A-Za-z0-9._~/-]*$/;
+// "%" for path parameters already encoded
+const ROUTE = /^[A-Za-z0-9._~/%-]*$/;
 
 /** The site API base (".../x/api") the registry connected to, or "". */
 function siteApiBase() {

@@ -1,0 +1,7 @@
+{
+  "webmcpAsks": "An agent in this tab asks to do this on your site.",
+  "webmcpDelete": "This can delete or reorganize content.",
+  "webmcpAllow": "Allow once",
+  "webmcpRefuse": "Don't allow",
+  "webmcpMore": "and {count} more"
+}
