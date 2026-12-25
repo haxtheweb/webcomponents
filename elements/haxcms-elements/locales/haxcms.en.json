@@ -501,6 +501,7 @@
   "noTagsSet": "No tags set",
   "currentPageLowercase": "current page",
   "copyLinkToPage": "Copy link to {title}",
+  "shareToClassroom": "Share {title} to Google Classroom",
   "viewPageAsFormat": "View page as {format}",
   "reloadPageUsingQuery": "Reload this page using {query}",
   "printPageAndChildren": "Print this page and its children",
