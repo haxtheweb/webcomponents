@@ -68,6 +68,24 @@
     ],
     "advanced": [
       {
+        "property": "manifest",
+        "title": "Lab supplier file",
+        "description": "For a browser lab: the supplier's file, an address ending in /.well-known/lab-supplier.json. Then use Check the labs in the block to choose one. Learners see what the lab needs and start it themselves.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "lab",
+        "title": "Lab",
+        "description": "Filled in when you choose a lab in the block.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "version",
+        "title": "Lab version",
+        "description": "Keep the lab at one version, such as 1.2.0. Leave empty for its current version.",
+        "inputMethod": "textfield"
+      },
+      {
         "property": "allowForms",
         "title": "Allow forms",
         "description": "Let the embedded page submit forms.",
