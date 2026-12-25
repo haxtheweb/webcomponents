@@ -20,6 +20,7 @@
  * the site token); nothing here takes a token from its caller.
  */
 import { siteApiFetch, SITE_API_STATE_KEY } from "./site-api-auth-fetch.js";
+import { PLUGINS_CHANGED } from "./haxcms-plugin-front-end.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
 
 const PLUGIN_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
@@ -146,10 +147,10 @@ export class HAXCMSSitePluginsAPI {
         if (data.options && typeof data.options === "object") {
           body.options = data.options;
         }
-        return this._send(`${id}/enable`, "POST", { body });
+        return this._changed(this._send(`${id}/enable`, "POST", { body }));
       }
       case "disableSystemPlugin":
-        return this._send(`${id}/disable`, "POST", { body: {} });
+        return this._changed(this._send(`${id}/disable`, "POST", { body: {} }));
       case "getSystemPluginSettings":
         return this._send(`${id}/settings`, "GET");
       case "saveSystemPluginSettings":
@@ -159,6 +160,15 @@ export class HAXCMSSitePluginsAPI {
       default:
         return {};
     }
+  }
+
+  /** tells the page once a plugin was turned on or off, then the answer */
+  async _changed(sending) {
+    const answer = await sending;
+    if (answer && answer.status === 200) {
+      globalThis.dispatchEvent(new CustomEvent(PLUGINS_CHANGED));
+    }
+    return answer;
   }
 
   /** a plugin's site-scope operations, from its own openapi.json */

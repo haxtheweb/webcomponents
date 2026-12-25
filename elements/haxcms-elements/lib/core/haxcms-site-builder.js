@@ -1816,6 +1816,12 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
             this.__disposer.push(initHAXcmsWebMCP(store));
           })
           .catch(() => {});
+        // haxtheweb/issues#3515: and the tools the site's plugins offer
+        import("./utils/HAXCMSPluginWebMCP.js")
+          .then(({ initPluginWebMCP }) => {
+            this.__disposer.push(initPluginWebMCP(store));
+          })
+          .catch(() => {});
       });
     }
     // Theme Preview's Specimen page: drawn in place of the page while on,
