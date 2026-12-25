@@ -37,6 +37,7 @@ import {
   pageDraftReread,
   readPageDraft,
   clearPageDraft,
+  keepPageDraftAgain,
   listSitePageDrafts,
   pageDraftsToResume,
   PAGE_DRAFT_RESUME_MAX,
@@ -53,6 +54,9 @@ import {
   SITE_DETAIL_OPERATIONS,
   IN_PLACE_FIELD_LABELS,
 } from "./utils/HAXCMSInPlaceFields.js";
+
+// how long a person has to stop typing before a question may take the keyboard
+const TYPING_PAUSE_MS = 600;
 
 // every value updateSiteDetails takes, by the name the backends use
 const SITE_DETAIL_VALUE_KEYS = [
@@ -256,6 +260,8 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     this.__refreshWaitingSaves = new Map();
     // the page whose unsaved edits are being kept in this browser
     this.__draftKey = null;
+    // edits kept earlier whose question is still to be asked
+    this.__unaskedDraft = null;
     // the page being edited because its unsaved edits were picked to resume
     this.__resumedDraftId = null;
     this.method = "POST";
@@ -2657,6 +2663,23 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // read before anything new can be kept over it
     const kept = readPageDraft(siteName, item.id);
     const early = this._watchEarlyTyping({ key, siteName, item, body });
+    const typing = this._watchTyping(body);
+    try {
+      await this._offerKeptDraft({
+        key,
+        siteName,
+        item,
+        body,
+        kept,
+        early,
+        typing,
+      });
+    } finally {
+      typing.stop();
+    }
+  }
+  /** _startPageDraft, once what it watches is in place */
+  async _offerKeptDraft({ key, siteName, item, body, kept, early, typing }) {
     await new Promise((resolve) => {
       const done = () => {
         clearTimeout(timer);
@@ -2686,6 +2709,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
       typeof draft.value !== "string" ||
       comparablePageHTML(draft.value) === comparablePageHTML(body.innerHTML)
     ) {
+      this.__unaskedDraft = null;
       if (draft) {
         clearPageDraft(siteName, item.id);
       }
@@ -2737,7 +2761,22 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     let restore = true;
     if (!asked) {
       const { adminConfirm } = await import("./admin/haxcms-admin-confirm.js");
+      // the question takes the keyboard: asked in the middle of a word it
+      // took the letters, and the next space answered it "Keep saved
+      // version", which drops the kept edits. Wait for a pause
+      const unasked = { siteName, itemId: String(item.id), draft };
+      this.__unaskedDraft = unasked;
+      const here = () => this.__draftKey === key && !!this.editMode;
+      await typing.paused(here);
+      if (!here()) {
+        // saved or left before the question: it is asked next time. A save
+        // on its way clears the copy when it lands (_putBackUnaskedDraft)
+        await keepPageDraftAgain(siteName, item.id, draft);
+        return;
+      }
+      this.__unaskedDraft = null;
       restore = await adminConfirm({
+        ignoreTyping: true,
         title: this.t.restoreDraftTitle,
         message,
         confirmLabel: this.t.restoreDraftConfirm,
@@ -2820,6 +2859,48 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // beforeinput fires before the character is in the page
     body.addEventListener("beforeinput", onInput, true);
     return { started: () => started, stop };
+  }
+  /**
+   * Know when the person typing in the page has paused.
+   * @param {HTMLElement} body the hax-body
+   * @returns {{paused: Function, stop: Function}} paused(still) resolves
+   *   once nothing was typed for TYPING_PAUSE_MS (at once when nothing was
+   *   typed), or when still() says there is no more reason to wait
+   */
+  _watchTyping(body) {
+    let last = 0;
+    const onKey = () => {
+      last = Date.now();
+    };
+    const events = ["keydown", "beforeinput"];
+    events.forEach((name) => body.addEventListener(name, onKey, true));
+    return {
+      paused: async (still) => {
+        while (still() && Date.now() - last < TYPING_PAUSE_MS) {
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+      },
+      stop: () =>
+        events.forEach((name) => body.removeEventListener(name, onKey, true)),
+    };
+  }
+  /**
+   * A page was saved before the person was asked about older edits kept for
+   * it. The save dropped the only copy: put it back, to ask next time.
+   * @param {string} siteName
+   * @param {string} itemId the page that was saved
+   */
+  _putBackUnaskedDraft(siteName, itemId) {
+    const unasked = this.__unaskedDraft;
+    if (
+      unasked &&
+      unasked.siteName === siteName &&
+      unasked.itemId === String(itemId)
+    ) {
+      this.__unaskedDraft = null;
+      return keepPageDraftAgain(siteName, itemId, unasked.draft);
+    }
+    return Promise.resolve(false);
   }
   /** Whether the body is in the middle of importing content. */
   _bodyImporting(body) {
@@ -2991,7 +3072,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // (the page that was saved: another one can be open by now)
     const save = this.__pageSave;
     if (save && nodeData && String(nodeData.id) === save.itemId) {
-      markPageDraftSaved(save.siteName, save.itemId, save.sent);
+      markPageDraftSaved(save.siteName, save.itemId, save.sent).then(() =>
+        this._putBackUnaskedDraft(save.siteName, save.itemId),
+      );
     } else if (this.activeItem && this.activeItem.id) {
       markPageDraftSaved(this._siteName(), this.activeItem.id);
     }

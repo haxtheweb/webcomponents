@@ -10,6 +10,8 @@ import "@haxtheweb/hax-body/lib/hax-store.js";
 import {
   pageDraftKey,
   clearAllPageDrafts,
+  keepPageDraftAgain,
+  markPageDraftSaved,
   listSitePageDrafts,
   pageDraftDiffers,
   stopPageDraft,
@@ -1868,6 +1870,78 @@ describe("haxcms-site-editor pages with unsaved edits waiting", () => {
     restore();
     expect(asked).to.equal("yes");
     await close();
+  });
+
+  it("does not ask about kept edits in the middle of typing", async () => {
+    await keep("page-1");
+    const { body, type, started, close } = await openUnsettled();
+    let asked = 0;
+    let last = 0;
+    const restore = answerAdminDialogs({
+      confirm: () => {
+        asked = Date.now();
+        return false;
+      },
+    });
+    body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+    // long enough that the question would have come up in the meantime
+    const begun = Date.now();
+    await waitUntil(
+      () => {
+        type("a");
+        last = Date.now();
+        return asked || last - begun > 1200;
+      },
+      "typed for a while",
+      { interval: 50, timeout: 4000 },
+    );
+    expect(asked, "asked while typing").to.equal(0);
+    await started;
+    restore();
+    expect(asked - last).to.be.at.least(550);
+    await close();
+  });
+
+  it("keeps older edits for next time when saved before the question", async () => {
+    await keep("page-1");
+    const older = (await listSitePageDrafts("se-site"))[0].value;
+    const { body, type, started, close } = await openUnsettled();
+    let asked = 0;
+    const restore = answerAdminDialogs({
+      confirm: () => {
+        asked++;
+        return false;
+      },
+    });
+    body.dispatchEvent(new CustomEvent("hax-body-content-ready"));
+    await waitUntil(() => {
+      type("a");
+      return element.__unaskedDraft;
+    });
+    // Save: the copy of what was typed goes out with it, editing ends
+    await element._keepPageDraft();
+    element.editMode = false;
+    await started;
+    expect(asked).to.equal(0);
+    // the save lands, which drops the copy of what it saved
+    await markPageDraftSaved("se-site", "page-1");
+    await element._putBackUnaskedDraft("se-site", "page-1");
+    const left = await listSitePageDrafts("se-site");
+    expect(left.map((d) => d.value)).to.deep.equal([older]);
+    expect(element.__unaskedDraft).to.equal(null);
+    restore();
+    await close();
+  });
+
+  it("never puts older edits back over newer ones", async () => {
+    await keep("page-1");
+    const draft = (await listSitePageDrafts("se-site"))[0];
+    await saveUnsavedWork(pageDraftKey("se-site", "page-1"), "<p>newer</p>");
+    expect(await keepPageDraftAgain("se-site", "page-1", draft)).to.equal(
+      false,
+    );
+    const left = await listSitePageDrafts("se-site");
+    expect(left.map((d) => d.value)).to.deep.equal(["<p>newer</p>"]);
   });
 
   it("waits for the page's own content before editing it", async () => {

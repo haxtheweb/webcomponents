@@ -11,6 +11,9 @@ import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { dialogClosedSound } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
+// how long after opening a key press still counts as typing (ignoreTyping)
+const TYPING_GRACE_MS = 600;
+
 /**
  * `haxcms-admin-confirm`
  * The HAX UI confirm and prompt: the in-app replacement for the browser's
@@ -62,7 +65,9 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
     this.value = "";
     this.placeholder = "";
     this.required = false;
+    this.ignoreTyping = false;
     this._resolve = null;
+    this._typingUntil = 0;
   }
 
   static get properties() {
@@ -80,6 +85,11 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
       value: { type: String },
       placeholder: { type: String },
       required: { type: Boolean },
+      /**
+       * Opened on its own while someone may be typing: a space or Enter
+       * meant for what they were writing does not answer it
+       */
+      ignoreTyping: { type: Boolean, attribute: "ignore-typing" },
     };
   }
 
@@ -156,6 +166,9 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
           this._finish(false);
           return;
         }
+        if (this.ignoreTyping) {
+          this._typingUntil = Date.now() + TYPING_GRACE_MS;
+        }
         dialog.showModal();
         const first =
           this.mode === "prompt"
@@ -221,6 +234,15 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
     this._finish(true);
   }
 
+  _cancelPressed(e) {
+    // a press by key (detail 0) this soon was typing, not an answer
+    if (e.isTrusted && e.detail === 0 && Date.now() < this._typingUntil) {
+      this._typingUntil = Date.now() + TYPING_GRACE_MS;
+      return;
+    }
+    this._cancel(e);
+  }
+
   _cancel(e) {
     // Escape and the native close both arrive here
     if (e) {
@@ -281,7 +303,7 @@ export class HAXCMSAdminConfirm extends I18NMixin(LitElement) {
               type="button"
               class="hax-ui-btn ghost cancel"
               data-testid="haxcms-admin-confirm-cancel"
-              @click="${this._cancel}"
+              @click="${this._cancelPressed}"
             >
               <simple-icon-lite
                 icon="${HaxUiAdminIcons.close}"
@@ -319,6 +341,7 @@ function _open(options, mode) {
   el.confirmLabel = opts.confirmLabel || "";
   el.cancelLabel = opts.cancelLabel || "";
   el.danger = !!opts.danger;
+  el.ignoreTyping = !!opts.ignoreTyping;
   if (mode === "prompt") {
     el.label = opts.label || "";
     el.value = typeof opts.value === "string" ? opts.value : "";
@@ -331,7 +354,8 @@ function _open(options, mode) {
 
 /**
  * The HAX UI confirm, in place of the browser's confirm().
- * @param {Object} options { title, message, confirmLabel, cancelLabel, danger }
+ * @param {Object} options { title, message, confirmLabel, cancelLabel, danger,
+ *   ignoreTyping }
  * @returns {Promise<boolean>}
  */
 export function adminConfirm(options) {
