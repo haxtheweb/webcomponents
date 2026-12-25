@@ -88,7 +88,10 @@ export function haxcmsToastTone(detail) {
  * - The timer pauses while the pointer is over the toast or focus is in
  *   it, so there is time to read it and use its actions (WCAG 2.2.1).
  * - duration 0 keeps it open until it is closed.
- * - danger is announced as an alert, everything else as a status.
+ * - danger is announced as an alert, everything else politely: once, by
+ *   regions of their own. The card is not a live region, since showing it and
+ *   filling it are two changes and a screen reader read it out for each,
+ *   close button and all (haxtheweb/issues#3562).
  * - Esc closes it while focus is inside; it never takes focus itself.
  * - On touch, swipe it sideways or up to close it, like a phone
  *   notification; the timer and close button still work everywhere.
@@ -513,6 +516,7 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
     this.paused = false;
     this.leaving = false;
     this.sticky = false;
+    this.__sayTimer = null;
     this.__remaining = 0;
     this.__startedAt = 0;
     this.__timer = null;
@@ -541,6 +545,7 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
 
   connectedCallback() {
     super.connectedCallback();
+    this._addRegions();
     const signal = this.windowControllers.signal;
     globalThis.addEventListener(
       "haxcms-toast-hide",
@@ -605,6 +610,7 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
 
   disconnectedCallback() {
     this._clearTimers();
+    this.__regions.forEach((region) => region.remove());
     this.windowControllers.abort();
     super.disconnectedCallback();
   }
@@ -626,12 +632,8 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
     }
     this.tone = haxcmsToastTone(detail);
     this.sticky = !this.duration || !!this.alwaysvisible;
-    this.setAttribute("role", this.tone === "danger" ? "alert" : "status");
-    this.setAttribute(
-      "aria-live",
-      this.tone === "danger" ? "assertive" : "polite",
-    );
     this._startTimer(this.duration);
+    this._announce();
   }
 
   hideSimpleToast(_e) {
@@ -639,6 +641,72 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
       this.awaitingMerlinInput = false;
       this.hide();
     }
+  }
+
+  firstUpdated(changedProperties) {
+    super.firstUpdated(changedProperties);
+    // simple-toast-el makes the whole toast a live region: see _announce
+    ["role", "aria-live", "aria-atomic", "aria-relevant"].forEach((name) =>
+      this.removeAttribute(name),
+    );
+  }
+
+  /**
+   * Two empty regions on the page itself, there from the start. Not in the
+   * card: it leaves and enters the top layer, which rebuilds it for
+   * assistive technology, and Orca then drops what is said from inside it.
+   */
+  _addRegions() {
+    this.__regions = ["status", "alert"].map((role) => {
+      const region = globalThis.document.createElement("div");
+      region.className = "haxcms-toast-said";
+      region.setAttribute("role", role);
+      region.setAttribute(
+        "aria-live",
+        role === "alert" ? "assertive" : "polite",
+      );
+      region.setAttribute("aria-atomic", "true");
+      region.style.cssText =
+        "position:absolute;top:0;left:0;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+      globalThis.document.body.append(region);
+      return region;
+    });
+  }
+
+  _say(words) {
+    const [status, alert] = this.__regions || [];
+    if (status) {
+      const danger = this.tone === "danger";
+      status.textContent = danger ? "" : words;
+      alert.textContent = danger ? words : "";
+    }
+  }
+
+  /**
+   * Say the message and the names of its actions, once, when focus has moved:
+   * saving hands it to the Edit button some 300ms on, and a screen reader
+   * drops what it was about to say for what has focus now. The words leave
+   * again soon, so nobody reading the page finds the message twice.
+   */
+  _announce() {
+    clearTimeout(this.__sayTimer);
+    this._say("");
+    this.__sayTimer = setTimeout(() => {
+      if (!this.opened || !this.isConnected) {
+        return;
+      }
+      const tone = this.tone !== "info" ? `${this.t[this.tone]}:` : "";
+      const actions = [...this.childNodes].map(
+        (node) => node.textContent.trim() || node.getAttribute?.("label") || "",
+      );
+      this._say(
+        [tone, this.text, ...actions]
+          .map((words) => String(words || "").trim())
+          .filter(Boolean)
+          .join(" "),
+      );
+      this.__sayTimer = setTimeout(() => this._say(""), 3000);
+    }, 800);
   }
 
   /** entrance only; the exit is timed here so it can pause */
@@ -690,6 +758,7 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
   }
 
   _clearTimers() {
+    clearTimeout(this.__sayTimer);
     if (this.__timer) {
       clearTimeout(this.__timer);
       this.__timer = null;
@@ -823,6 +892,7 @@ export class HAXCMSToast extends I18NMixin(RPGCharacterToast) {
 
   hide() {
     this._clearTimers();
+    this._say("");
     this.leaving = false;
     this.paused = false;
     // closing sets opened to false, and the base class answers that by
