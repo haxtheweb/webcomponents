@@ -37,6 +37,7 @@
   "schema": "Schema contracts",
   "rel": "Relationships",
   "dragHint": "Drag to pan · pinch or Ctrl + scroll to zoom",
+  "tileKeys": "Arrow keys go from tile to tile",
   "prerelease": "Pre-release",
   "planned": "Planned",
   "gap": "Gap",

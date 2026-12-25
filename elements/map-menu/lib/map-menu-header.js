@@ -43,7 +43,7 @@ class MapMenuHeader extends I18NMixin(LitElement) {
         :host(:dir(rtl)) {
           --map-menu-item-active-accent-direction: -1;
         }
-        :host([active]) button {
+        :host([active]) .control {
           color: var(
             --map-menu-item-a-active-color,
             var(--map-menu-item-a-color, inherit)
@@ -70,10 +70,10 @@ class MapMenuHeader extends I18NMixin(LitElement) {
         }
         /* hover / focus (and the path to it) look like the open page unless
            a theme gives them their own pair (--map-menu-item-a-hover-*) */
-        :host([hovered]) button,
-        a:hover button,
-        a:focus-within button,
-        a:focus button {
+        :host([hovered]) .control,
+        a:hover .control,
+        a:focus-within .control,
+        a:focus .control {
           color: var(
             --map-menu-item-a-hover-color,
             var(
@@ -113,6 +113,9 @@ class MapMenuHeader extends I18NMixin(LitElement) {
           --simple-icon-width: var(--map-menu-item-icon-height);
         }
 
+        a:focus-visible {
+          outline-offset: -2px;
+        }
         .title {
           text-transform: var(--map-menu-text-transform, none);
           font-size: var(--map-menu-font-size);
@@ -126,7 +129,14 @@ class MapMenuHeader extends I18NMixin(LitElement) {
           overflow-wrap: anywhere;
         }
 
-        button {
+        /* the row is drawn by this span, not by a button: a button in a link
+           is invalid, and was read out as "button link". The size is the one
+           a button's text has, which rows without a menu font size kept */
+        .control {
+          box-sizing: border-box;
+          font-size: 13.3333px;
+          font-weight: normal;
+          letter-spacing: normal;
           transition: var(--ddd-duration-normal, 0.3s) ease-in all;
           cursor: pointer;
           font-family: inherit;
@@ -168,10 +178,10 @@ class MapMenuHeader extends I18NMixin(LitElement) {
         :host([hide-in-menu]) {
           display: none !important;
         }
-        :host(:not([icon=""])) button {
+        :host(:not([icon=""])) .control {
           padding-left: 0;
         }
-        :host(:not([icon=""])[is-flex]) button {
+        :host(:not([icon=""])[is-flex]) .control {
           padding: var(--map-menu-header-button-padding);
         }
         .ops {
@@ -217,8 +227,8 @@ class MapMenuHeader extends I18NMixin(LitElement) {
    * LitElement life cycle - render callback
    */
   render() {
-    return html` <a tabindex="-1" href="${this.url}" title="${this.itemtitle}">
-        <button>
+    return html` <a href="${this.url}" title="${this.itemtitle}">
+        <span class="control">
           ${
             !this.published
               ? html`<simple-icon-lite
@@ -247,7 +257,7 @@ class MapMenuHeader extends I18NMixin(LitElement) {
               : ``
           }
           <div class="title">${this.itemtitle}</div>
-        </button>
+        </span>
       </a>
       ${
         this.editControls && this.active

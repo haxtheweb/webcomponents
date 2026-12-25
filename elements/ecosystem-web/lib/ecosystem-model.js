@@ -1014,3 +1014,78 @@ export function searchNodes(M, q) {
     .sort((a, b) => a.s - b.s || a.n.label.localeCompare(b.n.label))
     .map((x) => x.n);
 }
+
+/** The arrow keys, as x and y. */
+const ARROW_KEYS = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+
+/** How far a tile is in a direction, more when it is off to the side. */
+function costToward(from, to, [dx, dy]) {
+  const x = to.x - from.x;
+  const y = to.y - from.y;
+  const ahead = x * dx + y * dy;
+  if (ahead <= 0.5) return Infinity;
+  return ahead + 2 * (Math.abs(x * dy) + Math.abs(y * dx));
+}
+
+/**
+ * Where each arrow key goes from each tile: the nearest tile that way. Every
+ * tile can be reached: one that is nobody's nearest takes over the arrow that
+ * points at it best and that nothing else depends on.
+ * @param {object[]} nodes tiles with an id, x and y; the walk starts at the first
+ * @returns {Map<string, object>} tile id to { ArrowLeft: id, ... }
+ */
+export function arrowMap(nodes) {
+  const map = new Map();
+  nodes.forEach((from) => {
+    const go = {};
+    Object.keys(ARROW_KEYS).forEach((key) => {
+      let least = Infinity;
+      nodes.forEach((to) => {
+        const cost = costToward(from, to, ARROW_KEYS[key]);
+        if (cost < least) {
+          least = cost;
+          go[key] = to.id;
+        }
+      });
+    });
+    map.set(from.id, go);
+  });
+  const reached = () => {
+    const seen = new Set(nodes.length ? [nodes[0].id] : []);
+    seen.forEach((id) =>
+      Object.values(map.get(id)).forEach((next) => seen.add(next)),
+    );
+    return seen;
+  };
+  let seen = reached();
+  nodes.forEach((lost) => {
+    if (seen.has(lost.id)) return;
+    const ways = nodes
+      .filter((n) => seen.has(n.id))
+      .flatMap((n) =>
+        Object.keys(ARROW_KEYS).map((key) => ({
+          go: map.get(n.id),
+          key,
+          cost: costToward(n, lost, ARROW_KEYS[key]),
+        })),
+      )
+      .filter((way) => way.cost < Infinity)
+      .sort((a, b) => a.cost - b.cost);
+    for (const { go, key } of ways) {
+      const was = go[key];
+      go[key] = lost.id;
+      const now = reached();
+      if ([...seen].every((id) => now.has(id))) {
+        seen = now;
+        return;
+      }
+      go[key] = was;
+    }
+  });
+  return map;
+}

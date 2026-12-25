@@ -118,6 +118,7 @@ class ImageInspector extends I18NMixin(LitElement) {
       mirrorImage: "Mirror image",
       openInNewWindow: "Open in new window",
       imageTools: "Image tools",
+      imageViewer: "Image: arrow keys move, plus and minus zoom",
     };
     this.registerLocalization({
       context: this,
@@ -199,7 +200,11 @@ class ImageInspector extends I18NMixin(LitElement) {
           <slot name="toolbar"></slot>
         </div>
       </div>
-      <img-pan-zoom id="img" src="${this.src}"></img-pan-zoom>
+      <img-pan-zoom
+        id="img"
+        src="${this.src}"
+        label="${this.t.imageViewer}"
+      ></img-pan-zoom>
       <slot></slot>
     `;
   }

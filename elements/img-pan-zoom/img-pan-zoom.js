@@ -133,6 +133,12 @@ class ImgPanZoom extends LitElement {
         attribute: "page",
       },
       /**
+       * accessible name of the viewer, which takes focus for its keys
+       */
+      label: {
+        type: String,
+      },
+      /**
        * aria-describedby attribute
        */
       describedBy: {
@@ -431,6 +437,7 @@ class ImgPanZoom extends LitElement {
     this.preserveViewport = false;
     this.showReferenceStrip = false;
     this.referenceStripScroll = "horizontal";
+    this.label = "Image: arrow keys move, plus and minus zoom";
 
     const basePath = new URL("./img-pan-zoom.js", import.meta.url).href.replace(
       "/img-pan-zoom.js",
@@ -490,6 +497,7 @@ class ImgPanZoom extends LitElement {
           ? "inline-block"
           : "none";
       if (propName == "fullscreenToggled") this._setFullscreen();
+      if (propName === "label") this._nameViewer();
       if (propName == "flipToggled" && this.viewer && this.viewer.viewport)
         this.viewer.viewport.setFlip(this.flipToggled);
       if (propName == "page" && this.viewer)
@@ -537,6 +545,16 @@ class ImgPanZoom extends LitElement {
   /**
    * life cycle
    */
+  /**
+   * The drawing takes focus and its own keys (arrows move, + and - zoom,
+   * 0 resets), so it has to say what it is
+   */
+  _nameViewer() {
+    const canvas = this.viewer && this.viewer.canvas;
+    if (!canvas) return;
+    canvas.setAttribute("role", "application");
+    canvas.setAttribute("aria-label", this.label);
+  }
   disconnectedCallback() {
     super.disconnectedCallback();
     this.windowControllers.abort();
@@ -592,6 +610,7 @@ class ImgPanZoom extends LitElement {
           zoomOutButton: this.zoomOutButton,
           tileSources: tileSources,
         });
+      this._nameViewer();
       if (this.viewer) {
         this.viewer.goToPage(0);
         this._setFullscreen();

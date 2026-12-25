@@ -21,7 +21,7 @@ describe("map-menu-header", () => {
     expect(el.t.pageIsUnpublished).to.equal("Page is unpublished");
   });
 
-  it("renders the header link, button and title", async () => {
+  it("renders the header as one link with its title", async () => {
     const el = await fixture(
       html`<map-menu-header
         itemtitle="Header One"
@@ -36,7 +36,9 @@ describe("map-menu-header", () => {
     expect(el.shadowRoot.querySelector(".title").textContent).to.equal(
       "Header One",
     );
-    expect(el.shadowRoot.querySelector("button") === null).to.equal(false);
+    // a button in a link is invalid, and was read out as "button link"
+    expect(el.shadowRoot.querySelector("a button") === null).to.equal(true);
+    expect(el.shadowRoot.querySelector("a").tabIndex).to.equal(0);
   });
 
   it("marks unpublished headers and their icon", async () => {

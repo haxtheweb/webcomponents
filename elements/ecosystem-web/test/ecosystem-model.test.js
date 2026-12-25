@@ -1,5 +1,6 @@
 import { expect } from "@open-wc/testing";
 import {
+  arrowMap,
   parseWeb,
   attachDetails,
   layoutWeb,
@@ -292,5 +293,38 @@ describe("ecosystem-model", () => {
     // a connection's verb finds both ends
     expect(searchNodes(M, "speaks").map((n) => n.id)).to.deep.equal(["b", "c"]);
     expect(searchNodes(M, "")).to.deep.equal([]);
+  });
+
+  it("sends each arrow key to the nearest tile that way, and misses none", () => {
+    const at = (id, x, y) => ({ id, x, y });
+    const cross = [
+      at("hub", 0, 0),
+      at("east", 100, 0),
+      at("far", 200, 10),
+      at("south", 5, 100),
+    ];
+    const go = arrowMap(cross).get("hub");
+    expect(go.ArrowRight).to.equal("east");
+    expect(go.ArrowDown).to.equal("south");
+    expect(go.ArrowLeft).to.equal(undefined);
+    // "shy" is nobody's nearest in any direction
+    const crowd = [
+      at("hub", 0, 0),
+      at("n", 0, -50),
+      at("e", 50, 0),
+      at("s", 0, 50),
+      at("w", -50, 0),
+      at("ne", 60, -60),
+      at("shy", 200, 200),
+      at("se", 60, 60),
+      at("east", 400, 60),
+      at("south", 60, 400),
+    ];
+    const map = arrowMap(crowd);
+    const seen = new Set(["hub"]);
+    seen.forEach((id) =>
+      Object.values(map.get(id)).forEach((next) => seen.add(next)),
+    );
+    expect(seen.size).to.equal(crowd.length);
   });
 });

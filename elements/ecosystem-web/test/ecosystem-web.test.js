@@ -127,6 +127,52 @@ describe("ecosystem-web", () => {
     );
   });
 
+  // WCAG 2.4.3: hax.cloud's web was 161 Tab stops
+  describe("the keyboard in the drawing", () => {
+    const stops = () => [
+      ...element.renderRoot.querySelectorAll('.nodes .node[tabindex="0"]'),
+    ];
+    const press = async (key) => {
+      element.renderRoot.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true, composed: true }),
+      );
+      await element.updateComplete;
+    };
+
+    it("is one Tab stop, on the hub", () => {
+      expect(stops().map((n) => n.dataset.id)).to.deep.equal(["people"]);
+    });
+
+    it("goes to every tile by arrow keys, and Tab stays on the last one", async () => {
+      stops()[0].focus();
+      const seen = new Set(["people"]);
+      const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"];
+      for (let i = 0; i < 24; i++) {
+        await press(keys[(i * 7 + (i >> 2)) % 4]);
+        const at = element.renderRoot.activeElement;
+        seen.add(at.dataset.id);
+        expect(stops()).to.deep.equal([at]);
+      }
+      expect(seen.size).to.equal(3);
+      await press("Home");
+      expect(element.renderRoot.activeElement.dataset.id).to.equal("people");
+      await press("Enter");
+      expect(element.node).to.equal("people");
+    });
+
+    it("keeps to the tiles a tour shows, and steps no tour", async () => {
+      element.pickTour("everyone");
+      element.playing = false;
+      element.step = 0;
+      await element.updateComplete;
+      expect(stops().map((n) => n.dataset.id)).to.deep.equal(["people"]);
+      stops()[0].focus();
+      await press("ArrowRight");
+      expect(element.step).to.equal(0);
+      expect(element.renderRoot.activeElement.dataset.id).to.equal("people");
+    });
+  });
+
   it("hides tiles a tour step has not reached", async () => {
     element.pickTour("everyone");
     element.goStep(0);

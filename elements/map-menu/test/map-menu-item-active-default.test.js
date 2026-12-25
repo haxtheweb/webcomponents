@@ -12,8 +12,8 @@ describe("map-menu-item active row default", () => {
     );
     const el = wrap.querySelector("map-menu-item");
     await el.updateComplete;
-    const button = el.shadowRoot.querySelector("button");
-    const bg = getComputedStyle(button).backgroundColor;
+    const row = el.shadowRoot.querySelector(".control");
+    const bg = getComputedStyle(row).backgroundColor;
     expect(bg).to.not.equal("rgb(0, 0, 0)");
     // a translucent tint, so the text keeps its contrast with the page
     const alpha =
@@ -32,8 +32,8 @@ describe("map-menu-item active row default", () => {
     );
     const el = wrap.querySelector("map-menu-item");
     await el.updateComplete;
-    const button = el.shadowRoot.querySelector("button");
-    expect(getComputedStyle(button).backgroundColor).to.equal("rgb(0, 0, 0)");
-    expect(getComputedStyle(button).color).to.equal("rgb(255, 255, 255)");
+    const row = el.shadowRoot.querySelector(".control");
+    expect(getComputedStyle(row).backgroundColor).to.equal("rgb(0, 0, 0)");
+    expect(getComputedStyle(row).color).to.equal("rgb(255, 255, 255)");
   });
 });

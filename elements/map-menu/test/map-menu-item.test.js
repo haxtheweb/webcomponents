@@ -20,7 +20,7 @@ describe("map-menu-item", () => {
     expect(el.t.pageIsUnpublished).to.equal("Page is unpublished");
   });
 
-  it("renders a link, button, title and placeholder icon", async () => {
+  it("renders one link, title and placeholder icon", async () => {
     const el = await fixture(
       html`<map-menu-item
         itemtitle="Item One"
@@ -32,7 +32,9 @@ describe("map-menu-item", () => {
     expect(link === null).to.equal(false);
     expect(link.getAttribute("href")).to.equal("/item-one");
     expect(link.getAttribute("title")).to.equal("Item One");
-    expect(el.shadowRoot.querySelector("button") === null).to.equal(false);
+    // a button in a link is invalid, and was read out as "button link"
+    expect(el.shadowRoot.querySelector("a button") === null).to.equal(true);
+    expect(el.shadowRoot.querySelector("a").tabIndex).to.equal(0);
     expect(el.shadowRoot.querySelector(".title").textContent).to.equal(
       "Item One",
     );
