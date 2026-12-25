@@ -51,7 +51,7 @@ import {
   XAPI_EXTENSIONS,
   XAPI_ITEM_DELIMITER,
 } from "@haxtheweb/user-action/lib/xapi.js";
-import { XAPI_VOCABULARY } from "@haxtheweb/user-action/lib/xapi-vocabulary.js";
+import { xapiTracked } from "@haxtheweb/user-action/lib/xapi-tracking.js";
 import {
   LearnerOutlineStyles,
   learnerOutlineModel,
@@ -245,9 +245,7 @@ export function activityKindOf(tag) {
   if (t.indexOf("flash-card") === 0) {
     return "cards";
   }
-  const v = Object.prototype.hasOwnProperty.call(XAPI_VOCABULARY, t)
-    ? XAPI_VOCABULARY[t]
-    : null;
+  const v = xapiTracked(t);
   const type = v && v.objectType ? String(v.objectType) : "";
   if (type.endsWith("/media")) {
     return t.indexOf("audio") !== -1 ? "audio" : "videos";

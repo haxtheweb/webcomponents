@@ -33,9 +33,9 @@ import {
   legacyActivityId,
 } from "@haxtheweb/user-action/lib/xapi.js";
 import {
-  XAPI_VOCABULARY,
-  XAPI_TRACKABLE_TAGS,
-} from "@haxtheweb/user-action/lib/xapi-vocabulary.js";
+  xapiTracked,
+  xapiTrackableTags,
+} from "@haxtheweb/user-action/lib/xapi-tracking.js";
 
 // wrappers that report learner data for a player authored inside them (as
 // in haxcms-learner-progress.js)
@@ -60,9 +60,7 @@ export function learnerItemKind(item) {
   if (tag.indexOf("flash-card") === 0) {
     return "cards";
   }
-  const v = Object.prototype.hasOwnProperty.call(XAPI_VOCABULARY, tag)
-    ? XAPI_VOCABULARY[tag]
-    : null;
+  const v = xapiTracked(tag);
   const type = v && v.objectType ? String(v.objectType) : "";
   if (type.endsWith("/media")) {
     return tag.indexOf("audio") !== -1 ? "audio" : "video";
@@ -133,12 +131,11 @@ export function learnerItemName(el) {
  */
 export function learnerTrackableElements(root, all) {
   const scope = root || store.themeElement || globalThis.document;
-  if (!scope || !scope.querySelectorAll || !XAPI_TRACKABLE_TAGS.length) {
+  const tags = xapiTrackableTags();
+  if (!scope || !scope.querySelectorAll || !tags.length) {
     return [];
   }
-  return Array.from(
-    scope.querySelectorAll(XAPI_TRACKABLE_TAGS.join(",")),
-  ).filter(
+  return Array.from(scope.querySelectorAll(tags.join(","))).filter(
     (el) =>
       !(el.parentElement && el.parentElement.closest(MEDIA_WRAPPERS)) &&
       (all ||

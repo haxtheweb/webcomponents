@@ -22,7 +22,8 @@
  * Kept free of UI so it can move into a plugin with the report element
  * (learning-activity-report.js).
  */
-import { XAPI_VOCABULARY } from "@haxtheweb/user-action/lib/xapi-vocabulary.js";
+import { xapiVocabulary } from "@haxtheweb/user-action/lib/xapi-tracking.js";
+import { loadPluginXapi } from "../utils/haxcms-plugin-xapi.js";
 import { parseHtml } from "./insights-html.js";
 import {
   fetchInsightsPages,
@@ -71,12 +72,15 @@ export function activityGroupOf(entry) {
 
 /**
  * The vocabulary as a Map of tag -> entry (plus its group), sorted by tag.
- * @param {Object} [vocabulary] default the generated XAPI_VOCABULARY
+ * @param {Object} [vocabulary] default xapiVocabulary(): HAX's own elements
+ *   and the blocks of the site's plugins
  * @returns {Map<string, Object>}
  */
 export function vocabularyMap(vocabulary) {
   const source =
-    vocabulary && typeof vocabulary === "object" ? vocabulary : XAPI_VOCABULARY;
+    vocabulary && typeof vocabulary === "object"
+      ? vocabulary
+      : xapiVocabulary();
   const map = new Map();
   Object.keys(source)
     .sort()
@@ -306,7 +310,7 @@ export function trackableCountsById() {
  * @param {Object} [opts]
  * @param {string} [opts.rootId] page id; "" or missing = whole site
  * @param {Object} [opts.manifest] site.json; default the site store's
- * @param {Object} [opts.vocabulary] default XAPI_VOCABULARY
+ * @param {Object} [opts.vocabulary] default xapiVocabulary()
  * @param {function} [opts.fetchImpl] see loadInsightsPages()
  * @param {string} [opts.baseUrl] see resolveSiteUrls()
  * @param {AbortSignal} [opts.signal]
@@ -314,6 +318,10 @@ export function trackableCountsById() {
  */
 export async function scanLearningActivity(opts = {}) {
   const rootId = typeof opts.rootId === "string" ? opts.rootId.trim() : "";
+  if (!opts.vocabulary) {
+    // the blocks of the site's plugins count too
+    await loadPluginXapi();
+  }
   const vocab = vocabularyMap(opts.vocabulary);
   const loaded = await loadInsightsPages({
     scope: rootId ? "branch" : "site",
@@ -443,6 +451,7 @@ export async function ensureTrackable(ids, opts = {}) {
       urls: resolveSiteUrls(opts),
       fetchImpl: opts.fetchImpl,
     });
+    await loadPluginXapi();
     const vocab = vocabularyMap();
     pages.forEach((p) => {
       if (p && p.item && p.item.id) {
