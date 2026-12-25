@@ -1920,8 +1920,10 @@ export class EcosystemWeb extends DDDSuper(I18NMixin(LitElement)) {
     this._cam = null;
     this._fit(false);
   }
+  /** the web on screen, with its tiles placed (reading geo places them) */
   get _M() {
-    return this._models ? this._models[this.web] : null;
+    const M = this._models ? this._models[this.web] : null;
+    return M && M.geo ? M : null;
   }
   _webTitle(id) {
     if (id === "main") return this.t.ecosystemWeb;

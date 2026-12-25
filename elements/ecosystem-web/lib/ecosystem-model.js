@@ -546,7 +546,14 @@ export function buildWebs(bundle) {
     const M = parseWeb(r.mmd);
     models[id] = M;
     attachDetails(M, r.json, lookup);
-    M.geo = layoutWeb(M);
+    // placed the first time it is read: a bundle holds many webs, and most
+    // are never drawn. Placing also sets each node's x, y and a, so read geo
+    // before those.
+    let geo = null;
+    Object.defineProperty(M, "geo", {
+      enumerable: true,
+      get: () => (geo = geo || layoutWeb(M)),
+    });
     M.id = id;
     return M;
   };

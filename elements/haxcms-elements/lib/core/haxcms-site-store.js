@@ -645,15 +645,15 @@ class Store {
         this.renumberedOrderIds.add(item.id);
       }
     });
-    let newItems = [];
-    // build a new array in the correct order by pushing the old items around
-    for (let key in correctOrder) {
-      newItems.push(
-        manifest.items.find((element) => {
-          return element.id === correctOrder[key];
-        }),
-      );
-    }
+    // build a new array in the correct order by pushing the old items around;
+    // the first item with an id wins
+    const itemsById = new Map();
+    manifest.items.forEach((item) => {
+      if (!itemsById.has(item.id)) {
+        itemsById.set(item.id, item);
+      }
+    });
+    const newItems = correctOrder.map((id) => itemsById.get(id));
     // support for language being defined in the manifest of the site
     if (globalThis.document.documentElement && manifest.metadata.site.lang) {
       globalThis.document.documentElement.lang = manifest.metadata.site.lang;

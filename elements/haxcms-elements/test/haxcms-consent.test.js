@@ -1,6 +1,8 @@
-import { fixture, expect, html, aTimeout } from "@open-wc/testing";
+import { fixture, expect, html, aTimeout, waitUntil } from "@open-wc/testing";
 import "../lib/core/haxcms-site-builder.js";
 import "../lib/core/haxcms-site-editor-ui.js";
+import { store } from "../lib/core/haxcms-site-store.js";
+import { autorun, toJS } from "mobx";
 import { HaxConsent } from "@haxtheweb/utils/lib/hax-consent.js";
 
 // HAXcms asks for Google Analytics consent whenever a site has a gaID, and
@@ -58,6 +60,38 @@ describe("haxcms-site-builder Google Analytics consent", () => {
     ).to.equal(1);
     await builder._consentGate(manifest(null));
     expect(bar()).to.not.exist;
+  });
+
+  it("follows the store's own manifest: a gaID added, then removed", async () => {
+    const saved = toJS(store.manifest);
+    const tick = () => waitUntil(() => runs.length && runs.at(-1).done);
+    const runs = [];
+    store.manifest = {
+      ...manifest("G-ABC123", ["welcome", "privacy"]),
+    };
+    store.manifest.metadata.site.settings.gaID = null;
+    const stop = autorun(() => {
+      const run = { done: false };
+      runs.push(run);
+      builder._consentGate(store.manifest).then(() => (run.done = true));
+    });
+    try {
+      await tick();
+      expect(bar()).to.not.exist;
+      expect(HaxConsent.choicesUrl).to.equal("privacy");
+      store.manifest.metadata.site.settings.gaID = "G-ABC123";
+      await tick();
+      expect(bar()).to.exist;
+      store.manifest.items[1].slug = "about";
+      await tick();
+      expect(HaxConsent.choicesUrl).to.equal(null);
+      store.manifest.metadata.site.settings.gaID = null;
+      await tick();
+      expect(bar()).to.not.exist;
+    } finally {
+      stop();
+      store.manifest = saved;
+    }
   });
 });
 

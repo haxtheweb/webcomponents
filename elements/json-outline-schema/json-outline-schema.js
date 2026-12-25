@@ -601,16 +601,28 @@ class JsonOutlineSchema extends HTMLElement {
   unflattenItems(items, parent, tree) {
     tree = typeof tree !== "undefined" ? tree : [];
     parent = typeof parent !== "undefined" ? parent : { id: null };
-    let children = items.filter((child) => {
-      return child.parent === parent.id;
-    });
-    if (children.length) {
-      if (!parent.id) {
-        tree = children;
+    // group once by parent, so a large outline is read once instead of once
+    // per item
+    const byParent = new Map();
+    items.forEach((item) => {
+      if (byParent.has(item.parent)) {
+        byParent.get(item.parent).push(item);
       } else {
-        parent.children = children;
+        byParent.set(item.parent, [item]);
       }
-      // sort order at this level
+    });
+    const nest = (level) => {
+      if (!byParent.has(level.id)) {
+        return;
+      }
+      // sort order at this level, on a list of its own: two items may share
+      // an id, and each gets its own children array
+      const children = byParent.get(level.id).slice();
+      if (level.id) {
+        level.children = children;
+      } else if (level === parent) {
+        tree = children;
+      }
       children.sort((a, b) => {
         if (a.order < b.order) {
           return -1;
@@ -622,13 +634,12 @@ class JsonOutlineSchema extends HTMLElement {
       // forcibly reset the order based on how many child there are
       // the previous sort will respect the order they came in
       // and then this one ensures duplicate entries get healed
-      children.map((item, i) => {
-        children[i].order = i;
+      children.forEach((child, i) => {
+        child.order = i;
       });
-      children.forEach((child) => {
-        this.unflattenItems(items, child);
-      });
-    }
+      children.forEach((child) => nest(child));
+    };
+    nest(parent);
     return tree;
   }
   /**

@@ -1851,14 +1851,14 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
     // HaxConsent says "allow". Withdrawing every choice brings the bar back.
     this.__disposer.push(
       autorun(() => {
-        this._consentGate(toJS(store.manifest));
+        this._consentGate(store.manifest);
       }),
     );
     globalThis.addEventListener(
       "hax-consent-changed",
       (e) => {
         if (e.detail && e.detail.service === "google-analytics") {
-          this._consentGate(toJS(store.manifest));
+          this._consentGate(store.manifest);
         }
       },
       { signal: this.windowControllers.signal },
@@ -1961,7 +1961,10 @@ class HAXCMSSiteBuilder extends I18NMixin(LitElement) {
    * Show or take down the Google Analytics consent bar for this manifest,
    * and point consent notices at the site's privacy page when it has one
    * (slug "privacy", as the site skeletons ship it).
-   * @param {Object} manifest the site manifest (plain object)
+   * It reads what it needs before it waits for anything, so an autorun that
+   * passes the store's own manifest runs again when the gaID or a page's
+   * slug changes; a copy would cost a clone of every page.
+   * @param {Object} manifest the site manifest (the store's, or a plain one)
    */
   async _consentGate(manifest) {
     if (!manifest || !manifest.metadata) {
