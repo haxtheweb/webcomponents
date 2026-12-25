@@ -6,7 +6,11 @@ import { createEditSlugProgram } from "../lib/core/utils/EditSlugProgram.js";
 import { createEditDescriptionProgram } from "../lib/core/utils/EditDescriptionProgram.js";
 import { createEditTagsProgram } from "../lib/core/utils/EditTagsProgram.js";
 import { createEditIconProgram } from "../lib/core/utils/EditIconProgram.js";
-import { createSharePageProgram } from "../lib/core/utils/SharePageProgram.js";
+import {
+  classroomShareLink,
+  createSharePageProgram,
+  publicPageAddress,
+} from "../lib/core/utils/SharePageProgram.js";
 import { createPageAsDataProgram } from "../lib/core/utils/PageAsDataProgram.js";
 
 // The Merlin (super-daemon) programs that edit the active page's details.
@@ -428,7 +432,6 @@ describe("Merlin page detail programs", () => {
     it("copies the active page's link through the context", async () => {
       const context = shareContext();
       const results = await createSharePageProgram(context)("");
-      expect(results.length).to.equal(1);
       const r = results[0];
       expect(r.title).to.equal("Copy link to First page");
       expect(r.more).to.equal("https://example.com/site/first-page");
@@ -443,7 +446,7 @@ describe("Merlin page detail programs", () => {
 
     it("filters on the title, the link and share words", async () => {
       const program = createSharePageProgram(shareContext());
-      expect((await program("FIRST")).length).to.equal(1);
+      expect((await program("FIRST")).length).to.equal(2);
       expect((await program("first-page")).length).to.equal(1);
       expect((await program("copy")).length).to.equal(1);
       expect((await program("url")).length).to.equal(1);
@@ -455,6 +458,61 @@ describe("Merlin page detail programs", () => {
       const results = await createSharePageProgram(shareContext())("");
       expect(results[0].title).to.equal("Copy link to current page");
       expect(results[0].value.args[1]).to.equal("current page");
+    });
+
+    // haxtheweb/issues#3347
+    it("shares the page to Google Classroom in a new tab", async () => {
+      const program = createSharePageProgram(shareContext());
+      const results = await program("classroom");
+      expect(results.length).to.equal(1);
+      expect(results[0].title).to.equal("Share First page to Google Classroom");
+      const opened = [];
+      const open = globalThis.open;
+      globalThis.open = (...args) => opened.push(args);
+      try {
+        const { target, method, args } = results[0].value;
+        target[method](...args);
+      } finally {
+        globalThis.open = open;
+      }
+      expect(opened).to.deep.equal([
+        [
+          "https://classroom.google.com/share?url=https%3A%2F%2Fexample.com%2Fsite%2Ffirst-page",
+          "_blank",
+          "noopener,noreferrer",
+        ],
+      ]);
+    });
+
+    it("only offers Classroom for a page other people can open", () => {
+      const item = { slug: "a/b" };
+      const at = (link, site = {}, page = item) =>
+        publicPageAddress({ metadata: { site } }, page, link);
+      const here = "https://hax.example.edu/sites/demo/a/b";
+      expect(at(here)).to.equal(here);
+      // the address the site is published to comes first
+      expect(at(here, { domain: "https://demo.example.org/course" })).to.equal(
+        "https://demo.example.org/course/a/b",
+      );
+      expect(
+        at("http://localhost:3000/a/b", { domain: "demo.example.org" }),
+      ).to.equal("https://demo.example.org/a/b");
+      expect(at("http://localhost:3000/a/b")).to.equal("");
+      expect(at("https://haxcms.ddev.site/a/b")).to.equal("");
+      expect(at("https://192.168.1.4/a/b")).to.equal("");
+      expect(at(here, { settings: { private: true } })).to.equal("");
+      expect(
+        at(here, {}, { ...item, metadata: { published: false } }),
+      ).to.equal("");
+      expect(at("not an address")).to.equal("");
+    });
+
+    it("puts the whole address in one parameter", () => {
+      const url = new URL(classroomShareLink("https://a.example/x?b=1&c=2#d"));
+      expect([...url.searchParams.keys()]).to.deep.equal(["url"]);
+      expect(url.searchParams.get("url")).to.equal(
+        "https://a.example/x?b=1&c=2#d",
+      );
     });
   });
 
