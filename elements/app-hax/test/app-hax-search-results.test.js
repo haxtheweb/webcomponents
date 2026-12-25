@@ -1005,3 +1005,67 @@ describe("AppHaxSearchResults search and focus (haxtheweb/issues#3542 C4, C14)",
     expect(card().shadowRoot.activeElement.id).to.equal(card().moreOptionsId);
   });
 });
+
+describe("app-hax-search-results when the sites list does not load", () => {
+  let el;
+  const box = () => el.shadowRoot.querySelector("#failed");
+  const button = () => box().querySelector("button");
+  beforeEach(async () => {
+    store.manifest = {};
+    store.sitesFailed = 0;
+    el = await fixture(
+      html`<app-hax-search-results waiting></app-hax-search-results>`,
+    );
+    el.displayItems = [];
+    await el.updateComplete;
+  });
+  afterEach(() => {
+    store.sitesFailed = 0;
+  });
+
+  it("says nothing while the list is on its way", () => {
+    expect(box().textContent.trim()).to.equal("");
+  });
+
+  it("says so, and says it again when Try again fails", async () => {
+    store.sitesFailed += 1;
+    await waitUntil(() => button(), "no message");
+    expect(box().querySelector("[role=alert]").textContent).to.contain(
+      el.t.sitesFailed,
+    );
+    button().click();
+    await el.updateComplete;
+    expect(box().textContent, "emptied").to.not.contain(el.t.sitesFailed);
+    expect(!!button(), "the button keeps its place").to.equal(true);
+    store.sitesFailed += 1;
+    await waitUntil(
+      () => box().textContent.includes(el.t.sitesFailed),
+      "second failure is not said",
+      { timeout: 3000 },
+    );
+  });
+
+  it("goes to the list Try again brought (WCAG 2.4.3)", async () => {
+    store.sitesFailed += 1;
+    await waitUntil(() => button(), "no message");
+    button().focus();
+    button().click();
+    store.sitesFailed = 0;
+    el.waiting = false;
+    await waitUntil(
+      () =>
+        el.shadowRoot.activeElement ===
+        el.shadowRoot.querySelector(".carousel-container"),
+      "focus is not on the list",
+    );
+    expect(!!button()).to.equal(false);
+  });
+
+  it("leaves a list that is already here alone", async () => {
+    el.waiting = false;
+    store.sitesFailed += 1;
+    await el.updateComplete;
+    await el.updateComplete;
+    expect(!!button()).to.equal(false);
+  });
+});

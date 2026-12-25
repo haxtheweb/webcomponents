@@ -301,6 +301,19 @@ describe("keyboard flow: HAXcms editor top bar + hax-tray panels", function () {
     expect(tray.collapsed, "Ctrl+Shift+4 again closes Blocks").to.equal(true);
   });
 
+  it("Ctrl+Shift+4 goes to Blocks when it is open and focus is elsewhere", async () => {
+    tray.trayDetail = "content-add";
+    tray.collapsed = false;
+    await tray.updateComplete;
+    before.focus();
+    await press("Control+Shift+Digit4", 150);
+    expect(tray.collapsed, "Blocks stays open").to.equal(false);
+    expect(
+      composedContains(tray, deepActiveElement()),
+      "focus is in Blocks",
+    ).to.equal(true);
+  });
+
   it("Configure is unavailable without a selected block and Ctrl+Shift+5 does not open an empty panel", async () => {
     const configure = ui.shadowRoot.querySelector("#content-edit");
     expect(configure.disabled).to.equal(true);

@@ -197,6 +197,22 @@ describe("keyboard flow: the hax-body editing area", function () {
       expect(sel.anchorOffset, "caret did not move").to.equal(9);
     });
 
+    it("keeps focus as the page becomes one editing area", async () => {
+      const p = body.querySelector("p");
+      await activateText(p);
+      caretIn(p, 9);
+      p.dispatchEvent(
+        new FocusEvent("focusin", { bubbles: true, composed: true }),
+      );
+      // what the change does to the block that had focus
+      globalThis.document.activeElement.blur();
+      await settle(100);
+      await sendKeys({ type: "X" });
+      expect(p.textContent, "typing goes in at the caret").to.equal(
+        "First parXagraph",
+      );
+    });
+
     it("gives a block without a caret one at its start", async () => {
       const [first, second] = body.querySelectorAll("p");
       await activateText(first);

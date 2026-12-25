@@ -180,6 +180,7 @@ class Store {
     this.routes = this.baseRoutes;
     this.siteReady = false;
     this.manifest = {};
+    this.sitesFailed = 0;
     this.searchTerm = "";
     this.themesData = {};
     // Advanced template visibility toggles (controlled via Merlin programs)
@@ -250,6 +251,7 @@ class Store {
       authTesting: observable, // true while connectionTest is pending
       token: observable, // XSS prevention token
       manifest: observable, // sites the user has access to
+      sitesFailed: observable, // requests in a row that got no list of them
       user: observable, // user object like name after login
       // user preferences
       searchTerm: observable, // current search term for filtering own list of sites

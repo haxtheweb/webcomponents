@@ -6873,18 +6873,24 @@ class HaxBody extends I18NMixin(UndoManagerBehaviors(SimpleColors)) {
               try {
                 // this runs a moment after the focus that asked for it: a
                 // caret already in the block is where the user put it, so
-                // only a block without one gets it at the start
+                // only a block without one gets it at the start. It is set
+                // either way: the block stops being its own editing area as
+                // the page becomes one, which drops focus, and setting the
+                // caret is what brings focus back
                 let sel = HAXStore.getSelection();
-                if (
-                  !sel.anchorNode ||
-                  !this.activeNode.contains(sel.anchorNode)
-                ) {
-                  let range = globalThis.document.createRange();
+                let range =
+                  sel.rangeCount &&
+                  sel.anchorNode &&
+                  this.activeNode.contains(sel.anchorNode)
+                    ? sel.getRangeAt(0).cloneRange()
+                    : null;
+                if (!range) {
+                  range = globalThis.document.createRange();
                   range.setStart(this.activeNode, 0);
                   range.collapse(true);
-                  sel.removeAllRanges();
-                  sel.addRange(range);
                 }
+                sel.removeAllRanges();
+                sel.addRange(range);
                 // preventScroll during edit-mode transitions so focus doesn't
                 // scroll the viewport; the active-node state still updates.
                 this.activeNode.focus(

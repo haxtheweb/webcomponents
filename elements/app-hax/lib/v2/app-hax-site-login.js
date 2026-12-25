@@ -208,8 +208,19 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     this._focusField("#password");
   }
 
-  async _focusField(selector) {
+  // the password step goes away with the field that had focus. Moving on in
+  // the same moment is not picked up by a screen reader, which then names
+  // the page instead of the field and leaves typing mode
+  _backToUsername() {
+    this.hidePassword = true;
+    this._focusField("#username", 150);
+  }
+
+  async _focusField(selector, wait = 0) {
     await this.updateComplete;
+    if (wait) {
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
     const field = this.shadowRoot.querySelector(selector);
     if (field) {
       field.focus();
@@ -309,12 +320,12 @@ export class AppHaxSiteLogin extends I18NMixin(DDDSuper(LitElement)) {
     } else {
       this.errorMSG = this.t.invalidUsernameOrPassword;
     }
-    this.hidePassword = true;
+    this._backToUsername();
     store.appEl.playSound("error");
   }
   _loginUnverified() {
     this.__awaitingValidation = false;
-    this.hidePassword = true;
+    this._backToUsername();
     this.errorMSG = this.t.sessionNotVerified;
     store.appEl.playSound("error");
   }
