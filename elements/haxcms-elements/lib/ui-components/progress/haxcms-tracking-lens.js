@@ -22,9 +22,10 @@ import { UserScaffoldInstance } from "@haxtheweb/user-scaffold/user-scaffold.js"
 import { UABroker } from "@haxtheweb/user-action/lib/UserActionBroker.js";
 import { describeResponse } from "@haxtheweb/user-action/lib/xapi.js";
 import {
-  XAPI_VOCABULARY,
-  XAPI_DECLARED_SILENT,
-} from "@haxtheweb/user-action/lib/xapi-vocabulary.js";
+  xapiTracked,
+  xapiSilent,
+  XAPI_VOCABULARY_CHANGED,
+} from "@haxtheweb/user-action/lib/xapi-tracking.js";
 import {
   LEARNER_ITEM_ICONS,
   learnerItemKind,
@@ -34,13 +35,9 @@ import {
 } from "@haxtheweb/haxcms-elements/lib/ui-components/progress/my-learning-panel.js";
 
 // An element that sends nothing on purpose says so next to its code (an
-// xapiVocabulary getter with tracks: false and a reason), and
-// generate-xapi-vocabulary.mjs collects those as XAPI_DECLARED_SILENT, so
-// "not declared" means nobody has decided yet.
-const silentEntry = (tag) =>
-  Object.prototype.hasOwnProperty.call(XAPI_DECLARED_SILENT, tag)
-    ? XAPI_DECLARED_SILENT[tag]
-    : null;
+// xapiVocabulary getter with tracks: false and a reason), a plugin's block in
+// its registry file; xapiSilent() has both, so "not declared" means nobody
+// has decided yet.
 // never drawn: structure, not blocks
 const SKIP = ["page-break", "replace-tag", "haxcms-site-builder"];
 // an authorable block: a defined element HAX can edit (it has haxProperties)
@@ -68,14 +65,14 @@ const PANEL_H = 280;
  */
 export function trackingCategory(el) {
   const tag = el.tagName.toLowerCase();
-  const v = XAPI_VOCABULARY[tag];
+  const v = xapiTracked(tag);
   if (v) {
     const opted =
       typeof el.xapiCountsTowardCompletion === "function" &&
       el.xapiCountsTowardCompletion() === false;
     return v.countsTowardCompletion && !opted ? "counts" : "tracked";
   }
-  if (silentEntry(tag)) {
+  if (xapiSilent(tag)) {
     return "none";
   }
   return "undeclared";
@@ -245,6 +242,8 @@ export class HAXCMSTrackingLens extends I18NMixin(DDDSuper(LitElement)) {
         });
       }),
     );
+    this._onVocabulary = () => this._scan();
+    globalThis.addEventListener(XAPI_VOCABULARY_CHANGED, this._onVocabulary);
     globalThis.addEventListener("scroll", this._onScroll, true);
     globalThis.addEventListener("resize", this._onScroll);
     globalThis.addEventListener("click", this._onClickCapture, true);
@@ -256,6 +255,7 @@ export class HAXCMSTrackingLens extends I18NMixin(DDDSuper(LitElement)) {
   disconnectedCallback() {
     this.__disposer.forEach((d) => d());
     this.__disposer = [];
+    globalThis.removeEventListener(XAPI_VOCABULARY_CHANGED, this._onVocabulary);
     globalThis.removeEventListener("scroll", this._onScroll, true);
     globalThis.removeEventListener("resize", this._onScroll);
     globalThis.removeEventListener("click", this._onClickCapture, true);
@@ -1370,7 +1370,7 @@ export class HAXCMSTrackingLens extends I18NMixin(DDDSuper(LitElement)) {
       this._topInset() + 8,
       Math.min(fr.top - 8, floor - 360),
     );
-    const v = XAPI_VOCABULARY[b.tag];
+    const v = xapiTracked(b.tag);
     const fired = b.fired || {};
     const pct = b.item ? (b.item.done ? 1 : b.item.progress) : 0;
     let body = nothing;
@@ -1380,7 +1380,7 @@ export class HAXCMSTrackingLens extends I18NMixin(DDDSuper(LitElement)) {
         </div>
         <div class="tagname">${this.t.undeclaredFix}</div>`;
     } else if (b.cat === "none") {
-      const silent = silentEntry(b.tag) || {};
+      const silent = xapiSilent(b.tag) || {};
       const seen = this._checkpointSeen(b.el);
       body = html`<div>
           ${fill(this.t.noneText, { reason: silent.reason || "" })}

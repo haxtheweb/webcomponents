@@ -720,6 +720,31 @@ export class UserScaffold extends HTMLElement {
     }
   }
   /**
+   * Put right which stored activities count toward their page being done,
+   * when what an element counts for changed after they were recorded (a
+   * plugin turned on or off, haxtheweb/issues#3507)
+   * @param {string} site
+   * @param {Function} trackableOf (tag) => true, false, or null to leave
+   *   activities of that element as they are
+   */
+  updateTrackable(site, trackableOf) {
+    const rec = site ? this._profile().sites[site] : null;
+    if (!rec) {
+      return;
+    }
+    let changed = false;
+    Object.values(rec.activities || {}).forEach((a) => {
+      const counts = a && a.tag && !a.reading ? trackableOf(a.tag) : null;
+      if (typeof counts === "boolean" && a.trackable !== counts) {
+        a.trackable = counts;
+        changed = true;
+      }
+    });
+    if (changed) {
+      this._saveLongTerm();
+    }
+  }
+  /**
    * Record one xAPI statement for a site. Updates the activity summary,
    * counts and the page it belongs to, and appends the statement to the
    * statements list. Returns the activity summary, or null when skipped

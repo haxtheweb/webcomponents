@@ -5,6 +5,7 @@ import {
   XAPI_DECLARED_SILENT,
   XAPI_VOCABULARY,
 } from "@haxtheweb/user-action/lib/xapi-vocabulary.js";
+import { setAddedXapiVocabulary } from "@haxtheweb/user-action/lib/xapi-tracking.js";
 
 const el = (tag) => globalThis.document.createElement(tag);
 
@@ -24,6 +25,25 @@ describe("tracking lens: which group a block is in", () => {
     );
     expect(trackingCategory(el("media-image"))).to.equal("tracked");
     expect(trackingCategory(el("made-up-block"))).to.equal("undeclared");
+  });
+
+  it("reads what a plugin's block says it tracks (haxtheweb/issues#3507)", () => {
+    expect(trackingCategory(el("fx-lens-poll"))).to.equal("undeclared");
+    try {
+      setAddedXapiVocabulary({
+        "fx-lens-poll": {
+          verbs: ["answered"],
+          objectType: "http://adlnet.gov/expapi/activities/cmi.interaction",
+          countsTowardCompletion: true,
+          done: "voted",
+        },
+        "fx-lens-card": { tracks: false, reason: "content to read" },
+      });
+      expect(trackingCategory(el("fx-lens-poll"))).to.equal("counts");
+      expect(trackingCategory(el("fx-lens-card"))).to.equal("none");
+    } finally {
+      setAddedXapiVocabulary({});
+    }
   });
 
   it("says where reading stands with its checkpoints", async () => {

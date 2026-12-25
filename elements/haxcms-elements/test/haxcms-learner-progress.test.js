@@ -15,6 +15,7 @@ import {
   pageUrl,
   XAPI_EXTENSIONS,
 } from "@haxtheweb/user-action/lib/xapi.js";
+import { setAddedXapiVocabulary } from "@haxtheweb/user-action/lib/xapi-tracking.js";
 import "@haxtheweb/multiple-choice/multiple-choice.js";
 
 const flush = (ms = 40) => new Promise((r) => setTimeout(r, ms));
@@ -262,6 +263,72 @@ describe("HAXcms learner progress", () => {
     expect(site.byPage.p5).to.equal("not-started");
     const byTag = LearnerProgress.summarize({ groupBy: "tag" });
     expect(byTag.groups.waves.activities).to.be.greaterThan(0);
+  });
+
+  // haxtheweb/issues#3507: a plugin says what its blocks track
+  it("waits for a plugin's block while its plugin is on, and only then", async () => {
+    const poll = {
+      "fx-poll": {
+        verbs: ["answered"],
+        objectType: "http://adlnet.gov/expapi/activities/cmi.interaction",
+        result: ["completion"],
+        countsTowardCompletion: true,
+        done: "voted",
+      },
+    };
+    const vote = (el, id, done) =>
+      el.dispatchEvent(
+        new CustomEvent("user-engagement", {
+          bubbles: true,
+          composed: true,
+          detail: {
+            activityDisplay: "answered",
+            statement: buildStatement({
+              verb: "answered",
+              object: { id: `${pageUrl()}#${id}`, interactionType: "choice" },
+              result: { completion: done, response: "a" },
+              context: {
+                extensions: { [XAPI_EXTENSIONS.element]: "fx-poll" },
+              },
+            }),
+          },
+        }),
+      );
+    host.innerHTML = `<fx-poll></fx-poll><fx-poll></fx-poll>`;
+    expect(LearnerProgress.scanPage(host).count, "nobody said so").to.equal(0);
+    vote(host.firstElementChild, "poll-1", true);
+    expect(LearnerProgress.pageProgress().trackable).to.equal(0);
+    try {
+      setAddedXapiVocabulary(poll);
+      // the vote from before counts, the poll beside it is waited for
+      LearnerProgress.scanPage(host);
+      readPage("p1");
+      expect(LearnerProgress.pageProgress()).to.deep.include({
+        status: "in-progress",
+        done: 1,
+        trackable: 2,
+      });
+      vote(host.lastElementChild, "poll-2", false);
+      expect(LearnerProgress.pageProgress().status).to.equal("in-progress");
+      setAddedXapiVocabulary({});
+      LearnerProgress.scanPage(host);
+      expect(LearnerProgress.pageProgress()).to.deep.include({
+        status: "done",
+        trackable: 0,
+      });
+      setAddedXapiVocabulary(poll);
+      LearnerProgress.scanPage(host);
+      vote(host.lastElementChild, "poll-2", true);
+      expect(LearnerProgress.pageProgress()).to.deep.include({
+        status: "done",
+        done: 2,
+        trackable: 2,
+      });
+    } finally {
+      setAddedXapiVocabulary({});
+    }
+    // a fresh profile only gets a visit when the open page changes
+    await goTo("p2");
   });
 
   it("writes where the learner is to the profile without a statement", async () => {

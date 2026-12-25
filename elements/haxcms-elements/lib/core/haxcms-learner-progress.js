@@ -19,7 +19,8 @@
  *   and none once the page is done (read, and every trackable item on it
  *   done), since there is nothing left to learn from it. The trackable
  *   elements on it are counted
- *   using the generated xAPI vocabulary (user-action/lib/xapi-vocabulary.js).
+ *   using the generated xAPI vocabulary (user-action/lib/xapi-vocabulary.js)
+ *   and what the site's plugins say of their blocks (haxcms-plugin-xapi.js).
  * - Read back: answers `learner-progress-request` window events (questions
  *   and checklists asking for their saved result) from the profile, moving
  *   a record saved under detail.legacyActivityId (the old content
@@ -75,10 +76,16 @@ import {
   XAPI_EXTENSIONS,
 } from "@haxtheweb/user-action/lib/xapi.js";
 import {
-  XAPI_VOCABULARY,
-  XAPI_TRACKABLE_TAGS,
-  XAPI_READING_CHECKPOINT_TAGS,
-} from "@haxtheweb/user-action/lib/xapi-vocabulary.js";
+  xapiIsOwn,
+  xapiTracked,
+  xapiTrackableTags,
+  xapiCheckpointTags,
+  XAPI_VOCABULARY_CHANGED,
+} from "@haxtheweb/user-action/lib/xapi-tracking.js";
+import {
+  loadPluginXapi,
+  pluginXapiSettled,
+} from "./utils/haxcms-plugin-xapi.js";
 
 // wrappers that report learner data for a player authored inside them
 const MEDIA_WRAPPERS = "video-player, audio-player";
@@ -130,7 +137,7 @@ class HAXCMSLearnerProgress {
    * Whether an element tag counts toward a page being done
    */
   isTrackable(tag) {
-    const v = XAPI_VOCABULARY[tag];
+    const v = xapiTracked(tag);
     return Boolean(v && v.countsTowardCompletion);
   }
   /**
@@ -166,6 +173,20 @@ class HAXCMSLearnerProgress {
     // the learner leaves the site part way through a page
     this._leaveHandler = () => this.reading.flush();
     globalThis.addEventListener("pagehide", this._leaveHandler);
+    // plugin blocks join the count once what they track is known, and leave
+    // it when their plugin is turned off
+    this._vocabularyHandler = () => this._vocabularyKnown();
+    globalThis.addEventListener(
+      XAPI_VOCABULARY_CHANGED,
+      this._vocabularyHandler,
+    );
+    if (!pluginXapiSettled()) {
+      loadPluginXapi().then(() => {
+        if (this.started) {
+          this._vocabularyKnown();
+        }
+      });
+    }
     // count the page's activities the moment its content is on the page, so
     // the page progress bar renders in the same frame as the content instead
     // of appearing a moment later and pushing the content down
@@ -248,9 +269,25 @@ class HAXCMSLearnerProgress {
       );
       this._bodyHandler = null;
     }
+    if (this._vocabularyHandler) {
+      globalThis.removeEventListener(
+        XAPI_VOCABULARY_CHANGED,
+        this._vocabularyHandler,
+      );
+      this._vocabularyHandler = null;
+    }
     clearTimeout(this._scanTimer);
     setActorProvider(null);
     this.started = false;
+  }
+  // what plugin blocks track was read, or changed: what the learner did with
+  // one before counts from now on (a poll can't be voted in again), and what
+  // was left half done in a plugin that is off holds no page back
+  _vocabularyKnown() {
+    this.profile.updateTrackable(this.siteKey, (tag) =>
+      xapiIsOwn(tag) ? null : this.isTrackable(tag),
+    );
+    this.scanPage();
   }
   _watchContent(theme) {
     if (this._contentObserver) {
@@ -260,8 +297,8 @@ class HAXCMSLearnerProgress {
     if (!theme || typeof globalThis.MutationObserver !== "function") {
       return;
     }
-    const selector = XAPI_TRACKABLE_TAGS.join(",");
     this._contentObserver = new globalThis.MutationObserver((records) => {
+      const selector = xapiTrackableTags().join(",");
       const added = records.some((r) =>
         Array.from(r.addedNodes).some(
           (n) =>
@@ -295,12 +332,11 @@ class HAXCMSLearnerProgress {
    */
   readingCheckpoints() {
     const scope = store.themeElement;
-    if (!scope || !XAPI_READING_CHECKPOINT_TAGS.length) {
+    const tags = xapiCheckpointTags();
+    if (!scope || !tags.length) {
       return [];
     }
-    return Array.from(
-      scope.querySelectorAll(XAPI_READING_CHECKPOINT_TAGS.join(",")),
-    );
+    return Array.from(scope.querySelectorAll(tags.join(",")));
   }
   // checkpoints seen are kept on the page's reading activity as state, not
   // as statements, so a page read over two visits adds up
@@ -593,13 +629,14 @@ class HAXCMSLearnerProgress {
     const key = this.siteKey;
     const page = store.activeId;
     const scope = root || store.themeElement || globalThis.document;
-    if (!key || !page || !scope || !XAPI_TRACKABLE_TAGS.length) {
+    const trackable = xapiTrackableTags();
+    if (!key || !page || !scope || !trackable.length) {
       return null;
     }
     const byTag = {};
     let count = 0;
     const loading = [];
-    scope.querySelectorAll(XAPI_TRACKABLE_TAGS.join(",")).forEach((el) => {
+    scope.querySelectorAll(trackable.join(",")).forEach((el) => {
       // a player authored inside video-player / audio-player (legacy
       // markup) reports as that wrapper, so it is one activity, not two
       if (el.parentElement && el.parentElement.closest(MEDIA_WRAPPERS)) {
@@ -626,14 +663,19 @@ class HAXCMSLearnerProgress {
     // an activity still waiting to load is a replace-tag that will become it
     scope.querySelectorAll("replace-tag[with]").forEach((el) => {
       const tag = String(el.getAttribute("with")).toLowerCase();
-      if (XAPI_TRACKABLE_TAGS.includes(tag)) {
+      if (trackable.includes(tag)) {
         byTag[tag] = (byTag[tag] || 0) + 1;
         count++;
       }
     });
     this.profile.setPageTrackable(key, page, count, byTag);
-    // the content of the page is in place: reading can be measured
-    if ((!root || root === store.themeElement) && this._contentIsFor(page)) {
+    // the content of the page is in place: reading can be measured, once it
+    // is known which plugin blocks are checkpoints (they are kept by place)
+    if (
+      pluginXapiSettled() &&
+      (!root || root === store.themeElement) &&
+      this._contentIsFor(page)
+    ) {
       this.reading.ready();
     }
     return { count, byTag };
