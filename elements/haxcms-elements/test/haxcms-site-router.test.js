@@ -273,6 +273,45 @@ describe("haxcms-site-router", () => {
       }
     });
 
+    it("keeps what someone editing has open when the same address resolves again", () => {
+      const at = (pathname, name) => ({
+        detail: {
+          location: {
+            pathname,
+            search: "",
+            route: { name, path: name, component: `fake-${name}-e` },
+            params: {},
+          },
+        },
+      });
+      const closed = [];
+      const types = ["simple-modal-hide", "super-daemon-close"];
+      const note = (e) => closed.push(e.type);
+      types.forEach((type) => globalThis.addEventListener(type, note));
+      const editMode = store.editMode;
+      try {
+        store.editMode = false;
+        element._routerLocationChanged(at("/page-1", "page-1"));
+        closed.length = 0;
+        // a late reload after a save rebuilds the routes while editing
+        store.editMode = true;
+        element._routerLocationChanged(at("/page-1", "page-1"));
+        expect(closed).to.deep.equal([]);
+        expect(store.location.route.name).to.equal("page-1");
+        // really going somewhere still closes them
+        element._routerLocationChanged(at("/page-2", "page-2"));
+        expect(closed).to.deep.equal(types);
+        // and so does the same address when nobody is editing
+        closed.length = 0;
+        store.editMode = false;
+        element._routerLocationChanged(at("/page-2", "page-2"));
+        expect(closed).to.deep.equal(types);
+      } finally {
+        types.forEach((type) => globalThis.removeEventListener(type, note));
+        store.editMode = editMode;
+      }
+    });
+
     it("keeps a toast when the same address resolves again", () => {
       const hides = [];
       const handler = (e) => hides.push(e.type);
