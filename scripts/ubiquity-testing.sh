@@ -142,6 +142,16 @@ cp -R ~/haxtheweb/haxcms-nodejs/src/boilerplate ~/haxtheweb/haxcms-php/system/bo
 rm -rf ~/haxtheweb/haxcms-php/system/coreConfig
 cp -R ~/haxtheweb/haxcms-nodejs/src/coreConfig ~/haxtheweb/haxcms-php/system/coreConfig
 
+## STEP 4.4 BOTH BACKENDS CARRY THE CONTRACT (haxtheweb/issues#3450)
+# Same as ubiquity-push.sh STEP 4.4, as a warning.
+if [ -d ~/haxtheweb/haxcms-contract ]; then
+  cd ~/haxtheweb/haxcms-contract
+  [ -d node_modules ] || npm ci
+  npm run check -- --root ~/haxtheweb || echo "WARNING: a shared piece differs between the backends; the release stops on this"
+else
+  echo "NOTE: no ~/haxtheweb/haxcms-contract, so the shared pieces were not checked (yarn run ubiquity-git-sync --clone brings it)"
+fi
+
 # create cli needs wc-reg for validation purposes
 cp ~/haxtheweb/webcomponents/wc-registry.json ~/haxtheweb/create/src/lib/wc-registry.json
 

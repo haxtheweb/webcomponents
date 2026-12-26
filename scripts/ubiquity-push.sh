@@ -513,6 +513,19 @@ for repo in json-outline-schema hax-schema hax-element-schema merlin-schema apps
   npm test || stop "the tests of $repo failed; nothing was committed or tagged" "cd $PWD && npm test, and fix what it reports"
 done
 
+## STEP 4.4 BOTH BACKENDS CARRY THE CONTRACT (haxtheweb/issues#3450)
+# haxcms-contract lists every piece haxcms-nodejs and haxcms-php share, where
+# its one source is and where each keeps its copy. The steps above copied the
+# ones a release moves; the rest (the entity rules, the shared test cases, the
+# API message codes, ...) are changed by a pull request in each repo. This
+# compares all of them, as they are about to ship.
+enter ~/haxtheweb/haxcms-contract
+git pull --ff-only origin main || stop "haxcms-contract could not fast-forward to origin/main; nothing was committed or tagged" \
+  "bring ~/haxtheweb/haxcms-contract to origin/main (it is only read, never committed to by a release), then rerun"
+install_deps
+npm run check -- --root ~/haxtheweb || stop "a shared piece differs between the backends, or could not be checked; nothing was committed or tagged" \
+  "read the WRONG lines above: make each copy match the source it names, in a pull request, then rerun"
+
 ## STEP 4.5 RELEASE GATE (haxtheweb/issues#3334)
 # Before anything is committed, tagged or published: both backends must serve
 # the same OpenAPI contract, and every golden parity case must match on
