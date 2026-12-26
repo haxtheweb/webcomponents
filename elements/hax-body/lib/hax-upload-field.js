@@ -12,8 +12,22 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { HaxUiAdminPrimitives } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
-import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { canCropMime, croppedFileName } from "./hax-image-crop.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
+import {
+  FOLDERS_CHANGED_EVENT,
+  folderPath,
+  folderProblem,
+  folderTrail,
+  hasFolders,
+  lastUploadFolder,
+  rememberUploadFolder,
+  siteFolders,
+} from "./hax-file-folders.js";
 // #3028: reuse hax-file-actions' preset tables as the single source of truth
 // for the Scale and Compress choices instead of duplicating them here. The op
 // itself reuses the existing @site/updateFileByUuid backend.
@@ -62,6 +76,9 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
     };
     this.compact = false;
     this.labelHidden = false;
+    this.uploadFolder = null;
+    this.__folders = [];
+    this.__pickedFolder = null;
     // #3028: inline image file-action recommendation state
     this.fileActions = false;
     this.__fileRecs = [];
@@ -88,6 +105,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       recordAudio: "Record audio",
       cancel: "Cancel",
       uploadMedia: "Upload media",
+      uploadToFolder: "Upload to folder",
       uploadDisabled: "Uploading media is disabled for this site",
       uploadOfFileFailed: "Could not upload {name}: {reason}",
       uploadFailedReason: "the server did not accept it",
@@ -157,6 +175,20 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
   static get tag() {
     return "hax-upload-field";
   }
+  connectedCallback() {
+    super.connectedCallback();
+    this.__onFoldersChanged = () => this._loadFolders();
+    globalThis.addEventListener(FOLDERS_CHANGED_EVENT, this.__onFoldersChanged);
+    // after the host has said where uploads go, if it does
+    Promise.resolve().then(() => this._loadFolders());
+  }
+  disconnectedCallback() {
+    globalThis.removeEventListener(
+      FOLDERS_CHANGED_EVENT,
+      this.__onFoldersChanged,
+    );
+    super.disconnectedCallback();
+  }
   _uploadsAllowed() {
     if (HAXStore && typeof HAXStore.platformAllows === "function") {
       return HAXStore.platformAllows("uploadMedia");
@@ -219,6 +251,14 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
        * an error toast is shown and the field keeps the uploaded file path.
        */
       uploadTransform: { type: Object, attribute: false },
+      /**
+       * The folder in files/ this field's uploads go into, set by a host
+       * that shows which one that is (the Files page, the tray). null: the
+       * field asks, once the site has folders (haxtheweb/issues#3525).
+       */
+      uploadFolder: { type: String, attribute: false },
+      __folders: { type: Array, attribute: false },
+      __pickedFolder: { type: String, attribute: false },
       __fileRecs: { type: Array, attribute: false },
       __lastUploadedFile: { type: Object, attribute: false },
       __fileActionsBusy: { type: Boolean, attribute: false },
@@ -236,6 +276,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       ...super.styles,
       ...HaxUiAdminPrimitives,
       ...HaxUiAdminControls,
+      ...HaxUiAdminSimpleFields,
       css`
         /* Image info: the HAX UI admin layout of site admin Files. Buttons,
            pills, messages and inputs are the shared HaxUiAdminControls. */
@@ -344,6 +385,10 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
           gap: var(--hax-ui-gap);
           padding-top: var(--hax-ui-gap-md);
           border-top: 1px solid var(--hax-ui-line);
+        }
+        .folder-picker {
+          width: 100%;
+          margin: var(--hax-ui-gap-md) 0 0;
         }
         /* site admin Files' chooser */
         .choice {
@@ -745,14 +790,20 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       // live on e.detail.formData, so append nodeId before it ships.
       const localNodeId = this.__localUploadNodeId;
       if (
-        localNodeId &&
+        this.__localUpload &&
         e &&
         e.detail &&
         e.detail.formData &&
         typeof e.detail.formData.append === "function" &&
         !e.defaultPrevented
       ) {
-        e.detail.formData.append("nodeId", String(localNodeId));
+        if (localNodeId) {
+          e.detail.formData.append("nodeId", String(localNodeId));
+        }
+        const folder = this._folderForUpload();
+        if (folder) {
+          e.detail.formData.append("subfolder", folder);
+        }
       }
     }
   }
@@ -841,7 +892,8 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
     // Reset per-upload local-v1 state; _haxAppPickerSelection runs for each
     // upload selection so this stays fresh across target changes.
     this.__localUploadNodeId = "";
-    if (this._isLocalHaxcmsStore(e.detail)) {
+    this.__localUpload = this._isLocalHaxcmsStore(e.detail);
+    if (this.__localUpload) {
       // Local HAXcms site store: retarget to the v1 createFile endpoint
       // (POST /x/api/v1/files). The connection already points at
       // x/api/v1/files and carries X-HAXCMS-Site-Token in its headers, so
@@ -1252,7 +1304,76 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
    * a <fieldset>, so extending the fields getter is the single injection point.
    */
   get fields() {
-    return html`${super.fields}${this._fileActionsTemplate}`;
+    return html`${super.fields}${this._folderTemplate}${
+      this._fileActionsTemplate
+    }`;
+  }
+  /** the field asks where: it is shown, and no host says it */
+  get _asksForFolder() {
+    return (
+      this.uploadFolder === null &&
+      !this.hideInput &&
+      !this.disabled &&
+      this._uploadsAllowed()
+    );
+  }
+  /** the folder in files/ the next upload goes into, "" for files/ itself */
+  _folderForUpload() {
+    if (!hasFolders()) return "";
+    if (this.uploadFolder !== null) return folderPath(this.uploadFolder);
+    // one that is no longer there is not made again by an upload
+    return this._asksForFolder &&
+      this.__folders.some((one) => one.path === this._folderPicked)
+      ? this._folderPicked
+      : "";
+  }
+  /** the folder chosen here, else the one last used on this site */
+  get _folderPicked() {
+    return this.__pickedFolder === null
+      ? lastUploadFolder()
+      : this.__pickedFolder;
+  }
+  async _loadFolders() {
+    if (!this._asksForFolder) return;
+    // a field drawn before the site's operations are known waits for them
+    if (!hasFolders()) await this._waitForSiteOp("@site/listSiteFolders");
+    if (!this.isConnected) return;
+    const folders = (await siteFolders(this)).filter(
+      (one) => !folderProblem(one.path),
+    );
+    if (this.isConnected && (folders.length || this.__folders.length)) {
+      this.__folders = folders;
+    }
+  }
+  _onFolderPicked(e) {
+    e.stopPropagation();
+    const value = e.detail ? e.detail.value : null;
+    // the select says "" while it is being filled
+    if (typeof value !== "string" || value === "") return;
+    const folder = folderPath(value);
+    if (folder === this._folderPicked) return;
+    this.__pickedFolder = folder;
+    rememberUploadFolder(folder);
+  }
+  /** Upload to folder: only on a site that has folders */
+  get _folderTemplate() {
+    if (!this._asksForFolder || !this.__folders.length) return html``;
+    return html`<simple-fields-field
+      class="folder-picker hax-ui-simple-field compact"
+      type="select"
+      label="${this.t.uploadToFolder}"
+      .itemsList="${[
+        { value: "files", text: folderTrail("") },
+        ...this.__folders.map((one) => ({
+          value: `files/${one.path}`,
+          text: folderTrail(one.path),
+        })),
+      ]}"
+      .value="${
+        this._folderForUpload() ? `files/${this._folderForUpload()}` : "files"
+      }"
+      @value-changed="${this._onFolderPicked}"
+    ></simple-fields-field>`;
   }
   get _fileActionsTemplate() {
     if (!this.fileActions) return html``;
@@ -1572,6 +1693,8 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       form.append("upload", blob, cropper.croppedFileName);
       const nodeId = this._resolveUploadNodeId();
       if (nodeId) form.append("nodeId", nodeId);
+      const folder = this._folderForUpload();
+      if (folder) form.append("subfolder", folder);
       const d = await MicroFrontendRegistry.call(
         "@site/createFile",
         form,

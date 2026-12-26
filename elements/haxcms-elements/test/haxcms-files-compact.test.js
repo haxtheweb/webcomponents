@@ -72,7 +72,7 @@ describe("haxcms-files-admin-dialog compact layout", () => {
     await el.updateComplete;
     const root = el.shadowRoot;
     expect(root.querySelector("editable-table-display")).to.equal(null);
-    expect(root.querySelector(".hax-ui-seg")).to.equal(null);
+    expect(root.querySelector(".compact-bar .hax-ui-seg") === null).to.be.true;
     expect(root.querySelector('simple-fields-field[name="filter-type"]')).to
       .exist;
     expect(root.querySelector('simple-fields-field[name="sort"]')).to.exist;

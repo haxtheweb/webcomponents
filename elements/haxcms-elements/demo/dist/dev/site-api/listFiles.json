@@ -10,7 +10,7 @@
     },
     "files": [
       {
-        "path": "files/placeholder-3x2.svg",
+        "path": "files/placeholders/placeholder-3x2.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg",
         "mimetype": "image/svg+xml",
@@ -22,7 +22,7 @@
         "height": 400
       },
       {
-        "path": "files/placeholder-3x2-b.svg",
+        "path": "files/placeholders/placeholder-3x2-b.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2-b.svg",
         "mimetype": "image/svg+xml",
@@ -34,7 +34,7 @@
         "height": 400
       },
       {
-        "path": "files/placeholder-16x9.svg",
+        "path": "files/placeholders/placeholder-16x9.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-16x9.svg",
         "mimetype": "image/svg+xml",
@@ -46,7 +46,7 @@
         "height": 900
       },
       {
-        "path": "files/placeholder-4x3.svg",
+        "path": "files/placeholders/placeholder-4x3.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-4x3.svg",
         "mimetype": "image/svg+xml",
@@ -58,7 +58,7 @@
         "height": 300
       },
       {
-        "path": "files/placeholder-2x1.svg",
+        "path": "files/placeholders/placeholder-2x1.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-2x1.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-2x1.svg",
         "mimetype": "image/svg+xml",
@@ -70,7 +70,7 @@
         "height": 200
       },
       {
-        "path": "files/placeholder-1x1.svg",
+        "path": "files/placeholders/placeholder-1x1.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-1x1.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-1x1.svg",
         "mimetype": "image/svg+xml",
@@ -82,7 +82,7 @@
         "height": 300
       },
       {
-        "path": "files/placeholder-3x4.svg",
+        "path": "files/placeholders/placeholder-3x4.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x4.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x4.svg",
         "mimetype": "image/svg+xml",
@@ -94,7 +94,7 @@
         "height": 640
       },
       {
-        "path": "files/placeholder-person.svg",
+        "path": "files/placeholders/placeholder-person.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-person.svg",
         "mimetype": "image/svg+xml",
@@ -106,7 +106,7 @@
         "height": 300
       },
       {
-        "path": "files/placeholder-stamp.svg",
+        "path": "files/placeholders/placeholder-stamp.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-stamp.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-stamp.svg",
         "mimetype": "image/svg+xml",
@@ -118,7 +118,7 @@
         "height": 120
       },
       {
-        "path": "files/egypt-papyrus.svg",
+        "path": "files/posters/eras/egypt-papyrus.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/egypt/placeholder-3x2.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/egypt/placeholder-3x2.svg",
         "mimetype": "image/svg+xml",
@@ -130,7 +130,7 @@
         "height": 400
       },
       {
-        "path": "files/steam-wanted-poster.svg",
+        "path": "files/posters/eras/steam-wanted-poster.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/steam/placeholder-3x4.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/steam/placeholder-3x4.svg",
         "mimetype": "image/svg+xml",
@@ -142,7 +142,7 @@
         "height": 640
       },
       {
-        "path": "files/wartime-future-wants-you.svg",
+        "path": "files/posters/eras/wartime-future-wants-you.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/wartime/placeholder-3x4.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/wartime/placeholder-3x4.svg",
         "mimetype": "image/svg+xml",
@@ -154,7 +154,7 @@
         "height": 640
       },
       {
-        "path": "files/genx-break-to-fix-flyer.svg",
+        "path": "files/posters/eras/genx-break-to-fix-flyer.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/genx/placeholder-1x1.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/genx/placeholder-1x1.svg",
         "mimetype": "image/svg+xml",
@@ -166,7 +166,7 @@
         "height": 300
       },
       {
-        "path": "files/early-web-under-construction.svg",
+        "path": "files/posters/eras/early-web-under-construction.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/web/placeholder-4x3.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/web/placeholder-4x3.svg",
         "mimetype": "image/svg+xml",
@@ -178,7 +178,7 @@
         "height": 300
       },
       {
-        "path": "files/future-arriving-soon.svg",
+        "path": "files/posters/future-arriving-soon.svg",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/future/placeholder-16x9.svg",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/eras/future/placeholder-16x9.svg",
         "mimetype": "image/svg+xml",
@@ -202,7 +202,7 @@
         "height": 139
       },
       {
-        "path": "files/hax-logo-still.png",
+        "path": "files/branding/hax-logo-still.png",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-still.png",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-still.png",
         "mimetype": "image/png",
@@ -214,7 +214,7 @@
         "height": 120
       },
       {
-        "path": "files/hax-logo-spin.gif",
+        "path": "files/branding/hax-logo-spin.gif",
         "url": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-spin.gif",
         "fullUrl": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/a11y-gif-player/lib/hax-logo-spin.gif",
         "mimetype": "image/gif",

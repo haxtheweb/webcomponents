@@ -17,6 +17,21 @@ import "@haxtheweb/simple-icon/lib/simple-clipboard-copy-button.js";
 import "@haxtheweb/hax-body/lib/hax-upload-field.js";
 import "./admin/haxcms-admin-add-area.js";
 import { adminConfirm, adminPrompt } from "./admin/haxcms-admin-confirm.js";
+import { askFolderChange } from "./admin/haxcms-admin-move-files.js";
+import {
+  FOLDER_ICON,
+  FolderCrumbStyles,
+  folderOfFile,
+  folderPath,
+  folderProblem,
+  folderTrail,
+  foldersChanged,
+  hasFolders,
+  readFolders,
+  rememberUploadFolder,
+  renderFolderCrumbs,
+  siteFolders,
+} from "@haxtheweb/hax-body/lib/hax-file-folders.js";
 import "@haxtheweb/simple-pager/simple-pager.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import { COMPRESS_PRESETS } from "@haxtheweb/hax-body/lib/hax-file-actions.js";
@@ -83,6 +98,7 @@ const FILES_ROW_SHORTCUTS = {
   crop: { key: "c", keys: [{ key: "c" }] },
   duplicate: { key: "d", ctrl: true, keys: [{ key: "d", ctrl: true }] },
   rename: { key: "F2", keys: [{ key: "F2" }] },
+  move: { key: "m", keys: [{ key: "m" }] },
   delete: {
     key: "Delete",
     keys: [{ key: "Delete" }, { key: "Backspace" }],
@@ -150,6 +166,15 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       _focusKey: { state: true },
       _rowMenuFor: { state: true },
       _uploading: { state: true },
+      /** the open folder, as a path in files/ ("" for files/ itself) */
+      folder: { type: String },
+      /** "folders" one folder at a time, or "all" for every file in one list */
+      view: { type: String },
+      /** the folders in the open one */
+      folders: { type: Array, attribute: false },
+      /** the site's backend has folder operations */
+      _hasFolders: { state: true },
+      _folderMenuFor: { state: true },
     };
   }
 
@@ -176,6 +201,42 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       second: "second",
       seconds: "seconds",
       unableToLoadFiles: "Unable to load files",
+      folderPathLabel: "Open folder",
+      viewLabel: "View",
+      viewFolders: "Folders",
+      viewAll: "All files",
+      newFolder: "New folder",
+      newFolderTitle: "New folder",
+      kindFolder: "Folder",
+      openFolder: "Open folder {name}",
+      openFolderAction: "Open",
+      folderContents: "{files}, {folders}",
+      folderCountOne: "1 folder",
+      folderCount: "{count} folders",
+      folderOpened: "{folder}: {contents}",
+      folderEmpty: "This folder is empty.",
+      searchedAll: "Results from every folder",
+      inFolder: "In {folder}",
+      actionMoveChoose: "Move\u2026",
+      moveFileTitle: "Move {name}",
+      moveFilesTitle: "Move {count} files",
+      movedFile: "Moved to {folder}",
+      movedFiles: "{count} files moved to {folder}",
+      movedPages: "{message}. Pages updated: {count}",
+      renameFolderChoose: "Rename folder\u2026",
+      renameFolderTitle: "Rename folder {name}",
+      folderRenamed: "Folder renamed",
+      folderCreated: "Folder created",
+      deleteFolder: "Delete folder",
+      deleteFolderConfirm: "Delete the empty folder {folder}?",
+      deleteFolderFull:
+        "Only an empty folder can be deleted. Move or delete what is in it first.",
+      folderDeleted: "Folder deleted",
+      folderNameOld:
+        "Files can't be added here until this folder is renamed: a folder name has only letters, numbers, dots, dashes and underscores.",
+      dropFilesInFolder: "Drop files into {folder} or",
+      renameLinksToo: "Pages that use it are changed to the new name.",
+      renameLinksTooMany: "Pages that use them are changed to the new names.",
       uploadComplete: "Upload complete",
       unableToRunFileOperation: "Unable to run file operation.",
       fileUuidMissing: "File UUID is missing",
@@ -352,6 +413,12 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           import.meta.url,
         ).href + "/../",
     });
+    this.folder = "";
+    this.view = "folders";
+    this.folders = [];
+    this._hasFolders = false;
+    this._folderMenuFor = null;
+    this._folderSaid = "";
     this.rows = [];
     this.loading = false;
     this.busy = false;
@@ -390,6 +457,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       ...super.styles,
       ...HaxUiAdminStyles,
       ...AdminRowMenuStyles,
+      FolderCrumbStyles,
       css`
         :host {
           display: flex;
@@ -531,6 +599,68 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         .status.quiet {
           min-height: 0;
           margin-top: calc(-1 * var(--hax-ui-gap-md));
+        }
+        /* where this is, and what can be done with folders */
+        .places {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--hax-ui-gap-md);
+          padding: var(--hax-ui-gap-md) var(--ddd-spacing-5, 20px) 0;
+        }
+        :host(:not([in-shell])) .places,
+        :host([compact]) .places {
+          padding: 0;
+        }
+        :host([in-shell][compact]) .places {
+          padding: 0 var(--hax-ui-gap-lg);
+        }
+        .places .crumbs {
+          flex: 1 1 200px;
+        }
+        .places-acts {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--hax-ui-gap-md);
+        }
+        .places .hax-ui-seg button {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--hax-ui-gap);
+        }
+        .fname .text {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+        }
+        .fname .where {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          font-size: var(--hax-ui-admin-font-size-xs);
+          font-weight: var(--ddd-font-weight-regular, 400);
+          color: var(--hax-ui-text-muted);
+        }
+        table.files tr.two td {
+          height: 48px;
+        }
+        .thumb.folder {
+          color: var(--hax-ui-accent-strong);
+        }
+        .card.folder {
+          grid-template-columns: 48px minmax(0, 1fr) auto;
+        }
+        .card.folder .open {
+          all: unset;
+          cursor: pointer;
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: var(--ddd-font-weight-medium, 500);
+          border-radius: var(--hax-ui-radius);
+        }
+        .card.folder .open:focus-visible {
+          outline: var(--hax-ui-focus-width) solid var(--hax-ui-focus);
+          outline-offset: 2px;
         }
         /* the table and the inspector side by side */
         .split {
@@ -1136,6 +1266,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       this.siteName !== this.__listedSite
     ) {
       this.pageOffset = 0;
+      this.folder = "";
       this.refreshFiles();
     }
     // the inspected file went away (deleted, renamed, another page)
@@ -1164,7 +1295,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       cp.has("loading") ||
       cp.has("_uploading") ||
       cp.has("nodeId") ||
-      cp.has("siteName")
+      cp.has("siteName") ||
+      cp.has("folder") ||
+      cp.has("view") ||
+      cp.has("_hasFolders")
     ) {
       this._emitState();
     }
@@ -1202,6 +1336,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         disabled: busy || !canScale,
       },
       { id: "duplicate", label: this.t.actionDuplicate, disabled: busy },
+      ...(this._hasFolders
+        ? [{ id: "move", label: this.t.actionMoveChoose, disabled: busy }]
+        : []),
       { id: "rename", label: this.t.actionRenameChoose, disabled: busy },
       {
         id: "delete",
@@ -1269,6 +1406,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           return;
         case "crop":
           this._openCrop(selected);
+          return;
+        case "move":
+          this._choice = null;
+          this._moveFiles(selected);
           return;
         default:
           return;
@@ -1769,22 +1910,42 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       if (this.filterNameContains) {
         params["filter.nameContains"] = this.filterNameContains;
       }
+      this._hasFolders = hasFolders();
+      const folder = this._oneFolder ? this.folder : null;
+      if (folder !== null) {
+        params.folder = folder ? `files/${folder}` : "files";
+      }
       const response = await MicroFrontendRegistry.call(
         "@site/listFiles",
         params,
         null,
         this,
       );
+      // another folder was opened while this one was on its way
+      if (folder !== (this._oneFolder ? this.folder : null)) return;
       const status = this._statusCode(response);
+      if (status === 404 && folder) {
+        // the open folder is gone (deleted or renamed elsewhere)
+        this.folder = "";
+        const said = this._messageFromResponse(
+          response,
+          this.t.unableToLoadFiles,
+        );
+        await this.refreshFiles();
+        this.errorMessage = said;
+        return;
+      }
       if (status !== 200) {
         this.errorMessage = this._messageFromResponse(
           response,
           this.t.unableToLoadFiles,
         );
         this.rows = [];
+        this.folders = [];
         this.pageTotal = 0;
         return;
       }
+      this.folders = folder === null ? [] : readFolders(response.data);
       // what the store takes: an upload over the size is refused before
       // it is sent (the backends send this with the list)
       HAXStore.setUploadLimits(this._readUploadLimits(response));
@@ -1808,6 +1969,262 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     }
   }
 
+  /** the list shows one folder; a search covers every one */
+  get _oneFolder() {
+    return (
+      this._hasFolders && this.view === "folders" && !this.filterNameContains
+    );
+  }
+
+  /** the folder an upload goes into */
+  get _uploadFolder() {
+    return this._hasFolders && this.view === "folders" ? this.folder : "";
+  }
+
+  _countText(count, one, many) {
+    return (count === 1 ? one : many).replace("{count}", () => count);
+  }
+
+  _folderContents(files, folders) {
+    const fileText = this._countText(
+      files,
+      this.t.fileCount,
+      this.t.filesCount,
+    );
+    return folders
+      ? this.t.folderContents
+          .replace("{files}", () => fileText)
+          .replace("{folders}", () =>
+            this._countText(folders, this.t.folderCountOne, this.t.folderCount),
+          )
+      : fileText;
+  }
+
+  /** open a folder; the focus goes to where it is named above the list */
+  async openFolder(folder) {
+    if (this.busy) return;
+    this.folder = folderPath(folder);
+    this.view = "folders";
+    if (this.filterNameContains) this.filterNameContains = "";
+    this.pageOffset = 0;
+    await this.refreshFiles();
+    await this.updateComplete;
+    const here = this.shadowRoot.querySelector(".crumbs .here");
+    if (here) here.focus();
+    if (!this.errorMessage) {
+      this._folderSaid = this.t.folderOpened
+        .replace("{folder}", () => folderTrail(this.folder))
+        .replace("{contents}", () =>
+          this._folderContents(this.pageTotal, this.folders.length),
+        );
+      this.requestUpdate();
+    }
+  }
+
+  _setView(view) {
+    if (view === this.view) return;
+    this.view = view;
+    this.folder = "";
+    this.pageOffset = 0;
+    this.refreshFiles();
+  }
+
+  /**
+   * Ask the backend for a change to the site's folders.
+   * @returns {Promise<{ ok: boolean, data: object, message: string }>}
+   */
+  async _folderCall(name, params, query = "") {
+    try {
+      await waitForHAXCMSSiteApiRegistryReady();
+      if (!MicroFrontendRegistry.has(name)) {
+        return { ok: false, message: this.t.fileOperationEndpointUnavailable };
+      }
+      const response = await MicroFrontendRegistry.call(
+        name,
+        params,
+        null,
+        this,
+        query,
+      );
+      return this._statusCode(response) === 200
+        ? { ok: true, data: (response && response.data) || {}, message: "" }
+        : {
+            ok: false,
+            message: this._messageFromResponse(
+              response,
+              this.t.fileOperationFailed,
+            ),
+          };
+    } catch {
+      return { ok: false, message: this.t.fileOperationFailed };
+    }
+  }
+
+  /** run one folder change, say how it went and list again */
+  async _folderChange(work, said) {
+    this.busy = true;
+    this.errorMessage = "";
+    try {
+      const result = await work();
+      if (!result.ok) {
+        this.errorMessage = result.message;
+        this._msg(result.message, true);
+        return result;
+      }
+      if (result.data.pagesUpdated > 0) pageShowsOldNames = true;
+      foldersChanged();
+      const message = said(result.data);
+      this._msg(
+        result.data.pagesUpdated > 0
+          ? this.t.movedPages
+              .replace("{message}", () => message)
+              .replace("{count}", () => result.data.pagesUpdated)
+          : message,
+      );
+      await this.refreshFiles();
+      return result;
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  async newFolder() {
+    if (this.busy) return;
+    const parent = this._uploadFolder;
+    const answer = await askFolderChange({
+      mode: "new",
+      title: this.t.newFolderTitle,
+      parent,
+      taken: this._oneFolder ? this.folders.map((one) => one.name) : [],
+    });
+    if (!answer) return;
+    const path = parent ? `${parent}/${answer.name}` : answer.name;
+    const made = await this._folderChange(
+      () =>
+        this._folderCall("@site/createSiteFolder", {
+          folder: `files/${path}`,
+        }),
+      () => this.t.folderCreated,
+    );
+    if (made.ok) await this.openFolder(path);
+  }
+
+  async _renameFolder(folder) {
+    if (this.busy) return;
+    const parent = folderOfFile(folder.path);
+    const params = {
+      operation: "rename",
+      folder: `files/${folder.path}`,
+    };
+    const answer = await askFolderChange({
+      mode: "rename",
+      title: this.t.renameFolderTitle.replace("{name}", () => folder.name),
+      parent,
+      value: folder.name,
+      taken: this.folders.map((one) => one.name),
+      preview: (newName) =>
+        this._folderCall("@site/updateSiteFolder", {
+          ...params,
+          newName,
+          preview: true,
+        }),
+    });
+    if (!answer) return;
+    await this._folderChange(
+      () =>
+        this._folderCall("@site/updateSiteFolder", {
+          ...params,
+          newName: answer.name,
+          updateReferences: answer.updateReferences,
+        }),
+      () => this.t.folderRenamed,
+    );
+    await this._focusFolder(parent ? `${parent}/${answer.name}` : answer.name);
+  }
+
+  async _focusFolder(path) {
+    await this.updateComplete;
+    const row = this.shadowRoot.querySelector(
+      `[data-folder-path="${CSS.escape(path)}"] [data-row-control="name"]`,
+    );
+    if (row) row.focus();
+  }
+
+  async _deleteFolder(folder) {
+    if (this.busy) return;
+    if (folder.files > 0 || folder.folders > 0) {
+      this._msg(this.t.deleteFolderFull, true);
+      return;
+    }
+    const confirmed = await adminConfirm({
+      title: this.t.deleteFolder,
+      message: this.t.deleteFolderConfirm.replace("{folder}", () =>
+        folderTrail(folder.path),
+      ),
+      confirmLabel: this.t.deleteAction,
+      cancelLabel: this.t.cancel,
+      danger: true,
+    });
+    if (!confirmed) return;
+    await this._folderChange(
+      () =>
+        this._folderCall(
+          "@site/deleteSiteFolder",
+          {},
+          `?folder=${encodeURIComponent(`files/${folder.path}`)}`,
+        ),
+      () => this.t.folderDeleted,
+    );
+    await this.updateComplete;
+    const here = this.shadowRoot.querySelector(".crumbs .here");
+    if (here) here.focus();
+  }
+
+  /** ask where these files go, showing what uses them, then move them */
+  async _moveFiles(rows) {
+    const files = rows.map((r) => r.uuid).filter(Boolean);
+    if (!files.length) return;
+    const all = await siteFolders(this, true);
+    const from = new Set(rows.map((r) => folderOfFile(r.path)));
+    const params = { operation: "move-files", files };
+    const target = (folder) => (folder ? `files/${folder}` : "files");
+    const answer = await askFolderChange({
+      mode: "move",
+      title:
+        rows.length === 1
+          ? this.t.moveFileTitle.replace("{name}", () => rows[0].name)
+          : this.t.moveFilesTitle.replace("{count}", () => rows.length),
+      // where they already all are is no move
+      folders: ["", ...all.map((one) => one.path)].filter(
+        (path) => !folderProblem(path) && !(from.size === 1 && from.has(path)),
+      ),
+      preview: (folder) =>
+        this._folderCall("@site/updateSiteFolder", {
+          ...params,
+          folder: target(folder),
+          preview: true,
+        }),
+    });
+    if (!answer) return;
+    const done = await this._folderChange(
+      () =>
+        this._folderCall("@site/updateSiteFolder", {
+          ...params,
+          folder: target(answer.folder),
+          updateReferences: answer.updateReferences,
+        }),
+      () =>
+        (rows.length === 1 ? this.t.movedFile : this.t.movedFiles)
+          .replace("{count}", () => rows.length)
+          .replace("{folder}", () => folderTrail(answer.folder)),
+    );
+    if (done.ok) {
+      await this.updateComplete;
+      const here = this.shadowRoot.querySelector(".crumbs .here");
+      if (here) here.focus();
+    }
+  }
+
   _uploader() {
     return this.shadowRoot
       ? this.shadowRoot.querySelector("hax-upload-field.uploader")
@@ -1821,12 +2238,19 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
    */
   get addArea() {
     const uploading = this._uploading > 0;
+    const folder = this._uploadFolder;
     return {
       accept: "",
-      label: uploading ? this.t.uploading : this.t.dropFiles,
+      label: uploading
+        ? this.t.uploading
+        : folder
+          ? this.t.dropFilesInFolder.replace("{folder}", () =>
+              folder.split("/").pop(),
+            )
+          : this.t.dropFiles,
       browseLabel: uploading ? "" : this.t.browseFiles,
       hint: this.t.dropOrBrowse,
-      disabled: !this._canUpload || this.busy,
+      disabled: !this._canUpload || this.busy || folderProblem(folder) !== "",
       busy: uploading,
       browseHandled: true,
     };
@@ -1867,7 +2291,12 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
    * @param {{ files: File[], event: DragEvent }} detail
    */
   addFiles(detail) {
-    if (!this._canUpload || this.busy || !detail) {
+    if (
+      !this._canUpload ||
+      this.busy ||
+      !detail ||
+      folderProblem(this._uploadFolder)
+    ) {
       return;
     }
     // a new upload: the last one's refusal no longer applies
@@ -1953,6 +2382,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       this.__uploadRefreshQueued = false;
       this.errorMessage = "";
       this._msg(this.t.uploadComplete);
+      if (this._hasFolders) {
+        rememberUploadFolder(this._uploadFolder);
+        foldersChanged();
+      }
       this.refreshFiles();
     }, 0);
   }
@@ -2000,12 +2433,81 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       e.preventDefault();
       return;
     }
-    const row = this._menuRow(e);
+    const row = this._menuRow(e) || this._folderRow(e);
     if (!row) {
       return;
     }
     e.preventDefault();
     this._openRowMenu(row, e);
+  }
+
+  /** the folder row or card an event is for */
+  _folderRow(e) {
+    const target = e.composedPath ? e.composedPath()[0] : e.target;
+    return target && target.closest
+      ? target.closest("[data-folder-path]")
+      : null;
+  }
+
+  _folderByPath(path) {
+    return this.folders.find((one) => one.path === path) || null;
+  }
+
+  _folderMenuItems(folder) {
+    return [
+      {
+        id: "open-folder",
+        label: this.t.openFolderAction,
+        icon: FOLDER_ICON,
+        run: () => this.openFolder(folder.path),
+      },
+      {
+        id: "rename-folder",
+        label: this.t.renameFolderChoose,
+        icon: HaxUiAdminIcons.edit,
+        disabled: this.busy,
+        shortcut: FILES_ROW_SHORTCUTS.rename,
+        run: () => this._renameFolder(folder),
+      },
+      {
+        id: "delete-folder",
+        label: this.t.deleteFolder,
+        icon: HaxUiAdminIcons.delete,
+        danger: true,
+        disabled: this.busy || folder.files > 0 || folder.folders > 0,
+        shortcut: FILES_ROW_SHORTCUTS.delete,
+        run: () => this._deleteFolder(folder),
+      },
+    ];
+  }
+
+  /** F2 and Delete on a folder; Alt+Up opens the folder above */
+  _runFolderShortcut(e) {
+    if (this.busy || !this._oneFolder) return false;
+    if (matchesAdminShortcut(e, { key: "ArrowUp", alt: true })) {
+      if (!this.folder) return false;
+      e.preventDefault();
+      this.openFolder(folderOfFile(this.folder));
+      return true;
+    }
+    const row = this._folderRow(e);
+    const folder = row
+      ? this._folderByPath(row.getAttribute("data-folder-path"))
+      : null;
+    if (!folder) return false;
+    const is = (id) =>
+      FILES_ROW_SHORTCUTS[id].keys.some((k) => matchesAdminShortcut(e, k));
+    if (is("rename")) {
+      e.preventDefault();
+      this._renameFolder(folder);
+      return true;
+    }
+    if (is("delete")) {
+      e.preventDefault();
+      this._deleteFolder(folder);
+      return true;
+    }
+    return false;
   }
 
   /**
@@ -2039,14 +2541,14 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   _onRowMenuKey(e) {
-    if (this._runRowShortcut(e)) {
+    if (this._runRowShortcut(e) || this._runFolderShortcut(e)) {
       return;
     }
     if (!isAdminRowMenuKey(e)) {
       this._onListKey(e);
       return;
     }
-    const row = this._menuRow(e);
+    const row = this._menuRow(e) || this._folderRow(e);
     if (!row) {
       return;
     }
@@ -2066,7 +2568,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     handleAdminListKey(e, {
       rows: () => [
         ...this.shadowRoot.querySelectorAll(
-          "table.files tbody tr[data-row-key], ul.cards li.card[data-row-key]",
+          "table.files tbody tr, ul.cards li.card",
         ),
       ],
       isChecked: (el) => this.selectedRows.has(keyOf(el)),
@@ -2123,15 +2625,17 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   _openRowMenu(row, e, anchorTo) {
+    const folder = row.getAttribute("data-folder-path");
     const key = row.getAttribute("data-row-key");
     const r = this._rowByKey(key);
-    if (!r) {
+    if (!r && folder === null) {
       return;
     }
-    if (!this._isRowSelected(r) && !this.busy) {
+    if (r && !this._isRowSelected(r) && !this.busy) {
       this._chooseRow(r);
     }
-    this._rowMenuFor = key;
+    this._folderMenuFor = r ? null : folder;
+    this._rowMenuFor = r ? key : "";
     const anchor = anchorTo
       ? anchorTo
       : e.type === "keydown" && e.target && e.target.closest
@@ -2147,6 +2651,13 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   }
 
   _rowMenuItems() {
+    const folder =
+      typeof this._folderMenuFor === "string"
+        ? this._folderByPath(this._folderMenuFor)
+        : null;
+    if (folder) {
+      return this._folderMenuItems(folder);
+    }
     const r = this._rowMenuFor ? this._rowByKey(this._rowMenuFor) : null;
     if (!r) {
       return [];
@@ -2172,6 +2683,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       compress: HaxUiAdminIcons.download,
       duplicate: HaxUiAdminIcons.copy,
       rename: HaxUiAdminIcons.edit,
+      move: "icons:folder-open",
       delete: HaxUiAdminIcons.delete,
     };
     this.selectionActions.forEach((action) => {
@@ -2602,9 +3114,12 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
       title:
         rows.length === 1 ? this.t.renameFileTitle : this.t.renameFilesTitle,
       message:
-        rows.length === 1
+        (rows.length === 1
           ? this.t.renamePromptSingle
-          : this.t.renamePromptMultiple.replace("{count}", () => rows.length),
+          : this.t.renamePromptMultiple.replace("{count}", () => rows.length)) +
+        (this._pagesUsing(rows).length
+          ? ` ${rows.length === 1 ? this.t.renameLinksToo : this.t.renameLinksTooMany}`
+          : ""),
       label: this.t.newName,
       value: defaultName,
       confirmLabel: this.t.renameAction,
@@ -2638,15 +3153,15 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     }
   }
   /**
-   * Which pages show these files, for the delete prompt: each page keeps the
-   * uuids of the files in its content (metadata.files). "" when none do.
+   * The titles of the pages that show these files: each page keeps the uuids
+   * of the files in its content (metadata.files)
    */
-  _usedOnText(rows) {
+  _pagesUsing(rows) {
     const uuids = new Set(rows.map((r) => this._s(r.uuid)).filter(Boolean));
     const manifest = toJS(store.manifest);
     const items =
       manifest && Array.isArray(manifest.items) ? manifest.items : [];
-    const titles = items
+    return items
       .filter(
         (item) =>
           item.metadata &&
@@ -2656,6 +3171,10 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           ),
       )
       .map((item) => item.title);
+  }
+  /** those pages in words, for the delete prompt; "" when there are none */
+  _usedOnText(rows) {
+    const titles = this._pagesUsing(rows);
     if (titles.length === 0) {
       return "";
     }
@@ -2944,6 +3463,172 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
     return rows;
   }
 
+  /** folders first: by name, or by size when the files are */
+  _sortedFolders() {
+    if (!this._oneFolder || this.pageOffset > 0) return [];
+    const folders = this.folders.slice();
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    switch (this._sort) {
+      case "name-desc":
+        return folders.sort((a, b) => byName(b, a));
+      case "size-desc":
+        return folders.sort((a, b) => b.size - a.size || byName(a, b));
+      case "size-asc":
+        return folders.sort((a, b) => a.size - b.size || byName(a, b));
+      default:
+        return folders.sort(byName);
+    }
+  }
+
+  /** the folder a file is in, where the list mixes folders */
+  _whereText(r) {
+    return this._hasFolders && !this._oneFolder
+      ? folderTrail(folderOfFile(r.path))
+      : "";
+  }
+
+  /** what to know about the list: a search left the folder, an old name */
+  get _folderNote() {
+    if (!this._hasFolders || this.view !== "folders") return "";
+    if (this.filterNameContains) return this.t.searchedAll;
+    return folderProblem(this.folder) ? this.t.folderNameOld : "";
+  }
+
+  _renderFolderNote() {
+    return (
+      this._folderNote ||
+      html`<span class="hax-ui-sr-only">${this._folderSaid || ""}</span>`
+    );
+  }
+
+  /** where this is, New folder, and one folder at a time or every file */
+  _renderPlaces() {
+    if (!this._hasFolders) return nothing;
+    const views = [
+      ["folders", this.t.viewFolders, FOLDER_ICON],
+      ["all", this.t.viewAll, "icons:view-list"],
+    ];
+    return html`<div class="places">
+      ${renderFolderCrumbs({
+        folder: this._uploadFolder,
+        label: this.t.folderPathLabel,
+        disabled: this.busy,
+        onOpen: (path) => this.openFolder(path),
+      })}
+      <div class="places-acts">
+        <div class="hax-ui-seg" role="group" aria-label="${this.t.viewLabel}">
+          ${views.map(
+            ([id, label, icon]) =>
+              html`<button
+                type="button"
+                data-view="${id}"
+                aria-pressed="${this.view === id ? "true" : "false"}"
+                ?disabled="${this.busy}"
+                @click="${() => this._setView(id)}"
+              >
+                <simple-icon-lite
+                  icon="${icon}"
+                  aria-hidden="true"
+                ></simple-icon-lite>
+                ${label}
+              </button>`,
+          )}
+        </div>
+        <button
+          type="button"
+          class="hax-ui-btn new-folder"
+          ?disabled="${
+            this.busy ||
+            !this._canOp ||
+            folderProblem(this._uploadFolder) !== ""
+          }"
+          @click="${() => this.newFolder()}"
+        >
+          <simple-icon-lite
+            icon="icons:create-new-folder"
+            aria-hidden="true"
+          ></simple-icon-lite>
+          ${this.t.newFolder}
+        </button>
+      </div>
+    </div>`;
+  }
+
+  _renderFolderMore(folder, row) {
+    return renderRowMoreButton(
+      this.t.actionsFor.replace("{name}", () => folder.name),
+      (e) =>
+        this._openRowMenu(e.currentTarget.closest(row), e, e.currentTarget),
+    );
+  }
+
+  _renderFolderRow(folder) {
+    return html`<tr class="folder two" data-folder-path="${folder.path}">
+      <td class="cbcol"></td>
+      <td class="fcol">
+        <button
+          type="button"
+          class="fname"
+          data-row-control="name"
+          title="${this.t.openFolder.replace("{name}", () => folder.name)}"
+          ?disabled="${this.busy}"
+          @click="${() => this.openFolder(folder.path)}"
+        >
+          <span class="thumb sm folder"
+            ><simple-icon-lite
+              icon="${FOLDER_ICON}"
+              aria-hidden="true"
+            ></simple-icon-lite
+          ></span>
+          <span class="text"
+            ><span class="nm">${folder.name}</span
+            ><span class="where"
+              >${this._folderContents(folder.files, folder.folders)}</span
+            ></span
+          >
+        </button>
+      </td>
+      <td><span class="pill">${this.t.kindFolder}</span></td>
+      <td class="num">${this._fmtBytes(folder.size)}</td>
+      <td class="num"></td>
+      <td class="actcol">${this._renderFolderMore(folder, "tr")}</td>
+    </tr>`;
+  }
+
+  _renderFolderCard(folder) {
+    return html`<li
+      class="card folder"
+      data-folder-path="${folder.path}"
+      @click="${(e) => {
+        const inside = e.composedPath()[0];
+        if (!inside.closest || !inside.closest("button")) {
+          this.openFolder(folder.path);
+        }
+      }}"
+    >
+      <span class="thumb folder" aria-hidden="true"
+        ><simple-icon-lite icon="${FOLDER_ICON}"></simple-icon-lite
+      ></span>
+      <span class="info">
+        <button
+          type="button"
+          class="open name"
+          data-row-control="name"
+          ?disabled="${this.busy}"
+          @click="${() => this.openFolder(folder.path)}"
+        >
+          ${folder.name}
+        </button>
+        <span class="meta"
+          >${this.t.kindFolder} ·
+          ${this._folderContents(folder.files, folder.folders)} ·
+          ${this._fmtBytes(folder.size)}</span
+        >
+      </span>
+      <span class="card-acts">${this._renderFolderMore(folder, "li")}</span>
+    </li>`;
+  }
+
   /** short kind of file for a card: the extension, else the mime type */
   _kind(r) {
     const name = String(r.name || r.path || "");
@@ -3022,7 +3707,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
   _renderCards() {
     const rows = this._sortedRows();
     return html`<ul class="cards" aria-label="${this.t.file}">
+      ${this._sortedFolders().map((folder) => this._renderFolderCard(folder))}
       ${rows.map((r) => {
+        const where = this._whereText(r);
         const key = this._rowKey(r);
         const selected = this._isRowSelected(r);
         const thumb =
@@ -3065,6 +3752,7 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           </span>
           <span class="info">
             <span class="name" title="${r.path || r.name}">${r.name}</span>
+            ${where ? html`<span class="meta where">${where}</span>` : nothing}
             <span class="meta"
               >${this._kind(r)} ·
               ${this._fmtBytes(r.size)}${
@@ -3461,12 +4149,16 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         </tr>
       </thead>
       <tbody>
+        ${this._sortedFolders().map((folder) => this._renderFolderRow(folder))}
         ${rows.map((r) => {
+          const where = this._whereText(r);
           const key = this._rowKey(r);
           const selected = this._isRowSelected(r);
           const when = r.updated || r.dateCreated;
           return html`<tr
-            class="${selected ? "sel" : ""} ${key === focusKey ? "focus" : ""}"
+            class="${selected ? "sel" : ""} ${key === focusKey ? "focus" : ""} ${
+              where ? "two" : ""
+            }"
             data-row-key="${key}"
           >
             <td class="cbcol">
@@ -3491,11 +4183,16 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
               <button
                 type="button"
                 class="fname"
+                data-row-control="name"
                 title="${this.t.chooseFile.replace("{name}", () => r.name)}"
                 @click="${(e) => this._chooseRow(r, e)}"
               >
                 <span class="thumb sm">${this._renderThumb(r, false)}</span>
-                <span class="nm">${r.name}</span>
+                <span class="text"
+                  ><span class="nm">${r.name}</span>${
+                    where ? html`<span class="where">${where}</span>` : nothing
+                  }</span
+                >
               </button>
             </td>
             <td><span class="pill">${this._typeLabel(r)}</span></td>
@@ -3942,9 +4639,11 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
           @upload-response="${this._onUploadEnd}"
           @hax-upload-failed="${this._onUploadFailed}"
           @hax-upload-start="${this._onUploadGoing}"
+          .uploadFolder="${this._uploadFolder}"
           quiet-failures
         >
         </hax-upload-field>
+        ${this._renderPlaces()}
         ${
           this.compact
             ? this._renderCompactBar(typeItems, filtersDisabled)
@@ -3952,7 +4651,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
         }
         <div
           class="hax-ui-note status ${this.errorMessage ? "error" : ""} ${
-            !this.loading && !this.errorMessage ? "quiet" : ""
+            !this.loading && !this.errorMessage && !this._folderNote
+              ? "quiet"
+              : ""
           }"
           aria-live="polite"
         >
@@ -3961,7 +4662,9 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
               ? this.t.loading
               : this.errorMessage
                 ? this.errorMessage
-                : ``
+                : this._hasFolders
+                  ? this._renderFolderNote()
+                  : ``
           }
         </div>
         ${
@@ -3993,9 +4696,18 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             @keydown="${this._onRowMenuKey}"
           >
             ${
-              this.rows.length === 0 && !this.loading
+              this.rows.length === 0 &&
+              this._sortedFolders().length === 0 &&
+              !this.loading
                 ? html`<div class="hax-ui-note empty">
-                    ${this.t.noFilesFound}
+                    ${
+                      this._oneFolder &&
+                      this.folder &&
+                      !this.filterType &&
+                      !this.filterExtension
+                        ? this.t.folderEmpty
+                        : this.t.noFilesFound
+                    }
                   </div>`
                 : this.compact
                   ? this._renderCards()
@@ -4024,7 +4736,12 @@ class HAXCMSFilesAdminDialog extends HaxcmsAdminSectionMixin(I18NMixin(DDD)) {
             : nothing
         }
         ${this._choice ? this._renderChoice() : nothing}
-        ${renderAdminRowMenu(this.t.fileActions, this._rowMenuItems())}
+        ${renderAdminRowMenu(
+          typeof this._folderMenuFor === "string"
+            ? this.t.kindFolder
+            : this.t.fileActions,
+          this._rowMenuItems(),
+        )}
       </div>
     `;
   }

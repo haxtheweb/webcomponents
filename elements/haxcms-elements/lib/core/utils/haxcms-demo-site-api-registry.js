@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
+import { useDemoFiles } from "./haxcms-demo-files.js";
 
 /**
  * Demo-only @site/* operation registrations.
@@ -14,7 +15,9 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
  * pointing each at a static JSON fixture served by the dev server. All
  * operations are forced to GET so a static file server can answer them
  * (mutation endpoints GET a canned-success file; the UI only checks
- * status===200 and toasts, it does not verify persisted state).
+ * status===200 and toasts, it does not verify persisted state). Files and
+ * folders are the exception: haxcms-demo-files.js keeps them in the page, so
+ * organizing them can be tried.
  */
 const SITE_STATE_KEY = "__HAXCMSSiteApiRegistryState";
 const DEFAULT_FIXTURE_BASE = "dist/dev/site-api";
@@ -29,6 +32,11 @@ const DEMO_OPERATIONS = [
   { name: "@site/deleteFileByUuid", file: "fileDelete.json" },
   { name: "@site/updateFileByUuid", file: "fileUpdate.json" },
   { name: "@site/replaceFileContent", file: "fileReplaceContent.json" },
+  // folders: answered in the page (haxcms-demo-files.js), never fetched
+  { name: "@site/listSiteFolders", file: "listFiles.json" },
+  { name: "@site/createSiteFolder", file: "listFiles.json" },
+  { name: "@site/updateSiteFolder", file: "listFiles.json" },
+  { name: "@site/deleteSiteFolder", file: "listFiles.json" },
   // Views Admin entity list endpoints
   { name: "@site/listItems", file: "listItems.json" },
   { name: "@site/listContent", file: "listContent.json" },
@@ -129,5 +137,6 @@ export function configureHAXCMSDemoSiteApiRegistry(appSettings = {}) {
     const endpoint = joinPath(fixtureBase, op.file);
     registerDemoOperation(endpoint, op.name);
   }
+  useDemoFiles();
   markRegistryReady();
 }

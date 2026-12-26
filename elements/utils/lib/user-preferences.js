@@ -358,6 +358,17 @@ export const HAX_PREFERENCES = {
       maxLength: 80,
     }),
   },
+  // by site: the folder in files/ that files were last put in
+  "hax-upload-field.folders": {
+    group: "editor",
+    sync: "device",
+    default: null,
+    schema: mapOf({
+      type: "string",
+      pattern: "^[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*$",
+      maxLength: 519,
+    }),
+  },
   // layout: admin screens share density and the rail
   "admin.listDensity": {
     group: "layout",

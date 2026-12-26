@@ -10,6 +10,18 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
+import {
+  FOLDERS_CHANGED_EVENT,
+  FOLDER_ICON,
+  FolderCrumbStyles,
+  folderOfFile,
+  folderPath,
+  folderTrail,
+  hasFolders,
+  readFolders,
+  rememberUploadFolder,
+  renderFolderCrumbs,
+} from "./hax-file-folders.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 
 const PAGE_SIZE = 60;
@@ -59,6 +71,10 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       error: { type: String },
       hidden: { type: Boolean, reflect: true },
       selected: { type: Array },
+      /** the open folder of the site's files, as a path in files/ */
+      folder: { type: String },
+      /** the folders in it */
+      folders: { type: Array },
     };
   }
   constructor() {
@@ -72,6 +88,8 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     this.error = "";
     this.hidden = false;
     this.selected = [];
+    this.folder = "";
+    this.folders = [];
     this.t = {
       source: "Source",
       siteFiles: "Site files",
@@ -86,6 +104,11 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       loadingFiles: "Loading files",
       couldNotReach: "Could not reach {source}",
       manageFiles: "Manage files",
+      openFolderTitle: "Open folder",
+      openFolder: "Open folder {name}",
+      folderEmpty:
+        "This folder is empty. Drop files above to upload them here.",
+      folderFiles: "{n} files",
       selectedCount: "{count} selected",
       selectedFiles: "Selected files",
       clearSelection: "Clear selection",
@@ -116,6 +139,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
    */
   _uploadResponse(e) {
     if (!e.detail || !e.detail.ok) return;
+    if (this._usesFolders) rememberUploadFolder(this.folder);
     this.__uploaded += 1;
     HAXStore.toast(
       this.__uploaded === 1
@@ -138,6 +162,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     super.connectedCallback();
     this.__onUploaded = () => this._reloadSoon();
     globalThis.addEventListener("hax-file-uploaded", this.__onUploaded);
+    globalThis.addEventListener(FOLDERS_CHANGED_EVENT, this.__onUploaded);
     // the sources: every media app in the store, the site's files first pick
     this.__appListDisposer = autorun(() => {
       const list = toJS(HAXStore.appList) || [];
@@ -152,6 +177,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
   }
   disconnectedCallback() {
     globalThis.removeEventListener("hax-file-uploaded", this.__onUploaded);
+    globalThis.removeEventListener(FOLDERS_CHANGED_EVENT, this.__onUploaded);
     clearTimeout(this.__debounce);
     clearTimeout(this.__uploadedReset);
     if (this.__appListDisposer) {
@@ -163,6 +189,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
   static get styles() {
     return [
       ...HaxUiAdminSimpleFields,
+      FolderCrumbStyles,
       css`
         :host {
           color-scheme: var(--hax-ui-color-scheme);
@@ -284,6 +311,15 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
         .grid li {
           display: flex;
           min-width: 0;
+        }
+        .tile.folder {
+          cursor: pointer;
+        }
+        .where {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          color: var(--hax-ui-text-muted);
         }
         /* file tiles: no border at rest, like the block tiles; hover and
            focus draw the tile */
@@ -475,6 +511,30 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       MicroFrontendRegistry.has("@site/listFiles")
     );
   }
+  /** the site's files, on a backend with folders */
+  get _usesFolders() {
+    return this._usesSiteApi && hasFolders();
+  }
+  /** the list shows one folder; a filter covers every one */
+  get _oneFolder() {
+    return this._usesFolders && !this.like;
+  }
+  async _openFolder(folder) {
+    this.folder = folderPath(folder);
+    this.like = "";
+    this.items = [];
+    this.folders = [];
+    await this._load();
+    await this.updateComplete;
+    const here = this.shadowRoot.querySelector(".crumbs .here");
+    if (here) here.focus();
+  }
+  /** the upload field in after-filter puts files in the open folder */
+  _tellUploadField() {
+    this.querySelectorAll('[slot="after-filter"]').forEach((field) => {
+      field.uploadFolder = this._usesFolders ? this.folder : null;
+    });
+  }
   _name(app) {
     return HAXStore.isSiteFilesApp(app) ? this.t.siteFiles : app.details.title;
   }
@@ -514,6 +574,15 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
             aria-hidden="true"
           ></simple-icon-lite>
         </simple-fields-field>
+        ${
+          this._usesFolders
+            ? renderFolderCrumbs({
+                folder: this.folder,
+                label: this.t.openFolderTitle,
+                onOpen: (path) => this._openFolder(path),
+              })
+            : nothing
+        }
       </div>
       ${this.isSiteFiles ? html`<slot name="after-filter"></slot>` : nothing}
       ${this._listTemplate(shown)} ${this._selectionTemplate()}
@@ -521,22 +590,49 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     `;
   }
   _listTemplate(shown) {
-    if (this.loading && shown.length === 0) {
+    const folders = this._oneFolder ? this.folders : [];
+    if (this.loading && shown.length + folders.length === 0) {
       return html`<p class="status" role="status">${this.t.loadingFiles}</p>`;
     }
     if (this.error) {
       return html`<p class="status" role="status">${this.error}</p>`;
     }
-    if (shown.length === 0) {
+    if (shown.length + folders.length === 0) {
       return html`<p class="status" role="status">
         ${
           this.like || !this.isSiteFiles
             ? this.t.noFilesMatch
-            : this.t.noFilesYet
+            : this._usesFolders && this.folder
+              ? this.t.folderEmpty
+              : this.t.noFilesYet
         }
       </p>`;
     }
     return html`<ul class="grid">
+      ${folders.map(
+        (folder) =>
+          html`<li>
+            <button
+              type="button"
+              class="tile folder"
+              data-folder="${folder.path}"
+              title="${this.t.openFolder.replace("{name}", () => folder.name)}"
+              @click="${() => this._openFolder(folder.path)}"
+            >
+              <span class="thumb" aria-hidden="true"
+                ><simple-icon-lite icon="${FOLDER_ICON}"></simple-icon-lite
+              ></span>
+              <span class="name">${folder.name}</span>
+              <span class="where"
+                >${
+                  folder.files === 1
+                    ? this.t.fileCountOne
+                    : this.t.folderFiles.replace("{n}", () => folder.files)
+                }</span
+              >
+            </button>
+          </li>`,
+      )}
       ${shown.map(
         (item) =>
           html`<li>
@@ -569,6 +665,13 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
                 }</span
               >
               <span class="name">${item.title}</span>
+              ${
+                this._usesFolders && this.like
+                  ? html`<span class="where"
+                      >${folderTrail(folderOfFile(item.map.source))}</span
+                    >`
+                  : nothing
+              }
             </button>
           </li>`,
       )}
@@ -696,6 +799,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
   }
   updated(changed) {
     if (super.updated) super.updated(changed);
+    this._tellUploadField();
     if ((changed.has("appIndex") || changed.has("hidden")) && !this.hidden) {
       // after this update, not inside it
       if (this.app) Promise.resolve().then(() => this._load());
@@ -762,6 +866,10 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     if (this.like) {
       params["filter.nameContains"] = this.like;
     }
+    const folder = this._oneFolder ? this.folder : null;
+    if (folder !== null) {
+      params.folder = folder ? `files/${folder}` : "files";
+    }
     const response = await MicroFrontendRegistry.call(
       "@site/listFiles",
       params,
@@ -769,6 +877,11 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
       this,
     );
     const status = response && (response.status || response.statusCode);
+    if (folder && Number(status) === 404) {
+      // the folder is gone: back to files/
+      this.folder = "";
+      return this._loadSiteFiles(0);
+    }
     if (status && Number(status) !== 200) {
       throw new Error("listFiles " + status);
     }
@@ -778,6 +891,7 @@ class HaxTrayFiles extends I18NMixin(LitElement) {
     if (data.uploadLimits) {
       HAXStore.setUploadLimits(data.uploadLimits);
     }
+    this.folders = folder === null ? [] : readFolders(data);
     const files = Array.isArray(data.files) ? data.files : [];
     const page = data.page || {};
     return {
