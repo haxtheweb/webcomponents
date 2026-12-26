@@ -1,0 +1,19 @@
+{
+  "intro": "Free tools that check this site from the outside.",
+  "sends": "Each one gets this address:",
+  "guessed": "That is where the site is open now. If visitors use another address, add it as the Domain.",
+  "to": "to",
+  "open": "Open report",
+  "newTab": "opens in a new tab",
+  "wholeHost": "Grades all of {host}, not only this site.",
+  "privateTitle": "This site is private",
+  "privateText": "Outside tools can only read public pages, so they can't check it.",
+  "noAddressTitle": "This site has no public address yet",
+  "noAddressText": "Outside tools need one to read. Once the site is published, add it as the Domain.",
+  "setDomain": "Set the domain",
+  "pagespeedAbout": "Speed, accessibility, best practices and SEO, from Google's Lighthouse.",
+  "oraAbout": "How well AI agents can find, read and use this site.",
+  "waveAbout": "Accessibility problems, marked on the page itself.",
+  "richResultsAbout": "What Google can show from this site's metadata.",
+  "schemaAbout": "Mistakes in the metadata that describes each page."
+}

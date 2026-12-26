@@ -19,7 +19,9 @@ import "@haxtheweb/simple-fields/simple-fields.js";
  *
  * The one-field list and value object are kept per host and field, so a
  * re-render keeps the inputs (and the caret) instead of rebuilding them; a
- * value that changes from outside (Discard) makes a new value object.
+ * value that changes from outside (Discard) makes a new value object and
+ * rebuilds the field, since simple-fields fills its inputs only when it
+ * builds them.
  *
  * @param {HTMLElement} host the section drawing the field
  * @param {Object} field a HAX schema field (property, title, description,
@@ -55,6 +57,9 @@ export function renderAdminSchemaField(
   // simple-fields writes edits into its value object, so what was last
   // known is kept apart from it, as a string
   if (host.__adminSchemaSent[key] !== JSON.stringify(current)) {
+    if (host.__adminSchemaSent[key] !== undefined) {
+      fields.list = [built];
+    }
     host.__adminSchemaValues[key] = { [key]: clone(current) };
     host.__adminSchemaSent[key] = JSON.stringify(current);
   }
