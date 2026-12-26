@@ -109,18 +109,32 @@ function colours(el) {
     }
     node = node.assignedSlot || node.parentNode || node.host;
   }
-  el.shadowRoot
-    .querySelectorAll(".reading-settings-btn")
-    .forEach((b) => add(b));
+  // and what the theme draws itself (title, breadcrumb, menu), whose parts
+  // hear about a change on their own time
+  const inside = (root) =>
+    root.querySelectorAll("*").forEach((node) => {
+      add(node);
+      if (node.shadowRoot) inside(node.shadowRoot);
+    });
+  inside(el.shadowRoot);
   return out.join("|");
 }
+// reduced motion leaves fades a fraction of a millisecond, but until the
+// next frame a colour that has just changed still reads as the old one
+const fading = () =>
+  globalThis.document
+    .getAnimations()
+    .some(
+      (one) =>
+        one instanceof globalThis.CSSTransition && one.playState !== "finished",
+    );
 async function settled(el) {
   let last = "";
   let same = 0;
   for (let i = 0; i < 60 && same < 3; i++) {
     await nextFrame();
     const now = colours(el);
-    same = now === last ? same + 1 : 0;
+    same = now === last && !fading() ? same + 1 : 0;
     last = now;
   }
 }
