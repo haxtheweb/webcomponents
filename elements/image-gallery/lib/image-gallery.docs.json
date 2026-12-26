@@ -5,7 +5,7 @@
   "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "Image gallery",
-  "description": "A gallery that presents images in grid, masonry, or slideshow layouts.",
+  "description": "A gallery that presents images in grid, masonry, full row, or slideshow layouts.",
   "icon": "image:photo-library",
   "tags": [
     "Media",
@@ -13,6 +13,7 @@
     "gallery",
     "grid",
     "masonry",
+    "rows",
     "slideshow"
   ],
   "haxCapable": true,
@@ -41,6 +42,7 @@
         "options": {
           "grid": "Grid",
           "masonry": "Masonry",
+          "rows": "Full rows",
           "gallery": "Gallery"
         }
       }
@@ -84,7 +86,7 @@
     },
     "gizmo": {
       "title": "Image gallery",
-      "description": "A gallery that presents images in grid, masonry, or slideshow layouts.",
+      "description": "A gallery that presents images in grid, masonry, full row, or slideshow layouts.",
       "icon": "image:photo-library",
       "color": "indigo",
       "tags": [
@@ -93,6 +95,7 @@
         "gallery",
         "grid",
         "masonry",
+        "rows",
         "slideshow"
       ],
       "handles": [],
@@ -110,6 +113,7 @@
           "options": {
             "grid": "Grid",
             "masonry": "Masonry",
+            "rows": "Full rows",
             "gallery": "Gallery"
           }
         }
@@ -158,7 +162,7 @@
       }
     ]
   },
-  "surfaceHash": "bb1123d246e8",
+  "surfaceHash": "199038fdc11a",
   "walkthroughs": [
     {
       "id": "",

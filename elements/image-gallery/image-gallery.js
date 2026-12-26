@@ -3,16 +3,20 @@
  * Copyright 2026 haxtheweb
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { html, css } from "lit";
+import { html, css, nothing } from "lit";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-button-lite.js";
 import { readPreference } from "@haxtheweb/utils/lib/user-preferences.js";
+import {
+  layoutPhotoRows,
+  watchPhotoRows,
+} from "@haxtheweb/image-gallery/lib/photo-rows.js";
 import { eraDemoMediaUrl } from "@haxtheweb/d-d-d/lib/demo-media/era-demo-media.js";
 
 /**
  * `image-gallery`
- * `An image gallery that accepts media-image and img tags in light DOM and presents them in grid, masonry, or gallery layouts.`
+ * `An image gallery that accepts media-image and img tags in light DOM and presents them in grid, masonry, rows, or gallery layouts.`
  * @demo index.html
  * @element image-gallery
  */
@@ -29,6 +33,10 @@ export class ImageGallery extends I18NMixin(DDD) {
     this.images = [];
     this._haxState = false;
     this._newImageElement = null;
+    // rows mode: width over height by image address, and the sizes they give
+    this._ratios = {};
+    this._rowSizes = [];
+    this._rowsWall = null;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -54,11 +62,22 @@ export class ImageGallery extends I18NMixin(DDD) {
 
   connectedCallback() {
     super.connectedCallback();
+    if (this.hasUpdated) {
+      this._watchRows();
+    }
     this._observer.observe(this, {
       childList: true,
       attributes: true,
       subtree: true,
-      attributeFilter: ["src", "alt", "source", "card", "box"],
+      attributeFilter: [
+        "src",
+        "alt",
+        "source",
+        "card",
+        "box",
+        "width",
+        "height",
+      ],
     });
     this.addEventListener("keydown", this._handleKeydown);
     this.addEventListener("drop", this._onDrop, true);
@@ -66,6 +85,7 @@ export class ImageGallery extends I18NMixin(DDD) {
 
   disconnectedCallback() {
     this._observer.disconnect();
+    this._unwatchRows();
     this.removeEventListener("keydown", this._handleKeydown);
     this.removeEventListener("drop", this._onDrop, true);
     super.disconnectedCallback();
@@ -79,6 +99,7 @@ export class ImageGallery extends I18NMixin(DDD) {
       activeIndex: { type: Number, reflect: true, attribute: "active-index" },
       images: { type: Array },
       _haxState: { type: Boolean },
+      _rowSizes: { state: true },
     };
   }
 
@@ -204,6 +225,58 @@ export class ImageGallery extends I18NMixin(DDD) {
         }
 
         .masonry-item:focus {
+          outline: var(--ddd-border-lg);
+          outline-color: var(--ddd-theme-primary);
+          outline-offset: var(--ddd-spacing-1);
+        }
+
+        /* Rows mode: photos keep their shape and every row fills the width.
+           The sizes come from lib/photo-rows.js; until the width is known
+           (and in a page drawn by the server) the rows are near enough */
+        .rows-layout {
+          display: flex;
+          flex-flow: row wrap;
+          gap: var(--image-gallery-rows-gap, var(--ddd-spacing-1));
+        }
+
+        .rows-item {
+          flex: 1 1 240px;
+          height: 240px;
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+          border: none;
+          border-radius: var(
+            --image-gallery-rows-border-radius,
+            var(--ddd-radius-sm)
+          );
+          overflow: hidden;
+          background-color: light-dark(
+            var(--ddd-theme-default-limestoneLight),
+            var(--ddd-theme-default-coalyGray)
+          );
+          cursor: pointer;
+        }
+
+        .rows-item[style] {
+          flex: 0 0 auto;
+        }
+
+        .rows-item img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform var(--ddd-duration-normal)
+            var(--ddd-timing-ease);
+        }
+
+        .rows-item:hover img,
+        .rows-item:focus img {
+          transform: scale(1.05);
+        }
+
+        .rows-item:focus {
           outline: var(--ddd-border-lg);
           outline-color: var(--ddd-theme-primary);
           outline-offset: var(--ddd-spacing-1);
@@ -359,6 +432,7 @@ export class ImageGallery extends I18NMixin(DDD) {
            the card rather than being cropped against the tile. */
         .grid-item.card,
         .masonry-item.card,
+        .rows-item.card,
         .gallery-main.card {
           box-shadow: var(--ddd-boxShadow-sm);
           border: var(--ddd-border-xs);
@@ -378,6 +452,7 @@ export class ImageGallery extends I18NMixin(DDD) {
 
         .grid-item.box,
         .masonry-item.box,
+        .rows-item.box,
         .gallery-main.box {
           padding: var(--ddd-spacing-3);
           background-color: light-dark(
@@ -387,7 +462,9 @@ export class ImageGallery extends I18NMixin(DDD) {
         }
 
         .grid-item.card img,
-        .grid-item.box img {
+        .grid-item.box img,
+        .rows-item.card img,
+        .rows-item.box img {
           object-fit: contain;
         }
 
@@ -443,7 +520,8 @@ export class ImageGallery extends I18NMixin(DDD) {
         /* Reduced motion */
         @media (prefers-reduced-motion: reduce) {
           .grid-item img,
-          .masonry-item img {
+          .masonry-item img,
+          .rows-item img {
             transition: none;
           }
           .gallery-nav-wrap,
@@ -475,6 +553,7 @@ export class ImageGallery extends I18NMixin(DDD) {
         @media print {
           .grid-layout,
           .masonry-layout,
+          .rows-layout,
           .gallery-layout {
             display: none;
           }
@@ -507,6 +586,8 @@ export class ImageGallery extends I18NMixin(DDD) {
     switch (this.mode) {
       case "masonry":
         return this._renderMasonry();
+      case "rows":
+        return this._renderRows();
       case "gallery":
         return this._renderGallery();
       case "grid":
@@ -569,6 +650,88 @@ export class ImageGallery extends I18NMixin(DDD) {
       </div>
       <div class="slot-hidden"><slot></slot></div>
     `;
+  }
+
+  _renderRows() {
+    return html`
+      <div class="rows-layout">
+        ${this.images.map((image, index) => {
+          const size = this._rowSizes[index];
+          return html`
+            <button
+              data-index="${index}"
+              class="rows-item ${
+                image.element === this._newImageElement ? "new-image" : ""
+              } ${image.uploading ? "uploading" : ""} ${this._frameClass(
+                image,
+              )}"
+              style="${
+                size
+                  ? `width:${size.width.toFixed(2)}px;height:${size.height.toFixed(2)}px`
+                  : nothing
+              }"
+              aria-label="${this.t.openImage}: ${image.alt || ""}"
+              title="${this.t.openImage}: ${image.alt || ""}"
+              @click="${(e) => this._handleImageClick(e, image, index)}"
+              @dblclick="${() => this._handleDblClick(index)}"
+            >
+              <img
+                src="${image.src}"
+                alt="${image.alt}"
+                loading="${image.ratio ? "lazy" : "eager"}"
+                @load="${(e) => this._rowPhotoLoaded(e, image)}"
+              />
+            </button>
+          `;
+        })}
+      </div>
+      <div class="slot-hidden"><slot></slot></div>
+    `;
+  }
+
+  /**
+   * A photo's shape is known once it loads. (Photos load right away in rows
+   * mode, unless their size is on the img: one that waited until it was
+   * scrolled to would move the rows under the reader.)
+   */
+  _rowPhotoLoaded(e, image) {
+    const { naturalWidth, naturalHeight } = e.target;
+    if (naturalWidth && naturalHeight) {
+      this._ratios[image.src] = naturalWidth / naturalHeight;
+      this._layoutRows();
+    }
+  }
+
+  _layoutRows() {
+    if (!this._rowsWall) {
+      return;
+    }
+    const { columnGap } = globalThis.getComputedStyle(this._rowsWall);
+    this._rowSizes = layoutPhotoRows(
+      this.images.map((image) => this._ratios[image.src] || image.ratio),
+      this._rowsWall.clientWidth,
+      { gap: parseFloat(columnGap) || 0 },
+    );
+  }
+
+  // the rows are sized to the wall they are in, so they follow its width
+  _watchRows() {
+    const wall = this.shadowRoot.querySelector(".rows-layout");
+    if (wall === this._rowsWall) {
+      return;
+    }
+    this._unwatchRows();
+    if (wall) {
+      this._rowsWall = wall;
+      this._stopRows = watchPhotoRows(wall, () => this._layoutRows());
+    }
+  }
+
+  _unwatchRows() {
+    if (this._rowsWall) {
+      this._stopRows();
+      this._rowsWall = null;
+    }
   }
 
   _renderGallery() {
@@ -667,8 +830,12 @@ export class ImageGallery extends I18NMixin(DDD) {
         src = el.getAttribute("src") || el.src || "";
         alt = el.getAttribute("alt") || el.alt || "";
       }
+      // the size a plain img was given in the page, before it loads
+      const width = Number(el.getAttribute("width"));
+      const height = Number(el.getAttribute("height"));
       return {
         element: el,
+        ratio: width > 0 && height > 0 ? width / height : 0,
         tagName: el.tagName,
         src: src,
         alt: alt,
@@ -875,11 +1042,15 @@ export class ImageGallery extends I18NMixin(DDD) {
     ) {
       this._updateImages();
     }
+    if (changedProperties.has("images")) {
+      this._layoutRows();
+    }
   }
   updated(changedProperties) {
     if (super.updated) {
       super.updated(changedProperties);
     }
+    this._watchRows();
     changedProperties.forEach((oldValue, propName) => {
       if (propName === "edit") {
         if (this.edit) {

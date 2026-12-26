@@ -1,12 +1,12 @@
 {
   "status": 200,
   "data": {
-    "count": 51,
-    "total": 51,
+    "count": 52,
+    "total": 52,
     "page": {
       "limit": 500,
       "offset": 0,
-      "total": 51
+      "total": 52
     },
     "themes": [
       {
@@ -668,6 +668,32 @@
         "acceptsDesignSystems": true,
         "links": {
           "self": "/x/api/v1/themes/papermod-theme"
+        }
+      },
+      {
+        "machineName": "photo-wall-theme",
+        "name": "Photo Wall",
+        "description": "A cookbook, travel journal or photo album: every page is a photo on an edge to edge wall and opens on that photo.",
+        "enabled": true,
+        "active": false,
+        "hidden": false,
+        "screenshot": "",
+        "priority": 0,
+        "terrible": false,
+        "legacy": false,
+        "element": "photo-wall-theme",
+        "category": [
+          "Website",
+          "Portfolio",
+          "Blog"
+        ],
+        "layout": "Single column",
+        "designSystem": null,
+        "inspiredBy": "Hugo",
+        "inspiredByTheme": "Gallery",
+        "acceptsDesignSystems": true,
+        "links": {
+          "self": "/x/api/v1/themes/photo-wall-theme"
         }
       },
       {

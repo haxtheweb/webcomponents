@@ -1454,8 +1454,8 @@
       "gzip": 10700
     },
     "elements/image-gallery/image-gallery.js": {
-      "raw": 34000,
-      "gzip": 8400
+      "raw": 47800,
+      "gzip": 12200
     },
     "elements/image-inspector/image-inspector.js": {
       "raw": 10800,
@@ -1856,6 +1856,14 @@
     "elements/papermod-theme/lib/minimal-mistakes-theme.js": {
       "raw": 40800,
       "gzip": 11000
+    },
+    "elements/papermod-theme/lib/photo-wall-list.js": {
+      "raw": 11700,
+      "gzip": 4100
+    },
+    "elements/papermod-theme/lib/photo-wall-theme.js": {
+      "raw": 57700,
+      "gzip": 16700
     },
     "elements/papermod-theme/lib/terminal-theme.js": {
       "raw": 34200,

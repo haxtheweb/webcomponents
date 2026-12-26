@@ -424,7 +424,7 @@
         return;
       }
       var nativeFetch = globalThis.fetch.bind(globalThis);
-      var themes = nativeFetch(new URL('../lib/themes.json', globalThis.location.href).href)
+      var themes = nativeFetch(new URL('../lib/themes.json', globalThis.document.baseURI).href)
         .then(function (r) { return r.ok ? r.json() : {}; })
         .catch(function () { return {}; });
       globalThis.fetch = function (input, init) {

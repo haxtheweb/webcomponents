@@ -1,7 +1,7 @@
 {
   "name": "@haxtheweb/papermod-theme",
   "version": "26.12.2",
-  "description": "PaperMod and eleven more HAXcms themes paying homage to popular Hugo, Jekyll and Astro themes: single column and sidebar layouts from DDD tokens",
+  "description": "PaperMod and twelve more HAXcms themes paying homage to popular Hugo, Jekyll and Astro themes: single column, sidebar and photo wall layouts from DDD tokens",
   "repository": {
     "type": "git",
     "url": "https://github.com/haxtheweb/webcomponents.git"
@@ -28,8 +28,11 @@
     "@haxtheweb/d-d-d": "^26.12.2",
     "@haxtheweb/haxcms-elements": "^26.12.2",
     "@haxtheweb/i18n-manager": "^26.12.2",
+    "@haxtheweb/image-gallery": "^26.12.2",
     "@haxtheweb/simple-datetime": "^26.12.2",
     "@haxtheweb/simple-icon": "^26.12.2",
+    "@haxtheweb/simple-modal": "^26.12.2",
+    "@haxtheweb/utils": "^26.12.2",
     "lit": "3.3.3",
     "mobx": "6.16.1"
   },

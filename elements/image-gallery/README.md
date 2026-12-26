@@ -6,6 +6,7 @@ A HAX-compatible web component that presents images in multiple layouts. It acce
 
 - **Grid** — Responsive CSS grid of thumbnails. Click to open a full-size modal.
 - **Masonry** — Column-based layout that adapts to image aspect ratios.
+- **Full rows** (`mode="rows"`): Images keep their shape and order, and every row fills the width. The space between images and their corners follow `--image-gallery-rows-gap` and `--image-gallery-rows-border-radius`. Images load right away in this mode, since their shapes decide the rows; a plain `<img>` with `width` and `height` set still waits until it is near the screen.
 - **Gallery** — Instagram-style viewer with a large main image, side arrow navigation, and a horizontal thumbnail strip below. Alt text is shown as the caption.
 
 ## HAX editing
@@ -25,6 +26,8 @@ A HAX-compatible web component that presents images in multiple layouts. It acce
   <media-image source="image2.jpg" alt="Second image"></media-image>
 </image-gallery>
 ```
+
+The row layout is also available on its own, for a list that isn't made of images alone: see `lib/photo-rows.js` (`layoutPhotoRows`, `watchPhotoRows`).
 
 ## License
 

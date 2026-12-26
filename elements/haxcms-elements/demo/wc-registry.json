@@ -492,6 +492,8 @@
   "hyde-theme": "@haxtheweb/papermod-theme/lib/hyde-theme.js",
   "minima-theme": "@haxtheweb/papermod-theme/lib/minima-theme.js",
   "minimal-mistakes-theme": "@haxtheweb/papermod-theme/lib/minimal-mistakes-theme.js",
+  "photo-wall-list": "@haxtheweb/papermod-theme/lib/photo-wall-list.js",
+  "photo-wall-theme": "@haxtheweb/papermod-theme/lib/photo-wall-theme.js",
   "terminal-theme": "@haxtheweb/papermod-theme/lib/terminal-theme.js",
   "papermod-theme": "@haxtheweb/papermod-theme/papermod-theme.js",
   "parallax-image": "@haxtheweb/parallax-image/parallax-image.js",
