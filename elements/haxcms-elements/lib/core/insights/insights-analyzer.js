@@ -659,6 +659,12 @@ export function contrastRatio(hexA, hexB) {
   return round1(ratio);
 }
 
+/** an address the site.json image and video lists hold: not empty, not a data: one */
+function isIndexable(address) {
+  const value = String(address || "").trim();
+  return value !== "" && !/^data:/i.test(value);
+}
+
 // ---------------------------------------------------------- item helpers
 
 function itemInfo(item) {
@@ -848,6 +854,7 @@ export function pageFacts(html, item, spec, options = {}) {
       images.push({
         tag,
         src,
+        indexed: isIndexable(attr(el, imageTags[tag])),
         file: fileName(src),
         alt: attr(el, "alt"),
         decorative:
@@ -894,6 +901,7 @@ export function pageFacts(html, item, spec, options = {}) {
       videos.push({
         tag,
         source,
+        indexed: tag === "video-player" && isIndexable(attr(el, "source")),
         host,
         youtube: ytHosts.has(host),
         hasTrack,
@@ -2190,12 +2198,33 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       imagesByTag[img.tag] = (imagesByTag[img.tag] || 0) + 1;
     }),
   );
-  let indexVideos = 0;
-  let indexImages = 0;
-  facts.forEach((f) => {
-    indexVideos += f.indexVideos;
-    indexImages += f.indexImages;
-  });
+  // what the site.json lists should hold (haxcms-nodejs lib/pageMedia.js):
+  // page media with an address in the attribute the lists read. Region
+  // records have no lists. Page by page, so a page with too many never hides
+  // one with too few
+  const mediaIndex = {
+    videos: { html: 0, index: 0, missing: 0 },
+    images: { html: 0, index: 0, missing: 0 },
+  };
+  facts
+    .filter((f) => !regions[f.id])
+    .forEach((f) => {
+      const count = (row, html, index) => {
+        row.html += html;
+        row.index += index;
+        row.missing += Math.max(0, html - index);
+      };
+      count(
+        mediaIndex.videos,
+        f.videos.filter((v) => v.indexed).length,
+        f.indexVideos,
+      );
+      count(
+        mediaIndex.images,
+        f.images.filter((i) => i.indexed).length,
+        f.indexImages,
+      );
+    });
 
   // ----------------------------------------------------- instructional
   const practiceRes = spec.instructional.practiceTitlePatterns.map(
@@ -3519,18 +3548,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
         images: s.images,
         total: s.videos + s.embeds + s.images,
       })),
-      mediaIndex: {
-        videos: {
-          html: videos,
-          index: indexVideos,
-          missing: Math.max(0, videos - indexVideos),
-        },
-        images: {
-          html: imagesTotal,
-          index: indexImages,
-          missing: Math.max(0, imagesTotal - indexImages),
-        },
-      },
+      mediaIndex,
       pages: pagesRows.map((r) => ({
         pageId: r.pageId,
         title: r.title,

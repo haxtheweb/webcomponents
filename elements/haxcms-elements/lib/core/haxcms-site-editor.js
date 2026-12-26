@@ -1986,8 +1986,16 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     // settled, out of the way of opening the site (haxtheweb/issues#3574)
     clearTimeout(this.__rescanTimer);
     this.__rescanTimer = setTimeout(() => {
-      import("./insights/insights-records.js")
-        .then((records) => records.rescanInsightsWhenDue())
+      Promise.all([
+        import("./insights/insights-records.js"),
+        import("./insights/insights-link-status.js"),
+      ])
+        .then(async ([records, links]) =>
+          links.recheckLinksWhenDue({
+            // one scan is enough for both
+            results: await records.rescanInsightsWhenDue(),
+          }),
+        )
         .catch(() => {});
     }, RESCAN_AFTER_MS);
     this.windowControllers = new AbortController();

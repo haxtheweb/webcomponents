@@ -4,11 +4,19 @@ import { analyzeSite } from "../lib/core/insights/insights-analyzer.js";
 import {
   LINK_CHECK_BATCH,
   LINK_CHECK_OPERATION,
+  LINK_RECORD_OPERATION,
   _resetLinkStatus,
   checkLinks,
   getLinkStatus,
+  loadLinkStatus,
+  recheckLinksWhenDue,
   linkStatusSummary,
 } from "../lib/core/insights/insights-link-status.js";
+import {
+  INSIGHTS_READ_OPERATION,
+  INSIGHTS_SETTINGS_OPERATION,
+  resetInsightsRecord,
+} from "../lib/core/insights/insights-records.js";
 import "../lib/core/insights/sections/insights-links.js";
 import "../lib/core/insights/sections/insights-overview.js";
 import {
@@ -240,5 +248,158 @@ describe("insights-overview with checked outside links", () => {
       }),
     );
     expect(ev.detail.route).to.equal("reports-links");
+  });
+});
+
+// Stored answers and re-checks (haxtheweb/issues#3574): the backend keeps
+// each answer, and an editor's visit checks the old ones again
+describe("insights-link-status: stored answers", () => {
+  const DAY = 86400000;
+  const NOW = Date.parse("2026-12-26T12:00:00Z");
+  const OPERATIONS = [
+    LINK_CHECK_OPERATION,
+    LINK_RECORD_OPERATION,
+    INSIGHTS_READ_OPERATION,
+    INSIGHTS_SETTINGS_OPERATION,
+  ];
+  let stored;
+  let settings;
+  let scans;
+  let checked;
+
+  const row = (href, state, daysAgo, brokeDaysAgo) => ({
+    href,
+    state,
+    reason: state === "broken" ? "http" : "",
+    status: state === "broken" ? 404 : 200,
+    finalUrl: "",
+    checkedAt: new Date(NOW - daysAgo * DAY).toISOString(),
+    brokeAt: brokeDaysAgo
+      ? new Date(NOW - brokeDaysAgo * DAY).toISOString()
+      : null,
+  });
+  const scanOf = (hrefs) => ({
+    links: { outsideLinks: { urls: hrefs.map((href) => ({ href })) } },
+  });
+
+  beforeEach(() => {
+    stored = [];
+    settings = { linkRecheckDays: 7 };
+    scans = [];
+    checked = [];
+    resetInsightsRecord();
+    MicroFrontendRegistry.has = (name) => OPERATIONS.includes(name);
+    MicroFrontendRegistry.call = async (name, params) => {
+      if (name === LINK_RECORD_OPERATION) {
+        return { status: 200, data: { results: stored } };
+      }
+      if (name === LINK_CHECK_OPERATION) {
+        checked.push(...params.links);
+        return answer(params.links);
+      }
+      if (params.settings) {
+        settings = params.settings;
+      }
+      return { status: 200, data: { settings, scans } };
+    };
+  });
+
+  afterEach(() => resetInsightsRecord());
+
+  it("starts from the stored answers, but not over a newer one", async () => {
+    await checkLinks(["https://a.test/"]);
+    stored = [
+      row("https://a.test/", "broken", 9, 3),
+      row("https://b.test/", "broken", 9, 3),
+    ];
+    expect(await loadLinkStatus()).to.equal(true);
+    expect(getLinkStatus("https://a.test/").state).to.equal("ok");
+    expect(getLinkStatus("https://b.test/").brokeAt).to.equal(
+      stored[1].brokeAt,
+    );
+  });
+
+  it("checks only links with an old answer or none, oldest first", async () => {
+    stored = [
+      row("https://old.test/", "ok", 8),
+      row("https://older.test/", "ok", 20),
+      row("https://fresh.test/", "ok", 1),
+    ];
+    const hrefs = stored.map((r) => r.href).concat("https://new.test/");
+    expect(
+      await recheckLinksWhenDue({ now: NOW, scan: async () => scanOf(hrefs) }),
+    ).to.equal(true);
+    expect(checked).to.deep.equal([
+      "https://new.test/",
+      "https://older.test/",
+      "https://old.test/",
+    ]);
+  });
+
+  it("does nothing, not even a scan, when off or not due", async () => {
+    let scanned = 0;
+    const scan = async () => {
+      scanned++;
+      return scanOf(["https://a.test/"]);
+    };
+    stored = [row("https://a.test/", "ok", 6)];
+    expect(await recheckLinksWhenDue({ now: NOW, scan })).to.equal(false);
+    _resetLinkStatus();
+    resetInsightsRecord();
+    stored = [row("https://a.test/", "ok", 60)];
+    settings = {};
+    expect(await recheckLinksWhenDue({ now: NOW, scan })).to.equal(false);
+    // no outside links when it was last scanned, two days ago
+    _resetLinkStatus();
+    resetInsightsRecord();
+    stored = [];
+    settings = { linkRecheckDays: 7 };
+    scans = [{ at: (NOW - 2 * DAY) / 1000, pages: 1 }];
+    expect(await recheckLinksWhenDue({ now: NOW, scan })).to.equal(false);
+    expect(scanned).to.equal(0);
+    expect(checked).to.deep.equal([]);
+  });
+
+  it("uses a scan that was just made, and leaves a failed one for later", async () => {
+    stored = [row("https://a.test/", "ok", 8)];
+    const scan = async () => {
+      throw new Error("offline");
+    };
+    expect(await recheckLinksWhenDue({ now: NOW, scan })).to.equal(false);
+    expect(
+      await recheckLinksWhenDue({
+        now: NOW,
+        scan,
+        results: scanOf(["https://a.test/"]),
+      }),
+    ).to.equal(true);
+    expect(checked).to.deep.equal(["https://a.test/"]);
+  });
+
+  it("the Links screen says when a link stopped, and turns re-checks on", async () => {
+    const hrefs = results.links.outsideLinks.urls.map((u) => u.href);
+    settings = {};
+    stored = [row(hrefs[0], "broken", 1, 3)];
+    const el = await fixture(
+      html`<insights-links .results="${results}"></insights-links>`,
+    );
+    await waitUntil(() => el.shadowRoot.querySelector(".problems .stopped"));
+    expect(
+      el.shadowRoot.querySelector(".problems .stopped").textContent,
+    ).to.match(/Stopped working .*2026/);
+    expect(el.shadowRoot.querySelector(".status-text").textContent).to.match(
+      /Checked 1 outside link · Last checked .*2026/,
+    );
+    expect(el.shadowRoot.textContent).to.not.include("Coming soon");
+    await waitUntil(() => el.shadowRoot.querySelector(".recheck"));
+    await expect(el).to.be.accessible();
+    const form = el.shadowRoot.querySelector(".recheck");
+    form.dispatchEvent(
+      new CustomEvent("insights-settings-saved", {
+        detail: { changes: { linkRecheckDays: 7 } },
+      }),
+    );
+    await waitUntil(() => checked.length === hrefs.length - 1);
+    expect(checked).to.not.include(hrefs[0]);
   });
 });

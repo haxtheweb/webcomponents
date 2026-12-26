@@ -13,23 +13,29 @@
  *
  * Answers are kept for the page's life in one shared map so the Links and
  * Overview screens (each its own element) agree, and moving between screens
- * does not re-check. Nothing is saved anywhere else.
+ * does not re-check. The backend stores each answer too, privately, so the
+ * map starts from the last ones (@site/getSiteLinkChecks) and a link that
+ * used to work says when it stopped (haxtheweb/issues#3574).
  */
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "../utils/haxcms-site-api-registry.js";
 import { haxcmsApiMessage } from "../utils/HAXCMSApiMessages.js";
+import { insightsRecord } from "./insights-records.js";
 
 export const LINK_CHECK_OPERATION = "@site/checkSiteLinks";
+export const LINK_RECORD_OPERATION = "@site/getSiteLinkChecks";
 /** links per request; the backend refuses more */
 export const LINK_CHECK_BATCH = 25;
 /** states a result can have, in display order */
 export const LINK_STATES = ["broken", "check", "redirected", "ok", "skipped"];
 // a request that runs out of time answers "deferred"; send those again
 const MAX_PASSES = 4;
+const DAY_MS = 86400000;
 
 const results = new Map();
 const listeners = new Set();
 let running = null;
+let stored = null;
 
 function notify() {
   listeners.forEach((fn) => {
@@ -41,11 +47,11 @@ function notify() {
   });
 }
 
-function hasOperation() {
+function hasOperation(name = LINK_CHECK_OPERATION) {
   return !!(
     MicroFrontendRegistry &&
     typeof MicroFrontendRegistry.has === "function" &&
-    MicroFrontendRegistry.has(LINK_CHECK_OPERATION)
+    MicroFrontendRegistry.has(name)
   );
 }
 
@@ -115,6 +121,118 @@ export function linkStatusSummary(hrefs) {
 export function onLinkStatusChange(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
+}
+
+async function readStored() {
+  if (!(await linkCheckAvailable()) || !hasOperation(LINK_RECORD_OPERATION)) {
+    return false;
+  }
+  let response = null;
+  try {
+    response = await MicroFrontendRegistry.call(
+      LINK_RECORD_OPERATION,
+      {},
+      null,
+      null,
+    );
+  } catch {
+    return false;
+  }
+  const data = response && response.data;
+  if (!data || !Array.isArray(data.results)) {
+    return false;
+  }
+  data.results.forEach((row) => {
+    // an answer from this visit is newer
+    if (row && typeof row.href === "string" && !results.has(row.href)) {
+      results.set(row.href, row);
+    }
+  });
+  notify();
+  return true;
+}
+
+/**
+ * Start from the answers this site's backend stored. Asked once per page.
+ * @returns {Promise<boolean>} false where nothing stores them
+ */
+export function loadLinkStatus() {
+  if (!stored) {
+    stored = readStored().then((ok) => {
+      if (!ok) {
+        stored = null;
+      }
+      return ok;
+    });
+  }
+  return stored;
+}
+
+function checkedAt(row) {
+  return (row && Date.parse(row.checkedAt)) || 0;
+}
+
+/**
+ * The oldest of the answers for `hrefs`, as a time in milliseconds, or 0 when
+ * there are none.
+ * @param {string[]} hrefs
+ */
+export function oldestLinkCheck(hrefs) {
+  return (hrefs || []).reduce((oldest, href) => {
+    const at = checkedAt(getLinkStatus(href));
+    return at && (!oldest || at < oldest) ? at : oldest;
+  }, 0);
+}
+
+/**
+ * Check outside links again when the site asked for that and an answer is
+ * older than the interval it chose. Runs in the editor's browser, so no
+ * server needs a scheduled job. Only links with an old answer, or none, are
+ * sent; whatever is not reached is still old on the next visit.
+ * @param {Object} [opts]
+ * @param {Object|null} [opts.results] a whole-site scan made just now
+ * @param {Function} [opts.scan] runs the scan; default loadInsights()
+ * @param {number} [opts.now] milliseconds
+ * @returns {Promise<boolean>} whether links were checked
+ */
+export async function recheckLinksWhenDue(opts = {}) {
+  const now = typeof opts.now === "number" ? opts.now : Date.now();
+  const record = await insightsRecord();
+  const days = record && record.settings ? record.settings.linkRecheckDays : 0;
+  if (!Number.isInteger(days) || days < 1 || !(await loadLinkStatus())) {
+    return false;
+  }
+  const isOld = (at) => now - at >= days * DAY_MS;
+  const oldest = oldestLinkCheck([...results.keys()]);
+  const last = record.scans.length
+    ? record.scans[record.scans.length - 1].at * 1000
+    : 0;
+  // no answers at all: a site without outside links, looked at once per
+  // interval in case it has some now
+  if (!isOld(oldest || last)) {
+    return false;
+  }
+  try {
+    const scanned =
+      opts.results ||
+      (await (opts.scan || (await import("./insights-loader.js")).loadInsights)(
+        { scope: "site" },
+      ));
+    const due = scanned.links.outsideLinks.urls
+      .map((url) => url.href)
+      .filter((href) => isOld(checkedAt(getLinkStatus(href))))
+      .sort(
+        (a, b) => checkedAt(getLinkStatus(a)) - checkedAt(getLinkStatus(b)),
+      );
+    if (due.length === 0) {
+      return false;
+    }
+    await checkLinks(due, { force: true });
+    return true;
+  } catch {
+    // left for the next visit
+    return false;
+  }
 }
 
 /** True while a check is running. */
@@ -250,5 +368,6 @@ export async function checkLinks(hrefs, o) {
 export function _resetLinkStatus() {
   results.clear();
   running = null;
+  stored = null;
   notify();
 }

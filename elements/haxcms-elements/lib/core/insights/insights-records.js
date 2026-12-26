@@ -233,20 +233,19 @@ export function insightsScanDue(kept, now) {
  * @param {Object} [opts]
  * @param {Function} [opts.scan] runs the scan; default loadInsights()
  * @param {number} [opts.now] unix seconds
- * @returns {Promise<boolean>} whether a scan ran
+ * @returns {Promise<Object|null>} the new scan, or null when none ran
  */
 export async function rescanInsightsWhenDue(opts = {}) {
   const now =
     typeof opts.now === "number" ? opts.now : Math.floor(Date.now() / 1000);
   if (!insightsScanDue(await insightsRecord(), now)) {
-    return false;
+    return null;
   }
   try {
     const scan =
       opts.scan || (await import("./insights-loader.js")).loadInsights;
-    await scan({ scope: "site" });
-    return true;
+    return (await scan({ scope: "site" })) || null;
   } catch {
-    return false;
+    return null;
   }
 }

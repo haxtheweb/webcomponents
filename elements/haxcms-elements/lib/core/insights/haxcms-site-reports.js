@@ -9,7 +9,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { store } from "../haxcms-site-store.js";
-import { toJS } from "mobx";
+import { toJS, when } from "mobx";
 import { InsightsStyles } from "./insights-styles.js";
 import {
   HaxUiAdminControls,
@@ -67,7 +67,8 @@ const DENSITY_KEY = "admin.listDensity";
 const DENSITIES = ["compact", "default", "roomy"];
 
 // settings about when something happens, not what a scan finds
-const TIMING_SETTINGS = ["reminderDays", "rescanDays"];
+const MANIFEST_WAIT_MS = 8000;
+const TIMING_SETTINGS = ["reminderDays", "rescanDays", "linkRecheckDays"];
 
 /**
  * The last scan, kept for the page's life so moving between the nine
@@ -268,11 +269,36 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
   _settingsSaved(e) {
     const changed = Object.keys((e.detail && e.detail.changes) || {});
     if (changed.some((key) => TIMING_SETTINGS.indexOf(key) === -1)) {
-      this._quiet = true;
-      this._scan(true).finally(() => {
-        this._quiet = false;
-      });
+      this._scanQuietly();
     }
+  }
+
+  _scanQuietly() {
+    this._quiet = true;
+    return this._scan(true).finally(() => {
+      this._quiet = false;
+    });
+  }
+
+  /**
+   * The server changed site.json: read it again before anything else here
+   * works from, or saves, the old copy. Then scan what it says now.
+   */
+  async _mediaIndexRebuilt() {
+    const before = store.manifest;
+    const read = when(() => store.manifest !== before, {
+      timeout: MANIFEST_WAIT_MS,
+    }).catch(() => {});
+    globalThis.dispatchEvent(
+      new CustomEvent("haxcms-trigger-update", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: true,
+      }),
+    );
+    await read;
+    this._scanQuietly();
   }
 
   async _scan(force) {
@@ -683,6 +709,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         class="screen"
         @insights-open-page="${this._openPage}"
         @insights-settings-saved="${this._settingsSaved}"
+        @insights-media-index-rebuilt="${this._mediaIndexRebuilt}"
       >
         ${this._renderScreen()}
       </div>
