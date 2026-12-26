@@ -69,6 +69,7 @@ describe("insights-analyzer: shape", () => {
       "editHistory",
       "thresholdSettings",
       "cli",
+      "linkRecheck",
     ].forEach((key) => {
       expect(results.unavailable[key].available, key).to.equal(false);
       expect(results.unavailable[key].needs, key).to.be.a("string").and.not

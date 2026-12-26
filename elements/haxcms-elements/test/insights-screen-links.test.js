@@ -90,13 +90,14 @@ describe("insights-links screen", () => {
     expect(ev.composed).to.equal(true);
   });
 
-  it("shows outside link status as Coming soon with its needs text", () => {
+  it("says outside link status needs a HAXcms server where there is none", () => {
     const btn = el.shadowRoot.querySelector(".check-outside");
     expect(btn.getAttribute("aria-disabled")).to.equal("true");
     expect(btn.getAttribute("title")).to.equal(
       results.links.outsideLinkStatus.needs,
     );
-    expect(text(el)).to.include("Needs server-side link checks");
+    expect(text(el)).to.include("open on a HAXcms server");
+    expect(text(el)).to.not.include("Coming soon");
     expect(el.shadowRoot.querySelector(".soon-kpi")).to.exist;
   });
 

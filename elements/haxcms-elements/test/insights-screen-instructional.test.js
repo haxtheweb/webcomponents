@@ -138,13 +138,12 @@ describe("insights-instructional screen", () => {
     expect(t).to.include("under 30 words");
   });
 
-  it("renders threshold settings as Coming soon with needs text", () => {
-    const btn = el.shadowRoot.querySelector(".thresholds-btn");
-    expect(btn.getAttribute("aria-disabled")).to.equal("true");
-    expect(btn.getAttribute("title")).to.equal(
-      results.instructional.thresholds.needs,
-    );
-    expect(text(el)).to.include("Needs insights settings saved on the server");
+  it("says threshold settings need a HAXcms server where there is none", () => {
+    expect(el.shadowRoot.querySelector(".thresholds-btn")).to.equal(null);
+    expect(
+      el.shadowRoot.querySelector(".soon-panel.thresholds").textContent,
+    ).to.include(results.instructional.thresholds.needs);
+    expect(text(el)).to.not.include("Coming soon");
   });
 
   it("shows positive empty states", async () => {

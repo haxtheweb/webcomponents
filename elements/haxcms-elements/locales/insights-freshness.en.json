@@ -58,8 +58,6 @@
   "openPageNamed": "Open page {title}",
   "showAll": "Show all {n}",
   "showFewer": "Show fewer",
-  "remindMe": "Remind me",
-  "comingSoon": "Coming soon",
   "editHistoryTitle": "Edit history",
   "editHistoryText": "Who changed what and when comes from the site's history.",
   "editHistoryHint": "Latest changes to the {n} most recently saved pages",
@@ -87,5 +85,13 @@
   "remindersText": "Reminders for pages not touched in {days} days.",
   "remindersTextYear": "Reminders for pages not touched in a year.",
   "timelineDatesHint": "From when each page was made and last changed",
-  "noDatedChanges": "No dated changes yet"
+  "noDatedChanges": "No dated changes yet",
+  "needsServer": "Needs a server",
+  "remindersHelp": "The bell on your workbench tells you when published pages have not been saved for this long.",
+  "remindLabel": "Remind me about pages not saved for",
+  "remindOff": "Never",
+  "remind90": "3 months",
+  "remind180": "6 months",
+  "remind365": "A year",
+  "remind730": "2 years"
 }

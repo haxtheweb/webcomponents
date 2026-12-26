@@ -142,12 +142,6 @@ const SYSTEM_SETTINGS_PANELS = {
     icon: "hax:admin-blocks",
     route: "blocks",
   },
-  integrations: {
-    label: "Integrations",
-    tKey: "integrationsPanel",
-    icon: "hax:admin-api",
-    route: "integrations",
-  },
   media: {
     label: "Media",
     tKey: "media",
@@ -178,7 +172,8 @@ const SYSTEM_SETTINGS_ROUTE_ALIASES = {
   plugins: "plugins",
   extend: "plugins",
   suppliers: "suppliers",
-  integrations: "integrations",
+  // API keys moved to each plugin's own settings
+  integrations: "plugins",
   media: "media",
   configuration: "configuration",
   "custom-code": "custom-code",
@@ -592,7 +587,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   constructor() {
     super();
     this.rpgWalk = false;
-    this.unlockComingSoon = false;
     this.unlockTerrible = false;
     this.__loginModalOpen = false;
     this.t = this.t || {};
@@ -644,7 +638,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
       pluginsPanel: "Plugins",
       suppliersPanel: "Suppliers",
       themesPanel: "Themes",
-      integrationsPanel: "Integrations",
       configurationPanel: "Configuration",
       customCodePanel: "JS/CSS",
       unlockHiddenFeatures: "Unlock hidden features",
@@ -1260,7 +1253,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
     return {
       ...super.properties,
       rpgWalk: { type: Boolean },
-      unlockComingSoon: { type: Boolean },
       unlockTerrible: { type: Boolean },
       courses: { type: Array },
       userName: { type: String },
@@ -1383,7 +1375,6 @@ export class AppHax extends I18NMixin(ResponsiveUtilityBehaviors(DDD)) {
   }
 
   fireUnlocked() {
-    this.unlockComingSoon = true;
     store.appEl.playSound("coin").then(() => {
       store.appEl.playSound("coin2").then(() => {
         store.appEl.playSound("success").then(() => {

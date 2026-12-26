@@ -751,6 +751,15 @@ describe("haxcms-system-extend: suppliers", () => {
     const buttons = [...el.shadowRoot.querySelectorAll("button, input")];
     expect(buttons.length).to.be.greaterThan(0);
     buttons.forEach((b) => expect(b.disabled).to.be.true);
+    // Kits first, the rest planned, and no made-up suppliers
+    expect(el.shadowRoot.querySelector(".hax-ui-empty")).to.exist;
+    const cards = [...el.shadowRoot.querySelectorAll(".card")];
+    expect(
+      cards.map((c) => c.querySelector("h4").textContent.trim()),
+    ).to.deep.equal(["Kits", "Plugins", "Themes", "Blocks", "Waypoints"]);
+    expect(
+      cards.map((c) => c.querySelector(".hax-ui-pill").textContent.trim()),
+    ).to.deep.equal(["First", "Later", "Later", "Later", "Later"]);
     await expect(el).shadowDom.to.be.accessible();
   });
 });

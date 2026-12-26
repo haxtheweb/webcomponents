@@ -56,8 +56,19 @@
   "folderFlagged": "Check",
   "folderFlaggedLabel": "pages not in a named folder",
   "noFolders": "No pages to group yet.",
-  "laterTitle": "Later, with a server-side insights provider",
-  "laterHistory": "Saved results and history",
-  "laterSchedule": "Scheduled rescans",
-  "laterCli": "The same report from the command line"
+  "laterTitle": "Later",
+  "laterHistory": "Past scans",
+  "laterSchedule": "Scanning again by itself",
+  "laterCli": "The same report from the command line",
+  "needsServer": "Needs a server",
+  "pastScans": "Past scans",
+  "pastScansHint": "The totals of each whole-site scan, one a day",
+  "measureScore": "Site health",
+  "measureFix": "Page check: to fix",
+  "rescanLabel": "Scan again",
+  "rescanHelp": "Runs in the background when someone opens this site to edit it and the last scan is this old.",
+  "rescanOff": "Only when I ask",
+  "rescanDay": "After a day",
+  "rescanWeek": "After a week",
+  "rescanMonth": "After 30 days"
 }

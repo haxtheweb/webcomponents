@@ -33,10 +33,17 @@ import {
   reportPageCheck,
 } from "../utils/haxcms-page-check-report.js";
 import {
+  applyInsightsSettings,
+  insightsRecord,
+  saveInsightsScan,
+} from "./insights-records.js";
+import {
   fetchRegionRecords,
   fetchRegionContent,
   REGION_LABELS,
 } from "../utils/site-regions.js";
+
+const SETTINGS_WAIT_MS = 4000;
 
 let specPromise = null;
 
@@ -489,6 +496,17 @@ export async function loadInsightsPages(opts = {}) {
   return { pages, manifest, urls, items, targetItems };
 }
 
+/** what `promise` answers within `ms`, or null */
+function soon(promise, ms) {
+  let timer = null;
+  return Promise.race([
+    promise.catch(() => null),
+    new Promise((resolve) => {
+      timer = setTimeout(() => resolve(null), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
 /**
  * Fetch, analyze, return results.
  * @param {Object} opts
@@ -509,6 +527,8 @@ export async function loadInsightsPages(opts = {}) {
  * @param {number} [opts.concurrency] per-page requests at once (default 4)
  * @param {boolean} [opts.reportPageCheck] report each page's page check to
  *   the backend for the workbench (default true)
+ * @param {boolean} [opts.saveScan] keep a whole-site scan's totals on the
+ *   backend for Trends (default true)
  * @param {boolean} [opts.regions] scan the site's region records with a
  *   whole-site scan (default true)
  */
@@ -520,7 +540,15 @@ export async function loadInsights(opts = {}) {
   const publicFetch = opts.publicFetch || globalThis.fetch.bind(globalThis);
 
   progress({ phase: "spec", done: 0, total: 1, message: "Loading rules" });
-  const spec = opts.spec || (await loadInsightsSpec());
+  // rules passed in are used as they are; otherwise the site's own settings
+  // go over the defaults (haxtheweb/issues#3574). A backend that is slow to
+  // answer does not hold up the scan.
+  const spec =
+    opts.spec ||
+    applyInsightsSettings(
+      await loadInsightsSpec(),
+      ((await soon(insightsRecord(), SETTINGS_WAIT_MS)) || {}).settings,
+    );
   const manifest = plain(opts.manifest || (await storeManifest()));
   const urls = resolveSiteUrls(opts);
   const { byId, targetItems } = resolveInsightsTargets(
@@ -625,6 +653,10 @@ export async function loadInsights(opts = {}) {
   const checked = await pageCheckPromise;
   if (results && typeof results === "object" && checked) {
     results.pageCheck = Object.assign(pageCheckTotals(checked), { scope });
+  }
+  // kept for Trends and past scans; never in the way of showing the results
+  if (opts.saveScan !== false) {
+    saveInsightsScan(results).catch(() => {});
   }
   return results;
 }

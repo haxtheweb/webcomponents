@@ -30,6 +30,11 @@ describe("haxcms-system-settings HAX UI shell", () => {
     expect(el._normalizePanelKey("themes")).to.equal("themes");
   });
 
+  it("opens Plugins for an old link to Integrations", () => {
+    expect(el._normalizePanelKey("integrations")).to.equal("plugins");
+    expect(el.panelList.some((p) => p.key === "integrations")).to.be.false;
+  });
+
   it("lists what works before what is coming soon", () => {
     const keys = (group) =>
       el.panelList.filter((p) => p.group === group).map((p) => p.key);
@@ -46,7 +51,6 @@ describe("haxcms-system-settings HAX UI shell", () => {
     expect(keys("advanced")).to.deep.equal([
       "media",
       "configuration",
-      "integrations",
       "custom-code",
     ]);
   });

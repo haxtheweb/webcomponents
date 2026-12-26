@@ -155,11 +155,11 @@ describe("insights-overview", () => {
     );
   });
 
-  it("marks outside link checks Coming soon with the needs text", async () => {
+  it("says outside link checks and past scans need a HAXcms server", async () => {
     const el = await render(results);
     const needs = results.overview.brokenOutsideLinks.needs;
     const tile = el.shadowRoot.querySelector('.kpi[data-tone="soon"]');
-    expect(tile.textContent).to.contain("Coming soon");
+    expect(tile.textContent).to.contain("Needs a server");
     expect(tile.textContent).to.contain(needs);
     const row = el.shadowRoot.querySelector(".soon-row");
     expect(row.querySelector('[data-tone="soon"]').title).to.equal(

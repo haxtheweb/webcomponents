@@ -270,38 +270,31 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       comingSoon: "Coming soon",
       // suppliers
       suppliersSoon:
-        "Installing from suppliers is not hooked up yet. This is how it will look, so labels and capabilities can be settled first.",
+        "Adding suppliers is not ready yet. Kits come first. Everything else follows once its packages can be signed.",
+      trustedSuppliersHelp:
+        "Places this system gets Kits from. A supplier publishes a signed list at /.well-known/kit-supplier.json.",
+      noSuppliers: "No suppliers yet.",
+      suppliersOffer: "What suppliers will offer",
+      suppliersOfferHelp:
+        "HAX checks the signature on everything a supplier sends, and asks before installing it.",
+      offerFirst: "First",
+      offerLater: "Later",
+      offerKits: "Starting points for a site: a theme, pages and settings.",
+      offerPlugins: "New abilities for this system or a site.",
+      offerThemes: "New looks for sites.",
+      offerBlocks: "New things to add to a page.",
+      offerWaypoints: "Places a site can be launched to.",
+      waypoints: "Waypoints",
+      kits: "Kits",
+      themes: "Themes",
+      blocks: "Blocks",
       howSuppliersWork: "How suppliers work (kit-schema)",
       trustedSuppliers: "Trusted suppliers",
-      trustedSuppliersHelp:
-        "Places this system installs plugins, Kits and themes from. A supplier publishes a signed list at /.well-known/kit-supplier.json.",
       addSupplier: "Add a supplier",
       supplierAddress: "Supplier address",
       supplierAddressHelp:
         "The supplier's web address. HAX reads its definition and shows what it offers before anything is trusted.",
       checkSupplier: "Check supplier",
-      browse: "Browse",
-      remove: "Remove",
-      offers: "Offers",
-      trust: "Trust",
-      trustOfficial: "Official, signed",
-      trustDeployment: "Trusted by this deployment",
-      trustPending: "Not trusted yet",
-      lastChecked: "Checked {when}",
-      catalog: "From your suppliers",
-      catalogHelp:
-        "What trusted suppliers offer. Installing checks requirements and asks before turning anything on.",
-      install: "Install",
-      installed: "Installed",
-      runsOn: "Runs on",
-      kindPlugin: "Plugin",
-      kindKit: "Kit",
-      kindTheme: "Theme",
-      kindBlocks: "Blocks",
-      targetServer: "Server",
-      targetDesktop: "Desktop",
-      targetBrowser: "Browser",
-      by: "from {supplier}",
     };
     this.registerLocalization({
       context: this,
@@ -642,23 +635,6 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
           margin: 0;
           font-size: var(--hax-ui-admin-font-size-xs);
           color: var(--hax-ui-text-muted);
-        }
-        .card .label {
-          font-size: var(--hax-ui-admin-font-size-xs);
-          font-weight: var(--ddd-font-weight-bold, 700);
-          color: var(--hax-ui-text-muted);
-        }
-        .chips {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 4px;
-        }
-        .card-acts {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          margin-top: auto;
-          padding-top: 4px;
         }
         .add-row {
           display: flex;
@@ -2522,110 +2498,16 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     </div>`;
   }
 
-  _kindLabel(kind) {
-    return (
-      {
-        plugin: this.t.kindPlugin,
-        kit: this.t.kindKit,
-        theme: this.t.kindTheme,
-        blocks: this.t.kindBlocks,
-      }[kind] || kind
-    );
-  }
-
-  _trust(trust) {
-    if (trust === "official") {
-      return html`<span class="hax-ui-pill" data-tone="success"
-        ><simple-icon-lite
-          icon="${HaxUiAdminIcons.lock}"
-          aria-hidden="true"
-        ></simple-icon-lite
-        >${this.t.trustOfficial}</span
-      >`;
-    }
-    if (trust === "deployment") {
-      return html`<span class="hax-ui-pill" data-tone="info"
-        ><simple-icon-lite
-          icon="${HaxUiAdminIcons.check}"
-          aria-hidden="true"
-        ></simple-icon-lite
-        >${this.t.trustDeployment}</span
-      >`;
-    }
-    return html`<span class="hax-ui-pill" data-tone="warning"
-      ><simple-icon-lite
-        icon="${HaxUiAdminIcons.warning}"
-        aria-hidden="true"
-      ></simple-icon-lite
-      >${this.t.trustPending}</span
-    >`;
-  }
-
   _renderSuppliers() {
-    // illustrative only: what a supplier card and catalog will carry
-    const suppliers = [
-      {
-        name: "HAX Store",
-        url: "https://store.hax.cloud",
-        trust: "official",
-        offers: ["plugin", "kit", "theme", "blocks"],
-        counts: "42 plugins · 12 Kits · 30 themes",
-        checked: "today",
-      },
-      {
-        name: "Penn State Kits",
-        url: "https://kits.psu.edu",
-        trust: "deployment",
-        offers: ["kit", "theme"],
-        counts: "8 Kits · 3 themes",
-        checked: "yesterday",
-      },
-      {
-        name: "Course plugins (community)",
-        url: "https://plugins.example.edu",
-        trust: "pending",
-        offers: ["plugin"],
-        counts: "5 plugins",
-        checked: "never",
-      },
+    // Kits come first; signing them is the way in to signing the other
+    // packages (haxtheweb/issues#3574, #3534)
+    const offers = [
+      { title: this.t.kits, desc: this.t.offerKits, first: true },
+      { title: this.t.plugins, desc: this.t.offerPlugins },
+      { title: this.t.themes, desc: this.t.offerThemes },
+      { title: this.t.blocks, desc: this.t.offerBlocks },
+      { title: this.t.waypoints, desc: this.t.offerWaypoints },
     ];
-    const catalog = [
-      {
-        title: "Quick poll",
-        kind: "plugin",
-        supplier: "HAX Store",
-        desc: "A server-counted poll block with results for editors.",
-        targets: ["server", "desktop"],
-      },
-      {
-        title: "Course starter",
-        kind: "kit",
-        supplier: "Penn State Kits",
-        desc: "Syllabus, schedule and weekly lessons, filled in from a few questions.",
-        targets: ["server", "desktop", "browser"],
-      },
-      {
-        title: "Page feedback",
-        kind: "plugin",
-        supplier: "HAX Store",
-        desc: "Was this page helpful? with an inbox for editors.",
-        targets: ["server"],
-        installed: true,
-      },
-      {
-        title: "Polaris Flex",
-        kind: "theme",
-        supplier: "HAX Store",
-        desc: "A flexible sidebar theme with regions.",
-        targets: ["server", "desktop", "browser"],
-      },
-    ];
-    const targetLabel = (t) =>
-      ({
-        server: this.t.targetServer,
-        desktop: this.t.targetDesktop,
-        browser: this.t.targetBrowser,
-      })[t] || t;
     return html`
       ${this._soonBanner(this.t.suppliersSoon, {
         href: "https://github.com/haxtheweb/kit-schema",
@@ -2634,45 +2516,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       <section aria-labelledby="sup-title">
         <h3 class="group-title" id="sup-title">${this.t.trustedSuppliers}</h3>
         <p class="group-help">${this.t.trustedSuppliersHelp}</p>
-        <ul class="cards">
-          ${suppliers.map(
-            (s) =>
-              html`<li class="card">
-                <div class="card-top">
-                  <h4>${s.name}</h4>
-                  ${this._trust(s.trust)}
-                </div>
-                <p class="mono">${s.url}</p>
-                <span class="label">${this.t.offers}</span>
-                <span class="chips"
-                  >${s.offers.map(
-                    (o) =>
-                      html`<span class="hax-ui-pill" data-tone="muted"
-                        >${this._kindLabel(o)}</span
-                      >`,
-                  )}</span
-                >
-                <p>${s.counts}</p>
-                <p>${this.t.lastChecked.replace("{when}", () => s.checked)}</p>
-                <div class="card-acts">
-                  <button type="button" class="hax-ui-btn" disabled>
-                    <simple-icon-lite
-                      icon="${HaxUiAdminIcons.search}"
-                      aria-hidden="true"
-                    ></simple-icon-lite>
-                    ${this.t.browse}
-                  </button>
-                  <button type="button" class="hax-ui-btn ghost" disabled>
-                    <simple-icon-lite
-                      icon="${HaxUiAdminIcons.delete}"
-                      aria-hidden="true"
-                    ></simple-icon-lite>
-                    ${this.t.remove}
-                  </button>
-                </div>
-              </li>`,
-          )}
-        </ul>
+        <p class="hax-ui-empty">${this.t.noSuppliers}</p>
       </section>
       <section aria-labelledby="add-title">
         <h3 class="group-title" id="add-title">${this.t.addSupplier}</h3>
@@ -2698,49 +2542,21 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         </div>
       </section>
       <section aria-labelledby="cat-title">
-        <h3 class="group-title" id="cat-title">${this.t.catalog}</h3>
-        <p class="group-help">${this.t.catalogHelp}</p>
+        <h3 class="group-title" id="cat-title">${this.t.suppliersOffer}</h3>
+        <p class="group-help">${this.t.suppliersOfferHelp}</p>
         <ul class="cards">
-          ${catalog.map(
-            (c) =>
+          ${offers.map(
+            (o) =>
               html`<li class="card">
                 <div class="card-top">
-                  <h4>${c.title}</h4>
-                  <span class="hax-ui-pill" data-tone="accent"
-                    >${this._kindLabel(c.kind)}</span
+                  <h4>${o.title}</h4>
+                  <span
+                    class="hax-ui-pill"
+                    data-tone="${o.first ? "accent" : "muted"}"
+                    >${o.first ? this.t.offerFirst : this.t.offerLater}</span
                   >
                 </div>
-                <p>${this.t.by.replace("{supplier}", () => c.supplier)}</p>
-                <p>${c.desc}</p>
-                <span class="label">${this.t.runsOn}</span>
-                <span class="chips"
-                  >${c.targets.map(
-                    (t) =>
-                      html`<span class="hax-ui-pill" data-tone="muted"
-                        >${targetLabel(t)}</span
-                      >`,
-                  )}</span
-                >
-                <div class="card-acts">
-                  ${
-                    c.installed
-                      ? html`<span class="hax-ui-pill" data-tone="success"
-                          ><simple-icon-lite
-                            icon="${HaxUiAdminIcons.check}"
-                            aria-hidden="true"
-                          ></simple-icon-lite
-                          >${this.t.installed}</span
-                        >`
-                      : html`<button type="button" class="hax-ui-btn" disabled>
-                          <simple-icon-lite
-                            icon="${HaxUiAdminIcons.download}"
-                            aria-hidden="true"
-                          ></simple-icon-lite>
-                          ${this.t.install}
-                          <span class="sr-only">: ${c.title}</span>
-                        </button>`
-                  }
-                </div>
+                <p>${o.desc}</p>
               </li>`,
           )}
         </ul>

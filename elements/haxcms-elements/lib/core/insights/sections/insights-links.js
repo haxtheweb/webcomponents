@@ -91,6 +91,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
       autoNamingOffNote: "slugs are not made from titles",
       brokenOutside: "Broken outside links",
       comingSoon: "Coming soon",
+      needsServer: "Needs a server",
       findings: "Link findings",
       linkFindingsHint:
         "From the links on each page and the addresses of the site's pages",
@@ -547,7 +548,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
               <span class="l">${this.t.brokenOutside}</span>
               <span class="v"
                 ><span class="hax-ui-pill" data-tone="soon"
-                  >${this.t.comingSoon}</span
+                  >${this.t.needsServer}</span
                 ></span
               >
               <span class="l">${soonNeeds}</span>
@@ -779,7 +780,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
     const summary = linkStatusSummary(urls.map((u) => u.href));
     const busy = !!this._checkProgress || linkCheckRunning();
     const p = this._checkProgress;
-    const schedNeeds = this._needs("schedules", null);
+    const schedNeeds = this._needs("linkRecheck", null);
     const problems = urls
       .map((u) => ({ url: u, row: getLinkStatus(u.href) }))
       .filter(
@@ -942,11 +943,10 @@ class InsightsLinks extends I18NMixin(LitElement) {
 
   _renderStatusSoon(links) {
     const needs = this._needs("outsideLinkStatus", links.outsideLinkStatus);
-    const schedNeeds = this._needs("schedules", null);
     return html`<section class="link-status">
       <h3 class="block">
         ${this.t.linkStatus}<span class="hax-ui-pill" data-tone="soon"
-          >${this.t.comingSoon}</span
+          >${this.t.needsServer}</span
         >
       </h3>
       <div class="soon-panel">
@@ -955,29 +955,16 @@ class InsightsLinks extends I18NMixin(LitElement) {
             <span class="t"
               >${this.t.statusHttp}<span class="d">${needs}</span></span
             ><span class="hax-ui-pill" data-tone="soon"
-              >${this.t.comingSoon}</span
+              >${this.t.needsServer}</span
             >
           </li>
           <li>
             <span class="t"
               >${this.t.statusRedirects}<span class="d">${needs}</span></span
             ><span class="hax-ui-pill" data-tone="soon"
-              >${this.t.comingSoon}</span
+              >${this.t.needsServer}</span
             >
           </li>
-          ${
-            schedNeeds
-              ? html`<li>
-                  <span class="t"
-                    >${this.t.statusWeekly}<span class="d"
-                      >${schedNeeds}</span
-                    ></span
-                  ><span class="hax-ui-pill" data-tone="soon"
-                    >${this.t.comingSoon}</span
-                  >
-                </li>`
-              : nothing
-          }
         </ul>
         <button
           type="button"
@@ -987,7 +974,9 @@ class InsightsLinks extends I18NMixin(LitElement) {
           aria-describedby="check-needs"
         >
           ${this.t.checkOutside}
-          <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
+          <span class="hax-ui-pill" data-tone="soon"
+            >${this.t.needsServer}</span
+          >
         </button>
         <span id="check-needs" class="sr-only">${needs}</span>
       </div>

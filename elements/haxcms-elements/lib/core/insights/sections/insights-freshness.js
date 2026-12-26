@@ -5,6 +5,8 @@
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { InsightsStyles } from "../insights-styles.js";
+import { insightsRecord, onInsightsRecordChange } from "../insights-records.js";
+import "../insights-settings-form.js";
 import {
   cachedEditHistory,
   editHistoryAvailable,
@@ -65,6 +67,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       density: { type: String, reflect: true },
       _expanded: { state: true },
       _canHistory: { state: true },
+      _kept: { state: true },
       _history: { state: true },
       _historyLoading: { state: true },
     };
@@ -78,6 +81,8 @@ class InsightsFreshness extends I18NMixin(LitElement) {
     this._canHistory = false;
     this._history = null;
     this._historyLoading = false;
+    this._kept = false;
+    this.__recordOff = null;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -143,8 +148,15 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       openPageNamed: "Open page {title}",
       showAll: "Show all {n}",
       showFewer: "Show fewer",
-      remindMe: "Remind me",
-      comingSoon: "Coming soon",
+      needsServer: "Needs a server",
+      remindersHelp:
+        "The bell on your workbench tells you when published pages have not been saved for this long.",
+      remindLabel: "Remind me about pages not saved for",
+      remindOff: "Never",
+      remind90: "3 months",
+      remind180: "6 months",
+      remind365: "A year",
+      remind730: "2 years",
       editHistoryTitle: "Edit history",
       editHistoryText:
         "Who changed what and when comes from the site's history.",
@@ -347,6 +359,12 @@ class InsightsFreshness extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    this.__recordOff = onInsightsRecordChange((record) => {
+      this._kept = !!record;
+    });
+    insightsRecord().then((record) => {
+      this._kept = !!record;
+    });
     editHistoryAvailable().then((ok) => {
       this._canHistory = ok;
       if (ok) {
@@ -356,6 +374,14 @@ class InsightsFreshness extends I18NMixin(LitElement) {
         );
       }
     });
+  }
+
+  disconnectedCallback() {
+    if (this.__recordOff) {
+      this.__recordOff();
+      this.__recordOff = null;
+    }
+    super.disconnectedCallback();
   }
 
   async _loadHistory() {
@@ -456,7 +482,7 @@ class InsightsFreshness extends I18NMixin(LitElement) {
       ${this._renderTerm(sec)} ${this._renderBulk(sec)}
       ${this._renderPages(sec)}
       ${this._canHistory ? this._renderHistory(sec) : nothing}
-      ${this._renderSoon()}
+      ${this._kept ? this._renderReminders() : nothing} ${this._renderSoon()}
     </div>`;
   }
 
@@ -924,15 +950,39 @@ class InsightsFreshness extends I18NMixin(LitElement) {
     </section>`;
   }
 
+  _renderReminders() {
+    return html`<section class="reminders" aria-labelledby="fr-remind">
+      <h3 class="block" id="fr-remind">${this.t.remindersTitle}</h3>
+      <insights-settings-form
+        .fields="${[
+          {
+            key: "reminderDays",
+            label: this.t.remindLabel,
+            help: this.t.remindersHelp,
+            options: [
+              { value: "", text: this.t.remindOff },
+              { value: "90", text: this.t.remind90 },
+              { value: "180", text: this.t.remind180 },
+              { value: "365", text: this.t.remind365 },
+              { value: "730", text: this.t.remind730 },
+            ],
+          },
+        ]}"
+      ></insights-settings-form>
+    </section>`;
+  }
+
+  /** what this screen could do with a HAXcms server behind the site */
   _renderSoon() {
-    const history = this._needs("editHistory");
-    const reminders = this._needs("reminders");
+    if (this._canHistory && this._kept) {
+      return nothing;
+    }
     return html`<section
       class="soon-panel"
       role="note"
-      aria-label="${this.t.comingSoon}"
+      aria-label="${this.t.needsServer}"
     >
-      <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
+      <span class="hax-ui-pill" data-tone="soon">${this.t.needsServer}</span>
       <div class="soon-text">
         ${
           this._canHistory
@@ -940,30 +990,27 @@ class InsightsFreshness extends I18NMixin(LitElement) {
             : html`<p>
                 <strong>${this.t.editHistoryTitle}.</strong>
                 ${this.t.editHistoryText}
-                <span class="needs-history">${history}.</span>
+                <span class="needs-history"
+                  >${this._needs("editHistory")}.</span
+                >
               </p>`
         }
-        <p>
-          <strong>${this.t.remindersTitle}.</strong>
-          ${
-            this._days() === 365
-              ? this.t.remindersTextYear
-              : this.t.remindersText.replace("{days}", () => this._days())
-          }
-          <span class="needs-reminders">${reminders}.</span>
-        </p>
+        ${
+          this._kept
+            ? nothing
+            : html`<p>
+                <strong>${this.t.remindersTitle}.</strong>
+                ${
+                  this._days() === 365
+                    ? this.t.remindersTextYear
+                    : this.t.remindersText.replace("{days}", () => this._days())
+                }
+                <span class="needs-reminders"
+                  >${this._needs("reminders")}.</span
+                >
+              </p>`
+        }
       </div>
-      <button
-        type="button"
-        class="sbtn remind"
-        disabled
-        title="${reminders}"
-        aria-describedby="fr-remind-needs"
-      >
-        ${this.t.remindMe}
-        <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
-      </button>
-      <span id="fr-remind-needs" class="sr-only">${reminders}</span>
     </section>`;
   }
 }

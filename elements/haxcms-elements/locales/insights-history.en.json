@@ -1,0 +1,11 @@
+{
+  "noScans": "No scans saved yet. Scan the whole site to save the first one.",
+  "oneScan": "First scan saved {date}. Changes show after a scan on another day.",
+  "since": "since {date}",
+  "noChange": "No change",
+  "better": "better",
+  "worse": "worse",
+  "table": "Every saved scan",
+  "tableRecent": "The last {n} saved scans",
+  "date": "Date"
+}
