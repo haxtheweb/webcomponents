@@ -12,7 +12,10 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import { HaxUiAdminPrimitives } from "@haxtheweb/d-d-d/lib/HaxUiAdminTokens.js";
-import { HaxUiAdminControls } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import {
+  HaxUiAdminControls,
+  HaxUiAdminSimpleFields,
+} from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { canCropMime, croppedFileName } from "./hax-image-crop.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import {
@@ -273,6 +276,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
       ...super.styles,
       ...HaxUiAdminPrimitives,
       ...HaxUiAdminControls,
+      ...HaxUiAdminSimpleFields,
       css`
         /* Image info: the HAX UI admin layout of site admin Files. Buttons,
            pills, messages and inputs are the shared HaxUiAdminControls. */
@@ -383,7 +387,6 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
           border-top: 1px solid var(--hax-ui-line);
         }
         .folder-picker {
-          display: block;
           width: 100%;
           margin: var(--hax-ui-gap-md) 0 0;
         }
@@ -1353,7 +1356,7 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
   get _folderTemplate() {
     if (!this._asksForFolder || !this.__folders.length) return html``;
     return html`<simple-fields-field
-      class="folder-picker hax-ui-simple-field"
+      class="folder-picker hax-ui-simple-field compact"
       type="select"
       label="${this.t.uploadToFolder}"
       .itemsList="${[
