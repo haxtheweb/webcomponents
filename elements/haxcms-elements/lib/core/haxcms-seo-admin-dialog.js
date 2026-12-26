@@ -1087,7 +1087,7 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       );
     };
     // asks first when this section has unsaved changes
-    const shell = this.getRootNode().host;
+    const shell = this.closest("haxcms-site-admin");
     if (shell && typeof shell.requestLeave === "function") {
       shell.requestLeave(go);
     } else {

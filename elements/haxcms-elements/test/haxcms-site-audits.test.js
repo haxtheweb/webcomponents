@@ -491,6 +491,31 @@ describe("audits in the SEO section", () => {
     }
   });
 
+  it("asks first when the section has unsaved changes", async () => {
+    const el = await seo();
+    const went = [];
+    el.addEventListener("haxcms-site-admin-navigate", () => went.push("went"));
+    // a stand-in for the settings shell, which holds a section as its child
+    const shell = document.createElement("haxcms-site-admin");
+    let held = null;
+    shell.requestLeave = (proceed) => {
+      held = proceed;
+    };
+    el.parentNode.appendChild(shell);
+    shell.appendChild(el);
+    await el.updateComplete;
+    el.shadowRoot.querySelector("haxcms-site-audits").dispatchEvent(
+      new CustomEvent("haxcms-audit-plugin", {
+        detail: { plugin: "any-id", configure: false },
+      }),
+    );
+    expect(went).to.deep.equal([]);
+    expect(sitePluginsApi().takeShown()).to.equal(null);
+    held();
+    expect(went).to.deep.equal(["went"]);
+    expect(sitePluginsApi().takeShown().plugin).to.equal("any-id");
+  });
+
   it("follows Domain and Private before they are saved", async () => {
     const el = await seo();
     const audits = el.shadowRoot.querySelector("haxcms-site-audits");
