@@ -12,6 +12,7 @@
  *   POST <site>/x/api/v1/plugins/{plugin}/disable
  *   GET  <site>/x/api/v1/plugins/{plugin}/settings  its settings form
  *   POST <site>/x/api/v1/plugins/{plugin}/settings
+ *   POST <site>/x/api/v1/plugins/insights.check     results plugins add to core's screens
  * and a plugin's own site-scope operations through its openapi.json.
  *
  * Answers have makeCall's shape: { status, data, message } (an empty object
@@ -160,6 +161,33 @@ export class HAXCMSSitePluginsAPI {
       default:
         return {};
     }
+  }
+
+  /**
+   * Results plugins add to core's screens, by result name (the
+   * insights.check contract): what is saved, or a new check with `fresh`.
+   * @param {Object} body { provides, url, fresh }
+   */
+  async insightsCheck(body) {
+    if (globalThis.HAXCMSContext === "demo") {
+      const { demoSitePlugins } = await import("./haxcms-demo-site-plugins.js");
+      return demoSitePlugins().insightsCheck(body);
+    }
+    return this._send("insights.check", "POST", { body });
+  }
+
+  /**
+   * Which plugin Site Settings › Plugins opens on next, for a screen that
+   * sends someone there: { plugin, configure }. Taken once.
+   */
+  showNext(show) {
+    this.__show = show || null;
+  }
+
+  takeShown() {
+    const show = this.__show || null;
+    this.__show = null;
+    return show;
   }
 
   /** tells the page once a plugin was turned on or off, then the answer */

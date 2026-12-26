@@ -24,6 +24,8 @@ import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminContro
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 import "./haxcms-language-picker.js";
+import { sitePluginsApi } from "./utils/haxcms-site-plugins-api.js";
+import "./haxcms-site-audits.js";
 
 /**
  * `haxcms-seo-admin-dialog`
@@ -124,6 +126,7 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       normalizeSlugs: "Normalize slugs",
       save: "Save",
       seo: "SEO",
+      audits: "Audits",
       changed: "changed",
       hasChanges: "has changes",
       on: "On",
@@ -1038,6 +1041,71 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
     return group.fields.some((field) => this._isChanged(field.property));
   }
 
+  /**
+   * Outside tools that check the site (haxtheweb/issues#3575). They follow
+   * the Domain and Private values as they are in the form, saved or not.
+   */
+  _renderAudits() {
+    return html`<details data-group="audits" @toggle="${this._auditsToggled}">
+      <summary>
+        <simple-icon-lite
+          icon="${HaxUiAdminIcons.chevron}"
+          aria-hidden="true"
+        ></simple-icon-lite>
+        <h3>${this.t.audits}</h3>
+      </summary>
+      <haxcms-site-audits
+        .domain="${this.values["manifest-metadata-site-domain"] || ""}"
+        ?private="${this._toBoolValue(
+          this.values["manifest-metadata-site-settings-private"],
+          false,
+        )}"
+        @haxcms-audit-domain="${this._focusDomain}"
+        @haxcms-audit-plugin="${this._goToPlugin}"
+      ></haxcms-site-audits>
+    </details>`;
+  }
+
+  /** saved scores are read when the group is opened, not with the section */
+  _auditsToggled(e) {
+    if (e.target.open) {
+      this.shadowRoot.querySelector("haxcms-site-audits").load();
+    }
+  }
+
+  /** Site Settings › Plugins, opened on the plugin a card names */
+  _goToPlugin(e) {
+    const go = () => {
+      sitePluginsApi().showNext(e.detail);
+      this.dispatchEvent(
+        new CustomEvent("haxcms-site-admin-navigate", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: { route: "plugins" },
+        }),
+      );
+    };
+    // asks first when this section has unsaved changes
+    const shell = this.closest("haxcms-site-admin");
+    if (shell && typeof shell.requestLeave === "function") {
+      shell.requestLeave(go);
+    } else {
+      go();
+    }
+  }
+
+  /** open the SEO group and put the caret in Domain */
+  async _focusDomain() {
+    this.shadowRoot.querySelector('details[data-group="seo"]').open = true;
+    await this.updateComplete;
+    this.shadowRoot
+      .querySelector(
+        'simple-fields[data-field="manifest-metadata-site-domain"]',
+      )
+      .focus();
+  }
+
   render() {
     return html`
       ${
@@ -1054,6 +1122,11 @@ class HAXCMSSEOAdminDialog extends HaxcmsAdminFieldsMixin(I18NMixin(DDD)) {
       ${
         !this.errorMessage && this.groups.length === 0
           ? html`<p class="hax-ui-message status">${this.t.noSeoSettings}</p>`
+          : nothing
+      }
+      ${
+        !this.errorMessage && this.groups.length > 0
+          ? this._renderAudits()
           : nothing
       }
       ${

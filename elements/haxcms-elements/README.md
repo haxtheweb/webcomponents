@@ -189,6 +189,7 @@ The following tables list every custom element in the package, grouped by the `l
 | `haxcms-content-admin-dialog` | `lib/core/haxcms-content-admin-dialog.js` | Page content admin. |
 | `haxcms-outline-editor-dialog` | `lib/core/haxcms-outline-editor-dialog.js` | Outline / site structure editor. |
 | `haxcms-seo-admin-dialog` | `lib/core/haxcms-seo-admin-dialog.js` | SEO settings. |
+| `haxcms-site-audits` | `lib/core/haxcms-site-audits.js` | Links to outside tools that check the site, in SEO settings. |
 | `haxcms-appearance-admin-dialog` | `lib/core/haxcms-appearance-admin-dialog.js` | Appearance settings. |
 | `haxcms-files-admin-dialog` | `lib/core/haxcms-files-admin-dialog.js` | File manager. |
 | `haxcms-views-admin-dialog` | `lib/core/haxcms-views-admin-dialog.js` | Views configuration. |

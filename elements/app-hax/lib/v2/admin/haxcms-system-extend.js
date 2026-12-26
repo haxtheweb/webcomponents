@@ -83,6 +83,12 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       drawnRegions: { attribute: false },
       /** the backend to call; AppHaxAPI when unset. Site settings passes the site adapter */
       api: { attribute: false },
+      /**
+       * the plugin to open on, for a screen that sends someone here:
+       * { plugin, configure }. `configure` opens its settings, otherwise the
+       * list is narrowed to it
+       */
+      show: { attribute: false },
       items: { state: true },
       loading: { state: true },
       loadError: { state: true },
@@ -111,6 +117,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this.view = "plugins";
     this.scope = "system";
     this.api = null;
+    this.show = null;
     this.items = [];
     this.loading = false;
     this.loadError = "";
@@ -793,6 +800,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         ? data.items
         : [];
     this.items = list.filter((p) => p && p.id);
+    this._openShown();
     this.__loaded = true;
   }
 
@@ -880,6 +888,22 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       out.push({ key: "other", title: this.t.otherPlugins, items: rest });
     }
     return out;
+  }
+
+  /** opens on the plugin another screen asked for, once */
+  _openShown() {
+    const show = this.show;
+    this.show = null;
+    const p = show ? this.items.find((o) => o.id === show.plugin) : null;
+    if (!p) {
+      return;
+    }
+    if (show.configure && p.settingsForm && p.settingsEditable !== false) {
+      this.configure(p.id);
+    } else {
+      this._filter = "all";
+      this._search = p.title || p.id;
+    }
   }
 
   /**
