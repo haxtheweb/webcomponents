@@ -4,6 +4,10 @@
  */
 import { LitElement, html, css } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import {
+  pageImage,
+  showWholeImage,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/pageImage.js";
 import { autorun, toJS } from "mobx";
 
 /**
@@ -246,10 +250,10 @@ class HomagePageList extends LitElement {
       <ul aria-label="${this.label}">
         ${this.items.map((item) => {
           const date = this.noDates ? null : this.__date(item);
-          const photo = this.photos && item.metadata?.image;
+          const photo = this.photos && pageImage(item);
           return html`
             <li>
-              ${photo ? html`<img src="${photo}" alt="" />` : ``}
+              ${photo ? html`<img src="${photo.src}" alt="" @error="${(e) => showWholeImage(e, photo.image)}" />` : ``}
               <a href="${item.slug}">${item.title}</a>
               ${
                 date

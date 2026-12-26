@@ -4,6 +4,10 @@
  */
 import { LitElement, html, css, nothing } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import {
+  pageImage,
+  showWholeImage,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/pageImage.js";
 import { autorun, toJS } from "mobx";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
@@ -228,7 +232,11 @@ class StartPageBoard extends LitElement {
   _mark(item) {
     const { image, icon } = item.metadata || {};
     if (image) {
-      return html`<img src="${image}" alt="" />`;
+      return html`<img
+        src="${pageImage(item).src}"
+        alt=""
+        @error="${(e) => showWholeImage(e, image)}"
+      />`;
     }
     return icon
       ? html`<simple-icon-lite icon="${icon}"></simple-icon-lite>`

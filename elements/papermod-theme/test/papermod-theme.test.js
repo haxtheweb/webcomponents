@@ -29,6 +29,10 @@ import { photoWallPages } from "../lib/photo-wall-list.js";
 import { frontPageStories } from "../lib/front-page-list.js";
 import { boardGroups, filterBoard } from "../lib/start-page-board.js";
 import { linksIn, neighborsOf } from "../lib/garden-links.js";
+import {
+  pageImage,
+  showWholeImage,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/pageImage.js";
 import { slidesAround } from "../lib/stage-theme.js";
 
 const COLUMN = [
@@ -434,5 +438,92 @@ describe("what the new layouts show", () => {
       to: ["film"],
       from: ["about"],
     });
+  });
+});
+
+describe("page images with a recorded size", () => {
+  const small = "files/haxcms-managed/simple-img/a-e997466c.jpg";
+  const item = (image, imageInfo) => ({ metadata: { image, imageInfo } });
+  const info = { image: "files/a.jpg", width: 3000, height: 1500, small };
+
+  it("uses the small copy and the size", () => {
+    expect(pageImage(item("files/a.jpg", info))).to.deep.equal({
+      image: "files/a.jpg",
+      src: small,
+      ratio: 2,
+    });
+  });
+
+  it("ignores a record of another image, a bad size and a copy from elsewhere", () => {
+    const plain = { image: "files/b.jpg", src: "files/b.jpg", ratio: 0 };
+    expect(pageImage(item("files/b.jpg", info))).to.deep.equal(plain);
+    expect(pageImage(item("files/b.jpg"))).to.deep.equal(plain);
+    expect(
+      pageImage(item("files/a.jpg", { ...info, width: 0 })).ratio,
+    ).to.equal(0);
+    [
+      "https://example.com/x.jpg",
+      "files/haxcms-managed/simple-img/../../x.jpg",
+      "javascript:alert(1)",
+      undefined,
+    ].forEach((elsewhere) => {
+      expect(
+        pageImage(item("files/a.jpg", { ...info, small: elsewhere })).src,
+      ).to.equal("files/a.jpg");
+    });
+    expect(pageImage({ metadata: {} })).to.equal(null);
+    expect(pageImage(undefined)).to.equal(null);
+  });
+
+  it("falls back to the image when the copy isn't there, once", () => {
+    const img = document.createElement("img");
+    img.setAttribute("src", small);
+    showWholeImage({ target: img }, "files/a.jpg");
+    expect(img.getAttribute("src")).to.equal("files/a.jpg");
+    showWholeImage({ target: img }, "files/a.jpg");
+    expect(img.getAttribute("src")).to.equal("files/a.jpg");
+  });
+
+  it("lays the wall out before any photo has loaded", async () => {
+    store.manifest = {
+      items: [
+        {
+          id: "s",
+          slug: "s",
+          title: "S",
+          parent: null,
+          order: 0,
+          metadata: {},
+        },
+        ...[2, 1, 0.5].map((ratio, order) => ({
+          id: `p${order}`,
+          slug: `p${order}`,
+          title: `P${order}`,
+          parent: "s",
+          order,
+          // no such files: nothing ever loads here
+          metadata: {
+            image: `files/none-${order}.jpg`,
+            imageInfo: {
+              image: `files/none-${order}.jpg`,
+              width: 1000 * ratio,
+              height: 1000,
+            },
+          },
+        })),
+      ],
+    };
+    store.activeId = "s";
+    const wrap = await fixture(
+      html`<div style="width:900px"><photo-wall-list></photo-wall-list></div>`,
+    );
+    const list = wrap.firstElementChild;
+    await waitUntil(() => list._sizes.length === 3, "never laid out");
+    const [wide, square, tall] = list._sizes;
+    expect(wide.width / wide.height).to.be.closeTo(2, 0.05);
+    expect(square.width / square.height).to.be.closeTo(1, 0.05);
+    expect(tall.width / tall.height).to.be.closeTo(0.5, 0.05);
+    store.manifest = null;
+    store.activeId = null;
   });
 });

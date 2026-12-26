@@ -5,11 +5,15 @@
 import { html, css } from "lit";
 import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnTheme.js";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import { pageImage } from "@haxtheweb/haxcms-elements/lib/core/utils/pageImage.js";
 import { watchPhotoRows } from "@haxtheweb/image-gallery/lib/photo-rows.js";
 import { autorun, toJS, untracked } from "mobx";
 import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/papermod-theme/lib/photo-wall-list.js";
+
+// a wide photo runs edge to edge; anything squarer stands beside the title
+const shapeOf = (ratio) => (ratio >= 1.6 ? "wide" : "side");
 
 /**
  * `photo-wall-theme`
@@ -116,14 +120,14 @@ class PhotoWallTheme extends HomageColumnTheme {
     const photo = item?.metadata?.image || "";
     if (photo !== this.photo) {
       this.photo = photo;
-      this.shape = photo ? "side" : "none";
+      // a known size sets it at once; otherwise _photoLoaded does
+      this.shape = photo ? shapeOf(pageImage(item).ratio) : "none";
     }
   }
 
-  // a wide photo runs edge to edge; anything squarer stands beside the title
   _photoLoaded(e) {
     const { naturalWidth, naturalHeight } = e.target;
-    this.shape = naturalWidth / naturalHeight >= 1.6 ? "wide" : "side";
+    this.shape = shapeOf(naturalWidth / naturalHeight);
   }
 
   _openPhoto(e) {

@@ -4,6 +4,10 @@
  */
 import { LitElement, html, css } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import {
+  pageImage,
+  showWholeImage,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/pageImage.js";
 import { autorun, toJS } from "mobx";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
@@ -238,7 +242,7 @@ class FrontPageList extends LitElement {
     const single = this._sections.length === 1 && !this._sections[0].page;
     return html`
       <article class="lead" ?data-photo="${!!photo}">
-        ${photo ? html`<img src="${photo}" alt="" />` : ""}
+        ${photo ? html`<img src="${pageImage(lead).src}" @error="${(e) => showWholeImage(e, photo)}" alt="" />` : ""}
         <div>
           <h2>
             <a href="${sanitizeURLValue(pageHref(lead), "")}">${lead.title}</a>
@@ -267,7 +271,8 @@ class FrontPageList extends LitElement {
                       ${
                         item.metadata?.image && (single || index === 0)
                           ? html`<img
-                              src="${item.metadata.image}"
+                              src="${pageImage(item).src}"
+                              @error="${(e) => showWholeImage(e, item.metadata.image)}"
                               alt=""
                               loading="lazy"
                             />`
