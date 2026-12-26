@@ -10,10 +10,18 @@
   },
   "gizmo": {
     "title": "Image gallery",
-    "description": "A gallery that presents images in grid, masonry, or slideshow layouts.",
+    "description": "A gallery that presents images in grid, masonry, full row, or slideshow layouts.",
     "icon": "image:photo-library",
     "color": "indigo",
-    "tags": ["Media", "image", "gallery", "grid", "masonry", "slideshow"],
+    "tags": [
+      "Media",
+      "image",
+      "gallery",
+      "grid",
+      "masonry",
+      "rows",
+      "slideshow"
+    ],
     "handles": [],
     "meta": {
       "author": "HAXTheWeb core team"
@@ -29,6 +37,7 @@
         "options": {
           "grid": "Grid",
           "masonry": "Masonry",
+          "rows": "Full rows",
           "gallery": "Gallery"
         }
       }

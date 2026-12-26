@@ -39,6 +39,10 @@
       "destination": "/elements/haxcms-elements/demo/index.html"
     },
     {
+      "source": "/elements/:element/demo/:theme([a-z0-9-]+-theme)/:route((?!.*\\.[A-Za-z0-9]+$).+)",
+      "destination": "/elements/:element/demo/:theme/index.html"
+    },
+    {
       "source": "/elements/app-hax/demo/:route((?!.*\\.[A-Za-z0-9]+$).+)",
       "destination": "/elements/app-hax/demo/index.html"
     },

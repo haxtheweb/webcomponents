@@ -18,6 +18,8 @@ import "../lib/hyde-theme.js";
 import "../lib/chirpy-theme.js";
 import "../lib/minimal-mistakes-theme.js";
 import "../lib/astrofy-theme.js";
+import "../lib/photo-wall-theme.js";
+import { photoWallPages } from "../lib/photo-wall-list.js";
 
 const COLUMN = [
   "papermod-theme",
@@ -35,6 +37,7 @@ const SIDEBAR = [
   "minimal-mistakes-theme",
   "astrofy-theme",
 ];
+const WALL = ["photo-wall-theme"];
 
 async function make(tag) {
   const t = unsafeStatic(tag);
@@ -43,7 +46,7 @@ async function make(tag) {
   return element;
 }
 
-[...COLUMN, ...SIDEBAR].forEach((tag) => {
+[...COLUMN, ...SIDEBAR, ...WALL].forEach((tag) => {
   describe(tag, () => {
     let element;
     beforeEach(async () => {
@@ -60,7 +63,7 @@ async function make(tag) {
       expect(root.querySelector("a.skip-link[href='#contentcontainer']")).to
         .exist;
       expect(root.querySelector("#contentcontainer > #slot > slot")).to.exist;
-      expect(root.querySelector("homage-page-list")).to.exist;
+      expect(root.querySelector("homage-page-list, photo-wall-list")).to.exist;
     });
 
     it("says it takes a site's design system", () => {
@@ -175,5 +178,144 @@ describe("homage-page-list", () => {
       list.shadowRoot.querySelector("time").getAttribute("datetime"),
     ).to.equal("2025-01-14");
     expect(list.empty).to.be.false;
+  });
+});
+
+describe("photo wall", () => {
+  const photo = (width, height) =>
+    `data:image/svg+xml,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"/>`,
+    )}`;
+  const page = (id, parent, order, metadata = {}) => ({
+    id,
+    parent,
+    order,
+    indent: parent ? 1 : 0,
+    title: id,
+    slug: id,
+    location: `pages/${id}/index.html`,
+    description: `About ${id}`,
+    metadata: { published: true, ...metadata },
+  });
+  const items = () => [
+    page("home", null, 0),
+    page("soups", null, 1),
+    page("pho", "soups", 1, { image: photo(200, 300) }),
+    page("borscht", "soups", 0, { image: photo(300, 200) }),
+    page("stock", "soups", 2),
+    page("draft", "soups", 3, { published: false, image: photo(1, 1) }),
+    page("cakes", null, 2),
+    page("pavlova", "cakes", 0, { image: photo(400, 200) }),
+    page("about", null, 3),
+  ];
+  const titles = (id) => photoWallPages(items(), id).items.map((i) => i.title);
+
+  afterEach(() => {
+    store.manifest = null;
+    store.activeId = null;
+  });
+
+  it("shows every photo on the front page, sections taking turns", () => {
+    expect(titles("home")).to.deep.equal(["borscht", "pavlova", "pho"]);
+  });
+
+  it("shows a section's published pages in order, photo or not", () => {
+    expect(titles("soups")).to.deep.equal(["borscht", "pho", "stock"]);
+  });
+
+  it("ends a page with the rest of its section", () => {
+    const { items: rest, section } = photoWallPages(items(), "pho");
+    expect(rest.map((i) => i.title)).to.deep.equal(["borscht", "stock"]);
+    expect(section).to.equal("soups");
+  });
+
+  it("shows nothing on a plain top level page or an unknown one", () => {
+    expect(titles("about")).to.deep.equal([]);
+    expect(titles("nope")).to.deep.equal([]);
+  });
+
+  const site = (id) => {
+    store.manifest = {
+      id: "test",
+      title: "Test",
+      metadata: { site: {}, theme: {} },
+      items: items(),
+    };
+    store.activeId = id;
+  };
+
+  it("draws the wall with links named by title and full rows", async () => {
+    site("soups");
+    const wrap = await fixture(
+      html`<div style="width:900px">
+        <photo-wall-list label="Pages in this section"></photo-wall-list>
+      </div>`,
+    );
+    const list = wrap.querySelector("photo-wall-list");
+    await waitUntil(() => Object.keys(list._ratios).length === 2);
+    await list.updateComplete;
+    const links = [...list.shadowRoot.querySelectorAll("a")];
+    expect(links.map((a) => a.getAttribute("href"))).to.deep.equal([
+      "borscht",
+      "pho",
+      "stock",
+    ]);
+    expect(links[2].querySelector("img")).to.equal(null);
+    expect(links[2].textContent).to.include("About stock");
+    const { top, right } = list.shadowRoot
+      .querySelector("ul")
+      .getBoundingClientRect();
+    const ends = new Map();
+    list.shadowRoot.querySelectorAll("li").forEach((li) => {
+      const box = li.getBoundingClientRect();
+      ends.set(Math.round(box.top - top), box.right);
+    });
+    ends.forEach((end) => expect(end).to.be.closeTo(right, 1));
+  });
+
+  it("sets a wide photo edge to edge and a squarer one beside the title", async () => {
+    site("pavlova");
+    const element = await make("photo-wall-theme");
+    await waitUntil(() => element.shape === "wide");
+    site("pho");
+    await waitUntil(() => element.shape === "side");
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".hero img").alt).to.equal("pho");
+    site("about");
+    await waitUntil(() => element.shape === "none");
+    await element.updateComplete;
+    expect(element.shadowRoot.querySelector(".hero")).to.equal(null);
+  });
+
+  it("lets the photo be changed in place and draws the pick before it is saved", async () => {
+    site("pavlova");
+    const element = await make("photo-wall-theme");
+    await waitUntil(() => element.shadowRoot.querySelector(".photo-field"));
+    const field = element.shadowRoot.querySelector(".photo-field");
+    expect(field.address).to.equal("page:image:pavlova");
+    const picked = photo(120, 90);
+    field.dispatchEvent(
+      new CustomEvent("haxcms-in-place-draft", {
+        bubbles: true,
+        composed: true,
+        detail: { address: field.address, value: picked },
+      }),
+    );
+    await element.updateComplete;
+    expect(field.querySelector("img").getAttribute("src")).to.equal(picked);
+  });
+
+  it("opens the full photo from its button", async () => {
+    site("pavlova");
+    const element = await make("photo-wall-theme");
+    await waitUntil(() => element.shadowRoot.querySelector(".full"));
+    let detail;
+    element.addEventListener("simple-modal-show", (e) => {
+      detail = e.detail;
+    });
+    element.shadowRoot.querySelector(".full").click();
+    await waitUntil(() => detail);
+    expect(detail.title).to.equal("pavlova");
+    expect(detail.elements.content.alt).to.equal("pavlova");
   });
 });

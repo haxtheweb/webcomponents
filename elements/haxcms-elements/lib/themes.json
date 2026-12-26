@@ -730,6 +730,23 @@
     "inspiredByTheme": null,
     "acceptsDesignSystems": false
   },
+  "photo-wall-theme": {
+    "element": "photo-wall-theme",
+    "path": "@haxtheweb/papermod-theme/lib/photo-wall-theme.js",
+    "name": "Photo Wall",
+    "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-photo-wall-theme-thumb.jpg",
+    "description": "A cookbook, travel journal or photo album: every page is a photo on an edge to edge wall and opens on that photo.",
+    "category": ["Website", "Portfolio", "Blog"],
+    "hidden": false,
+    "priority": 0,
+    "terrible": false,
+    "supportedPalettes": null,
+    "layout": "Single column",
+    "designSystem": null,
+    "inspiredBy": "Hugo",
+    "inspiredByTheme": "Gallery",
+    "acceptsDesignSystems": true
+  },
   "pocket-theme": {
     "element": "pocket-theme",
     "path": "@haxtheweb/pocket-theme/pocket-theme.js",

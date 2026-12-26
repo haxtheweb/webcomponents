@@ -287,6 +287,14 @@ if (fs.existsSync(elementsDir)) {
     if (demoFiles.indexOf("index.html") !== -1) {
       demoPages.push("elements/" + elementDirs[i] + "/demo/index.html");
     }
+    // a package of several themes has a demo site per theme, each in its own
+    // folder (papermod-theme/demo/astrowind-theme/index.html)
+    fs.readdirSync(demoPath, { withFileTypes: true }).forEach(function (d) {
+      var nested = path.join(d.name, "index.html");
+      if (d.isDirectory() && fs.existsSync(path.join(demoPath, nested))) {
+        demoFiles.push(nested);
+      }
+    });
     for (var j = 0; j < demoFiles.length; j++) {
       var filePath = path.join(demoPath, demoFiles[j]);
       injectImportMap(filePath, elementDirs[i]);

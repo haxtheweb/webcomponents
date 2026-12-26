@@ -1,0 +1,343 @@
+{
+  "id": "item-pw-site",
+  "title": "Sunday Table",
+  "author": "",
+  "description": "Sunday Table, a sample cookbook you look at first and read second.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "photo-wall-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "photo-wall-theme",
+      "path": "@haxtheweb/papermod-theme/lib/photo-wall-theme.js",
+      "name": "photo-wall-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "item-pw-home",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "All dishes",
+      "description": "Ten dishes worth cooking for other people.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-breakfast",
+      "indent": 0,
+      "location": "pages/breakfast.html",
+      "slug": "breakfast",
+      "order": 1,
+      "parent": null,
+      "title": "Breakfast",
+      "description": "Eggs, potatoes and hot pans. Most of these are on the table in half an hour.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-shakshouka",
+      "indent": 1,
+      "location": "pages/shakshouka.html",
+      "slug": "breakfast/shakshouka",
+      "order": 0,
+      "parent": "item-pw-breakfast",
+      "title": "Shakshouka",
+      "description": "Eggs poached in tomato and onion, straight from the pan.",
+      "metadata": {
+        "published": true,
+        "created": 1793498400,
+        "updated": 1793498400,
+        "image": "files/shakshouka.webp",
+        "tags": ["breakfast", "quick"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-menemen",
+      "indent": 1,
+      "location": "pages/menemen.html",
+      "slug": "breakfast/menemen",
+      "order": 1,
+      "parent": "item-pw-breakfast",
+      "title": "Menemen",
+      "description": "Turkish scrambled eggs with peppers and tomatoes. Bring bread.",
+      "metadata": {
+        "published": true,
+        "created": 1793502000,
+        "updated": 1793502000,
+        "image": "files/menemen.webp",
+        "tags": ["turkish", "breakfast"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-roesti",
+      "indent": 1,
+      "location": "pages/roesti.html",
+      "slug": "breakfast/roesti",
+      "order": 2,
+      "parent": "item-pw-breakfast",
+      "title": "Rösti",
+      "description": "A crisp Swiss potato cake, and a good end for yesterday's potatoes.",
+      "metadata": {
+        "published": true,
+        "created": 1793509200,
+        "updated": 1793509200,
+        "image": "files/roesti.webp",
+        "tags": ["swiss", "potato", "side"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-dinner",
+      "indent": 0,
+      "location": "pages/dinner.html",
+      "slug": "dinner",
+      "order": 2,
+      "parent": null,
+      "title": "Dinner",
+      "description": "The big pots, the hot woks and the pans that go in the middle of the table.",
+      "metadata": {
+        "published": true,
+        "created": 1793541600,
+        "updated": 1793541600,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-ragu-napoletano",
+      "indent": 1,
+      "location": "pages/ragu-napoletano.html",
+      "slug": "dinner/ragu-napoletano",
+      "order": 0,
+      "parent": "item-pw-dinner",
+      "title": "Ragù Napoletano",
+      "description": "Sunday gravy, three generations in, with an afternoon on a low flame.",
+      "metadata": {
+        "published": true,
+        "created": 1793545200,
+        "updated": 1793545200,
+        "image": "files/ragu-napoletano.webp",
+        "tags": ["sauce", "italian"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-paella",
+      "indent": 1,
+      "location": "pages/paella.html",
+      "slug": "dinner/paella",
+      "order": 1,
+      "parent": "item-pw-dinner",
+      "title": "Valencian Paella",
+      "description": "Rice, chicken, rabbit and two kinds of beans in a wide pan.",
+      "metadata": {
+        "published": true,
+        "created": 1793548800,
+        "updated": 1793548800,
+        "image": "files/paella.webp",
+        "tags": ["rice", "Spanish"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-butter-chicken-masala",
+      "indent": 1,
+      "location": "pages/butter-chicken-masala.html",
+      "slug": "dinner/butter-chicken-masala",
+      "order": 2,
+      "parent": "item-pw-dinner",
+      "title": "Butter Chicken",
+      "description": "Marinated chicken finished in a mild tomato and cream sauce.",
+      "metadata": {
+        "published": true,
+        "created": 1793552400,
+        "updated": 1793552400,
+        "image": "files/butter-chicken-masala.webp",
+        "tags": ["indian", "curry", "chicken"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-pho-soup",
+      "indent": 1,
+      "location": "pages/pho-soup.html",
+      "slug": "dinner/pho-soup",
+      "order": 3,
+      "parent": "item-pw-dinner",
+      "title": "Beef Pho",
+      "description": "Roasted spices, marrow bones and two hours of simmering.",
+      "metadata": {
+        "published": true,
+        "created": 1793563200,
+        "updated": 1793563200,
+        "image": "files/pho-soup.webp",
+        "tags": ["vietnamese", "beef"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-sweets",
+      "indent": 0,
+      "location": "pages/sweets.html",
+      "slug": "sweets",
+      "order": 3,
+      "parent": null,
+      "title": "Sweets",
+      "description": "For the end of the meal, or the middle of the afternoon.",
+      "metadata": {
+        "published": true,
+        "created": 1793599200,
+        "updated": 1793599200,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-crostata",
+      "indent": 1,
+      "location": "pages/crostata.html",
+      "slug": "sweets/crostata",
+      "order": 0,
+      "parent": "item-pw-sweets",
+      "title": "Jam Crostata",
+      "description": "A lattice of shortcrust over a whole jar of jam.",
+      "metadata": {
+        "published": true,
+        "created": 1793602800,
+        "updated": 1793602800,
+        "image": "files/crostata.webp",
+        "tags": ["baking", "cake", "dessert"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-pavlova",
+      "indent": 1,
+      "location": "pages/pavlova.html",
+      "slug": "sweets/pavlova",
+      "order": 1,
+      "parent": "item-pw-sweets",
+      "title": "Pavlova",
+      "description": "Crisp outside, soft inside and covered in fruit.",
+      "metadata": {
+        "published": true,
+        "created": 1793606400,
+        "updated": 1793606400,
+        "image": "files/pavlova.webp",
+        "tags": ["meringue", "dessert", "australian"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-risengroed",
+      "indent": 1,
+      "location": "pages/risengroed.html",
+      "slug": "sweets/risengroed",
+      "order": 2,
+      "parent": "item-pw-sweets",
+      "title": "Risengrød",
+      "description": "Danish rice porridge with cinnamon sugar and a knob of butter.",
+      "metadata": {
+        "published": true,
+        "created": 1793617200,
+        "updated": 1793617200,
+        "image": "files/risengroed.webp",
+        "tags": ["danish", "christmas"],
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-around-the-kitchen",
+      "indent": 0,
+      "location": "pages/around-the-kitchen.html",
+      "slug": "around-the-kitchen",
+      "order": 4,
+      "parent": null,
+      "title": "Around the kitchen",
+      "description": "Jars, loaves and leftovers.",
+      "metadata": {
+        "published": true,
+        "created": 1793628000,
+        "updated": 1793628000,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "item-pw-about",
+      "indent": 0,
+      "location": "pages/about.html",
+      "slug": "about",
+      "order": 5,
+      "parent": null,
+      "title": "About",
+      "description": "",
+      "metadata": {
+        "published": true,
+        "created": 1793631600,
+        "updated": 1793631600,
+        "locked": false,
+        "hideInMenu": false
+      }
+    }
+  ]
+}

@@ -8,5 +8,7 @@
   "search": "Search",
   "toggleDarkMode": "Toggle dark mode",
   "pageNavigation": "Page navigation",
-  "lastUpdated": "Last updated"
+  "lastUpdated": "Last updated",
+  "viewFullPhoto": "View full photo",
+  "moreFrom": "More from {title}"
 }
