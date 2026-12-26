@@ -5,7 +5,7 @@
   "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "papermod-theme",
-  "description": "PaperMod and eleven more HAXcms themes paying homage to popular Hugo, Jekyll and Astro themes: single column and sidebar layouts from DDD tokens",
+  "description": "PaperMod and twelve more HAXcms themes paying homage to popular Hugo, Jekyll and Astro themes: single column, sidebar and photo wall layouts from DDD tokens",
   "icon": "",
   "tags": [],
   "haxCapable": false,

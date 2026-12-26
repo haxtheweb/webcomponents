@@ -8,7 +8,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`image-gallery`\n`An image gallery that accepts media-image and img tags in light DOM and presents them in grid, masonry, or gallery layouts.`",
+          "description": "`image-gallery`\n`An image gallery that accepts media-image and img tags in light DOM and presents them in grid, masonry, rows, or gallery layouts.`",
           "name": "ImageGallery",
           "members": [
             {
@@ -33,6 +33,35 @@
             {
               "kind": "method",
               "name": "_renderMasonry"
+            },
+            {
+              "kind": "method",
+              "name": "_renderRows"
+            },
+            {
+              "kind": "method",
+              "name": "_rowPhotoLoaded",
+              "parameters": [
+                {
+                  "name": "e"
+                },
+                {
+                  "name": "image"
+                }
+              ],
+              "description": "A photo's shape is known once it loads. (Photos load right away in rows\nmode, unless their size is on the img: one that waited until it was\nscrolled to would move the rows under the reader.)"
+            },
+            {
+              "kind": "method",
+              "name": "_layoutRows"
+            },
+            {
+              "kind": "method",
+              "name": "_watchRows"
+            },
+            {
+              "kind": "method",
+              "name": "_unwatchRows"
             },
             {
               "kind": "method",
@@ -315,6 +344,32 @@
             },
             {
               "kind": "field",
+              "name": "_ratios",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "_rowSizes",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "attribute": "_rowSizes"
+            },
+            {
+              "kind": "field",
+              "name": "_rowsWall",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "t",
               "type": {
                 "text": "object"
@@ -367,6 +422,14 @@
               },
               "default": "false",
               "fieldName": "_haxState"
+            },
+            {
+              "name": "_rowSizes",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]",
+              "fieldName": "_rowSizes"
             }
           ],
           "mixins": [
@@ -397,6 +460,133 @@
           "declaration": {
             "name": "ImageGallery",
             "module": "image-gallery.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/photo-rows.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "DEFAULT_PHOTO_RATIO",
+          "description": "Width over height used for a photo until its real shape is known"
+        },
+        {
+          "kind": "function",
+          "name": "photoRowHeight",
+          "parameters": [
+            {
+              "name": "width",
+              "description": "px",
+              "type": {
+                "text": "Number"
+              }
+            }
+          ],
+          "description": "The row height that suits a wall of this width",
+          "return": {
+            "type": {
+              "text": "Number"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "layoutPhotoRows",
+          "parameters": [
+            {
+              "name": "ratios",
+              "description": "width over height of each photo, in order",
+              "type": {
+                "text": "Array<Number>"
+              }
+            },
+            {
+              "name": "width",
+              "description": "of the wall, px",
+              "type": {
+                "text": "Number"
+              }
+            },
+            {
+              "name": "{ gap = 4, rowHeight = photoRowHeight(width) }",
+              "default": "{}"
+            },
+            {
+              "name": "options",
+              "optional": true,
+              "type": {
+                "text": "@param {Number} [options.gap] between photos, px\n * @param {Number} [options.rowHeight] to aim for, px\n * "
+              }
+            }
+          ],
+          "description": "Sizes photos into rows. Every row fills the width, the last one included,\nand the rows are as close to one height as the photos' shapes allow, so\nphotos keep their shape. The order never changes.",
+          "return": {
+            "type": {
+              "text": "Array<{width: Number, height: Number}>"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "watchPhotoRows",
+          "parameters": [
+            {
+              "name": "wall",
+              "description": "the element the rows fill",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "onWidth",
+              "description": "called with the width in px",
+              "type": {
+                "text": "Function"
+              }
+            }
+          ],
+          "description": "Calls back with a wall's width, now and whenever it changes",
+          "return": {
+            "type": {
+              "text": "Function"
+            }
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "DEFAULT_PHOTO_RATIO",
+          "declaration": {
+            "name": "DEFAULT_PHOTO_RATIO",
+            "module": "lib/photo-rows.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "photoRowHeight",
+          "declaration": {
+            "name": "photoRowHeight",
+            "module": "lib/photo-rows.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "layoutPhotoRows",
+          "declaration": {
+            "name": "layoutPhotoRows",
+            "module": "lib/photo-rows.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "watchPhotoRows",
+          "declaration": {
+            "name": "watchPhotoRows",
+            "module": "lib/photo-rows.js"
           }
         }
       ]

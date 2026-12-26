@@ -57,3 +57,11 @@ affiliated with or endorsed by the authors of the theme it honors.
   astrofy-theme           Astrofy (Astro), MIT License
                           https://github.com/manuelernestog/astrofy
                           Copyright (c) 2022 Manuel Ernesto Garcia
+
+  photo-wall-theme        Gallery (Hugo), MIT License
+                          https://github.com/nicokaiser/hugo-theme-gallery
+                          Copyright (c) 2023-2025 Nico Kaiser
+
+The recipes and photos in demo/photo-wall-theme come from based.cooking
+(https://github.com/LukeSmithxyz/based.cooking), whose contributors placed
+them in the public domain.

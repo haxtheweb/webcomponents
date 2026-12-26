@@ -1,6 +1,6 @@
 # papermod-theme
 
-Twelve HAXcms themes that pay homage to well known Hugo, Jekyll and Astro themes. Each is an ordinary HAXcms theme: it works with the editor like any other, and a site's pages stay the same when the theme changes.
+Thirteen HAXcms themes that pay homage to well known Hugo, Jekyll and Astro themes. Each is an ordinary HAXcms theme: it works with the editor like any other, and a site's pages stay the same when the theme changes.
 
 They are layouts over parts HAXcms already ships, styled with DDD tokens. None adds a design system of its own.
 
@@ -28,6 +28,14 @@ Sidebar: a fixed column with the site name, its description, the site menu and t
 | `minimal-mistakes-theme` | Minimal Mistakes | Minimal Mistakes (Jekyll) | top bar, slim sidebar, on this page column |
 | `astrofy-theme` | Astrofy | Astrofy (Astro) | centered sidebar, page on a rounded surface |
 
+Photo wall: the single column header, over photos that run edge to edge.
+
+| Tag | Name | Pays homage to | What sets it apart |
+|---|---|---|---|
+| `photo-wall-theme` | Photo Wall | Gallery (Hugo) | pages are photos in full rows, and each opens on its photo |
+
+Photo Wall draws each page from its own image (Page details, Image). The front page shows every page of the site that has one, a page with pages under it shows those, and a page inside a section ends with the rest of its section. A page with no image keeps its place in a section's wall, with its description. An `image-gallery` in a page runs edge to edge too.
+
 ## How they are built
 
 | File | What it is |
@@ -36,6 +44,7 @@ Sidebar: a fixed column with the site name, its description, the site menu and t
 | `lib/HomageColumnTheme.js` | The single column layout |
 | `lib/HomageSidebarTheme.js` | The sidebar layout |
 | `lib/homage-page-list.js` | The pages under the active page, as title, date and description: a post index or the contents of a section |
+| `lib/photo-wall-list.js` | Photo Wall's pages, in the same rows as `image-gallery`'s Full rows mode (`@haxtheweb/image-gallery/lib/photo-rows.js`) |
 | `papermod-theme.js`, `lib/<tag>.js` | One theme each: a layout, a few options, and its `--homage-*` colors, fonts and widths |
 
 A page with pages under it lists them after its own content, so a "Posts" page becomes the post index with no block to add. A page inside a section shows the date it was written under its title.
@@ -46,7 +55,7 @@ The chrome reads only DDD tokens, so every theme here takes a site's design syst
 
 ## Demos
 
-`demo/index.html` is PaperMod on a small blog. Each other theme has its own at `demo/<tag>/index.html`: the blog themes show the same blog under their own name, al-folio shows a research group site and AstroWind a small business landing page (the same content as the Academic and Landing Page skeletons).
+`demo/index.html` is PaperMod on a small blog. Each other theme has its own at `demo/<tag>/index.html`: the blog themes show the same blog under their own name, al-folio shows a research group site and AstroWind a small business landing page (the same content as the Academic and Landing Page skeletons). Photo Wall shows a small cookbook, with public domain recipes and photos (see `NOTICE`).
 
 ## Attribution
 
