@@ -1,6 +1,7 @@
 import { fixture, expect, html, waitUntil } from "@open-wc/testing";
 import { store } from "../lib/core/haxcms-site-store.js";
 import { drawnRegions } from "../lib/core/utils/site-regions.js";
+import { sitePluginsApi } from "../lib/core/utils/haxcms-site-plugins-api.js";
 import "../lib/core/ui/haxcms-site-plugins-ui.js";
 
 // Site Settings › Plugins: a plugin can place a region, so the page behind
@@ -46,5 +47,40 @@ describe("haxcms-site-plugins-ui", () => {
     expect([...list.drawnRegions]).to.deep.equal(["footerSecondary"]);
     expect([...drawnRegions(theme)]).to.deep.equal([]);
     theme.remove();
+  });
+
+  it("opens on the plugin a screen sent someone here for", async () => {
+    sitePluginsApi().showNext({ plugin: "any-id", configure: true });
+    const el = await fixture(
+      html`<haxcms-site-plugins-ui></haxcms-site-plugins-ui>`,
+    );
+    expect(el.__show).to.deep.equal({ plugin: "any-id", configure: true });
+    const again = await fixture(
+      html`<haxcms-site-plugins-ui></haxcms-site-plugins-ui>`,
+    );
+    expect(again.__show).to.equal(null);
+  });
+
+  it("asks this site's own route for the results plugins add", async () => {
+    const api = sitePluginsApi();
+    const real = api._send;
+    const context = globalThis.HAXCMSContext;
+    globalThis.HAXCMSContext = "nodejs";
+    const calls = [];
+    api._send = async (...args) => {
+      calls.push(args);
+      return { status: 200, data: {} };
+    };
+    const body = { provides: ["audit.x"], url: "https://example.edu/" };
+    try {
+      await api.insightsCheck(body);
+    } finally {
+      api._send = real;
+      globalThis.HAXCMSContext = context;
+    }
+    // lists on the page may still be reading the registry
+    expect(calls.filter(([route]) => route !== "")).to.deep.equal([
+      ["insights.check", "POST", { body }],
+    ]);
   });
 });

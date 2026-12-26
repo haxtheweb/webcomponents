@@ -1,7 +1,7 @@
 {
   "source": {
     "repo": "https://github.com/haxtheweb/haxcms-plugins",
-    "commit": "f11945331db99c8d32bc927bfe897104961669b3",
+    "commit": "deb4735e0eadcd6b7207540851d68ff24efae5d1",
     "path": "optional-plugins/*/plugin.yaml",
     "generator": "scripts/demo-site-plugins-fixture.mjs"
   },
@@ -28,6 +28,25 @@
       ]
     },
     {
+      "id": "comments",
+      "title": "Comments",
+      "description": "Lets readers comment at the end of a page. Visitors' comments wait until an editor approves them.",
+      "version": "0.1.0",
+      "category": "content",
+      "icon": "icons:question-answer",
+      "tags": [
+        "comments",
+        "community"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
+      ]
+    },
+    {
       "id": "dailymotion",
       "title": "Dailymotion videos",
       "description": "Search Dailymotion for videos to embed. No API key needed.",
@@ -45,6 +64,26 @@
       "enableScopes": [
         "site",
         "system"
+      ]
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "description": "Keeps a site's events and venues in one place, shows them on any page and lets people subscribe in their own calendar.",
+      "version": "0.1.0",
+      "category": "content",
+      "icon": "icons:event",
+      "tags": [
+        "calendar",
+        "schedule",
+        "ical"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
       ]
     },
     {
@@ -208,6 +247,128 @@
       ]
     },
     {
+      "id": "ora",
+      "title": "ora agent readiness",
+      "description": "Shows how well AI agents can find, read and use the site, scored by ora.ai, in the SEO settings. A check lists the site's domain on ora.ai.",
+      "version": "0.1.0",
+      "category": "seo",
+      "icon": "hardware:memory",
+      "tags": [
+        "seo",
+        "audit",
+        "agents"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "system",
+      "enableScopes": [
+        "site",
+        "system"
+      ]
+    },
+    {
+      "id": "page-feedback",
+      "title": "Page feedback",
+      "description": "Asks readers whether a page helped and sends the rating, reasons and an optional comment to the site team.",
+      "version": "0.1.0",
+      "category": "content",
+      "icon": "icons:thumbs-up-down",
+      "tags": [
+        "feedback",
+        "ratings",
+        "insights"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
+      ]
+    },
+    {
+      "id": "pagespeed",
+      "title": "PageSpeed scores",
+      "description": "Shows Google's Lighthouse scores for speed, accessibility, best practices and SEO in the SEO settings. Needs a free Google API key, which stays on the server.",
+      "version": "0.1.0",
+      "category": "seo",
+      "icon": "icons:timeline",
+      "tags": [
+        "seo",
+        "audit",
+        "performance"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "both",
+      "enableScopes": [
+        "site",
+        "system"
+      ]
+    },
+    {
+      "id": "pokeapi",
+      "title": "PokeAPI",
+      "description": "Search Pokémon from the editor and insert them as interactive cards with stats, abilities and cries.",
+      "version": "0.1.0",
+      "category": "media",
+      "icon": "icons:style",
+      "tags": [
+        "appstore",
+        "games",
+        "education"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "system",
+      "enableScopes": [
+        "site",
+        "system"
+      ]
+    },
+    {
+      "id": "publish-scheduler",
+      "title": "Publish scheduler",
+      "description": "Publishes and unpublishes pages at the times authors set.",
+      "version": "0.1.0",
+      "category": "authoring",
+      "icon": "icons:schedule",
+      "tags": [
+        "schedule",
+        "publishing"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
+      ]
+    },
+    {
+      "id": "quick-poll",
+      "title": "Quick poll",
+      "description": "A poll block whose votes are counted on the server, with results for learners when the poll allows and a reset for editors.",
+      "version": "0.1.0",
+      "category": "content",
+      "icon": "social:poll",
+      "tags": [
+        "poll",
+        "survey",
+        "insights"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
+      ]
+    },
+    {
       "id": "remix-button",
       "title": "Remix with HAX button",
       "description": "Adds a \"Remix with HAX\" button to each page's footer, so visitors can open a copy of the site in HAX when its license allows it.",
@@ -244,6 +405,46 @@
       ]
     },
     {
+      "id": "rsync-deploy",
+      "title": "rsync deploy",
+      "description": "Copies the site to your own web server with rsync, from a Deploy now button or after every save.",
+      "version": "0.1.0",
+      "category": "publishing",
+      "icon": "icons:cloud-upload",
+      "tags": [
+        "deploy",
+        "rsync",
+        "ssh"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
+      ]
+    },
+    {
+      "id": "site-announcement",
+      "title": "Site announcement",
+      "description": "Shows one line of news at the top of every page of a site, on any theme, until an end date; visitors can dismiss it.",
+      "version": "0.1.0",
+      "category": "content",
+      "icon": "icons:announcement",
+      "tags": [
+        "banner",
+        "notice",
+        "alert"
+      ],
+      "staticCapable": true,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
+      ]
+    },
+    {
       "id": "sketchfab",
       "title": "Sketchfab models",
       "description": "Search Sketchfab for 3D models to embed. No API key needed.",
@@ -262,6 +463,28 @@
       "enableScopes": [
         "site",
         "system"
+      ]
+    },
+    {
+      "id": "spam-guard",
+      "title": "Spam guard",
+      "description": "Refuses comments with too many links and holds ones with blocked words for review.",
+      "version": "0.1.0",
+      "category": "security",
+      "icon": "icons:report",
+      "tags": [
+        "spam",
+        "comments",
+        "moderation"
+      ],
+      "staticCapable": true,
+      "dependencies": [
+        "comments"
+      ],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
       ]
     },
     {
@@ -305,6 +528,25 @@
       ]
     },
     {
+      "id": "webhooks",
+      "title": "Webhooks",
+      "description": "Sends a signed JSON message to your own URLs whenever a page or the site changes.",
+      "version": "0.1.0",
+      "category": "integration",
+      "icon": "icons:settings-ethernet",
+      "tags": [
+        "webhooks",
+        "automation"
+      ],
+      "staticCapable": false,
+      "dependencies": [],
+      "suggests": [],
+      "settingsScope": "site",
+      "enableScopes": [
+        "site"
+      ]
+    },
+    {
       "id": "youtube",
       "title": "YouTube",
       "description": "Search YouTube from the editor and insert videos. The API key stays on the server.",
@@ -326,6 +568,46 @@
     }
   ],
   "settings": {
+    "comments": [
+      {
+        "property": "guestComments",
+        "title": "Visitors can comment",
+        "description": "People who are not signed in can comment with a name. Their comments always wait for review",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "moderation",
+        "title": "Hold new comments for review",
+        "description": "Comments from signed-in people who are not editors wait too",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "anonymousRead",
+        "title": "Visitors can read comments",
+        "description": "People who are not signed in see approved comments",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "snapshot",
+        "title": "Include approved comments in published pages",
+        "description": "Static hosting shows the comments as they were at publish time",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "maxPerHour",
+        "title": "Visitor comments per hour",
+        "description": "The most the whole site takes in an hour; 0 for no limit",
+        "inputMethod": "number"
+      }
+    ],
+    "events": [
+      {
+        "property": "timeZone",
+        "title": "Time zone",
+        "description": "The zone times are typed and shown in, such as America/New_York",
+        "inputMethod": "textfield"
+      }
+    ],
     "feeds": [
       {
         "property": "limit",
@@ -400,6 +682,301 @@
         "inputMethod": "number"
       }
     ],
+    "page-feedback": [
+      {
+        "property": "question",
+        "title": "Question",
+        "description": "Shown above the two buttons",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "yesLabel",
+        "title": "Yes button",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "noLabel",
+        "title": "No button",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "reasons",
+        "title": "Reasons offered after No",
+        "description": "Readers may pick any number. Leave empty to offer none",
+        "inputMethod": "array",
+        "itemLabel": "label",
+        "properties": [
+          {
+            "property": "id",
+            "title": "Id",
+            "description": "Lower-case letters, numbers and dashes. Keep it once responses use it",
+            "inputMethod": "textfield",
+            "required": true
+          },
+          {
+            "property": "label",
+            "title": "Label",
+            "inputMethod": "textfield",
+            "required": true
+          }
+        ]
+      },
+      {
+        "property": "allowComments",
+        "title": "Offer a comment box",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "commentMaxLength",
+        "title": "Longest comment (characters)",
+        "description": "1 to 5000",
+        "inputMethod": "number"
+      },
+      {
+        "property": "anonymous",
+        "title": "Keep feedback anonymous",
+        "description": "On: nothing about the sender is kept. Off: feedback from signed-in people is stored with their name; visitors stay anonymous",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "showOnEveryPage",
+        "title": "Show at the end of every page",
+        "description": "Off: only where an author places the Page feedback block. Each page's settings can hide it",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "inbox",
+        "title": "Keep feedback in the site's Insights",
+        "description": "Stored with the site's data on this server and listed under Insights for editors",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "webhookEnabled",
+        "title": "Send each response to a webhook",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "webhookUrl",
+        "title": "Webhook address",
+        "description": "An https address that receives a JSON summary of each response",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "webhookSecret",
+        "title": "Webhook secret",
+        "description": "Optional. Sent in the header below so the receiver can tell the message came from this site. Stored on the server, sent only to the webhook address",
+        "inputMethod": "textfield",
+        "x-secret": true,
+        "x-secret-egress": [
+          {
+            "setting": "webhookUrl"
+          }
+        ]
+      },
+      {
+        "property": "webhookSecretHeader",
+        "title": "Webhook secret header",
+        "description": "The request header that carries the secret",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "webhookIncludeComment",
+        "title": "Include the comment text in the webhook",
+        "description": "Off: the webhook only says whether a comment was left",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "notifyOn",
+        "title": "Which responses are sent on",
+        "description": "Applies to the webhook and to plugins that notify people. Insights always keeps every response",
+        "inputMethod": "select",
+        "options": {
+          "all": "Every response",
+          "negative": "Only No answers",
+          "comments": "Only responses with a comment"
+        }
+      },
+      {
+        "property": "notifyRoles",
+        "title": "Who is notified",
+        "description": "Roles, separated by commas. Passed to plugins that notify people (page-feedback.after.submit); this plugin sends no email itself",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "retentionDays",
+        "title": "Delete feedback after (days)",
+        "description": "0 keeps feedback until someone deletes it",
+        "inputMethod": "number"
+      },
+      {
+        "property": "maxPerHour",
+        "title": "Most responses per hour",
+        "description": "A flood guard for the whole site, counted without recording who sent what. 0 turns it off",
+        "inputMethod": "number"
+      }
+    ],
+    "pagespeed": [
+      {
+        "property": "apiKey",
+        "title": "PageSpeed Insights API key",
+        "description": "Free from the Google Cloud console: turn on the PageSpeed Insights API, then make a key. Limit the key to that API. Kept on the server; never sent to browsers.",
+        "inputMethod": "textfield",
+        "required": true,
+        "x-secret": true,
+        "x-secret-egress": [
+          "www.googleapis.com"
+        ]
+      }
+    ],
+    "pokeapi": [
+      {
+        "property": "apiBase",
+        "title": "PokeAPI address",
+        "description": "Leave as https://pokeapi.co/api/v2 unless you run your own copy of PokeAPI",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "apiKey",
+        "title": "Mirror key",
+        "description": "Only for a self-hosted mirror that asks for one. PokeAPI itself needs no key. Stored on the server, sent only to the mirror",
+        "inputMethod": "textfield",
+        "x-secret": true,
+        "x-secret-egress": [
+          {
+            "setting": "apiBase"
+          }
+        ]
+      },
+      {
+        "property": "apiKeyHeader",
+        "title": "Mirror key header",
+        "description": "The request header the mirror reads the key from",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "cacheHours",
+        "title": "Keep the Pokémon list for (hours)",
+        "description": "PokeAPI asks clients to cache. Searches use the stored list until it is this old",
+        "inputMethod": "number"
+      }
+    ],
+    "publish-scheduler": [
+      {
+        "property": "timeZone",
+        "title": "Time zone",
+        "description": "The zone the times you type are in, such as America/New_York",
+        "inputMethod": "textfield"
+      }
+    ],
+    "quick-poll": [
+      {
+        "property": "anonymousVoting",
+        "title": "Let visitors vote without signing in",
+        "description": "On: a visitor's browser gets a random key so one browser counts once (stored only as a hash). Off: only signed-in people can vote",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "maxPerHour",
+        "title": "Most votes per hour",
+        "description": "A flood guard for the whole site, counted without recording who voted. 0 turns it off",
+        "inputMethod": "number"
+      }
+    ],
+    "rsync-deploy": [
+      {
+        "property": "target",
+        "title": "Destination",
+        "description": "user@host:/path/to/webroot",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "port",
+        "title": "SSH port",
+        "inputMethod": "number"
+      },
+      {
+        "property": "privateKey",
+        "title": "SSH private key",
+        "description": "Stored on the server only and never shown again",
+        "inputMethod": "textarea",
+        "x-secret": true,
+        "required": true
+      },
+      {
+        "property": "deployOnCommit",
+        "title": "Deploy after every save",
+        "description": "Copies the site each time a change is saved",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "dryRun",
+        "title": "Dry run",
+        "description": "Show what would be copied without copying",
+        "inputMethod": "boolean"
+      }
+    ],
+    "site-announcement": [
+      {
+        "property": "title",
+        "title": "Title",
+        "description": "Bold lead-in, plain text (up to 120 characters).",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "text",
+        "title": "Text",
+        "description": "The announcement, plain text (up to 500 characters).",
+        "inputMethod": "textarea"
+      },
+      {
+        "property": "link",
+        "title": "Link",
+        "description": "Optional. http(s), mailto, or a path on this site.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "linkText",
+        "title": "Link text",
+        "description": "Defaults to \"Learn more\".",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "variant",
+        "title": "Style",
+        "inputMethod": "select",
+        "options": {
+          "brand": "Brand",
+          "neutral": "Neutral",
+          "success": "Success",
+          "warning": "Warning",
+          "danger": "Danger"
+        }
+      },
+      {
+        "property": "ends",
+        "title": "Show until",
+        "description": "Last day to show it (YYYY-MM-DD). Empty: until removed.",
+        "inputMethod": "datepicker"
+      }
+    ],
+    "spam-guard": [
+      {
+        "property": "maxLinks",
+        "title": "Links allowed in a comment",
+        "inputMethod": "number"
+      },
+      {
+        "property": "blockedWords",
+        "title": "Hold comments containing",
+        "description": "One word or phrase per line; matching comments wait for review",
+        "inputMethod": "textarea"
+      }
+    ],
     "unsplash": [
       {
         "property": "apiKey",
@@ -415,6 +992,23 @@
         "property": "apiKey",
         "title": "Vimeo access token",
         "description": "Stored on the server; never sent to browsers",
+        "inputMethod": "textfield",
+        "required": true,
+        "x-secret": true
+      }
+    ],
+    "webhooks": [
+      {
+        "property": "endpoints",
+        "title": "Send to",
+        "description": "One https URL per line",
+        "inputMethod": "textarea",
+        "required": true
+      },
+      {
+        "property": "secret",
+        "title": "Signing secret",
+        "description": "Each message carries X-HAX-Signature: sha256=<HMAC of the body>",
         "inputMethod": "textfield",
         "required": true,
         "x-secret": true

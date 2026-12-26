@@ -82,6 +82,8 @@ export class HAXCMSSitePluginsUI extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    // a screen that sent someone here for one plugin
+    this.__show = this.__api.takeShown();
     // the theme behind the dialog; with none on screen it is not known
     const drawn = drawnRegions(this);
     this.__drawnRegions = drawn.size || store.themeElement ? drawn : null;
@@ -103,6 +105,7 @@ export class HAXCMSSitePluginsUI extends I18NMixin(LitElement) {
         scope="site"
         .api="${this.__api}"
         .drawnRegions="${this.__drawnRegions}"
+        .show="${this.__show}"
       ></haxcms-system-extend>
     `;
   }

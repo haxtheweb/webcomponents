@@ -21,6 +21,8 @@
  *   nasa              needs media-proxy, which isn't installed (demo only:
  *                     the real manifest has no dependency)
  *   remix-button      off; turning it on asks where the button goes
+ *   ora               on; its Audits card has a score made up for the demo
+ *   pagespeed         on but waiting on its API key; any text works as one
  *   everything else   off
  * Reload the page to start over.
  */
@@ -31,6 +33,38 @@ const DEMO_STATES = {
   youtube: { enabled: true, secrets: { apiKey: "demo" } },
   "google-analytics": { enabled: true },
   nasa: { dependencies: ["media-proxy"] },
+  ora: { enabled: true },
+  pagespeed: { enabled: true },
+};
+
+/** which plugin gives which score, and what the demo answers for it */
+const DEMO_AUDITS = {
+  "audit.ora": {
+    plugin: "ora",
+    summary: {
+      scores: [
+        {
+          id: "agent-readiness",
+          value: 80,
+          max: 100,
+          grade: "B",
+          tone: "fair",
+        },
+      ],
+    },
+  },
+  "audit.pagespeed": {
+    plugin: "pagespeed",
+    summary: {
+      device: "phone",
+      scores: [
+        { id: "performance", value: 93, max: 100, tone: "good" },
+        { id: "accessibility", value: 100, max: 100, tone: "good" },
+        { id: "best-practices", value: 100, max: 100, tone: "good" },
+        { id: "seo", value: 86, max: 100, tone: "fair" },
+      ],
+    },
+  },
 };
 
 const ok = (data) => ({ status: 200, data });
@@ -194,6 +228,52 @@ class HAXCMSDemoSitePlugins {
       status: entry.status,
       unmet: entry.unmet,
     };
+  }
+
+  /** The Audits cards' call, answered as insights.check answers. */
+  async insightsCheck(body = {}) {
+    if (!(await this._load())) {
+      return {};
+    }
+    const names = (body.provides || []).filter((name) => DEMO_AUDITS[name]);
+    const providers = [];
+    const results = {};
+    this.__audits = this.__audits || {};
+    if (body.fresh) {
+      await new Promise((done) => setTimeout(done, 1500));
+    }
+    names.forEach((name) => {
+      const p = this._byId(DEMO_AUDITS[name].plugin);
+      if (!p) {
+        return;
+      }
+      const entry = this._entry(p);
+      const states = { active: "on", inactive: "needs-settings" };
+      const state = states[entry.status] || "off";
+      providers.push({
+        plugin: p.id,
+        title: p.title,
+        provides: [name],
+        state,
+        settingsEditable: entry.settingsEditable,
+      });
+      if (state !== "on") {
+        return;
+      }
+      if (body.fresh) {
+        this.__audits[name] = {
+          status: "ok",
+          checkedAt: new Date().toISOString(),
+          findings: [],
+          summary: { ...DEMO_AUDITS[name].summary, url: body.url },
+        };
+      }
+      results[name] = this.__audits[name] || {
+        status: "unavailable",
+        reason: "not-checked",
+      };
+    });
+    return ok({ results, providers });
   }
 
   /** The Extend screen's calls, answered as the site adapter answers. */

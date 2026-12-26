@@ -105,6 +105,52 @@ describe("haxcms-system-extend: plugins", () => {
     expect(switches[0].getAttribute("aria-label")).to.equal("Turn off Outline");
   });
 
+  it("opens on the plugin another screen asked for, once", async () => {
+    const calls = fakeApi();
+    const { makeCall } = globalThis.AppHaxAPI.instance;
+    globalThis.AppHaxAPI.instance.makeCall = async (key, data) => {
+      const answer = await makeCall(key, data);
+      if (key === "listSystemPlugins") {
+        answer.data.find((o) => o.id === "log").settingsForm = true;
+      }
+      return answer;
+    };
+    const open = async (show) => {
+      const el = await fixture(
+        html`<haxcms-system-extend
+          view="plugins"
+          scope="site"
+          .show="${show}"
+        ></haxcms-system-extend>`,
+      );
+      await el.load(true);
+      await el.updateComplete;
+      return el;
+    };
+    // its settings
+    let el = await open({ plugin: "log", configure: true });
+    expect(el._configuring).to.equal("log");
+    // the list, narrowed to it
+    el = await open({ plugin: "comments-store", configure: false });
+    expect(el._configuring).to.equal("");
+    expect(
+      [...el.shadowRoot.querySelectorAll('li.plugin [role="switch"]')].map(
+        (node) => node.getAttribute("aria-label"),
+      ),
+    ).to.deep.equal(["Turn on Comment storage"]);
+    // reading the list again does not narrow it again
+    el._search = "";
+    await el.load(true);
+    expect(el._search).to.equal("");
+    // one with no settings form, and one that is not installed
+    el = await open({ plugin: "comments-store", configure: true });
+    expect(el._configuring).to.equal("");
+    el = await open({ plugin: "gone", configure: true });
+    expect([el._configuring, el._search]).to.deep.equal(["", ""]);
+    // opening it never turns anything on
+    expect(calls.some(([key]) => /^(en|dis)able/.test(key))).to.equal(false);
+  });
+
   it("turning a plugin on turns on what it requires", async () => {
     const { el } = await make();
     el._toggle(p(el, "comments"));

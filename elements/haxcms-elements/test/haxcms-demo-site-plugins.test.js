@@ -86,4 +86,38 @@ describe("haxcms demo site plugins", () => {
     expect(saved.data.status).to.equal("active");
     expect(demoSitePlugins()).to.equal(demoSitePlugins());
   });
+
+  it("answers the Audits cards for each state a plugin can be in", async () => {
+    const api = sitePluginsApi();
+    const url = "https://example.edu/";
+    const ask = async (body) =>
+      (await api.insightsCheck({ url, ...body })).data;
+    const provides = ["audit.pagespeed", "audit.ora"];
+    const states = async () =>
+      Object.fromEntries(
+        (await ask({ provides })).providers.map((p) => [
+          p.provides[0],
+          p.state,
+        ]),
+      );
+    expect(await states()).to.deep.equal({
+      "audit.pagespeed": "needs-settings",
+      "audit.ora": "on",
+    });
+    await api.makeCall("saveSystemPluginSettings", {
+      plugin: "pagespeed",
+      values: { apiKey: "demo" },
+    });
+    await api.makeCall("disableSystemPlugin", { plugin: "ora" });
+    expect(await states()).to.deep.equal({
+      "audit.pagespeed": "on",
+      "audit.ora": "off",
+    });
+    const before = (await ask({ provides })).results["audit.pagespeed"];
+    expect(before.reason).to.equal("not-checked");
+    await ask({ provides: ["audit.pagespeed"], fresh: true });
+    const after = (await ask({ provides })).results["audit.pagespeed"];
+    expect(after.summary.url).to.equal(url);
+    expect(after.summary.scores.length).to.equal(4);
+  });
 });
