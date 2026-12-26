@@ -7,6 +7,7 @@ import { HomageColumnTheme } from "@haxtheweb/papermod-theme/lib/HomageColumnThe
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
 import { watchPhotoRows } from "@haxtheweb/image-gallery/lib/photo-rows.js";
 import { autorun, toJS, untracked } from "mobx";
+import "@haxtheweb/haxcms-elements/lib/core/micros/haxcms-in-place.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/papermod-theme/lib/photo-wall-list.js";
 
@@ -41,6 +42,7 @@ class PhotoWallTheme extends HomageColumnTheme {
       ...super.properties,
       photo: { type: String },
       pageTitle: { type: String },
+      _pageId: { state: true },
       // how the page's photo is set: wide, side, or none
       shape: { type: String, reflect: true },
       isHome: { type: Boolean, reflect: true, attribute: "is-home" },
@@ -55,6 +57,7 @@ class PhotoWallTheme extends HomageColumnTheme {
       moreFrom: "More from {title}",
     };
     this.photo = "";
+    this._pageId = "";
     this.pageTitle = "";
     this.shape = "none";
     this.isHome = false;
@@ -108,6 +111,7 @@ class PhotoWallTheme extends HomageColumnTheme {
       .filter((page) => !page.parent)
       .sort((a, b) => a.order - b.order);
     this.isHome = !!first && item?.id === first.id;
+    this._pageId = item?.id || "";
     this.pageTitle = item?.title || "";
     const photo = item?.metadata?.image || "";
     if (photo !== this.photo) {
@@ -224,6 +228,15 @@ class PhotoWallTheme extends HomageColumnTheme {
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+        /* logged in, the photo's in-place wrapper is the whole frame (to
+           anyone else it is not there) */
+        .photo-field[available] {
+          display: block;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          border-radius: 0;
         }
         .corner {
           box-sizing: border-box;
@@ -378,6 +391,7 @@ class PhotoWallTheme extends HomageColumnTheme {
     ];
   }
   render() {
+    const address = `page:image:${this._pageId}`;
     return html`
       <a class="skip-link" href="#contentcontainer">${this.t.skipToContent}</a>
       <div id="haxcms-theme-top"></div>
@@ -398,11 +412,16 @@ class PhotoWallTheme extends HomageColumnTheme {
           this.photo
             ? html`<div class="hero">
                 <div class="frame">
-                  <img
-                    src="${this.photo}"
-                    alt="${this.pageTitle}"
-                    @load="${this._photoLoaded}"
-                  />
+                  <haxcms-in-place
+                    class="photo-field"
+                    inset
+                    address="${address}"
+                    .value="${this.photo}"
+                    ><img
+                      src="${this.inPlaceDraft(address, this.photo)}"
+                      alt="${this.pageTitle}"
+                      @load="${this._photoLoaded}"
+                  /></haxcms-in-place>
                 </div>
                 <button type="button" class="full" @click="${this._openPhoto}">
                   <simple-icon-lite icon="icons:fullscreen"></simple-icon-lite

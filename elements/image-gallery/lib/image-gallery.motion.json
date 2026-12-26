@@ -67,6 +67,7 @@
       "states": [
         [0.5, "<image-gallery mode=\"masonry\">"],
         [8.2, "<image-gallery mode=\"grid\">"],
+        [9.7, "<image-gallery mode=\"rows\">"],
         [11.2, "<image-gallery mode=\"gallery\">"]
       ]
     },
@@ -101,6 +102,47 @@
           "cols": 3,
           "gap": 8,
           "h": 152
+        },
+        "rows": {
+          "gen": "explicit",
+          "boxes": [
+            {
+              "x": 496,
+              "y": 196,
+              "w": 225,
+              "h": 150
+            },
+            {
+              "x": 729,
+              "y": 196,
+              "w": 150,
+              "h": 150
+            },
+            {
+              "x": 887,
+              "y": 196,
+              "w": 217,
+              "h": 150
+            },
+            {
+              "x": 496,
+              "y": 354,
+              "w": 118,
+              "h": 148
+            },
+            {
+              "x": 622,
+              "y": 354,
+              "w": 281,
+              "h": 148
+            },
+            {
+              "x": 912,
+              "y": 354,
+              "w": 192,
+              "h": 148
+            }
+          ]
         },
         "gallery": {
           "gen": "explicit",
@@ -147,6 +189,7 @@
       "timeline": [
         [0, "masonry"],
         [8.2, "grid"],
+        [9.7, "rows"],
         [11.2, "gallery"]
       ]
     },
@@ -171,6 +214,10 @@
           "desc": "Even tiles"
         },
         {
+          "name": "rows",
+          "desc": "Every row fills the width"
+        },
+        {
           "name": "gallery",
           "desc": "One large image, thumbnails"
         }
@@ -178,7 +225,8 @@
       "active": [
         [7.4, 0],
         [8.2, 1],
-        [11.2, 2]
+        [9.7, 2],
+        [11.2, 3]
       ]
     },
     {
@@ -193,7 +241,7 @@
       "type": "keys",
       "x": 1180,
       "y": 300,
-      "caps": ["\u2190", "\u2192"],
+      "caps": ["←", "→"],
       "label": "move between images",
       "in": 14.8,
       "out": 17,
@@ -232,7 +280,7 @@
       "t": 6.8,
       "out": 13.6,
       "title": "Pick a layout",
-      "text": "mode switches the same images between masonry, grid and gallery."
+      "text": "mode switches the same images between masonry, grid, rows and gallery."
     },
     {
       "t": 13.9,
@@ -248,7 +296,7 @@
   },
   "version": 1,
   "tag": "image-gallery",
-  "surfaceHash": "bb1123d246e8",
+  "surfaceHash": "199038fdc11a",
   "review": {
     "status": "draft",
     "notes": "Hand-written walkthrough. Needs human review before it is marked approved."

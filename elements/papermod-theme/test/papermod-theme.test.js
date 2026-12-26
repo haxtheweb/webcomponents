@@ -287,6 +287,24 @@ describe("photo wall", () => {
     expect(element.shadowRoot.querySelector(".hero")).to.equal(null);
   });
 
+  it("lets the photo be changed in place and draws the pick before it is saved", async () => {
+    site("pavlova");
+    const element = await make("photo-wall-theme");
+    await waitUntil(() => element.shadowRoot.querySelector(".photo-field"));
+    const field = element.shadowRoot.querySelector(".photo-field");
+    expect(field.address).to.equal("page:image:pavlova");
+    const picked = photo(120, 90);
+    field.dispatchEvent(
+      new CustomEvent("haxcms-in-place-draft", {
+        bubbles: true,
+        composed: true,
+        detail: { address: field.address, value: picked },
+      }),
+    );
+    await element.updateComplete;
+    expect(field.querySelector("img").getAttribute("src")).to.equal(picked);
+  });
+
   it("opens the full photo from its button", async () => {
     site("pavlova");
     const element = await make("photo-wall-theme");
