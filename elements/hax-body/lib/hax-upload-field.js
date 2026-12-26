@@ -1335,6 +1335,9 @@ class HaxUploadField extends winEventsElement(I18NMixin(SimpleFieldsUpload)) {
   }
   async _loadFolders() {
     if (!this._asksForFolder) return;
+    // a field drawn before the site's operations are known waits for them
+    if (!hasFolders()) await this._waitForSiteOp("@site/listSiteFolders");
+    if (!this.isConnected) return;
     const folders = (await siteFolders(this)).filter(
       (one) => !folderProblem(one.path),
     );
