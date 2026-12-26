@@ -10,5 +10,16 @@
   "pageNavigation": "Page navigation",
   "lastUpdated": "Last updated",
   "viewFullPhoto": "View full photo",
-  "moreFrom": "More from {title}"
+  "moreFrom": "More from {title}",
+  "filterLinks": "Filter links",
+  "noMatches": "No links match.",
+  "slideLeft": "Previous slide",
+  "slideRight": "Next slide",
+  "slideUp": "Up a level",
+  "slideDown": "Down a level",
+  "slideCount": "Slide {at} of {of}",
+  "linkedFrom": "Linked from",
+  "linksTo": "Links to",
+  "noLinks": "Nothing yet.",
+  "connections": "Connections"
 }

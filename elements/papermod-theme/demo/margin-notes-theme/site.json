@@ -1,0 +1,136 @@
+{
+  "id": "4830b26d-2efe-525b-9dd9-7ee5c1c5e89c",
+  "title": "Slow Reading",
+  "author": "",
+  "description": "Slow Reading, a sample site of essays with notes in the margin.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "margin-notes-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "margin-notes-theme",
+      "path": "@haxtheweb/papermod-theme/lib/margin-notes-theme.js",
+      "name": "margin-notes-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "0421b393-0b5a-5304-a79a-8db0c6617a7d",
+      "indent": 0,
+      "location": "pages/maps.html",
+      "slug": "maps",
+      "order": 0,
+      "parent": null,
+      "title": "On maps that lie",
+      "description": "Every flat map is wrong. The good ones say how.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "1a251537-5e43-58f7-9189-bd895a1ca348",
+      "indent": 0,
+      "location": "pages/essays.html",
+      "slug": "essays",
+      "order": 1,
+      "parent": null,
+      "title": "Essays",
+      "description": "More to read.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "9cfd6024-c5ff-5df1-9648-06c93a06a2d6",
+      "indent": 1,
+      "location": "pages/essays--indexes.html",
+      "slug": "essays/indexes",
+      "order": 0,
+      "parent": "1a251537-5e43-58f7-9189-bd895a1ca348",
+      "title": "In praise of the index",
+      "description": "The part of the book that admits you will not read it in order.",
+      "metadata": {
+        "published": true,
+        "created": 1791766800,
+        "updated": 1791766800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "aa301926-1aaf-5535-a5b8-e51d014b3622",
+      "indent": 1,
+      "location": "pages/essays--pencils.html",
+      "slug": "essays/pencils",
+      "order": 1,
+      "parent": "1a251537-5e43-58f7-9189-bd895a1ca348",
+      "title": "Pencils",
+      "description": "A tool that gets shorter as you get better.",
+      "metadata": {
+        "published": true,
+        "created": 1788310800,
+        "updated": 1788310800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "297cfb6b-b2bb-50b5-bb16-a0c49ae94677",
+      "indent": 0,
+      "location": "pages/about.html",
+      "slug": "about",
+      "order": 2,
+      "parent": null,
+      "title": "About",
+      "description": "Who writes this.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    }
+  ]
+}

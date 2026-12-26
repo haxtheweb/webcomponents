@@ -1,0 +1,118 @@
+{
+  "$description": "Sketchbook, the design system of sketchbook-theme: crayon color on paper, uneven outlines and handwritten type. Every value is fixed; the theme draws its dark page with light-dark().",
+  "palette": {
+    "$type": "color",
+    "ink": {
+      "$value": "#2d2a26"
+    },
+    "paper": {
+      "$value": "#ffffff"
+    },
+    "cream": {
+      "$value": "#faf5e9"
+    },
+    "deep": {
+      "$value": "#26547c"
+    },
+    "sky": {
+      "$value": "#b8dcf2"
+    },
+    "fog": {
+      "$value": "#e2dccf"
+    },
+    "stone": {
+      "$value": "#a8a196"
+    },
+    "yellow": {
+      "$value": "#f7d154"
+    },
+    "orange": {
+      "$value": "#eb9355"
+    },
+    "gold": {
+      "$value": "#7d5a10"
+    },
+    "mint": {
+      "$value": "#c5e6c6"
+    },
+    "red": {
+      "$value": "#c0392b"
+    },
+    "brick": {
+      "$value": "#7c241b"
+    },
+    "aqua": {
+      "$value": "#8fdcd6"
+    },
+    "green": {
+      "$value": "#2f6b3c"
+    },
+    "lime": {
+      "$value": "#b5d85a"
+    },
+    "violet": {
+      "$value": "#f0a3c4"
+    },
+    "plum": {
+      "$value": "#6c3f86"
+    },
+    "blue": {
+      "$value": "#1f5a96"
+    }
+  },
+  "text": {
+    "$type": "color",
+    "muted": {
+      "$value": "#57524a"
+    },
+    "success": {
+      "$value": "#234f2d"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": "1px 2px 2px 0 rgba(45, 42, 38, 0.25)"
+    },
+    "md": {
+      "$value": "2px 4px 6px 0 rgba(45, 42, 38, 0.25)"
+    },
+    "lg": {
+      "$value": "4px 8px 12px 0 rgba(45, 42, 38, 0.25)"
+    },
+    "xl": {
+      "$value": "8px 14px 24px 0 rgba(45, 42, 38, 0.3)"
+    }
+  },
+  "font": {
+    "display": {
+      "$value": ["Patrick Hand", "cursive"],
+      "$type": "fontFamily"
+    },
+    "text": {
+      "$value": ["Patrick Hand", "cursive"],
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": ["Special Elite", "monospace"],
+      "$type": "fontFamily"
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": "120ms"
+    },
+    "normal": {
+      "$value": "200ms"
+    },
+    "slow": {
+      "$value": "300ms"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$value": "3px dashed #1f5a96"
+    }
+  }
+}

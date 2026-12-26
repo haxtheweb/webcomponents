@@ -306,10 +306,6 @@ class PhotoWallTheme extends HomageColumnTheme {
         .full:active {
           transform: translateY(1px);
         }
-        /* breadcrumb links tall enough to tap (WCAG 2.5.8) */
-        site-breadcrumb::part(breadcrumb) {
-          line-height: 26px;
-        }
         /* the wall is the front page's way in */
         :host([is-home]) .pager {
           display: none;

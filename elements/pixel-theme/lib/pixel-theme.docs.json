@@ -1,0 +1,32 @@
+{
+  "tag": "pixel-theme",
+  "folder": "pixel-theme",
+  "package": "@haxtheweb/pixel-theme",
+  "version": "26.12.2",
+  "license": "Apache-2.0",
+  "title": "pixel-theme",
+  "description": "Pixel: a HAXcms theme with its own design system. A homage to 8-bit consoles: pixel outlines, dialog boxes and a game menu.",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/pixel-theme/pixel-theme.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/pixel-theme/pixel-theme.js",
+  "install": "npm i @haxtheweb/pixel-theme",
+  "demoHtml": "",
+  "attributes": [],
+  "slots": [],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "aaeeef4a2b89",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/pixel-theme",
+    "file": "pixel-theme.js"
+  }
+}

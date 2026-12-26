@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "loud-theme.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`loud-theme`\nSite theme in neobrutalism: outlines, hard shadows and flat color.\n\nThe look pays homage to Neobrutalism components by Samuel Breznjak (MIT). None of its\ncode, styles or assets are used; see NOTICE. Its chrome reads only --ddd-*\ntokens, so it takes any design system; it starts on Loud.",
+          "name": "LoudTheme",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultDesignSystem",
+              "static": true,
+              "description": "the system it starts on when the site has not picked one",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "listVariant",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"grid\""
+            },
+            {
+              "kind": "field",
+              "name": "listPhotos",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "listNoDates",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "headerLayout",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"split\""
+            }
+          ],
+          "superclass": {
+            "name": "HomageColumnTheme",
+            "package": "@haxtheweb/papermod-theme/lib/HomageColumnTheme.js"
+          },
+          "tagName": "loud-theme",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "LoudTheme",
+            "module": "loud-theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoudTheme",
+          "declaration": {
+            "name": "LoudTheme",
+            "module": "loud-theme.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/LoudDDDMap.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "LoudDDDMap",
+          "default": "css` :root, :host { --ddd-theme-default-beaverBlue: var(--loud-palette-deep); --ddd-theme-default-nittanyNavy: var(--loud-palette-deep); --ddd-theme-default-potentialMidnight: var(--loud-palette-ink); --ddd-theme-default-pughBlue: var(--loud-palette-sky); --ddd-theme-default-accent: var(--loud-palette-sky); --ddd-theme-default-skyBlue: var(--loud-palette-sky); --ddd-theme-default-skyLight: var(--loud-palette-sky); --ddd-theme-default-skyMaxLight: var(--loud-palette-cream); --ddd-theme-default-slateGray: var(--loud-text-muted); --ddd-theme-default-slateLight: var(--loud-palette-fog); --ddd-theme-default-slateMaxLight: var(--loud-palette-cream); --ddd-theme-default-coalyGray: var(--loud-palette-ink); --ddd-theme-default-black: var(--loud-palette-ink); --ddd-theme-default-white: var(--loud-palette-paper); --ddd-theme-default-limestoneGray: var(--loud-palette-fog); --ddd-theme-default-limestoneLight: var(--loud-palette-fog); --ddd-theme-default-limestoneMaxLight: var(--loud-palette-cream); --ddd-theme-default-background: var(--loud-palette-cream); --ddd-theme-default-disabled: var(--loud-palette-fog); --ddd-theme-default-keystoneYellow: var(--loud-palette-yellow); --ddd-theme-default-globalNeon: var(--loud-palette-yellow); --ddd-theme-default-roarGolden: var(--loud-palette-gold); --ddd-theme-default-roarLight: var(--loud-palette-yellow); --ddd-theme-default-roarMaxlight: var(--loud-palette-cream); --ddd-theme-default-shrineTan: var(--loud-palette-mint); --ddd-theme-default-shrineLight: var(--loud-palette-mint); --ddd-theme-default-shrineMaxLight: var(--loud-palette-cream); --ddd-theme-default-inventOrange: var(--loud-palette-orange); --ddd-theme-default-landgrantBrown: var(--loud-palette-brick); --ddd-theme-default-creekTeal: var(--loud-palette-aqua); --ddd-theme-default-creekLight: var(--loud-palette-mint); --ddd-theme-default-creekMaxLight: var(--loud-palette-mint); --ddd-theme-default-opportunityGreen: var(--loud-palette-green); --ddd-theme-default-forestGreen: var(--loud-palette-green); --ddd-theme-default-futureLime: var(--loud-palette-lime); --ddd-theme-default-athertonViolet: var(--loud-palette-violet); --ddd-theme-default-wonderPurple: var(--loud-palette-plum); --ddd-theme-default-original87Pink: var(--loud-palette-plum); --ddd-theme-default-discoveryCoral: var(--loud-palette-orange); --ddd-theme-default-link: var(--loud-palette-blue); --ddd-theme-default-linkLight: var(--loud-palette-aqua); --ddd-theme-default-error: var(--loud-palette-brick); --ddd-theme-default-errorLight: var(--loud-palette-cream); --ddd-theme-default-warning: var(--loud-palette-brick); --ddd-theme-default-warningLight: var(--loud-palette-cream); --ddd-theme-default-info: var(--loud-palette-deep); --ddd-theme-default-infoLight: var(--loud-palette-sky); --ddd-theme-default-success: var(--loud-text-success); --ddd-theme-default-successLight: var(--loud-palette-cream); --ddd-theme-default-alertImmediate: var(--loud-palette-yellow); --ddd-theme-default-alertUrgent: var(--loud-palette-yellow); --ddd-theme-default-alertAllClear: var(--loud-palette-mint); --ddd-theme-default-alertNonEmergency: var(--loud-palette-sky); --ddd-font-primary: var(--loud-font-text); --ddd-font-secondary: var(--loud-font-text); --ddd-font-navigation: var(--loud-font-display); --ddd-font-mono: var(--loud-font-mono); --ddd-radius-xs: 0px; --ddd-radius-sm: 0px; --ddd-radius-md: 0px; --ddd-radius-lg: 0px; --ddd-radius-xl: 0px; --ddd-boxShadow-sm: var(--loud-shadow-sm); --ddd-boxShadow-md: var(--loud-shadow-md); --ddd-boxShadow-lg: var(--loud-shadow-lg); --ddd-boxShadow-xl: var(--loud-shadow-xl); --ddd-focus-ring: var(--loud-focus-ring); --ddd-focus-offset: 2px; --ddd-duration-fast: var(--loud-duration-fast); --ddd-duration-normal: var(--loud-duration-normal); --ddd-duration-slow: var(--loud-duration-slow); --ddd-border-size-xs: 2px; --ddd-border-size-sm: 3px; --ddd-border-size-md: 4px; --ddd-border-size-lg: 6px; --ddd-card-radius: 0px; --ddd-card-shadow: var(--loud-shadow-md); --ddd-card-border-width: 3px; --ddd-control-radius: 0px; --ddd-tag-radius: 0px; /* rgb channels follow their mapped color */ --ddd-primary-0-rgb: 155, 211, 255, 0.7; --ddd-primary-1-rgb: 43, 63, 214; --ddd-primary-2-rgb: 43, 63, 214; --ddd-primary-3-rgb: 17, 17, 17; --ddd-primary-4-rgb: 17, 17, 17; --ddd-primary-5-rgb: 222, 222, 222; --ddd-primary-6-rgb: 74, 74, 74; --ddd-primary-7-rgb: 95, 227, 224; --ddd-primary-8-rgb: 155, 211, 255; --ddd-primary-9-rgb: 185, 245, 207; --ddd-primary-10-rgb: 138, 97, 0; --ddd-primary-11-rgb: 122, 31, 194, 0.7; --ddd-primary-12-rgb: 255, 138, 61; --ddd-primary-13-rgb: 122, 31, 194; --ddd-primary-14-rgb: 255, 122, 217; --ddd-primary-15-rgb: 255, 138, 61; --ddd-primary-16-rgb: 255, 214, 10; --ddd-primary-17-rgb: 11, 122, 62; --ddd-primary-18-rgb: 184, 245, 0; --ddd-primary-19-rgb: 11, 122, 62; --ddd-primary-20-rgb: 143, 18, 25; --ddd-primary-21-rgb: 255, 214, 10; --ddd-primary-22-rgb: 143, 18, 25; --ddd-primary-23-rgb: 143, 18, 25; --ddd-primary-24-rgb: 43, 63, 214; --ddd-primary-25-rgb: 7, 89, 44; /* text color paired with each remapped palette, where DDD's own no longer reads */ --ddd-primary-10-on: white; --ddd-primary-17-on: white; /* palette text paired with each remapped palette color, where DDD's own no longer reads */ --ddd-palette-3-text-color-1: white; --ddd-palette-8-text-color-4: white; } `"
+        },
+        {
+          "kind": "variable",
+          "name": "LoudColorNames",
+          "type": {
+            "text": "object"
+          },
+          "default": "{ primary: { 0: \"Sky\", 1: \"Deep\", 2: \"Deep\", 3: \"Ink\", 4: \"Ink\", 5: \"Fog\", 6: \"Muted\", 7: \"Aqua\", 8: \"Sky\", 9: \"Mint\", 10: \"Gold\", 11: \"Plum\", 12: \"Orange\", 13: \"Plum\", 14: \"Violet\", 15: \"Orange\", 16: \"Yellow\", 17: \"Green\", 18: \"Lime\", 19: \"Green\", 20: \"Brick\", 21: \"Yellow\", }, accent: { 0: \"Cream\", 1: \"Cream\", 2: \"Cream\", 3: \"Cream\", 4: \"Cream\", 5: \"Mint\", }, }",
+          "description": "What the color pickers call each primary / accent option while\nLoud is active: the Loud token that option now shows."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoudDDDMap",
+          "declaration": {
+            "name": "LoudDDDMap",
+            "module": "lib/LoudDDDMap.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoudColorNames",
+          "declaration": {
+            "name": "LoudColorNames",
+            "module": "lib/LoudDDDMap.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/LoudDesignSystem.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "LOUD_SYSTEM",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"loud\""
+        },
+        {
+          "kind": "function",
+          "name": "registerLoudDesignSystem",
+          "parameters": [
+            {
+              "name": "manager",
+              "default": "DesignSystemManager"
+            }
+          ],
+          "description": "register Loud with the design system manager (once)"
+        },
+        {
+          "kind": "function",
+          "name": "activateLoudDesignSystem",
+          "parameters": [
+            {
+              "name": "manager",
+              "default": "DesignSystemManager"
+            }
+          ],
+          "description": "make Loud the active design system"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LOUD_SYSTEM",
+          "declaration": {
+            "name": "LOUD_SYSTEM",
+            "module": "lib/LoudDesignSystem.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerLoudDesignSystem",
+          "declaration": {
+            "name": "registerLoudDesignSystem",
+            "module": "lib/LoudDesignSystem.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "activateLoudDesignSystem",
+          "declaration": {
+            "name": "activateLoudDesignSystem",
+            "module": "lib/LoudDesignSystem.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/LoudTokens.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "LoudTokens",
+          "default": "css` :root, :host { --loud-duration-fast: 80ms; --loud-duration-normal: 120ms; --loud-duration-slow: 160ms; --loud-focus-ring: 4px solid #2b3fd6; --loud-font-display: \"Archivo Black\", \"Arial Black\", sans-serif; --loud-font-mono: \"Roboto Mono\", monospace; --loud-font-text: \"Work Sans\", Arial, sans-serif; --loud-palette-aqua: #5fe3e0; --loud-palette-blue: #1f3fd0; --loud-palette-brick: #8f1219; --loud-palette-cream: #fff3d6; --loud-palette-deep: #2b3fd6; --loud-palette-fog: #dedede; --loud-palette-gold: #8a6100; --loud-palette-green: #0b7a3e; --loud-palette-ink: #111111; --loud-palette-lime: #b8f500; --loud-palette-mint: #b9f5cf; --loud-palette-orange: #ff8a3d; --loud-palette-paper: #ffffff; --loud-palette-plum: #7a1fc2; --loud-palette-sky: #9bd3ff; --loud-palette-violet: #ff7ad9; --loud-palette-yellow: #ffd60a; --loud-shadow-lg: 8px 8px 0 0 #111111; --loud-shadow-md: 5px 5px 0 0 #111111; --loud-shadow-sm: 3px 3px 0 0 #111111; --loud-shadow-xl: 12px 12px 0 0 #111111; --loud-text-muted: #4a4a4a; --loud-text-success: #07592c; } `"
+        },
+        {
+          "kind": "variable",
+          "name": "LoudFonts",
+          "type": {
+            "text": "array"
+          },
+          "default": "[\"Archivo Black\", \"Work Sans\", \"Roboto Mono\"]"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoudTokens",
+          "declaration": {
+            "name": "LoudTokens",
+            "module": "lib/LoudTokens.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoudFonts",
+          "declaration": {
+            "name": "LoudFonts",
+            "module": "lib/LoudTokens.js"
+          }
+        }
+      ]
+    }
+  ]
+}

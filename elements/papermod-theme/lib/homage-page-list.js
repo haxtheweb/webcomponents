@@ -28,6 +28,9 @@ class HomagePageList extends LitElement {
       label: { type: String },
       empty: { type: Boolean, reflect: true },
       items: { type: Array },
+      // each page's own image over its title
+      photos: { type: Boolean, reflect: true },
+      noDates: { type: Boolean, attribute: "no-dates" },
     };
   }
 
@@ -37,6 +40,8 @@ class HomagePageList extends LitElement {
     this.label = "";
     this.empty = true;
     this.items = [];
+    this.photos = false;
+    this.noDates = false;
     this.__disposer = [];
   }
 
@@ -121,9 +126,9 @@ class HomagePageList extends LitElement {
         }
         a {
           color: var(--homage-text);
-          font-size: var(--ddd-font-size-s);
+          font-size: var(--homage-list-title-size, var(--ddd-font-size-s));
           font-weight: var(--ddd-font-weight-bold);
-          line-height: var(--ddd-lh-120);
+          line-height: var(--homage-list-title-height, var(--ddd-lh-120));
           text-decoration: none;
         }
         a:hover,
@@ -151,8 +156,8 @@ class HomagePageList extends LitElement {
         :host([variant="cards"]) li,
         :host([variant="grid"]) li {
           padding: var(--ddd-spacing-6);
-          border: var(--ddd-border-xs);
-          border-color: var(--homage-rule);
+          border: var(--homage-list-border, 1px) solid var(--homage-rule);
+          box-shadow: var(--homage-list-shadow, none);
           border-radius: var(--homage-radius, var(--ddd-radius-md));
           background-color: var(--homage-surface);
         }
@@ -161,7 +166,30 @@ class HomagePageList extends LitElement {
           margin-top: var(--ddd-spacing-3);
         }
         :host([variant="grid"]) ul {
-          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          grid-template-columns: repeat(
+            auto-fill,
+            minmax(min(100%, 280px), 1fr)
+          );
+        }
+
+        img {
+          display: block;
+          box-sizing: border-box;
+          width: 100%;
+          aspect-ratio: var(--homage-list-photo-ratio, 4 / 3);
+          margin-bottom: var(--ddd-spacing-4);
+          object-fit: cover;
+          border: var(--homage-list-border, 1px) solid var(--homage-rule);
+        }
+
+        /* with a photo, the whole card is the link's target */
+        :host([photos]) li {
+          position: relative;
+        }
+        :host([photos]) a::after {
+          content: "";
+          position: absolute;
+          inset: 0;
         }
 
         /* rows: titles in the accent color */
@@ -217,9 +245,11 @@ class HomagePageList extends LitElement {
     return html`
       <ul aria-label="${this.label}">
         ${this.items.map((item) => {
-          const date = this.__date(item);
+          const date = this.noDates ? null : this.__date(item);
+          const photo = this.photos && item.metadata?.image;
           return html`
             <li>
+              ${photo ? html`<img src="${photo}" alt="" />` : ``}
               <a href="${item.slug}">${item.title}</a>
               ${
                 date

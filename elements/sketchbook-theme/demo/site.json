@@ -1,0 +1,210 @@
+{
+  "id": "3a8a7f51-03f1-591f-ac42-5c32d524d4ae",
+  "title": "Heron and Frog",
+  "author": "",
+  "description": "Heron and Frog, a sample webcomic about a pond.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "sketchbook-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "sketchbook-theme",
+      "path": "@haxtheweb/sketchbook-theme/sketchbook-theme.js",
+      "name": "sketchbook-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "7925c989-10c3-5648-89ce-d8333a5cdadd",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Heron and Frog",
+      "description": "Two neighbors, one pond.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "0a0cb550-a729-5243-a1c9-452c457dc1f3",
+      "indent": 0,
+      "location": "pages/comic.html",
+      "slug": "comic",
+      "order": 1,
+      "parent": null,
+      "title": "Comic",
+      "description": "Every strip, first to last.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "a2a2f9be-d432-585f-b60d-41c2647a1d20",
+      "indent": 1,
+      "location": "pages/comic--hello.html",
+      "slug": "comic/hello",
+      "order": 0,
+      "parent": "0a0cb550-a729-5243-a1c9-452c457dc1f3",
+      "title": "Hello",
+      "description": "They meet.",
+      "metadata": {
+        "published": true,
+        "created": 1790038800,
+        "updated": 1790038800,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/comic-1.webp",
+        "tags": ["comic"]
+      }
+    },
+    {
+      "id": "b0170f2b-1dc2-5c8c-88bc-8c3740bbeed3",
+      "indent": 1,
+      "location": "pages/comic--cousin.html",
+      "slug": "comic/cousin",
+      "order": 1,
+      "parent": "0a0cb550-a729-5243-a1c9-452c457dc1f3",
+      "title": "The cousin",
+      "description": "Frog brings family.",
+      "metadata": {
+        "published": true,
+        "created": 1790643600,
+        "updated": 1790643600,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/comic-2.webp",
+        "tags": ["comic"]
+      }
+    },
+    {
+      "id": "167194d5-93eb-559a-86d4-4bf3e085971e",
+      "indent": 1,
+      "location": "pages/comic--gone.html",
+      "slug": "comic/gone",
+      "order": 2,
+      "parent": "0a0cb550-a729-5243-a1c9-452c457dc1f3",
+      "title": "Gone fishing",
+      "description": "Where is everyone?",
+      "metadata": {
+        "published": true,
+        "created": 1791248400,
+        "updated": 1791248400,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/comic-3.webp",
+        "tags": ["comic"]
+      }
+    },
+    {
+      "id": "84a6cb8c-7814-580a-be69-a5eb1932e533",
+      "indent": 0,
+      "location": "pages/cast.html",
+      "slug": "cast",
+      "order": 2,
+      "parent": null,
+      "title": "Cast",
+      "description": "Who lives in the pond.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "993c7323-1c38-5d0c-8d2c-e02dd4b8203c",
+      "indent": 0,
+      "location": "pages/about.html",
+      "slug": "about",
+      "order": 3,
+      "parent": null,
+      "title": "About",
+      "description": "Who draws this and how.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "58091054-72ca-5e4c-83e7-a7e6f0466320",
+      "indent": 0,
+      "location": "pages/contact.html",
+      "slug": "contact",
+      "order": 4,
+      "parent": null,
+      "title": "Contact",
+      "description": "How to reach the artist.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "352775e8-5992-5619-b757-be5af9adfad8",
+      "indent": 0,
+      "location": "pages/privacy.html",
+      "slug": "privacy",
+      "order": 5,
+      "parent": null,
+      "title": "Privacy",
+      "description": "What this site does and does not collect.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": true
+      }
+    }
+  ]
+}

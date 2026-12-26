@@ -75,6 +75,25 @@
     "onValue": "#262626",
     "licenses": ["Apache-2.0"]
   },
+  "loud": {
+    "name": "loud",
+    "title": "Loud",
+    "homepage": "https://github.com/haxtheweb/webcomponents/tree/master/elements/loud-theme",
+    "theme": "loud-theme",
+    "path": "@haxtheweb/loud-theme/lib/LoudDesignSystem.js",
+    "activate": "activateLoudDesignSystem",
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-homage",
+    "purpose": "Neobrutalism: thick black outlines, hard shadows and flat bright color.",
+    "seenIn": "The Loud theme.",
+    "icon": "editor:format-bold",
+    "color": "keystoneYellow",
+    "on": "coalyGray",
+    "colorValue": "#ffd100",
+    "onValue": "#262626",
+    "licenses": ["Apache-2.0"]
+  },
   "material": {
     "name": "material",
     "title": "Material 3",
@@ -113,6 +132,25 @@
     "onValue": "#262626",
     "licenses": ["MIT"]
   },
+  "pixel": {
+    "name": "pixel",
+    "title": "Pixel",
+    "homepage": "https://github.com/haxtheweb/webcomponents/tree/master/elements/pixel-theme",
+    "theme": "pixel-theme",
+    "path": "@haxtheweb/pixel-theme/lib/PixelDesignSystem.js",
+    "activate": "activatePixelDesignSystem",
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-homage",
+    "purpose": "A homage to 8-bit consoles: pixel outlines, dialog boxes and a game menu.",
+    "seenIn": "The Pixel theme.",
+    "icon": "hardware:videogame-asset",
+    "color": "opportunityGreen",
+    "on": "white",
+    "colorValue": "#008755",
+    "onValue": "#ffffff",
+    "licenses": ["Apache-2.0"]
+  },
   "primer": {
     "name": "primer",
     "title": "Primer",
@@ -150,6 +188,25 @@
     "colorValue": "#314d64",
     "onValue": "#ffffff",
     "licenses": ["MIT"]
+  },
+  "sketchbook": {
+    "name": "sketchbook",
+    "title": "Sketchbook",
+    "homepage": "https://github.com/haxtheweb/webcomponents/tree/master/elements/sketchbook-theme",
+    "theme": "sketchbook-theme",
+    "path": "@haxtheweb/sketchbook-theme/lib/SketchbookDesignSystem.js",
+    "activate": "activateSketchbookDesignSystem",
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-homage",
+    "purpose": "A notebook page: uneven hand-drawn outlines, pencil gray and paper.",
+    "seenIn": "The Sketchbook theme.",
+    "icon": "image:brush",
+    "color": "roarMaxlight",
+    "on": "coalyGray",
+    "colorValue": "#fffaf2",
+    "onValue": "#262626",
+    "licenses": ["Apache-2.0"]
   },
   "spectrum": {
     "name": "spectrum",

@@ -1,0 +1,190 @@
+{
+  "id": "c1d9b941-8c44-56bd-98e8-dbee1b8de70a",
+  "title": "Up the Coast",
+  "author": "",
+  "description": "Up the Coast, a sample travel story in five stops.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "scroll-story-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "scroll-story-theme",
+      "path": "@haxtheweb/papermod-theme/lib/scroll-story-theme.js",
+      "name": "scroll-story-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "c22551b1-fbad-5b79-bbe0-6f1e2b0f88fe",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Up the Coast",
+      "description": "Five stops, two hundred miles, one bad map.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "2990f538-ca75-59bf-84ec-0aa03579464a",
+      "indent": 0,
+      "location": "pages/stops.html",
+      "slug": "stops",
+      "order": 1,
+      "parent": null,
+      "title": "Stops",
+      "description": "More about each place.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "6b7483d8-5ac7-5c73-927e-933ec54e1d14",
+      "indent": 1,
+      "location": "pages/stops--gull-head.html",
+      "slug": "stops/gull-head",
+      "order": 0,
+      "parent": "2990f538-ca75-59bf-84ec-0aa03579464a",
+      "title": "Gull Head",
+      "description": "The hut, the stove and the book.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/evening.webp"
+      }
+    },
+    {
+      "id": "8ce6a159-9ff7-5e8b-8bc7-5cc99c8daaca",
+      "indent": 1,
+      "location": "pages/stops--pass.html",
+      "slug": "stops/pass",
+      "order": 1,
+      "parent": "2990f538-ca75-59bf-84ec-0aa03579464a",
+      "title": "Over the pass",
+      "description": "The long way round.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/pass.webp"
+      }
+    },
+    {
+      "id": "10a36500-517c-523a-814e-4bcdb9a80396",
+      "indent": 1,
+      "location": "pages/stops--valley.html",
+      "slug": "stops/valley",
+      "order": 2,
+      "parent": "2990f538-ca75-59bf-84ec-0aa03579464a",
+      "title": "The green valley",
+      "description": "Down the other side.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/valley.webp"
+      }
+    },
+    {
+      "id": "052a4f4f-4c82-5828-a2e9-15d872640066",
+      "indent": 0,
+      "location": "pages/notes.html",
+      "slug": "notes",
+      "order": 2,
+      "parent": null,
+      "title": "Notes",
+      "description": "What we would tell a friend.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "14fb4d55-babb-5f39-b756-d521446b647a",
+      "indent": 0,
+      "location": "pages/contact.html",
+      "slug": "contact",
+      "order": 3,
+      "parent": null,
+      "title": "Contact",
+      "description": "How to reach the walkers.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "0c8c1ead-8009-50db-9f14-13fba9238ef1",
+      "indent": 0,
+      "location": "pages/privacy.html",
+      "slug": "privacy",
+      "order": 4,
+      "parent": null,
+      "title": "Privacy",
+      "description": "What this site does and does not collect.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "$description": "Pixel, the design system of pixel-theme: a small console palette, square pixel outlines and bitmap style type. Every value is fixed; the theme draws its dark page with light-dark().",
+  "palette": {
+    "$type": "color",
+    "ink": {
+      "$value": "#14141f"
+    },
+    "paper": {
+      "$value": "#ffffff"
+    },
+    "cream": {
+      "$value": "#fff6d8"
+    },
+    "deep": {
+      "$value": "#1b3a8c"
+    },
+    "sky": {
+      "$value": "#a4d8ff"
+    },
+    "fog": {
+      "$value": "#d8d8e0"
+    },
+    "stone": {
+      "$value": "#9a9aa8"
+    },
+    "yellow": {
+      "$value": "#ffd93b"
+    },
+    "orange": {
+      "$value": "#ff9a4a"
+    },
+    "gold": {
+      "$value": "#7a5a00"
+    },
+    "mint": {
+      "$value": "#b8efc0"
+    },
+    "red": {
+      "$value": "#c21f3a"
+    },
+    "brick": {
+      "$value": "#7e1024"
+    },
+    "aqua": {
+      "$value": "#5ce1e6"
+    },
+    "green": {
+      "$value": "#1c7c3c"
+    },
+    "lime": {
+      "$value": "#8ee23c"
+    },
+    "violet": {
+      "$value": "#ff8fd0"
+    },
+    "plum": {
+      "$value": "#6b2fa8"
+    },
+    "blue": {
+      "$value": "#1f49c8"
+    }
+  },
+  "text": {
+    "$type": "color",
+    "muted": {
+      "$value": "#474757"
+    },
+    "success": {
+      "$value": "#0f5528"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": "4px 4px 0 0 #9a9aa8"
+    },
+    "md": {
+      "$value": "4px 4px 0 0 #9a9aa8"
+    },
+    "lg": {
+      "$value": "8px 8px 0 0 #9a9aa8"
+    },
+    "xl": {
+      "$value": "8px 8px 0 0 #14141f"
+    }
+  },
+  "font": {
+    "display": {
+      "$value": ["Press Start 2P", "monospace"],
+      "$type": "fontFamily"
+    },
+    "text": {
+      "$value": ["Work Sans", "Arial", "sans-serif"],
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": ["VT323", "monospace"],
+      "$type": "fontFamily"
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": "0ms"
+    },
+    "normal": {
+      "$value": "0ms"
+    },
+    "slow": {
+      "$value": "0ms"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$value": "4px solid #1f49c8"
+    }
+  }
+}

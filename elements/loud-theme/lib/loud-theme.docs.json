@@ -1,0 +1,32 @@
+{
+  "tag": "loud-theme",
+  "folder": "loud-theme",
+  "package": "@haxtheweb/loud-theme",
+  "version": "26.12.2",
+  "license": "Apache-2.0",
+  "title": "loud-theme",
+  "description": "Loud: a HAXcms theme with its own design system. Neobrutalism: thick black outlines, hard shadows and flat bright color.",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/loud-theme/loud-theme.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/loud-theme/loud-theme.js",
+  "install": "npm i @haxtheweb/loud-theme",
+  "demoHtml": "",
+  "attributes": [],
+  "slots": [],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "e779ad6d77c8",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/loud-theme",
+    "file": "loud-theme.js"
+  }
+}
