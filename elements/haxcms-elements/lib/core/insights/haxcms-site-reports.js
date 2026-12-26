@@ -18,6 +18,7 @@ import {
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { INSIGHTS_SECTIONS } from "./insights-analyzer.js";
 import { loadInsights } from "./insights-loader.js";
+import { cachedInsightsRecord } from "./insights-records.js";
 import { buildSectionCsv } from "./insights-csv.js";
 import {
   readPreference,
@@ -64,6 +65,9 @@ const OWN_SCREENS = {
 // a setting shared with the outline designer (one list density per browser)
 const DENSITY_KEY = "admin.listDensity";
 const DENSITIES = ["compact", "default", "roomy"];
+
+// settings about when something happens, not what a scan finds
+const TIMING_SETTINGS = ["reminderDays", "rescanDays"];
 
 /**
  * The last scan, kept for the page's life so moving between the nine
@@ -126,6 +130,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
       _progress: { state: true },
       _error: { state: true },
       _screenReady: { state: true },
+      _quiet: { state: true },
     };
   }
 
@@ -153,6 +158,10 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
         "Scanned {pages} pages in your browser {when}. This report is not kept; your site card keeps its page check.",
       scannedOneKept:
         "Scanned 1 page in your browser {when}. This report is not kept; your site card keeps its page check.",
+      scannedSaved:
+        "Scanned {pages} pages in your browser {when}. The totals are saved to this site's past scans.",
+      scannedOneSaved:
+        "Scanned 1 page in your browser {when}. The totals are saved to this site's past scans.",
       pageCheckTotals:
         "Page check of these pages, which your site card counts: {fix} to fix, {check} to review",
       justNow: "just now",
@@ -181,6 +190,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
     this._progress = null;
     this._error = "";
     this._screenReady = false;
+    this._quiet = false;
     this.__abort = null;
   }
 
@@ -249,6 +259,20 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
       ></haxcms-learning-activity-report>`;
     }
     return nothing;
+  }
+
+  /**
+   * A changed threshold changes what the screens say, so scan again. What is
+   * shown stays up meanwhile, so nobody loses their place (or focus).
+   */
+  _settingsSaved(e) {
+    const changed = Object.keys((e.detail && e.detail.changes) || {});
+    if (changed.some((key) => TIMING_SETTINGS.indexOf(key) === -1)) {
+      this._quiet = true;
+      this._scan(true).finally(() => {
+        this._quiet = false;
+      });
+    }
   }
 
   async _scan(force) {
@@ -431,7 +455,13 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
           : 0;
       // the scan sends each page's page check to the site card, so "not
       // saved" was not true of everything (haxtheweb/issues#3542 G1)
-      const line = (pages === 1 ? this.t.scannedOneKept : this.t.scannedKept)
+      const saved =
+        cachedInsightsRecord() &&
+        this._results.scope &&
+        this._results.scope.mode === "site";
+      const one = saved ? this.t.scannedOneSaved : this.t.scannedOneKept;
+      const many = saved ? this.t.scannedSaved : this.t.scannedKept;
+      const line = (pages === 1 ? one : many)
         .replace("{pages}", () => pages)
         .replace("{when}", () => when);
       const check = this._results.pageCheck;
@@ -649,7 +679,11 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
           )}
         </div>
       </div>
-      <div class="screen" @insights-open-page="${this._openPage}">
+      <div
+        class="screen"
+        @insights-open-page="${this._openPage}"
+        @insights-settings-saved="${this._settingsSaved}"
+      >
         ${this._renderScreen()}
       </div>
       <div
@@ -678,7 +712,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
       return this._renderOwnScreen();
     }
     if (
-      this._status === "loading" ||
+      (this._status === "loading" && !(this._quiet && this._results)) ||
       (!this._results && this._status !== "error")
     ) {
       const p = this._progress || {};

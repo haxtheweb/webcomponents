@@ -97,6 +97,8 @@ const SITE_DETAIL_PLACES = {
 import { ensureItemPageBreak } from "./utils/page-content-html.js";
 import { reportPageCheckFromHtml } from "./utils/haxcms-page-check-report.js";
 
+const RESCAN_AFTER_MS = 20000;
+
 /**
  * `haxcms-site-editor`
  * `haxcms editor element that provides all editing capabilities`
@@ -1980,6 +1982,14 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     if (this.windowControllers) {
       this.windowControllers.abort();
     }
+    // sites that asked Reports to scan again by itself: once the editor has
+    // settled, out of the way of opening the site (haxtheweb/issues#3574)
+    clearTimeout(this.__rescanTimer);
+    this.__rescanTimer = setTimeout(() => {
+      import("./insights/insights-records.js")
+        .then((records) => records.rescanInsightsWhenDue())
+        .catch(() => {});
+    }, RESCAN_AFTER_MS);
     this.windowControllers = new AbortController();
     globalThis.addEventListener(
       "jwt-login-refresh-error",
@@ -2137,6 +2147,7 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
     );
   }
   disconnectedCallback() {
+    clearTimeout(this.__rescanTimer);
     if (this.windowControllers) {
       this.windowControllers.abort();
     }

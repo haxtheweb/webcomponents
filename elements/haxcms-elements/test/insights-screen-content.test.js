@@ -150,10 +150,10 @@ describe("insights-content", () => {
     expect(ev.detail.slug).to.equal(results.content.longest[0].slug);
   });
 
-  it("shows trends as Coming soon with the needs text", async () => {
+  it("says trends need a HAXcms server where there is none", async () => {
     const el = await render(results);
     const panel = el.shadowRoot.querySelector(".soon-panel.trends");
-    expect(panel.textContent).to.contain("Coming soon");
+    expect(panel.textContent).to.contain("Needs a server");
     expect(panel.textContent).to.contain(results.content.trends.needs);
   });
 

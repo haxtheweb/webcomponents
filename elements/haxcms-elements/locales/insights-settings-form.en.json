@@ -1,0 +1,9 @@
+{
+  "save": "Save",
+  "saving": "Saving…",
+  "useDefaults": "Use defaults",
+  "saved": "Saved",
+  "saveFailed": "These settings could not be saved.",
+  "wholeNumber": "{label}: a whole number from {min} to {max}",
+  "daysOption": "{n} days"
+}

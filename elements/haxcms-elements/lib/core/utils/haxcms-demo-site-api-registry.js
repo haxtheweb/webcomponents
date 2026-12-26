@@ -48,6 +48,10 @@ const DEMO_OPERATIONS = [
   { name: "@site/listReports", file: "listReports.json" },
   { name: "@site/getAnalyticsCapabilities", file: "analytics.json" },
   { name: "@site/listItemRevisions", file: "listItemRevisions.json" },
+  // Reports: past scans and settings; a save answers with the same sample
+  { name: "@site/getSiteInsights", file: "siteInsights.json" },
+  { name: "@site/updateSiteInsights", file: "siteInsights.json" },
+  { name: "@site/addSiteInsightsScan", file: "siteInsights.json" },
   // Page history: both sides of the newest change in one answer; any other
   // pair comes back mismatched and the page history loads each side itself
   { name: "@site/compareItemRevisions", file: "compareItemRevisions.json" },

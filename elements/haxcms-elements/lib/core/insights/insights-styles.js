@@ -227,6 +227,7 @@ export const InsightsStyles = [
       overflow: hidden;
     }
     .bar .fill {
+      display: block;
       height: 100%;
       background-color: var(--hax-ui-accent);
     }

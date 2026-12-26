@@ -26,5 +26,7 @@
   "jobSiteDownloadFailed": "The site download stopped",
   "jobProgress": "{title}: progress",
   "nothingShownHidden": "Nothing needs your attention ({count} hidden)",
-  "onlyNews": "Nothing needs your attention. New in What's new: {count}"
+  "onlyNews": "Nothing needs your attention. New in What's new: {count}",
+  "stalePages": "{count} pages not saved in {days} days",
+  "stalePagesOne": "1 page not saved in {days} days"
 }

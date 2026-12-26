@@ -12,7 +12,7 @@
       "18px": 1
     },
     "raw-field": {
-      "input": 8
+      "input": 7
     }
   },
   "elements/app-hax/lib/v2/app-hax-confirmation-modal.js": {
@@ -175,15 +175,6 @@
   "elements/haxcms-elements/lib/core/ui/haxcms-editor-settings-dialog-ui.js": {
     "content-type": {
       "--ddd-font-size-xs": 1
-    }
-  },
-  "elements/haxcms-elements/lib/core/ui/haxcms-site-platform-ui.js": {
-    "content-type": {
-      "--ddd-font-size-m": 1,
-      "--ddd-font-size-s": 3
-    },
-    "raw-field": {
-      "input": 2
     }
   },
   "elements/haxcms-elements/lib/core/utils/UXStudyRecorder.js": {

@@ -123,7 +123,6 @@ describe("app-hax test", () => {
     });
 
     it("should initialize with default properties", () => {
-      expect(element.unlockComingSoon).to.equal(false);
       expect(element.unlockTerrible).to.equal(false);
       expect(element.basePath).to.equal("/test/");
       expect(element.token).to.equal("test-token");
@@ -153,22 +152,6 @@ describe("app-hax test", () => {
     });
 
     describe("Boolean properties", () => {
-      it("should handle unlockComingSoon property", async () => {
-        testElement.unlockComingSoon = true;
-        await testElement.updateComplete;
-        expect(testElement.unlockComingSoon).to.equal(true);
-        await expect(testElement).shadowDom.to.be.accessible({
-          runOnly: { type: "rule", values: APP_HAX_AXE_RULES },
-        });
-
-        testElement.unlockComingSoon = false;
-        await testElement.updateComplete;
-        expect(testElement.unlockComingSoon).to.equal(false);
-        await expect(testElement).shadowDom.to.be.accessible({
-          runOnly: { type: "rule", values: APP_HAX_AXE_RULES },
-        });
-      });
-
       it("should handle unlockTerrible property", async () => {
         testElement.unlockTerrible = true;
         await testElement.updateComplete;
@@ -520,12 +503,6 @@ describe("app-hax test", () => {
       expect(element.unlockTerrible).to.be.false;
       element.fireTerrible();
       expect(element.unlockTerrible).to.be.true;
-    });
-
-    it("should fire unlock coming soon feature", async () => {
-      expect(element.unlockComingSoon).to.be.false;
-      element.fireUnlocked();
-      expect(element.unlockComingSoon).to.be.true;
     });
   });
 

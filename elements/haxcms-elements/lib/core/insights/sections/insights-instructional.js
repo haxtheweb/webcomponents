@@ -5,6 +5,9 @@
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { InsightsStyles } from "../insights-styles.js";
+import { insightsRecord, onInsightsRecordChange } from "../insights-records.js";
+import { loadInsightsSpec } from "../insights-loader.js";
+import "../insights-settings-form.js";
 
 const LIMIT = 50;
 const STATE_TONE = {
@@ -19,8 +22,8 @@ const STATE_TONE = {
  * Instructional design screen of Reports (Insights): where practice, media
  * and reading sit across the course, objective verbs by Bloom level, walls
  * of text and what is working well. Counts of blocks and title patterns
- * only. The thresholds in use come from results.thresholds; changing them
- * needs the server, so that shows as Coming soon.
+ * only. The thresholds in use come from results.thresholds; a site on a
+ * HAXcms server can change them.
  *
  * @element insights-instructional
  * @fires insights-open-page - { slug } to visit a page
@@ -35,6 +38,9 @@ class InsightsInstructional extends I18NMixin(LitElement) {
       results: { type: Object, attribute: false },
       density: { type: String, reflect: true },
       _expanded: { state: true },
+      _kept: { state: true },
+      _changing: { state: true },
+      _defaults: { state: true },
     };
   }
 
@@ -43,6 +49,10 @@ class InsightsInstructional extends I18NMixin(LitElement) {
     this.results = null;
     this.density = "default";
     this._expanded = {};
+    this._kept = false;
+    this._changing = false;
+    this._defaults = null;
+    this.__recordOff = null;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -105,12 +115,22 @@ class InsightsInstructional extends I18NMixin(LitElement) {
       openPageNamed: "Open page {title}",
       showAll: "Show all {n}",
       showFewer: "Show fewer",
-      comingSoon: "Coming soon",
       thresholds: "Thresholds",
-      thresholdsTitle: "Thresholds are fixed for now.",
+      needsServer: "Needs a server",
+      thresholdsTitle: "What counts as too long, too thin or too old",
+      changeThresholds: "Change",
+      perHeadingLabel: "Paragraphs per heading",
+      perHeadingHelp: "More than this is a wall of text",
+      longPageLabel: "Paragraphs on a long page",
+      longPageHelp: "This many or more",
+      thinLabel: "Words on a thin page",
+      thinHelp: "Fewer than this",
+      oldLabel: "Years until a page is old",
+      oldHelp: "Used in Freshness",
+      veryOldLabel: "Years until a page is very old",
+      veryOldHelp: "Not sooner than old",
       thresholdsInUse:
         "A wall of text has more than {perHeading} paragraphs per heading; a long page has {longPage} or more paragraphs; a thin page has under {thinWords} words.",
-      thresholdsBody: "They will be adjustable per site.",
     };
     this.registerLocalization({
       context: this,
@@ -118,6 +138,24 @@ class InsightsInstructional extends I18NMixin(LitElement) {
         new URL("../../../../locales/app-hax-top-bar.en.json", import.meta.url)
           .href + "/../",
     });
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.__recordOff = onInsightsRecordChange((record) => {
+      this._kept = !!record;
+    });
+    insightsRecord().then((record) => {
+      this._kept = !!record;
+    });
+  }
+
+  disconnectedCallback() {
+    if (this.__recordOff) {
+      this.__recordOff();
+      this.__recordOff = null;
+    }
+    super.disconnectedCallback();
   }
 
   static get styles() {
@@ -659,37 +697,95 @@ class InsightsInstructional extends I18NMixin(LitElement) {
     </section>`;
   }
 
+  async _toggleThresholds() {
+    if (!this._defaults) {
+      try {
+        this._defaults = await loadInsightsSpec();
+      } catch {
+        return;
+      }
+    }
+    this._changing = !this._changing;
+  }
+
+  _thresholdFields() {
+    const { content, freshness } = this._defaults;
+    const field = (key, name, min, max, standard) => ({
+      key,
+      label: this.t[`${name}Label`],
+      help: this.t[`${name}Help`],
+      min,
+      max,
+      standard,
+    });
+    // the same ranges the backend accepts (x/api/v1/site/insights)
+    return [
+      field(
+        "paragraphsPerHeadingWarn",
+        "perHeading",
+        1,
+        100,
+        content.paragraphsPerHeadingWarn,
+      ),
+      field(
+        "longPageParagraphs",
+        "longPage",
+        1,
+        500,
+        content.longPageParagraphs,
+      ),
+      field("thinMaxWords", "thin", 1, 5000, content.thinMaxWords),
+      field("ageWarningYears", "old", 1, 50, freshness.ageBands.warningYears),
+      field("ageDangerYears", "veryOld", 1, 50, freshness.ageBands.dangerYears),
+    ];
+  }
+
   _renderThresholds(ins) {
-    const needs = this._needs("thresholdSettings", ins.thresholds);
     const th = this.results.thresholds || null;
-    return html`<div class="soon-panel thresholds" role="note">
-      <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
-      <div class="txt">
-        <strong>${this.t.thresholdsTitle}</strong>
-        ${
-          th
-            ? html`<span class="in-use"
-                >${this._fmt(this.t.thresholdsInUse, {
-                  perHeading: th.paragraphsPerHeadingWarn,
-                  longPage: th.longPageParagraphs,
-                  thinWords: th.thinMaxWords,
-                })}</span
-              >`
-            : nothing
-        }
-        ${this.t.thresholdsBody}
-        <span id="threshold-needs">${needs}.</span>
-      </div>
+    const inUse = th
+      ? html`<p class="in-use">
+          ${this._fmt(this.t.thresholdsInUse, {
+            perHeading: th.paragraphsPerHeadingWarn,
+            longPage: th.longPageParagraphs,
+            thinWords: th.thinMaxWords,
+          })}
+        </p>`
+      : nothing;
+    if (!this._kept) {
+      return html`<div class="soon-panel thresholds" role="note">
+        <span class="hax-ui-pill" data-tone="soon">${this.t.needsServer}</span>
+        <div class="txt">
+          <strong>${this.t.thresholdsTitle}</strong>
+          ${inUse}
+          <span class="needs"
+            >${this._needs("thresholdSettings", ins.thresholds)}.</span
+          >
+        </div>
+      </div>`;
+    }
+    return html`<section class="thresholds" aria-labelledby="in-thresholds">
+      <h3 class="block" id="in-thresholds">
+        ${this.t.thresholds}
+        <span class="hint">${this.t.thresholdsTitle}</span>
+      </h3>
+      ${inUse}
       <button
         type="button"
         class="sbtn thresholds-btn"
-        aria-disabled="true"
-        title="${needs}"
-        aria-describedby="threshold-needs"
+        aria-expanded="${this._changing ? "true" : "false"}"
+        @click="${this._toggleThresholds}"
       >
-        ${this.t.thresholds}
+        ${this.t.changeThresholds}
       </button>
-    </div>`;
+      ${
+        this._changing
+          ? html`<insights-settings-form
+              class="more"
+              .fields="${this._thresholdFields()}"
+            ></insights-settings-form>`
+          : nothing
+      }
+    </section>`;
   }
 }
 

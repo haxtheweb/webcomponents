@@ -151,9 +151,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       themeOptions: { type: Array, attribute: false },
       loadingSkeletons: { type: Boolean, attribute: "loading-skeletons" },
       loadingThemes: { type: Boolean, attribute: "loading-themes" },
-      apiKeysLoading: { type: Boolean, attribute: "api-keys-loading" },
-      apiKeysError: { type: String, attribute: "api-keys-error" },
-      apiKeyVisibility: { type: Object, attribute: false },
       panelSaving: { type: Boolean, attribute: "panel-saving" },
       skeletonActionBusy: {
         type: Boolean,
@@ -173,13 +170,10 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this.t = this.t || {};
     this.t = {
       ...this.t,
-      providerApiKey: "{provider} API key",
       status: "Status",
       skeletons: "Kits",
       themes: "Themes",
       blocks: "Blocks",
-      integrations: "Integrations",
-      apiKeys: "API Keys",
       media: "Media",
       mediaPolicy: "Media policy",
       configuration: "Configuration",
@@ -201,7 +195,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       availableStarterStructures: "Available Kits",
       availableThemes: "Available themes",
       allowedBlockRegistry: "Allowed block registry",
-      thirdPartyCredentials: "Third-party credentials",
       mediaDefaults: "Media defaults",
       jpegImageQuality: "JPEG image quality (1-100)",
       maxUploadSizeMb: "Max upload size (MB)",
@@ -217,10 +210,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "Enable or disable installable themes discovered from the theme listing source.",
       blocksPanelIntro:
         "Choose which blocks people can add in the editor, on every site. A site can narrow this list for itself.",
-      integrationsPanelIntro:
-        "Configure API credentials and integration defaults used by media and automation features.",
-      apiKeysSectionDescription:
-        "Manage provider API keys used for media and AI integrations. Keys are stored server-side in _config/apiKeys.json.",
       mediaPanelIntro:
         "Set image quality, upload constraints, and transformation behavior defaults.",
       mediaPolicySectionDescription:
@@ -254,8 +243,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         "{panel} saved locally (backend wiring pending)",
       enabledBlocksSaved: "Enabled blocks saved",
       unableToSaveEnabledBlocks: "Unable to save enabled blocks",
-      savedApiKeysLoadFailed: "Saved API keys could not be loaded right now.",
-      apiKeySettingsSaveFailed: "API key settings could not be saved.",
       savedMediaSettingsLoadFailed:
         "Saved media settings could not be loaded right now.",
       savedLocalizationSettingsLoadFailed:
@@ -285,7 +272,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       comingSoon: "Coming soon",
       systemSettings: "System settings",
       systemSettingsDescription:
-        "System-level controls for runtime status, Kits, themes, allowed blocks, integrations, media defaults, configuration defaults, and global custom code.",
+        "System-level controls for runtime status, Kits, themes, allowed blocks, media defaults, configuration defaults, and global custom code.",
       loadingSkeletonOptions: "Loading Kit options…",
       dragDropSkeleton: "Drag and drop a Kit JSON file to add it to user Kits.",
       uploadEndpointUnavailable:
@@ -327,11 +314,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       loadingStatusReport: "Loading status report…",
       globalCss: "Global CSS",
       globalJavaScript: "Global JavaScript",
-      loadingSavedApiKeys: "Loading saved API keys…",
-      noIntegrationProviders: "No integration providers are configured.",
-      getApiKey: "Get API key",
-      hideApiKeyValue: "Hide API key value",
-      showApiKeyValue: "Show API key value",
       noSettingsForPanel: "No settings available for this panel yet.",
       saving: "Saving…",
       save: "Save",
@@ -344,8 +326,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       mediaIntro:
         "Image quality and upload limits for every site on this install.",
       configurationIntro: "System-wide settings for this install.",
-      integrationsIntro:
-        "API keys for media providers and AI features. Keys are stored on the server.",
       systemSettingsSections: "System settings sections",
       advanced: "Advanced",
       soon: "Soon",
@@ -507,15 +487,11 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     this.themeOptions = [];
     this.loadingSkeletons = false;
     this.loadingThemes = false;
-    this.apiKeysLoading = false;
-    this.apiKeysError = "";
-    this.apiKeyVisibility = {};
     this.panelSaving = false;
     this.skeletonActionBusy = false;
     this.__statusLoaded = false;
     this.__skeletonsLoaded = false;
     this.__themesLoaded = false;
-    this.__integrationsLoaded = false;
     this.__mediaLoaded = false;
     this.__localizationLoaded = false;
     this.__skeletonUploadField = null;
@@ -1421,81 +1397,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         ],
       },
       {
-        key: "integrations",
-        label: this.t.integrations,
-        icon: HaxUiAdminIcons.api,
-        group: "advanced",
-        description: this.t.thirdPartyCredentials,
-        intro: this.t.integrationsIntro,
-        panelType: "integrations",
-        disabled: true,
-        sections: [
-          {
-            key: "api-keys",
-            label: this.t.apiKeys,
-            icon: HaxUiAdminIcons.key,
-            description: this.t.apiKeysSectionDescription,
-            fields: [
-              {
-                property: "youtubeApiKey",
-                providerLabel: "YouTube",
-                storageKey: "youtube",
-                title: this.t.providerApiKey.replace("{provider}", "YouTube"),
-                helpUrl:
-                  "https://developers.google.com/youtube/v3/getting-started",
-                inputMethod: "textfield",
-                default: "",
-              },
-              {
-                property: "giphyApiKey",
-                providerLabel: "Giphy",
-                storageKey: "giphy",
-                title: this.t.providerApiKey.replace("{provider}", "Giphy"),
-                helpUrl: "https://developers.giphy.com/dashboard/",
-                inputMethod: "textfield",
-                default: "",
-              },
-              {
-                property: "vimeoApiKey",
-                providerLabel: "Vimeo",
-                storageKey: "vimeo",
-                title: this.t.providerApiKey.replace("{provider}", "Vimeo"),
-                helpUrl: "https://developer.vimeo.com/apps",
-                inputMethod: "textfield",
-                default: "",
-              },
-              {
-                property: "unsplashApiKey",
-                providerLabel: "Unsplash",
-                storageKey: "unsplash",
-                title: this.t.providerApiKey.replace("{provider}", "Unsplash"),
-                helpUrl: "https://unsplash.com/developers",
-                inputMethod: "textfield",
-                default: "",
-              },
-              {
-                property: "flickrApiKey",
-                providerLabel: "Flickr",
-                storageKey: "flickr",
-                title: this.t.providerApiKey.replace("{provider}", "Flickr"),
-                helpUrl: "https://www.flickr.com/services/apps/create/",
-                inputMethod: "textfield",
-                default: "",
-              },
-              {
-                property: "anthropicApiKey",
-                providerLabel: "Anthropic",
-                storageKey: "anthropic",
-                title: this.t.providerApiKey.replace("{provider}", "Anthropic"),
-                helpUrl: "https://console.anthropic.com/settings/keys",
-                inputMethod: "textfield",
-                default: "",
-              },
-            ],
-          },
-        ],
-      },
-      {
         key: "custom-code",
         label: this.t.customCodePanel,
         icon: HaxUiAdminIcons.editor,
@@ -1857,7 +1758,8 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     if (this.panelMap && this.panelMap[normalized]) {
       return normalized;
     }
-    return "status";
+    // API keys moved to each plugin's own settings (haxtheweb/issues#3574)
+    return normalized === "integrations" ? "plugins" : "status";
   }
 
   _loadPanelData(panelKey = "status") {
@@ -1867,8 +1769,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       this._loadSkeletonOptions();
     } else if (normalized === "themes") {
       this._loadThemeOptions();
-    } else if (normalized === "integrations") {
-      this._loadApiKeysData();
     } else if (normalized === "media") {
       this._loadMediaSettingsData(true);
       // Media compares its upload size with the server's upload limit
@@ -2040,9 +1940,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
         globalJs: values && values.globalJs ? values.globalJs : "",
       };
     }
-    if (panelKey === "integrations") {
-      return this._buildIntegrationsSavePayload(values);
-    }
     if (panelKey === "media") {
       return this._buildMediaSavePayload(values);
     }
@@ -2112,13 +2009,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       this.statusMessage = this.t.panelSavedLocally.replace("{panel}", () =>
         this._panelLabel(panelKey),
       );
-    } else if (panelKey === "integrations") {
-      saved = await this._saveApiKeysData(savePayload);
-      this.statusMessage = saved
-        ? this.t.panelSaved.replace("{panel}", () => this._panelLabel(panelKey))
-        : this.t.unableToSavePanel.replace("{panel}", () =>
-            this._panelLabel(panelKey).toLowerCase(),
-          );
     } else if (panelKey === "media") {
       saved = await this._saveMediaSettingsData(savePayload);
       this.statusMessage = saved
@@ -2261,36 +2151,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     return null;
   }
 
-  /**
-   * Whether this deployment keeps a provider's key here. A media source that
-   * is a plugin has its key in the plugin's own settings, and the backend
-   * leaves it out of the saved keys (haxtheweb/issues#3567).
-   */
-  _keepsApiKey(field) {
-    return (
-      !this.__apiKeyProviders ||
-      this.__apiKeyProviders.includes(field.storageKey || field.property)
-    );
-  }
-
-  _integrationFields() {
-    const panel = this._getPanelByKey("integrations");
-    if (!panel || !Array.isArray(panel.sections)) {
-      return [];
-    }
-    for (let i = 0; i < panel.sections.length; i++) {
-      const section = panel.sections[i];
-      if (
-        section &&
-        Array.isArray(section.fields) &&
-        section.fields.length > 0
-      ) {
-        return section.fields.filter((field) => this._keepsApiKey(field));
-      }
-    }
-    return [];
-  }
-
   _resolveThemePreviewPath(path = "") {
     if (typeof path !== "string") {
       return "";
@@ -2332,167 +2192,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       return new URL(packagePath, import.meta.url).href;
     }
     return normalized;
-  }
-
-  _integrationInputId(property = "") {
-    const cleaned = `${property || ""}`.replace(/[^a-z0-9_-]/gi, "");
-    return `integration-${cleaned}`;
-  }
-
-  _normalizeIntegrationValue(value) {
-    if (typeof value === "string") {
-      return value;
-    }
-    if (value === null || typeof value === "undefined") {
-      return "";
-    }
-    return `${value}`;
-  }
-
-  _normalizeApiKeysRecord(source = {}) {
-    const fields = this._integrationFields();
-    const data =
-      source && typeof source === "object" && !Array.isArray(source)
-        ? source
-        : {};
-    const normalized = {};
-    for (let i = 0; i < fields.length; i++) {
-      const field = fields[i];
-      const property = field.property;
-      const storageKey =
-        typeof field.storageKey === "string" && field.storageKey
-          ? field.storageKey
-          : property;
-      let value = "";
-      if (Object.prototype.hasOwnProperty.call(data, property)) {
-        value = data[property];
-      } else if (Object.prototype.hasOwnProperty.call(data, storageKey)) {
-        value = data[storageKey];
-      }
-      normalized[property] = this._normalizeIntegrationValue(value);
-    }
-    return normalized;
-  }
-
-  _applyApiKeysRecord(record = {}) {
-    const fields = this._integrationFields();
-    if (fields.length === 0) {
-      return;
-    }
-    const currentValues = this._cloneData(this.panelValues || {});
-    const panelValues = this._cloneData(currentValues.integrations || {});
-    const data =
-      record && typeof record === "object" && !Array.isArray(record)
-        ? record
-        : {};
-    for (let i = 0; i < fields.length; i++) {
-      const property = fields[i].property;
-      const nextValue = Object.prototype.hasOwnProperty.call(data, property)
-        ? data[property]
-        : "";
-      panelValues[property] = this._normalizeIntegrationValue(nextValue);
-    }
-    currentValues.integrations = panelValues;
-    this.panelValues = currentValues;
-    this._snapshotPanel("integrations");
-  }
-
-  _integrationFieldValue(property = "") {
-    const values = this._getPanelValue("integrations");
-    if (
-      values &&
-      Object.prototype.hasOwnProperty.call(values, property) &&
-      typeof values[property] !== "undefined" &&
-      values[property] !== null
-    ) {
-      return `${values[property]}`;
-    }
-    return "";
-  }
-
-  _isApiKeyVisible(property = "") {
-    return !!(
-      this.apiKeyVisibility &&
-      Object.prototype.hasOwnProperty.call(this.apiKeyVisibility, property) &&
-      this.apiKeyVisibility[property]
-    );
-  }
-
-  _toggleApiKeyVisibility(property = "", e = null) {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    if (!property) {
-      return;
-    }
-    const visibility = this._cloneData(this.apiKeyVisibility || {});
-    visibility[property] = !this._isApiKeyVisible(property);
-    this.apiKeyVisibility = visibility;
-  }
-
-  _onApiKeyInputChanged(property = "", e = null) {
-    const value =
-      e && e.currentTarget && typeof e.currentTarget.value === "string"
-        ? e.currentTarget.value
-        : "";
-    this._setPanelPropertyValue("integrations", property, value);
-  }
-
-  _buildIntegrationsSavePayload(values = {}) {
-    const fields = this._integrationFields();
-    const source =
-      values && typeof values === "object" && !Array.isArray(values)
-        ? values
-        : {};
-    const payload = {};
-    for (let i = 0; i < fields.length; i++) {
-      const field = fields[i];
-      const storageKey =
-        typeof field.storageKey === "string" && field.storageKey
-          ? field.storageKey
-          : field.property;
-      const value = Object.prototype.hasOwnProperty.call(source, field.property)
-        ? source[field.property]
-        : "";
-      payload[storageKey] = this._normalizeIntegrationValue(value);
-    }
-    return payload;
-  }
-
-  async _loadApiKeysData(force = false) {
-    if (this.apiKeysLoading) {
-      return;
-    }
-    if (this.__integrationsLoaded && !force) {
-      return;
-    }
-    this.apiKeysLoading = true;
-    this.apiKeysError = "";
-    const response = await this._callAppEndpoint(["getApiKeys"]);
-    if (response && response.data && typeof response.data === "object") {
-      this.__apiKeyProviders = Object.keys(response.data);
-      this._applyApiKeysRecord(this._normalizeApiKeysRecord(response.data));
-      this.__integrationsLoaded = true;
-    } else {
-      this.apiKeysError = this.t.savedApiKeysLoadFailed;
-    }
-    this.apiKeysLoading = false;
-  }
-
-  async _saveApiKeysData(payload = {}) {
-    this.apiKeysError = "";
-    const response = await this._callAppEndpointWithData(["saveApiKeys"], {
-      apiKeys: payload,
-    });
-    if (response && response.data && typeof response.data === "object") {
-      this.__apiKeyProviders = Object.keys(response.data);
-      this._applyApiKeysRecord(this._normalizeApiKeysRecord(response.data));
-      this.__integrationsLoaded = true;
-      return true;
-    }
-    this.apiKeysError = this.t.apiKeySettingsSaveFailed;
-    return false;
   }
 
   _normalizeMediaNumberValue(value, fallback = null, min = null, max = null) {
@@ -5694,95 +5393,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     `;
   }
 
-  _renderIntegrationsPanel() {
-    const fields = this._integrationFields();
-    return html`
-      ${
-        this.apiKeysLoading
-          ? html`<p class="hax-ui-note">${this.t.loadingSavedApiKeys}</p>`
-          : nothing
-      }
-      ${
-        this.apiKeysError
-          ? html`<p class="hax-ui-message" data-tone="danger">
-              ${this.apiKeysError}
-            </p>`
-          : nothing
-      }
-      ${
-        fields.length === 0
-          ? html`<p class="hax-ui-empty">${this.t.noIntegrationProviders}</p>`
-          : fields.map(
-              (field) => html`
-                <div class="hax-ui-field-row">
-                  <div class="hax-ui-field-label">
-                    <label for="${this._integrationInputId(field.property)}"
-                      >${
-                        field.providerLabel || field.title || field.property
-                      }</label
-                    >
-                    ${
-                      field.helpUrl
-                        ? html`<p>
-                            <a
-                              class="link"
-                              href="${field.helpUrl}"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              >${this.t.getApiKey}</a
-                            >
-                          </p>`
-                        : nothing
-                    }
-                  </div>
-                  <div class="hax-ui-field-control inline">
-                    <input
-                      id="${this._integrationInputId(field.property)}"
-                      class="hax-ui-input mono"
-                      type="${
-                        this._isApiKeyVisible(field.property)
-                          ? "text"
-                          : "password"
-                      }"
-                      .value="${this._integrationFieldValue(field.property)}"
-                      autocomplete="off"
-                      autocorrect="off"
-                      autocapitalize="none"
-                      spellcheck="false"
-                      @input="${(e) =>
-                        this._onApiKeyInputChanged(field.property, e)}"
-                    />
-                    <button
-                      type="button"
-                      class="hax-ui-icon-btn"
-                      aria-label="${
-                        this._isApiKeyVisible(field.property)
-                          ? this.t.hideApiKeyValue
-                          : this.t.showApiKeyValue
-                      }"
-                      aria-pressed="${
-                        this._isApiKeyVisible(field.property) ? "true" : "false"
-                      }"
-                      @click="${(e) =>
-                        this._toggleApiKeyVisibility(field.property, e)}"
-                    >
-                      <simple-icon-lite
-                        icon="${
-                          this._isApiKeyVisible(field.property)
-                            ? HaxUiAdminIcons.hide
-                            : HaxUiAdminIcons.preview
-                        }"
-                        aria-hidden="true"
-                      ></simple-icon-lite>
-                    </button>
-                  </div>
-                </div>
-              `,
-            )
-      }
-    `;
-  }
-
   _renderActivePanelContent(panel) {
     if (!panel) {
       return nothing;
@@ -5807,9 +5417,6 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
     }
     if (panel.panelType === "custom-code") {
       return this._renderCustomCodePanel();
-    }
-    if (panel.panelType === "integrations") {
-      return this._renderIntegrationsPanel();
     }
     if (panel.key === "media") {
       return this._renderMediaPanel();

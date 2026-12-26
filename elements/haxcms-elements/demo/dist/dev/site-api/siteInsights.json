@@ -1,0 +1,107 @@
+{
+  "status": 200,
+  "data": {
+    "settings": {
+      "rescanDays": 7,
+      "reminderDays": 365
+    },
+    "scans": [
+      {
+        "at": 1788264000,
+        "pages": 11,
+        "words": 1480,
+        "paragraphs": 96,
+        "images": 6,
+        "videos": 2,
+        "accessibilityErrors": 4,
+        "fix": 9,
+        "check": 5,
+        "score": 62
+      },
+      {
+        "at": 1789473600,
+        "pages": 11,
+        "words": 1610,
+        "paragraphs": 101,
+        "images": 7,
+        "videos": 2,
+        "accessibilityErrors": 4,
+        "fix": 8,
+        "check": 5,
+        "score": 64
+      },
+      {
+        "at": 1790683200,
+        "pages": 12,
+        "words": 1820,
+        "paragraphs": 117,
+        "images": 8,
+        "videos": 2,
+        "accessibilityErrors": 3,
+        "fix": 8,
+        "check": 5,
+        "score": 66
+      },
+      {
+        "at": 1791892800,
+        "pages": 12,
+        "words": 1815,
+        "paragraphs": 117,
+        "images": 9,
+        "videos": 2,
+        "accessibilityErrors": 3,
+        "fix": 6,
+        "check": 5,
+        "score": 71
+      },
+      {
+        "at": 1793102400,
+        "pages": 13,
+        "words": 2090,
+        "paragraphs": 131,
+        "images": 10,
+        "videos": 2,
+        "accessibilityErrors": 3,
+        "fix": 7,
+        "check": 5,
+        "score": 70
+      },
+      {
+        "at": 1794312000,
+        "pages": 14,
+        "words": 2340,
+        "paragraphs": 149,
+        "images": 11,
+        "videos": 2,
+        "accessibilityErrors": 2,
+        "fix": 4,
+        "check": 5,
+        "score": 75
+      },
+      {
+        "at": 1795521600,
+        "pages": 14,
+        "words": 2375,
+        "paragraphs": 151,
+        "images": 12,
+        "videos": 2,
+        "accessibilityErrors": 1,
+        "fix": 3,
+        "check": 5,
+        "score": 79
+      },
+      {
+        "at": 1796731200,
+        "pages": 15,
+        "words": 2610,
+        "paragraphs": 164,
+        "images": 13,
+        "videos": 2,
+        "accessibilityErrors": 1,
+        "fix": 2,
+        "check": 5,
+        "score": 81
+      }
+    ]
+  }
+}

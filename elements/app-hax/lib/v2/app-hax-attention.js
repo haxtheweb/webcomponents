@@ -103,6 +103,8 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       onlyNews: "Nothing needs your attention. New in What's new: {count}",
       pageCheckFix: "Page check: {count} to fix",
       pageCheckReview: "Page check: {count} to review",
+      stalePages: "{count} pages not saved in {days} days",
+      stalePagesOne: "1 page not saved in {days} days",
       releaseWelcome: "Welcome to HAX {version}",
       releaseWelcomeNoVersion: "Welcome to HAX",
       releaseWelcomeDescription: "See what's new in this release",

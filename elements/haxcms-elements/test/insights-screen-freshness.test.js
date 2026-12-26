@@ -136,14 +136,14 @@ describe("insights-freshness", () => {
     expect(ev.composed).to.equal(true);
   });
 
-  it("shows Coming soon controls disabled with their needs text", async () => {
+  it("says what needs a HAXcms server where there is none", async () => {
     const el = await render(results);
     const root = el.shadowRoot;
-    const remind = root.querySelector(".remind");
-    expect(remind.disabled).to.equal(true);
-    expect(remind.getAttribute("title")).to.equal(
+    expect(root.querySelector(".reminders")).to.equal(null);
+    expect(root.querySelector(".needs-reminders").textContent).to.contain(
       results.freshness.reminders.needs,
     );
+    expect(root.textContent).to.not.contain("Coming soon");
     expect(root.querySelector(".needs-history").textContent).to.contain(
       results.freshness.editHistory.needs,
     );

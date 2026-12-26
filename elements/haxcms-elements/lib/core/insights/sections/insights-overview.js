@@ -5,6 +5,9 @@
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { InsightsStyles } from "../insights-styles.js";
+import { insightsRecord, onInsightsRecordChange } from "../insights-records.js";
+import "../insights-history.js";
+import "../insights-settings-form.js";
 import {
   linkCheckAvailable,
   linkStatusSummary,
@@ -48,6 +51,7 @@ class InsightsOverview extends I18NMixin(LitElement) {
       _allFindings: { state: true },
       _canCheck: { state: true },
       _statusTick: { state: true },
+      _kept: { state: true },
     };
   }
 
@@ -58,6 +62,8 @@ class InsightsOverview extends I18NMixin(LitElement) {
     this._allFindings = false;
     this._canCheck = false;
     this._statusTick = 0;
+    this._kept = false;
+    this.__recordOff = null;
     this.__unsubscribe = null;
     this.t = this.t || {};
     this.t = {
@@ -119,9 +125,21 @@ class InsightsOverview extends I18NMixin(LitElement) {
       folderFlagged: "Check",
       folderFlaggedLabel: "pages not in a named folder",
       noFolders: "No pages to group yet.",
-      laterTitle: "Later, with a server-side insights provider",
-      laterHistory: "Saved results and history",
-      laterSchedule: "Scheduled rescans",
+      needsServer: "Needs a server",
+      pastScans: "Past scans",
+      pastScansHint: "The totals of each whole-site scan, one a day",
+      measureScore: "Site health",
+      measureFix: "Page check: to fix",
+      rescanLabel: "Scan again",
+      rescanHelp:
+        "Runs in the background when someone opens this site to edit it and the last scan is this old.",
+      rescanOff: "Only when I ask",
+      rescanDay: "After a day",
+      rescanWeek: "After a week",
+      rescanMonth: "After 30 days",
+      laterTitle: "Later",
+      laterHistory: "Past scans",
+      laterSchedule: "Scanning again by itself",
       laterCli: "The same report from the command line",
     };
     this.registerLocalization({
@@ -253,12 +271,22 @@ class InsightsOverview extends I18NMixin(LitElement) {
     this.__unsubscribe = onLinkStatusChange(() => {
       this._statusTick = this._statusTick + 1;
     });
+    this.__recordOff = onInsightsRecordChange((record) => {
+      this._kept = !!record;
+    });
+    insightsRecord().then((record) => {
+      this._kept = !!record;
+    });
     linkCheckAvailable().then((ok) => {
       this._canCheck = ok;
     });
   }
 
   disconnectedCallback() {
+    if (this.__recordOff) {
+      this.__recordOff();
+      this.__recordOff = null;
+    }
     if (this.__unsubscribe) {
       this.__unsubscribe();
       this.__unsubscribe = null;
@@ -322,7 +350,8 @@ class InsightsOverview extends I18NMixin(LitElement) {
       <div class="grid-2">
         ${this._renderFixNext(o)} ${this._renderHealth(o)}
       </div>
-      ${this._renderFolders(o)} ${this._renderLater(o)}
+      ${this._renderFolders(o)} ${this._kept ? this._renderPast() : nothing}
+      ${this._renderLater(o)}
     </div>`;
   }
 
@@ -411,7 +440,7 @@ class InsightsOverview extends I18NMixin(LitElement) {
               <span class="l">${this.t.brokenOutsideLinks}</span>
               <span class="v"
                 ><span class="hax-ui-pill" data-tone="soon"
-                  >${this.t.comingSoon}</span
+                  >${this.t.needsServer}</span
                 ></span
               >
               <span class="l">${soon.needs || ""}</span>
@@ -583,7 +612,7 @@ class InsightsOverview extends I18NMixin(LitElement) {
                   class="hax-ui-pill"
                   data-tone="soon"
                   title="${outside.needs}"
-                  >${this.t.comingSoon}</span
+                  >${this.t.needsServer}</span
                 >
                 <span class="sr-only">${outside.needs}</span>
               </li>`
@@ -692,22 +721,74 @@ class InsightsOverview extends I18NMixin(LitElement) {
     </section>`;
   }
 
+  _renderPast() {
+    return html`<section class="past" aria-labelledby="ov-past">
+      <h3 class="block" id="ov-past">
+        ${this.t.pastScans} <span class="hint">${this.t.pastScansHint}</span>
+      </h3>
+      <insights-history
+        .measures="${[
+          { key: "score", label: this.t.measureScore, better: "up" },
+          { key: "fix", label: this.t.measureFix, better: "down" },
+          {
+            key: "accessibilityErrors",
+            label: this.t.accessibilityErrors,
+            better: "down",
+          },
+        ]}"
+      ></insights-history>
+      <insights-settings-form
+        class="more"
+        .fields="${[
+          {
+            key: "rescanDays",
+            label: this.t.rescanLabel,
+            help: this.t.rescanHelp,
+            options: [
+              { value: "", text: this.t.rescanOff },
+              { value: "1", text: this.t.rescanDay },
+              { value: "7", text: this.t.rescanWeek },
+              { value: "30", text: this.t.rescanMonth },
+            ],
+          },
+        ]}"
+      ></insights-settings-form>
+    </section>`;
+  }
+
   _renderLater(o) {
-    const items = [
-      [this.t.laterHistory, o.savedHistory],
-      [this.t.laterSchedule, o.schedule],
-      [this.t.laterCli, o.cli],
-    ].filter((u) => u[1] && u[1].available === false);
-    if (!items.length) {
-      return nothing;
+    const server = this._kept
+      ? []
+      : [
+          [this.t.laterHistory, o.savedHistory],
+          [this.t.laterSchedule, o.schedule],
+        ].filter((u) => u[1] && u[1].available === false);
+    const cli = o.cli && o.cli.available === false ? o.cli : null;
+    return html`${
+      server.length
+        ? html`<div class="soon-panel needs-server" role="note">
+            <span class="hax-ui-pill" data-tone="soon"
+              >${this.t.needsServer}</span
+            >
+            <ul>
+              ${server.map((u) => html`<li>${u[0]}: ${u[1].needs}</li>`)}
+            </ul>
+          </div>`
+        : nothing
     }
-    return html`<div class="soon-panel" role="note">
-      <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
-      <strong>${this.t.laterTitle}</strong>
-      <ul>
-        ${items.map((u) => html`<li>${u[0]}: ${u[1].needs}</li>`)}
-      </ul>
-    </div>`;
+    ${
+      cli
+        ? html`<div class="soon-panel later" role="note">
+            <span class="hax-ui-pill" data-tone="soon"
+              >${this.t.comingSoon}</span
+            >
+            <strong>${this.t.laterTitle}</strong>
+            <ul>
+              <li>${this.t.laterCli}: ${cli.needs}</li>
+            </ul>
+          </div>`
+        : nothing
+    }`;
   }
 }
 

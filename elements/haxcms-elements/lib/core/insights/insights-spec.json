@@ -844,14 +844,15 @@
     }
   },
   "unavailable": {
-    "outsideLinkStatus": "Needs server-side link checks",
+    "outsideLinkStatus": "Available when this site is open on a HAXcms server",
     "youtubeCaptions": "Needs a server-side YouTube lookup",
     "videoDuration": "Needs a server-side YouTube lookup",
     "mediaIndexRebuild": "Needs a server-side rebuild",
-    "savedHistory": "Needs scan results stored on the server",
-    "schedules": "Needs scheduled scans",
-    "editHistory": "Needs the site's git history, readable only on the server",
-    "thresholdSettings": "Needs insights settings saved on the server",
-    "cli": "Needs a server-side insights provider"
+    "savedHistory": "Available when this site is open on a HAXcms server",
+    "schedules": "Available when this site is open on a HAXcms server",
+    "editHistory": "Available when this site is open on a HAXcms server",
+    "thresholdSettings": "Available when this site is open on a HAXcms server",
+    "cli": "Needs a HAX command that runs the same rules",
+    "linkRecheck": "Needs saved link results"
   }
 }

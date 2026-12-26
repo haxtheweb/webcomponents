@@ -113,9 +113,9 @@ describe("insights-freshness with a backend that reads history", () => {
       html`<insights-freshness .results="${results}"></insights-freshness>`,
     );
     await waitUntil(() => el.shadowRoot.querySelector(".load-history"));
-    // the edit history is live, so the Coming soon note only covers reminders
+    // the edit history is live, so the note only covers reminders
     expect(el.shadowRoot.querySelector(".needs-history")).to.equal(null);
-    expect(el.shadowRoot.querySelector(".remind")).to.exist;
+    expect(el.shadowRoot.querySelector(".needs-reminders")).to.exist;
     el.shadowRoot.querySelector(".load-history").click();
     await waitUntil(() => el.shadowRoot.querySelector("table.history"));
     const rows = el.shadowRoot.querySelectorAll("table.history tbody tr");

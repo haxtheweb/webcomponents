@@ -101,5 +101,6 @@
   "result": "Result",
   "noProblems": "Every checked outside link answered.",
   "noOutsideToCheck": "No outside links to check.",
-  "linkFindingsHint": "From the links on each page and the addresses of the site's pages"
+  "linkFindingsHint": "From the links on each page and the addresses of the site's pages",
+  "needsServer": "Needs a server"
 }

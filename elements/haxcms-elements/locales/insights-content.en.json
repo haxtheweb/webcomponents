@@ -60,8 +60,12 @@
   "title": "Title",
   "grade": "Grade",
   "noPages": "No pages scanned.",
-  "comingSoon": "Coming soon",
   "trendsTitle": "Trends",
   "trendsBody": "Words and pages over time, and what changed since the last scan.",
-  "byTopPageHint": "Pages at the top of the outline, with everything under them"
+  "byTopPageHint": "Pages at the top of the outline, with everything under them",
+  "needsServer": "Needs a server",
+  "trendsHint": "Changes between whole-site scans, one a day",
+  "measurePages": "Pages",
+  "measureWords": "Words",
+  "measureParagraphs": "Paragraphs"
 }

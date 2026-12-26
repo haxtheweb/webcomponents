@@ -5,6 +5,8 @@
 import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { InsightsStyles } from "../insights-styles.js";
+import { insightsRecord, onInsightsRecordChange } from "../insights-records.js";
+import "../insights-history.js";
 
 const LIST_LIMIT = 50;
 
@@ -28,6 +30,7 @@ class InsightsContent extends I18NMixin(LitElement) {
       results: { type: Object, attribute: false },
       density: { type: String, reflect: true },
       _showAllThin: { state: true },
+      _kept: { state: true },
       _showAllPages: { state: true },
       _showAllSections: { state: true },
     };
@@ -40,6 +43,8 @@ class InsightsContent extends I18NMixin(LitElement) {
     this._showAllThin = false;
     this._showAllPages = false;
     this._showAllSections = false;
+    this._kept = false;
+    this.__recordOff = null;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -106,7 +111,11 @@ class InsightsContent extends I18NMixin(LitElement) {
       title: "Title",
       grade: "Grade",
       noPages: "No pages scanned.",
-      comingSoon: "Coming soon",
+      needsServer: "Needs a server",
+      trendsHint: "Changes between whole-site scans, one a day",
+      measurePages: "Pages",
+      measureWords: "Words",
+      measureParagraphs: "Paragraphs",
       trendsTitle: "Trends",
       trendsBody:
         "Words and pages over time, and what changed since the last scan.",
@@ -238,6 +247,24 @@ class InsightsContent extends I18NMixin(LitElement) {
     >
       ${this.t.openPage}
     </button>`;
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.__recordOff = onInsightsRecordChange((record) => {
+      this._kept = !!record;
+    });
+    insightsRecord().then((record) => {
+      this._kept = !!record;
+    });
+  }
+
+  disconnectedCallback() {
+    if (this.__recordOff) {
+      this.__recordOff();
+      this.__recordOff = null;
+    }
+    super.disconnectedCallback();
   }
 
   render() {
@@ -659,12 +686,26 @@ class InsightsContent extends I18NMixin(LitElement) {
   }
 
   _renderTrends(c) {
+    if (this._kept) {
+      return html`<section class="trends" aria-labelledby="ct-trends">
+        <h3 class="block" id="ct-trends">
+          ${this.t.trendsTitle} <span class="hint">${this.t.trendsHint}</span>
+        </h3>
+        <insights-history
+          .measures="${[
+            { key: "pages", label: this.t.measurePages },
+            { key: "words", label: this.t.measureWords },
+            { key: "paragraphs", label: this.t.measureParagraphs },
+          ]}"
+        ></insights-history>
+      </section>`;
+    }
     const tr = c.trends;
     if (!tr || tr.available !== false) {
       return nothing;
     }
     return html`<div class="soon-panel trends" role="note">
-      <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
+      <span class="hax-ui-pill" data-tone="soon">${this.t.needsServer}</span>
       <strong>${this.t.trendsTitle}</strong>
       ${this.t.trendsBody} ${tr.needs}.
     </div>`;
