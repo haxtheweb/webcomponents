@@ -4,6 +4,8 @@ import {
   auditAddress,
   isPublicHost,
 } from "../lib/core/utils/site-audits.js";
+import { sitePluginsApi } from "../lib/core/utils/haxcms-site-plugins-api.js";
+import { PLUGINS_CHANGED } from "../lib/core/utils/haxcms-plugin-front-end.js";
 import "../lib/core/haxcms-site-audits.js";
 import "../lib/core/haxcms-seo-admin-dialog.js";
 
@@ -198,6 +200,220 @@ describe("haxcms-site-audits", () => {
   });
 });
 
+describe("scores plugins add to the cards", () => {
+  const URL_ = "https://example.edu/";
+  const PAGESPEED = {
+    plugin: "any-id",
+    status: "ok",
+    checkedAt: "2026-12-26T05:23:27.110Z",
+    findings: [],
+    summary: {
+      url: URL_,
+      device: "phone",
+      scores: [
+        { id: "performance", title: "Performance", value: 93, tone: "good" },
+        { id: "best-practices", title: "x", value: 49, tone: "poor" },
+        { id: "new-one", title: "Named by the plugin", value: 60, tone: "?" },
+      ],
+    },
+  };
+  const ORA = {
+    status: "ok",
+    checkedAt: "2026-12-24T18:06:33.102+00:00",
+    summary: {
+      url: URL_,
+      scores: [{ id: "agent-readiness", value: 80, grade: "B", tone: "fair" }],
+    },
+  };
+  const provider = (name, state, extra = {}) => ({
+    plugin: `plugin-for-${name}`,
+    title: name,
+    provides: [`audit.${name}`],
+    state,
+    settingsEditable: true,
+    ...extra,
+  });
+  let asked = [];
+  let answer = null;
+  let real;
+  beforeEach(() => {
+    asked = [];
+    real = sitePluginsApi().insightsCheck;
+    sitePluginsApi().insightsCheck = async (body) => {
+      asked.push(body);
+      return typeof answer === "function" ? answer(body) : answer;
+    };
+  });
+  afterEach(() => {
+    sitePluginsApi().insightsCheck = real;
+  });
+  const ok = (providers, results = {}) => ({
+    status: 200,
+    data: { providers, results },
+  });
+  const drawn = async (domain = "https://example.edu") => {
+    const el = await fixture(
+      html`<haxcms-site-audits domain="${domain}"></haxcms-site-audits>`,
+    );
+    await el.load();
+    await el.updateComplete;
+    return el;
+  };
+  const card = (el, id) => el.shadowRoot.querySelector(`[data-audit="${id}"]`);
+  const button = (el, id) => card(el, id).querySelector("button");
+  const text = (node) => node.textContent.replace(/\s+/g, " ").trim();
+
+  it("asks nobody until it is told to load, and then only for what is saved", async () => {
+    answer = ok([]);
+    const el = await fixture(
+      html`<haxcms-site-audits
+        domain="https://example.edu"
+      ></haxcms-site-audits>`,
+    );
+    expect(asked).to.deep.equal([]);
+    await el.load();
+    expect(asked).to.deep.equal([
+      { provides: ["audit.pagespeed", "audit.ora"], url: URL_ },
+    ]);
+  });
+
+  it("shows links only with no plugin, or with a backend that has no such route", async () => {
+    for (const none of [ok([]), {}, { status: 404, data: null }]) {
+      answer = none;
+      const el = await drawn();
+      expect(el.shadowRoot.querySelectorAll(".card button").length).to.equal(0);
+      expect(links(el).length).to.equal(SITE_AUDITS.length);
+    }
+  });
+
+  it("shows saved scores with their names, tones and when they were made", async () => {
+    answer = ok([provider("pagespeed", "on"), provider("ora", "on")], {
+      "audit.pagespeed": PAGESPEED,
+      "audit.ora": ORA,
+    });
+    const el = await drawn();
+    const scores = [...card(el, "pagespeed").querySelectorAll(".scores div")];
+    expect(scores.map((row) => [text(row), row.dataset.tone])).to.deep.equal([
+      ["Performance 93, good", "good"],
+      ["Best practices 49, poor", "poor"],
+      ["Named by the plugin 60, needs work", "fair"],
+    ]);
+    expect(text(card(el, "pagespeed"))).to.contain("2026");
+    expect(text(card(el, "pagespeed"))).to.contain("Phone");
+    expect(text(card(el, "ora"))).to.contain("80 (B)");
+    expect(text(button(el, "ora"))).to.equal("Check now: ora");
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
+  it("sends to the plugin's page when it is off or has no key", async () => {
+    answer = ok([
+      provider("pagespeed", "needs-settings"),
+      provider("ora", "off"),
+    ]);
+    const el = await drawn();
+    setTimeout(() => button(el, "pagespeed").click());
+    expect((await oneEvent(el, "haxcms-audit-plugin")).detail).to.deep.equal({
+      plugin: "plugin-for-pagespeed",
+      configure: true,
+    });
+    setTimeout(() => button(el, "ora").click());
+    expect((await oneEvent(el, "haxcms-audit-plugin")).detail).to.deep.equal({
+      plugin: "plugin-for-ora",
+      configure: false,
+    });
+    await expect(el).shadowDom.to.be.accessible();
+  });
+
+  it("offers no key button where the key is only set for the whole system", async () => {
+    answer = ok([
+      provider("pagespeed", "needs-settings", { settingsEditable: false }),
+    ]);
+    const el = await drawn();
+    expect(button(el, "pagespeed")).to.equal(null);
+    expect(text(card(el, "pagespeed"))).to.contain(el.t.pluginKey);
+  });
+
+  it("checks one tool at a time when asked, says so, and shows the new score", async () => {
+    let finish;
+    answer = (body) =>
+      body.fresh
+        ? new Promise((done) => {
+            finish = () => done(ok([], { "audit.pagespeed": PAGESPEED }));
+          })
+        : ok([provider("pagespeed", "on"), provider("ora", "on")], {
+            "audit.pagespeed": { status: "unavailable", reason: "not-checked" },
+          });
+    const el = await drawn();
+    const said = () => text(el.shadowRoot.querySelector('[role="status"]'));
+    expect(text(card(el, "pagespeed"))).to.contain(el.t.notChecked);
+    button(el, "pagespeed").click();
+    button(el, "pagespeed").click();
+    await el.updateComplete;
+    expect(asked.slice(1)).to.deep.equal([
+      { provides: ["audit.pagespeed"], url: URL_, fresh: true },
+    ]);
+    expect(button(el, "pagespeed").getAttribute("aria-disabled")).to.equal(
+      "true",
+    );
+    expect(said()).to.contain("PageSpeed Insights: Checking");
+    // the list reads again while the check runs: it keeps its place
+    globalThis.dispatchEvent(new CustomEvent(PLUGINS_CHANGED));
+    await waitUntil(() => asked.length === 3, "read again");
+    await el.updateComplete;
+    expect(text(card(el, "pagespeed"))).to.contain(el.t.checkingLong);
+    finish();
+    await waitUntil(
+      () => card(el, "pagespeed").querySelector(".scores"),
+      "scores drawn",
+    );
+    expect(said()).to.equal(`PageSpeed Insights: ${el.t.done}`);
+    expect(button(el, "pagespeed").getAttribute("aria-disabled")).to.equal(
+      "false",
+    );
+  });
+
+  it("says why a check gave no score", async () => {
+    const cases = [
+      [{ reason: "key" }, "keyRefused"],
+      [{ reason: "unreachable" }, "unreachable"],
+      [{ reason: "rate-limited" }, "limited"],
+      [{ reason: "something new" }, "failed"],
+    ].map(([result, key]) => [ok([], { "audit.ora": result }), key]);
+    cases.push(
+      [{ status: 429, data: null }, "limited"],
+      [{ status: 0, data: null }, "failed"],
+      [ok([], {}), "failed"],
+    );
+    for (const [given, key] of cases) {
+      answer = (body) => (body.fresh ? given : ok([provider("ora", "on")]));
+      const el = await drawn();
+      button(el, "ora").click();
+      await waitUntil(
+        () => card(el, "ora").querySelector(".hax-ui-message"),
+        key,
+      );
+      expect(text(card(el, "ora").querySelector(".hax-ui-message"))).to.equal(
+        el.t[key],
+      );
+    }
+  });
+
+  it("never shows one address's score for another", async () => {
+    answer = ok([provider("ora", "on")], { "audit.ora": ORA });
+    const el = await drawn();
+    expect(text(card(el, "ora"))).to.contain("80 (B)");
+    el.domain = "https://moved.example.edu";
+    await el.updateComplete;
+    expect(text(card(el, "ora"))).to.not.contain("80 (B)");
+    await waitUntil(() => asked.length === 2, "reads for the new address");
+    expect(asked[1].url).to.equal("https://moved.example.edu/");
+    el.domain = "https://example.edu/bio";
+    await el.updateComplete;
+    expect(text(card(el, "ora"))).to.contain("all of example.edu");
+    expect(button(el, "ora")).to.equal(null);
+  });
+});
+
 describe("audits in the SEO section", () => {
   const manifest = () => ({
     title: "Bio",
@@ -241,6 +457,38 @@ describe("audits in the SEO section", () => {
       true,
       false,
     ]);
+  });
+
+  it("reads saved scores only once it is opened, and goes to a plugin's page", async () => {
+    const api = sitePluginsApi();
+    const real = api.insightsCheck;
+    let reads = 0;
+    api.insightsCheck = async () => {
+      reads++;
+      return {};
+    };
+    try {
+      const el = await seo();
+      expect(reads).to.equal(0);
+      el.shadowRoot.querySelector('details[data-group="audits"]').open = true;
+      await waitUntil(() => reads === 1, "read when opened");
+      setTimeout(() =>
+        el.shadowRoot.querySelector("haxcms-site-audits").dispatchEvent(
+          new CustomEvent("haxcms-audit-plugin", {
+            detail: { plugin: "any-id", configure: true },
+          }),
+        ),
+      );
+      const e = await oneEvent(el, "haxcms-site-admin-navigate");
+      expect(e.detail.route).to.equal("plugins");
+      expect(api.takeShown()).to.deep.equal({
+        plugin: "any-id",
+        configure: true,
+      });
+      expect(api.takeShown()).to.equal(null);
+    } finally {
+      api.insightsCheck = real;
+    }
   });
 
   it("follows Domain and Private before they are saved", async () => {

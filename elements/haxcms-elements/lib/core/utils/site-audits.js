@@ -5,7 +5,9 @@
 /**
  * Outside tools that can check a site, and the address they are given
  * (haxtheweb/issues#3575). Every tool is a link that works with no key and
- * no backend.
+ * no backend. `result` names the score a plugin can add to the same card
+ * (the insights.check contract of haxtheweb/haxcms-plugins); which plugin
+ * gives it is never known here.
  */
 
 /**
@@ -15,6 +17,7 @@
 export const SITE_AUDITS = [
   {
     id: "pagespeed",
+    result: "audit.pagespeed",
     name: "PageSpeed Insights",
     about: "pagespeedAbout",
     icon: "icons:timeline",
@@ -24,6 +27,7 @@ export const SITE_AUDITS = [
   },
   {
     id: "ora",
+    result: "audit.ora",
     name: "ora",
     about: "oraAbout",
     icon: "hardware:memory",
