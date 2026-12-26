@@ -34,6 +34,13 @@
       "copiedBy": "STEP 3.2: scripts/contract-copy.mjs copies the plugin spec and shipped core plugins into both backends (haxtheweb/issues#3450)"
     },
     {
+      "repo": "haxcms-contract",
+      "branch": "main",
+      "phase": "source",
+      "tag": "none",
+      "copiedBy": "STEP 4.4: scripts/check.mjs checks that both backends carry every shared piece before anything is tagged; nothing is copied from it yet (haxtheweb/issues#3450)"
+    },
+    {
       "repo": "create",
       "branch": "main",
       "phase": "core",
