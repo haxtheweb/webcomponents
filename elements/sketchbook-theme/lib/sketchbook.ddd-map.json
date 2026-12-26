@@ -368,9 +368,9 @@
     {
       "primary": 10,
       "color": "--ddd-theme-default-roarGolden",
-      "on": "white",
-      "ratio": 6.28,
-      "source": "paired"
+      "on": "black",
+      "ratio": 14.2,
+      "source": "ddd"
     },
     {
       "primary": 11,
@@ -836,7 +836,7 @@
       "7": "Aqua",
       "8": "Sky",
       "9": "Mint",
-      "10": "Gold",
+      "10": "Yellow",
       "11": "Plum",
       "12": "Orange",
       "13": "Plum",
@@ -1032,9 +1032,9 @@
     {
       "ddd": "--ddd-theme-default-roarGolden",
       "tier": "identity",
-      "token": "--sketchbook-palette-gold",
-      "light": "#7d5a10",
-      "dark": "#7d5a10",
+      "token": "--sketchbook-palette-yellow",
+      "light": "#f7d154",
+      "dark": "#f7d154",
       "note": ""
     },
     {
@@ -1393,8 +1393,8 @@
       "ddd": "--ddd-focus-ring",
       "tier": "identity",
       "token": "--sketchbook-focus-ring",
-      "light": "3px dashed #1f5a96",
-      "dark": "3px dashed #1f5a96",
+      "light": "3px dashed light-dark(#1f5a96, #b8dcf2)",
+      "dark": "3px dashed light-dark(#1f5a96, #b8dcf2)",
       "note": ""
     },
     {

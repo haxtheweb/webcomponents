@@ -30,7 +30,7 @@ export const LoudDDDMap = css`
     --ddd-theme-default-disabled: var(--loud-palette-fog);
     --ddd-theme-default-keystoneYellow: var(--loud-palette-yellow);
     --ddd-theme-default-globalNeon: var(--loud-palette-yellow);
-    --ddd-theme-default-roarGolden: var(--loud-palette-gold);
+    --ddd-theme-default-roarGolden: var(--loud-palette-yellow);
     --ddd-theme-default-roarLight: var(--loud-palette-yellow);
     --ddd-theme-default-roarMaxlight: var(--loud-palette-cream);
     --ddd-theme-default-shrineTan: var(--loud-palette-mint);
@@ -100,7 +100,7 @@ export const LoudDDDMap = css`
     --ddd-primary-7-rgb: 95, 227, 224;
     --ddd-primary-8-rgb: 155, 211, 255;
     --ddd-primary-9-rgb: 185, 245, 207;
-    --ddd-primary-10-rgb: 138, 97, 0;
+    --ddd-primary-10-rgb: 255, 214, 10;
     --ddd-primary-11-rgb: 122, 31, 194, 0.7;
     --ddd-primary-12-rgb: 255, 138, 61;
     --ddd-primary-13-rgb: 122, 31, 194;
@@ -117,7 +117,6 @@ export const LoudDDDMap = css`
     --ddd-primary-24-rgb: 43, 63, 214;
     --ddd-primary-25-rgb: 7, 89, 44;
     /* text color paired with each remapped palette, where DDD's own no longer reads */
-    --ddd-primary-10-on: white;
     --ddd-primary-17-on: white;
     /* palette text paired with each remapped palette color, where DDD's own no longer reads */
     --ddd-palette-3-text-color-1: white;
@@ -141,7 +140,7 @@ export const LoudColorNames = {
     7: "Aqua",
     8: "Sky",
     9: "Mint",
-    10: "Gold",
+    10: "Yellow",
     11: "Plum",
     12: "Orange",
     13: "Plum",

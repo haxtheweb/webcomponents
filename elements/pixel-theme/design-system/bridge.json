@@ -112,7 +112,7 @@
       "token": "--pixel-palette-yellow"
     },
     "--ddd-theme-default-roarGolden": {
-      "token": "--pixel-palette-gold"
+      "token": "--pixel-palette-yellow"
     },
     "--ddd-theme-default-roarLight": {
       "token": "--pixel-palette-yellow"

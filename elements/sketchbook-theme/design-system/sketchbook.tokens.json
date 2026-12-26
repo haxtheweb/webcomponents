@@ -1,5 +1,5 @@
 {
-  "$description": "Sketchbook, the design system of sketchbook-theme: crayon color on paper, uneven outlines and handwritten type. Every value is fixed; the theme draws its dark page with light-dark().",
+  "$description": "Sketchbook, the design system of sketchbook-theme: crayon color on paper, uneven outlines and handwritten type. Every color is fixed; the focus ring has a light and a dark version, and the theme draws its dark page with light-dark().",
   "palette": {
     "$type": "color",
     "ink": {
@@ -112,7 +112,7 @@
   },
   "focus": {
     "ring": {
-      "$value": "3px dashed #1f5a96"
+      "$value": "3px dashed light-dark(#1f5a96, #b8dcf2)"
     }
   }
 }

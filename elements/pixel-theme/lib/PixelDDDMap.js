@@ -30,7 +30,7 @@ export const PixelDDDMap = css`
     --ddd-theme-default-disabled: var(--pixel-palette-fog);
     --ddd-theme-default-keystoneYellow: var(--pixel-palette-yellow);
     --ddd-theme-default-globalNeon: var(--pixel-palette-yellow);
-    --ddd-theme-default-roarGolden: var(--pixel-palette-gold);
+    --ddd-theme-default-roarGolden: var(--pixel-palette-yellow);
     --ddd-theme-default-roarLight: var(--pixel-palette-yellow);
     --ddd-theme-default-roarMaxlight: var(--pixel-palette-cream);
     --ddd-theme-default-shrineTan: var(--pixel-palette-mint);
@@ -100,7 +100,7 @@ export const PixelDDDMap = css`
     --ddd-primary-7-rgb: 92, 225, 230;
     --ddd-primary-8-rgb: 164, 216, 255;
     --ddd-primary-9-rgb: 184, 239, 192;
-    --ddd-primary-10-rgb: 122, 90, 0;
+    --ddd-primary-10-rgb: 255, 217, 59;
     --ddd-primary-11-rgb: 107, 47, 168, 0.7;
     --ddd-primary-12-rgb: 255, 154, 74;
     --ddd-primary-13-rgb: 107, 47, 168;
@@ -117,7 +117,6 @@ export const PixelDDDMap = css`
     --ddd-primary-24-rgb: 27, 58, 140;
     --ddd-primary-25-rgb: 15, 85, 40;
     /* text color paired with each remapped palette, where DDD's own no longer reads */
-    --ddd-primary-10-on: white;
     --ddd-primary-17-on: white;
   }
 `;
@@ -138,7 +137,7 @@ export const PixelColorNames = {
     7: "Aqua",
     8: "Sky",
     9: "Mint",
-    10: "Gold",
+    10: "Yellow",
     11: "Plum",
     12: "Orange",
     13: "Plum",

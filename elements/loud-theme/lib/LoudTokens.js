@@ -12,7 +12,7 @@ export const LoudTokens = css`
     --loud-duration-fast: 80ms;
     --loud-duration-normal: 120ms;
     --loud-duration-slow: 160ms;
-    --loud-focus-ring: 4px solid #2b3fd6;
+    --loud-focus-ring: 4px solid light-dark(#2b3fd6, #9bd3ff);
     --loud-font-display: "Archivo Black", "Arial Black", sans-serif;
     --loud-font-mono: "Roboto Mono", monospace;
     --loud-font-text: "Work Sans", Arial, sans-serif;
@@ -22,7 +22,6 @@ export const LoudTokens = css`
     --loud-palette-cream: #fff3d6;
     --loud-palette-deep: #2b3fd6;
     --loud-palette-fog: #dedede;
-    --loud-palette-gold: #8a6100;
     --loud-palette-green: #0b7a3e;
     --loud-palette-ink: #111111;
     --loud-palette-lime: #b8f500;

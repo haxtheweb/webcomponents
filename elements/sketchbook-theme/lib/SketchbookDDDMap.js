@@ -30,7 +30,7 @@ export const SketchbookDDDMap = css`
     --ddd-theme-default-disabled: var(--sketchbook-palette-fog);
     --ddd-theme-default-keystoneYellow: var(--sketchbook-palette-yellow);
     --ddd-theme-default-globalNeon: var(--sketchbook-palette-yellow);
-    --ddd-theme-default-roarGolden: var(--sketchbook-palette-gold);
+    --ddd-theme-default-roarGolden: var(--sketchbook-palette-yellow);
     --ddd-theme-default-roarLight: var(--sketchbook-palette-yellow);
     --ddd-theme-default-roarMaxlight: var(--sketchbook-palette-cream);
     --ddd-theme-default-shrineTan: var(--sketchbook-palette-mint);
@@ -100,7 +100,7 @@ export const SketchbookDDDMap = css`
     --ddd-primary-7-rgb: 143, 220, 214;
     --ddd-primary-8-rgb: 184, 220, 242;
     --ddd-primary-9-rgb: 197, 230, 198;
-    --ddd-primary-10-rgb: 125, 90, 16;
+    --ddd-primary-10-rgb: 247, 209, 84;
     --ddd-primary-11-rgb: 108, 63, 134, 0.7;
     --ddd-primary-12-rgb: 235, 147, 85;
     --ddd-primary-13-rgb: 108, 63, 134;
@@ -117,7 +117,6 @@ export const SketchbookDDDMap = css`
     --ddd-primary-24-rgb: 38, 84, 124;
     --ddd-primary-25-rgb: 35, 79, 45;
     /* text color paired with each remapped palette, where DDD's own no longer reads */
-    --ddd-primary-10-on: white;
     --ddd-primary-17-on: white;
     /* palette text paired with each remapped palette color, where DDD's own no longer reads */
     --ddd-palette-0-text-color-3: black;
@@ -146,7 +145,7 @@ export const SketchbookColorNames = {
     7: "Aqua",
     8: "Sky",
     9: "Mint",
-    10: "Gold",
+    10: "Yellow",
     11: "Plum",
     12: "Orange",
     13: "Plum",

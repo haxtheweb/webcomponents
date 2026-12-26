@@ -1,5 +1,5 @@
 {
-  "$description": "Loud, the design system of loud-theme: flat bright color, thick black outlines, hard offset shadows and heavy type. Every value is fixed; the theme draws its dark page with light-dark().",
+  "$description": "Loud, the design system of loud-theme: flat bright color, thick black outlines, hard offset shadows and heavy type. Every color is fixed; the focus ring has a light and a dark version, and the theme draws its dark page with light-dark().",
   "palette": {
     "$type": "color",
     "ink": {
@@ -112,7 +112,7 @@
   },
   "focus": {
     "ring": {
-      "$value": "4px solid #2b3fd6"
+      "$value": "4px solid light-dark(#2b3fd6, #9bd3ff)"
     }
   }
 }

@@ -12,7 +12,7 @@ export const SketchbookTokens = css`
     --sketchbook-duration-fast: 120ms;
     --sketchbook-duration-normal: 200ms;
     --sketchbook-duration-slow: 300ms;
-    --sketchbook-focus-ring: 3px dashed #1f5a96;
+    --sketchbook-focus-ring: 3px dashed light-dark(#1f5a96, #b8dcf2);
     --sketchbook-font-display: "Patrick Hand", cursive;
     --sketchbook-font-mono: "Special Elite", monospace;
     --sketchbook-font-text: "Patrick Hand", cursive;
@@ -22,7 +22,6 @@ export const SketchbookTokens = css`
     --sketchbook-palette-cream: #faf5e9;
     --sketchbook-palette-deep: #26547c;
     --sketchbook-palette-fog: #e2dccf;
-    --sketchbook-palette-gold: #7d5a10;
     --sketchbook-palette-green: #2f6b3c;
     --sketchbook-palette-ink: #2d2a26;
     --sketchbook-palette-lime: #b5d85a;

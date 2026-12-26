@@ -65,7 +65,10 @@ class LoudTheme extends HomageColumnTheme {
           --homage-header-bg: var(--ddd-theme-default-keystoneYellow);
           --homage-header-text: var(--ddd-theme-default-coalyGray);
         }
+        /* the header stays yellow in dark mode, so its focus ring stays dark */
         .header {
+          --ddd-focus-ring: var(--ddd-border-size-lg) solid
+            var(--homage-header-text);
           border-bottom: var(--ddd-border-size-md) solid var(--homage-text);
         }
         .header .reading-settings-btn {

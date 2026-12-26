@@ -12,7 +12,7 @@ export const PixelTokens = css`
     --pixel-duration-fast: 0ms;
     --pixel-duration-normal: 0ms;
     --pixel-duration-slow: 0ms;
-    --pixel-focus-ring: 4px solid #1f49c8;
+    --pixel-focus-ring: 4px solid light-dark(#1f49c8, #a4d8ff);
     --pixel-font-display: "Press Start 2P", monospace;
     --pixel-font-mono: VT323, monospace;
     --pixel-font-text: "Work Sans", Arial, sans-serif;
@@ -22,7 +22,6 @@ export const PixelTokens = css`
     --pixel-palette-cream: #fff6d8;
     --pixel-palette-deep: #1b3a8c;
     --pixel-palette-fog: #d8d8e0;
-    --pixel-palette-gold: #7a5a00;
     --pixel-palette-green: #1c7c3c;
     --pixel-palette-ink: #14141f;
     --pixel-palette-lime: #8ee23c;
