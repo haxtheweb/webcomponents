@@ -38,6 +38,7 @@ export function renderRowMoreButton(label, onOpen) {
   return html`<button
     type="button"
     class="hax-ui-icon-btn row-more"
+    data-row-control="more"
     aria-haspopup="menu"
     aria-label="${label}"
     title="${label}"
@@ -116,7 +117,16 @@ export function handleAdminListKey(e, list) {
     ];
     const at = controls(row).indexOf(target);
     const there = controls(next);
-    const focusTo = there[at > -1 ? at : 0] || there[0];
+    // a row with other controls (a folder among files) says which one is
+    // the same: data-row-control
+    const named =
+      target && target.getAttribute
+        ? target.getAttribute("data-row-control")
+        : "";
+    const focusTo =
+      (named && there.find((c) => c.dataset.rowControl === named)) ||
+      there[at > -1 ? at : 0] ||
+      there[0];
     if (e.shiftKey) {
       if (!list.isChecked(row)) {
         list.setChecked(row, true);

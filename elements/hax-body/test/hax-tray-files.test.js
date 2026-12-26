@@ -1,5 +1,8 @@
 import { fixture, expect, html, oneEvent, waitUntil } from "@open-wc/testing";
 import "../lib/hax-tray-files.js";
+import "../lib/hax-tray-upload.js";
+import { foldersChanged } from "../lib/hax-file-folders.js";
+import { clearPreference } from "@haxtheweb/utils/lib/user-preferences.js";
 import { HAXStore } from "../lib/hax-store.js";
 import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
 
@@ -305,5 +308,144 @@ describe("hax-tray-files", () => {
     await el.updateComplete;
     expect(getComputedStyle(el).colorScheme).to.equal("dark");
     await expect(el).to.be.accessible();
+  });
+});
+
+// haxtheweb/issues#3525
+describe("folders in the tray and the upload field", () => {
+  let calls, restore, savedStore;
+  const FOLDERS = [
+    { path: "files/media", name: "media", files: 2, folders: 1, size: 9 },
+    { path: "files/My Old", name: "My Old", files: 1, folders: 0, size: 9 },
+  ];
+  beforeEach(() => {
+    calls = [];
+    const { has, call } = MicroFrontendRegistry;
+    MicroFrontendRegistry.has = () => true;
+    MicroFrontendRegistry.call = async (name, params) => {
+      calls.push([name, params]);
+      if (name === "@site/listSiteFolders") {
+        return { status: 200, data: { folders: FOLDERS } };
+      }
+      const inside = params.folder === "files/media";
+      return {
+        status: 200,
+        data: {
+          folder: params.folder,
+          folders: params.folder === "files" ? FOLDERS : [],
+          files: [
+            inside || !params.folder
+              ? {
+                  name: "clip.mp4",
+                  url: "files/media/clip.mp4",
+                  mimetype: "video/mp4",
+                }
+              : {
+                  name: "lake.pdf",
+                  url: "files/lake.pdf",
+                  mimetype: "application/pdf",
+                },
+          ],
+        },
+      };
+    };
+    savedStore = globalThis.store;
+    globalThis.store = { manifest: { metadata: { site: { name: "tray" } } } };
+    foldersChanged();
+    restore = () => {
+      MicroFrontendRegistry.has = has;
+      MicroFrontendRegistry.call = call;
+      globalThis.store = savedStore;
+      clearPreference("hax-upload-field.folders");
+    };
+  });
+  afterEach(() => restore());
+
+  /** what an upload is sent with once it goes ahead */
+  const sent = (field) => {
+    const formData = new FormData();
+    field.__allowUpload = true;
+    field.__localUpload = true;
+    field.__localUploadNodeId = "item-1";
+    field._fileAboutToUpload(
+      new CustomEvent("upload-before", {
+        cancelable: true,
+        detail: {
+          file: { name: "a.png", size: 1, type: "image/png" },
+          formData,
+        },
+      }),
+    );
+    return Object.fromEntries(formData);
+  };
+
+  it("opens a folder in the tray and uploads into it", async () => {
+    const el = await fixture(
+      html`<hax-tray-files
+        ><hax-tray-upload slot="after-filter" upload-only></hax-tray-upload
+      ></hax-tray-files>`,
+    );
+    el.apps = [siteApp];
+    el.appIndex = 0;
+    await waitUntil(() => el.folders.length === 2 && !el.loading);
+    await el.updateComplete;
+    const upload = el.querySelector("hax-tray-upload");
+    expect(sent(upload)).to.deep.equal({ nodeId: "item-1" });
+    el.shadowRoot.querySelector('.tile[data-folder="media"]').click();
+    await waitUntil(() => el.items.some((i) => i.title === "clip.mp4"));
+    await el.updateComplete;
+    expect(
+      [...el.shadowRoot.querySelectorAll(".crumb")].map((c) =>
+        c.textContent.trim(),
+      ),
+    ).to.deep.equal(["files", "media"]);
+    expect(sent(upload)).to.deep.equal({
+      nodeId: "item-1",
+      subfolder: "media",
+    });
+    await expect(el).shadowDom.to.be.accessible();
+    // a filter looks in every folder and says where each file is
+    el._likeChanged({ detail: { value: "clip" } });
+    await waitUntil(() => calls.at(-1)[1]["filter.nameContains"] === "clip");
+    expect(calls.at(-1)[1].folder).to.equal(undefined);
+    await waitUntil(() => el.shadowRoot.querySelector(".where"));
+    expect(el.shadowRoot.querySelector(".where").textContent).to.equal(
+      "files / media",
+    );
+  });
+
+  it("asks the upload field for a folder and keeps the last one", async () => {
+    const make = async () => {
+      const el = await fixture(html`<hax-upload-field></hax-upload-field>`);
+      await waitUntil(() => el.shadowRoot.querySelector(".folder-picker"));
+      return el;
+    };
+    const el = await make();
+    const picker = el.shadowRoot.querySelector(".folder-picker");
+    // a name new files can't go under is not offered
+    expect(picker.itemsList.map((o) => o.text)).to.deep.equal([
+      "files",
+      "files / media",
+    ]);
+    expect(sent(el)).to.deep.equal({ nodeId: "item-1" });
+    picker.value = "files/media";
+    await waitUntil(() => sent(el).subfolder === "media");
+    const next = await make();
+    expect(next.shadowRoot.querySelector(".folder-picker").value).to.equal(
+      "files/media",
+    );
+    expect(sent(next).subfolder).to.equal("media");
+    // that folder is gone: nothing makes it again
+    FOLDERS.shift();
+    foldersChanged();
+    await waitUntil(() => sent(next).subfolder === undefined);
+  });
+
+  it("does not ask when a host says where, or the site has no folders", async () => {
+    const el = await fixture(html`<hax-upload-field></hax-upload-field>`);
+    el.uploadFolder = "";
+    await el._loadFolders();
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector(".folder-picker")).to.equal(null);
   });
 });

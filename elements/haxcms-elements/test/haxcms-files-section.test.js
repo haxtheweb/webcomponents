@@ -444,6 +444,7 @@ describe("haxcms-files-admin-dialog section state", () => {
       "transform",
       "compress",
       "duplicate",
+      "move",
       "rename",
       "delete",
     ]);

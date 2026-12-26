@@ -92,5 +92,6 @@
   "pref_hax_language": "Workbench language",
   "pref_reading_bionic": "Bold word starts",
   "pref_reading_voice": "Read aloud voice",
-  "pref_reading_autoNext": "Keep reading to the next page"
+  "pref_reading_autoNext": "Keep reading to the next page",
+  "pref_hax_upload_field_folders": "Folder last used for uploads"
 }

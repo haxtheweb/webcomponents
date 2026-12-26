@@ -1,6 +1,6 @@
 {
   "$comment": "Shared HAXcms API message codes. Both backends add `code` and `params` next to the English `message` they already send; front ends and the CLI translate by code using locales/haxcms-api.<lang>.json and fall back to the English message. Source of truth: @haxtheweb/haxcms-elements/lib/haxcms-api-codes.json. Each `match` is a regular expression for the whole message, case-insensitive; named groups become params. Entries are tried in order. Messages on successful (2xx) responses only get a code when the entry has kind \"info\".",
-  "version": 2,
+  "version": 3,
   "codes": [
     {
       "code": "AUTH_RATE_LIMITED",
@@ -638,6 +638,61 @@
       "code": "FILE_EXISTS",
       "en": "A file with this name already exists.",
       "match": ["(?:a )?file (?:with this name )?already exists"]
+    },
+    {
+      "code": "FOLDER_NAME_INVALID",
+      "en": "A folder name starts with a letter or number and has only letters, numbers, dots, dashes and underscores.",
+      "match": ["a folder name starts with a letter or number.*"]
+    },
+    {
+      "code": "FOLDER_NAME_TOO_LONG",
+      "en": "A folder name can have at most {max} characters.",
+      "match": ["a folder name can have at most (?<max>\\d+) characters"]
+    },
+    {
+      "code": "FOLDER_TOO_DEEP",
+      "en": "Folders can go at most {max} levels deep.",
+      "match": ["folders can go at most (?<max>\\d+) levels deep"]
+    },
+    {
+      "code": "FOLDER_MANAGED",
+      "en": "That folder is kept for the files HAXcms makes.",
+      "match": ["that folder is kept for the files haxcms makes"]
+    },
+    {
+      "code": "FOLDER_NOT_FOUND",
+      "en": "That folder was not found.",
+      "match": ["that folder was not found"]
+    },
+    {
+      "code": "FOLDER_EXISTS",
+      "en": "A folder with this name already exists.",
+      "match": ["a folder with this name already exists"]
+    },
+    {
+      "code": "FOLDER_NOT_EMPTY",
+      "en": "Only an empty folder can be deleted.",
+      "match": ["only an empty folder can be deleted"]
+    },
+    {
+      "code": "FOLDER_TOP",
+      "en": "The top files folder can't be changed.",
+      "match": ["the top files folder can't be changed"]
+    },
+    {
+      "code": "FOLDER_REQUIRED",
+      "en": "Choose a folder to move the file to.",
+      "match": ["a folder to move the file to is required"]
+    },
+    {
+      "code": "FILES_TO_MOVE",
+      "en": "Choose from 1 to {max} files to move.",
+      "match": ["name from 1 to (?<max>\\d+) files to move"]
+    },
+    {
+      "code": "FILE_MOVE_FAILED",
+      "en": "The file could not be moved.",
+      "match": ["unable to move file"]
     },
     {
       "code": "FILE_NAME_INVALID",

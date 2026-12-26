@@ -510,5 +510,10 @@
   "whatShouldHappenWithImages": "What should happen with these images?",
   "imagesDropCancelled": "The images were uploaded to your site files but not placed on the page.",
   "noBlocksMatch": "No blocks match \"{text}\"",
-  "blocksShown": "Blocks shown: {count}"
+  "blocksShown": "Blocks shown: {count}",
+  "openFolderTitle": "Open folder",
+  "openFolder": "Open folder {name}",
+  "folderEmpty": "This folder is empty. Drop files above to upload them here.",
+  "folderFiles": "{n} files",
+  "uploadToFolder": "Upload to folder"
 }
