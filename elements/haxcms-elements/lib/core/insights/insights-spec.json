@@ -845,8 +845,6 @@
   },
   "unavailable": {
     "outsideLinkStatus": "Available when this site is open on a HAXcms server",
-    "youtubeCaptions": "Needs a server-side YouTube lookup",
-    "videoDuration": "Needs a server-side YouTube lookup",
     "mediaIndexRebuild": "Available when this site is open on a HAXcms server",
     "savedHistory": "Available when this site is open on a HAXcms server",
     "schedules": "Available when this site is open on a HAXcms server",

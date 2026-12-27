@@ -61,8 +61,6 @@ describe("insights-analyzer: shape", () => {
   it("marks every server-only feature unavailable with what it needs", () => {
     [
       "outsideLinkStatus",
-      "youtubeCaptions",
-      "videoDuration",
       "mediaIndexRebuild",
       "savedHistory",
       "schedules",
@@ -75,9 +73,7 @@ describe("insights-analyzer: shape", () => {
         .empty;
     });
     expect(results.links.outsideLinkStatus.available).to.equal(false);
-    expect(results.media.videoMinutes.available).to.equal(false);
     expect(results.media.rebuildIndex.available).to.equal(false);
-    expect(results.accessibility.youtubeCaptions.available).to.equal(false);
     expect(results.accessibility.bulkAltSave).to.deep.equal({
       maxPagesPerSave: 20,
     });
@@ -347,7 +343,6 @@ describe("insights-analyzer: accessibility", () => {
       withoutTrack: 2,
       youtube: 3,
     });
-    expect(c["1.2.2"].unavailable.available).to.equal(false);
     expect(c["1.3.1"].state).to.equal("fails");
     expect(c["1.3.1"].params).to.include({
       extraH1Pages: 1,
@@ -570,6 +565,45 @@ describe("insights-analyzer: media", () => {
     });
     expect(results.media.videosPerPage.map((b) => b.count)).to.deep.equal([
       16, 1, 1, 0, 0,
+    ]);
+  });
+
+  it("lists each YouTube video once, from players and embeds, with its pages", async () => {
+    const id = (n) => `abcdefghij${n}`;
+    const page = (name, html) => ({
+      item: { id: name, title: name, slug: name, metadata: {} },
+      html,
+    });
+    const pages = [
+      page(
+        "a",
+        `<video-player source="https://www.youtube.com/watch?list=PL1&amp;v=${id(1)}&amp;t=5"></video-player>
+        <video-player source="https://youtu.be/${id(2)}?si=x" track="c.vtt"></video-player>
+        <iframe src="https://www.youtube-nocookie.com/embed/${id(1)}?rel=0"></iframe>
+        <video-player source="https://www.youtube.com/shorts/${id(3)}"></video-player>
+        <iframe src="https://www.youtube.com/embed/videoseries?list=PL1"></iframe>
+        <video-player source="https://www.youtube.com/playlist?list=PL1"></video-player>
+        <video-player source="https://vimeo.com/watch?v=${id(4)}"></video-player>`,
+      ),
+      page("b", `<iframe src="//www.youtube.com/embed/${id(2)}"></iframe>`),
+    ];
+    const out = analyzeSite(
+      pages,
+      { items: pages.map((p) => p.item), metadata: {} },
+      await loadSpec(),
+      RESULT_OPTIONS,
+    );
+    expect(
+      out.media.youtube.map((v) => [
+        v.id,
+        v.hasTrack,
+        v.pages.map((p) => p.slug).join(),
+      ]),
+    ).to.have.deep.members([
+      [id(1), false, "a"],
+      // captions in HAX on one page, none on the other
+      [id(2), false, "a,b"],
+      [id(3), false, "a"],
     ]);
   });
 

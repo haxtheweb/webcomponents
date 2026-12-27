@@ -73,7 +73,7 @@
  *                  params, unavailable? }],
  *     headingErrors: [{ pageId, title, slug, chips }],
  *     contrast: [{ id, fg, bg, ratio, passes }],
- *     errors, youtubeCaptions: unavailable,
+ *     errors,
  *     bulkAltSave: { maxPagesPerSave } },
  *   content: { kpis, sections: [row], longest: [row], readTime: [bucket],
  *              thin: [{ pageId, slug, title, words, empty, what }],
@@ -96,7 +96,7 @@
  *   media: { kpis, videosPerPage: [bucket],
  *            noMedia: [{ pageId, slug, title }],
  *            bySection: [row], mediaIndex: { videos, images }, pages: [row],
- *            videoMinutes: unavailable, rebuildIndex: unavailable,
+ *            youtube: [{ id, hasTrack, pages }], rebuildIndex: unavailable,
  *            titleRows: [attrRow + { status: "missing"|"generic"|"ok" }],
  *            titleSave: { note, srcAttributes, genericWords,
  *                         maxPagesPerSave } },
@@ -315,6 +315,28 @@ function hostOf(url) {
   const value = String(url || "").trim();
   const m = /^(?:[a-z][a-z0-9+.-]*:)?\/\/([^/?#:]+)/i.exec(value);
   return m ? m[1].toLowerCase() : "";
+}
+
+/**
+ * The id of the video a YouTube address plays, or "" when it is not one
+ * video (a playlist, a channel). hosts is the set of YouTube's own hosts.
+ */
+function youtubeId(address, hosts) {
+  const value = String(address || "").trim();
+  const host = hostOf(value);
+  if (!hosts.has(host)) {
+    return "";
+  }
+  const path = value.replace(/^(?:[a-z][a-z0-9+.-]*:)?\/\/[^/?#]+/i, "");
+  const m =
+    host === "youtu.be"
+      ? /^\/([A-Za-z0-9_-]{11})(?:[/?#]|$)/.exec(path)
+      : /^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})(?:[/?#]|$)/.exec(
+          path,
+        ) ||
+        /^\/watch\/?\?(?:[^#]*&)?v=([A-Za-z0-9_-]{11})(?:[&#]|$)/.exec(path);
+  // /embed/videoseries is how a playlist is embedded
+  return m && m[1] !== "videoseries" ? m[1] : "";
 }
 
 function toSeconds(value) {
@@ -872,6 +894,7 @@ export function pageFacts(html, item, spec, options = {}) {
       iframes.push({
         src,
         host: hostOf(src),
+        youtubeId: youtubeId(src, ytHosts),
         hasTitle:
           squash(attr(el, "title")) !== "" ||
           squash(attr(el, "aria-label")) !== "",
@@ -904,6 +927,7 @@ export function pageFacts(html, item, spec, options = {}) {
         indexed: tag === "video-player" && isIndexable(attr(el, "source")),
         host,
         youtube: ytHosts.has(host),
+        youtubeId: youtubeId(source, ytHosts),
         hasTrack,
       });
     }
@@ -1965,7 +1989,6 @@ export function siteResults(factsList, manifest, spec, options = {}) {
         withoutTrack: videosWithoutTrack,
         youtube: youtubeVideos,
       },
-      { unavailable: unavailable(spec, "youtubeCaptions") },
     ),
     C(
       "1.3.1",
@@ -2198,6 +2221,26 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       imagesByTag[img.tag] = (imagesByTag[img.tag] || 0) + 1;
     }),
   );
+  // every YouTube video once, in players and in embeds, with its pages;
+  // hasTrack only when every copy of it has captions in HAX
+  const youtubeById = new Map();
+  facts.forEach((f) =>
+    [...f.videos, ...f.iframes]
+      .filter((v) => v.youtubeId)
+      .forEach((v) => {
+        const video = youtubeById.get(v.youtubeId) || {
+          id: v.youtubeId,
+          hasTrack: true,
+          pages: [],
+        };
+        video.hasTrack = video.hasTrack && v.hasTrack === true;
+        if (!video.pages.some((p) => p.pageId === f.id)) {
+          video.pages.push({ pageId: f.id, slug: f.slug, title: pageLabel(f) });
+        }
+        youtubeById.set(v.youtubeId, video);
+      }),
+  );
+
   // what the site.json lists should hold (haxcms-nodejs lib/pageMedia.js):
   // page media with an address in the attribute the lists read. Region
   // records have no lists. Page by page, so a page with too many never hides
@@ -3232,7 +3275,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
     videosWithoutTrack,
     untrackedFacts.length,
     `${plural(videosWithoutTrack, "video has", "videos have")} no caption track in HAX`,
-    `${youtubeVideos} on YouTube; caption status there needs a server lookup`,
+    `${youtubeVideos} on YouTube; look up their captions in Reports › Accessibility`,
     untrackedFacts,
   );
   findings.sort(
@@ -3459,7 +3502,6 @@ export function siteResults(factsList, manifest, spec, options = {}) {
       headingErrors,
       contrast,
       errors: accessibilityErrors,
-      youtubeCaptions: unavailable(spec, "youtubeCaptions"),
       bulkAltSave: {
         maxPagesPerSave:
           getIn(spec, ["bulkAltSave", "maxPagesPerSave"]) || ALT_SAVE_PAGES,
@@ -3559,7 +3601,7 @@ export function siteResults(factsList, manifest, spec, options = {}) {
         images: r.images,
         tables: r.tables,
       })),
-      videoMinutes: unavailable(spec, "videoDuration"),
+      youtube: [...youtubeById.values()],
       rebuildIndex: unavailable(spec, "mediaIndexRebuild"),
       titleRows,
       titleSave: {

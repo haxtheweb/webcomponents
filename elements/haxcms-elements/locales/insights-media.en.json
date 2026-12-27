@@ -13,7 +13,6 @@
   "noMediaNote": "pages of {n}",
   "noMediaNoteOne": "pages of 1",
   "videoMinutes": "Video minutes",
-  "comingSoon": "Coming soon",
   "videosPerPage": "Videos per page",
   "pagesHint": "{n} pages",
   "pagesHintOne": "1 page",
@@ -47,8 +46,6 @@
   "inSync": "In sync",
   "rebuildHelp": "Rebuilding re-indexes every page without changing content.",
   "rebuildIndex": "Rebuild index",
-  "lengthTitle": "Video length needs a server lookup.",
-  "lengthBody": "Until then, video counts come from the page HTML and lengths are not shown.",
   "titlesHeading": "Video and embed titles",
   "titlesHint": "Screen readers announce these titles; WCAG 2.4.1 and 4.1.2",
   "titlesCaption": "Videos and embeds with their titles",
@@ -64,5 +61,8 @@
   "rebuildDone": "Rebuilt. {n} pages changed.",
   "rebuildDoneOne": "Rebuilt. 1 page changed.",
   "rebuildSame": "Every page's list was already right.",
-  "rebuildFailed": "The index could not be rebuilt."
+  "rebuildFailed": "The index could not be rebuilt.",
+  "minutesNote": "{n} of {total} YouTube videos",
+  "minutesNotAsked": "YouTube videos not looked up yet",
+  "noYoutube": "No YouTube videos to look up"
 }

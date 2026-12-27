@@ -16,7 +16,6 @@
   "ratio": "{n}:1",
   "contrastNote": "{hex} with white text · {verdict}",
   "captionsOnYoutube": "Captions on YouTube",
-  "comingSoon": "Coming soon",
   "altTitle": "Image alt text review",
   "altHint": "Pattern checks only. A person decides what the image needs.",
   "filterImages": "Filter images",
@@ -107,5 +106,8 @@
   "wcagChecksHint": "Checks of the saved pages and site settings",
   "wcag22Caption": "WCAG 2.2 AA success criteria",
   "fileMissing": "File missing",
-  "fileMissingReason": "The image file was not found at this address. Upload it in Files or fix the address on the page."
+  "fileMissingReason": "The image file was not found at this address. Upload it in Files or fix the address on the page.",
+  "captionsYoutubeNote": "videos with captions; check automatic ones",
+  "captionsNotAsked": "not looked up yet",
+  "noYoutube": "no YouTube videos to look up"
 }

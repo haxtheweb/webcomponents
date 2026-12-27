@@ -276,6 +276,31 @@ class HAXCMSDemoSitePlugins {
     return ok({ results, providers });
   }
 
+  /** Reports' YouTube lookup, with made-up lengths (youtube is on above). */
+  async callPluginOperation(plugin, operationId, options = {}) {
+    if (!(await this._load())) {
+      return {};
+    }
+    const p = this._byId(plugin);
+    if (
+      operationId !== "youtubeVideos" ||
+      !p ||
+      this._entry(p).status !== "active"
+    ) {
+      return refuse(404, "");
+    }
+    const ids = String((options.query && options.query.id) || "").split(",");
+    return ok({
+      items: ids.map((id, i) => ({
+        id,
+        contentDetails: {
+          duration: `PT${3 + i}M${10 + i}S`,
+          caption: i % 2 ? "false" : "true",
+        },
+      })),
+    });
+  }
+
   /** The Extend screen's calls, answered as the site adapter answers. */
   async makeCall(key, data = {}) {
     if (!(await this._load())) {

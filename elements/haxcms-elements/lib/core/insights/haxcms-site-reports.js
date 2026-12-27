@@ -18,6 +18,7 @@ import {
 import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { INSIGHTS_SECTIONS } from "./insights-analyzer.js";
 import { loadInsights } from "./insights-loader.js";
+import { sitePluginsApi } from "../utils/haxcms-site-plugins-api.js";
 import { cachedInsightsRecord } from "./insights-records.js";
 import { buildSectionCsv } from "./insights-csv.js";
 import {
@@ -435,6 +436,19 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
   }
 
   /** a screen asked to visit a page: close the dialog and go there */
+  /** Site Settings › Plugins, opened on the plugin a screen names */
+  _openPlugin(e) {
+    sitePluginsApi().showNext(e.detail);
+    this.dispatchEvent(
+      new CustomEvent("haxcms-site-admin-navigate", {
+        bubbles: true,
+        composed: true,
+        cancelable: false,
+        detail: { route: "plugins" },
+      }),
+    );
+  }
+
   _openPage(e) {
     const slug = e && e.detail ? e.detail.slug : "";
     if (!slug) {
@@ -708,6 +722,7 @@ class HAXCMSSiteReports extends HaxcmsAdminSectionMixin(I18NMixin(LitElement)) {
       <div
         class="screen"
         @insights-open-page="${this._openPage}"
+        @insights-open-plugin="${this._openPlugin}"
         @insights-settings-saved="${this._settingsSaved}"
         @insights-media-index-rebuilt="${this._mediaIndexRebuilt}"
       >

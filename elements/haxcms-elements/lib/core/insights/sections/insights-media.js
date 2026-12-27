@@ -7,6 +7,8 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { InsightsStyles } from "../insights-styles.js";
 import { titleStatus } from "../insights-analyzer.js";
 import "../insights-block-editor.js";
+import "../insights-youtube-videos.js";
+import { onYoutubeChange, youtubeSummary } from "../insights-youtube.js";
 import {
   mediaIndexAvailable,
   rebuildMediaIndex,
@@ -21,7 +23,7 @@ const LIMIT = 50;
  * Media screen of Reports (Insights): videos, embeds, images and tables
  * found in page HTML, per page and per section, and how many of them the
  * site.json media index knows about, with a rebuild where a HAXcms server is
- * behind the site. Video length needs a lookup that is Coming soon.
+ * behind the site, and the length of its YouTube videos.
  *
  * @element insights-media
  * @fires insights-open-page - { slug } to visit a page
@@ -70,7 +72,9 @@ class InsightsMedia extends I18NMixin(LitElement) {
       noMediaNote: "pages of {n}",
       noMediaNoteOne: "pages of 1",
       videoMinutes: "Video minutes",
-      comingSoon: "Coming soon",
+      minutesNote: "{n} of {total} YouTube videos",
+      minutesNotAsked: "YouTube videos not looked up yet",
+      noYoutube: "No YouTube videos to look up",
       videosPerPage: "Videos per page",
       pagesHint: "{n} pages",
       pagesHintOne: "1 page",
@@ -111,9 +115,6 @@ class InsightsMedia extends I18NMixin(LitElement) {
       rebuildDoneOne: "Rebuilt. 1 page changed.",
       rebuildSame: "Every page's list was already right.",
       rebuildFailed: "The index could not be rebuilt.",
-      lengthTitle: "Video length needs a server lookup.",
-      lengthBody:
-        "Until then, video counts come from the page HTML and lengths are not shown.",
       titlesHeading: "Video and embed titles",
       titlesHint: "Screen readers announce these titles; WCAG 2.4.1 and 4.1.2",
       titlesCaption: "Videos and embeds with their titles",
@@ -234,23 +235,24 @@ class InsightsMedia extends I18NMixin(LitElement) {
         .more {
           margin-top: var(--hax-ui-gap-md);
         }
-        .soon-panel {
-          display: flex;
-          gap: var(--hax-ui-gap-md);
-          align-items: flex-start;
-        }
-        .soon-panel strong {
-          color: var(--hax-ui-text);
-        }
       `,
     ];
   }
 
   connectedCallback() {
     super.connectedCallback();
+    this.__youtube = onYoutubeChange(() => this.requestUpdate());
     mediaIndexAvailable().then((ok) => {
       this._canRebuild = ok;
     });
+  }
+
+  disconnectedCallback() {
+    if (this.__youtube) {
+      this.__youtube();
+      this.__youtube = null;
+    }
+    super.disconnectedCallback();
   }
 
   _fmt(str, map) {
@@ -343,7 +345,10 @@ class InsightsMedia extends I18NMixin(LitElement) {
         ${this._renderVpp(media)} ${this._renderNoMedia(media)}
       </div>
       ${this._renderBySection(media)} ${this._renderIndex(media)}
-      ${this._renderTitles(media)} ${this._renderLengthSoon(media)}
+      ${this._renderTitles(media)}
+      <insights-youtube-videos
+        .videos="${media.youtube || []}"
+      ></insights-youtube-videos>
     </div>`;
   }
 
@@ -390,7 +395,7 @@ class InsightsMedia extends I18NMixin(LitElement) {
       .sort((a, b) => byTag[b] - byTag[a])
       .map((tag) => `${byTag[tag]} ${tag}`)
       .join(" · ");
-    const needs = this._needs("videoDuration", media.videoMinutes);
+    const yt = youtubeSummary(media.youtube);
     return html`<section class="kpis" aria-label="${this.t.keyNumbers}">
       ${this._kpi(
         this.t.videos,
@@ -420,15 +425,16 @@ class InsightsMedia extends I18NMixin(LitElement) {
         this._p(pages, this.t.noMediaNoteOne, this.t.noMediaNote),
         k.noMedia ? "warning" : "",
       )}
-      <div class="kpi soon-kpi" data-tone="soon" title="${needs}">
-        <span class="l">${this.t.videoMinutes}</span>
-        <span class="v"
-          ><span class="hax-ui-pill" data-tone="soon"
-            >${this.t.comingSoon}</span
-          ></span
-        >
-        <span class="l">${needs}</span>
-      </div>
+      ${this._kpi(
+        this.t.videoMinutes,
+        yt.found ? Math.round(yt.seconds / 60) : "–",
+        !yt.total
+          ? this.t.noYoutube
+          : yt.asked
+            ? this._fmt(this.t.minutesNote, { n: yt.found, total: yt.total })
+            : this.t.minutesNotAsked,
+        "",
+      )}
     </section>`;
   }
 
@@ -637,16 +643,6 @@ class InsightsMedia extends I18NMixin(LitElement) {
         }
       </div>
     </section>`;
-  }
-
-  _renderLengthSoon(media) {
-    const needs = this._needs("videoDuration", media.videoMinutes);
-    return html`<div class="soon-panel video-length" role="note">
-      <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
-      <div>
-        <strong>${this.t.lengthTitle}</strong> ${needs}. ${this.t.lengthBody}
-      </div>
-    </div>`;
   }
 }
 
