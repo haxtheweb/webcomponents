@@ -107,6 +107,18 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     ];
   }
 
+  /** this toolbar's settings: the site's, or the ones being previewed */
+  _toolHidden(id) {
+    return this.previewPlatform
+      ? this.previewPlatform.hiddenButtons.includes(id)
+      : HAXStore.toolbarToolHidden(id);
+  }
+  _isNovice() {
+    return this.previewPlatform
+      ? this.previewPlatform.audience === "novice"
+      : HAXStore.isPlatformAudience("novice");
+  }
+
   _platformAllowsTag(tag) {
     if (!tag) {
       return true;
@@ -143,7 +155,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
   _tools(...ids) {
     return this._filterButtonsByTag(
       ids
-        .filter((id) => !HAXStore.toolbarToolHidden(id))
+        .filter((id) => !this._toolHidden(id))
         .map((id) => this[toolbarToolGetter(id)]),
     );
   }
@@ -485,7 +497,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    * @readonly
    */
   get advancedInlineButtonGroup() {
-    const buttons = HAXStore.isPlatformAudience("novice")
+    const buttons = this._isNovice()
       ? [
           ...this._filterButtonsByTag(this.linkButtonGroup.buttons),
           ...this._tools("strikethrough"),
@@ -537,9 +549,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
   get linkButtonGroup() {
     return {
       ...super.linkButtonGroup,
-      buttons: HAXStore.toolbarToolHidden("link")
-        ? []
-        : super.linkButtonGroup.buttons,
+      buttons: this._toolHidden("link") ? [] : super.linkButtonGroup.buttons,
     };
   }
   /**
@@ -758,7 +768,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       "removeFormat",
     );
 
-    if (HAXStore.isPlatformAudience("novice")) {
+    if (this._isNovice()) {
       buttons = [
         ...this._filterButtonsByTag([
           this.h1Button,
@@ -787,7 +797,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       this.advancedInlineButtonGroup,
     ];
 
-    if (HAXStore.isPlatformAudience("novice")) {
+    if (this._isNovice()) {
       buttonGroups = [
         this.listIndentButtonGroup,
         this.basicFormattingGroup,
@@ -808,7 +818,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    * formatting bubble that appears only while text is selected
    */
   get compactConfig() {
-    if (HAXStore.isPlatformAudience("novice")) {
+    if (this._isNovice()) {
       return this.defaultConfig;
     }
     return [this.haxSymbolInsertButtonGroup, this.selectionBubbleGroup].filter(
@@ -820,7 +830,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    * the bubble layout applies (not for the novice audience)
    */
   get usesBubble() {
-    return this.barSize === "compact" && !HAXStore.isPlatformAudience("novice");
+    return this.barSize === "compact" && !this._isNovice();
   }
   /**
    * config for the active bar size
@@ -883,7 +893,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       buttons: [
         ...this._tools("bold", "italic"),
         // Remove Link lives on the link card (caret in a link)
-        ...(this._platformAllowsTag("a") && !HAXStore.toolbarToolHidden("link")
+        ...(this._platformAllowsTag("a") && !this._toolHidden("link")
           ? [this.bubbleLinkButton]
           : []),
         this.selectionMoreToggle,
@@ -970,6 +980,9 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
 
   updated(changedProperties) {
     if (super.updated) super.updated(changedProperties);
+    if (this.previewPlatform && changedProperties.has("config")) {
+      this._showPreview();
+    }
     if (this.__ready) {
       changedProperties.forEach((oldValue, propName) => {
         if (propName === "parentSchema" || propName === "target")
@@ -997,7 +1010,11 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       if (config) this.config = config;
     }
     this.bubbleMode = this.usesBubble;
-    if (this.hasUpdated && changedProperties.has("barSize")) {
+    if (
+      this.hasUpdated &&
+      (changedProperties.has("barSize") ||
+        changedProperties.has("previewPlatform"))
+    ) {
       // fewer / all tools: rebuild the buttons for the new layout
       this.__updated = false;
       const config = this.updateToolbarElements();
@@ -1304,6 +1321,12 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
         reflect: true,
       },
       /**
+       * { audience, hiddenButtons } to draw the toolbar with, in place of
+       * what the site has saved. Set before the first render, by
+       * hax-text-editor-toolbar-preview
+       */
+      previewPlatform: { type: Object, attribute: false },
+      /**
        * set when inline formatting is in the selection bubble
        */
       bubbleMode: {
@@ -1321,6 +1344,28 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       "hax-platform-config-changed",
       this._platformChanged,
     );
+  }
+
+  registerButton(button) {
+    super.registerButton(button);
+    // nothing is being edited in a preview, which would gray every button
+    if (this.previewPlatform) button.disabled = false;
+  }
+
+  /** the buttons as they look with text selected and every format open */
+  _showPreview() {
+    this.__inList = false;
+    (this.buttons || []).forEach((button) => {
+      if (["indent", "outdent"].includes(button.command)) {
+        button.style.display = "none";
+      }
+    });
+    const bubble = this.selectionBubble;
+    if (bubble && !this.__bubbleEmpty) {
+      bubble.setAttribute("data-open", "");
+      bubble.setAttribute("data-more", "");
+      bubble.setAttribute("data-tip", "up");
+    }
   }
 
   /** the site settings the buttons depend on, as one value to compare */
@@ -1481,7 +1526,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    */
   _positionSelectionBubble() {
     const bubble = this.selectionBubble;
-    if (!bubble) return;
+    if (!bubble || this.previewPlatform) return;
     const range = this.__linkEdit ? this.__linkEdit.range : this.range;
     const inScope = this.__linkEdit || (this.range && this.isRangeInScope);
     const hasSelection =

@@ -21,6 +21,7 @@ import {
   toolbarToolFor,
   toolbarToolTag,
 } from "@haxtheweb/hax-body/lib/hax-toolbar-tools.js";
+import "@haxtheweb/hax-body/lib/hax-text-editor-toolbar-preview.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
@@ -112,6 +113,9 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
       novice: "Novice",
       expert: "Expert",
       toolbarPreviewAlt: "{audience} editing toolbar preview",
+      previewNone: "no buttons",
+      previewSelected: "Selected text",
+      previewText: "shows these buttons.",
       savingEditorSettingsFailed: "Saving editor settings failed: {error}",
       changed: "changed",
     };
@@ -160,19 +164,19 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           outline-offset: 1px;
         }
         .toolbar-preview {
-          display: block;
-          width: 100%;
-          max-width: 320px;
-          /* lines up with the field column of the row above: row padding,
-             the 8px changed-dot column and its gap, then the field's own */
-          margin: var(--hax-ui-gap-lg) var(--hax-ui-gap-md) var(--hax-ui-gap-lg)
-            calc(
-              var(--hax-ui-gap-md) + 8px + var(--hax-ui-gap-md) +
-                var(--hax-ui-gap-lg)
-            );
-          border: 1px solid var(--hax-ui-line);
-          border-radius: var(--hax-ui-radius);
-          background-color: var(--hax-ui-hover);
+          position: sticky;
+          top: 0;
+          z-index: 2;
+          margin: 0 0 var(--hax-ui-gap-md);
+          padding: var(--hax-ui-gap-md);
+          border-bottom: 1px solid var(--hax-ui-line);
+          background-color: var(--hax-ui-surface);
+        }
+        /* a small window needs its height for the switches */
+        @media (max-height: 640px), (max-width: 600px) {
+          .toolbar-preview {
+            position: static;
+          }
         }
         h4 {
           margin: var(--hax-ui-gap-lg) var(--hax-ui-gap-md) var(--hax-ui-gap);
@@ -308,10 +312,6 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
   }
 
   render() {
-    const toolbarImgPath = new URL(
-      `./assets/${this.audience.toLowerCase()}.png`,
-      import.meta.url,
-    ).href;
     const changed = this.audience !== this.__baseline;
     const groups = [
       ["text", this.t.groupText],
@@ -325,6 +325,17 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
       .filter((id) => this.hiddenButtons.includes(id)).length;
     return html`
       ${!this.inShell ? html`<h2>${this.t.title}</h2>` : nothing}
+      <!-- above the switches and in view while they scroll, so each change
+           shows (haxtheweb/issues#3574) -->
+      <div class="toolbar-preview">
+        <hax-text-editor-toolbar-preview
+          .audience="${this.audience}"
+          .hiddenButtons="${this.hiddenButtons}"
+          label="${this._previewLabel(groups)}"
+          selected-text="${this.t.previewSelected}"
+          sample-text="${this.t.previewText}"
+        ></hax-text-editor-toolbar-preview>
+      </div>
       <details open data-group="audience">
         <summary>
           <simple-icon-lite
@@ -365,16 +376,6 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
             )}
           </div>
         </div>
-        <!-- the preview sits below the row, so the changed dot stays by its
-             field's label (haxtheweb/issues#3542 E4) -->
-        <img
-          class="toolbar-preview"
-          src="${toolbarImgPath}"
-          alt="${this.t.toolbarPreviewAlt.replace(
-            "{audience}",
-            () => this.audience,
-          )}"
-        />
       </details>
       <details open data-group="buttons">
         <summary>
@@ -411,6 +412,18 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           : nothing
       }
     `;
+  }
+
+  /** what the preview shows, in words */
+  _previewLabel(groups) {
+    const shown = groups
+      .flatMap(([, , ids]) => ids)
+      .filter((id) => !this.hiddenButtons.includes(id))
+      .map((id) => this.t[id]);
+    return `${this.t.toolbarPreviewAlt.replace(
+      "{audience}",
+      () => this.t[this.audience],
+    )}: ${shown.length ? shown.join(", ") : this.t.previewNone}`;
   }
 
   _renderButton(id) {

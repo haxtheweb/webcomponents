@@ -348,6 +348,11 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           transform-origin: top left;
           animation: hax-plate-pop 140ms var(--hax-ui-easing-move, ease);
         }
+        .pop.part {
+          position: static;
+          min-width: 0;
+          animation: none;
+        }
         .pop.up {
           top: auto;
           bottom: calc(100% + 6px);
@@ -653,7 +658,13 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
     );
   }
   render() {
-    const novice = HAXStore.isPlatformAudience("novice");
+    const preview = this.previewPlatform;
+    if (preview && preview.part === "alignment") {
+      return html`<div class="pop part">${this._alignmentChoices("")}</div>`;
+    }
+    const novice = preview
+      ? preview.audience === "novice"
+      : HAXStore.isPlatformAudience("novice");
     const moveDisabled =
       this.hasActiveEditingElement || !this.canMoveElement || this.viewSource;
     const sib = this._siblings;
@@ -844,7 +855,7 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
               aria-label="${this.t.modifyHTMLSource}"
               data-tip="${this.t.modifyHTMLSource}"
               ?disabled="${
-                !this.sourceView ||
+                (!this.sourceView && !preview) ||
                 this.disableOps ||
                 this.isLocked ||
                 this.editElementToggled
@@ -1603,6 +1614,8 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
 
   firstUpdated(changedProperties) {
     if (super.firstUpdated) super.firstUpdated(changedProperties);
+    // a preview keeps its own sample block
+    if (this.previewPlatform) return;
     autorun(() => {
       const _mobx_val_0 = toJS(HAXStore.activeNode);
       Promise.resolve().then(() => {
@@ -1695,6 +1708,12 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
   static get properties() {
     return {
       ...super.properties,
+      /**
+       * { audience, part } to draw the bar with, in place of what the site
+       * has saved; part "alignment" is only that piece of the Format menu.
+       * Set before the first render, by hax-text-editor-toolbar-preview
+       */
+      previewPlatform: { type: Object, attribute: false },
       activeTagIcon: {
         type: String,
       },
