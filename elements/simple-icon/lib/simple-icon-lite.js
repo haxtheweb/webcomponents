@@ -5,6 +5,18 @@
 import { html, svg, css, LitElement } from "lit";
 import { SimpleIconsetStore } from "./simple-iconset.js";
 
+// the icons on the page. One listener serves them all: a listener each made
+// every icon added or removed slower than the last, so a page with tens of
+// thousands of icons spent minutes on it (haxtheweb/issues#3261)
+const connectedIcons = new Set();
+const redrawIcons = () => {
+  [...connectedIcons].forEach((icon) => {
+    if (icon.isConnected && icon.icon) {
+      icon.setSrcByIcon(icon);
+    }
+  });
+};
+
 export const SimpleIconBehaviors = function (SuperClass) {
   return class extends SuperClass {
     static get styles() {
@@ -229,14 +241,10 @@ export const SimpleIconBehaviors = function (SuperClass) {
         super.connectedCallback();
       }
       // a design system switched which set draws HAX icon names
-      if (!this.__onAliases) {
-        this.__onAliases = () => {
-          if (this.icon) {
-            this.setSrcByIcon(this);
-          }
-        };
+      if (!connectedIcons.size) {
+        globalThis.addEventListener("simple-iconset-aliases", redrawIcons);
       }
-      globalThis.addEventListener("simple-iconset-aliases", this.__onAliases);
+      connectedIcons.add(this);
       if (this.hasUpdated && this.icon && !this.src) {
         this.setSrcByIcon(this);
       }
@@ -246,11 +254,9 @@ export const SimpleIconBehaviors = function (SuperClass) {
     }
     disconnectedCallback() {
       this.__stopWaitingForMotion();
-      if (this.__onAliases) {
-        globalThis.removeEventListener(
-          "simple-iconset-aliases",
-          this.__onAliases,
-        );
+      connectedIcons.delete(this);
+      if (!connectedIcons.size) {
+        globalThis.removeEventListener("simple-iconset-aliases", redrawIcons);
       }
       if (SimpleIconsetStore && SimpleIconsetStore.cancelHydration) {
         SimpleIconsetStore.cancelHydration(this);
