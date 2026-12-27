@@ -3724,7 +3724,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
       const extend = this._extendElement();
       if (extend && extend._configuring) {
         this._sound();
-        extend.configure("");
+        extend.closePage();
       }
       return;
     }

@@ -11,11 +11,15 @@
  *   - its screen, when its admin.yaml names one: the plugin's own GET
  *     operation answers a screen document (notice, stats, filters, table,
  *     actions) and this element draws it. Paging, filters and actions call the
- *     plugin again, so the plugin decides what is shown.
- * Every string a plugin sends is shown as text, never as HTML: lit escapes
+ *     plugin again, so the plugin decides what is shown. A screen that needs
+ *     more than those blocks is the plugin's own element instead (spec/07 7.1a,
+ *     A screen of its own): it is loaded when its page opens, from this origin
+ *     only, and reaches its plugin through the pluginHost property.
+ * Every string a screen document sends is shown as text, never as HTML: lit escapes
  * every binding here and nothing is rendered with unsafeHTML.
  * @element haxcms-system-plugin-page
  * @fires plugin-page-close the person pressed Back
+ * @fires plugin-page-unsaved the plugin's own screen has changes to save, or none any more
  * @fires plugin-page-query the screen's query changed (detail: the query)
  */
 import { LitElement, html, css, nothing } from "lit";
@@ -87,18 +91,33 @@ function shown(value) {
 }
 
 /**
- * The operation that draws a plugin's screen in a scope, or "" when it has
- * none there. A plugin turned on site by site only (enableScopes: [site])
- * has a site-scope screen; every other screen is the system's (spec/07 7.1a).
+ * What draws a plugin's screen in a scope: { operation } or { element }, or
+ * null when it has none there. A plugin turned on site by site only
+ * (enableScopes: [site]) has a site-scope screen; every other screen is the
+ * system's (spec/07 7.1a).
  */
 export function haxcmsPluginScreen(plugin, scope) {
   const admin = plugin && plugin.admin;
-  const operation = (admin && admin.screen && admin.screen.operation) || "";
+  const screen = (admin && admin.screen) || {};
+  if (!screen.operation && !screen.element) {
+    return null;
+  }
   const scopes = plugin && plugin.enableScopes;
   const siteOnly =
     Array.isArray(scopes) && scopes.length === 1 && scopes[0] === "site";
-  return siteOnly === (scope === "site") ? operation : "";
+  return siteOnly === (scope === "site") ? screen : null;
 }
+
+/** plugin code is loaded from this page's own origin only */
+function sameOrigin(url) {
+  try {
+    return new URL(String(url)).origin === globalThis.location.origin;
+  } catch {
+    return false;
+  }
+}
+
+const plainObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 
 export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   static get tag() {
@@ -129,6 +148,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       _formats: { state: true },
       _confirming: { state: true },
       _busy: { state: true },
+      /** the plugin's own screen element, once it is loaded */
+      _element: { state: true },
     };
   }
 
@@ -152,6 +173,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     this._formats = {};
     this._confirming = null;
     this._busy = false;
+    this._element = null;
+    this.__unsaved = false;
     this.t = {
       back: "Plugins",
       backLabel: "Back to the plugin list",
@@ -191,6 +214,10 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       levelInfo: "Info",
       levelWarn: "Warning",
       levelError: "Error",
+      leaveTitle: "Leave with unsaved changes?",
+      leaveText: "What you changed on this screen has not been saved.",
+      stay: "Stay",
+      discardAndLeave: "Discard changes",
     };
     this.registerLocalization({
       context: this,
@@ -503,7 +530,11 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   }
 
   get _screenOperation() {
-    return haxcmsPluginScreen(this.plugin, this.scope);
+    return (haxcmsPluginScreen(this.plugin, this.scope) || {}).operation || "";
+  }
+
+  get _screenElement() {
+    return (haxcmsPluginScreen(this.plugin, this.scope) || {}).element || "";
   }
 
   get _title() {
@@ -530,8 +561,16 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     ) {
       this.__loadedId = this.plugin.id;
       this._loadSettings();
-      if (this._screenOperation && this.plugin.status === "active") {
-        this._loadScreen(this.query || {});
+      this._setUnsaved(false);
+      this._element = null;
+      this._screenMessage = null;
+      if (this.plugin.status === "active") {
+        if (this._screenOperation) {
+          this._loadScreen(this.query || {});
+        } else if (this._screenElement) {
+          this.__elementQuery = { ...(this.query || {}) };
+          this._openElement();
+        }
       }
     }
   }
@@ -624,6 +663,12 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     if (!Object.keys(values).length) {
       return;
     }
+    // a save draws the plugin's own screen again, so what is unsaved on it
+    // would be lost
+    if (this.__unsaved) {
+      this._ifLeaving(() => this.saveSettings());
+      return;
+    }
     this._formState = "saving";
     this._formMessage = null;
     const result = await this._core("saveSystemPluginSettings", {
@@ -643,6 +688,9 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     this._applySettings(result.data || {});
     this._formState = "ready";
     this._formMessage = { tone: "on", text: this.t.saved };
+    if (this._screenElement && this.plugin.status === "active") {
+      this._openElement();
+    }
     // Save has nothing left to do and turns off: focus goes to what it did
     this.updateComplete.then(() => this._focus("#form-message"));
     this.dispatchEvent(
@@ -820,6 +868,175 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         composed: true,
         detail: { plugin: this.plugin.id, query: doc.query || query },
       }),
+    );
+  }
+
+  /* ----------------------------------------------------------------
+   * A screen the plugin draws itself
+   * ---------------------------------------------------------------- */
+
+  /**
+   * Load the plugin's element and put a new one on the page. Where its
+   * module is comes from the contributions response, which marks it as a
+   * screen; anything else, or a module on another origin, is refused.
+   */
+  async _openElement() {
+    const tag = this._screenElement;
+    const id = this.plugin.id;
+    const token = (this.__elementToken = (this.__elementToken || 0) + 1);
+    this._element = null;
+    this._setUnsaved(false);
+    this._screenState = "loading";
+    const result = await this._core("getSystemPluginContributions", {});
+    const listed =
+      result.ok && result.data && Array.isArray(result.data.admin)
+        ? result.data.admin
+        : [];
+    const entry = listed.find(
+      (e) => e && e.plugin === id && e.tag === tag && e.screen === true,
+    );
+    let element = null;
+    if (entry && sameOrigin(entry.import)) {
+      try {
+        if (!globalThis.customElements.get(tag)) {
+          await import(entry.import);
+        }
+        const defined = globalThis.customElements.get(tag);
+        const made = defined ? globalThis.document.createElement(tag) : null;
+        element = made instanceof defined ? made : null;
+      } catch (e) {
+        console.warn(`plugin ${id}: ${tag} failed to load`, e);
+      }
+    }
+    // another plugin's page, or a newer draw of this one, won
+    if (token !== this.__elementToken) {
+      return;
+    }
+    if (!element) {
+      this._screenState = "failed";
+      return;
+    }
+    element.pluginHost = this._pluginHost(token);
+    this._element = element;
+    this._screenState = "ready";
+  }
+
+  /**
+   * What a plugin's own screen gets (spec/07 7.1a, pluginHost): calls to its
+   * own operations, its place in the address, and the page's messages. It
+   * never holds a token. `token` is the draw it belongs to: an element that
+   * was replaced can no longer speak for the page.
+   */
+  _pluginHost(token) {
+    const { id } = this.plugin;
+    const current = () => token === this.__elementToken;
+    const query = () => structuredClone(this.__elementQuery || {});
+    const api = this._api();
+    const site =
+      this.scope === "site" && api && typeof api.siteInfo === "function"
+        ? api.siteInfo()
+        : null;
+    return Object.freeze({
+      plugin: Object.freeze({ id, title: this.plugin.title || id }),
+      scope: this.scope === "site" ? "site" : "system",
+      site: site ? Object.freeze(site) : null,
+      call: async (operation, options = {}) => {
+        const { params, query: values, body } = options || {};
+        let answer = null;
+        try {
+          answer = await api.callPluginOperation(id, String(operation), {
+            params: plainObject(params) ? params : {},
+            query: plainObject(values) ? values : {},
+            body: plainObject(body) ? body : {},
+          });
+        } catch (e) {
+          answer = { status: 500, message: e && e.message ? e.message : "" };
+        }
+        const outcome = this._outcome(answer);
+        if (!outcome.ok) {
+          throw Object.assign(
+            new Error(outcome.message || this.t.actionFailed),
+            {
+              status: outcome.status,
+              body: (answer && (answer.body || answer.data)) || null,
+            },
+          );
+        }
+        return outcome.data;
+      },
+      get query() {
+        return query();
+      },
+      setQuery: (values) => {
+        if (!current() || !plainObject(values)) {
+          return;
+        }
+        this.__elementQuery = structuredClone(values);
+        this.dispatchEvent(
+          new CustomEvent("plugin-page-query", {
+            bubbles: true,
+            composed: true,
+            detail: { plugin: id, query: query() },
+          }),
+        );
+      },
+      setUnsaved: (value) => {
+        if (current()) {
+          this._setUnsaved(value === true);
+        }
+      },
+      notify: (message, level = "info") => {
+        if (current()) {
+          this._screenMessage = {
+            tone: this._tone(level),
+            text: String(message),
+          };
+        }
+      },
+    });
+  }
+
+  /** what is around this page asks before leaving while this is true */
+  _setUnsaved(unsaved) {
+    if (this.__unsaved === unsaved) {
+      return;
+    }
+    this.__unsaved = unsaved;
+    this.dispatchEvent(
+      new CustomEvent("plugin-page-unsaved", {
+        bubbles: true,
+        composed: true,
+        detail: { plugin: this.__loadedId, unsaved },
+      }),
+    );
+  }
+
+  /** ask first when the plugin's own screen has unsaved changes */
+  _ifLeaving(proceed) {
+    if (!this.__unsaved) {
+      proceed();
+      return;
+    }
+    this._runAction({
+      label: this.t.leaveTitle,
+      confirm: this.t.leaveText,
+      variant: "danger",
+      icon: HaxUiAdminIcons.delete,
+      yes: this.t.discardAndLeave,
+      no: this.t.stay,
+      run: () => {
+        this._setUnsaved(false);
+        proceed();
+      },
+    });
+  }
+
+  /** back to the plugin list, asking first when there is something to lose */
+  close() {
+    this._ifLeaving(() =>
+      this.dispatchEvent(
+        new CustomEvent("plugin-page-close", { bubbles: true, composed: true }),
+      ),
     );
   }
 
@@ -1262,6 +1479,10 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
 
   async _doAction(a, file = null) {
     this._closeConfirm();
+    if (typeof a.run === "function") {
+      a.run();
+      return;
+    }
     this._busy = true;
     this._screenMessage = null;
     const request = this._actionRequest(a);
@@ -1415,7 +1636,10 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
   }
 
   _renderScreen() {
-    if (!this._screenOperation || this.plugin.status !== "active") {
+    if (
+      !(this._screenOperation || this._screenElement) ||
+      this.plugin.status !== "active"
+    ) {
       return nothing;
     }
     let body = nothing;
@@ -1429,7 +1653,10 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         <button
           type="button"
           class="hax-ui-btn"
-          @click="${() => this._loadScreen(this._query)}"
+          @click="${() =>
+            this._screenElement
+              ? this._openElement()
+              : this._loadScreen(this._query)}"
         >
           <simple-icon-lite
             icon="${HaxUiAdminIcons.refresh}"
@@ -1438,6 +1665,19 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           ${this.t.tryAgain}
         </button>
       </div>`;
+    } else if (this._screenElement) {
+      // the page's name is this screen's heading; the element starts below it
+      return html`<section aria-labelledby="page-title">
+        <p
+          class="hax-ui-message"
+          role="status"
+          data-tone="${this._screenMessage ? this._screenMessage.tone : ""}"
+          ?hidden="${!this._screenMessage}"
+        >
+          ${this._screenMessage ? this._screenMessage.text : ""}
+        </p>
+        ${this._element}
+      </section>`;
     } else {
       body = html`
         ${
@@ -1512,7 +1752,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
                   autofocus
                   @click="${() => this._closeConfirm()}"
                 >
-                  ${this.t.cancel}
+                  ${a.no || this.t.cancel}
                 </button>
                 <button
                   type="button"
@@ -1523,7 +1763,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
                     icon="${a.icon || HaxUiAdminIcons.check}"
                     aria-hidden="true"
                   ></simple-icon-lite>
-                  ${this.t.confirm}
+                  ${a.yes || this.t.confirm}
                 </button>
               </div>`
           : nothing
@@ -1540,14 +1780,8 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
         <button
           type="button"
           class="hax-ui-btn ghost"
-          aria-label="${this.t.backLabel}"
-          @click="${() =>
-            this.dispatchEvent(
-              new CustomEvent("plugin-page-close", {
-                bubbles: true,
-                composed: true,
-              }),
-            )}"
+          aria-label="${this.t.back}: ${this.t.backLabel}"
+          @click="${() => this.close()}"
         >
           <simple-icon-lite
             icon="${HaxUiAdminIcons.back}"

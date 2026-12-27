@@ -14,6 +14,7 @@ import {
   siteAdminRouteView,
 } from "../lib/core/admin/site-admin-sections.js";
 import "../lib/core/admin/haxcms-site-admin.js";
+import { sitePluginsApi } from "../lib/core/utils/haxcms-site-plugins-api.js";
 import "../lib/core/haxcms-site-details-dialog.js";
 
 const MANIFEST = {
@@ -1237,5 +1238,94 @@ describe("haxcms-site-admin Structure", () => {
     expect(!!root.querySelector(".ph")).to.equal(true);
     expect(!!root.querySelector(".ftr .save")).to.equal(true);
     expect(!!root.querySelector(".ftr .discard")).to.equal(true);
+  });
+});
+
+describe("haxcms-site-admin plugin screens", () => {
+  const api = sitePluginsApi();
+  const real = api.menuScreens;
+  let list;
+  beforeEach(() => {
+    list = [{ plugin: "builder", label: "Builder", icon: "icons:build" }];
+    api.menuScreens = async () => list;
+  });
+  afterEach(() => {
+    api.menuScreens = real;
+    api.takeShown();
+  });
+
+  async function shellOn(route, allowRoute = () => true) {
+    const shell = await fixture(html`<haxcms-site-admin></haxcms-site-admin>`);
+    shell.allowRoute = allowRoute;
+    shell.route = route;
+    await waitUntil(() => shell._pluginScreens.length);
+    await shell.updateComplete;
+    return shell;
+  }
+  const entry = (shell) =>
+    shell.shadowRoot.querySelector('[data-plugin="builder"]');
+
+  it("lists them in the launcher and opens the plugin's page", async () => {
+    const shell = await shellOn("admin");
+    expect(entry(shell).textContent).to.contain("Builder");
+    setTimeout(() => entry(shell).click());
+    const { detail } = await oneEvent(shell, "haxcms-site-admin-navigate");
+    expect(detail.route).to.equal("plugins");
+    expect(api.takeShown()).to.deep.equal({
+      plugin: "builder",
+      configure: true,
+    });
+    await expect(shell).to.be.accessible();
+  });
+
+  it("marks the entry, not Plugins, while its page is open; Plugins goes back to the list", async () => {
+    const shell = await shellOn("plugins");
+    await waitUntil(() => shell._sectionEl);
+    const plugins = () =>
+      shell.shadowRoot.querySelector('.rail-item[data-route="plugins"]');
+    expect(plugins().getAttribute("aria-current")).to.equal("page");
+    shell._sectionEl.dispatchEvent(
+      new CustomEvent("haxcms-extend-page", {
+        bubbles: true,
+        composed: true,
+        detail: { plugin: "builder" },
+      }),
+    );
+    await shell.updateComplete;
+    expect(entry(shell).getAttribute("aria-current")).to.equal("page");
+    expect(plugins().getAttribute("aria-current")).to.equal("false");
+    await expect(shell).to.be.accessible();
+    const before = shell._sectionEl;
+    plugins().click();
+    await waitUntil(() => shell._sectionEl && shell._sectionEl !== before);
+    await shell.updateComplete;
+    expect(plugins().getAttribute("aria-current")).to.equal("page");
+  });
+
+  it("asks first when the open page has unsaved changes", async () => {
+    const shell = await shellOn("plugins");
+    await waitUntil(() => shell._sectionEl);
+    shell._sectionEl.dispatchEvent(
+      new CustomEvent("haxcms-admin-section-state", {
+        detail: { dirty: true, changes: [], canSave: false },
+      }),
+    );
+    await shell.updateComplete;
+    entry(shell).click();
+    await shell.updateComplete;
+    expect(!!shell.shadowRoot.querySelector(".leave")).to.equal(true);
+    expect(api.takeShown()).to.equal(null);
+  });
+
+  it("follows plugins being turned on or off, and hides with Plugins", async () => {
+    const shell = await shellOn("admin");
+    list = [];
+    globalThis.dispatchEvent(new CustomEvent("haxcms-plugins-changed"));
+    await waitUntil(() => !shell._pluginScreens.length);
+    await shell.updateComplete;
+    expect(entry(shell)).to.equal(null);
+    list = [{ plugin: "builder", label: "Builder", icon: "" }];
+    const held = await shellOn("admin", (route) => route !== "plugins");
+    expect(entry(held)).to.equal(null);
   });
 });

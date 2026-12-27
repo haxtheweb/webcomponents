@@ -22,6 +22,8 @@ import {
   resolveSiteAdminRoute,
   siteAdminRouteView,
 } from "./site-admin-sections.js";
+import { sitePluginsApi } from "../utils/haxcms-site-plugins-api.js";
+import { PLUGINS_CHANGED } from "../utils/haxcms-plugin-front-end.js";
 
 /**
  * Remembers, across the page reload that follows a successful save, that the
@@ -131,11 +133,17 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       _canSave: { state: true },
       _leave: { state: true },
       _sectionEl: { state: true },
+      /** screens plugins added to this menu: { plugin, label, icon } */
+      _pluginScreens: { state: true },
+      /** the plugin whose page is open in the Plugins section, or "" */
+      _openPlugin: { state: true },
     };
   }
 
   constructor() {
     super();
+    this._pluginScreens = [];
+    this._openPlugin = "";
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -161,6 +169,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       featuresDescription: "Turn capabilities on or off",
       plugins: "Plugins",
       pluginsDescription: "Turn plugins on or off for this site",
+      pluginScreenDescription: "Added by a plugin on this site",
       editor: "Editor",
       editorDescription: "Experience level and toolbar",
       blocks: "Blocks",
@@ -319,6 +328,19 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
       { signal },
     );
     this.addEventListener("keydown", this._onKeydown);
+    this.addEventListener(
+      "haxcms-extend-page",
+      (e) => {
+        this._openPlugin = (e.detail && e.detail.plugin) || "";
+      },
+      { signal },
+    );
+    globalThis.addEventListener(
+      PLUGINS_CHANGED,
+      () => this._loadPluginScreens(),
+      { signal },
+    );
+    this._loadPluginScreens();
     // focus can rest on the page body while Site Settings is open (after a
     // click on empty space): Escape still closes it then
     globalThis.addEventListener(
@@ -531,6 +553,47 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     }
   }
 
+  /** plugin screens with an entry of their own; the Plugins section gates them */
+  async _loadPluginScreens() {
+    const screens = await sitePluginsApi().menuScreens();
+    if (this.isConnected) {
+      this._pluginScreens = screens;
+    }
+  }
+
+  get _visiblePluginScreens() {
+    return typeof this.allowRoute !== "function" || this.allowRoute("plugins")
+      ? this._pluginScreens
+      : [];
+  }
+
+  /** open a plugin's own page: the Plugins section, on that plugin */
+  _goPluginScreen(plugin) {
+    this._tip = null;
+    if (this._narrow) {
+      this._railOpen = false;
+    }
+    if (this.route === "plugins" && this._openPlugin === plugin) {
+      return;
+    }
+    this._sound();
+    this.requestLeave(() => {
+      sitePluginsApi().showNext({ plugin, configure: true });
+      if (this.route === "plugins") {
+        this.reload();
+        return;
+      }
+      this.dispatchEvent(
+        new CustomEvent("haxcms-site-admin-navigate", {
+          bubbles: true,
+          composed: true,
+          cancelable: false,
+          detail: { route: "plugins" },
+        }),
+      );
+    });
+  }
+
   /**
    * Build the current section again, for a re-open of the same route with
    * new values (the Reports page scope, say).
@@ -542,6 +605,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
   async _loadSection() {
     const token = ++this.__loadToken;
     this._leave = null;
+    this._openPlugin = "";
     this._changes = [];
     this._changeCount = 0;
     this._canSave = false;
@@ -891,6 +955,12 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     this._tip = null;
     if (this._narrow) {
       this._railOpen = false;
+    }
+    if (route === "plugins" && route === this.route && this._openPlugin) {
+      // Plugins picked from inside one plugin's page: back to the list
+      this._sound();
+      this.requestLeave(() => this.reload());
+      return;
     }
     if (!route || route === this.route) {
       return;
@@ -1264,12 +1334,66 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
                       </button>
                     `,
                   )}
+                  ${this._visiblePluginScreens.map(
+                    (screen) => html`
+                      <button
+                        type="button"
+                        class="acard"
+                        data-plugin="${screen.plugin}"
+                        @click="${() => this._goPluginScreen(screen.plugin)}"
+                      >
+                        <span class="ic"
+                          ><simple-icon-lite
+                            icon="${screen.icon || HaxUiAdminIcons.components}"
+                            aria-hidden="true"
+                          ></simple-icon-lite
+                        ></span>
+                        <span>
+                          <span class="name">${screen.label}</span>
+                          <span class="card-desc"
+                            >${this.t.pluginScreenDescription}</span
+                          >
+                        </span>
+                      </button>
+                    `,
+                  )}
                 </div>
               `
             : nothing
         }
       </div>
     `;
+  }
+
+  /** plugin screens in the rail, after the advanced sections */
+  _renderPluginScreens() {
+    return this._visiblePluginScreens.map(
+      (screen) => html`
+        <li>
+          <div class="rail-row">
+            <button
+              type="button"
+              class="rail-item"
+              data-plugin="${screen.plugin}"
+              aria-current="${this._onPluginScreen(screen) ? "page" : "false"}"
+              title="${this.railCollapsed ? "" : this.t.pluginScreenDescription}"
+              data-tip="${screen.label}"
+              @click="${() => this._goPluginScreen(screen.plugin)}"
+            >
+              <simple-icon-lite
+                icon="${screen.icon || HaxUiAdminIcons.components}"
+                aria-hidden="true"
+              ></simple-icon-lite>
+              <span class="label">${screen.label}</span>
+            </button>
+          </div>
+        </li>
+      `,
+    );
+  }
+
+  _onPluginScreen(screen) {
+    return this.route === "plugins" && this._openPlugin === screen.plugin;
   }
 
   /** "Includes: a, b, c" for a section's hover tooltip */
@@ -1444,7 +1568,13 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
     const collapsed = this.railCollapsed;
     return sections.map((section) => {
       const children = railChildren(section, this.allowRoute);
-      const onSection = section.route === current;
+      // a plugin screen with its own entry is where you are, not Plugins
+      const onSection =
+        section.route === current &&
+        !(
+          section.route === "plugins" &&
+          this._visiblePluginScreens.some((s) => this._onPluginScreen(s))
+        );
       // collapsed to icons there is no toggle, so the open section's
       // parts show and the rest stay folded
       const open =
@@ -1606,6 +1736,7 @@ class HAXCMSSiteAdmin extends I18NMixin(LitElement) {
                   </div>
                   <ul>
                     ${this._renderRailItems(advanced)}
+                    ${this._renderPluginScreens()}
                   </ul>`
               : nothing
           }
