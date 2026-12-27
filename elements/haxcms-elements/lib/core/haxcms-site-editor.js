@@ -345,6 +345,11 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         const _mobx_val_0 = toJS(store.platformConfig);
         Promise.resolve().then(() => {
           HAXStore.platformConfig = _mobx_val_0;
+          // not observable on purpose (settings screens hold unsaved picks
+          // made from it), so say it changed: the text toolbar rebuilds
+          globalThis.dispatchEvent(
+            new CustomEvent("hax-platform-config-changed"),
+          );
           // blocks are marked restricted when they register; a Blocks save
           // now applies without a page reload (haxtheweb/issues#3542 E2),
           // so mark them again against the saved list
@@ -5044,6 +5049,9 @@ class HAXCMSSiteEditor extends I18NMixin(LitElement) {
         },
         platform: {
           audience: audience,
+          ...(Array.isArray(detail.hiddenButtons)
+            ? { hiddenButtons: detail.hiddenButtons }
+            : {}),
         },
       },
       unavailableMessage: this.t.editorSettingsSaveEndpointUnavailable,

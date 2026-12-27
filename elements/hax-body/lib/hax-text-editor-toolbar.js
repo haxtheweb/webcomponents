@@ -8,6 +8,7 @@ import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "./hax-text-editor-button.js";
 import { HAXStore } from "./hax-store.js";
+import { toolbarToolGetter } from "./hax-toolbar-tools.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { HaxContextBehaviors } from "./hax-context-behaviors.js";
 import "./hax-text-editor-paste-button.js";
@@ -135,6 +136,18 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     });
   }
 
+  /**
+   * the buttons of these tools (hax-toolbar-tools.js), without the ones this
+   * site hides or whose block it does not allow
+   */
+  _tools(...ids) {
+    return this._filterButtonsByTag(
+      ids
+        .filter((id) => !HAXStore.toolbarToolHidden(id))
+        .map((id) => this[toolbarToolGetter(id)]),
+    );
+  }
+
   // render function
   render() {
     return super.toolbarTemplate;
@@ -253,6 +266,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     this.barSize = "full";
     this._positionSelectionBubble = this._positionSelectionBubble.bind(this);
     this._handleBubbleToggle = this._handleBubbleToggle.bind(this);
+    this._platformChanged = this._platformChanged.bind(this);
     this.addEventListener("button-toggled", this._handleBubbleToggle);
     this.__updated = false;
     this.__inList = false;
@@ -471,20 +485,20 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    * @readonly
    */
   get advancedInlineButtonGroup() {
-    let buttons = [
-      this.strikethroughButton,
-      this.markButton,
-      this.abbrButton,
-      this.languageButton,
-      this.codeButton,
-      this.kbdButton,
-      this.underlineButton,
-    ];
-
-    if (HAXStore.isPlatformAudience("novice")) {
-      buttons = [this.linkButton, this.unlinkButton, this.strikethroughButton];
-    }
-    buttons = this._filterButtonsByTag(buttons);
+    const buttons = HAXStore.isPlatformAudience("novice")
+      ? [
+          ...this._filterButtonsByTag(this.linkButtonGroup.buttons),
+          ...this._tools("strikethrough"),
+        ]
+      : this._tools(
+          "strikethrough",
+          "highlight",
+          "abbreviation",
+          "language",
+          "code",
+          "keyboardKey",
+          "underline",
+        );
 
     return {
       type: "button-group",
@@ -513,6 +527,19 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     return {
       ...super.unlinkButton,
       label: this.t.unlinkButton,
+    };
+  }
+  /**
+   * Link and Remove Link go together
+   *
+   * @readonly
+   */
+  get linkButtonGroup() {
+    return {
+      ...super.linkButtonGroup,
+      buttons: HAXStore.toolbarToolHidden("link")
+        ? []
+        : super.linkButtonGroup.buttons,
     };
   }
   /**
@@ -709,7 +736,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     return {
       type: "button-group",
       subtype: "hax-symbol-insert-button-group",
-      buttons: [this.symbolButton, this.emojiButton, this.iconButton],
+      buttons: this._tools("symbol", "emoji", "icon"),
     };
   }
 
@@ -723,24 +750,24 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
   // Button group for basic formatting: bold, italic, superscript, subscript, remove formatting
   get basicFormattingGroup() {
     // Default to expert mode if no platformConfig
-    let buttons = [
-      this.boldButton,
-      this.italicButton,
-      this.subscriptButton,
-      this.superscriptButton,
-      this.removeFormatButton,
-    ];
+    let buttons = this._tools(
+      "bold",
+      "italic",
+      "subscript",
+      "superscript",
+      "removeFormat",
+    );
 
     if (HAXStore.isPlatformAudience("novice")) {
       buttons = [
-        this.h1Button,
-        this.h2Button,
-        this.blockquoteButton,
-        this.boldButton,
-        this.italicButton,
+        ...this._filterButtonsByTag([
+          this.h1Button,
+          this.h2Button,
+          this.blockquoteButton,
+        ]),
+        ...this._tools("bold", "italic"),
       ];
     }
-    buttons = this._filterButtonsByTag(buttons);
 
     return {
       type: "button-group",
@@ -753,7 +780,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     let buttonGroups = [
       this.formatButton,
       this.listIndentButtonGroup,
-      this.alignmentPicker,
+      ...this._tools("alignment"),
       this.basicFormattingGroup,
       this.linkButtonGroup,
       this.haxSymbolInsertButtonGroup,
@@ -768,7 +795,10 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       ];
     }
 
-    return buttonGroups;
+    // a group with every tool hidden would leave its divider behind
+    return buttonGroups.filter(
+      (group) => !group.buttons || group.buttons.length > 0,
+    );
   }
 
   /**
@@ -781,7 +811,10 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     if (HAXStore.isPlatformAudience("novice")) {
       return this.defaultConfig;
     }
-    return [this.haxSymbolInsertButtonGroup, this.selectionBubbleGroup];
+    return [this.haxSymbolInsertButtonGroup, this.selectionBubbleGroup].filter(
+      (group) =>
+        group.subtype === "hax-selection-bubble" || group.buttons.length > 0,
+    );
   }
   /**
    * the bubble layout applies (not for the novice audience)
@@ -825,6 +858,18 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
         buttons: atCursor,
       });
     }
+    // nothing behind More formats: no button for it. The bubble itself
+    // stays, as Ctrl+K and a link's card open in it
+    if (bubble) {
+      const more = bubble.buttons[bubble.buttons.length - 1];
+      if (more.buttons.length === 0) {
+        bubble.buttons = bubble.buttons.filter(
+          (button) => button.className !== "hax-selection-more-toggle",
+        );
+      }
+      this.__bubbleEmpty =
+        bubble.buttons.length === 1 && more.buttons.length === 0;
+    }
     return config;
   }
   /**
@@ -836,25 +881,27 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
       type: "button-group",
       subtype: "hax-selection-bubble",
       buttons: [
-        ...this._filterButtonsByTag([this.boldButton, this.italicButton]),
+        ...this._tools("bold", "italic"),
         // Remove Link lives on the link card (caret in a link)
-        ...(this._platformAllowsTag("a") ? [this.bubbleLinkButton] : []),
+        ...(this._platformAllowsTag("a") && !HAXStore.toolbarToolHidden("link")
+          ? [this.bubbleLinkButton]
+          : []),
         this.selectionMoreToggle,
         {
           type: "button-group",
           subtype: "hax-selection-more",
-          buttons: this._filterButtonsByTag([
-            this.underlineButton,
-            this.strikethroughButton,
-            this.markButton,
-            this.abbrButton,
-            this.languageButton,
-            this.codeButton,
-            this.kbdButton,
-            this.subscriptButton,
-            this.superscriptButton,
-            this.removeFormatButton,
-          ]),
+          buttons: this._tools(
+            "underline",
+            "strikethrough",
+            "highlight",
+            "abbreviation",
+            "language",
+            "code",
+            "keyboardKey",
+            "subscript",
+            "superscript",
+            "removeFormat",
+          ),
         },
       ],
     };
@@ -1267,7 +1314,47 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     };
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    this.__platformBuilt = this._platformKey;
+    globalThis.addEventListener(
+      "hax-platform-config-changed",
+      this._platformChanged,
+    );
+  }
+
+  /** the site settings the buttons depend on, as one value to compare */
+  get _platformKey() {
+    const platform = HAXStore.platformConfig || {};
+    return JSON.stringify([
+      platform.audience,
+      platform.hiddenButtons,
+      platform.allowedBlocks ? [...platform.allowedBlocks] : null,
+    ]);
+  }
+
+  /** a saved Editor or Blocks setting changes the buttons in place */
+  _platformChanged() {
+    if (this.__platformBuilt !== this._platformKey) {
+      this.__platformBuilt = this._platformKey;
+      this._rebuildButtons();
+    }
+  }
+
+  _rebuildButtons() {
+    if (!this.hasUpdated) return;
+    this._endLinkEdit(false);
+    this.bubbleMode = this.usesBubble;
+    this.__updated = false;
+    const config = this.updateToolbarElements();
+    if (config) this.config = config;
+  }
+
   disconnectedCallback() {
+    globalThis.removeEventListener(
+      "hax-platform-config-changed",
+      this._platformChanged,
+    );
     this._listenForBubbleMoves(false);
     this._endLinkEdit(false);
     if (super.disconnectedCallback) super.disconnectedCallback();
@@ -1399,6 +1486,7 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     const inScope = this.__linkEdit || (this.range && this.isRangeInScope);
     const hasSelection =
       this.usesBubble &&
+      !this.__bubbleEmpty &&
       inScope &&
       range &&
       !range.collapsed &&

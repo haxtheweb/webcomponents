@@ -1,6 +1,7 @@
 import { fixture, expect, html, oneEvent, waitUntil } from "@open-wc/testing";
 import "../lib/core/admin/haxcms-site-admin.js";
 import "../lib/core/ui/haxcms-editor-settings-dialog-ui.js";
+import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 
 async function editorInShell() {
   const shell = await fixture(
@@ -180,5 +181,99 @@ describe("haxcms-editor-settings-dialog-ui discard after a select change", () =>
       () => pick() && pick().value === loaded,
       "the field shows the loaded value again",
     );
+  });
+});
+
+describe("haxcms-editor-settings-dialog-ui toolbar buttons", () => {
+  let platform;
+  beforeEach(() => {
+    platform = HAXStore.platformConfig;
+  });
+  afterEach(() => {
+    HAXStore.platformConfig = platform;
+  });
+
+  const show = async (hiddenButtons, audience = "expert") => {
+    HAXStore.platformConfig = {
+      audience,
+      hiddenButtons,
+      __supportedFeatures: new Set(),
+      allowedBlocks: new Set(),
+    };
+    const el = await fixture(
+      html`<haxcms-editor-settings-dialog-ui
+        in-shell
+      ></haxcms-editor-settings-dialog-ui>`,
+    );
+    await waitUntil(
+      () => el.__baselineHidden.length === hiddenButtons.length,
+      "loaded",
+    );
+    el.shadowRoot.querySelector('details[data-group="buttons"]').open = true;
+    await waitUntil(() => field(el, "bold"), "the fields are drawn");
+    return el;
+  };
+  const field = (el, id) =>
+    el.shadowRoot.querySelector(`[data-button="${id}"] simple-fields-field`);
+
+  it("shows what is hidden, stages a change and saves the hidden ids", async () => {
+    // an id this version does not know is kept
+    const el = await show(["code", "fromTheFuture"]);
+    expect(field(el, "bold").value).to.equal(true);
+    // simple-fields gives an unchecked box no value
+    expect(!!field(el, "code").value).to.equal(false);
+    expect(el.shadowRoot.querySelector(".count").textContent).to.equal(
+      "1 hidden",
+    );
+    field(el, "bold").value = false;
+    await waitUntil(() => el.hiddenButtons.includes("bold"), "staged");
+    await el.updateComplete;
+    expect(el.changedFields).to.deep.equal(["Bold"]);
+    expect(
+      el.shadowRoot.querySelector('[data-button="bold"] .dot'),
+    ).to.not.equal(null);
+    await expect(el).shadowDom.to.be.accessible();
+    setTimeout(() => el.save());
+    const e = await oneEvent(el, "haxcms-save-editor-settings");
+    expect(e.detail).to.deep.equal({
+      audience: "expert",
+      hiddenButtons: ["bold", "code", "fromTheFuture"],
+    });
+  });
+
+  it("after a save, a button can be changed back and saved again", async () => {
+    const el = await show([]);
+    el._showButton("bold", false);
+    HAXStore.platformConfig = {
+      ...HAXStore.platformConfig,
+      hiddenButtons: ["bold"],
+    };
+    globalThis.dispatchEvent(new CustomEvent("hax-platform-config-changed"));
+    expect(el.changedFields).to.deep.equal([]);
+    el._showButton("bold", true);
+    expect(el.changedFields).to.deep.equal(["Bold"]);
+    setTimeout(() => el.save());
+    const e = await oneEvent(el, "haxcms-save-editor-settings");
+    expect(e.detail.hiddenButtons).to.deep.equal([]);
+  });
+
+  it("puts a discarded button back", async () => {
+    const el = await show(["code"]);
+    field(el, "code").value = true;
+    await waitUntil(() => el.hiddenButtons.length === 0, "staged");
+    el.discard();
+    await el.updateComplete;
+    expect(el.changedFields).to.deep.equal([]);
+    await waitUntil(() => field(el, "code") && !field(el, "code").value);
+  });
+
+  it("lists only the buttons the chosen level has", async () => {
+    const el = await show([], "novice");
+    expect(
+      [...el.shadowRoot.querySelectorAll("[data-button]")].map((row) =>
+        row.getAttribute("data-button"),
+      ),
+    ).to.deep.equal(["bold", "italic", "strikethrough", "link"]);
+    expect(el.shadowRoot.textContent).to.not.include("coming soon");
   });
 });

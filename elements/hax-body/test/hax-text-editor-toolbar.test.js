@@ -1,6 +1,10 @@
 import { expect, fixture, html, waitUntil } from "@open-wc/testing";
 import { HAXStore } from "../lib/hax-store.js";
 import { HaxTextEditorToolbar } from "../lib/hax-text-editor-toolbar.js";
+import {
+  TOOLBAR_TOOL_GROUPS,
+  toolbarToolGetter,
+} from "../lib/hax-toolbar-tools.js";
 
 const supportedFeatures = [
   "addPage",
@@ -418,5 +422,112 @@ describe("hax-text-editor-toolbar links in the bubble", () => {
     toolbar._addHighlight();
     expect(wrap.querySelector("rich-text-editor-highlight")).to.not.exist;
     expect(link("plain").innerHTML).to.equal("plain");
+  });
+});
+
+// Buttons a site hides: metadata.platform.hiddenButtons (haxtheweb/issues#3574)
+describe("hax-text-editor-toolbar hidden buttons", () => {
+  let platform;
+  let inline;
+  const ids = Object.values(TOOLBAR_TOOL_GROUPS).flat();
+
+  beforeEach(() => {
+    platform = HAXStore.platformConfig;
+    inline = globalThis.HaxTextEditorToolbarConfig.inlineGizmos;
+    globalThis.HaxTextEditorToolbarConfig.inlineGizmos = {};
+  });
+  afterEach(() => {
+    HAXStore.platformConfig = platform;
+    globalThis.HaxTextEditorToolbarConfig.inlineGizmos = inline;
+  });
+
+  const configOf = (hiddenButtons, barSize = "full", audience = "expert") => {
+    HAXStore.platformConfig = {
+      ...makePlatformConfig([]),
+      audience,
+      hiddenButtons,
+    };
+    const toolbar = new HaxTextEditorToolbar();
+    toolbar.barSize = barSize;
+    toolbar.__updated = false;
+    return { toolbar, config: toolbar.updateToolbarElements() };
+  };
+  // every leaf button's label, whatever group it is in
+  const labels = (items) =>
+    items.flatMap((item) => (item.buttons ? labels(item.buttons) : item.label));
+
+  it("every id has a button, and hiding one takes away that button only", () => {
+    for (const barSize of ["full", "compact"]) {
+      const all = labels(configOf([], barSize).config);
+      ids
+        .filter((id) => id !== "alignment")
+        .forEach((id) => {
+          const { toolbar, config } = configOf([id], barSize);
+          const label = toolbar[toolbarToolGetter(id)].label;
+          expect(all, id).to.include(label);
+          const gone = all.filter((l) => !labels(config).includes(l));
+          expect(gone, id).to.deep.equal(
+            id === "link" && barSize === "full"
+              ? [label, toolbar.unlinkButton.label]
+              : [label],
+          );
+        });
+    }
+    expect(
+      configOf(["alignment"]).config.some(
+        (item) => item.type === "hax-text-editor-alignment-picker",
+      ),
+    ).to.equal(false);
+  });
+
+  it("an unknown id changes nothing", () => {
+    expect(labels(configOf(["fromTheFuture"]).config)).to.deep.equal(
+      labels(configOf([]).config),
+    );
+  });
+
+  it("leaves no empty group, and keeps the bubble for Ctrl+K and link cards", () => {
+    const full = configOf(ids).config;
+    expect(full.map((item) => item.subtype || item.type)).to.deep.equal([
+      "hax-text-editor-heading-picker",
+      "list-indent-button-group",
+    ]);
+    const { toolbar, config } = configOf(ids, "compact");
+    expect(config.map((item) => item.subtype)).to.deep.equal([
+      "hax-selection-bubble",
+    ]);
+    expect(labels(config)).to.deep.equal([]);
+    expect(toolbar.__bubbleEmpty).to.equal(true);
+    configOf([], "compact");
+  });
+
+  it("applies to the novice toolbar", () => {
+    const all = labels(configOf([], "full", "novice").config);
+    const some = labels(configOf(["link", "bold"], "full", "novice").config);
+    expect(all.filter((l) => !some.includes(l))).to.deep.equal([
+      "Bold",
+      "Link",
+      "Remove Link",
+    ]);
+  });
+
+  it("rebuilds the buttons in place when the setting is saved", async () => {
+    HAXStore.platformConfig = {
+      ...makePlatformConfig([]),
+      audience: "expert",
+      hiddenButtons: [],
+    };
+    const toolbar = await fixture(
+      html`<hax-text-editor-toolbar></hax-text-editor-toolbar>`,
+    );
+    const bold = () => toolbar.querySelector('[command="bold"]');
+    await waitUntil(bold, "bold is drawn");
+    HAXStore.platformConfig = {
+      ...HAXStore.platformConfig,
+      hiddenButtons: ["bold"],
+    };
+    globalThis.dispatchEvent(new CustomEvent("hax-platform-config-changed"));
+    await waitUntil(() => !bold(), "bold is gone");
+    expect(toolbar.querySelector('[command="italic"]')).to.not.equal(null);
   });
 });

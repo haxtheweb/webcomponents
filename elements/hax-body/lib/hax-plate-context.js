@@ -1061,6 +1061,11 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
             )
           : nothing
       }
+      ${HAXStore.toolbarToolHidden("alignment") ? nothing : this._alignmentChoices(align)}
+    `;
+  }
+  _alignmentChoices(align) {
+    return html`
       <div class="mh">${this.t.textAlignment}</div>
       <div class="seg" role="radiogroup" aria-label="${this.t.textAlignment}">
         ${[
