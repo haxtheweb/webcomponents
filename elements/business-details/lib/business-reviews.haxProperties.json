@@ -1,0 +1,42 @@
+{
+  "api": "1",
+  "type": "grid",
+  "canScale": false,
+  "canEditSource": true,
+  "contentEditable": true,
+  "gizmo": {
+    "title": "Business reviews",
+    "description": "What customers said, side by side, with a link to all of your reviews. Follows the Business details block.",
+    "icon": "icons:star",
+    "color": "orange",
+    "tags": ["Content", "business", "reviews", "testimonial", "quote", "stars"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Heading",
+        "description": "Shown above the reviews.",
+        "inputMethod": "textfield"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "saveOptions": {
+    "unsetAttributes": ["t", "info", "now"]
+  },
+  "demoSchema": [
+    {
+      "tag": "business-reviews",
+      "properties": {
+        "heading": "What people say"
+      },
+      "content": "<person-testimonial name=\"A regular\" rating=\"5\" source=\"Google\"><p>What the customer said, in their words.</p></person-testimonial><person-testimonial name=\"A first timer\" rating=\"4\" source=\"Google\"><p>What another customer said.</p></person-testimonial>"
+    }
+  ]
+}

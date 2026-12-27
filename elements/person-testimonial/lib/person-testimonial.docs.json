@@ -74,6 +74,42 @@
         "input": "textfield",
         "options": null
       }
+    },
+    {
+      "name": "rating",
+      "property": "rating",
+      "type": "number",
+      "default": "",
+      "description": "Stars the person gave, out of 5. No stars when not set.",
+      "hax": {
+        "title": "Stars",
+        "input": "number",
+        "options": null
+      }
+    },
+    {
+      "name": "source",
+      "property": "source",
+      "type": "string",
+      "default": "",
+      "description": "Where the quote came from: \"Google\", \"The Daily Item\".",
+      "hax": {
+        "title": "Where it came from",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "link",
+      "property": "link",
+      "type": "string",
+      "default": "",
+      "description": "Address of the quote at its source.",
+      "hax": {
+        "title": "Link to the original",
+        "input": "textfield",
+        "options": null
+      }
     }
   ],
   "slots": [],
@@ -147,6 +183,28 @@
           "allowedSlotWrappers": [
             "p"
           ]
+        },
+        {
+          "property": "rating",
+          "title": "Stars",
+          "description": "Stars the person gave, from 1 to 5. Leave empty for none.",
+          "inputMethod": "number",
+          "min": 0,
+          "max": 5,
+          "step": 0.5
+        },
+        {
+          "property": "source",
+          "title": "Where it came from",
+          "description": "The site or paper the quote is from.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "link",
+          "title": "Link to the original",
+          "description": "Address of the quote where it was first posted.",
+          "inputMethod": "textfield",
+          "validationType": "url"
         }
       ],
       "advanced": []
@@ -169,7 +227,7 @@
       }
     ]
   },
-  "surfaceHash": "b404dacc55a4",
+  "surfaceHash": "1e7f1dcb68c8",
   "walkthroughs": [
     {
       "id": "",
@@ -177,13 +235,13 @@
       "order": 0,
       "src": "person-testimonial.motion.json",
       "file": "lib/person-testimonial.motion.json",
-      "status": "awaiting"
+      "status": "stale"
     }
   ],
   "videos": [],
   "motion": {
     "file": "lib/person-testimonial.motion.json",
-    "status": "awaiting"
+    "status": "stale"
   },
   "video": null,
   "source": {

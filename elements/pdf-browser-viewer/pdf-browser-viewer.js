@@ -12,6 +12,9 @@ import {
 } from "@haxtheweb/d-d-d/lib/DDDBlock.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 
+// a finger-sized screen: a PDF in a small frame there is a page inside a page
+// to scroll, or on some phones only a picture of the first one
+const SMALL_TOUCH = "(pointer: coarse) and (max-width: 700px)";
 const PDF_DATA_URL = /^data:application\/pdf[;,]/i;
 /**
 @license
@@ -92,6 +95,46 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
           display: block;
           max-width: 100%;
         }
+        /* no viewer in the page: say what it is and offer to open it */
+        .open-instead {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--ddd-spacing-3) var(--ddd-spacing-4);
+          padding: var(--ddd-spacing-4);
+        }
+        .open-instead p {
+          flex: 1 1 12rem;
+          margin: 0;
+        }
+        .open-pdf {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--ddd-spacing-2);
+          box-sizing: border-box;
+          min-height: var(--ddd-spacing-12, 48px);
+          padding: var(--ddd-spacing-1, 4px) var(--ddd-spacing-5, 20px);
+          border-radius: var(--ddd-radius-rounded);
+          background-color: light-dark(
+            var(--ddd-theme-default-nittanyNavy),
+            var(--ddd-theme-default-linkLight)
+          );
+          color: light-dark(
+            var(--ddd-theme-default-white),
+            var(--ddd-theme-default-potentialMidnight)
+          );
+          font-family: var(--ddd-font-navigation);
+          font-weight: var(--ddd-font-weight-bold);
+          text-decoration: none;
+        }
+        .open-pdf:hover {
+          text-decoration: underline;
+        }
+        .open-pdf:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset);
+        }
         .ddd-block-body:fullscreen {
           background-color: light-dark(
             var(--ddd-theme-default-white),
@@ -147,6 +190,11 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
     super.connectedCallback();
     listenDDDBlockFullscreen(this._fullscreenChanged, true);
     this._detached = false;
+    this.__smallTouch = globalThis.matchMedia(SMALL_TOUCH);
+    this.__smallTouch.addEventListener("change", this._checkInline);
+    if (this.hasUpdated) {
+      this._checkInline();
+    }
   }
 
   /**
@@ -157,8 +205,27 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
    */
   disconnectedCallback() {
     listenDDDBlockFullscreen(this._fullscreenChanged, false);
+    this.__smallTouch.removeEventListener("change", this._checkInline);
     this._detached = true;
     super.disconnectedCallback();
+  }
+
+  // known only in the browser, so a page drawn on a server has the viewer
+  firstUpdated(changedProperties) {
+    if (super.firstUpdated) {
+      super.firstUpdated(changedProperties);
+    }
+    this._checkInline();
+  }
+
+  /**
+   * Whether the PDF can be read where it is: not in a browser with no PDF
+   * viewer, and not on a phone
+   */
+  _checkInline() {
+    this._openInstead =
+      globalThis.navigator.pdfViewerEnabled === false ||
+      this.__smallTouch.matches;
   }
 
   /**
@@ -227,6 +294,9 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
     if (this._detached) {
       return nothing;
     }
+    if (this._openInstead) {
+      return this.renderOpenInstead();
+    }
     return html`<object
       aria-label="${this.heading || "PDF document"}"
       data="${this.file}"
@@ -239,6 +309,32 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
         <a href="${this._safeFileHref}">${this.notSupportedLinkMessage}</a>
       </p>
     </object>`;
+  }
+
+  // an author's own words for this are kept
+  renderOpenInstead() {
+    const message =
+      this.notSupportedMessage !== this.t.notSupported
+        ? this.notSupportedMessage
+        : this.t.opensOutside;
+    const label =
+      this.notSupportedLinkMessage !== this.t.notSupportedLink
+        ? this.notSupportedLinkMessage
+        : this.t.openPdf;
+    return html`<div class="open-instead">
+      <p>${message}</p>
+      <a
+        class="open-pdf"
+        href="${this._safeFileHref}"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><simple-icon-lite
+          icon="icons:open-in-new"
+          aria-hidden="true"
+        ></simple-icon-lite
+        >${label}</a
+      >
+    </div>`;
   }
 
   renderHeader() {
@@ -288,7 +384,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
                 : nothing
             }
             ${
-              this._canFullscreen
+              this._canFullscreen && !this._openInstead
                 ? html`<button
                     class="ddd-block-action"
                     type="button"
@@ -416,6 +512,7 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
       },
       _fullscreen: { type: Boolean, state: true },
       _detached: { type: Boolean, state: true },
+      _openInstead: { type: Boolean, state: true },
     };
   }
 
@@ -433,6 +530,8 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
         "It appears your Web browser is not configured to display PDF files. No worries, just",
       notSupportedLink: "click here to download the PDF file.",
       download: "Download",
+      opensOutside: "This PDF opens on its own page.",
+      openPdf: "Open the PDF",
     };
     this.registerLocalization({
       context: this,
@@ -441,6 +540,8 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
         "/../",
     });
     this._fullscreen = false;
+    this._openInstead = false;
+    this._checkInline = this._checkInline.bind(this);
     this._fullscreenChanged = this._fullscreenChanged.bind(this);
     this.file = undefined;
     // translated defaults; authored values are left alone
@@ -462,7 +563,10 @@ class PdfBrowserViewer extends I18NMixin(LitElement) {
    * Downloads the pdf file
    */
   _download() {
-    globalThis.location = this.file;
+    const href = this._safeFileHref;
+    if (href) {
+      globalThis.location = href;
+    }
   }
   /**
    * haxProperties integration via file reference

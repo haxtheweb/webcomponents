@@ -2,12 +2,13 @@
 
 Blocks for a small business site: when it is open, where it is, how to reach it and what things cost.
 
-| Block                           | What it does                                                                                                 |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `business-details`              | Hours, address, phone, email and an order link. Put one in the site's footer region and it is on every page. |
-| `business-hours`                | Whether it is open now, and the week. `now-only` leaves the week out.                                        |
-| `business-location`             | Address, directions and a map. The map waits for the visitor's consent. `no-map` leaves it out.              |
-| `price-list`, `price-list-item` | A menu or a list of services with prices.                                                                    |
+| Block                           | What it does                                                                                                                                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `business-details`              | Hours, address, phone, email and an order link. Put one in the site's footer region and it is on every page.                                                                                    |
+| `business-hours`                | Whether it is open now, and the week. `now-only` leaves the week out.                                                                                                                           |
+| `business-location`             | Address, directions and a map. The map waits for the visitor's consent. `no-map` leaves it out.                                                                                                 |
+| `business-reviews`              | Reviews side by side (`person-testimonial` in each), and a link to all of them. Writes no review data for search engines: Google shows no stars for a business that marks up reviews of itself. |
+| `price-list`, `price-list-item` | A menu or a list of services with prices.                                                                                                                                                       |
 
 `business-hours`, `business-location` and `main-street-theme` show the details of the `business-details` block on the page, so a change is made in one place. The block also writes schema.org data to the page for search engines.
 

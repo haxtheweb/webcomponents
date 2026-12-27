@@ -9,5 +9,7 @@
   "closed": "Closed",
   "getDirections": "Get directions",
   "mapOf": "Map of {place}",
-  "nothingYet": "Add a Business details block to this page or to the footer, and its details show here."
+  "nothingYet": "Add a Business details block to this page or to the footer, and its details show here.",
+  "readReviews": "Read our reviews",
+  "readReviewsOn": "Read our reviews on {site}"
 }

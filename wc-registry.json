@@ -767,5 +767,6 @@
   "business-location": "@haxtheweb/business-details/lib/business-location.js",
   "price-list": "@haxtheweb/business-details/lib/price-list.js",
   "price-list-item": "@haxtheweb/business-details/lib/price-list-item.js",
-  "main-street-theme": "@haxtheweb/main-street-theme/main-street-theme.js"
+  "main-street-theme": "@haxtheweb/main-street-theme/main-street-theme.js",
+  "business-reviews": "@haxtheweb/business-details/lib/business-reviews.js"
 }

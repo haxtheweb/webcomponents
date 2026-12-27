@@ -19,6 +19,8 @@ const FIELDS = [
   "timeZone",
   "orderLink",
   "orderLabel",
+  "reviewLink",
+  "reviewSite",
 ];
 
 /**
@@ -67,6 +69,10 @@ export class BusinessDetails extends BusinessBlock {
       /** where people order or book */
       orderLink: { type: String, attribute: "order-link" },
       orderLabel: { type: String, attribute: "order-label" },
+      /** where people read and leave reviews */
+      reviewLink: { type: String, attribute: "review-link" },
+      /** what that site is called: Google, Yelp */
+      reviewSite: { type: String, attribute: "review-site" },
     };
   }
 
@@ -117,6 +123,12 @@ export class BusinessDetails extends BusinessBlock {
           );
           gap: var(--ddd-spacing-8);
         }
+        @media print {
+          .parts {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--ddd-spacing-5);
+          }
+        }
         .name {
           margin: 0;
           font-weight: var(--ddd-font-weight-bold);
@@ -128,7 +140,7 @@ export class BusinessDetails extends BusinessBlock {
   render() {
     const info = this.info;
     const reach =
-      info.phone || info.email || info.orderLink
+      info.phone || info.email || info.orderLink || info.reviewLink
         ? html`<section>
             ${this._label(this.t.contact)}${this._contact(info)}
           </section>`

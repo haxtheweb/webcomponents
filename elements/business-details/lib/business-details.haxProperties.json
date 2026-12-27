@@ -110,6 +110,18 @@
         "title": "Order button text",
         "description": "Such as Order online or Book a table.",
         "inputMethod": "textfield"
+      },
+      {
+        "property": "reviewLink",
+        "title": "Reviews link",
+        "description": "Where people read and leave reviews of you, such as your page on Google.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "reviewSite",
+        "title": "Reviews site",
+        "description": "What that site is called, such as Google.",
+        "inputMethod": "textfield"
       }
     ],
     "advanced": [],

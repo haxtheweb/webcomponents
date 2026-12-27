@@ -962,6 +962,23 @@
       "tags": ["Content", "business", "map", "address", "directions"]
     },
     {
+      "tag": "business-reviews",
+      "title": "Business reviews",
+      "description": "What customers said, side by side, and a link to all of the reviews. The link comes from the Business details block, which is usually in the footer. It writes no review data for search engines: Google shows no stars for a business that marks up reviews of itself.",
+      "package": "@haxtheweb/business-details",
+      "import": "@haxtheweb/business-details/lib/business-reviews.js",
+      "type": "grid",
+      "haxCapable": true,
+      "tags": [
+        "Content",
+        "business",
+        "reviews",
+        "testimonial",
+        "quote",
+        "stars"
+      ]
+    },
+    {
       "tag": "carbon-theme",
       "title": "",
       "description": "A HAXcms theme in the IBM Carbon UI Shell layout (dark 48px header, side navigation, content area), built on the Carbon DDD bridge: every HAX block reads --ddd-* tokens, which point at Carbon tokens while this theme is active.",

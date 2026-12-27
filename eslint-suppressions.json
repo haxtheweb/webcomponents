@@ -1510,7 +1510,7 @@
   },
   "elements/pdf-browser-viewer/pdf-browser-viewer.js": {
     "haxtheweb-url/unsanitized-url-sink": {
-      "count": 2
+      "count": 1
     }
   },
   "elements/play-list/play-list.js": {

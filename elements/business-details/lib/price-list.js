@@ -78,6 +78,26 @@ export class PriceList extends DDDSuper(LitElement) {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
         }
+        /* a sheet of paper is wide enough for the two columns */
+        @media print {
+          :host {
+            margin: var(--ddd-spacing-4) 0;
+          }
+          h2 {
+            font-size: var(--ddd-font-size-s);
+            break-after: avoid;
+          }
+          .intro {
+            margin: 0 0 var(--ddd-spacing-2);
+            line-height: var(--ddd-lh-120);
+          }
+          .items {
+            gap: var(--ddd-spacing-2) var(--ddd-spacing-8);
+          }
+          :host([columns="2"]) .items {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
       `,
     ];
   }
