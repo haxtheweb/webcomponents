@@ -67,7 +67,6 @@
   "linkStatus": "Outside link status",
   "statusHttp": "HTTP status of outside links and embed sources",
   "statusRedirects": "Redirect chains and http to https upgrades",
-  "statusWeekly": "Weekly re-check and newly broken alerts",
   "checkOutside": "Check outside links",
   "checkAgain": "Check again",
   "notCheckedYet": "Not checked yet",
@@ -102,5 +101,13 @@
   "noProblems": "Every checked outside link answered.",
   "noOutsideToCheck": "No outside links to check.",
   "linkFindingsHint": "From the links on each page and the addresses of the site's pages",
-  "needsServer": "Needs a server"
+  "needsServer": "Needs a server",
+  "recheckLabel": "Check outside links again",
+  "recheckHelp": "Runs in the background when someone who can edit this site opens it. Links that worked and stopped show in the bell on the dashboard.",
+  "recheckOff": "Never",
+  "recheck7": "Every week",
+  "recheck30": "Every month",
+  "recheck90": "Every 3 months",
+  "lastChecked": "Last checked {date}",
+  "stoppedOn": "Stopped working {date}"
 }

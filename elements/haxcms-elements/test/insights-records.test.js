@@ -102,7 +102,7 @@ describe("insights-records", () => {
       expect((await saveInsightsSettings({ rescanDays: 7 })).ok).to.equal(
         false,
       );
-      expect(await rescanInsightsWhenDue({ now: NOW })).to.equal(false);
+      expect(await rescanInsightsWhenDue({ now: NOW })).to.equal(null);
     } finally {
       MicroFrontendRegistry.has = has;
     }
@@ -175,11 +175,12 @@ describe("insights-records", () => {
     let scans = 0;
     const scan = async () => {
       scans++;
+      return RESULTS;
     };
     backend = useBackend(kept(7, NOW - 8 * DAY));
-    expect(await rescanInsightsWhenDue({ scan, now: NOW })).to.equal(true);
+    expect(await rescanInsightsWhenDue({ scan, now: NOW })).to.equal(RESULTS);
     expect(await rescanInsightsWhenDue({ scan, now: NOW - 5 * DAY })).to.equal(
-      false,
+      null,
     );
     expect(scans).to.equal(1);
     expect(
@@ -189,7 +190,7 @@ describe("insights-records", () => {
           throw new Error("offline");
         },
       }),
-    ).to.equal(false);
+    ).to.equal(null);
   });
 });
 

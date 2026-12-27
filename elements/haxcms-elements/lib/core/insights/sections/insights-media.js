@@ -7,6 +7,10 @@ import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { InsightsStyles } from "../insights-styles.js";
 import { titleStatus } from "../insights-analyzer.js";
 import "../insights-block-editor.js";
+import {
+  mediaIndexAvailable,
+  rebuildMediaIndex,
+} from "../insights-media-index.js";
 
 const TITLE_TONE = { missing: "danger", generic: "warning", ok: "success" };
 
@@ -16,11 +20,12 @@ const LIMIT = 50;
  * `insights-media`
  * Media screen of Reports (Insights): videos, embeds, images and tables
  * found in page HTML, per page and per section, and how many of them the
- * site.json media index knows about. Video length and rebuilding the index
- * need the server, so they show as Coming soon.
+ * site.json media index knows about, with a rebuild where a HAXcms server is
+ * behind the site. Video length needs a lookup that is Coming soon.
  *
  * @element insights-media
  * @fires insights-open-page - { slug } to visit a page
+ * @fires insights-media-index-rebuilt - site.json changed on the server
  */
 class InsightsMedia extends I18NMixin(LitElement) {
   static get tag() {
@@ -32,6 +37,10 @@ class InsightsMedia extends I18NMixin(LitElement) {
       results: { type: Object, attribute: false },
       density: { type: String, reflect: true },
       _expanded: { state: true },
+      _canRebuild: { state: true },
+      _rebuilding: { state: true },
+      _rebuildNote: { state: true },
+      _rebuildFailed: { state: true },
     };
   }
 
@@ -40,6 +49,10 @@ class InsightsMedia extends I18NMixin(LitElement) {
     this.results = null;
     this.density = "default";
     this._expanded = {};
+    this._canRebuild = false;
+    this._rebuilding = false;
+    this._rebuildNote = "";
+    this._rebuildFailed = false;
     this.t = this.t || {};
     this.t = {
       ...this.t,
@@ -93,6 +106,11 @@ class InsightsMedia extends I18NMixin(LitElement) {
       inSync: "In sync",
       rebuildHelp: "Rebuilding re-indexes every page without changing content.",
       rebuildIndex: "Rebuild index",
+      rebuilding: "Rebuilding…",
+      rebuildDone: "Rebuilt. {n} pages changed.",
+      rebuildDoneOne: "Rebuilt. 1 page changed.",
+      rebuildSame: "Every page's list was already right.",
+      rebuildFailed: "The index could not be rebuilt.",
       lengthTitle: "Video length needs a server lookup.",
       lengthBody:
         "Until then, video counts come from the page HTML and lengths are not shown.",
@@ -210,6 +228,9 @@ class InsightsMedia extends I18NMixin(LitElement) {
           color: var(--hax-ui-text-muted);
           font-size: var(--hax-ui-admin-font-size-xs);
         }
+        .needs[data-tone="danger"] {
+          color: var(--hax-ui-danger);
+        }
         .more {
           margin-top: var(--hax-ui-gap-md);
         }
@@ -223,6 +244,13 @@ class InsightsMedia extends I18NMixin(LitElement) {
         }
       `,
     ];
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    mediaIndexAvailable().then((ok) => {
+      this._canRebuild = ok;
+    });
   }
 
   _fmt(str, map) {
@@ -520,6 +548,30 @@ class InsightsMedia extends I18NMixin(LitElement) {
     </section>`;
   }
 
+  async _rebuild() {
+    this._rebuilding = true;
+    this._rebuildNote = "";
+    const answer = await rebuildMediaIndex();
+    this._rebuilding = false;
+    this._rebuildFailed = !answer.ok;
+    if (!answer.ok) {
+      this._rebuildNote = answer.message || this.t.rebuildFailed;
+      return;
+    }
+    this._rebuildNote =
+      answer.changed === 0
+        ? this.t.rebuildSame
+        : answer.changed === 1
+          ? this.t.rebuildDoneOne
+          : this._fmt(this.t.rebuildDone, { n: answer.changed });
+    this.dispatchEvent(
+      new CustomEvent("insights-media-index-rebuilt", {
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
   _renderIndex(media) {
     const idx = media.mediaIndex || {};
     const needs = this._needs("mediaIndexRebuild", media.rebuildIndex);
@@ -565,17 +617,24 @@ class InsightsMedia extends I18NMixin(LitElement) {
       </div>
       <div class="rebuild">
         <p class="help">${this.t.rebuildHelp}</p>
-        <button
-          type="button"
-          class="sbtn rebuild-index"
-          aria-disabled="true"
-          title="${needs}"
-          aria-describedby="rebuild-needs"
-        >
-          ${this.t.rebuildIndex}
-          <span class="hax-ui-pill" data-tone="soon">${this.t.comingSoon}</span>
-        </button>
-        <span id="rebuild-needs" class="needs">${needs}</span>
+        ${
+          this._canRebuild
+            ? html`<button
+                  type="button"
+                  class="sbtn rebuild-index"
+                  ?disabled="${this._rebuilding}"
+                  @click="${this._rebuild}"
+                >
+                  ${this._rebuilding ? this.t.rebuilding : this.t.rebuildIndex}
+                </button>
+                <span
+                  class="needs"
+                  role="status"
+                  data-tone="${this._rebuildFailed ? "danger" : ""}"
+                  >${this._rebuildNote}</span
+                >`
+            : html`<span class="needs">${needs}</span>`
+        }
       </div>
     </section>`;
   }

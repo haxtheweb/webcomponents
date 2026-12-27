@@ -1,4 +1,6 @@
-import { fixture, expect, html, oneEvent } from "@open-wc/testing";
+import { fixture, expect, html, oneEvent, waitUntil } from "@open-wc/testing";
+import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-frontend-registry.js";
+import { MEDIA_INDEX_OPERATION } from "../lib/core/insights/insights-media-index.js";
 import { analyzeSite } from "../lib/core/insights/insights-analyzer.js";
 import "../lib/core/insights/sections/insights-media.js";
 import {
@@ -77,19 +79,47 @@ describe("insights-media screen", () => {
     ).to.match(/videos, \d+ embeds, \d+ images/);
     const idx = el.shadowRoot.querySelector(".media-index").textContent;
     expect(idx).to.include("2 missing");
-    expect(idx).to.include("8 missing");
+    expect(idx).to.include("6 missing");
   });
 
-  it("renders Coming soon controls disabled with needs text", () => {
-    const btn = el.shadowRoot.querySelector(".rebuild-index");
-    expect(btn.getAttribute("aria-disabled")).to.equal("true");
-    expect(btn.getAttribute("title")).to.equal(
+  it("says what video length and the rebuild need where there is no server", () => {
+    expect(el.shadowRoot.querySelector(".rebuild-index")).to.equal(null);
+    expect(el.shadowRoot.querySelector(".rebuild").textContent).to.include(
       results.media.rebuildIndex.needs,
     );
     expect(
       el.shadowRoot.querySelector(".soon-kpi").getAttribute("title"),
     ).to.equal(results.media.videoMinutes.needs);
     expect(text(el)).to.include("Needs a server-side YouTube lookup");
+  });
+
+  it("rebuilds the index on the server and asks for a new scan", async () => {
+    const { has, call } = MicroFrontendRegistry;
+    let answer = { status: 200, data: { pages: 9, changed: 2 } };
+    MicroFrontendRegistry.has = (name) => name === MEDIA_INDEX_OPERATION;
+    MicroFrontendRegistry.call = async () => answer;
+    try {
+      const live = await fixture(
+        html`<insights-media .results="${results}"></insights-media>`,
+      );
+      await waitUntil(() => live.shadowRoot.querySelector(".rebuild-index"));
+      const button = live.shadowRoot.querySelector(".rebuild-index");
+      const note = () =>
+        live.shadowRoot.querySelector(".rebuild [role=status]").textContent;
+      const asked = oneEvent(live, "insights-media-index-rebuilt");
+      button.click();
+      await asked;
+      await live.updateComplete;
+      expect(note()).to.equal("Rebuilt. 2 pages changed.");
+      expect(button.disabled).to.equal(false);
+      await expect(live).to.be.accessible();
+      answer = { status: 503, data: { message: "This site is busy" } };
+      button.click();
+      await waitUntil(() => note() === "This site is busy");
+    } finally {
+      MicroFrontendRegistry.has = has;
+      MicroFrontendRegistry.call = call;
+    }
   });
 
   it("opens pages without media from their own slug", async () => {

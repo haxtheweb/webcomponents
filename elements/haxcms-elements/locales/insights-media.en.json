@@ -59,5 +59,10 @@
   "titleGeneric": "Generic",
   "titleOk": "Looks OK",
   "filesList": "The site's list of files",
-  "inFilesList": "In the site's list of files"
+  "inFilesList": "In the site's list of files",
+  "rebuilding": "Rebuilding…",
+  "rebuildDone": "Rebuilt. {n} pages changed.",
+  "rebuildDoneOne": "Rebuilt. 1 page changed.",
+  "rebuildSame": "Every page's list was already right.",
+  "rebuildFailed": "The index could not be rebuilt."
 }

@@ -69,7 +69,6 @@ describe("insights-analyzer: shape", () => {
       "editHistory",
       "thresholdSettings",
       "cli",
-      "linkRecheck",
     ].forEach((key) => {
       expect(results.unavailable[key].available, key).to.equal(false);
       expect(results.unavailable[key].needs, key).to.be.a("string").and.not
@@ -574,10 +573,37 @@ describe("insights-analyzer: media", () => {
     ]);
   });
 
+  it("counts for the index what the index lists, page by page, without regions", async () => {
+    const page = (id, html, metadata) => ({
+      item: { id, title: id, slug: id, metadata },
+      html,
+    });
+    const pages = [
+      page(
+        "a",
+        '<img src="a.png"><img><img src="data:image/png;base64,AA"><video src="v.mp4"></video><video-player source="https://v.test/1"></video-player>',
+        { images: [], videos: ["https://v.test/1"] },
+      ),
+      page("b", "<p>x</p>", { images: ["gone.png"] }),
+      page("r", '<img src="footer.png">', {}),
+    ];
+    const out = analyzeSite(
+      pages,
+      { items: pages.slice(0, 2).map((p) => p.item), metadata: {} },
+      await loadSpec(),
+      { ...RESULT_OPTIONS, regions: { r: "Footer" } },
+    );
+    expect(out.media.mediaIndex).to.deep.equal({
+      videos: { html: 1, index: 1, missing: 0 },
+      images: { html: 1, index: 1, missing: 1 },
+    });
+  });
+
   it("compares page HTML with the site.json media index", () => {
     expect(results.media.mediaIndex).to.deep.equal({
       videos: { html: 3, index: 1, missing: 2 },
-      images: { html: 9, index: 1, missing: 8 },
+      // the header region's two images are in no page's list
+      images: { html: 7, index: 1, missing: 6 },
     });
   });
 });

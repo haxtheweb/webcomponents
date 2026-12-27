@@ -6,6 +6,8 @@ import { LitElement, html, css, nothing } from "lit";
 import { I18NMixin } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 import { InsightsStyles } from "../insights-styles.js";
 import "../insights-url-replace.js";
+import "../insights-settings-form.js";
+import { insightsRecord } from "../insights-records.js";
 import {
   LINK_STATES,
   checkLinks,
@@ -13,6 +15,8 @@ import {
   linkCheckAvailable,
   linkCheckRunning,
   linkStatusSummary,
+  loadLinkStatus,
+  oldestLinkCheck,
   onLinkStatusChange,
 } from "../insights-link-status.js";
 
@@ -44,6 +48,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
       _filter: { state: true },
       _expanded: { state: true },
       _canCheck: { state: true },
+      _kept: { state: true },
       _checkProgress: { state: true },
       _checkError: { state: true },
       _statusTick: { state: true },
@@ -57,6 +62,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
     this._filter = "all";
     this._expanded = {};
     this._canCheck = false;
+    this._kept = false;
     this._checkProgress = null;
     this._checkError = "";
     this._statusTick = 0;
@@ -136,7 +142,15 @@ class InsightsLinks extends I18NMixin(LitElement) {
       linkStatus: "Outside link status",
       statusHttp: "HTTP status of outside links and embed sources",
       statusRedirects: "Redirect chains and http to https upgrades",
-      statusWeekly: "Weekly re-check and newly broken alerts",
+      recheckLabel: "Check outside links again",
+      recheckHelp:
+        "Runs in the background when someone who can edit this site opens it. Links that worked and stopped show in the bell on the dashboard.",
+      recheckOff: "Never",
+      recheck7: "Every week",
+      recheck30: "Every month",
+      recheck90: "Every 3 months",
+      lastChecked: "Last checked {date}",
+      stoppedOn: "Stopped working {date}",
       checkOutside: "Check outside links",
       checkAgain: "Check again",
       notCheckedYet: "Not checked yet",
@@ -187,6 +201,12 @@ class InsightsLinks extends I18NMixin(LitElement) {
     });
     linkCheckAvailable().then((ok) => {
       this._canCheck = ok;
+      if (ok) {
+        loadLinkStatus();
+      }
+    });
+    insightsRecord().then((record) => {
+      this._kept = !!record;
     });
   }
 
@@ -219,6 +239,32 @@ class InsightsLinks extends I18NMixin(LitElement) {
     });
     this._checkProgress = null;
     this._checkError = outcome && outcome.error ? outcome.error : "";
+  }
+
+  /** a time from the server as a date in the page language */
+  _day(time) {
+    const lang =
+      (globalThis.document && globalThis.document.documentElement.lang) ||
+      undefined;
+    try {
+      return new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(
+        new Date(time),
+      );
+    } catch {
+      return new Date(time).toISOString().slice(0, 10);
+    }
+  }
+
+  /**
+   * Turning re-checks on starts from what the links answer now, so check the
+   * ones with no answer straight away.
+   */
+  _recheckSaved(e) {
+    const days = e.detail && e.detail.changes.linkRecheckDays;
+    const hrefs = this._outsideUrls().map((u) => u.href);
+    if (days && linkStatusSummary(hrefs).unchecked && !this._checkProgress) {
+      this._checkOutside();
+    }
   }
 
   _stateLabel(state) {
@@ -313,22 +359,8 @@ class InsightsLinks extends I18NMixin(LitElement) {
           flex: 1;
         }
         .soon-panel .d,
-        .soon-list .d,
         .problems .d {
           display: block;
-        }
-        .soon-list {
-          list-style: none;
-          margin: var(--hax-ui-gap-md) 0 0;
-          padding: 0;
-        }
-        .soon-list li {
-          display: flex;
-          align-items: center;
-          gap: var(--hax-ui-gap-md);
-        }
-        .soon-list li .t {
-          flex: 1;
         }
         .status-bar {
           display: flex;
@@ -351,6 +383,9 @@ class InsightsLinks extends I18NMixin(LitElement) {
           display: flex;
           align-items: center;
           gap: var(--hax-ui-gap);
+        }
+        .recheck {
+          margin-top: var(--hax-ui-gap-lg);
         }
         /* the "Links to fix" sub-heading reads like h3.block, a size down */
         h4.sub {
@@ -780,7 +815,7 @@ class InsightsLinks extends I18NMixin(LitElement) {
     const summary = linkStatusSummary(urls.map((u) => u.href));
     const busy = !!this._checkProgress || linkCheckRunning();
     const p = this._checkProgress;
-    const schedNeeds = this._needs("linkRecheck", null);
+    const oldest = oldestLinkCheck(urls.map((u) => u.href));
     const problems = urls
       .map((u) => ({ url: u, row: getLinkStatus(u.href) }))
       .filter(
@@ -818,11 +853,20 @@ class InsightsLinks extends I18NMixin(LitElement) {
                   .replace("{done}", () => p.done)
                   .replace("{total}", () => p.total)
               : summary.checked
-                ? this._plural(
-                    summary.checked,
-                    this.t.checkedAllOne,
-                    this.t.checkedAll,
-                  )
+                ? [
+                    this._plural(
+                      summary.checked,
+                      this.t.checkedAllOne,
+                      this.t.checkedAll,
+                    ),
+                    oldest
+                      ? this.t.lastChecked.replace("{date}", () =>
+                          this._day(oldest),
+                        )
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
                 : !urls.length
                   ? this.t.noOutsideToCheck
                   : ""
@@ -867,18 +911,24 @@ class InsightsLinks extends I18NMixin(LitElement) {
       }
       ${summary.checked ? this._renderProblems(problems) : nothing}
       ${
-        schedNeeds
-          ? html`<ul class="soon-list">
-              <li>
-                <span class="t"
-                  >${this.t.statusWeekly}<span class="d"
-                    >${schedNeeds}</span
-                  ></span
-                ><span class="hax-ui-pill" data-tone="soon"
-                  >${this.t.comingSoon}</span
-                >
-              </li>
-            </ul>`
+        this._kept
+          ? html`<insights-settings-form
+              class="recheck"
+              @insights-settings-saved="${this._recheckSaved}"
+              .fields="${[
+                {
+                  key: "linkRecheckDays",
+                  label: this.t.recheckLabel,
+                  help: this.t.recheckHelp,
+                  options: [
+                    { value: "", text: this.t.recheckOff },
+                    { value: "7", text: this.t.recheck7 },
+                    { value: "30", text: this.t.recheck30 },
+                    { value: "90", text: this.t.recheck90 },
+                  ],
+                },
+              ]}"
+            ></insights-settings-form>`
           : nothing
       }
     </section>`;
@@ -915,6 +965,15 @@ class InsightsLinks extends I18NMixin(LitElement) {
                     >${this._stateLabel(x.row.state)}</span
                   >
                   <span class="d">${this._reasonLabel(x.row)}</span>
+                  ${
+                    x.row.brokeAt
+                      ? html`<span class="d stopped"
+                          >${this.t.stoppedOn.replace("{date}", () =>
+                            this._day(x.row.brokeAt),
+                          )}</span
+                        >`
+                      : nothing
+                  }
                 </td>
                 <td class="where">
                   ${

@@ -105,6 +105,8 @@ export class AppHaxAttention extends I18NMixin(DDD) {
       pageCheckReview: "Page check: {count} to review",
       stalePages: "{count} pages not saved in {days} days",
       stalePagesOne: "1 page not saved in {days} days",
+      brokenLinks: "{count} outside links stopped working",
+      brokenLinksOne: "1 outside link stopped working",
       releaseWelcome: "Welcome to HAX {version}",
       releaseWelcomeNoVersion: "Welcome to HAX",
       releaseWelcomeDescription: "See what's new in this release",
