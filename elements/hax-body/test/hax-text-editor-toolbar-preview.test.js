@@ -58,6 +58,79 @@ describe("hax-text-editor-toolbar-preview", () => {
     expect(alignment(el)).to.equal(false);
   });
 
+  // the two rows were laid out as one wrapped row, as wide as both together,
+  // which ran off the screen
+  it("the novice bar is as wide as its wider row, and drawn like it", async () => {
+    const el = await draw("novice");
+    await waitUntil(() => bold(el).length === 1, "bold shows");
+    const bar = el.shadowRoot.querySelector("#topcontextmenu");
+    const plate = bar.querySelector("hax-plate-context");
+    const buttons = seen(el, "[command]");
+    const width = (nodes) =>
+      Math.max(...nodes.map((node) => node.getBoundingClientRect().right)) -
+      bar.getBoundingClientRect().left;
+    const top = [...plate.shadowRoot.querySelectorAll("button")];
+    expect(bar.getBoundingClientRect().width).to.be.at.most(
+      Math.max(width(buttons), width(top)) + 16,
+    );
+    // the same button size in both rows
+    expect(buttons[0].getBoundingClientRect().height).to.equal(
+      plate.shadowRoot.querySelector("#up").getBoundingClientRect().height,
+    );
+    // nothing behind More tools, so no button for it
+    expect(
+      plate.shadowRoot.querySelector("#more").getBoundingClientRect().width,
+    ).to.equal(0);
+  });
+
+  it("the novice bar wraps inside a narrow space", async () => {
+    const el = await draw("novice");
+    el.style.width = "240px";
+    await waitUntil(() => bold(el).length === 1, "bold shows");
+    const right = el.getBoundingClientRect().right;
+    seen(el, "[command]").forEach((button) =>
+      expect(button.getBoundingClientRect().right).to.be.at.most(right),
+    );
+  });
+
+  it("More tools shows for a novice when the block brings a tool", async () => {
+    const el = await draw("novice");
+    const plate = el.shadowRoot.querySelector("hax-plate-context");
+    const more = () =>
+      plate.shadowRoot.querySelector("#more").getBoundingClientRect().width;
+    expect(more()).to.equal(0);
+    plate.ceButtons = [{ icon: "add", label: "Add item", callback: "add" }];
+    await plate.updateComplete;
+    expect(more()).to.be.above(0);
+  });
+
+  it("every toolbar gets a block's button, whichever saw it first", async () => {
+    const el = await draw("expert");
+    const tag = "test-inline-thing";
+    globalThis.dispatchEvent(
+      new CustomEvent("hax-register-properties", {
+        detail: {
+          tag,
+          properties: {
+            gizmo: { title: "Thing", icon: "add", meta: { inlineOnly: true } },
+          },
+        },
+      }),
+    );
+    await waitUntil(
+      () =>
+        [...el.shadowRoot.querySelectorAll("hax-text-editor-toolbar")].every(
+          (bar) =>
+            [...bar.querySelectorAll("hax-text-editor-button")].some(
+              (button) => button.element.gizmo.tag === tag,
+            ),
+        ),
+      "both toolbars have it",
+      { timeout: 3000 },
+    );
+    delete globalThis.HaxTextEditorToolbarConfig.inlineGizmos[tag];
+  });
+
   it("is a picture: nothing in it takes focus", async () => {
     const el = await draw("expert");
     expect(el.shadowRoot.querySelector('[role="img"]').ariaLabel).to.equal(

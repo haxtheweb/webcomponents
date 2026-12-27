@@ -1128,11 +1128,12 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
    * @memberof HaxTextEditorToolbar
    */
   async _setInlineElement(tag, props) {
-    //skip if tag is already registered
+    // skip a tag this toolbar already has. The list of them is shared, so
+    // another toolbar on the page may have added it first
     if (
       !tag ||
       !props ||
-      !!globalThis.HaxTextEditorToolbarConfig.inlineGizmos[tag] ||
+      (this.__inlineTags && this.__inlineTags.has(tag)) ||
       tag.indexOf("-") < 0
     )
       return;
@@ -1154,10 +1155,12 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     }
     if (!element.gizmo.title) element.gizmo.title = title;
     if (inline) {
-      globalThis.HaxTextEditorToolbarConfig.inlineGizmos[tag] = {
-        element: element,
-        type: "hax-text-editor-button",
-      };
+      if (!globalThis.HaxTextEditorToolbarConfig.inlineGizmos[tag]) {
+        globalThis.HaxTextEditorToolbarConfig.inlineGizmos[tag] = {
+          element: element,
+          type: "hax-text-editor-button",
+        };
+      }
       this.__updated = false;
       setTimeout((_e) => {
         // several inline gizmos can register in one tick; only the first
@@ -1180,6 +1183,9 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
     let buttons = Object.keys(
       globalThis.HaxTextEditorToolbarConfig.inlineGizmos || {},
     ).map((key) => globalThis.HaxTextEditorToolbarConfig.inlineGizmos[key]);
+    this.__inlineTags = new Set(
+      Object.keys(globalThis.HaxTextEditorToolbarConfig.inlineGizmos || {}),
+    );
     buttons = this._filterButtonsByTag(buttons);
     if (this.usesBubble) {
       return this._compactConfigWithInlineElements(buttons);

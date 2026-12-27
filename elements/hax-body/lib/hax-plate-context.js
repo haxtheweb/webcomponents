@@ -605,6 +605,19 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
     );
   }
 
+  /**
+   * whether More tools has a tool behind it. The novice bar leaves out
+   * Duplicate, HTML and Lock, so it is empty unless the block brings its own
+   */
+  _hasMore(novice) {
+    return (
+      !novice ||
+      !!this.editElementProperty ||
+      (this.ceButtons || []).length > 0 ||
+      !!this.querySelector('[slot="more"]')
+    );
+  }
+
   // ---------- render ----------
   /**
    * while a block's HTML is being edited the bar only offers Apply changes
@@ -790,7 +803,12 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           </button>
           <slot name="secondary"></slot>
         </div>
-        <div class="grp" role="group" aria-label="${this.t.moreTools}">
+        <div
+          class="grp"
+          role="group"
+          aria-label="${this.t.moreTools}"
+          ?hidden="${!this._hasMore(novice)}"
+        >
           <button
             id="more"
             type="button"

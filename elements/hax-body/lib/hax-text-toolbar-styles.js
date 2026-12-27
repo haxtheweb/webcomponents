@@ -82,11 +82,35 @@ export const HaxTextToolbarStyles = [
       border: 0;
       overflow: visible;
     }
+    /* the novice bar: the text tools are a second row, as wide as the wider
+       of the two. As a wrapped row the bar would be as wide as both together
+       and run off the screen */
+    #topcontextmenu:has(
+      > :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode])
+    ) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
     #topcontextmenu
-      :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) {
-      flex-basis: 100%;
+      > :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) {
+      width: auto;
+      margin-top: 2px;
+      border: 0;
       border-top: 1px solid var(--hax-ui-line);
-      padding-top: 1px;
+      padding-top: 2px;
+    }
+    /* rows of buttons that wrap on a phone */
+    :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode])::part(buttons) {
+      height: auto;
+    }
+    /* the block bar's divider, between groups that have a button showing */
+    :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode])
+      > .group
+      + .group:has(> :not([style*="display: none"])) {
+      border-inline-start: 1px solid var(--hax-ui-line);
+      margin-inline-start: 2px;
+      padding-inline-start: 2px;
     }
     /* inline formatting bubble: lives in the text toolbar so its
        buttons keep the toolbar's range and commands, but floats by the
@@ -195,6 +219,11 @@ export const HaxTextToolbarStyles = [
       outline: 0;
       background-color: transparent;
     }
+    :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) {
+      outline: 0;
+      background-color: transparent;
+    }
+    :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) > .group,
     :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] > .group {
       --simple-toolbar-button-width: var(--hax-ui-icon);
       --simple-toolbar-button-height: var(--hax-ui-icon);
@@ -224,6 +253,7 @@ export const HaxTextToolbarStyles = [
       line-height: normal;
       height: auto;
     }
+    :is(#textcontextmenu, .hax-text-toolbar):not([bubble-mode]) > .group .group,
     :is(#textcontextmenu, .hax-text-toolbar)[bubble-mode] > .group .group {
       border: 0;
       gap: 0;
