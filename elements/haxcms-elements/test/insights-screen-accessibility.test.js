@@ -70,7 +70,8 @@ describe("insights-accessibility", () => {
     el.shadowRoot.querySelector('.crit-filter [data-filter="all"]').click();
     await el.updateComplete;
     const row = el.shadowRoot.querySelector('tr[data-sc="1.2.2"]');
-    expect(row.textContent).to.contain(captions.unavailable.needs);
+    expect(row.textContent).to.contain(captions.found);
+    expect(row.textContent).to.not.contain("Coming soon");
   });
 
   it("has heading errors and contrast rows", async () => {
@@ -168,9 +169,9 @@ describe("insights-accessibility", () => {
     expect(el.shadowRoot.querySelector(".note").textContent).to.contain(
       "Saving needs this site open on its HAXcms server",
     );
-    const yt = el.shadowRoot.querySelector('.kpi[data-tone="soon"]');
-    expect(yt.textContent).to.contain(
-      results.accessibility.youtubeCaptions.needs,
+    expect(el.shadowRoot.querySelector('[data-tone="soon"]')).to.equal(null);
+    expect(el.shadowRoot.querySelector(".kpis").textContent).to.contain(
+      "no YouTube videos to look up",
     );
   });
 

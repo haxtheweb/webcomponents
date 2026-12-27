@@ -235,6 +235,14 @@ export class HAXCMSSitePluginsAPI {
    * names), answered as AppHaxAPI.callPluginOperation answers.
    */
   async callPluginOperation(plugin, operationId, options = {}) {
+    if (globalThis.HAXCMSContext === "demo") {
+      const { demoSitePlugins } = await import("./haxcms-demo-site-plugins.js");
+      return demoSitePlugins().callPluginOperation(
+        plugin,
+        operationId,
+        options,
+      );
+    }
     if (!PLUGIN_ID.test(String(plugin))) {
       return { status: 404, data: null, message: "" };
     }

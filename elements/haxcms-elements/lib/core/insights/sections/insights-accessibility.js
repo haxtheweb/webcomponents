@@ -10,6 +10,8 @@ import { HaxUiAdminIcons } from "@haxtheweb/d-d-d/lib/HaxUiAdminIcons.js";
 import { altStatus } from "../insights-analyzer.js";
 import { loadInsightsSpec } from "../insights-loader.js";
 import "../insights-block-editor.js";
+import "../insights-youtube-videos.js";
+import { onYoutubeChange, youtubeSummary } from "../insights-youtube.js";
 import {
   altSaveOptions,
   blockSaveAvailable,
@@ -106,7 +108,9 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       ratio: "{n}:1",
       contrastNote: "{hex} with white text · {verdict}",
       captionsOnYoutube: "Captions on YouTube",
-      comingSoon: "Coming soon",
+      captionsYoutubeNote: "videos with captions; check automatic ones",
+      captionsNotAsked: "not looked up yet",
+      noYoutube: "no YouTube videos to look up",
       altTitle: "Image alt text review",
       altHint: "Pattern checks only. A person decides what the image needs.",
       filterImages: "Filter images",
@@ -216,6 +220,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    this.__youtube = onYoutubeChange(() => this.requestUpdate());
     if (!this.spec) {
       loadInsightsSpec()
         .then((spec) => {
@@ -497,6 +502,10 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
       ${this._renderAlt(r.accessibility, items)}
       ${this._renderDescriptions(r.accessibility)}
       ${this._renderCriteria(r.accessibility)}
+      <insights-youtube-videos
+        captions-only
+        .videos="${this._youtube()}"
+      ></insights-youtube-videos>
       <div class="grid-2">
         ${this._renderHeadings(r.accessibility)}
         ${this._renderContrast(r.accessibility)}
@@ -507,12 +516,27 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
     </div>`;
   }
 
+  disconnectedCallback() {
+    if (this.__youtube) {
+      this.__youtube();
+      this.__youtube = null;
+    }
+    super.disconnectedCallback();
+  }
+
+  /** the site's YouTube videos, from the media results */
+  _youtube() {
+    const media = this.results && this.results.media;
+    return (media && media.youtube) || [];
+  }
+
   _renderKpis(a, items) {
     const k = a.kpis || {};
     const fix = items.filter((x) => x.status === "fix").length;
     const check = items.filter((x) => x.status === "check").length;
     const tc = k.themeContrast || {};
-    const yt = a.youtubeCaptions || {};
+    const yt = youtubeSummary(this._youtube());
+    const uncaptioned = yt.found - yt.captions;
     const tiles = [
       {
         l: this.t.errors,
@@ -562,6 +586,21 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
         }),
         tone: tc.passes ? "" : "danger",
       },
+      {
+        l: this.t.captionsOnYoutube,
+        v: yt.found
+          ? this._f(this.t.ofTotal, {
+              n: this._n(yt.captions),
+              total: this._n(yt.found),
+            })
+          : "–",
+        n: !yt.total
+          ? this.t.noYoutube
+          : yt.asked
+            ? this.t.captionsYoutubeNote
+            : this.t.captionsNotAsked,
+        tone: uncaptioned > 0 ? "warning" : "",
+      },
     ];
     return html`<section class="kpis" aria-label="${this.t.keyNumbers}">
       ${tiles.map(
@@ -572,15 +611,6 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
             <span class="l">${t.n}</span>
           </div>`,
       )}
-      <div class="kpi" data-tone="soon">
-        <span class="l">${this.t.captionsOnYoutube}</span>
-        <span class="v"
-          ><span class="hax-ui-pill" data-tone="soon"
-            >${this.t.comingSoon}</span
-          ></span
-        >
-        <span class="l">${yt.needs || ""}</span>
-      </div>
     </section>`;
   }
 
@@ -1186,22 +1216,7 @@ class InsightsAccessibility extends I18NMixin(LitElement) {
                             >${this._stateLabel(c.state)}</span
                           >
                         </td>
-                        <td class="found">
-                          ${c.found}
-                          ${
-                            c.unavailable && c.unavailable.available === false
-                              ? html`<span
-                                    class="hax-ui-pill"
-                                    data-tone="soon"
-                                    title="${c.unavailable.needs}"
-                                    >${this.t.comingSoon}</span
-                                  >
-                                  <span class="meta"
-                                    >${c.unavailable.needs}</span
-                                  >`
-                              : nothing
-                          }
-                        </td>
+                        <td class="found">${c.found}</td>
                         <td class="meta">${c.how}</td>
                       </tr>`,
                   )}

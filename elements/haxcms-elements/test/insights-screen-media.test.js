@@ -82,15 +82,13 @@ describe("insights-media screen", () => {
     expect(idx).to.include("6 missing");
   });
 
-  it("says what video length and the rebuild need where there is no server", () => {
+  it("says what the rebuild needs where there is no server", () => {
     expect(el.shadowRoot.querySelector(".rebuild-index")).to.equal(null);
     expect(el.shadowRoot.querySelector(".rebuild").textContent).to.include(
       results.media.rebuildIndex.needs,
     );
-    expect(
-      el.shadowRoot.querySelector(".soon-kpi").getAttribute("title"),
-    ).to.equal(results.media.videoMinutes.needs);
-    expect(text(el)).to.include("Needs a server-side YouTube lookup");
+    expect(el.shadowRoot.querySelector("[data-tone=soon]")).to.equal(null);
+    expect(text(el)).to.include("No YouTube videos to look up");
   });
 
   it("rebuilds the index on the server and asks for a new scan", async () => {
