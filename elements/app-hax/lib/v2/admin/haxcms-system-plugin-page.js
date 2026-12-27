@@ -34,6 +34,29 @@ import {
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
 
 /** HAXSchema inputMethod -> simple-fields-field type; others are shown, not edited */
+// the most a plugin's button sends of one file, whatever its screen says: the
+// backends take requests up to 10 MB
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+/**
+ * A text file's words. Spreadsheet programs still save CSV as Windows-1252 or
+ * UTF-16, so what is not UTF-8 is read as what it most likely is.
+ */
+function fileText(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) {
+    return new TextDecoder("utf-16le").decode(bytes);
+  }
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) {
+    return new TextDecoder("utf-16be").decode(bytes);
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder("windows-1252").decode(bytes);
+  }
+}
+
 const FIELD_TYPES = {
   textfield: "text",
   number: "number",
@@ -858,6 +881,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
           class="hax-ui-simple-field"
           type="${type}"
           label="${f.title || f.property}"
+          description="${f.description || nothing}"
           .options="${type === "select" ? f.options || {} : undefined}"
           .value="${type === "checkbox" ? !!v : v === undefined || v === null ? "" : v}"
           @value-changed="${(e) => {
@@ -1175,7 +1199,46 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     return { body, query };
   }
 
+  /** an action that sends a file asks for it first (spec/07 7.1a) */
+  _pickFile(a) {
+    const input = globalThis.document.createElement("input");
+    input.type = "file";
+    input.accept = (Array.isArray(a.file.accept) ? a.file.accept : []).join(
+      ",",
+    );
+    input.addEventListener("change", () => {
+      if (input.files && input.files[0]) {
+        this._sendFile(a, input.files[0]);
+      }
+    });
+    input.click();
+  }
+
+  /** read a chosen file here and send its text; nothing is uploaded or kept */
+  async _sendFile(a, file) {
+    const max = Math.min(Number(a.file.maxBytes) || 0, MAX_FILE_BYTES);
+    this._screenMessage = null;
+    if (file.size > max) {
+      this._screenMessage = { tone: "danger", text: a.file.tooBig };
+      return;
+    }
+    this._busy = true;
+    let text;
+    try {
+      text = fileText(await file.arrayBuffer());
+    } catch {
+      this._busy = false;
+      this._screenMessage = { tone: "danger", text: this.t.actionFailed };
+      return;
+    }
+    await this._doAction(a, { name: file.name, text });
+  }
+
   _runAction(a) {
+    if (a.file && typeof a.file === "object") {
+      this._pickFile(a);
+      return;
+    }
     if (a.confirm) {
       this._confirming = a;
       this.updateComplete.then(() => {
@@ -1197,7 +1260,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
     this._confirming = null;
   }
 
-  async _doAction(a) {
+  async _doAction(a, file = null) {
     this._closeConfirm();
     this._busy = true;
     this._screenMessage = null;
@@ -1216,7 +1279,7 @@ export class HAXCMSSystemPluginPage extends I18NMixin(LitElement) {
       return;
     }
     const result = await this._pluginCall(a.operation, {
-      body: request.body,
+      body: file ? { ...request.body, file } : request.body,
       query: request.query,
     });
     this._busy = false;
