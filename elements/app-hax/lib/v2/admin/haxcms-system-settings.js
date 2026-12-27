@@ -1337,7 +1337,7 @@ class HAXCMSSystemSettings extends I18NMixin(LitElement) {
                 inputMethod: "textarea",
                 // the backends' safe upload list (haxtheweb/issues#3054)
                 default:
-                  "jpg,jpeg,png,gif,webm,webp,mp4,mp3,mov,csv,ppt,pptx,xlsx,doc,xls,docx,pdf,rtf,txt,vtt,html,md,xml,ics,vcf,h5p",
+                  "jpg,jpeg,png,gif,webm,webp,mp4,mp3,mov,csv,ppt,pptx,xlsx,doc,xls,docx,pdf,rtf,txt,vtt,html,md,xml,ics,vcf,h5p,kmz,zip",
               },
             ],
           },
