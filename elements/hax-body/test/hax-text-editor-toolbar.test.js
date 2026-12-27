@@ -511,6 +511,28 @@ describe("hax-text-editor-toolbar hidden buttons", () => {
     ]);
   });
 
+  // the page title is the h1, and Reports counts another one as an error
+  it("the novice toolbar has Heading 2 and 3, unless Blocks turns them off", () => {
+    const { toolbar, config } = configOf([], "full", "novice");
+    const headings = (items) =>
+      items.flatMap((item) =>
+        item.buttons
+          ? headings(item.buttons)
+          : /^h[1-6]$/.test(item.commandVal || "")
+            ? [[item.commandVal, item.icon, item.label]]
+            : [],
+      );
+    expect(headings(config)).to.deep.equal([
+      ["h2", "hax:h2", "Heading 2"],
+      ["h3", "hax:h3", "Heading 3"],
+    ]);
+    toolbar._platformAllowsTag = (tag) => tag !== "h3";
+    toolbar.__updated = false;
+    expect(headings(toolbar.updateToolbarElements())).to.deep.equal([
+      ["h2", "hax:h2", "Heading 2"],
+    ]);
+  });
+
   it("rebuilds the buttons in place when the setting is saved", async () => {
     HAXStore.platformConfig = {
       ...makePlatformConfig([]),
