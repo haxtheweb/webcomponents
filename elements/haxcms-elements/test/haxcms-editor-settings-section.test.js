@@ -105,8 +105,12 @@ describe("haxcms-editor-settings-dialog-ui state", () => {
     ).to.equal(null);
     expect(dot).to.not.equal(null);
     expect(dot.getAttribute("aria-label")).to.contain("changed");
-    expect(el.shadowRoot.querySelector(".toolbar-preview").src).to.contain(
-      "novice.png",
+    const preview = el.shadowRoot.querySelector(
+      "hax-text-editor-toolbar-preview",
+    );
+    expect(preview.audience).to.equal("novice");
+    expect(preview.label).to.equal(
+      "Novice editing toolbar preview: Bold, Italic, Cross out, Link",
     );
   });
 
@@ -255,6 +259,21 @@ describe("haxcms-editor-settings-dialog-ui toolbar buttons", () => {
     setTimeout(() => el.save());
     const e = await oneEvent(el, "haxcms-save-editor-settings");
     expect(e.detail.hiddenButtons).to.deep.equal([]);
+  });
+
+  it("the toolbar preview follows each switch and Discard", async () => {
+    const el = await show([]);
+    const preview = el.shadowRoot.querySelector(
+      "hax-text-editor-toolbar-preview",
+    );
+    expect(preview.label).to.contain("Bold");
+    el._showButton("bold", false);
+    await el.updateComplete;
+    expect(preview.hiddenButtons).to.deep.equal(["bold"]);
+    expect(preview.label).to.not.contain("Bold");
+    el.discard();
+    await el.updateComplete;
+    expect(preview.hiddenButtons).to.deep.equal([]);
   });
 
   it("puts a discarded button back", async () => {

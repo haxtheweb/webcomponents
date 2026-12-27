@@ -17,6 +17,8 @@ import { MicroFrontendRegistry } from "@haxtheweb/micro-frontend-registry/micro-
 import { waitForHAXCMSSiteApiRegistryReady } from "../utils/haxcms-site-api-registry.js";
 import { haxcmsApiMessage } from "../utils/HAXCMSApiMessages.js";
 
+export { applyInsightsSettings } from "./insights-settings.js";
+
 export const INSIGHTS_READ_OPERATION = "@site/getSiteInsights";
 export const INSIGHTS_SETTINGS_OPERATION = "@site/updateSiteInsights";
 export const INSIGHTS_SCAN_OPERATION = "@site/addSiteInsightsScan";
@@ -169,47 +171,6 @@ export async function saveInsightsScan(results) {
     return false;
   }
   return (await call(INSIGHTS_SCAN_OPERATION, { totals })).ok;
-}
-
-/**
- * The analyzer's rules with this site's settings in place of the defaults.
- * The rules passed in are not changed.
- * @param {Object} spec insights-spec.json
- * @param {Object} settings a record's settings
- */
-export function applyInsightsSettings(spec, settings) {
-  const set = settings || {};
-  const pick = (key, fallback) =>
-    Number.isInteger(set[key]) ? set[key] : fallback;
-  const bands = (spec.freshness && spec.freshness.ageBands) || {};
-  const warningYears = pick("ageWarningYears", bands.warningYears);
-  return {
-    ...spec,
-    content: {
-      ...spec.content,
-      longPageParagraphs: pick(
-        "longPageParagraphs",
-        spec.content.longPageParagraphs,
-      ),
-      paragraphsPerHeadingWarn: pick(
-        "paragraphsPerHeadingWarn",
-        spec.content.paragraphsPerHeadingWarn,
-      ),
-      thinMaxWords: pick("thinMaxWords", spec.content.thinMaxWords),
-    },
-    freshness: {
-      ...spec.freshness,
-      ageBands: {
-        ...bands,
-        warningYears,
-        // very old is never sooner than old, whichever of the two was changed
-        dangerYears: Math.max(
-          pick("ageDangerYears", bands.dangerYears),
-          warningYears,
-        ),
-      },
-    },
-  };
 }
 
 /**
