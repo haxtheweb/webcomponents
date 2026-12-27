@@ -1,0 +1,41 @@
+{
+  "tag": "main-street-theme",
+  "folder": "main-street-theme",
+  "package": "@haxtheweb/main-street-theme",
+  "version": "26.12.2",
+  "license": "Apache-2.0",
+  "title": "main-street-theme",
+  "description": "Main Street: a HAXcms theme for a shop people walk into. A painted sign, a striped awning and an open or closed sign on the door.",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/main-street-theme/main-street-theme.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/main-street-theme/main-street-theme.js",
+  "install": "npm i @haxtheweb/main-street-theme",
+  "demoHtml": "",
+  "attributes": [
+    {
+      "name": "data-palette",
+      "property": "dataPalette",
+      "type": "string",
+      "default": "\"6\"",
+      "description": "",
+      "hax": null
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "381a76eb460a",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/main-street-theme",
+    "file": "main-street-theme.js"
+  }
+}

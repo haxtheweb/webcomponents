@@ -923,6 +923,45 @@
       "walkthrough": true
     },
     {
+      "tag": "business-details",
+      "title": "Business details",
+      "description": "What people come to a small business site for: when it is open, where it is and how to reach it. Put one in the site's footer and it is on every page; business-hours, business-location and a storefront theme then show the same details, so a change is made in one place. Also written to the page as...",
+      "package": "@haxtheweb/business-details",
+      "import": "@haxtheweb/business-details/business-details.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": [
+        "Content",
+        "business",
+        "hours",
+        "address",
+        "phone",
+        "contact",
+        "restaurant",
+        "shop"
+      ]
+    },
+    {
+      "tag": "business-hours",
+      "title": "Business hours",
+      "description": "Whether the business is open now, and its week. The hours come from the Business details block, which is usually in the footer.",
+      "package": "@haxtheweb/business-details",
+      "import": "@haxtheweb/business-details/lib/business-hours.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Content", "business", "hours", "open", "schedule"]
+    },
+    {
+      "tag": "business-location",
+      "title": "Business location",
+      "description": "The address, a directions link and a map. The address comes from the Business details block, which is usually in the footer. Nothing is asked of the map's host until the visitor allows it.",
+      "package": "@haxtheweb/business-details",
+      "import": "@haxtheweb/business-details/lib/business-location.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Content", "business", "map", "address", "directions"]
+    },
+    {
       "tag": "carbon-theme",
       "title": "",
       "description": "A HAXcms theme in the IBM Carbon UI Shell layout (dark 48px header, side navigation, content area), built on the Carbon DDD bridge: every HAX block reads --ddd-* tokens, which point at Carbon tokens while this theme is active.",
@@ -4303,6 +4342,16 @@
       "tags": []
     },
     {
+      "tag": "main-street-theme",
+      "title": "",
+      "description": "Site theme for a shop people walk into: a painted sign, a striped awning and an open or closed sign on the door. The hours, phone, directions and order link come from the Business details block (@haxtheweb/business-details) in the site's footer region. With none on the page, the sign and the awni...",
+      "package": "@haxtheweb/main-street-theme",
+      "import": "@haxtheweb/main-street-theme/main-street-theme.js",
+      "type": "element",
+      "haxCapable": false,
+      "tags": []
+    },
+    {
       "tag": "manual-theme",
       "title": "",
       "description": "Documentation theme with a light top bar over a bordered menu column, a green accent, and previous and next links drawn as cards. The layout pays homage to the classic theme of Docusaurus (MIT, Copyright Facebook, Inc. and its affiliates). None of its code, styles or assets are used, and it is na...",
@@ -5157,6 +5206,26 @@
       "type": "element",
       "haxCapable": false,
       "tags": []
+    },
+    {
+      "tag": "price-list",
+      "title": "Price list",
+      "description": "Things and what they cost, set like a printed menu: a restaurant's menu, a barber's cuts, a studio's classes. Holds price-list-item.",
+      "package": "@haxtheweb/business-details",
+      "import": "@haxtheweb/business-details/lib/price-list.js",
+      "type": "grid",
+      "haxCapable": true,
+      "tags": ["Content", "menu", "price", "list", "restaurant", "services"]
+    },
+    {
+      "tag": "price-list-item",
+      "title": "Price list item",
+      "description": "One thing and what it costs, with dots leading from its name to its price.",
+      "package": "@haxtheweb/business-details",
+      "import": "@haxtheweb/business-details/lib/price-list-item.js",
+      "type": "element",
+      "haxCapable": true,
+      "tags": ["Content", "menu", "price", "item"]
     },
     {
       "tag": "primer-theme",

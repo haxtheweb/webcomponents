@@ -1,0 +1,141 @@
+{
+  "api": "1",
+  "type": "element",
+  "canScale": false,
+  "canEditSource": true,
+  "gizmo": {
+    "title": "Business details",
+    "description": "Hours, address, phone and ordering link of a small business. Place it in the footer once and it shows on every page.",
+    "icon": "communication:business",
+    "color": "orange",
+    "tags": [
+      "Content",
+      "business",
+      "hours",
+      "address",
+      "phone",
+      "contact",
+      "restaurant",
+      "shop"
+    ],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "name",
+        "title": "Business name",
+        "description": "The name on the sign.",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "kind",
+        "title": "Kind of business",
+        "description": "Tells search engines what it is.",
+        "inputMethod": "select",
+        "options": {
+          "LocalBusiness": "Local business",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Caf\u00e9 or coffee shop",
+          "Bakery": "Bakery",
+          "BarOrPub": "Bar or pub",
+          "Store": "Store",
+          "HairSalon": "Hair salon or barber",
+          "AutoRepair": "Auto repair",
+          "ExerciseGym": "Gym or studio",
+          "HomeAndConstructionBusiness": "Home services",
+          "ProfessionalService": "Professional service"
+        }
+      },
+      {
+        "property": "hours",
+        "title": "Hours",
+        "description": "Days, then times, with a semicolon between entries: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Use a comma for two openings in a day.",
+        "inputMethod": "textarea"
+      },
+      {
+        "property": "timeZone",
+        "title": "Time zone",
+        "description": "Where the hours are kept, such as America/New_York. Used to say whether it is open now.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "phone",
+        "title": "Phone",
+        "description": "Shown as written, and dials when tapped.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "email",
+        "title": "Email",
+        "description": "An address people can write to.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "street",
+        "title": "Street address",
+        "description": "Number and street.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "city",
+        "title": "City",
+        "description": "Town or city.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "region",
+        "title": "State or province",
+        "description": "As it is written on mail.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "postalCode",
+        "title": "Postal code",
+        "description": "ZIP or postal code.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "orderLink",
+        "title": "Order or booking link",
+        "description": "Where people order, reserve or book.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "orderLabel",
+        "title": "Order button text",
+        "description": "Such as Order online or Book a table.",
+        "inputMethod": "textfield"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "saveOptions": {
+    "unsetAttributes": ["t", "info", "now"]
+  },
+  "demoSchema": [
+    {
+      "tag": "business-details",
+      "properties": {
+        "name": "Bella Notte",
+        "kind": "Restaurant",
+        "phone": "(555) 010-0142",
+        "email": "hello@example.com",
+        "street": "12 Main Street",
+        "city": "Bellefonte",
+        "region": "PA",
+        "postalCode": "16823",
+        "hours": "Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed",
+        "timeZone": "America/New_York",
+        "orderLink": "https://example.com/order",
+        "orderLabel": "Order online"
+      },
+      "content": ""
+    }
+  ]
+}

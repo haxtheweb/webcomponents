@@ -1,0 +1,1636 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "business-details.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`business-details`\nWhat people come to a small business site for: when it is open, where it\nis and how to reach it. Put one in the site's footer and it is on every\npage; business-hours, business-location and a storefront theme then show\nthe same details, so a change is made in one place. Also written to the\npage as schema.org data for search engines.",
+          "name": "BusinessDetails",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "follows",
+              "description": "does this block show the details of the block on the page?",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "what it is, as a schema.org type: Restaurant, Bakery, Store",
+              "default": "\"LocalBusiness\"",
+              "attribute": "kind"
+            },
+            {
+              "kind": "field",
+              "name": "orderLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Order online\"",
+              "attribute": "order-label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "the name on the sign",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "phone",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "phone"
+            },
+            {
+              "kind": "field",
+              "name": "email",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "email"
+            },
+            {
+              "kind": "field",
+              "name": "street",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "street"
+            },
+            {
+              "kind": "field",
+              "name": "city",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "city"
+            },
+            {
+              "kind": "field",
+              "name": "region",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "state or province",
+              "attribute": "region"
+            },
+            {
+              "kind": "field",
+              "name": "postalCode",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "postal-code"
+            },
+            {
+              "kind": "field",
+              "name": "hours",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "days then times, one entry between semicolons: \"Mon-Fri 9am-5pm; Sat 10am-2pm\"",
+              "attribute": "hours"
+            },
+            {
+              "kind": "field",
+              "name": "timeZone",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "where the hours are kept, such as America/New_York; the visitor's when empty",
+              "attribute": "time-zone"
+            },
+            {
+              "kind": "field",
+              "name": "orderLink",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "where people order or book",
+              "attribute": "order-link"
+            },
+            {
+              "kind": "method",
+              "name": "__tick",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_label",
+              "parameters": [
+                {
+                  "name": "text"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_status",
+              "parameters": [
+                {
+                  "name": "days"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hours",
+              "parameters": [
+                {
+                  "name": "info"
+                },
+                {
+                  "name": "{ week = true }",
+                  "default": "{}"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hoursRow",
+              "parameters": [
+                {
+                  "name": "row"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_address",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_contact",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "info",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "now",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__follow",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "the name on the sign",
+              "fieldName": "name"
+            },
+            {
+              "name": "kind",
+              "type": {
+                "text": "string"
+              },
+              "description": "what it is, as a schema.org type: Restaurant, Bakery, Store",
+              "default": "\"LocalBusiness\"",
+              "fieldName": "kind"
+            },
+            {
+              "name": "phone",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "phone"
+            },
+            {
+              "name": "email",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "email"
+            },
+            {
+              "name": "street",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "street"
+            },
+            {
+              "name": "city",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "city"
+            },
+            {
+              "name": "region",
+              "type": {
+                "text": "string"
+              },
+              "description": "state or province",
+              "fieldName": "region"
+            },
+            {
+              "name": "postal-code",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "postalCode"
+            },
+            {
+              "name": "hours",
+              "type": {
+                "text": "string"
+              },
+              "description": "days then times, one entry between semicolons: \"Mon-Fri 9am-5pm; Sat 10am-2pm\"",
+              "fieldName": "hours"
+            },
+            {
+              "name": "time-zone",
+              "type": {
+                "text": "string"
+              },
+              "description": "where the hours are kept, such as America/New_York; the visitor's when empty",
+              "fieldName": "timeZone"
+            },
+            {
+              "name": "order-link",
+              "type": {
+                "text": "string"
+              },
+              "description": "where people order or book",
+              "fieldName": "orderLink"
+            },
+            {
+              "name": "order-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Order online\"",
+              "fieldName": "orderLabel"
+            },
+            {
+              "name": "now",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "BusinessBlock",
+            "module": "/lib/BusinessBlock.js"
+          },
+          "tagName": "business-details",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BusinessDetails",
+          "declaration": {
+            "name": "BusinessDetails",
+            "module": "business-details.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "BusinessDetails",
+            "module": "business-details.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/BusinessBlock.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "What the business blocks share: the words, the styles, and how the hours,\nthe address and the ways to get in touch are drawn. `info` is what they\ndraw; blocks other than business-details follow the one on the page.\n\nWhether it is open now depends on the visitor's clock, so it is only drawn\nin the browser, after the first render. A page drawn on a server has the\nweek and no claim about now.",
+          "name": "BusinessBlock",
+          "members": [
+            {
+              "kind": "field",
+              "name": "follows",
+              "description": "does this block show the details of the block on the page?",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "__tick"
+            },
+            {
+              "kind": "method",
+              "name": "_label",
+              "parameters": [
+                {
+                  "name": "text"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_status",
+              "parameters": [
+                {
+                  "name": "days"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_hours",
+              "parameters": [
+                {
+                  "name": "info"
+                },
+                {
+                  "name": "{ week = true }",
+                  "default": "{}"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_hoursRow",
+              "parameters": [
+                {
+                  "name": "row"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_address",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_contact",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "info",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "now",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "now"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }"
+            },
+            {
+              "kind": "field",
+              "name": "__follow"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "now",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "now"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "DDDSuper",
+              "package": "@haxtheweb/d-d-d/d-d-d.js"
+            },
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BusinessBlock",
+          "declaration": {
+            "name": "BusinessBlock",
+            "module": "lib/BusinessBlock.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/business-hours.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`business-hours`\nWhether the business is open now, and its week. The hours come from the\nBusiness details block, which is usually in the footer.",
+          "name": "BusinessHours",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a heading above the hours",
+              "default": "\"\"",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "nowOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "only whether it is open now, not the week",
+              "default": "false",
+              "attribute": "now-only",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "follows",
+              "description": "does this block show the details of the block on the page?",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "__tick",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_label",
+              "parameters": [
+                {
+                  "name": "text"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_status",
+              "parameters": [
+                {
+                  "name": "days"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hours",
+              "parameters": [
+                {
+                  "name": "info"
+                },
+                {
+                  "name": "{ week = true }",
+                  "default": "{}"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hoursRow",
+              "parameters": [
+                {
+                  "name": "row"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_address",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_contact",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "info",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "now",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__follow",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "a heading above the hours",
+              "default": "\"\"",
+              "fieldName": "heading"
+            },
+            {
+              "name": "now-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "only whether it is open now, not the week",
+              "default": "false",
+              "fieldName": "nowOnly"
+            },
+            {
+              "name": "now",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "BusinessBlock",
+            "module": "/lib/BusinessBlock.js"
+          },
+          "tagName": "business-hours",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BusinessHours",
+          "declaration": {
+            "name": "BusinessHours",
+            "module": "lib/business-hours.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "BusinessHours",
+            "module": "lib/business-hours.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/business-info.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "pageLanguage"
+        },
+        {
+          "kind": "function",
+          "name": "dayName",
+          "parameters": [
+            {
+              "name": "day"
+            },
+            {
+              "name": "lang",
+              "default": "pageLanguage()"
+            }
+          ],
+          "description": "the day's name in a language"
+        },
+        {
+          "kind": "function",
+          "name": "parseHours",
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "lang",
+              "default": "pageLanguage()",
+              "description": "the page language, whose day names work too",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Hours as people write them: one entry per line or between semicolons,\ndays first, then the times. \"Mon-Thu 11am-9pm; Fri, Sat 11am-11pm; Sun\nclosed\". Two openings in a day are separated by a comma. A later entry\nreplaces an earlier one for the same day.",
+          "return": {
+            "type": {
+              "text": "{days: Array, unread: string[]}"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "nowIn",
+          "parameters": [
+            {
+              "name": "timeZone"
+            },
+            {
+              "name": "date",
+              "default": "new Date()"
+            }
+          ],
+          "description": "the day and minute it is now in a time zone; the visitor's when not set"
+        },
+        {
+          "kind": "function",
+          "name": "openState",
+          "parameters": [
+            {
+              "name": "days",
+              "description": "from parseHours",
+              "type": {
+                "text": "Array"
+              }
+            },
+            {
+              "name": "now",
+              "description": "from nowIn",
+              "type": {
+                "text": "{day: number, minutes: number}"
+              }
+            }
+          ],
+          "description": "Whether the business is open at a moment, and what changes next.",
+          "return": {
+            "type": {
+              "text": "{open: boolean, at: number, inDays: number, day: number}|null"
+            }
+          }
+        },
+        {
+          "kind": "function",
+          "name": "formatMinutes",
+          "parameters": [
+            {
+              "name": "minutes"
+            },
+            {
+              "name": "lang",
+              "default": "pageLanguage()"
+            }
+          ],
+          "description": "minutes as a time in the page's language: 9 PM, 9:30 PM, 21:00"
+        },
+        {
+          "kind": "function",
+          "name": "groupWeek",
+          "parameters": [
+            {
+              "name": "days"
+            }
+          ],
+          "description": "the week, Monday first, with days that share hours in one row"
+        },
+        {
+          "kind": "function",
+          "name": "phoneHref",
+          "parameters": [
+            {
+              "name": "phone"
+            }
+          ],
+          "description": "a phone number as a link: digits and a leading plus"
+        },
+        {
+          "kind": "function",
+          "name": "addressLine",
+          "parameters": [
+            {
+              "name": "info"
+            }
+          ],
+          "description": "the address as one line"
+        },
+        {
+          "kind": "function",
+          "name": "directionsHref",
+          "parameters": [
+            {
+              "name": "info"
+            }
+          ],
+          "description": "directions to the address; opens the visitor's map app on a phone"
+        },
+        {
+          "kind": "function",
+          "name": "mapEmbedHref",
+          "parameters": [
+            {
+              "name": "info"
+            }
+          ],
+          "description": "the address of a map to embed"
+        },
+        {
+          "kind": "function",
+          "name": "structuredData",
+          "parameters": [
+            {
+              "name": "info"
+            }
+          ],
+          "description": "the details as schema.org data, which search engines show as facts"
+        },
+        {
+          "kind": "variable",
+          "name": "BusinessInfo",
+          "default": "(globalThis.__businessInfo = globalThis.__businessInfo || new BusinessInfoState())"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "pageLanguage",
+          "declaration": {
+            "name": "pageLanguage",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dayName",
+          "declaration": {
+            "name": "dayName",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseHours",
+          "declaration": {
+            "name": "parseHours",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "nowIn",
+          "declaration": {
+            "name": "nowIn",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "openState",
+          "declaration": {
+            "name": "openState",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "formatMinutes",
+          "declaration": {
+            "name": "formatMinutes",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "groupWeek",
+          "declaration": {
+            "name": "groupWeek",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "phoneHref",
+          "declaration": {
+            "name": "phoneHref",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "addressLine",
+          "declaration": {
+            "name": "addressLine",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "directionsHref",
+          "declaration": {
+            "name": "directionsHref",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "mapEmbedHref",
+          "declaration": {
+            "name": "mapEmbedHref",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "structuredData",
+          "declaration": {
+            "name": "structuredData",
+            "module": "lib/business-info.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "BusinessInfo",
+          "declaration": {
+            "name": "BusinessInfo",
+            "module": "lib/business-info.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/business-location.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`business-location`\nThe address, a directions link and a map. The address comes from the\nBusiness details block, which is usually in the footer. Nothing is asked\nof the map's host until the visitor allows it.",
+          "name": "BusinessLocation",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_map",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a heading above the address",
+              "default": "\"\"",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "noMap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "leave the map out",
+              "default": "false",
+              "attribute": "no-map",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_consent",
+              "default": "new HaxConsentController(this, () => this.info && !this.noMap ? mapEmbedHref(this.info) : \"\", )"
+            },
+            {
+              "kind": "field",
+              "name": "follows",
+              "description": "does this block show the details of the block on the page?",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "__tick",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_label",
+              "parameters": [
+                {
+                  "name": "text"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_status",
+              "parameters": [
+                {
+                  "name": "days"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hours",
+              "parameters": [
+                {
+                  "name": "info"
+                },
+                {
+                  "name": "{ week = true }",
+                  "default": "{}"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hoursRow",
+              "parameters": [
+                {
+                  "name": "row"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_address",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_contact",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "info",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "now",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__follow",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "a heading above the address",
+              "default": "\"\"",
+              "fieldName": "heading"
+            },
+            {
+              "name": "no-map",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "leave the map out",
+              "default": "false",
+              "fieldName": "noMap"
+            },
+            {
+              "name": "now",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "BusinessBlock",
+            "module": "/lib/BusinessBlock.js"
+          },
+          "tagName": "business-location",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BusinessLocation",
+          "declaration": {
+            "name": "BusinessLocation",
+            "module": "lib/business-location.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "BusinessLocation",
+            "module": "lib/business-location.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/price-list-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`price-list-item`\nOne thing and what it costs, with dots leading from its name to its price.",
+          "name": "PriceListItem",
+          "slots": [
+            {
+              "description": "what it is, in a sentence",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "price",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "as it should read: \"$14\", \"from $30\", \"$4 / $6\"",
+              "default": "\"\"",
+              "attribute": "price"
+            },
+            {
+              "kind": "field",
+              "name": "note",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "short words after the name: \"vegetarian\", \"spicy\"",
+              "default": "\"\"",
+              "attribute": "note"
+            },
+            {
+              "kind": "field",
+              "name": "soldOut",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "keeps its place on the list, crossed out",
+              "default": "false",
+              "attribute": "sold-out",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, soldOut: \"Sold out\" }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "name": "price",
+              "type": {
+                "text": "string"
+              },
+              "description": "as it should read: \"$14\", \"from $30\", \"$4 / $6\"",
+              "default": "\"\"",
+              "fieldName": "price"
+            },
+            {
+              "name": "note",
+              "type": {
+                "text": "string"
+              },
+              "description": "short words after the name: \"vegetarian\", \"spicy\"",
+              "default": "\"\"",
+              "fieldName": "note"
+            },
+            {
+              "name": "sold-out",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "keeps its place on the list, crossed out",
+              "default": "false",
+              "fieldName": "soldOut"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "DDDSuper",
+              "package": "@haxtheweb/d-d-d/d-d-d.js"
+            },
+            {
+              "name": "I18NMixin",
+              "package": "@haxtheweb/i18n-manager/lib/I18NMixin.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "price-list-item",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PriceListItem",
+          "declaration": {
+            "name": "PriceListItem",
+            "module": "lib/price-list-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "PriceListItem",
+            "module": "lib/price-list-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/price-list.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`price-list`\nThings and what they cost, set like a printed menu: a restaurant's menu, a\nbarber's cuts, a studio's classes. Holds price-list-item.",
+          "name": "PriceList",
+          "slots": [
+            {
+              "description": "price-list-item, one for each thing",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "the name of this part of the list: Pizza, Drinks",
+              "default": "\"\"",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "intro",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a line under the heading: \"All pizzas are 14 inches\"",
+              "default": "\"\"",
+              "attribute": "intro"
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "1 or 2 columns; narrow screens always have 1",
+              "default": "1",
+              "attribute": "columns",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "the name of this part of the list: Pizza, Drinks",
+              "default": "\"\"",
+              "fieldName": "heading"
+            },
+            {
+              "name": "intro",
+              "type": {
+                "text": "string"
+              },
+              "description": "a line under the heading: \"All pizzas are 14 inches\"",
+              "default": "\"\"",
+              "fieldName": "intro"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "number"
+              },
+              "description": "1 or 2 columns; narrow screens always have 1",
+              "default": "1",
+              "fieldName": "columns"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "DDDSuper",
+              "package": "@haxtheweb/d-d-d/d-d-d.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "price-list",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PriceList",
+          "declaration": {
+            "name": "PriceList",
+            "module": "lib/price-list.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "PriceList",
+            "module": "lib/price-list.js"
+          }
+        }
+      ]
+    }
+  ]
+}

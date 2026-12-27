@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "ec1843e6-334c-5693-9cc4-bc9cdd150f28",
+      "title": "Business details",
+      "location": "regions/ec1843e6-334c-5693-9cc4-bc9cdd150f28.html",
+      "order": 0,
+      "metadata": {
+        "region": "footerPrimary",
+        "visibility": "everywhere",
+        "page": null
+      }
+    }
+  ]
+}

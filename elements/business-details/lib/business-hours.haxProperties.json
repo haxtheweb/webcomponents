@@ -1,0 +1,47 @@
+{
+  "api": "1",
+  "type": "element",
+  "canScale": false,
+  "canEditSource": true,
+  "gizmo": {
+    "title": "Business hours",
+    "description": "Whether it is open now, and the week. Follows the Business details block.",
+    "icon": "icons:schedule",
+    "color": "orange",
+    "tags": ["Content", "business", "hours", "open", "schedule"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Heading",
+        "description": "Shown above the hours.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "nowOnly",
+        "title": "Only open or closed now",
+        "description": "Leave the week out.",
+        "inputMethod": "boolean"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "saveOptions": {
+    "unsetAttributes": ["t", "info", "now"]
+  },
+  "demoSchema": [
+    {
+      "tag": "business-hours",
+      "properties": {
+        "heading": "Hours"
+      },
+      "content": ""
+    }
+  ]
+}

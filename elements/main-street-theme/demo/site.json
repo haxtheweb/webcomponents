@@ -1,0 +1,136 @@
+{
+  "id": "b90d24ff-e1f9-5b09-8bdb-6701ddd78c87",
+  "title": "Brick & Basil",
+  "author": "",
+  "description": "Brick & Basil, a sample neighborhood pizza shop.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "main-street-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "main-street-theme",
+      "path": "@haxtheweb/main-street-theme/main-street-theme.js",
+      "name": "main-street-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "9a877a62-b8cc-5171-bf29-cafc86163800",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Wood-fired pizza",
+      "description": "Pizza on Main Street, seven days a week.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "ae5b17cf-66c2-591b-8957-99a255a5629c",
+      "indent": 0,
+      "location": "pages/menu.html",
+      "slug": "menu",
+      "order": 1,
+      "parent": null,
+      "title": "Menu",
+      "description": "Pizza, plates, drinks and dessert, with prices.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "0631038f-3d2c-5bf9-800c-848468bdad2b",
+      "indent": 0,
+      "location": "pages/visit.html",
+      "slug": "visit",
+      "order": 2,
+      "parent": null,
+      "title": "Visit",
+      "description": "Where we are and when we are open.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "4ed4e530-c0f0-5d99-b3da-f11002d47a71",
+      "indent": 0,
+      "location": "pages/about.html",
+      "slug": "about",
+      "order": 3,
+      "parent": null,
+      "title": "About",
+      "description": "Who makes the pizza.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "87e5c13f-9c69-57bc-8f0f-9659652959a7",
+      "indent": 0,
+      "location": "pages/privacy.html",
+      "slug": "privacy",
+      "order": 4,
+      "parent": null,
+      "title": "Privacy",
+      "description": "What this site does and does not collect.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": true
+      }
+    }
+  ]
+}

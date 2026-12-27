@@ -1,0 +1,350 @@
+{
+  "tag": "business-details",
+  "folder": "business-details",
+  "package": "@haxtheweb/business-details",
+  "version": "26.12.2",
+  "license": "Apache-2.0",
+  "title": "Business details",
+  "description": "Hours, address, phone and ordering link of a small business. Place it in the footer once and it shows on every page.",
+  "icon": "communication:business",
+  "tags": [
+    "Content",
+    "business",
+    "hours",
+    "address",
+    "phone",
+    "contact",
+    "restaurant",
+    "shop"
+  ],
+  "haxCapable": true,
+  "import": "@haxtheweb/business-details/business-details.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/business-details/business-details.js",
+  "install": "npm i @haxtheweb/business-details",
+  "demoHtml": "<business-details name=\"Bella Notte\" kind=\"Restaurant\" phone=\"(555) 010-0142\" email=\"hello@example.com\" street=\"12 Main Street\" city=\"Bellefonte\" region=\"PA\" postal-code=\"16823\" hours=\"Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed\" time-zone=\"America/New_York\" order-link=\"https://example.com/order\" order-label=\"Order online\"></business-details>",
+  "attributes": [
+    {
+      "name": "name",
+      "property": "name",
+      "type": "string",
+      "default": "",
+      "description": "the name on the sign",
+      "hax": {
+        "title": "Business name",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "kind",
+      "property": "kind",
+      "type": "string",
+      "default": "\"LocalBusiness\"",
+      "description": "what it is, as a schema.org type: Restaurant, Bakery, Store",
+      "hax": {
+        "title": "Kind of business",
+        "input": "select",
+        "options": {
+          "LocalBusiness": "Local business",
+          "Restaurant": "Restaurant",
+          "CafeOrCoffeeShop": "Café or coffee shop",
+          "Bakery": "Bakery",
+          "BarOrPub": "Bar or pub",
+          "Store": "Store",
+          "HairSalon": "Hair salon or barber",
+          "AutoRepair": "Auto repair",
+          "ExerciseGym": "Gym or studio",
+          "HomeAndConstructionBusiness": "Home services",
+          "ProfessionalService": "Professional service"
+        }
+      }
+    },
+    {
+      "name": "phone",
+      "property": "phone",
+      "type": "string",
+      "default": "",
+      "description": "",
+      "hax": {
+        "title": "Phone",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "email",
+      "property": "email",
+      "type": "string",
+      "default": "",
+      "description": "",
+      "hax": {
+        "title": "Email",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "street",
+      "property": "street",
+      "type": "string",
+      "default": "",
+      "description": "",
+      "hax": {
+        "title": "Street address",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "city",
+      "property": "city",
+      "type": "string",
+      "default": "",
+      "description": "",
+      "hax": {
+        "title": "City",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "region",
+      "property": "region",
+      "type": "string",
+      "default": "",
+      "description": "state or province",
+      "hax": {
+        "title": "State or province",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "postal-code",
+      "property": "postalCode",
+      "type": "string",
+      "default": "",
+      "description": "",
+      "hax": {
+        "title": "Postal code",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "hours",
+      "property": "hours",
+      "type": "string",
+      "default": "",
+      "description": "days then times, one entry between semicolons: \"Mon-Fri 9am-5pm; Sat 10am-2pm\"",
+      "hax": {
+        "title": "Hours",
+        "input": "textarea",
+        "options": null
+      }
+    },
+    {
+      "name": "time-zone",
+      "property": "timeZone",
+      "type": "string",
+      "default": "",
+      "description": "where the hours are kept, such as America/New_York; the visitor's when empty",
+      "hax": {
+        "title": "Time zone",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "order-link",
+      "property": "orderLink",
+      "type": "string",
+      "default": "",
+      "description": "where people order or book",
+      "hax": {
+        "title": "Order or booking link",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "order-label",
+      "property": "orderLabel",
+      "type": "string",
+      "default": "\"Order online\"",
+      "description": "",
+      "hax": {
+        "title": "Order button text",
+        "input": "textfield",
+        "options": null
+      }
+    },
+    {
+      "name": "now",
+      "property": "now",
+      "type": "null",
+      "default": "null",
+      "description": "",
+      "hax": null
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "hax": {
+    "api": "1",
+    "type": "element",
+    "canScale": false,
+    "canEditSource": true,
+    "gizmo": {
+      "title": "Business details",
+      "description": "Hours, address, phone and ordering link of a small business. Place it in the footer once and it shows on every page.",
+      "icon": "communication:business",
+      "color": "orange",
+      "tags": [
+        "Content",
+        "business",
+        "hours",
+        "address",
+        "phone",
+        "contact",
+        "restaurant",
+        "shop"
+      ],
+      "handles": [],
+      "meta": {
+        "author": "HAXTheWeb core team"
+      }
+    },
+    "settings": {
+      "configure": [
+        {
+          "property": "name",
+          "title": "Business name",
+          "description": "The name on the sign.",
+          "inputMethod": "textfield",
+          "required": true
+        },
+        {
+          "property": "kind",
+          "title": "Kind of business",
+          "description": "Tells search engines what it is.",
+          "inputMethod": "select",
+          "options": {
+            "LocalBusiness": "Local business",
+            "Restaurant": "Restaurant",
+            "CafeOrCoffeeShop": "Café or coffee shop",
+            "Bakery": "Bakery",
+            "BarOrPub": "Bar or pub",
+            "Store": "Store",
+            "HairSalon": "Hair salon or barber",
+            "AutoRepair": "Auto repair",
+            "ExerciseGym": "Gym or studio",
+            "HomeAndConstructionBusiness": "Home services",
+            "ProfessionalService": "Professional service"
+          }
+        },
+        {
+          "property": "hours",
+          "title": "Hours",
+          "description": "Days, then times, with a semicolon between entries: Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed. Use a comma for two openings in a day.",
+          "inputMethod": "textarea"
+        },
+        {
+          "property": "timeZone",
+          "title": "Time zone",
+          "description": "Where the hours are kept, such as America/New_York. Used to say whether it is open now.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "phone",
+          "title": "Phone",
+          "description": "Shown as written, and dials when tapped.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "email",
+          "title": "Email",
+          "description": "An address people can write to.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "street",
+          "title": "Street address",
+          "description": "Number and street.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "city",
+          "title": "City",
+          "description": "Town or city.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "region",
+          "title": "State or province",
+          "description": "As it is written on mail.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "postalCode",
+          "title": "Postal code",
+          "description": "ZIP or postal code.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "orderLink",
+          "title": "Order or booking link",
+          "description": "Where people order, reserve or book.",
+          "inputMethod": "textfield"
+        },
+        {
+          "property": "orderLabel",
+          "title": "Order button text",
+          "description": "Such as Order online or Book a table.",
+          "inputMethod": "textfield"
+        }
+      ],
+      "advanced": [],
+      "developer": []
+    },
+    "saveOptions": {
+      "unsetAttributes": [
+        "t",
+        "info",
+        "now"
+      ]
+    },
+    "demoSchema": [
+      {
+        "tag": "business-details",
+        "properties": {
+          "name": "Bella Notte",
+          "kind": "Restaurant",
+          "phone": "(555) 010-0142",
+          "email": "hello@example.com",
+          "street": "12 Main Street",
+          "city": "Bellefonte",
+          "region": "PA",
+          "postalCode": "16823",
+          "hours": "Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed",
+          "timeZone": "America/New_York",
+          "orderLink": "https://example.com/order",
+          "orderLabel": "Order online"
+        },
+        "content": ""
+      }
+    ]
+  },
+  "surfaceHash": "823d6679b377",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/business-details",
+    "file": "business-details.js"
+  }
+}

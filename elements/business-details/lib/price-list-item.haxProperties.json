@@ -1,0 +1,62 @@
+{
+  "api": "1",
+  "type": "element",
+  "canScale": false,
+  "canEditSource": true,
+  "contentEditable": true,
+  "gizmo": {
+    "title": "Price list item",
+    "description": "One thing and what it costs.",
+    "icon": "maps:local-offer",
+    "color": "orange",
+    "tags": ["Content", "menu", "price", "item"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "name",
+        "title": "Name",
+        "description": "What it is called.",
+        "inputMethod": "textfield",
+        "required": true
+      },
+      {
+        "property": "price",
+        "title": "Price",
+        "description": "As it should read: $14, from $30, $4 / $6.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "note",
+        "title": "Note",
+        "description": "Short words after the name, such as vegetarian or spicy.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "soldOut",
+        "title": "Sold out",
+        "description": "Keeps its place on the list, crossed out.",
+        "inputMethod": "boolean"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "saveOptions": {
+    "unsetAttributes": ["t", "role"]
+  },
+  "demoSchema": [
+    {
+      "tag": "price-list-item",
+      "properties": {
+        "name": "Margherita",
+        "price": "$14"
+      },
+      "content": "<p>Tomato, fresh mozzarella and basil.</p>"
+    }
+  ]
+}
