@@ -9,6 +9,8 @@ import {
   HaxUiDialogTitlebarStyles,
   dialogClosedSound,
 } from "@haxtheweb/d-d-d/lib/HaxUiDialogFrame.js";
+import { HaxUiAdminSimpleFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
+import "@haxtheweb/simple-fields/lib/simple-fields-field.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
@@ -44,6 +46,20 @@ export function importSummaryCounts(kinds, names = {}) {
   return out;
 }
 
+/**
+ * The kinds a person can choose from: those the importer says it can leave
+ * out (`selectable`) that are on the list. A single one is no choice.
+ * @param {Object} summary the inspect answer
+ * @param {Array<{kind: string}>} counts from importSummaryCounts
+ * @returns {string[]}
+ */
+export function importSelectableKinds(summary, counts) {
+  const named =
+    summary && Array.isArray(summary.selectable) ? summary.selectable : [];
+  const kinds = counts.map((c) => c.kind).filter((k) => named.includes(k));
+  return kinds.length > 1 ? kinds : [];
+}
+
 /** How many pages an outline holds, nested ones included. */
 export function importOutlineSize(outline) {
   if (!Array.isArray(outline)) {
@@ -62,13 +78,15 @@ export function importOutlineSize(outline) {
  * `app-hax-import-summary-dialog`
  * What an import will bring over, before anything is imported: the counts
  * by kind, the pages it will make and what it leaves out, with Import and
- * Cancel. The HAX UI dialog frame on a native modal dialog. The importer
+ * Cancel. Where the importer lets a person choose, each kind it can leave
+ * out is a checkbox. The HAX UI dialog frame on a native modal dialog. The importer
  * plugin's titles and warnings are shown as text, never as HTML.
  *
  * Use the helper rather than the element:
  *
  *   const go = await showImportSummary({ summary, labels, kindNames });
- *   // true to import, false when cancelled
+ *   // true to import everything, the kinds to bring over when some were
+ *   // left out, false when cancelled
  *
  * @element app-hax-import-summary-dialog
  */
@@ -82,27 +100,32 @@ export class AppHaxImportSummaryDialog extends LitElement {
     this.labels = {};
     this.kindNames = {};
     this.fileName = "";
+    this._leftOut = [];
     this._resolve = null;
   }
   static get properties() {
     return {
-      /** { title?, kinds, outline, warnings? } from site/import/{platform}/inspect */
+      /** { title?, kinds, selectable?, outline, warnings? } from site/import/{platform}/inspect */
       summary: { type: Object },
       /**
-       * { title, intro, counts, pages, leftOut, cancel, import, close }
-       * (translated by the caller); {count} in pages and leftOut is the number
+       * { title, intro, counts, pages, leftOut, cancel, import, close } and,
+       * for choosing, { choose, allPages, chooseOne, kindCount } (translated
+       * by the caller); {count} is the number, {kind} the kind's name
        */
       labels: { type: Object },
       /** { <kind>: label } for the kinds the dashboard has names for */
       kindNames: { type: Object, attribute: false },
       /** the uploaded file, when the import is from one */
       fileName: { type: String, attribute: "file-name" },
+      /** the kinds the person unticked */
+      _leftOut: { state: true },
     };
   }
   static get styles() {
     return [
       ...HaxUiAdminStyles,
       ...HaxUiDialogTitlebarStyles,
+      ...HaxUiAdminSimpleFields,
       css`
         :host {
           display: contents;
@@ -178,6 +201,58 @@ export class AppHaxImportSummaryDialog extends LitElement {
         .kind {
           color: var(--hax-ui-text-muted);
         }
+        /* the same list as checkboxes, when the importer can leave kinds out */
+        fieldset {
+          min-width: 0;
+          margin: 0;
+          padding: 0;
+          border: 0;
+        }
+        legend {
+          margin: 0 0 var(--hax-ui-gap-md);
+          padding: 0;
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .choices {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+          grid-auto-rows: 1fr;
+          gap: var(--hax-ui-gap-md);
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        .choices li {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          min-width: 0;
+        }
+        .choices simple-fields-field.hax-ui-simple-field {
+          flex: 1 1 auto;
+          margin: 0;
+          min-height: var(--hax-ui-field-height);
+        }
+        /* no help or errors here: a gap above matches the row the field keeps
+           for them below, so the label sits in the middle of the card */
+        .choices simple-fields-field::part(field-desc),
+        .choices simple-fields-field::part(field-meta) {
+          display: none;
+        }
+        .choices simple-fields-field::part(field-main) {
+          padding-block-start: 7px;
+        }
+        .choices .always {
+          box-sizing: border-box;
+          min-height: var(--hax-ui-field-height);
+          padding: 0 var(--hax-ui-gap-md);
+          border: 1px solid var(--hax-ui-line);
+          border-radius: var(--hax-ui-radius);
+          color: var(--hax-ui-text-muted);
+        }
+        .choose-one:not(:empty) {
+          margin-top: var(--hax-ui-gap-md);
+        }
         details {
           border: 1px solid var(--hax-ui-line);
           border-radius: var(--hax-ui-radius);
@@ -225,7 +300,8 @@ export class AppHaxImportSummaryDialog extends LitElement {
 
   /**
    * Show it and wait for an answer.
-   * @returns {Promise<boolean>} true to import
+   * @returns {Promise<boolean|string[]>} true to import everything, the
+   *   kinds to bring over when some were left out, false when cancelled
    */
   ask() {
     return new Promise((resolve) => {
@@ -255,7 +331,7 @@ export class AppHaxImportSummaryDialog extends LitElement {
     const resolve = this._resolve;
     this._resolve = null;
     if (typeof resolve === "function") {
-      resolve(!!accepted);
+      resolve(accepted);
     }
     if (this.parentNode) {
       this.remove();
@@ -268,6 +344,59 @@ export class AppHaxImportSummaryDialog extends LitElement {
       e.preventDefault();
     }
     this._finish(false);
+  }
+
+  _choose(kind, on) {
+    if (on === !this._leftOut.includes(kind)) {
+      return;
+    }
+    this._leftOut = on
+      ? this._leftOut.filter((k) => k !== kind)
+      : [...this._leftOut, kind];
+  }
+
+  _import(selectable) {
+    this._finish(
+      this._leftOut.length
+        ? selectable.filter((k) => !this._leftOut.includes(k))
+        : true,
+    );
+  }
+
+  _choices(counts, selectable, noneChosen) {
+    const l = this.labels || {};
+    const text = (c) =>
+      String(l.kindCount || "{kind} ({count})")
+        .replace("{count}", c.count)
+        .replace("{kind}", () => c.label);
+    return html`<fieldset>
+      <legend>${l.choose}</legend>
+      <ul class="choices">
+        ${counts.map(
+          (c) =>
+            html`<li
+              data-kind="${c.kind}"
+              class="${selectable.includes(c.kind) ? "" : "always"}"
+            >
+              ${
+                selectable.includes(c.kind)
+                  ? html`<simple-fields-field
+                      class="hax-ui-simple-field"
+                      type="checkbox"
+                      label="${text(c)}"
+                      .value=${!this._leftOut.includes(c.kind)}
+                      @value-changed=${(e) => {
+                        e.stopPropagation();
+                        this._choose(c.kind, e.detail.value === true);
+                      }}
+                    ></simple-fields-field>`
+                  : text(c)
+              }
+            </li>`,
+        )}
+      </ul>
+      <p class="choose-one" role="status">${noneChosen ? l.chooseOne : ""}</p>
+    </fieldset>`;
   }
 
   _outline(list) {
@@ -290,6 +419,10 @@ export class AppHaxImportSummaryDialog extends LitElement {
     const l = this.labels || {};
     const s = this.summary || {};
     const counts = importSummaryCounts(s.kinds, this.kindNames || {});
+    const selectable = importSelectableKinds(s, counts);
+    const noneChosen =
+      selectable.length > 0 &&
+      selectable.every((k) => this._leftOut.includes(k));
     const outline = Array.isArray(s.outline) ? s.outline : [];
     const pages = importOutlineSize(outline);
     const warnings = Array.isArray(s.warnings)
@@ -320,23 +453,29 @@ export class AppHaxImportSummaryDialog extends LitElement {
         <div class="body">
           ${source ? html`<p class="source">${source}</p>` : nothing}
           <p id="intro">${l.intro}</p>
-          <section aria-labelledby="counts-title">
-            <h3 id="counts-title">${l.counts}</h3>
-            <ul class="counts">
-              ${counts.map(
-                (c) =>
-                  html`<li data-kind="${c.kind}">
-                    <span class="count">${c.count}</span>
-                    <span class="kind">${c.label}</span>
-                  </li>`,
-              )}
-            </ul>
-          </section>
+          ${
+            selectable.length
+              ? this._choices(counts, selectable, noneChosen)
+              : html`<section aria-labelledby="counts-title">
+                  <h3 id="counts-title">${l.counts}</h3>
+                  <ul class="counts">
+                    ${counts.map(
+                      (c) =>
+                        html`<li data-kind="${c.kind}">
+                          <span class="count">${c.count}</span>
+                          <span class="kind">${c.label}</span>
+                        </li>`,
+                    )}
+                  </ul>
+                </section>`
+          }
           ${
             pages
               ? html`<details class="pages">
                   <summary>
-                    ${String(l.pages || "").replace("{count}", pages)}
+                    ${String(
+                      (this._leftOut.length ? l.allPages : l.pages) || "",
+                    ).replace("{count}", pages)}
                   </summary>
                   <div class="outline">${this._outline(outline)}</div>
                 </details>`
@@ -377,7 +516,8 @@ export class AppHaxImportSummaryDialog extends LitElement {
           <button
             type="button"
             class="hax-ui-btn primary ok"
-            @click="${() => this._finish(true)}"
+            ?disabled="${noneChosen}"
+            @click="${() => this._import(selectable)}"
           >
             <simple-icon-lite
               icon="${HaxUiAdminIcons.check}"
@@ -399,7 +539,8 @@ globalThis.customElements.define(
 /**
  * Show what an import will bring over and wait for Import or Cancel.
  * @param {Object} opts { summary, labels, kindNames, fileName }
- * @returns {Promise<boolean>} true to import
+ * @returns {Promise<boolean|string[]>} true to import everything, the kinds to
+ *   bring over when some were left out, false when cancelled
  */
 export function showImportSummary(opts = {}) {
   const el = globalThis.document.createElement(AppHaxImportSummaryDialog.tag);

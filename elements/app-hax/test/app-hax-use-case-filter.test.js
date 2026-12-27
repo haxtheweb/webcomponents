@@ -2002,6 +2002,164 @@ describe("counts before an importer plugin imports (site/import/{platform}/inspe
     await setViewport({ width: 1280, height: 800 });
   });
 
+  // haxtheweb/issues#3585: choose the kinds an import brings over
+  describe("when the importer can leave kinds out (selectable)", () => {
+    const COURSE = {
+      counted: true,
+      importer: "importer-cartridge",
+      filename: "course",
+      title: "Course",
+      kinds: { page: 12, assignment: 4, quiz: 5, files: 30 },
+      selectable: ["page", "assignment", "quiz"],
+      outline: [{ title: "Week 1", children: [{ title: "Quiz 1" }] }],
+    };
+    const cartridge = { plugin: true, platform: "importer-cartridge" };
+    async function open(data = COURSE) {
+      const el = createFilter();
+      MicroFrontendRegistry.call = async () => ({ status: 200, data });
+      const answer = el._confirmImportSummary(
+        MicroFrontendRegistry,
+        cartridge,
+        {},
+        "course.imscc",
+      );
+      await waitUntil(() => {
+        const d = document.querySelector("app-hax-import-summary-dialog");
+        return d && d.shadowRoot && d.shadowRoot.querySelector("dialog[open]");
+      });
+      const d = document.querySelector("app-hax-import-summary-dialog");
+      const box = (kind) =>
+        d.shadowRoot.querySelector(`[data-kind="${kind}"] simple-fields-field`);
+      const tick = async (kind, on) => {
+        const input = await waitUntil(() => {
+          const f = box(kind);
+          return f && f.shadowRoot && f.shadowRoot.querySelector("input");
+        }).then(() => box(kind).shadowRoot.querySelector("input"));
+        if (input.checked !== on) {
+          input.click();
+        }
+        await waitUntil(() => d._leftOut.includes(kind) === !on);
+        await d.updateComplete;
+      };
+      return { d, root: d.shadowRoot, answer, box, tick };
+    }
+
+    it("offers a ticked checkbox for each kind, and says what always comes along", async () => {
+      const { root, answer, box } = await open();
+      expect(root.querySelector("legend").textContent).to.equal(
+        "Choose what to bring over",
+      );
+      expect(root.querySelector(".counts")).to.equal(null);
+      for (const [kind, label] of [
+        ["page", "Content pages (12)"],
+        ["assignment", "Assignments (4)"],
+        ["quiz", "Quizzes (5)"],
+      ]) {
+        expect(box(kind).label).to.equal(label);
+        expect(box(kind).value).to.equal(true);
+      }
+      expect(box("files")).to.equal(null);
+      expect(
+        root.querySelector('[data-kind="files"]').textContent.trim(),
+      ).to.equal("Files (30)");
+      root.querySelector(".ok").click();
+      // everything kept: the import is asked for as it always was
+      expect(await answer).to.equal(true);
+    });
+
+    it("answers with the kinds that were kept, and no longer promises every page", async () => {
+      const { root, answer, tick } = await open();
+      const pages = () =>
+        root.querySelector(".pages summary").textContent.trim();
+      expect(pages()).to.equal("Pages it will make (2)");
+      await tick("quiz", false);
+      expect(pages()).to.equal("All pages in the source (2)");
+      root.querySelector(".ok").click();
+      expect(await answer).to.deep.equal(["page", "assignment"]);
+    });
+
+    it("ticking a kind again puts it back", async () => {
+      const { root, answer, tick } = await open();
+      await tick("quiz", false);
+      await tick("quiz", true);
+      root.querySelector(".ok").click();
+      expect(await answer).to.equal(true);
+    });
+
+    it("can't import nothing, and says so", async () => {
+      const { root, answer, tick } = await open();
+      const status = root.querySelector('[role="status"]');
+      expect(status.textContent).to.equal("");
+      for (const kind of COURSE.selectable) {
+        await tick(kind, false);
+      }
+      expect(root.querySelector(".ok").disabled).to.equal(true);
+      expect(status.textContent).to.equal("Choose at least one to import.");
+      await tick("page", true);
+      expect(root.querySelector(".ok").disabled).to.equal(false);
+      root.querySelector(".cancel").click();
+      expect(await answer).to.equal(false);
+    });
+
+    it("one kind is no choice: it shows the counts", async () => {
+      const { root, answer } = await open({
+        ...COURSE,
+        kinds: { page: 12, files: 30 },
+      });
+      expect(root.querySelector("fieldset")).to.equal(null);
+      expect(root.querySelectorAll(".counts li").length).to.equal(2);
+      root.querySelector(".cancel").click();
+      await answer;
+    });
+
+    it("passes axe, light and dark, with boxes the same height that fit a phone", async () => {
+      const { setViewport } = await import("@web/test-runner-commands");
+      await setViewport({ width: 360, height: 640 });
+      try {
+        for (const scheme of ["light", "dark"]) {
+          document.documentElement.style.colorScheme = scheme;
+          const { d, root, answer, tick } = await open();
+          await tick("quiz", false);
+          await expect(d).shadowDom.to.be.accessible();
+          // the card a person sees: the field's own box, or the plain one
+          const boxes = [...root.querySelectorAll(".choices li")].map((li) =>
+            (
+              li.querySelector("simple-fields-field") || li
+            ).getBoundingClientRect(),
+          );
+          expect(new Set(boxes.map((b) => Math.round(b.height))).size).to.equal(
+            1,
+          );
+          // the box sits beside its label, never on it, both mid-card
+          const field = root.querySelector(
+            '[data-kind="page"] simple-fields-field',
+          );
+          const label = field.shadowRoot
+            .querySelector("[part~=label]")
+            .getBoundingClientRect();
+          const input = field.shadowRoot
+            .querySelector("input")
+            .getBoundingClientRect();
+          const card = field.getBoundingClientRect();
+          expect(
+            input.left >= label.right || input.right <= label.left,
+          ).to.equal(true);
+          const middle = (r) => r.top + r.height / 2;
+          expect(Math.abs(middle(input) - middle(card))).to.be.at.most(3);
+          for (const b of boxes) {
+            expect(b.right).to.be.at.most(360);
+            expect(b.height).to.be.at.least(24);
+          }
+          root.querySelector(".cancel").click();
+          await answer;
+        }
+      } finally {
+        document.documentElement.style.colorScheme = "";
+        await setViewport({ width: 1280, height: 800 });
+      }
+    });
+  });
+
   it("Cancel stops the import", async () => {
     const el = createFilter();
     MicroFrontendRegistry.call = async () => ({ status: 200, data: SUMMARY });

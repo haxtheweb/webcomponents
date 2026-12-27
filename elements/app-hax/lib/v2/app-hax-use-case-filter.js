@@ -86,6 +86,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         "Here is what this import will bring over. Nothing has been imported yet.",
       whatComesOver: "What comes over",
       pagesItWillMake: "Pages it will make ({count})",
+      chooseWhatComesOver: "Choose what to bring over",
+      allPagesInTheSource: "All pages in the source ({count})",
+      chooseAtLeastOne: "Choose at least one to import.",
+      importKindCount: "{kind} ({count})",
       leftOutOrNotConverted: "Left out or not converted ({count})",
       importKindPages: "Pages",
       importKindPosts: "Posts",
@@ -4098,15 +4102,18 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         formData.append("upload", file);
 
         // an importer plugin that counts ahead shows what comes over first
-        if (
-          !(await this._confirmImportSummary(
-            MicroFrontendRegistry,
-            selectedTemplate,
-            formData,
-            file.name,
-          ))
-        ) {
+        const go = await this._confirmImportSummary(
+          MicroFrontendRegistry,
+          selectedTemplate,
+          formData,
+          file.name,
+        );
+        if (!go) {
           return;
+        }
+        // only some kinds were kept
+        if (Array.isArray(go)) {
+          formData.append("include", go.join(","));
         }
         store.setProcessingVisual();
         response = await MicroFrontendRegistry.call(
@@ -4136,15 +4143,18 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
           params.platform = selectedTemplate.platform;
         }
         // an importer plugin that counts ahead shows what comes over first
-        if (
-          !(await this._confirmImportSummary(
-            MicroFrontendRegistry,
-            selectedTemplate,
-            params,
-            "",
-          ))
-        ) {
+        const go = await this._confirmImportSummary(
+          MicroFrontendRegistry,
+          selectedTemplate,
+          params,
+          "",
+        );
+        if (!go) {
           return;
+        }
+        // only some kinds were kept
+        if (Array.isArray(go)) {
+          params.include = go;
         }
         store.setProcessingVisual();
         response = await MicroFrontendRegistry.call(
@@ -4295,7 +4305,9 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
    * @param {Object} template the import entry (plugin, platform)
    * @param {FormData|Object} payload what the import itself is sent
    * @param {string} fileName the uploaded file's name, if any
-   * @returns {Promise<boolean>} false when the person cancelled or the source can't be read
+   * @returns {Promise<boolean|string[]>} false when the person cancelled or
+   *   the source can't be read, the kinds to bring over when they left some
+   *   out, else true
    */
   async _confirmImportSummary(registry, template, payload, fileName) {
     if (!template || !template.plugin || !template.platform) {
@@ -4336,6 +4348,10 @@ export class AppHaxUseCaseFilter extends I18NMixin(LitElement) {
         intro: this.t.importSummaryIntro,
         counts: this.t.whatComesOver,
         pages: this.t.pagesItWillMake,
+        choose: this.t.chooseWhatComesOver,
+        allPages: this.t.allPagesInTheSource,
+        chooseOne: this.t.chooseAtLeastOne,
+        kindCount: this.t.importKindCount,
         leftOut: this.t.leftOutOrNotConverted,
         cancel: this.t.cancel,
         import: this.t.import,
