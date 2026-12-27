@@ -72,8 +72,13 @@ describe("hax-text-editor-toolbar-preview", () => {
     const bubble = () =>
       el.shadowRoot.querySelector(".hax-selection-bubble[data-open]");
     await waitUntil(bubble, "the bubble shows");
+    // the editor's own bar follows the active block; the preview's does not
+    const bar = await fixture(html`<hax-plate-context></hax-plate-context>`);
     HAXStore.activeNode = globalThis.document.createElement("h2");
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await waitUntil(
+      () => bar.activeNode && bar.activeNode.tagName === "H2",
+      "the editor's bar follows",
+    );
     expect(bubble()).to.not.equal(null);
     expect(
       el.shadowRoot.querySelector("hax-plate-context").activeNode.tagName,
