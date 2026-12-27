@@ -1,4 +1,5 @@
 import { fixture, expect, html, oneEvent } from "@open-wc/testing";
+import { setViewport } from "@web/test-runner-commands";
 import "../lib/hax-plate-context.js";
 
 const bar = (el) => el.shadowRoot;
@@ -179,5 +180,18 @@ describe("hax-plate-context block bar", () => {
     );
     expect(pressed).to.exist;
     expect(pressed.style.boxShadow).to.contain("--hax-ui-pressed");
+  });
+
+  it("the last button's tip ends at the button on a phone, however long", async () => {
+    await setViewport({ width: 390, height: 800 });
+    const el = await fixture(html`<hax-plate-context></hax-plate-context>`);
+    await el.updateComplete;
+    const more = bar(el).querySelector("#more");
+    more.setAttribute("data-tip", "More tools ".repeat(8));
+    const tip = getComputedStyle(more, "::after");
+    expect(tip.transform).to.equal("none");
+    expect(tip.right).to.equal("0px");
+    await setViewport({ width: 1000, height: 800 });
+    expect(getComputedStyle(more, "::after").transform).to.not.equal("none");
   });
 });

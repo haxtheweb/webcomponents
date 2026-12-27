@@ -312,6 +312,15 @@ class HaxPlateContext extends I18NMixin(HaxContextBehaviors(LitElement)) {
           z-index: 3;
           transition: opacity 100ms;
         }
+        /* the last button sits near the screen edge on a phone: a centered
+           tip, even unseen, reaches past it and the page scrolls sideways */
+        @media (max-width: 768px) {
+          #more[data-tip]::after {
+            left: auto;
+            inset-inline-end: 0;
+            transform: none;
+          }
+        }
         button[data-tip]:hover::after {
           opacity: 1;
           transition-delay: 450ms;

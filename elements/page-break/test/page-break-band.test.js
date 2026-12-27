@@ -239,6 +239,19 @@ describe("page-break band: editing paths", () => {
     expect(legend.contains(hit)).to.equal(true);
   });
 
+  it("keeps the Page details legend inside its frame in a wide font", async () => {
+    const el = await editingBreak();
+    el.style.width = "320px";
+    const legend = el.shadowRoot.querySelector(".pd-legend");
+    const full = legend.getBoundingClientRect().width;
+    legend.style.letterSpacing = "0.3em";
+    legend.querySelector(".pd-hint").style.letterSpacing = "0.6em";
+    const frame = el.shadowRoot.querySelector(".pd-frame");
+    const box = legend.getBoundingClientRect();
+    expect(box.width).to.be.greaterThan(full);
+    expect(box.right).to.be.at.most(frame.getBoundingClientRect().right);
+  });
+
   it("brings the page actions menu back when edit mode turns off", async () => {
     const el = await editingBreak();
     el.haxeditModeChanged(false);

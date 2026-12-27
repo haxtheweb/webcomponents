@@ -344,6 +344,11 @@ export const PageBreakBandStyles = css`
     display: inline-flex;
     align-items: center;
     gap: var(--ddd-spacing-1);
+    /* a wide font on a narrow page shortens the hint; the legend never
+       reaches past its frame (the page would scroll sideways) */
+    box-sizing: border-box;
+    max-width: calc(100% - 2 * var(--ddd-spacing-3));
+    overflow: hidden;
     height: 20px;
     padding: 0 var(--ddd-spacing-2);
     border-radius: var(--ddd-radius-rounded);
@@ -360,9 +365,13 @@ export const PageBreakBandStyles = css`
   .pd-legend simple-icon-lite {
     --simple-icon-height: 14px;
     --simple-icon-width: 14px;
+    flex-shrink: 0;
     color: var(--page-break-on-accent);
   }
   .pd-hint {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-weight: var(--ddd-font-weight-medium);
     text-transform: none;
     letter-spacing: 0;
