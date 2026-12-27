@@ -12,6 +12,7 @@
       import "@haxtheweb/d-d-d/d-d-d.js";
       import "../business-details.js";
       import "../lib/business-hours.js";
+      import "../lib/business-reviews.js";
       import "../lib/business-location.js";
       import "../lib/price-list.js";
     </script>
@@ -41,6 +42,19 @@
         ><p>Peppers, red onion, olives and arugula.</p></price-list-item
       >
     </price-list>
+    <h2>Business reviews</h2>
+    <business-reviews>
+      <person-testimonial
+        name="A regular"
+        rating="5"
+        source="Google"
+        link="https://example.com/review"
+        ><p>What the customer said, in their words.</p></person-testimonial
+      >
+      <person-testimonial name="A first timer" rating="4" source="Google"
+        ><p>What another customer said.</p></person-testimonial
+      >
+    </business-reviews>
     <h2>Business hours</h2>
     <business-hours></business-hours>
     <h2>Business location</h2>
@@ -60,6 +74,8 @@
       time-zone="America/New_York"
       order-link="https://example.com/order"
       order-label="Order online"
+      review-link="https://example.com/reviews"
+      review-site="Google"
     ></business-details>
   </body>
 </html>

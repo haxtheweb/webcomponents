@@ -2,6 +2,13 @@ import { fixture, expect, html } from "@open-wc/testing";
 
 import "../pdf-browser-viewer.js";
 
+// headless Chromium has no PDF viewer; these cover a browser that has one,
+// pdf-browser-viewer-phone.test.js covers the rest
+Object.defineProperty(globalThis.navigator, "pdfViewerEnabled", {
+  configurable: true,
+  get: () => true,
+});
+
 describe("pdf-browser-viewer test", () => {
   let element;
   beforeEach(async () => {

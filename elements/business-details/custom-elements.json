@@ -150,6 +150,26 @@
               "attribute": "order-link"
             },
             {
+              "kind": "field",
+              "name": "reviewLink",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "where people read and leave reviews",
+              "attribute": "review-link"
+            },
+            {
+              "kind": "field",
+              "name": "reviewSite",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "what that site is called: Google, Yelp",
+              "attribute": "review-site"
+            },
+            {
               "kind": "method",
               "name": "__tick",
               "inheritedFrom": {
@@ -228,6 +248,19 @@
             },
             {
               "kind": "method",
+              "name": "_reviews",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
               "name": "_contact",
               "parameters": [
                 {
@@ -272,7 +305,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", readReviews: \"Read our reviews\", readReviewsOn: \"Read our reviews on {site}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
               "inheritedFrom": {
                 "name": "BusinessBlock",
                 "module": "lib/BusinessBlock.js"
@@ -379,6 +412,22 @@
               },
               "default": "\"Order online\"",
               "fieldName": "orderLabel"
+            },
+            {
+              "name": "review-link",
+              "type": {
+                "text": "string"
+              },
+              "description": "where people read and leave reviews",
+              "fieldName": "reviewLink"
+            },
+            {
+              "name": "review-site",
+              "type": {
+                "text": "string"
+              },
+              "description": "what that site is called: Google, Yelp",
+              "fieldName": "reviewSite"
             },
             {
               "name": "now",
@@ -489,6 +538,15 @@
             },
             {
               "kind": "method",
+              "name": "_reviews",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_contact",
               "parameters": [
                 {
@@ -521,7 +579,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }"
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", readReviews: \"Read our reviews\", readReviewsOn: \"Read our reviews on {site}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }"
             },
             {
               "kind": "field",
@@ -699,6 +757,19 @@
             },
             {
               "kind": "method",
+              "name": "_reviews",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
               "name": "_contact",
               "parameters": [
                 {
@@ -743,7 +814,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", readReviews: \"Read our reviews\", readReviewsOn: \"Read our reviews on {site}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
               "inheritedFrom": {
                 "name": "BusinessBlock",
                 "module": "lib/BusinessBlock.js"
@@ -1239,6 +1310,19 @@
             },
             {
               "kind": "method",
+              "name": "_reviews",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
               "name": "_contact",
               "parameters": [
                 {
@@ -1283,7 +1367,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", readReviews: \"Read our reviews\", readReviewsOn: \"Read our reviews on {site}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
               "inheritedFrom": {
                 "name": "BusinessBlock",
                 "module": "lib/BusinessBlock.js"
@@ -1352,6 +1436,254 @@
           "declaration": {
             "name": "BusinessLocation",
             "module": "lib/business-location.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "lib/business-reviews.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`business-reviews`\nWhat customers said, side by side, and a link to all of the reviews. The\nlink comes from the Business details block, which is usually in the footer.\n\nIt writes no review data for search engines: Google shows no stars for a\nbusiness that marks up reviews of itself.",
+          "name": "BusinessReviews",
+          "slots": [
+            {
+              "description": "person-testimonial, one for each review",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "haxProperties",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "a heading above the reviews",
+              "default": "\"\"",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "follows",
+              "description": "does this block show the details of the block on the page?",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "__tick",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_label",
+              "parameters": [
+                {
+                  "name": "text"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_status",
+              "parameters": [
+                {
+                  "name": "days"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hours",
+              "parameters": [
+                {
+                  "name": "info"
+                },
+                {
+                  "name": "{ week = true }",
+                  "default": "{}"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_hoursRow",
+              "parameters": [
+                {
+                  "name": "row"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_address",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_reviews",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_contact",
+              "parameters": [
+                {
+                  "name": "info"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "info",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "now",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, hours: \"Hours\", visit: \"Visit\", contact: \"Contact\", openUntil: \"Open until {time}\", opensToday: \"Closed, opens at {time}\", opensTomorrow: \"Closed, opens tomorrow at {time}\", opensOn: \"Closed, opens {day} at {time}\", closed: \"Closed\", getDirections: \"Get directions\", mapOf: \"Map of {place}\", readReviews: \"Read our reviews\", readReviewsOn: \"Read our reviews on {site}\", nothingYet: \"Add a Business details block to this page or to the footer, and its details show here.\", }",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "__follow",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "a heading above the reviews",
+              "default": "\"\"",
+              "fieldName": "heading"
+            },
+            {
+              "name": "now",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "now",
+              "inheritedFrom": {
+                "name": "BusinessBlock",
+                "module": "lib/BusinessBlock.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "BusinessBlock",
+            "module": "/lib/BusinessBlock.js"
+          },
+          "tagName": "business-reviews",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "BusinessReviews",
+          "declaration": {
+            "name": "BusinessReviews",
+            "module": "lib/business-reviews.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "BusinessReviews",
+            "module": "lib/business-reviews.js"
           }
         }
       ]

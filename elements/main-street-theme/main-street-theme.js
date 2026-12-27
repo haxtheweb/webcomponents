@@ -44,6 +44,15 @@ class MainStreetTheme extends HomageColumnTheme {
         main-street-theme > :is(h2, h3, h4) {
           font-weight: var(--ddd-font-weight-regular);
         }
+        @media print {
+          main-street-theme > p {
+            margin: 0 0 var(--ddd-spacing-2);
+            font-size: var(--ddd-font-size-4xs);
+          }
+          main-street-theme > :is(simple-cta, pdf-browser-viewer) {
+            display: none;
+          }
+        }
         /* what is focused or linked to never stops under the phone's bar */
         @media (max-width: 700px) {
           html:has(main-street-theme) {
@@ -405,12 +414,61 @@ class MainStreetTheme extends HomageColumnTheme {
           opacity: 0.4;
           pointer-events: none;
         }
+        /* on paper: the name, the page and the details, in black on white, so
+           the Menu page is also the menu to hand out */
         @media print {
+          :host {
+            color-scheme: light;
+            min-height: 0;
+            background: none;
+            --homage-bg: transparent;
+            --homage-gutter: 0px;
+            --haxcms-theme-content-min-height: 0px;
+            --haxcms-theme-content-min-height-mobile: 0px;
+            --main-street-lettering: var(--homage-text);
+            --homage-header-bg: transparent;
+          }
           .awning,
           .thumb,
           .actions,
-          .tools {
+          .tools,
+          .door,
+          .page-meta,
+          .pager,
+          site-breadcrumb,
+          .skip-link {
             display: none;
+          }
+          .sign {
+            justify-content: center;
+            padding: 0;
+            text-align: center;
+          }
+          main.inner {
+            padding: var(--ddd-spacing-2) 0 0;
+          }
+          site-active-title {
+            display: block;
+            text-align: center;
+            --ddd-focus-ring: none;
+          }
+          #contentcontainer {
+            margin-top: var(--ddd-spacing-1);
+          }
+          site-active-title h1 {
+            margin: 0;
+            font-size: var(--ddd-font-size-m);
+            text-align: center;
+            outline: none;
+          }
+          .counter {
+            margin-top: var(--ddd-spacing-4);
+            border-top: var(--ddd-border-size-sm) solid var(--homage-text);
+            background: none;
+            break-inside: avoid;
+          }
+          .counter .site-footer {
+            padding: var(--ddd-spacing-4) 0 0;
           }
         }
       `,

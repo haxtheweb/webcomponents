@@ -1,7 +1,6 @@
 {
   "type": "grid",
   "canScale": false,
-
   "canEditSource": true,
   "designSystem": {
     "primary": true
@@ -66,6 +65,28 @@
         "inputMethod": "textfield",
         "slotWrapper": "p",
         "allowedSlotWrappers": ["p"]
+      },
+      {
+        "property": "rating",
+        "title": "Stars",
+        "description": "Stars the person gave, from 1 to 5. Leave empty for none.",
+        "inputMethod": "number",
+        "min": 0,
+        "max": 5,
+        "step": 0.5
+      },
+      {
+        "property": "source",
+        "title": "Where it came from",
+        "description": "The site or paper the quote is from.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "link",
+        "title": "Link to the original",
+        "description": "Address of the quote where it was first posted.",
+        "inputMethod": "textfield",
+        "validationType": "url"
       }
     ],
     "advanced": []

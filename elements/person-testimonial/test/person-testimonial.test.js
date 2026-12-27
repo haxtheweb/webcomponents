@@ -249,4 +249,63 @@ describe("person-testimonial test", () => {
       expect(a).to.not.equal("dark");
     });
   });
+
+  describe("stars and source", () => {
+    const make = async (props) => {
+      const el = await fixture(
+        html`<person-testimonial
+          name="Dana"
+          rating="${props.rating ?? ""}"
+          source="${props.source ?? ""}"
+          link="${props.link ?? ""}"
+          ><p>Good pie.</p></person-testimonial
+        >`,
+      );
+      await el.updateComplete;
+      return el.shadowRoot;
+    };
+
+    it("draws neither when not set, so older quotes look the same", async () => {
+      const el = await fixture(
+        html`<person-testimonial name="Dana"><p>Hi.</p></person-testimonial>`,
+      );
+      expect(el.shadowRoot.querySelector("star-rating")).to.not.exist;
+      expect(el.shadowRoot.querySelector(".source")).to.not.exist;
+      expect(el.shadowRoot.querySelectorAll(".sep").length).to.equal(0);
+    });
+
+    it("shows the stars out of 5, never more", async () => {
+      const root = await make({ rating: 4 });
+      await customElements.whenDefined("star-rating");
+      expect(root.querySelector("star-rating").score).to.equal(4);
+      const over = await make({ rating: 9 });
+      expect(over.querySelector("star-rating").score).to.equal(5);
+    });
+
+    it("names the source, and links it when it has an address", async () => {
+      const root = await make({
+        source: "Google",
+        link: "https://a.example/r",
+      });
+      expect(root.querySelector("a.source").getAttribute("href")).to.equal(
+        "https://a.example/r",
+      );
+      const none = await make({ source: "Google" });
+      expect(none.querySelector("span.source").textContent).to.equal("Google");
+      const script = await make({
+        source: "Google",
+        link: "javascript:alert(1)",
+      });
+      expect(script.querySelector("a.source")).to.not.exist;
+    });
+
+    it("passes the a11y audit", async () => {
+      const root = await make({
+        rating: 5,
+        source: "Google",
+        link: "https://a.example/r",
+      });
+      await expect(root.host).to.be.accessible();
+    });
+  });
 });

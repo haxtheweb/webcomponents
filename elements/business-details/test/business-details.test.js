@@ -2,6 +2,7 @@ import { expect, fixture, html, nextFrame } from "@open-wc/testing";
 import "../business-details.js";
 import "../lib/business-hours.js";
 import "../lib/business-location.js";
+import "../lib/business-reviews.js";
 import "../lib/price-list.js";
 
 const LD = "#business-details-structured-data";
@@ -120,6 +121,66 @@ describe("business blocks", () => {
     const main = await page();
     await settle(main.querySelector("business-details"));
     await expect(main).to.be.accessible();
+  });
+});
+
+describe("business-reviews", () => {
+  const make = (link) =>
+    fixture(html`
+      <main>
+        <h1>A page</h1>
+        <business-reviews heading="What people say">
+          <person-testimonial name="Dana" rating="5"
+            ><p>Good pie.</p></person-testimonial
+          >
+        </business-reviews>
+        <business-details
+          name="Bella Notte"
+          review-link="${link}"
+          review-site="Google"
+        ></business-details>
+      </main>
+    `);
+
+  it("links to all of the reviews, from the details block", async () => {
+    const main = await make("https://example.com/reviews");
+    const el = main.querySelector("business-reviews");
+    await settle(el);
+    const a = el.shadowRoot.querySelector("a");
+    expect(a.getAttribute("href")).to.equal("https://example.com/reviews");
+    expect(a.textContent.trim()).to.equal("Read our reviews on Google");
+    await expect(main).to.be.accessible();
+  });
+
+  it("never draws a link that runs a script", async () => {
+    const main = await make("javascript:alert(1)");
+    const el = main.querySelector("business-reviews");
+    await settle(el);
+    expect(el.shadowRoot.querySelector("a")).to.not.exist;
+  });
+
+  it("draws cards in a row at the same height", async () => {
+    const el = await fixture(html`
+      <business-reviews style="width: 800px">
+        <person-testimonial name="Dana" rating="5"
+          ><p>Good pie, good people, and they remembered my name.</p>
+          <p>Twice.</p></person-testimonial
+        >
+        <person-testimonial><p>Good.</p></person-testimonial>
+      </business-reviews>
+    `);
+    await settle(el);
+    const [a, b] = [...el.querySelectorAll("person-testimonial")].map((t) =>
+      t.shadowRoot.querySelector(".card").getBoundingClientRect(),
+    );
+    expect(a.top).to.equal(b.top);
+    expect(a.height).to.be.closeTo(b.height, 0.5);
+  });
+
+  it("writes no review data for search engines", async () => {
+    await make("https://example.com/reviews");
+    const text = document.head.querySelector(LD).textContent;
+    expect(text).to.not.match(/review|rating/i);
   });
 });
 

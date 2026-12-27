@@ -12,6 +12,11 @@
           "name": "PdfBrowserViewer",
           "members": [
             {
+              "kind": "method",
+              "name": "_checkInline",
+              "description": "Whether the PDF can be read where it is: not in a browser with no PDF\nviewer, and not on a phone"
+            },
+            {
               "kind": "field",
               "name": "_safeFileHref",
               "description": "The file as a link target. security (JS-URL): javascript: and other\nscript schemes never reach an href; a PDF data url stays downloadable.",
@@ -49,6 +54,10 @@
             },
             {
               "kind": "method",
+              "name": "renderOpenInstead"
+            },
+            {
+              "kind": "method",
               "name": "renderHeader"
             },
             {
@@ -80,7 +89,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ ...this.t, document: \"Document\", openInNewTab: \"Open the PDF in a new tab\", downloadPdf: \"Download the PDF\", fullScreen: \"Full screen\", exitFullScreen: \"Exit full screen\", notSupported: \"It appears your Web browser is not configured to display PDF files. No worries, just\", notSupportedLink: \"click here to download the PDF file.\", download: \"Download\", }"
+              "default": "{ ...this.t, document: \"Document\", openInNewTab: \"Open the PDF in a new tab\", downloadPdf: \"Download the PDF\", fullScreen: \"Full screen\", exitFullScreen: \"Exit full screen\", notSupported: \"It appears your Web browser is not configured to display PDF files. No worries, just\", notSupportedLink: \"click here to download the PDF file.\", download: \"Download\", opensOutside: \"This PDF opens on its own page.\", openPdf: \"Open the PDF\", }"
             },
             {
               "kind": "field",
@@ -91,6 +100,16 @@
               },
               "default": "false",
               "attribute": "_fullscreen"
+            },
+            {
+              "kind": "field",
+              "name": "_openInstead",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_openInstead"
             },
             {
               "kind": "field",
@@ -290,6 +309,14 @@
                 "text": "boolean"
               },
               "fieldName": "_detached"
+            },
+            {
+              "name": "_openInstead",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_openInstead"
             }
           ],
           "mixins": [

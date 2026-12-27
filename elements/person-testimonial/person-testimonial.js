@@ -2,9 +2,10 @@
  * Copyright 2018 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
-import { html, css } from "lit";
+import { html, css, nothing } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
+import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import { SchemaBehaviors } from "@haxtheweb/schema-behaviors/schema-behaviors.js";
 /**
  * `person-testimonial`
@@ -47,6 +48,8 @@ class PersonTestimonial extends SchemaBehaviors(DDD) {
 
         div.card {
           box-sizing: border-box;
+          /* cards side by side are the same height */
+          height: 100%;
           display: flex;
           align-items: flex-start;
           gap: var(--ddd-spacing-4);
@@ -104,6 +107,22 @@ class PersonTestimonial extends SchemaBehaviors(DDD) {
         .name,
         .position {
           display: inline;
+        }
+
+        .source {
+          display: inline;
+          color: inherit;
+        }
+        a.source {
+          /* tall enough to tap (WCAG 2.5.8) */
+          display: inline-block;
+          min-height: 24px;
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+        a.source:focus-visible {
+          outline: var(--ddd-focus-ring);
+          outline-offset: var(--ddd-focus-offset, 2px);
         }
 
         .name {
@@ -186,6 +205,7 @@ class PersonTestimonial extends SchemaBehaviors(DDD) {
         }
         <div class="arrow_right"></div>
         <div class="wrap">
+          ${this._stars}
           <div class="testimonial" data-layout-slotname="Quote">
             <svg id="quotestart" aria-hidden="true">
               <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"></path>
@@ -203,11 +223,50 @@ class PersonTestimonial extends SchemaBehaviors(DDD) {
                 : ``
             }
             <div class="position">${this.position}</div>
+            ${this._source}
           </div>
         </div>
       </div>
     `;
   }
+  updated(changedProperties) {
+    if (super.updated) {
+      super.updated(changedProperties);
+    }
+    if (changedProperties.has("rating") && this.rating) {
+      import("@haxtheweb/star-rating/star-rating.js");
+    }
+  }
+
+  // stars only when a rating was given
+  get _stars() {
+    const rating = Number(this.rating);
+    if (!rating || rating < 0) {
+      return nothing;
+    }
+    return html`<star-rating
+      score="${Math.min(rating, 5)}"
+      possible="5"
+    ></star-rating>`;
+  }
+
+  // where the quote came from, as a link when there is one
+  get _source() {
+    if (!this.source) {
+      return nothing;
+    }
+    const href = sanitizeURLValue(this.link, "");
+    return html`${
+      this.name || this.position
+        ? html`<span class="sep" aria-hidden="true"> · </span>`
+        : nothing
+    }${
+      href
+        ? html`<a class="source" href="${href}">${this.source}</a>`
+        : html`<span class="source">${this.source}</span>`
+    }`;
+  }
+
   static get tag() {
     return "person-testimonial";
   }
@@ -246,6 +305,24 @@ class PersonTestimonial extends SchemaBehaviors(DDD) {
        * The title / position of the person in question.
        */
       position: {
+        type: String,
+      },
+      /**
+       * Stars the person gave, out of 5. No stars when not set.
+       */
+      rating: {
+        type: Number,
+      },
+      /**
+       * Where the quote came from: "Google", "The Daily Item".
+       */
+      source: {
+        type: String,
+      },
+      /**
+       * Address of the quote at its source.
+       */
+      link: {
         type: String,
       },
     };

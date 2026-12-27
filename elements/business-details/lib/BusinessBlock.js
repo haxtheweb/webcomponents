@@ -48,6 +48,8 @@ export class BusinessBlock extends DDDSuper(I18NMixin(LitElement)) {
       closed: "Closed",
       getDirections: "Get directions",
       mapOf: "Map of {place}",
+      readReviews: "Read our reviews",
+      readReviewsOn: "Read our reviews on {site}",
       nothingYet:
         "Add a Business details block to this page or to the footer, and its details show here.",
     };
@@ -229,6 +231,32 @@ export class BusinessBlock extends DDDSuper(I18NMixin(LitElement)) {
           margin: 0;
           font-style: italic;
         }
+        /* paper can't say what is open now, or be tapped */
+        @media print {
+          .status,
+          .hint,
+          address + .links,
+          .link.web {
+            display: none;
+          }
+          .label {
+            font-size: var(--ddd-font-size-xs);
+          }
+          .row {
+            padding: 0;
+          }
+          .row.today {
+            font-weight: inherit;
+          }
+          .link {
+            min-height: 0;
+            text-decoration: none;
+          }
+          section,
+          .row {
+            break-inside: avoid;
+          }
+        }
       `,
     ];
   }
@@ -328,6 +356,23 @@ export class BusinessBlock extends DDDSuper(I18NMixin(LitElement)) {
       </div>`;
   }
 
+  _reviews(info) {
+    const href = sanitizeURLValue(info.reviewLink, "");
+    return href
+      ? html`<a class="link web" href="${href}"
+          ><simple-icon-lite
+            icon="icons:star"
+            aria-hidden="true"
+          ></simple-icon-lite
+          >${
+            info.reviewSite
+              ? this.t.readReviewsOn.replace("{site}", info.reviewSite)
+              : this.t.readReviews
+          }</a
+        >`
+      : nothing;
+  }
+
   _contact(info) {
     const email = String(info.email || "").trim();
     return html`<div class="links">
@@ -359,7 +404,9 @@ export class BusinessBlock extends DDDSuper(I18NMixin(LitElement)) {
       }
       ${
         info.orderLink && sanitizeURLValue(info.orderLink, "")
-          ? html`<a class="link" href="${sanitizeURLValue(info.orderLink, "")}"
+          ? html`<a
+              class="link web"
+              href="${sanitizeURLValue(info.orderLink, "")}"
               ><simple-icon-lite
                 icon="icons:shopping-cart"
                 aria-hidden="true"
@@ -368,6 +415,7 @@ export class BusinessBlock extends DDDSuper(I18NMixin(LitElement)) {
             >`
           : nothing
       }
+      ${this._reviews(info)}
     </div>`;
   }
 }

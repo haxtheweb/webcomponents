@@ -13,6 +13,16 @@
           "members": [
             {
               "kind": "field",
+              "name": "_stars",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_source",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "tag",
               "static": true,
               "readonly": true
@@ -74,6 +84,36 @@
               },
               "description": "The title / position of the person in question.",
               "attribute": "position"
+            },
+            {
+              "kind": "field",
+              "name": "rating",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Stars the person gave, out of 5. No stars when not set.",
+              "attribute": "rating"
+            },
+            {
+              "kind": "field",
+              "name": "source",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where the quote came from: \"Google\", \"The Daily Item\".",
+              "attribute": "source"
+            },
+            {
+              "kind": "field",
+              "name": "link",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the quote at its source.",
+              "attribute": "link"
             }
           ],
           "attributes": [
@@ -117,6 +157,30 @@
               },
               "description": "The title / position of the person in question.",
               "fieldName": "position"
+            },
+            {
+              "name": "rating",
+              "type": {
+                "text": "number"
+              },
+              "description": "Stars the person gave, out of 5. No stars when not set.",
+              "fieldName": "rating"
+            },
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where the quote came from: \"Google\", \"The Daily Item\".",
+              "fieldName": "source"
+            },
+            {
+              "name": "link",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the quote at its source.",
+              "fieldName": "link"
             }
           ],
           "mixins": [

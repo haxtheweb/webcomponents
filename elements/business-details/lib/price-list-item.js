@@ -117,6 +117,19 @@ export class PriceListItem extends DDDSuper(I18NMixin(LitElement)) {
           font-size: inherit !important;
           line-height: inherit !important;
         }
+        @media print {
+          :host {
+            break-inside: avoid;
+          }
+          .line {
+            font-size: var(--ddd-font-size-4xs);
+          }
+          .about {
+            margin-top: 0;
+            font-size: var(--ddd-font-size-5xs, 12px);
+            line-height: var(--ddd-lh-120);
+          }
+        }
       `,
     ];
   }
