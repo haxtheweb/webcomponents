@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "main-street-theme.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`main-street-theme`\nSite theme for a shop people walk into: a painted sign, a striped awning\nand an open or closed sign on the door.\n\nThe hours, phone, directions and order link come from the Business details\nblock (@haxtheweb/business-details) in the site's footer region. With none\non the page, the sign and the awning are all there is.",
+          "name": "MainStreetTheme",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tag",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "HAXCMSGlobalStyleSheetContent"
+            },
+            {
+              "kind": "method",
+              "name": "renderActions",
+              "parameters": [
+                {
+                  "name": "withDirections"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "headerLayout",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"stack\""
+            },
+            {
+              "kind": "field",
+              "name": "dataPalette",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"6\"",
+              "attribute": "data-palette",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "listVariant",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"grid\""
+            },
+            {
+              "kind": "field",
+              "name": "listPhotos",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "listNoDates",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "business",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "t",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ ...this.t, call: \"Call\", directions: \"Directions\", quickActions: \"Call, find or order\", opensInNewTab: \"(opens in a new tab)\", }"
+            },
+            {
+              "kind": "field",
+              "name": "__followBusiness"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data-palette",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"6\"",
+              "fieldName": "dataPalette"
+            }
+          ],
+          "superclass": {
+            "name": "HomageColumnTheme",
+            "package": "@haxtheweb/papermod-theme/lib/HomageColumnTheme.js"
+          },
+          "tagName": "main-street-theme",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "declaration": {
+            "name": "MainStreetTheme",
+            "module": "main-street-theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MainStreetTheme",
+          "declaration": {
+            "name": "MainStreetTheme",
+            "module": "main-street-theme.js"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "api": "1",
+  "type": "element",
+  "canScale": false,
+  "canEditSource": true,
+  "gizmo": {
+    "title": "Business location",
+    "description": "The address, a directions link and a map. Follows the Business details block.",
+    "icon": "maps:place",
+    "color": "orange",
+    "tags": ["Content", "business", "map", "address", "directions"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Heading",
+        "description": "Shown above the address.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "noMap",
+        "title": "Leave the map out",
+        "description": "Show only the address and directions.",
+        "inputMethod": "boolean"
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "saveOptions": {
+    "unsetAttributes": ["t", "info", "now"]
+  },
+  "demoSchema": [
+    {
+      "tag": "business-location",
+      "properties": {
+        "heading": "Find us"
+      },
+      "content": ""
+    }
+  ]
+}

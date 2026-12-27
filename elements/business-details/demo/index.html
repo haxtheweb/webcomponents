@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes"
+    />
+    <title>business-details demo</title>
+    <script src="../../../node_modules/@haxtheweb/deduping-fix/deduping-fix.js"></script>
+    <script type="module">
+      import "@haxtheweb/d-d-d/d-d-d.js";
+      import "../business-details.js";
+      import "../lib/business-hours.js";
+      import "../lib/business-location.js";
+      import "../lib/price-list.js";
+    </script>
+    <style>
+      body {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 16px;
+        color-scheme: light dark;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Small business blocks</h1>
+    <h2>Price list</h2>
+    <price-list heading="Pizza" intro="All pizzas are 14 inches." columns="2">
+      <price-list-item name="Margherita" price="$14" note="vegetarian"
+        ><p>Tomato, fresh mozzarella and basil.</p></price-list-item
+      >
+      <price-list-item name="Pepperoni" price="$16"
+        ><p>Cup and char pepperoni, edge to edge.</p></price-list-item
+      >
+      <price-list-item name="White clam" price="$19" sold-out
+        ><p>Littleneck clams, garlic and lemon.</p></price-list-item
+      >
+      <price-list-item name="Garden" price="$17" note="vegan"
+        ><p>Peppers, red onion, olives and arugula.</p></price-list-item
+      >
+    </price-list>
+    <h2>Business hours</h2>
+    <business-hours></business-hours>
+    <h2>Business location</h2>
+    <business-location></business-location>
+    <h2>Business details</h2>
+    <p>The hours and the location above read this block.</p>
+    <business-details
+      name="Bella Notte"
+      kind="Restaurant"
+      phone="(555) 010-0142"
+      email="hello@example.com"
+      street="12 Main Street"
+      city="Bellefonte"
+      region="PA"
+      postal-code="16823"
+      hours="Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun closed"
+      time-zone="America/New_York"
+      order-link="https://example.com/order"
+      order-label="Order online"
+    ></business-details>
+  </body>
+</html>

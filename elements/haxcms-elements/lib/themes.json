@@ -645,6 +645,23 @@
     "inspiredByTheme": "Neobrutalism components",
     "acceptsDesignSystems": true
   },
+  "main-street-theme": {
+    "element": "main-street-theme",
+    "path": "@haxtheweb/main-street-theme/main-street-theme.js",
+    "name": "Main Street",
+    "thumbnail": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-main-street-theme-thumb.jpg",
+    "description": "A restaurant, bakery, barber or corner shop: a painted sign and awning, whether it is open now, and one tap to call, order or get directions.",
+    "category": ["Website", "Landing page"],
+    "hidden": false,
+    "priority": 0,
+    "terrible": false,
+    "supportedPalettes": null,
+    "layout": "Single column",
+    "designSystem": null,
+    "inspiredBy": null,
+    "inspiredByTheme": null,
+    "acceptsDesignSystems": true
+  },
   "manual-theme": {
     "element": "manual-theme",
     "path": "@haxtheweb/book-theme/lib/manual-theme.js",

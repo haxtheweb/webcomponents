@@ -1,0 +1,13 @@
+{
+  "hours": "Hours",
+  "visit": "Visit",
+  "contact": "Contact",
+  "openUntil": "Open until {time}",
+  "opensToday": "Closed, opens at {time}",
+  "opensTomorrow": "Closed, opens tomorrow at {time}",
+  "opensOn": "Closed, opens {day} at {time}",
+  "closed": "Closed",
+  "getDirections": "Get directions",
+  "mapOf": "Map of {place}",
+  "nothingYet": "Add a Business details block to this page or to the footer, and its details show here."
+}

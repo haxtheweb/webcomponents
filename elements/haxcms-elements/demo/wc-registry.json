@@ -761,5 +761,11 @@
   "front-page-theme": "@haxtheweb/papermod-theme/lib/front-page-theme.js",
   "loud-theme": "@haxtheweb/loud-theme/loud-theme.js",
   "pixel-theme": "@haxtheweb/pixel-theme/pixel-theme.js",
-  "sketchbook-theme": "@haxtheweb/sketchbook-theme/sketchbook-theme.js"
+  "sketchbook-theme": "@haxtheweb/sketchbook-theme/sketchbook-theme.js",
+  "business-details": "@haxtheweb/business-details/business-details.js",
+  "business-hours": "@haxtheweb/business-details/lib/business-hours.js",
+  "business-location": "@haxtheweb/business-details/lib/business-location.js",
+  "price-list": "@haxtheweb/business-details/lib/price-list.js",
+  "price-list-item": "@haxtheweb/business-details/lib/price-list-item.js",
+  "main-street-theme": "@haxtheweb/main-street-theme/main-street-theme.js"
 }

@@ -1,0 +1,58 @@
+{
+  "api": "1",
+  "type": "grid",
+  "canScale": false,
+  "canEditSource": true,
+  "contentEditable": true,
+  "gizmo": {
+    "title": "Price list",
+    "description": "Things and what they cost, set like a printed menu.",
+    "icon": "maps:restaurant-menu",
+    "color": "orange",
+    "tags": ["Content", "menu", "price", "list", "restaurant", "services"],
+    "handles": [],
+    "meta": {
+      "author": "HAXTheWeb core team"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Heading",
+        "description": "The name of this part of the list, such as Pizza.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "intro",
+        "title": "Line under the heading",
+        "description": "Something true of everything in it, such as All pizzas are 14 inches.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "columns",
+        "title": "Columns",
+        "description": "Two columns on wide screens.",
+        "inputMethod": "select",
+        "options": {
+          "1": "One",
+          "2": "Two"
+        }
+      }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "saveOptions": {
+    "unsetAttributes": ["t"]
+  },
+  "demoSchema": [
+    {
+      "tag": "price-list",
+      "properties": {
+        "heading": "Pizza"
+      },
+      "content": "<price-list-item name=\"Margherita\" price=\"$14\" note=\"vegetarian\"><p>Tomato, fresh mozzarella and basil.</p></price-list-item><price-list-item name=\"Pepperoni\" price=\"$16\"><p>Cup and char pepperoni, edge to edge.</p></price-list-item>"
+    }
+  ]
+}
