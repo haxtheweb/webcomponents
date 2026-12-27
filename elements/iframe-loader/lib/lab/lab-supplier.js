@@ -193,14 +193,13 @@ function checkLab(m, { at, origin, local, bad }) {
     if (typeof m.versions !== "string" || !m.versions.includes("{version}"))
       bad(`${at}versions must be a URL with {version} in it`);
     // checked with a version in place, the way a lab block builds it
+    // (a valid one only: encodeURIComponent throws on half a surrogate pair)
     else
       sameOrigin(
         "versions",
         m.versions.replaceAll(
           "{version}",
-          encodeURIComponent(
-            typeof m.version === "string" && m.version ? m.version : "0.0.0",
-          ),
+          encodeURIComponent(isVersion(m.version) ? m.version : "0.0.0"),
         ),
       );
   }

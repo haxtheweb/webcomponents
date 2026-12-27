@@ -377,6 +377,35 @@ function assertSafe(r, { manifest, pageOrigin = SITE, approved = "" }) {
 }
 
 describe("lab supplier files, hostile", () => {
+  // found by the nightly hunt (haxtheweb/issues#3576, haxtheweb/issues#3577):
+  // half a surrogate pair can't be URL-encoded, so it must never be put in an address
+  for (const [label, version] of [
+    ["a lone high surrogate", "\ud800"],
+    ["a lone low surrogate", "\udc00"],
+    ["a good version, then half a pair", "1.2.0\ud800"],
+  ])
+    it(`pinned: a lab version of ${label} is refused, not thrown`, async () => {
+      const body = JSON.stringify(wrap({ ...goodManifest, version }));
+      const opts = { pageOrigin: SITE, fetchImpl: fetchBody(body) };
+      const lab = `${HOST}#lab`;
+
+      const r = await resolveLab({ supplier: M, lab }, opts);
+      assert.deepEqual([r.ok, r.error], [false, "supplier-invalid"]);
+
+      const plain = await resolveLab(
+        { supplier: M, lab, src: `${LABS}/soc/` },
+        opts,
+      );
+      assertSafe(plain, { manifest: M });
+      assert.deepEqual(
+        [plain.ok, plain.mode, plain.fallbackFrom],
+        [true, "plain", "supplier-invalid"],
+      );
+
+      const c = await checkForWorkbench({ supplier: M, lab }, opts);
+      assert.deepEqual([c.ok, c.error], [false, "supplier-invalid"]);
+    });
+
   it("hostile supplier files: resolution never throws and never leaves the supplier's origin", async () => {
     await fc.assert(
       fc.asyncProperty(
