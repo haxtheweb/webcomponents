@@ -144,4 +144,20 @@ describe("price-list", () => {
     );
     await expect(el).to.be.accessible();
   });
+
+  it("is only a list item inside a list", async () => {
+    const el = await fixture(html`
+      <div>
+        <price-list heading="Pizza"></price-list>
+        <price-list-item name="Margherita" price="$14"></price-list-item>
+      </div>
+    `);
+    const item = el.querySelector("price-list-item");
+    expect(item.hasAttribute("role")).to.equal(false);
+    await expect(item).to.be.accessible();
+    el.querySelector("price-list").append(item);
+    expect(item.getAttribute("role")).to.equal("listitem");
+    el.append(item);
+    expect(item.hasAttribute("role")).to.equal(false);
+  });
 });

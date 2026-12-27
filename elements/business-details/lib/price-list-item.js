@@ -35,10 +35,15 @@ export class PriceListItem extends DDDSuper(I18NMixin(LitElement)) {
     });
   }
 
-  // an item of the list price-list draws; left out when the page is saved
+  // an item of the list price-list draws, and only there: a list item with no
+  // list is an error to a screen reader. Left out when the page is saved
   connectedCallback() {
     super.connectedCallback();
-    this.setAttribute("role", "listitem");
+    if (this.closest("price-list")) {
+      this.setAttribute("role", "listitem");
+    } else if (this.getAttribute("role") === "listitem") {
+      this.removeAttribute("role");
+    }
   }
 
   static get properties() {
