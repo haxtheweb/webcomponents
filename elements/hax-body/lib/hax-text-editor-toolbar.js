@@ -364,7 +364,23 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
   get h2Button() {
     return {
       ...super.h2Button,
-      label: this.t.h2Button,
+      tag: "h2",
+      label: this.t.blockH2,
+      type: "hax-text-editor-tag-toggle",
+    };
+  }
+  /**
+   * default config for a heading 3 button
+   *
+   * @readonly
+   */
+  get h3Button() {
+    return {
+      ...super.h2Button,
+      commandVal: "h3",
+      icon: "hax:h3",
+      tag: "h3",
+      label: this.t.blockH3,
       type: "hax-text-editor-tag-toggle",
     };
   }
@@ -770,9 +786,10 @@ class HaxTextEditorToolbar extends RichTextEditorToolbarBehaviors(
 
     if (this._isNovice()) {
       buttons = [
+        // the page title is the h1, so headings in the page start at h2
         ...this._filterButtonsByTag([
-          this.h1Button,
           this.h2Button,
+          this.h3Button,
           this.blockquoteButton,
         ]),
         ...this._tools("bold", "italic"),
