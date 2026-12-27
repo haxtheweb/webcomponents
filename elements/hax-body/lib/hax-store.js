@@ -2858,6 +2858,15 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
     return this.platformConfig.allowedBlocks.has(capability);
   }
   /**
+   * Whether this site hides a text toolbar tool (hax-toolbar-tools.js)
+   * @param {string} id
+   * @returns {boolean}
+   */
+  toolbarToolHidden(id) {
+    const hidden = this.platformConfig && this.platformConfig.hiddenButtons;
+    return !!hidden && hidden.includes(id);
+  }
+  /**
    * Evaluates whether to enable a feature based on the current audience in platformConfig
    * @param {string} expectedAudience - Audience name to compare against (e.g., 'novice', 'advanced', 'expert')
    * @returns {boolean} Whether the parameter matches the current audience

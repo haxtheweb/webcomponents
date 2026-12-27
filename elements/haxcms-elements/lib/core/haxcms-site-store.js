@@ -1389,6 +1389,11 @@ class Store {
       // If audience is not defined, default to expert mode
       platformConfigObj.audience = raw.audience || "expert";
 
+      // text toolbar tools this site hides (hax-body hax-toolbar-tools.js)
+      platformConfigObj.hiddenButtons = Array.isArray(raw.hiddenButtons)
+        ? raw.hiddenButtons.filter((id) => typeof id === "string")
+        : [];
+
       // Features may be declared as raw.features (new-style), or as booleans on raw (legacy)
       platformConfigObj.features =
         raw.features && typeof raw.features === "object"

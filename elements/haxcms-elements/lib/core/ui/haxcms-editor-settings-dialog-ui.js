@@ -7,7 +7,6 @@ import { HaxcmsAdminSectionMixin } from "../admin/HaxcmsAdminSectionMixin.js";
 import { renderAdminSchemaField } from "../admin/haxcms-admin-schema-field.js";
 import { HaxUiAdminSidePanelFields } from "@haxtheweb/d-d-d/lib/HaxUiAdminControls.js";
 import { html, css, nothing } from "lit";
-import { autorun, toJS } from "mobx";
 import { DDD } from "@haxtheweb/d-d-d/d-d-d.js";
 import { HAXStore } from "@haxtheweb/hax-body/lib/hax-store.js";
 import { HAXCMSI18NMixin } from "../utils/HAXCMSI18NMixin.js";
@@ -17,6 +16,11 @@ import {
   HaxUiAdminControls,
   HaxUiAdminIcons,
 } from "@haxtheweb/hax-body/lib/hax-ui-styles.js";
+import {
+  TOOLBAR_TOOL_GROUPS,
+  toolbarToolFor,
+  toolbarToolTag,
+} from "@haxtheweb/hax-body/lib/hax-toolbar-tools.js";
 import "@haxtheweb/simple-icon/lib/simple-icon-lite.js";
 import "@haxtheweb/hax-iconset/lib/simple-hax-iconset.js";
 
@@ -25,10 +29,12 @@ const AUDIENCES = ["novice", "expert"];
 /**
  * `haxcms-editor-settings-dialog-ui`
  * The Editor admin section: the editor experience level (novice or
- * expert) with a toolbar preview. Renders inside the one admin dialog
+ * expert) with a toolbar preview, and which text toolbar buttons this site
+ * shows (haxtheweb/issues#3574). Renders inside the one admin dialog
  * (haxcms-site-admin) and implements its section contract: it stages the
  * choice, reports it with `haxcms-admin-section-state`, and its `save()`
- * fires the same `haxcms-save-editor-settings` event and payload as before.
+ * fires `haxcms-save-editor-settings`, with `hiddenButtons` only when they
+ * changed.
  */
 class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
   HAXCMSI18NMixin(DDD),
@@ -40,6 +46,8 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
   static get properties() {
     return {
       audience: { type: String },
+      /** ids of the toolbar tools this site hides (hax-toolbar-tools.js) */
+      hiddenButtons: { type: Array, attribute: false },
       busy: { type: Boolean, reflect: true },
       /** set by haxcms-site-admin: the shell owns the Save button */
       inShell: { type: Boolean, attribute: "in-shell", reflect: true },
@@ -49,10 +57,18 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
   constructor() {
     super();
     this.audience = "expert";
+    this.hiddenButtons = [];
+    this.__baselineHidden = [];
     this.busy = false;
     this.inShell = false;
     this.__baseline = "expert";
-    this.__disposer = [];
+    // after a save (or a refresh) the picks on screen stay; what counts as
+    // changed is measured from the new values
+    this.__storedChanged = () => {
+      this._loadStored();
+      this._emitState();
+      this.requestUpdate();
+    };
     this.audienceOptions = [
       { value: "novice", label: "Novice" },
       { value: "expert", label: "Expert" },
@@ -66,8 +82,31 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
       experienceLevelDescription:
         "Select the editor experience and preview the toolbar layout.",
       buttons: "Buttons",
-      futureButtonConfiguration:
-        "Custom editor button configuration is coming soon.",
+      buttonsDescription:
+        "Turn a button off to take it out of this site's text toolbar. Keyboard shortcuts and text already formatted keep working.",
+      buttonsBlocks:
+        "Headings, lists and quotes are blocks. Choose those in Blocks.",
+      groupText: "Text",
+      groupInsert: "Insert",
+      groupParagraph: "Paragraph",
+      buttonsHidden: "{n} hidden",
+      bold: "Bold",
+      italic: "Italic",
+      underline: "Underline",
+      strikethrough: "Cross out",
+      highlight: "Highlight",
+      subscript: "Subscript",
+      superscript: "Superscript",
+      code: "Code",
+      keyboardKey: "Keyboard key",
+      abbreviation: "Abbreviation",
+      language: "Language",
+      removeFormat: "Remove format",
+      link: "Link",
+      symbol: "Symbol",
+      emoji: "Emoticon",
+      icon: "Icon",
+      alignment: "Text alignment",
       save: "Save",
       saving: "Saving…",
       novice: "Novice",
@@ -135,6 +174,15 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           border-radius: var(--hax-ui-radius);
           background-color: var(--hax-ui-hover);
         }
+        h4 {
+          margin: var(--hax-ui-gap-lg) var(--hax-ui-gap-md) var(--hax-ui-gap);
+          font-size: var(--hax-ui-admin-font-size);
+          font-weight: var(--ddd-font-weight-bold, 700);
+        }
+        .count {
+          font-size: var(--hax-ui-admin-font-size-xs);
+          color: var(--hax-ui-text-muted);
+        }
         .status {
           margin: var(--hax-ui-gap-md) var(--hax-ui-gap-md) 0;
         }
@@ -167,41 +215,75 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
 
   connectedCallback() {
     super.connectedCallback();
-    this.__disposer.push(
-      autorun((_reaction) => {
-        const _mobx_val_0 = toJS(HAXStore.platformConfig);
-        Promise.resolve().then(() => {
-          const platformConfig = _mobx_val_0;
-          if (
-            platformConfig &&
-            platformConfig.audience &&
-            (platformConfig.audience === "novice" ||
-              platformConfig.audience === "expert")
-          ) {
-            this.audience = platformConfig.audience;
-          } else {
-            this.audience = "expert";
-          }
-          this.__baseline = this.audience;
-          this._emitState();
-        });
-      }),
+    this._loadStored();
+    this.audience = this.__baseline;
+    this.hiddenButtons = [...this.__baselineHidden];
+    this._emitState();
+    globalThis.addEventListener(
+      "hax-platform-config-changed",
+      this.__storedChanged,
     );
   }
 
+  /** what the site has saved: the values a change is measured from */
+  _loadStored() {
+    const platform = HAXStore.platformConfig || {};
+    this.__baseline =
+      AUDIENCES.indexOf(platform.audience) !== -1
+        ? platform.audience
+        : "expert";
+    this.__baselineHidden = Array.isArray(platform.hiddenButtons)
+      ? [...platform.hiddenButtons]
+      : [];
+  }
+
   disconnectedCallback() {
-    while (this.__disposer.length) {
-      const d = this.__disposer.pop();
-      if (d && typeof d.dispose === "function") {
-        d.dispose();
-      }
-    }
+    globalThis.removeEventListener(
+      "hax-platform-config-changed",
+      this.__storedChanged,
+    );
     super.disconnectedCallback();
   }
 
   /** labels of the fields whose value differs from what was loaded */
   get changedFields() {
-    return this.audience !== this.__baseline ? [this.t.experienceLevel] : [];
+    return [
+      ...(this.audience !== this.__baseline ? [this.t.experienceLevel] : []),
+      ...Object.values(TOOLBAR_TOOL_GROUPS)
+        .flat()
+        .filter((id) => this._buttonChanged(id))
+        .map((id) => this.t[id]),
+    ];
+  }
+
+  _buttonChanged(id) {
+    return (
+      this.hiddenButtons.includes(id) !== this.__baselineHidden.includes(id)
+    );
+  }
+
+  _showButton(id, shown) {
+    this.hiddenButtons = this.hiddenButtons
+      .filter((hidden) => hidden !== id)
+      .concat(shown ? [] : [id]);
+    this._emitState();
+  }
+
+  /**
+   * a group's tools that the chosen level's toolbar has. One whose block is
+   * off in Blocks has no button to show or hide
+   */
+  _groupButtons(group) {
+    return TOOLBAR_TOOL_GROUPS[group].filter((id) => {
+      const tag = toolbarToolTag(id);
+      return (
+        toolbarToolFor(id, this.audience) &&
+        (!tag ||
+          (HAXStore.requiredPrimitives &&
+            HAXStore.requiredPrimitives.has(tag)) ||
+          HAXStore.platformAllows(tag))
+      );
+    });
   }
 
   /** mirrors the save handler: only "novice" or "expert" is accepted */
@@ -212,6 +294,7 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
   /** section contract: restore the value that was loaded */
   discard() {
     this.audience = this.__baseline;
+    this.hiddenButtons = [...this.__baselineHidden];
     this._emitState();
     // a select the person changed keeps its own choice over ?selected
     this.updateComplete.then(() => {
@@ -230,6 +313,16 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
       import.meta.url,
     ).href;
     const changed = this.audience !== this.__baseline;
+    const groups = [
+      ["text", this.t.groupText],
+      ["insert", this.t.groupInsert],
+      ["paragraph", this.t.groupParagraph],
+    ]
+      .map(([group, label]) => [group, label, this._groupButtons(group)])
+      .filter(([, , ids]) => ids.length > 0);
+    const hidden = groups
+      .flatMap(([, , ids]) => ids)
+      .filter((id) => this.hiddenButtons.includes(id)).length;
     return html`
       ${!this.inShell ? html`<h2>${this.t.title}</h2>` : nothing}
       <details open data-group="audience">
@@ -283,15 +376,30 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           )}"
         />
       </details>
-      <details data-group="buttons">
+      <details open data-group="buttons">
         <summary>
           <simple-icon-lite
             icon="${HaxUiAdminIcons.chevron}"
             aria-hidden="true"
           ></simple-icon-lite>
           <h3>${this.t.buttons}</h3>
+          ${
+            hidden
+              ? html`<span class="count"
+                  >${this.t.buttonsHidden.replace("{n}", () => hidden)}</span
+                >`
+              : nothing
+          }
         </summary>
-        <p class="hax-ui-message status">${this.t.futureButtonConfiguration}</p>
+        <p class="help status">
+          ${this.t.buttonsDescription} ${this.t.buttonsBlocks}
+        </p>
+        ${groups.map(
+          ([, label, ids]) => html`
+            <h4>${label}</h4>
+            ${ids.map((id) => this._renderButton(id))}
+          `,
+        )}
       </details>
       ${
         !this.inShell
@@ -303,6 +411,38 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           : nothing
       }
     `;
+  }
+
+  _renderButton(id) {
+    const changed = this._buttonChanged(id);
+    return html`<div
+      class="fr fs"
+      data-button="${id}"
+      ?data-changed="${changed}"
+    >
+      ${
+        changed
+          ? html`<span
+              class="dot"
+              role="img"
+              aria-label="${this.t.changed}: ${this.t[id]}"
+            ></span>`
+          : html`<span></span>`
+      }
+      <div>
+        ${renderAdminSchemaField(
+          this,
+          {
+            property: `button-${id}`,
+            title: this.t[id],
+            inputMethod: "boolean",
+          },
+          !this.hiddenButtons.includes(id),
+          (_prop, shown) => this._showButton(id, shown === true),
+          changed,
+        )}
+      </div>
+    </div>`;
   }
 
   _audienceChanged(e) {
@@ -336,6 +476,10 @@ class HAXCMSEditorSettingsDialogUI extends HaxcmsAdminSectionMixin(
           cancelable: true,
           detail: {
             audience: this.audience,
+            ...(this.hiddenButtons.some((id) => this._buttonChanged(id)) ||
+            this.__baselineHidden.some((id) => this._buttonChanged(id))
+              ? { hiddenButtons: [...this.hiddenButtons].sort() }
+              : {}),
           },
         }),
       );
