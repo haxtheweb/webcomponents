@@ -5,7 +5,8 @@
  * What enabled HAXcms plugins add to the editor (haxcms-plugins spec/07 8.3):
  * the site contributions list each plugin's Merlin declarations and admin
  * elements, with every plugin file as an absolute URL. This defines the
- * declared Merlin options and programs and loads the admin elements.
+ * declared Merlin options and programs and loads the admin elements, except a
+ * plugin's own screen: its page loads that when someone opens it.
  *
  * Programs (spec/07 7.2):
  * - kind static: the declared rows are the results;
@@ -175,6 +176,7 @@ export async function loadPluginFrontEnd(merlin) {
   for (const el of Array.isArray(lists.admin) ? lists.admin : []) {
     if (
       el &&
+      el.screen !== true &&
       isSameOriginURL(el.import) &&
       !globalThis.customElements.get(el.tag)
     ) {

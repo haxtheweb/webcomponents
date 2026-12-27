@@ -310,6 +310,10 @@ class HAXCMSDemoSitePlugins {
     if (key === "listSystemPlugins") {
       return ok(this.plugins.map((p) => this._entry(p)));
     }
+    if (key === "getSystemPluginContributions") {
+      // no shipped plugin has a screen of its own yet
+      return ok({ contributions: [], admin: [] });
+    }
     const p = this._byId(id);
     switch (key) {
       case "enableSystemPlugin": {

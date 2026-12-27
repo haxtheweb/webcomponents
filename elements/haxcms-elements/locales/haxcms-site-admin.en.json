@@ -108,5 +108,6 @@
   "stay": "Stay",
   "discardAndLeave": "Discard and leave",
   "saveAndLeave": "Save and leave",
-  "toolbar": "Toolbar"
+  "toolbar": "Toolbar",
+  "pluginScreenDescription": "Added by a plugin on this site"
 }

@@ -36,5 +36,9 @@
   "close": "Close",
   "levelInfo": "Info",
   "levelWarn": "Warning",
-  "levelError": "Error"
+  "levelError": "Error",
+  "leaveTitle": "Leave with unsaved changes?",
+  "leaveText": "What you changed on this screen has not been saved.",
+  "stay": "Stay",
+  "discardAndLeave": "Discard changes"
 }

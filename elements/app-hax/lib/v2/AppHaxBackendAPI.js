@@ -1322,7 +1322,8 @@ export class AppHaxBackendAPI extends LitElement {
    * file under the name its Content-Disposition gives.
    * @param {String} plugin the plugin's id
    * @param {String} operationId the operation, from the plugin's contract
-   * @param {Object} options { query, body, download }
+   * @param {Object} options { params, query, body, download }: params fill the
+   *   address's {names}
    */
   async callPluginOperation(plugin, operationId, options = {}) {
     if (!this.__pluginOps) {
@@ -1337,21 +1338,29 @@ export class AppHaxBackendAPI extends LitElement {
       delete this.__pluginOps[plugin];
       return { status: 404, data: null, message: "" };
     }
-    const query = (options && options.query) || {};
+    const params = (options && options.params) || {};
+    const query = Object.assign({}, (options && options.query) || {}, params);
     if (options && options.download) {
       return fetchAppHAXSystemOperation(operationId, query);
     }
     const method = ops[operationId];
-    const payload =
-      method === "GET" || method === "HEAD"
-        ? Object.assign({}, query)
-        : Object.assign({}, (options && options.body) || {});
+    const read = method === "GET" || method === "HEAD";
+    const payload = read
+      ? query
+      : Object.assign({}, (options && options.body) || {}, params);
+    // a write's own query values go in its address
+    const addon = read
+      ? ""
+      : new URLSearchParams((options && options.query) || {}).toString();
     payload.__method = method;
     let response = null;
     try {
       response = await MicroFrontendRegistry.call(
         `@system/${operationId}`,
         payload,
+        null,
+        null,
+        addon ? `?${addon}` : "",
       );
     } catch {
       response = null;

@@ -140,6 +140,8 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     this._announce = "";
     this._notice = null;
     this._configuring = "";
+    // the open plugin's own screen has unsaved changes
+    this.__pageUnsaved = false;
     // the screen query the open plugin page was last drawn for
     this.__pageQuery = {};
     this.__loaded = false;
@@ -874,7 +876,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
     if (!p) {
       return;
     }
-    if (show.configure && p.settingsForm && p.settingsEditable !== false) {
+    if (show.configure && this._configurable(p)) {
       this.configure(p.id);
     } else {
       this._filter = "all";
@@ -890,7 +892,42 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
   configure(id = "") {
     this._configuring = id || "";
     this.__pageQuery = {};
+    this.__pageUnsaved = false;
     this._writeAddress();
+    // the settings dialog around it marks where it is in its own menu
+    this.dispatchEvent(
+      new CustomEvent("haxcms-extend-page", {
+        bubbles: true,
+        composed: true,
+        detail: { plugin: this._configuring },
+      }),
+    );
+  }
+
+  /** back to the list from a plugin's page, which asks when it has to */
+  closePage() {
+    const page = this.shadowRoot.querySelector("haxcms-system-plugin-page");
+    if (page) {
+      page.close();
+    } else {
+      this.configure("");
+    }
+  }
+
+  /** the settings dialog asks before leaving a panel with unsaved changes */
+  _tellDirty() {
+    this.dispatchEvent(
+      new CustomEvent("haxcms-extend-dirty", {
+        bubbles: true,
+        composed: true,
+        detail: { dirty: this.dirty || this.__pageUnsaved },
+      }),
+    );
+  }
+
+  _pageUnsavedChanged(e) {
+    this.__pageUnsaved = !!(e && e.detail && e.detail.unsaved);
+    this._tellDirty();
   }
 
   _pageQueryChanged(e) {
@@ -963,14 +1000,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
       }
     }
     if (changed.has("_staged")) {
-      // the settings dialog asks before leaving a panel with unsaved changes
-      this.dispatchEvent(
-        new CustomEvent("haxcms-extend-dirty", {
-          bubbles: true,
-          composed: true,
-          detail: { dirty: this.dirty },
-        }),
-      );
+      this._tellDirty();
     }
   }
 
@@ -2579,6 +2609,7 @@ export class HAXCMSSystemExtend extends I18NMixin(LitElement) {
         .query="${this.__pageQuery}"
         @plugin-page-close="${() => this.configure("")}"
         @plugin-page-query="${(e) => this._pageQueryChanged(e)}"
+        @plugin-page-unsaved="${(e) => this._pageUnsavedChanged(e)}"
         @plugin-settings-saved="${() => this.load(true)}"
       ></haxcms-system-plugin-page>`;
     }

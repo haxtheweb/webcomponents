@@ -12,6 +12,7 @@
  *   POST <site>/x/api/v1/plugins/{plugin}/disable
  *   GET  <site>/x/api/v1/plugins/{plugin}/settings  its settings form
  *   POST <site>/x/api/v1/plugins/{plugin}/settings
+ *   GET  <site>/x/api/v1/plugins/contributions      what plugins add to its admin screens
  *   POST <site>/x/api/v1/plugins/insights.check     results plugins add to core's screens
  * and a plugin's own site-scope operations through its openapi.json.
  *
@@ -23,6 +24,7 @@
 import { siteApiFetch, SITE_API_STATE_KEY } from "./site-api-auth-fetch.js";
 import { PLUGINS_CHANGED } from "./haxcms-plugin-front-end.js";
 import { waitForHAXCMSSiteApiRegistryReady } from "./haxcms-site-api-registry.js";
+import { store } from "../haxcms-site-store.js";
 
 const PLUGIN_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const OPERATION_ID = /^[A-Za-z][A-Za-z0-9_]*$/;
@@ -135,6 +137,9 @@ export class HAXCMSSitePluginsAPI {
     if (key === "listSystemPlugins") {
       return this._send("", "GET");
     }
+    if (key === "getSystemPluginContributions") {
+      return this._send("contributions", "GET");
+    }
     if (!PLUGIN_KEYS.includes(key)) {
       return {};
     }
@@ -174,6 +179,50 @@ export class HAXCMSSitePluginsAPI {
       return demoSitePlugins().insightsCheck(body);
     }
     return this._send("insights.check", "POST", { body });
+  }
+
+  /**
+   * The screens plugins ask to have in the site admin menu (spec/07, a
+   * siteMenu contribution whose action opens the plugin's own page).
+   * @returns {Promise<Array<{plugin: string, label: string, icon: string}>>}
+   */
+  async menuScreens() {
+    const answer = await this.makeCall("getSystemPluginContributions");
+    const list =
+      answer && answer.status === 200 && answer.data
+        ? answer.data.contributions
+        : null;
+    const seen = new Set();
+    return (Array.isArray(list) ? list : [])
+      .filter((c) => {
+        const ok =
+          c &&
+          c.placement === "siteMenu" &&
+          c.action &&
+          c.action.kind === "screen" &&
+          PLUGIN_ID.test(String(c.plugin)) &&
+          typeof c.label === "string" &&
+          c.label.trim() !== "" &&
+          !seen.has(c.plugin);
+        if (ok) {
+          seen.add(c.plugin);
+        }
+        return ok;
+      })
+      .map((c) => ({
+        plugin: c.plugin,
+        label: c.label,
+        icon: typeof c.icon === "string" ? c.icon : "",
+      }));
+  }
+
+  /** the site a plugin's own screen works on: { id, url } */
+  siteInfo() {
+    const base = siteApiBase().replace(/x\/api$/, "");
+    return {
+      id: (store.manifest && store.manifest.id) || "",
+      url: new URL(base, globalThis.location.href).href,
+    };
   }
 
   /**
@@ -252,15 +301,19 @@ export class HAXCMSSitePluginsAPI {
       return { status: 404, data: null, message: "" };
     }
     const query = Object.assign({}, (options && options.query) || {});
-    // path parameters come from the query, the rest stays in it
+    const params = (options && options.params) || {};
+    // path parameters come from params, or else the query, whose rest stays
     const route = op.route.replace(/\{([A-Za-z0-9_]+)\}/g, (all, name) => {
+      if (params[name] !== undefined) {
+        return encodeURIComponent(String(params[name]));
+      }
       const v = query[name];
       delete query[name];
       return v === undefined ? all : encodeURIComponent(String(v));
     });
     const read = op.method === "GET" || op.method === "HEAD";
     return this._send(route, op.method, {
-      query: read ? query : {},
+      query,
       body: read ? undefined : (options && options.body) || {},
       raw: !!(options && options.download),
     });

@@ -127,6 +127,30 @@ describe("haxcms-plugin-front-end", () => {
     expect(rows).to.deep.equal([{ title: "row" }]);
   });
 
+  it("leaves a plugin's own screen for its page to load", async () => {
+    const { admin } = contributions.data;
+    // a module that isn't there: loading it would warn and count nothing
+    contributions.data.admin = [
+      {
+        plugin: "demo",
+        tag: "demo-screen",
+        import: `${origin}/missing-screen.js`,
+        screen: true,
+      },
+    ];
+    const warn = console.warn;
+    const warned = [];
+    console.warn = (...args) => warned.push(args.join(" "));
+    try {
+      const out = await loadPluginFrontEnd({ defineOption: () => {} });
+      expect(out.admin).to.equal(0);
+    } finally {
+      console.warn = warn;
+      contributions.data.admin = admin;
+    }
+    expect(warned.filter((w) => w.includes("demo-screen"))).to.deep.equal([]);
+  });
+
   it("does nothing, and does not throw, when the site API is not connected", async () => {
     globalThis[SITE_API_STATE_KEY] = { siteApiBasePath: "", auth: {} };
     const out = await loadPluginFrontEnd({ defineOption: () => {} });

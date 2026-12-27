@@ -83,4 +83,73 @@ describe("haxcms-site-plugins-ui", () => {
       ["insights.check", "POST", { body }],
     ]);
   });
+
+  describe("plugin screens", () => {
+    const api = sitePluginsApi();
+    const real = api._send;
+    const context = globalThis.HAXCMSContext;
+    let calls;
+    let answers;
+    beforeEach(() => {
+      globalThis.HAXCMSContext = "nodejs";
+      calls = [];
+      answers = {};
+      api._send = async (...args) => {
+        calls.push(args);
+        return { status: 200, data: answers[args[0]] || {} };
+      };
+      api.__ops = {};
+    });
+    afterEach(() => {
+      api._send = real;
+      api.__ops = {};
+      globalThis.HAXCMSContext = context;
+    });
+
+    it("lists only site menu entries that open a screen, one per plugin", async () => {
+      const entry = {
+        plugin: "builder",
+        surface: "site",
+        placement: "siteMenu",
+        icon: "icons:build",
+        label: "Builder",
+        action: { kind: "screen" },
+      };
+      answers.contributions = {
+        contributions: [
+          entry,
+          { ...entry, label: "Again" },
+          { ...entry, plugin: "tour", action: { kind: "tour" } },
+          { ...entry, plugin: "slot", placement: "slot" },
+          { ...entry, plugin: "../x" },
+          { ...entry, plugin: "blank", label: " " },
+        ],
+      };
+      expect(await api.menuScreens()).to.deep.equal([
+        { plugin: "builder", label: "Builder", icon: "icons:build" },
+      ]);
+      answers.contributions = null;
+      expect(await api.menuScreens()).to.deep.equal([]);
+    });
+
+    it("fills an address from params and keeps a write's query", async () => {
+      answers["builder/openapi.json"] = {
+        paths: {
+          "/x/api/v1/plugins/builder/views/{id}": {
+            put: { operationId: "builderSave" },
+          },
+        },
+      };
+      await api.callPluginOperation("builder", "builderSave", {
+        params: { id: "a/b" },
+        query: { dry: 1 },
+        body: { title: "x" },
+      });
+      expect(calls.at(-1)).to.deep.equal([
+        "builder/views/a%2Fb",
+        "PUT",
+        { query: { dry: 1 }, body: { title: "x" }, raw: false },
+      ]);
+    });
+  });
 });

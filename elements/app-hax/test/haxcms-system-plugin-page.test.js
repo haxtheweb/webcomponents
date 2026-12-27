@@ -602,3 +602,188 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect(field.description).to.equal("Warnings and up");
   });
 });
+
+describe("haxcms-system-plugin-page: a screen the plugin draws itself", () => {
+  const module = new URL("./fixtures/plugin-screen.js", import.meta.url).href;
+  const entry = {
+    plugin: "builder",
+    tag: "test-plugin-screen",
+    import: module,
+    screen: true,
+  };
+  let sent;
+
+  /** a site-only plugin whose screen is its own element, in Site settings */
+  async function openBuilder(admin = [entry]) {
+    sent = [];
+    const view = {
+      fields: [{ property: "size", title: "Size", inputMethod: "textfield" }],
+      values: { size: "s" },
+    };
+    const api = {
+      siteInfo: () => ({ id: "s1", url: "https://example.edu/sites/demo/" }),
+      async makeCall(key, data) {
+        if (key === "listSystemPlugins") {
+          return {
+            status: 200,
+            data: [
+              {
+                id: "builder",
+                title: "Builder",
+                status: "active",
+                enabled: true,
+                enableScopes: ["site"],
+                settingsForm: true,
+                admin: {
+                  panel: { title: "Builder" },
+                  screen: { element: "test-plugin-screen" },
+                },
+              },
+            ],
+          };
+        }
+        if (key === "getSystemPluginContributions") {
+          return { status: 200, data: { contributions: [], admin } };
+        }
+        if (key === "saveSystemPluginSettings") {
+          Object.assign(view.values, data.values);
+        }
+        return { status: 200, data: view };
+      },
+      async callPluginOperation(plugin, operation, options) {
+        sent.push([plugin, operation, options]);
+        return operation === "builderSave"
+          ? { status: 200, data: { saved: true } }
+          : { status: 409, data: { error: "Taken" }, message: "Taken" };
+      },
+    };
+    const el = await fixture(
+      html`<haxcms-system-extend
+        view="plugins"
+        scope="site"
+        .api="${api}"
+        .show="${{ plugin: "builder", configure: true }}"
+      ></haxcms-system-extend>`,
+    );
+    await waitUntil(() =>
+      el.shadowRoot.querySelector("haxcms-system-plugin-page"),
+    );
+    const page = el.shadowRoot.querySelector("haxcms-system-plugin-page");
+    await waitUntil(
+      () => page._formState === "ready" && page._screenState !== "loading",
+    );
+    await page.updateComplete;
+    const screen = page.shadowRoot.querySelector("test-plugin-screen");
+    return { el, page, screen, api };
+  }
+
+  it("loads it with the page and hands it a pluginHost before it connects", async () => {
+    const { screen } = await openBuilder();
+    expect(screen.connectedWith.plugin).to.deep.equal({
+      id: "builder",
+      title: "Builder",
+    });
+    expect(screen.pluginHost.scope).to.equal("site");
+    expect(screen.pluginHost.site.url).to.equal(
+      "https://example.edu/sites/demo/",
+    );
+    expect(Object.isFrozen(screen.pluginHost)).to.equal(true);
+    expect(JSON.stringify(screen.pluginHost).toLowerCase()).to.not.contain(
+      "token",
+    );
+  });
+
+  it("calls its own operations and rejects with the answer", async () => {
+    const { screen } = await openBuilder();
+    const saved = await screen.pluginHost.call("builderSave", {
+      params: { id: 1 },
+      body: { title: "x" },
+    });
+    expect(saved).to.deep.equal({ saved: true });
+    expect(sent[0]).to.deep.equal([
+      "builder",
+      "builderSave",
+      { params: { id: 1 }, query: {}, body: { title: "x" } },
+    ]);
+    let refused = null;
+    try {
+      await screen.pluginHost.call("builderOther");
+    } catch (e) {
+      refused = e;
+    }
+    expect(refused.message).to.equal("Taken");
+    expect(refused.status).to.equal(409);
+    expect(refused.body).to.deep.equal({ error: "Taken" });
+  });
+
+  it("refuses one on another origin or not marked as a screen, and settings still work", async () => {
+    for (const bad of [
+      [{ ...entry, import: "https://elsewhere.example/x.js" }],
+      [{ ...entry, screen: undefined }],
+      [{ ...entry, plugin: "someone-else" }],
+      [],
+    ]) {
+      const { page, screen } = await openBuilder(bad);
+      expect(screen).to.equal(null);
+      expect(page._screenState).to.equal("failed");
+      expect(page.shadowRoot.textContent).to.contain(page.t.screenFailed);
+      expect(page.shadowRoot.querySelector("#setting-size")).to.exist;
+    }
+  });
+
+  it("asks before leaving unsaved changes, and tells the dialog around it", async () => {
+    const { el, page, screen } = await openBuilder();
+    const dirty = [];
+    el.addEventListener("haxcms-extend-dirty", (e) =>
+      dirty.push(e.detail.dirty),
+    );
+    screen.pluginHost.setUnsaved(true);
+    expect(dirty).to.deep.equal([true]);
+    el.closePage();
+    await page.updateComplete;
+    const dialog = page.shadowRoot.querySelector("#confirm");
+    await waitUntil(() => dialog.open);
+    expect(dialog.textContent).to.contain(page.t.leaveTitle);
+    dialog.querySelector(".ghost").click();
+    await page.updateComplete;
+    expect(el._configuring).to.equal("builder");
+    el.closePage();
+    await waitUntil(() => dialog.open);
+    dialog.querySelector(".hax-ui-btn.danger").click();
+    await el.updateComplete;
+    expect(el._configuring).to.equal("");
+    expect(dirty.at(-1)).to.equal(false);
+  });
+
+  it("shows its messages as text and keeps its query", async () => {
+    const { el, page, screen } = await openBuilder();
+    screen.pluginHost.notify("<b>Saved</b>", "success");
+    await page.updateComplete;
+    const message = page.shadowRoot.querySelector(
+      '[role="status"].hax-ui-message',
+    );
+    expect(message.textContent.trim()).to.equal("<b>Saved</b>");
+    expect(message.dataset.tone).to.equal("on");
+    screen.pluginHost.setQuery({ view: "a" });
+    expect(screen.pluginHost.query).to.deep.equal({ view: "a" });
+    expect(el.__pageQuery).to.deep.equal({ view: "a" });
+  });
+
+  it("is drawn again after its settings are saved; the old one can't speak for the page", async () => {
+    const { page, screen } = await openBuilder();
+    page._values = { size: "l" };
+    await page.saveSettings();
+    await waitUntil(() => page._element && page._element !== screen);
+    screen.pluginHost.setUnsaved(true);
+    screen.pluginHost.notify("late");
+    expect(page.__unsaved).to.equal(false);
+    expect(page._screenMessage).to.equal(null);
+  });
+
+  it("is accessible", async () => {
+    const { page, screen } = await openBuilder();
+    screen.pluginHost.notify("Saved", "success");
+    await page.updateComplete;
+    await expect(page).to.be.accessible();
+  });
+});
