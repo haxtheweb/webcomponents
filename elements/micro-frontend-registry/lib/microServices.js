@@ -343,6 +343,8 @@ export function enableHAXcmsServices() {
     params: {
       platform: "Core platform name or importer plugin id",
       url: "Location of the site to import (importers that take a URL)",
+      include:
+        "optional: kinds of content to bring over, from the count's selectable",
     },
   });
   // siteImportInspect: what an importer plugin would bring over, counted,
