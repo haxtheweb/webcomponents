@@ -4,6 +4,11 @@
  */
 import { LitElement, html, css } from "lit";
 
+// an open tooltip checks where its target is every frame until the target
+// has held still for this many, then this often (in ms)
+const FOLLOW_STILL_FRAMES = 30;
+const FOLLOW_STILL_MS = 100;
+
 /**
   * `simple-tooltip`
   * `a simple tooltip forked with the same api minus apply removal`
@@ -421,6 +426,7 @@ class SimpleTooltip extends LitElement {
   disconnectedCallback() {
     globalThis.removeEventListener("keydown", this.__boundEscape, true);
     clearTimeout(this.__hideTimer);
+    clearTimeout(this.__followTimer);
     this._removeListeners();
     this._unlinkTarget();
     this.removeEventListener("webkitAnimationEnd", this.__boundAnimationEnd);
@@ -507,10 +513,13 @@ class SimpleTooltip extends LitElement {
    * while the pointer rests on one of its buttons moves the button, and once
    * its animation ends the tooltip is measured from another box, which left
    * it at the window's far left (haxtheweb/issues#3559 S42). A target that
-   * is gone takes its tooltip with it.
+   * is gone takes its tooltip with it. It looks every frame while the target
+   * moves, and a few times a second once it has been still for a while.
    */
   _follow() {
     globalThis.cancelAnimationFrame(this.__followFrame);
+    clearTimeout(this.__followTimer);
+    let still = 0;
     const placeOf = () => {
       const rect = this._target.getBoundingClientRect();
       return [rect.left, rect.top, rect.width, rect.height].join();
@@ -530,8 +539,15 @@ class SimpleTooltip extends LitElement {
         place = now;
         parent = this.offsetParent;
         this.updatePosition();
+        still = 0;
+      } else {
+        still++;
       }
-      this.__followFrame = globalThis.requestAnimationFrame(step);
+      if (still < FOLLOW_STILL_FRAMES) {
+        this.__followFrame = globalThis.requestAnimationFrame(step);
+      } else {
+        this.__followTimer = setTimeout(step, FOLLOW_STILL_MS);
+      }
     };
     this.__followFrame = globalThis.requestAnimationFrame(step);
   }

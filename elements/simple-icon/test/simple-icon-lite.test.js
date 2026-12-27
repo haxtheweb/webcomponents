@@ -617,3 +617,67 @@ describe("simple-icon-lite hydration list across removal and moves", () => {
     expect(waiting(el)).to.equal(0);
   });
 });
+
+// one listener serves every icon: a listener each made every icon added or
+// removed slower than the last (haxtheweb/issues#3261)
+describe("simple-icon-lite redrawing when icon names change", () => {
+  it("adds one listener for any number of icons and lets it go", async () => {
+    const add = globalThis.addEventListener;
+    const remove = globalThis.removeEventListener;
+    let listeners = 0;
+    globalThis.addEventListener = function (type, ...rest) {
+      if (type === "simple-iconset-aliases") listeners++;
+      return add.call(globalThis, type, ...rest);
+    };
+    globalThis.removeEventListener = function (type, ...rest) {
+      if (type === "simple-iconset-aliases") listeners--;
+      return remove.call(globalThis, type, ...rest);
+    };
+    try {
+      // icons other tests left on the page already share the listener
+      const before = listeners;
+      const icons = Array.from({ length: 50 }, () => {
+        const icon = document.createElement("simple-icon-lite");
+        icon.icon = "icons:search";
+        document.body.appendChild(icon);
+        return icon;
+      });
+      expect(listeners - before).to.be.at.most(1);
+      icons.forEach((icon) => icon.remove());
+      expect(listeners).to.equal(before);
+    } finally {
+      globalThis.addEventListener = add;
+      globalThis.removeEventListener = remove;
+    }
+  });
+
+  it("redraws icons on the page, not removed ones", async () => {
+    SimpleIconsetStore.registerIconset("plain", "/plain/");
+    SimpleIconsetStore.registerIconset("other", "/other/");
+    const make = () => {
+      const icon = document.createElement("simple-icon-lite");
+      icon.icon = "plain:star";
+      document.body.appendChild(icon);
+      return icon;
+    };
+    const kept = make();
+    const removed = make();
+    const moved = make();
+    await kept.updateComplete;
+    await removed.updateComplete;
+    removed.remove();
+    // the editor moves elements by removing and adding them again
+    moved.remove();
+    document.body.appendChild(moved);
+    try {
+      SimpleIconsetStore.setAliases({ "plain:star": "other:star" });
+      expect(kept.src).to.equal("/other/star.svg");
+      expect(moved.src).to.equal("/other/star.svg");
+      expect(removed.src).to.equal("/plain/star.svg");
+    } finally {
+      SimpleIconsetStore.setAliases({});
+      kept.remove();
+      moved.remove();
+    }
+  });
+});

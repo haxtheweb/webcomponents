@@ -100,6 +100,15 @@ const parentKey = (parent) =>
   parent === undefined || parent === null || parent === "" ? null : parent;
 // more open pages than this and their "Add" buttons are made on demand
 const LAZY_OPS_MIN = 20;
+// more rows than this (pages and add rows) and what a row draws besides its
+// title is made once the row comes near the view
+const LAZY_ROWS_MIN = 400;
+// rows drawn whole right away, before anything has been measured
+const LAZY_ROWS_FIRST = 60;
+// rows are watched in groups of this many, by the first row of each. The
+// margin is taller than a group, so a group in view is always noticed
+const LAZY_ROWS_GROUP = 20;
+const LAZY_ROWS_MARGIN = "1200px 0px";
 const UNDO_MS = 8000;
 const NUDGE_MS = 6000;
 // the page actions menu each row renders, in order. Items show the key
@@ -1360,6 +1369,10 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     super();
     // pages whose content row has made its "Add" buttons
     this._opsShown = new Set();
+    // rows that have come near the view and are drawn whole
+    this._rowsShown = new Set();
+    // lookups that stand in for searches of the items (_withIndex)
+    this._index = null;
     this._blurBlock = false;
     this.fidelity = "medium";
     this.haxGizmos = [];
@@ -1669,7 +1682,18 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
   // render function
   render() {
+    return this._withIndex(() => this._renderOutline());
+  }
+
+  _renderOutline() {
     const entries = this._buildEntries();
+    this._lazyRows =
+      !!globalThis.IntersectionObserver && entries.length > LAZY_ROWS_MIN;
+    if (this._lazyRows && !this._rowsShown.size) {
+      entries.slice(0, LAZY_ROWS_FIRST).forEach((entry) => {
+        this._rowsShown.add(this._rowKey(entry));
+      });
+    }
     // lazy "Add" buttons only pay off with many pages open at once
     this._lazyOps =
       !!globalThis.IntersectionObserver &&
@@ -2112,6 +2136,94 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
 
   /**
+   * Run fn with lookups by id and by parent in place of searching the whole
+   * outline for every row, which took minutes at 10,000 pages
+   * (haxtheweb/issues#3261). The lookups hold for fn only: it must not add,
+   * remove or move pages. They answer what the searches answer, so they are
+   * used only when every id and parent is text; ids of mixed types compare
+   * loosely (4 and "4") and keep the searches.
+   */
+  _withIndex(fn) {
+    if (this._index) return fn();
+    this._index = this._indexItems();
+    try {
+      return fn();
+    } finally {
+      this._index = null;
+    }
+  }
+
+  _indexItems() {
+    const items = this.items || [];
+    const byId = new Map();
+    const children = new Map();
+    const position = new Map();
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (!item || typeof item.id !== "string" || item.id === "") return null;
+      const parent = parentKey(item.parent);
+      if (parent !== null && typeof parent !== "string") return null;
+      // the first of two pages with one id, as a search finds it
+      if (!byId.has(item.id)) byId.set(item.id, item);
+      if (!position.has(item)) position.set(item, i);
+      if (!children.has(parent)) children.set(parent, []);
+      children.get(parent).push(item);
+    }
+    return {
+      byId,
+      children,
+      position,
+      selected: new Set(this.selectedPages),
+      ancestors: new Map(),
+      levels: new Map(),
+      siblings: new Map(),
+    };
+  }
+
+  // how many siblings a page is drawn with and which of them it is
+  _siblingPlace(item) {
+    const parent = parentKey(item.parent);
+    const drawn = (list) => list.filter((i) => !(this.hideDelete && i.delete));
+    if (!this._index) {
+      const siblings = drawn(
+        this.items.filter((i) => parentKey(i.parent) === parent),
+      );
+      return { size: siblings.length, place: siblings.indexOf(item) + 1 };
+    }
+    let group = this._index.siblings.get(parent);
+    if (!group) {
+      const siblings = drawn(this._index.children.get(parent) || []);
+      const places = new Map();
+      siblings.forEach((i, k) => {
+        if (!places.has(i)) places.set(i, k + 1);
+      });
+      group = { size: siblings.length, places };
+      this._index.siblings.set(parent, group);
+    }
+    return { size: group.size, place: group.places.get(item) || 0 };
+  }
+
+  // the key a drawn row is remembered by
+  _rowKey(entry) {
+    return entry.kind === "add"
+      ? `a:${entry.parentId || ""}-${entry.depth}`
+      : `i:${entry.item.id}`;
+  }
+
+  // whether a row is drawn whole: everything but its title waits until the
+  // row comes near the view, unless the row is in use
+  _rowReady(entry) {
+    if (!this._lazyRows || this._rowsShown.has(this._rowKey(entry))) {
+      return true;
+    }
+    const id = entry.item ? entry.item.id : null;
+    return (
+      id !== null &&
+      [this._focusId, this._menuRowId, this._nudgeId].includes(id)
+    );
+  }
+
+  /**
    * The rows to draw: pages, their content structure and the add rows
    * closing each level, each with its depth, its ancestors and which
    * indent columns carry a connector line on past it
@@ -2120,6 +2232,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     const items = this.items || [];
     const visible = this._visibleItems();
     const byId = new Map(items.map((item) => [item.id, item]));
+    const position = this._index ? this._index.position : null;
     const entries = [];
     const stack = [];
     visible.forEach((item, k) => {
@@ -2129,7 +2242,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       entries.push({
         kind: "item",
         item,
-        index: items.indexOf(item),
+        index: position ? position.get(item) : items.indexOf(item),
         depth,
         anc: stack.slice(),
       });
@@ -2284,9 +2397,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       );
     }
     if (entry.kind === "add") {
-      const parent = entry.parentId
-        ? this.items.find((i) => i.id === entry.parentId)
-        : null;
+      const parent = entry.parentId ? this._pageById(entry.parentId) : null;
+      const ready = this._rowReady(entry);
       const label = parent
         ? this.t.addPageIn.replace("{title}", () => parent.title)
         : this.t.addPage;
@@ -2298,6 +2410,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         title="${label}"
         data-add-parent="${entry.parentId || ""}"
         data-add-depth="${entry.depth}"
+        ?data-row-pending="${!ready}"
         style="${
           this._vtActive &&
           this._vtOn(`a:${entry.parentId || ""}-${entry.depth}`)
@@ -2309,18 +2422,24 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         }"
         @click="${() => this._addInGroup(entry.parentId)}"
       >
-        ${this._renderCols(entry, "add")}
-        <span class="toggle"
-          ><span class="leaf ${this._hl(g)}"></span
-          ><span class="plus"
-            ><simple-icon-lite icon="add"></simple-icon-lite></span
-        ></span>
-        <span class="add-label">${label}</span>
+        ${
+          ready
+            ? html`${this._renderCols(entry, "add")}
+                <span class="toggle"
+                  ><span class="leaf ${this._hl(g)}"></span
+                  ><span class="plus"
+                    ><simple-icon-lite icon="add"></simple-icon-lite></span
+                ></span>
+                <span class="add-label">${label}</span>`
+            : nothing
+        }
       </li>`;
     }
+    const ready = this._rowReady(entry);
     return this.renderItem(entry.item, entry.index, {
-      cols: this._renderCols(entry, "item"),
+      cols: ready ? this._renderCols(entry, "item") : nothing,
       group: this._groupKey(entry.anc, entry.depth),
+      ready,
     });
   }
   hasDeletedItems() {
@@ -2443,7 +2562,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
 
   // the shown pages come from the rows render already worked out
   _renderSelectAll(shown) {
-    const count = shown.filter((i) => this.selectedPages.includes(i.id)).length;
+    const count = shown.filter((i) => this._isSelected(i.id)).length;
     return html`<label class="select-all" title="${this.t.selectAllPages}">
       <input
         type="checkbox"
@@ -2454,6 +2573,12 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         @change="${this._toggleSelectAll}"
       />
     </label>`;
+  }
+
+  _isSelected(itemId) {
+    return this._index
+      ? this._index.selected.has(itemId)
+      : this.selectedPages.includes(itemId);
   }
 
   togglePageSelection(itemId) {
@@ -2613,6 +2738,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     }
   }
   renderItem(item, index, ctx = {}) {
+    const ready = ctx.ready !== false;
     const hasKids = this.hasChildren(item.id);
     const collapsed = hasKids && this.isCollapsed(item.id);
     const locked = this.isLocked(index);
@@ -2620,16 +2746,12 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     const unpublished = !!item.metadata && item.metadata.published === false;
     const hiddenCount = collapsed ? this._countAllDescendants(item.id) : 0;
     const current = !!this.activeId && this.activeId === item.id;
-    const selected = this.selectedPages.includes(item.id);
+    const selected = this._isSelected(item.id);
     const drag = this._drag;
     const dt = this._dropTarget;
     const pressing = this._press && this._press.id === item.id;
     // only the siblings that are drawn count toward size and position
-    const siblings = this.items.filter(
-      (i) =>
-        parentKey(i.parent) === parentKey(item.parent) &&
-        !(this.hideDelete && i.delete),
-    );
+    const siblings = this._siblingPlace(item);
     const group = ctx.group || "";
     // the name starts with what the row shows (title, then its pills in
     // order) so the visible text is part of it, then the rest
@@ -2652,8 +2774,8 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         }"
         aria-expanded="${hasKids ? (collapsed ? "false" : "true") : nothing}"
         aria-level="${parseInt(item.indent) + 1}"
-        aria-setsize="${siblings.length}"
-        aria-posinset="${siblings.indexOf(item) + 1}"
+        aria-setsize="${siblings.size}"
+        aria-posinset="${siblings.place}"
         aria-selected="${selected ? "true" : "false"}"
         @keydown="${this.handleTreeItemKeydown}"
         @mouseenter="${this.setActiveItemForActions}"
@@ -2684,6 +2806,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
         @focusin="${this._onItemFocusIn}"
         data-parents="${this.getItemParents(item)}"
         ?data-has-children="${hasKids}"
+        ?data-row-pending="${!ready}"
         ?data-about-to-delete="${item.delete}"
         ?data-dragging="${!!drag && drag.ids.has(item.id)}"
         typeof="oer:TableOfContentsEntry"
@@ -2702,34 +2825,43 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
           />
         </span>
         ${ctx.cols || nothing}
-        <span class="toggle">
-          ${
-            hasKids
-              ? html`<button
-                  type="button"
-                  class="collapse-btn ${this._hl(group)}"
-                  tabindex="-1"
+        ${
+          ready
+            ? html`<span class="toggle">
+                  ${
+                    hasKids
+                      ? html`<button
+                          type="button"
+                          class="collapse-btn ${this._hl(group)}"
+                          tabindex="-1"
+                          aria-hidden="true"
+                          ?disabled="${locked}"
+                          title="${
+                            collapsed
+                              ? this.t.expandChildren
+                              : this.t.collapseChildren
+                          }"
+                          @click="${this._onChevronClick}"
+                        >
+                          <simple-icon-lite
+                            icon="${
+                              collapsed
+                                ? "hardware:keyboard-arrow-right"
+                                : "hardware:keyboard-arrow-down"
+                            }"
+                          ></simple-icon-lite>
+                        </button>`
+                      : html`<span class="leaf ${this._hl(group)}"></span>`
+                  }
+                </span>
+                <span
+                  class="grip"
                   aria-hidden="true"
-                  ?disabled="${locked}"
-                  title="${
-                    collapsed ? this.t.expandChildren : this.t.collapseChildren
-                  }"
-                  @click="${this._onChevronClick}"
-                >
-                  <simple-icon-lite
-                    icon="${
-                      collapsed
-                        ? "hardware:keyboard-arrow-right"
-                        : "hardware:keyboard-arrow-down"
-                    }"
-                  ></simple-icon-lite>
-                </button>`
-              : html`<span class="leaf ${this._hl(group)}"></span>`
-          }
-        </span>
-        <span class="grip" aria-hidden="true" title="${this.t.dragToReorder}"
-          ><simple-icon-lite icon="icons:reorder"></simple-icon-lite
-        ></span>
+                  title="${this.t.dragToReorder}"
+                  ><simple-icon-lite icon="icons:reorder"></simple-icon-lite
+                ></span>`
+            : nothing
+        }
         <span
           class="title"
           style="${
@@ -2770,124 +2902,143 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
           }
         </span>
         ${
-          unpublished
-            ? html`<span class="hax-ui-pill" data-tone="warning"
-                >${this.t.unpublished}</span
-              >`
-            : nothing
-        }
-        ${
-          item.new
-            ? html`<span class="hax-ui-pill" data-tone="success"
-                >${this.t.newBadge}</span
-              >`
-            : nothing
-        }
-        ${
-          item.delete
-            ? html`<span class="hax-ui-pill" data-tone="danger"
-                >${this.t.deletingBadge}</span
-              >`
-            : nothing
-        }
-        ${
-          current
-            ? html`<span class="hax-ui-pill" data-tone="accent"
-                >${this.t.currentPage}</span
-              >`
-            : nothing
-        }
-        ${
-          hiddenCount
-            ? html`<span
-                class="hax-ui-pill"
-                title="${this.t.hiddenSubpages.replace(
-                  "{count}",
-                  () => hiddenCount,
-                )}"
-                >${hiddenCount}</span
-              >`
-            : nothing
-        }
-        <button
-          type="button"
-          class="act content-toggle-btn"
-          tabindex="-1"
-          aria-hidden="true"
-          aria-pressed="${item.showContent ? "true" : "false"}"
-          ?hidden="${
-            this.hideContentOps || item.contents === "" || !item.contents
-          }"
-          ?disabled="${locked}"
-          title="${this.t.contentStructure}"
-          @click="${this.toggleContent}"
-        >
-          <simple-icon-lite icon="editor:insert-drive-file"></simple-icon-lite>
-        </button>
-        <span class="trail">
-          ${
-            locked || this._atDeepestLevel(item.id)
-              ? nothing
-              : html`<button
+          ready
+            ? html`${
+                  unpublished
+                    ? html`<span class="hax-ui-pill" data-tone="warning"
+                        >${this.t.unpublished}</span
+                      >`
+                    : nothing
+                }
+                ${
+                  item.new
+                    ? html`<span class="hax-ui-pill" data-tone="success"
+                        >${this.t.newBadge}</span
+                      >`
+                    : nothing
+                }
+                ${
+                  item.delete
+                    ? html`<span class="hax-ui-pill" data-tone="danger"
+                        >${this.t.deletingBadge}</span
+                      >`
+                    : nothing
+                }
+                ${
+                  current
+                    ? html`<span class="hax-ui-pill" data-tone="accent"
+                        >${this.t.currentPage}</span
+                      >`
+                    : nothing
+                }
+                ${
+                  hiddenCount
+                    ? html`<span
+                        class="hax-ui-pill"
+                        title="${this.t.hiddenSubpages.replace(
+                          "{count}",
+                          () => hiddenCount,
+                        )}"
+                        >${hiddenCount}</span
+                      >`
+                    : nothing
+                }
+                <button
                   type="button"
-                  class="act add-child-btn"
+                  class="act content-toggle-btn"
                   tabindex="-1"
                   aria-hidden="true"
-                  title="${this.t.addSubpage}"
-                  @click="${(e) => {
-                    e.stopPropagation();
-                    this.addChildItem(index);
-                  }}"
+                  aria-pressed="${item.showContent ? "true" : "false"}"
+                  ?hidden="${
+                    this.hideContentOps ||
+                    item.contents === "" ||
+                    !item.contents
+                  }"
+                  ?disabled="${locked}"
+                  title="${this.t.contentStructure}"
+                  @click="${this.toggleContent}"
                 >
-                  <simple-icon-lite icon="add"></simple-icon-lite>
-                </button>`
-          }
-          <button
-            type="button"
-            class="act actions-menu-button"
-            tabindex="-1"
-            aria-hidden="true"
-            title="${this.t.pageActions}"
-            @click="${(e) => this._toggleActionsMenu(e, index)}"
-          >
-            <simple-icon-lite icon="${HaxUiAdminIcons.more}"></simple-icon-lite>
-          </button>
-        </span>
-        ${this._nudgeId === item.id ? this._renderNudge(item, index) : nothing}
-        <simple-context-menu
-          class="actions-menu"
-          boundary="scroll-parent"
-          data-item-index="${index}"
-          title="${this.t.pageActions}"
-          @simple-context-menu-closed="${this._onMenuClosed}"
-        >
-          ${(this._menuRowId === item.id ? PAGE_MENU_ITEMS : []).map((m) => {
-            if (m.content && (this.hideContentOps || !item.contents)) {
-              return nothing;
-            }
-            const shortcut =
-              m.shortcut === false ? null : this._menuShortcut(m.value);
-            const pick = (v) => (typeof v === "function" ? v(item, locked) : v);
-            return html`${m.separator ? html`<hr />` : nothing}
-              <simple-toolbar-button
-                class="${m.className || nothing}"
-                value="${m.value}"
-                shortcut-label="${shortcut ? shortcut.label : nothing}"
-                key-shortcuts="${shortcut ? shortcut.aria : nothing}"
-                ?disabled="${
-                  (m.lockable !== false && locked) ||
-                  (m.value === "add-child" && this._atDeepestLevel(item.id)) ||
-                  (["up", "down", "in", "out"].includes(m.value) &&
-                    this._moveDoesNothing(index, m.value))
-                }"
-                icon="${pick(m.icon)}"
-                label="${this.t[pick(m.label)]}"
-                show-text-label
-                ?autofocus="${!!m.autofocus}"
-                @click="${(e) => this._handleMenuAction(e, index, m.value)}"
-              ></simple-toolbar-button>`;
-          })}
-        </simple-context-menu>
+                  <simple-icon-lite
+                    icon="editor:insert-drive-file"
+                  ></simple-icon-lite>
+                </button>
+                <span class="trail">
+                  ${
+                    locked || this._atDeepestLevel(item.id)
+                      ? nothing
+                      : html`<button
+                          type="button"
+                          class="act add-child-btn"
+                          tabindex="-1"
+                          aria-hidden="true"
+                          title="${this.t.addSubpage}"
+                          @click="${(e) => {
+                            e.stopPropagation();
+                            this.addChildItem(index);
+                          }}"
+                        >
+                          <simple-icon-lite icon="add"></simple-icon-lite>
+                        </button>`
+                  }
+                  <button
+                    type="button"
+                    class="act actions-menu-button"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    title="${this.t.pageActions}"
+                    @click="${(e) => this._toggleActionsMenu(e, index)}"
+                  >
+                    <simple-icon-lite
+                      icon="${HaxUiAdminIcons.more}"
+                    ></simple-icon-lite>
+                  </button>
+                </span>
+                ${this._nudgeId === item.id ? this._renderNudge(item, index) : nothing}
+                <simple-context-menu
+                  class="actions-menu"
+                  boundary="scroll-parent"
+                  data-item-index="${index}"
+                  title="${this.t.pageActions}"
+                  @simple-context-menu-closed="${this._onMenuClosed}"
+                >
+                  ${(this._menuRowId === item.id ? PAGE_MENU_ITEMS : []).map(
+                    (m) => {
+                      if (
+                        m.content &&
+                        (this.hideContentOps || !item.contents)
+                      ) {
+                        return nothing;
+                      }
+                      const shortcut =
+                        m.shortcut === false
+                          ? null
+                          : this._menuShortcut(m.value);
+                      const pick = (v) =>
+                        typeof v === "function" ? v(item, locked) : v;
+                      return html`${m.separator ? html`<hr />` : nothing}
+                        <simple-toolbar-button
+                          class="${m.className || nothing}"
+                          value="${m.value}"
+                          shortcut-label="${shortcut ? shortcut.label : nothing}"
+                          key-shortcuts="${shortcut ? shortcut.aria : nothing}"
+                          ?disabled="${
+                            (m.lockable !== false && locked) ||
+                            (m.value === "add-child" &&
+                              this._atDeepestLevel(item.id)) ||
+                            (["up", "down", "in", "out"].includes(m.value) &&
+                              this._moveDoesNothing(index, m.value))
+                          }"
+                          icon="${pick(m.icon)}"
+                          label="${this.t[pick(m.label)]}"
+                          show-text-label
+                          ?autofocus="${!!m.autofocus}"
+                          @click="${(e) => this._handleMenuAction(e, index, m.value)}"
+                        ></simple-toolbar-button>`;
+                    },
+                  )}
+                </simple-context-menu>`
+            : nothing
+        }
       </li>
     `;
   }
@@ -3326,27 +3477,59 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
 
   collapseAll() {
-    this.items.map((item, index) => {
-      if (this.hasChildren(item.id) && !item.collapsed) {
-        this.items[index].collapsed = true;
-      }
+    this._withIndex(() => {
+      this.items.forEach((item) => {
+        if (this.hasChildren(item.id) && !item.collapsed) {
+          item.collapsed = true;
+        }
+      });
     });
     setTimeout(() => {
       this.requestUpdate();
     }, 0);
   }
   expandAll() {
-    this.items.map((item, index) => {
-      if (this.hasChildren(item.id) && item.collapsed) {
-        this.items[index].collapsed = false;
-      }
+    this._withIndex(() => {
+      this.items.forEach((item) => {
+        if (this.hasChildren(item.id) && item.collapsed) {
+          item.collapsed = false;
+        }
+      });
     });
     setTimeout(() => {
       this.requestUpdate();
     }, 0);
   }
 
+  // the first page with an id, or undefined
+  _pageById(id) {
+    return this._index
+      ? this._index.byId.get(id)
+      : this.items.find((item) => item.id === id);
+  }
+
   getItemParents(activeItem) {
+    if (this._index) {
+      // each page's list is its parent's id, then its parent's list
+      const { byId, ancestors } = this._index;
+      const above = [];
+      let list = "";
+      let parent = byId.get(activeItem.parent);
+      while (parent) {
+        if (ancestors.has(parent.id)) {
+          list = ancestors.get(parent.id);
+          break;
+        }
+        above.push(parent.id);
+        parent = byId.get(parent.parent);
+      }
+      while (above.length) {
+        const id = above.pop();
+        list = `${id} ${list}`;
+        ancestors.set(id, list);
+      }
+      return list;
+    }
     let parent = this.items.find((item) => item.id == activeItem.parent);
     let list = "";
     while (parent) {
@@ -3375,7 +3558,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
 
   isCollapsed(itemId) {
-    let item = this.items.find((item) => item.id == itemId);
+    let item = this._index
+      ? this._index.byId.get(itemId)
+      : this.items.find((item) => item.id == itemId);
     if (item.collapsed) {
       return true;
     }
@@ -3383,6 +3568,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   }
 
   hasChildren(itemId) {
+    if (this._index) {
+      return this._index.children.has(itemId);
+    }
     let children = this.items.find((item) => item.parent == itemId);
     if (children) {
       return true;
@@ -3785,15 +3973,18 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
 
   // the level a page sits at: 1 at the top level
   _levelOf(id) {
+    const levels = this._index ? this._index.levels : null;
+    if (levels && levels.has(id)) return levels.get(id);
     let level = 0;
     const seen = new Set();
-    let item = id ? this.items.find((i) => i.id === id) : null;
+    let item = id ? this._pageById(id) : null;
     while (item && !seen.has(item.id)) {
       seen.add(item.id);
       level++;
       const parent = parentKey(item.parent);
-      item = parent ? this.items.find((i) => i.id === parent) : null;
+      item = parent ? this._pageById(parent) : null;
     }
+    if (levels) levels.set(id, level);
     return level;
   }
 
@@ -4461,6 +4652,71 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
       );
     }
     pending.forEach((li) => this._opsObserver.observe(li));
+  }
+
+  /**
+   * Draw the rest of a row once it comes near the visible part of the
+   * outline. Every row is always in the outline with its title, name, level
+   * and place, so the keyboard, a screen reader, dragging and find in page
+   * work the same; only its lines, icons and buttons wait. This is display
+   * only: no page is read or changed here.
+   */
+  _watchPendingRows() {
+    if (this._rowsObserver) {
+      this._rowsObserver.disconnect();
+      this._rowsObserver = null;
+    }
+    const list = this.shadowRoot.querySelector("#list");
+    if (!this._lazyRows || !list) return;
+    // groups of rows that follow each other, by the first row of each
+    const groups = new Map();
+    let first = null;
+    let size = 0;
+    for (const li of list.children) {
+      const add = li.classList.contains("add-row");
+      if (!add && !li.classList.contains("item")) {
+        // a page's content can be any height: start again after it
+        first = null;
+        continue;
+      }
+      if (!first || size === LAZY_ROWS_GROUP) {
+        first = li;
+        size = 0;
+      }
+      size++;
+      if (li.hasAttribute("data-row-pending")) {
+        if (!groups.has(first)) groups.set(first, []);
+        groups
+          .get(first)
+          .push(
+            add
+              ? `a:${li.getAttribute("data-add-parent")}-${li.getAttribute("data-add-depth")}`
+              : `i:${li.getAttribute("data-item-id")}`,
+          );
+      }
+    }
+    if (!groups.size) return;
+    const scroller = this._scrollParent();
+    const root =
+      scroller === globalThis.document.scrollingElement ||
+      scroller === globalThis.document.documentElement
+        ? null
+        : scroller;
+    this._rowsObserver = new IntersectionObserver(
+      (seen) => {
+        let added = false;
+        seen.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          groups.get(entry.target).forEach((key) => {
+            this._rowsShown.add(key);
+            added = true;
+          });
+        });
+        if (added) this.requestUpdate();
+      },
+      { root, rootMargin: LAZY_ROWS_MARGIN },
+    );
+    groups.forEach((_keys, li) => this._rowsObserver.observe(li));
   }
 
   // keep native scrolling (Tab, focus()) clear of the sticky toolbar and
@@ -5159,7 +5415,9 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
    * Recursively count all descendants of an item
    */
   _countAllDescendants(itemId) {
-    const directChildren = this.items.filter((i) => i.parent === itemId);
+    const directChildren = this._index
+      ? this._index.children.get(itemId) || []
+      : this.items.filter((i) => i.parent === itemId);
     let count = directChildren.length;
 
     // Recursively add counts for each child's descendants
@@ -5885,6 +6143,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   updated(changedProperties) {
     super.updated(changedProperties);
     this._watchPendingOps();
+    this._watchPendingRows();
     this.dispatchEvent(
       new CustomEvent("outline-designer-rendered", {
         detail: { selected: this.selectedPages.length },
@@ -5992,6 +6251,7 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     // back in the page after being moved: watch the toolbar and footer again
     if (this.hasUpdated) {
       this._observePadding();
+      this._watchPendingRows();
     }
   }
 
@@ -6019,6 +6279,10 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     if (this._opsObserver) {
       this._opsObserver.disconnect();
       this._opsObserver = null;
+    }
+    if (this._rowsObserver) {
+      this._rowsObserver.disconnect();
+      this._rowsObserver = null;
     }
     if (this._drag) {
       this._finishDrag(false);
@@ -6448,6 +6712,21 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
   // different from the actual rendered hierarchy but we've
   // never actually used this ability
   _recurseUpdateIndent(topItem = { id: null }, incr = 0) {
+    // the same walk with each page's children looked up. Only depths change
+    // here, so the lookup holds throughout (haxtheweb/issues#3261)
+    const index = topItem.id === null ? this._indexItems() : null;
+    if (index) {
+      const walk = (parent, depth) => {
+        (index.children.get(parent) || []).forEach((item) => {
+          if (Number(item.indent) !== depth) {
+            item.indent = depth;
+          }
+          walk(item.id, depth + 1);
+        });
+      };
+      walk(null, incr);
+      return;
+    }
     this.items.map((item, deepIndex) => {
       if (
         topItem.id === null
@@ -6483,14 +6762,19 @@ export class OutlineDesigner extends SchemaBehaviors(I18NMixin(LitElement)) {
     // smash outline into flat to get the correct order
     let correctOrder = site.nodesToItems(nodes);
     let newItems = [];
+    // IDs may be converted to strings during DOM round-trip;
+    // compare as strings to avoid losing items on mismatch. The first page
+    // with an id answers for it
+    const byId = new Map();
+    this.items.forEach((element) => {
+      if (!byId.has(String(element.id))) {
+        byId.set(String(element.id), element);
+      }
+    });
     // build a new array in the correct order by pushing the old items around
     // delete "children" key as we deal in JOS only here
     for (let key in correctOrder) {
-      let newItem = this.items.find((element) => {
-        // IDs may be converted to strings during DOM round-trip;
-        // compare as strings to avoid losing items on mismatch
-        return String(element.id) === String(correctOrder[key].id);
-      });
+      let newItem = byId.get(String(correctOrder[key].id));
       if (newItem) {
         delete newItem.children;
         newItems.push(newItem);
