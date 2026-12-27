@@ -538,4 +538,67 @@ describe("haxcms-system-extend: Configure and plugin pages", () => {
     expect(del[3].body).to.deep.equal({ ids: [3] });
     expect(dialog.open).to.be.false;
   });
+
+  it("reads a chosen file here and sends its text, in whatever encoding it was saved", async () => {
+    const { page, calls } = await openPage("log");
+    const action = {
+      id: "import",
+      label: "Import",
+      operation: "logImport",
+      body: { from: "screen" },
+      file: { accept: [".csv"], maxBytes: 20, tooBig: "Over 20 bytes" },
+    };
+    const sent = async (bytes) => {
+      await page._sendFile(action, new File([bytes], "a.csv"));
+      return calls.filter((c) => c[2] === "logImport").pop();
+    };
+    const utf8 = await sent("caf\u00e9");
+    expect(utf8[3].body).to.deep.equal({
+      from: "screen",
+      file: { name: "a.csv", text: "caf\u00e9" },
+    });
+    const windows = await sent(new Uint8Array([0x63, 0x61, 0x66, 0xe9]));
+    expect(windows[3].body.file.text).to.equal("caf\u00e9");
+    const utf16 = await sent(new Uint8Array([0xff, 0xfe, 0x41, 0, 0xe9, 0]));
+    expect(utf16[3].body.file.text).to.equal("A\u00e9");
+    // one over the plugin's limit is not sent, and the plugin's words say so
+    const before = calls.length;
+    await page._sendFile(action, new File(["x".repeat(21)], "b.csv"));
+    await page.updateComplete;
+    expect(calls.length).to.equal(before);
+    expect(page.shadowRoot.textContent).to.contain("Over 20 bytes");
+  });
+
+  it("asks for the file before anything is called", async () => {
+    const { page, calls } = await openPage("log");
+    let asked = null;
+    const click = HTMLInputElement.prototype.click;
+    HTMLInputElement.prototype.click = function () {
+      asked = this;
+    };
+    try {
+      page._runAction({
+        id: "import",
+        label: "Import",
+        operation: "logImport",
+        file: { accept: [".csv", ".ics"], maxBytes: 20, tooBig: "Too big" },
+      });
+    } finally {
+      HTMLInputElement.prototype.click = click;
+    }
+    expect(asked.type).to.equal("file");
+    expect(asked.accept).to.equal(".csv,.ics");
+    expect(calls.some((c) => c[2] === "logImport")).to.be.false;
+  });
+
+  it("shows what a field's description says", async () => {
+    const { page } = await openPage("log");
+    page._screen.blocks[1].fields[0].description = "Warnings and up";
+    page.requestUpdate();
+    await page.updateComplete;
+    const field = page.shadowRoot.querySelector(
+      "form.filters simple-fields-field",
+    );
+    expect(field.description).to.equal("Warnings and up");
+  });
 });
