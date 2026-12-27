@@ -3,6 +3,7 @@ import {
   isSameOriginURL,
   loadPluginFrontEnd,
   callSitePluginRoute,
+  uploadSiteFile,
 } from "../lib/core/utils/haxcms-plugin-front-end.js";
 import { SITE_API_STATE_KEY } from "../lib/core/utils/site-api-auth-fetch.js";
 
@@ -108,6 +109,52 @@ describe("haxcms-plugin-front-end", () => {
     }
     expect(failed).to.equal(true);
     expect(calls.length).to.equal(0);
+  });
+
+  it("uploads a file to the site's files with the editor's credentials", async () => {
+    globalThis.fetch = async (url, init = {}) => {
+      calls.push({ url: String(url), init });
+      return new Response(
+        JSON.stringify({
+          status: 200,
+          data: { file: { path: "files/course.zip", name: "course.zip" } },
+        }),
+        { status: 200 },
+      );
+    };
+    const stored = await uploadSiteFile(new File(["x"], "course.zip"));
+    expect(stored.path).to.equal("files/course.zip");
+    expect(calls[0].url).to.equal(`${origin}/sites/demo/x/api/v1/files`);
+    const { method, headers, body } = calls[0].init;
+    expect(method).to.equal("POST");
+    expect(headers["X-HAXCMS-Site-Token"]).to.equal("site-token");
+    expect(headers.Authorization).to.equal("Bearer jwt-value");
+    // the browser sets the boundary itself
+    expect(Object.keys(headers)).to.not.include("Content-Type");
+    expect(body.get("file-upload").name).to.equal("course.zip");
+  });
+
+  it("says why an upload was refused, and refuses an answer with no file", async () => {
+    const answers = [
+      new Response(
+        JSON.stringify({ status: 413, data: { message: "File is too large" } }),
+        { status: 413 },
+      ),
+      new Response(JSON.stringify({ status: 200, data: {} }), { status: 200 }),
+    ];
+    globalThis.fetch = async () => answers.shift();
+    const said = [];
+    for (let i = 0; i < 2; i++) {
+      try {
+        await uploadSiteFile(new File(["x"], "course.zip"));
+      } catch (e) {
+        said.push(e.message);
+      }
+    }
+    expect(said).to.deep.equal([
+      "File is too large",
+      "the upload was not stored",
+    ]);
   });
 
   it("defines plain and static options and skips a module on another origin", async () => {
