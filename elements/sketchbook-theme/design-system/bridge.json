@@ -1,0 +1,288 @@
+{
+  "$comment": "DDD bridge for Sketchbook, the design system sketchbook-theme defines for itself. Tiers follow elements/d-d-d/design-system/bridge/contract.json.",
+  "system": "sketchbook",
+  "title": "Sketchbook",
+  "identity": {
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-homage",
+    "purpose": "A notebook page: uneven hand-drawn outlines, pencil gray and paper.",
+    "seenIn": "The Sketchbook theme.",
+    "icon": "image:brush",
+    "color": "roarMaxlight",
+    "on": "coalyGray"
+  },
+  "prefix": "Sketchbook",
+  "colorNames": {
+    "strip": ["--sketchbook-palette-", "--sketchbook-"]
+  },
+  "homepage": "https://github.com/haxtheweb/webcomponents/tree/master/elements/sketchbook-theme",
+  "sources": [
+    {
+      "local": true,
+      "file": "design-system/sketchbook.tokens.json",
+      "format": "dtcg",
+      "prefix": "--sketchbook-",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 The Pennsylvania State University"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Patrick Hand",
+      "license": "OFL-1.1"
+    },
+    {
+      "family": "Special Elite",
+      "license": "Apache-2.0"
+    }
+  ],
+  "extraTokens": [
+    "--sketchbook-palette-paper",
+    "--sketchbook-palette-ink",
+    "--sketchbook-palette-cream"
+  ],
+  "ddd": {
+    "--ddd-theme-default-beaverBlue": {
+      "token": "--sketchbook-palette-deep"
+    },
+    "--ddd-theme-default-nittanyNavy": {
+      "token": "--sketchbook-palette-deep"
+    },
+    "--ddd-theme-default-potentialMidnight": {
+      "token": "--sketchbook-palette-ink"
+    },
+    "--ddd-theme-default-pughBlue": {
+      "token": "--sketchbook-palette-sky"
+    },
+    "--ddd-theme-default-accent": {
+      "token": "--sketchbook-palette-sky"
+    },
+    "--ddd-theme-default-skyBlue": {
+      "token": "--sketchbook-palette-sky"
+    },
+    "--ddd-theme-default-skyLight": {
+      "token": "--sketchbook-palette-sky"
+    },
+    "--ddd-theme-default-skyMaxLight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-slateGray": {
+      "token": "--sketchbook-text-muted",
+      "name": "Muted"
+    },
+    "--ddd-theme-default-slateLight": {
+      "token": "--sketchbook-palette-fog"
+    },
+    "--ddd-theme-default-slateMaxLight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-coalyGray": {
+      "token": "--sketchbook-palette-ink"
+    },
+    "--ddd-theme-default-black": {
+      "token": "--sketchbook-palette-ink"
+    },
+    "--ddd-theme-default-white": {
+      "token": "--sketchbook-palette-paper"
+    },
+    "--ddd-theme-default-limestoneGray": {
+      "token": "--sketchbook-palette-fog"
+    },
+    "--ddd-theme-default-limestoneLight": {
+      "token": "--sketchbook-palette-fog"
+    },
+    "--ddd-theme-default-limestoneMaxLight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-background": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-disabled": {
+      "token": "--sketchbook-palette-fog"
+    },
+    "--ddd-theme-default-keystoneYellow": {
+      "token": "--sketchbook-palette-yellow"
+    },
+    "--ddd-theme-default-globalNeon": {
+      "token": "--sketchbook-palette-yellow"
+    },
+    "--ddd-theme-default-roarGolden": {
+      "token": "--sketchbook-palette-yellow"
+    },
+    "--ddd-theme-default-roarLight": {
+      "token": "--sketchbook-palette-yellow"
+    },
+    "--ddd-theme-default-roarMaxlight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-shrineTan": {
+      "token": "--sketchbook-palette-mint"
+    },
+    "--ddd-theme-default-shrineLight": {
+      "token": "--sketchbook-palette-mint"
+    },
+    "--ddd-theme-default-shrineMaxLight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-inventOrange": {
+      "token": "--sketchbook-palette-orange"
+    },
+    "--ddd-theme-default-landgrantBrown": {
+      "token": "--sketchbook-palette-brick"
+    },
+    "--ddd-theme-default-creekTeal": {
+      "token": "--sketchbook-palette-aqua"
+    },
+    "--ddd-theme-default-creekLight": {
+      "token": "--sketchbook-palette-mint"
+    },
+    "--ddd-theme-default-creekMaxLight": {
+      "token": "--sketchbook-palette-mint"
+    },
+    "--ddd-theme-default-opportunityGreen": {
+      "token": "--sketchbook-palette-green"
+    },
+    "--ddd-theme-default-forestGreen": {
+      "token": "--sketchbook-palette-green"
+    },
+    "--ddd-theme-default-futureLime": {
+      "token": "--sketchbook-palette-lime"
+    },
+    "--ddd-theme-default-athertonViolet": {
+      "token": "--sketchbook-palette-violet"
+    },
+    "--ddd-theme-default-wonderPurple": {
+      "token": "--sketchbook-palette-plum"
+    },
+    "--ddd-theme-default-original87Pink": {
+      "token": "--sketchbook-palette-plum"
+    },
+    "--ddd-theme-default-discoveryCoral": {
+      "token": "--sketchbook-palette-orange"
+    },
+    "--ddd-theme-default-link": {
+      "token": "--sketchbook-palette-blue"
+    },
+    "--ddd-theme-default-linkLight": {
+      "token": "--sketchbook-palette-aqua"
+    },
+    "--ddd-theme-default-error": {
+      "token": "--sketchbook-palette-brick"
+    },
+    "--ddd-theme-default-errorLight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-warning": {
+      "token": "--sketchbook-palette-brick"
+    },
+    "--ddd-theme-default-warningLight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-info": {
+      "token": "--sketchbook-palette-deep"
+    },
+    "--ddd-theme-default-infoLight": {
+      "token": "--sketchbook-palette-sky"
+    },
+    "--ddd-theme-default-success": {
+      "token": "--sketchbook-text-success"
+    },
+    "--ddd-theme-default-successLight": {
+      "token": "--sketchbook-palette-cream"
+    },
+    "--ddd-theme-default-alertImmediate": {
+      "token": "--sketchbook-palette-yellow"
+    },
+    "--ddd-theme-default-alertUrgent": {
+      "token": "--sketchbook-palette-yellow"
+    },
+    "--ddd-theme-default-alertAllClear": {
+      "token": "--sketchbook-palette-mint"
+    },
+    "--ddd-theme-default-alertNonEmergency": {
+      "token": "--sketchbook-palette-sky"
+    },
+    "--ddd-font-primary": {
+      "token": "--sketchbook-font-text"
+    },
+    "--ddd-font-secondary": {
+      "token": "--sketchbook-font-text"
+    },
+    "--ddd-font-navigation": {
+      "token": "--sketchbook-font-display"
+    },
+    "--ddd-font-mono": {
+      "token": "--sketchbook-font-mono"
+    },
+    "--ddd-radius-xs": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    },
+    "--ddd-radius-sm": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    },
+    "--ddd-radius-md": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    },
+    "--ddd-radius-lg": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    },
+    "--ddd-radius-xl": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    },
+    "--ddd-boxShadow-sm": {
+      "token": "--sketchbook-shadow-sm"
+    },
+    "--ddd-boxShadow-md": {
+      "token": "--sketchbook-shadow-md"
+    },
+    "--ddd-boxShadow-lg": {
+      "token": "--sketchbook-shadow-lg"
+    },
+    "--ddd-boxShadow-xl": {
+      "token": "--sketchbook-shadow-xl"
+    },
+    "--ddd-focus-ring": {
+      "token": "--sketchbook-focus-ring"
+    },
+    "--ddd-focus-offset": {
+      "value": "3px"
+    },
+    "--ddd-duration-fast": {
+      "token": "--sketchbook-duration-fast"
+    },
+    "--ddd-duration-normal": {
+      "token": "--sketchbook-duration-normal"
+    },
+    "--ddd-duration-slow": {
+      "token": "--sketchbook-duration-slow"
+    },
+    "--ddd-border-size-xs": {
+      "value": "1px"
+    },
+    "--ddd-border-size-sm": {
+      "value": "2px"
+    },
+    "--ddd-border-size-md": {
+      "value": "3px"
+    },
+    "--ddd-border-size-lg": {
+      "value": "4px"
+    },
+    "--ddd-card-radius": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    },
+    "--ddd-card-shadow": {
+      "token": "--sketchbook-shadow-md"
+    },
+    "--ddd-card-border-width": {
+      "value": "2px"
+    },
+    "--ddd-control-radius": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    },
+    "--ddd-tag-radius": {
+      "value": "255px 15px 225px 15px / 15px 225px 15px 255px"
+    }
+  }
+}

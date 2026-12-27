@@ -749,5 +749,17 @@
   "media-image-caption": "@haxtheweb/media-image/media-image.js",
   "midi-visualizer": "@haxtheweb/music-player/lib/html-midi-player.js",
   "page-flag-manager": "@haxtheweb/page-flag/page-flag.js",
-  "wc-autoload": "@haxtheweb/wc-autoload/wc-autoload.js"
+  "wc-autoload": "@haxtheweb/wc-autoload/wc-autoload.js",
+  "margin-notes-theme": "@haxtheweb/papermod-theme/lib/margin-notes-theme.js",
+  "scroll-story-theme": "@haxtheweb/papermod-theme/lib/scroll-story-theme.js",
+  "stage-theme": "@haxtheweb/papermod-theme/lib/stage-theme.js",
+  "garden-links": "@haxtheweb/papermod-theme/lib/garden-links.js",
+  "start-page-theme": "@haxtheweb/papermod-theme/lib/start-page-theme.js",
+  "front-page-list": "@haxtheweb/papermod-theme/lib/front-page-list.js",
+  "start-page-board": "@haxtheweb/papermod-theme/lib/start-page-board.js",
+  "garden-theme": "@haxtheweb/papermod-theme/lib/garden-theme.js",
+  "front-page-theme": "@haxtheweb/papermod-theme/lib/front-page-theme.js",
+  "loud-theme": "@haxtheweb/loud-theme/loud-theme.js",
+  "pixel-theme": "@haxtheweb/pixel-theme/pixel-theme.js",
+  "sketchbook-theme": "@haxtheweb/sketchbook-theme/sketchbook-theme.js"
 }

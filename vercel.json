@@ -43,6 +43,10 @@
       "destination": "/elements/:element/demo/:theme/index.html"
     },
     {
+      "source": "/elements/:element([a-z0-9-]+-theme)/demo/:route((?![a-z0-9-]+-theme(?:/|$))(?!node_modules/)(?!.*\\.[A-Za-z0-9]+$).+)",
+      "destination": "/elements/:element/demo/index.html"
+    },
+    {
       "source": "/elements/app-hax/demo/:route((?!.*\\.[A-Za-z0-9]+$).+)",
       "destination": "/elements/app-hax/demo/index.html"
     },

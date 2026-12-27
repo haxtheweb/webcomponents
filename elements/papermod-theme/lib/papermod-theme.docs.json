@@ -5,7 +5,7 @@
   "version": "26.12.2",
   "license": "Apache-2.0",
   "title": "papermod-theme",
-  "description": "PaperMod and twelve more HAXcms themes paying homage to popular Hugo, Jekyll and Astro themes: single column, sidebar and photo wall layouts from DDD tokens",
+  "description": "PaperMod and eighteen more HAXcms themes paying homage to popular open source themes: single column, sidebar, photo wall, news, board, slide and linked note layouts from DDD tokens",
   "icon": "",
   "tags": [],
   "haxCapable": false,
@@ -87,6 +87,22 @@
       "hax": null
     },
     {
+      "name": "listPhotos",
+      "property": "listPhotos",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
+      "name": "listNoDates",
+      "property": "listNoDates",
+      "type": "boolean",
+      "default": "false",
+      "description": "",
+      "hax": null
+    },
+    {
       "name": "has-page-list",
       "property": "hasPageList",
       "type": "boolean",
@@ -106,7 +122,7 @@
   "slots": [],
   "events": [],
   "hax": {},
-  "surfaceHash": "941d983e8795",
+  "surfaceHash": "60f38ab4a590",
   "walkthroughs": [],
   "videos": [],
   "motion": {

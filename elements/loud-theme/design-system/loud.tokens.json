@@ -1,0 +1,118 @@
+{
+  "$description": "Loud, the design system of loud-theme: flat bright color, thick black outlines, hard offset shadows and heavy type. Every color is fixed; the focus ring has a light and a dark version, and the theme draws its dark page with light-dark().",
+  "palette": {
+    "$type": "color",
+    "ink": {
+      "$value": "#111111"
+    },
+    "paper": {
+      "$value": "#ffffff"
+    },
+    "cream": {
+      "$value": "#fff3d6"
+    },
+    "deep": {
+      "$value": "#2b3fd6"
+    },
+    "sky": {
+      "$value": "#9bd3ff"
+    },
+    "fog": {
+      "$value": "#dedede"
+    },
+    "stone": {
+      "$value": "#a3a3a3"
+    },
+    "yellow": {
+      "$value": "#ffd60a"
+    },
+    "orange": {
+      "$value": "#ff8a3d"
+    },
+    "gold": {
+      "$value": "#8a6100"
+    },
+    "mint": {
+      "$value": "#b9f5cf"
+    },
+    "red": {
+      "$value": "#d3222a"
+    },
+    "brick": {
+      "$value": "#8f1219"
+    },
+    "aqua": {
+      "$value": "#5fe3e0"
+    },
+    "green": {
+      "$value": "#0b7a3e"
+    },
+    "lime": {
+      "$value": "#b8f500"
+    },
+    "violet": {
+      "$value": "#ff7ad9"
+    },
+    "plum": {
+      "$value": "#7a1fc2"
+    },
+    "blue": {
+      "$value": "#1f3fd0"
+    }
+  },
+  "text": {
+    "$type": "color",
+    "muted": {
+      "$value": "#4a4a4a"
+    },
+    "success": {
+      "$value": "#07592c"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": {
+      "$value": "3px 3px 0 0 #111111"
+    },
+    "md": {
+      "$value": "5px 5px 0 0 #111111"
+    },
+    "lg": {
+      "$value": "8px 8px 0 0 #111111"
+    },
+    "xl": {
+      "$value": "12px 12px 0 0 #111111"
+    }
+  },
+  "font": {
+    "display": {
+      "$value": ["Archivo Black", "Arial Black", "sans-serif"],
+      "$type": "fontFamily"
+    },
+    "text": {
+      "$value": ["Work Sans", "Arial", "sans-serif"],
+      "$type": "fontFamily"
+    },
+    "mono": {
+      "$value": ["Roboto Mono", "monospace"],
+      "$type": "fontFamily"
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": "80ms"
+    },
+    "normal": {
+      "$value": "120ms"
+    },
+    "slow": {
+      "$value": "160ms"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$value": "4px solid light-dark(#2b3fd6, #9bd3ff)"
+    }
+  }
+}

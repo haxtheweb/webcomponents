@@ -1,0 +1,292 @@
+{
+  "$comment": "DDD bridge for Pixel, the design system pixel-theme defines for itself. Tiers follow elements/d-d-d/design-system/bridge/contract.json.",
+  "system": "pixel",
+  "title": "Pixel",
+  "identity": {
+    "maker": "HAX",
+    "makerKind": "hax",
+    "origin": "hax-homage",
+    "purpose": "A homage to 8-bit consoles: pixel outlines, dialog boxes and a game menu.",
+    "seenIn": "The Pixel theme.",
+    "icon": "hardware:videogame-asset",
+    "color": "opportunityGreen",
+    "on": "white"
+  },
+  "prefix": "Pixel",
+  "colorNames": {
+    "strip": ["--pixel-palette-", "--pixel-"]
+  },
+  "homepage": "https://github.com/haxtheweb/webcomponents/tree/master/elements/pixel-theme",
+  "sources": [
+    {
+      "local": true,
+      "file": "design-system/pixel.tokens.json",
+      "format": "dtcg",
+      "prefix": "--pixel-",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 The Pennsylvania State University"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Press Start 2P",
+      "license": "OFL-1.1"
+    },
+    {
+      "family": "Work Sans",
+      "license": "OFL-1.1"
+    },
+    {
+      "family": "VT323",
+      "license": "OFL-1.1"
+    }
+  ],
+  "extraTokens": [
+    "--pixel-palette-paper",
+    "--pixel-palette-ink",
+    "--pixel-palette-cream"
+  ],
+  "ddd": {
+    "--ddd-theme-default-beaverBlue": {
+      "token": "--pixel-palette-deep"
+    },
+    "--ddd-theme-default-nittanyNavy": {
+      "token": "--pixel-palette-deep"
+    },
+    "--ddd-theme-default-potentialMidnight": {
+      "token": "--pixel-palette-ink"
+    },
+    "--ddd-theme-default-pughBlue": {
+      "token": "--pixel-palette-sky"
+    },
+    "--ddd-theme-default-accent": {
+      "token": "--pixel-palette-sky"
+    },
+    "--ddd-theme-default-skyBlue": {
+      "token": "--pixel-palette-sky"
+    },
+    "--ddd-theme-default-skyLight": {
+      "token": "--pixel-palette-sky"
+    },
+    "--ddd-theme-default-skyMaxLight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-slateGray": {
+      "token": "--pixel-text-muted",
+      "name": "Muted"
+    },
+    "--ddd-theme-default-slateLight": {
+      "token": "--pixel-palette-fog"
+    },
+    "--ddd-theme-default-slateMaxLight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-coalyGray": {
+      "token": "--pixel-palette-ink"
+    },
+    "--ddd-theme-default-black": {
+      "token": "--pixel-palette-ink"
+    },
+    "--ddd-theme-default-white": {
+      "token": "--pixel-palette-paper"
+    },
+    "--ddd-theme-default-limestoneGray": {
+      "token": "--pixel-palette-fog"
+    },
+    "--ddd-theme-default-limestoneLight": {
+      "token": "--pixel-palette-fog"
+    },
+    "--ddd-theme-default-limestoneMaxLight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-background": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-disabled": {
+      "token": "--pixel-palette-fog"
+    },
+    "--ddd-theme-default-keystoneYellow": {
+      "token": "--pixel-palette-yellow"
+    },
+    "--ddd-theme-default-globalNeon": {
+      "token": "--pixel-palette-yellow"
+    },
+    "--ddd-theme-default-roarGolden": {
+      "token": "--pixel-palette-yellow"
+    },
+    "--ddd-theme-default-roarLight": {
+      "token": "--pixel-palette-yellow"
+    },
+    "--ddd-theme-default-roarMaxlight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-shrineTan": {
+      "token": "--pixel-palette-mint"
+    },
+    "--ddd-theme-default-shrineLight": {
+      "token": "--pixel-palette-mint"
+    },
+    "--ddd-theme-default-shrineMaxLight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-inventOrange": {
+      "token": "--pixel-palette-orange"
+    },
+    "--ddd-theme-default-landgrantBrown": {
+      "token": "--pixel-palette-brick"
+    },
+    "--ddd-theme-default-creekTeal": {
+      "token": "--pixel-palette-aqua"
+    },
+    "--ddd-theme-default-creekLight": {
+      "token": "--pixel-palette-mint"
+    },
+    "--ddd-theme-default-creekMaxLight": {
+      "token": "--pixel-palette-mint"
+    },
+    "--ddd-theme-default-opportunityGreen": {
+      "token": "--pixel-palette-green"
+    },
+    "--ddd-theme-default-forestGreen": {
+      "token": "--pixel-palette-green"
+    },
+    "--ddd-theme-default-futureLime": {
+      "token": "--pixel-palette-lime"
+    },
+    "--ddd-theme-default-athertonViolet": {
+      "token": "--pixel-palette-violet"
+    },
+    "--ddd-theme-default-wonderPurple": {
+      "token": "--pixel-palette-plum"
+    },
+    "--ddd-theme-default-original87Pink": {
+      "token": "--pixel-palette-plum"
+    },
+    "--ddd-theme-default-discoveryCoral": {
+      "token": "--pixel-palette-orange"
+    },
+    "--ddd-theme-default-link": {
+      "token": "--pixel-palette-blue"
+    },
+    "--ddd-theme-default-linkLight": {
+      "token": "--pixel-palette-aqua"
+    },
+    "--ddd-theme-default-error": {
+      "token": "--pixel-palette-brick"
+    },
+    "--ddd-theme-default-errorLight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-warning": {
+      "token": "--pixel-palette-brick"
+    },
+    "--ddd-theme-default-warningLight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-info": {
+      "token": "--pixel-palette-deep"
+    },
+    "--ddd-theme-default-infoLight": {
+      "token": "--pixel-palette-sky"
+    },
+    "--ddd-theme-default-success": {
+      "token": "--pixel-text-success"
+    },
+    "--ddd-theme-default-successLight": {
+      "token": "--pixel-palette-cream"
+    },
+    "--ddd-theme-default-alertImmediate": {
+      "token": "--pixel-palette-yellow"
+    },
+    "--ddd-theme-default-alertUrgent": {
+      "token": "--pixel-palette-yellow"
+    },
+    "--ddd-theme-default-alertAllClear": {
+      "token": "--pixel-palette-mint"
+    },
+    "--ddd-theme-default-alertNonEmergency": {
+      "token": "--pixel-palette-sky"
+    },
+    "--ddd-font-primary": {
+      "token": "--pixel-font-text"
+    },
+    "--ddd-font-secondary": {
+      "token": "--pixel-font-text"
+    },
+    "--ddd-font-navigation": {
+      "token": "--pixel-font-display"
+    },
+    "--ddd-font-mono": {
+      "token": "--pixel-font-mono"
+    },
+    "--ddd-radius-xs": {
+      "value": "0px"
+    },
+    "--ddd-radius-sm": {
+      "value": "0px"
+    },
+    "--ddd-radius-md": {
+      "value": "0px"
+    },
+    "--ddd-radius-lg": {
+      "value": "0px"
+    },
+    "--ddd-radius-xl": {
+      "value": "0px"
+    },
+    "--ddd-boxShadow-sm": {
+      "token": "--pixel-shadow-sm"
+    },
+    "--ddd-boxShadow-md": {
+      "token": "--pixel-shadow-md"
+    },
+    "--ddd-boxShadow-lg": {
+      "token": "--pixel-shadow-lg"
+    },
+    "--ddd-boxShadow-xl": {
+      "token": "--pixel-shadow-xl"
+    },
+    "--ddd-focus-ring": {
+      "token": "--pixel-focus-ring"
+    },
+    "--ddd-focus-offset": {
+      "value": "4px"
+    },
+    "--ddd-duration-fast": {
+      "token": "--pixel-duration-fast"
+    },
+    "--ddd-duration-normal": {
+      "token": "--pixel-duration-normal"
+    },
+    "--ddd-duration-slow": {
+      "token": "--pixel-duration-slow"
+    },
+    "--ddd-border-size-xs": {
+      "value": "2px"
+    },
+    "--ddd-border-size-sm": {
+      "value": "4px"
+    },
+    "--ddd-border-size-md": {
+      "value": "4px"
+    },
+    "--ddd-border-size-lg": {
+      "value": "8px"
+    },
+    "--ddd-card-radius": {
+      "value": "0px"
+    },
+    "--ddd-card-shadow": {
+      "token": "--pixel-shadow-md"
+    },
+    "--ddd-card-border-width": {
+      "value": "4px"
+    },
+    "--ddd-control-radius": {
+      "value": "0px"
+    },
+    "--ddd-tag-radius": {
+      "value": "0px"
+    }
+  }
+}

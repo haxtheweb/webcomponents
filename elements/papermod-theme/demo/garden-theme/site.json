@@ -1,0 +1,318 @@
+{
+  "id": "45204035-9acb-582e-acc3-93a4f119e181",
+  "title": "The Working Shelf",
+  "author": "",
+  "description": "The Working Shelf, a sample collection of machines that still work.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "garden-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "garden-theme",
+      "path": "@haxtheweb/papermod-theme/lib/garden-theme.js",
+      "name": "garden-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "3c6d80e0-5923-56e9-b16d-df401d490fe7",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "The Working Shelf",
+      "description": "Six machines that still work.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "c82cd88d-6aaa-58d1-87f4-1860731a4810",
+      "indent": 0,
+      "location": "pages/items.html",
+      "slug": "items",
+      "order": 1,
+      "parent": null,
+      "title": "Items",
+      "description": "Everything on the shelf.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "9d130264-3be4-58be-9a79-e8de590a531c",
+      "indent": 1,
+      "location": "pages/items--radio.html",
+      "slug": "items/radio",
+      "order": 0,
+      "parent": "c82cd88d-6aaa-58d1-87f4-1860731a4810",
+      "title": "Kitchen radio",
+      "description": "A tabletop radio that sat by a stove for thirty years.",
+      "metadata": {
+        "published": true,
+        "created": 1793408400,
+        "updated": 1793408400,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/radio.webp",
+        "tags": ["item"]
+      }
+    },
+    {
+      "id": "2ec7ac97-5838-599b-8082-9f7f5a4d40c4",
+      "indent": 1,
+      "location": "pages/items--telephone.html",
+      "slug": "items/telephone",
+      "order": 1,
+      "parent": "c82cd88d-6aaa-58d1-87f4-1860731a4810",
+      "title": "Desk telephone",
+      "description": "Heavy enough to hold a door.",
+      "metadata": {
+        "published": true,
+        "created": 1793322000,
+        "updated": 1793322000,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/telephone.webp",
+        "tags": ["item"]
+      }
+    },
+    {
+      "id": "3bba356c-20b5-51e1-9286-34b48b8861df",
+      "indent": 1,
+      "location": "pages/items--typewriter.html",
+      "slug": "items/typewriter",
+      "order": 2,
+      "parent": "c82cd88d-6aaa-58d1-87f4-1860731a4810",
+      "title": "Green typewriter",
+      "description": "Every key works but the 4.",
+      "metadata": {
+        "published": true,
+        "created": 1793235600,
+        "updated": 1793235600,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/typewriter.webp",
+        "tags": ["item"]
+      }
+    },
+    {
+      "id": "8440ab31-7254-5007-bb5d-981d7aae3e1b",
+      "indent": 1,
+      "location": "pages/items--camera.html",
+      "slug": "items/camera",
+      "order": 3,
+      "parent": "c82cd88d-6aaa-58d1-87f4-1860731a4810",
+      "title": "Travel camera",
+      "description": "Went around the world twice.",
+      "metadata": {
+        "published": true,
+        "created": 1793149200,
+        "updated": 1793149200,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/camera.webp",
+        "tags": ["item"]
+      }
+    },
+    {
+      "id": "565abd9b-ff19-5362-a765-3ba2d3d144f6",
+      "indent": 1,
+      "location": "pages/items--lamp.html",
+      "slug": "items/lamp",
+      "order": 4,
+      "parent": "c82cd88d-6aaa-58d1-87f4-1860731a4810",
+      "title": "Reading lamp",
+      "description": "Rewired once, by a careful person.",
+      "metadata": {
+        "published": true,
+        "created": 1793062800,
+        "updated": 1793062800,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/lamp.webp",
+        "tags": ["item"]
+      }
+    },
+    {
+      "id": "4bb09133-7d84-524a-884b-28a35d581c97",
+      "indent": 1,
+      "location": "pages/items--clock.html",
+      "slug": "items/clock",
+      "order": 5,
+      "parent": "c82cd88d-6aaa-58d1-87f4-1860731a4810",
+      "title": "Schoolroom clock",
+      "description": "Runs four minutes fast, as it always did.",
+      "metadata": {
+        "published": true,
+        "created": 1792976400,
+        "updated": 1792976400,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/clock.webp",
+        "tags": ["item"]
+      }
+    },
+    {
+      "id": "205a686b-052e-59d4-b260-0862fc12575f",
+      "indent": 0,
+      "location": "pages/subjects.html",
+      "slug": "subjects",
+      "order": 2,
+      "parent": null,
+      "title": "Subjects",
+      "description": "Threads through the shelf.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "39686797-1ad2-547e-afcd-5b16502bd164",
+      "indent": 1,
+      "location": "pages/subjects--sound.html",
+      "slug": "subjects/sound",
+      "order": 0,
+      "parent": "205a686b-052e-59d4-b260-0862fc12575f",
+      "title": "Sound",
+      "description": "Machines that talk.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "2cbd4dbb-4a93-5f5b-b5ed-13a35d33c338",
+      "indent": 1,
+      "location": "pages/subjects--words.html",
+      "slug": "subjects/words",
+      "order": 1,
+      "parent": "205a686b-052e-59d4-b260-0862fc12575f",
+      "title": "Words",
+      "description": "Machines that write.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "95c7dee7-2ab7-580f-bd74-d54228936ce2",
+      "indent": 1,
+      "location": "pages/subjects--light.html",
+      "slug": "subjects/light",
+      "order": 2,
+      "parent": "205a686b-052e-59d4-b260-0862fc12575f",
+      "title": "Light",
+      "description": "Machines that show.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "74d21e16-eb8e-5ef5-8ebe-49f955d6581e",
+      "indent": 0,
+      "location": "pages/about.html",
+      "slug": "about",
+      "order": 3,
+      "parent": null,
+      "title": "About",
+      "description": "What gets on the shelf.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "4d98c2bc-3b1a-5508-ba0f-ad80172825ba",
+      "indent": 0,
+      "location": "pages/contact.html",
+      "slug": "contact",
+      "order": 4,
+      "parent": null,
+      "title": "Contact",
+      "description": "How to reach the keeper.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "1a67a3a5-22ab-5ac3-8e54-2d56f0156ec9",
+      "indent": 0,
+      "location": "pages/privacy.html",
+      "slug": "privacy",
+      "order": 5,
+      "parent": null,
+      "title": "Privacy",
+      "description": "What this site does and does not collect.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": true
+      }
+    }
+  ]
+}

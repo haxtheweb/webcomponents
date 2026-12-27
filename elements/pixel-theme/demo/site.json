@@ -1,0 +1,204 @@
+{
+  "id": "e0c39fd1-17cc-51e4-8a54-55de111f6a35",
+  "title": "Tiny Lantern",
+  "author": "",
+  "description": "Tiny Lantern, a sample press kit for a small game.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "pixel-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "pixel-theme",
+      "path": "@haxtheweb/pixel-theme/pixel-theme.js",
+      "name": "pixel-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "7d8d87b8-9110-56e8-b80c-ea84b71b45a6",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Tiny Lantern",
+      "description": "A platform game about carrying the last light home.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "40b5ee95-ae5a-533a-b6cf-667b7b58c05b",
+      "indent": 0,
+      "location": "pages/facts.html",
+      "slug": "facts",
+      "order": 1,
+      "parent": null,
+      "title": "Fact sheet",
+      "description": "The short answers.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "ad4cc929-5396-5689-bc4c-a6401ec83f61",
+      "indent": 0,
+      "location": "pages/screens.html",
+      "slug": "screens",
+      "order": 2,
+      "parent": null,
+      "title": "Screenshots",
+      "description": "Free to use in stories and videos.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "bb9bf738-2c4d-5811-975c-558e71f574c9",
+      "indent": 0,
+      "location": "pages/devlog.html",
+      "slug": "devlog",
+      "order": 3,
+      "parent": null,
+      "title": "Devlog",
+      "description": "Notes from making it.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "4f520618-8890-5fe6-9142-1f84a72acb2d",
+      "indent": 1,
+      "location": "pages/devlog--lantern.html",
+      "slug": "devlog/lantern",
+      "order": 0,
+      "parent": "bb9bf738-2c4d-5811-975c-558e71f574c9",
+      "title": "Making the lantern the timer",
+      "description": "Why the clock is a flame.",
+      "metadata": {
+        "published": true,
+        "created": 1792976400,
+        "updated": 1792976400,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "5eb2f514-a396-5990-be07-2bdc08a2310e",
+      "indent": 1,
+      "location": "pages/devlog--no-enemies.html",
+      "slug": "devlog/no-enemies",
+      "order": 1,
+      "parent": "bb9bf738-2c4d-5811-975c-558e71f574c9",
+      "title": "Taking the enemies out",
+      "description": "The best thing we deleted.",
+      "metadata": {
+        "published": true,
+        "created": 1790902800,
+        "updated": 1790902800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "60ec8ae2-d568-5dd9-9adb-7d50703b4781",
+      "indent": 1,
+      "location": "pages/devlog--remap.html",
+      "slug": "devlog/remap",
+      "order": 2,
+      "parent": "bb9bf738-2c4d-5811-975c-558e71f574c9",
+      "title": "Every key can move",
+      "description": "Controls for more hands.",
+      "metadata": {
+        "published": true,
+        "created": 1789002000,
+        "updated": 1789002000,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "8da12300-1500-58b8-bfb7-30534bc066ac",
+      "indent": 0,
+      "location": "pages/contact.html",
+      "slug": "contact",
+      "order": 4,
+      "parent": null,
+      "title": "Contact",
+      "description": "How to reach the team.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "e7870db8-b878-5ed4-84ad-3d5eab9841cd",
+      "indent": 0,
+      "location": "pages/privacy.html",
+      "slug": "privacy",
+      "order": 5,
+      "parent": null,
+      "title": "Privacy",
+      "description": "What this site does and does not collect.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": true
+      }
+    }
+  ]
+}

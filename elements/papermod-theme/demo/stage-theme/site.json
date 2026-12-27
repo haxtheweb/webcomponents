@@ -1,0 +1,187 @@
+{
+  "id": "464514d9-4cf6-5117-ab30-5bae5073822b",
+  "title": "Own Your Web",
+  "author": "",
+  "description": "Own Your Web, a sample talk in nine slides.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "stage-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "stage-theme",
+      "path": "@haxtheweb/papermod-theme/lib/stage-theme.js",
+      "name": "stage-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "0ca21b29-6ffa-5b7d-a7b1-f9b3e9d78dd6",
+      "indent": 0,
+      "location": "pages/start.html",
+      "slug": "start",
+      "order": 0,
+      "parent": null,
+      "title": "Own your web",
+      "description": "A talk in five minutes.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "3eacecef-dd86-562b-9c98-6d95806191e6",
+      "indent": 0,
+      "location": "pages/problem.html",
+      "slug": "problem",
+      "order": 1,
+      "parent": null,
+      "title": "You are renting",
+      "description": "Your words, their house.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "63060f2f-c3cb-5818-a8a3-73dbcac93cef",
+      "indent": 1,
+      "location": "pages/problem--moves.html",
+      "slug": "problem/moves",
+      "order": 0,
+      "parent": "3eacecef-dd86-562b-9c98-6d95806191e6",
+      "title": "The rent changes",
+      "description": "It always does.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "fb6452d5-0140-5152-a077-390b6ba8dd59",
+      "indent": 1,
+      "location": "pages/problem--leaving.html",
+      "slug": "problem/leaving",
+      "order": 1,
+      "parent": "3eacecef-dd86-562b-9c98-6d95806191e6",
+      "title": "Leaving is hard",
+      "description": "On purpose.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "97f96c87-8257-54f6-8bd0-6eeb000d93c8",
+      "indent": 0,
+      "location": "pages/idea.html",
+      "slug": "idea",
+      "order": 2,
+      "parent": null,
+      "title": "Own the place, borrow the crowd",
+      "description": "Post anywhere. Keep the original at home.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "c4e90bb4-0aaa-596c-a27b-9341c3ecb5d9",
+      "indent": 0,
+      "location": "pages/how.html",
+      "slug": "how",
+      "order": 3,
+      "parent": null,
+      "title": "How to start",
+      "description": "This afternoon.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "62e9294a-393e-5907-beda-fbd503269505",
+      "indent": 1,
+      "location": "pages/how--cost.html",
+      "slug": "how/cost",
+      "order": 0,
+      "parent": "c4e90bb4-0aaa-596c-a27b-9341c3ecb5d9",
+      "title": "What it costs",
+      "description": "Less than lunch.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "fedbb692-b038-5da5-ab92-b8e852f79f44",
+      "indent": 0,
+      "location": "pages/end.html",
+      "slug": "end",
+      "order": 4,
+      "parent": null,
+      "title": "Build anything",
+      "description": "With the right tools.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    }
+  ]
+}

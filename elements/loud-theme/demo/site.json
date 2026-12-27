@@ -1,0 +1,229 @@
+{
+  "id": "47877361-0566-55bd-9f57-e48b565e40e8",
+  "title": "Corner Goods",
+  "author": "",
+  "description": "Corner Goods, a sample shop with four things worth owning.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "loud-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "loud-theme",
+      "path": "@haxtheweb/loud-theme/loud-theme.js",
+      "name": "loud-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "ba563eb8-6415-5256-9296-9f4e8c514559",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Four good things",
+      "description": "Everything we sell, on one page.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "e7e2aed0-60d7-54da-b781-656a87248ba7",
+      "indent": 0,
+      "location": "pages/shop.html",
+      "slug": "shop",
+      "order": 1,
+      "parent": null,
+      "title": "Shop",
+      "description": "Mug, tote, print and cap.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "96dada58-61f0-5c1c-8ce7-3381519092d9",
+      "indent": 1,
+      "location": "pages/shop--mug.html",
+      "slug": "shop/mug",
+      "order": 0,
+      "parent": "e7e2aed0-60d7-54da-b781-656a87248ba7",
+      "title": "Big Mug",
+      "description": "A mug that holds a real morning: 16 ounces, with a handle that fits a whole hand.",
+      "metadata": {
+        "published": true,
+        "created": 1793235600,
+        "updated": 1793235600,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/mug.webp",
+        "tags": ["shop"]
+      }
+    },
+    {
+      "id": "490ba886-c876-5fbe-85b8-5dd8944eb575",
+      "indent": 1,
+      "location": "pages/shop--tote.html",
+      "slug": "shop/tote",
+      "order": 1,
+      "parent": "e7e2aed0-60d7-54da-b781-656a87248ba7",
+      "title": "Flag Tote",
+      "description": "A heavy canvas tote that stands up by itself while you load it.",
+      "metadata": {
+        "published": true,
+        "created": 1793062800,
+        "updated": 1793062800,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/tote.webp",
+        "tags": ["shop"]
+      }
+    },
+    {
+      "id": "46546a26-7839-5625-9221-e20f04f6922b",
+      "indent": 1,
+      "location": "pages/shop--print.html",
+      "slug": "shop/print",
+      "order": 2,
+      "parent": "e7e2aed0-60d7-54da-b781-656a87248ba7",
+      "title": "Dot Print",
+      "description": "A two color screen print for the wall that has been empty since you moved in.",
+      "metadata": {
+        "published": true,
+        "created": 1792803600,
+        "updated": 1792803600,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/poster.webp",
+        "tags": ["shop"]
+      }
+    },
+    {
+      "id": "bab1e11c-ba59-58da-ab40-e9c1f3a680ec",
+      "indent": 1,
+      "location": "pages/shop--cap.html",
+      "slug": "shop/cap",
+      "order": 3,
+      "parent": "e7e2aed0-60d7-54da-b781-656a87248ba7",
+      "title": "Lime Cap",
+      "description": "A cap nobody will pick up by mistake.",
+      "metadata": {
+        "published": true,
+        "created": 1792458000,
+        "updated": 1792458000,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/cap.webp",
+        "tags": ["shop"]
+      }
+    },
+    {
+      "id": "2456086a-97f8-5261-b0c7-cd036cc1de9d",
+      "indent": 0,
+      "location": "pages/shipping.html",
+      "slug": "shipping",
+      "order": 2,
+      "parent": null,
+      "title": "Shipping and returns",
+      "description": "When it ships, what it costs and how to send it back.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "bb1bbdc8-bfd1-5228-b308-029237dd4f08",
+      "indent": 0,
+      "location": "pages/about.html",
+      "slug": "about",
+      "order": 3,
+      "parent": null,
+      "title": "About",
+      "description": "Who makes this.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "dd8d660f-1c43-5d59-aa5c-2e5fe6a56621",
+      "indent": 0,
+      "location": "pages/contact.html",
+      "slug": "contact",
+      "order": 4,
+      "parent": null,
+      "title": "Contact",
+      "description": "How to reach the shop.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "8241fb40-b2f8-51dd-9007-273ec32d286d",
+      "indent": 0,
+      "location": "pages/privacy.html",
+      "slug": "privacy",
+      "order": 5,
+      "parent": null,
+      "title": "Privacy",
+      "description": "What this site does and does not collect.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": true
+      }
+    }
+  ]
+}

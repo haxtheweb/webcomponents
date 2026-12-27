@@ -1,0 +1,32 @@
+{
+  "tag": "sketchbook-theme",
+  "folder": "sketchbook-theme",
+  "package": "@haxtheweb/sketchbook-theme",
+  "version": "26.12.2",
+  "license": "Apache-2.0",
+  "title": "sketchbook-theme",
+  "description": "Sketchbook: a HAXcms theme with its own design system. A notebook page: uneven hand-drawn outlines, pencil gray and paper.",
+  "icon": "",
+  "tags": [],
+  "haxCapable": false,
+  "import": "@haxtheweb/sketchbook-theme/sketchbook-theme.js",
+  "cdn": "https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/sketchbook-theme/sketchbook-theme.js",
+  "install": "npm i @haxtheweb/sketchbook-theme",
+  "demoHtml": "",
+  "attributes": [],
+  "slots": [],
+  "events": [],
+  "hax": {},
+  "surfaceHash": "0736589a507f",
+  "walkthroughs": [],
+  "videos": [],
+  "motion": {
+    "file": "",
+    "status": "none"
+  },
+  "video": null,
+  "source": {
+    "path": "elements/sketchbook-theme",
+    "file": "sketchbook-theme.js"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "id": "de39cff4-e0b0-5a0f-a5e7-9cb6cc7fa30c",
+  "title": "Home Base",
+  "author": "",
+  "description": "Home Base, a sample start page for a household.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "start-page-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "start-page-theme",
+      "path": "@haxtheweb/papermod-theme/lib/start-page-theme.js",
+      "name": "start-page-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "31b0c7d0-9bdf-55cd-a430-9b7883990b62",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Home Base",
+      "description": "Everything we open twice a day.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "bcc0f082-4197-53d3-8102-297341a49c4c",
+      "indent": 0,
+      "location": "pages/house.html",
+      "slug": "house",
+      "order": 1,
+      "parent": null,
+      "title": "House",
+      "description": "Around the house.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "95692bd9-4551-5653-aebf-de1ee7c10123",
+      "indent": 1,
+      "location": "pages/house--chores.html",
+      "slug": "house/chores",
+      "order": 0,
+      "parent": "bcc0f082-4197-53d3-8102-297341a49c4c",
+      "title": "Chores",
+      "description": "Whose turn it is.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "icon": "icons:list"
+      }
+    },
+    {
+      "id": "acde7b03-0a6b-5c95-8884-08d34b6ee29f",
+      "indent": 1,
+      "location": "pages/house--wifi.html",
+      "slug": "house/wifi",
+      "order": 1,
+      "parent": "bcc0f082-4197-53d3-8102-297341a49c4c",
+      "title": "Guest wifi",
+      "description": "Where the card is.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "icon": "device:network-wifi"
+      }
+    },
+    {
+      "id": "008e4e92-be18-520b-a88a-7c5cf309c687",
+      "indent": 1,
+      "location": "pages/house--numbers.html",
+      "slug": "house/numbers",
+      "order": 2,
+      "parent": "bcc0f082-4197-53d3-8102-297341a49c4c",
+      "title": "Who to call",
+      "description": "Plumber, power, neighbor.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "icon": "communication:call"
+      }
+    },
+    {
+      "id": "27679c32-bdeb-5d95-a754-20b2dbd21e19",
+      "indent": 0,
+      "location": "pages/learn.html",
+      "slug": "learn",
+      "order": 2,
+      "parent": null,
+      "title": "Learn",
+      "description": "School and practice.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "308d15c3-0b58-50ba-bb14-e180b3462acd",
+      "indent": 1,
+      "location": "pages/learn--hax.html",
+      "slug": "learn/hax",
+      "order": 0,
+      "parent": "27679c32-bdeb-5d95-a754-20b2dbd21e19",
+      "title": "Learn HAX",
+      "description": "Tutorials for building with HAX.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "linkUrl": "https://learn.hax.cloud",
+        "linkTarget": "_blank",
+        "icon": "social:school"
+      }
+    },
+    {
+      "id": "4053d93f-a11d-524c-bc07-8a09a18bc8d7",
+      "indent": 1,
+      "location": "pages/learn--wiki.html",
+      "slug": "learn/wiki",
+      "order": 1,
+      "parent": "27679c32-bdeb-5d95-a754-20b2dbd21e19",
+      "title": "Wikipedia",
+      "description": "Look it up.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "linkUrl": "https://www.wikipedia.org",
+        "linkTarget": "_blank",
+        "icon": "icons:language"
+      }
+    },
+    {
+      "id": "003bc7a1-bcda-530e-848f-e93f56bde16f",
+      "indent": 1,
+      "location": "pages/learn--books.html",
+      "slug": "learn/books",
+      "order": 2,
+      "parent": "27679c32-bdeb-5d95-a754-20b2dbd21e19",
+      "title": "Open Library",
+      "description": "Borrow a book.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "linkUrl": "https://openlibrary.org",
+        "linkTarget": "_blank",
+        "icon": "av:library-books"
+      }
+    },
+    {
+      "id": "2a04baff-66c2-5709-8426-b268937eceeb",
+      "indent": 0,
+      "location": "pages/make.html",
+      "slug": "make",
+      "order": 3,
+      "parent": null,
+      "title": "Make",
+      "description": "Build something.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "62b8738b-8069-548a-b4c7-44dbc91f04d9",
+      "indent": 1,
+      "location": "pages/make--make.html",
+      "slug": "make/make",
+      "order": 0,
+      "parent": "2a04baff-66c2-5709-8426-b268937eceeb",
+      "title": "Make",
+      "description": "Start a site in the browser.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "linkUrl": "https://browser.hax.cloud",
+        "linkTarget": "_blank",
+        "icon": "icons:build"
+      }
+    },
+    {
+      "id": "6245ab64-dfa8-5f52-b4de-417a858de2fa",
+      "indent": 1,
+      "location": "pages/make--art.html",
+      "slug": "make/art",
+      "order": 1,
+      "parent": "2a04baff-66c2-5709-8426-b268937eceeb",
+      "title": "HAX art",
+      "description": "Posters and pictures.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "linkUrl": "https://art.hax.cloud",
+        "linkTarget": "_blank",
+        "icon": "image:palette"
+      }
+    },
+    {
+      "id": "cc03904f-0518-5aaf-8b9a-ac4658b672e2",
+      "indent": 1,
+      "location": "pages/make--code.html",
+      "slug": "make/code",
+      "order": 2,
+      "parent": "2a04baff-66c2-5709-8426-b268937eceeb",
+      "title": "GitHub",
+      "description": "Where the code lives.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "linkUrl": "https://github.com/haxtheweb",
+        "linkTarget": "_blank",
+        "icon": "icons:code"
+      }
+    },
+    {
+      "id": "85029137-4337-5614-9b1e-363dbbe03618",
+      "indent": 0,
+      "location": "pages/about.html",
+      "slug": "about",
+      "order": 4,
+      "parent": null,
+      "title": "About",
+      "description": "How this page works.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    }
+  ]
+}

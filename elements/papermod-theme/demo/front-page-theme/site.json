@@ -1,0 +1,278 @@
+{
+  "id": "188d6faf-9bf0-5b28-a2b3-2a8035864af6",
+  "title": "Low Signal",
+  "author": "",
+  "description": "Low Signal, a sample podcast about radio and the people who still use it.",
+  "license": "",
+  "metadata": {
+    "author": {
+      "image": "",
+      "name": "",
+      "email": "",
+      "socialLink": ""
+    },
+    "site": {
+      "name": "front-page-theme",
+      "logo": "",
+      "lang": "en",
+      "created": 1736889000,
+      "updated": 1736889000,
+      "git": {},
+      "version": "9.0.6",
+      "domain": "",
+      "static": {},
+      "settings": {
+        "pathauto": false,
+        "publishPagesOn": true,
+        "sw": false,
+        "forceUpgrade": false,
+        "lang": "",
+        "gaID": ""
+      },
+      "tags": ""
+    },
+    "theme": {
+      "element": "front-page-theme",
+      "path": "@haxtheweb/papermod-theme/lib/front-page-theme.js",
+      "name": "front-page-theme",
+      "regions": {}
+    },
+    "node": {
+      "fields": {}
+    },
+    "build": {
+      "version": "6.0.1",
+      "structure": "flat",
+      "type": ""
+    }
+  },
+  "items": [
+    {
+      "id": "f2421a61-d480-5d56-8b84-30689a47ca82",
+      "indent": 0,
+      "location": "pages/home.html",
+      "slug": "home",
+      "order": 0,
+      "parent": null,
+      "title": "Low Signal",
+      "description": "Stories from the edge of the dial.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false,
+        "hideTitle": true
+      }
+    },
+    {
+      "id": "668b0c71-0606-5009-999b-be9639659fbe",
+      "indent": 0,
+      "location": "pages/episodes.html",
+      "slug": "episodes",
+      "order": 1,
+      "parent": null,
+      "title": "Episodes",
+      "description": "Every episode.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "21530dad-ff6c-50d8-867a-29b27588709a",
+      "indent": 1,
+      "location": "pages/episodes--lighthouse.html",
+      "slug": "episodes/lighthouse",
+      "order": 0,
+      "parent": "668b0c71-0606-5009-999b-be9639659fbe",
+      "title": "4. The lighthouse net",
+      "description": "Forty keepers, one frequency, every night at nine.",
+      "metadata": {
+        "published": true,
+        "created": 1793322000,
+        "updated": 1793322000,
+        "locked": false,
+        "hideInMenu": false,
+        "image": "files/podcast.webp",
+        "tags": ["episode"]
+      }
+    },
+    {
+      "id": "c26a3e62-e17f-589b-be5a-d60a33352ad0",
+      "indent": 1,
+      "location": "pages/episodes--numbers.html",
+      "slug": "episodes/numbers",
+      "order": 1,
+      "parent": "668b0c71-0606-5009-999b-be9639659fbe",
+      "title": "3. Somebody reading numbers",
+      "description": "A voice, a list of digits, and no explanation.",
+      "metadata": {
+        "published": true,
+        "created": 1792112400,
+        "updated": 1792112400,
+        "locked": false,
+        "hideInMenu": false,
+        "tags": ["episode"]
+      }
+    },
+    {
+      "id": "b45afd29-bf8f-510e-aab8-c5bb72ff0c08",
+      "indent": 1,
+      "location": "pages/episodes--kitchen.html",
+      "slug": "episodes/kitchen",
+      "order": 2,
+      "parent": "668b0c71-0606-5009-999b-be9639659fbe",
+      "title": "2. A station in the kitchen",
+      "description": "She ran a town station from beside the stove.",
+      "metadata": {
+        "published": true,
+        "created": 1790902800,
+        "updated": 1790902800,
+        "locked": false,
+        "hideInMenu": false,
+        "tags": ["episode"]
+      }
+    },
+    {
+      "id": "9966f637-56b2-51ae-bca6-d6aed59e53bd",
+      "indent": 1,
+      "location": "pages/episodes--static.html",
+      "slug": "episodes/static",
+      "order": 3,
+      "parent": "668b0c71-0606-5009-999b-be9639659fbe",
+      "title": "1. What static is",
+      "description": "Some of it is older than the Earth.",
+      "metadata": {
+        "published": true,
+        "created": 1789693200,
+        "updated": 1789693200,
+        "locked": false,
+        "hideInMenu": false,
+        "tags": ["episode"]
+      }
+    },
+    {
+      "id": "60da1791-74fd-5f66-bf2a-5f66bbfde236",
+      "indent": 0,
+      "location": "pages/extras.html",
+      "slug": "extras",
+      "order": 2,
+      "parent": null,
+      "title": "Extras",
+      "description": "Things that did not fit.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "da2a11d0-536f-51f7-b77c-4bb811fece00",
+      "indent": 1,
+      "location": "pages/extras--build.html",
+      "slug": "extras/build",
+      "order": 0,
+      "parent": "60da1791-74fd-5f66-bf2a-5f66bbfde236",
+      "title": "Build a radio in an hour",
+      "description": "A crystal set from what is in the drawer.",
+      "metadata": {
+        "published": true,
+        "created": 1792717200,
+        "updated": 1792717200,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "66f0b8a0-8a09-5d64-87bc-ea02c497197d",
+      "indent": 1,
+      "location": "pages/extras--correction.html",
+      "slug": "extras/correction",
+      "order": 1,
+      "parent": "60da1791-74fd-5f66-bf2a-5f66bbfde236",
+      "title": "A correction to episode 2",
+      "description": "The recipe hour was forty minutes.",
+      "metadata": {
+        "published": true,
+        "created": 1791421200,
+        "updated": 1791421200,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "cc90ab85-1745-5d90-92a3-97d09409d587",
+      "indent": 0,
+      "location": "pages/hosts.html",
+      "slug": "hosts",
+      "order": 3,
+      "parent": null,
+      "title": "Hosts",
+      "description": "Who you are hearing.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "33bb3ae8-7901-5a95-aacb-6a2836832179",
+      "indent": 0,
+      "location": "pages/listen.html",
+      "slug": "listen",
+      "order": 4,
+      "parent": null,
+      "title": "How to listen",
+      "description": "Here, or in any podcast app.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "5a6823b2-4b5b-5ea3-8411-a78008ac51e6",
+      "indent": 0,
+      "location": "pages/contact.html",
+      "slug": "contact",
+      "order": 5,
+      "parent": null,
+      "title": "Contact",
+      "description": "How to reach the show.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": false
+      }
+    },
+    {
+      "id": "37d0457e-fa15-5f88-b2f1-7b6f700b5ba2",
+      "indent": 0,
+      "location": "pages/privacy.html",
+      "slug": "privacy",
+      "order": 6,
+      "parent": null,
+      "title": "Privacy",
+      "description": "What this site does and does not collect.",
+      "metadata": {
+        "published": true,
+        "created": 1793494800,
+        "updated": 1793494800,
+        "locked": false,
+        "hideInMenu": true
+      }
+    }
+  ]
+}

@@ -62,6 +62,27 @@ affiliated with or endorsed by the authors of the theme it honors.
                           https://github.com/nicokaiser/hugo-theme-gallery
                           Copyright (c) 2023-2025 Nico Kaiser
 
+  front-page-theme        Headline (Ghost), MIT License
+                          https://github.com/TryGhost/Headline
+
+  margin-notes-theme      Tufte CSS, MIT License
+                          https://github.com/edwardtufte/tufte-css
+
+  start-page-theme        Homer, Apache License 2.0
+                          https://github.com/bastienwirtz/homer
+
+  scroll-story-theme      Closeread (Quarto), MIT License
+                          https://github.com/qmd-lab/closeread
+
+  stage-theme             reveal.js, MIT License
+                          https://github.com/hakimel/reveal.js
+
+  garden-theme            Quartz, MIT License
+                          https://github.com/jackyzha0/quartz
+
+The words, drawings and sound in the demos of these six themes were made
+for HAX.
+
 The recipes and photos in demo/photo-wall-theme come from based.cooking
 (https://github.com/LukeSmithxyz/based.cooking), whose contributors placed
 them in the public domain.

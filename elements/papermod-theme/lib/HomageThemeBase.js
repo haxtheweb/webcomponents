@@ -85,6 +85,9 @@ class HomageThemeBase extends HAXCMSReadingSettingsMixin(
     this.siteDescription = "";
     // how homage-page-list draws the pages under the active page
     this.listVariant = "rows";
+    // and whether it shows their images and dates
+    this.listPhotos = false;
+    this.listNoDates = false;
     this.hasPageList = false;
     // Text settings (size, page colour, dark mode); a theme that is dark
     // by design leaves them out (terminal)
@@ -135,6 +138,8 @@ class HomageThemeBase extends HAXCMSReadingSettingsMixin(
       siteTitle: { type: String },
       siteDescription: { type: String },
       listVariant: { type: String },
+      listPhotos: { type: Boolean },
+      listNoDates: { type: Boolean },
       hasPageList: { type: Boolean, reflect: true, attribute: "has-page-list" },
       darkModeSwitch: { type: Boolean },
       _dark: { type: Boolean, state: true },
@@ -258,6 +263,10 @@ class HomageThemeBase extends HAXCMSReadingSettingsMixin(
           --site-breadcrumb-color: var(--homage-accent);
           --site-breadcrumb-color-hover: var(--homage-accent);
           --site-breadcrumb-last-color: var(--homage-text);
+        }
+        /* links tall enough to tap (WCAG 2.5.8) */
+        site-breadcrumb::part(breadcrumb) {
+          line-height: 26px;
         }
         site-active-title {
           --site-active-title-margin: 0;
@@ -408,6 +417,8 @@ class HomageThemeBase extends HAXCMSReadingSettingsMixin(
       </article>
       <homage-page-list
         variant="${this.listVariant}"
+        ?photos="${this.listPhotos}"
+        ?no-dates="${this.listNoDates}"
         label="${this.t.pagesInThisSection}"
         part="page-list"
         @empty-changed="${this.__pageListEmptyChanged}"

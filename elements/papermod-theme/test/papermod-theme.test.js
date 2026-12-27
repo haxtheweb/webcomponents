@@ -19,7 +19,21 @@ import "../lib/chirpy-theme.js";
 import "../lib/minimal-mistakes-theme.js";
 import "../lib/astrofy-theme.js";
 import "../lib/photo-wall-theme.js";
+import "../lib/front-page-theme.js";
+import "../lib/margin-notes-theme.js";
+import "../lib/start-page-theme.js";
+import "../lib/scroll-story-theme.js";
+import "../lib/stage-theme.js";
+import "../lib/garden-theme.js";
 import { photoWallPages } from "../lib/photo-wall-list.js";
+import { frontPageStories } from "../lib/front-page-list.js";
+import { boardGroups, filterBoard } from "../lib/start-page-board.js";
+import { linksIn, neighborsOf } from "../lib/garden-links.js";
+import {
+  pageImage,
+  showWholeImage,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/pageImage.js";
+import { slidesAround } from "../lib/stage-theme.js";
 
 const COLUMN = [
   "papermod-theme",
@@ -38,6 +52,14 @@ const SIDEBAR = [
   "astrofy-theme",
 ];
 const WALL = ["photo-wall-theme"];
+const LAYOUTS = {
+  "front-page-theme": "front-page-list",
+  "margin-notes-theme": "homage-page-list",
+  "start-page-theme": "start-page-board",
+  "scroll-story-theme": "homage-page-list",
+  "stage-theme": "nav.ways",
+  "garden-theme": "garden-links",
+};
 
 async function make(tag) {
   const t = unsafeStatic(tag);
@@ -46,7 +68,7 @@ async function make(tag) {
   return element;
 }
 
-[...COLUMN, ...SIDEBAR, ...WALL].forEach((tag) => {
+[...COLUMN, ...SIDEBAR, ...WALL, ...Object.keys(LAYOUTS)].forEach((tag) => {
   describe(tag, () => {
     let element;
     beforeEach(async () => {
@@ -63,7 +85,9 @@ async function make(tag) {
       expect(root.querySelector("a.skip-link[href='#contentcontainer']")).to
         .exist;
       expect(root.querySelector("#contentcontainer > #slot > slot")).to.exist;
-      expect(root.querySelector("homage-page-list, photo-wall-list")).to.exist;
+      expect(
+        root.querySelector(LAYOUTS[tag] || "homage-page-list, photo-wall-list"),
+      ).to.exist;
     });
 
     it("says it takes a site's design system", () => {
@@ -317,5 +341,189 @@ describe("photo wall", () => {
     await waitUntil(() => detail);
     expect(detail.title).to.equal("pavlova");
     expect(detail.elements.content.alt).to.equal("pavlova");
+  });
+});
+
+describe("what the new layouts show", () => {
+  const page = (id, parent, order, metadata = {}, extra = {}) => ({
+    id,
+    parent,
+    order,
+    slug: id,
+    title: id,
+    description: "",
+    metadata,
+    ...extra,
+  });
+  const site = [
+    page("home", null, 0),
+    page("news", null, 1),
+    page("old", "news", 0, { created: 1 * 86400 }),
+    page("new", "news", 1, { created: 3 * 86400 }),
+    page("arts", null, 2),
+    page("film", "arts", 0, { created: 2 * 86400 }),
+    page("about", null, 3),
+  ];
+  const ids = (items) => items.map((item) => item.id);
+
+  it("Front Page leads with the newest story and never repeats it", () => {
+    const { lead, sections } = frontPageStories(site, "home");
+    expect(lead.id).to.equal("new");
+    expect(
+      sections.map(({ page: p, stories }) => [p.id, ids(stories)]),
+    ).to.deep.equal([
+      ["news", ["old"]],
+      ["arts", ["film"]],
+    ]);
+    expect(frontPageStories(site, "news").lead.id).to.equal("new");
+    expect(frontPageStories(site, "about").lead).to.equal(null);
+    expect(frontPageStories([], "home").lead).to.equal(null);
+  });
+
+  it("Front Page keeps outline order for pages made on the same day", () => {
+    const day = 5 * 86400;
+    const fresh = site.map((item) => ({
+      ...item,
+      // written in the reverse of the order they are meant to be read
+      metadata: { created: day + 50 - item.order },
+    }));
+    const { lead, sections } = frontPageStories(fresh, "home");
+    expect(lead.id).to.equal("old");
+    expect(ids(sections[0].stories)).to.deep.equal(["new"]);
+  });
+
+  it("Start Page groups tiles by section and filters every word", () => {
+    const groups = boardGroups(site, "home");
+    expect(ids(groups.map((g) => g.page))).to.deep.equal(["news", "arts"]);
+    expect(ids(boardGroups(site, "arts")[0].tiles)).to.deep.equal(["film"]);
+    expect(boardGroups(site, "about")).to.deep.equal([]);
+    // a group's name finds its tiles; every word has to match
+    expect(ids(filterBoard(groups, "NEWS old")[0].tiles)).to.deep.equal([
+      "old",
+    ]);
+    expect(filterBoard(groups, "zzz")).to.deep.equal([]);
+    expect(filterBoard(groups, "  ").length).to.equal(2);
+  });
+
+  it("Stage finds the slides on each side", () => {
+    const news = slidesAround(site, "news");
+    expect([news.left.id, news.right.id, news.down.id]).to.deep.equal([
+      "home",
+      "arts",
+      "old",
+    ]);
+    expect(news.up).to.equal(null);
+    expect([news.at, news.of]).to.deep.equal([2, 4]);
+    expect(slidesAround(site, "old").up.id).to.equal("news");
+    expect(slidesAround(site, "nope").of).to.equal(0);
+  });
+
+  it("Garden reads links to this site's pages and no others", () => {
+    const base = "https://example.com/garden/";
+    const html = `<a href="news">1</a><a href="./film/">2</a>
+      <a href="https://example.com/garden/old#part">3</a>
+      <a href="https://other.example/garden/arts">4</a>
+      <a href="javascript:alert(1)">5</a><a href="http://[">6</a>
+      <a href="missing">7</a><a href="news">8</a>`;
+    expect(linksIn(html, site, base)).to.deep.equal(["news", "film", "old"]);
+  });
+
+  it("Garden lists both directions and leaves out a page's own links", () => {
+    const links = new Map([
+      ["news", ["news", "film"]],
+      ["film", ["old"]],
+      ["about", ["news"]],
+    ]);
+    expect(neighborsOf(links, "news")).to.deep.equal({
+      to: ["film"],
+      from: ["about"],
+    });
+  });
+});
+
+describe("page images with a recorded size", () => {
+  const small = "files/haxcms-managed/simple-img/a-e997466c.jpg";
+  const item = (image, imageInfo) => ({ metadata: { image, imageInfo } });
+  const info = { image: "files/a.jpg", width: 3000, height: 1500, small };
+
+  it("uses the small copy and the size", () => {
+    expect(pageImage(item("files/a.jpg", info))).to.deep.equal({
+      image: "files/a.jpg",
+      src: small,
+      ratio: 2,
+    });
+  });
+
+  it("ignores a record of another image, a bad size and a copy from elsewhere", () => {
+    const plain = { image: "files/b.jpg", src: "files/b.jpg", ratio: 0 };
+    expect(pageImage(item("files/b.jpg", info))).to.deep.equal(plain);
+    expect(pageImage(item("files/b.jpg"))).to.deep.equal(plain);
+    expect(
+      pageImage(item("files/a.jpg", { ...info, width: 0 })).ratio,
+    ).to.equal(0);
+    [
+      "https://example.com/x.jpg",
+      "files/haxcms-managed/simple-img/../../x.jpg",
+      "javascript:alert(1)",
+      undefined,
+    ].forEach((elsewhere) => {
+      expect(
+        pageImage(item("files/a.jpg", { ...info, small: elsewhere })).src,
+      ).to.equal("files/a.jpg");
+    });
+    expect(pageImage({ metadata: {} })).to.equal(null);
+    expect(pageImage(undefined)).to.equal(null);
+  });
+
+  it("falls back to the image when the copy isn't there, once", () => {
+    const img = document.createElement("img");
+    img.setAttribute("src", small);
+    showWholeImage({ target: img }, "files/a.jpg");
+    expect(img.getAttribute("src")).to.equal("files/a.jpg");
+    showWholeImage({ target: img }, "files/a.jpg");
+    expect(img.getAttribute("src")).to.equal("files/a.jpg");
+  });
+
+  it("lays the wall out before any photo has loaded", async () => {
+    store.manifest = {
+      items: [
+        {
+          id: "s",
+          slug: "s",
+          title: "S",
+          parent: null,
+          order: 0,
+          metadata: {},
+        },
+        ...[2, 1, 0.5].map((ratio, order) => ({
+          id: `p${order}`,
+          slug: `p${order}`,
+          title: `P${order}`,
+          parent: "s",
+          order,
+          // no such files: nothing ever loads here
+          metadata: {
+            image: `files/none-${order}.jpg`,
+            imageInfo: {
+              image: `files/none-${order}.jpg`,
+              width: 1000 * ratio,
+              height: 1000,
+            },
+          },
+        })),
+      ],
+    };
+    store.activeId = "s";
+    const wrap = await fixture(
+      html`<div style="width:900px"><photo-wall-list></photo-wall-list></div>`,
+    );
+    const list = wrap.firstElementChild;
+    await waitUntil(() => list._sizes.length === 3, "never laid out");
+    const [wide, square, tall] = list._sizes;
+    expect(wide.width / wide.height).to.be.closeTo(2, 0.05);
+    expect(square.width / square.height).to.be.closeTo(1, 0.05);
+    expect(tall.width / tall.height).to.be.closeTo(0.5, 0.05);
+    store.manifest = null;
+    store.activeId = null;
   });
 });

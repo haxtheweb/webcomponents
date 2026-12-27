@@ -4,6 +4,10 @@
  */
 import { LitElement, html, css, nothing } from "lit";
 import { store } from "@haxtheweb/haxcms-elements/lib/core/haxcms-site-store.js";
+import {
+  pageImage,
+  showWholeImage,
+} from "@haxtheweb/haxcms-elements/lib/core/utils/pageImage.js";
 import { sanitizeURLValue } from "@haxtheweb/utils/lib/url.js";
 import {
   layoutPhotoRows,
@@ -140,8 +144,8 @@ class PhotoWallList extends LitElement {
     }
   }
 
-  // a page's metadata has no photo size, so a photo's shape is known once it
-  // has loaded
+  // a site whose backend doesn't record photo sizes: a photo's shape is
+  // known once it has loaded
   _photoLoaded(e, src) {
     const { naturalWidth, naturalHeight } = e.target;
     if (naturalWidth && naturalHeight) {
@@ -152,7 +156,9 @@ class PhotoWallList extends LitElement {
 
   _layout() {
     this._sizes = layoutPhotoRows(
-      this.items.map((item) => this._ratios[imageOf(item)]),
+      this.items.map(
+        (item) => pageImage(item)?.ratio || this._ratios[imageOf(item)],
+      ),
       this._width,
       // words alone don't need a photo's height
       this.items.some(imageOf) ? {} : { rowHeight: 160 },
@@ -293,7 +299,7 @@ class PhotoWallList extends LitElement {
       <ul aria-label="${this.label}">
         ${this.items.map((item, index) => {
           const size = this._sizes[index];
-          const image = imageOf(item);
+          const photo = pageImage(item);
           return html`
             <li
               style="${
@@ -304,11 +310,14 @@ class PhotoWallList extends LitElement {
             >
               <a href="${sanitizeURLValue(item.slug, "")}">
                 ${
-                  image
+                  photo
                     ? html`<img
-                        src="${image}"
+                        src="${photo.src}"
                         alt=""
-                        @load="${(e) => this._photoLoaded(e, image)}"
+                        loading="${index < 12 ? "eager" : "lazy"}"
+                        @error="${(e) => showWholeImage(e, photo.image)}"
+                        @load="${(e) =>
+                          photo.ratio || this._photoLoaded(e, photo.image)}"
                       />`
                     : html`<p class="words">${item.description}</p>`
                 }
