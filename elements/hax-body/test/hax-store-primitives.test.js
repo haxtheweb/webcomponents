@@ -2,6 +2,7 @@ import { expect, aTimeout } from "@open-wc/testing";
 
 import { HAXStore } from "../lib/hax-store.js";
 import { SuperDaemonInstance } from "@haxtheweb/super-daemon/super-daemon.js";
+import { I18NManagerStore } from "@haxtheweb/i18n-manager/lib/I18NMixin.js";
 
 // deep coverage of the primitive definition building, registration wiring,
 // insert-content pipeline and app / stax registration paths on the store.
@@ -803,6 +804,129 @@ describe("hax-store primitives + registration wiring", () => {
       // entries without an identity key keep the index-based behavior
       expect(result.settings.advanced[0].title).to.equal("Avanzado");
       globalThis.fetch = originalFetch;
+    });
+
+    describe("with a locale file older than the block's schema", () => {
+      let originalLoad;
+      let overlay;
+      beforeEach(() => {
+        originalLoad = I18NManagerStore.loadNamespaceFile;
+        I18NManagerStore.loadNamespaceFile = async () => overlay;
+      });
+      afterEach(() => {
+        I18NManagerStore.loadNamespaceFile = originalLoad;
+      });
+      const translate = (configure, translated) => {
+        overlay = { settings: { configure: translated } };
+        return HAXStore.attemptGizmoTranslation("stale-locale-el", {
+          settings: { configure },
+        }).then((result) => result.settings.configure);
+      };
+
+      it("keeps options that have no translation yet, in schema order", async () => {
+        const [mode] = await translate(
+          [
+            {
+              property: "mode",
+              inputMethod: "select",
+              options: { "": "", grid: "Grid", rows: "Full rows", all: "All" },
+            },
+          ],
+          [{ property: "mode", options: { all: "Todo", grid: "Cuadrícula" } }],
+        );
+        expect(Object.entries(mode.options)).to.deep.equal([
+          ["", ""],
+          ["grid", "Cuadrícula"],
+          ["rows", "Full rows"],
+          ["all", "Todo"],
+        ]);
+        expect(mode.inputMethod).to.equal("select");
+      });
+
+      it("does not bring back an option the schema dropped", async () => {
+        const [mode] = await translate(
+          [{ property: "mode", options: { grid: "Grid" } }],
+          [
+            {
+              property: "mode",
+              options: { grid: "Cuadrícula", removed: "Eliminado" },
+            },
+          ],
+        );
+        expect(mode.options).to.deep.equal({ grid: "Cuadrícula" });
+      });
+
+      it("translates a repeating item's fields without replacing them", async () => {
+        const [answers] = await translate(
+          [
+            {
+              property: "answers",
+              title: "Answers",
+              inputMethod: "array",
+              properties: [
+                {
+                  property: "label",
+                  title: "Answer",
+                  inputMethod: "textfield",
+                  required: true,
+                },
+                {
+                  property: "kind",
+                  title: "Kind",
+                  inputMethod: "select",
+                  options: { good: "Good", bad: "Bad" },
+                },
+                { property: "correct", title: "Correct" },
+              ],
+            },
+          ],
+          [
+            {
+              property: "answers",
+              title: "Respuestas",
+              properties: [
+                { property: "kind", title: "Tipo", options: { bad: "Malo" } },
+                { property: "label", title: "Respuesta" },
+                { property: "removed", title: "Eliminado" },
+              ],
+            },
+          ],
+        );
+        expect(answers).to.deep.equal({
+          property: "answers",
+          title: "Respuestas",
+          inputMethod: "array",
+          properties: [
+            {
+              property: "label",
+              title: "Respuesta",
+              inputMethod: "textfield",
+              required: true,
+            },
+            {
+              property: "kind",
+              title: "Tipo",
+              inputMethod: "select",
+              options: { good: "Good", bad: "Malo" },
+            },
+            { property: "correct", title: "Correct" },
+          ],
+        });
+      });
+
+      it("does not add item fields to a setting that has none", async () => {
+        const [title] = await translate(
+          [{ property: "title", title: "Title" }],
+          [
+            {
+              property: "title",
+              title: "Título",
+              properties: [{ property: "x", title: "X" }],
+            },
+          ],
+        );
+        expect(title).to.deep.equal({ property: "title", title: "Título" });
+      });
     });
 
     it("ignores overlay entries past the end of the base settings", async () => {

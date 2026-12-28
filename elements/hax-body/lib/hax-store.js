@@ -7495,6 +7495,45 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
       : null;
   }
   /**
+   * Write translated text onto a list of settings fields. The block's own
+   * schema decides which fields and options exist; a locale file only
+   * supplies their text. So an option or a nested field the locale file does
+   * not know yet stays, in the text it already has.
+   * @param {Array} fields settings from the base haxProperties, changed in place
+   * @param {Array} overlay the same settings from the locale file
+   */
+  _translateSettings(fields, overlay) {
+    const isMap = (value) =>
+      value && typeof value === "object" && !Array.isArray(value);
+    overlay.forEach((entry, index) => {
+      const target = this._matchTranslatedSetting(fields, entry, index);
+      if (!target) {
+        return;
+      }
+      for (let j in entry) {
+        // identity keys only locate the field; never overwrite them
+        if (["property", "attribute", "slot"].includes(j)) {
+          continue;
+        }
+        if (j === "properties") {
+          // fields of a repeating item
+          if (Array.isArray(target[j]) && Array.isArray(entry[j])) {
+            this._translateSettings(target[j], entry[j]);
+          }
+        } else if (j === "options" && isMap(target[j]) && isMap(entry[j])) {
+          target[j] = Object.fromEntries(
+            Object.entries(target[j]).map(([value, label]) => [
+              value,
+              Object.hasOwn(entry[j], value) ? entry[j][value] : label,
+            ]),
+          );
+        } else {
+          target[j] = entry[j];
+        }
+      }
+    });
+  }
+  /**
    * Where a block's package keeps its locales, worked out from the import
    * path HAX loaded it with (app store autoloader, else the dynamic import
    * registry). Only @haxtheweb/<package>/ paths qualify; their locales sit
@@ -7637,18 +7676,7 @@ class HaxStore extends I18NMixin(winEventsElement(HAXElement(LitElement))) {
           if (!Array.isArray(fields) || !Array.isArray(overlay)) {
             return;
           }
-          overlay.forEach((entry, index) => {
-            const target = this._matchTranslatedSetting(fields, entry, index);
-            if (!target) {
-              return;
-            }
-            for (let j in entry) {
-              // identity keys only locate the field; never overwrite them
-              if (!["property", "attribute", "slot"].includes(j)) {
-                target[j] = entry[j];
-              }
-            }
-          });
+          this._translateSettings(fields, overlay);
         });
       }
       // demo schema can be rewritten too
