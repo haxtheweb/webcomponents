@@ -789,6 +789,22 @@ ${loader.styles}
       --hax-network-bar-gutter: var(--ddd-spacing-4, 16px);
     }
 
+    /* its place until its code arrives: the height it draws (64px and its
+       border), so the page does not move down when it does */
+    hax-network-bar:not(:defined) {
+      display: block;
+      height: 65px;
+      background-color: #262626;
+    }
+
+    /* while the loading screen covers the page, the controls under it are
+       still taking their size (the design system, the search field, the
+       list), so they are not shown, or focusable, until that is done */
+    body:has(> #loading:not(.loaded)) .titlebar,
+    body:has(> #loading:not(.loaded)) .sidebar {
+      visibility: hidden;
+    }
+
     .titlebar .hax-ui-btn {
       text-decoration: none;
     }
@@ -2452,21 +2468,26 @@ ${loader.markup}
 
     // a phone turned to a wide window: the drawer is a sidebar again
     phone.addEventListener('change', () => {
-      mainContent.inert = phone.matches && sidebar.classList.contains('open');
+      coverMain(phone.matches && sidebar.classList.contains('open'));
       syncToggle();
     });
+    // the page's sections go inert, not the main landmark itself, so the
+    // document always has one
+    function coverMain(covered) {
+      for (const section of mainContent.children) section.inert = covered;
+    }
     function setDrawer(open) {
       sidebar.classList.toggle('open', open);
       // on phones the drawer covers the page: keep focus out from under it
-      mainContent.inert = open && phone.matches;
+      coverMain(open && phone.matches);
       syncToggle();
       placeDrawer();
       if (!open && phone.matches) {
         globalThis.scrollTo(0, 0);
       }
     }
-    // the skip link goes to the demo: on phones the open drawer makes main
-    // inert, so close the drawer first or focus has nowhere to land
+    // the skip link goes to the demo: on phones the open drawer makes what
+    // is in main inert, so close the drawer first or focus has nowhere to land
     const skipLink = document.querySelector('a.skip-link');
     if (skipLink) {
       skipLink.addEventListener('click', (e) => {

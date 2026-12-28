@@ -253,6 +253,48 @@ function rewriteNodeModulesPaths(filePath) {
   return changed;
 }
 
+// What each element is, from its package.json: a demo page that has no meta
+// description gets that, so search results and link previews say what it shows.
+function descriptionOf(elementName) {
+  var pkgFile = path.join(elementsDir, elementName, "package.json");
+  try {
+    return String(
+      JSON.parse(fs.readFileSync(pkgFile, "utf8")).description || "",
+    ).trim();
+  } catch {
+    return "";
+  }
+}
+function addMetaDescription(filePath, elementName) {
+  var html = fs.readFileSync(filePath, "utf8");
+  var head = html.match(/<head[^>]*>/i);
+  if (!head || /<meta[^>]*\sname=["']?description["'\s>]/i.test(html)) {
+    return false;
+  }
+  var what = descriptionOf(elementName);
+  var text =
+    "Demo of <" +
+    elementName +
+    ">, a HAX web component" +
+    (what ? ": " + what : ".");
+  // before the title, so <meta charset> stays first
+  var title = html.search(/<title[\s>]/i);
+  var at = title === -1 ? head.index + head[0].length : title;
+  fs.writeFileSync(
+    filePath,
+    html.slice(0, at) +
+      '<meta name="description" content="' +
+      text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;") +
+      '">\n    ' +
+      html.slice(at),
+  );
+  return true;
+}
+
 // --- Process the generated gallery HTML ---
 var galleryFile = "./index.html";
 if (fs.existsSync(galleryFile)) {
@@ -298,6 +340,7 @@ if (fs.existsSync(elementsDir)) {
     for (var j = 0; j < demoFiles.length; j++) {
       var filePath = path.join(demoPath, demoFiles[j]);
       injectImportMap(filePath, elementDirs[i]);
+      addMetaDescription(filePath, elementDirs[i]);
       if (rewriteNodeModulesPaths(filePath)) {
         rewriteCount++;
       }
